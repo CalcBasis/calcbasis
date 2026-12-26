@@ -1,0 +1,23 @@
+---
+/** Round and rectangular tube with a turning moment. Slots: T, B, H, t, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 230" role="img" aria-label="A round tube and a rectangular tube in section. Arrows in the walls show the shear that runs around them.">
+  <Defs />
+  <circle cx="110" cy="110" r="62" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="110" cy="110" r="50" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <path d="M84 88.1 A34 34 0 1 1 80.6 127" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <rect x="250" y="42" width="110" height="136" rx="14" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="261" y="53" width="88" height="114" rx="5" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <line x1="276" y1="70" x2="334" y2="70" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="332" y1="152" x2="278" y2="152" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="336" y1="82" x2="336" y2="140" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="274" y1="140" x2="274" y2="82" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  {l.B && <><path d="M250 184 V212 M360 184 V212" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="251" y1="204" x2="359" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M48 176 V212 M172 176 V212" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="49" y1="204" x2="171" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.H && <><path d="M366 42 H398 M366 178 H398" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="390" y1="43" x2="390" y2="177" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="200" y1="32" x2="162" y2="69" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.B} x={305} y={198} anchor="middle" /><Sym s={l.B} x={110} y={198} anchor="middle" /><Sym s={l.H} x={396} y={116} /><Sym s={l.t} x={204} y={32} /></g>
+  <g class="sym load halo"><Sym s={l.T} x={110} y={117} anchor="middle" /><Sym s={l.T} x={305} y={117} anchor="middle" /></g>
+</svg>

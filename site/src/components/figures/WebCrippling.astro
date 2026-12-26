@@ -1,0 +1,28 @@
+---
+/** Thin beam under a concentrated load. Slots: P, N (bearing), c, h, t, R, th, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Left, a beam from the side with a load on a short bearing plate. Right, its section with the web that bulges under the load.">
+  <Defs />
+  <rect x="60" y="74" width="220" height="92" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M60 80 H280 M60 160 H280" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="140" y="64" width="46" height="10" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <line x1="163" y1="14" x2="163" y2="61" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.N && <><path d="M140 62 V38 M186 62 V38" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="141" y1="46" x2="185" y2="46" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.c && <><path d="M280 70 V38" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="188" y1="46" x2="279" y2="46" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M150 84 q12 9 0 18 M163 84 q12 9 0 18 M176 84 q12 9 0 18" fill="none" stroke="#b93a0a" stroke-width="2" />
+  {l.M && <><path d="M44 147.7 A32 32 0 0 1 44 92.3" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M296 147.7 A32 32 0 0 0 296 92.3" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <path d="M406 101 V87 Q406 79 398 79 H358 Q350 79 350 87 V163 Q350 171 358 171 H398 Q406 171 406 163 V149" fill="none" stroke="#14232b" stroke-width="8" stroke-linecap="square" stroke-linejoin="round" /><path d="M406 101 V87 Q406 79 398 79 H358 Q350 79 350 87 V163 Q350 171 358 171 H398 Q406 171 406 163 V149" fill="none" stroke="#dfe5e7" stroke-width="5" stroke-linecap="square" stroke-linejoin="round" />
+  <rect x="340" y="62" width="74" height="12" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <line x1="377" y1="14" x2="377" y2="59" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M350 86 Q330 108 350 130" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  {l.h && <><path d="M344 88 H308 M344 162 H308" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="3 2" /><line x1="318" y1="89" x2="318" y2="161" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="376" y1="194" x2="376" y2="176" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.R && <><line x1="388" y1="112" x2="361" y2="90" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.N} x={134} y={51} anchor="end" /><Sym s={l.c} x={234} y={40} anchor="middle" /><Sym s={l.h} x={310} y={130} anchor="end" /><Sym s={l.t} x={384} y={194} /><Sym s={l.R} x={392} y={122} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={171} y={28} /><Sym s={l.M} x={32} y={80} anchor="middle" /></g>
+  <g class="note"><text x="170" y="214" text-anchor="middle">from the side</text><text x="384" y="220" text-anchor="middle">section</text></g>
+</svg>

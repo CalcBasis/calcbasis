@@ -1,0 +1,32 @@
+---
+/** Roof slope with purlins and sag rods. Slots: L, s, q, al, Ns, Nd, Nc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 446 260" role="img" aria-label="Left, a roof slope seen square to its surface, with purlins, straight rods between them and diagonal rods at the top. Right, the slope from the side.">
+  <Defs />
+  <line x1="30" y1="36" x2="270" y2="36" stroke="#14232b" stroke-width="4" />
+  <line x1="30" y1="76" x2="270" y2="76" stroke="#14232b" stroke-width="4" />
+  <line x1="30" y1="116" x2="270" y2="116" stroke="#14232b" stroke-width="4" />
+  <line x1="30" y1="156" x2="270" y2="156" stroke="#14232b" stroke-width="4" />
+  <line x1="30" y1="196" x2="270" y2="196" stroke="#14232b" stroke-width="4" />
+  <line x1="30" y1="28" x2="30" y2="204" stroke="#14232b" stroke-width="7" />
+  <line x1="270" y1="28" x2="270" y2="204" stroke="#14232b" stroke-width="7" />
+  <line x1="110" y1="76" x2="110" y2="196" stroke="#2f6f8f" stroke-width="2" />
+  <line x1="190" y1="76" x2="190" y2="196" stroke="#2f6f8f" stroke-width="2" />
+  <line x1="110" y1="76" x2="34" y2="38" stroke="#2f6f8f" stroke-width="2" />
+  <line x1="190" y1="76" x2="266" y2="38" stroke="#2f6f8f" stroke-width="2" />
+  <path d="M110 70 H190" fill="none" stroke="#2f6f8f" stroke-width="5" />
+  <path d="M30 210 V240 M270 210 V240" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="31" y1="232" x2="269" y2="232" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M276 116 H304 M276 156 H304" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="296" y1="117" x2="296" y2="155" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M330 170 L440 106 L440 116 L330 180 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <path d="M330 180 H440" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M400 180 A70 70 0 0 0 390.6 145" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="386" y1="86" x2="386" y2="128" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.L} x={150} y={226} anchor="middle" /><Sym s={l.s} x={302} y={142} /><Sym s={l.al} x={406} y={164} /></g>
+  <g class="sym load halo"><Sym s={l.Ns} x={118} y={102} /><Sym s={l.Nd} x={84} y={54} /><Sym s={l.Nc} x={150} y={62} anchor="middle" /><Sym s={l.q} x={394} y={96} /></g>
+</svg>

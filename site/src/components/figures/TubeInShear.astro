@@ -1,0 +1,23 @@
+---
+/** Rectangular and round tube in shear. Slots: H, t, D, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 230" role="img" aria-label="A rectangular tube whose two upright walls carry the shear, and a round tube.">
+  <Defs />
+  <rect x="90" y="45" width="90" height="130" rx="12" fill="none" stroke="#14232b" stroke-width="12" /><rect x="90" y="45" width="90" height="130" rx="12" fill="none" stroke="#dfe5e7" stroke-width="8.5" />
+  <path d="M90 60 V160 M180 60 V160" fill="none" stroke="#2f6f8f" stroke-width="8" />
+  <path d="M80 39 H46 M80 181 H46" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="54" y1="40" x2="54" y2="180" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="146" y1="140" x2="174" y2="140" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="135" y1="60" x2="135" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <circle cx="320" cy="110" r="60" fill="none" stroke="#14232b" stroke-width="12" />
+  <circle cx="320" cy="110" r="60" fill="none" stroke="#dfe5e7" stroke-width="8.5" />
+  <line x1="320" y1="72" x2="320" y2="146" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M254 116 V206 M386 116 V206" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="255" y1="198" x2="385" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.H} x={48} y={115} anchor="end" /><Sym s={l.t} x={140} y={145} anchor="end" /><Sym s={l.D} x={320} y={218} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.V} x={142} y={82} /></g>
+</svg>

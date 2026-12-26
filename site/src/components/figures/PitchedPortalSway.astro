@@ -1,0 +1,24 @@
+---
+/** Pitched portal frame that sways. Slots: L, h, f, V, H, d, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 290" role="img" aria-label="A portal frame with sloping rafters and hinged feet, pushed at the eaves. Its shape after the sway is dashed.">
+  <Defs />
+  <path d="M80 230 V120 L230 74 L380 120 V230" fill="none" stroke="#14232b" stroke-width="5" />
+  <path d="M80 230 Q86 170 106 120 L256 76 L406 120 Q386 176 380 230" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="7 4" />
+  <path d="M80 232 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M380 232 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <line x1="18" y1="120" x2="74" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.d && <><path d="M380 114 V44 M406 114 V44" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="362" y1="52" x2="379" y2="52" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="424" y1="52" x2="407" y2="52" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.M && <><path d="M127.8 115.8 A48 48 0 0 1 88.3 167.3" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <path d="M386 120 H460 M392 230 H460" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="452" y1="121" x2="452" y2="229" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.f && <><path d="M230 74 V68 M230 120 H232" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M90 120 H240" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="230" y1="79" x2="230" y2="119" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M80 250 V278 M380 250 V278" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="81" y1="270" x2="379" y2="270" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.d} x={428} y={57} /><Sym s={l.h} x={458} y={180} /><Sym s={l.f} x={238} y={106} /><Sym s={l.L} x={230} y={264} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.H} x={34} y={110} anchor="middle" /><Sym s={l.M} x={134} y={166} /></g>
+</svg>

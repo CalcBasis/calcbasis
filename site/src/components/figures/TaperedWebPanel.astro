@@ -1,0 +1,25 @@
+---
+/** Web that changes its depth. Slots: h1, h0, a, V, tw, s1, he. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 250" role="img" aria-label="A panel of a web that is deeper at its left end, with the stress over its depth at that end.">
+  <Defs />
+  <path d="M130 40 L370 40 L370 130 L130 190 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <line x1="130" y1="40" x2="370" y2="40" stroke="#14232b" stroke-width="8" />
+  <line x1="130" y1="190" x2="370" y2="130" stroke="#14232b" stroke-width="8" />
+  <rect x="127" y="44" width="7" height="142" fill="#2f6f8f" stroke="#14232b" stroke-width="1" />
+  <rect x="367" y="44" width="7" height="84" fill="#2f6f8f" stroke="#14232b" stroke-width="1" />
+  <path d="M144 176 L330 50" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="7 4" />
+  <path d="M170 172 L356 50" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="7 4" />
+  <path d="M110 40 H58 L122 190 H110 Z" fill="#f3c9b8" stroke="#b93a0a" stroke-width="1.5" />
+  <line x1="394" y1="118" x2="394" y2="54" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="144" y1="45" x2="144" y2="183" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="356" y1="45" x2="356" y2="128" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M130 200 V230 M370 140 V230" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="131" y1="222" x2="369" y2="222" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.h1} x={150} y={100} /><Sym s={l.h0} x={350} y={112} anchor="end" /><Sym s={l.a} x={250} y={216} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.s1} x={60} y={30} anchor="middle" /><Sym s={l.V} x={400} y={90} /></g>
+</svg>

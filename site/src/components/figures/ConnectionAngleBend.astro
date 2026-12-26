@@ -1,0 +1,24 @@
+---
+/** Pair of connection angles that bend when a beam end turns. Slots: g, t, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 240" role="img" aria-label="From above, a beam joined to a girder web by two angles. The outer legs are pulled away from the girder and bend.">
+  <Defs />
+  <rect x="60" y="24" width="16" height="190" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="100" y="112" width="250" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M82 54 V98 H160" fill="none" stroke="#2f6f8f" stroke-width="9" />
+  <path d="M82 184 V140 H160" fill="none" stroke="#2f6f8f" stroke-width="9" />
+  <line x1="50" y1="66" x2="100" y2="66" stroke="#14232b" stroke-width="5" />
+  <line x1="50" y1="172" x2="100" y2="172" stroke="#14232b" stroke-width="5" />
+  <line x1="120" y1="86" x2="120" y2="152" stroke="#14232b" stroke-width="5" />
+  <line x1="142" y1="86" x2="142" y2="152" stroke="#14232b" stroke-width="5" />
+  <path d="M104 66 H214 M164 111 H214" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="204" y1="67" x2="204" y2="110" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="120" y1="40" x2="87" y2="60" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="352" y1="119" x2="396" y2="119" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.g} x={210} y={94} /><Sym s={l.t} x={124} y={42} /></g>
+  <g class="note"><text x="300" y="160" text-anchor="middle">small pull at the top flange</text><text x="68" y="232" text-anchor="middle">girder web</text><text x="318" y="102" text-anchor="middle">beam</text></g>
+</svg>

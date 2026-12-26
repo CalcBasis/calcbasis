@@ -1,0 +1,26 @@
+---
+/** Weld through a thin deck into a beam. Slots: d, t, V, T, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 220" role="img" aria-label="Left, a cut through a steel deck that is welded to a beam by a round weld burnt through the deck. Right, a round and a long weld from above.">
+  <Defs />
+  <rect x="40" y="110" width="230" height="22" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="20" y="100" width="220" height="9" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M126 94 Q155 84 184 94 L172 122 Q155 128 138 122 Z" fill="#2f6f8f" stroke="#14232b" stroke-width="1.8" />
+  <path d="M126 90 V52 M184 90 V52" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="127" y1="60" x2="183" y2="60" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="60" y1="74" x2="60" y2="99" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  {l.V && <><line x1="60" y1="152" x2="20" y2="152" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="230" y1="152" x2="270" y2="152" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.T && <><line x1="218" y1="96" x2="218" y2="50" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <rect x="310" y="50" width="110" height="120" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="342" cy="84" r="14" fill="#2f6f8f" stroke="#14232b" stroke-width="1.8" />
+  <path d="M344 122 h40 a12 12 0 0 1 0 24 h-40 a12 12 0 0 1 0 -24 Z" fill="#2f6f8f" stroke="#14232b" stroke-width="1.8" />
+  <path d="M344 148 V194 M384 148 V194" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="345" y1="186" x2="383" y2="186" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.d} x={155} y={54} anchor="middle" /><Sym s={l.t} x={66} y={82} /><Sym s={l.L} x={364} y={206} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.V} x={145} y={158} anchor="middle" /><Sym s={l.T} x={226} y={62} /></g>
+  <g class="note"><text x="365" y="40" text-anchor="middle">from above</text></g>
+</svg>

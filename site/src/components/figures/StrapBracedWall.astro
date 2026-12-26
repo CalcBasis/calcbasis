@@ -1,0 +1,33 @@
+---
+/** Wall with crossed steel straps. Slots: V, H, W, bs, F, C, D, P. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 290" role="img" aria-label="A framed wall with two crossed diagonal straps. A force along its top pulls one strap and slackens the other.">
+  <Defs />
+  <rect x="120" y="60" width="9" height="166" fill="#dfe5e7" stroke="#14232b" stroke-width="1.3" />
+  <rect x="165.2" y="60" width="9" height="166" fill="#dfe5e7" stroke="#14232b" stroke-width="1.3" />
+  <rect x="210.5" y="60" width="9" height="166" fill="#dfe5e7" stroke="#14232b" stroke-width="1.3" />
+  <rect x="255.8" y="60" width="9" height="166" fill="#dfe5e7" stroke="#14232b" stroke-width="1.3" />
+  <rect x="301" y="60" width="9" height="166" fill="#dfe5e7" stroke="#14232b" stroke-width="1.3" />
+  <rect x="114" y="52" width="202" height="9" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="114" y="225" width="202" height="9" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M124 58 L306 228" fill="none" stroke="#14232b" stroke-width="10" />
+  <path d="M124 58 L306 228" fill="none" stroke="#cfd6d9" stroke-width="7" />
+  <path d="M306 58 L124 228" fill="none" stroke="#14232b" stroke-width="10" />
+  <path d="M306 58 L124 228" fill="none" stroke="#f3c9b8" stroke-width="7" />
+  <line x1="48" y1="56" x2="108" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.P && <><line x1="162" y1="12" x2="162" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="268" y1="12" x2="268" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="215" y1="12" x2="215" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <line x1="118" y1="238" x2="118" y2="272" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="312" y1="272" x2="312" y2="238" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.C && <></>}
+  <path d="M320 52 H366 M320 234 H366" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="356" y1="53" x2="356" y2="233" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="134" y1="250" x2="300" y2="250" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.bs && <><line x1="268" y1="128" x2="242" y2="120" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M118 228 L142 54 M312 228 L336 54" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="7 4" /></>}
+  <g class="sym halo"><Sym s={l.H} x={362} y={148} /><Sym s={l.W} x={215} y={268} anchor="middle" /><Sym s={l.bs} x={272} y={134} /></g>
+  <g class="sym load halo"><Sym s={l.V} x={76} y={48} anchor="middle" /><Sym s={l.P} x={276} y={30} /><Sym s={l.C} x={322} y={264} /><Sym s={l.D} x={340} y={46} /></g>
+</svg>

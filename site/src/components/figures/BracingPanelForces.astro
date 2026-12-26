@@ -1,0 +1,21 @@
+---
+/** Braced bay between two columns. Slots: H, b, h, Nd, Nc, Ns. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A bay with crossed diagonals between two columns. A sideways force acts at its top. The working diagonal is pulled, one column is pulled and the other pressed.">
+  <Defs />
+  <path d="M130 60 V230 M310 60 V230" fill="none" stroke="#14232b" stroke-width="5" />
+  <path d="M130 60 H310" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M130 230 L310 60" fill="none" stroke="#2f6f8f" stroke-width="4" />
+  <path d="M130 60 L310 230" fill="none" stroke="#3a4a52" stroke-width="1.6" stroke-dasharray="7 4" />
+  <path d="M130 232 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M310 232 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <line x1="60" y1="60" x2="122" y2="60" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.h && <><path d="M316 60 H380 M322 230 H380" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="372" y1="61" x2="372" y2="229" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M130 252 V280 M310 252 V280" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="272" x2="309" y2="272" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Ns} x={220} y={52} anchor="middle" /><Sym s={l.Nd} x={172} y={176} anchor="end" /><Sym s={l.Nc} x={318} y={152} /><Sym s={l.h} x={378} y={150} /><Sym s={l.b} x={220} y={266} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.H} x={80} y={50} anchor="middle" /></g>
+</svg>

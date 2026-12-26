@@ -1,0 +1,32 @@
+---
+/** Beams held by a bracing truss, from above. Slots: L, q, d, N. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A row of beams seen from above. A truss between two of them holds the bowed pressed flanges, which push on it evenly.">
+  <Defs />
+  <path d="M60 60 Q220 76 380 60" fill="none" stroke="#8fa0a8" stroke-width="2.5" />
+  <path d="M60 92 Q220 108 380 92" fill="none" stroke="#8fa0a8" stroke-width="2.5" />
+  <path d="M60 124 Q220 140 380 124" fill="none" stroke="#8fa0a8" stroke-width="2.5" />
+  <line x1="60" y1="156" x2="380" y2="156" stroke="#14232b" stroke-width="3" />
+  <line x1="60" y1="204" x2="380" y2="204" stroke="#14232b" stroke-width="3" />
+  <path d="M60 156 L100 204 L140 156 L180 204 L220 156 L260 204 L300 156 L340 204 L380 156" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M60 156 V204 M380 156 V204" fill="none" stroke="#14232b" stroke-width="2.5" />
+  <line x1="80" y1="134" x2="80" y2="153" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="120" y1="134" x2="120" y2="153" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="160" y1="134" x2="160" y2="153" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="200" y1="134" x2="200" y2="153" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="240" y1="134" x2="240" y2="153" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="280" y1="134" x2="280" y2="153" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="320" y1="134" x2="320" y2="153" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="360" y1="134" x2="360" y2="153" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <path d="M60 206 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M380 206 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  {l.d && <><path d="M60 204 Q220 222 380 204" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" /><path d="M220 204 V212" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <path d="M60 54 V20 M380 54 V20" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="61" y1="28" x2="379" y2="28" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.d} x={220} y={236} anchor="middle" /><Sym s={l.L} x={220} y={22} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.q} x={392} y={146} /></g>
+</svg>

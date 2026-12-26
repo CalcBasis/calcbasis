@@ -1,0 +1,24 @@
+---
+/** Small piece of a web with the stresses on it. Slots: sx, sz, tau. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 240" role="img" aria-label="A small square piece of a beam web with stress along the beam, stress across it and shear.">
+  <Defs />
+  <path d="M40 50 L120 50 L120 60 L83.5 60 L83.5 180 L120 180 L120 190 L40 190 L40 180 L76.5 180 L76.5 60 L40 60 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="74" y="100" width="12" height="12" fill="#f3c9b8" stroke="#14232b" stroke-width="1.4" />
+  <path d="M92 104 L186 78 M92 110 L186 172" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="190" y="72" width="104" height="104" fill="#f3c9b8" stroke="#14232b" stroke-width="1.8" />
+  <line x1="298" y1="124" x2="352" y2="124" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="186" y1="124" x2="146" y2="124" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="242" y1="24" x2="242" y2="68" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="242" y1="224" x2="242" y2="180" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="286" y1="164" x2="286" y2="84" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="198" y1="84" x2="198" y2="164" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="202" y1="80" x2="280" y2="80" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="282" y1="168" x2="204" y2="168" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.tau} x={242} y={130} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.sx} x={330} y={114} anchor="middle" /><Sym s={l.sz} x={252} y={36} /></g>
+</svg>

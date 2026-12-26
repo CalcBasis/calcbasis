@@ -1,0 +1,21 @@
+---
+/** I-beam with an inclined load. Slots: p, phi, d, bf, tf, tw, X. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 230" role="img" aria-label="An I-section with a slanting load on it. A dashed outline shows where it moves.">
+  <Defs />
+  <g transform="translate(34 26)"><path d="M155 60 H245 V69 H203.5 V171 H245 V180 H155 V171 H196.5 V69 H155 Z" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="6 3" /></g>
+  <path d="M155 60 L245 60 L245 69 L203.5 69 L203.5 171 L245 171 L245 180 L155 180 L155 171 L196.5 171 L196.5 69 L155 69 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="158" y1="8" x2="192" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M200 58 V8" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <path d="M177.7 27.3 A38 38 0 0 1 200 20" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M149 60 H116 M149 180 H116" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="124" y1="61" x2="124" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="166" y1="110" x2="195.5" y2="110" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="270" y1="120" x2="306" y2="148" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.phi} x={206} y={16} /><Sym s={l.d} x={118} y={126} anchor="end" /><Sym s={l.tw} x={162} y={115} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.p} x={150} y={22} anchor="end" /><Sym s={l.X} x={312} y={152} /></g>
+</svg>

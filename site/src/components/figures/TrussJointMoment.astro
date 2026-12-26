@@ -1,0 +1,18 @@
+---
+/** Truss joint whose members are stiffly joined. Slots: N, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A joint of a truss with stiff members. The members bend a little next to the joint, and one of them is drawn with its force and moment.">
+  <Defs />
+  <path d="M50 170 H390" fill="none" stroke="#14232b" stroke-width="10" />
+  <path d="M50 170 H390" fill="none" stroke="#dfe5e7" stroke-width="7" />
+  <path d="M220 170 L120 40 M220 170 L320 40" fill="none" stroke="#14232b" stroke-width="10" />
+  <path d="M220 170 L120 40 M220 170 L320 40" fill="none" stroke="#dfe5e7" stroke-width="7" />
+  <circle cx="220" cy="170" r="16" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <line x1="326" y1="34" x2="346" y2="8" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M259.4 86.1 A30 30 0 0 1 279.2 140.6" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym load halo"><Sym s={l.N} x={354} y={24} /><Sym s={l.M} x={298} y={120} /></g>
+</svg>

@@ -1,0 +1,28 @@
+---
+/** Sheet with staggered holes that tears along a zigzag. Slots: T, W, s, g, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 240" role="img" aria-label="A sheet with three holes that are set in a zigzag. A red line shows the path along which it tears.">
+  <Defs />
+  <rect x="80" y="50" width="270" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="160" cy="82" r="9" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="210" cy="115" r="9" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="160" cy="148" r="9" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M160 50 V73" fill="none" stroke="#b93a0a" stroke-width="2.5" />
+  <path d="M167 88 L202 110" fill="none" stroke="#b93a0a" stroke-width="2.5" />
+  <path d="M202 120 L167 142" fill="none" stroke="#b93a0a" stroke-width="2.5" />
+  <path d="M160 157 V180" fill="none" stroke="#b93a0a" stroke-width="2.5" />
+  <line x1="354" y1="115" x2="406" y2="115" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="76" y1="115" x2="24" y2="115" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M160 180 V214 M210 128 V214" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="161" y1="206" x2="209" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M170 82 H280 M222 115 H280" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="270" y1="83" x2="270" y2="114" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="316" y1="51" x2="316" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="126" y1="96" x2="150" y2="86" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.s} x={185} y={226} anchor="middle" /><Sym s={l.g} x={278} y={104} /><Sym s={l.W} x={324} y={150} /><Sym s={l.d} x={122} y={104} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.T} x={380} y={105} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,25 @@
+---
+/** Beam with a row of round openings. Slots: h, d0, s, V, Vh, N, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 446 240" role="img" aria-label="A beam from the side with round openings. The shear bends the parts above the openings, and the web between two openings is sheared.">
+  <Defs />
+  <rect x="40" y="65" width="360" height="112" fill="#dfe5e7" stroke="#14232b" stroke-width="1.2" /><rect x="40" y="56" width="360" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" /><rect x="40" y="177" width="360" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="110" cy="121" r="40" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="220" cy="121" r="40" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="330" cy="121" r="40" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M150 121 H180" fill="none" stroke="#b93a0a" stroke-width="3" stroke-dasharray="5 3" />
+  <path d="M260 121 H290" fill="none" stroke="#b93a0a" stroke-width="3" stroke-dasharray="5 3" />
+  <path d="M110 121 V222 M220 121 V222" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="111" y1="214" x2="219" y2="214" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="192" y1="93" x2="248" y2="149" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M404 56 H430 M404 186 H430" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="422" y1="57" x2="422" y2="185" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="22" y1="172" x2="22" y2="84" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="148" y1="111" x2="184" y2="111" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="184" y1="133" x2="148" y2="133" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.s} x={165} y={208} anchor="middle" /><Sym s={l.d0} x={228} y={116} /><Sym s={l.h} x={428} y={126} /></g>
+  <g class="sym load halo"><Sym s={l.V} x={22} y={74} anchor="middle" /><Sym s={l.Vh} x={165} y={96} anchor="middle" /></g>
+</svg>

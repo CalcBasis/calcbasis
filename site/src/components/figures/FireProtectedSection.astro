@@ -1,0 +1,18 @@
+---
+/** I-section with fire protection as a coat and as a box. Slots: d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Two I-sections: one with a coat that follows its outline, one inside a box of boards.">
+  <Defs />
+  <path d="M53 33 L167 33 L167 68 L127 68 L127 152 L167 152 L167 187 L53 187 L53 152 L93 152 L93 68 L53 68 Z" fill="#f0dcc0" stroke="#14232b" stroke-width="1.4" />
+  <path d="M65 45 L155 45 L155 57 L114 57 L114 163 L155 163 L155 175 L65 175 L65 163 L106 163 L106 57 L65 57 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="263" y="33" width="114" height="154" fill="#f0dcc0" stroke="#14232b" stroke-width="1.4" />
+  <rect x="275" y="45" width="90" height="130" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  <path d="M275 45 L365 45 L365 57 L324 57 L324 163 L365 163 L365 175 L275 175 L275 163 L316 163 L316 57 L275 57 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  {l.d && <><path d="M377 194 V222 M365 194 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="346" y1="214" x2="364" y2="214" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="396" y1="214" x2="378" y2="214" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><path d="M53 194 V222 M65 194 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="34" y1="214" x2="52" y2="214" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="84" y1="214" x2="66" y2="214" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={402} y={219} /><Sym s={l.d} x={90} y={219} /></g>
+  <g class="note"><text x="110" y="18" text-anchor="middle">sprayed coat</text><text x="320" y="18" text-anchor="middle">boards</text></g>
+</svg>

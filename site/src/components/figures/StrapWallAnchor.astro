@@ -1,0 +1,34 @@
+---
+/** Column anchored to the concrete by two angles. Slots: Pv, hc, la, ta, tp, db, dc, lb, T, Lv. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 290" role="img" aria-label="A cut through the foot of a wall column. An angle is welded to each side of it, and bolts hold the angles down in the concrete.">
+  <Defs />
+  <path d="M40 170 H400 V270 H40 Z" fill="#d9d5cb" stroke="#14232b" stroke-width="1.5" />
+  <rect x="180" y="30" width="80" height="140" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <line x1="220" y1="110" x2="220" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M176 90 V166 H100" fill="none" stroke="#2f6f8f" stroke-width="9" />
+  <path d="M264 90 V166 H340" fill="none" stroke="#2f6f8f" stroke-width="9" />
+  <rect x="108" y="152" width="46" height="9" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="286" y="152" width="46" height="9" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <line x1="131" y1="136" x2="131" y2="240" stroke="#14232b" stroke-width="6" />
+  <line x1="309" y1="136" x2="309" y2="240" stroke="#14232b" stroke-width="6" />
+  <line x1="121" y1="240" x2="141" y2="240" stroke="#14232b" stroke-width="5" />
+  <line x1="299" y1="240" x2="319" y2="240" stroke="#14232b" stroke-width="5" />
+  <rect x="121" y="142" width="20" height="10" fill="#8fa0a8" stroke="#14232b" stroke-width="1.3" />
+  <rect x="299" y="142" width="20" height="10" fill="#8fa0a8" stroke="#14232b" stroke-width="1.3" />
+  <path d="M180 26 V8 M260 26 V8" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="181" y1="16" x2="259" y2="16" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M309 132 V104" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="269" y1="112" x2="308" y2="112" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.lb && <><path d="M324 240 H372" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="364" y1="171" x2="364" y2="239" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ta && <><line x1="60" y1="150" x2="98" y2="164" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.db && <><line x1="104" y1="212" x2="127" y2="212" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="158" y1="212" x2="135" y2="212" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.T && <></>}
+  <g class="sym halo"><Sym s={l.hc} x={268} y={22} /><Sym s={l.dc} x={290} y={106} anchor="middle" /><Sym s={l.lb} x={370} y={212} /><Sym s={l.ta} x={56} y={150} anchor="end" /><Sym s={l.db} x={164} y={217} /></g>
+  <g class="sym load halo"><Sym s={l.Pv} x={230} y={82} /></g>
+  <g class="note"><text x="220" y="254" text-anchor="middle">concrete</text></g>
+</svg>

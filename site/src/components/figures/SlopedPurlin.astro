@@ -1,0 +1,26 @@
+---
+/** Purlin on a sloping roof. Slots: q, al, L, N. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Left, a purlin on a sloping rafter with a load straight down. Right, the roof from above with purlins and a sag rod between two frames.">
+  <Defs />
+  <path d="M30 190 L200 110 L200 126 L30 206 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <g transform="translate(122 146) rotate(-25)"><path d="M-21 -64 L21 -64 L21 -57 L2.5 -57 L2.5 -7 L21 -7 L21 0 L-21 0 L-21 -7 L-2.5 -7 L-2.5 -57 L-21 -57 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /></g>
+  <line x1="97" y1="20" x2="97" y2="76" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M30 206 H120" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M94 206 A64 64 0 0 0 88.5 180" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <rect x="250" y="40" width="10" height="160" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <rect x="410" y="40" width="10" height="160" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <rect x="250" y="60" width="170" height="8" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <rect x="250" y="110" width="170" height="8" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <rect x="250" y="160" width="170" height="8" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <path d="M335 48 V192" fill="none" stroke="#2f6f8f" stroke-width="2.5" />
+  <line x1="368" y1="142" x2="338" y2="134" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M255 206 V232 M415 206 V232" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="256" y1="224" x2="414" y2="224" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.al} x={100} y={196} /><Sym s={l.N} x={372} y={148} /><Sym s={l.L} x={335} y={218} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.q} x={106} y={34} /></g>
+</svg>

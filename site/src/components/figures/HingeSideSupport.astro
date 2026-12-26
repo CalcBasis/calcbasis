@@ -1,0 +1,28 @@
+---
+/** Beam with a plastic hinge and side supports. Slots: l, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A frame beam with a plastic hinge next to the column. From above, the pressed flange is held at the hinge and at the next support.">
+  <Defs />
+  <rect x="40" y="30" width="24" height="110" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="64" y="60" width="320" height="34" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M64 67 H384 M64 87 H384" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <circle cx="82" cy="77" r="8" fill="#b93a0a" stroke="#14232b" stroke-width="1.4" />
+  <rect x="200" y="60" width="8" height="34" fill="#a9c8d8" stroke="#14232b" stroke-width="1.4" />
+  <rect x="78" y="60" width="8" height="34" fill="none" stroke="#14232b" stroke-width="0" />
+  <path d="M82 100 V148 M204 100 V148" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="83" y1="140" x2="203" y2="140" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M64 200 H384" fill="none" stroke="#14232b" stroke-width="12" />
+  <path d="M64 200 H384" fill="none" stroke="#dfe5e7" stroke-width="9" />
+  <path d="M82 200 Q143 224 204 200" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  <line x1="82" y1="176" x2="82" y2="194" stroke="#2f6f8f" stroke-width="3" />
+  <line x1="204" y1="176" x2="204" y2="194" stroke="#2f6f8f" stroke-width="3" />
+  <rect x="72" y="168" width="20" height="8" fill="url(#hatch)" stroke="#14232b" stroke-width="1" />
+  <rect x="194" y="168" width="20" height="8" fill="url(#hatch)" stroke="#14232b" stroke-width="1" />
+  <g class="sym halo"><Sym s={l.l} x={143} y={134} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.M} x={204} y={48} anchor="middle" /></g>
+  <g class="note"><text x="330" y="224" text-anchor="middle">from above</text></g>
+</svg>

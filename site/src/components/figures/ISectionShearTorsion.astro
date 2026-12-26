@@ -1,0 +1,23 @@
+---
+/** I-section with shear and torsion. Slots: V, T, tt, tw. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 240" role="img" aria-label="Left, an I-section with a shear force and a torque. Right, the shear that runs around the walls and the forces that bend the flanges sideways.">
+  <Defs />
+  <path d="M75 56 L165 56 L165 66 L124 66 L124 176 L165 176 L165 186 L75 186 L75 176 L116 176 L116 66 L75 66 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="60" y1="70" x2="60" y2="170" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M147 81.2 A46 46 0 0 1 147 160.8" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M260 56 L380 56 L380 72 L329 72 L329 170 L380 170 L380 186 L260 186 L260 170 L311 170 L311 72 L260 72 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="278" y1="60" x2="362" y2="60" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="362" y1="69" x2="278" y2="69" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="325" y1="80" x2="325" y2="162" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="315" y1="162" x2="315" y2="80" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="278" y1="174" x2="362" y2="174" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="362" y1="183" x2="278" y2="183" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="390" y1="40" x2="430" y2="40" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="250" y1="204" x2="210" y2="204" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym load halo"><Sym s={l.V} x={52} y={124} anchor="end" /><Sym s={l.T} x={178} y={126} /><Sym s={l.tt} x={344} y={126} /><Sym s={l.tw} x={392} y={30} /></g>
+</svg>

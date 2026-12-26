@@ -1,0 +1,23 @@
+---
+/** Two opposite forces on a beam web. Slots: R, h, tw, x, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Left, a beam from the side, pressed from above and below at the same place. Right, the section, whose web bows sideways.">
+  <Defs />
+  <rect x="50" y="69" width="240" height="112" fill="#dfe5e7" stroke="#14232b" stroke-width="1.2" /><rect x="50" y="60" width="240" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" /><rect x="50" y="181" width="240" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <line x1="180" y1="12" x2="180" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="180" y1="238" x2="180" y2="194" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.x && <><path d="M180 80 V174" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" /><line x1="181" y1="128" x2="289" y2="128" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M342 60 L418 60 L418 69 L383.5 69 L383.5 181 L418 181 L418 190 L342 190 L342 181 L376.5 181 L376.5 69 L342 69 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="380" y1="16" x2="380" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="380" y1="234" x2="380" y2="194" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M380 69 Q406 125 380 181" fill="none" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="6 4" />
+  <path d="M338 69 H316 M338 181 H316" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="324" y1="70" x2="324" y2="180" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="346" y1="100" x2="376" y2="100" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.x} x={235} y={122} anchor="middle" /><Sym s={l.h} x={318} y={130} anchor="end" /><Sym s={l.tw} x={342} y={94} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.R} x={190} y={28} /></g>
+</svg>

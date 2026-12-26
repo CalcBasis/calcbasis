@@ -1,0 +1,25 @@
+---
+/** Tub girder whose section goes out of shape. Slots: a, b, h, T, ta, tw, tb. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="The section of a tub girder. A dashed line shows how a torque pushes the section out of shape.">
+  <Defs />
+  <rect x="60" y="44" width="320" height="14" fill="#d9d5cb" stroke="#14232b" stroke-width="2" />
+  <path d="M94.0 64 h32 M314.0 64 h32" fill="none" stroke="#14232b" stroke-width="7" />
+  <path d="M110.0 64 L145.0 184 H295.0 L330.0 64" fill="none" stroke="#14232b" stroke-width="6" />
+  <path d="M110 74 L168 172 L312 192 L330 54" fill="none" stroke="#b93a0a" stroke-width="2.2" stroke-dasharray="7 4" />
+  <path d="M110 38 V14 M330 38 V14" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="111" y1="22" x2="329" y2="22" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M145 194 V226 M295 194 V226" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="146" y1="218" x2="294" y2="218" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M92 64 H50 M138 184 H50" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="58" y1="65" x2="58" y2="183" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M187.1 105 A38 38 0 0 1 252.9 105" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.tw && <><line x1="366" y1="120" x2="318" y2="120" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tb && <><line x1="338" y1="206" x2="300" y2="188" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={220} y={17} anchor="middle" /><Sym s={l.b} x={220} y={236} anchor="middle" /><Sym s={l.h} x={52} y={130} anchor="end" /><Sym s={l.tw} x={370} y={125} /><Sym s={l.tb} x={342} y={212} /></g>
+  <g class="sym load halo"><Sym s={l.T} x={256} y={104} /></g>
+</svg>

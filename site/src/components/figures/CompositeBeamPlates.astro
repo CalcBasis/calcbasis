@@ -1,0 +1,26 @@
+---
+/** Steel beam or girder under a concrete slab. Slots: be, hc1, hc2, b1, t1, hw, tw, b2, t2, h. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="Section of a steel I-beam joined by studs to a concrete slab, with a small haunch between them.">
+  <Defs />
+  <rect x="70" y="44" width="270" height="38" fill="#d9d5cb" stroke="#14232b" stroke-width="1.4" />
+  <path d="M155 82 L255 82 L245 98 L165 98 Z" fill="#d9d5cb" stroke="#14232b" stroke-width="1.2" />
+  <rect x="185" y="62" width="6" height="36" fill="#14232b" stroke="#14232b" stroke-width="0.5" /><rect x="182" y="58" width="12" height="5" fill="#14232b" stroke="#14232b" stroke-width="0.5" />
+  <rect x="219" y="62" width="6" height="36" fill="#14232b" stroke="#14232b" stroke-width="0.5" /><rect x="216" y="58" width="12" height="5" fill="#14232b" stroke="#14232b" stroke-width="0.5" />
+  <path d="M165 98 L245 98 L245 107 L209 107 L209 216 L260 216 L260 228 L150 228 L150 216 L201 216 L201 107 L165 107 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  {l.be && <><path d="M70 38 V14 M340 38 V14" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="71" y1="22" x2="339" y2="22" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hc1 && <><path d="M346 44 H384 M346 82 H384" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="376" y1="45" x2="376" y2="81" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hc2 && <><path d="M262 82 H384 M252 98 H384" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="376" y1="116" x2="376" y2="99" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.b1 && <><path d="M165 112 V138 M245 112 V138" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="166" y1="130" x2="244" y2="130" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t1 && <><line x1="134" y1="116" x2="163" y2="104" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.hw && <><path d="M195 107 H88 M144 216 H88" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="96" y1="108" x2="96" y2="215" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.tw && <><line x1="236" y1="180" x2="210" y2="180" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.b2 && <><path d="M150 234 V262 M260 234 V262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="151" y1="254" x2="259" y2="254" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t2 && <><line x1="290" y1="206" x2="262" y2="220" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M252 98 H330 M266 228 H330" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="322" y1="99" x2="322" y2="227" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.be} x={205} y={16} anchor="middle" /><Sym s={l.hc1} x={382} y={69} /><Sym s={l.hc2} x={382} y={112} /><Sym s={l.b1} x={254} y={136} /><Sym s={l.t1} x={130} y={121} anchor="end" /><Sym s={l.hw} x={90} y={168} anchor="end" /><Sym s={l.tw} x={240} y={185} /><Sym s={l.b2} x={205} y={276} anchor="middle" /><Sym s={l.t2} x={294} y={206} /><Sym s={l.h} x={328} y={168} /></g>
+</svg>

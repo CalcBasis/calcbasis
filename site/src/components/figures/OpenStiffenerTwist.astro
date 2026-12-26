@@ -1,0 +1,19 @@
+---
+/** Flat stiffener on a plate that twists about its foot. Slots: b, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 220" role="img" aria-label="A flat bar that stands on a plate, seen as a cut. A dashed outline shows how it tilts to one side about its foot.">
+  <Defs />
+  <rect x="80" y="150" width="240" height="12" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="194" y="60" width="12" height="90" fill="#2f6f8f" stroke="#14232b" stroke-width="2" />
+  <path d="M194 150 L224 64 L236 68 L206 154" fill="none" stroke="#b93a0a" stroke-width="2.2" stroke-dasharray="6 4" />
+  <path d="M188 60 H146 M80 150 H146" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="154" y1="61" x2="154" y2="149" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M194 54 V28 M206 54 V28" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="174" y1="36" x2="193" y2="36" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="226" y1="36" x2="207" y2="36" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.b} x={148} y={112} anchor="end" /><Sym s={l.t} x={230} y={41} /></g>
+</svg>

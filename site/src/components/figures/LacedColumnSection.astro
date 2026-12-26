@@ -1,0 +1,24 @@
+---
+/** Section of a column of four angles with lacing on all sides. Slots: th. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="Four corner angles joined by lacing on all four sides, with the axes. A second section has slanted lacing planes.">
+  <Defs />
+  <path d="M60 50 L90 50 L90 57 L67 57 L67 80 L60 80 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M190 50 L160 50 L160 57 L183 57 L183 80 L190 80 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M60 180 L90 180 L90 173 L67 173 L67 150 L60 150 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M190 180 L160 180 L160 173 L183 173 L183 150 L190 150 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M90 53 H160 M90 177 H160 M63 80 V150 M187 80 V150" fill="none" stroke="#14232b" stroke-width="2" stroke-dasharray="6 4" />
+  <path d="M36 115 H214 M125 26 V204" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <path d="M340 60 L280 170 H400 Z" fill="none" stroke="#14232b" stroke-width="2" stroke-dasharray="6 4" />
+  <circle cx="340" cy="60" r="11" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="280" cy="170" r="11" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="400" cy="170" r="11" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M256 133 H430 M340 34 V204" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.th && <><path d="M330.2 133 A30 30 0 0 0 314.7 106.8" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.th} x={326} y={125} anchor="middle" /></g>
+  <g class="note"><text x="220" y="119" text-anchor="middle">x</text><text x="125" y="20" text-anchor="middle">y</text><text x="436" y="137" text-anchor="middle">x</text><text x="340" y="26" text-anchor="middle">y</text></g>
+</svg>

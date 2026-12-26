@@ -1,0 +1,19 @@
+---
+/** Forces of a crane wheel on its runway girder. Slots: P, T, FL, H. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 240" role="img" aria-label="A runway girder in a slanted view with a wheel on its rail, a force across the rail and a force along it.">
+  <Defs />
+  <path d="M60 170 L300 90 L340 100 L100 182 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <path d="M100 182 L340 100 L340 158 L100 228 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <path d="M76 170 L314 91 L322 93 L86 173 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <ellipse cx="206" cy="108" rx="22" ry="26" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="206" cy="108" r="4" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <line x1="206" y1="20" x2="206" y2="78" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="230" y1="118" x2="284" y2="136" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.FL && <><line x1="180" y1="116" x2="112" y2="138" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym load halo"><Sym s={l.P} x={216} y={34} /><Sym s={l.T} x={290} y={146} /><Sym s={l.FL} x={104} y={130} anchor="end" /></g>
+</svg>

@@ -1,0 +1,32 @@
+---
+/** Beam end on a bearing plate on concrete. Slots: R, B, N, k, t, A2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="Left, the end of a beam on a plate and a wall, from the side. Right, the section across the beam. The plate bends upwards beside the web.">
+  <Defs />
+  <rect x="30" y="140" width="130" height="80" fill="#efe6d5" stroke="#14232b" stroke-width="1.5" />
+  <rect x="70" y="128" width="70" height="12" fill="#a9c8d8" stroke="#14232b" stroke-width="1.5" />
+  <rect x="76" y="49" width="124" height="70" fill="#dfe5e7" stroke="#14232b" stroke-width="1.2" /><rect x="76" y="40" width="124" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" /><rect x="76" y="119" width="124" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <line x1="105" y1="218" x2="105" y2="146" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M70 146 V240 M140 146 V240" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="71" y1="232" x2="139" y2="232" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <rect x="250" y="140" width="180" height="80" fill="#efe6d5" stroke="#14232b" stroke-width="1.5" />
+  <rect x="280" y="128" width="120" height="12" fill="#a9c8d8" stroke="#14232b" stroke-width="1.5" />
+  <path d="M302 40 L378 40 L378 49 L343.5 49 L343.5 119 L378 119 L378 128 L302 128 L302 119 L336.5 119 L336.5 49 L302 49 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="286" y1="176" x2="286" y2="146" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="304" y1="176" x2="304" y2="146" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="322" y1="176" x2="322" y2="146" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="340" y1="176" x2="340" y2="146" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="358" y1="176" x2="358" y2="146" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="376" y1="176" x2="376" y2="146" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="394" y1="176" x2="394" y2="146" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <path d="M280 180 V206 M400 180 V206" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="281" y1="198" x2="399" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.k && <><path d="M352 112 H436 M404 128 H436" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="428" y1="113" x2="428" y2="127" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="262" y1="110" x2="262" y2="127" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="262" y1="160" x2="262" y2="141" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><path d="M254 128 H278" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.N} x={148} y={238} /><Sym s={l.B} x={340} y={214} anchor="middle" /><Sym s={l.k} x={434} y={125} /><Sym s={l.t} x={256} y={122} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.R} x={114} y={206} /></g>
+</svg>

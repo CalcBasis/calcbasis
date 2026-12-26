@@ -1,0 +1,23 @@
+---
+/** Two bridge girders that buckle together. Slots: L, S. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 510 240" role="img" aria-label="Two girders joined by cross-frames. Left, from above, both bow sideways together. Right, in section, the pair turns as one.">
+  <Defs />
+  <path d="M40 70 Q170 110 300 70 M40 130 Q170 170 300 130" fill="none" stroke="#14232b" stroke-width="5" />
+  <line x1="40" y1="70" x2="40" y2="130" stroke="#8fa0a8" stroke-width="2.5" />
+  <line x1="105" y1="85" x2="105" y2="145" stroke="#8fa0a8" stroke-width="2.5" />
+  <line x1="170" y1="90" x2="170" y2="150" stroke="#8fa0a8" stroke-width="2.5" />
+  <line x1="235" y1="85" x2="235" y2="145" stroke="#8fa0a8" stroke-width="2.5" />
+  <line x1="300" y1="70" x2="300" y2="130" stroke="#8fa0a8" stroke-width="2.5" />
+  <path d="M40 70 H300 M40 130 H300" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <path d="M40 140 V206 M300 140 V206" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="41" y1="198" x2="299" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.S && <><path d="M306 70 H338 M306 130 H338" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="330" y1="71" x2="330" y2="129" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g transform="rotate(12 430 110)"><path d="M377 70 L413 70 L413 77 L397.5 77 L397.5 143 L413 143 L413 150 L377 150 L377 143 L392.5 143 L392.5 77 L377 77 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><path d="M447 70 L483 70 L483 77 L467.5 77 L467.5 143 L483 143 L483 150 L447 150 L447 143 L462.5 143 L462.5 77 L447 77 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><path d="M398 80 L462 140 M398 140 L462 80 M398 80 H462 M398 140 H462" fill="none" stroke="#2f6f8f" stroke-width="1.6" /></g>
+  <g class="sym halo"><Sym s={l.L} x={170} y={192} anchor="middle" /><Sym s={l.S} x={336} y={106} /></g>
+  <g class="note"><text x="170" y="40" text-anchor="middle">from above</text><text x="430" y="200" text-anchor="middle">section</text></g>
+</svg>

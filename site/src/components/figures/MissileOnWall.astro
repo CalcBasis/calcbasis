@@ -1,0 +1,22 @@
+---
+/** Missile that hits a wall of two steel plates with concrete between them. Slots: V, d, tc, tp, Vr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A blunt missile hits the front plate of the wall. A cone of concrete is pushed towards the rear plate, which bulges.">
+  <Defs />
+  <rect x="200" y="30" width="70" height="190" fill="#d9d5cb" stroke="#14232b" stroke-width="1.4" />
+  <rect x="192" y="30" width="8" height="190" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <path d="M270 30 H278 V84 Q300 125 278 166 V220 H270 V166 Q292 125 270 84 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <path d="M200 108 L270 84 L284 125 L270 166 L200 142 Z" fill="#f3c9b8" stroke="#14232b" stroke-width="1.3" />
+  <rect x="96" y="107" width="92" height="36" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="28" y1="125" x2="90" y2="125" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.d && <><line x1="150" y1="108" x2="150" y2="142" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Vr && <><line x1="300" y1="125" x2="346" y2="125" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.tc && <><path d="M200 226 V246 M270 226 V246" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="201" y1="238" x2="269" y2="238" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.tp && <><line x1="310" y1="196" x2="279" y2="196" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={156} y={130} /><Sym s={l.tc} x={235} y={232} anchor="middle" /><Sym s={l.tp} x={314} y={201} /></g>
+  <g class="sym load halo"><Sym s={l.V} x={50} y={115} anchor="middle" /><Sym s={l.Vr} x={352} y={130} /></g>
+</svg>

@@ -1,0 +1,32 @@
+---
+/** Angle joined to a plate by one leg. Slots: P, l, x, t, g, s, b. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="Left, an angle bolted by one leg to a gusset plate and pulled. Right, its section with the distance from the plate to the centroid.">
+  <Defs />
+  <rect x="24" y="40" width="150" height="110" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="70" y="64" width="190" height="64" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M70 120 H260" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <circle cx="88" cy="90" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="112" cy="90" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="136" cy="90" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="160" cy="90" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <line x1="262" y1="96" x2="304" y2="96" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M88 100 V186 M160 100 V186" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="89" y1="178" x2="159" y2="178" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <rect x="336" y="40" width="11" height="130" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="347" y="60" width="10" height="84" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="347" y="134" width="74" height="10" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="347.8" y="130" width="8" height="12" fill="#dfe5e7" stroke="none" stroke-width="0" />
+  <circle cx="371" cy="120" r="4" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <path d="M347 174 V204 M371 126 V204" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="328" y1="196" x2="346" y2="196" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="390" y1="196" x2="372" y2="196" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="328" y1="80" x2="364" y2="80" stroke="#14232b" stroke-width="4" />
+  {l.t && <><line x1="398" y1="112" x2="398" y2="133" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="398" y1="164" x2="398" y2="145" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.l} x={124} y={172} anchor="middle" /><Sym s={l.x} x={359} y={216} anchor="middle" /><Sym s={l.t} x={404} y={124} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={284} y={86} anchor="middle" /></g>
+</svg>

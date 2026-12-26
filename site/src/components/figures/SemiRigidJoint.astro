@@ -1,0 +1,29 @@
+---
+/** Beam joined by a plate on its web with a gap at the column. Slots: M, d, dbg, g, dm. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 260" role="img" aria-label="A beam whose web is bolted to a plate on the column. The beam turns until its flange touches the column.">
+  <Defs />
+  <rect x="20" y="14" width="60" height="226" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M28 14 V240 M72 14 V240" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="98" y="60" width="232" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M98 68 H330 M98 182 H330" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="80" y="82" width="60" height="86" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <circle cx="122" cy="94" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="122" cy="114" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="122" cy="134" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="122" cy="154" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M346 93.8 A36 36 0 0 1 346 156.2" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M80 56 V26 M98 56 V26" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="60" y1="34" x2="79" y2="34" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="118" y1="34" x2="99" y2="34" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M130 94 H186 M130 154 H186" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="176" y1="95" x2="176" y2="153" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="284" y1="61" x2="284" y2="189" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.dm && <><path d="M126 124 H250" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="240" y1="125" x2="240" y2="189" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.g} x={122} y={39} /><Sym s={l.dbg} x={182} y={130} /><Sym s={l.d} x={290} y={130} /><Sym s={l.dm} x={234} y={164} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.M} x={362} y={92} /></g>
+</svg>
