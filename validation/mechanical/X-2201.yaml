@@ -1,0 +1,153 @@
+calculation: mechanical/X-2201
+cases:
+- id: X-2201-V1
+  title: 40 % of the charge boiled off
+  kind: cross_check
+  source: The balance of the still integrated numerically over the amount distilled.
+  inputs:
+    relative_volatility: 2.4
+    initial_fraction: 0.5
+    distilled_share: 0.4
+    charge: 50 kmol
+    boilup: 10 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      final_still:
+        value: 0.391623086
+        unit: '1'
+        rel_tol: 1.0e-07
+      distilled:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-07
+      average_distillate:
+        value: 0.662565371
+        unit: '1'
+        rel_tol: 1.0e-07
+      first_vapor:
+        value: 0.705882353
+        unit: '1'
+        rel_tol: 1.0e-06
+      last_vapor:
+        value: 0.607060783
+        unit: '1'
+        rel_tol: 1.0e-07
+      light_recovery:
+        value: 0.530052297
+        unit: '1'
+        rel_tol: 1.0e-07
+      distillate:
+        value: 20.0
+        unit: kmol
+        rel_tol: 1.0e-06
+      residue:
+        value: 30.0
+        unit: kmol
+        rel_tol: 1.0e-06
+      time:
+        value: 2.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: X-2201-V2
+  title: From the content at the end
+  kind: cross_check
+  source: The same case backwards.
+  inputs:
+    relative_volatility: 2.4
+    initial_fraction: 0.5
+    final_fraction: 0.3916230861796
+  expect:
+    no_warnings: true
+    results:
+      final_still:
+        value: 0.391623086
+        unit: '1'
+        rel_tol: 1.0e-07
+      distilled:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-07
+      average_distillate:
+        value: 0.662565371
+        unit: '1'
+        rel_tol: 1.0e-07
+      first_vapor:
+        value: 0.705882353
+        unit: '1'
+        rel_tol: 1.0e-06
+      last_vapor:
+        value: 0.607060783
+        unit: '1'
+        rel_tol: 1.0e-07
+      light_recovery:
+        value: 0.530052297
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-2201-V3
+  title: From the average of the distillate
+  kind: cross_check
+  source: The same case again.
+  inputs:
+    relative_volatility: 2.4
+    initial_fraction: 0.5
+    average_fraction: 0.6625653707305
+  expect:
+    no_warnings: true
+    results:
+      final_still:
+        value: 0.391623086
+        unit: '1'
+        rel_tol: 1.0e-06
+      distilled:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      average_distillate:
+        value: 0.662565371
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_vapor:
+        value: 0.705882353
+        unit: '1'
+        rel_tol: 1.0e-06
+      last_vapor:
+        value: 0.607060783
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.530052297
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2201-B1
+  title: Boiled almost dry
+  kind: boundary
+  source: The average comes close to the charge.
+  inputs:
+    relative_volatility: 2.4
+    initial_fraction: 0.5
+    distilled_share: 0.999
+  expect:
+    results:
+      average_distillate:
+        value: 0.500500334
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-2201-R1
+  title: Purer than the first drop
+  kind: reject
+  source: The first vapour has 0.706.
+  inputs:
+    relative_volatility: 2.4
+    initial_fraction: 0.5
+    average_fraction: 0.8
+  expect_error: out_of_scope
+- id: X-2201-R2
+  title: Residue richer than the charge
+  kind: reject
+  source: The light component leaves first.
+  inputs:
+    relative_volatility: 2.4
+    initial_fraction: 0.5
+    final_fraction: 0.6
+  expect_error: invalid_value

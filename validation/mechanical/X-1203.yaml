@@ -1,0 +1,209 @@
+calculation: mechanical/X-1203
+cases:
+- id: X-1203-V1
+  title: Ethanol and water at 78.15 °C, van Laar
+  kind: cross_check
+  source: Excess Gibbs energy of the model written with mole numbers and differentiated numerically.
+  inputs:
+    model: van_laar
+    constant_12: 1.6798
+    constant_21: 0.9227
+    liquid_fraction: 0.4
+    vapor_pressure_1: 100.6 kPa
+    vapor_pressure_2: 43.9 kPa
+  expect:
+    no_warnings: true
+    results:
+      gamma_1:
+        value: 1.40887064
+        unit: '1'
+        rel_tol: 1.0e-06
+      gamma_2:
+        value: 1.3196387
+        unit: '1'
+        rel_tol: 1.0e-06
+      excess_energy:
+        value: 0.303530158
+        unit: '1'
+        rel_tol: 1.0e-06
+      bubble_pressure:
+        value: 91.4522378
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapor_fraction:
+        value: 0.619918723
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_volatility:
+        value: 2.44652431
+        unit: '1'
+        rel_tol: 1.0e-06
+      dilute_gamma_1:
+        value: 5.36448297
+        unit: '1'
+        rel_tol: 1.0e-06
+      dilute_gamma_2:
+        value: 2.51607463
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1203-V2
+  title: Margules with two different constants
+  kind: cross_check
+  source: Excess Gibbs energy of the model written with mole numbers and differentiated numerically.
+  inputs:
+    model: margules
+    constant_12: 0.9
+    constant_21: 0.5
+    liquid_fraction: 0.3
+  expect:
+    no_warnings: true
+    results:
+      gamma_1:
+        value: 1.38181797
+        unit: '1'
+        rel_tol: 1.0e-06
+      gamma_2:
+        value: 1.10009881
+        unit: '1'
+        rel_tol: 1.0e-06
+      excess_energy:
+        value: 0.1638
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1203-V3
+  title: Wilson
+  kind: cross_check
+  source: Excess Gibbs energy of the model written with mole numbers and differentiated numerically. At infinite dilution
+    ln γ_1 = 1 − Λ_21 − ln Λ_12.
+  inputs:
+    model: wilson
+    constant_12: 0.18
+    constant_21: 0.8
+    liquid_fraction: 0.25
+  expect:
+    no_warnings: true
+    results:
+      gamma_1:
+        value: 1.96125063
+        unit: '1'
+        rel_tol: 1.0e-06
+      gamma_2:
+        value: 1.15596616
+        unit: '1'
+        rel_tol: 1.0e-06
+      excess_energy:
+        value: 0.277097957
+        unit: '1'
+        rel_tol: 1.0e-06
+      dilute_gamma_1:
+        value: 6.78557088
+        unit: '1'
+        rel_tol: 1.0e-06
+      dilute_gamma_2:
+        value: 2.8381248
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1203-B1
+  title: Constants of zero
+  kind: boundary
+  source: An ideal mixture.
+  inputs:
+    model: van_laar
+    constant_12: 0
+    constant_21: 0
+    liquid_fraction: 0.4
+    vapor_pressure_1: 100 kPa
+    vapor_pressure_2: 50 kPa
+  expect:
+    results:
+      gamma_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gamma_2:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bubble_pressure:
+        value: 70.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapor_fraction:
+        value: 0.571428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_volatility:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1203-B2
+  title: Symmetric mixture just above the limit of mixing
+  kind: boundary
+  source: With one constant the liquid splits when it is above 2.
+  inputs:
+    model: margules
+    constant_12: 2.05
+    constant_21: 2.05
+    liquid_fraction: 0.5
+  expect:
+    warnings:
+    - two_liquids
+    results:
+      gamma_1:
+        value: 1.66945963
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1203-B3
+  title: Pure component 1
+  kind: boundary
+  source: Its coefficient is 1.
+  inputs:
+    model: margules
+    constant_12: 0.9
+    constant_21: 0.5
+    liquid_fraction: 1
+  expect:
+    results:
+      gamma_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gamma_2:
+        value: 1.64872127
+        unit: '1'
+        rel_tol: 1.0e-06
+      excess_energy:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: X-1203-R1
+  title: Van Laar with different signs
+  kind: reject
+  source: The equation has a pole.
+  inputs:
+    model: van_laar
+    constant_12: 0.5
+    constant_21: -0.3
+    liquid_fraction: 0.4
+  expect_error: invalid_value
+- id: X-1203-R2
+  title: Negative Wilson constant
+  kind: reject
+  source: They are positive.
+  inputs:
+    model: wilson
+    constant_12: -0.2
+    constant_21: 0.3
+    liquid_fraction: 0.4
+  expect_error: invalid_value
+- id: X-1203-R3
+  title: One vapour pressure
+  kind: reject
+  source: Both are needed.
+  inputs:
+    model: van_laar
+    constant_12: 1.6798
+    constant_21: 0.9227
+    liquid_fraction: 0.4
+    vapor_pressure_1: 100 kPa
+  expect_error: missing_input

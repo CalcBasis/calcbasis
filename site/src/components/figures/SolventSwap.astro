@@ -1,0 +1,15 @@
+---
+/** A stirred vessel at constant level: new solvent runs in while the mixture boils off. Slots: V, Vn, f0, fe, dist (share in the distillate), a. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 310" role="img" aria-label="New solvent replaces what boils off, so the level stays and the old solvent leaves with the vapour.">
+  <Defs />
+
+  <path d="M130 90 V206 Q130 256 200 256 Q270 256 270 206 V90 Q270 64 200 64 Q130 64 130 90 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M131 140 V206 Q131 255 200 255 Q269 255 269 206 V140 Z" fill="#cfe3ee" /><path d="M118 150 V212 Q118 268 200 268 Q282 268 282 212 V150" stroke="#b93a0a" stroke-width="4" fill="none" /><path d="M200 40 V222 M168 222 H232" stroke="#14232b" stroke-width="3" fill="none" /><g fill="#fff" stroke="#b93a0a" stroke-width="1.2"><circle cx="166" cy="188" r="4" /><circle cx="176" cy="212" r="4" /><circle cx="224" cy="184" r="4" /><circle cx="246" cy="160" r="4" /><circle cx="156" cy="212" r="4" /><circle cx="240" cy="214" r="4" /></g>
+  <circle cx="350" cy="66" r="16" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M326 72 L344 72 L350 58 L356 74 L360 62 H374" stroke="#14232b" stroke-width="1.5" fill="none" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M240 70 L240 30 L350 30 L350 48" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="2" fill="none"><path d="M350 84 L350 130" marker-end="url(#ah)" /><path d="M40 50 L156 50 L156 118" marker-end="url(#ah)" /></g><rect x="320" y="134" width="60" height="70" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><rect x="321" y="164" width="58" height="39" fill="#cfe3ee" />
+  <path d="M270 140 H300" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" fill="none" />
+  <g class="sym"><Sym s={l.Vn} x={46} y={42} /><Sym s={l.V} x={216} y={246} /><Sym s={l.f0} x={140} y={162} /><Sym s={l.dist} x={390} y={186} /><Sym s={l.m} x={46} y={70} /></g><g class="note"><text x="40" y="86">new solvent</text><text x="350" y="222" text-anchor="middle">distillate</text><text x="276" y="132">level</text></g>
+</svg>

@@ -1,0 +1,143 @@
+calculation: mechanical/X-6107
+cases:
+- id: X-6107-V1
+  title: Flue gas of a boiler at 140 °C
+  kind: cross_check
+  source: Properties of water from IAPWS-IF97 and root finding.
+  inputs:
+    dry_gas: 1000 kmol/h
+    water_fraction: 0.08
+    gas_temperature: 140 degC
+    gas_heat_capacity: 30.5 J/(mol*K)
+    steam_heat_capacity: 34 J/(mol*K)
+    water_temperature: 20 degC
+    pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      saturation_temperature:
+        value: 51.6419551
+        unit: degC
+        rel_tol: 0.0003
+      evaporated_water:
+        value: 1177.47521
+        unit: kg/h
+        rel_tol: 0.001
+      outlet_water_fraction:
+        value: 0.132183504
+        unit: '1'
+        rel_tol: 0.001
+      inlet_volume:
+        value: 36850.0009
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      outlet_volume:
+        value: 30711.0691
+        unit: m**3/h
+        rel_tol: 0.0005
+      heat_taken:
+        value: 821.153569
+        unit: kW
+        rel_tol: 0.0003
+- id: X-6107-V2
+  title: Hot gas under pressure with heat of reaction
+  kind: cross_check
+  source: The same with 200 kW set free, at 150 kPa.
+  inputs:
+    dry_gas: 1000 kmol/h
+    water_fraction: 0.08
+    gas_temperature: 400 degC
+    gas_heat_capacity: 30.5 J/(mol*K)
+    steam_heat_capacity: 34 J/(mol*K)
+    water_temperature: 20 degC
+    pressure: 150 kPa
+    other_heat: 200 kW
+  expect:
+    no_warnings: true
+    results:
+      saturation_temperature:
+        value: 74.6421531
+        unit: degC
+        rel_tol: 0.0003
+      evaporated_water:
+        value: 4550.26789
+        unit: kg/h
+        rel_tol: 0.001
+      outlet_water_fraction:
+        value: 0.253474347
+        unit: '1'
+        rel_tol: 0.001
+      inlet_volume:
+        value: 40557.1052
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      outlet_volume:
+        value: 25823.6704
+        unit: m**3/h
+        rel_tol: 0.0005
+      heat_taken:
+        value: 3023.70608
+        unit: kW
+        rel_tol: 0.0003
+- id: X-6107-B1
+  title: Dry warm air
+  kind: boundary
+  source: The adiabatic saturation temperature of warm dry air.
+  inputs:
+    dry_gas: 100 kmol/h
+    water_fraction: 0.001
+    gas_temperature: 40 degC
+    gas_heat_capacity: 29.1 J/(mol*K)
+    steam_heat_capacity: 33.6 J/(mol*K)
+    water_temperature: 15 degC
+  expect:
+    results:
+      saturation_temperature:
+        value: 15.1545188
+        unit: degC
+        rel_tol: 0.0003
+      evaporated_water:
+        value: 29.3567892
+        unit: kg/h
+        rel_tol: 0.001
+      outlet_water_fraction:
+        value: 0.0170026579
+        unit: '1'
+        rel_tol: 0.001
+      inlet_volume:
+        value: 2572.19862
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      outlet_volume:
+        value: 2406.67074
+        unit: m**3/h
+        rel_tol: 0.0005
+      heat_taken:
+        value: 20.106643
+        unit: kW
+        rel_tol: 0.0003
+- id: X-6107-R1
+  title: Gas that is wet already
+  kind: reject
+  source: At 40 °C and 20 % water the gas condenses.
+  inputs:
+    dry_gas: 1000 kmol/h
+    water_fraction: 0.2
+    gas_temperature: 40 degC
+    gas_heat_capacity: 30.5 J/(mol*K)
+    steam_heat_capacity: 34 J/(mol*K)
+    water_temperature: 20 degC
+  expect_error: out_of_scope
+- id: X-6107-R2
+  title: Pressure outside the range
+  kind: reject
+  source: Above 1500 kPa the vapour is far from ideal.
+  inputs:
+    dry_gas: 1000 kmol/h
+    water_fraction: 0.08
+    gas_temperature: 140 degC
+    gas_heat_capacity: 30.5 J/(mol*K)
+    steam_heat_capacity: 34 J/(mol*K)
+    water_temperature: 20 degC
+    pressure: 3000 kPa
+  expect_error: out_of_scope

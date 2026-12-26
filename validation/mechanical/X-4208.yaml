@@ -1,0 +1,118 @@
+calculation: mechanical/X-4208
+cases:
+- id: X-4208-V1
+  title: Metal rings of 25 to 50 mm in water
+  kind: hand_calculation
+  source: Sum by hand.
+  inputs:
+    bed_diameter: 1.5 m
+    bed_height: 6 m
+    bulk_density: 390 kg/m**3
+    void_fraction: 0.95
+    holdup: 0.06
+    liquid_density: 1000 kg/m**3
+    spare: 0.05
+    pieces_per_volume: 50000 1/m**3
+    pressure_drop: 1500 Pa
+  expect:
+    no_warnings: true
+    results:
+      bed_volume:
+        value: 10.6028752
+        unit: m**3
+        rel_tol: 1.0e-06
+      order_volume:
+        value: 11.133019
+        unit: m**3
+        rel_tol: 1.0e-06
+      pieces:
+        value: 556651.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_mass:
+        value: 4135.12133
+        unit: kg
+        rel_tol: 1.0e-06
+      operating_mass:
+        value: 4771.29384
+        unit: kg
+        rel_tol: 1.0e-06
+      flooded_mass:
+        value: 14207.8528
+        unit: kg
+        rel_tol: 1.0e-06
+      operating_load:
+        value: 26.477955
+        unit: kPa
+        rel_tol: 1.0e-06
+      flooded_load:
+        value: 78.845466
+        unit: kPa
+        rel_tol: 1.0e-06
+      lifting_share:
+        value: 0.0566509007
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-4208-B1
+  title: Light plastic packing with a high pressure drop
+  kind: boundary
+  source: The gas lifts the bed.
+  inputs:
+    bed_diameter: 1.5 m
+    bed_height: 6 m
+    bulk_density: 60 kg/m**3
+    void_fraction: 0.95
+    holdup: 0
+    liquid_density: 1000 kg/m**3
+    spare: 0.05
+    pieces_per_volume: 50000 1/m**3
+    pressure_drop: 4000 Pa
+  expect:
+    warnings:
+    - lifted
+    results:
+      lifting_share:
+        value: 1.13301801
+        unit: '1'
+        rel_tol: 1.0e-06
+      operating_mass:
+        value: 636.172512
+        unit: kg
+        rel_tol: 1.0e-06
+- id: X-4208-V2
+  title: Without spare, pieces and gas
+  kind: hand_calculation
+  source: Sum by hand.
+  inputs:
+    bed_diameter: 1.5 m
+    bed_height: 6 m
+    bulk_density: 390 kg/m**3
+    void_fraction: 0.95
+    holdup: 0.06
+    liquid_density: 1000 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      order_volume:
+        value: 10.6028752
+        unit: m**3
+        rel_tol: 1.0e-06
+      flooded_mass:
+        value: 14207.8528
+        unit: kg
+        rel_tol: 1.0e-06
+- id: X-4208-R1
+  title: More liquid than voids
+  kind: reject
+  source: 0.96 of liquid does not fit into 0.95.
+  inputs:
+    bed_diameter: 1.5 m
+    bed_height: 6 m
+    bulk_density: 390 kg/m**3
+    void_fraction: 0.95
+    holdup: 0.96
+    liquid_density: 1000 kg/m**3
+    spare: 0.05
+    pieces_per_volume: 50000 1/m**3
+    pressure_drop: 1500 Pa
+  expect_error: invalid_value

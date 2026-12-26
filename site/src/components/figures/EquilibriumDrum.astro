@@ -1,0 +1,15 @@
+---
+/** A drum in which vapour and liquid part. Slots: F, tF (ahead of a valve; draws the valve), V, L, t, P, y, x, psi. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="The feed splits into vapour above and liquid below that are in equilibrium.">
+  <Defs />
+
+  <rect x="180" y="50" width="110" height="200" rx="36" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><path d="M181 170 H289 V214 Q289 249 254 249 H216 Q181 249 181 214 Z" fill="#cfe3ee" /><path d="M181 170 H289" stroke="#2f6f8f" stroke-width="1.5" />
+  <g stroke="#2f6f8f" stroke-width="2" fill="none"><path d="M40 140 L178 140" marker-end="url(#ah)" /><path d="M235 250 L235 280 L400 280" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M235 50 L235 24 L400 24" marker-end="url(#af)" /><line x1="210" y1="164" x2="210" y2="120" marker-end="url(#af)" /><line x1="258" y1="164" x2="258" y2="120" marker-end="url(#af)" /></g>
+  {l.tF && <path d="M96 128 L124 152 V128 L96 152 Z" fill="#fff" stroke="#14232b" stroke-width="2" />}
+  <g class="sym"><Sym s={l.F} x={44} y={130} /><Sym s={l.tF} x={70} y={162} anchor="middle" /><Sym s={l.V} x={404} y={20} /><Sym s={l.y} x={330} y={42} /><Sym s={l.L} x={404} y={284} /><Sym s={l.x} x={330} y={270} /><Sym s={l.t} x={235} y={196} anchor="middle" /><Sym s={l.P} x={235} y={90} anchor="middle" /><Sym s={l.psi} x={300} y={112} /></g><g class="note"><text x="300" y="132">vapour</text><text x="300" y="214">liquid</text></g>
+</svg>
