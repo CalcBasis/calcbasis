@@ -1,0 +1,458 @@
+calculation: mechanical/X-2010
+cases:
+- id: X-2010-V1
+  title: Curve without inflection, boiling feed
+  kind: cross_check
+  source: Lines drawn at 20,000 points between bottoms and distillate and the reflux halved until they just stay under the
+    curve (numpy).
+  inputs:
+    equilibrium: &id001
+    - &id002
+      liquid: 0.0
+      vapor: 0.0
+    - &id003
+      liquid: 0.025
+      vapor: 0.060241
+    - &id004
+      liquid: 0.05
+      vapor: 0.116279
+    - &id005
+      liquid: 0.075
+      vapor: 0.168539
+    - &id006
+      liquid: 0.1
+      vapor: 0.217391
+    - &id007
+      liquid: 0.125
+      vapor: 0.263158
+    - &id008
+      liquid: 0.15
+      vapor: 0.306122
+    - &id009
+      liquid: 0.175
+      vapor: 0.346535
+    - &id010
+      liquid: 0.2
+      vapor: 0.384615
+    - &id011
+      liquid: 0.225
+      vapor: 0.420561
+    - &id012
+      liquid: 0.25
+      vapor: 0.454545
+    - &id013
+      liquid: 0.275
+      vapor: 0.486726
+    - &id014
+      liquid: 0.3
+      vapor: 0.517241
+    - &id015
+      liquid: 0.325
+      vapor: 0.546218
+    - &id016
+      liquid: 0.35
+      vapor: 0.57377
+    - &id017
+      liquid: 0.375
+      vapor: 0.6
+    - &id018
+      liquid: 0.4
+      vapor: 0.625
+    - &id019
+      liquid: 0.425
+      vapor: 0.648855
+    - &id020
+      liquid: 0.45
+      vapor: 0.671642
+    - &id021
+      liquid: 0.475
+      vapor: 0.693431
+    - &id022
+      liquid: 0.5
+      vapor: 0.714286
+    - &id023
+      liquid: 0.525
+      vapor: 0.734266
+    - &id024
+      liquid: 0.55
+      vapor: 0.753425
+    - &id025
+      liquid: 0.575
+      vapor: 0.771812
+    - &id026
+      liquid: 0.6
+      vapor: 0.789474
+    - &id027
+      liquid: 0.625
+      vapor: 0.806452
+    - &id028
+      liquid: 0.65
+      vapor: 0.822785
+    - &id029
+      liquid: 0.675
+      vapor: 0.838509
+    - &id030
+      liquid: 0.7
+      vapor: 0.853659
+    - &id031
+      liquid: 0.725
+      vapor: 0.868263
+    - liquid: 0.75
+      vapor: 0.882353
+    - liquid: 0.775
+      vapor: 0.895954
+    - liquid: 0.8
+      vapor: 0.909091
+    - liquid: 0.825
+      vapor: 0.921788
+    - liquid: 0.85
+      vapor: 0.934066
+    - liquid: 0.875
+      vapor: 0.945946
+    - liquid: 0.9
+      vapor: 0.957447
+    - liquid: 0.925
+      vapor: 0.968586
+    - liquid: 0.95
+      vapor: 0.979381
+    - liquid: 0.975
+      vapor: 0.989848
+    - &id032
+      liquid: 1.0
+      vapor: 1.0
+    feed_fraction: 0.5
+    top_fraction: 0.95
+    bottom_fraction: 0.05
+  expect:
+    no_warnings: true
+    results:
+      minimum_reflux:
+        value: 1.0999972
+        unit: '1'
+        rel_tol: 1.0e-07
+      feed_pinch_reflux:
+        value: 1.0999972
+        unit: '1'
+        rel_tol: 1.0e-06
+      pinch_liquid:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      reflux_ratio:
+        value: 1.42999636
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2010-V2
+  title: 'Inflected curve: contact away from the feed'
+  kind: cross_check
+  source: Lines drawn at 20,000 points between bottoms and distillate and the reflux halved until they just stay under the
+    curve (numpy).
+  inputs:
+    equilibrium:
+    - liquid: 0.0
+      vapor: 0.0
+    - liquid: 0.025
+      vapor: 0.206308
+    - liquid: 0.05
+      vapor: 0.318929
+    - liquid: 0.075
+      vapor: 0.389378
+    - liquid: 0.1
+      vapor: 0.43743
+    - liquid: 0.125
+      vapor: 0.472308
+    - liquid: 0.15
+      vapor: 0.498889
+    - liquid: 0.175
+      vapor: 0.519996
+    - liquid: 0.2
+      vapor: 0.537375
+    - liquid: 0.225
+      vapor: 0.552163
+    - liquid: 0.25
+      vapor: 0.565133
+    - liquid: 0.275
+      vapor: 0.576829
+    - liquid: 0.3
+      vapor: 0.587643
+    - liquid: 0.325
+      vapor: 0.597868
+    - liquid: 0.35
+      vapor: 0.607723
+    - liquid: 0.375
+      vapor: 0.617382
+    - liquid: 0.4
+      vapor: 0.626978
+    - liquid: 0.425
+      vapor: 0.636622
+    - liquid: 0.45
+      vapor: 0.646403
+    - liquid: 0.475
+      vapor: 0.656395
+    - liquid: 0.5
+      vapor: 0.666664
+    - liquid: 0.525
+      vapor: 0.677265
+    - liquid: 0.55
+      vapor: 0.688247
+    - liquid: 0.575
+      vapor: 0.699657
+    - liquid: 0.6
+      vapor: 0.711536
+    - liquid: 0.625
+      vapor: 0.723926
+    - liquid: 0.65
+      vapor: 0.736865
+    - liquid: 0.675
+      vapor: 0.750392
+    - liquid: 0.7
+      vapor: 0.764546
+    - liquid: 0.725
+      vapor: 0.779367
+    - liquid: 0.75
+      vapor: 0.794895
+    - liquid: 0.775
+      vapor: 0.811174
+    - liquid: 0.8
+      vapor: 0.828249
+    - liquid: 0.825
+      vapor: 0.846166
+    - liquid: 0.85
+      vapor: 0.864978
+    - liquid: 0.875
+      vapor: 0.884738
+    - liquid: 0.9
+      vapor: 0.905505
+    - liquid: 0.925
+      vapor: 0.927343
+    - liquid: 0.95
+      vapor: 0.95032
+    - liquid: 0.975
+      vapor: 0.974512
+    - liquid: 1.0
+      vapor: 1.0
+    feed_fraction: 0.15
+    top_fraction: 0.9
+    bottom_fraction: 0.02
+    reflux_factor: 1.2
+  expect:
+    warnings:
+    - tangent_pinch
+    results:
+      minimum_reflux:
+        value: 2.54341869
+        unit: '1'
+        rel_tol: 1.0e-06
+      feed_pinch_reflux:
+        value: 1.14968084
+        unit: '1'
+        rel_tol: 1.0e-06
+      reflux_ratio:
+        value: 3.05210243
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_slope:
+        value: 0.717786667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2010-V3
+  title: Feed that is partly vapour
+  kind: cross_check
+  source: Lines drawn at 20,000 points between bottoms and distillate and the reflux halved until they just stay under the
+    curve (numpy).
+  inputs:
+    equilibrium: *id001
+    feed_fraction: 0.5
+    feed_quality: 0.4
+    top_fraction: 0.95
+    bottom_fraction: 0.05
+  expect:
+    no_warnings: true
+    results:
+      minimum_reflux:
+        value: 1.60425698
+        unit: '1'
+        rel_tol: 1.0e-06
+      feed_pinch_reflux:
+        value: 1.60425698
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2010-B1
+  title: Feed as saturated vapour
+  kind: boundary
+  source: 'The line of the feed is level: y_F = 0.5, and the curve has x_F* = 0.5/(2.5 − 0.75) between two points of a table
+    with a fine step.'
+  inputs:
+    equilibrium:
+    - liquid: 0.0
+      vapor: 0.0
+    - liquid: 0.1
+      vapor: 0.217391
+    - liquid: 0.285714
+      vapor: 0.5
+    - liquid: 0.5
+      vapor: 0.714286
+    - liquid: 0.8
+      vapor: 0.909091
+    - liquid: 1.0
+      vapor: 1.0
+    feed_fraction: 0.5
+    feed_quality: 0
+    top_fraction: 0.95
+    bottom_fraction: 0.05
+  expect:
+    results:
+      feed_pinch_reflux:
+        value: 2.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      pinch_vapor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2010-R1
+  title: Distillate beyond the azeotrope
+  kind: reject
+  source: The curve crosses the diagonal.
+  inputs:
+    equilibrium:
+    - liquid: 0.0
+      vapor: 0.0
+    - liquid: 0.025
+      vapor: 0.164905
+    - liquid: 0.05
+      vapor: 0.26939
+    - liquid: 0.075
+      vapor: 0.340777
+    - liquid: 0.1
+      vapor: 0.392077
+    - liquid: 0.125
+      vapor: 0.430281
+    - liquid: 0.15
+      vapor: 0.459485
+    - liquid: 0.175
+      vapor: 0.482252
+    - liquid: 0.2
+      vapor: 0.500268
+    - liquid: 0.225
+      vapor: 0.514694
+    - liquid: 0.25
+      vapor: 0.526359
+    - liquid: 0.275
+      vapor: 0.535872
+    - liquid: 0.3
+      vapor: 0.543693
+    - liquid: 0.325
+      vapor: 0.550181
+    - liquid: 0.35
+      vapor: 0.555622
+    - liquid: 0.375
+      vapor: 0.56025
+    - liquid: 0.4
+      vapor: 0.564261
+    - liquid: 0.425
+      vapor: 0.567824
+    - liquid: 0.45
+      vapor: 0.571087
+    - liquid: 0.475
+      vapor: 0.574187
+    - liquid: 0.5
+      vapor: 0.57725
+    - liquid: 0.525
+      vapor: 0.580398
+    - liquid: 0.55
+      vapor: 0.583752
+    - liquid: 0.575
+      vapor: 0.587436
+    - liquid: 0.6
+      vapor: 0.59158
+    - liquid: 0.625
+      vapor: 0.596323
+    - liquid: 0.65
+      vapor: 0.601819
+    - liquid: 0.675
+      vapor: 0.608243
+    - liquid: 0.7
+      vapor: 0.615794
+    - liquid: 0.725
+      vapor: 0.624709
+    - liquid: 0.75
+      vapor: 0.635272
+    - liquid: 0.775
+      vapor: 0.647829
+    - liquid: 0.8
+      vapor: 0.662813
+    - liquid: 0.825
+      vapor: 0.680771
+    - liquid: 0.85
+      vapor: 0.702416
+    - liquid: 0.875
+      vapor: 0.728691
+    - liquid: 0.9
+      vapor: 0.760879
+    - liquid: 0.925
+      vapor: 0.800772
+    - liquid: 0.95
+      vapor: 0.850958
+    - liquid: 0.975
+      vapor: 0.915327
+    - liquid: 1.0
+      vapor: 1.0
+    feed_fraction: 0.3
+    top_fraction: 0.95
+    bottom_fraction: 0.05
+  expect_error: out_of_scope
+- id: X-2010-R2
+  title: Table that does not reach the distillate
+  kind: reject
+  source: Nothing is guessed outside the table.
+  inputs:
+    equilibrium:
+    - *id002
+    - *id003
+    - *id004
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - *id009
+    - *id010
+    - *id011
+    - *id012
+    - *id013
+    - *id014
+    - *id015
+    - *id016
+    - *id017
+    - *id018
+    - *id019
+    - *id020
+    - *id021
+    - *id022
+    - *id023
+    - *id024
+    - *id025
+    - *id026
+    - *id027
+    - *id028
+    - *id029
+    - *id030
+    - *id031
+    feed_fraction: 0.5
+    top_fraction: 0.95
+    bottom_fraction: 0.05
+  expect_error: out_of_scope
+- id: X-2010-R3
+  title: Rows not in order
+  kind: reject
+  source: The liquid must rise.
+  inputs:
+    equilibrium:
+    - *id002
+    - *id022
+    - *id012
+    - *id032
+    feed_fraction: 0.5
+    top_fraction: 0.95
+    bottom_fraction: 0.05
+  expect_error: invalid_value

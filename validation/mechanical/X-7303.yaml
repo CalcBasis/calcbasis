@@ -1,0 +1,140 @@
+calculation: mechanical/X-7303
+cases:
+- id: X-7303-V1
+  title: Trays with partly blocked holes
+  kind: hand_calculation
+  source: Expected 1 + 7·1.21 = 9.47 kPa, measured 12 kPa.
+  inputs:
+    clean_loss: 8 kPa
+    clean_load: 1.0
+    measured_loss: 12 kPa
+    measured_load: 1.1
+    liquid_loss: 1 kPa
+  expect:
+    warnings:
+    - blocked
+    results:
+      expected_loss:
+        value: 9.47
+        unit: kPa
+        rel_tol: 1.0e-06
+      excess_loss:
+        value: 0.267159451
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_ratio:
+        value: 1.2987013
+        unit: '1'
+        rel_tol: 1.0e-06
+      open_share:
+        value: 0.877496439
+        unit: '1'
+        rel_tol: 1.0e-06
+      blocked_share:
+        value: 0.122503561
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7303-V2
+  title: Loss that shoots up
+  kind: hand_calculation
+  source: 'From 2.42 to 4.0 kPa for 9 % more load: a power of 5.8.'
+  inputs:
+    clean_loss: 2 kPa
+    clean_load: 2.0
+    measured_loss: 2.42 kPa
+    measured_load: 2.2
+    second_loss: 4 kPa
+    second_load: 2.4
+  expect:
+    warnings:
+    - flooding
+    results:
+      expected_loss:
+        value: 2.42
+        unit: kPa
+        rel_tol: 1.0e-06
+      excess_loss:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      open_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_exponent:
+        value: 5.7754151
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7303-B1
+  title: Clean column
+  kind: boundary
+  source: Same load, same loss.
+  inputs:
+    clean_loss: 2 kPa
+    clean_load: 2.0
+    measured_loss: 2 kPa
+    measured_load: 2.0
+    second_loss: 4.5 kPa
+    second_load: 3.0
+  expect:
+    results:
+      excess_loss:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      open_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      blocked_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      load_exponent:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7303-B2
+  title: Less than when clean
+  kind: boundary
+  source: 'A loss of a quarter: the reading or the internals are wrong.'
+  inputs:
+    clean_loss: 2 kPa
+    clean_load: 2.0
+    measured_loss: 0.5 kPa
+    measured_load: 2.0
+  expect:
+    warnings:
+    - too_low
+    results:
+      open_share:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7303-R1
+  title: Two readings at one load
+  kind: reject
+  source: No power can be read from them.
+  inputs:
+    clean_loss: 2 kPa
+    clean_load: 2.0
+    measured_loss: 2 kPa
+    measured_load: 2.0
+    second_loss: 2.1 kPa
+    second_load: 2.01
+  expect_error: out_of_scope
+- id: X-7303-R2
+  title: Liquid part larger than the total
+  kind: reject
+  source: The parts were mixed up.
+  inputs:
+    clean_loss: 2 kPa
+    clean_load: 2.0
+    measured_loss: 2 kPa
+    measured_load: 2.0
+    liquid_loss: 3 kPa
+  expect_error: invalid_value

@@ -1,0 +1,89 @@
+calculation: mechanical/X-1107
+cases:
+- id: X-1107-V1
+  title: Dissolved gas in water at 25 °C
+  kind: hand_calculation
+  source: D = 1.173·10^−16·(2.26·18.02)^0.5·298.15/(0.00089·0.034^0.6).
+  inputs:
+    temperature: 25 degC
+    viscosity: 0.89 mPa*s
+    solvent_molar_mass: 18.02 g/mol
+    association_factor: 2.26
+    molar_volume: 34 cm**3/mol
+    density: 997 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      diffusivity:
+        value: 1.90715979e-09
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      schmidt:
+        value: 468.066723
+        unit: '1'
+        rel_tol: 1.0e-06
+      mobility_group:
+        value: 5.6930143e-15
+        unit: N/K
+        rel_tol: 1.0e-06
+- id: X-1107-V2
+  title: Measured value carried to 60 °C
+  kind: hand_calculation
+  source: 1.9·10^−9·(333.15/298.15)·(0.89/0.466).
+  inputs:
+    temperature: 60 degC
+    viscosity: 0.466 mPa*s
+    known_diffusivity: 1.9e-9 m**2/s
+    known_temperature: 25 degC
+    known_viscosity: 0.89 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      diffusivity:
+        value: 4.05473704e-09
+        unit: m**2/s
+        rel_tol: 1.0e-06
+- id: X-1107-B1
+  title: Same state
+  kind: boundary
+  source: The measured value comes back.
+  inputs:
+    temperature: 25 degC
+    viscosity: 0.89 mPa*s
+    known_diffusivity: 1.9e-9 m**2/s
+    known_temperature: 25 degC
+    known_viscosity: 0.89 mPa*s
+  expect:
+    results:
+      diffusivity:
+        value: 1.9e-09
+        unit: m**2/s
+        rel_tol: 1.0e-06
+- id: X-1107-B2
+  title: Viscous solvent
+  kind: boundary
+  source: '50 mPa·s: the equation tends to give too little.'
+  inputs:
+    temperature: 20 degC
+    viscosity: 50 mPa*s
+    solvent_molar_mass: 60 g/mol
+    association_factor: 1
+    molar_volume: 100 cm**3/mol
+  expect:
+    warnings:
+    - viscous
+    results:
+      diffusivity:
+        value: 2.12076981e-11
+        unit: m**2/s
+        rel_tol: 1.0e-06
+- id: X-1107-R1
+  title: No molar volume
+  kind: reject
+  source: The three numbers belong together.
+  inputs:
+    temperature: 25 degC
+    viscosity: 0.89 mPa*s
+    solvent_molar_mass: 18.02 g/mol
+    association_factor: 2.26
+  expect_error: missing_input

@@ -1,0 +1,201 @@
+calculation: mechanical/X-2309
+cases:
+- id: X-2309-V1
+  title: Column at 5 kPa with trays
+  kind: cross_check
+  source: Ethylbenzene, boiling points searched with scipy.
+  inputs:
+    antoine_a: 6.95719
+    antoine_b: 1424.255
+    antoine_c: 213.21
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    top_pressure: 5 kPa
+    pressure_loss: 20 kPa
+  expect:
+    no_warnings: true
+    results:
+      bottom_pressure:
+        value: 25.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      bottom_temperature:
+        value: 90.8481675
+        unit: degC
+        rel_tol: 1.0e-08
+      lossless_temperature:
+        value: 51.3678258
+        unit: degC
+        rel_tol: 1.0e-08
+      temperature_rise:
+        value: 39.4803417
+        unit: K
+        rel_tol: 1.0e-07
+      sensitivity:
+        value: 1.12763851
+        unit: K/kPa
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 90.8481675
+        unit: degC
+        rel_tol: 1.0e-08
+- id: X-2309-V2
+  title: Limit of 90 °C
+  kind: cross_check
+  source: Ethylbenzene, boiling points searched with scipy.
+  inputs:
+    antoine_a: 6.95719
+    antoine_b: 1424.255
+    antoine_c: 213.21
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    top_pressure: 5 kPa
+    pressure_loss: 8 kPa
+    liquid_head: 3 kPa
+    temperature_limit: 90 degC
+    stages: 40
+  expect:
+    no_warnings: true
+    results:
+      bottom_pressure:
+        value: 13.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      bottom_temperature:
+        value: 73.4671489
+        unit: degC
+        rel_tol: 1.0e-08
+      lossless_temperature:
+        value: 51.3678258
+        unit: degC
+        rel_tol: 1.0e-08
+      temperature_rise:
+        value: 22.0993231
+        unit: K
+        rel_tol: 1.0e-07
+      sensitivity:
+        value: 1.92769961
+        unit: K/kPa
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 78.7668049
+        unit: degC
+        rel_tol: 1.0e-08
+      allowed_pressure:
+        value: 21.2569981
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowed_loss:
+        value: 16.2569981
+        unit: kPa
+        rel_tol: 1.0e-07
+      allowed_loss_per_stage:
+        value: 0.406424953
+        unit: kPa
+        rel_tol: 1.0e-07
+- id: X-2309-B1
+  title: No pressure loss
+  kind: boundary
+  source: Bottom and top boil alike.
+  inputs:
+    antoine_a: 6.95719
+    antoine_b: 1424.255
+    antoine_c: 213.21
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    top_pressure: 5 kPa
+    pressure_loss: 0 kPa
+  expect:
+    results:
+      bottom_pressure:
+        value: 5.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      bottom_temperature:
+        value: 51.3678258
+        unit: degC
+        rel_tol: 1.0e-08
+      lossless_temperature:
+        value: 51.3678258
+        unit: degC
+        rel_tol: 1.0e-08
+      temperature_rise:
+        value: 0.0
+        unit: K
+        abs_tol: 1.0e-09
+      sensitivity:
+        value: 4.26907162
+        unit: K/kPa
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 51.3678258
+        unit: degC
+        rel_tol: 1.0e-08
+- id: X-2309-B2
+  title: Above the limit
+  kind: boundary
+  source: 'Ethylbenzene, boiling points searched with scipy. The limit is exceeded: warned, and the allowed loss is given.'
+  inputs:
+    antoine_a: 6.95719
+    antoine_b: 1424.255
+    antoine_c: 213.21
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    top_pressure: 5 kPa
+    pressure_loss: 20 kPa
+    temperature_limit: 80 degC
+  expect:
+    warnings:
+    - above_limit
+    results:
+      bottom_pressure:
+        value: 25.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      bottom_temperature:
+        value: 90.8481675
+        unit: degC
+        rel_tol: 1.0e-08
+      lossless_temperature:
+        value: 51.3678258
+        unit: degC
+        rel_tol: 1.0e-08
+      temperature_rise:
+        value: 39.4803417
+        unit: K
+        rel_tol: 1.0e-07
+      sensitivity:
+        value: 1.12763851
+        unit: K/kPa
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 90.8481675
+        unit: degC
+        rel_tol: 1.0e-08
+      allowed_pressure:
+        value: 16.7739741
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowed_loss:
+        value: 11.7739741
+        unit: kPa
+        rel_tol: 1.0e-07
+- id: X-2309-R1
+  title: Limit below the top
+  kind: reject
+  source: At 5 kPa ethylbenzene boils at about 53 °C.
+  inputs:
+    antoine_a: 6.95719
+    antoine_b: 1424.255
+    antoine_c: 213.21
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    top_pressure: 5 kPa
+    pressure_loss: 2 kPa
+    temperature_limit: 45 degC
+  expect_error: out_of_scope
