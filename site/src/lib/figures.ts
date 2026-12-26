@@ -75,6 +75,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'two-pass-tray' | 'draining-tray' | 'extractive-column' | 'consistency-areas' | 'profile-shift'
   | 'valve-rows' | 'holed-inlet-pipe' | 'vacuum-tower' | 'gravity-reflux' | 'paired-columns' | 'side-reboiler'
   | 'decanter-columns' | 'chimney-tray' | 'packed-beds' | 'parallel-flow' | 'two-towers' | 'uneven-liquid'
   | 'ammonia-share' | 'stepped-column' | 'glycol-contactor' | 'tray-stripper'
@@ -14496,6 +14497,41 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'tray-column', title: 'Streams of a column test',
     labels: { F: 'F', Dd: 'D' },
     caption: 'Feed and products must fit both balances; the measured values are moved as little as possible.',
+  },
+  'mechanical/X-1210': {
+    figure: 'consistency-areas', title: 'Areas that must cancel out',
+    labels: { ap: 'A_p', an: 'A_n', g0: 'g_0', g1: 'g_1', xi: 'x_i' },
+    caption: 'The area above the axis and the one below it are equal when the data obey the equation of Gibbs and Duhem.',
+  },
+  'mechanical/X-2207': {
+    figure: 'batch-still', title: 'Total reflux with a full drum',
+    labels: { W0: 'W_0', V: 'V', D: 'H', xD: 'x_1', R: 'V' },
+    caption: 'The drum is emptied only when the column has become steady.',
+  },
+  'mechanical/X-2306': {
+    figure: 'extractive-column', title: 'Solvent enters above the feed',
+    labels: { S: 'S', F: 'F', D: 'D', R: 'R', B: 'B', NU: 'N_U', NL: 'N_L' },
+    caption: 'The solvent runs down the whole column and leaves with the heavy component.',
+  },
+  'mechanical/X-3304': {
+    figure: 'two-pass-tray', title: 'Tray with two passes, from above',
+    labels: { D: 'D', bs: 'b_s', bc: 'b_c', ls: 'l_s', lc: 'l_c', lF: 'l_F' },
+    caption: 'The liquid runs from the centre to both sides, and on the next tray back to the centre.',
+  },
+  'mechanical/X-3305': {
+    figure: 'draining-tray', title: 'Liquid runs out after a shutdown',
+    labels: { h0: 'h_0', h1: 'h_1', dh: 'd_h', A: 'A' },
+    caption: 'The speed falls with the root of the depth, so the last millimetres take long.',
+  },
+  'mechanical/X-5206': {
+    figure: 'packed-tower', title: 'Bed with caustic soda',
+    labels: { H: 'Z', B: 'u_L', ug: 'G', Z1: 'y_1', Z2: 'y_2' },
+    caption: 'The caustic soda enters at the top and is weakest where the gas is richest.',
+  },
+  'mechanical/X-7204': {
+    figure: 'profile-shift', title: 'Profiles at three draws',
+    labels: { nC: 'n_C', a: 't_M', b: 't_L', tC: 't_C' },
+    caption: 'Where the profile is steep, a small change of the draw moves the temperature most.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',

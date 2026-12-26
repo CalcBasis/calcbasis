@@ -13,7 +13,8 @@ COLUMN_GROUPS = {
             "critical point, heat of vaporization, density and viscosity of liquids and their mixtures, "
             "equilibrium curves, activity coefficients by Margules, van Laar, Wilson and NRTL, "
             "azeotropes, bubble and dew points, flashes with and without heat, the equations of state of "
-            "Peng-Robinson and Soave, and Henry's law with its many units."
+            "Peng-Robinson and Soave, and Henry's law with its many units, constants from infinite "
+            "dilution, and a consistency test of measured data."
         ),
     },
     "distillation-methods": {
@@ -25,9 +26,10 @@ COLUMN_GROUPS = {
             "columns with one section, actual trays with the Murphree efficiency, the least reflux of an "
             "inflected equilibrium, partial condensers and cold reflux, the order of columns for a "
             "mixture, live steam, the products of an existing column, the split of a feed with many "
-            "components, solvent swap, pressure swing, two columns with a decanter, distillation with "
-            "steam or inert gas, in vacuum and in molecular stills, and batch stills and columns with "
-            "their heat, time and yearly output."
+            "components, solvent swap, pressure swing, two columns with a decanter, extractive "
+            "distillation with its solvent, distillation with steam or inert gas, in vacuum and in "
+            "molecular stills, and batch stills and columns with their heat, time and yearly output, also "
+            "at total reflux in cycles."
         ),
     },
     "absorption-stripping": {
@@ -40,7 +42,8 @@ COLUMN_GROUPS = {
             "lost with the gas, diffusion coefficients in gases and liquids, diffusion through a stagnant "
             "film, the two-film, penetration and surface renewal theories, the analogy with heat "
             "transfer, the forms of a mass transfer coefficient, the height of a transfer unit from a "
-            "column test, and absorption with a chemical reaction in the liquid."
+            "column test, bubble columns and spray towers, and absorption with a chemical reaction in the "
+            "liquid, also as the height of a bed for carbon dioxide in caustic soda."
         ),
     },
     "gas-treating": {
@@ -65,8 +68,9 @@ COLUMN_GROUPS = {
             "and condensers, a heat pump that compresses the overhead vapour, the load of the vacuum "
             "system, product lost at the vent, reflux by gravity, the least work of a separation with the "
             "thermodynamic efficiency of a column, start-up time, the evaluation of a test at total "
-            "reflux, measured data fitted to the balances, products after a change of operation, tray "
-            "temperatures corrected for pressure, and fouling or flooding seen from the pressure loss."
+            "reflux, measured data fitted to the balances, products after a change of operation, the tray "
+            "for temperature control, tray temperatures corrected for pressure, and fouling or flooding "
+            "seen from the pressure loss."
         ),
     },
 }
@@ -2440,6 +2444,163 @@ COLUMNS = {
             r"Q_L = U\!A (t_2 - t_0)",
             r"\tau_T = \frac{m_T h_v}{Q - Q_L}",
             r"\tau = \tau_F + \tau_H + \tau_T, \quad E = Q (\tau_H + \tau_T)",
+        ],
+    },
+    "mechanical/X-1208": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1208-infinite-dilution-constants",
+        "featured_case": "X-1208-V1",
+        "guidance": (
+            "Use this when a table or a measurement gives only the two limits. With an azeotrope or a "
+            "measured point instead take mechanical/X-1207."
+        ),
+        "formulas_latex": [
+            r"A_{12} = \ln \gamma_{1i}, \quad A_{21} = \ln \gamma_{2i}",
+            r"\begin{gathered} \text{Wilson: } \ln \gamma_{1i} = 1 - \ln \Lambda_{12} - \Lambda_{21} \\ \ln \gamma_{2i} = 1 - \ln \Lambda_{21} - \Lambda_{12} \end{gathered}",
+            r"\text{Margules: } \ln \gamma_1 = x_2^2 [A_{12} + 2 (A_{21} - A_{12}) x_1]",
+            r"\text{van Laar: } \ln \gamma_1 = A_{12} \left( \frac{A_{21} x_2}{A_{12} x_1 + A_{21} x_2} \right)^2",
+            r"\begin{gathered} s_1 = x_1 + \Lambda_{12} x_2, \quad s_2 = x_2 + \Lambda_{21} x_1 \\ b = \frac{\Lambda_{12}}{s_1} - \frac{\Lambda_{21}}{s_2} \end{gathered}",
+            r"\ln \gamma_1 = - \ln s_1 + x_2 b, \quad \ln \gamma_2 = - \ln s_2 - x_1 b",
+        ],
+    },
+    "mechanical/X-1210": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1210-vle-consistency-area",
+        "featured_case": "X-1210-V1",
+        "guidance": (
+            "Use this on measured data before constants are fitted to them. It finds faults in the "
+            "contents, not in the pressure."
+        ),
+        "formulas_latex": [
+            r"g_i = \ln \frac{\gamma_1}{\gamma_2} = \ln \frac{y_i (1 - x_i) p_{2i}}{(1 - y_i) x_i p_{1i}}",
+            r"g(x): \ \text{straight between the points}",
+            r"\begin{gathered} A_p = \int \max (g, 0)\, dx \\ A_n = \int \max (-g, 0)\, dx \end{gathered}",
+            r"A_d = A_p - A_n = \int_0^1 g\, dx",
+            r"D_A = 100 \frac{\left| A_d \right|}{A_p + A_n}",
+            r"\text{consistent: } D_A \le D_m",
+        ],
+    },
+    "mechanical/X-2207": {
+        "group": "distillation-methods",
+        "slug": "x-2207-total-reflux-cycles",
+        "featured_case": "X-2207-V1",
+        "guidance": (
+            "Use this for a small amount of light component that must be taken off very pure, with a "
+            "simple control by level only. For a steady draw take mechanical/X-2204."
+        ),
+        "formulas_latex": [
+            r"\frac{x_H}{1 - x_H} = \alpha^N \frac{x_S}{1 - x_S}",
+            r"W x = H x_H + (W - H) x_S",
+            r"W \leftarrow W - H, \quad x \leftarrow x_S",
+            r"x_m = \frac{\sum x_H}{n_c}, \quad D = n_c H",
+            r"\varphi_L = \frac{D x_m}{W_0 z}",
+            r"t = n_c \left( \frac{H}{V} + t_e \right)",
+        ],
+    },
+    "mechanical/X-2306": {
+        "group": "distillation-methods",
+        "slug": "x-2306-extractive-column-stages",
+        "featured_case": "X-2306-V1",
+        "guidance": (
+            "Use this once a solvent is chosen and its effect on the relative volatility is known. The "
+            "activity coefficients in the presence of the solvent come from mechanical/X-1201 or "
+            "mechanical/X-1204."
+        ),
+        "formulas_latex": [
+            r"D = F \frac{z_F - x_W}{x_D - x_W}",
+            r"S = R D \frac{x_S}{1 - x_S}, \quad r_S = \frac{S}{F}",
+            r"x_L = \frac{S}{S + R D + q F}",
+            r"B = F - D + S, \quad x_B = \frac{S}{B}",
+            r"R_m, N_U, N_L: \ \text{X-2003 with } \alpha_S",
+            r"N = N_U + N_L",
+        ],
+    },
+    "mechanical/X-3304": {
+        "group": "tray-columns",
+        "slug": "x-3304-two-pass-tray-areas",
+        "featured_case": "X-3304-V1",
+        "guidance": (
+            "Use this for wide columns with much liquid, where a single weir would be overloaded. The "
+            "downcomer area comes from the load of the liquid, see mechanical/X-3302."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} \theta - \sin \theta = 2 \pi f_s \\ b_s = \frac{D}{2} \left( 1 - \cos \frac{\theta}{2} \right), \quad l_s = D \sin \frac{\theta}{2} \end{gathered}",
+            r"\begin{gathered} \varphi + \sin \varphi = \pi f_c \\ b_c = D \sin \frac{\varphi}{2}, \quad l_c = D \cos \frac{\varphi}{2} \end{gathered}",
+            r"l_F = \frac{D - 2 b_s - b_c}{2}",
+            r"A_a = \frac{\pi}{4} D^2 f_a, \quad f_a = 1 - 2 f_s - f_c",
+            r"q_s = \frac{Q_L}{2 l_s}, \quad q_c = \frac{Q_L}{2 l_c}",
+            r"q_1 = \frac{Q_L}{l_1}",
+        ],
+    },
+    "mechanical/X-3305": {
+        "group": "tray-columns",
+        "slug": "x-3305-tray-drain-holes",
+        "featured_case": "X-3305-V1",
+        "guidance": (
+            "Use this for valve and bubble cap trays, which hold their liquid after a shutdown, and for "
+            "seal pans and chimney trays. Sieve trays empty by themselves."
+        ),
+        "formulas_latex": [
+            r"A_h = \frac{n_h \pi d_h^2}{4}, \quad r_A = \frac{A_h}{A}",
+            r"t_D = \frac{2 A (\sqrt{h_0} - \sqrt{h_1})}{C_d A_h \sqrt{2 g}}",
+            r"n_h = n \ \text{or from } t_w",
+            r"V_L = A (h_0 - h_1)",
+            r"Q_l = C_d A_h \sqrt{2 g h_0}",
+            r"r_Q = \frac{Q_l}{Q_L}",
+        ],
+    },
+    "mechanical/X-5011": {
+        "group": "absorption-stripping",
+        "slug": "x-5011-bubble-spray-absorber",
+        "featured_case": "X-5011-V1",
+        "guidance": (
+            "Use this for simple absorbers without packing, where one phase is mixed and more height "
+            "brings little. For stirred tanks take mechanical/S-5008."
+        ),
+        "formulas_latex": [
+            r"N_G = \frac{K_y V_R}{G}",
+            r"\text{bubble column: } y_2 = y_1 - (1 - e^{-N_G})(y_1 - m x_1)",
+            r"\text{spray tower: } x_1 = x_2 + (1 - e^{-N_G m G / L}) \left( \frac{y_2}{m} - x_2 \right)",
+            r"G (y_1 - y_2) = L (x_1 - x_2)",
+            r"\eta = 1 - \frac{y_2}{y_1}",
+            r"\frac{y_1 - m x_2}{y_2 - m x_2} = \frac{e^{N_G (1 - \lambda)} - \lambda}{1 - \lambda}, \quad \lambda = \frac{m G}{L}",
+            r"V_w = \frac{N_G G}{K_y}",
+        ],
+    },
+    "mechanical/X-5206": {
+        "group": "absorption-stripping",
+        "slug": "x-5206-caustic-co2-bed-height",
+        "featured_case": "X-5206-V1",
+        "guidance": (
+            "Use this for flue gas samples, decarbonation of air and vents with caustic soda. Wetted area "
+            "and coefficients come from mechanical/X-4101, and one point can be checked with "
+            "mechanical/X-5203."
+        ),
+        "formulas_latex": [
+            r"Y = \frac{y}{1 - y}, \quad G_i = G (1 - y_1)",
+            r"c(Y) = c_B - \frac{2 G_i (Y - Y_2)}{u_L}",
+            r"\mathrm{Ha} = \frac{\sqrt{k_2 c D_A}}{k_L}, \quad E_i = 1 + \frac{D_B c}{2 D_A c_i}",
+            r"E = \frac{\mathrm{Ha}_e}{\tanh \mathrm{Ha}_e}, \quad \mathrm{Ha}_e = \mathrm{Ha} \sqrt{\frac{E_i - E}{E_i - 1}}",
+            r"J = k_G \left( y P - \frac{c_i}{H} \right) = E k_L c_i",
+            r"Z = \int_{Y_2}^{Y_1} \frac{G_i\, dY}{a J}",
+            r"r = 1 - \frac{c_i}{H y P}",
+        ],
+    },
+    "mechanical/X-7204": {
+        "group": "column-energy",
+        "slug": "x-7204-temperature-control-tray",
+        "featured_case": "X-7204-V1",
+        "guidance": (
+            "Use this with three runs of a simulation or with test data to place the temperature sensor. "
+            "What the temperature says about the content is in mechanical/X-7205."
+        ),
+        "formulas_latex": [
+            r"a_i = \frac{t_{\mathrm{M}} - t_i}{s}, \quad b_i = \frac{t_i - t_{\mathrm{L}}}{s}",
+            r"g_i = \min (\left| a_i \right|, \left| b_i \right|) \ \text{if } a_i b_i > 0, \ \text{else } 0",
+            r"n_C: \ \text{largest } g_i, \quad r_C = \frac{g_i}{\max (\left| a_i \right|, \left| b_i \right|)}",
+            r"n_S: \ \text{largest } \frac{\left| a_i + b_i \right|}{2}",
+            r"k_i = \frac{t_{i+1} - t_{i-1}}{2}",
+            r"n_T: \ \text{largest } \left| k_i \right|",
         ],
     },
 }

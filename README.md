@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,794** in total: 5,119 open source, 675 closed source in the hosted service |
-| **Verification cases** | **35,155**: 2,448 from published literature, 13,401 hand calculations, 2,774 cross-checks, 7,353 boundary and 9,179 reject cases |
+| **Calculations** | **5,803** in total: 5,128 open source, 675 closed source in the hosted service |
+| **Verification cases** | **35,197**: 2,448 from published literature, 13,401 hand calculations, 2,798 cross-checks, 7,362 boundary and 9,188 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -582,7 +582,7 @@ complete circuits follow.
 </details>
 
 <details>
-<summary><b>🧪 Process vessel sizing</b> · 119 open, 9 hosted, more being added</summary>
+<summary><b>🧪 Process vessel sizing</b> · 121 open, 9 hosted, more being added</summary>
 
 <br>
 
@@ -595,7 +595,7 @@ complete circuits follow.
 | [Cyclones](https://calcbasis.com/calculations/mechanical/cyclones/) | 4 | – |
 | [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 6 | – |
 | [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 8 | – |
-| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 18 | 1 |
+| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 20 | 1 |
 | [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 20 | 1 |
 | [Distillation and absorption stages](https://calcbasis.com/calculations/mechanical/distillation-absorption/) | 4 | – |
 | [Settling, centrifuges and filters](https://calcbasis.com/calculations/mechanical/settling-filtration/) | 6 | – |
@@ -650,46 +650,48 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🗼 Distillation and absorption</b> · 110 open, more being added</summary>
+<summary><b>🗼 Distillation and absorption</b> · 117 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 19 |
-| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 29 |
-| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 20 |
+| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 21 |
+| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 31 |
+| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 22 |
 | [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 25 |
-| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 17 |
+| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 18 |
 
 Properties: vapour pressure and heat of vaporization from the critical point, liquid density at another temperature,
 density and viscosity of a liquid mixture, diffusivity in gases and liquids at any state, Peng-Robinson and
 Soave-Redlich-Kwong. Vapour-liquid equilibrium: Antoine constants, vapour pressure from two or three boiling points,
-activity coefficients by Margules, van Laar, Wilson and NRTL, boiling curves with x-y data, binary azeotropes, bubble
-and dew points, also with free water, flashes with and without heat, Henry's law and its units. Distillation: balances
-and feed condition, several feeds and side draws, partial condenser and cold reflux, actual trays with the Murphree
-efficiency, least reflux with a tangent pinch, stages in closed form and for traces, columns with one section only, the
-reflux with the least cost, order of columns, batch columns with constant or rising reflux, their heat, time and yearly
-output, simple, vacuum and molecular distillation, carrier gas, two columns with a decanter, live steam, the products
-of an existing column, the split of a feed with many components, solvent swaps, pressure swing, steam distillation.
+activity coefficients by Margules, van Laar, Wilson and NRTL, constants from infinite dilution, a consistency test of
+data, boiling curves with x-y data, binary azeotropes, bubble and dew points, also with free water, flashes with and
+without heat, Henry's law and its units. Distillation: balances and feed condition, several feeds and side draws,
+partial condenser and cold reflux, actual trays with the Murphree efficiency, least reflux with a tangent pinch, stages
+in closed form and for traces, columns with one section only, the reflux with the least cost, order of columns, batch
+columns with constant or rising reflux, their heat, time and yearly output, total reflux in cycles, simple, vacuum and
+molecular distillation, carrier gas, two columns with a decanter, extractive distillation, live steam, the products of
+an existing column, the split of a feed with many components, solvent swaps, pressure swing, steam distillation.
 Absorption: the loop of absorber and stripper, concentrated gases and curved equilibrium, warming by the heat of
 absorption, recirculated liquid, solvent losses, parallel flow, two towers in series, several components in lean oil,
-two-film, penetration and surface renewal theory, diffusion through a stagnant film, the analogy with heat transfer,
-forms of the mass transfer coefficient, transfer units from a column test, the Hatta number, the enhancement factor and
-slow reactions in the bulk. Amine circulation, usual strength and loading, lean and rich exchanger and reboiler duty,
-water content of natural gas, dew point, circulation, stages and regeneration of triethylene glycol, physical solvents
-with flash stages, saturation of flue gas, alkali of acid gas scrubbers, limestone scrubbers with gypsum and tower
-size, scrubbers with ammonia or soda, absorption of organic vapours, ammonia in water, air stripping in packed and tray
-towers and its off-gas, steam stripping, oxygen out of water by vacuum or nitrogen, condenser and reboiler duties, heat
-balance with feed preheating, column pressure from the coolant, vapour recompression, two columns that share their
-heat, intermediate reboilers and condensers, vent losses, load of the vacuum system, reflux by gravity, start-up time,
-the least vapour of a binary column, the least work of a separation, tests at total reflux, measured data fitted to the
-balances, products after a change of operation, tray temperatures corrected for pressure, fouling and flooding seen
-from the pressure loss. Trays and packings: diameter with foaming and hole area, sections of two diameters, efficiency
-of absorber trays, point and tray efficiency, hold-up, loading, flooding, pressure loss and transfer units by Billet
-and Schultes, wetted area and coefficients by Onda, three flooding methods side by side, pressure over several beds,
-uneven liquid, chimney trays, gas distributors, layout of valves, operating range. More hydraulics are listed under
-process vessel sizing.
+bubble columns and spray towers, carbon dioxide in caustic soda, two-film, penetration and surface renewal theory,
+diffusion through a stagnant film, the analogy with heat transfer, forms of the mass transfer coefficient, transfer
+units from a column test, the Hatta number, the enhancement factor and slow reactions in the bulk. Amine circulation,
+usual strength and loading, lean and rich exchanger and reboiler duty, water content of natural gas, dew point,
+circulation, stages and regeneration of triethylene glycol, physical solvents with flash stages, saturation of flue
+gas, alkali of acid gas scrubbers, limestone scrubbers with gypsum and tower size, scrubbers with ammonia or soda,
+absorption of organic vapours, ammonia in water, air stripping in packed and tray towers and its off-gas, steam
+stripping, oxygen out of water by vacuum or nitrogen, condenser and reboiler duties, heat balance with feed preheating,
+column pressure from the coolant, vapour recompression, two columns that share their heat, intermediate reboilers and
+condensers, vent losses, load of the vacuum system, reflux by gravity, start-up time, the least vapour of a binary
+column, the least work of a separation, tests at total reflux, measured data fitted to the balances, products after a
+change of operation, the tray for temperature control, tray temperatures corrected for pressure, fouling and flooding
+seen from the pressure loss. Trays and packings: diameter with foaming and hole area, sections of two diameters,
+efficiency of absorber trays, point and tray efficiency, hold-up, loading, flooding, pressure loss and transfer units
+by Billet and Schultes, wetted area and coefficients by Onda, three flooding methods side by side, pressure over
+several beds, uneven liquid, chimney trays, gas distributors, layout of valves, two-pass trays, drain holes, operating
+range. More hydraulics are listed under process vessel sizing.
 
 </details>
 
@@ -1171,7 +1173,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 5,119 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,128 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

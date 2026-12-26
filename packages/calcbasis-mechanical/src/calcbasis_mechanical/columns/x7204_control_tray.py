@@ -72,8 +72,8 @@ register(
                 max_rows=200,
                 fields=(
                     temperature("base", "Temperature at the normal draw.", "t_i"),
-                    temperature("more", "Temperature with more distillate.", "t_i+"),
-                    temperature("less", "Temperature with less distillate.", "t_i-"),
+                    temperature("more", "Temperature with more distillate.", "t_M"),
+                    temperature("less", "Temperature with less distillate.", "t_L"),
                 ),
             ),
             Param(
@@ -97,7 +97,7 @@ register(
             Output("steepest_slope", "Change of the temperature per tray there.", "K", "k_T"),
         ),
         formulas=(
-            "a_i = (t_i+ − t_i)/s, b_i = (t_i − t_i−)/s, for 1 % of distillate",
+            "a_i = (t_M − t_i)/s, b_i = (t_i − t_L)/s, for 1 % of distillate",
             "g_i = min(|a_i|, |b_i|) if both have the same sign, else 0",
             "n_C: tray with the largest g_i, r_C = g_i/max(|a_i|, |b_i|)",
             "n_S: tray with the largest |a_i + b_i|/2",
