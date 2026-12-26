@@ -42,6 +42,14 @@ for (const c of closed) {
   const latest = (catalog.calculations.find((x) => x.id === c.id).changes ?? []).map((h) => h.version).filter(Boolean).reduce((m, v) => (m && !newer(v, m) ? m : v), '');
   if (latest && c.version !== latest) problems.push(`${c.id}: closed-catalog.json has version ${c.version}, the public catalog records ${latest}; copy the current export to site/src/data/closed-catalog.json`);
 }
+// Home page: every calculation belongs to one of its areas, and an area's text stays one short sentence.
+{
+  const en = read('src/i18n/en.ts');
+  const areas = [...en.matchAll(/title: '([^']+)', text: '([^']+)', idPrefix: '([A-Z]+-)'/g)];
+  if (!areas.length) problems.push('home: no areas found in src/i18n/en.ts');
+  for (const [, title, text] of areas) if (text.length > 130) problems.push(`home: the text of "${title}" has ${text.length} characters, at most 130; what is covered belongs in the catalog`);
+  for (const p of new Set(catalog.calculations.map((c) => /\/([A-Z]+-)/.exec(c.id)[1]))) if (areas.filter((a) => a[3] === p).length !== 1) problems.push(`home: calculations ${p} need exactly one area in src/i18n/en.ts`);
+}
 const sitemap = read('dist/sitemap-0.xml');
 for (const c of open) if (!sitemap.includes(`/${c.slug}/</loc><lastmod>`)) problems.push(`${c.id}: not in the sitemap with a lastmod`);
 
