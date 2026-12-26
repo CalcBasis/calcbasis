@@ -1,0 +1,239 @@
+calculation: mechanical/L-8202
+cases:
+- id: L-8202-V1
+  title: Pipe at mid height, coefficient below 1
+  kind: hand_calculation
+  source: 'GB 50981-2014 8.2.3, 8.2.4: ζ2 = 1 + 20/40 = 1.5; α = 1·1·2·1.5·0.16 = 0.48, spacing uses 1.0; force uses 0.5:
+    0.5·0.3·12 = 1.8 kN.'
+  inputs:
+    largest_spacing: 12 m
+    function_factor: 1.0
+    category_factor: 1.0
+    alpha_max: 0.16
+    elevation: 20 m
+    building_height: 40 m
+    weight_per_length: 0.3 kN/m
+  expect:
+    warnings:
+    - coefficient_floor
+    - force_floor
+    results:
+      position_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 2.0e-06
+      seismic_coefficient:
+        value: 0.48
+        unit: '1'
+        rel_tol: 2.0e-06
+      spacing_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      brace_spacing:
+        value: 12.0
+        unit: m
+        rel_tol: 2.0e-06
+      characteristic_force:
+        value: 1.8
+        unit: kN
+        rel_tol: 2.0e-06
+      design_force:
+        value: 2.34
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-8202-V2
+  title: Gas pipe on the roof in intensity 9, brace ratio 1.5
+  kind: hand_calculation
+  source: 'GB 50981-2014 8.2.3: α = 1.4·1.0·2·2·0.32 = 1.792; l = 12/(1.792·1.67).'
+  inputs:
+    largest_spacing: 12 m
+    function_factor: 1.4
+    category_factor: 1.0
+    alpha_max: 0.32
+    position_factor: 2.0
+    brace_ratio: 1.5
+    weight_per_length: 0.5 kN/m
+    actual_spacing: 4 m
+  expect:
+    warnings: []
+    results:
+      seismic_coefficient:
+        value: 1.792
+        unit: '1'
+        rel_tol: 2.0e-06
+      angle_factor:
+        value: 1.67
+        unit: '1'
+        rel_tol: 2.0e-06
+      brace_spacing:
+        value: 4.00983747
+        unit: m
+        rel_tol: 2.0e-06
+      characteristic_force:
+        value: 3.584
+        unit: kN
+        rel_tol: 2.0e-06
+      design_force:
+        value: 4.6592
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-8202-V3
+  title: First longitudinal brace after a bend
+  kind: published
+  source: 'GB 50981-2014 8.3.6, commentary: lateral braces at 12 m, longitudinal at 24 m: L = (24 + 12)/2 + 0.6 = 18.6 m.'
+  inputs:
+    largest_spacing: 12 m
+    function_factor: 1.0
+    category_factor: 1.0
+    alpha_max: 0.16
+    position_factor: 1.0
+    longitudinal_spacing: 24 m
+  expect:
+    warnings:
+    - coefficient_floor
+    results:
+      brace_spacing:
+        value: 12.0
+        unit: m
+        rel_tol: 2.0e-06
+      spacing_after_bend:
+        value: 18.6
+        unit: m
+        rel_tol: 2.0e-06
+- id: L-8202-V4
+  title: Retrofit with braces too far apart
+  kind: hand_calculation
+  source: 'GB 50981-2014 8.2.3, note to the table: 12/2 = 6 m; α = 1.0·1.2·2·2·0.24 = 1.152; 6/1.152 = 5.208 m, 6 m chosen;
+    F = 1.152·0.4·6.'
+  inputs:
+    largest_spacing: 12 m
+    function_factor: 1.0
+    category_factor: 1.2
+    alpha_max: 0.24
+    position_factor: 2.0
+    work: retrofit
+    actual_spacing: 6 m
+    weight_per_length: 0.4 kN/m
+  expect:
+    warnings:
+    - spacing_too_large
+    results:
+      largest_spacing_used:
+        value: 6.0
+        unit: m
+        rel_tol: 2.0e-06
+      brace_spacing:
+        value: 5.20833333
+        unit: m
+        rel_tol: 2.0e-06
+      characteristic_force:
+        value: 2.7648
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-8202-V5
+  title: Rigid duct support
+  kind: hand_calculation
+  source: 'GB 50981-2014 3.4.5: ζ1 = 1.0: α = 1.0·0.6·1·1·0.16 = 0.096.'
+  inputs:
+    largest_spacing: 12 m
+    function_factor: 1.0
+    category_factor: 0.6
+    alpha_max: 0.16
+    state: rigid
+    position_factor: 1.0
+  expect:
+    warnings:
+    - coefficient_floor
+    results:
+      seismic_coefficient:
+        value: 0.096
+        unit: '1'
+        rel_tol: 2.0e-06
+      brace_spacing:
+        value: 12.0
+        unit: m
+        rel_tol: 2.0e-06
+- id: L-8202-B1
+  title: Brace ratio of exactly 2.00
+  kind: boundary
+  source: 'GB 50981-2014 8.2.3: k = 2.33 up to a ratio of 2.00; 26.6° from the vertical is less than the 30° of 8.3.11.'
+  inputs:
+    largest_spacing: 12 m
+    function_factor: 1.0
+    category_factor: 1.0
+    alpha_max: 0.16
+    position_factor: 1.0
+    brace_ratio: 2.0
+  expect:
+    warnings:
+    - coefficient_floor
+    - steep_brace
+    results:
+      angle_factor:
+        value: 2.33
+        unit: '1'
+        rel_tol: 2.0e-06
+      brace_spacing:
+        value: 5.15021459
+        unit: m
+        rel_tol: 2.0e-06
+- id: L-8202-B2
+  title: Brace flatter than 45 degrees
+  kind: boundary
+  source: 'GB 50981-2014 8.2.3: the table starts at a ratio of 1.00.'
+  inputs:
+    largest_spacing: 12 m
+    function_factor: 1.0
+    category_factor: 1.0
+    alpha_max: 0.16
+    position_factor: 1.0
+    brace_ratio: 0.8
+  expect:
+    warnings:
+    - coefficient_floor
+    - flat_brace
+    results:
+      angle_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      brace_spacing:
+        value: 12.0
+        unit: m
+        rel_tol: 2.0e-06
+- id: L-8202-R1
+  title: Brace ratio above 2
+  kind: reject
+  source: GB 50981-2014 8.2.3 gives no factor above 2.00.
+  inputs:
+    largest_spacing: 12 m
+    function_factor: 1.0
+    category_factor: 1.0
+    alpha_max: 0.16
+    position_factor: 1.0
+    brace_ratio: 2.2
+  expect_error: out_of_scope
+- id: L-8202-R2
+  title: No position
+  kind: reject
+  source: 'GB 50981-2014 3.4.5: ζ2 is needed.'
+  inputs:
+    largest_spacing: 12 m
+    function_factor: 1.0
+    category_factor: 1.0
+    alpha_max: 0.16
+    elevation: 20 m
+  expect_error: missing_input
+- id: L-8202-R3
+  title: Service above the building
+  kind: reject
+  source: GB 50981-2014 3.4.5.
+  inputs:
+    largest_spacing: 12 m
+    function_factor: 1.0
+    category_factor: 1.0
+    alpha_max: 0.16
+    elevation: 50 m
+    building_height: 40 m
+  expect_error: invalid_value
