@@ -2,10 +2,10 @@
 // Everything comes from the catalog, the engine results in generated.json and the notes' front matter,
 // so a new calculation or note gets its image without touching this file.
 import {
-  calculations, groups, DOMAINS, domainOf, shortId, isOpen, hasPage, calcUrl, generatedFor, groupUrl, groupsOf, inGroup, domains,
+  calculations, date, groups, DOMAINS, domainOf, shortId, isOpen, hasPage, calcUrl, generatedFor, groupUrl, groupsOf, inGroup, domains,
   plainSymbol, quantity, num, unit, type Calculation, type Param, type Value,
 } from './catalog';
-import { months, monthUrl, monthName, monthCount } from './changelog';
+import { months, monthUrl, monthName, monthCount, changeDates, dayUrl, day } from './changelog';
 import { notes, noteUrl, noteRuns, longDate } from './notes';
 import { cardVersion, type Card, type CardRow } from './og';
 import { t, defaultLocale } from '../i18n';
@@ -112,9 +112,9 @@ async function build(): Promise<Map<string, Card>> {
   for (const d of domains()) {
     const items = calculations.filter((c) => domainOf(c) === d);
     cards.set(`/calculations/${d}/`, {
-      kicker: 'DOMAIN', title: `${DOMAINS[d].name} engineering calculations`,
+      kicker: 'DOMAIN', title: DOMAINS[d].title,
       strap: count(items), footer: fit(groupsOf(d).map((g) => groups[g].name)),
-      alt: `${DOMAINS[d].name} engineering calculations on CalcBasis: ${count(items)}.`,
+      alt: `${DOMAINS[d].title} on CalcBasis: ${count(items)}.`,
     });
     for (const g of groupsOf(d)) {
       const members = inGroup(d, g);
@@ -153,6 +153,10 @@ async function build(): Promise<Map<string, Card>> {
   for (const m of months) cards.set(monthUrl(m), {
     kicker: 'CHANGELOG', title: `Changelog, ${monthName(m)}`, strap: 'What changed, why, and whether results changed',
     footer: `${monthCount(m)} entries`, alt: `CalcBasis changelog for ${monthName(m)}.`,
+  });
+  for (const d of changeDates) cards.set(dayUrl(d), {
+    kicker: 'CHANGELOG', title: `Changelog, ${date(d)}`, strap: 'What changed, why, and whether results changed',
+    footer: `${day(d).count} ${day(d).count === 1 ? 'entry' : 'entries'}`, alt: `CalcBasis changelog for ${date(d)}.`,
   });
   return cards;
 }

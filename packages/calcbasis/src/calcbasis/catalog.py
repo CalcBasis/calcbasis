@@ -18,19 +18,16 @@ Every calculation also carries ``keywords`` (English and Chinese search terms, i
 for search) and, where a pack gives one, ``name_zh``; groups may carry ``name_zh``. These are additions
 within schema 2.
 
-``updated`` comes from git (the last commit that touched the source file or the case file; the time of
-generation for files with uncommitted changes), so ``--check`` does not compare it.
+``updated`` is the date of the newest entry in the calculation's change history. It does not come from git:
+in a shallow clone every older file seems to change in the oldest commit that was fetched.
 """
 
 from __future__ import annotations
 
 import argparse
-import datetime
 import importlib
-import inspect
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -89,81 +86,26 @@ def _add_symbol_latex(items: list[dict[str, Any]], table: dict[str, str]) -> Non
         _add_symbol_latex(item.get("row_fields", []), table)
 
 
-class _GitDates:
-    """Last-modified time of files, from git. Returns None outside a git checkout.
-
-    One pass over the status and the history covers every file, instead of two git calls per file.
-    """
-
-    def __init__(self, root: Path | None) -> None:
-        self.now = datetime.datetime.now(datetime.UTC).replace(microsecond=0).isoformat()
-        self.stamps: dict[Path, str] = {}
-        if root is None:
-            return
-        top = self._git(root, "rev-parse", "--show-toplevel")
-        # -c also lists files that a merge commit itself added or changed.
-        history = self._git(root, "log", "-c", "-z", "--format=%x01%cI", "--name-only")
-        status = self._git(root, "status", "--porcelain", "-z", "--no-renames", "--untracked-files=all")
-        if top is None or history is None or status is None:
-            return
-        base = Path(top.strip())
-        for commit in history.split("\x01")[1:]:
-            when, *names = (part.strip("\n") for part in commit.split("\0"))
-            stamp = datetime.datetime.fromisoformat(when).astimezone(datetime.UTC).isoformat()
-            for name in filter(None, names):
-                self.stamps.setdefault(base / name, stamp)
-        for entry in filter(None, status.split("\0")):
-            self.stamps[base / entry[3:]] = self.now
-
-    @staticmethod
-    def _git(root: Path, *args: str) -> str | None:
-        try:
-            done = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, timeout=60, check=False)
-        except (OSError, subprocess.SubprocessError):
-            return None
-        return done.stdout if done.returncode == 0 else None
-
-    def of(self, path: Path) -> str | None:
-        return self.stamps.get(path.resolve()) if path.is_file() else None
-
-    def latest(self, paths: list[Path]) -> str | None:
-        stamps = [stamp for stamp in (self.of(path) for path in paths) if stamp]
-        if not stamps:
-            return None
-        return max(stamps, key=datetime.datetime.fromisoformat)
-
-
-def _source_file(obj: Any) -> Path | None:
-    try:
-        found = inspect.getsourcefile(obj)
-    except TypeError:
-        return None
-    return Path(found) if found else None
-
-
 def build(
     registry: Registry | None = None,
     cases: list[Any] | None = None,
     cases_root: Path | None = None,
     presentation: dict[str, Any] | None = None,
-    planned_source: Path | None = None,
     changes: dict[str, list[dict[str, Any]]] | None = None,
 ) -> dict:
     """Assemble the catalog. ``cases`` are verification cases from :mod:`calcbasis.validation`.
 
-    ``presentation`` is the merged ``CATALOG_PRESENTATION`` of the packs; ``planned_source`` is the file
-    that registers the catalog-only entries (used for their ``updated`` date).
+    ``presentation`` is the merged ``CATALOG_PRESENTATION`` of the packs.
     """
     reg = registry or default_registry
     shown = presentation or {}
     per_calc: dict[str, dict[str, Any]] = shown.get("calculations", {})
     recorded = changes or {}
-    dates = _GitDates(cases_root)
     by_calc: dict[str, list[Any]] = {}
     for case in cases or []:
         by_calc.setdefault(case.calculation, []).append(case)
 
-    def present(entry: dict[str, Any], files: list[Path]) -> dict[str, Any]:
+    def present(entry: dict[str, Any]) -> dict[str, Any]:
         extra = per_calc.get(entry["id"], {})
         name_zh = reg.name_zh(entry["id"])
         if name_zh:
@@ -172,11 +114,11 @@ def build(
         for key in ("group", "slug", "guidance"):
             if extra.get(key):
                 entry[key] = extra[key]
-        updated = dates.latest(files)
-        if updated:
-            entry["updated"] = updated
+        history = recorded.get(entry["id"], [])
+        if history:
+            entry["updated"] = max(change["date"] for change in history)
         if changes is not None:
-            entry["changes"] = changelog.history(recorded.get(entry["id"], []))
+            entry["changes"] = changelog.history(history)
         return extra
 
     entries: list[dict[str, Any]] = []
@@ -192,8 +134,7 @@ def build(
         if have and cases_root is not None:
             verification["file"] = have[0].path.resolve().relative_to(cases_root.resolve()).as_posix()
         entry["verification"] = verification
-        files = [path for path in (_source_file(calc.formula), have[0].path if have else None) if path]
-        extra = present(entry, files)
+        extra = present(entry)
         latex = list(extra.get("formulas_latex", []))
         entry["formulas"] = [
             {"text": text, "latex": latex[i] if i < len(latex) else ""} for i, text in enumerate(entry["formulas"])
@@ -214,7 +155,7 @@ def build(
         entries.append(entry)
     for planned in reg.planned():
         entry = planned.describe()
-        present(entry, [planned_source] if planned_source else [])
+        present(entry)
         entries.append(entry)
     entries.sort(key=lambda e: e["id"])
     change_problems: list[str] = []
@@ -250,14 +191,6 @@ def finish(catalog: dict) -> dict:
         if "definition_fingerprint" in entry:
             lock[entry["id"]] = {"version": entry["version"], "fingerprint": entry.pop("definition_fingerprint")}
     return lock
-
-
-def without_dates(catalog: dict) -> dict:
-    """The catalog without the ``updated`` dates, which depend on git history and not on the code."""
-    return {
-        **catalog,
-        "calculations": [{k: v for k, v in entry.items() if k != "updated"} for entry in catalog["calculations"]],
-    }
 
 
 def problems(catalog: dict) -> list[str]:
@@ -484,7 +417,6 @@ def main(argv: list[str] | None = None) -> int:
 
     presentation: dict[str, Any] = {"groups": {}, "calculations": {}}
     changes: dict[str, list[dict[str, Any]]] = {}
-    planned_source = None
     for name in args.pack:
         module = importlib.import_module(name)
         extra = getattr(module, "CATALOG_PRESENTATION", None)
@@ -492,9 +424,6 @@ def main(argv: list[str] | None = None) -> int:
             presentation["groups"].update(extra.get("groups", {}))
             presentation["calculations"].update(extra.get("calculations", {}))
         changes.update(getattr(module, "CATALOG_CHANGES", {}))
-        planned_module = getattr(module, "planned", None)
-        if planned_module is not None and planned_source is None:
-            planned_source = _source_file(planned_module)
     cases = None
     if args.cases:
         from . import validation
@@ -504,7 +433,6 @@ def main(argv: list[str] | None = None) -> int:
         cases=cases,
         cases_root=Path.cwd(),
         presentation=presentation,
-        planned_source=planned_source,
         changes=changes,
     )
     found = problems(catalog)
@@ -526,7 +454,7 @@ def main(argv: list[str] | None = None) -> int:
             on_disk = json.loads(json_path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             on_disk = None
-        if on_disk is None or without_dates(on_disk) != without_dates(catalog):
+        if on_disk is None or on_disk != catalog:
             stale.append(str(json_path))
         if not markdown_path.exists() or markdown_path.read_text(encoding="utf-8") != render_markdown(catalog):
             stale.append(str(markdown_path))

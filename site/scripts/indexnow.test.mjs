@@ -29,7 +29,11 @@ test('sends added, removed and updated pages only', () => {
   });
 });
 
-test('leaves out pages that only carry the newest date of all calculations', () => {
+test('leaves out pages whose date was corrected to an earlier one', () => {
+  assert.deepEqual(changedPages({ [calc]: '2026-12-23T21:44:32.000Z' }, { [calc]: '2026-12-15T00:00:00.000Z' }), { added: [], updated: [], removed: [] });
+});
+
+test('leaves out pages that only carry the newest date of what they list', () => {
   const pages = ['/', '/calculations/', '/calculations/mechanical/', '/changelog/', '/changelog/2026-12/', '/errata/', '/notes/'];
   const at = (date) => Object.fromEntries(pages.map((p) => [site + p, date]));
   assert.deepEqual(changedPages(at('2026-12-01T00:00:00Z'), at('2026-12-02T00:00:00Z')), { added: [], updated: [], removed: [] });
