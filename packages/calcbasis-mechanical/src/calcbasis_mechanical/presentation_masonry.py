@@ -868,6 +868,48 @@ MASONRY_SYMBOLS = {
     "G_k": r"G_{k}",
     "F_Evk": r"F_{Evk}",
     "N_n": r"N_{n}",
+    "t_n": r"t_{n}",
+    "F_b": r"F_{b}",
+    "F_vs": r"F_{vs}",
+    "F_br": r"F_{br}",
+    "F_bl": r"F_{bl}",
+    "E_v": r"E_{v}",
+    "p_e": r"p_{e}",
+    "f_r": r"f_{r}",
+    "b_w": r"b_{w}",
+    "t_e": r"t_{e}",
+    "A_e": r"A_{e}",
+    "I_g": r"I_{g}",
+    "M_cr": r"M_{cr}",
+    "m_cr": r"m_{cr}",
+    "w_j": r"w_{j}",
+    "L_c": r"L_{c}",
+    "w_b": r"w_{b}",
+    "w_w": r"w_{w}",
+    "w_l": r"w_{l}",
+    "x_p": r"x_{p}",
+    "M_rm": r"M_{rm}",
+    "M_rs": r"M_{rs}",
+    "f_br": r"f_{br}",
+    "δ_a": r"\delta_{a}",
+    "f_s": r"f_{s}",
+    "w_2": r"w_{2}",
+    "R_a": r"R_{a}",
+    "m_v": r"m_{v}",
+    "F_vm": r"F_{vm}",
+    "A_n": r"A_{n}",
+    "δ_w": r"\delta_{w}",
+    "δ_p": r"\delta_{p}",
+    "δ_s": r"\delta_{s}",
+    "A_st": r"A_{st}",
+    "h_e": r"h_{e}",
+    "p_g": r"p_{g}",
+    "e_v": r"e_{v}",
+    "l_be": r"l_{be}",
+    "B_am": r"B_{am}",
+    "B_as": r"B_{as}",
+    "B_v": r"B_{v}",
+    "c_e": r"c_{e}",
 }
 
 MASONRY = {
@@ -3798,6 +3840,159 @@ MASONRY = {
             r"A_s = \frac{\beta M - N_n r_p}{r_p f_{yt}}, \quad N_n = 1.0 G_k - 0.5 F_{Evk}",
             r"M = 1.3 M_{Ek} + 0.2 \cdot 1.4 M_{Wk}",
             r"\beta = \frac{\theta}{\sin\theta}, \quad \theta = \pi - \frac{\sin\theta}{a_c}, \quad a_c = \frac{M}{\varphi_0 r_p A f - N_n r_p}",
+        ],
+    },
+    "mechanical/J-1111": {
+        "group": "masonry-material",
+        "slug": "j-1111-us-masonry-working-stresses",
+        "featured_case": "J-1111-V1",
+        "guidance": (
+            "Start with the strength the manual assumes for the units, unless prism tests give more. The "
+            "axial stress is the smallest of the numbers, because the manual keeps a wide margin for "
+            "walls that lean or are loaded off centre."
+        ),
+        "formulas_latex": [
+            r"F_a = 0.20 f'_m R, \quad R = 1 - \left(\frac{h}{40 t_n}\right)^3",
+            r"F_b = \frac{f'_m}{3}, \quad F_v = 1.0\sqrt{f'_m}, \quad F_{vs} = 3.0\sqrt{f'_m}, \quad f_r = 2.5\sqrt{f'_m} \text{ (psi)}",
+            r"p_e = \frac{n}{2 \frac{F_s}{F_b}\left(n + \frac{F_s}{F_b}\right)}, \quad n = \frac{E_s}{E_m}, \quad E_m = 1000 f'_m",
+        ],
+    },
+    "mechanical/J-1112": {
+        "group": "masonry-material",
+        "slug": "j-1112-hollow-block-wall-section",
+        "featured_case": "J-1112-V1",
+        "guidance": (
+            "Use the net area for weight from above and for shear along the wall, and the moment of "
+            "inertia for deflection before the wall cracks. More grout helps the area much more than the "
+            "stiffness, because the shells already lie at the edges."
+        ),
+        "formulas_latex": [
+            r"t_e = \frac{2 t_s S + b_w (t - 2 t_s)}{S}, \quad A_e = t_e \text{ per unit length}",
+            r"I_g = \frac{b t^3 - (b - b_w)(t - 2 t_s)^3}{12}, \quad b = \min(S, 6 t_{nom}, 48\ \text{in})",
+            r"M_{cr} = \frac{2 I_g f_r}{t}, \quad f_r = 2.5 \sqrt{f'_m} \text{ (psi)}",
+        ],
+    },
+    "mechanical/J-1409": {
+        "group": "masonry-buildings",
+        "slug": "j-1409-masonry-movement-joint-spacing",
+        "featured_case": "J-1409-V1",
+        "guidance": (
+            "Clay brick grows and concrete blocks shrink, so a facing of brick on a wall of blocks needs "
+            "joints of both kinds and ties that can move. Steel in the bed joints does not stop cracks in "
+            "blocks but keeps them fine, and so the joints may be further apart."
+        ),
+        "formulas_latex": [
+            r"\text{brick: } W_x = (0.0003 + 0.0000072\, T_d) L, \quad w_j = 2 W_x",
+            r"\text{blocks: } L_c = \min(r H, L_t), \quad r = 2,\ 3 \text{ or } 4",
+            r"\text{blocks out of sight: } L_c = \min(4H, 100\ \text{ft})",
+        ],
+    },
+    "mechanical/J-3102": {
+        "group": "masonry-lintels",
+        "slug": "j-3102-us-reinforced-masonry-lintel",
+        "featured_case": "J-3102-V1",
+        "guidance": (
+            "First decide whether an arch can form. If the opening is near a corner or a joint in the "
+            "wall, or a floor rests low above it, take the whole wall. Choose the depth so that no shear "
+            "steel is needed, because stirrups in masonry are hard to place."
+        ),
+        "formulas_latex": [
+            r"\text{triangle under an arch: } W = \frac{w_w L^2}{4}, \quad M = \frac{w_b L^2}{8} + \frac{W L}{6}",
+            r"M_{rm} = \frac{F_b k j b d^2}{2}, \quad M_{rs} = F_s A_s j d",
+            r"f_v = \frac{V}{b d} \le F_v, \quad f_{br} = \frac{2V}{l_b b}",
+            r"\Delta = \Delta_{live} + 3 \Delta_{dead} \le \min(L/600,\ 0.3\ \text{in})",
+        ],
+    },
+    "mechanical/J-3601": {
+        "group": "masonry-reinforced",
+        "slug": "j-3601-reinforced-masonry-section-bending",
+        "featured_case": "J-3601-V1",
+        "guidance": (
+            "With more steel than the balanced share the masonry governs, and further bars help little. A "
+            "deeper section or two bars in each cell, one near each face, then does more."
+        ),
+        "formulas_latex": [
+            r"k = \sqrt{(np)^2 + 2np} - np, \quad j = 1 - \frac{k}{3}, \quad p = \frac{A_s}{b d}",
+            r"M_{rm} = \frac{F_b k j b d^2}{2}, \quad M_{rs} = F_s A_s j d",
+            r"\begin{aligned} kd > t_s: \quad k &= \frac{np + r^2/2}{np + r}, \quad r = \frac{t_s}{d} \\ j &= \frac{6 - 6r + 2r^2 + r^3/(2np)}{6 - 3r} \\ M_{rm} &= F_b \left(1 - \frac{r}{2k}\right) b t_s j d \end{aligned}",
+        ],
+    },
+    "mechanical/J-3602": {
+        "group": "masonry-reinforced",
+        "slug": "j-3602-reinforced-masonry-wall-wind",
+        "featured_case": "J-3602-V1",
+        "guidance": (
+            "A bar in the middle of the wall works for wind from both sides but has only half the "
+            "thickness as depth. In thick walls two bars near the faces of each grouted cell are worth "
+            "more. Look at the axial stress first: if it is above a quarter of the allowed one, a thicker "
+            "wall is better than more steel."
+        ),
+        "formulas_latex": [
+            r"R_a = \frac{w h}{2} \pm \frac{P e}{h}, \quad x = \frac{R_a}{w}, \quad M = \frac{S R_a^2}{2w}",
+            r"\frac{f_a}{F_a} + \frac{M}{M_{rm}} \le 1, \quad \frac{M}{M_{rs}} \le 1",
+            r"f_a = \frac{P + w_2 (h - x)}{A_e}, \quad F_a = 0.2 f'_m \left(1 - \left(\frac{h}{40 t_n}\right)^3\right)",
+            r"\frac{h}{t_n} > 24: \quad \Delta = \frac{5 h^2}{48 E_m}\left(\frac{\min(M_h, M_{cr})}{I_g} + \frac{\max(0, M_h - M_{cr})}{I_{cr}}\right)",
+        ],
+    },
+    "mechanical/J-3603": {
+        "group": "masonry-reinforced",
+        "slug": "j-3603-us-masonry-shear-wall",
+        "featured_case": "J-3603-V1",
+        "guidance": (
+            "Squat walls may take more stress than slender ones, so one long wall is worth more than "
+            "several short piers of the same total length. Find the share of each pier with "
+            "mechanical/J-3604 first."
+        ),
+        "formulas_latex": [
+            r"f_v = \frac{V}{t_e d}, \quad m_v = \frac{M}{V d} = \frac{h}{d} \text{ or } \frac{h}{2d}",
+            r"\begin{aligned} m_v < 1: \quad F_{vm} &= \tfrac{1}{3}(4 - m_v)\sqrt{f'_m} \le 80 - 45 m_v \\ F_{vs} &= \tfrac{1}{2}(4 - m_v)\sqrt{f'_m} \le 120 - 45 m_v \text{ (psi)} \end{aligned}",
+            r"m_v \ge 1: \quad F_{vm} = \sqrt{f'_m} \le 35, \quad F_{vs} = 1.5\sqrt{f'_m} \le 75 \text{ (psi)}",
+            r"A_n = \frac{A_v}{s} = \frac{V}{F_s d}",
+        ],
+    },
+    "mechanical/J-3604": {
+        "group": "masonry-reinforced",
+        "slug": "j-3604-shear-wall-opening-rigidity",
+        "featured_case": "J-3604-V1",
+        "guidance": (
+            "Only the ratio between walls matters when a stiff floor shares out the wind, so the strength "
+            "of the masonry may be the same rough value for all. Check the pier with the largest share "
+            "for shear, but look at slender piers too, because bending can govern there."
+        ),
+        "formulas_latex": [
+            r"\text{held top: } \delta = \frac{V}{E_m t_e}\left[\left(\frac{h}{d}\right)^3 + 3\frac{h}{d}\right]",
+            r"\text{free top: } \delta = \frac{V}{E_m t_e}\left[4\left(\frac{h}{d}\right)^3 + 3\frac{h}{d}\right]",
+            r"\Delta = \delta_w - \delta_s + \delta_p, \quad \delta_p = \frac{1}{\sum 1/\delta_i}, \quad s_{max} = \frac{\delta_p}{\min \delta_i}",
+        ],
+    },
+    "mechanical/J-3605": {
+        "group": "masonry-reinforced",
+        "slug": "j-3605-us-masonry-column-pilaster",
+        "featured_case": "J-3605-V1",
+        "guidance": (
+            "Bring the load to the middle of the column with a seat plate if you can, since the "
+            "eccentricity costs more than the load itself. A wall that spans between pilasters hands them "
+            "all its wind, so take the wind on a full bay."
+        ),
+        "formulas_latex": [
+            r"\frac{f_a}{F_a} + \frac{f_b}{F_b} \le 1, \quad f_a = \frac{P}{b t + (n-1) A_s}",
+            r"F_a = (0.18 f'_m + 0.65 p_g \cdot 0.4 f_y) R, \quad R = 1 - \left(\frac{h_e}{40 t_n}\right)^3",
+            r"e_v \le \frac{t}{6}: f_b = \frac{6M}{b t^2}; \quad \text{else } f_b = \frac{2M}{b d^2 j k}, \quad f_s = \frac{M}{A_{st} j d}",
+        ],
+    },
+    "mechanical/J-3606": {
+        "group": "masonry-reinforced",
+        "slug": "j-3606-us-masonry-anchor-bolt",
+        "featured_case": "J-3606-V1",
+        "guidance": (
+            "The masonry mostly governs in tension, and its strength grows with the square of the "
+            "embedment, so a longer bolt helps more than a thicker one. At the top of a wall the distance "
+            "to the face is the edge distance that counts."
+        ),
+        "formulas_latex": [
+            r"B_a = \min\left(0.5 \pi l^2 \sqrt{f'_m},\ 0.2 A_b f_y\right), \quad l = \min(l_b, l_{be})",
+            r"B_v = c_e \min\left(350 \sqrt[4]{f'_m A_b},\ 0.12 A_b f_y\right)",
+            r"c_e = \frac{l_{be} - 1.5}{12 d_b - 1.5} \le 1, \quad u = \frac{b_a}{B_a} + \frac{b_v}{B_v} \text{ (lb, in, psi)}",
         ],
     },
 }

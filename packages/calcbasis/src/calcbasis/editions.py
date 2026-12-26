@@ -436,6 +436,21 @@ EDITIONS: tuple[Edition, ...] = (
         note="The first generation is to be withdrawn by 30 March 2028. Until then, follow the edition and the "
         "National Annex in force in your country.",
     ),
+    Edition(
+        "TM 5-809-3 (1992)",
+        r"\bTM 5-809-3\b",
+        "UFC 3-301-01 (2023, Change 3), which follows the IBC and TMS 402 for masonry",
+        "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_301_01_2010.pdf",
+        "2026-12-26",
+        note="The manual was issued again as UFC 3-310-05A in 2005, which UFC 3-301-01 replaced in 2010.",
+    ),
+    Edition(
+        "TPI 1-1985",
+        r"\bTPI 1-1985\b",
+        "ANSI/TPI 1-2022",
+        "https://trussplateinstitute.squarespace.com/tpi1-update",
+        "2026-12-26",
+    ),
     # International
     *_iso(
         "2026-12-23",

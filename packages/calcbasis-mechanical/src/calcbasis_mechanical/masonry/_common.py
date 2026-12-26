@@ -1131,3 +1131,85 @@ def ring_section(outer: float, wall: float) -> tuple[float, float, float]:
         math.sqrt(outer**2 + inner**2) / 4.0,
         (outer**2 + inner**2) / (8.0 * outer),
     )
+
+
+# ---- American reinforced masonry by working stresses, from a manual of 1992 ----
+tm5809 = _read(
+    "TM 5-809-3 (October 1992), Masonry structural design for buildings",
+    "Departments of the Army, the Navy and the Air Force (USA)",
+    1992,
+    "https://www.wbdg.org/FFC/ARMYCOE/COETM/ARCHIVES/tm_5_809_3.pdf",
+)
+US_SCOPE = (
+    "Follows an American manual of 1992 with working stresses, based on ACI 530-88. Current American design follows "
+    "TMS 402, so use the result to understand or check old work, not for a new design."
+)
+PSI = 0.006894757293168  # MPa
+US_STEEL_MODULUS = 29.0e6 * PSI
+US_STEEL_STRESS = 24.0e3 * PSI  # Grade 60 bars, Table 5-8
+US_WIND = 1.33  # equations 6-14 and 6-16, 7-3 and 9-5
+US_STRENGTH = Param(
+    "masonry_strength",
+    "Compressive strength f'm of the masonry. The manual assumes 1350 psi for hollow and 1500 psi for solid units in "
+    "type M or S mortar and 1000 psi in type N mortar. At most 3500 psi.",
+    unit="MPa",
+    symbol="f_m",
+    hard_min=0.0,
+    hard_min_exclusive=True,
+    hard_max=24.14,
+)
+US_LOADS = Param(
+    "wind_or_earthquake",
+    "yes: the loads contain wind or an earthquake, so the allowable stresses rise by a third.",
+    kind="choice",
+    choices=("no", "yes"),
+    required=False,
+    default="no",
+    default_reason="the safe side",
+)
+
+
+def root_stress(strength: float, factor: float) -> float:
+    """factor·√f'm, a formula in psi, for a strength in MPa."""
+    return factor * math.sqrt(strength / PSI) * PSI
+
+
+def us_modulus(strength: float) -> float:
+    return min(1000.0 * strength, 3.0e6 * PSI)
+
+
+def us_flexure_stress(strength: float) -> float:
+    return min(strength / 3.0, 900.0 * PSI)
+
+
+def us_shear_stress(strength: float) -> float:
+    return min(root_stress(strength, 1.0), 50.0 * PSI)
+
+
+def us_rise(v) -> float:
+    return US_WIND if v["wind_or_earthquake"] == "yes" else 1.0
+
+
+def us_cracked(ratio: float, shell: float | None = None) -> tuple[float, float, float]:
+    """k, j and the factor c in M = c·F_m·b·d² for n·p and, for hollow units, the face shell over the depth."""
+    k = math.sqrt(ratio**2 + 2.0 * ratio) - ratio
+    if shell is None or k <= shell:
+        return k, 1.0 - k / 3.0, k * (1.0 - k / 3.0) / 2.0
+    k = (ratio + 0.5 * shell**2) / (ratio + shell)
+    j = (6.0 - 6.0 * shell + 2.0 * shell**2 + shell**3 / (2.0 * ratio)) / (6.0 - 3.0 * shell)
+    return k, j, (1.0 - shell / (2.0 * k)) * shell * j
+
+
+def us_cracked_inertia(
+    width: float, depth: float, steel: float, modular: float, k: float, shell: float | None
+) -> float:
+    axis = k * depth
+    below = 0.0 if shell is None else max(0.0, axis - shell)
+    return width * (axis**3 - below**3) / 3.0 + modular * steel * (depth - axis) ** 2
+
+
+def block_wall(thickness: float, shell: float, web: float, spacing: float, width: float) -> tuple[float, float]:
+    """Equivalent solid thickness of a wall of hollow blocks, and the inertia of a strip of the given width."""
+    hollow = thickness - 2.0 * shell
+    solid = (2.0 * shell * spacing + web * hollow) / spacing
+    return solid, (width * thickness**3 - max(0.0, width - web) * hollow**3) / 12.0
