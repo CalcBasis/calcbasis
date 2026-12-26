@@ -6,7 +6,7 @@ import math
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import en1995
+from ._common import EC5_SCOPE, en1995
 
 CALC_ID = "mechanical/J-7213"
 
@@ -160,7 +160,7 @@ register(
             "The whole force counts as lasting in the final slip. For a mix of loads use the lasting part for the creep.",
         ),
         limitations=(
-            "EC5_SCOPE",
+            EC5_SCOPE,
             "The density is the mean one here, not the characteristic one.",
             "For members that creep differently k_def of the joint is 2·√(k_def,1·k_def,2).",
         ),

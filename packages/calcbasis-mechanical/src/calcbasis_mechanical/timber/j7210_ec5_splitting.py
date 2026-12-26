@@ -6,7 +6,7 @@ import math
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import GAMMA_JOINT, K_MOD, en1995, scope_error
+from ._common import EC5_SCOPE, GAMMA_JOINT, K_MOD, en1995, scope_error
 
 CALC_ID = "mechanical/J-7210"
 
@@ -110,7 +110,7 @@ register(
             "For a hanger in the middle of a span each side carries half of the force across the grain.",
         ),
         limitations=(
-            "EC5_SCOPE",
+            EC5_SCOPE,
             "The formula does not see the length of the joint along the grain or a joint near the end of a beam. Take care there.",
         ),
         sources=(en1995("8.1.4", "Equations 8.2 to 8.5."),),

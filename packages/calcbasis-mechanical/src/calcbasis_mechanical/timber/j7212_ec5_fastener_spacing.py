@@ -6,7 +6,7 @@ import math
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import FASTENER_D, GRAIN_ANGLE, en1995, missing
+from ._common import EC5_SCOPE, FASTENER_D, GRAIN_ANGLE, en1995, missing
 
 CALC_ID = "mechanical/J-7212"
 
@@ -113,19 +113,24 @@ register(
             Output("unloaded_edge", "Least distance to an unloaded edge.", "mm", "a_4c"),
         ),
         formulas=(
-            "nails, ρ_k ≤ 420: a_1 = (5 + 5·cos α)·d, from 5 mm (5 + 7·cos α)·d, a_2 = 5·d, a_3t = (10 + 5·cos α)·d, a_3c = 10·d, a_4t = (5 + 2·sin α)·d, from 5 mm (5 + 5·sin α)·d, a_4c = 5·d",
-            "nails, ρ_k > 420: 7 + 8·cos α, 7, 15 + 5·cos α, 15, 7 + 2·sin α or 7 + 5·sin α, 7",
-            "nails, predrilled: 4 + cos α, 3 + sin α, 7 + 5·cos α, 7, 3 + 2·sin α or 3 + 4·sin α, 3",
-            "bolts: 4 + cos α, 4, max(7·d, 80 mm), max(4, 1 + 6·sin α), max(3, 2 + 2·sin α), 3",
-            "dowels: 3 + 2·cos α, 3, max(7·d, 80 mm), max(a_3t·sin α, 3·d), max(3, 2 + 2·sin α), 3",
-            "screws under pull: 7, 5, end 10, edge 4",
+            "nails, ρ_k ≤ 420: a_1 = (5 + 5·cos α)·d, from 5 mm (5 + 7·cos α)·d, a_2 = 5·d",
+            "a_3t = (10 + 5·cos α)·d, a_3c = 10·d, a_4c = 5·d",
+            "a_4t = (5 + 2·sin α)·d, from 5 mm (5 + 5·sin α)·d",
+            "nails, ρ_k > 420: a_1 = (7 + 8·cos α)·d, a_2 = 7·d, a_3t = (15 + 5·cos α)·d",
+            "a_3c = 15·d, a_4t = (7 + 2·sin α)·d, from 5 mm (7 + 5·sin α)·d, a_4c = 7·d",
+            "nails, predrilled: a_1 = (4 + cos α)·d, a_2 = (3 + sin α)·d, a_3t = (7 + 5·cos α)·d",
+            "a_3c = 7·d, a_4t = (3 + 2·sin α)·d, from 5 mm (3 + 4·sin α)·d, a_4c = 3·d",
+            "bolts: a_1 = (4 + cos α)·d, a_2 = 4·d, a_3c = max(4, 1 + 6·sin α)·d",
+            "dowels: a_1 = (3 + 2·cos α)·d, a_2 = 3·d, a_3c = max(a_3t·sin α, 3·d)",
+            "both: a_3t = max(7·d, 80 mm), a_4t = max(3, 2 + 2·sin α)·d, a_4c = 3·d",
+            "screws under pull: a_1 = 7·d, a_2 = 5·d, ends 10·d, edges 4·d",
         ),
         assumptions=(
             "The angle is the acute one between the force and the grain; the end or edge that the force points to is the loaded one.",
             "For screws under pull the end and edge distances go to the centre of the thread.",
         ),
         limitations=(
-            "EC5_SCOPE",
+            EC5_SCOPE,
             "Plywood has smaller edges for nails (8.3.1.3).",
             "Timber above 500 kg/m³ always needs predrilled holes.",
         ),

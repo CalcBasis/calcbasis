@@ -1082,12 +1082,17 @@ TIMBER = {
             "number of fasteners."
         ),
         "formulas_latex": [
-            r"\text{nails, } \rho_k \le 420: a_1 = (5 + 5\cos\alpha)d, \text{ from 5 mm } (5 + 7\cos\alpha)d, \; a_2 = 5d, \; a_{3t} = (10 + 5\cos\alpha)d, \; a_{3c} = 10d, \; a_{4t} = (5 + 2\sin\alpha)d, \text{ from 5 mm } (5 + 5\sin\alpha)d, \; a_{4c} = 5d",
-            r"\text{nails, } \rho_k > 420: \; 7 + 8\cos\alpha,\; 7,\; 15 + 5\cos\alpha,\; 15,\; 7 + 2\sin\alpha \text{ or } 7 + 5\sin\alpha,\; 7",
-            r"\text{nails, predrilled: } 4 + \cos\alpha,\; 3 + \sin\alpha,\; 7 + 5\cos\alpha,\; 7,\; 3 + 2\sin\alpha \text{ or } 3 + 4\sin\alpha,\; 3",
-            r"\text{bolts: } 4 + \cos\alpha,\; 4,\; \max(7d, 80 \text{ mm}),\; \max(4, 1 + 6\sin\alpha),\; \max(3, 2 + 2\sin\alpha),\; 3",
-            r"\text{dowels: } 3 + 2\cos\alpha,\; 3,\; \max(7d, 80 \text{ mm}),\; \max(a_{3t}\sin\alpha, 3d),\; \max(3, 2 + 2\sin\alpha),\; 3",
-            r"\text{screws under pull: } 7,\; 5,\; \text{end } 10,\; \text{edge } 4",
+            r"\text{nails, } \rho_k \le 420: a_1 = (5 + 5\cos\alpha)d, \text{ from 5 mm } (5 + 7\cos\alpha)d, \; a_2 = 5d",
+            r"a_{3t} = (10 + 5\cos\alpha)d, \quad a_{3c} = 10d, \quad a_{4c} = 5d",
+            r"a_{4t} = (5 + 2\sin\alpha)d, \text{ from 5 mm } (5 + 5\sin\alpha)d",
+            r"\text{nails, } \rho_k > 420: a_1 = (7 + 8\cos\alpha)d, \; a_2 = 7d, \; a_{3t} = (15 + 5\cos\alpha)d",
+            r"a_{3c} = 15d, \; a_{4t} = (7 + 2\sin\alpha)d, \text{ from 5 mm } (7 + 5\sin\alpha)d, \; a_{4c} = 7d",
+            r"\text{nails, predrilled: } a_1 = (4 + \cos\alpha)d, \; a_2 = (3 + \sin\alpha)d, \; a_{3t} = (7 + 5\cos\alpha)d",
+            r"a_{3c} = 7d, \; a_{4t} = (3 + 2\sin\alpha)d, \text{ from 5 mm } (3 + 4\sin\alpha)d, \; a_{4c} = 3d",
+            r"\text{bolts: } a_1 = (4 + \cos\alpha)d, \; a_2 = 4d, \; a_{3c} = \max(4,\; 1 + 6\sin\alpha)d",
+            r"\text{dowels: } a_1 = (3 + 2\cos\alpha)d, \; a_2 = 3d, \; a_{3c} = \max(a_{3t}\sin\alpha,\; 3d)",
+            r"\text{both: } a_{3t} = \max(7d,\; 80 \text{ mm}), \; a_{4t} = \max(3,\; 2 + 2\sin\alpha)d, \; a_{4c} = 3d",
+            r"\text{screws under pull: } a_1 = 7d, \; a_2 = 5d, \text{ ends } 10d, \text{ edges } 4d",
         ],
     },
     "mechanical/J-7213": {

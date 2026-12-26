@@ -8,6 +8,7 @@ from calcbasis import Calculation, Output, Param, register
 
 from ._common import (
     AXIAL_K,
+    EC5_SCOPE,
     EFFECTIVE_NUMBER,
     FASTENER,
     FASTENER_D,
@@ -160,7 +161,7 @@ register(
             "The rope effect is a quarter of the withdrawal capacity, up to a share of the yield part: 15 % for smooth round nails, 25 % for square nails and bolts, 50 % for other nails, 100 % for screws and none for dowels.",
         ),
         limitations=(
-            "EC5_SCOPE",
+            EC5_SCOPE,
             "The characteristic value follows the standard; the design value is k_mod times it over γ_M.",
             "Nails need a penetration of at least 8 diameters, or 6 if they are not smooth.",
             "Check splitting (mechanical/J-7210), spacing (J-7212) and the members on their own.",

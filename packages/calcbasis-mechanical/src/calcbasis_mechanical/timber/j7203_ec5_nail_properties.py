@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import en1995, missing, on_line, scope_error
+from ._common import EC5_SCOPE, en1995, missing, on_line, scope_error
 
 CALC_ID = "mechanical/J-7203"
 
@@ -182,7 +182,7 @@ register(
         ),
         assumptions=("The nail has a head of at least 2 diameters when it holds a board.",),
         limitations=(
-            "EC5_SCOPE",
+            EC5_SCOPE,
             "Nails thicker than 8 mm follow the rules for bolts: mechanical/J-7206.",
             "Species that split easily, such as fir and Douglas fir, need twice the thickness or wider edges before holes can be left out.",
             "At least two nails are needed in a joint.",

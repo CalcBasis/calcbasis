@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import GAMMA_JOINT, K_MOD, RHO_K, en1995, missing, scope_error
+from ._common import EC5_SCOPE, GAMMA_JOINT, K_MOD, RHO_K, en1995, missing, scope_error
 
 CALC_ID = "mechanical/J-7204"
 
@@ -183,7 +183,7 @@ register(
             "The reduction for a short nail applies to the shank only.",
         ),
         limitations=(
-            "EC5_SCOPE",
+            EC5_SCOPE,
             "Smooth nails may not carry a permanent or long-term pull.",
             "Nails in end grain carry no pull at all.",
             "Spacing and edges are the same as for shear: mechanical/J-7212.",

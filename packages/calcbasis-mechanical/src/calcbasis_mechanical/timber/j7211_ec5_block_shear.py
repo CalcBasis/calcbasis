@@ -6,7 +6,7 @@ import math
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import GAMMA_JOINT, K_MOD, en1995, missing
+from ._common import EC5_SCOPE, GAMMA_JOINT, K_MOD, en1995, missing
 
 CALC_ID = "mechanical/J-7211"
 
@@ -171,7 +171,7 @@ register(
             "The strengths are those of the timber member at the joint.",
         ),
         limitations=(
-            "EC5_SCOPE",
+            EC5_SCOPE,
             "Annex A is informative; National Annexes can ask for another method.",
             "The first areas follow the drawing in Figure A.1: with n fasteners in a row the length along one edge is n clear distances.",
         ),

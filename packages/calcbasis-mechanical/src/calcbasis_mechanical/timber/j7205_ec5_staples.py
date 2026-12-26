@@ -6,7 +6,7 @@ import math
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import GRAIN_ANGLE, RHO_K, en1995, on_line, scope_error
+from ._common import EC5_SCOPE, GRAIN_ANGLE, RHO_K, en1995, on_line, scope_error
 
 CALC_ID = "mechanical/J-7205"
 
@@ -135,7 +135,7 @@ register(
             "The holes are not predrilled.",
         ),
         limitations=(
-            "EC5_SCOPE",
+            EC5_SCOPE,
             "At least two staples are needed in a joint.",
             "For boards take the embedment strength from mechanical/J-7203.",
         ),

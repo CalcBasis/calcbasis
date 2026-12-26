@@ -8,6 +8,7 @@ from calcbasis import Calculation, Output, Param, register
 
 from ._common import (
     AXIAL_K,
+    EC5_SCOPE,
     EFFECTIVE_NUMBER,
     FASTENER,
     FASTENER_D,
@@ -154,7 +155,7 @@ register(
             "The rope effect has the same limits as in mechanical/J-7201.",
         ),
         limitations=(
-            "EC5_SCOPE",
+            EC5_SCOPE,
             "The characteristic value follows the standard; the design value is k_mod times it over γ_M.",
             "Check the steel plate on its own to EN 1993.",
             "Near a loaded end the timber around the group can tear out: use mechanical/J-7211.",

@@ -6,7 +6,7 @@ import math
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import GAMMA_JOINT, K_MOD, RHO_K, en1995, missing, scope_error
+from ._common import EC5_SCOPE, GAMMA_JOINT, K_MOD, RHO_K, en1995, missing, scope_error
 
 CALC_ID = "mechanical/J-7208"
 
@@ -234,7 +234,7 @@ register(
         ),
         assumptions=("Every screw takes the same share of the force along its axis.",),
         limitations=(
-            "EC5_SCOPE",
+            EC5_SCOPE,
             "Without head_diameter the head counts as held by steel; without tension_capacity the steel is not checked.",
             "Screws in compression can buckle; that is not covered.",
             "A smooth shank that reaches at least 4 diameters into the member at the point may count with its own diameter in shear.",

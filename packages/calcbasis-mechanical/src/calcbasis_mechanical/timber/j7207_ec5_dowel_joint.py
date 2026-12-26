@@ -8,6 +8,7 @@ from calcbasis import Calculation, Output, Param, register
 
 from ._common import (
     BOLT_WOOD,
+    EC5_SCOPE,
     GAMMA_JOINT,
     GRAIN_ANGLE,
     K_MOD,
@@ -165,7 +166,7 @@ register(
             "Dowels have no rope effect.",
         ),
         limitations=(
-            "EC5_SCOPE",
+            EC5_SCOPE,
             "The dowels fit tightly; holes in the timber are not larger than the dowel.",
             "Check the plate to EN 1993, tear-out with mechanical/J-7211 and splitting with J-7210.",
             "Other distances are in mechanical/J-7212.",

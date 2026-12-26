@@ -6,7 +6,7 @@ import math
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import BOLT_WOOD, GRAIN_ANGLE, RHO_K, TENSILE_K, bolts_in_row, ec5_embedment, en1995, missing
+from ._common import BOLT_WOOD, EC5_SCOPE, GRAIN_ANGLE, RHO_K, TENSILE_K, bolts_in_row, ec5_embedment, en1995, missing
 
 CALC_ID = "mechanical/J-7206"
 
@@ -156,7 +156,7 @@ register(
             "With a washer on one side and a plate on the other the smaller one counts.",
         ),
         limitations=(
-            "EC5_SCOPE",
+            EC5_SCOPE,
             "For plywood the embedment strength is 0.11·(1 - 0.01·d)·ρ_k, for particleboard and OSB 50·d^-0.6·t^0.2.",
             "The axial capacity feeds the rope effect, of which bolts may use 25 % of the yield part.",
         ),
