@@ -1,0 +1,187 @@
+calculation: mechanical/Y-7008
+cases:
+- id: Y-7008-V1
+  title: Grey iron, 100 kg, 25 mm
+  kind: hand_calculation
+  source: 'Ten times 3.1235: 31.2 s, just above the 15 to 30 s that the source names for 100 kg.'
+  inputs:
+    rule: grey_iron
+    mass: 100 kg
+    thickness: 25 mm
+    head: 250 mm
+  expect:
+    no_warnings: true
+    results:
+      pouring_time:
+        value: 31.235024
+        unit: s
+        rel_tol: 1.0e-06
+      pour_rate:
+        value: 3.20153428
+        unit: kg/s
+        rel_tol: 1.0e-06
+      choke_area:
+        value: 258.181304
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: Y-7008-V2
+  title: Grey iron, 1000 kg, less fluid
+  kind: hand_calculation
+  source: Cube root of 1000 is 10; a spiral of 28 inches gives a factor of 0.7.
+  inputs:
+    rule: grey_iron
+    mass: 1000 kg
+    thickness: 40 mm
+    fluidity: 28 inch
+  expect:
+    no_warnings: true
+    results:
+      pouring_time:
+        value: 25.4688168
+        unit: s
+        rel_tol: 1.0e-06
+      pour_rate:
+        value: 39.2637007
+        unit: kg/s
+        rel_tol: 1.0e-06
+- id: Y-7008-X1
+  title: Grey iron in pounds and inches
+  kind: cross_check
+  source: The same rule in its older form, t = K·(0.95 + T/0.853)·√W with inches and pounds; the two forms round
+    differently.
+  inputs:
+    rule: grey_iron
+    mass: 200 lb
+    thickness: 0.75 inch
+  expect:
+    no_warnings: true
+    results:
+      pouring_time:
+        value: 25.8694974
+        unit: s
+        rel_tol: 0.005
+- id: Y-7008-V3
+  title: Steel, 100 kg
+  kind: hand_calculation
+  source: The logarithm of 100 is 2.
+  inputs:
+    rule: steel
+    mass: 100 kg
+  expect:
+    no_warnings: true
+    results:
+      pouring_time:
+        value: 16.429
+        unit: s
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 1.6429
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7008-V4
+  title: Ductile iron in a shell mould
+  kind: hand_calculation
+  source: '16 kg with walls of 10, 25 and more: 4 times 2.67.'
+  inputs:
+    rule: shell_ductile_iron
+    mass: 16 kg
+    thickness: 25 mm
+  expect:
+    no_warnings: true
+    results:
+      pouring_time:
+        value: 10.68
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-7008-V5
+  title: Tin bronze, 27 kg
+  kind: hand_calculation
+  source: Three times 2.80; bronze of 8800 kg/m³ through a choke under 200 mm.
+  inputs:
+    rule: tin_bronze
+    mass: 27 kg
+    density: 8800 kg/m**3
+    head: 200 mm
+    efficiency: 0.7
+  expect:
+    no_warnings: true
+    results:
+      pouring_time:
+        value: 8.4
+        unit: s
+        rel_tol: 1.0e-06
+      choke_area:
+        value: 263.459239
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: Y-7008-V6
+  title: Intricate casting above 450 kg
+  kind: hand_calculation
+  source: '512 kg and 30 mm: 8 times 1.4.'
+  inputs:
+    rule: thin_intricate
+    mass: 512 kg
+    thickness: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      pouring_time:
+        value: 11.2
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-7008-B1
+  title: Intricate casting, wall on the limit
+  kind: boundary
+  source: '8 kg and 3.5 mm: 2 times 1.68.'
+  inputs:
+    rule: thin_intricate
+    mass: 8 kg
+    thickness: 3.5 mm
+  expect:
+    no_warnings: true
+    results:
+      pouring_time:
+        value: 3.36
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-7008-B2
+  title: Grey iron where the rules meet
+  kind: boundary
+  source: At 450 kg the rule for light castings still holds, and the page warns of the jump.
+  inputs:
+    rule: grey_iron
+    mass: 450 kg
+    thickness: 20 mm
+  expect:
+    warnings:
+    - rules_meet
+    results:
+      pouring_time:
+        value: 58.9897168
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-7008-R1
+  title: Intricate casting of 2 t
+  kind: reject
+  source: The rule ends at 1000 kg.
+  inputs:
+    rule: thin_intricate
+    mass: 2000 kg
+    thickness: 20 mm
+  expect_error: out_of_scope
+- id: Y-7008-R2
+  title: Grey iron without a thickness
+  kind: reject
+  source: The rule needs the wall.
+  inputs:
+    rule: grey_iron
+    mass: 100 kg
+  expect_error: missing_input
+- id: Y-7008-R3
+  title: Steel casting of 200 t
+  kind: reject
+  source: The logarithm has eaten up the factor.
+  inputs:
+    rule: steel
+    mass: 200000 kg
+  expect_error: out_of_scope

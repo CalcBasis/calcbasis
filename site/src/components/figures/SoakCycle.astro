@@ -1,0 +1,13 @@
+---
+/** Temperature of a furnace load over time. Slots: T1, T2 (range), th (heating up), ts (holding), ta (temper). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 276" role="img" aria-label="The load heats up, is held in the range of temperature, is quenched and then tempered.">
+  <Defs />
+  <path d="M50 24 V220 H435" fill="none" stroke="#14232b" stroke-width="2" /><path d="M50 62 H250 M50 84 H250" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><path d="M50 214 C86 120 110 74 146 73 H232 C236 130 240 190 246 210 H286 C304 168 310 156 326 154 H396 C408 172 420 196 432 206" fill="none" stroke="#b93a0a" stroke-width="2.5" /><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M146 78 V252 M232 78 V252 M326 160 V252 M396 160 V252" stroke-dasharray="4 4" /><line x1="52" y1="244" x2="144" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="148" y1="244" x2="230" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="328" y1="244" x2="394" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.T1} x={42} y={90} anchor="end" /><Sym s={l.T2} x={42} y={64} anchor="end" /><Sym s={l.th} x={98} y={264} anchor="middle" /><Sym s={l.ts} x={190} y={264} anchor="middle" /><Sym s={l.ta} x={361} y={264} anchor="middle" /></g>
+  <g class="note"><text x="190" y="52" text-anchor="middle">hold</text><text x="252" y="150">quench</text><text x="361" y="144" text-anchor="middle">temper</text><text x="430" y="236" text-anchor="end"></text></g>
+</svg>

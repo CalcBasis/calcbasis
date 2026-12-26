@@ -1,0 +1,198 @@
+calculation: mechanical/Y-6007
+cases:
+- id: Y-6007-V1
+  title: Case study of Marinković and Janković
+  kind: published
+  source: The paper prints a height of 2.9 mm, a ratio of 4.4 (4.476 cut off) and a width of 12.7 mm; the designer
+    chose 3 and 12 mm.
+  inputs:
+    part_diameter: 183 mm
+    part_height: 48 mm
+    part_mass: 4 kg
+    shape_complexity: 4
+    billet_diameter: 70 mm
+  expect:
+    no_warnings: true
+    results:
+      land_height:
+        value: 2.9
+        unit: mm
+        rel_tol: 0.02
+      land_ratio:
+        value: 4.4
+        unit: '1'
+        rel_tol: 0.02
+      land_width:
+        value: 12.7
+        unit: mm
+        rel_tol: 0.02
+- id: Y-6007-V2
+  title: The same part with metal in the gutter
+  kind: hand_calculation
+  source: Powers by logarithms; the flash as the difference of two discs, and 60 mm² of gutter around it.
+  inputs:
+    part_diameter: 183 mm
+    part_height: 48 mm
+    part_mass: 4 kg
+    shape_complexity: 4
+    billet_diameter: 70 mm
+    gutter_section: 60 mm**2
+  expect:
+    no_warnings: true
+    results:
+      land_height:
+        value: 2.88842387
+        unit: mm
+        rel_tol: 1.0e-06
+      land_width:
+        value: 12.9282315
+        unit: mm
+        rel_tol: 1.0e-06
+      land_ratio:
+        value: 4.47587753
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_complexity:
+        value: 96.9386811
+        unit: '1'
+        rel_tol: 1.0e-06
+      teterin_height:
+        value: 3.0448021
+        unit: mm
+        rel_tol: 1.0e-06
+      teterin_width:
+        value: 12.3792194
+        unit: mm
+        rel_tol: 1.0e-06
+      flash_mass:
+        value: 0.489476107
+        unit: kg
+        rel_tol: 1.0e-06
+      flash_share:
+        value: 12.2369027
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6007-V3
+  title: Heavy flat part
+  kind: hand_calculation
+  source: 45 kg, 400 mm wide, plain shape.
+  inputs:
+    part_diameter: 400 mm
+    part_height: 80 mm
+    part_mass: 45 kg
+    shape_complexity: 2
+    billet_diameter: 180 mm
+  expect:
+    no_warnings: true
+    results:
+      land_height:
+        value: 6.75779279
+        unit: mm
+        rel_tol: 1.0e-06
+      land_width:
+        value: 16.8506761
+        unit: mm
+        rel_tol: 1.0e-06
+      land_ratio:
+        value: 2.49351772
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_complexity:
+        value: 53.2718317
+        unit: '1'
+        rel_tol: 1.0e-06
+      teterin_height:
+        value: 6.57378661
+        unit: mm
+        rel_tol: 1.0e-06
+      teterin_width:
+        value: 16.3728344
+        unit: mm
+        rel_tol: 1.0e-06
+      flash_mass:
+        value: 1.17063699
+        unit: kg
+        rel_tol: 1.0e-06
+      flash_share:
+        value: 2.60141553
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6007-B1
+  title: Small part outside the data
+  kind: boundary
+  source: 0.5 kg and a diameter hardly above the height.
+  inputs:
+    part_diameter: 60 mm
+    part_height: 50 mm
+    part_mass: 0.5 kg
+    shape_complexity: 1
+    billet_diameter: 45 mm
+  expect:
+    warnings:
+    - outside_data
+    results:
+      land_height:
+        value: 1.37899787
+        unit: mm
+        rel_tol: 1.0e-06
+      land_width:
+        value: 7.64620605
+        unit: mm
+        rel_tol: 1.0e-06
+      land_ratio:
+        value: 5.54475551
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_complexity:
+        value: 32.6323926
+        unit: '1'
+        rel_tol: 1.0e-06
+      teterin_height:
+        value: 1.49240105
+        unit: mm
+        rel_tol: 1.0e-06
+      teterin_width:
+        value: 8.59274284
+        unit: mm
+        rel_tol: 1.0e-06
+      flash_mass:
+        value: 0.0175902725
+        unit: kg
+        rel_tol: 1.0e-06
+      flash_share:
+        value: 3.5180545
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6007-B2
+  title: More mass than the part can hold
+  kind: boundary
+  source: A full cylinder of 100 by 20 mm weighs 1.23 kg.
+  inputs:
+    part_diameter: 100 mm
+    part_height: 20 mm
+    part_mass: 2 kg
+    shape_complexity: 1.5
+    billet_diameter: 60 mm
+  expect:
+    warnings:
+    - mass_too_large
+    results:
+      land_height:
+        value: 2.51953572
+        unit: mm
+        rel_tol: 1.0e-06
+      land_width:
+        value: 11.2107617
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-6007-R1
+  title: No height
+  kind: reject
+  source: The part must have a height.
+  inputs:
+    part_diameter: 183 mm
+    part_height: 0 mm
+    part_mass: 4 kg
+    shape_complexity: 4
+    billet_diameter: 70 mm
+  expect_error: out_of_scope

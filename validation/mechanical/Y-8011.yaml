@@ -1,0 +1,256 @@
+calculation: mechanical/Y-8011
+cases:
+- id: Y-8011-V1
+  title: 6061-T6 plate of 12 mm in air
+  kind: published
+  source: 'Read from tables II, IV, VI and VII of MIL-H-6088G: 960 to 1075 °F, 60 min, 15 s, then 18 h at 310 to
+    330 °F.'
+  inputs:
+    alloy_temper: 6061-T6
+    thickness: 12 mm
+    quench_delay: 8 s
+  expect:
+    warnings:
+    - narrow_band
+    results:
+      solution_low:
+        value: 515.555556
+        unit: degC
+        rel_tol: 1.0e-06
+      solution_high:
+        value: 579.444444
+        unit: degC
+        rel_tol: 1.0e-06
+      soak_time:
+        value: 60.0
+        unit: min
+        rel_tol: 1.0e-06
+      largest_quench_delay:
+        value: 15.0
+        unit: s
+        rel_tol: 1.0e-06
+      ageing_low:
+        value: 154.444444
+        unit: degC
+        rel_tol: 1.0e-06
+      ageing_high:
+        value: 165.555556
+        unit: degC
+        rel_tol: 1.0e-06
+      ageing_time:
+        value: 18.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: Y-8011-V2
+  title: 7075-T73 plate of 50 mm in salt
+  kind: published
+  source: 'Read from tables II, IV, VI and VII of MIL-H-6088G: 105 min in salt; 6 to 8 h at 215 to 235 °F, then
+    24 to 30 h at 315 to 335 °F.'
+  inputs:
+    alloy_temper: 7075-T73_sheet_plate
+    thickness: 50 mm
+    heating: salt_bath
+  expect:
+    warnings:
+    - melting_risk
+    - narrow_band
+    results:
+      solution_low:
+        value: 460.0
+        unit: degC
+        rel_tol: 1.0e-06
+      solution_high:
+        value: 498.888889
+        unit: degC
+        rel_tol: 1.0e-06
+      soak_time:
+        value: 105.0
+        unit: min
+        rel_tol: 1.0e-06
+      ageing_low:
+        value: 101.666667
+        unit: degC
+        rel_tol: 1.0e-06
+      ageing_high:
+        value: 112.777778
+        unit: degC
+        rel_tol: 1.0e-06
+      ageing_time:
+        value: 6.0
+        unit: h
+        rel_tol: 1.0e-06
+      ageing_time_max:
+        value: 8.0
+        unit: h
+        rel_tol: 1.0e-06
+      second_low:
+        value: 157.222222
+        unit: degC
+        rel_tol: 1.0e-06
+      second_high:
+        value: 168.333333
+        unit: degC
+        rel_tol: 1.0e-06
+      second_time:
+        value: 24.0
+        unit: h
+        rel_tol: 1.0e-06
+      second_time_max:
+        value: 30.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: Y-8011-V3
+  title: Castings of 356-T6
+  kind: published
+  source: 'Tables II, V and VII: 980 to 1025 °F for 6 to 24 h, then 1 to 6 h at 300 to 320 °F.'
+  inputs:
+    alloy_temper: 356-T6_casting
+  expect:
+    warnings:
+    - narrow_band
+    results:
+      solution_low:
+        value: 526.666667
+        unit: degC
+        rel_tol: 1.0e-06
+      solution_high:
+        value: 551.666667
+        unit: degC
+        rel_tol: 1.0e-06
+      soak_time:
+        value: 360.0
+        unit: min
+        rel_tol: 1.0e-06
+      longest_soak:
+        value: 1440.0
+        unit: min
+        rel_tol: 1.0e-06
+      ageing_low:
+        value: 148.888889
+        unit: degC
+        rel_tol: 1.0e-06
+      ageing_high:
+        value: 160.0
+        unit: degC
+        rel_tol: 1.0e-06
+      ageing_time:
+        value: 1.0
+        unit: h
+        rel_tol: 1.0e-06
+      ageing_time_max:
+        value: 6.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: Y-8011-V4
+  title: Alclad 2024-T62 sheet of 1.6 mm
+  kind: published
+  source: 'Read from tables II, IV, VI and VII of MIL-H-6088G: 0.063 inch: 30 min, at most 40 min for clad sheet,
+    10 s; 9 h at 365 to 385 °F.'
+  inputs:
+    alloy_temper: 2024-T62_sheet_plate
+    thickness: 1.6 mm
+    alclad: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      solution_low:
+        value: 487.777778
+        unit: degC
+        rel_tol: 1.0e-06
+      solution_high:
+        value: 498.888889
+        unit: degC
+        rel_tol: 1.0e-06
+      soak_time:
+        value: 30.0
+        unit: min
+        rel_tol: 1.0e-06
+      longest_soak:
+        value: 40.0
+        unit: min
+        rel_tol: 1.0e-06
+      largest_quench_delay:
+        value: 10.0
+        unit: s
+        rel_tol: 1.0e-06
+      ageing_time:
+        value: 9.0
+        unit: h
+        rel_tol: 1.0e-06
+      ageing_high:
+        value: 196.111111
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-8011-B1
+  title: 2017-T4 on the thinnest row, quenched too late
+  kind: boundary
+  source: '0.016 inch: 20 min and 5 s; natural ageing for 96 h.'
+  inputs:
+    alloy_temper: 2017-T4
+    thickness: 0.016 inch
+    quench_delay: 6 s
+  expect:
+    warnings:
+    - quench_too_late
+    - narrow_band
+    - natural_ageing
+    results:
+      soak_time:
+        value: 20.0
+        unit: min
+        rel_tol: 1.0e-06
+      largest_quench_delay:
+        value: 5.0
+        unit: s
+        rel_tol: 1.0e-06
+      ageing_time:
+        value: 96.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: Y-8011-B2
+  title: Alclad 6061 of 4 inch
+  kind: boundary
+  source: The clad surface limits the solution temperature to 1000 °F; last row of the table.
+  inputs:
+    alloy_temper: 6061-T6
+    thickness: 101.6 mm
+    alclad: 'yes'
+  expect:
+    warnings:
+    - narrow_band
+    results:
+      solution_high:
+        value: 537.777778
+        unit: degC
+        rel_tol: 1.0e-06
+      soak_time:
+        value: 270.0
+        unit: min
+        rel_tol: 1.0e-06
+      longest_soak:
+        value: 280.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-8011-R1
+  title: Plate of 150 mm
+  kind: reject
+  source: The table ends at 4 inches.
+  inputs:
+    alloy_temper: 7050-T7451_plate
+    thickness: 150 mm
+  expect_error: out_of_scope
+- id: Y-8011-R2
+  title: Clad casting
+  kind: reject
+  source: Castings are not clad.
+  inputs:
+    alloy_temper: 356-T6_casting
+    alclad: 'yes'
+  expect_error: out_of_scope
+- id: Y-8011-R3
+  title: Wrought alloy without a thickness
+  kind: reject
+  source: The soaking time depends on it.
+  inputs:
+    alloy_temper: 6061-T6
+  expect_error: missing_input

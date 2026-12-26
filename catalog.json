@@ -1504,7 +1504,7 @@
     }
   },
   "counts": {
-    "available": 5728,
+    "available": 5733,
     "hosted": 741,
     "planned": 0
   },
@@ -1719690,6 +1719690,275 @@
       "featured_case": "Y-2202-V1"
     },
     {
+      "id": "mechanical/Y-2203",
+      "name": "Thrust and torque of a drill from its point geometry",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thrust and torque of plain and coated high speed steel twist drills in a hard wear plate steel, from diameter, feed, web, point angle, chisel edge angle and helix angle.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Diameter of the drill.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "feed",
+          "description": "Feed per turn.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "mm/rev",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm/rev"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "web_ratio",
+          "description": "Web thickness over the diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.16,
+            "reason": "middle of the range of the source",
+            "unit": "1"
+          },
+          "symbol_latex": "r_w"
+        },
+        {
+          "name": "point_angle",
+          "description": "Full angle of the point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "2P",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 179.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 118.0,
+            "reason": "common point grinding",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\mathrm{2P}"
+        },
+        {
+          "name": "chisel_angle",
+          "description": "Angle of the chisel edge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 179.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 120.0,
+            "reason": "middle of the range of the source",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "helix_angle",
+          "description": "Helix angle at the outer diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_o",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 30.0,
+            "reason": "common drill of type N",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\delta_o"
+        },
+        {
+          "name": "cutting_speed",
+          "description": "Cutting speed at the outer diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_c",
+          "unit": "m/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/min"
+          },
+          "symbol_latex": "v_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "thrust",
+          "description": "Thrust of the uncoated drill.",
+          "unit": "N",
+          "symbol": "F_t",
+          "symbol_latex": "F_t"
+        },
+        {
+          "name": "torque",
+          "description": "Torque of the uncoated drill, from the mean saving of the coating.",
+          "unit": "N*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "coated_thrust",
+          "description": "Thrust with a coating of titanium nitride type.",
+          "unit": "N",
+          "symbol": "F_tc",
+          "symbol_latex": "F_{\\mathrm{tc}}"
+        },
+        {
+          "name": "coated_torque",
+          "description": "Torque with that coating.",
+          "unit": "N*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_c"
+        },
+        {
+          "name": "thrust_change",
+          "description": "Thrust of the coated drill over that of the plain one, less one.",
+          "unit": "percent",
+          "symbol": "Δ_F",
+          "symbol_latex": "\\Delta_{F}"
+        },
+        {
+          "name": "power",
+          "description": "Cutting power of the uncoated drill.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_t = 101.892·f^0.67·D^0.967·r_w^0.379·(2P)^0.397·ψ^0.265·δ_o^−0.233",
+          "latex": "F_t = 101.892 f^{0.67} D^{0.967} r_w^{0.379} (2P)^{0.397} \\psi^{0.265} \\delta_o^{-0.233}"
+        },
+        {
+          "text": "F_tc = 56.625·f^0.519·D^0.971·r_w^0.461·(2P)^0.308·ψ^0.405·δ_o^−0.216",
+          "latex": "F_{tc} = 56.625 f^{0.519} D^{0.971} r_w^{0.461} (2P)^{0.308} \\psi^{0.405} \\delta_o^{-0.216}"
+        },
+        {
+          "text": "M_c = 22.22313·f^0.692·D^2.0037·r_w^0.159·(2P)^−0.383·ψ^−0.297·δ_o^−0.366",
+          "latex": "M_c = 22.22313 f^{0.692} D^{2.0037} r_w^{0.159} (2P)^{-0.383} \\psi^{-0.297} \\delta_o^{-0.366}"
+        },
+        {
+          "text": "M = M_c/(1 − 0.1732)",
+          "latex": "M = \\frac{M_c}{1 - 0.1732}"
+        },
+        {
+          "text": "P = 2·M·v_c/D",
+          "latex": "P = \\frac{2 M v_c}{D}"
+        }
+      ],
+      "assumptions": [
+        "The steel is Bisalloy 360, a quenched and tempered wear plate of about 360 HB; the drill is of M35 high speed steel with a common point.",
+        "The drill is sharp and the hole is drilled from the solid."
+      ],
+      "limitations": [
+        "The torque of the plain drill is an estimate: equation 5 of the paper, as printed, gives less torque than the coated drill, against the text and figure 2 of the same paper, so it is not used.",
+        "The equations hold for one steel only. For another material use Y-2201 or Y-2202, and take from here only the effect of the geometry.",
+        "Fitted to 6 to 12 mm, 0.1 to 0.3 mm per turn, web ratio 0.12 to 0.20, point and chisel edge angles 100 to 140° and helix angles 10 to 40°."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A study of coatings on experimental thrust and torque in drilling, Annals of the Faculty of Engineering Hunedoara, tome VII, fascicule 1",
+          "license_status": "method_cited",
+          "publisher": "Faculty of Engineering Hunedoara, J. Audy, Edith Cowan University",
+          "year": 2009,
+          "section": "Equations 4, 6 and 7, the ranges above them, and figure 2",
+          "url": "https://annals.fih.upt.ro/pdf-full/2009/ANNALS-2009-1-04.pdf",
+          "note": "Read on the page itself. The equations were fitted to 729 computed cases per drill, not to tests. The paper gives forces without units; newton and newton millimetre are the only units that give sensible values. Over all 729 cases equations 4 and 6 give the mean change of the thrust that the paper states (16 %); equations 5 and 7 give +6 % for the torque where the paper states -17.3 %, so one of the two is misprinted. Equation 5 is the one that gives too little torque for the cutting forces in the paper's own table 5, and it is left out."
+        }
+      ],
+      "related": [
+        "mechanical/Y-2201",
+        "mechanical/Y-2202",
+        "mechanical/Y-2204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Y-2203.yaml"
+      },
+      "name_zh": "按钻头几何参数计算钻削轴向力与扭矩",
+      "keywords": [
+        "drilling",
+        "thrust",
+        "torque",
+        "drill geometry",
+        "coated drill",
+        "web thickness",
+        "钻削",
+        "轴向力",
+        "扭矩",
+        "钻头几何",
+        "涂层钻头",
+        "effect of drill point geometry on thrust",
+        "coated drill torque",
+        "横刃 轴向力"
+      ],
+      "group": "drilling-threading",
+      "slug": "y-2203-drill-geometry-forces",
+      "guidance": "Use the calculation to see what a thinner web, another point angle or a coating changes. A thin web lowers the thrust most; a steeper helix lowers both thrust and torque.",
+      "updated": "2026-12-26T14:20:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-2203-V1"
+    },
+    {
       "id": "mechanical/Y-2204",
       "name": "Drilling power and torque from the specific cutting force",
       "version": "1.0.0",
@@ -1759573,6 +1759842,281 @@
       ]
     },
     {
+      "id": "mechanical/Y-6007",
+      "name": "Flash land of a closed forging die",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Height and width of the flash land of a die for round forgings from the size, mass and shape of the part, with Teterin's formulas beside them, and the mass of the flash.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "part_diameter",
+          "description": "Diameter of the forged part without flash.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_f"
+        },
+        {
+          "name": "part_height",
+          "description": "Height of the forged part.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H_{f}"
+        },
+        {
+          "name": "part_mass",
+          "description": "Mass of the forged part without flash.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_f",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_f"
+        },
+        {
+          "name": "shape_complexity",
+          "description": "Degree of shape complexity after Teterin: 1 for a plain disc, about 2 to 4 with hub and rim, up to about 7 for thin webs and high ribs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "billet_diameter",
+          "description": "Diameter of the round billet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{0}"
+        },
+        {
+          "name": "gutter_section",
+          "description": "Section of the metal that flows into the gutter behind the land.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "only the land itself is filled",
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "density",
+          "description": "Density of the metal.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 7850.0,
+            "reason": "steel",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "land_height",
+          "description": "Height of the flash land.",
+          "unit": "mm",
+          "symbol": "h_f",
+          "symbol_latex": "h_f"
+        },
+        {
+          "name": "land_width",
+          "description": "Width of the flash land.",
+          "unit": "mm",
+          "symbol": "b_f",
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "land_ratio",
+          "description": "Width over height of the land.",
+          "unit": "1",
+          "symbol": "r_b",
+          "symbol_latex": "r_b"
+        },
+        {
+          "name": "teterin_height",
+          "description": "Height after Teterin.",
+          "unit": "mm",
+          "symbol": "h_T",
+          "symbol_latex": "h_T"
+        },
+        {
+          "name": "teterin_width",
+          "description": "Width after Teterin.",
+          "unit": "mm",
+          "symbol": "b_T",
+          "symbol_latex": "b_{T}"
+        },
+        {
+          "name": "flash_mass",
+          "description": "Mass of the flash.",
+          "unit": "kg",
+          "symbol": "m_g",
+          "symbol_latex": "m_{g}"
+        },
+        {
+          "name": "flash_share",
+          "description": "Mass of the flash over the mass of the part.",
+          "unit": "percent",
+          "symbol": "p_g",
+          "symbol_latex": "p_g"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "relative_complexity",
+          "description": "Relative degree of shape complexity.",
+          "unit": "1",
+          "symbol": "S_r",
+          "symbol_latex": "S_r"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "h_f = 2.1681·(D_f/H_f)^0.1178·m_f^0.3444·(S·D_0)^−0.0618",
+          "latex": "h_f = 2.1681 \\left(\\frac{D_f}{H_f}\\right)^{0.1178} m_f^{0.3444} (S D_0)^{-0.0618}"
+        },
+        {
+          "text": "r_b = 2.4246·(D_f/H_f)^0.0175·m_f^−0.2612·(S·D_0)^0.1689, b_f = r_b·h_f",
+          "latex": "r_b = 2.4246 \\left(\\frac{D_f}{H_f}\\right)^{0.0175} m_f^{-0.2612} (S D_0)^{0.1689}, \\quad b_f = r_b h_f"
+        },
+        {
+          "text": "h_T = −0.09 + 2·∛m_f − 0.01·m_f",
+          "latex": "h_T = -0.09 + 2 \\sqrt[3]{m_f} - 0.01 m_f"
+        },
+        {
+          "text": "b_T = h_T·(−0.02 + 0.0038·S·D_0/h_T + 4.93/m_f^0.2)",
+          "latex": "b_T = h_T \\left(-0.02 + 0.0038 \\frac{S D_0}{h_T} + \\frac{4.93}{m_f^{0.2}}\\right)"
+        },
+        {
+          "text": "m_g = ρ·π·((D_f + b_f)·b_f·h_f + (D_f + 2·b_f)·A_g)",
+          "latex": "m_g = \\rho \\pi \\left((D_f + b_f) b_f h_f + (D_f + 2 b_f) A_g\\right)"
+        }
+      ],
+      "assumptions": [
+        "The part is round and is struck across its axis, so that the flash runs all around it.",
+        "The die closes until the flash is as thick as the land is high; the flash fills the whole land."
+      ],
+      "limitations": [
+        "A regression through 33 dies of hammers and presses; single dies differ by some tenths of a millimetre in height and more in width.",
+        "Give the degree of complexity from the pictures of the source or from similar parts; the calculation does not derive it from a drawing.",
+        "Flash that is left in the gutter must be given; without it the mass of the flash is a lower limit."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Application of regression method for determining the die land dimensions based on data from industry, FME Transactions 45 (4), 590-596",
+          "license_status": "method_cited",
+          "publisher": "University of Belgrade, V. Marinković and P. Janković",
+          "year": 2017,
+          "section": "Equations 5, 6 and 10, figure 3 and the case study",
+          "url": "https://simlab.mas.bg.ac.rs/_media/istrazivanje/fme/vol45/4/20_vmarinkovic_et_al.pdf",
+          "note": "Read on the page itself. The case study of the paper is used as a verification case. Figure 3 shows about forty parts with their degree of shape complexity."
+        },
+        {
+          "title": "Flash as a ring around the part",
+          "license_status": "own_derivation",
+          "note": "Section of the land and of the gutter times the circumference at each of them."
+        }
+      ],
+      "related": [
+        "mechanical/Y-6005",
+        "mechanical/Y-6006",
+        "mechanical/Y-6008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Y-6007.yaml"
+      },
+      "name_zh": "模锻飞边桥部尺寸与飞边重量",
+      "keywords": [
+        "flash land",
+        "flash thickness",
+        "closed die forging",
+        "flash gutter",
+        "forging die design",
+        "飞边槽",
+        "飞边桥部",
+        "飞边厚度",
+        "模锻",
+        "飞边重量",
+        "flash gutter design",
+        "forging flash weight",
+        "飞边槽设计"
+      ],
+      "group": "forging",
+      "slug": "y-6007-flash-land-size",
+      "guidance": "A lower and wider land raises the pressure in the die and fills it better, but it wears faster and needs more force: check the force with Y-6005 before you settle the size.",
+      "updated": "2026-12-26T14:20:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-6007-V1"
+    },
+    {
       "id": "mechanical/Y-6008",
       "name": "Billet mass and cut length for a forging",
       "version": "1.0.0",
@@ -1767480,6 +1768024,258 @@
         }
       ],
       "featured_case": "Y-7007-V1"
+    },
+    {
+      "id": "mechanical/Y-7008",
+      "name": "Pouring time of a sand casting",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pouring time of a casting from its mass and wall thickness with rules for grey iron, steel, ductile iron in shell moulds, copper alloys and intricate thin castings, and the choke area that gives this time.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rule",
+          "description": "Metal or kind of casting: grey_iron; steel; shell_ductile_iron (shell moulds poured on edge); copper_top_gating; copper_bottom_gating; brass; tin_bronze; thin_intricate (intricate castings, mass with gates and risers, up to 1000 kg).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "grey_iron",
+            "steel",
+            "shell_ductile_iron",
+            "copper_top_gating",
+            "copper_bottom_gating",
+            "brass",
+            "tin_bronze",
+            "thin_intricate"
+          ]
+        },
+        {
+          "name": "mass",
+          "description": "Mass of the casting; for thin_intricate with its gates and risers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "thickness",
+          "description": "Average wall thickness; needed for grey iron, shell moulds and thin castings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "fluidity",
+          "description": "Length of the fluidity spiral of the iron, for grey_iron.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_f",
+          "unit": "inch",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "inch"
+          },
+          "default": {
+            "value": 40.0,
+            "reason": "fluidity factor 1",
+            "unit": "inch"
+          },
+          "symbol_latex": "L_{f}"
+        },
+        {
+          "name": "head",
+          "description": "Effective height of the metal above the choke.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "density",
+          "description": "Density of the liquid metal.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 7000.0,
+            "reason": "liquid iron or steel, rounded",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "efficiency",
+          "description": "Discharge factor of the gating system.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "tapered sprue with few turns",
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pouring_time",
+          "description": "Pouring time.",
+          "unit": "s",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "pour_rate",
+          "description": "Mean mass flow.",
+          "unit": "kg/s",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "choke_area",
+          "description": "Choke area for this time.",
+          "unit": "mm**2",
+          "symbol": "A_c",
+          "symbol_latex": "A_c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "coefficient",
+          "description": "Factor in front of the root of the mass.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Grey iron up to 450 kg: t = (L_f/40)·(1.41 + T/14.59)·√W",
+          "latex": "t = \\frac{L_f}{40} \\left(1.41 + \\frac{T}{14.59}\\right) \\sqrt{W}"
+        },
+        {
+          "text": "Grey iron above 450 kg: t = (L_f/40)·(1.236 + T/16.65)·∛W",
+          "latex": "t = \\frac{L_f}{40} \\left(1.236 + \\frac{T}{16.65}\\right) \\sqrt[3]{W}"
+        },
+        {
+          "text": "Steel: t = (2.4335 − 0.3953·log₁₀W)·√W",
+          "latex": "t = (2.4335 - 0.3953 \\log_{10} W) \\sqrt{W}"
+        },
+        {
+          "text": "Shell moulded ductile iron: t = k·√W; other rules: t = k·∛W",
+          "latex": "t = k \\sqrt{W} \\quad \\text{or} \\quad t = k \\sqrt[3]{W}"
+        },
+        {
+          "text": "A_c = W/(ρ·t·C·√(2·g·H))",
+          "latex": "A_c = \\frac{W}{\\rho t C \\sqrt{2 g H}}"
+        }
+      ],
+      "assumptions": [
+        "The mass is poured at an even rate.",
+        "The head over the choke stays constant; with a casting that rises above the gate use the effective head of Y-7007."
+      ],
+      "limitations": [
+        "Rules of thumb: foundries correct them by trials. The rules of different metals do not agree with each other.",
+        "The source gives no thickness limit for a thin wall in a shell mould; below 10 mm is assumed here.",
+        "The density has to be changed for copper alloys."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Lecture notes on casting: gating system design",
+          "license_status": "method_cited",
+          "publisher": "Veer Surendra Sai University of Technology, Burla",
+          "year": 2015,
+          "section": "Pouring time and choke area, pages 18 and 19",
+          "url": "https://www.vssut.ac.in/lecture_notes/lecture1429093331.pdf",
+          "note": "Read on the page itself. The choke area is printed with 1 over the root, where the mass over the root is meant. The notes carry no date; the year is that of the file."
+        }
+      ],
+      "related": [
+        "mechanical/Y-7006",
+        "mechanical/Y-7007",
+        "mechanical/Y-7012",
+        "mechanical/Y-7001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/Y-7008.yaml"
+      },
+      "name_zh": "砂型铸造浇注时间",
+      "keywords": [
+        "pouring time",
+        "casting",
+        "gating system",
+        "grey cast iron",
+        "steel casting",
+        "choke area",
+        "浇注时间",
+        "浇注系统",
+        "铸铁",
+        "铸钢",
+        "铜合金铸件",
+        "optimum pouring time",
+        "mould filling time cast iron",
+        "浇注时间计算"
+      ],
+      "group": "sand-casting",
+      "slug": "y-7008-pouring-time",
+      "guidance": "The source also names usual times for cast iron: 6 to 10 s for 20 kg and 15 to 30 s for 100 kg. Check your result against them, then size sprue, runner and gates with Y-7007.",
+      "updated": "2026-12-26T14:20:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-7008-V1"
     },
     {
       "id": "mechanical/Y-7009",
@@ -1778683,6 +1779479,278 @@
       "featured_case": "Y-8008-V1"
     },
     {
+      "id": "mechanical/Y-8009",
+      "name": "Furnace temperature and time for heat treating steel",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Temperature range, heat-up time and holding time for normalizing, annealing, hardening and stress relieving common alloy and austenitic stainless steels after a US military specification, with the time and number of tempers.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "steel",
+          "description": "Steel by its AISI number.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1025",
+            "1035",
+            "1045",
+            "1095",
+            "3140",
+            "4037",
+            "4130",
+            "4135",
+            "4140",
+            "4150",
+            "4330V",
+            "4335V",
+            "4340",
+            "4640",
+            "6150",
+            "8630",
+            "8735",
+            "8740",
+            "52100",
+            "304",
+            "304L",
+            "309",
+            "310",
+            "316",
+            "316L",
+            "321",
+            "347",
+            "348"
+          ]
+        },
+        {
+          "name": "treatment",
+          "description": "What the furnace is to do; stress_relief means before hardening.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "normalize",
+            "anneal",
+            "austenitize",
+            "stress_relief"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Smallest dimension of the heaviest section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "heating",
+          "description": "Furnace with air or protective gas, or a salt bath.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "furnace",
+            "salt_bath"
+          ],
+          "default": {
+            "value": "furnace",
+            "reason": "most common"
+          }
+        },
+        {
+          "name": "copper_plated",
+          "description": "Whether the part is copper plated.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "bare part"
+          }
+        },
+        {
+          "name": "target_strength",
+          "description": "Tensile strength after tempering, for the time of the temper.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_m"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "temperature_low",
+          "description": "Lower end of the temperature range.",
+          "unit": "degC",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "temperature_high",
+          "description": "Upper end of the temperature range.",
+          "unit": "degC",
+          "symbol": "T_2",
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "heat_up_time",
+          "description": "Suggested time to heat up.",
+          "unit": "min",
+          "symbol": "t_h",
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "holding_time",
+          "description": "Least time at temperature.",
+          "unit": "min",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "longest_holding",
+          "description": "Longest advisable time at temperature.",
+          "unit": "min",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "furnace_time",
+          "description": "Heating up and least holding together.",
+          "unit": "min",
+          "symbol": "t_f",
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "temper_time",
+          "description": "Least time of each temper.",
+          "unit": "min",
+          "symbol": "t_a",
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "tempers",
+          "description": "Least number of tempers.",
+          "unit": "1",
+          "symbol": "n_a",
+          "symbol_latex": "n_{a}"
+        },
+        {
+          "name": "furnace_cool_end",
+          "description": "Temperature down to which an annealed alloy steel is cooled in the furnace.",
+          "unit": "degC",
+          "symbol": "T_c",
+          "symbol_latex": "T_{c}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_f = t_h + t_s",
+          "latex": "t_f = t_h + t_s"
+        },
+        {
+          "text": "t_m = 2·t_s",
+          "latex": "t_m = 2 t_s"
+        },
+        {
+          "text": "Temper below 1517 MPa: t_a = 1 h·max(1, t/25.4 mm)",
+          "latex": "t_a = 1\\,\\mathrm{h} \\cdot \\max\\left(1, \\frac{t}{25.4\\,\\mathrm{mm}}\\right)"
+        },
+        {
+          "text": "Temper from 1517 MPa: t_a = 2 h + 1 h·⌈t/25.4 mm − 1⌉",
+          "latex": "t_a = 2\\,\\mathrm{h} + 1\\,\\mathrm{h} \\cdot \\left\\lceil \\frac{t}{25.4\\,\\mathrm{mm}} - 1 \\right\\rceil"
+        }
+      ],
+      "assumptions": [
+        "Simple solid shapes that are heated from all sides, with room between the parts.",
+        "Heating up starts when all indicators are within 10 °F of the set temperature; holding starts when the part itself is at temperature."
+      ],
+      "limitations": [
+        "The specification was cancelled in 1999 in favour of SAE AMS-H-6875; parts are treated after AMS 2759. The numbers are for reference.",
+        "Only steels with a common tempering rule are included. H-11, D6AC, 9Ni-4Co, Hy-Tuf and AF 1410 have rules of their own.",
+        "The temperature of the temper and the quenchant are not given: they follow from the steel and the strength."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "MIL-H-6875H, Heat treatment of steel, process for, 1 March 1989",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "year": 1989,
+          "section": "Tables IA, IC, IIA, IIB and III; 3.2.4.4",
+          "url": "https://everyspec.com/MIL-SPECS/MIL-SPECS-MIL-H/MIL-H-6875H_21377/",
+          "note": "Tables read on the page images, with amendments 1 (1993) and 2 (1998), which leave them as they are. Notice 1 of 2 February 1999 cancels the specification."
+        }
+      ],
+      "related": [
+        "mechanical/Y-8001",
+        "mechanical/Y-8002",
+        "mechanical/Y-8006",
+        "mechanical/Y-8010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 3,
+          "published": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/Y-8009.yaml"
+      },
+      "name_zh": "钢退火、正火、淬火的加热温度与保温时间",
+      "keywords": [
+        "soaking time",
+        "holding time",
+        "normalizing",
+        "annealing",
+        "austenitizing",
+        "tempering time",
+        "stress relief",
+        "保温时间",
+        "加热时间",
+        "正火",
+        "退火",
+        "淬火温度",
+        "回火时间",
+        "austenitizing temperature 4140",
+        "normalizing temperature 4340",
+        "annealing temperature 304",
+        "淬火加热温度"
+      ],
+      "group": "heat-treatment-hardening",
+      "slug": "y-8009-steel-soaking-time",
+      "guidance": "An annealed alloy steel is cooled at no more than 28 K (50 °F) per hour down to the temperature shown. Steels 4037, 4130, 8630 and 8735 need no such limit. For the temperature inside a thick part use the heat transfer calculation H-8201.",
+      "updated": "2026-12-26T14:20:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-8009-V1"
+    },
+    {
       "id": "mechanical/Y-8010",
       "name": "Quench tank size and temperature rise",
       "version": "1.0.0",
@@ -1779015,6 +1780083,278 @@
         }
       ],
       "featured_case": "Y-8010-V1"
+    },
+    {
+      "id": "mechanical/Y-8011",
+      "name": "Solution treatment and ageing of aluminium alloys",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Solution temperature, soaking time, longest quench delay and the ageing steps for common wrought and cast aluminium alloys and tempers after a US military specification.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alloy_temper",
+          "description": "Alloy, temper and, where it matters, the product.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "2014-T6",
+            "2017-T4",
+            "2024-T4",
+            "2024-T62_sheet_plate",
+            "2024-T62_other",
+            "2219-T62",
+            "6061-T6",
+            "6061-T6_extrusion",
+            "6063-T6_extrusion",
+            "7050-T7451_plate",
+            "7050-T7651_plate",
+            "7075-T6_sheet_plate",
+            "7075-T6_extrusion",
+            "7075-T73_sheet_plate",
+            "7075-T73_extrusion",
+            "7075-T76_sheet_plate",
+            "7178-T6_sheet",
+            "295-T62_casting",
+            "319-T6_casting",
+            "355-T6_casting",
+            "355-T61_casting",
+            "356-T6_casting",
+            "356-T61_casting",
+            "357-T6_casting",
+            "359-T61_casting"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Smallest dimension of the heaviest section; needed for wrought alloys.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "heating",
+          "description": "Air furnace or salt bath.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "air_furnace",
+            "salt_bath"
+          ],
+          "default": {
+            "value": "air_furnace",
+            "reason": "most common"
+          }
+        },
+        {
+          "name": "alclad",
+          "description": "Whether the sheet has a clad surface.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "bare metal"
+          }
+        },
+        {
+          "name": "quench_delay",
+          "description": "Time from opening the furnace to full immersion, to be checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_q",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "s"
+          },
+          "symbol_latex": "t_{q}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "solution_low",
+          "description": "Lower end of the solution temperature.",
+          "unit": "degC",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "solution_high",
+          "description": "Upper end of the solution temperature.",
+          "unit": "degC",
+          "symbol": "T_2",
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "soak_time",
+          "description": "Least soaking time.",
+          "unit": "min",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "longest_soak",
+          "description": "Longest soaking time, where the specification sets one.",
+          "unit": "min",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "largest_quench_delay",
+          "description": "Longest time from furnace to quench.",
+          "unit": "s",
+          "symbol": "t_d",
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "ageing_low",
+          "description": "Lower end of the ageing temperature, first step.",
+          "unit": "degC",
+          "symbol": "T_a1",
+          "symbol_latex": "T_{\\mathrm{a1}}"
+        },
+        {
+          "name": "ageing_high",
+          "description": "Upper end of the ageing temperature, first step.",
+          "unit": "degC",
+          "symbol": "T_a2",
+          "symbol_latex": "T_{\\mathrm{a2}}"
+        },
+        {
+          "name": "ageing_time",
+          "description": "Least ageing time, first step.",
+          "unit": "h",
+          "symbol": "t_a",
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "ageing_time_max",
+          "description": "Longest ageing time of a range, first step.",
+          "unit": "h",
+          "symbol": "t_b",
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "second_low",
+          "description": "Lower end of the ageing temperature, second step.",
+          "unit": "degC",
+          "symbol": "T_b1",
+          "symbol_latex": "T_{\\mathrm{b1}}"
+        },
+        {
+          "name": "second_high",
+          "description": "Upper end of the ageing temperature, second step.",
+          "unit": "degC",
+          "symbol": "T_b2",
+          "symbol_latex": "T_{\\mathrm{b2}}"
+        },
+        {
+          "name": "second_time",
+          "description": "Least ageing time, second step.",
+          "unit": "h",
+          "symbol": "t_c",
+          "symbol_latex": "t_c"
+        },
+        {
+          "name": "second_time_max",
+          "description": "Longest ageing time, second step.",
+          "unit": "h",
+          "symbol": "t_e",
+          "symbol_latex": "t_{e}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T(°C) = (T(°F) − 32)/1.8",
+          "latex": "T_{°C} = \\frac{T_{°F} - 32}{1.8}"
+        }
+      ],
+      "assumptions": [
+        "The furnace is loaded so that air or salt reaches all surfaces, and holding starts when the instruments are back in the range.",
+        "The quench is immersion in water; the delay runs from the opening of the door until the last corner is under water."
+      ],
+      "limitations": [
+        "The specification was cancelled in 1997 in favour of SAE AMS-H-6088, and heat treating is now controlled by later AMS documents. The numbers are for reference.",
+        "Forgings are left out: an amendment of 1992 has rules of its own for their quench.",
+        "7075 plate and bar over 102 mm must stay at or below 488 °C, and the table of soaking times ends at that thickness."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "MIL-H-6088G, Heat treatment of aluminum alloys, 1 April 1991",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "year": 1991,
+          "section": "Tables II and IV to VII",
+          "url": "https://everyspec.com/MIL-SPECS/MIL-SPECS-MIL-H/MIL-H-6088G_17472/",
+          "note": "Tables read on the page images. Amendment 1 of 1992 changes only the quench of forgings, which are left out here. Notice 1 of 26 September 1997 cancels the specification."
+        }
+      ],
+      "related": [
+        "mechanical/Y-8006",
+        "mechanical/Y-8008",
+        "mechanical/Y-8010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "published": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/Y-8011.yaml"
+      },
+      "name_zh": "铝合金固溶处理与时效的温度和时间",
+      "keywords": [
+        "solution heat treatment",
+        "ageing",
+        "aging",
+        "T6",
+        "T73",
+        "aluminium alloy",
+        "quench delay",
+        "soaking time",
+        "固溶处理",
+        "时效",
+        "铝合金热处理",
+        "淬火转移时间",
+        "人工时效",
+        "A356 T6 heat treatment",
+        "7075 T6 aging temperature",
+        "quench delay aluminium",
+        "铝合金 T6 热处理工艺"
+      ],
+      "group": "heat-treatment-hardening",
+      "slug": "y-8011-aluminium-solution-ageing",
+      "guidance": "Castings 355 and 356 stand for C355 and A356 too, and 357 for A357. Where only one time is shown, the specification gives a nominal time. Confirm hardness and conductivity on the load.",
+      "updated": "2026-12-26T14:20:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-8011-V1"
     },
     {
       "id": "mechanical/Y-8101",

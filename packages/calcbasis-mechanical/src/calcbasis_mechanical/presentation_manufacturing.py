@@ -266,6 +266,33 @@ MANUFACTURING_SYMBOLS = {
 }
 
 MANUFACTURING = {
+    "mechanical/Y-2504": {
+        "group": "gear-cutting-sawing",
+        "slug": "y-2504-hobbing-force-power",
+        "guidance": (
+            "The mean torque follows the specific force and the feed; the peak depends on how many hob teeth "
+            "cut at the same time. More gashes give thinner chips and a smoother torque, but a higher "
+            "specific force. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Y-3404": {
+        "group": "nontraditional-machining",
+        "slug": "y-3404-plasma-cutting-chart",
+        "guidance": (
+            "The slower speed leaves the least dross; the faster one makes more parts but the edge may be "
+            "worse. Set half of the kerf width as tool offset. The charts come from a Hypertherm guide of "
+            "2024. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Y-9306": {
+        "group": "process-control-sampling",
+        "slug": "y-9306-aql-sampling-plan",
+        "guidance": (
+            "An AQL does not mean that lots at this level are always taken: look at the chance of acceptance "
+            "and at the limiting quality before you agree on a plan. The method follows a cancelled military "
+            "standard; use the edition that your contract names. It is part of the hosted service."
+        ),
+    },
     "mechanical/Y-1203": {
         "group": "cutting-basics",
         "slug": "y-1203-specific-cutting-force-table",
@@ -299,6 +326,22 @@ MANUFACTURING = {
             "thickness (Y-1201). A helix that makes the axial depth a multiple of the axial pitch keeps the "
             "torque even. It is part of the hosted service."
         ),
+    },
+    "mechanical/Y-2203": {
+        "group": "drilling-threading",
+        "slug": "y-2203-drill-geometry-forces",
+        "featured_case": "Y-2203-V1",
+        "guidance": (
+            "Use the calculation to see what a thinner web, another point angle or a coating changes. A "
+            "thin web lowers the thrust most; a steeper helix lowers both thrust and torque."
+        ),
+        "formulas_latex": [
+            r"F_t = 101.892 f^{0.67} D^{0.967} r_w^{0.379} (2P)^{0.397} \psi^{0.265} \delta_o^{-0.233}",
+            r"F_{tc} = 56.625 f^{0.519} D^{0.971} r_w^{0.461} (2P)^{0.308} \psi^{0.405} \delta_o^{-0.216}",
+            r"M_c = 22.22313 f^{0.692} D^{2.0037} r_w^{0.159} (2P)^{-0.383} \psi^{-0.297} \delta_o^{-0.366}",
+            r"M = \frac{M_c}{1 - 0.1732}",
+            r"P = \frac{2 M v_c}{D}",
+        ],
     },
     "mechanical/Y-4003": {
         "group": "machine-tools-fixtures",
@@ -353,6 +396,22 @@ MANUFACTURING = {
             "low for a flat, wide cavity. It is part of the hosted service."
         ),
     },
+    "mechanical/Y-6007": {
+        "group": "forging",
+        "slug": "y-6007-flash-land-size",
+        "featured_case": "Y-6007-V1",
+        "guidance": (
+            "A lower and wider land raises the pressure in the die and fills it better, but it wears "
+            "faster and needs more force: check the force with Y-6005 before you settle the size."
+        ),
+        "formulas_latex": [
+            r"h_f = 2.1681 \left(\frac{D_f}{H_f}\right)^{0.1178} m_f^{0.3444} (S D_0)^{-0.0618}",
+            r"r_b = 2.4246 \left(\frac{D_f}{H_f}\right)^{0.0175} m_f^{-0.2612} (S D_0)^{0.1689}, \quad b_f = r_b h_f",
+            r"h_T = -0.09 + 2 \sqrt[3]{m_f} - 0.01 m_f",
+            r"b_T = h_T \left(-0.02 + 0.0038 \frac{S D_0}{h_T} + \frac{4.93}{m_f^{0.2}}\right)",
+            r"m_g = \rho \pi \left((D_f + b_f) b_f h_f + (D_f + 2 b_f) A_g\right)",
+        ],
+    },
     "mechanical/Y-6104": {
         "group": "rolling-extrusion-drawing",
         "slug": "y-6104-cold-rolling-force-tension",
@@ -369,6 +428,51 @@ MANUFACTURING = {
             "Equal force uses the stand evenly but gives small last passes when the plate cools. If flatness "
             "decides, plan the last two passes by hand with less force. It is part of the hosted service."
         ),
+    },
+    "mechanical/Y-7008": {
+        "group": "sand-casting",
+        "slug": "y-7008-pouring-time",
+        "featured_case": "Y-7008-V1",
+        "guidance": (
+            "The source also names usual times for cast iron: 6 to 10 s for 20 kg and 15 to 30 s for 100 "
+            "kg. Check your result against them, then size sprue, runner and gates with Y-7007."
+        ),
+        "formulas_latex": [
+            r"t = \frac{L_f}{40} \left(1.41 + \frac{T}{14.59}\right) \sqrt{W}",
+            r"t = \frac{L_f}{40} \left(1.236 + \frac{T}{16.65}\right) \sqrt[3]{W}",
+            r"t = (2.4335 - 0.3953 \log_{10} W) \sqrt{W}",
+            r"t = k \sqrt{W} \quad \text{or} \quad t = k \sqrt[3]{W}",
+            r"A_c = \frac{W}{\rho t C \sqrt{2 g H}}",
+        ],
+    },
+    "mechanical/Y-8009": {
+        "group": "heat-treatment-hardening",
+        "slug": "y-8009-steel-soaking-time",
+        "featured_case": "Y-8009-V1",
+        "guidance": (
+            "An annealed alloy steel is cooled at no more than 28 K (50 °F) per hour down to the "
+            "temperature shown. Steels 4037, 4130, 8630 and 8735 need no such limit. For the temperature "
+            "inside a thick part use the heat transfer calculation H-8201."
+        ),
+        "formulas_latex": [
+            r"t_f = t_h + t_s",
+            r"t_m = 2 t_s",
+            r"t_a = 1\,\mathrm{h} \cdot \max\left(1, \frac{t}{25.4\,\mathrm{mm}}\right)",
+            r"t_a = 2\,\mathrm{h} + 1\,\mathrm{h} \cdot \left\lceil \frac{t}{25.4\,\mathrm{mm}} - 1 \right\rceil",
+        ],
+    },
+    "mechanical/Y-8011": {
+        "group": "heat-treatment-hardening",
+        "slug": "y-8011-aluminium-solution-ageing",
+        "featured_case": "Y-8011-V1",
+        "guidance": (
+            "Castings 355 and 356 stand for C355 and A356 too, and 357 for A357. Where only one time is "
+            "shown, the specification gives a nominal time. Confirm hardness and conductivity on the "
+            "load."
+        ),
+        "formulas_latex": [
+            r"T_{°C} = \frac{T_{°F} - 32}{1.8}",
+        ],
     },
     "mechanical/Y-9204": {
         "group": "production-line-flow",

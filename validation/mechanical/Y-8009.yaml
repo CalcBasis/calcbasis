@@ -1,0 +1,233 @@
+calculation: mechanical/Y-8009
+cases:
+- id: Y-8009-V1
+  title: 50 mm of 4140 before quenching
+  kind: published
+  source: 'Read from tables IA and IIA of MIL-H-6875H: 1550 to 1600 °F, 75 min to heat up, 30 min to hold.'
+  inputs:
+    steel: '4140'
+    treatment: austenitize
+    thickness: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      temperature_low:
+        value: 843.333333
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_high:
+        value: 871.111111
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_up_time:
+        value: 75.0
+        unit: min
+        rel_tol: 1.0e-06
+      holding_time:
+        value: 30.0
+        unit: min
+        rel_tol: 1.0e-06
+      longest_holding:
+        value: 60.0
+        unit: min
+        rel_tol: 1.0e-06
+      furnace_time:
+        value: 105.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-8009-V2
+  title: Annealing 4340, with a temper to 1800 MPa
+  kind: published
+  source: 'Read from tables IA and IIA of MIL-H-6875H: 1525 to 1575 °F, furnace cool to 800 °F; 1800 MPa is 261
+    ksi: 2 h and 1 h for each started inch over the first, two tempers.'
+  inputs:
+    steel: '4340'
+    treatment: anneal
+    thickness: 60 mm
+    heating: salt_bath
+    target_strength: 1800 MPa
+  expect:
+    no_warnings: true
+    results:
+      temperature_low:
+        value: 829.444444
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_high:
+        value: 857.222222
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_up_time:
+        value: 25.0
+        unit: min
+        rel_tol: 1.0e-06
+      holding_time:
+        value: 40.0
+        unit: min
+        rel_tol: 1.0e-06
+      temper_time:
+        value: 240.0
+        unit: min
+        rel_tol: 1.0e-06
+      tempers:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      furnace_cool_end:
+        value: 426.666667
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-8009-V3
+  title: Stainless steel 316
+  kind: published
+  source: 'Tables IC and IIB: 1900 to 2050 °F, 60 min for 0.501 to 1.00 inch.'
+  inputs:
+    steel: '316'
+    treatment: anneal
+    thickness: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      temperature_low:
+        value: 1037.77778
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_high:
+        value: 1121.11111
+        unit: degC
+        rel_tol: 1.0e-06
+      holding_time:
+        value: 60.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-8009-V4
+  title: Normal temper of a 76.2 mm bar
+  kind: published
+  source: '1 h per inch below 220 ksi: 3 h, one temper; normalizing at 1600 to 1700 °F with 105 and 45 min.'
+  inputs:
+    steel: '4130'
+    treatment: normalize
+    thickness: 76.2 mm
+    target_strength: 1000 MPa
+  expect:
+    no_warnings: true
+    results:
+      temperature_high:
+        value: 926.666667
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_up_time:
+        value: 105.0
+        unit: min
+        rel_tol: 1.0e-06
+      holding_time:
+        value: 45.0
+        unit: min
+        rel_tol: 1.0e-06
+      temper_time:
+        value: 180.0
+        unit: min
+        rel_tol: 1.0e-06
+      tempers:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-8009-B1
+  title: Thickness exactly on a limit
+  kind: boundary
+  source: 0.25 inch belongs to the first row; copper plate needs at least half as much time again.
+  inputs:
+    steel: '1045'
+    treatment: austenitize
+    thickness: 0.25 inch
+    copper_plated: 'yes'
+  expect:
+    warnings:
+    - copper_plated
+    results:
+      heat_up_time:
+        value: 30.0
+        unit: min
+        rel_tol: 1.0e-06
+      holding_time:
+        value: 15.0
+        unit: min
+        rel_tol: 1.0e-06
+      furnace_time:
+        value: 45.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-8009-B2
+  title: Stress relief at the last row
+  kind: boundary
+  source: 1000 to 1250 °F before hardening, 2 h above 850 °F; 8 inch need 255 min to heat up.
+  inputs:
+    steel: '8630'
+    treatment: stress_relief
+    thickness: 203.2 mm
+  expect:
+    no_warnings: true
+    results:
+      temperature_low:
+        value: 537.777778
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_high:
+        value: 676.666667
+        unit: degC
+        rel_tol: 1.0e-06
+      holding_time:
+        value: 120.0
+        unit: min
+        rel_tol: 1.0e-06
+      furnace_time:
+        value: 375.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-8009-B3
+  title: Normalizing 52100
+  kind: boundary
+  source: The table marks it as not recommended.
+  inputs:
+    steel: '52100'
+    treatment: normalize
+    thickness: 10 mm
+  expect:
+    warnings:
+    - not_recommended
+    results:
+      temperature_low:
+        value: 871.111111
+        unit: degC
+        rel_tol: 1.0e-06
+      holding_time:
+        value: 25.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-8009-R1
+  title: Annealing 52100
+  kind: reject
+  source: A special cycle is needed.
+  inputs:
+    steel: '52100'
+    treatment: anneal
+    thickness: 10 mm
+  expect_error: out_of_scope
+- id: Y-8009-R2
+  title: Section of 250 mm
+  kind: reject
+  source: The table ends at 8 inches.
+  inputs:
+    steel: '4340'
+    treatment: normalize
+    thickness: 250 mm
+  expect_error: out_of_scope
+- id: Y-8009-R3
+  title: Hardening 304
+  kind: reject
+  source: Austenitic steel does not harden.
+  inputs:
+    steel: '304'
+    treatment: austenitize
+    thickness: 10 mm
+  expect_error: out_of_scope
