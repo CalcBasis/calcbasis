@@ -1,0 +1,23 @@
+---
+/** Tilted hot water panel below a hall roof. Slots: h, th, tg, tr, Qe. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="A hall with a sloping panel hung below its roof. The panel sends heat down to a person on the floor.">
+  <Defs />
+  <path d="M30 206 H430" fill="none" stroke="#14232b" stroke-width="2" /><rect x="30" y="206" width="400" height="8" fill="url(#hatch)" />
+  <path d="M60 206 V50 L230 20 L400 50 V206" fill="none" stroke="#14232b" stroke-width="2.4" />
+  <path d="M150 88 L310 62" fill="none" stroke="#e9a58f" stroke-width="9" />
+  <path d="M176 82 V34 M284 65 V32" fill="none" stroke="#14232b" stroke-width="1.2" />
+  <line x1="180" y1="92" x2="188" y2="136" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="230" y1="84" x2="238" y2="128" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="280" y1="76" x2="288" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.th && <><path d="M150 88 H250" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" /><path d="M234 88 A84 84 0 0 0 233 74.9" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.h && <><line x1="374" y1="68" x2="374" y2="205" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M314 67 H382" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <circle cx="300" cy="166" r="6" fill="#c6d0d4" stroke="#14232b" stroke-width="1.4" />
+  <path d="M300 172 V190 M300 190 l-6 15 M300 190 l6 15 M291 180 H309" fill="none" stroke="#14232b" stroke-width="2" />
+  <g class="sym halo"><Sym s={l.th} x={128} y={80} anchor="middle" /><Sym s={l.h} x={366} y={146} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.Qe} x={250} y={146} /></g>
+</svg>

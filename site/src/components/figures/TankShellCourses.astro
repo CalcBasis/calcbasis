@@ -1,0 +1,28 @@
+---
+/** Tank shell made of courses, with the liquid pressure. Slots: D, H, hi, ti, Ht, tb. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A tank in section. Its shell has four courses, thicker towards the bottom, and the pressure of the liquid grows with depth.">
+  <Defs />
+  <rect x="120" y="50" width="200" height="166" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <path d="M120 50 H320" fill="none" stroke="#2f6f8f" stroke-width="1.6" />
+  <rect x="115" y="32" width="5" height="46" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" /><rect x="320" y="32" width="5" height="46" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" />
+  <rect x="112" y="78" width="8" height="46" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" /><rect x="320" y="78" width="8" height="46" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" />
+  <rect x="109" y="124" width="11" height="46" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" /><rect x="320" y="124" width="11" height="46" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" />
+  <rect x="105" y="170" width="15" height="46" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" /><rect x="320" y="170" width="15" height="46" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" />
+  <rect x="96" y="216" width="248" height="7" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" />
+  <line x1="148" y1="80" x2="124" y2="80" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="162" y1="116" x2="124" y2="116" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="176" y1="152" x2="124" y2="152" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="190" y1="188" x2="124" y2="188" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <path d="M126 50 L196 214" fill="none" stroke="#2f6f8f" stroke-width="1" stroke-dasharray="4 4" />
+  {l.H && <><line x1="270" y1="51" x2="270" y2="215" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hi && <><path d="M348 124 H384 M348 170 H384" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="376" y1="125" x2="376" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ti && <><path d="M320 202 V202" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="300" y1="196" x2="320" y2="196" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="357" y1="196" x2="335" y2="196" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tb && <><path d="M92 216 H60 M92 223 H60" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="68" y1="198" x2="68" y2="216" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="68" y1="241" x2="68" y2="223" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M120 228 V258 M320 228 V258" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="250" x2="319" y2="250" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.H} x={277} y={140} /><Sym s={l.hi} x={383} y={152} /><Sym s={l.ti} x={360} y={201} /><Sym s={l.tb} x={58} y={224} anchor="end" /><Sym s={l.D} x={220} y={244} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,20 @@
+---
+/** Section of a belt whose top cover gets thinner. Slots: t0, t1, tm. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 200" role="img" aria-label="A cut through a belt with cord layers and a thick top cover. The middle of the cover is worn down.">
+  <Defs />
+  <rect x="50" y="60" width="340" height="100" fill="#b9c0c3" stroke="#14232b" stroke-width="2" />
+  <path d="M110 58 H350 V60 Q330 88 230 88 Q130 88 110 60 Z" fill="#ffffff" stroke="none" stroke-width="0" />
+  <path d="M110 60 Q130 88 230 88 Q330 88 350 60" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M110 60 H350" fill="none" stroke="#14232b" stroke-width="1.2" stroke-dasharray="5 4" />
+  <path d="M51 126 H389" fill="none" stroke="#4d5b61" stroke-width="3" />
+  <path d="M51 138 H389" fill="none" stroke="#4d5b61" stroke-width="3" />
+  {l.t0 && <><path d="M46 60 H14 M46 124 H14" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="24" y1="61" x2="24" y2="123" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t1 && <><line x1="230" y1="89" x2="230" y2="123" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.tm && <><path d="M51 112 H389" fill="none" stroke="#b93a0a" stroke-width="1.4" stroke-dasharray="6 4" /><path d="M394 112 H420 M394 124 H420" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="412" y1="94" x2="412" y2="112" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="412" y1="142" x2="412" y2="124" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.t0} x={30} y={97} /><Sym s={l.t1} x={237} y={112} /><Sym s={l.tm} x={418} y={122} /></g>
+</svg>

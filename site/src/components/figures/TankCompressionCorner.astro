@@ -1,0 +1,21 @@
+---
+/** Corner of roof and wall that works as a ring. Slots: Rc, al, th, tc, b, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A sloping roof plate meets an upright wall. A part of both plates near the corner is marked.">
+  <Defs />
+  <path d="M296 236 V92 L104 36 L106 28 L304 86 V236 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M296 92 L200 64 L202 56 L304 86 V150 H296 Z" fill="#e7b9a4" stroke="#14232b" stroke-width="1.6" />
+  <path d="M60 14 V236" fill="none" stroke="#14232b" stroke-width="1.1" stroke-dasharray="8 4 2 4" />
+  {l.Rc && <><line x1="61" y1="206" x2="295" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.al && <><path d="M60 23 L106 36" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" /><path d="M60 83 A60 60 0 0 0 117.7 39.5" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.th && <><line x1="150" y1="18" x2="146" y2="38" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="136" y1="70" x2="140" y2="50" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tc && <><path d="M296 176 V176" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="274" y1="176" x2="296" y2="176" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="326" y1="176" x2="304" y2="176" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M200 52 V14 M304 82 V14" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="201" y1="22" x2="303" y2="22" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Q && <><line x1="316" y1="120" x2="360" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.Rc} x={180} y={200} anchor="middle" /><Sym s={l.al} x={104} y={86} /><Sym s={l.th} x={154} y={22} /><Sym s={l.tc} x={330} y={182} /><Sym s={l.b} x={252} y={16} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.Q} x={366} y={126} /></g>
+</svg>

@@ -1,0 +1,18 @@
+---
+/** Thin layer in a test and thicker layer in the plant. Slots: L1, L2, u1, u2, t1, t2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 500 190" role="img" aria-label="Left, air flows over a thin layer of wet material. Right, air flows over a thicker layer.">
+  <Defs />
+  <rect x="40" y="96" width="150" height="24" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.6" /><path d="M34 86 V126 H196 V86" fill="none" stroke="#14232b" stroke-width="3" />
+  <rect x="290" y="72" width="150" height="48" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.6" /><path d="M284 62 V126 H446 V62" fill="none" stroke="#14232b" stroke-width="3" />
+  {l.u1 && <><line x1="50" y1="66" x2="140" y2="66" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" /></>}
+  {l.u2 && <><line x1="300" y1="42" x2="390" y2="42" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" /></>}
+  {l.L1 && <><path d="M200 96 H222 M200 120 H222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="214" y1="97" x2="214" y2="119" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L2 && <><path d="M450 72 H470 M450 120 H470" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="462" y1="73" x2="462" y2="119" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.u1} x={95} y={56} anchor="middle" /><Sym s={l.u2} x={345} y={32} anchor="middle" /><Sym s={l.L1} x={220} y={114} /><Sym s={l.L2} x={468} y={102} /><Sym s={l.t1} x={115} y={154} anchor="middle" /><Sym s={l.t2} x={365} y={154} anchor="middle" /></g>
+  <g class="note"><text x="115" y="176" text-anchor="middle">test</text><text x="365" y="176" text-anchor="middle">plant</text></g>
+</svg>

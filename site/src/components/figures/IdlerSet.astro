@@ -1,0 +1,23 @@
+---
+/** Three rollers of a troughed idler on their frame. Slots: B, l, ag, lam, bs, hs, l1, d1, c. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 290" role="img" aria-label="A level roller in the middle and two sloping rollers beside it on a frame with two feet. The belt lies on them.">
+  <Defs />
+  <path d="M80 104 L160 158 H300 L380 104" fill="none" stroke="#14232b" stroke-width="4" />
+  <rect x="166" y="164" width="128" height="18" fill="#cfd6d9" stroke="#14232b" stroke-width="1.8" />
+  <path d="M301 164.5 L380.6 110.9 L390.6 125.8 L311 179.5 Z" fill="#cfd6d9" stroke="#14232b" stroke-width="1.8" />
+  <path d="M159 164.5 L79.4 110.9 L69.4 125.8 L149 179.5 Z" fill="#cfd6d9" stroke="#14232b" stroke-width="1.8" />
+  <path d="M70 236 H390" fill="none" stroke="#4d5b61" stroke-width="5" />
+  <path d="M160 180 V236 M300 180 V236 M392 116 L372 236 M68 116 L88 236" fill="none" stroke="#4d5b61" stroke-width="3" />
+  {l.l && <><path d="M166 186 V214 M294 186 V214" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="167" y1="206" x2="293" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ag && <><path d="M294 160 V140 M306 160 V140" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="276" y1="146" x2="294" y2="146" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="324" y1="146" x2="306" y2="146" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.lam && <><path d="M306 172 H400" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M380 172 A74 74 0 0 0 367.3 130.6" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.bs && <><path d="M64 112 V26 M396 112 V26" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="65" y1="34" x2="395" y2="34" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hs && <><path d="M400 112 H446 M300 182 H446" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="438" y1="113" x2="438" y2="181" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l1 && <><path d="M88 240 V272 M372 240 V272" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="89" y1="264" x2="371" y2="264" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.l} x={230} y={200} anchor="middle" /><Sym s={l.ag} x={300} y={132} anchor="middle" /><Sym s={l.lam} x={392} y={156} /><Sym s={l.bs} x={230} y={28} anchor="middle" /><Sym s={l.hs} x={444} y={152} /><Sym s={l.l1} x={230} y={258} anchor="middle" /><Sym s={l.B} x={116} y={96} /></g>
+</svg>

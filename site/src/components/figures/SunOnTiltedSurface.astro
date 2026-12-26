@@ -1,0 +1,21 @@
+---
+/** Tilted surface with direct sun, sky light and light from the ground. Slots: be, th, si, D, d, r. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="A tilted plate on the ground. A ray from the sun meets its normal at an angle; weaker rays come from the sky and from the ground.">
+  <Defs />
+  <path d="M20 214 H440" fill="none" stroke="#14232b" stroke-width="2" /><rect x="20" y="214" width="420" height="8" fill="url(#hatch)" />
+  <path d="M170 212 L300 122" fill="none" stroke="#4d5b61" stroke-width="7" />
+  <circle cx="90" cy="40" r="17" fill="#f4c94f" stroke="#14232b" stroke-width="1.6" />
+  <path d="M104 51 L230 164" fill="none" stroke="#b93a0a" stroke-width="2.4" marker-end="url(#af)" />
+  <path d="M235 167 L178 85" fill="none" stroke="#14232b" stroke-width="1.4" stroke-dasharray="6 4" />
+  {l.th && <><path d="M199.4 116.2 A62 62 0 0 0 188.9 125.5" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.si && <><path d="M170 212 H230" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M220 212 A50 50 0 0 0 211.1 183.5" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="290" y1="40" x2="262" y2="132" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" /><line x1="340" y1="50" x2="284" y2="120" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" /></>}
+  {l.r && <><line x1="110" y1="206" x2="176" y2="186" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.th} x={176} y={112} anchor="end" /><Sym s={l.si} x={226} y={204} /><Sym s={l.d} x={338} y={40} /><Sym s={l.r} x={98} y={196} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.D} x={142} y={72} /></g>
+</svg>

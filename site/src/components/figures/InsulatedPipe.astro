@@ -4,7 +4,7 @@ import Defs from "./Defs.astro";
 import Sym from "./Sym.astro";
 interface Props { labels: Record<string, string> }
 const { labels: l } = Astro.props;
-const ins = Boolean(l.s);
+const ins = Boolean(l.s || l.Do);
 const ro = ins ? 100 : 60;
 const rays = [30, 150, 210, 330].map((a) => { const r = (a * Math.PI) / 180; return [170 + (ro + 8) * Math.cos(r), 140 - (ro + 8) * Math.sin(r), 170 + (ro + 38) * Math.cos(r), 140 - (ro + 38) * Math.sin(r)]; });
 ---

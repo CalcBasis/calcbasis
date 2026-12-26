@@ -1,0 +1,25 @@
+---
+/** Cleanout door at the foot of a tank shell. Slots: b, h, L, ts, tr, tn. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 250" role="img" aria-label="Left, the opening from the front with its reinforcing plate, down to the tank bottom. Right, a section with shell, plate, neck and cover.">
+  <Defs />
+  <path d="M50 200 V90 Q50 40 100 40 H190 Q240 40 240 90 V200 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M96 200 V120 Q96 92 124 92 H166 Q194 92 194 120 V200 Z" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <path d="M20 200 H270" fill="none" stroke="#14232b" stroke-width="4" />
+  {l.b && <><line x1="97" y1="166" x2="193" y2="166" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><line x1="124" y1="93" x2="124" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M94 40 H20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="28" y1="41" x2="28" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="330" y="20" width="12" height="72" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="342" y="40" width="12" height="52" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="330" y="84" width="96" height="9" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="426" y="70" width="12" height="130" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="300" y="200" width="150" height="8" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  {l.ts && <><line x1="312" y1="30" x2="330" y2="30" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="360" y1="30" x2="342" y2="30" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tr && <><line x1="376" y1="60" x2="354" y2="60" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tn && <><line x1="390" y1="118" x2="390" y2="93" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="390" y1="66" x2="390" y2="84" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={160} y={160} anchor="middle" /><Sym s={l.h} x={118} y={146} anchor="end" /><Sym s={l.L} x={22} y={124} anchor="end" /><Sym s={l.ts} x={308} y={35} anchor="end" /><Sym s={l.tr} x={380} y={65} /><Sym s={l.tn} x={396} y={116} /></g>
+</svg>

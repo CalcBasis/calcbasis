@@ -1,0 +1,30 @@
+---
+/** Upright three-phase separator. Slots: D, H, hi, hn, hh, he, dn. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 340" role="img" aria-label="An upright vessel with an inlet at the side, water at the bottom, oil above it and a mesh at the top.">
+  <Defs />
+  <path d="M160 226 V262 Q160 296 215 296 Q270 296 270 262 V226 Z" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <rect x="160" y="178" width="110" height="48" fill="#e8d9a8" stroke="none" stroke-width="0" />
+  <path d="M160 60 Q160 26 215 26 Q270 26 270 60 V262 Q270 296 215 296 Q160 296 160 262 Z" fill="none" stroke="#14232b" stroke-width="2.6" />
+  <path d="M161 178 H269" fill="none" stroke="#2f6f8f" stroke-width="1.6" />
+  <path d="M161 158 H269" fill="none" stroke="#2f6f8f" stroke-width="1.2" stroke-dasharray="6 5" />
+  <path d="M161 226 H269" fill="none" stroke="#2f6f8f" stroke-width="1.6" stroke-dasharray="4 3" />
+  <rect x="161" y="74" width="108" height="14" fill="#c6d0d4" stroke="#14232b" stroke-width="1.4" />
+  <path d="M162 76 l10 10 10 -10 10 10 10 -10 10 10 10 -10 10 10 10 -10 10 10 10 -10" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M160 122 H124 M160 140 H124" fill="none" stroke="#14232b" stroke-width="2" />
+  <line x1="92" y1="131" x2="120" y2="131" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" />
+  <path d="M208 26 V10 M222 26 V10 M208 296 V314 M222 296 V314 M270 196 H296 M270 208 H296" fill="none" stroke="#14232b" stroke-width="2" />
+  <line x1="300" y1="202" x2="330" y2="202" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" />
+  {l.dn && <><line x1="136" y1="123" x2="136" y2="139" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hi && <><path d="M274 262 H444" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="286" y1="227" x2="286" y2="261" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M270 226 H292" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.hn && <><path d="M273 178 H346" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="338" y1="179" x2="338" y2="261" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hh && <><path d="M273 158 H390" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="382" y1="159" x2="382" y2="261" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.he && <><path d="M280 131 H434" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="426" y1="132" x2="426" y2="261" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.H && <><path d="M156 60 H50 M156 262 H50" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="60" y1="61" x2="60" y2="261" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><line x1="162" y1="112" x2="268" y2="112" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.dn} x={128} y={116} anchor="end" /><Sym s={l.hi} x={292} y={250} /><Sym s={l.hn} x={344} y={226} /><Sym s={l.hh} x={388} y={206} /><Sym s={l.he} x={432} y={190} /><Sym s={l.H} x={54} y={180} anchor="end" /><Sym s={l.D} x={215} y={106} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,21 @@
+---
+/** Wall of layers whose temperature changes with time. Slots: tf1, tf2, di, xp, tp, t0. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Three layers between two fluids. Dashed curves show how the temperature rises from the even start towards the last curve.">
+  <Defs />
+  <rect x="130" y="40" width="60" height="150" fill="#c9d1d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="190" y="40" width="90" height="150" fill="#efe0b8" stroke="#14232b" stroke-width="1.8" />
+  <rect x="280" y="40" width="40" height="150" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M130 170 H320" fill="none" stroke="#14232b" stroke-width="1.8" stroke-dasharray="3 3" />
+  <path d="M130 92 C150 150 170 168 210 170" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  <path d="M130 76 C170 116 210 156 280 168" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  <path d="M50 52 H112 Q126 54 130 62 L190 80 L280 146 L320 154 Q326 160 340 162 H400" fill="none" stroke="#b93a0a" stroke-width="3" />
+  {l.di && <><path d="M190 194 V218 M280 194 V218" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="191" y1="210" x2="279" y2="210" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.xp && <><path d="M230 110 V22 M130 36 V22" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="28" x2="229" y2="28" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <circle cx="230" cy="109" r="4.5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <g class="sym halo"><Sym s={l.tf1} x={70} y={42} anchor="middle" /><Sym s={l.tf2} x={384} y={152} anchor="middle" /><Sym s={l.t0} x={328} y={184} /><Sym s={l.di} x={235} y={230} anchor="middle" /><Sym s={l.xp} x={180} y={20} anchor="middle" /><Sym s={l.tp} x={240} y={104} /></g>
+</svg>

@@ -1,0 +1,30 @@
+---
+/** Tank that has settled unevenly and the readings around it. Slots: D, H, di, st. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 240" role="img" aria-label="Left, a tank that leans and has sunk below its old place. Right, readings around the shell scatter about a cosine curve.">
+  <Defs />
+  <rect x="50" y="40" width="140" height="130" fill="#f7f8f8" stroke="#14232b" stroke-width="1.2"  stroke-dasharray="6 4" />
+  <path d="M52 52 L192 62 L183 192 L43 182 Z" fill="#dfe6e9" stroke="#14232b" stroke-width="2.4" />
+  <path d="M20 170 H42 M196 170 H220" fill="none" stroke="#14232b" stroke-width="2" />
+  {l.H && <><path d="M44 40 H18" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="26" y1="41" x2="26" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M46 170 H18" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.D && <><path d="M43 186 V224 M183 196 V224" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="44" y1="216" x2="182" y2="216" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <line x1="250" y1="30" x2="250" y2="206" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" />
+  <path d="M250 60 H460" fill="none" stroke="#14232b" stroke-width="1.6" />
+  <path d="M250 120 C284 84 300 84 330 120 S 390 168 450 120" fill="none" stroke="#b93a0a" stroke-width="2.4" />
+  <circle cx="250" cy="116" r="4.5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.3" />
+  <circle cx="275" cy="104" r="4.5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.3" />
+  <circle cx="300" cy="90" r="4.5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.3" />
+  <circle cx="325" cy="118" r="4.5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.3" />
+  <circle cx="350" cy="136" r="4.5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.3" />
+  <circle cx="375" cy="150" r="4.5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.3" />
+  <circle cx="400" cy="146" r="4.5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.3" />
+  <circle cx="425" cy="142" r="4.5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.3" />
+  <circle cx="450" cy="116" r="4.5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.3" />
+  {l.di && <><line x1="375" y1="61" x2="375" y2="145" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.H} x={19} y={112} anchor="end" /><Sym s={l.D} x={113} y={210} anchor="middle" /><Sym s={l.di} x={382} y={90} /></g>
+  <g class="note"><text x="355" y="192" text-anchor="middle">around the shell</text></g>
+</svg>

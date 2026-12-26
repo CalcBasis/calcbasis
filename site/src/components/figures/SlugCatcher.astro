@@ -1,0 +1,26 @@
+---
+/** Slug catcher of parallel bottles from above and from the side. Slots: d, vm, Db, Lb, hz. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 490 270" role="img" aria-label="Above, a pipeline feeds four parallel long bottles. Below, one bottle from the side slopes down to its far end.">
+  <Defs />
+  <rect x="20" y="60" width="70" height="16" fill="#dcebf5" stroke="#14232b" stroke-width="1.8" />
+  <rect x="90" y="20" width="18" height="100" fill="#dcebf5" stroke="#14232b" stroke-width="1.8" />
+  <rect x="108" y="22" width="290" height="16" fill="#dcebf5" stroke="#14232b" stroke-width="1.8" />
+  <rect x="108" y="48" width="290" height="16" fill="#dcebf5" stroke="#14232b" stroke-width="1.8" />
+  <rect x="108" y="74" width="290" height="16" fill="#dcebf5" stroke="#14232b" stroke-width="1.8" />
+  <rect x="108" y="100" width="290" height="16" fill="#dcebf5" stroke="#14232b" stroke-width="1.8" />
+  <rect x="398" y="20" width="14" height="98" fill="#dcebf5" stroke="#14232b" stroke-width="1.8" />
+  {l.vm && <><line x1="20" y1="44" x2="58" y2="44" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M20 76 V76" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="74" y1="92" x2="74" y2="76" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="74" y1="44" x2="74" y2="60" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Db && <><path d="M398 100 H446 M398 116 H446" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="438" y1="82" x2="438" y2="100" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="438" y1="134" x2="438" y2="116" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M108 160 L398 196 V214 L108 178 Z" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <path d="M200 189 L398 198 V213 Z" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <path d="M108 160 L398 196 V214 L108 178 Z" fill="none" stroke="#14232b" stroke-width="2" />
+  {l.hz && <><path d="M402 178 H446 M112 178 H398" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" /><path d="M402 214 H446" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="438" y1="179" x2="438" y2="213" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Lb && <><path d="M108 182 V250 M398 218 V250" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="109" y1="242" x2="397" y2="242" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.vm} x={38} y={34} anchor="middle" /><Sym s={l.d} x={66} y={96} anchor="end" /><Sym s={l.Db} x={444} y={96} /><Sym s={l.hz} x={444} y={202} /><Sym s={l.Lb} x={253} y={236} anchor="middle" /></g>
+</svg>

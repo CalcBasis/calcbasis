@@ -1,0 +1,25 @@
+---
+/** Packed distillation column with two sections. Slots: Zr, Zs, Z, xF, xD, xW, R. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 310" role="img" aria-label="A column with packing above and below the feed, a condenser at the top and a boiler at the bottom.">
+  <Defs />
+  <path d="M130 50 Q170 20 210 50 V262 Q170 292 130 262 Z" fill="none" stroke="#14232b" stroke-width="2.4" />
+  <rect x="130" y="66" width="80" height="70" fill="#eef2f3" stroke="#14232b" stroke-width="1.6" /><path d="M136 70 l9 9 M145 70 l-9 9 M136 86 l9 9 M145 86 l-9 9 M136 102 l9 9 M145 102 l-9 9 M136 118 l9 9 M145 118 l-9 9 M154 70 l9 9 M163 70 l-9 9 M154 86 l9 9 M163 86 l-9 9 M154 102 l9 9 M163 102 l-9 9 M154 118 l9 9 M163 118 l-9 9 M172 70 l9 9 M181 70 l-9 9 M172 86 l9 9 M181 86 l-9 9 M172 102 l9 9 M181 102 l-9 9 M172 118 l9 9 M181 118 l-9 9 M190 70 l9 9 M199 70 l-9 9 M190 86 l9 9 M199 86 l-9 9 M190 102 l9 9 M199 102 l-9 9 M190 118 l9 9 M199 118 l-9 9" fill="none" stroke="#8fa0a8" stroke-width="0.9" />
+  <rect x="130" y="176" width="80" height="70" fill="#eef2f3" stroke="#14232b" stroke-width="1.6" /><path d="M136 180 l9 9 M145 180 l-9 9 M136 196 l9 9 M145 196 l-9 9 M136 212 l9 9 M145 212 l-9 9 M136 228 l9 9 M145 228 l-9 9 M154 180 l9 9 M163 180 l-9 9 M154 196 l9 9 M163 196 l-9 9 M154 212 l9 9 M163 212 l-9 9 M154 228 l9 9 M163 228 l-9 9 M172 180 l9 9 M181 180 l-9 9 M172 196 l9 9 M181 196 l-9 9 M172 212 l9 9 M181 212 l-9 9 M172 228 l9 9 M181 228 l-9 9 M190 180 l9 9 M199 180 l-9 9 M190 196 l9 9 M199 196 l-9 9 M190 212 l9 9 M199 212 l-9 9 M190 228 l9 9 M199 228 l-9 9" fill="none" stroke="#8fa0a8" stroke-width="0.9" />
+  {l.xF && <><line x1="60" y1="156" x2="126" y2="156" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" /></>}
+  <path d="M170 35 V14 H262 V36" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <circle cx="262" cy="50" r="14" fill="#cfe0ea" stroke="#14232b" stroke-width="1.8" />
+  <path d="M262 64 V80 M262 80 H214 M262 80 H320" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <line x1="300" y1="80" x2="344" y2="80" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" />
+  <path d="M170 277 V296 H320" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <line x1="300" y1="296" x2="344" y2="296" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" />
+  <circle cx="262" cy="262" r="14" fill="#e9a58f" stroke="#14232b" stroke-width="1.8" />
+  <path d="M262 296 V276 M248 262 H212" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  {l.Zr && <><path d="M126 66 H26 M126 136 H50" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="42" y1="67" x2="42" y2="135" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Zs && <><path d="M126 176 H50 M126 246 H26" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="42" y1="177" x2="42" y2="245" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.xF} x={90} y={146} anchor="middle" /><Sym s={l.xD} x={350} y={85} /><Sym s={l.xW} x={350} y={301} /><Sym s={l.Zr} x={48} y={106} /><Sym s={l.Zs} x={48} y={216} /></g>
+</svg>

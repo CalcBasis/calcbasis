@@ -1,0 +1,33 @@
+---
+/** Silo with a patch of extra pressure on one side. Slots: d, h, z, s, p, pe, eo. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 302" role="img" aria-label="A silo in section with an outlet beside its middle. Even pressure acts on the wall; on a short band one side gets more.">
+  <Defs />
+  <rect x="150" y="50" width="140" height="170" fill="#e3d3b4" stroke="none" stroke-width="0" />
+  <path d="M150 220 L216 270 H242 L290 220 Z" fill="#e3d3b4" stroke="none" stroke-width="0" />
+  <path d="M150 24 V220 L216 270 M290 24 V220 L242 270" fill="none" stroke="#14232b" stroke-width="2.8" />
+  <path d="M150 50 H290" fill="none" stroke="#7a6844" stroke-width="1.4" />
+  <path d="M220 30 V282" fill="none" stroke="#14232b" stroke-width="1" stroke-dasharray="8 4 2 4" />
+  <line x1="148" y1="80" x2="118" y2="80" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="148" y1="110" x2="118" y2="110" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="148" y1="140" x2="132" y2="140" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="148" y1="170" x2="132" y2="170" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="148" y1="200" x2="118" y2="200" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="292" y1="80" x2="322" y2="80" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="292" y1="110" x2="322" y2="110" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="292" y1="200" x2="322" y2="200" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="292" y1="140" x2="362" y2="140" stroke="#b93a0a" stroke-width="3" marker-end="url(#af)" />
+  <line x1="292" y1="155" x2="362" y2="155" stroke="#b93a0a" stroke-width="3" marker-end="url(#af)" />
+  <line x1="292" y1="170" x2="362" y2="170" stroke="#b93a0a" stroke-width="3" marker-end="url(#af)" />
+  {l.s && <><path d="M290 132 H410 M290 178 H410" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="402" y1="133" x2="402" y2="177" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.z && <><line x1="180" y1="51" x2="180" y2="154" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M172 155 H290" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 4" /></>}
+  {l.h && <><path d="M146 50 H40 M146 220 H40" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="50" y1="51" x2="50" y2="219" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.eo && <><path d="M229 272 V286" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="206" y1="281" x2="220" y2="281" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="245" y1="281" x2="229" y2="281" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M150 20 V10 M290 20 V10" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="151" y1="16" x2="289" y2="16" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.s} x={408} y={160} /><Sym s={l.z} x={187} y={108} /><Sym s={l.h} x={44} y={140} anchor="end" /><Sym s={l.eo} x={250} y={284} /><Sym s={l.d} x={298} y={20} /></g>
+  <g class="sym load halo"><Sym s={l.p} x={110} y={114} anchor="end" /><Sym s={l.pe} x={368} y={160} /></g>
+</svg>

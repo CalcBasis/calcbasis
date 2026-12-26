@@ -1,0 +1,25 @@
+---
+/** Section of a wall corner built from rectangles, with heat flow. Slots: bi, hi, ki, xi, yi, Q, tj. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 270" role="img" aria-label="A section with an insulated wall and a concrete slab through it. One rectangle is marked with its width, height and corner.">
+  <Defs />
+  <rect x="120" y="40" width="60" height="60" fill="#c9d1d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="120" y="140" width="60" height="80" fill="#c9d1d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="180" y="40" width="46" height="60" fill="#efe0b8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="180" y="140" width="46" height="80" fill="#efe0b8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="120" y="100" width="220" height="40" fill="#e7b9a4" stroke="#14232b" stroke-width="2.2" />
+  <line x1="40" y1="250" x2="40" y2="20" stroke="#14232b" stroke-width="1.4" marker-end="url(#ah)" />
+  <line x1="34" y1="244" x2="450" y2="244" stroke="#14232b" stroke-width="1.4" marker-end="url(#ah)" />
+  {l.bi && <><path d="M120 36 V16 M340 96 V16" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="24" x2="339" y2="24" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hi && <><path d="M344 100 H378 M344 140 H378" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="370" y1="101" x2="370" y2="139" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.xi && <><line x1="41" y1="190" x2="119" y2="190" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.yi && <><line x1="104" y1="141" x2="104" y2="243" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M116 140 H96" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <line x1="60" y1="60" x2="100" y2="60" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="60" y1="120" x2="100" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.bi} x={280} y={18} anchor="middle" /><Sym s={l.hi} x={376} y={126} /><Sym s={l.ki} x={290} y={126} anchor="middle" /><Sym s={l.xi} x={80} y={184} anchor="middle" /><Sym s={l.yi} x={97} y={224} anchor="end" /></g>
+  <g class="note"><text x="60" y="46" text-anchor="middle">warm</text><text x="410" y="206" text-anchor="middle">cold</text></g>
+</svg>

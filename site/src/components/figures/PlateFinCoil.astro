@@ -1,0 +1,33 @@
+---
+/** Coil of round tubes with flat fins, from the front and from the side. Slots: B, C, do, D, t, Vf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 260" role="img" aria-label="Left, flat fins stand close together on level tubes. Right, a fin from the side with rows of staggered tubes; air flows through from the left.">
+  <Defs />
+  <rect x="60" y="50" width="3" height="160" fill="#8fa0a8" stroke="#14232b" stroke-width="0.8" />
+  <rect x="82" y="50" width="3" height="160" fill="#8fa0a8" stroke="#14232b" stroke-width="0.8" />
+  <rect x="104" y="50" width="3" height="160" fill="#8fa0a8" stroke="#14232b" stroke-width="0.8" />
+  <rect x="126" y="50" width="3" height="160" fill="#8fa0a8" stroke="#14232b" stroke-width="0.8" />
+  <rect x="148" y="50" width="3" height="160" fill="#8fa0a8" stroke="#14232b" stroke-width="0.8" />
+  <rect x="170" y="50" width="3" height="160" fill="#8fa0a8" stroke="#14232b" stroke-width="0.8" />
+  <rect x="192" y="50" width="3" height="160" fill="#8fa0a8" stroke="#14232b" stroke-width="0.8" />
+  <rect x="30" y="68" width="196" height="14" fill="#d9a679" stroke="#14232b" stroke-width="1.6" />
+  <rect x="30" y="118" width="196" height="14" fill="#d9a679" stroke="#14232b" stroke-width="1.6" />
+  <rect x="30" y="168" width="196" height="14" fill="#d9a679" stroke="#14232b" stroke-width="1.6" />
+  {l.D && <><path d="M61.5 46 V20 M83.5 46 V20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="44" y1="28" x2="61" y2="28" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="102" y1="28" x2="84" y2="28" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.t && <><path d="M192 214 V240 M195 214 V240" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="174" y1="234" x2="191.5" y2="234" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="213" y1="234" x2="195.5" y2="234" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <rect x="300" y="50" width="110" height="160" fill="#dfe6e9" stroke="#14232b" stroke-width="2" />
+  <circle cx="330" cy="78" r="11" fill="#d9a679" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="330" cy="128" r="11" fill="#d9a679" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="330" cy="178" r="11" fill="#d9a679" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="380" cy="103" r="11" fill="#d9a679" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="380" cy="153" r="11" fill="#d9a679" stroke="#14232b" stroke-width="1.8" />
+  {l.Vf && <><line x1="246" y1="104" x2="292" y2="104" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" /></>}
+  {l.B && <><path d="M343 78 H440 M343 128 H440" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="432" y1="79" x2="432" y2="127" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.C && <><path d="M330 192 V240 M380 168 V240" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="331" y1="232" x2="379" y2="232" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.do && <><path d="M319 78 V28 M341 78 V28" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="301" y1="36" x2="319" y2="36" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="359" y1="36" x2="341" y2="36" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.D} x={108} y={34} /><Sym s={l.t} x={218} y={239} /><Sym s={l.Vf} x={268} y={94} anchor="middle" /><Sym s={l.B} x={438} y={108} /><Sym s={l.C} x={355} y={226} anchor="middle" /><Sym s={l.do} x={364} y={42} /></g>
+</svg>

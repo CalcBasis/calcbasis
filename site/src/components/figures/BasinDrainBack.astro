@@ -1,0 +1,30 @@
+---
+/** Basin of a cooling tower with its levels. Slots: ho, dh, hf, hb, Q, Vd. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 250" role="img" aria-label="A basin below a tower. The water stands at the working level; a dashed line above it shows the level when the pump stops.">
+  <Defs />
+  <path d="M130 60 V20 H310 V60" fill="none" stroke="#14232b" stroke-width="2.4" />
+  <rect x="134" y="24" width="172" height="30" fill="#d9e6d0" stroke="#14232b" stroke-width="1.4" />
+  <path d="M150 60 V88" fill="none" stroke="#2f6f8f" stroke-width="1.4" stroke-dasharray="4 5" />
+  <path d="M176 60 V88" fill="none" stroke="#2f6f8f" stroke-width="1.4" stroke-dasharray="4 5" />
+  <path d="M202 60 V88" fill="none" stroke="#2f6f8f" stroke-width="1.4" stroke-dasharray="4 5" />
+  <path d="M228 60 V88" fill="none" stroke="#2f6f8f" stroke-width="1.4" stroke-dasharray="4 5" />
+  <path d="M254 60 V88" fill="none" stroke="#2f6f8f" stroke-width="1.4" stroke-dasharray="4 5" />
+  <path d="M280 60 V88" fill="none" stroke="#2f6f8f" stroke-width="1.4" stroke-dasharray="4 5" />
+  <path d="M306 60 V88" fill="none" stroke="#2f6f8f" stroke-width="1.4" stroke-dasharray="4 5" />
+  <rect x="110" y="136" width="220" height="84" fill="#dcebf5" stroke="none" stroke-width="0" /><path d="M110 80 V220 H330 V80" fill="none" stroke="#14232b" stroke-width="3" /><path d="M110 136 H330" fill="none" stroke="#2f6f8f" stroke-width="1.6" />
+  <path d="M112 110 H328" fill="none" stroke="#2f6f8f" stroke-width="1.6" stroke-dasharray="7 5" />
+  <path d="M330 206 H384" fill="none" stroke="#14232b" stroke-width="10" /><path d="M328 206 H386" fill="none" stroke="#dcebf5" stroke-width="6" />
+  <circle cx="402" cy="206" r="18" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M393 196 L413 206 L393 216 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.4" />
+  {l.Q && <><line x1="424" y1="206" x2="470" y2="206" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" /></>}
+  {l.ho && <><line x1="220" y1="137" x2="220" y2="205" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M200 206 H326" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 4" /></>}
+  {l.dh && <><path d="M106 110 H60 M106 136 H60" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="68" y1="111" x2="68" y2="135" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hf && <><path d="M106 84 H60" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="68" y1="85" x2="68" y2="109" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hb && <><path d="M334 84 H362" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="354" y1="85" x2="354" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={446} y={196} anchor="middle" /><Sym s={l.ho} x={227} y={176} /><Sym s={l.dh} x={60} y={128} anchor="end" /><Sym s={l.hf} x={60} y={102} anchor="end" /><Sym s={l.hb} x={361} y={150} /></g>
+</svg>
