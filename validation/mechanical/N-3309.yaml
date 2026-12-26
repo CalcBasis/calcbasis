@@ -1,0 +1,247 @@
+calculation: mechanical/N-3309
+cases:
+- id: N-3309-V1
+  title: Isolation room of 60 m³ at twelve changes
+  kind: hand_calculation
+  source: 720 m³/h of exhaust, and 150 cm² at 5 Pa draws 95.2 m³/h in.
+  inputs:
+    volume: 60 m**3
+  expect:
+    no_warnings: true
+    results:
+      exhaust:
+        value: 720.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply:
+        value: 624.751612
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      offset:
+        value: 95.2483883
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      offset_share:
+        value: 0.132289428
+        unit: '1'
+        rel_tol: 1.0e-06
+      leakage_velocity:
+        value: 2.8915722
+        unit: m/s
+        rel_tol: 1.0e-06
+      clearing_time:
+        value: 23.0258509
+        unit: min
+        rel_tol: 1.0e-06
+      time_99:
+        value: 23.0258509
+        unit: min
+        rel_tol: 1.0e-06
+      time_999:
+        value: 34.5387764
+        unit: min
+        rel_tol: 1.0e-06
+      effective_changes:
+        value: 12.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3309-V2
+  title: Older room at six changes and 2.5 Pa
+  kind: cross_check
+  source: A looser envelope at a lower pressure, so the offset is 112 m³/h.
+  inputs:
+    volume: 75 m**3
+    air_changes: 6 1/h
+    pressure_difference: 2.5 Pa
+    leakage_area: 250 cm**2
+  expect:
+    no_warnings: true
+    results:
+      exhaust:
+        value: 450.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply:
+        value: 337.748698
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      offset:
+        value: 112.251302
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      offset_share:
+        value: 0.249447338
+        unit: '1'
+        rel_tol: 1.0e-06
+      leakage_velocity:
+        value: 2.04465031
+        unit: m/s
+        rel_tol: 1.0e-06
+      clearing_time:
+        value: 46.0517019
+        unit: min
+        rel_tol: 1.0e-06
+      time_99:
+        value: 46.0517019
+        unit: min
+        rel_tol: 1.0e-06
+      time_999:
+        value: 69.0775528
+        unit: min
+        rel_tol: 1.0e-06
+      effective_changes:
+        value: 6.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3309-V3
+  title: Air that short circuits, cleared to a thousandth
+  kind: cross_check
+  source: A mixing factor of 2 doubles every time.
+  inputs:
+    volume: 60 m**3
+    mixing_factor: 2.0
+    removal_target: 0.999
+  expect:
+    no_warnings: true
+    results:
+      exhaust:
+        value: 720.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply:
+        value: 624.751612
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      offset:
+        value: 95.2483883
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      offset_share:
+        value: 0.132289428
+        unit: '1'
+        rel_tol: 1.0e-06
+      leakage_velocity:
+        value: 2.8915722
+        unit: m/s
+        rel_tol: 1.0e-06
+      clearing_time:
+        value: 69.0775528
+        unit: min
+        rel_tol: 1.0e-06
+      time_99:
+        value: 46.0517019
+        unit: min
+        rel_tol: 1.0e-06
+      time_999:
+        value: 69.0775528
+        unit: min
+        rel_tol: 1.0e-06
+      effective_changes:
+        value: 6.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3309-V4
+  title: Tight room held at 8 Pa
+  kind: cross_check
+  source: 100 cm² at 8 Pa draws 80.3 m³/h, which is a ninth of the exhaust.
+  inputs:
+    volume: 45 m**3
+    air_changes: 15 1/h
+    pressure_difference: 8 Pa
+    leakage_area: 100 cm**2
+  expect:
+    no_warnings: true
+    results:
+      exhaust:
+        value: 675.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply:
+        value: 594.679506
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      offset:
+        value: 80.3204935
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      offset_share:
+        value: 0.118993324
+        unit: '1'
+        rel_tol: 1.0e-06
+      leakage_velocity:
+        value: 3.65758167
+        unit: m/s
+        rel_tol: 1.0e-06
+      clearing_time:
+        value: 18.4206807
+        unit: min
+        rel_tol: 1.0e-06
+      time_99:
+        value: 18.4206807
+        unit: min
+        rel_tol: 1.0e-06
+      time_999:
+        value: 27.6310211
+        unit: min
+        rel_tol: 1.0e-06
+      effective_changes:
+        value: 15.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3309-B1
+  title: Envelope so leaky that it takes the whole exhaust
+  kind: boundary
+  source: The air that leaks in at 15 Pa is larger than the exhaust itself, so no supply is left.
+  inputs:
+    volume: 30 m**3
+    air_changes: 6 1/h
+    pressure_difference: 15 Pa
+    leakage_area: 1500 cm**2
+  expect:
+    warnings:
+    - all_leakage
+    results:
+      exhaust:
+        value: 180.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      offset:
+        value: 180.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      offset_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      leakage_velocity:
+        value: 0.546448087
+        unit: m/s
+        rel_tol: 1.0e-06
+      clearing_time:
+        value: 46.0517019
+        unit: min
+        rel_tol: 1.0e-06
+      time_99:
+        value: 46.0517019
+        unit: min
+        rel_tol: 1.0e-06
+      time_999:
+        value: 69.0775528
+        unit: min
+        rel_tol: 1.0e-06
+      effective_changes:
+        value: 6.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3309-R1
+  title: Target of one
+  kind: reject
+  source: Nothing is ever all gone, so a target of one has no time.
+  inputs:
+    volume: 60 m**3
+    removal_target: 1.0
+  expect_error: out_of_scope

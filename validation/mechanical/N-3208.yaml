@@ -1,0 +1,299 @@
+calculation: mechanical/N-3208
+cases:
+- id: N-3208-V1
+  title: Gas boiler room on the ground floor
+  kind: hand_calculation
+  source: Six air changes over 400 m³, and table 8.3.2-2 gives 1000 m³/h of air for every unit of capacity.
+  inputs:
+    room_volume: 400 m**3
+    capacity: 4.0
+  expect:
+    no_warnings: true
+    results:
+      normal_exhaust:
+        value: 2400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      emergency_exhaust:
+        value: 4800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply:
+        value: 7122.34432
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      combustion_air:
+        value: 4722.34432
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flue_flow:
+        value: 15246.8864
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_pressure:
+        value: 1320.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      normal_changes:
+        value: 6.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      emergency_changes:
+        value: 12.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      rated_air_used:
+        value: 4000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3208-V2
+  title: Boiler room in a basement
+  kind: cross_check
+  source: Clause 4.4.4 asks for twelve changes and gives no emergency rate of its own.
+  inputs:
+    place: basement
+    room_volume: 300 m**3
+    capacity: 2.5
+    flue_temperature: 150 degC
+  expect:
+    warnings:
+    - basement
+    results:
+      normal_exhaust:
+        value: 3600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      emergency_exhaust:
+        value: 3600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply:
+        value: 6551.4652
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      combustion_air:
+        value: 2951.4652
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flue_flow:
+        value: 7669.78022
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_pressure:
+        value: 1320.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      normal_changes:
+        value: 12.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      emergency_changes:
+        value: 12.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      rated_air_used:
+        value: 2500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3208-V3
+  title: Boiler with a grate, flue between two columns
+  kind: cross_check
+  source: Table 8.3.2-2 gives 2460 and 2800 m³/h at 200 °C and 250 °C, read in a straight line at 225 °C.
+  inputs:
+    place: ground_floor_oil
+    room_volume: 500 m**3
+    capacity: 3.0
+    boiler_type: grate
+    flue_temperature: 225 degC
+  expect:
+    no_warnings: true
+    results:
+      normal_exhaust:
+        value: 1500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      emergency_exhaust:
+        value: 3000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply:
+        value: 5998.03297
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      combustion_air:
+        value: 4498.03297
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flue_flow:
+        value: 15832.022
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_pressure:
+        value: 1320.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      normal_changes:
+        value: 3.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      emergency_changes:
+        value: 6.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      rated_air_used:
+        value: 3810.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3208-V4
+  title: Boiler room high up, cold air
+  kind: cross_check
+  source: At 85 kPa the air is thinner, so the volume goes up by 101.32/85.
+  inputs:
+    place: semi_basement
+    room_volume: 350 m**3
+    capacity: 4.0
+    pressure: 85 kPa
+    air_temperature: 5 degC
+  expect:
+    no_warnings: true
+    results:
+      normal_exhaust:
+        value: 2100.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      emergency_exhaust:
+        value: 4200.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply:
+        value: 7440.85861
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      combustion_air:
+        value: 5340.85861
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flue_flow:
+        value: 18174.2886
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_pressure:
+        value: 1573.44
+        unit: Pa
+        rel_tol: 1.0e-06
+      normal_changes:
+        value: 6.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      emergency_changes:
+        value: 12.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      rated_air_used:
+        value: 4000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3208-B1
+  title: Figures of the maker instead of the table
+  kind: boundary
+  source: With both rated figures given the table is not used at all.
+  inputs:
+    room_volume: 400 m**3
+    capacity: 4.0
+    rated_air: 4200 m**3/h
+    rated_flue_gas: 7600 m**3/h
+  expect:
+    results:
+      normal_exhaust:
+        value: 2400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      emergency_exhaust:
+        value: 4800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply:
+        value: 7358.46154
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      combustion_air:
+        value: 4958.46154
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flue_flow:
+        value: 14484.5421
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_pressure:
+        value: 1320.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      normal_changes:
+        value: 6.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      emergency_changes:
+        value: 12.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      rated_air_used:
+        value: 4200.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3208-P1
+  title: Flue hotter than the table
+  kind: cross_check
+  source: 300 °C is past the 250 °C column, so the nearest one is used.
+  inputs:
+    room_volume: 400 m**3
+    capacity: 4.0
+    flue_temperature: 300 degC
+  expect:
+    warnings:
+    - outside_table
+    results:
+      normal_exhaust:
+        value: 2400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      emergency_exhaust:
+        value: 4800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply:
+        value: 7122.34432
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      combustion_air:
+        value: 4722.34432
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flue_flow:
+        value: 20594.4176
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_pressure:
+        value: 1320.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      normal_changes:
+        value: 6.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      emergency_changes:
+        value: 12.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      rated_air_used:
+        value: 4000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3208-R1
+  title: Pressure of the place far too low
+  kind: reject
+  source: 35 kPa is below the 50 kPa the calculation covers.
+  inputs:
+    room_volume: 400 m**3
+    capacity: 4.0
+    pressure: 35 kPa
+  expect_error: out_of_scope

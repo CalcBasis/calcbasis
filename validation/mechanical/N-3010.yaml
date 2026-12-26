@@ -1,0 +1,238 @@
+calculation: mechanical/N-3010
+cases:
+- id: N-3010-V1
+  title: Workshop with 50 kW of heat
+  kind: hand_calculation
+  source: 50 kW is 42 992 kcal/h, and 3.462·42992/4.5 = 33 075 m³/h.
+  inputs:
+    sensible_heat: 50 kW
+    floor_area: 600 m**2
+    volume: 4800 m**3
+  expect:
+    no_warnings: true
+    results:
+      air_flow:
+        value: 33075.3798
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      sensible_flow:
+        value: 33075.3798
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 39690.4557
+        unit: kg/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 6.89070412
+        unit: 1/h
+        rel_tol: 1.0e-06
+      flow_per_area:
+        value: 55.1256329
+        unit: m**3/(h*m**2)
+        rel_tol: 1.0e-06
+- id: N-3010-V2
+  title: Heat and moisture, the moisture governs
+  kind: cross_check
+  source: 15 kW of latent heat is 22.0 kg/h of water, which 11 221 m³/h carries at a rise of 2 mm Hg, against 13 230 m³/h
+    for the heat.
+  inputs:
+    sensible_heat: 20 kW
+    latent_heat: 15 kW
+  expect:
+    warnings:
+    - printed_constant
+    results:
+      air_flow:
+        value: 13230.1519
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      sensible_flow:
+        value: 13230.1519
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 15876.1823
+        unit: kg/h
+        rel_tol: 1.0e-06
+      latent_flow:
+        value: 11221.2071
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      printed_latent_flow:
+        value: 30954428.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      moisture_rate:
+        value: 22.0408163
+        unit: kg/h
+        rel_tol: 1.0e-06
+      humidity_rise:
+        value: 0.00163684234
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3010-V3
+  title: Outlet high above the floor
+  kind: published
+  source: Table 2 of IS 3103 allows 6.5 K to 11 K for an outlet 12 m up; at 9 K the flow halves against 4.5 K.
+  inputs:
+    sensible_heat: 30 kW
+    temperature_rise: 9 K
+  expect:
+    no_warnings: true
+    results:
+      air_flow:
+        value: 9922.61393
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      sensible_flow:
+        value: 9922.61393
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 11907.1367
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-3010-V4
+  title: Larger rise of the vapour pressure
+  kind: cross_check
+  source: 4 mm Hg halves the air the moisture needs, so the heat governs.
+  inputs:
+    sensible_heat: 60 kW
+    latent_heat: 5 kW
+    vapour_pressure_rise: 4 mmHg
+    volume: 1500 m**3
+  expect:
+    warnings:
+    - printed_constant
+    results:
+      air_flow:
+        value: 39690.4557
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      sensible_flow:
+        value: 39690.4557
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 47628.5469
+        unit: kg/h
+        rel_tol: 1.0e-06
+      latent_flow:
+        value: 1870.20119
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      printed_latent_flow:
+        value: 5159071.37
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      moisture_rate:
+        value: 7.34693878
+        unit: kg/h
+        rel_tol: 1.0e-06
+      humidity_rise:
+        value: 0.00327368468
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 26.4603038
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3010-B1
+  title: The two sides ask for nearly the same flow
+  kind: boundary
+  source: At these numbers the heat and the water balance almost meet.
+  inputs:
+    sensible_heat: 10 kW
+    latent_heat: 8.8 kW
+  expect:
+    warnings:
+    - printed_constant
+    results:
+      air_flow:
+        value: 6615.07595
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      sensible_flow:
+        value: 6615.07595
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 7938.09114
+        unit: kg/h
+        rel_tol: 1.0e-06
+      latent_flow:
+        value: 6583.10819
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      printed_latent_flow:
+        value: 18159931.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      moisture_rate:
+        value: 12.9306122
+        unit: kg/h
+        rel_tol: 1.0e-06
+      humidity_rise:
+        value: 0.00163684234
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3010-P1
+  title: Small room with a large heat
+  kind: cross_check
+  source: Over sixty air changes an hour.
+  inputs:
+    sensible_heat: 100 kW
+    volume: 1000 m**3
+  expect:
+    warnings:
+    - many_changes
+    results:
+      air_flow:
+        value: 66150.7595
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      sensible_flow:
+        value: 66150.7595
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 79380.9114
+        unit: kg/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 66.1507595
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3010-R1
+  title: Rise of zero
+  kind: reject
+  source: A flow cannot be worked out without a temperature rise.
+  inputs:
+    sensible_heat: 50 kW
+    temperature_rise: 0 K
+  expect_error: out_of_scope

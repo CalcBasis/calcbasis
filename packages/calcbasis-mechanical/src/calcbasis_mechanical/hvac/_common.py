@@ -643,6 +643,107 @@ GB_50736_EXCHANGER = _chinese(
 )
 
 
+GB_50736_TOILET = _chinese(
+    "GB 50736-2012 Design code for heating ventilation and air conditioning of civil buildings "
+    "(\u6c11\u7528\u5efa\u7b51\u4f9b\u6696\u901a\u98ce\u4e0e\u7a7a\u6c14\u8c03\u8282\u8bbe\u8ba1\u89c4\u8303)",
+    2012,
+    "Clause 6.3.6 with table 3 of its explanation",
+    "nuantong/908efaf8.html",
+    "Read for the air changes of public toilets, showers, bath rooms and the rooms that belong to them, and for "
+    "the rule that they are kept under pressure against the changing room. The table was read from the picture "
+    "on that page.",
+)
+GB_50736_OUTLETS = _chinese(
+    "GB 50736-2012 Design code for heating ventilation and air conditioning of civil buildings "
+    "(\u6c11\u7528\u5efa\u7b51\u4f9b\u6696\u901a\u98ce\u4e0e\u7a7a\u6c14\u8c03\u8282\u8bbe\u8ba1\u89c4\u8303)",
+    2012,
+    "Clauses 6.6.4 and 6.6.5 with tables 6.6.4-1, 6.6.4-2 and 6.6.5",
+    "nuantong/908efaf8.html",
+    "Read for the air velocities of the inlets and outlets of natural and mechanical ventilation and of the "
+    "shafts of a natural system. The tables were read from the pictures on that page.",
+)
+JGJ_461_SOURCES = _chinese(
+    "JGJ/T 461-2019 Standard for indoor air quality of civil buildings "
+    "(\u6c11\u7528\u5efa\u7b51\u5ba4\u5185\u7a7a\u6c14\u8d28\u91cf\u63a7\u5236\u8bbe\u8ba1\u6807\u51c6)",
+    2019,
+    "Clauses 3.4.1 and 3.4.2 with table 3.4.1 and their explanations",
+    "jianzhu/8af3e37389.html",
+    "Read for the source strength of fine dust from the people in a room and for the release of a chemical "
+    "pollutant as the release rate times the load of each source. The table was read from the picture on that "
+    "page.",
+)
+JGJ_461_EMISSION = _chinese(
+    "JGJ/T 461-2019 Standard for indoor air quality of civil buildings "
+    "(\u6c11\u7528\u5efa\u7b51\u5ba4\u5185\u7a7a\u6c14\u8d28\u91cf\u63a7\u5236\u8bbe\u8ba1\u6807\u51c6)",
+    2019,
+    "Annex B, clauses B.0.1 and B.0.2 with formulas 12 to 17 of the explanation",
+    "jianzhu/8af3e37389.html",
+    "Read for the steady release rate from a measured concentration, the first order decay model, and the "
+    "corrections of the release rate for temperature and for humidity, with the constants of formaldehyde from "
+    "boards. Table B.0.2 is a whole table of values and is not included; the two formulas of the explanation "
+    "reproduce it.",
+)
+MEASURES_BOILER = _chinese(
+    "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning "
+    "(\u5168\u56fd\u6c11\u7528\u5efa\u7b51\u5de5\u7a0b\u8bbe\u8ba1\u6280\u672f\u63aa\u65bd \u6696\u901a\u7a7a\u8c03\u00b7\u52a8\u529b)",
+    2009,
+    "Clause 4.4.4 and clause 8.3.2 with formulas 8.3.2-1 to 8.3.2-4 and table 8.3.2-2",
+    "nuantong/ae16f016.html",
+    "Read for the air changes of a boiler room by fuel and by where it is, the rule that the supply is the "
+    "exhaust plus the air the burners need, and the flow and the pressure of the forced and the induced draught "
+    "fan with the corrections for temperature and for the pressure of the place. Table 8.3.2-2 was read from the "
+    "picture on that page.",
+)
+IS_3103 = Source(
+    title="IS 3103:1975 Code of practice for industrial ventilation (first revision)",
+    publisher="Indian Standards Institution; copy of law.resource.org",
+    year=1975,
+    license_status="method_cited",
+    section="Clauses 4.3.1.1, 4.3.1.3 and 4.5.2.2 with table 2",
+    url="https://law.resource.org/pub/in/bis/S03/is.3103.1975.pdf",
+    note="Read for the air that carries the sensible and the latent heat away, with the allowed temperature rise "
+    "by the height of the outlet, and for the air that dilutes the vapour of a solvent down to its threshold "
+    "limit value. The two formulas are written for kcal/h; they are converted here.",
+)
+NPTEL_WILSON = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 23: evaporators",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Section 23.13 with equations 23.13 to 23.17",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2023.pdf",
+    note="Read for Wilson's plot: the overall coefficient from the measured duty, the straight line of 1/U "
+    "against 1/v^n, the intercept that holds the outside coefficient and the wall, and the exponent of 0.8 for "
+    "water in tubes and 0.65 for air over a finned surface.",
+)
+NPTEL_AMMONIA = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 16: vapour absorption refrigeration, ammonia-water",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 16.15 to 16.34",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2016.pdf",
+    note="Read for the mass, species and energy balances of mixing, of a heat exchanger and of a separator, the "
+    "lever rule of a separator, and the generator with the dephlegmator that together rectify the vapour.",
+)
+NPTEL_THUMB = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 35: cooling and heating load calculations",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Section 35.3 with table 35.1 (Croome and Roberts, 1981)",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2035.pdf",
+    note="Read for the rules of thumb that give a cooling capacity per 1000 ft2 of floor by the kind of "
+    "building, which the lecture itself calls a first estimate only.",
+)
+NPTEL_FANS = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 40: ventilation for cooling",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Sections 40.5 and 40.6 with equation 40.7 and table 40.1",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2040.pdf",
+    note="Read for the power a ventilating fan takes, the blade size of a ceiling fan by the area it serves, the "
+    "height it is hung at, and the raised thermostat setting and the saving that a ceiling fan allows.",
+)
+
+
 NPTEL_COMPRESSOR = Source(
     title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 18: reciprocating compressors, ideal cycle",
     publisher="NPTEL (Indian Institutes of Technology)",

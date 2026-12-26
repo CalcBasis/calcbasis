@@ -1,0 +1,225 @@
+calculation: mechanical/N-6106
+cases:
+- id: N-6106-V1
+  title: Fresh air louver of a building
+  kind: published
+  source: Table 6.6.4-1 allows 3.5 m/s to 4.5 m/s; at the top of it 5000 m³/h needs 0.441 m² of free area.
+  inputs:
+    flow: 5000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      free_area:
+        value: 0.308641975
+        unit: m**2
+        rel_tol: 1.0e-06
+      free_velocity:
+        value: 4.5
+        unit: m/s
+        rel_tol: 1.0e-06
+      face_velocity:
+        value: 3.15
+        unit: m/s
+        rel_tol: 1.0e-06
+      gross_area:
+        value: 0.440917108
+        unit: m**2
+        rel_tol: 1.0e-06
+      lower_limit:
+        value: 3.5
+        unit: m/s
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 4.5
+        unit: m/s
+        rel_tol: 1.0e-06
+      least_gross_area:
+        value: 0.440917108
+        unit: m**2
+        rel_tol: 1.0e-06
+      within_range:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6106-V2
+  title: The louver that is there is a little small
+  kind: cross_check
+  source: 0.6 m² gross leaves 0.42 m² free and 3.31 m/s, which is below the range.
+  inputs:
+    flow: 5000 m**3/h
+    gross_area: 0.6 m**2
+  expect:
+    warnings:
+    - slow
+    results:
+      free_area:
+        value: 0.42
+        unit: m**2
+        rel_tol: 1.0e-06
+      free_velocity:
+        value: 3.30687831
+        unit: m/s
+        rel_tol: 1.0e-06
+      face_velocity:
+        value: 2.31481481
+        unit: m/s
+        rel_tol: 1.0e-06
+      gross_area:
+        value: 0.6
+        unit: m**2
+        rel_tol: 1.0e-06
+      lower_limit:
+        value: 3.5
+        unit: m/s
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 4.5
+        unit: m/s
+        rel_tol: 1.0e-06
+      least_gross_area:
+        value: 0.440917108
+        unit: m**2
+        rel_tol: 1.0e-06
+      within_range:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-6106-V3
+  title: Natural exhaust shaft at 1.2 m/s
+  kind: published
+  source: Table 6.6.4-2 keeps a natural exhaust shaft between 0.5 m/s and 1.0 m/s, so 1.2 m/s is above it.
+  inputs:
+    flow: 1200 m**3/h
+    place: natural_exhaust_shaft
+    free_area_ratio: 1.0
+    design_velocity: 1.2 m/s
+  expect:
+    warnings:
+    - fast
+    results:
+      free_area:
+        value: 0.277777778
+        unit: m**2
+        rel_tol: 1.0e-06
+      free_velocity:
+        value: 1.2
+        unit: m/s
+        rel_tol: 1.0e-06
+      face_velocity:
+        value: 1.2
+        unit: m/s
+        rel_tol: 1.0e-06
+      gross_area:
+        value: 0.277777778
+        unit: m**2
+        rel_tol: 1.0e-06
+      lower_limit:
+        value: 0.5
+        unit: m/s
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 1.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      least_gross_area:
+        value: 0.333333333
+        unit: m**2
+        rel_tol: 1.0e-06
+      within_range:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-6106-V4
+  title: Inlet of a fan in a plant room
+  kind: published
+  source: Clause 6.6.5 allows 8 m/s to 14 m/s at the inlet of a fan in a plant room.
+  inputs:
+    flow: 20000 m**3/h
+    place: fan_inlet_plant
+    free_area_ratio: 0.8
+  expect:
+    no_warnings: true
+    results:
+      free_area:
+        value: 0.396825397
+        unit: m**2
+        rel_tol: 1.0e-06
+      free_velocity:
+        value: 14.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      face_velocity:
+        value: 11.2
+        unit: m/s
+        rel_tol: 1.0e-06
+      gross_area:
+        value: 0.496031746
+        unit: m**2
+        rel_tol: 1.0e-06
+      lower_limit:
+        value: 8.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 14.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      least_gross_area:
+        value: 0.496031746
+        unit: m**2
+        rel_tol: 1.0e-06
+      within_range:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6106-B1
+  title: Floor outlet at the top of its range
+  kind: boundary
+  source: 0.5 m/s is the top of the range of a floor outlet, so it is still inside it.
+  inputs:
+    flow: 3000 m**3/h
+    place: natural_floor_outlet
+    free_area_ratio: 1.0
+    design_velocity: 0.5 m/s
+  expect:
+    results:
+      free_area:
+        value: 1.66666667
+        unit: m**2
+        rel_tol: 1.0e-06
+      free_velocity:
+        value: 0.5
+        unit: m/s
+        rel_tol: 1.0e-06
+      face_velocity:
+        value: 0.5
+        unit: m/s
+        rel_tol: 1.0e-06
+      gross_area:
+        value: 1.66666667
+        unit: m**2
+        rel_tol: 1.0e-06
+      lower_limit:
+        value: 0.2
+        unit: m/s
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 0.5
+        unit: m/s
+        rel_tol: 1.0e-06
+      least_gross_area:
+        value: 1.66666667
+        unit: m**2
+        rel_tol: 1.0e-06
+      within_range:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6106-R1
+  title: Free area larger than the opening
+  kind: reject
+  source: The free area cannot be larger than the opening itself.
+  inputs:
+    flow: 5000 m**3/h
+    free_area_ratio: 1.2
+  expect_error: out_of_scope

@@ -292,6 +292,18 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "污染散发强度等级新风量",
         "送风方式通风效率",
     ),
+    "mechanical/N-1207": (
+        "indoor pm2.5 source strength",
+        "occupant dust generation",
+        "人员散发 细颗粒物",
+        "室内污染源强度",
+    ),
+    "mechanical/N-1208": (
+        "emission rate correction temperature humidity",
+        "building material decay rate",
+        "散发速率修正系数",
+        "甲醛散发衰减",
+    ),
     "mechanical/N-1209": (
         "CADR air cleaner sizing PM2.5",
         "filter efficiency fresh air return air",
@@ -309,6 +321,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "masks and air cleaner infection risk",
         "呼吸道传染病通风量",
         "量子浓度感染概率",
+    ),
+    "mechanical/N-1212": (
+        "purge time air changes",
+        "time to remove 99 percent",
+        "自净时间 换气次数",
+        "污染物降到百分之一",
     ),
     "mechanical/N-2001": ("heat loss of a room", "radiator output needed", "房间采暖负荷", "朝向修正 高度附加"),
     "mechanical/N-2003": (
@@ -374,6 +392,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "新风热回收节省冷量",
     ),
     "mechanical/N-2111": ("fan temperature rise cooling load", "duct leakage addition", "风机温升", "冷源附加冷负荷"),
+    "mechanical/N-2114": (
+        "rule of thumb cooling load",
+        "tons per thousand square feet",
+        "冷负荷估算 经验值",
+        "单位面积冷指标",
+    ),
     "mechanical/N-2116": ("rack power density air flow", "UPS losses heat in the room", "机柜功率密度", "UPS 损耗散热"),
     "mechanical/N-2201": (
         "cooling load temperature difference table",
@@ -433,11 +457,35 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/N-3005": ("wind through open windows", "natural ventilation by wind", "穿堂风风量", "开窗换气次数"),
     "mechanical/N-3006": ("wind against roof vents", "combined natural ventilation", "天窗倒灌", "热压风压叠加"),
+    "mechanical/N-3010": (
+        "industrial ventilation sensible latent",
+        "dilution of heat and moisture",
+        "余热通风量",
+        "余湿通风量",
+    ),
+    "mechanical/N-3011": (
+        "ceiling fan sweep area",
+        "thermostat setting with fans",
+        "吊扇直径 房间面积",
+        "开吊扇提高设定温度",
+    ),
+    "mechanical/N-3109": (
+        "dilution ventilation tlv solvent",
+        "safety factor vapour dilution",
+        "稀释通风 接触限值",
+        "有机溶剂挥发 风量",
+    ),
     "mechanical/N-3110": (
         "dilution ventilation flammable vapour",
         "25 percent of LEL rule",
         "稀释通风 可燃气体",
         "爆炸下限 25%",
+    ),
+    "mechanical/N-3112": (
+        "make up air room pressure",
+        "negative pressure kitchen leakage",
+        "补风不足 负压",
+        "房间压差 渗透面积",
     ),
     "mechanical/N-3113": ("accident exhaust fan", "gas leak ventilation rate", "事故排风机风量", "事故通风换气次数"),
     "mechanical/N-3201": (
@@ -449,11 +497,18 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/N-3202": ("electrical room exhaust", "diesel generator room air", "配电房通风", "发电机房送风量"),
     "mechanical/N-3203": ("car park exhaust fan", "CO in a garage", "地库通风", "停车库排风机"),
     "mechanical/N-3204": ("restaurant kitchen exhaust", "cooker hood air flow", "饭店厨房排烟量", "油烟罩风量计算"),
+    "mechanical/N-3206": ("toilet exhaust air changes", "shower room ventilation rate", "卫生间排风量", "浴室换气次数"),
     "mechanical/N-3207": (
         "Faraday law hydrogen evolution",
         "lead acid battery gassing ventilation",
         "法拉第定律 析氢",
         "阀控电池 通风",
+    ),
+    "mechanical/N-3208": (
+        "boiler room air changes combustion",
+        "flue gas volume fan head",
+        "锅炉房换气次数",
+        "助燃空气量 烟气量",
     ),
     "mechanical/N-3209": (
         "laboratory diversity factor exhaust",
@@ -485,6 +540,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "维持正压风量",
         "压差风量换气次数法",
     ),
+    "mechanical/N-3309": (
+        "isolation room pressure offset",
+        "airborne infection isolation air",
+        "负压病房 排风余量",
+        "隔离病房自净时间",
+    ),
     "mechanical/N-3401": (
         "house air leakage test",
         "passive house air tightness",
@@ -514,6 +575,18 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "neutral height large opening",
         "门洞对流换气量",
         "中和面高度",
+    ),
+    "mechanical/N-3406": (
+        "multizone airflow network newton",
+        "zone pressures power law paths",
+        "多区气流 压力平衡",
+        "房间之间风量",
+    ),
+    "mechanical/N-3407": (
+        "multizone contaminant transport filter",
+        "steady concentration of each zone",
+        "多区污染物传播",
+        "房间稳态浓度",
     ),
     "mechanical/N-3408": (
         "terrain coefficient wind profile",
@@ -881,6 +954,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "回风口面积计算",
         "回风口吸风速度校核",
     ),
+    "mechanical/N-6106": ("intake louver face velocity", "free area of a grille", "进风口风速 限值", "有效面积 百叶"),
     "mechanical/N-6107": ("displacement ventilation design", "plume flow of occupants", "置换通风计算", "热力分层高度"),
     "mechanical/N-6108": (
         "raised floor plenum temperature rise",
@@ -906,6 +980,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "smoke exhaust duct leakage",
         "低压风管漏风量",
         "风管严密性试验允许值",
+    ),
+    "mechanical/N-6203": (
+        "anti condensation insulation thickness",
+        "duct surface above dew point",
+        "防结露厚度",
+        "风管表面温度 露点",
     ),
     "mechanical/N-7001": ("sectional radiator sizing", "heating radiator area", "暖气片片数计算", "铸铁散热器"),
     "mechanical/N-7002": ("radiator with heat pump", "radiator correction factor", "散热器低温运行", "散热器工况换算"),
@@ -1130,6 +1210,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "冷凝器传热面积",
         "冷凝温差接近度",
     ),
+    "mechanical/N-8104": (
+        "wilson plot least squares",
+        "separate inside outside coefficient",
+        "威尔逊图解 最小二乘",
+        "管内外对流换热系数",
+    ),
     "mechanical/N-8105": (
         "chiller evaporator LMTD",
         "approach of an evaporator",
@@ -1171,6 +1257,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "absorber and generator heat",
         "吸收器放热量",
         "放气范围结晶",
+    ),
+    "mechanical/N-8202": (
+        "ammonia water circulation ratio",
+        "dephlegmator rectifier load",
+        "溶液循环倍率",
+        "精馏分凝器负荷",
     ),
     "mechanical/N-8204": (
         "heat pump winter derating",
@@ -1285,6 +1377,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "strip curtain cold room saving",
         "冷库门冷风渗透",
         "冷库通风换气热流量",
+    ),
+    "mechanical/N-8507": (
+        "plank freezing time shape factor",
+        "food freezing slab cylinder sphere",
+        "食品冻结时间",
+        "冻结 形状系数",
     ),
     "mechanical/N-9001": ("cooling tower efficiency", "cooling tower duty", "冷却塔水量", "冷却塔选型", "湿球温度逼近"),
     "mechanical/N-9002": ("cooling tower Merkel integral", "tower characteristic", "冷却塔热力计算", "焓差法"),

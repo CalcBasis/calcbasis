@@ -1,0 +1,361 @@
+calculation: mechanical/N-8202
+cases:
+- id: N-8202-V1
+  title: Ammonia water machine of 100 kW
+  kind: hand_calculation
+  source: The circulation ratio 6.99 and the reflux 0.66 kg for every kg of refrigerant follow from the two lever rules.
+  inputs:
+    refrigeration: 100 kW
+  expect:
+    no_warnings: true
+    results:
+      refrigerant_flow:
+        value: 0.0909090909
+        unit: kg/s
+        rel_tol: 1.0e-06
+      vapour_flow:
+        value: 0.150909091
+        unit: kg/s
+        rel_tol: 1.0e-06
+      reflux_flow:
+        value: 0.06
+        unit: kg/s
+        rel_tol: 1.0e-06
+      strong_flow:
+        value: 0.635454545
+        unit: kg/s
+        rel_tol: 1.0e-06
+      weak_flow:
+        value: 0.544545455
+        unit: kg/s
+        rel_tol: 1.0e-06
+      circulation_ratio:
+        value: 6.99
+        unit: '1'
+        rel_tol: 1.0e-06
+      reflux_ratio:
+        value: 0.66
+        unit: '1'
+        rel_tol: 1.0e-06
+      generator_load:
+        value: 271.636364
+        unit: kW
+        rel_tol: 1.0e-06
+      absorber_load:
+        value: 181.818182
+        unit: kW
+        rel_tol: 1.0e-06
+      condenser_load:
+        value: 109.090909
+        unit: kW
+        rel_tol: 1.0e-06
+      rectifier_load:
+        value: 78.0
+        unit: kW
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      cop:
+        value: 0.368139224
+        unit: '1'
+        rel_tol: 1.0e-06
+      balance:
+        value: 2.72727273
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8202-V2
+  title: Richer solutions and the work of the pump
+  kind: cross_check
+  source: A wider gap between the two solutions lowers the circulation ratio to 5.19.
+  inputs:
+    refrigeration: 50 kW
+    strong_concentration: 0.45
+    weak_concentration: 0.32
+    vapour_concentration: 0.95
+    product_concentration: 0.995
+    reflux_concentration: 0.8
+    pump_work: 5 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      refrigerant_flow:
+        value: 0.0454545455
+        unit: kg/s
+        rel_tol: 1.0e-06
+      vapour_flow:
+        value: 0.0590909091
+        unit: kg/s
+        rel_tol: 1.0e-06
+      reflux_flow:
+        value: 0.0136363636
+        unit: kg/s
+        rel_tol: 1.0e-06
+      strong_flow:
+        value: 0.236013986
+        unit: kg/s
+        rel_tol: 1.0e-06
+      weak_flow:
+        value: 0.190559441
+        unit: kg/s
+        rel_tol: 1.0e-06
+      circulation_ratio:
+        value: 5.19230769
+        unit: '1'
+        rel_tol: 1.0e-06
+      reflux_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      generator_load:
+        value: 106.363636
+        unit: kW
+        rel_tol: 1.0e-06
+      absorber_load:
+        value: 90.9090909
+        unit: kW
+        rel_tol: 1.0e-06
+      condenser_load:
+        value: 54.5454545
+        unit: kW
+        rel_tol: 1.0e-06
+      rectifier_load:
+        value: 17.7272727
+        unit: kW
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 1.18006993
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 0.464927254
+        unit: '1'
+        rel_tol: 1.0e-06
+      balance:
+        value: -5.63811189
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8202-V3
+  title: Solutions close together
+  kind: cross_check
+  source: A gap of only five points asks for thirteen times the refrigerant to be pumped round.
+  inputs:
+    refrigeration: 200 kW
+    strong_concentration: 0.38
+    weak_concentration: 0.33
+    vapour_concentration: 0.88
+    product_concentration: 0.99
+    reflux_concentration: 0.7
+    evaporator_enthalpy_rise: 1050 kJ/kg
+    generator_enthalpy: 1900 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      refrigerant_flow:
+        value: 0.19047619
+        unit: kg/s
+        rel_tol: 1.0e-06
+      vapour_flow:
+        value: 0.306878307
+        unit: kg/s
+        rel_tol: 1.0e-06
+      reflux_flow:
+        value: 0.116402116
+        unit: kg/s
+        rel_tol: 1.0e-06
+      strong_flow:
+        value: 2.51428571
+        unit: kg/s
+        rel_tol: 1.0e-06
+      weak_flow:
+        value: 2.32380952
+        unit: kg/s
+        rel_tol: 1.0e-06
+      circulation_ratio:
+        value: 13.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      reflux_ratio:
+        value: 0.611111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      generator_load:
+        value: 583.068783
+        unit: kW
+        rel_tol: 1.0e-06
+      absorber_load:
+        value: 380.952381
+        unit: kW
+        rel_tol: 1.0e-06
+      condenser_load:
+        value: 228.571429
+        unit: kW
+        rel_tol: 1.0e-06
+      rectifier_load:
+        value: 151.322751
+        unit: kW
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      cop:
+        value: 0.343012704
+        unit: '1'
+        rel_tol: 1.0e-06
+      balance:
+        value: 22.2222222
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8202-B1
+  title: Generator vapour already as rich as the product
+  kind: boundary
+  source: Nothing is sent back, so the dephlegmator has no load at all.
+  inputs:
+    refrigeration: 80 kW
+    vapour_concentration: 0.999
+  expect:
+    warnings:
+    - no_rectification
+    results:
+      refrigerant_flow:
+        value: 0.0727272727
+        unit: kg/s
+        rel_tol: 1.0e-06
+      vapour_flow:
+        value: 0.0727272727
+        unit: kg/s
+        rel_tol: 1.0e-06
+      reflux_flow:
+        value: 0.0
+        unit: kg/s
+        abs_tol: 1.0e-09
+      strong_flow:
+        value: 0.508363636
+        unit: kg/s
+        rel_tol: 1.0e-06
+      weak_flow:
+        value: 0.435636364
+        unit: kg/s
+        rel_tol: 1.0e-06
+      circulation_ratio:
+        value: 6.99
+        unit: '1'
+        rel_tol: 1.0e-06
+      reflux_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      generator_load:
+        value: 130.909091
+        unit: kW
+        rel_tol: 1.0e-06
+      absorber_load:
+        value: 145.454545
+        unit: kW
+        rel_tol: 1.0e-06
+      condenser_load:
+        value: 87.2727273
+        unit: kW
+        rel_tol: 1.0e-06
+      rectifier_load:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      pump_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      cop:
+        value: 0.611111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      balance:
+        value: -21.8181818
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8202-P1
+  title: Solutions almost the same
+  kind: cross_check
+  source: Over fifty times the refrigerant has to be pumped round.
+  inputs:
+    refrigeration: 60 kW
+    strong_concentration: 0.305
+  expect:
+    warnings:
+    - narrow_range
+    results:
+      refrigerant_flow:
+        value: 0.0545454545
+        unit: kg/s
+        rel_tol: 1.0e-06
+      vapour_flow:
+        value: 0.0905454545
+        unit: kg/s
+        rel_tol: 1.0e-06
+      reflux_flow:
+        value: 0.036
+        unit: kg/s
+        rel_tol: 1.0e-06
+      strong_flow:
+        value: 7.62545455
+        unit: kg/s
+        rel_tol: 1.0e-06
+      weak_flow:
+        value: 7.57090909
+        unit: kg/s
+        rel_tol: 1.0e-06
+      circulation_ratio:
+        value: 139.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      reflux_ratio:
+        value: 0.66
+        unit: '1'
+        rel_tol: 1.0e-06
+      generator_load:
+        value: 162.981818
+        unit: kW
+        rel_tol: 1.0e-06
+      absorber_load:
+        value: 109.090909
+        unit: kW
+        rel_tol: 1.0e-06
+      condenser_load:
+        value: 65.4545455
+        unit: kW
+        rel_tol: 1.0e-06
+      rectifier_load:
+        value: 46.8
+        unit: kW
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      cop:
+        value: 0.368139224
+        unit: '1'
+        rel_tol: 1.0e-06
+      balance:
+        value: 1.63636364
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8202-R1
+  title: Weak solution richer than the strong one
+  kind: reject
+  source: The absorber has to make the solution richer, not poorer.
+  inputs:
+    refrigeration: 100 kW
+    strong_concentration: 0.3
+    weak_concentration: 0.4
+  expect_error: out_of_scope
+- id: N-8202-R2
+  title: Product poorer than the vapour of the generator
+  kind: reject
+  source: Rectification cannot make the vapour worse.
+  inputs:
+    refrigeration: 100 kW
+    product_concentration: 0.85
+  expect_error: out_of_scope

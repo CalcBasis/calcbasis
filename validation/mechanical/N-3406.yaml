@@ -1,0 +1,287 @@
+calculation: mechanical/N-3406
+cases:
+- id: N-3406-V1
+  title: Two rooms in a row, cold outside
+  kind: cross_check
+  source: 'Newton iteration by hand: the two pressures settle at −2.40 Pa and −3.10 Pa and the mass balances to a thousand-millionth.'
+  inputs:
+    zones:
+    - temperature: 20 degC
+      volume: 150 m**3
+    - temperature: 20 degC
+      volume: 150 m**3
+    paths:
+    - from_zone: 0
+      to_zone: 1
+      coefficient: 0.02 kg/(s*Pa**0.65)
+      exponent: 0.65
+      height: 1 m
+    - from_zone: 1
+      to_zone: 2
+      coefficient: 0.03 kg/(s*Pa**0.65)
+      exponent: 0.65
+      height: 1 m
+    - from_zone: 2
+      to_zone: 0
+      coefficient: 0.02 kg/(s*Pa**0.65)
+      exponent: 0.65
+      height: 4 m
+    outdoor_temperature: -5 degC
+  expect:
+    no_warnings: true
+    results:
+      residual:
+        value: 8.67361738e-17
+        unit: kg/s
+        rel_tol: 1.0e-06
+      iterations:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_1:
+        value: -2.4032549
+        unit: Pa
+        rel_tol: 1.0e-06
+      inflow_1:
+        value: 70.9981182
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      changes_1:
+        value: 0.473320788
+        unit: 1/h
+        rel_tol: 1.0e-06
+      pressure_2:
+        value: -3.10120212
+        unit: Pa
+        rel_tol: 1.0e-06
+      inflow_2:
+        value: 70.9981182
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      changes_2:
+        value: 0.473320788
+        unit: 1/h
+        rel_tol: 1.0e-06
+      outdoor_inflow:
+        value: 64.943358
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      largest_flow:
+        value: 64.943358
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3406-V2
+  title: One room with a fan blowing in
+  kind: cross_check
+  source: 300 m³/h has to leave through the two paths, which lifts the room above outdoors.
+  inputs:
+    zones:
+    - temperature: 22 degC
+      volume: 200 m**3
+      supply: 300 m**3/h
+    paths:
+    - from_zone: 0
+      to_zone: 1
+      coefficient: 0.05 kg/(s*Pa**0.65)
+      exponent: 0.65
+    - from_zone: 1
+      to_zone: 0
+      coefficient: 0.05 kg/(s*Pa**0.65)
+      exponent: 0.65
+    outdoor_temperature: 10 degC
+  expect:
+    no_warnings: true
+    results:
+      residual:
+        value: 5.96606098e-14
+        unit: kg/s
+        rel_tol: 1.0e-06
+      iterations:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_1:
+        value: 0.994797209
+        unit: Pa
+        rel_tol: 1.0e-06
+      inflow_1:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      changes_1:
+        value: 0.0
+        unit: 1/h
+        abs_tol: 1.0e-09
+      outdoor_inflow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      largest_flow:
+        value: 143.901406
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3406-V3
+  title: Three rooms in a row on a cold day
+  kind: cross_check
+  source: The stack between the low and the high opening drives the air through all three.
+  inputs:
+    zones:
+    - &id001
+      temperature: 21 degC
+      volume: 120 m**3
+    - *id001
+    - *id001
+    paths:
+    - from_zone: 0
+      to_zone: 1
+      coefficient: 0.015 kg/(s*Pa**0.65)
+      exponent: 0.6
+      height: 0.5 m
+    - from_zone: 1
+      to_zone: 2
+      coefficient: 0.02 kg/(s*Pa**0.65)
+      exponent: 0.6
+      height: 0.5 m
+    - from_zone: 2
+      to_zone: 3
+      coefficient: 0.02 kg/(s*Pa**0.65)
+      exponent: 0.6
+      height: 0.5 m
+    - from_zone: 3
+      to_zone: 0
+      coefficient: 0.015 kg/(s*Pa**0.65)
+      exponent: 0.6
+      height: 3.5 m
+    outdoor_temperature: 0 degC
+  expect:
+    no_warnings: true
+    results:
+      residual:
+        value: 7.59022071e-10
+        unit: kg/s
+        rel_tol: 1.0e-06
+      iterations:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_1:
+        value: -1.29054496
+        unit: Pa
+        rel_tol: 1.0e-06
+      inflow_1:
+        value: 40.4774081
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      changes_1:
+        value: 0.337311734
+        unit: 1/h
+        rel_tol: 1.0e-06
+      pressure_2:
+        value: -1.80947008
+        unit: Pa
+        rel_tol: 1.0e-06
+      inflow_2:
+        value: 40.4774059
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      changes_2:
+        value: 0.337311715
+        unit: 1/h
+        rel_tol: 1.0e-06
+      pressure_3:
+        value: -2.3283952
+        unit: Pa
+        rel_tol: 1.0e-06
+      inflow_3:
+        value: 40.4774059
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      outdoor_inflow:
+        value: 37.5876391
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      largest_flow:
+        value: 37.5876391
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3406-B1
+  title: Same temperature inside and out, no fan
+  kind: boundary
+  source: Nothing drives the air, so the room sits at the pressure of outdoors.
+  inputs:
+    zones:
+    - temperature: 20 degC
+      volume: 100 m**3
+    paths:
+    - from_zone: 0
+      to_zone: 1
+      coefficient: 0.02 kg/(s*Pa**0.65)
+      exponent: 0.5
+    - from_zone: 1
+      to_zone: 0
+      coefficient: 0.02 kg/(s*Pa**0.65)
+      exponent: 0.5
+    outdoor_temperature: 20 degC
+  expect:
+    results:
+      residual:
+        value: 0.0
+        unit: kg/s
+        abs_tol: 1.0e-09
+      iterations:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_1:
+        value: 0.0
+        unit: Pa
+        abs_tol: 1.0e-09
+      inflow_1:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      changes_1:
+        value: 0.0
+        unit: 1/h
+        abs_tol: 1.0e-09
+      outdoor_inflow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      largest_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+- id: N-3406-R1
+  title: Path to a room that is not there
+  kind: reject
+  source: The table of rooms holds one room, and the path names a second.
+  inputs:
+    zones:
+    - temperature: 20 degC
+      volume: 100 m**3
+    paths:
+    - from_zone: 0
+      to_zone: 2
+      coefficient: 0.02 kg/(s*Pa**0.65)
+      exponent: 0.65
+    outdoor_temperature: 0 degC
+  expect_error: out_of_scope
+- id: N-3406-R2
+  title: Room with no path at all
+  kind: reject
+  source: The second room is joined to nothing, so its pressure cannot be found.
+  inputs:
+    zones:
+    - temperature: 20 degC
+      volume: 100 m**3
+    - temperature: 20 degC
+      volume: 100 m**3
+    paths:
+    - from_zone: 0
+      to_zone: 1
+      coefficient: 0.02 kg/(s*Pa**0.65)
+      exponent: 0.65
+      height: 2 m
+    outdoor_temperature: 0 degC
+  expect_error: out_of_scope

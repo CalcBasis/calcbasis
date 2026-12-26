@@ -1,0 +1,259 @@
+calculation: mechanical/N-3407
+cases:
+- id: N-3407-V1
+  title: Two rooms in a row, the first one gives the pollutant off
+  kind: hand_calculation
+  source: 100 mg/h into 100 m³/h gives 1 mg/m³ in both rooms.
+  inputs:
+    zones:
+    - volume: 150 m**3
+      generation: 100 mg/h
+    - volume: 100 m**3
+      generation: 0 mg/h
+    paths:
+    - from_zone: 0
+      to_zone: 1
+      flow: 100 m**3/h
+    - from_zone: 1
+      to_zone: 2
+      flow: 100 m**3/h
+    - from_zone: 2
+      to_zone: 0
+      flow: 100 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      highest:
+        value: 1.0
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      exfiltration:
+        value: 100.0
+        unit: mg/h
+        rel_tol: 1.0e-06
+      generation:
+        value: 100.0
+        unit: mg/h
+        rel_tol: 1.0e-06
+      removed:
+        value: 0.0
+        unit: mg/h
+        abs_tol: 1.0e-09
+      level_1:
+        value: 1.0
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      time_constant_1:
+        value: 1.5
+        unit: h
+        rel_tol: 1.0e-06
+      level_2:
+        value: 1.0
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      time_constant_2:
+        value: 1.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-3407-V2
+  title: Filter in the path and a cleaner in the second room
+  kind: cross_check
+  source: The filter holds nine tenths of the outdoor dust back, and the second room takes half of its own air clean every
+    hour.
+  inputs:
+    zones:
+    - volume: 150 m**3
+      generation: 100 mg/h
+    - volume: 100 m**3
+      generation: 50 mg/h
+      removal: 0.5 1/h
+    paths:
+    - from_zone: 0
+      to_zone: 1
+      flow: 200 m**3/h
+      filter_efficiency: 0.9
+    - from_zone: 1
+      to_zone: 2
+      flow: 120 m**3/h
+    - from_zone: 2
+      to_zone: 0
+      flow: 120 m**3/h
+    - from_zone: 1
+      to_zone: 0
+      flow: 80 m**3/h
+    outdoor_level: 0.05 mg/m**3
+  expect:
+    no_warnings: true
+    results:
+      highest:
+        value: 0.650588235
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      exfiltration:
+        value: 118.470588
+        unit: mg/h
+        rel_tol: 1.0e-06
+      generation:
+        value: 150.0
+        unit: mg/h
+        rel_tol: 1.0e-06
+      removed:
+        value: 32.5294118
+        unit: mg/h
+        rel_tol: 1.0e-06
+      level_1:
+        value: 0.505
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      time_constant_1:
+        value: 0.75
+        unit: h
+        rel_tol: 1.0e-06
+      level_2:
+        value: 0.650588235
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      time_constant_2:
+        value: 0.833333333
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-3407-V3
+  title: Three rooms in a row from one source
+  kind: cross_check
+  source: The whole of the air passes through all three, so every room comes out at the same level.
+  inputs:
+    zones:
+    - volume: 80 m**3
+      generation: 200 mg/h
+    - volume: 80 m**3
+      generation: 0 mg/h
+    - volume: 80 m**3
+      generation: 0 mg/h
+    paths:
+    - from_zone: 0
+      to_zone: 1
+      flow: 150 m**3/h
+    - from_zone: 1
+      to_zone: 2
+      flow: 150 m**3/h
+    - from_zone: 2
+      to_zone: 3
+      flow: 150 m**3/h
+    - from_zone: 3
+      to_zone: 0
+      flow: 150 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      highest:
+        value: 1.33333333
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      exfiltration:
+        value: 200.0
+        unit: mg/h
+        rel_tol: 1.0e-06
+      generation:
+        value: 200.0
+        unit: mg/h
+        rel_tol: 1.0e-06
+      removed:
+        value: 0.0
+        unit: mg/h
+        abs_tol: 1.0e-09
+      level_1:
+        value: 1.33333333
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      time_constant_1:
+        value: 0.533333333
+        unit: h
+        rel_tol: 1.0e-06
+      level_2:
+        value: 1.33333333
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      time_constant_2:
+        value: 0.533333333
+        unit: h
+        rel_tol: 1.0e-06
+      level_3:
+        value: 1.33333333
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+- id: N-3407-B1
+  title: Room that makes nothing, with dust outdoors
+  kind: boundary
+  source: With nothing made inside the room the air of the room reaches the level of the air outdoors.
+  inputs:
+    zones:
+    - volume: 120 m**3
+      generation: 0 mg/h
+    paths:
+    - from_zone: 0
+      to_zone: 1
+      flow: 300 m**3/h
+    - from_zone: 1
+      to_zone: 0
+      flow: 300 m**3/h
+    outdoor_level: 0.2 mg/m**3
+  expect:
+    results:
+      highest:
+        value: 0.2
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      exfiltration:
+        value: 60.0
+        unit: mg/h
+        rel_tol: 1.0e-06
+      generation:
+        value: 0.0
+        unit: mg/h
+        abs_tol: 1.0e-09
+      removed:
+        value: 0.0
+        unit: mg/h
+        abs_tol: 1.0e-09
+      level_1:
+        value: 0.2
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      time_constant_1:
+        value: 0.4
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-3407-R1
+  title: Flows that do not balance
+  kind: reject
+  source: The second room takes in more air than it gives out, so no steady state exists.
+  inputs:
+    zones:
+    - volume: 150 m**3
+      generation: 100 mg/h
+    - volume: 100 m**3
+      generation: 0 mg/h
+    paths:
+    - from_zone: 0
+      to_zone: 1
+      flow: 100 m**3/h
+    - from_zone: 1
+      to_zone: 2
+      flow: 100 m**3/h
+    - from_zone: 2
+      to_zone: 0
+      flow: 80 m**3/h
+  expect_error: out_of_scope
+- id: N-3407-R2
+  title: No air moves
+  kind: reject
+  source: Without a flow no steady level can be worked out.
+  inputs:
+    zones:
+    - volume: 150 m**3
+      generation: 100 mg/h
+    paths:
+    - from_zone: 0
+      to_zone: 1
+      flow: 0 m**3/h
+  expect_error: out_of_scope

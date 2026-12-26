@@ -1,0 +1,233 @@
+calculation: mechanical/N-1208
+cases:
+- id: N-1208-V1
+  title: Floor boards in a room in summer
+  kind: hand_calculation
+  source: 26 °C and 60 % give k_t = 1.1156 and k_rh = 1.175, so 3.0 mg/h becomes 3.93 mg/h.
+  inputs:
+    sources: &id001
+    - release_rate: 0.05 mg/(m**2*h)
+      load: 60 m**2
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 4.91209344
+        unit: mg/h
+        rel_tol: 1.0e-06
+      uncorrected_strength:
+        value: 3.0
+        unit: mg/h
+        rel_tol: 1.0e-06
+      combined_factor:
+        value: 1.63736448
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 1.39350169
+        unit: '1'
+        rel_tol: 1.0e-06
+      humidity_factor:
+        value: 1.175
+        unit: '1'
+        rel_tol: 1.0e-06
+      decay_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load:
+        value: 60.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      mean_rate:
+        value: 0.0818682241
+        unit: mg/(m**2*h)
+        rel_tol: 1.0e-06
+      largest:
+        value: 4.91209344
+        unit: mg/h
+        rel_tol: 1.0e-06
+- id: N-1208-V2
+  title: Line of table B.0.2 at 28 °C and 70 %
+  kind: published
+  source: Table B.0.2 of JGJ/T 461 gives 2.34 for 28 °C and 70 %; the two factors multiply to the same.
+  inputs:
+    sources: *id001
+    design_temperature: 28 degC
+    design_humidity: 0.7
+  expect:
+    no_warnings: true
+    results:
+      combined_factor:
+        value: 2.34
+        unit: '1'
+        rel_tol: 0.005
+- id: N-1208-V3
+  title: Line of table B.0.2 at 18 °C and 30 %
+  kind: published
+  source: The same table gives 0.37 for 18 °C and 30 %.
+  inputs:
+    sources: *id001
+    design_temperature: 18 degC
+    design_humidity: 0.3
+  expect:
+    no_warnings: true
+    results:
+      combined_factor:
+        value: 0.37
+        unit: '1'
+        rel_tol: 0.005
+- id: N-1208-V4
+  title: Boards, furniture and a carpet, half a year old
+  kind: cross_check
+  source: Three sources, and the decay e^(−0.012·180) = 0.1153.
+  inputs:
+    sources:
+    - release_rate: 0.05 mg/(m**2*h)
+      load: 60 m**2
+    - release_rate: 0.12 mg/(m**2*h)
+      load: 25 m**2
+    - release_rate: 0.3 mg/(m**2*h)
+      load: 8 m**2
+    decay_constant: 0.012 1/h
+    age: 180 h
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 1.58616576
+        unit: mg/h
+        rel_tol: 1.0e-06
+      uncorrected_strength:
+        value: 8.4
+        unit: mg/h
+        rel_tol: 1.0e-06
+      combined_factor:
+        value: 1.63736448
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 1.39350169
+        unit: '1'
+        rel_tol: 1.0e-06
+      humidity_factor:
+        value: 1.175
+        unit: '1'
+        rel_tol: 1.0e-06
+      decay_factor:
+        value: 0.115325121
+        unit: '1'
+        rel_tol: 1.0e-06
+      load:
+        value: 93.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      mean_rate:
+        value: 0.0170555458
+        unit: mg/(m**2*h)
+        rel_tol: 1.0e-06
+      largest:
+        value: 0.566487771
+        unit: mg/h
+        rel_tol: 1.0e-06
+- id: N-1208-B1
+  title: Room at the test condition
+  kind: boundary
+  source: At 23 °C and 50 % both factors are one and the rate is the measured one.
+  inputs:
+    sources: *id001
+    design_temperature: 23 degC
+    design_humidity: 0.5
+  expect:
+    results:
+      strength:
+        value: 3.0
+        unit: mg/h
+        rel_tol: 1.0e-06
+      uncorrected_strength:
+        value: 3.0
+        unit: mg/h
+        rel_tol: 1.0e-06
+      combined_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      humidity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      decay_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load:
+        value: 60.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      mean_rate:
+        value: 0.05
+        unit: mg/(m**2*h)
+        rel_tol: 1.0e-06
+      largest:
+        value: 3.0
+        unit: mg/h
+        rel_tol: 1.0e-06
+- id: N-1208-P1
+  title: Humidity past the table
+  kind: cross_check
+  source: 80 % is past the 70 % of table B.0.2.
+  inputs:
+    sources: *id001
+    design_humidity: 0.8
+  expect:
+    warnings:
+    - humidity_outside_table
+    results:
+      strength:
+        value: 6.37527021
+        unit: mg/h
+        rel_tol: 1.0e-06
+      uncorrected_strength:
+        value: 3.0
+        unit: mg/h
+        rel_tol: 1.0e-06
+      combined_factor:
+        value: 2.12509007
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 1.39350169
+        unit: '1'
+        rel_tol: 1.0e-06
+      humidity_factor:
+        value: 1.525
+        unit: '1'
+        rel_tol: 1.0e-06
+      decay_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load:
+        value: 60.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      mean_rate:
+        value: 0.106254504
+        unit: mg/(m**2*h)
+        rel_tol: 1.0e-06
+      largest:
+        value: 6.37527021
+        unit: mg/h
+        rel_tol: 1.0e-06
+- id: N-1208-R1
+  title: Humidity above one
+  kind: reject
+  source: A relative humidity of 1.6 is past saturation.
+  inputs:
+    sources: *id001
+    design_humidity: 1.6
+  expect_error: out_of_scope

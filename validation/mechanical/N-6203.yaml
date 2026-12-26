@@ -1,0 +1,201 @@
+calculation: mechanical/N-6203
+cases:
+- id: N-6203-V1
+  title: Supply duct at 12 °C in a humid room
+  kind: hand_calculation
+  source: λ/α = 3.908 mm, and 14/3 − 1 gives 14.3 mm; 25 mm leaves the surface 2.1 K above the dew point.
+  inputs:
+    duct_temperature: 12 degC
+    thickness: 25 mm
+  expect:
+    no_warnings: true
+    results:
+      total_difference:
+        value: 14.0
+        unit: K
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 14.3295019
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_gain_required:
+        value: 26.1
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      resistance:
+        value: 0.735294118
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      heat_gain:
+        value: 16.466004
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 24.1073559
+        unit: degC
+        rel_tol: 1.0e-06
+      dew_point_margin:
+        value: 2.10735586
+        unit: K
+        rel_tol: 1.0e-06
+- id: N-6203-V2
+  title: Chilled water pipe in a plant room
+  kind: cross_check
+  source: 'A hotter and wetter room asks for more: 20 mm is not enough and the surface sweats.'
+  inputs:
+    duct_temperature: 7 degC
+    ambient_temperature: 30 degC
+    dew_point: 25 degC
+    thickness: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      total_difference:
+        value: 23.0
+        unit: K
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 18.5632184
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_gain_required:
+        value: 34.8
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      resistance:
+        value: 0.588235294
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      heat_gain:
+        value: 32.7086538
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 26.2403846
+        unit: degC
+        rel_tol: 1.0e-06
+      dew_point_margin:
+        value: 1.24038462
+        unit: K
+        rel_tol: 1.0e-06
+- id: N-6203-V3
+  title: Glass wool on a cold duct
+  kind: cross_check
+  source: A poorer insulation needs more of it, and 40 mm is well on the safe side.
+  inputs:
+    duct_temperature: 5 degC
+    ambient_temperature: 28 degC
+    dew_point: 23 degC
+    conductivity: 0.04 W/(m*K)
+    surface_coefficient: 9.5 W/(m**2*K)
+    thickness: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      total_difference:
+        value: 23.0
+        unit: K
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_gain_required:
+        value: 38.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      resistance:
+        value: 1.0
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      heat_gain:
+        value: 20.8095238
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 25.8095238
+        unit: degC
+        rel_tol: 1.0e-06
+      dew_point_margin:
+        value: 2.80952381
+        unit: K
+        rel_tol: 1.0e-06
+- id: N-6203-V4
+  title: Dry room, only the thickness that is needed
+  kind: cross_check
+  source: A dew point of 18 °C and a margin of 2 K leave plenty of room, so 3.9 mm is enough.
+  inputs:
+    duct_temperature: 14 degC
+    dew_point: 18 degC
+    margin: 2 K
+  expect:
+    no_warnings: true
+    results:
+      total_difference:
+        value: 12.0
+        unit: K
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 3.90804598
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_gain_required:
+        value: 52.2
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-6203-B1
+  title: Duct warmer than the dew point
+  kind: boundary
+  source: The duct itself is above the dew point, so it cannot sweat whatever the insulation is.
+  inputs:
+    duct_temperature: 23 degC
+    thickness: 10 mm
+  expect:
+    warnings:
+    - no_condensation
+    results:
+      total_difference:
+        value: 3.0
+        unit: K
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      heat_gain_required:
+        value: 26.1
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      resistance:
+        value: 0.294117647
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      heat_gain:
+        value: 7.3338843
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 25.1570248
+        unit: degC
+        rel_tol: 1.0e-06
+      dew_point_margin:
+        value: 3.15702479
+        unit: K
+        rel_tol: 1.0e-06
+- id: N-6203-R1
+  title: Dew point above the room
+  kind: reject
+  source: No moist air is above the temperature of its own room.
+  inputs:
+    duct_temperature: 12 degC
+    ambient_temperature: 26 degC
+    dew_point: 28 degC
+  expect_error: out_of_scope
+- id: N-6203-R2
+  title: Duct warmer than the room
+  kind: reject
+  source: Nothing condenses on a surface that is warmer than the room.
+  inputs:
+    duct_temperature: 30 degC
+    ambient_temperature: 26 degC
+  expect_error: out_of_scope
