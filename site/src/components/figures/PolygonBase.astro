@@ -1,0 +1,22 @@
+---
+/** Plan of a base with many corners and a load off the centre. Slots: x1, y1, xF, yF, F, Mx, My, pmax, xc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 290" role="img" aria-label="An L-shaped base from above with its axes, one corner with its two distances and the place of the load.">
+  <Defs />
+  <path d="M80 60 H190 V130 H330 V230 H80 Z" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <path d="M50 250 H370" fill="none" stroke="#14232b" stroke-width="1.4" /><line x1="360" y1="250" x2="382" y2="250" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" />
+  <path d="M60 260 V40" fill="none" stroke="#14232b" stroke-width="1.4" /><line x1="60" y1="50" x2="60" y2="26" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" />
+  <circle cx="330" cy="130" r="4.5" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.x1 && <><path d="M330 126 V92" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="61" y1="100" x2="329" y2="100" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.y1 && <><path d="M336 130 H376" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="368" y1="131" x2="368" y2="249" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <circle cx="220" cy="184" r="6" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  {l.xF && <><line x1="61" y1="206" x2="219" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M220 192 V212" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.yF && <><line x1="220" y1="192" x2="220" y2="249" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.x1} x={256} y={94} anchor="middle" /><Sym s={l.y1} x={374} y={196} /><Sym s={l.xF} x={140} y={200} anchor="middle" /><Sym s={l.yF} x={226} y={216} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={228} y={182} /></g>
+  <g class="note"><text x="392" y="254" text-anchor="middle">x</text><text x="60" y="20" text-anchor="middle">y</text></g>
+</svg>

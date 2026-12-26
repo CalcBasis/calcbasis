@@ -1,0 +1,29 @@
+---
+/** Turntable on its slewing ring from the side. Slots: x1, z1, Fz, Fx, r, b. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 490 260" role="img" aria-label="Left, a turntable from the side on its slewing ring, with a force at the foot of the boom. Right, it is seen from the front with its two main beams.">
+  <Defs />
+  <rect x="40" y="120" width="250" height="26" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="112" y="148" width="96" height="14" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M70 164 H250" fill="none" stroke="#14232b" stroke-width="2" /><rect x="70" y="164" width="180" height="8" fill="url(#hatch)" />
+  <path d="M236 120 L250 78 L264 120" fill="none" stroke="#14232b" stroke-width="4" />
+  <circle cx="250" cy="76" r="6" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <line x1="250" y1="22" x2="250" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="262" y1="76" x2="308" y2="76" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M160 60 V220" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  {l.x1 && <><path d="M250 150 V228" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="161" y1="220" x2="249" y2="220" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.z1 && <><path d="M294 133 H326 M314 76 H326" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="320" y1="77" x2="320" y2="132" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.r && <><path d="M112 166 V196" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="113" y1="188" x2="159" y2="188" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="50" y="92" width="44" height="28" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" />
+  <rect x="392" y="120" width="8" height="26" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="452" y="120" width="8" height="26" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="382" y="148" width="88" height="14" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M388 120 H464" fill="none" stroke="#14232b" stroke-width="3" />
+  {l.b && <><path d="M396 116 V84 M456 116 V84" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="397" y1="92" x2="455" y2="92" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.x1} x={205} y={214} anchor="middle" /><Sym s={l.z1} x={328} y={110} /><Sym s={l.r} x={136} y={182} anchor="middle" /><Sym s={l.b} x={426} y={86} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.Fz} x={242} y={38} anchor="end" /><Sym s={l.Fx} x={284} y={64} /></g>
+</svg>

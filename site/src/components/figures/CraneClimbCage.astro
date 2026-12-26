@@ -1,0 +1,29 @@
+---
+/** Climbing cage of a tower crane. Slots: G, e, M0, W, zw, hr, bc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 310" role="img" aria-label="A mast with a wider cage around its top. Rollers at two heights guide the cage. The crane above rests on a ram and leans a little to the jib side.">
+  <Defs />
+  <path d="M130 290 V120 M190 290 V120" fill="none" stroke="#14232b" stroke-width="6" />
+  <path d="M130 280 L190 250 L130 220 L190 190 L130 160 L190 130" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M112 90 V262 M208 90 V262" fill="none" stroke="#2f6f8f" stroke-width="5" />
+  <circle cx="121" cy="128" r="5.5" fill="#ffffff" stroke="#14232b" stroke-width="1.8" /><circle cx="121" cy="250" r="5.5" fill="#ffffff" stroke="#14232b" stroke-width="1.8" /><circle cx="199" cy="128" r="5.5" fill="#ffffff" stroke="#14232b" stroke-width="1.8" /><circle cx="199" cy="250" r="5.5" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M106 88 H214" fill="none" stroke="#2f6f8f" stroke-width="7" />
+  <rect x="120" y="50" width="80" height="34" fill="#8fa0a8" stroke="#14232b" stroke-width="2" />
+  <path d="M200 54 H390 M200 40 L390 54" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M120 54 H50" fill="none" stroke="#14232b" stroke-width="3" />
+  <rect x="44" y="54" width="30" height="24" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" />
+  <line x1="178" y1="4" x2="178" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <rect x="153" y="92" width="14" height="28" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  {l.e && <></>}
+  {l.W && <><line x1="30" y1="34" x2="88" y2="34" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.zw && <><path d="M214 128 H254 M206 34 H254" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="246" y1="35" x2="246" y2="127" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hr && <><path d="M206 250 H254" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="246" y1="129" x2="246" y2="249" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.bc && <><path d="M112 266 V304 M208 266 V304" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="113" y1="297" x2="207" y2="297" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.M0 && <><path d="M305 54.7 A44 44 0 0 1 331.3 111" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.zw} x={252} y={104} /><Sym s={l.hr} x={252} y={196} /><Sym s={l.bc} x={216} y={302} /></g>
+  <g class="sym load halo"><Sym s={l.G} x={186} y={22} /><Sym s={l.W} x={56} y={26} anchor="middle" /><Sym s={l.M0} x={340} y={96} /></g>
+</svg>

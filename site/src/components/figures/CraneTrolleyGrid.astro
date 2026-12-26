@@ -1,0 +1,22 @@
+---
+/** Trolley frame from above. Slots: a, b, x1, P1, y1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 260" role="img" aria-label="A frame of two side beams and three cross beams, seen from above. Wheels sit at the four corners. A load acts on the middle cross beam.">
+  <Defs />
+  <rect x="60" y="50" width="290" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="60" y="180" width="290" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="84" y="64" width="12" height="116" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><rect x="184" y="64" width="12" height="116" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><rect x="314" y="64" width="12" height="116" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <rect x="78" y="34" width="24" height="10" fill="#4d5b61" stroke="#14232b" stroke-width="1.2" /><rect x="78" y="200" width="24" height="10" fill="#4d5b61" stroke="#14232b" stroke-width="1.2" /><rect x="308" y="34" width="24" height="10" fill="#4d5b61" stroke="#14232b" stroke-width="1.2" /><rect x="308" y="200" width="24" height="10" fill="#4d5b61" stroke="#14232b" stroke-width="1.2" />
+  <circle cx="190" cy="104" r="7" fill="#b93a0a" stroke="#b93a0a" stroke-width="1.5" />
+  {l.a && <><path d="M90 214 V246 M320 214 V246" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="91" y1="238" x2="319" y2="238" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M356 57 H396 M356 187 H396" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="388" y1="58" x2="388" y2="186" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.x1 && <><line x1="97" y1="150" x2="183" y2="150" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.y1 && <><path d="M196 104 H262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="254" y1="58" x2="254" y2="103" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={205} y={232} anchor="middle" /><Sym s={l.b} x={394} y={126} /><Sym s={l.x1} x={140} y={144} anchor="middle" /><Sym s={l.y1} x={260} y={86} /></g>
+  <g class="sym load halo"><Sym s={l.P1} x={202} y={130} /></g>
+  <g class="note"><text x="66" y="28" text-anchor="middle">side 1</text></g>
+</svg>

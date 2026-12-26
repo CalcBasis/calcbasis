@@ -1,0 +1,28 @@
+---
+/** Pad footing with its loads, section and plan. Slots: F, M, V, hv, b, l, h, d, bt, at, pmax, pmin. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 320" role="img" aria-label="Left, a column on a square footing below the ground with load, moment and side load, and the soil pressure under it. Right, the footing from above.">
+  <Defs />
+  <path d="M20 96 H112 M152 96 H262" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M52 186 V160 H112 V60 H152 V160 H212 V186 Z" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <line x1="132" y1="8" x2="132" y2="54" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.M && <><path d="M97.4 40 A40 40 0 0 1 162.6 34.3" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.V && <><line x1="64" y1="70" x2="108" y2="70" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.hv && <><path d="M44 186 H24 M108 70 H24" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="32" y1="71" x2="32" y2="185" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M216 186 H254 M240 96 H254" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="246" y1="97" x2="246" y2="185" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><line x1="180" y1="161" x2="180" y2="185" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M52 190 V210 L212 238 V190 Z" fill="#f6d9cf" stroke="#b93a0a" stroke-width="1.5" /><line x1="52" y1="210" x2="52" y2="193" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" /><line x1="74.9" y1="214" x2="74.9" y2="193" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" /><line x1="97.7" y1="218" x2="97.7" y2="193" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" /><line x1="120.6" y1="222" x2="120.6" y2="193" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" /><line x1="143.4" y1="226" x2="143.4" y2="193" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" /><line x1="166.3" y1="230" x2="166.3" y2="193" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" /><line x1="189.1" y1="234" x2="189.1" y2="193" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" /><line x1="212" y1="238" x2="212" y2="193" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" />
+  {l.b && <><path d="M52 240 V276 M212 246 V276" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="53" y1="268" x2="211" y2="268" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="300" y="76" width="130" height="150" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <rect x="348" y="132" width="34" height="38" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  {l.l && <><path d="M434 76 H462 M434 226 H462" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="454" y1="77" x2="454" y2="225" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M300 230 V256 M430 230 V256" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="301" y1="248" x2="429" y2="248" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.bt && <><path d="M348 128 V106 M382 128 V106" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="349" y1="114" x2="381" y2="114" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.at && <><path d="M344 132 H322 M344 170 H322" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="330" y1="133" x2="330" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.hv} x={38} y={140} /><Sym s={l.d} x={252} y={146} /><Sym s={l.h} x={186} y={178} /><Sym s={l.b} x={132} y={262} anchor="middle" /><Sym s={l.l} x={460} y={156} /><Sym s={l.b} x={365} y={266} anchor="middle" /><Sym s={l.bt} x={365} y={104} anchor="middle" /><Sym s={l.at} x={324} y={156} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={124} y={22} anchor="end" /><Sym s={l.M} x={172} y={34} /><Sym s={l.V} x={62} y={58} anchor="middle" /><Sym s={l.pmax} x={220} y={240} /><Sym s={l.pmin} x={44} y={214} anchor="end" /></g>
+</svg>
