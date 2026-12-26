@@ -1,0 +1,143 @@
+calculation: mechanical/Z-8207
+cases:
+- id: Z-8207-V1
+  title: Batch of 1.6 t at 350 kPa
+  kind: cross_check
+  source: The mass of air in the tank is counted before and after each step and turned into free air.
+  inputs:
+    tank_volume: 2.2 m**3
+    batch_mass: 1.6 t
+    particle_density: 2500 kg/m**3
+    loading: 20
+    conveying_pressure: 350 kPa
+    cycle_time: 288 s
+    demand_time: 190 s
+    receiver_high: 800 kPa
+    receiver_low: 600 kPa
+  expect:
+    no_warnings: true
+    results:
+      free_air_per_batch:
+        value: 72.477963
+        unit: m**3
+        rel_tol: 1.0e-06
+      pressurising_air:
+        value: 3.82860104
+        unit: m**3
+        rel_tol: 1.0e-06
+      conveying_air:
+        value: 66.4386538
+        unit: m**3
+        rel_tol: 1.0e-06
+      replacing_air:
+        value: 2.21070812
+        unit: m**3
+        rel_tol: 1.0e-06
+      compressor_flow:
+        value: 15.0995756
+        unit: m**3/min
+        rel_tol: 1.0e-06
+      demand_flow:
+        value: 22.8877778
+        unit: m**3/min
+        rel_tol: 1.0e-06
+      receiver_volume:
+        value: 12.4947101
+        unit: m**3
+        rel_tol: 1.0e-06
+      air_per_tonne:
+        value: 45.2987269
+        unit: m**3/t
+        rel_tol: 1.0e-06
+- id: Z-8207-V2
+  title: Round figures
+  kind: hand_calculation
+  source: 0.5 m³ of air space from 1 to 3 bar take 1 m³, the material is replaced by 1.5 m³, 100 kg of air convey.
+  inputs:
+    tank_volume: 1 m**3
+    batch_mass: 1 t
+    particle_density: 2000 kg/m**3
+    loading: 10
+    conveying_pressure: 300 kPa
+    cycle_time: 100 s
+    receiver_high: 700 kPa
+    receiver_low: 500 kPa
+    ambient_pressure: 100 kPa
+    demand_time: 50 s
+  expect:
+    no_warnings: true
+    results:
+      pressurising_air:
+        value: 1.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      replacing_air:
+        value: 1.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      conveying_air:
+        value: 84.1487075
+        unit: m**3
+        rel_tol: 1.0e-06
+      receiver_volume:
+        value: 21.6621769
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: Z-8207-B1
+  title: Air drawn all the time
+  kind: boundary
+  source: No receiver is needed for the balance.
+  inputs:
+    tank_volume: 1 m**3
+    batch_mass: 1 t
+    particle_density: 2000 kg/m**3
+    loading: 10
+    conveying_pressure: 300 kPa
+    cycle_time: 100 s
+    receiver_high: 700 kPa
+    receiver_low: 500 kPa
+    ambient_pressure: 100 kPa
+    demand_time: 100 s
+  expect:
+    no_warnings: true
+    results:
+      receiver_volume:
+        value: 0.0
+        unit: m**3
+        abs_tol: 1.0e-06
+      demand_flow:
+        value: 51.9892245
+        unit: m**3/min
+        rel_tol: 1.0e-06
+- id: Z-8207-R1
+  title: Receiver below the tank pressure
+  kind: reject
+  source: The air would not flow.
+  inputs:
+    tank_volume: 1 m**3
+    batch_mass: 1 t
+    particle_density: 2000 kg/m**3
+    loading: 10
+    conveying_pressure: 300 kPa
+    cycle_time: 100 s
+    receiver_high: 700 kPa
+    receiver_low: 250 kPa
+    ambient_pressure: 100 kPa
+    demand_time: 50 s
+  expect_error: invalid_value
+- id: Z-8207-R2
+  title: Batch larger than the tank
+  kind: reject
+  source: 2 m³ of solid do not fit into 1 m³.
+  inputs:
+    tank_volume: 1 m**3
+    batch_mass: 4 t
+    particle_density: 2000 kg/m**3
+    loading: 10
+    conveying_pressure: 300 kPa
+    cycle_time: 100 s
+    receiver_high: 700 kPa
+    receiver_low: 500 kPa
+    ambient_pressure: 100 kPa
+    demand_time: 50 s
+  expect_error: invalid_value

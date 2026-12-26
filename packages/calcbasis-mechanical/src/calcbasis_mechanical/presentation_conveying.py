@@ -89,6 +89,13 @@ CONVEYING_GROUPS = {
             "unbalance drives and forces on the foundation, and the flow of rotary and belt feeders."
         ),
     },
+    "pneumatic-conveying": {
+        "name": "Pneumatic conveying",
+        "name_zh": "气力输送",
+        "description": (
+            "Air flow, pipe size, saltation speed, pressure drop, stepped pipes, and blow tanks with their air supply."
+        ),
+    },
 }
 
 CONVEYING_SYMBOLS = {
@@ -770,6 +777,21 @@ CONVEYING = {
             r"m_1 = \rho\, t\, \frac{L_a + L_i}{2} \cdot \frac{D - d}{2}",
         ],
     },
+    "mechanical/Z-6101": {
+        "group": "screw-conveyors",
+        "slug": "z-6101-screw-conveyor-power",
+        "featured_case": "Z-6101-V1",
+        "guidance": (
+            "Use this for the motor and shaft of level and slightly inclined screw conveyors. Take the "
+            "material factor from the list or from a maker. Choose a motor above the result, since short "
+            "screws need a reserve for starting."
+        ),
+        "formulas_latex": [
+            r"Q_V = 15\, \pi\, D^2 s\, n\, \varphi\, k\, c_z",
+            r"P_M = \frac{Q_V\, \rho\, g\, (f_m L + H)}{3600\, c_z\, \eta}, \quad H = L \sin\alpha",
+            r"k = 1 - 0.02\, \alpha, \quad M = 9549\, \frac{P_S}{n}",
+        ],
+    },
     "mechanical/Z-6105": {
         "group": "screw-conveyors",
         "slug": "z-6105-screw-shaft-deflection",
@@ -1001,6 +1023,129 @@ CONVEYING = {
             r"Q_m = 3.6\, \rho\, \eta\, b\, h_g\, v_b, \quad m_G = \rho\, \eta\, b\, h_g",
             r"\tan\varepsilon = \frac{h_g - h_0}{L}",
             r"v_s = \eta\, v_b\, \frac{h_g - h_0}{L}",
+        ],
+    },
+    "mechanical/Z-7201": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7201-hopper-load-on-feeder",
+        "featured_case": "Z-7201-V1",
+        "guidance": (
+            "Use this for the strength of a feeder and its start. The first start after filling an empty "
+            "bin is the worst case; leaving a cushion of material in the hopper avoids it. Get the "
+            "surcharge height from a silo pressure calculation."
+        ),
+        "formulas_latex": [
+            r"p = \frac{\gamma B}{2 (j-1) \tan\alpha} + \left( \gamma h_s - \frac{\gamma D}{2 (j-1) \tan\alpha} \right) \left( \frac{B}{D} \right)^{j}",
+            r"j_f = (m+1) \left( k_h \left( 1 + \frac{\tan\varphi_w}{\tan\alpha} \right) - 1 \right)",
+            r"k_h = \frac{2 (1 + \sin\delta \cos 2\eta)}{2 - \sin\delta\, (1 + \cos 2(\alpha + \eta))}",
+            r"2\eta = \varphi_w + \arcsin \frac{\sin\varphi_w}{\sin\delta}",
+            r"Q_i = p_i A_o, \quad Q_f = (m+1)(1+\sin\delta)\, p\, A_o",
+        ],
+    },
+    "mechanical/Z-7202": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7202-belt-feeder-pull-power",
+        "featured_case": "Z-7202-V1",
+        "guidance": (
+            "Use this after the hopper load on the feeder is known. The motor must manage the first start "
+            "with the high load. If the belt needs more friction than it has, open the outlet more "
+            "towards the gate, which raises the release angle."
+        ),
+        "formulas_latex": [
+            r"\mu_E = \frac{\sin\delta \cos\psi - \sin\psi}{\cos(\theta+\psi) + \sin\delta \sin(\theta+\psi)}, \quad F_s = \mu_E\, Q",
+            r"F_k = \mu_s K_v \left( (2N + W) \frac{y_h}{B} + \rho g L_e y_e^2 \right), \quad N = Q \cos\theta",
+            r"F_h = (W + W_e) \sin\theta, \quad F_b = \mu_b \left( N + (W + W_e + g\, m_G L_B) \cos\theta \right)",
+            r"P = \frac{F v}{\eta}, \quad \mu_{min} = \frac{F_s + F_k + F_h + F_a}{N + (W + W_e) \cos\theta}",
+        ],
+    },
+    "mechanical/Z-8001": {
+        "group": "pneumatic-conveying",
+        "slug": "z-8001-pneumatic-conveying-air-flow",
+        "featured_case": "Z-8001-V1",
+        "guidance": (
+            "Use this at the start of a pneumatic conveying design. The speed is lowest where the "
+            "material enters, since the pressure is highest there in a pressure line. Enter absolute "
+            "pressures: gauge pressure plus the outside pressure."
+        ),
+        "formulas_latex": [
+            r"\mu = \frac{Q_s}{Q_g}, \quad \rho_g = \frac{p_1}{R\, T}",
+            r"Q_g = \rho_g\, v\, \frac{\pi D^2}{4}",
+            r"v_2 = v_1\, \frac{p_1}{p_2}, \quad V_a = \frac{Q_g R\, T_a}{p_a}",
+        ],
+    },
+    "mechanical/Z-8004": {
+        "group": "pneumatic-conveying",
+        "slug": "z-8004-saltation-velocity-rizk",
+        "featured_case": "Z-8004-V1",
+        "guidance": (
+            "Use this for granules in dilute phase, at the place with the highest pressure, where the air "
+            "is slowest. Then choose an air speed safely above the result and check it with tests on the "
+            "real material."
+        ),
+        "formulas_latex": [
+            r"\mu = \frac{1}{10^{\delta}} \left( \frac{v_s}{\sqrt{g D}} \right)^{\kappa}",
+            r"\kappa = 1.1\, d_p + 2.5, \quad \delta = 1.44\, d_p + 1.96",
+            r"\mu = \frac{Q_s}{\rho_g\, v\, \pi D^2/4}",
+        ],
+    },
+    "mechanical/Z-8102": {
+        "group": "pneumatic-conveying",
+        "slug": "z-8102-dilute-phase-pressure-drop",
+        "featured_case": "Z-8102-V1",
+        "guidance": (
+            "Use this for one section of a dilute phase line. Start at the end with the known pressure "
+            "and go backwards. Count the acceleration once behind the feeder and again behind bends where "
+            "the material has slowed down."
+        ),
+        "formulas_latex": [
+            r"p_L = \lambda \frac{L}{D} \frac{\rho_g v^2}{2}, \quad p_Z = \mu\, \lambda_Z \frac{L}{D} \frac{\rho_g v^2}{2}",
+            r"p_B = z\, \mu\, \rho_g\, v\, c\, v, \quad p_H = \frac{\mu\, \rho_g\, g\, H}{c}",
+            r"p_K = n\, B\, (1 + \mu) \frac{\rho_g v^2}{2}",
+        ],
+    },
+    "mechanical/Z-8108": {
+        "group": "pneumatic-conveying",
+        "slug": "z-8108-stepped-conveying-pipe",
+        "featured_case": "Z-8108-V1",
+        "guidance": (
+            "Use this for long or high pressure lines, where the expanding air gets so fast that it wears "
+            "the pipe and breaks the material. Put the step a little behind the place where the step "
+            "pressure is reached."
+        ),
+        "formulas_latex": [
+            r"v = \frac{4\, Q_g R\, T}{\pi D^2 p}",
+            r"p_{12} = \frac{4\, Q_g R\, T}{\pi D_2^2\, v_m}",
+            r"v_{12} = v_m \left( \frac{D_2}{D_1} \right)^2",
+        ],
+    },
+    "mechanical/Z-8206": {
+        "group": "pneumatic-conveying",
+        "slug": "z-8206-blow-tank-size-cycle",
+        "featured_case": "Z-8206-V1",
+        "guidance": (
+            "Use this to choose between a small tank with short cycles and a large one. The shorter the "
+            "cycle, the more the idle time counts and the faster the tank must empty. The pipe is sized "
+            "for the flow while conveying, not for the mean."
+        ),
+        "formulas_latex": [
+            r"m_b = \rho\, \varphi\, V, \quad t_c = \frac{n\, m_b}{Q_m}",
+            r"t_f = t_c - t_0, \quad Q_1 = \frac{m_b}{t_f}",
+            r"t_c = \frac{t_0}{1 - Q_m/(n\, Q_c)}",
+        ],
+    },
+    "mechanical/Z-8207": {
+        "group": "pneumatic-conveying",
+        "slug": "z-8207-blow-tank-air-receiver",
+        "featured_case": "Z-8207-V1",
+        "guidance": (
+            "Use this after the size and cycle of the tank are fixed. The loading is that of the "
+            "conveying air alone, from tests or the maker. A wider pressure band makes the receiver "
+            "smaller but costs compressor power."
+        ),
+        "formulas_latex": [
+            r"V_p = \left( V - \frac{m_b}{\rho_p} \right) \frac{p_c - p_a}{p_a}, \quad V_r = \frac{m_b}{\rho_p} \frac{p_c}{p_a}",
+            r"V_c = \frac{m_b R\, T_a}{\mu\, p_a}, \quad V_b = V_p + V_c + V_r",
+            r"V_k = \frac{V_b}{t_c}, \quad V_s = V_b \left( 1 - \frac{t_d}{t_c} \right) \frac{p_a}{p_h - p_l}",
         ],
     },
     "mechanical/Z-9001": {

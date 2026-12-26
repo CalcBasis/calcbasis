@@ -1,0 +1,111 @@
+calculation: mechanical/Z-8001
+cases:
+- id: Z-8001-V1
+  title: 10 t/h in a pipe of 100 mm at 20 m/s
+  kind: hand_calculation
+  source: Density p/(R·T) = 2.0025 kg/m³; mass flow is density times speed times section.
+  inputs:
+    solids_flow: 10 t/h
+    pipe_diameter: 100 mm
+    air_speed: 20 m/s
+    pressure: 180 kPa
+    temperature: 40 degC
+    end_pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      air_mass_flow:
+        value: 1132.36103
+        unit: kg/h
+        rel_tol: 1.0e-06
+      loading_ratio:
+        value: 8.83110573
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_speed:
+        value: 35.5292376
+        unit: m/s
+        rel_tol: 1.0e-06
+      free_air_flow:
+        value: 15.6734464
+        unit: m**3/min
+        rel_tol: 1.0e-06
+      pipe_flow:
+        value: 9.42477796
+        unit: m**3/min
+        rel_tol: 1.0e-06
+- id: Z-8001-V2
+  title: Bore for 5 t/h at a loading of 8
+  kind: cross_check
+  source: The bore is put back into the flow equation.
+  inputs:
+    solids_flow: 5 t/h
+    loading: 8
+    air_speed: 18 m/s
+    pressure: 150 kPa
+  expect:
+    no_warnings: true
+    results:
+      air_mass_flow:
+        value: 625.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      pipe_bore:
+        value: 83.0014464
+        unit: mm
+        rel_tol: 1.0e-06
+      inlet_speed:
+        value: 18.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-8001-B1
+  title: No pressure drop
+  kind: boundary
+  source: 'Both ends at the outside pressure and temperature: all flows and speeds agree.'
+  inputs:
+    solids_flow: 1 t/h
+    loading: 2
+    pipe_diameter: 80 mm
+    pressure: 101.325 kPa
+    end_pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      air_mass_flow:
+        value: 500.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      free_air_flow:
+        value: 6.92069311
+        unit: m**3/min
+        rel_tol: 1.0e-06
+      pipe_flow:
+        value: 6.92069311
+        unit: m**3/min
+        rel_tol: 1.0e-06
+      end_speed:
+        value: 22.9471358
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-8001-R1
+  title: Pressure that rises along the line
+  kind: reject
+  source: The end pressure was entered above that at the inlet.
+  inputs:
+    solids_flow: 1 t/h
+    loading: 2
+    pipe_diameter: 80 mm
+    pressure: 80 kPa
+    end_pressure: 101 kPa
+  expect_error: invalid_value
+- id: Z-8001-R2
+  title: All three given
+  kind: reject
+  source: One of them must follow.
+  inputs:
+    solids_flow: 1 t/h
+    loading: 2
+    pipe_diameter: 80 mm
+    air_speed: 20 m/s
+    pressure: 150 kPa
+  expect_error: invalid_value

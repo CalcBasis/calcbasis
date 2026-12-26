@@ -80,15 +80,15 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,103** in total: 4,428 open source, 675 closed source in the hosted service |
-| **Verification cases** | **30,868**: 2,167 from published literature, 11,964 hand calculations, 2,216 cross-checks, 6,453 boundary and 8,068 reject cases |
+| **Calculations** | **5,132** in total: 4,457 open source, 675 closed source in the hosted service |
+| **Verification cases** | **31,039**: 2,177 from published literature, 12,024 hand calculations, 2,231 cross-checks, 6,498 boundary and 8,109 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Twenty areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Twenty-one areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -805,6 +805,26 @@ compression from test data or in small steps with an equation of state, and the 
 </details>
 
 <details>
+<summary><b>🧱 Masonry structures</b> · 20 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Strength and stiffness of masonry](https://calcbasis.com/calculations/mechanical/masonry-material/) | 5 |
+| [Masonry buildings: scheme and slenderness](https://calcbasis.com/calculations/mechanical/masonry-buildings/) | 7 |
+| [Strength checks of plain masonry](https://calcbasis.com/calculations/mechanical/masonry-strength-checks/) | 8 |
+
+To the Chinese code GB 50003, with the general code GB 55007. Design strengths of brick and block masonry with the
+factors for small sections, cement mortar and workmanship, grouted blocks, tension, bending and shear strength, elastic
+modulus, thermal movement and friction. The scheme of a building from its cross walls, wind on outer walls, the
+eccentricity from floor beams, walls with pilasters, the height to thickness check and effective heights. Members under
+central and eccentric load, loads on a small area, beam ends with and without a pad, spreader beams, bending and shear.
+Timber follows.
+
+</details>
+
+<details>
 <summary><b>🛠️ Machining and manufacturing</b> · 25 open, more being added</summary>
 
 <br>
@@ -825,7 +845,7 @@ boring bar. Milling: chip thinning, power and torque, ball nose cutters and scal
 </details>
 
 <details>
-<summary><b>⛏️ Conveyors</b> · 64 open, more being added</summary>
+<summary><b>⛏️ Conveyors</b> · 73 open, more being added</summary>
 
 <br>
 
@@ -836,12 +856,13 @@ boring bar. Milling: chip thinning, power and torque, ball nose cutters and scal
 | [Belt conveyor tensions](https://calcbasis.com/calculations/mechanical/belt-conveyor-tension/) | 1 |
 | [Belt conveyor starting, stopping and vertical curves](https://calcbasis.com/calculations/mechanical/belt-conveyor-motion/) | 9 |
 | [Belt conveyor parts and transfer points](https://calcbasis.com/calculations/mechanical/belt-conveyor-parts/) | 3 |
-| [Screw conveyors](https://calcbasis.com/calculations/mechanical/screw-conveyors/) | 4 |
+| [Screw conveyors](https://calcbasis.com/calculations/mechanical/screw-conveyors/) | 5 |
 | [Flight conveyors, apron conveyors and bucket elevators](https://calcbasis.com/calculations/mechanical/chain-conveyors-elevators/) | 8 |
 | [Roller conveyors](https://calcbasis.com/calculations/mechanical/roller-conveyors/) | 6 |
 | [Flow and handling of unit loads](https://calcbasis.com/calculations/mechanical/unit-load-flow/) | 9 |
 | [Chutes and stockpiles](https://calcbasis.com/calculations/mechanical/chutes-stockpiles/) | 6 |
-| [Vibrating conveyors and feeders](https://calcbasis.com/calculations/mechanical/vibrating-conveyors-feeders/) | 6 |
+| [Vibrating conveyors and feeders](https://calcbasis.com/calculations/mechanical/vibrating-conveyors-feeders/) | 8 |
+| [Pneumatic conveying](https://calcbasis.com/calculations/mechanical/pneumatic-conveying/) | 6 |
 
 Flow, load per metre and transit time of bulk material, the design flow from the yearly tonnage. Belt conveyors: cross
 section and capacity of flat and troughed belts, belt width for a flow and lump size, highest belt speed, resistance and
@@ -853,7 +874,8 @@ pull. Bucket elevators: capacity, tension, power, holdback and discharge.
 Roller conveyors and unit loads: roller spacing and bending, gravity slopes, bends, throughput, gaps, merging, sorting,
 accumulation, transfers and stops.
 Chutes, stockpiles and feeders: sliding speed in a chute, corner lines, blocking, size and live capacity of piles, vibrating
-conveyors, rotary valves and belt feeders.
+conveyors, rotary valves, belt feeders and the load of a hopper on them. Pneumatic conveying: air flow, saltation speed,
+pressure drop, stepped pipes and blow tanks.
 
 </details>
 
@@ -989,7 +1011,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,377 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,397 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

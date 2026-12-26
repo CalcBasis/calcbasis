@@ -42,11 +42,13 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'air-lift-pump' | 'axial-blade-triangles' | 'impeller-eye-triangle' | 'volute-torus'
   | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
   | 'impeller-disc-stress' | 'reference-fan'
+  | 'mason-grout' | 'mason-plan' | 'mason-wind' | 'mason-beam-end' | 'mason-pilaster' | 'mason-slender' | 'mason-stiffened' | 'mason-stepped' | 'mason-eccentric' | 'mason-patch' | 'mason-beam-bearing' | 'mason-pad' | 'mason-spreader' | 'mason-bending' | 'mason-shear'
   | 'intake-model' | 'fan-part-load'
   | 'conveyor-section' | 'conveyor-line' | 'belt-loading' | 'conveyor-pulley' | 'drive-tensions' | 'conveyor-discharge'
   | 'screw-conveyor' | 'screw-blank' | 'apron-section' | 'bucket-elevator' | 'bucket-pole'
   | 'roller-pitch' | 'bend-guard' | 'taper-roller' | 'load-incline' | 'gap-pull' | 'roller-section'
   | 'pile-section' | 'windrow' | 'chute-flow' | 'shaker-trough' | 'rotary-feeder' | 'belt-feeder'
+  | 'conveying-line' | 'stepped-pipe' | 'blow-tank' | 'hopper-feeder'
   | 'belt-concave' | 'belt-convex' | 'belt-transition' | 'belt-take-up' | 'idler-load' | 'belt-grip'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
@@ -6685,6 +6687,86 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'β', hh: 'h_h', x: 'x', pv: 'p_vf', pn: 'p_n', pt: 'p_te' },
     caption: 'The solid presses on the wall and rubs along it on its way down.',
   },
+  'mechanical/J-1003': {
+    figure: 'mason-grout', title: 'Hollow block wall with grout, from above',
+    labels: { d: 'δ', r: 'ρ', f: 'f', fc: 'f_c' },
+    caption: 'δ times ρ is the area of the grout over the area of the wall.',
+  },
+  'mechanical/J-1301': {
+    figure: 'mason-plan', title: 'Cross walls hold the floors',
+    labels: { s: 's', L: 'L', h: 'h' },
+    caption: 'The closer the cross walls, the stiffer the building.',
+  },
+  'mechanical/J-1303': {
+    figure: 'mason-wind', title: 'Outer wall in the wind',
+    labels: { w: 'w', Hi: 'H_i', M: 'M', H: 'H' },
+    caption: 'The floors hold the wall. It bends between them like a beam over many supports.',
+  },
+  'mechanical/J-1304': {
+    figure: 'mason-beam-end', title: 'Floor beam on a wall',
+    labels: { Nl: 'N_l', Nu: 'N_u', a0: 'a_0', h: 'h' },
+    caption: 'The reaction acts at 0.4·a_0 from the inner face.',
+  },
+  'mechanical/J-1305': {
+    figure: 'mason-pilaster', title: 'Wall with a pilaster, from above',
+    labels: { bf: 'b_f', hf: 'h_f', b: 'b', h: 'h', y1: 'y_1', y2: 'y_2' },
+    caption: 'The dot marks the centroid of the T section.',
+  },
+  'mechanical/J-1401': {
+    figure: 'mason-slender', title: 'Wall in section and from outside',
+    labels: { H0: 'H_0', h: 'h', s: 's', bs: 'b_s' },
+    caption: 'Windows weaken the wall and lower the limit.',
+  },
+  'mechanical/J-1402': {
+    figure: 'mason-stiffened', title: 'Long wall with stiffeners',
+    labels: { sw: 's_w', l: 'l', H: 'H', bc: 'b_c' },
+    caption: 'The whole wall and each panel between two stiffeners are checked.',
+  },
+  'mechanical/J-1403': {
+    figure: 'mason-stepped', title: 'Stepped column of a crane hall',
+    labels: { H: 'H', Hu: 'H_u', Iu: 'I_u', Il: 'I_l' },
+    caption: 'The two parts get effective heights of their own.',
+  },
+  'mechanical/J-2001': {
+    figure: 'mason-eccentric', title: 'Load beside the axis',
+    labels: { N: 'N', e: 'e', H0: 'H_0', h: 'h', b: 'b' },
+    caption: 'The member bends sideways, which adds to the eccentricity.',
+  },
+  'mechanical/J-2003': {
+    figure: 'mason-pilaster', title: 'Wall with a pilaster, from above',
+    labels: { bf: 'b_f', hf: 'h_f', b: 'b', h: 'h', y1: 'y_1', y2: 'y_2' },
+    caption: 'The dot marks the centroid. The eccentricity counts from there.',
+  },
+  'mechanical/J-2101': {
+    figure: 'mason-patch', title: 'Load on a small area, from above',
+    labels: { a: 'a', b: 'b', h: 'h', Al: 'A_l', A0: 'A_0' },
+    caption: 'Shown for a load in the middle of a wall.',
+  },
+  'mechanical/J-2102': {
+    figure: 'mason-beam-bearing', title: 'End of a beam on masonry',
+    labels: { Nl: 'N_l', a0: 'a_0', a: 'a', hc: 'h_c', b: 'b', h: 'h', Al: 'A_l' },
+    caption: 'The end of the beam turns, so only the length a_0 presses on the wall.',
+  },
+  'mechanical/J-2103': {
+    figure: 'mason-pad', title: 'Concrete pad below a beam',
+    labels: { N0: 'N_0', Nl: 'N_l', ab: 'a_b', tb: 't_b', bb: 'b_b', b: 'b' },
+    caption: 'Left the section of the wall, right the view along the beam.',
+  },
+  'mechanical/J-2104': {
+    figure: 'mason-spreader', title: 'Beam along the wall below a point load',
+    labels: { Nl: 'N_l', L0: 'L_0', hb: 'h_b' },
+    caption: 'The pressure below the beam reaches over the length L_0.',
+  },
+  'mechanical/J-2202': {
+    figure: 'mason-bending', title: 'Strip of a wall in bending and shear',
+    labels: { M: 'M', V: 'V', h: 'h' },
+    caption: 'Seen in section.',
+  },
+  'mechanical/J-2203': {
+    figure: 'mason-shear', title: 'Sliding along a bed joint',
+    labels: { V: 'V', s: 'σ_0', A: 'A' },
+    caption: 'Compression presses the joint together and adds friction.',
+  },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',
     labels: { V: 'V', M: 'M', a: 'a', b: 'b', c: 'c', Rv: 'R_v', Rh: 'R_h', Z: 'Z' },
@@ -12994,5 +13076,40 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'belt-feeder', title: 'Opening that rises towards the gate',
     labels: { h0: 'h_0', hg: 'h_g', L: 'L', v: 'v_b', e: 'ε' },
     caption: 'As the opening rises along the outlet, the belt can take in new material everywhere.',
+  },
+  'mechanical/Z-8001': {
+    figure: 'conveying-line', title: 'Pressure line with a rotary valve',
+    labels: { p1: 'p_1', p2: 'p_2', v1: 'v_1', v2: 'v_2', Qs: 'Q_s', Qg: 'Q_g', D: 'D' },
+    caption: 'The pressure falls along the pipe, so the air expands and gets faster.',
+  },
+  'mechanical/Z-8102': {
+    figure: 'conveying-line', title: 'Section of a conveying line',
+    labels: { Qs: 'Q_s', Qg: 'Q_g', v1: 'v', D: 'D', H: 'H' },
+    caption: 'Friction, acceleration, lift and bends each take their share of the pressure.',
+  },
+  'mechanical/Z-8108': {
+    figure: 'stepped-pipe', title: 'Air speed along a stepped pipe',
+    labels: { vm: 'v_m', v12: 'v_12', v23: 'v_23', v2: 'v_2', D1: 'D_1', D2: 'D_2', D3: 'D_3', p1: 'p_1', p12: 'p_12', p23: 'p_23', p2: 'p_2' },
+    caption: 'At each enlargement the air speed drops back to the least value, never below it.',
+  },
+  'mechanical/Z-8206': {
+    figure: 'blow-tank', title: 'Tank with its air supply',
+    labels: { V: 'V', mb: 'm_b' },
+    caption: 'A batch is filled in from above, put under pressure and pushed out into the pipe.',
+  },
+  'mechanical/Z-8207': {
+    figure: 'blow-tank', title: 'Tank and receiver',
+    labels: { V: 'V', mb: 'm_b', pc: 'p_c', Vs: 'V_s', ph: 'p_h' },
+    caption: 'The receiver bridges the high demand while a batch is conveyed.',
+  },
+  'mechanical/Z-7201': {
+    figure: 'hopper-feeder', title: 'Hopper above a feeder',
+    labels: { D: 'D', B: 'B', hs: 'h_s', a: 'α', L: 'L', Q: 'Q_i' },
+    caption: 'Across the slot on the left, along it on the right.',
+  },
+  'mechanical/Z-7202': {
+    figure: 'hopper-feeder', title: 'Material sheared out of the hopper',
+    labels: { B: 'B', L: 'L_h', psi: 'ψ', v: 'v', Q: 'Q' },
+    caption: 'The dashed line is the shear plane. It rises towards the gate by the release angle.',
   },
 };

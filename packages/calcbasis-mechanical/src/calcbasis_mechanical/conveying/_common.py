@@ -457,3 +457,114 @@ def flight(calc_id: str, throw: float) -> tuple[float, float]:
             break
         low, high = (middle, high) if height(middle) > 0.0 else (low, middle)
     return start, 0.5 * (low + high)
+
+
+# --- pneumatic conveying, hopper loads on feeders, screw power ----------------------------------------------
+
+
+def dilute_lecture(section: str, note: str) -> Source:
+    return Source(
+        title="Jacob, K., Introduction to Pneumatic Conveying of Solids (AIChE webinar)",
+        publisher="American Institute of Chemical Engineers",
+        license_status="method_cited",
+        section=section,
+        url="https://www.aiche.org/sites/default/files/docs/webinars/JacobK-PneumaticConveyingPDFmin.pdf",
+        note=note,
+    )
+
+
+DILUTE = dilute_lecture(
+    "Dilute phase pressure drop",
+    "Read for the five parts of the pressure drop and the bend factor of 0.5 for a long radius elbow. The slide on bends "
+    "prints a division by the pipe diameter that would not give a pressure; it is left out here.",
+)
+SALTATION = dilute_lecture(
+    "Saltation Equation - Rizk",
+    "Read for the equation and its two exponents, with the particle size in mm. The lecture says that it works well for "
+    "plastic pellets and that no single relation holds for all materials.",
+)
+LINE_GAS = _own("Gas in a pipe", "Ideal gas at constant temperature: speed is mass flow over density and section.")
+BLOW_TANK = _own(
+    "Mass balance of a blow tank", "Each cycle moves one batch; filling, pressurising and venting move nothing."
+)
+TANK_AIR = _own(
+    "Air balance of a blow tank",
+    "Ideal gas at constant temperature. The air that takes the place of the material is lost with the vent.",
+)
+FEEDER_LOADS = Source(
+    title="Roberts, A. W., Concepts of feeder design and performance in relation to loading bulk solids onto conveyor "
+    "belts",
+    publisher="University of Newcastle, Australia",
+    license_status="method_cited",
+    section="Sections 3, 4, 6 and 7",
+    url="https://www.bulk-online.com/sites/default/files/public/old_images/forum/48195.pdf",
+    note="Read for the pressure in the hopper, the load after filling and in flow, and the resistances of the belt. "
+    "Equations 62, 65 and 66 are misprinted (their units do not fit); the balance of forces is used instead.",
+)
+WALL_STRESS = _own(
+    "Direction of the main stress at a sliding wall",
+    "From the Mohr circle of a material that yields and slides along the wall at the same time.",
+)
+SCREW_STUDY = Source(
+    title="Marković, S. et al., Design of horizontal and slightly inclined screw conveyors: a case study, "
+    "Transport and Logistics TIL 2025",
+    publisher="University of Niš, Faculty of Mechanical Engineering",
+    license_status="method_cited",
+    year=2025,
+    section="Equations 5 to 8, tables 4, 6 and 7",
+    url="https://doi.org/10.46793/TIL2025.198M",
+    note="Read for the power and torque of the screw, the material factors, and the factors for incline and flight type.",
+)
+GAS_CONSTANT = 287.05  # dry air, J/(kg·K)
+SCREW_MATERIALS = {
+    "almonds": 2.0,
+    "asbestos_ore": 4.5,
+    "barley": 2.3,
+    "buckwheat": 2.3,
+    "cement": 3.0,
+    "anthracite": 3.5,
+    "lignite": 3.0,
+    "coffee_beans": 2.3,
+    "ground_coffee": 2.0,
+    "corn_meal": 2.0,
+    "corn_seed": 1.9,
+    "cotton_seed": 2.0,
+    "fertilizer": 2.8,
+    "flaxseed": 1.8,
+    "gravel": 5.0,
+    "hops": 2.3,
+    "iron_ore": 5.0,
+    "malt": 2.0,
+    "oat_flakes": 2.3,
+    "potassium_salt": 3.6,
+    "rye_flakes": 2.4,
+    "rye": 2.0,
+    "salt": 3.0,
+    "sand": 5.0,
+    "semolina": 2.3,
+    "sodium_acetate": 3.2,
+    "soil": 3.3,
+    "soybean_flakes": 2.4,
+    "soybeans": 2.2,
+    "starch": 2.8,
+    "refined_sugar": 3.2,
+    "powdered_sugar": 2.5,
+    "sulfur": 3.5,
+    "sunflower_seed": 2.3,
+    "tobacco": 2.8,
+    "wheat_flakes": 2.4,
+    "wheat": 2.0,
+}
+
+
+def gas_density(pressure: float, temperature: float) -> float:
+    """Density of dry air in kg/m³ from the absolute pressure in kPa and °C."""
+    return 1000.0 * pressure / (GAS_CONSTANT * (temperature + 273.15))
+
+
+def hopper_pressure(j: float, width: float, top: float, slope: float, surcharge: float) -> float:
+    """Mean vertical pressure over the specific weight at a hopper outlet, in m; surcharge as height in m."""
+    ratio = math.log(width / top)
+    # (1 - (B/D)^(j-1))/(j-1), which tends to ln(D/B) at j = 1
+    rest = -ratio if abs(j - 1.0) < 1e-9 else -math.expm1((j - 1.0) * ratio) / (j - 1.0)
+    return width * rest / (2.0 * math.tan(slope)) + surcharge * math.exp(j * ratio)

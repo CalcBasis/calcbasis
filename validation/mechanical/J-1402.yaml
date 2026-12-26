@@ -1,0 +1,165 @@
+calculation: mechanical/J-1402
+cases:
+- id: J-1402-V1
+  title: Wall with pilasters, cross walls at 24 m
+  kind: hand_calculation
+  source: Whole wall 5000/330; panel s = 4 m < H, so 0.6·4 = 2.4 m.
+  inputs:
+    stiffener: pilaster
+    wall_height: 5 m
+    cross_wall_spacing: 24 m
+    stiffener_spacing: 4 m
+    wall_thickness: 240 mm
+    equivalent_thickness: 330 mm
+    mortar: M5
+    opening_width: 12 m
+    panel_opening_width: 2 m
+  expect:
+    no_warnings: true
+    results:
+      wall_slenderness:
+        value: 15.1515152
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_limit:
+        value: 19.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      panel_slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      panel_limit:
+        value: 19.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.789141414
+        unit: '1'
+        rel_tol: 1.0e-06
+      panel_effective_height:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-1402-V2
+  title: Wall with tie columns and a ring beam
+  kind: hand_calculation
+  source: μ_c = 1 + 1.5·0.24/3 = 1.12; whole wall 0.4·8 + 0.2·4.2 = 4.04 m; panel below the ring beam 0.4·3 + 0.2·2.1
+    = 1.62 m.
+  inputs:
+    stiffener: tie_column
+    wall_height: 4.2 m
+    cross_wall_spacing: 8 m
+    stiffener_spacing: 3 m
+    wall_thickness: 240 mm
+    column_width: 240 mm
+    mortar: M7.5_or_more
+    ring_beam_width: 240 mm
+    panel_height: 2.1 m
+  expect:
+    no_warnings: true
+    results:
+      column_factor:
+        value: 1.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_effective_height:
+        value: 4.04
+        unit: m
+        rel_tol: 1.0e-06
+      wall_slenderness:
+        value: 16.8333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_limit:
+        value: 29.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      panel_effective_height:
+        value: 1.62
+        unit: m
+        rel_tol: 1.0e-06
+      panel_slenderness:
+        value: 6.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1402-V3
+  title: Elastic hall of blocks, too slender
+  kind: hand_calculation
+  source: H_0 = 1.5·6 = 9 m; b_c/l = 0.19/4 < 0.05 gives no help.
+  inputs:
+    stiffener: tie_column
+    wall_height: 6 m
+    cross_wall_spacing: 60 m
+    stiffener_spacing: 4 m
+    wall_thickness: 190 mm
+    column_width: 190 mm
+    masonry: block_or_stone
+    mortar: M5
+    scheme: elastic
+  expect:
+    warnings:
+    - too_slender
+    results:
+      column_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_slenderness:
+        value: 47.3684211
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.97368421
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1402-B1
+  title: Closely spaced tie columns
+  kind: boundary
+  source: 'b_c/l is cut to 0.25: 1.375.'
+  inputs:
+    stiffener: tie_column
+    wall_height: 3 m
+    cross_wall_spacing: 9 m
+    stiffener_spacing: 0.9 m
+    wall_thickness: 240 mm
+    column_width: 240 mm
+    mortar: M5
+  expect:
+    no_warnings: true
+    results:
+      column_factor:
+        value: 1.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      panel_effective_height:
+        value: 0.54
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-1402-R1
+  title: Ring beam too narrow
+  kind: reject
+  source: 240 mm is below 9000/30 = 300 mm.
+  inputs:
+    stiffener: tie_column
+    wall_height: 6 m
+    cross_wall_spacing: 18 m
+    stiffener_spacing: 9 m
+    wall_thickness: 240 mm
+    column_width: 240 mm
+    mortar: M5
+    ring_beam_width: 240 mm
+    panel_height: 3 m
+  expect_error: out_of_scope
+- id: J-1402-R2
+  title: No equivalent thickness
+  kind: reject
+  source: Pilasters need it.
+  inputs:
+    stiffener: pilaster
+    wall_height: 5 m
+    cross_wall_spacing: 24 m
+    stiffener_spacing: 4 m
+    wall_thickness: 240 mm
+    mortar: M5
+  expect_error: missing_input

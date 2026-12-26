@@ -1,0 +1,16 @@
+---
+/** T section of a wall with a pilaster. Slots: bf (flange), hf (wall), b (pilaster), h (total depth), y1, y2 (distances of the centroid). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 256" role="img" aria-label="Plan of a wall with a pilaster. The centroid lies near the inner face of the wall.">
+  <Defs />
+  <path d="M70 70 H390 V120 H265 V200 H195 V120 H70 Z" fill="#f3e3d8" stroke="#14232b" stroke-width="2" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M90 108 H370 M230 60 V210" /></g><circle cx="230" cy="108" r="4" fill="#b3402a" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="70" y1="42" x2="390" y2="42" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="50" y1="70" x2="50" y2="120" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="195" y1="226" x2="265" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="420" y1="70" x2="420" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="320" y1="70" x2="320" y2="108" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="320" y1="108" x2="320" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M265 200 H426 M390 70 H426" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.bf} x={230} y={32} anchor="middle" /><Sym s={l.hf} x={42} y={100} anchor="end" /><Sym s={l.b} x={230} y={246} anchor="middle" /><Sym s={l.h} x={428} y={140} /><Sym s={l.y1} x={328} y={92} /><Sym s={l.y2} x={328} y={164} /></g>
+  <g class="note"></g>
+</svg>

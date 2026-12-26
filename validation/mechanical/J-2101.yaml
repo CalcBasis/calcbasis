@@ -1,0 +1,251 @@
+calculation: mechanical/J-2101
+cases:
+- id: J-2101-V1
+  title: Plate of 250 by 240 mm at the middle of a wall of 370 mm
+  kind: hand_calculation
+  source: 'b = 250 along the wall, a = 240 across it: A_0 = (250 + 740)·370.'
+  inputs:
+    force: 150 kN
+    position: wall_middle
+    load_length: 240 mm
+    load_width: 250 mm
+    wall_thickness: 370 mm
+    strength: 1.69 MPa
+    masonry: solid
+  expect:
+    no_warnings: true
+    results:
+      strength_factor:
+        value: 1.79079865
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 366300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      loaded_area:
+        value: 60000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 181.586983
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.826050401
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2101-V2
+  title: Post on a pier
+  kind: hand_calculation
+  source: A_0 = (200 + 150 + 370)·370.
+  inputs:
+    force: 100 kN
+    position: inside
+    load_length: 200 mm
+    load_width: 200 mm
+    wall_thickness: 370 mm
+    edge_distance: 150 mm
+    strength: 1.5 MPa
+    masonry: solid
+  expect:
+    no_warnings: true
+    results:
+      strength_factor:
+        value: 1.83267641
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 266400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      loaded_area:
+        value: 40000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 109.960584
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.909416774
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2101-V3
+  title: Corner of two walls
+  kind: hand_calculation
+  source: A_0 = (200 + 240)·240 + (200 + 370 − 240)·370.
+  inputs:
+    force: 60 kN
+    position: corner
+    load_length: 200 mm
+    load_width: 200 mm
+    wall_thickness: 240 mm
+    second_thickness: 370 mm
+    strength: 1.5 MPa
+    masonry: solid
+  expect:
+    no_warnings: true
+    results:
+      strength_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 227700.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      loaded_area:
+        value: 40000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2101-V4
+  title: End of a wall, overloaded
+  kind: hand_calculation
+  source: 'A_0/A_l = 2: 1.35 is cut to 1.25.'
+  inputs:
+    force: 120 kN
+    position: wall_end
+    load_length: 240 mm
+    wall_thickness: 240 mm
+    strength: 1.5 MPa
+    masonry: solid
+  expect:
+    warnings:
+    - overloaded
+    results:
+      strength_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 115200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      loaded_area:
+        value: 57600.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 108.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.11111111
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2101-B1
+  title: Small load inside a thick pier
+  kind: boundary
+  source: The factor is cut to 2.5; c counts up to h only.
+  inputs:
+    force: 20 kN
+    position: inside
+    load_length: 100 mm
+    load_width: 100 mm
+    wall_thickness: 490 mm
+    edge_distance: 600 mm
+    strength: 1.5 MPa
+    masonry: solid
+  expect:
+    no_warnings: true
+    results:
+      strength_factor:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 529200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      loaded_area:
+        value: 10000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 37.5
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.533333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2101-B2
+  title: Grouted blocks
+  kind: boundary
+  source: The factor is cut to 1.5.
+  inputs:
+    force: 50 kN
+    position: wall_middle
+    load_length: 190 mm
+    load_width: 190 mm
+    wall_thickness: 190 mm
+    strength: 2.5 MPa
+    masonry: grouted_block
+  expect:
+    no_warnings: true
+    results:
+      strength_factor:
+        value: 1.49497475
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 108300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      loaded_area:
+        value: 36100.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 134.921471
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.370585939
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2101-B3
+  title: Hollow blocks
+  kind: boundary
+  source: No help from the masonry around.
+  inputs:
+    force: 50 kN
+    position: wall_middle
+    load_length: 190 mm
+    load_width: 190 mm
+    wall_thickness: 190 mm
+    strength: 2.5 MPa
+    masonry: open_block
+  expect:
+    no_warnings: true
+    results:
+      strength_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 90.25
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2101-R1
+  title: Plate wider than the wall
+  kind: reject
+  source: 300 mm across a wall of 240 mm.
+  inputs:
+    force: 50 kN
+    position: wall_middle
+    load_length: 300 mm
+    load_width: 200 mm
+    wall_thickness: 240 mm
+    strength: 1.5 MPa
+    masonry: solid
+  expect_error: invalid_value
