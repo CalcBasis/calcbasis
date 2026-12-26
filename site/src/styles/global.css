@@ -422,23 +422,48 @@ ul.measure li + li { margin-top: 6px; }
 .hs-fig { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; }
 .hs-fig svg { max-width: 100%; }
 
-/* Home: one card per area, with its groups or some of its calculations */
-.areas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.areas > li { background: var(--surface); border: 1.5px solid var(--ink); display: flex; flex-direction: column; }
-.area-head { padding: 22px 22px 14px; }
-.area-head h3 { margin: 12px 0 6px; font-size: 20px; }
-.area-head p { font-size: 15px; color: var(--ink-2); }
-.area-links { padding: 0 22px 18px; flex: 1; display: flex; flex-direction: column; }
-.area-links ul { list-style: none; margin: 6px 0 0; padding: 0; }
-.area-links li { padding: 5px 0; border-bottom: 1px dotted var(--rule); font-size: 14px; line-height: 1.35; }
+/* Home: one short card per area; its groups open on request */
+.scope-lead { max-width: 760px; font-size: 18px; color: var(--ink-2); }
+.scope-h { margin: 40px 0 14px; font: 500 13px/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.areas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; align-items: start; }
+.areas > li { position: relative; background: var(--surface); border: 1.5px solid var(--ink); padding: 18px 18px 6px; }
+@supports (grid-template-rows: subgrid) {
+  .areas > li { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  .areas { row-gap: 0; }
+  .areas > li { margin-bottom: 16px; }
+}
+.areas h4 { margin: 12px 0 4px; font-size: 18px; line-height: 1.25; }
+.areas p { font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.area-links { margin-top: 12px; border-top: 1px solid var(--ink); }
+.area-links summary { cursor: pointer; padding: 10px 0; font-size: 14px; }
+.area-links summary span { color: var(--ink-3); }
+.area-links ul { list-style: none; margin: 0 0 12px; padding: 0; }
+.area-links li { padding: 6px 0; border-top: 1px dotted var(--rule); font-size: 14px; line-height: 1.35; }
 .area-links a { color: var(--ink); text-decoration: none; }
 .area-links a:hover { text-decoration: underline; }
-.area-links .mono { margin-right: 4px; }
-.areas .card-link { margin: auto 22px 0; padding: 12px 0 20px; border-top: 1px solid var(--ink); font-weight: 600; }
-.areas .card-link a { color: var(--ink); }
 .area-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .area-tag { font: 500 12px/1.5 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); border: 1.5px solid var(--accent); padding: 2px 8px; text-align: right; }
-.area-links li.planned { color: var(--ink-2); }
+@media (max-width: 600px) {
+  /* One column: icon beside the title, so 20 areas stay short. */
+  .areas { gap: 10px; row-gap: 0; }
+  .areas > li { display: block; padding: 14px 16px 2px; margin-bottom: 10px; }
+  .areas .area-top { float: left; margin-right: 12px; }
+  .areas .area-top svg { width: 30px; height: 30px; }
+  .areas .area-tag { position: absolute; top: -1.5px; right: -1.5px; font-size: 11px; padding: 0 6px; background: var(--surface); }
+  .areas h4 { margin: 0 0 2px; min-height: 30px; display: flex; align-items: center; }
+  .areas p { clear: left; }
+  .areas > li:has(.area-tag) { padding-top: 24px; }
+}
+
+/* Home: how to report a problem */
+.report-kinds { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.report-kinds li { background: var(--surface); border: 1.5px solid var(--ink); padding: 22px; display: flex; flex-direction: column; align-items: flex-start; }
+.report-kinds h3, .report-more h3 { font-size: 20px; margin-bottom: 6px; }
+.report-kinds p { flex: 1; margin-bottom: 18px; font-size: 15px; color: var(--ink-2); }
+.report-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px 48px; margin-top: 36px; }
+.report-more p, .report-more ol { color: var(--ink-2); }
+.report-more ol { margin: 0 0 12px; padding-left: 22px; }
+.report-more .say { margin-top: 14px; padding: 14px 18px; background: var(--ink); color: var(--on-ink); font: 400 15px/1.5 var(--mono); }
 
 /* Search on /calculations/ */
 .search { margin-top: 40px; }
