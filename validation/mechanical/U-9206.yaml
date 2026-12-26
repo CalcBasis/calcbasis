@@ -1,0 +1,136 @@
+calculation: mechanical/U-9206
+cases:
+- id: U-9206-V1
+  title: Design example of the cost manual
+  kind: published
+  source: 'EPA cost manual, 7th edition, Selective Noncatalytic Reduction, design example (1200 MMBtu/h, 0.46 to 0.30 lb/MMBtu,
+    50 % urea): ratio 1.22 (rounded from 1.23), utilisation 0.29, urea 440 lb/h, solution 880 lb/h, 92.6 gal/h, 31,200 gal.'
+  inputs: &id001
+    heat_input: 351.68528399999997 MW
+    nox_in: 197.76440289867122 mg/MJ
+    removal: 0.35
+    reagent: urea
+  expect:
+    no_warnings: true
+    results:
+      ratio_used:
+        value: 1.22
+        unit: '1'
+        rel_tol: 0.012
+      utilization:
+        value: 0.29
+        unit: '1'
+        rel_tol: 0.025
+      reagent_flow:
+        value: 199.580643
+        unit: kg/h
+        rel_tol: 0.01
+      solution_flow:
+        value: 399.161286
+        unit: kg/h
+        rel_tol: 0.01
+      solution_volume:
+        value: 350.529131
+        unit: L/h
+        rel_tol: 0.012
+      tank_volume:
+        value: 118.104848
+        unit: m**3
+        rel_tol: 0.01
+- id: U-9206-V2
+  title: The same example without rounding
+  kind: hand_calculation
+  source: (2·0.46 + 0.7)·0.35/0.46 = 1.2326; half of it in moles of urea.
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      ratio_used:
+        value: 1.2326087
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_reagent:
+        value: 0.616304348
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.283950617
+        unit: '1'
+        rel_tol: 1.0e-06
+      reagent_flow:
+        value: 201.43417
+        unit: kg/h
+        rel_tol: 2.0e-06
+- id: U-9206-V3
+  title: Ammonia with a given ratio
+  kind: hand_calculation
+  source: Inlet 0.0036·150·50 = 27 kg/h; 27·1.5·17.03/46.01.
+  inputs:
+    heat_input: 50 MW
+    nox_in: 150 mg/MJ
+    removal: 0.4
+    normalized_ratio: 1.5
+  expect:
+    no_warnings: true
+    results:
+      reagent_flow:
+        value: 14.9905455
+        unit: kg/h
+        rel_tol: 1.0e-06
+      ratio_reagent:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.266666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      nox_removed:
+        value: 10.8
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: U-9206-B1
+  title: Removal of 50 %
+  kind: boundary
+  source: End of the estimate.
+  inputs:
+    heat_input: 351.68528399999997 MW
+    nox_in: 197.76440289867122 mg/MJ
+    removal: 0.5
+    reagent: urea
+  expect:
+    results:
+      ratio_used:
+        value: 1.76086957
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9206-R1
+  title: Removal of 60 % without a ratio
+  kind: reject
+  source: The estimate ends at 50 %.
+  inputs:
+    heat_input: 351.68528399999997 MW
+    nox_in: 197.76440289867122 mg/MJ
+    removal: 0.6
+    reagent: urea
+  expect_error: out_of_scope
+- id: U-9206-R2
+  title: Ammonia without a ratio
+  kind: reject
+  source: The estimate is for urea.
+  inputs:
+    heat_input: 351.68528399999997 MW
+    nox_in: 197.76440289867122 mg/MJ
+    removal: 0.35
+  expect_error: missing_input
+- id: U-9206-R3
+  title: Less reagent than NOx removed
+  kind: reject
+  source: The ratio must be at least the removal.
+  inputs:
+    heat_input: 351.68528399999997 MW
+    nox_in: 197.76440289867122 mg/MJ
+    removal: 0.35
+    reagent: urea
+    normalized_ratio: 0.3
+  expect_error: out_of_scope

@@ -1,0 +1,163 @@
+calculation: mechanical/X-6101
+cases:
+- id: X-6101-V1
+  title: EPA cost manual, scrubber for hydrogen chloride
+  kind: published
+  source: 'EPA cost manual, section 5.2, chapter 1, example: 6.12 lb-mol/h of HCl, 3.06 lb-mol/h of Na2O (62 lb/lb-mol),
+    358.1 lb/h of salt and 7.16 gal/min of waste water with 8.34 lb/gal.'
+  inputs:
+    gas_flow: 1480.0719033100002 kmol/h
+    acid: HCl
+    inlet_fraction: 0.001874
+    removal: 1
+    alkali: Na2O
+    alkali_strength: 0.76
+    salt_limit: 0.1
+  expect:
+    no_warnings: true
+    results:
+      acid_moles:
+        value: 2.7759853
+        unit: kmol/h
+        rel_tol: 0.003
+      acid_mass:
+        value: 101.332535
+        unit: kg/h
+        rel_tol: 0.003
+      alkali_mass:
+        value: 86.0555444
+        unit: kg/h
+        rel_tol: 0.003
+      solution_mass:
+        value: 113.23098
+        unit: kg/h
+        rel_tol: 0.003
+      salt_mass:
+        value: 162.431428
+        unit: kg/h
+        rel_tol: 0.003
+      blowdown:
+        value: 1625.15977
+        unit: kg/h
+        rel_tol: 0.003
+- id: X-6101-V2
+  title: Sulfur dioxide with caustic soda, oxidised to sulfate
+  kind: hand_calculation
+  source: 1.9 kmol/h of SO2 take 3.8 kmol/h of NaOH and 10 % more.
+  inputs:
+    gas_flow: 1000 kmol/h
+    acid: SO2 to sulfate
+    inlet_fraction: 0.002
+    removal: 0.95
+    alkali: NaOH
+    excess: 1.1
+    alkali_strength: 0.3
+    salt_limit: 0.15
+    evaporation: 800 kg/h
+    operating_hours: 8000 h
+  expect:
+    no_warnings: true
+    results:
+      acid_moles:
+        value: 1.9
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      acid_mass:
+        value: 121.7102
+        unit: kg/h
+        rel_tol: 1.0e-06
+      alkali_mass:
+        value: 167.18746
+        unit: kg/h
+        rel_tol: 1.0e-06
+      solution_mass:
+        value: 557.291533
+        unit: kg/h
+        rel_tol: 1.0e-06
+      salt_mass:
+        value: 269.8684
+        unit: kg/h
+        rel_tol: 1.0e-06
+      blowdown:
+        value: 1799.12267
+        unit: kg/h
+        rel_tol: 1.0e-06
+      makeup_water:
+        value: 1939.15019
+        unit: kg/h
+        rel_tol: 1.0e-06
+      alkali_per_year:
+        value: 1337.49968
+        unit: t
+        rel_tol: 1.0e-06
+- id: X-6101-V3
+  title: Hydrogen chloride with soda
+  kind: hand_calculation
+  source: Half a kmol of soda per kmol of acid.
+  inputs:
+    gas_flow: 500 kmol/h
+    acid: HCl
+    inlet_fraction: 0.001
+    removal: 1
+    alkali: Na2CO3
+    salt_limit: 0.05
+  expect:
+    no_warnings: true
+    results:
+      alkali_mass:
+        value: 26.497
+        unit: kg/h
+        rel_tol: 1.0e-06
+      salt_mass:
+        value: 29.22
+        unit: kg/h
+        rel_tol: 1.0e-06
+      blowdown:
+        value: 584.4
+        unit: kg/h
+        rel_tol: 1.0e-06
+      makeup_water:
+        value: 555.18
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: X-6101-B1
+  title: Alkali solution that brings too much water
+  kind: boundary
+  source: 1 kmol/h of HCl with 5 % caustic soda brings 760 kg/h of water, but the salt limit of 0.25 lets out only 175 kg/h.
+  inputs:
+    gas_flow: 1000 kmol/h
+    acid: HCl
+    inlet_fraction: 0.001
+    removal: 1
+    alkali: NaOH
+    alkali_strength: 0.05
+    salt_limit: 0.25
+  expect:
+    warnings:
+    - too_much_water
+    results:
+      makeup_water:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      salt_mass:
+        value: 58.44
+        unit: kg/h
+        rel_tol: 1.0e-06
+      blowdown:
+        value: 818.383
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: X-6101-R1
+  title: Acid that is not in the list
+  kind: reject
+  source: Only the listed gases.
+  inputs:
+    gas_flow: 1480.0719033100002 kmol/h
+    acid: Cl2
+    inlet_fraction: 0.001874
+    removal: 1
+    alkali: Na2O
+    alkali_strength: 0.76
+    salt_limit: 0.1
+  expect_error: invalid_value

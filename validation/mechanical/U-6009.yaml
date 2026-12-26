@@ -1,0 +1,109 @@
+calculation: mechanical/U-6009
+cases:
+- id: U-6009-V1
+  title: Small resistance for both
+  kind: hand_calculation
+  source: '0.002·700·0.002 = 0.0028; over 0.05·10 = 0.0056. Heat: 40000·0.0028·80000/(200·500²·8.3145).'
+  inputs:
+    observed_rate: 0.002 mol/(kg*s)
+    bulk_density: 700 kg/m**3
+    radius: 2 mm
+    transfer_coefficient: 0.05 m/s
+    concentration: 10 mol/m**3
+    reaction_enthalpy: -40 kJ/mol
+    activation_energy: 80 kJ/mol
+    heat_coefficient: 200 W/(m**2*K)
+    temperature: 226.85 degC
+  expect:
+    no_warnings: true
+    results:
+      mass_number:
+        value: 0.0056
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_ratio:
+        value: 0.0373333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_number:
+        value: 0.021552806
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_ratio:
+        value: 0.143685373
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6009-V2
+  title: Hot surface
+  kind: hand_calculation
+  source: The same with 400 kJ/mol and 0.02 mol/(kg·s); second order.
+  inputs:
+    observed_rate: 0.02 mol/(kg*s)
+    bulk_density: 700 kg/m**3
+    radius: 2 mm
+    transfer_coefficient: 0.05 m/s
+    concentration: 10 mol/m**3
+    order: 2
+    reaction_enthalpy: -400 kJ/mol
+    activation_energy: 80 kJ/mol
+    heat_coefficient: 200 W/(m**2*K)
+    temperature: 226.85 degC
+  expect:
+    warnings:
+    - heat_transfer
+    results:
+      mass_number:
+        value: 0.112
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_number:
+        value: 2.1552806
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6009-B1
+  title: Exactly at the limit
+  kind: boundary
+  source: 0.15 counts as too much.
+  inputs:
+    observed_rate: 0.05 mol/(kg*s)
+    bulk_density: 700 kg/m**3
+    radius: 2 mm
+    transfer_coefficient: 0.05 m/s
+    concentration: 9.3333333 mol/m**3
+  expect:
+    warnings:
+    - mass_transfer
+    results:
+      mass_number:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6009-B2
+  title: Order zero
+  kind: boundary
+  source: The concentration does not matter.
+  inputs:
+    observed_rate: 0.002 mol/(kg*s)
+    bulk_density: 700 kg/m**3
+    radius: 2 mm
+    transfer_coefficient: 0.05 m/s
+    concentration: 10 mol/m**3
+    order: 0
+  expect:
+    results:
+      mass_number:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-6009-R1
+  title: Heat of reaction alone
+  kind: reject
+  source: Three values are missing.
+  inputs:
+    observed_rate: 0.002 mol/(kg*s)
+    bulk_density: 700 kg/m**3
+    radius: 2 mm
+    transfer_coefficient: 0.05 m/s
+    concentration: 10 mol/m**3
+    reaction_enthalpy: -40 kJ/mol
+  expect_error: missing_input

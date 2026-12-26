@@ -1,0 +1,15 @@
+---
+/** Two storeys with smoke zones, a shared duct and a fan. Slots: V1, V2 (flows), H (height), Vf (fan), Vs (system), Ad (duct). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="The largest pair of neighbours or the largest high zone sets the flow of the system.">
+  <Defs />
+
+  <rect x="24" y="80" width="336" height="80" fill="#fbfcfc" /><rect x="24" y="80" width="224" height="22" fill="#b9bfc3" /><rect x="24" y="160" width="336" height="112" fill="#fbfcfc" /><path d="M24 80 H360 V272 H24 Z M24 160 H360" stroke="#14232b" stroke-width="2" fill="none" /><path d="M136 80 V104 M248 80 V104 M192 160 V188" stroke="#14232b" stroke-width="4" /><path d="M70 158 Q67 146 75 140 Q76 146 79 145 Q76 133 84 126 Q82 138 88 141 Q93 150 88 158 Z" fill="#e8743b" stroke="#b93a0a" stroke-width="1.5" />
+  <path d="M60 66 H400 V80 H60 Z M376 80 V240 M400 80 V240" fill="#eef3f5" stroke="#14232b" stroke-width="2" /><path d="M360 172 H376 M40 172 H360" stroke="#8fa3ad" stroke-width="2" /><rect x="384" y="28" width="32" height="38" fill="#fff" stroke="#14232b" stroke-width="2" /><circle cx="400" cy="47" r="11" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M400 39 V55 M392 47 H408" stroke="#14232b" stroke-width="2" /><path d="M70 80 V88 M88 80 V88" stroke="#14232b" stroke-width="2" /><path d="M182 80 V88 M200 80 V88" stroke="#14232b" stroke-width="2" /><path d="M294 80 V88 M312 80 V88" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="79" y1="98" x2="79" y2="70" marker-end="url(#af)" /><line x1="191" y1="98" x2="191" y2="70" marker-end="url(#af)" /><line x1="220" y1="73" x2="340" y2="73" marker-end="url(#af)" /><line x1="400" y1="26" x2="400" y2="6" marker-end="url(#af)" /><line x1="388" y1="220" x2="388" y2="110" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none">{l.H && <g><line x1="330" y1="82" x2="330" y2="158" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.V1} x={100} y={136} anchor="middle" /><Sym s={l.V2} x={192} y={136} anchor="middle" /><Sym s={l.H} x={322} y={136} anchor="end" /><Sym s={l.Vf} x={424} y={40} /><Sym s={l.Vs} x={250} y={56} anchor="middle" /><Sym s={l.Ad} x={424} y={150} /><Sym s={l.k} x={108} y={232} anchor="middle" /></g>
+</svg>

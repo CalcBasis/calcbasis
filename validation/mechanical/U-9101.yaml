@@ -1,0 +1,121 @@
+calculation: mechanical/U-9101
+cases:
+- id: U-9101-V1
+  title: Copper refining
+  kind: hand_calculation
+  source: m = 0.95·63.546·20000·24·3600/(2·96485.33) g; energy 2·F·0.3/(3.6·63.546·0.95) kWh/t.
+  inputs:
+    molar_mass: 63.546 g/mol
+    electrons: 2
+    current: 20 kA
+    time: 24 h
+    current_efficiency: 0.95
+    cell_voltage: 0.3 V
+  expect:
+    no_warnings: true
+    results:
+      mass_result:
+        value: 540.585348
+        unit: kg
+        rel_tol: 1.0e-06
+      charge:
+        value: 480000.0
+        unit: A*h
+        rel_tol: 1.0e-06
+      energy_specific:
+        value: 266.377919
+        unit: kW*h/t
+        rel_tol: 1.0e-06
+      energy:
+        value: 144.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      rate:
+        value: 22.5243895
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: U-9101-V2
+  title: 'Hydrogen: current of a stack of 100 cells'
+  kind: hand_calculation
+  source: 9 kg/h of hydrogen, 2 electrons, 100 cells.
+  inputs:
+    molar_mass: 2.016 g/mol
+    electrons: 2
+    cells: 100
+    time: 1 h
+    current_efficiency: 0.98
+    mass: 9 kg
+    cell_voltage: 1.9 V
+    reversible_voltage: 1.23 V
+  expect:
+    no_warnings: true
+    results:
+      current_result:
+        value: 2441.82591
+        unit: A
+        rel_tol: 1.0e-06
+      energy_specific:
+        value: 51549.658
+        unit: kW*h/t
+        rel_tol: 1.0e-06
+      energy_efficiency:
+        value: 0.634421053
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9101-V3
+  title: Current efficiency from a weighing
+  kind: hand_calculation
+  source: 'Theory: 107.8682·5·7200/F g.'
+  inputs:
+    molar_mass: 107.8682 g/mol
+    electrons: 1
+    current: 5 A
+    time: 2 h
+    mass: 39.5 g
+  expect:
+    no_warnings: true
+    results:
+      efficiency_result:
+        value: 0.981437073
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_theory:
+        value: 0.040247104
+        unit: kg
+        rel_tol: 1.0e-06
+- id: U-9101-B1
+  title: Current efficiency of 1, time open
+  kind: boundary
+  source: The time follows the charge.
+  inputs:
+    molar_mass: 63.546 g/mol
+    electrons: 2
+    current: 100 A
+    current_efficiency: 1
+    mass: 1 kg
+  expect:
+    results:
+      time_result:
+        value: 8.43530077
+        unit: h
+        rel_tol: 1.0e-06
+- id: U-9101-R1
+  title: More than the charge allows
+  kind: reject
+  source: 41 g from 5 A in 2 h, but 40.2 g is the most.
+  inputs:
+    molar_mass: 107.8682 g/mol
+    electrons: 1
+    current: 5 A
+    time: 2 h
+    mass: 41 g
+  expect_error: out_of_scope
+- id: U-9101-R2
+  title: Two values open
+  kind: reject
+  source: Three of four are needed.
+  inputs:
+    molar_mass: 107.8682 g/mol
+    electrons: 1
+    current: 5 A
+  expect_error: missing_input

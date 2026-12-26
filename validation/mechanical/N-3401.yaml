@@ -1,0 +1,175 @@
+calculation: mechanical/N-3401
+cases:
+- id: N-3401-V1
+  title: Points on two power laws
+  kind: hand_calculation
+  source: L = 20·p^0.65 and 24·p^0.6.
+  inputs:
+    points:
+    - pressure: 20 Pa
+      flow: 140.1843373 m**3/h
+    - pressure: 30 Pa
+      flow: 182.456278 m**3/h
+    - pressure: 40 Pa
+      flow: 219.9728036 m**3/h
+    - pressure: 50 Pa
+      flow: 254.3082788 m**3/h
+    - pressure: 60 Pa
+      flow: 286.3045885 m**3/h
+    - pressure: -20 Pa
+      flow: 144.8202321 m**3/h
+    - pressure: -30 Pa
+      flow: 184.7072722 m**3/h
+    - pressure: -40 Pa
+      flow: 219.5064249 m**3/h
+    - pressure: -50 Pa
+      flow: 250.9534926 m**3/h
+    - pressure: -60 Pa
+      flow: 279.9638724 m**3/h
+    volume: 500 m**3
+    envelope_area: 400 m**2
+    limit: 0.5 1/h
+  expect:
+    warnings:
+    - not_tight
+    results:
+      n50_over:
+        value: 0.508616558
+        unit: 1/h
+        rel_tol: 1.0e-06
+      n50_under:
+        value: 0.501906985
+        unit: 1/h
+        rel_tol: 1.0e-06
+      n50:
+        value: 0.505261771
+        unit: 1/h
+        rel_tol: 1.0e-06
+      flow_50:
+        value: 252.630886
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_flow:
+        value: 0.631577214
+        unit: m**3/(m**2*h)
+        rel_tol: 1.0e-06
+      other_flow:
+        value: 52.1916488
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      other_changes:
+        value: 0.104383298
+        unit: 1/h
+        rel_tol: 1.0e-06
+      leakage_area:
+        value: 56.149274
+        unit: cm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.01052354
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3401-V2
+  title: Scattered points
+  kind: cross_check
+  source: Fit by numpy.polyfit.
+  inputs:
+    points:
+    - pressure: 12.0 Pa
+      flow: 105.0 m**3/h
+    - pressure: 25 Pa
+      flow: 170 m**3/h
+    - pressure: 33 Pa
+      flow: 196 m**3/h
+    - pressure: 48 Pa
+      flow: 262 m**3/h
+    - pressure: 61 Pa
+      flow: 300 m**3/h
+    - pressure: 70 Pa
+      flow: 341 m**3/h
+    volume: 300 m**3
+  expect:
+    warnings:
+    - one_side
+    results:
+      exponent:
+        value: 0.660413801
+        unit: '1'
+        rel_tol: 1.0e-06
+      n50:
+        value: 0.889477877
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3401-P1
+  title: Suspect test
+  kind: hand_calculation
+  source: L = 2·p^1.2.
+  inputs:
+    points:
+    - pressure: 20 Pa
+      flow: 72.82256812 m**3/h
+    - pressure: 40 Pa
+      flow: 167.3023284 m**3/h
+    - pressure: 60 Pa
+      flow: 272.1519786 m**3/h
+    volume: 300 m**3
+  expect:
+    warnings:
+    - one_side
+    - exponent
+    results:
+      exponent:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3401-B1
+  title: Two points
+  kind: boundary
+  source: The curve goes through both.
+  inputs:
+    points:
+    - pressure: 25 Pa
+      flow: 162.0656597 m**3/h
+    - pressure: 50 Pa
+      flow: 254.3082788 m**3/h
+    volume: 500 m**3
+  expect:
+    warnings:
+    - one_side
+    results:
+      n50:
+        value: 0.508616558
+        unit: 1/h
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3401-R1
+  title: Reading at zero
+  kind: reject
+  source: It has no logarithm.
+  inputs:
+    points:
+    - pressure: 0 Pa
+      flow: 5 m**3/h
+    - pressure: 50 Pa
+      flow: 250 m**3/h
+    volume: 500 m**3
+  expect_error: out_of_scope
+- id: N-3401-R2
+  title: One pressure twice
+  kind: reject
+  source: No exponent follows.
+  inputs:
+    points:
+    - pressure: 50 Pa
+      flow: 254.3082788 m**3/h
+    - pressure: 50 Pa
+      flow: 254.3082788 m**3/h
+    volume: 500 m**3
+  expect_error: out_of_scope

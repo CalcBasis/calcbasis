@@ -1,0 +1,13 @@
+---
+/** Cold liquid runs from a tank above into a hot vessel. Slots: m2, t2, m1, t1, tx, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="The cold liquid takes up the heat of the content.">
+  <Defs />
+
+  <path d="M60 30 V96 L110 116 H130 L180 96 V30" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M120 116 V140 Q120 150 134 150 H262 Q276 150 276 160 V178" stroke="#2f6f8f" stroke-width="2.5" fill="none" marker-end="url(#ah)" /><path d="M200 186 H370 V236 Q285.0 264 200 236 Z" fill="#eaa58c" /><path d="M200 134 Q285.0 106 370 134 V236 Q285.0 264 200 236 Z" fill="none" stroke="#14232b" stroke-width="2" /><path d="M200 186 H370" stroke="#2f6f8f" stroke-width="1.5" /><path d="M300 96 V226 M270 221 V231 M330 221 V231 M270 226 H330" stroke="#14232b" stroke-width="2.5" fill="none" /><rect x="291" y="80" width="18" height="16" fill="#6b7c85" stroke="#14232b" stroke-width="2" />
+  <g class="sym"><Sym s={l.m2} x={120} y={60} anchor="middle" /><Sym s={l.t2} x={120} y={84} anchor="middle" /><Sym s={l.t1} x={236} y={212} anchor="middle" /><Sym s={l.tx} x={386} y={206} /><Sym s={l.V} x={386} y={236} /></g><g class="note"><text x="192" y="52" text-anchor="start">cold liquid</text><text x="420" y="110" text-anchor="end">hot content</text></g>
+</svg>

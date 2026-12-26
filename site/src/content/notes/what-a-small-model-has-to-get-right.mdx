@@ -2,6 +2,7 @@
 title: What a small model has to get right to check one pipe
 description: One routine pipe check is 60 arithmetic operations and nine table values by hand. What an agent on a small model must get right, with and without a tool.
 pubDate: 2026-12-17T09:00:00Z
+updatedDate: 2026-12-26T12:00:00Z
 calcs: [mechanical/P-101, mechanical/P-107, mechanical/P-126, mechanical/P-201, mechanical/P-122, mechanical/P-106, mechanical/P-320]
 ---
 import Tex from '../../components/notes/Tex.astro';
@@ -11,7 +12,7 @@ export const r = noteRuns('what-a-small-model-has-to-get-right');
 export const OPS = 60;
 export const TABLE = 9;
 export const all = (p, n) => r.f(Math.pow(p, n) * 100, 2);
-export const SIZES = { tools: 8272, instructions: 864, searchWide: 79884, searchNarrow: 27701, describe: 37330, run: 22077 };
+export const SIZES = { tools: 8960, instructions: 1032, searchWide: 31475, searchNarrow: 20942, describe: 37330, run: 22077 };
 export const wide = SIZES.tools + SIZES.instructions + SIZES.searchWide + SIZES.describe + SIZES.run;
 export const narrow = SIZES.tools + SIZES.instructions + SIZES.searchNarrow + SIZES.describe + SIZES.run;
 export const tokens = (chars) => r.f(chars / 4, 2);
@@ -112,14 +113,16 @@ We measured what our own server returns for this task, in characters of JSON:
 | | Characters |
 | --- | --- |
 | Tool list and server instructions, once per session | {r.f(SIZES.tools + SIZES.instructions, 4)} |
-| 7 searches at the default of 10 results | {r.f(SIZES.searchWide, 5)} |
+| 7 searches at the default of 5 results | {r.f(SIZES.searchWide, 5)} |
 | 7 searches limited to 3 results | {r.f(SIZES.searchNarrow, 5)} |
 | 7 calls of describe_calculation | {r.f(SIZES.describe, 5)} |
 | 7 calls of run_calculation | {r.f(SIZES.run, 5)} |
 
-With default searches the task returns about {r.f(wide, 3)} characters. At a rough four characters per token that is about {tokens(wide)} tokens, more than half of a 64,000-token window. With searches limited to three results it is about {r.f(narrow, 2)} characters, or about {tokens(narrow)} tokens. JSON usually needs more tokens per character than prose, so the real figures are somewhat higher.
+With default searches the task returns about {r.f(wide, 3)} characters. At a rough four characters per token that is about {tokens(wide)} tokens, about 40 % of a 64,000-token window. With searches limited to three results it is about {r.f(narrow, 2)} characters, or about {tokens(narrow)} tokens. JSON usually needs more tokens per character than prose, so the real figures are somewhat higher.
 
-That is more than we would like. Most of it is description: every search result carries a summary, and every result repeats formulas, assumptions and sources so that it can be checked on its own. For an agent with a small window, three things reduce it today:
+When this note was first published, the same task returned about 148 000 characters. Search listed 10 results by default then and said more about each one. It now lists 5, in fewer words, and the seven searches take less than half the room they did.
+
+Most of what is left is description: every result repeats formulas, assumptions and sources so that it can be checked on its own. For an agent with a small window, three things reduce it further:
 
 - **Pass `limit` to search.** Three results were enough to find the right calculation in all seven searches of this task.
 - **Search less.** The description of one calculation names the ones that supply its inputs. P-320 points to P-101, P-122 and P-106; P-201 points to P-126 and P-101.
@@ -135,4 +138,4 @@ Results from this site are for reference and need review by a qualified engineer
 
 ## Reproduce it
 
-The engine values in this note are computed when the site is built, from the inputs in [what-a-small-model-has-to-get-right.runs.json](https://github.com/CalcBasis/calcbasis/blob/main/site/src/content/notes/what-a-small-model-has-to-get-right.runs.json). The count of operations and the sizes of the answers come from [note_small_models.py](https://github.com/CalcBasis/calcbasis/blob/main/site/scripts/note_small_models.py), which also checks that the hand calculation agrees with the engine to four digits. The size of the tool list is that of the `tools` array returned by the server's `tools/list`, {r.f(SIZES.tools, 4)} characters, plus {SIZES.instructions} characters of instructions. Sizes were measured on 17 December 2026 and change as descriptions are edited. How to connect an agent is on the [Connect page](/agents/).
+The engine values in this note are computed when the site is built, from the inputs in [what-a-small-model-has-to-get-right.runs.json](https://github.com/CalcBasis/calcbasis/blob/main/site/src/content/notes/what-a-small-model-has-to-get-right.runs.json). The count of operations and the sizes of the answers come from [note_small_models.py](https://github.com/CalcBasis/calcbasis/blob/main/site/scripts/note_small_models.py), which also checks that the hand calculation agrees with the engine to four digits. The size of the tool list is that of the `tools` array returned by the server's `tools/list`, {r.f(SIZES.tools, 4)} characters, plus {SIZES.instructions} characters of instructions. Sizes were measured again on 26 December 2026 and change as descriptions are edited. How to connect an agent is on the [Connect page](/agents/).

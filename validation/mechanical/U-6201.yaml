@@ -1,0 +1,137 @@
+calculation: mechanical/U-6201
+cases:
+- id: U-6201-V1
+  title: 'Example R12-2: ammonia oxidation in a bed of 11.4 cm'
+  kind: published
+  source: Values printed in the source, rounded to three figures.
+  inputs:
+    gas_velocity: 8.01 cm/s
+    minimum_velocity: 1.48 cm/s
+    minimum_porosity: 0.657
+    bed_diameter: 11.4 cm
+    height: 30 cm
+    diffusivity: 0.61 cm**2/s
+    bubble_solids: 0.01
+  expect:
+    no_warnings: true
+    results:
+      first_diameter:
+        value: 0.16
+        unit: cm
+        rel_tol: 0.004
+      largest_diameter:
+        value: 8.79
+        unit: cm
+        rel_tol: 0.003
+      bubble_diameter:
+        value: 4.87
+        unit: cm
+        rel_tol: 0.003
+      single_velocity:
+        value: 49.0
+        unit: cm/s
+        rel_tol: 0.003
+      bubble_velocity:
+        value: 55.6
+        unit: cm/s
+        rel_tol: 0.003
+      bubble_share:
+        value: 0.122
+        unit: '1'
+        rel_tol: 0.01
+      exchange_cloud:
+        value: 4.92
+        unit: 1/s
+        rel_tol: 0.005
+      exchange_emulsion:
+        value: 3.0
+        unit: 1/s
+        rel_tol: 0.01
+      cloud_solids:
+        value: 0.187
+        unit: '1'
+        rel_tol: 0.01
+      emulsion_solids:
+        value: 2.28
+        unit: '1'
+        rel_tol: 0.02
+- id: U-6201-V2
+  title: Perforated plate with 500 holes, bed of 1 m
+  kind: hand_calculation
+  source: The relations put in one after the other in cm and s.
+  inputs:
+    gas_velocity: 50 cm/s
+    minimum_velocity: 10 cm/s
+    minimum_porosity: 0.5
+    bed_diameter: 1 m
+    height: 0.5 m
+    holes: 500
+    wake_share: 0.25
+  expect:
+    no_warnings: true
+    results:
+      first_diameter:
+        value: 4.56668885
+        unit: cm
+        rel_tol: 1.0e-06
+      bubble_diameter:
+        value: 18.2865969
+        unit: cm
+        rel_tol: 1.0e-06
+      bubble_velocity:
+        value: 135.079115
+        unit: cm/s
+        rel_tol: 1.0e-06
+      bubble_share:
+        value: 0.326319862
+        unit: '1'
+        rel_tol: 1.0e-06
+      emulsion_share:
+        value: 0.592100172
+        unit: '1'
+        rel_tol: 1.0e-06
+      solids_velocity:
+        value: 18.6112926
+        unit: cm/s
+        rel_tol: 1.0e-06
+      emulsion_velocity:
+        value: 1.38870737
+        unit: cm/s
+        rel_tol: 1.0e-06
+      bed_porosity:
+        value: 0.663159931
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6201-B1
+  title: 'Tall narrow bed: slugs'
+  kind: boundary
+  source: High above the distributor the bubbles reach the largest size, wider than half the bed.
+  inputs:
+    gas_velocity: 8.01 cm/s
+    minimum_velocity: 1.48 cm/s
+    minimum_porosity: 0.657
+    bed_diameter: 11.4 cm
+    height: 100 m
+    diffusivity: 0.61 cm**2/s
+    bubble_solids: 0.01
+  expect:
+    warnings:
+    - slugging
+    results:
+      bubble_diameter:
+        value: 8.7856258
+        unit: cm
+        rel_tol: 1.0e-06
+- id: U-6201-R1
+  title: Gas below minimum fluidization
+  kind: reject
+  source: There are no bubbles.
+  inputs:
+    gas_velocity: 1 cm/s
+    minimum_velocity: 1.48 cm/s
+    minimum_porosity: 0.657
+    bed_diameter: 11.4 cm
+    height: 30 cm
+    diffusivity: 0.61 cm**2/s
+    bubble_solids: 0.01
+  expect_error: out_of_scope

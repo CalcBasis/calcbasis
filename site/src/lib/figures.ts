@@ -64,6 +64,17 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'murphree-steps' | 'tangent-pinch' | 'packing-loads' | 'scrubber-loop'
+  | 'column-streams' | 'condenser-reflux' | 'column-orders' | 'batch-cycle' | 'pressure-profile' | 'absorber-lines' | 'bubble-shift' | 'loss-over-load' | 'stefan-tube' | 'cubic-isotherm' | 'equilibrium-curve' | 'towards-critical'
+  | 'bubble-bed' | 'runaway-grades' | 'hazard-ladders' | 'shrinking-sphere' | 'mixed-sizes' | 'coke-burning-bed' | 'batch-tangent' | 'unequal-tanks' | 'start-up-curve' | 'laminar-tube' | 'tube-with-recycle' | 'bypass-tank' | 'swinging-reactor' | 'outer-cooler' | 'cold-shot-beds' | 'best-temperature' | 'bent-arrhenius' | 'dump-tank' | 'branched-net' | 'cell-with-tank' | 'voltage-stack'
+  | 'core-in-ash' | 'gas-to-catalyst' | 'hydrogen-autoclave' | 'dosing-peak' | 'adiabatic-bomb' | 'heat-balance-tangent' | 'hot-centre' | 'step-growth' | 'radical-chain' | 'copolymer-curve' | 'polymer-kettle' | 'electrolysis-cell' | 'plate-channel' | 'cell-stack'
+  | 'gas-heat-curve' | 'enthalpy-levels' | 'kirchhoff-square' | 'insulated-reactor' | 'rise-bar' | 'vant-hoff-line' | 'gibbs-valley' | 'adiabatic-equilibrium' | 'shift-bed' | 'rate-units' | 'rate-order-line' | 'integral-line' | 'surface-sites' | 'activity-decay' | 'competing-paths' | 'jacketed-tank' | 'insulated-tank' | 'heat-curves' | 'hot-batch' | 'dosed-cooling' | 'reflux-condenser' | 'scale-up-vessels' | 'hot-tube' | 'bed-staircase'
+  | 'free-air-jet' | 'bent-air-jet' | 'ceiling-air-jet' | 'diffuser-pair' | 'vertical-air-jet' | 'draft-chart' | 'return-opening' | 'displacement-room' | 'raised-floor' | 'cold-glass-flow' | 'warm-object-plume' | 'duct-shapes'
+  | 'flame-plume' | 'smoke-vent-test' | 'smoke-inlet-pair' | 'hot-layer-plume' | 'smoke-backflow' | 'leaky-room' | 'gaps-in-series' | 'stack-effect-shaft' | 'fire-room-pressure' | 'smoke-zone-vent' | 'smoke-purge-curve' | 'elevator-piston'
+  | 'smoke-layer-room' | 'atrium-spill-plume' | 'fire-growth-curve' | 'smoke-inlet-depth' | 'smoke-zones-system' | 'pressurised-stair' | 'door-against-pressure'
+  | 'summer-day' | 'degree-day-year' | 'room-loads' | 'tall-house-gaps' | 'loads-by-hour'
+  | 'ventilated-room' | 'workshop-balance' | 'stack-hall' | 'cross-ventilation' | 'refrigerant-room' | 'garage-ventilation' | 'kitchen-hood' | 'clean-room' | 'leakage-curve'
+  | 'heat-recovery-unit' | 'evaporative-stages' | 'filter-stages' | 'condensate-trap' | 'sectional-radiator' | 'radiant-room' | 'floor-loop'
   | 'equilibrium-drum' | 'feed-lines' | 'column-flows' | 'batch-still' | 'short-path' | 'downcomer-gap' | 'tray-samples' | 'recycle-absorber' | 'vent-cooler' | 'lean-rich-profile' | 'quench-tower' | 'heat-pump-column'
   | 'vapor-curve' | 'azeotrope-lens' | 'boiling-lens' | 'gas-over-water' | 'live-steam-column' | 'pressure-swing' | 'solvent-swap' | 'steam-still' | 'sieve-pattern' | 'tray-plan' | 'nozzle-cones' | 'absorber-stripper' | 'two-films' | 'separation-work'
   | 'reactor-balance' | 'limiting-bars' | 'mole-change' | 'reactor-loop' | 'yield-chain' | 'arrhenius-hill' | 'arrhenius-plot' | 'decay-halves' | 'two-way-rates' | 'catalyst-hours' | 'batch-reactor' | 'semi-batch-dosing' | 'series-reaction' | 'stirred-flow' | 'stirred-row' | 'plug-flow-tube' | 'swelling-flow' | 'inverse-rate' | 'rate-table' | 'tube-bundle-reactor' | 'pressure-bed' | 'tracer-pulse' | 'tracer-step' | 'ideal-ages' | 'tank-model' | 'axial-spread' | 'taylor-tube'
@@ -3577,6 +3588,376 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { tg: 't_g', ta: 't_a', tnw: 't_nw', W: 'WBGT' },
     caption: 'The wet thermometer counts most, because sweat has to evaporate.',
   },
+  'mechanical/N-1201': {
+    figure: 'ventilated-room', title: 'Fresh air for a room',
+    labels: { fresh: 'L_f', ex: 'L_e', lout: 'L_z', n: 'n_p', V: 'V_r' },
+    caption: 'The fresh air has to serve the persons and to replace the exhaust air.',
+  },
+  'mechanical/N-1203': {
+    figure: 'ventilated-room', title: 'Carbon dioxide in a room',
+    labels: { fresh: 'L_f', out: 'c_o', C: 'c_t', V: 'V_r', src: 'g_c', n: 'n_p' },
+    caption: 'The level rises until the fresh air carries off as much as the persons breathe out.',
+  },
+  'mechanical/N-1204': {
+    figure: 'ventilated-room', title: 'Sources, filters and air cleaner',
+    labels: { out: 'C_o', C: 'C_t', V: 'V_r', src: 'G', leak: 'a_l', clean: 'Q_c', fresh: 'a_o', eta: 'η_o' },
+    caption: 'Fresh air and leaks bring some of the pollutant in; filters and the air cleaner take it out.',
+  },
+  'mechanical/N-1001': {
+    figure: 'summer-day', title: 'Course of the design day',
+    labels: { t: 't_sh', tm: 't_wp', r: 'Δ t_r', hi: 't_max', lo: 't_min', tx: 'τ_h' },
+    caption: 'The hours are those of table 4.1.11 of the code.',
+  },
+  'mechanical/N-1007': {
+    figure: 'degree-day-year', title: 'Temperature of the days over a year',
+    labels: { th: 't_h', tc: 't_c', tb: 't_b', Dh: 'D_h', Dc: 'D_c', tm: 't_m' },
+    caption: 'Below the balance point the building needs heat; between it and the base line its own gains are enough.',
+  },
+  'mechanical/N-2001': {
+    figure: 'room-loads', title: 'Room in winter',
+    labels: { loss: 'Q_b', tn: 't_n', tw: 't_wn', H: 'H_r', A: 'A_f' },
+    caption: 'Every part that borders on a colder space loses heat.',
+  },
+  'mechanical/N-2003': {
+    figure: 'tall-house-gaps', title: 'Tall building in winter',
+    labels: { v: 'v_0', h: 'h', hz: 'H_b', ts: 't_s', tn: 't_n', tw: 't_wn', L: 'L' },
+    caption: 'At half the height the warm air presses neither in nor out.',
+  },
+  'mechanical/N-2101': {
+    figure: 'room-loads', title: 'Room in summer',
+    labels: { sun: 'Q_s', tr: 'Q_t', roof: 't_wl', tn: 't_n', A: 'A_f' },
+    caption: 'The sun through the window is often the largest part.',
+  },
+  'mechanical/N-2104': {
+    figure: 'room-loads', title: 'Heat that arises in the room',
+    labels: { person: 'Q_p', light: 'Q_z', mach: 'Q_m', wet: 'G_w', A: 'A_f' },
+    caption: 'Persons give off heat and moisture, lamps and most machines only heat.',
+  },
+  'mechanical/N-2106': {
+    figure: 'room-loads', title: 'Heavy outer wall and a room next door',
+    labels: { jp: 'J_p', tr: 'Q_o', nb: 'Q_i', tls: 'Δ t_ls', tn: 't_n', tw: 't_wp' },
+    caption: 'A heavy wall evens out the day, so the mean of the day counts.',
+  },
+  'mechanical/N-2109': {
+    figure: 'loads-by-hour', title: 'Two rooms and their sum',
+    labels: { q: 'Q_j', Qm: 'Q_m', tm: 'τ_m' },
+    caption: 'Blue: room to the east, yellow: room to the west, red: both together.',
+  },
+  'mechanical/N-2110': {
+    figure: 'air-coil', title: 'Fresh air brought to the state of the room',
+    labels: { t1: 't_o', W1: 'W_o', t2: 't_i', W2: 'W_i', qc: 'Q_f', mw: 'G_w' },
+    caption: 'In summer heat and water have to be taken out, in winter both have to be added.',
+  },
+  'mechanical/N-2206': {
+    figure: 'room-loads', title: 'Outdoor air through leaks',
+    labels: { leak: 'L_i', tn: 't_i', tw: 't_o', V: 'V_r' },
+    caption: 'The air that enters has to be brought to the state of the room.',
+  },
+  'mechanical/N-2207': {
+    figure: 'air-handling-unit', title: 'Room, fresh air and coil',
+    labels: { to: 't_o', mo: 'L_f', Qc: 'Q_c', ti: 't_i' },
+    caption: 'The coil has to take the heat of the room and of the fresh air.',
+  },
+  'mechanical/N-3001': {
+    figure: 'workshop-balance', title: 'Heat, moisture and fumes in a workshop',
+    labels: { Gp: 'G_n', tj: 't_j', tn: 't_p', Qf: 'Q', V: 'V_r' },
+    caption: 'The largest need decides on the air flow.',
+  },
+  'mechanical/N-3003': {
+    figure: 'workshop-balance', title: 'Air in and out of a workshop',
+    labels: { Gp: 'G_p', Gj: 'G_j', tj: 't_j', Gz: 'G_zj', tn: 't_n', tw: 't_w', Qh: 'Q_h', Qf: 'Q_f', Gx: 'G_x', tx: 't_x' },
+    caption: 'When the fans blow in less than the hood takes out, cold air enters through gaps.',
+  },
+  'mechanical/N-3004': {
+    figure: 'stack-hall', title: 'Warm hall with openings low and high',
+    labels: { A1: 'A_1', A2: 'A_2', H: 'H', hn: 'h_n', tn: 't_n', tw: 't_w', p1: 'p_1', p2: 'p_2', Q: 'Q', L: 'L_w' },
+    caption: 'Below the neutral level air is drawn in, above it air is pressed out.',
+  },
+  'mechanical/N-3005': {
+    figure: 'cross-ventilation', title: 'Wind through a room',
+    labels: { V: 'V_w', A1: 'A_1', A2: 'A_2', v1: 'v_1', L: 'L_w', c1: 'C_p1', c2: 'C_p2', Vr: 'V_r' },
+    caption: 'With unequal openings the air is faster in the smaller one.',
+  },
+  'mechanical/N-3006': {
+    figure: 'stack-hall', title: 'Wind and warm air together',
+    labels: { A1: 'A_1', A2: 'A_2', H: 'H', tn: 't_n', tw: 't_w', L: 'L_w', Vw: 'V_w', c1: 'C_p1', c2: 'C_p2' },
+    caption: 'Wind on the low openings helps; wind on the high ones acts against the warm air.',
+  },
+  'mechanical/N-3113': {
+    figure: 'refrigerant-room', title: 'Room with a possible leak',
+    labels: { A: 'A_f', H: 'H_r', G: 'M', L: 'L_s', n: 'V_c' },
+    caption: 'The exhaust starts when gas is detected, from inside or outside the room.',
+  },
+  'mechanical/N-3201': {
+    figure: 'refrigerant-room', title: 'Machine room of a chiller',
+    labels: { A: 'A_f', H: 'H_r', G: 'G', Q: 'Q', L: 'L_s', Lj: 'L_z', F: 'F_o' },
+    caption: 'The same room needs a small flow every day and a large one after a leak.',
+  },
+  'mechanical/N-3202': {
+    figure: 'refrigerant-room', title: 'Room with equipment that gives off heat',
+    labels: { Q: 'Q', L: 'L_p', Lj: 'L_j', tj: 't_j', tp: 't_p', F: 'F_o', n: 'V_r' },
+    caption: 'Cool air enters low, warm air leaves high.',
+  },
+  'mechanical/N-3203': {
+    figure: 'garage-ventilation', title: 'Closed garage',
+    labels: { Lp: 'L_p', Lj: 'L_j', H: 'H_r', A: 'A_f', n: 'n_k', m: 'm_g', y: 'y_a' },
+    caption: 'Supply air is a little less than the exhaust, so that no gas gets into the building.',
+  },
+  'mechanical/N-3204': {
+    figure: 'kitchen-hood', title: 'Hood over a stove at a wall',
+    labels: { L1: 'L_1', l: 'l_h', H: 'H', vf: 'v_f', Lj: 'L_j', Lz: 'L_z', vo: 'v_o', Q: 'Q', tp: 't_p' },
+    caption: 'The lower the hood hangs, the less air it needs.',
+  },
+  'mechanical/N-3302': {
+    figure: 'clean-room', title: 'Clean room with mixed flow',
+    labels: { Ls: 'L_s', Lf: 'L_f', eta: 'η_h', etav: 'η_v', Na: 'N_a', Ns: 'N_s', H: 'H_r', A: 'A_f', No: 'N_o' },
+    caption: 'Most of the air goes round through the filters again.',
+  },
+  'mechanical/N-3401': {
+    figure: 'leakage-curve', title: 'Points of the test and their curves',
+    labels: { p: 'p_j', L: 'L_j', L50: 'L_50', px: 'p_x', Lx: 'L_x' },
+    caption: 'Red: overpressure, blue: underpressure. The mean of both counts.',
+  },
+  'mechanical/N-4001': {
+    figure: 'fire-growth-curve', title: 'Heat release of the design fire over time',
+    labels: { Q: 'Q', Qg: 'Q_g', t: 't_g', td: 't_d', a: 'α_g' },
+    caption: 'From the design value on the fire burns steadily.',
+  },
+  'mechanical/N-4002': {
+    figure: 'smoke-layer-room', title: 'Fire, plume and smoke layer',
+    labels: { Q: 'Q', Z: 'Z', M: 'M', V: 'V', ts: 't_s', t0: 't_0' },
+    caption: 'The higher the layer, the more air the plume takes in: more smoke, but cooler.',
+  },
+  'mechanical/N-4003': {
+    figure: 'atrium-spill-plume', title: 'Smoke that turns around the edge of a balcony',
+    labels: { Q: 'Q', b: 'b', H1: 'H_1', Zb: 'Z_b', M: 'M', ts: 't_s' },
+    caption: 'The width of the plume is that of the opening and the depth of the balcony together.',
+  },
+  'mechanical/N-4004': {
+    figure: 'atrium-spill-plume', title: 'Smoke and flames from a window',
+    labels: { Q: 'Q', Aw: 'A_w', Hw: 'H_w', Zw: 'Z_w', M: 'M', ts: 't_s' },
+    caption: 'The fire gets its air through the lower part of the same opening.',
+  },
+  'mechanical/N-4101': {
+    figure: 'smoke-layer-room', title: 'Clear height and smoke layer',
+    labels: { Z: 'Z', d: 'd_1', Hq: 'H_q', H: 'H_n', hf: 'h_f' },
+    caption: 'The layer must be deep enough for the exhaust and leave the clear height below.',
+  },
+  'mechanical/N-4102': {
+    figure: 'smoke-layer-room', title: 'Exhaust of a smoke zone',
+    labels: { Q: 'Q', Z: 'Z', M: 'M', V: 'V', H: 'H_n', Af: 'A_f' },
+    caption: 'Up to 6 m the floor area decides, above it the plume of the fire.',
+  },
+  'mechanical/N-4104': {
+    figure: 'smoke-inlet-depth', title: 'Inlet in the ceiling',
+    labels: { d: 'd_b', a: 'a', V: 'V_1', lw: 'l_w', t0: 't_0' },
+    caption: 'With too much flow the inlet draws clean air through the smoke: the broken blue line.',
+  },
+  'mechanical/N-4105': {
+    figure: 'smoke-layer-room', title: 'Smoke vents in the roof and air inlets below',
+    labels: { Q: 'Q', M: 'M', d: 'd_b', Av: 'A_v', A0: 'A_0', t0: 't_0' },
+    caption: 'The warm smoke pushes itself out, as long as enough air can enter below.',
+  },
+  'mechanical/N-4107': {
+    figure: 'smoke-layer-room', title: 'Smoke out, air in',
+    labels: { V: 'V', A0: 'V_b' },
+    caption: 'The air enters below the smoke layer.',
+  },
+  'mechanical/N-4108': {
+    figure: 'smoke-zones-system', title: 'System for two storeys',
+    labels: { V1: 'V_j', H: 'H_j', Vf: 'V_f', Vs: 'V_s', Ad: 'A_d', k: 'k_j' },
+    caption: 'The smoke of the zone on fire can reach one neighbour.',
+  },
+  'mechanical/N-4201': {
+    figure: 'pressurised-stair', title: 'Stair with supply air, one storey on fire',
+    labels: { L: 'L', L1: 'L_1', L2: 'L_2', Hs: 'H_s' },
+    caption: 'The open doors take most of the air.',
+  },
+  'mechanical/N-4203': {
+    figure: 'door-against-pressure', title: 'Door seen from above',
+    labels: { W: 'W_m', d: 'd_m', F: 'F_p', p: 'p_d', Mc: 'M_c' },
+    caption: 'The push acts at the handle, the pressure in the middle of the leaf.',
+  },
+  'mechanical/N-4006': {
+    figure: 'flame-plume', title: 'Flames of a fire and the virtual origin of its plume',
+    labels: { Q: 'Q', D: 'D', zf: 'z_f', z0: 'z_0' },
+    caption: 'The virtual origin lies below the fire for wide fires and above its base for small, intense ones.',
+  },
+  'mechanical/N-4007': {
+    figure: 'flame-plume', title: 'State of the plume at one height',
+    labels: { Q: 'Q', z: 'z', z0: 'z_0', Dp: 'D_p', tc: 't_c', M: 'M' },
+    caption: 'The axis is warmer than the mean of the plume.',
+  },
+  'mechanical/N-4106': {
+    figure: 'smoke-vent-test', title: 'Test of a smoke vent',
+    labels: { M: 'M_i', Av: 'A_v', dp: 'Δ p_i', rho: 'ρ_0' },
+    caption: 'The fan sets the pressure, and the flow through the open vent is measured.',
+  },
+  'mechanical/N-4109': {
+    figure: 'smoke-inlet-pair', title: 'Two inlets of one smoke zone',
+    labels: { S: 'S_m', Vi: 'V_i', V: 'V' },
+    caption: 'The distance is measured from edge to edge.',
+  },
+  'mechanical/N-4110': {
+    figure: 'smoke-layer-room', title: 'A high space that fills with smoke',
+    labels: { Q: 'Q', Hq: 'z', H: 'H', Af: 'A' },
+    caption: 'Without an exhaust the layer grows down towards the floor.',
+  },
+  'mechanical/N-4111': {
+    figure: 'smoke-layer-room', title: 'Exhaust that holds the smoke layer at one height',
+    labels: { Q: 'Q', Z: 'z', M: 'M', V: 'V', ts: 't_p', t0: 't_0' },
+    caption: 'In steady state the fans remove as much smoke as the plume brings.',
+  },
+  'mechanical/N-4112': {
+    figure: 'hot-layer-plume', title: 'A plume that stops below hot air',
+    labels: { Q: 'Q', th: 't_h', zh: 'z_h', tp: 't_p', t0: 't_0', Hb: 'H_b' },
+    caption: 'The broken red line is the beam of a smoke detector below the hot air.',
+  },
+  'mechanical/N-4113': {
+    figure: 'smoke-backflow', title: 'Air against smoke in an opening',
+    labels: { Q: 'Q', v: 'v', H: 'H', tf: 't_f', t0: 't_0' },
+    caption: 'If the air is too slow, smoke creeps out along the ceiling.',
+  },
+  'mechanical/N-4114': {
+    figure: 'smoke-layer-room', title: 'Smoke zone of a garage',
+    labels: { V: 'V_z', H: 'H_n', Af: 'A_f' },
+    caption: 'A zone may have at most 2000 m².',
+  },
+  'mechanical/N-4204': {
+    figure: 'door-against-pressure', title: 'Door seen from above',
+    labels: { W: 'W', d: 'd', F: 'F', p: 'Δ p', Mc: 'F_c' },
+    caption: 'The push acts at the knob, the pressure in the middle of the leaf.',
+  },
+  'mechanical/N-4205': {
+    figure: 'leaky-room', title: 'A room under pressure and its leaks',
+    labels: { Ls: 'L_s', dp: 'Δ p', L: 'L', A: 'A_j', v: 'v', r: 'r_j' },
+    caption: 'Doors leak along their edges, walls through many fine gaps.',
+  },
+  'mechanical/N-4206': {
+    figure: 'gaps-in-series', title: 'Three barriers with their gaps',
+    labels: { L: 'L', dp: 'Δ p', A1: 'A_j' },
+    caption: 'The barrier with the smallest area takes the largest share of the pressure.',
+  },
+  'mechanical/N-4207': {
+    figure: 'stack-effect-shaft', title: 'Pressure of a warm shaft in winter',
+    labels: { H: 'H', Hn: 'H_n', dpa: 'Δ p_a', dpb: 'Δ p_b', to: 't_o', ts: 't_s', Aa: 'A_a', Ab: 'A_b' },
+    caption: 'In summer, with a cool shaft, all flows turn around.',
+  },
+  'mechanical/N-4208': {
+    figure: 'fire-room-pressure', title: 'A room on fire and its neutral plane',
+    labels: { tf: 't_f', t0: 't_0', h: 'h', dpb: 'Δ p_b', Vs: 'V_s', Vi: 'V_i' },
+    caption: 'The gas that leaves has a much larger volume than the air that enters.',
+  },
+  'mechanical/N-4209': {
+    figure: 'pressurised-stair', title: 'A stair with supply air',
+    labels: { L: 'L', Hs: 'H', A: 'A_sb' },
+    caption: 'This calculation holds for closed doors. Open doors take far more air: see mechanical/N-4201.',
+  },
+  'mechanical/N-4210': {
+    figure: 'smoke-zone-vent', title: 'The storey on fire is vented',
+    labels: { dpo: 'Δ p_bo', dpf: 'Δ p_bf', Av: 'A_v', Ae: 'A_e', L: 'L_v' },
+    caption: 'Air flows from the other storeys into the one on fire and keeps the smoke there.',
+  },
+  'mechanical/N-4211': {
+    figure: 'smoke-purge-curve', title: 'Smoke that is left over time',
+    labels: { c0: 'c_0', c: 'c', t: 't', n: 'n' },
+    caption: 'The curve holds when the smoke is well mixed with the air of the room.',
+  },
+  'mechanical/N-4212': {
+    figure: 'elevator-piston', title: 'A car that moves up, away from the floor on fire',
+    labels: { v: 'v', As: 'A_s', Aa: 'A_a', Ars: 'A_rs', Air: 'A_ir', Aio: 'A_io', dpr: 'Δ p_ri', dps: 'Δ p_so' },
+    caption: 'Without a lobby the shaft door is the only barrier between shaft and building.',
+  },
+  'mechanical/N-6001': {
+    figure: 'free-air-jet', title: 'Free jet from a round outlet',
+    labels: { V: 'V', v0: 'v_0', A: 'A_0', vx: 'v_x', vr: 'v_r', r: 'r', x: 'x', X: 'X', L: 'L', n: 'V_x' },
+    caption: 'The throw is measured to the point where the axis has the end velocity.',
+  },
+  'mechanical/N-6002': {
+    figure: 'free-air-jet', title: 'Free jet from a long slot, in section',
+    labels: { V: 'q', v0: 'v_0', A: 'b', vx: 'v_x', vr: 'v_y', r: 'y', x: 'x', X: 'X', L: 'L', n: 'q_x' },
+    caption: 'A flat jet slows down less than a round one.',
+  },
+  'mechanical/N-6003': {
+    figure: 'bent-air-jet', title: 'Cold jet from a nozzle',
+    labels: { v0: 'v_0', A: 'A_0', al: 'α_0', ts: 't_s', h0: 'h_0', hz: 'h_z', x: 'x', z: 'z', vx: 'v_x', tx: 't_x', tr: 't_r', xz: 'x_z' },
+    caption: 'A warm jet bends upwards in the same way.',
+  },
+  'mechanical/N-6004': {
+    figure: 'ceiling-air-jet', title: 'Cold jet along the ceiling',
+    labels: { v0: 'v_0', A: 'A_0', ts: 't_s', tr: 't_r', xs: 'x_s', L: 'L' },
+    caption: 'The attached length ends where the jet leaves the ceiling.',
+  },
+  'mechanical/N-6005': {
+    figure: 'ceiling-air-jet', title: 'Side wall grille and the occupied zone',
+    labels: { V: 'V', n: 'n', v0: 'v_0', A: 'A_0', X: 'X', L: 'L', vL: 'v_L', vz: 'v_z' },
+    caption: 'The air returns along the floor, through the zone where people are.',
+  },
+  'mechanical/N-6006': {
+    figure: 'diffuser-pair', title: 'Ceiling diffusers side by side',
+    labels: { V: 'V', v0: 'v_0', l: 'l', H: 'H', hz: 'h_z', vz: 'v_z', xz: 'x_z', Af: 'A_f', n: 'n' },
+    caption: 'The way of the jet runs along the ceiling and down to the occupied zone.',
+  },
+  'mechanical/N-6009': {
+    figure: 'vertical-air-jet', title: 'Warm air blown down',
+    labels: { v0: 'v_0', A: 'A_0', ts: 't_s', tr: 't_r', y: 'y', vy: 'v_y', ty: 't_y', ym: 'y_m', Kn: 'K_n' },
+    caption: 'Cold air blown down is drawn on by its weight instead and does not turn back.',
+  },
+  'mechanical/N-6101': {
+    figure: 'draft-chart', title: 'Comfortable field of the draft temperature',
+    labels: { dt: 't_x', v: 'v_x', th: 'θ' },
+    caption: 'To the left the air is cooler than the room, to the right warmer.',
+  },
+  'mechanical/N-6102': {
+    figure: 'draft-chart', title: 'Measured points and the comfortable field',
+    labels: { dt: 't_x', v: 'v_x', th: 'ADPI' },
+    caption: 'The index is the share of all points that lie in the green field.',
+  },
+  'mechanical/N-6103': {
+    figure: 'ventilated-room', title: 'Air that enters, reaches people and leaves',
+    labels: { fresh: 'c_0', C: 'c_z', V: 'V', ex: 'c_R', n: 'N' },
+    caption: 'If the exhaust is cleaner than the air around people, supply air is lost.',
+  },
+  'mechanical/N-6104': {
+    figure: 'ventilated-room', title: 'Supply air that carries the heat away',
+    labels: { fresh: 't_s', C: 't_n', V: 'V', n: 'N', src: 'Q_s' },
+    caption: 'A larger temperature difference needs less air.',
+  },
+  'mechanical/N-6105': {
+    figure: 'return-opening', title: 'Air in front of a return grille',
+    labels: { V: 'V', A: 'A_g', vg: 'v_g', x: 'x', vx: 'v_x' },
+    caption: 'The velocity falls with the square of the distance.',
+  },
+  'mechanical/N-6107': {
+    figure: 'displacement-room', title: 'Room with displacement ventilation',
+    labels: { V: 'V', ts: 't_s', te: 't_e', hs: 'h_s', H: 'H', F: 'Φ_j', Af: 'A_f', dtv: 'Δ t_v' },
+    caption: 'The border of the two layers lies where the plumes carry as much air as is supplied.',
+  },
+  'mechanical/N-6108': {
+    figure: 'raised-floor', title: 'Air supply through a raised floor',
+    labels: { V: 'V', tp: 't_p', to: 't_o', tn: 't_n', th: 't_h', l: 'l_p', Qz: 'Q_z', Qf: 'Q_f' },
+    caption: 'The green line is the top of the occupied zone.',
+  },
+  'mechanical/N-6110': {
+    figure: 'cold-glass-flow', title: 'Cold air in front of a glass wall',
+    labels: { H: 'H', tw: 't_w', tr: 't_r', x: 'x', vx: 'v_x', tx: 't_x' },
+    caption: 'Beyond 2 m the velocity hardly falls any more.',
+  },
+  'mechanical/N-6111': {
+    figure: 'warm-object-plume', title: 'Plume above a warm object',
+    labels: { Q: 'Φ_k', y: 'y', y0: 'y_v', V: 'V_y', yt: 'y_t', ym: 'y_m', dt: 'Δ t_m', d: 'd' },
+    caption: 'The plume grows as if it came from the virtual origin below the object.',
+  },
+  'mechanical/N-6201': {
+    figure: 'duct-shapes', title: 'Free section of a duct',
+    labels: { V: 'V', a: 'a', b: 'b', D: 'D', v: 'v' },
+    caption: 'A flat duct needs more sheet metal and loses more pressure than a square one.',
+  },
+  'mechanical/N-6202': {
+    figure: 'duct-shapes', title: 'Air that leaks from ducts',
+    labels: { p: 'p_w', Q: 'Q_a', A: 'A_d', V: 'V' },
+    caption: 'Ducts leak at their seams and joints.',
+  },
   'mechanical/N-5001': {
     figure: 'supply-line', title: 'From supply air to room air',
     labels: { ti: 't_i', ts: 't_s', tadp: 't_ADP', Wi: 'W_i', Ws: 'W_s', eps: 'ε_h', phi: 'φ_i' },
@@ -3591,6 +3972,76 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'air-handling-unit', title: 'Air handling unit in summer',
     labels: { to: 't_o', mo: 'm_o', xo: 'x_o', tm: 't_m', Qc: 'Q_c', tc: 't_cg', Qh: 'Q_h', ts: 't_s', ms: 'm_s', ti: 't_i' },
     caption: 'Reheat adds its heat to the coil load a second time.',
+  },
+  'mechanical/N-5007': {
+    figure: 'air-handling-unit', title: 'Air handling unit in winter',
+    labels: { to: 't_o', xo: 'x_o', tm: 't_m', Qh: 'Q_h', ts: 't_s', ms: 'm_s', ti: 't_i' },
+    caption: 'The cooling coil rests; the heating coil and the humidifier work.',
+  },
+  'mechanical/N-5108': {
+    figure: 'evaporative-stages', title: 'Indirect and direct stage',
+    labels: { t1: 't_1', W1: 'W_1', tw2: 't_w2', ei: 'ε_i', t2: 't_2', ed: 'ε_d', t3: 't_3', W3: 'W_3', md: 'm_d' },
+    caption: 'Water evaporates in the second air, on the other side of the wall.',
+  },
+  'mechanical/N-5110': {
+    figure: 'filter-stages', title: 'Two filters in the duct',
+    labels: { Co: 'C_o', Cc: 'C_c', P: 'P', Q: 'Q_d', D: 'D_1' },
+    caption: 'Behind the last filter only the product of all penetrations is left.',
+  },
+  'mechanical/N-5117': {
+    figure: 'condensate-trap', title: 'Trap on the suction side',
+    labels: { p: 'p_g', Ha: 'H_a', Hb: 'H_b', hp: 'h_p' },
+    caption: 'The sketch shows running operation: the water stands higher in the leg towards the unit.',
+  },
+  'mechanical/N-5201': {
+    figure: 'heat-recovery-unit', title: 'Three measured states',
+    labels: { t1: 't_1', W1: 'W_1', t2: 't_2', W2: 'W_2', t3: 't_3', W3: 'W_3', mf: 'm_f', Q: 'Q_f' },
+    caption: 'The efficiency compares the change of the fresh air with the largest possible one.',
+  },
+  'mechanical/N-5202': {
+    figure: 'heat-recovery-unit', title: 'Fresh air and exhaust air',
+    labels: { t1: 't_1', W1: 'W_1', t2: 't_2', W2: 'W_2', t3: 't_3', W3: 'W_3', t4: 't_4', W4: 'W_4', mf: 'm_f', me: 'm_e', Q: 'Q_f' },
+    caption: 'In summer the heat flows the other way, from the fresh air to the exhaust air.',
+  },
+  'mechanical/N-5207': {
+    figure: 'coil-bypass', title: 'Drying the fresh air',
+    labels: { t1: 't_o', W1: 'φ_o', t2: 't_c', W2: 'W_s', tD: 't_dp', dh: 'm_k' },
+    caption: 'The coil has to cool the air to the dew point that the room needs.',
+  },
+  'mechanical/N-7001': {
+    figure: 'sectional-radiator', title: 'Radiator with sections',
+    labels: { tp: 't_p', tn: 't_n', Q: 'Q', n: 'n', f1: 'f_1' },
+    caption: 'The last section is left out when less than the allowed share is missing.',
+  },
+  'mechanical/N-7002': {
+    figure: 'sectional-radiator', title: 'Radiator at other temperatures',
+    labels: { tf: 't_f', tr: 't_r', tn: 't_n', Q: 'Q' },
+    caption: 'Half the excess temperature gives only about 40 % of the heat.',
+  },
+  'mechanical/N-7003': {
+    figure: 'sectional-radiator', title: 'Water through a radiator',
+    labels: { tf: 't_f', tr: 't_r', tn: 't_n', Q: 'Q', G: 'G_w' },
+    caption: 'Less water leaves colder, so the heat falls more slowly than the flow.',
+  },
+  'mechanical/N-7004': {
+    figure: 'radiant-room', title: 'Radiation and convection',
+    labels: { tpj: 't_pj', tn: 't_n', tfj: 't_fj', qr: 'q_f', qc: 'q_d' },
+    caption: 'A warm floor stirs the air; a warm ceiling hardly does.',
+  },
+  'mechanical/N-7006': {
+    figure: 'radiant-room', title: 'Heat from the floor',
+    labels: { tpj: 't_pj', tn: 't_n', q: 'q_1', Fr: 'F_r' },
+    caption: 'The same heat from a smaller area needs a warmer floor.',
+  },
+  'mechanical/N-7008': {
+    figure: 'floor-loop', title: 'Loop in the floor',
+    labels: { sp: 's_p', la: 'l_a', l1: 'l_1', Fr: 'F_r', G: 'G', dt: 'Δ t', n: 'n_l' },
+    caption: 'Every loop starts and ends at the manifold.',
+  },
+  'mechanical/N-7011': {
+    figure: 'radiant-room', title: 'Cold water in floor or ceiling',
+    labels: { tpj: 't_s', tn: 't_i', tdp: 't_dp', tw: 't_wg', R: 'R_w' },
+    caption: 'The surface must stay warmer than the dew point of the air.',
   },
   'mechanical/N-9001': {
     figure: 'cooling-tower', title: 'Water and air in the tower',
@@ -7001,6 +7452,441 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'taylor-tube', title: 'Laminar flow and diffusion',
     labels: { u: 'u', d: 'd', Dm: 'D_m', Da: 'D_a', L: 'L' },
     caption: 'Slow diffusion makes the spread larger, not smaller.',
+  },
+  'mechanical/U-1101': {
+    figure: 'gas-heat-curve', title: 'Heat capacity and enthalpy of a gas',
+    labels: { cp: 'C_p', H: 'H_s', t: 't' },
+    caption: 'The enthalpy rise counts from 25 °C.',
+  },
+  'mechanical/U-1102': {
+    figure: 'enthalpy-levels', title: 'Step between reactants and products',
+    labels: { h: 'Δ H', q: 'Q' },
+    caption: 'A negative value means that the reaction gives off heat.',
+  },
+  'mechanical/U-1103': {
+    figure: 'kirchhoff-square', title: 'Two ways from reactants to products',
+    labels: { h: 'Δ H', hr: 'Δ H_R', t: 't', tr: 't_R', cp: 'Δ C_p' },
+    caption: 'The change of the heat capacity shifts the heat of reaction.',
+  },
+  'mechanical/U-1105': {
+    figure: 'insulated-reactor', title: 'Insulated reactor for a gas',
+    labels: { t0: 't_0', X: 'X', t1: 't_1', dt: 'Δ t', F: 'F_t', Q: 'Q_c' },
+    caption: 'Inert gas in the feed lowers the outlet temperature.',
+  },
+  'mechanical/U-1106': {
+    figure: 'rise-bar', title: 'Temperature if all the heat stays inside',
+    labels: { t0: 't_0', dt: 'Δ t', t1: 't_1', tg: 't_g', m: 'Δ t_g', c0: 'C_A0' },
+    caption: 'Dilution lowers the rise in proportion.',
+  },
+  'mechanical/U-1201': {
+    figure: 'vant-hoff-line', title: 'Equilibrium constant and temperature',
+    labels: { K1: 'K_p', t1: 't', h: 'Δ H' },
+    caption: 'The slope of the line is the heat of reaction.',
+  },
+  'mechanical/U-1202': {
+    figure: 'vant-hoff-line', title: 'From one temperature to another',
+    labels: { K1: 'K_R', K2: 'K_T', t1: 't_R', t2: 't', h: 'Δ H' },
+    caption: 'The slope of the line is the heat of reaction.',
+  },
+  'mechanical/U-1203': {
+    figure: 'gibbs-valley', title: 'Where a gas reaction stops',
+    labels: { X: 'X_e', K: 'K_p', Q: 'Q_0', p: 'p' },
+    caption: 'Pressure and inert gas move the lowest point.',
+  },
+  'mechanical/U-1204': {
+    figure: 'gibbs-valley', title: 'Where a reaction in a liquid stops',
+    labels: { X: 'X_e', K: 'K_c', Q: 'Q_0' },
+    caption: 'An excess of one reactant moves the lowest point to the right.',
+  },
+  'mechanical/U-1205': {
+    figure: 'adiabatic-equilibrium', title: 'End point of an insulated reactor',
+    labels: { t0: 't_0', te: 't_e', X: 'X_e', Xi: 'X_i', dt: 'Δ t' },
+    caption: 'Drawn for a reaction that gives off heat.',
+  },
+  'mechanical/U-1207': {
+    figure: 'shift-bed', title: 'Water-gas shift reactor',
+    labels: { co: 'F_CO', w: 'F_w', t0: 't_0', X: 'X', t1: 't_1', h: 'F_H1', y: 'y_CO', Q: 'Q' },
+    caption: 'A low outlet temperature leaves less carbon monoxide.',
+  },
+  'mechanical/U-2003': {
+    figure: 'rate-units', title: 'One rate constant in two units',
+    labels: { ka: 'k_a', f: 'f_k', kb: 'k_b', t: 't', rb: 'ρ_b', n: 'n' },
+    caption: 'The factor depends on the order.',
+  },
+  'mechanical/U-2101': {
+    figure: 'rate-order-line', title: 'Order from measured rates',
+    labels: { n: 'n', k: 'k', r2: 'r_2' },
+    caption: 'Rates that span a wide range of concentrations fix the slope best.',
+  },
+  'mechanical/U-2102': {
+    figure: 'integral-line', title: 'Order from a concentration against time',
+    labels: { k: 'C_f', n: 'k', r2: 'r_2' },
+    caption: 'Drawn for second order. A bend shows that the order is wrong.',
+  },
+  'mechanical/U-2201': {
+    figure: 'surface-sites', title: 'Reaction on a catalyst surface',
+    labels: { pa: 'p_A', pb: 'p_B', ta: 'θ_A', tb: 'θ_B', tv: 'θ_v', r: 'r_A' },
+    caption: 'The coverages and the free share add up to one.',
+  },
+  'mechanical/U-2202': {
+    figure: 'activity-decay', title: 'Activity over the time on stream',
+    labels: { a: 'a', t: 't', m: 'a_m', k: 'k_d' },
+    caption: 'The dashed line is the mean activity up to that time.',
+  },
+  'mechanical/U-3304': {
+    figure: 'competing-paths', title: 'Two reactions of the same reactant',
+    labels: { ca: 'C_A0', cb: 'C_B0', kd: 'k_D', ku: 'k_U', s: 'S_0', y: 'Y_P' },
+    caption: 'The reaction with the higher order gains from a high concentration.',
+  },
+  'mechanical/U-5001': {
+    figure: 'jacketed-tank', title: 'Heat balance of a cooled reactor',
+    labels: { Qr: 'Q_r', Q: 'Q', t: 't', tc: 't_c', A: 'A_h', t0: 't_0', Qf: 'Q_f', U: 'U' },
+    caption: 'Cold feed takes up a part of the heat.',
+  },
+  'mechanical/U-5002': {
+    figure: 'insulated-tank', title: 'Insulated stirred tank',
+    labels: { t0: 't_0', c0: 'C_A0', q: 'q', V: 'V', X: 'X', t: 't', dt: 'Δ t_ad' },
+    caption: 'The whole tank works at the outlet temperature.',
+  },
+  'mechanical/U-5003': {
+    figure: 'jacketed-tank', title: 'Cooled stirred tank',
+    labels: { Qr: 'Q_r', Q: 'Q', t: 't', tc: 't_c', A: 'A_h', t0: 't_0', c0: 'C_A0', U: 'U', V: 'V', X: 'X' },
+    caption: 'The area must carry away what the feed does not take up.',
+  },
+  'mechanical/U-5004': {
+    figure: 'heat-curves', title: 'Heat released and heat removed',
+    labels: { t1: 't_1', t2: 't_2', t3: 't_3' },
+    caption: 'A warmer feed moves the straight line to the right until the lower crossing disappears.',
+  },
+  'mechanical/U-5006': {
+    figure: 'hot-batch', title: 'Insulated batch',
+    labels: { t0: 't_0', dt: 'Δ t_ad', tm: 't_m', th: 'θ', w: 'w_m' },
+    caption: 'The marked point is where the temperature rises fastest.',
+  },
+  'mechanical/U-5009': {
+    figure: 'dosed-cooling', title: 'Dosing at the pace of the cooling',
+    labels: { F: 'F_D', tf: 't_f', A1: 'A_1', A2: 'A_2', Q1: 'Q_1', Q2: 'Q_2', t: 't', tc: 't_c' },
+    caption: 'Dosing that follows the growing area is faster than a constant rate.',
+  },
+  'mechanical/U-5011': {
+    figure: 'reflux-condenser', title: 'Boiling under reflux',
+    labels: { Qr: 'Q_r', mv: 'm_v', d: 'd_r', D: 'D_v', w: 'w_r', Qc: 'Q_c', t1: 't_w1', t2: 't_w2', tb: 't_b' },
+    caption: 'The riser must be wide enough for vapour and returning liquid.',
+  },
+  'mechanical/U-5012': {
+    figure: 'scale-up-vessels', title: 'Small and large vessel',
+    labels: { V1: 'V_1', V2: 'V_2', a1: 'a_1', a2: 'a_2', q1: 'q_1', q2: 'q_2' },
+    caption: 'A cooling coil makes up for the missing wall.',
+  },
+  'mechanical/U-5101': {
+    figure: 'hot-tube', title: 'Insulated tube or fixed bed',
+    labels: { t0: 't_0', c0: 'C_A0', q: 'q', V: 'V', X: 'X', t: 't', dt: 'Δ t_ad' },
+    caption: 'Drawn for a reaction that gives off heat.',
+  },
+  'mechanical/U-5103': {
+    figure: 'bed-staircase', title: 'Beds with cooling in between',
+    labels: { t0: 't_0', tz: 't_z', X1: 'X_1', X2: 'X_2', X: 'X' },
+    caption: 'Drawn for a reaction that gives off heat.',
+  },
+  'mechanical/U-6001': {
+    figure: 'pore-path', title: 'Winding pore in a catalyst particle',
+    labels: { De: 'D_e', r: 'r_p', tau: 'τ_p', eps: 'ε_p' },
+    caption: 'In narrow pores the molecules hit the wall more often than each other.',
+  },
+  'mechanical/U-6002': {
+    figure: 'diffusivity-curve', title: 'Diffusivity and temperature',
+    labels: { D1: 'D_1', D2: 'D_2', t1: 't_1', t2: 't_2' },
+    caption: 'Drawn for a gas at constant pressure.',
+  },
+  'mechanical/U-6003': {
+    figure: 'pellet-profile', title: 'Concentration inside a particle',
+    labels: { cs: 'C_s', yc: 'y_c', R: 'R', eta: 'η' },
+    caption: 'A large modulus means a steep curve and an idle core.',
+  },
+  'mechanical/U-6007': {
+    figure: 'film-and-pores', title: 'Film and pores in a row',
+    labels: { cb: 'C_b', ys: 'y_s', kc: 'k_c', eta: 'η', rb: 'ρ_b' },
+    caption: 'Both resistances together give the overall factor.',
+  },
+  'mechanical/U-6008': {
+    figure: 'pellet-profile', title: 'Is the inside of the particle at work',
+    labels: { cs: 'C_s', R: 'R', eta: 'η', r: 'r_m' },
+    caption: 'The measured rate already contains the effect of the diffusion.',
+  },
+  'mechanical/U-6009': {
+    figure: 'film-drops', title: 'Transfer through the film',
+    labels: { k: 'k_c', c: 'C_b', h: 'h', t: 't', R: 'R', dH: 'Δ H' },
+    caption: 'Drawn for a reaction that gives off heat.',
+  },
+  'mechanical/U-6011': {
+    figure: 'flow-past-particles', title: 'Flow between the particles',
+    labels: { u: 'u', d: 'd_p', k: 'k_c', e: 'ε', a: 'a_c' },
+    caption: 'The transfer coefficient grows with the velocity.',
+  },
+  'mechanical/U-6012': {
+    figure: 'transfer-bed-curve', title: 'Conversion along the bed',
+    labels: { u: 'u', X: 'X', L: 'L_r', L1: 'L_1', k: 'k_c' },
+    caption: 'After one transfer unit 63 % has reacted.',
+  },
+  'mechanical/U-6101': {
+    figure: 'bed-proportions', title: 'Diameter and height of the bed',
+    labels: { D: 'D', H: 'H', u: 'u', p: 'Δ p' },
+    caption: 'Half the diameter means four times the height.',
+  },
+  'mechanical/U-8002': {
+    figure: 'cooling-failure-curve', title: 'Temperature after loss of cooling',
+    labels: { tp: 't_p', ts: 't_s', tf: 't_f', tm: 't_m', t24: 't_24', d: 'Δ t_s' },
+    caption: 'The highest temperature has to stay below both limits.',
+  },
+  'mechanical/U-8101': {
+    figure: 'runaway-time', title: 'Self-heating up to the maximum rate',
+    labels: { t: 't', q: 'q', w: 'w_0', th: 'θ_m' },
+    caption: 'Most of the time passes near the start temperature.',
+  },
+  'mechanical/U-8107': {
+    figure: 'warming-to-limit', title: 'Time to the limit temperature',
+    labels: { ts: 't_s', tl: 't_l', th: 'θ_l', w: 'w_0' },
+    caption: 'The dashed line is the rise at the start.',
+  },
+  'mechanical/U-8108': {
+    figure: 'quench-pour', title: 'Cold liquid into a hot vessel',
+    labels: { m2: 'm_q', t2: 't_2', t1: 't_1', tx: 't_x', V: 'V_f' },
+    caption: 'The vessel must have room for the cold liquid.',
+  },
+  'mechanical/U-9201': {
+    figure: 'catalyst-layers', title: 'Catalyst in the flue gas',
+    labels: { x: 'x_N', q: 'q', t: 't', V: 'V_c', eta: 'η_N', s: 'c_s' },
+    caption: 'A small part of the ammonia slips through.',
+  },
+  'mechanical/U-9202': {
+    figure: 'reactor-tower', title: 'Layers in the reactor',
+    labels: { w: 'w', hl: 'h_l', H: 'H', b: 'b', ne: 'n_e', nl: 'n_l' },
+    caption: 'The space between the layers is needed for cleaning and loading.',
+  },
+  'mechanical/U-9204': {
+    figure: 'reagent-tank', title: 'Reagent from the tank to the duct',
+    labels: { Vt: 'V_t', Vs: 'V_s', ms: 'm_s', x: 'x_N', eta: 'η_N' },
+    caption: 'The pump doses after the nitrogen oxides in the gas.',
+  },
+  'mechanical/U-9206': {
+    figure: 'furnace-injection', title: 'Injection into the furnace',
+    labels: { ms: 'm_s', r: 'r_u', x: 'x_N', eta: 'η_N' },
+    caption: 'Only a part of the reagent reacts with the nitrogen oxides.',
+  },
+  'mechanical/U-9207': {
+    figure: 'incinerator-recuperator', title: 'Incinerator with heat recovery',
+    labels: { tw: 't_w', tp: 't_p', to: 't_o', te: 't_e', qf: 'q_f', V: 'V' },
+    caption: 'Left the heat exchanger, right the combustion chamber.',
+  },
+  'mechanical/U-9208': {
+    figure: 'catalytic-incinerator', title: 'Catalytic incinerator with heat recovery',
+    labels: { tw: 't_w', tp: 't_p', to: 't_o', te: 't_e', qf: 'q_f', V: 'V_c', tb: 't_b' },
+    caption: 'The burner only warms the gas; the organics burn in the bed.',
+  },
+  'mechanical/U-9209': {
+    figure: 'explosive-share', title: 'Distance to the explosive limit',
+    labels: { fL: 'f_L', fp: 'f_p', Lm: 'L_m' },
+    caption: 'Air added to the gas moves it to the left.',
+  },
+  'mechanical/U-9301': {
+    figure: 'baffled-basin', title: 'Contact basin with baffles',
+    labels: { q: 'q', V: 't_h', b: 'K_a', C: 'C', t10: 't_10' },
+    caption: 'The baffling factor tells how much of the volume counts.',
+  },
+  'mechanical/U-6301': {
+    figure: 'core-in-ash', title: 'Particle with a shrinking core',
+    labels: { rc: 'r_c', R: 'R', De: 'D_e', kg: 'k_g', ks: 'k_s' },
+    caption: 'Drawn for a sphere.',
+  },
+  'mechanical/U-7201': {
+    figure: 'gas-to-catalyst', title: 'From the bubble to the catalyst',
+    labels: { Ce: 'C_e', y: 'y_L', k1: 'k_La', k2: 'k_c', k3: 'k_m' },
+    caption: 'The largest step in the curve shows what limits the rate.',
+  },
+  'mechanical/U-7202': {
+    figure: 'hydrogen-autoclave', title: 'Hydrogenation in a stirred vessel',
+    labels: { nH: 'n_H', V: 'V', kLa: 'k_La', Qc: 'Q_c', Vb: 'V_b' },
+    caption: 'Transfer or cooling sets the shortest time.',
+  },
+  'mechanical/U-8003': {
+    figure: 'dosing-peak', title: 'Unreacted share while dosing',
+    labels: { ts: 't_s', tw: 'θ_w', x: 'x_a', td: 'θ_d' },
+    caption: 'A loss of cooling at the peak gives the highest temperature.',
+  },
+  'mechanical/U-8103': {
+    figure: 'adiabatic-bomb', title: 'Sample and container in an adiabatic test',
+    labels: { ms: 'm_s', mb: 'm_b', phi: 'φ', dm: 'Δ t_m', tad: 'Δ t_ad' },
+    caption: 'Solid curve: measured. Dashed curve: sample alone.',
+  },
+  'mechanical/U-8104': {
+    figure: 'heat-balance-tangent', title: 'Heat released and heat given off',
+    labels: { ta: 't_ac', tn: 't_nr', d: 'Δ t_c', U: 'U' },
+    caption: 'With warmer surroundings the line moves to the right and no longer meets the curve.',
+  },
+  'mechanical/U-8105': {
+    figure: 'hot-centre', title: 'Temperature inside a resting material',
+    labels: { R: 'R', ta: 't_a', dt: 'Δ t_o', rho: 'ρ' },
+    caption: 'Heat can only leave by conduction.',
+  },
+  'mechanical/U-9001': {
+    figure: 'step-growth', title: 'Chains from two kinds of units',
+    labels: { Xn: 'X_n', p: 'p', r: 'r' },
+    caption: 'At 90 % conversion the mean chain has only 10 units.',
+  },
+  'mechanical/U-9004': {
+    figure: 'radical-chain', title: 'Life of a radical chain',
+    labels: { Ri: 'R_i', kp: 'k_p', M0: 'M_0', kt: 'k_t' },
+    caption: 'Above a growing chain, below two chains that have joined.',
+  },
+  'mechanical/U-9005': {
+    figure: 'radical-chain', title: 'Length of a radical chain',
+    labels: { Ri: 'I_0', kp: 'k_p', M0: 'M_0', kt: 'k_t', nu: 'ν', Xn: 'X_n' },
+    caption: 'Two chains that join make one molecule of twice the length.',
+  },
+  'mechanical/U-9007': {
+    figure: 'copolymer-curve', title: 'Copolymer against feed',
+    labels: { f: 'f_0', F: 'F_0', fa: 'f_a' },
+    caption: 'Drawn for two ratios below 1, which give an azeotrope.',
+  },
+  'mechanical/U-9009': {
+    figure: 'polymer-kettle', title: 'Kettle with a cooling jacket',
+    labels: { mM: 'm_M', tp: 't_p', Qp: 'Q_p', tc: 't_c', U: 'U' },
+    caption: 'A larger kettle has less jacket per volume.',
+  },
+  'mechanical/U-9101': {
+    figure: 'electrolysis-cell', title: 'Electrolysis cell',
+    labels: { I: 'I', U: 'U_c', m: 'm', eta: 'η' },
+    caption: 'Drawn for a metal that grows on the cathode.',
+  },
+  'mechanical/U-9102': {
+    figure: 'plate-channel', title: 'Flow between plate electrodes',
+    labels: { C0: 'C_0', Ce: 'C_e', A: 'A_e', k: 'k_e', j0: 'j_0', je: 'j_e' },
+    caption: 'Drawn for plug flow.',
+  },
+  'mechanical/U-9105': {
+    figure: 'cell-stack', title: 'Cells in series with a rectifier',
+    labels: { N: 'N_s', A: 'A_c', U: 'U_l', I: 'I_l', P: 'P_g' },
+    caption: 'Drawn for one line.',
+  },
+  'mechanical/U-2103': {
+    figure: 'rate-order-line', title: 'Rates against one concentration',
+    labels: { n: 'a', k: 'k', r2: 'r_2' },
+    caption: 'Drawn for one reactant; the others have lines of their own.',
+  },
+  'mechanical/U-2104': {
+    figure: 'rate-order-line', title: 'Rates from the steady states',
+    labels: { n: 'n', k: 'k', r2: 'r_2' },
+    caption: 'Each point is one steady state of the reactor.',
+  },
+  'mechanical/U-3004': {
+    figure: 'batch-tangent', title: 'When to stop a batch',
+    labels: { ti: 't_i', t: 't_1', X: 'X_1' },
+    caption: 'A longer idle time moves the point to the right.',
+  },
+  'mechanical/U-3103': {
+    figure: 'unequal-tanks', title: 'Two tanks of different size',
+    labels: { q: 'q', t1: 'τ_1', t2: 'τ_2', y1: 'y_1', X: 'X' },
+    caption: 'Drawn for an order above 1.',
+  },
+  'mechanical/U-3105': {
+    figure: 'start-up-curve', title: 'Concentration after the start',
+    labels: { Cs: 'C_s', Ce: 'C_e', tf: 't_f', Ct: 'C_t' },
+    caption: 'Drawn for a tank filled with solvent.',
+  },
+  'mechanical/U-3207': {
+    figure: 'laminar-tube', title: 'Laminar flow in a reactor tube',
+    labels: { q: 'q', Xc: 'X_c', X: 'X', tau: 'τ' },
+    caption: 'The velocity in the middle is twice the mean.',
+  },
+  'mechanical/U-3303': {
+    figure: 'tube-with-recycle', title: 'Tubular reactor with recycle',
+    labels: { q: 'q', Xi: 'X_i', tau: 'τ', X: 'X', R: 'R' },
+    caption: 'The recycle leaves the composition of the outlet as it is.',
+  },
+  'mechanical/U-4108': {
+    figure: 'bypass-tank', title: 'Bypass and dead zone',
+    labels: { b: 'β', a: 'α', Xm: 'X_m', X: 'X_r' },
+    caption: 'Dashed: the part of the flow that passes by.',
+  },
+  'mechanical/U-5005': {
+    figure: 'swinging-reactor', title: 'After a small disturbance',
+    labels: { t: 't', tp: 't_p' },
+    caption: 'Blue: stable. Red: unstable.',
+  },
+  'mechanical/U-5013': {
+    figure: 'outer-cooler', title: 'Cooling by an external loop',
+    labels: { tr: 't_r', qu: 'q_u', tb: 't_b', t1: 't_1', t2: 't_2', A: 'A_h', V: 'V' },
+    caption: 'Drawn for counterflow.',
+  },
+  'mechanical/U-5105': {
+    figure: 'cold-shot-beds', title: 'Cold gas between two beds',
+    labels: { Fb: 'F_b', tb: 't_b', Fc: 'F_c', tn: 't_n', to: 't_o' },
+    caption: 'The feed splits into the main flow and the cold gas.',
+  },
+  'mechanical/U-5106': {
+    figure: 'best-temperature', title: 'Rate at one conversion',
+    labels: { to: 't_o', te: 't_e', r: 'r_o' },
+    caption: 'At the equilibrium temperature the rate is zero.',
+  },
+  'mechanical/U-6010': {
+    figure: 'bent-arrhenius', title: 'Rate and temperature with pore diffusion',
+    labels: { E: 'E', Ea: 'E_a' },
+    caption: 'Dashed: the rate without the resistance of the pores.',
+  },
+  'mechanical/U-6110': {
+    figure: 'coke-burning-bed', title: 'Burning the coke off a bed',
+    labels: { tg: 't_g', y: 'y_O2', to: 't_o', mK: 'm_K' },
+    caption: 'More oxygen makes the zone hotter.',
+  },
+  'mechanical/U-6201': {
+    figure: 'bubble-bed', title: 'Bubbles in a fluidized bed',
+    labels: { u0: 'u_0', db: 'd_b', ub: 'u_b', D: 'D_t', h: 'h', us: 'u_s' },
+    caption: 'Between the bubbles the solids sink.',
+  },
+  'mechanical/U-6304': {
+    figure: 'shrinking-sphere', title: 'A particle that dissolves',
+    labels: { d0: 'd_0', d: 'd', D: 'D_f', k: 'k_s', t: 'θ' },
+    caption: 'Small particles vanish ever faster.',
+  },
+  'mechanical/U-6306': {
+    figure: 'mixed-sizes', title: 'Particles of several sizes after the same time',
+    labels: { Xl: 'X_l', t: 'θ', X: 'X_m' },
+    caption: 'Dark: the core that has not reacted yet.',
+  },
+  'mechanical/U-8001': {
+    figure: 'runaway-grades', title: 'Temperature in a runaway',
+    labels: { d: 'Δ t_ad', th: 'θ_m' },
+    caption: 'Drawn without any heat loss.',
+  },
+  'mechanical/U-8005': {
+    figure: 'hazard-ladders', title: 'Five classes by the order of four temperatures',
+    labels: { tp: 't_p', ts: 't_s', tm: 't_m', td: 't_24' },
+    caption: 'Arrow: from the process temperature to the highest temperature of the wanted reaction.',
+  },
+  'mechanical/U-8206': {
+    figure: 'dump-tank', title: 'Emptying a reactor into cold liquid',
+    labels: { me: 'm_e', te: 't_e', mq: 'm_q', tx: 't_x', VT: 'V_T' },
+    caption: 'The pipe ends well below the surface.',
+  },
+  'mechanical/U-9003': {
+    figure: 'branched-net', title: 'Net of monomers with three groups',
+    labels: { fA: 'f_A', p: 'p_c' },
+    caption: 'Dashed: the net goes on.',
+  },
+  'mechanical/U-9006': {
+    figure: 'decay-halves', title: 'Initiator left over the time',
+    labels: { c0: 'I_0', t1: 'θ_h', tx: 'θ_t', c: 'f_I' },
+    caption: 'After each half-life half of the rest is gone.',
+  },
+  'mechanical/U-9104': {
+    figure: 'cell-with-tank', title: 'Cell with a recirculated tank',
+    labels: { C: 'C', V: 'V', q: 'q', Xp: 'X_p', I: 'I_0', A: 'A' },
+    caption: 'The tank holds nearly all of the solution.',
+  },
+  'mechanical/U-9106': {
+    figure: 'voltage-stack', title: 'Parts of the cell voltage',
+    labels: { Ur: 'U_r', ea: 'η_a', ec: 'η_c', Uo: 'U_o', Uk: 'U_k', U: 'U_c', Uh: 'U_h' },
+    caption: 'Drawn for a cell that must be cooled.',
   },
   'mechanical/V-1002': {
     figure: 'vessel-level', title: 'Liquid column above a component',
@@ -12761,6 +13647,166 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'heat-pump-column', title: 'Overhead vapour heats the reboiler',
     labels: { n: 'n', t1: 't_1', p1: 'p_1', Pm: 'P_m', tK: 't_K', p2: 'p_2', t2: 't_2', tR: 't_R', QH: 'Q_H', psi: 'ψ' },
     caption: 'Behind the reboiler the condensate is let down to the pressure of the column and serves as reflux and product.',
+  },
+  'mechanical/X-1003': {
+    figure: 'vapor-curve', title: 'Vapour pressure curve',
+    labels: { p: 'p_A', t: 't' },
+    caption: 'The curve ends at the critical point. Critical point and acentric factor fix its level and its bend.',
+  },
+  'mechanical/X-1005': {
+    figure: 'towards-critical', title: 'Heat of vaporization over temperature',
+    labels: { v0: 'H_0', t0: 't_0', v: 'H_v', t: 't', Tc: 'T_c' },
+    caption: 'At the critical point liquid and vapour become one, and no heat is needed any more.',
+  },
+  'mechanical/X-1008': {
+    figure: 'towards-critical', title: 'Density over temperature',
+    labels: { v0: 'ρ_1', t0: 't_1', v: 'ρ_L', t: 't', Tc: 'T_c' },
+    caption: 'A liquid expands slowly at first and ever faster towards the critical point. Drawn without the density that remains there.',
+  },
+  'mechanical/X-1201': {
+    figure: 'equilibrium-curve', title: 'Equilibrium of an ideal mixture',
+    labels: { x: 'x', y: 'y', al: 'α', a1: 'α_1', a2: 'α_2' },
+    caption: 'The larger the relative volatility, the further the curve lies above the diagonal.',
+  },
+  'mechanical/X-1301': {
+    figure: 'cubic-isotherm', title: 'Two volumes at one pressure',
+    labels: { P: 'P', ZL: 'Z_L', ZV: 'Z_V', t: 't' },
+    caption: 'The smallest root belongs to the liquid, the largest to the vapour. The one between them has no meaning.',
+  },
+  'mechanical/X-5101': {
+    figure: 'two-films', title: 'Resistance on both sides',
+    labels: { yb: 'y', yi: 'y_i', ci: 'x_i', kg: 'k_y', kl: 'k_x', N: 'N_A' },
+    caption: 'The steeper the fall in a film, the larger its share of the resistance. At the interface both sides are in equilibrium.',
+  },
+  'mechanical/X-5106': {
+    figure: 'stefan-tube', title: 'Evaporation from a tube',
+    labels: { N: 'N_A', z: 'z', p1: 'p_1', p2: 'p_2', v: 'v_L', dz: 'Δ z' },
+    caption: 'The vapour has to find its way through gas at rest. As the level falls, the way gets longer.',
+  },
+  'mechanical/X-5201': {
+    figure: 'two-films', title: 'Reaction in film and bulk',
+    labels: { re: 'E', ci: 'c_i', kl: 'k_L', N: 'N_A' },
+    caption: 'A fast reaction uses the gas up inside the film. A slow one lets most of it through to the bulk.',
+  },
+  'mechanical/X-2004': {
+    figure: 'column-streams', title: 'Column with several streams',
+    labels: { n1: 'n_1', n2: 'n_2', n3: 'n_3', V1: 'V_1', R: 'R', Vb: 'V_b', W: 'W' },
+    caption: 'Every stream changes the flows below it. Number the streams from the top to the bottom.',
+  },
+  'mechanical/X-2007': {
+    figure: 'condenser-reflux', title: 'Top of the column',
+    labels: { V1: 'V_1', V2: 'V_2', Ri: 'R_i', tR: 't_R', R: 'R', D: 'D', Qc: 'Q_c' },
+    caption: 'The cold reflux condenses vapour on the top stage, so more liquid runs down than was pumped back.',
+  },
+  'mechanical/X-2110': {
+    figure: 'column-orders', title: 'Two orders for three substances',
+    labels: { Vd: 'V_d', Vh: 'V_h' },
+    caption: 'With each substance more, the number of orders grows: 2, 5, 14.',
+  },
+  'mechanical/X-2202': {
+    figure: 'batch-still', title: 'Still and its distillate',
+    labels: { W0: 'W_0', x0: 'x_0', xW: 'x_e', D: 'D', xD: 'x_D' },
+    caption: 'The light component boils off first, so the still gets poorer all the time.',
+  },
+  'mechanical/X-2206': {
+    figure: 'batch-cycle', title: 'Temperature over one batch',
+    labels: { t1: 'τ_1', t2: 'τ_2', ti: 'τ_i', tc: 'τ_c', T0: 't_0', Tb: 't_b', Q1: 'Q_1', Q2: 'Q_2' },
+    caption: 'Only the middle part makes distillate. A larger charge spreads the other times over more product.',
+  },
+  'mechanical/X-2309': {
+    figure: 'vapor-curve', title: 'Boiling point at three pressures',
+    labels: { p1: 'P_T', t1: 't_T', p2: 'P_B', t2: 't_B', p3: 'P_m', t3: 't_m' },
+    caption: 'Low on the curve a small pressure loss already means many degrees.',
+  },
+  'mechanical/X-3110': {
+    figure: 'pressure-profile', title: 'Pressure along the column',
+    labels: { P1: 'P_1', P2: 'P_2', dp: 'Δ p', p1: 'p_1', p2: 'p_2', p3: 'p_3' },
+    caption: 'Every section adds its loss. Drawn for a demister, trays and a packing.',
+  },
+  'mechanical/X-5001': {
+    figure: 'absorber-lines', title: 'Operating line and equilibrium',
+    labels: { y1: 'y_1', y2: 'y_2', x1: 'x_1', x2: 'x_2', lu: 'l_u', lm: 'l_m' },
+    caption: 'Drawn in mole ratios, in which the operating line is straight. The dashed line just touches the equilibrium.',
+  },
+  'mechanical/X-5003': {
+    figure: 'absorber-lines', title: 'Driving force in the tower',
+    labels: { y1: 'y_1', y2: 'y_2', x1: 'x_1', x2: 'x_2', lu: 'l_u', lm: 'l_m' },
+    caption: 'The closer the lines, the more transfer units a piece of the tower needs.',
+  },
+  'mechanical/X-5301': {
+    figure: 'absorber-lines', title: 'Equilibrium of a liquid that warms up',
+    labels: { y1: 'y_1', y2: 'y_2', x1: 'x_1', x2: 'x_2', lu: 'l_u', lm: 'l_m' },
+    caption: 'The liquid gets warmer to the right, and its equilibrium bends upwards. That asks for more solvent.',
+  },
+  'mechanical/X-7006': {
+    figure: 'column-flows', title: 'What enters and leaves',
+    labels: { F: 'F', D: 'D', B: 'W', QC: 'Q_C', QR: 'Q_R' },
+    caption: 'Heat enters with the feed and in the reboiler and leaves with the products and in the condenser.',
+  },
+  'mechanical/X-7205': {
+    figure: 'bubble-shift', title: 'Boiling curves at two pressures',
+    labels: { t: 't', tc: 't_c', x: 'x', P: 'P', P0: 'P_0', xa: 'x_a' },
+    caption: 'Drawn for a pressure above the reference. Read on the wrong curve, the tray seems poorer than it is.',
+  },
+  'mechanical/X-7303': {
+    figure: 'loss-over-load', title: 'Pressure loss over load',
+    labels: { F0: 'F_0', dp0: 'Δ p_0', F1: 'F_1', dp1: 'Δ p_1', dpe: 'Δ p_e' },
+    caption: 'A blocked column lies above the clean curve at every load. Near flooding the loss shoots up.',
+  },
+  'mechanical/X-2008': {
+    figure: 'murphree-steps', title: 'Real trays in the x-y diagram',
+    labels: { xD: 'x_D', xF: 'x_F', xW: 'x_W' },
+    caption: 'A tray only reaches the dashed curve, so there are more steps than with ideal trays. The last step is the reboiler.',
+  },
+  'mechanical/X-2010': {
+    figure: 'tangent-pinch', title: 'Line that touches the curve',
+    labels: { xD: 'x_D', xF: 'x_F', xp: 'x_p', yp: 'y_p' },
+    caption: 'The upper line touches the inflected curve before it meets it at the feed. There the stages crowd together.',
+  },
+  'mechanical/X-4001': {
+    figure: 'packed-tower', title: 'Packing with its liquid',
+    labels: { D: 'D', H: 'Z', B: 'u_L' },
+    caption: 'The liquid on the packing takes free volume from the gas.',
+  },
+  'mechanical/X-4002': {
+    figure: 'packing-loads', title: 'Pressure loss over gas velocity',
+    labels: { uS: 'u_S', uF: 'u_F' },
+    caption: 'From the loading point on the gas holds the liquid back. At flooding it no longer runs down.',
+  },
+  'mechanical/X-4003': {
+    figure: 'packed-tower', title: 'Packed column',
+    labels: { D: 'D', H: 'Z', ug: 'u_V', dp: 'p_b' },
+    caption: 'The liquid narrows the way of the gas, and near the wall the packing is looser.',
+  },
+  'mechanical/X-4011': {
+    figure: 'packing-loads', title: 'Room up to flooding',
+    labels: { uF: 'u_F' },
+    caption: 'The load can rise until the gas comes too close to flooding and fall until the packing is no longer wet.',
+  },
+  'mechanical/X-4102': {
+    figure: 'packed-tower', title: 'Transfer in a packing',
+    labels: { D: 'D', H: 'Z', ug: 'm_V', B: 'm_L' },
+    caption: 'The height of the packing is the height of one transfer unit times their number.',
+  },
+  'mechanical/X-6101': {
+    figure: 'scrubber-loop', title: 'Scrubber with its loop',
+    labels: { G: 'G', A: 'm_L', F: 'm_F', W: 'm_W' },
+    caption: 'Fresh water replaces what evaporates and what carries the salt out.',
+  },
+  'mechanical/X-6103': {
+    figure: 'scrubber-loop', title: 'Limestone scrubber',
+    labels: { G: 'm_1', A: 'm_K', F: 'm_F', W: 'm_P' },
+    caption: 'The gypsum grows in the tank and is filtered from the stream that leaves.',
+  },
+  'mechanical/X-6106': {
+    figure: 'scrubber-loop', title: 'Spray tower and tank',
+    labels: { G: 'V_G', L: 'V_L', D: 'D', V: 'V_T' },
+    caption: 'The tank must hold the slurry long enough for the crystals to grow.',
+  },
+  'mechanical/X-6310': {
+    figure: 'packed-tower', title: 'Water stripped with air',
+    labels: { ug: 'Q_G', B: 'Q_W', Z2: 'c_1' },
+    caption: 'What the water loses leaves with the air at the top.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',

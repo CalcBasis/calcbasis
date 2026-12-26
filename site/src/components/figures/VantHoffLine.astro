@@ -1,0 +1,13 @@
+---
+/** Logarithm of the equilibrium constant against the reciprocal temperature as a straight line. Slots: K1, K2, t1, t2, h. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="For a reaction that takes up heat the constant grows with the temperature; one that gives off heat slopes the other way.">
+  <Defs />
+
+  <path d="M80 30 V200 H440" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M80.0 56.0 L85.8 58.2 L91.7 60.3 L97.5 62.5 L103.3 64.7 L109.2 66.8 L115.0 69.0 L120.8 71.2 L126.7 73.3 L132.5 75.5 L138.3 77.7 L144.2 79.8 L150.0 82.0 L155.8 84.2 L161.7 86.3 L167.5 88.5 L173.3 90.7 L179.2 92.8 L185.0 95.0 L190.8 97.2 L196.7 99.3 L202.5 101.5 L208.3 103.7 L214.2 105.8 L220.0 108.0 L225.8 110.2 L231.7 112.3 L237.5 114.5 L243.3 116.7 L249.2 118.8 L255.0 121.0 L260.8 123.2 L266.7 125.3 L272.5 127.5 L278.3 129.7 L284.2 131.8 L290.0 134.0 L295.8 136.2 L301.7 138.3 L307.5 140.5 L313.3 142.7 L319.2 144.8 L325.0 147.0 L330.8 149.2 L336.7 151.3 L342.5 153.5 L348.3 155.7 L354.2 157.8 L360.0 160.0 L365.8 162.2 L371.7 164.3 L377.5 166.5 L383.3 168.7 L389.2 170.8 L395.0 173.0 L400.8 175.2 L406.7 177.3 L412.5 179.5 L418.3 181.7 L424.2 183.8 L430.0 186.0" stroke="#b93a0a" stroke-width="2.5" fill="none" />{l.K2 && <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="150" y1="200" x2="150" y2="82.0" stroke-dasharray="4 4" /><line x1="80" y1="82.0" x2="150" y2="82.0" stroke-dasharray="4 4" /></g>}<g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="325" y1="200" x2="325" y2="147.0" stroke-dasharray="4 4" /><line x1="80" y1="147.0" x2="325" y2="147.0" stroke-dasharray="4 4" /></g>{l.K2 && <circle cx="150.0" cy="82.0" r="5" fill="#14232b" />}<circle cx="325.0" cy="147.0" r="5" fill="#14232b" />
+  <g class="sym"><Sym s={l.K2} x={72} y={87.0} anchor="end" /><Sym s={l.K1} x={72} y={152.0} anchor="end" /><Sym s={l.t2} x={150} y={220} anchor="middle" /><Sym s={l.t1} x={325} y={220} anchor="middle" /><Sym s={l.h} x={262} y={102} /></g><g class="note"><text x="88" y="30" text-anchor="start">ln K</text><text x="440" y="238" text-anchor="end">1 / temperature</text></g>
+</svg>

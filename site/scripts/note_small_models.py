@@ -123,7 +123,7 @@ def main() -> None:
     wide = sum(size(api.search_calculations(q)) for q in QUERIES)
     narrow = sum(size(api.search_calculations(q, limit=3)) for q in QUERIES)
     print("Tool answers, characters:")
-    print(f"  {wide:7d}  7 searches, default limit of 10")
+    print(f"  {wide:7d}  7 searches, default limit of 5")
     print(f"  {narrow:7d}  7 searches, limit 3")
     print(f"  {describe:7d}  7 describe_calculation")
     print(f"  {run:7d}  7 run_calculation")

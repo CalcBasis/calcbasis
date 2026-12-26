@@ -1,0 +1,13 @@
+---
+/** Mean outdoor temperature over a year with the base lines. Slots: th, tc, tb, Dh, Dc, tm. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="The areas between the base lines and the temperature of the days are the degree days.">
+  <Defs />
+
+  <path d="M60 117 L60 208 L65 209 L70 210 L75 210 L81 210 L86 209 L91 208 L96 206 L101 204 L106 201 L112 198 L117 194 L122 190 L127 185 L132 180 L137 175 L142 169 L148 164 L153 158 L158 152 L163 145 L168 139 L173 133 L178 127 L184 121 L184 117 Z M343 117 L343 121 L348 127 L354 133 L359 139 L364 145 L369 152 L374 158 L379 164 L384 169 L390 175 L395 180 L400 185 L405 190 L410 194 L415 198 L420 201 L426 204 L431 206 L436 208 L436 117 Z " fill="#cfe0e8" /><path d="M225 80 L225 79 L230 76 L235 73 L240 70 L245 68 L251 66 L256 65 L261 65 L266 65 L271 65 L276 66 L281 68 L287 70 L292 73 L297 76 L302 79 L302 80 Z " fill="#f3d9cf" /><path d="M60 26 V240 H444" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M60 208 L65 209 L70 210 L75 210 L81 210 L86 209 L91 208 L96 206 L101 204 L106 201 L112 198 L117 194 L122 190 L127 185 L132 180 L137 175 L142 169 L148 164 L153 158 L158 152 L163 145 L168 139 L173 133 L178 127 L184 121 L189 115 L194 109 L199 103 L204 98 L209 93 L214 88 L220 83 L225 79 L230 76 L235 73 L240 70 L245 68 L251 66 L256 65 L261 65 L266 65 L271 65 L276 66 L281 68 L287 70 L292 73 L297 76 L302 79 L307 83 L312 88 L318 93 L323 98 L328 103 L333 109 L338 115 L343 121 L348 127 L354 133 L359 139 L364 145 L369 152 L374 158 L379 164 L384 169 L390 175 L395 180 L400 185 L405 190 L410 194 L415 198 L420 201 L426 204 L431 206 L436 208" stroke="#14232b" stroke-width="2.5" fill="none" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="116.8" x2="438" y2="116.8" stroke-dasharray="4 4" /><line x1="60" y1="80.39999999999999" x2="438" y2="80.39999999999999" stroke-dasharray="4 4" />{l.tb && <line x1="60" y1="148.0" x2="438" y2="148.0" stroke-dasharray="4 4" />}</g>
+  <g class="sym"><Sym s={l.th} x={52} y={120.8} anchor="end" /><Sym s={l.tc} x={52} y={84.39999999999999} anchor="end" /><Sym s={l.tb} x={52} y={154.0} anchor="end" /><Sym s={l.Dh} x={82} y={184} anchor="middle" /><Sym s={l.Dc} x={263} y={54} anchor="middle" /><Sym s={l.tm} x={415.35} y={228.4} anchor="middle" /></g>
+</svg>

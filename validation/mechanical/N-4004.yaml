@@ -1,0 +1,136 @@
+calculation: mechanical/N-4004
+cases:
+- id: N-4004-V1
+  title: Window of 2 m by 2 m
+  kind: hand_calculation
+  source: α_w = 2.4·4^0.4·2^0.2 − 4.2 = 0.60 m; A·√H = 5.657.
+  inputs:
+    window_area: 4 m**2
+    window_height: 2 m
+    height: 5 m
+    heat_release: 6 MW
+  expect:
+    no_warnings: true
+    results:
+      height_correction:
+        value: 0.6
+        unit: m
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 30.3911224
+        unit: kg/s
+        rel_tol: 1.0e-06
+      convective:
+        value: 4200.0
+        unit: kW
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 136.829953
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      smoke_temperature:
+        value: 156.829953
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 133729.218
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4004-V2
+  title: Unit window
+  kind: hand_calculation
+  source: α_w = 0.3 m, so M = 0.68·3.3^(5/3) + 1.59.
+  inputs:
+    window_area: 1 m**2
+    window_height: 1 m
+    height: 3 m
+    heat_release: 1.26 MW
+  expect:
+    no_warnings: true
+    results:
+      height_correction:
+        value: 0.3
+        unit: m
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 6.56392019
+        unit: kg/s
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 133.040516
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      smoke_temperature:
+        value: 153.040516
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 28628.4891
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4004-V3
+  title: Vents
+  kind: hand_calculation
+  source: The same smoke, half of the heat.
+  inputs:
+    window_area: 4 m**2
+    window_height: 2 m
+    height: 5 m
+    heat_release: 6 MW
+    exhaust: natural
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 30.3911224
+        unit: kg/s
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 68.4149764
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      smoke_temperature:
+        value: 88.4149764
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 112451.292
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4004-B1
+  title: Layer at the top of the window
+  kind: boundary
+  source: 'Z_w = 0: only the correction is left.'
+  inputs:
+    window_area: 4 m**2
+    window_height: 2 m
+    height: 0 m
+    heat_release: 3 MW
+  expect:
+    results:
+      mass_flow:
+        value: 9.51155159
+        unit: kg/s
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 218.598186
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      smoke_temperature:
+        value: 238.598186
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 49812.5799
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4004-R1
+  title: Tall slit
+  kind: reject
+  source: α_w is negative and larger than the height.
+  inputs:
+    window_area: 1 m**2
+    window_height: 4 m
+    height: 1 m
+    heat_release: 2 MW
+  expect_error: out_of_scope

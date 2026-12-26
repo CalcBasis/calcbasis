@@ -1,0 +1,121 @@
+calculation: mechanical/N-7008
+cases:
+- id: N-7008-V1
+  title: Two loops
+  kind: hand_calculation
+  source: '150 m of pipe in loops of at most 110 m: 2 loops of 75 + 10 m; 2700 W are 232 kg/h.'
+  inputs:
+    area: 30 m**2
+    spacing: 200 mm
+    lead_length: 10 m
+    heat_flux: 70 W/m**2
+    downward_flux: 20 W/m**2
+    temperature_drop: 10 delta_degC
+    inner_diameter: 16 mm
+  expect:
+    warnings:
+    - slow_water
+    results:
+      loops:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      loop_length:
+        value: 85.0
+        unit: m
+        rel_tol: 1.0e-06
+      total_length:
+        value: 170.0
+        unit: m
+        rel_tol: 1.0e-06
+      heat:
+        value: 2700.0
+        unit: W
+        rel_tol: 1.0e-06
+      flow:
+        value: 232.147122
+        unit: kg/h
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.161167652
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-7008-V2
+  title: Small drop of temperature
+  kind: hand_calculation
+  source: Twice the flow.
+  inputs:
+    area: 30 m**2
+    spacing: 200 mm
+    lead_length: 10 m
+    heat_flux: 70 W/m**2
+    downward_flux: 20 W/m**2
+    temperature_drop: 5 delta_degC
+    inner_diameter: 16 mm
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 464.294244
+        unit: kg/h
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.322335305
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-7008-V3
+  title: Hall
+  kind: hand_calculation
+  source: '200/(0.15·120) = 11.1: 12 loops.'
+  inputs:
+    area: 200 m**2
+    spacing: 150 mm
+    heat_flux: 80 W/m**2
+    temperature_drop: 8 delta_degC
+    inner_diameter: 16 mm
+  expect:
+    warnings:
+    - many_loops
+    - slow_water
+    results:
+      loops:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      loop_length:
+        value: 111.111111
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-7008-B1
+  title: Exactly one loop
+  kind: boundary
+  source: 24 m² at 200 mm are 120 m.
+  inputs:
+    area: 24 m**2
+    spacing: 200 mm
+    heat_flux: 80 W/m**2
+    temperature_drop: 5 delta_degC
+    inner_diameter: 16 mm
+  expect:
+    results:
+      loops:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      loop_length:
+        value: 120.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-7008-R1
+  title: Manifold too far away
+  kind: reject
+  source: The leads use up the whole loop.
+  inputs:
+    area: 30 m**2
+    spacing: 200 mm
+    lead_length: 130 m
+    heat_flux: 70 W/m**2
+    downward_flux: 20 W/m**2
+    temperature_drop: 10 delta_degC
+    inner_diameter: 16 mm
+  expect_error: out_of_scope

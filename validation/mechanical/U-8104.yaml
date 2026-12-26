@@ -1,0 +1,91 @@
+calculation: mechanical/U-8104
+cases:
+- id: U-8104-V1
+  title: Drum of 200 kg
+  kind: cross_check
+  source: The highest surroundings with a steady state, as the maximum of T − m·q(T)/(U·A), found with scipy.
+  inputs:
+    heat_rate: 0.5 W/kg
+    reference_temperature: 80 degC
+    activation_energy: 110 kJ/mol
+    mass: 200 kg
+    heat_transfer: 5 W/(m**2*K)
+    area: 1.9 m**2
+  expect:
+    no_warnings: true
+    results:
+      critical_ambient:
+        value: 69.5364556
+        unit: degC
+        rel_tol: 1.0e-06
+      no_return:
+        value: 78.9047816
+        unit: degC
+        rel_tol: 1.0e-06
+      critical_difference:
+        value: 9.36832599
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: U-8104-V2
+  title: 10 K below the critical temperature
+  kind: cross_check
+  source: Both steady states and the least U·A found with scipy.
+  inputs:
+    heat_rate: 0.5 W/kg
+    reference_temperature: 80 degC
+    activation_energy: 110 kJ/mol
+    mass: 200 kg
+    heat_transfer: 5 W/(m**2*K)
+    area: 1.9 m**2
+    ambient_temperature: 59.53645558524414 degC
+  expect:
+    no_warnings: true
+    results:
+      margin:
+        value: 10.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      steady_temperature:
+        value: 60.7507555
+        unit: degC
+        rel_tol: 1.0e-06
+      unstable_temperature:
+        value: 90.4592061
+        unit: degC
+        rel_tol: 1.0e-06
+      transfer_needed:
+        value: 3.16094093
+        unit: W/K
+        rel_tol: 1.0e-06
+- id: U-8104-B1
+  title: Surroundings too warm
+  kind: boundary
+  source: 80 °C is above the critical temperature.
+  inputs:
+    heat_rate: 0.5 W/kg
+    reference_temperature: 80 degC
+    activation_energy: 110 kJ/mol
+    mass: 200 kg
+    heat_transfer: 5 W/(m**2*K)
+    area: 1.9 m**2
+    ambient_temperature: 80 degC
+  expect:
+    warnings:
+    - runs_away
+    results:
+      margin:
+        value: -10.4635444
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: U-8104-R1
+  title: Nearly no activation energy
+  kind: reject
+  source: 1 kJ/mol gives no runaway in a sensible range.
+  inputs:
+    heat_rate: 0.5 W/kg
+    reference_temperature: 80 degC
+    activation_energy: 1 kJ/mol
+    mass: 200 kg
+    heat_transfer: 5 W/(m**2*K)
+    area: 1.9 m**2
+  expect_error: out_of_scope

@@ -1,0 +1,219 @@
+calculation: mechanical/U-5002
+cases:
+- id: U-5002-V1
+  title: Volume for 90 %
+  kind: hand_calculation
+  source: Rise 3·90 000/2500 = 108 K, tank at 117.2 °C; τ = 9/k. The cold state from another solver.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 20 degC
+    conversion: 0.9
+  expect:
+    warnings:
+    - several_steady_states
+    results:
+      temperature_result:
+        value: 117.2
+        unit: degC
+        rel_tol: 1.0e-06
+      rise_full:
+        value: 108.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      space_time:
+        value: 1.54006316
+        unit: min
+        rel_tol: 1.0e-06
+      volume_result:
+        value: 0.256677194
+        unit: m**3
+        rel_tol: 1.0e-06
+      heat_released:
+        value: 675.0
+        unit: kW
+        rel_tol: 1.0e-06
+      steady_states:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_cold:
+        value: 20.0999045
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-5002-V2
+  title: Given volume, hot and cold state
+  kind: cross_check
+  source: Roots of kinetics against heat balance over the temperature.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 20 degC
+    volume: 3 m**3
+  expect:
+    warnings:
+    - several_steady_states
+    results:
+      conversion_result:
+        value: 0.995360972
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_result:
+        value: 127.498985
+        unit: degC
+        rel_tol: 1.0e-06
+      conversion_cold:
+        value: 0.0124990384
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_cold:
+        value: 21.3498961
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-5002-V3
+  title: Second order that takes up heat
+  kind: cross_check
+  source: One steady state; root over the temperature.
+  inputs:
+    order: 2
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: 40 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    rate_constant_second: 0.02 L/(mol*min)
+    flow: 10 m**3/h
+    feed_temperature: 80 degC
+    volume: 20 m**3
+  expect:
+    no_warnings: true
+    results:
+      temperature_result:
+        value: 52.1567935
+        unit: degC
+        rel_tol: 1.0e-06
+      conversion_result:
+        value: 0.580066802
+        unit: '1'
+        rel_tol: 1.0e-06
+      steady_states:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rise_full:
+        value: -48.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: U-5002-P1
+  title: Conversion that lies on the unstable branch
+  kind: hand_calculation
+  source: '50 % at 74 °C: the hot and the cold state exist beside it.'
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 20 degC
+    conversion: 0.5
+  expect:
+    warnings:
+    - several_steady_states
+    - unstable
+    results:
+      temperature_result:
+        value: 74.0
+        unit: degC
+        rel_tol: 1.0e-06
+      space_time:
+        value: 5.39464195
+        unit: min
+        rel_tol: 1.0e-06
+      steady_states:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-5002-B1
+  title: Reaction without heat
+  kind: boundary
+  source: 'Tank at constant temperature: τ = 9/k.'
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: 0 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 60 degC
+    conversion: 0.9
+  expect:
+    results:
+      space_time:
+        value: 180.0
+        unit: min
+        rel_tol: 1.0e-06
+      temperature_result:
+        value: 60.0
+        unit: degC
+        rel_tol: 1.0e-06
+      steady_states:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-5002-R1
+  title: Conversion and volume
+  kind: reject
+  source: One of them.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 20 degC
+    conversion: 0.9
+    volume: 3 m**3
+  expect_error: invalid_value
+- id: U-5002-R2
+  title: Feed too cold for the heat uptake
+  kind: reject
+  source: −900 K at full conversion.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: 900 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 20 degC
+    conversion: 0.9
+  expect_error: out_of_scope

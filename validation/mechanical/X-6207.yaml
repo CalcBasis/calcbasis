@@ -1,0 +1,135 @@
+calculation: mechanical/X-6207
+cases:
+- id: X-6207-V1
+  title: One kilogram of glycol per second
+  kind: hand_calculation
+  source: 140 + 5.25 + 55 + 13.75 = 214 kW, with 10 % losses 237.8 kW.
+  inputs:
+    glycol_flow: 3600 kg/h
+    heat_capacity: 2.8 kJ/(kg*K)
+    inlet_temperature: 150 degC
+    reboiler_temperature: 200 degC
+    water_removed: 90 kg/h
+    water_heat: 2200 kJ/kg
+    reflux_share: 0.25
+    loss_share: 0.1
+    glycol_density: 1120 kg/m**3
+    absorber_temperature: 40 degC
+  expect:
+    no_warnings: true
+    results:
+      glycol_heat:
+        value: 140.0
+        unit: kW
+        rel_tol: 1.0e-06
+      water_warming:
+        value: 5.25
+        unit: kW
+        rel_tol: 1.0e-06
+      water_evaporation:
+        value: 55.0
+        unit: kW
+        rel_tol: 1.0e-06
+      reflux_heat:
+        value: 13.75
+        unit: kW
+        rel_tol: 1.0e-06
+      duty:
+        value: 237.777778
+        unit: kW
+        rel_tol: 1.0e-06
+      loss:
+        value: 23.7777778
+        unit: kW
+        rel_tol: 1.0e-06
+      duty_per_water:
+        value: 9511.11111
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      duty_per_glycol:
+        value: 266.311111
+        unit: MJ/m**3
+        rel_tol: 1.0e-06
+      circulation:
+        value: 35.7142857
+        unit: L/kg
+        rel_tol: 1.0e-06
+      recovered:
+        value: 319.55
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-6207-V2
+  title: Better exchanger
+  kind: hand_calculation
+  source: 70 + 2.6 + 55 + 0 = 127.6 kW.
+  inputs:
+    glycol_flow: 3600 kg/h
+    heat_capacity: 2.8 kJ/(kg*K)
+    inlet_temperature: 175 degC
+    reboiler_temperature: 200 degC
+    water_removed: 90 kg/h
+    water_heat: 2200 kJ/kg
+    reflux_share: 0
+    loss_share: 0
+  expect:
+    no_warnings: true
+    results:
+      glycol_heat:
+        value: 70.0
+        unit: kW
+        rel_tol: 1.0e-06
+      water_warming:
+        value: 2.625
+        unit: kW
+        rel_tol: 1.0e-06
+      reflux_heat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      loss:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      duty:
+        value: 127.625
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-6207-B1
+  title: Too much glycol
+  kind: boundary
+  source: 'Most of the heat warms glycol: warned.'
+  inputs:
+    glycol_flow: 3600 kg/h
+    heat_capacity: 2.8 kJ/(kg*K)
+    inlet_temperature: 150 degC
+    reboiler_temperature: 200 degC
+    water_removed: 20 kg/h
+    water_heat: 2200 kJ/kg
+    reflux_share: 0.25
+    loss_share: 0
+  expect:
+    warnings:
+    - glycol_heat
+    results:
+      glycol_heat:
+        value: 140.0
+        unit: kW
+        rel_tol: 1.0e-06
+      water_evaporation:
+        value: 12.2222222
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-6207-R1
+  title: Reboiler colder than the inlet
+  kind: reject
+  source: The temperatures were exchanged.
+  inputs:
+    glycol_flow: 3600 kg/h
+    heat_capacity: 2.8 kJ/(kg*K)
+    inlet_temperature: 150 degC
+    reboiler_temperature: 120 degC
+    water_removed: 90 kg/h
+    water_heat: 2200 kJ/kg
+    reflux_share: 0.25
+    loss_share: 0
+  expect_error: invalid_value

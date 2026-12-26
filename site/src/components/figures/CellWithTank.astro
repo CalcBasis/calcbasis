@@ -1,0 +1,13 @@
+---
+/** Solution pumped from a tank through a cell and back. Slots: C, V, q, Xp, I, A. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 262" role="img" aria-label="Each pass takes a share of what is left in the tank.">
+  <Defs />
+
+  <path d="M50 100 H170 V186 Q110.0 214 50 186 Z" fill="#cfe3ee" /><path d="M50 94 Q110.0 66 170 94 V186 Q110.0 214 50 186 Z" fill="none" stroke="#14232b" stroke-width="2" /><path d="M50 100 H170" stroke="#2f6f8f" stroke-width="1.5" /><rect x="300" y="60" width="90" height="140" fill="#e7f0f4" stroke="#14232b" stroke-width="2" /><path d="M312 72 V188" stroke="#6b7c85" stroke-width="7" /><path d="M378 72 V188" stroke="#d9822b" stroke-width="7" /><path d="M110 200 V236 H345 V206" stroke="#2f6f8f" stroke-width="2.5" fill="none" marker-end="url(#ah)" /><path d="M345 60 V30 H110 V94" stroke="#2f6f8f" stroke-width="2.5" fill="none" marker-end="url(#ah)" /><circle cx="228" cy="236" r="17" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M217 223 L244 236 L217 249" fill="none" stroke="#14232b" stroke-width="1.5" /><g stroke="#14232b" stroke-width="1.5" fill="none"><path d="M312 72 V10 H378 V72" /></g>
+  <g class="sym"><Sym s={l.C} x={110} y={150} anchor="middle" /><Sym s={l.V} x={110} y={178} anchor="middle" /><Sym s={l.q} x={176} y={228} anchor="middle" /><Sym s={l.Xp} x={345} y={136} anchor="middle" /><Sym s={l.I} x={392} y={24} /><Sym s={l.A} x={402} y={136} /></g><g class="note"><text x="40" y="140" text-anchor="end">tank</text><text x="402" y="190" text-anchor="start">cell</text></g>
+</svg>

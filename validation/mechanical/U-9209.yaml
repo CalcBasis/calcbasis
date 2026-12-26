@@ -1,0 +1,135 @@
+calculation: mechanical/U-9209
+cases:
+- id: U-9209-V1
+  title: Example of the cost manual
+  kind: published
+  source: 'EPA cost manual, 6th edition, section 3.2 chapter 2, example (20000 scfm, 100 °F, benzene and methyl chloride
+    1000 ppmv each, heat recovery 0.70): limit of the mixture 23,938 ppmv, share 8.4 %, 4.18 Btu/scf, 56.6 Btu/lb.'
+  inputs:
+    organics:
+    - share: 0.001
+      limit: 0.014
+      heat: 129.4748363606913 MJ/m**3
+    - share: 0.001
+      limit: 0.0825
+      heat: 26.26755672929133 MJ/m**3
+    gas_density: 1.1837644433356542 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      mixture_limit:
+        value: 0.023938
+        unit: '1'
+        rel_tol: 0.0001
+      share_of_limit:
+        value: 0.084
+        unit: '1'
+        rel_tol: 0.006
+      heat_volume:
+        value: 155.742393
+        unit: kJ/m**3
+        rel_tol: 0.0001
+      heat_mass:
+        value: 131.6516
+        unit: kJ/kg
+        rel_tol: 0.001
+      dilution_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-9209-V2
+  title: Two solvents above the permitted share
+  kind: hand_calculation
+  source: 0.004/0.012 + 0.002/0.01 = 0.5333; diluted to 0.25 it needs 1.1333 volumes of air.
+  inputs:
+    organics:
+    - share: 0.004
+      limit: 0.012
+      heat: 150.0 MJ/m**3
+    - share: 0.002
+      limit: 0.01
+      heat: 200.0 MJ/m**3
+    gas_flow: 3000 m**3/h
+  expect:
+    warnings:
+    - above_permitted
+    results:
+      share_of_limit:
+        value: 0.533333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      mixture_limit:
+        value: 0.01125
+        unit: '1'
+        rel_tol: 1.0e-06
+      dilution_ratio:
+        value: 1.13333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      dilution_air:
+        value: 3400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      heat_volume:
+        value: 1000.0
+        unit: kJ/m**3
+        rel_tol: 1.0e-06
+      heat_mass:
+        value: 844.765831
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      rise:
+        value: 813.589097
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: U-9209-B1
+  title: Exactly at the permitted share
+  kind: boundary
+  source: No dilution is needed.
+  inputs:
+    organics:
+    - share: 0.0025
+      limit: 0.01
+      heat: 100.0 MJ/m**3
+  expect:
+    results:
+      share_of_limit:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      dilution_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-9209-B2
+  title: Explosive waste gas
+  kind: boundary
+  source: No temperature rise is given.
+  inputs:
+    organics:
+    - share: 0.02
+      limit: 0.01
+      heat: 100.0 MJ/m**3
+  expect:
+    warnings:
+    - above_permitted
+    - explosive
+    results:
+      share_of_limit:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dilution_ratio:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9209-R1
+  title: No organics
+  kind: reject
+  source: All shares are 0.
+  inputs:
+    organics:
+    - share: 0.0
+      limit: 0.01
+      heat: 100.0 MJ/m**3
+  expect_error: invalid_value

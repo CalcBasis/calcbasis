@@ -1,0 +1,163 @@
+calculation: mechanical/N-3203
+cases:
+- id: N-3203-V1
+  title: Garage of an office
+  kind: hand_calculation
+  source: 5·3000·3 = 45 000 m³/h; supply 85 %.
+  inputs:
+    floor_area: 3000 m**2
+    room_height: 3.6 m
+    cars: 90
+  expect:
+    warnings:
+    - rule_only
+    results:
+      exhaust_flow:
+        value: 45000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 38250.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      rule_flow:
+        value: 45000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 5.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      flow_per_car:
+        value: 500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3203-V2
+  title: Parking machines of a shop
+  kind: hand_calculation
+  source: 300 cars at 500 m³/h.
+  inputs:
+    floor_area: 3000 m**2
+    room_height: 3.6 m
+    cars: 300
+    parking: stacked
+    traffic: frequent
+  expect:
+    warnings:
+    - rule_only
+    results:
+      exhaust_flow:
+        value: 150000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3203-V3
+  title: Carbon monoxide decides
+  kind: hand_calculation
+  source: 90·0.5·6·0.025·7000 = 47 250 mg/h; over 30 − 3 mg/m³ this needs 1750 m³/h, so the rule holds.
+  inputs:
+    floor_area: 3000 m**2
+    room_height: 3.6 m
+    cars: 90
+    use_rate: 0.5
+    running_time: 6 min
+    gas_concentration: 7000 mg/m**3
+    incoming: 3 mg/m**3
+  expect:
+    no_warnings: true
+    results:
+      emission:
+        value: 47.25
+        unit: g/h
+        rel_tol: 1.0e-06
+      dilution_flow:
+        value: 1750.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exhaust_flow:
+        value: 45000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3203-V4
+  title: Old cars at closing time
+  kind: hand_calculation
+  source: '90·1·6·0.025·100 000 = 1350 g/h; over 30 − 3 mg/m³: 50 000 m³/h.'
+  inputs:
+    floor_area: 3000 m**2
+    room_height: 3.6 m
+    cars: 90
+    use_rate: 1
+    running_time: 6 min
+    gas_concentration: 100000 mg/m**3
+    incoming: 3 mg/m**3
+  expect:
+    warnings:
+    - dilution_decides
+    results:
+      emission:
+        value: 1350.0
+        unit: g/h
+        rel_tol: 1.0e-06
+      dilution_flow:
+        value: 50000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exhaust_flow:
+        value: 50000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3203-B1
+  title: Exactly 3 m
+  kind: boundary
+  source: The whole height counts.
+  inputs:
+    floor_area: 3000 m**2
+    room_height: 3 m
+    cars: 90
+    traffic: rare
+  expect:
+    warnings:
+    - rule_only
+    results:
+      rule_flow:
+        value: 36000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3203-B2
+  title: Low storey
+  kind: boundary
+  source: Below 3 m the real height counts.
+  inputs:
+    floor_area: 3000 m**2
+    room_height: 2.5 m
+    cars: 90
+  expect:
+    warnings:
+    - rule_only
+    results:
+      rule_flow:
+        value: 37500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3203-R1
+  title: Data half given
+  kind: reject
+  source: The dilution needs three values.
+  inputs:
+    floor_area: 3000 m**2
+    room_height: 3.6 m
+    cars: 90
+    use_rate: 0.5
+  expect_error: missing_input
+- id: N-3203-R2
+  title: Dirty air enters
+  kind: reject
+  source: No dilution is possible.
+  inputs:
+    floor_area: 3000 m**2
+    room_height: 3.6 m
+    cars: 90
+    use_rate: 0.5
+    running_time: 6 min
+    gas_concentration: 7000 mg/m**3
+    incoming: 40 mg/m**3
+  expect_error: out_of_scope

@@ -1,0 +1,140 @@
+calculation: mechanical/U-8105
+cases:
+- id: U-8105-V1
+  title: Critical size of a slab at 60 °C
+  kind: cross_check
+  source: The conduction equation with exponential heat release integrated from the centre with scipy; the largest parameter
+    with a solution is the critical one.
+  inputs:
+    heat_rate: 0.1 W/kg
+    reference_temperature: 80 degC
+    activation_energy: 130 kJ/mol
+    density: 600 kg/m**3
+    conductivity: 0.1 W/(m*K)
+    shape: slab
+    surface_temperature: 60 degC
+  expect:
+    no_warnings: true
+    results:
+      critical_size:
+        value: 385.059349
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_parameter:
+        value: 0.87845768
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_rise:
+        value: 8.42487449
+        unit: delta_degC
+        rel_tol: 0.0001
+- id: U-8105-V2
+  title: Critical size of a cylinder at 60 °C
+  kind: cross_check
+  source: The conduction equation with exponential heat release integrated from the centre with scipy; the largest parameter
+    with a solution is the critical one.
+  inputs:
+    heat_rate: 0.1 W/kg
+    reference_temperature: 80 degC
+    activation_energy: 130 kJ/mol
+    density: 600 kg/m**3
+    conductivity: 0.1 W/(m*K)
+    shape: cylinder
+    surface_temperature: 60 degC
+  expect:
+    no_warnings: true
+    results:
+      critical_size:
+        value: 581.008182
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_parameter:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_rise:
+        value: 9.84069845
+        unit: delta_degC
+        rel_tol: 0.0001
+- id: U-8105-V3
+  title: Critical size of a sphere at 60 °C
+  kind: cross_check
+  source: The conduction equation with exponential heat release integrated from the centre with scipy; the largest parameter
+    with a solution is the critical one.
+  inputs:
+    heat_rate: 0.1 W/kg
+    reference_temperature: 80 degC
+    activation_energy: 130 kJ/mol
+    density: 600 kg/m**3
+    conductivity: 0.1 W/(m*K)
+    shape: sphere
+    surface_temperature: 60 degC
+  expect:
+    no_warnings: true
+    results:
+      critical_size:
+        value: 748.801231
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_parameter:
+        value: 3.32199212
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_rise:
+        value: 11.4106339
+        unit: delta_degC
+        rel_tol: 0.0001
+- id: U-8105-V4
+  title: Critical temperature of a drum with 0.3 m radius
+  kind: cross_check
+  source: Root of δ(T) = δ_c found with scipy; δ at 40 °C by its definition.
+  inputs:
+    heat_rate: 0.1 W/kg
+    reference_temperature: 80 degC
+    activation_energy: 130 kJ/mol
+    density: 600 kg/m**3
+    conductivity: 0.1 W/(m*K)
+    size: 300 mm
+    surface_temperature: 40 degC
+  expect:
+    no_warnings: true
+    results:
+      critical_temperature:
+        value: 74.1534603
+        unit: degC
+        rel_tol: 1.0e-05
+      parameter:
+        value: 0.0301246395
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8105-B1
+  title: Larger than the critical size
+  kind: boundary
+  source: 1 m at 80 °C.
+  inputs:
+    heat_rate: 0.1 W/kg
+    reference_temperature: 80 degC
+    activation_energy: 130 kJ/mol
+    density: 600 kg/m**3
+    conductivity: 0.1 W/(m*K)
+    size: 1 m
+    surface_temperature: 80 degC
+  expect:
+    warnings:
+    - runs_away
+    results:
+      parameter:
+        value: 75.2215012
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8105-R1
+  title: Neither size nor temperature
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    heat_rate: 0.1 W/kg
+    reference_temperature: 80 degC
+    activation_energy: 130 kJ/mol
+    density: 600 kg/m**3
+    conductivity: 0.1 W/(m*K)
+  expect_error: missing_input

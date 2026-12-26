@@ -1,0 +1,146 @@
+calculation: mechanical/N-1007
+cases:
+- id: N-1007-V1
+  title: Whole year by months
+  kind: hand_calculation
+  source: Sum of days times the difference to 18 °C; only July is above 26 °C.
+  inputs:
+    periods: &id001
+    - days: 31
+      mean_temperature: -3 degC
+    - days: 28
+      mean_temperature: 0 degC
+    - days: 31
+      mean_temperature: 7 degC
+    - days: 30
+      mean_temperature: 15 degC
+    - days: 31
+      mean_temperature: 21 degC
+    - days: 30
+      mean_temperature: 25 degC
+    - days: 31
+      mean_temperature: 27 degC
+    - days: 31
+      mean_temperature: 26 degC
+    - days: 30
+      mean_temperature: 21 degC
+    - days: 31
+      mean_temperature: 14 degC
+    - days: 30
+      mean_temperature: 5 degC
+    - days: 31
+      mean_temperature: -1 degC
+    loss_coefficient: 200 W/K
+    room_temperature: 20 degC
+    gains: 1 kW
+    efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      heating_degree_days:
+        value: 2689.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cooling_degree_days:
+        value: 31.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_days:
+        value: 365.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      balance_point:
+        value: 15.0
+        unit: degC
+        rel_tol: 1.0e-06
+      balance_degree_days:
+        value: 2053.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      energy:
+        value: 10949.3333
+        unit: kW*h
+        rel_tol: 1.0e-06
+- id: N-1007-V2
+  title: Balance point
+  kind: published
+  source: 'Question 9 of NPTEL lecture 35: 0.5 W/(m²·K) on 384 m² with 3.2 kW of gains, balance at 8.33 °C; at 3 °C heating
+    is needed.'
+  inputs:
+    periods:
+    - days: 1
+      mean_temperature: 3 degC
+    loss_coefficient: 192 W/K
+    room_temperature: 25 degC
+    gains: 3.2 kW
+  expect:
+    no_warnings: true
+    results:
+      balance_point:
+        value: 8.33
+        unit: degC
+        rel_tol: 0.001
+      balance_degree_days:
+        value: 5.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1007-V3
+  title: Better insulation
+  kind: published
+  source: 'Question 9 of NPTEL lecture 35: with 0.36 W/(m²·K) balance at 1.85 °C; at 3 °C no heating.'
+  inputs:
+    periods:
+    - days: 1
+      mean_temperature: 3 degC
+    loss_coefficient: 138.24 W/K
+    room_temperature: 25 degC
+    gains: 3.2 kW
+  expect:
+    no_warnings: true
+    results:
+      balance_point:
+        value: 1.85
+        unit: degC
+        rel_tol: 0.002
+      balance_degree_days:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-1007-B1
+  title: At the base temperature
+  kind: boundary
+  source: Neither heating nor cooling.
+  inputs:
+    periods:
+    - days: 30
+      mean_temperature: 18 degC
+    - days: 30
+      mean_temperature: 26 degC
+  expect:
+    results:
+      heating_degree_days:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      cooling_degree_days:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-1007-R1
+  title: Loss without a room temperature
+  kind: reject
+  source: No balance point follows.
+  inputs:
+    periods: *id001
+    loss_coefficient: 200 W/K
+  expect_error: missing_input
+- id: N-1007-R2
+  title: Gains far above the loss
+  kind: reject
+  source: No heating at any temperature.
+  inputs:
+    periods: *id001
+    loss_coefficient: 1 W/K
+    room_temperature: 20 degC
+    gains: 10 kW
+  expect_error: out_of_scope

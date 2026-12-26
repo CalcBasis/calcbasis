@@ -1,0 +1,118 @@
+calculation: mechanical/N-5108
+cases:
+- id: N-5108-V1
+  title: Indirect stage alone
+  kind: cross_check
+  source: Wet bulb temperature from PsychroLib; the humidity stays.
+  inputs:
+    supply_temperature: 35 degC
+    supply_relative_humidity: 0.3
+    indirect_effectiveness: 0.6
+    air_flow: 2 kg/s
+  expect:
+    no_warnings: true
+    results:
+      indirect_temperature:
+        value: 26.9141287
+        unit: degC
+        rel_tol: 0.001
+      outlet_temperature:
+        value: 26.9141287
+        unit: degC
+        rel_tol: 0.001
+      outlet_humidity:
+        value: 0.0105388751
+        unit: '1'
+        rel_tol: 0.001
+      cooling:
+        value: 16.5857766
+        unit: kW
+        rel_tol: 0.002
+      direct_water:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+- id: N-5108-V2
+  title: With a direct stage
+  kind: cross_check
+  source: The second stage starts from the lower wet bulb temperature.
+  inputs:
+    supply_temperature: 35 degC
+    supply_relative_humidity: 0.3
+    indirect_effectiveness: 0.6
+    direct_efficiency: 0.9
+    air_flow: 2 kg/s
+  expect:
+    no_warnings: true
+    results:
+      indirect_wet_bulb:
+        value: 19.0411029
+        unit: degC
+        rel_tol: 0.001
+      outlet_temperature:
+        value: 19.8284055
+        unit: degC
+        rel_tol: 0.001
+      outlet_humidity:
+        value: 0.0134952101
+        unit: '1'
+        rel_tol: 0.002
+      temperature_drop:
+        value: 15.1715945
+        unit: delta_degC
+        rel_tol: 0.002
+      direct_water:
+        value: 21.2856126
+        unit: kg/h
+        rel_tol: 0.005
+- id: N-5108-V3
+  title: Exhaust air as second air
+  kind: hand_calculation
+  source: 35 − 0.7·(35 − 18) = 23.1 °C.
+  inputs:
+    supply_temperature: 35 degC
+    supply_relative_humidity: 0.3
+    secondary_wet_bulb: 18 degC
+    indirect_effectiveness: 0.7
+  expect:
+    no_warnings: true
+    results:
+      indirect_temperature:
+        value: 23.1
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-5108-B1
+  title: Perfect indirect stage
+  kind: boundary
+  source: The air reaches the wet bulb temperature of the second air.
+  inputs:
+    supply_temperature: 35 degC
+    supply_relative_humidity: 0.3
+    secondary_wet_bulb: 20 degC
+    indirect_effectiveness: 1
+  expect:
+    results:
+      outlet_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-5108-R1
+  title: Condensation
+  kind: reject
+  source: The surface would be below the dew point.
+  inputs:
+    supply_temperature: 30 degC
+    supply_relative_humidity: 0.8
+    secondary_wet_bulb: 15 degC
+    indirect_effectiveness: 0.9
+  expect_error: out_of_scope
+- id: N-5108-R2
+  title: Second air too humid
+  kind: reject
+  source: Its wet bulb is above the air to be cooled.
+  inputs:
+    supply_temperature: 35 degC
+    supply_relative_humidity: 0.3
+    indirect_effectiveness: 0.6
+    secondary_wet_bulb: 36 degC
+  expect_error: out_of_scope

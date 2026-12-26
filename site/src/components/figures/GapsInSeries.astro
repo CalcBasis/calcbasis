@@ -1,0 +1,14 @@
+---
+/** Three barriers one after the other with one, two and three gaps. Slots: A1, A2, A3, L, dp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 230" role="img" aria-label="The same air has to pass each barrier. Within a barrier the gaps add up.">
+  <Defs />
+
+  <rect x="30" y="40" width="80" height="150" fill="#cfe5ef" /><rect x="110" y="40" width="110" height="150" fill="#e0eef4" /><rect x="220" y="40" width="110" height="150" fill="#eef6f9" /><path d="M30 40 H400 M30 190 H400 M30 40 V190" stroke="#14232b" stroke-width="2" /><path d="M110 40 V106 M110 128 V190 M220 40 V76 M220 92 V140 M220 156 V190 M330 40 V62 M330 72 V110 M330 120 V158 M330 168 V190" stroke="#14232b" stroke-width="7" />
+  <g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="56" y1="117" x2="150" y2="117" marker-end="url(#ah)" /><line x1="190" y1="84" x2="256" y2="84" marker-end="url(#ah)" /><line x1="190" y1="148" x2="256" y2="148" marker-end="url(#ah)" /><line x1="304" y1="67" x2="370" y2="67" marker-end="url(#ah)" /><line x1="304" y1="115" x2="370" y2="115" marker-end="url(#ah)" /><line x1="304" y1="163" x2="370" y2="163" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.A1} x={110} y={30} anchor="middle" /><Sym s={l.A2} x={220} y={30} anchor="middle" /><Sym s={l.A3} x={330} y={30} anchor="middle" /><Sym s={l.L} x={386} y={120} /><Sym s={l.dp} x={64} y={150} anchor="middle" /></g>
+</svg>

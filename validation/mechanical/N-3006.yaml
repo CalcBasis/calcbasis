@@ -1,0 +1,154 @@
+calculation: mechanical/N-3006
+cases:
+- id: N-3006-V1
+  title: Wind helps
+  kind: cross_check
+  source: Mass flow searched on the sum of both pressures.
+  inputs:
+    lower_area: 3 m**2
+    upper_area: 2 m**2
+    height: 8 m
+    outdoor_temperature: 20 degC
+    indoor_temperature: 30 degC
+    wind_speed: 2 m/s
+    lower_coefficient: 0.6
+    upper_coefficient: -0.4
+    volume: 2000 m**3
+  expect:
+    no_warnings: true
+    results:
+      stack_pressure:
+        value: 3.11617797
+        unit: Pa
+        rel_tol: 1.0e-06
+      wind_pressure:
+        value: 2.40823663
+        unit: Pa
+        rel_tol: 1.0e-06
+      total_pressure:
+        value: 5.5244146
+        unit: Pa
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 3.89957319
+        unit: kg/s
+        rel_tol: 1.0e-06
+      stack_flow:
+        value: 8756.25515
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      wind_flow:
+        value: 7697.62696
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 5.82935385
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3006-V2
+  title: Sum of squares
+  kind: published
+  source: 'Equation 40.6 of the lecture: root of the sum of the squares of both flows.'
+  inputs:
+    lower_area: 3 m**2
+    upper_area: 2 m**2
+    height: 8 m
+    outdoor_temperature: 20 degC
+    indoor_temperature: 30 degC
+    wind_speed: 2 m/s
+    lower_coefficient: 0.6
+    upper_coefficient: -0.4
+  expect:
+    no_warnings: true
+    results:
+      volume_flow:
+        value: 11658.7077
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3006-V3
+  title: Wind stops the flow at this speed
+  kind: hand_calculation
+  source: 0.5·ρ·V²·0.6 = Δp_s.
+  inputs:
+    lower_area: 3 m**2
+    upper_area: 2 m**2
+    height: 8 m
+    outdoor_temperature: 20 degC
+    indoor_temperature: 30 degC
+    wind_speed: 1 m/s
+    lower_coefficient: -0.3
+    upper_coefficient: 0.3
+  expect:
+    warnings:
+    - wind_opposes
+    results:
+      balance_wind:
+        value: 2.93708096
+        unit: m/s
+        rel_tol: 1.0e-06
+      total_pressure:
+        value: 2.75494247
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-3006-V4
+  title: Wind turns the flow round
+  kind: cross_check
+  source: Air enters at the top.
+  inputs:
+    lower_area: 3 m**2
+    upper_area: 2 m**2
+    height: 8 m
+    outdoor_temperature: 20 degC
+    indoor_temperature: 30 degC
+    wind_speed: 5 m/s
+    lower_coefficient: -0.3
+    upper_coefficient: 0.3
+  expect:
+    warnings:
+    - reversed
+    results:
+      mass_flow:
+        value: -4.06108334
+        unit: kg/s
+        rel_tol: 1.0e-06
+- id: N-3006-B1
+  title: No wind
+  kind: boundary
+  source: The flow of the stack effect alone.
+  inputs:
+    lower_area: 3 m**2
+    upper_area: 2 m**2
+    height: 8 m
+    outdoor_temperature: 20 degC
+    indoor_temperature: 30 degC
+    wind_speed: 0 m/s
+    lower_coefficient: 0.6
+    upper_coefficient: -0.4
+  expect:
+    results:
+      wind_pressure:
+        value: 0.0
+        unit: Pa
+        abs_tol: 1.0e-09
+      wind_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      mass_flow:
+        value: 2.92876867
+        unit: kg/s
+        rel_tol: 1.0e-06
+- id: N-3006-R1
+  title: Impossible coefficient
+  kind: reject
+  source: Pressure coefficients do not exceed about 1.
+  inputs:
+    lower_area: 3 m**2
+    upper_area: 2 m**2
+    height: 8 m
+    outdoor_temperature: 20 degC
+    indoor_temperature: 30 degC
+    wind_speed: 2 m/s
+    lower_coefficient: 4
+    upper_coefficient: -0.4
+  expect_error: out_of_scope

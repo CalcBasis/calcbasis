@@ -1,0 +1,176 @@
+calculation: mechanical/N-3004
+cases:
+- id: N-3004-V1
+  title: Hall with roof vents
+  kind: cross_check
+  source: The pressure at the lower openings searched until both mass flows agree.
+  inputs:
+    lower_area: 3 m**2
+    upper_area: 2 m**2
+    height: 8 m
+    outdoor_temperature: 20 degC
+    indoor_temperature: 30 degC
+    volume: 2000 m**3
+  expect:
+    no_warnings: true
+    results:
+      stack_pressure:
+        value: 3.11617797
+        unit: Pa
+        rel_tol: 1.0e-06
+      lower_pressure:
+        value: -0.936702671
+        unit: Pa
+        rel_tol: 1.0e-06
+      upper_pressure:
+        value: 2.1794753
+        unit: Pa
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 2.92876867
+        unit: kg/s
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 8756.25515
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      neutral_height:
+        value: 2.40474756
+        unit: m
+        rel_tol: 1.0e-06
+      heat_removed:
+        value: 29.4634128
+        unit: kW
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 4.37812757
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3004-V2
+  title: From the heat
+  kind: cross_check
+  source: '100 kW: the inside temperature by a search around the same solution.'
+  inputs:
+    lower_area: 3 m**2
+    upper_area: 2 m**2
+    height: 8 m
+    outdoor_temperature: 20 degC
+    heat: 100 kW
+  expect:
+    no_warnings: true
+    results:
+      inside_temperature:
+        value: 43.1352198
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_removed:
+        value: 100.0
+        unit: kW
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 4.29663428
+        unit: kg/s
+        rel_tol: 1.0e-06
+- id: N-3004-V3
+  title: Cool building in summer
+  kind: cross_check
+  source: 'The flow turns round: down through the building.'
+  inputs:
+    lower_area: 3 m**2
+    upper_area: 2 m**2
+    height: 8 m
+    outdoor_temperature: 34 degC
+    indoor_temperature: 26 degC
+  expect:
+    no_warnings: true
+    results:
+      stack_pressure:
+        value: -2.41112754
+        unit: Pa
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 2.55663981
+        unit: kg/s
+        rel_tol: 1.0e-06
+      heat_removed:
+        value: -20.5758372
+        unit: kW
+        rel_tol: 1.0e-06
+      lower_pressure:
+        value: 0.728399807
+        unit: Pa
+        rel_tol: 1.0e-06
+      upper_pressure:
+        value: -1.68272773
+        unit: Pa
+        rel_tol: 1.0e-06
+      neutral_height:
+        value: 2.41679395
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-3004-V4
+  title: Equal openings, small difference
+  kind: hand_calculation
+  source: 'Close to C_d·A·√(g·H·ΔT/T): the usual short formula with the mean temperature.'
+  inputs:
+    lower_area: 1 m**2
+    upper_area: 1 m**2
+    height: 4 m
+    outdoor_temperature: 19.5 degC
+    indoor_temperature: 20.5 degC
+  expect:
+    no_warnings: true
+    results:
+      volume_flow:
+        value: 855.975317
+        unit: m**3/h
+        rel_tol: 0.003
+      neutral_height:
+        value: 2.0
+        unit: m
+        rel_tol: 0.003
+- id: N-3004-B1
+  title: Same temperature
+  kind: boundary
+  source: No air moves.
+  inputs:
+    lower_area: 3 m**2
+    upper_area: 2 m**2
+    height: 8 m
+    outdoor_temperature: 20 degC
+    indoor_temperature: 20 degC
+  expect:
+    warnings:
+    - no_flow
+    results:
+      volume_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      stack_pressure:
+        value: 0.0
+        unit: Pa
+        abs_tol: 1.0e-09
+- id: N-3004-R1
+  title: Heat and temperature
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    lower_area: 3 m**2
+    upper_area: 2 m**2
+    height: 8 m
+    outdoor_temperature: 20 degC
+    indoor_temperature: 30 degC
+    heat: 10 kW
+  expect_error: missing_input
+- id: N-3004-R2
+  title: Far too much heat
+  kind: reject
+  source: The room would be more than 300 K hotter.
+  inputs:
+    lower_area: 3 m**2
+    upper_area: 2 m**2
+    height: 8 m
+    outdoor_temperature: 20 degC
+    heat: 50000 kW
+  expect_error: out_of_scope

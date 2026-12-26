@@ -1,0 +1,112 @@
+calculation: mechanical/N-7002
+cases:
+- id: N-7002-V1
+  title: Low temperature heating
+  kind: hand_calculation
+  source: 'ΔT = 30 K: (30/44.5)^1.3 = 0.599.'
+  inputs:
+    rated_output: 1000 W
+    rated_excess: 44.5 delta_degC
+    exponent: 1.3
+    flow_temperature: 55 degC
+    return_temperature: 45 degC
+    room_temperature: 20 degC
+    heat_needed: 800 W
+  expect:
+    warnings:
+    - too_small
+    results:
+      excess:
+        value: 30.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.598948687
+        unit: '1'
+        rel_tol: 1.0e-06
+      output:
+        value: 598.948687
+        unit: W
+        rel_tol: 1.0e-06
+      needed_rating:
+        value: 1335.67369
+        unit: W
+        rel_tol: 1.0e-06
+      cover:
+        value: 0.748685858
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7002-V2
+  title: Logarithmic mean
+  kind: hand_calculation
+  source: 10/ln(35/25) = 29.72 K.
+  inputs:
+    rated_output: 1000 W
+    rated_excess: 44.5 delta_degC
+    exponent: 1.3
+    flow_temperature: 55 degC
+    return_temperature: 45 degC
+    room_temperature: 20 degC
+    mean: logarithmic
+  expect:
+    no_warnings: true
+    results:
+      excess:
+        value: 29.7201341
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      output:
+        value: 591.69511
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-7002-V3
+  title: From 50 K to 44.5 K
+  kind: hand_calculation
+  source: (44.5/50)^1.3 = 0.859.
+  inputs:
+    rated_output: 1000 W
+    rated_excess: 50 delta_degC
+    exponent: 1.3
+    flow_temperature: 75 degC
+    return_temperature: 50 degC
+    room_temperature: 18 degC
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.859423072
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7002-B1
+  title: At the rating
+  kind: boundary
+  source: 75/50/18 °C give the rated output.
+  inputs:
+    rated_output: 1000 W
+    rated_excess: 44.5 delta_degC
+    exponent: 1.3
+    flow_temperature: 75 degC
+    return_temperature: 50 degC
+    room_temperature: 18 degC
+  expect:
+    results:
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      output:
+        value: 1000.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-7002-R1
+  title: Return colder than the room
+  kind: reject
+  source: Not possible.
+  inputs:
+    rated_output: 1000 W
+    rated_excess: 44.5 delta_degC
+    exponent: 1.3
+    flow_temperature: 55 degC
+    return_temperature: 15 degC
+    room_temperature: 20 degC
+  expect_error: out_of_scope

@@ -1,0 +1,106 @@
+calculation: mechanical/N-1001
+cases:
+- id: N-1001-V1
+  title: Afternoon
+  kind: hand_calculation
+  source: Range 3.9/0.52 = 7.5 K; at 16 o'clock 29.6 + 0.43·7.5.
+  inputs:
+    design_temperature: 33.5 degC
+    daily_mean: 29.6 degC
+    hour: 16
+  expect:
+    no_warnings: true
+    results:
+      daily_range:
+        value: 7.5
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      temperature:
+        value: 32.825
+        unit: degC
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.43
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest:
+        value: 26.075
+        unit: degC
+        rel_tol: 1.0e-06
+      highest:
+        value: 33.5
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1001-V2
+  title: Night
+  kind: hand_calculation
+  source: At 24 o'clock 29.6 − 0.26·7.5.
+  inputs:
+    design_temperature: 33.5 degC
+    daily_mean: 29.6 degC
+    hour: 24
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 27.65
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1001-V3
+  title: Morning
+  kind: hand_calculation
+  source: At 8 o'clock 29.6 − 0.12·7.5.
+  inputs:
+    design_temperature: 33.5 degC
+    daily_mean: 29.6 degC
+    hour: 8
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 28.7
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1001-B1
+  title: Warmest hour
+  kind: boundary
+  source: At 14 o'clock the design temperature itself.
+  inputs:
+    design_temperature: 33.5 degC
+    daily_mean: 29.6 degC
+    hour: 14
+  expect:
+    results:
+      temperature:
+        value: 33.5
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1001-P1
+  title: Desert
+  kind: hand_calculation
+  source: '20 K above the mean: 38.46 K of range.'
+  inputs:
+    design_temperature: 45 degC
+    daily_mean: 25 degC
+    hour: 5
+  expect:
+    warnings:
+    - large_range
+    results:
+      daily_range:
+        value: 38.4615385
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      temperature:
+        value: 6.92307692
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1001-R1
+  title: Mean above the design temperature
+  kind: reject
+  source: The two are mixed up.
+  inputs:
+    design_temperature: 29 degC
+    daily_mean: 33 degC
+    hour: 14
+  expect_error: out_of_scope
