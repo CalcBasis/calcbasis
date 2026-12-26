@@ -1,0 +1,15 @@
+---
+/** Top chord of a truss with a uniform load. Slots: w (load), Li (panel), La (next panel), St (heel joint), B (support), Mp (moment at the panel point), Mm (moment between the points), th (angle). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 272" role="img" aria-label="Half of a triangular truss with a uniform load on its top chord. The length of the heel joint, two panels and the places of the two moments are marked.">
+  <Defs />
+  <path d="M40 200 H400" stroke="#c39a5b" stroke-width="12" /><path d="M40 200 L400 74" stroke="#ecd3a4" stroke-width="12" /><path d="M40 200 L400 74 M40 200 H400" stroke="#14232b" stroke-width="2" fill="none" /><path d="M232 133 L300 200 L400 74" stroke="#c39a5b" stroke-width="7" fill="none" /><path d="M56 206 l-14.0 18 h28 Z" fill="#fff" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M40 40 H400" /><line x1="40" y1="40" x2="40" y2="58" marker-end="url(#ah)" /><line x1="80" y1="40" x2="80" y2="58" marker-end="url(#ah)" /><line x1="120" y1="40" x2="120" y2="58" marker-end="url(#ah)" /><line x1="160" y1="40" x2="160" y2="58" marker-end="url(#ah)" /><line x1="200" y1="40" x2="200" y2="58" marker-end="url(#ah)" /><line x1="240" y1="40" x2="240" y2="58" marker-end="url(#ah)" /><line x1="280" y1="40" x2="280" y2="58" marker-end="url(#ah)" /><line x1="320" y1="40" x2="320" y2="58" marker-end="url(#ah)" /><line x1="360" y1="40" x2="360" y2="58" marker-end="url(#ah)" /><line x1="400" y1="40" x2="400" y2="58" marker-end="url(#ah)" /><circle cx="232" cy="133" r="6" fill="#b93a0a" /><circle cx="162" cy="157" r="6" fill="none" stroke-width="2" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="92" y1="246" x2="232" y2="246" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="232" y1="246" x2="400" y2="246" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="40" y1="246" x2="92" y2="246" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="42" y1="226" x2="70" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M40 212 V252 M92 184 V252 M232 140 V252 M400 206 V252" stroke-width="1" /><path d="M150 200 A110 110 0 0 0 143.8 163.7" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.w} x={34} y={44} anchor="end" /><Sym s={l.Li} x={162} y={264} anchor="middle" /><Sym s={l.La} x={316} y={264} anchor="middle" /><Sym s={l.St} x={66} y={264} anchor="middle" /><Sym s={l.B} x={76} y={231} /><Sym s={l.Mp} x={226} y={122} anchor="end" /><Sym s={l.Mm} x={156} y={144} anchor="end" /><Sym s={l.th} x={153} y={186} /></g>
+  <g class="note"></g>
+</svg>

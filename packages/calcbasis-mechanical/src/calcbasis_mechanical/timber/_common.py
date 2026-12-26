@@ -1013,3 +1013,16 @@ def tolerance_factor(count: int) -> float:
         else:
             high = middle
     return 0.5 * (low + high)
+
+
+# ---- American truss plates and truss chords, from a specification of 1985 ----
+tpi1985 = _read(
+    "TPI 1-1985 (TPI-85), Design specification for metal plate connected wood trusses",
+    "Truss Plate Institute",
+    1985,
+    "https://law.resource.org/pub/us/cfr/ibr/006/tpi.1985.pdf",
+)
+TPI_SCOPE = (
+    "Follows an American specification of 1985 with allowable stresses. ANSI/TPI 1-2022 is the present one, so use "
+    "the result to understand or check old trusses, not for a new design."
+)

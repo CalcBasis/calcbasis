@@ -670,3 +670,20 @@ def test_sound_post_keeps_its_whole_strength():
         compressive_strength="10 MPa", wood="strong",
     )  # fmt: skip
     assert out["share_left"] == pytest.approx(1.0)
+
+
+def test_truss_chord_moment_grows_where_the_heel_joint_gets_longer():
+    chord = dict(
+        chord="triangular", panels=2, load="1.5 kN/m", panel_length="2.1 m", neighbour_length="2.1 m",
+        chord_angle="18 deg", heel_panel="this", bearing="89 mm",
+    )  # fmt: skip
+    outs = [_run("J-8112", scarf=f"{0.2 + 0.1 * k} m", **chord) for k in range(9)]
+    assert [o["mid_moment"] for o in outs] == sorted(o["mid_moment"] for o in outs)
+    assert outs[0]["point_moment"] == outs[4]["point_moment"] < outs[-1]["point_moment"]
+
+
+def test_old_truss_specification_is_marked():
+    from calcbasis import api
+
+    for name in ("J-7508", "J-8112"):
+        assert "ANSI/TPI 1-2022" in str(api.describe_calculation(f"mechanical/{name}")["edition_notice"])

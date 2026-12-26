@@ -1,0 +1,293 @@
+calculation: mechanical/J-1112
+cases:
+- id: J-1112-V1
+  title: 8 inch block, grout every 24 inch
+  kind: published
+  source: TM 5-809-3 (1992), Tables 5-1 to 5-4
+  inputs:
+    thickness: 7.625 inch
+    face_shell: 1.25 inch
+    spacing: 24 inch
+    masonry_strength: 1350 psi
+  expect:
+    no_warnings: true
+    results:
+      equivalent_thickness:
+        value: 4.1
+        unit: inch
+        rel_tol: 0.002
+      net_area:
+        value: 49.0
+        unit: inch**2/ft
+        rel_tol: 0.01
+      inertia:
+        value: 702.0
+        unit: inch**4
+        rel_tol: 0.002
+      cracking_moment:
+        value: 1409.0
+        unit: lbf*ft
+        rel_tol: 0.002
+- id: J-1112-twelve
+  title: 12 inch block, grout every 48 inch
+  kind: published
+  source: TM 5-809-3 (1992), Tables 5-1 to 5-4
+  inputs:
+    thickness: 11.625 inch
+    face_shell: 1.5 inch
+    spacing: 48 inch
+    masonry_strength: 1350 psi
+  expect:
+    no_warnings: true
+    results:
+      equivalent_thickness:
+        value: 4.35
+        unit: inch
+        rel_tol: 0.002
+      net_area:
+        value: 52.0
+        unit: inch**2/ft
+        rel_tol: 0.01
+      inertia:
+        value: 4119.0
+        unit: inch**4
+        rel_tol: 0.001
+      cracking_moment:
+        value: 5424.0
+        unit: lbf*ft
+        rel_tol: 0.001
+- id: J-1112-six
+  title: 6 inch block, grout every 16 inch
+  kind: published
+  source: TM 5-809-3 (1992), Tables 5-1 to 5-4
+  inputs:
+    thickness: 5.625 inch
+    face_shell: 1 inch
+    spacing: 16 inch
+    masonry_strength: 1350 psi
+  expect:
+    no_warnings: true
+    results:
+      equivalent_thickness:
+        value: 3.7
+        unit: inch
+        rel_tol: 0.002
+      net_area:
+        value: 44.0
+        unit: inch**2/ft
+        rel_tol: 0.01
+      inertia:
+        value: 204.0
+        unit: inch**4
+        rel_tol: 0.005
+      cracking_moment:
+        value: 554.0
+        unit: lbf*ft
+        rel_tol: 0.003
+- id: J-1112-ten
+  title: 10 inch block, grout every 32 inch
+  kind: published
+  source: TM 5-809-3 (1992), Tables 5-1 to 5-4
+  inputs:
+    thickness: 9.625 inch
+    face_shell: 1.375 inch
+    spacing: 32 inch
+    masonry_strength: 1350 psi
+  expect:
+    no_warnings: true
+    results:
+      equivalent_thickness:
+        value: 4.37
+        unit: inch
+        rel_tol: 0.002
+      inertia:
+        value: 1714.0
+        unit: inch**4
+        rel_tol: 0.003
+      cracking_moment:
+        value: 2727.0
+        unit: lbf*ft
+        rel_tol: 0.003
+- id: J-1112-wide
+  title: Wide spacing, the limit of 48 inch
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-3
+  inputs:
+    thickness: 7.625 inch
+    face_shell: 1.25 inch
+    spacing: 72 inch
+    masonry_strength: 1350 psi
+  expect:
+    no_warnings: true
+    results:
+      equivalent_thickness:
+        value: 3.03385417
+        unit: inch
+        rel_tol: 1.0e-06
+      net_area:
+        value: 36.40625
+        unit: inch**2/ft
+        rel_tol: 1.0e-06
+      bending_width:
+        value: 48.0
+        unit: inch
+        rel_tol: 1.0e-06
+      inertia:
+        value: 1318.97583
+        unit: inch**4
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 345.960873
+        unit: inch**3
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 2648.21128
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      cracking_moment_per_metre:
+        value: 662.052821
+        unit: lbf*ft/ft
+        rel_tol: 1.0e-06
+- id: J-1112-stacked
+  title: Stacked bond
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-3
+  inputs:
+    thickness: 7.625 inch
+    face_shell: 1.25 inch
+    spacing: 48 inch
+    masonry_strength: 1500 psi
+    bond: stacked
+  expect:
+    no_warnings: true
+    results:
+      equivalent_thickness:
+        value: 3.30078125
+        unit: inch
+        rel_tol: 1.0e-06
+      net_area:
+        value: 39.609375
+        unit: inch**2/ft
+        rel_tol: 1.0e-06
+      bending_width:
+        value: 24.0
+        unit: inch
+        rel_tol: 1.0e-06
+      inertia:
+        value: 701.553955
+        unit: inch**4
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 184.014152
+        unit: inch**3
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 1484.75781
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      cracking_moment_per_metre:
+        value: 742.378903
+        unit: lbf*ft/ft
+        rel_tol: 1.0e-06
+- id: J-1112-full
+  title: Fully grouted wall is a solid section
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-3
+  inputs:
+    thickness: 7.625 inch
+    face_shell: 1.25 inch
+    spacing: 8 inch
+    grouted_width: 8 inch
+    masonry_strength: 1350 psi
+  expect:
+    no_warnings: true
+    results:
+      equivalent_thickness:
+        value: 7.625
+        unit: inch
+        rel_tol: 1.0e-06
+      net_area:
+        value: 91.5
+        unit: inch**2/ft
+        rel_tol: 1.0e-06
+      bending_width:
+        value: 8.0
+        unit: inch
+        rel_tol: 1.0e-06
+      inertia:
+        value: 295.548177
+        unit: inch**4
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 77.5208333
+        unit: inch**3
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 593.395269
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      cracking_moment_per_metre:
+        value: 890.092904
+        unit: lbf*ft/ft
+        rel_tol: 1.0e-06
+- id: J-1112-empty
+  title: No grout at all, only the shells
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-3
+  inputs:
+    thickness: 7.625 inch
+    face_shell: 1.25 inch
+    spacing: 16 inch
+    grouted_width: 0 inch
+    masonry_strength: 1350 psi
+  expect:
+    no_warnings: true
+    results:
+      equivalent_thickness:
+        value: 2.5
+        unit: inch
+        rel_tol: 1.0e-06
+      net_area:
+        value: 30.0
+        unit: inch**2/ft
+        rel_tol: 1.0e-06
+      bending_width:
+        value: 16.0
+        unit: inch
+        rel_tol: 1.0e-06
+      inertia:
+        value: 411.614583
+        unit: inch**4
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 107.964481
+        unit: inch**3
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 826.430902
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      cracking_moment_per_metre:
+        value: 619.823176
+        unit: lbf*ft/ft
+        rel_tol: 1.0e-06
+- id: J-1112-shells
+  title: Shells thicker than the wall
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-3
+  inputs:
+    thickness: 5 inch
+    face_shell: 2.5 inch
+    spacing: 24 inch
+    masonry_strength: 1350 psi
+  expect_error: invalid_value
+- id: J-1112-web
+  title: Grouted width above the spacing
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-3
+  inputs:
+    thickness: 8 inch
+    face_shell: 1.25 inch
+    spacing: 7 inch
+    masonry_strength: 1350 psi
+  expect_error: invalid_value

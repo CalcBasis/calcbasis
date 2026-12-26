@@ -1,0 +1,633 @@
+calculation: mechanical/J-8112
+cases:
+- id: J-8112-V1
+  title: Top chord of a 4 in 12 truss with two panels, first panel
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 3.3
+  inputs:
+    chord: triangular
+    panels: 2
+    load: 100 lbf/ft
+    panel_length: 7 ft
+    neighbour_length: 7 ft
+    chord_angle: 18.435 deg
+    heel_panel: this
+    scarf: 1.2 ft
+    bearing: 0.29 ft
+    depth: 3.5 inch
+  expect:
+    no_warnings: true
+    results:
+      point_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_length:
+        value: 7.0
+        unit: ft
+        rel_tol: 1.0e-06
+      point_moment:
+        value: 496.125
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 19.5049913
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_moment:
+        value: 364.097237
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 5.6889558
+        unit: ft
+        rel_tol: 1.0e-06
+      mid_factor:
+        value: 0.746733413
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_length:
+        value: 7.2275
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-8112-three
+  title: Three panels, the panel next to the heel panel
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 3.3
+  inputs:
+    chord: triangular
+    panels: 3
+    load: 90 lbf/ft
+    panel_length: 6 ft
+    neighbour_length: 6.5 ft
+    chord_angle: 14 deg
+    heel_panel: neighbour
+    scarf: 2.6 ft
+    bearing: 0.29 ft
+    depth: 3.5 inch
+  expect:
+    no_warnings: true
+    results:
+      point_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_length:
+        value: 6.55
+        unit: ft
+        rel_tol: 1.0e-06
+      point_moment:
+        value: 348.716883
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 20.4755805
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_moment:
+        value: 377.752027
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 5.97204432
+        unit: ft
+        rel_tol: 1.0e-06
+      mid_factor:
+        value: 0.873852813
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_length:
+        value: 6.63115
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-8112-king
+  title: One panel from heel to ridge
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 3.3
+  inputs:
+    chord: triangular
+    panels: 1
+    load: 80 lbf/ft
+    panel_length: 8 ft
+    chord_angle: 22 deg
+    scarf: 1 ft
+    bearing: 0.29 ft
+  expect:
+    no_warnings: true
+    results:
+      mid_moment:
+        value: 614.49921
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 8.45463385
+        unit: ft
+        rel_tol: 1.0e-06
+      mid_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_length:
+        value: 8.71
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-8112-scissor
+  title: Scissor truss, steeper than the angle between its chords
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 3.3
+  inputs:
+    chord: triangular
+    panels: 2
+    load: 100 lbf/ft
+    panel_length: 7 ft
+    neighbour_length: 6 ft
+    chord_angle: 12 deg
+    slope: 26.565 deg
+    heel_panel: this
+    scarf: 1.5 ft
+    bearing: 0.29 ft
+  expect:
+    no_warnings: true
+    results:
+      point_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_length:
+        value: 6.5
+        unit: ft
+        rel_tol: 1.0e-06
+      point_moment:
+        value: 427.78125
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      mid_moment:
+        value: 401.616159
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 6.33731647
+        unit: ft
+        rel_tol: 1.0e-06
+      mid_factor:
+        value: 0.828149711
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_length:
+        value: 6.8445
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-8112-mono-1
+  title: Monopitch truss, one panel
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 3.3
+  inputs:
+    chord: monopitch
+    panels: 1
+    load: 60 lbf/ft
+    panel_length: 6 ft
+    chord_angle: 14 deg
+    scarf: 1.2 ft
+    bearing: 0.29 ft
+  expect:
+    no_warnings: true
+    results:
+      mid_moment:
+        value: 358.11075
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 7.12154018
+        unit: ft
+        rel_tol: 1.0e-06
+      mid_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_length:
+        value: 6.91
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-8112-mono-2
+  title: Monopitch truss, two panels
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 3.3
+  inputs:
+    chord: monopitch
+    panels: 2
+    load: 60 lbf/ft
+    panel_length: 6 ft
+    neighbour_length: 7 ft
+    chord_angle: 14 deg
+  expect:
+    no_warnings: true
+    results:
+      point_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_length:
+        value: 6.5
+        unit: ft
+        rel_tol: 1.0e-06
+      point_moment:
+        value: 256.66875
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      mid_moment:
+        value: 256.66875
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 6.02908973
+        unit: ft
+        rel_tol: 1.0e-06
+      mid_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_length:
+        value: 6.5
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-8112-mono-4
+  title: Monopitch truss, four panels
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 3.3
+  inputs:
+    chord: monopitch
+    panels: 4
+    load: 60 lbf/ft
+    panel_length: 7 ft
+    neighbour_length: 6 ft
+    chord_angle: 14 deg
+  expect:
+    no_warnings: true
+    results:
+      point_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_length:
+        value: 6.5
+        unit: ft
+        rel_tol: 1.0e-06
+      point_moment:
+        value: 256.66875
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      mid_moment:
+        value: 201.94322
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 5.34785826
+        unit: ft
+        rel_tol: 1.0e-06
+      mid_factor:
+        value: 0.79830831
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_length:
+        value: 6.5
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-8112-mono-6
+  title: Monopitch truss, six panels
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 3.3
+  inputs:
+    chord: monopitch
+    panels: 6
+    load: 60 lbf/ft
+    panel_length: 7 ft
+    neighbour_length: 6 ft
+    chord_angle: 9.5 deg
+    heel_panel: neighbour
+    scarf: 2 ft
+    bearing: 0.29 ft
+  expect:
+    no_warnings: true
+    results:
+      point_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_length:
+        value: 6.5
+        unit: ft
+        rel_tol: 1.0e-06
+      point_moment:
+        value: 228.942187
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      mid_moment:
+        value: 351.035532
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 6.93652913
+        unit: ft
+        rel_tol: 1.0e-06
+      mid_factor:
+        value: 1.00873599
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_length:
+        value: 6.78215
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-8112-flat-1
+  title: Flat chord, one panel
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 3.3
+  inputs:
+    chord: flat
+    panels: 1
+    load: 70 lbf/ft
+    panel_length: 5 ft
+  expect:
+    no_warnings: true
+    results:
+      mid_moment:
+        value: 197.421875
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 4.75
+        unit: ft
+        rel_tol: 1.0e-06
+      mid_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_length:
+        value: 5.0
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-8112-flat
+  title: Flat chord with a slight slope
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 3.3
+  inputs:
+    chord: flat
+    panels: 4
+    load: 70 lbf/ft
+    panel_length: 5 ft
+    neighbour_length: 4 ft
+    slope: 2 deg
+    depth: 3.5 inch
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 13.1222795
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_moment:
+        value: 128.017969
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 3.82733151
+        unit: ft
+        rel_tol: 1.0e-06
+      mid_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_length:
+        value: 4.5
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-8112-bottom
+  title: Bottom chord
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 3.3
+  inputs:
+    chord: bottom
+    panels: 3
+    load: 20 lbf/ft
+    panel_length: 8 ft
+    neighbour_length: 9 ft
+    depth: 3.5 inch
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 27.4285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_moment:
+        value: 180.625
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 8.0
+        unit: ft
+        rel_tol: 1.0e-06
+      mid_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_length:
+        value: 8.5
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-8112-slender
+  title: Bottom chord in compression from uplift, too slender
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 3.3
+  inputs:
+    chord: bottom
+    panels: 2
+    load: 20 lbf/ft
+    panel_length: 16 ft
+    neighbour_length: 14 ft
+    depth: 3.5 inch
+  expect:
+    warnings:
+    - too_slender
+    results:
+      slenderness:
+        value: 54.8571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_moment:
+        value: 562.5
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 16.0
+        unit: ft
+        rel_tol: 1.0e-06
+      mid_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_length:
+        value: 15.0
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-8112-steep
+  title: Steep truss, the smallest factor
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 3.3
+  inputs:
+    chord: triangular
+    panels: 2
+    load: 100 lbf/ft
+    panel_length: 6 ft
+    neighbour_length: 6 ft
+    chord_angle: 45 deg
+  expect:
+    no_warnings: true
+    results:
+      point_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_length:
+        value: 6.0
+        unit: ft
+        rel_tol: 1.0e-06
+      point_moment:
+        value: 364.5
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      mid_moment:
+        value: 246.42
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 6.27910822
+        unit: ft
+        rel_tol: 1.0e-06
+      mid_factor:
+        value: 0.74
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_length:
+        value: 6.0
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-8112-short
+  title: 'Very short neighbour: 0.9 of the own panel governs'
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 3.3
+  inputs:
+    chord: triangular
+    panels: 2
+    load: 100 lbf/ft
+    panel_length: 8 ft
+    neighbour_length: 2 ft
+    chord_angle: 18.435 deg
+  expect:
+    no_warnings: true
+    results:
+      point_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_length:
+        value: 7.2
+        unit: ft
+        rel_tol: 1.0e-06
+      point_moment:
+        value: 524.88
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      mid_moment:
+        value: 361.331792
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 5.66730983
+        unit: ft
+        rel_tol: 1.0e-06
+      mid_factor:
+        value: 0.746733413
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_length:
+        value: 7.2
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-8112-two-feet
+  title: Heel joint of 24 inch, still no longer panel at the point
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 3.3
+  inputs:
+    chord: triangular
+    panels: 2
+    load: 100 lbf/ft
+    panel_length: 7 ft
+    neighbour_length: 7 ft
+    chord_angle: 14 deg
+    heel_panel: this
+    scarf: 2 ft
+    bearing: 2 ft
+  expect:
+    no_warnings: true
+    results:
+      point_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_length:
+        value: 7.0
+        unit: ft
+        rel_tol: 1.0e-06
+      point_moment:
+        value: 496.125
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      mid_moment:
+        value: 390.343897
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 5.75923197
+        unit: ft
+        rel_tol: 1.0e-06
+      mid_factor:
+        value: 0.79830831
+        unit: '1'
+        rel_tol: 1.0e-06
+      mid_length:
+        value: 7.0
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-8112-many
+  title: More panels than the table has
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, Table 3.1
+  inputs:
+    chord: triangular
+    panels: 4
+    load: 1.5 kN/m
+    panel_length: 2 m
+    neighbour_length: 2 m
+    chord_angle: 18 deg
+  expect_error: out_of_scope
+- id: J-8112-angle
+  title: No angle
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, Table 3.1
+  inputs:
+    chord: triangular
+    panels: 2
+    load: 1.5 kN/m
+    panel_length: 2 m
+    neighbour_length: 2 m
+  expect_error: missing_input
+- id: J-8112-next
+  title: No neighbour
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, Table 3.4
+  inputs:
+    chord: bottom
+    panels: 2
+    load: 1.5 kN/m
+    panel_length: 2 m
+  expect_error: missing_input
