@@ -379101,7 +379101,7 @@ Related: `mechanical/X-2402`, `mechanical/X-2403`, `mechanical/S-4004`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#667](https://github.com/CalcBasis/calcbasis/pull/667))
 
 ## mechanical/X-2402
 
@@ -379247,7 +379247,7 @@ Related: `mechanical/X-2402`, `mechanical/X-2303`, `mechanical/X-2401`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#667](https://github.com/CalcBasis/calcbasis/pull/667))
 
 ## mechanical/X-2405
 
@@ -379466,7 +379466,7 @@ Related: `mechanical/X-2407`, `mechanical/X-2408`, `mechanical/X-2201`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#667](https://github.com/CalcBasis/calcbasis/pull/667))
 
 ## mechanical/X-3001
 
@@ -383471,7 +383471,7 @@ Related: `mechanical/X-5203`, `mechanical/X-5201`, `mechanical/X-6001`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#667](https://github.com/CalcBasis/calcbasis/pull/667))
 
 ## mechanical/X-5208
 
@@ -384075,7 +384075,7 @@ Related: `mechanical/X-6001`, `mechanical/X-6003`, `mechanical/X-6004`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#667](https://github.com/CalcBasis/calcbasis/pull/667))
 
 ## mechanical/X-6009
 
@@ -384466,7 +384466,7 @@ Related: `mechanical/X-6101`, `mechanical/X-4106`, `mechanical/X-6104`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#667](https://github.com/CalcBasis/calcbasis/pull/667))
 
 ## mechanical/X-6103
 
@@ -387514,7 +387514,7 @@ Related: `mechanical/X-7303`, `mechanical/X-3103`, `mechanical/X-4001`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#667](https://github.com/CalcBasis/calcbasis/pull/667))
 
 ## mechanical/X-7305
 
