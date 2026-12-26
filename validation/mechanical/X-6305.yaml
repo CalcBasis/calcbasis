@@ -1,0 +1,133 @@
+calculation: mechanical/X-6305
+cases:
+- id: X-6305-V1
+  title: Benzene-like substance, 5 stages
+  kind: cross_check
+  source: Balance from stage to stage, starting with the bottoms and clean steam, for a whole number of stages.
+  inputs:
+    water_flow: 10000 kg/h
+    equilibrium_ratio: 60
+    steam_ratio: 0.05
+    stages: 5
+    feed_temperature: 60 degC
+  expect:
+    warnings:
+    - cold_feed
+    results:
+      stripping_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rest:
+        value: 0.00274725275
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_used:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      enrichment:
+        value: 19.9450549
+        unit: '1'
+        rel_tol: 1.0e-06
+      rising_steam:
+        value: 500.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      heating_steam:
+        value: 744.350908
+        unit: kg/h
+        rel_tol: 1.0e-06
+      total_steam:
+        value: 1244.35091
+        unit: kg/h
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.0166208791
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6305-V2
+  title: Stages for a wanted rest
+  kind: cross_check
+  source: Balance from stage to stage, starting with the bottoms and clean steam, for a whole number of stages. The rest
+    of 7 stages goes in, 7 must come out.
+  inputs:
+    water_flow: 5000 kg/h
+    equilibrium_ratio: 8
+    steam_ratio: 0.2
+    wanted_rest: 0.014302852863051257
+    feed_temperature: 90 degC
+  expect:
+    no_warnings: true
+    results:
+      stripping_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      rest:
+        value: 0.0143028529
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_used:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      enrichment:
+        value: 4.92848574
+        unit: '1'
+        rel_tol: 1.0e-06
+      rising_steam:
+        value: 1000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      heating_steam:
+        value: 93.0438635
+        unit: kg/h
+        rel_tol: 1.0e-06
+      total_steam:
+        value: 1093.04386
+        unit: kg/h
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.123212143
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6305-B1
+  title: Stripping factor of 1
+  kind: boundary
+  source: Four stages leave one fifth.
+  inputs:
+    water_flow: 1000 kg/h
+    equilibrium_ratio: 10
+    steam_ratio: 0.1
+    stages: 4
+    feed_temperature: 100 degC
+  expect:
+    results:
+      stripping_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rest:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      heating_steam:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      total_steam:
+        value: 100.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: X-6305-R1
+  title: Too little steam
+  kind: reject
+  source: With S = 0.5 at most half is removed.
+  inputs:
+    water_flow: 1000 kg/h
+    equilibrium_ratio: 10
+    steam_ratio: 0.05
+    wanted_rest: 0.1
+    feed_temperature: 90 degC
+  expect_error: out_of_scope

@@ -1,0 +1,15 @@
+---
+/** Shear at the supports of a wall beam. Slots: Q1, Q2 (loads), Vb (shear), ln (clear span). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 256" role="img" aria-label="A wall on a beam between two supports with the shear force of the beam at the edges of the supports.">
+  <Defs />
+  <rect x="90" y="56" width="260" height="120" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M90 72 H350 M90 88 H350 M90 104 H350 M90 120 H350 M90 136 H350 M90 152 H350 M90 168 H350" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="76" y="176" width="288" height="30" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="76" y="206" width="36" height="40" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="328" y="206" width="36" height="40" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M112 168 V214 M328 168 V214" stroke="#b3402a" stroke-width="2" stroke-dasharray="5 4" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="100.0" y1="22" x2="100.0" y2="52" marker-end="url(#ah)" /><line x1="130.0" y1="22" x2="130.0" y2="52" marker-end="url(#ah)" /><line x1="160.0" y1="22" x2="160.0" y2="52" marker-end="url(#ah)" /><line x1="190.0" y1="22" x2="190.0" y2="52" marker-end="url(#ah)" /><line x1="220.0" y1="22" x2="220.0" y2="52" marker-end="url(#ah)" /><line x1="250.0" y1="22" x2="250.0" y2="52" marker-end="url(#ah)" /><line x1="280.0" y1="22" x2="280.0" y2="52" marker-end="url(#ah)" /><line x1="310.0" y1="22" x2="310.0" y2="52" marker-end="url(#ah)" /><line x1="340.0" y1="22" x2="340.0" y2="52" marker-end="url(#ah)" /><path d="M100 22 H340" /><line x1="130.0" y1="150" x2="130.0" y2="174" marker-end="url(#ah)" /><line x1="160.0" y1="150" x2="160.0" y2="174" marker-end="url(#ah)" /><line x1="190.0" y1="150" x2="190.0" y2="174" marker-end="url(#ah)" /><line x1="220.0" y1="150" x2="220.0" y2="174" marker-end="url(#ah)" /><line x1="250.0" y1="150" x2="250.0" y2="174" marker-end="url(#ah)" /><line x1="280.0" y1="150" x2="280.0" y2="174" marker-end="url(#ah)" /><line x1="310.0" y1="150" x2="310.0" y2="174" marker-end="url(#ah)" /><path d="M130 150 H310" /><line x1="122" y1="206" x2="122" y2="180" marker-end="url(#ah)" /><line x1="318" y1="206" x2="318" y2="180" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="112" y1="236" x2="328" y2="236" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Q2} x={350} y={30} /><Sym s={l.Q1} x={220} y={142} anchor="middle" /><Sym s={l.Vb} x={132} y={200} /><Sym s={l.Vb} x={308} y={200} anchor="end" /><Sym s={l.ln} x={220} y={228} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

@@ -1,0 +1,388 @@
+calculation: mechanical/J-3005
+cases:
+- id: J-3005-V1
+  title: Simple wall beam of 6 m without an opening
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.6
+  inputs:
+    beam_type: simple
+    span: 6.0 m
+    beam_depth: 650 mm
+    wall_height: 2.9 m
+    own_load: 35.5 kN/m
+    top_load: 173.9 kN/m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 280.393125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tension:
+        value: 353.057442
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.154166667
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 1.455
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_depth:
+        value: 3.225
+        unit: m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 794.185568
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3005-door
+  title: 'With a door 1.2 m from the support: the moment more than doubles'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.6
+  inputs:
+    beam_type: simple
+    span: 5.94 m
+    beam_depth: 700 mm
+    wall_height: 2.9 m
+    opening_distance: 1.2 m
+    own_load: 31 kN/m
+    top_load: 139.4 kN/m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 396.422909
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tension:
+        value: 277.188236
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.422400605
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 1.46525253
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 2.47979798
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_depth:
+        value: 3.25
+        unit: m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 1430.15777
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3005-continuous
+  title: Continuous wall beam with its support
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.6
+  inputs:
+    beam_type: continuous
+    span: 6.0 m
+    beam_depth: 700 mm
+    wall_height: 2.9 m
+    own_moment: 100 kN*m
+    top_moment: 450 kN*m
+    own_support_moment: 130 kN*m
+    top_support_moment: 560 kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 205.75
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tension:
+        value: 284.769231
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.235
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 2.05666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_depth:
+        value: 3.25
+        unit: m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 722.514857
+        unit: mm
+        rel_tol: 1.0e-06
+      support_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 354.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-3005-continuous-door
+  title: Continuous wall beam with a door
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.6
+  inputs:
+    beam_type: continuous
+    span: 6.0 m
+    beam_depth: 700 mm
+    wall_height: 2.9 m
+    opening_distance: 1.0 m
+    own_moment: 100 kN*m
+    top_moment: 450 kN*m
+    own_support_moment: 130 kN*m
+    top_support_moment: 560 kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 360.85
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tension:
+        value: 284.769231
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.579666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 2.05666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 2.46666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_depth:
+        value: 3.25
+        unit: m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 1267.1664
+        unit: mm
+        rel_tol: 1.0e-06
+      support_factor:
+        value: 0.583333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 456.666667
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-3005-alone
+  title: Simple wall beam with its own wall only
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.6
+  inputs:
+    beam_type: simple
+    self_bearing: 'yes'
+    span: 8.8 m
+    beam_depth: 600 mm
+    wall_height: 3.2 m
+    own_load: 0 kN/m
+    top_load: 21.6 kN/m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 14.370048
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tension:
+        value: 57.5236389
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.0687272727
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.962909091
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_depth:
+        value: 3.5
+        unit: m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 249.811178
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3005-caps
+  title: 'Deep beam, high wall and distant opening: all three caps hold'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.6
+  inputs:
+    beam_type: simple
+    span: 4.0 m
+    beam_depth: 800 mm
+    wall_height: 4.5 m
+    opening_distance: 1.8 m
+    own_load: 20 kN/m
+    top_load: 100 kN/m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 90.6666667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tension:
+        value: 115.454545
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.253333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 2.54
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_depth:
+        value: 4.4
+        unit: m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 785.301837
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3005-caps-continuous
+  title: Caps of the continuous beam
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.6
+  inputs:
+    beam_type: continuous
+    span: 4.0 m
+    beam_depth: 800 mm
+    wall_height: 4.5 m
+    opening_distance: 1.8 m
+    own_moment: 30 kN*m
+    top_moment: 150 kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 75.8571429
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tension:
+        value: 115.909091
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.305714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 3.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_depth:
+        value: 4.4
+        unit: m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 654.453782
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3005-one
+  title: The moment factor stops at 1
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.6
+  inputs:
+    beam_type: simple
+    span: 6.0 m
+    beam_depth: 1000 mm
+    wall_height: 2.9 m
+    opening_distance: 0.6 m
+    own_moment: 50 kN*m
+    top_moment: 300 kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 316.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tension:
+        value: 128.382353
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.886666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 1.455
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 3.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_depth:
+        value: 3.4
+        unit: m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 2461.39748
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3005-missing
+  title: Continuous beam without moments
+  kind: reject
+  source: ''
+  inputs:
+    beam_type: continuous
+    span: 6 m
+    beam_depth: 700 mm
+    wall_height: 2.9 m
+    own_load: 30 kN/m
+    top_load: 150 kN/m
+  expect_error: missing_input
+- id: J-3005-low
+  title: Wall too low
+  kind: reject
+  source: ''
+  inputs:
+    beam_type: simple
+    span: 9 m
+    beam_depth: 900 mm
+    wall_height: 2.8 m
+    own_load: 30 kN/m
+    top_load: 150 kN/m
+  expect_error: invalid_value

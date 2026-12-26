@@ -1,0 +1,263 @@
+calculation: mechanical/J-8401
+cases:
+- id: J-8401-V1
+  title: Slab of 70 mm on glulam with boards between
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, Annex
+    B and EN 1992-1-1, 5.3.2.1
+  inputs:
+    beam_spacing: 800 mm
+    slab_thickness: 70 mm
+    gap: 25 mm
+    beam_width: 120 mm
+    beam_depth: 280 mm
+    concrete_modulus: 31000 MPa
+    timber_modulus: 12000 MPa
+    connector_spacing: 125 mm
+    slip_modulus: 12000 N/mm
+    span: 6 m
+    moment: 28 kN*m
+    shear: 18 kN
+  expect:
+    warnings:
+    - cracked_concrete
+    results:
+      slab_width:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_factor:
+        value: 0.16785146
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_stiffness:
+        value: 10109.0249
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      concrete_top:
+        value: -4.67847255
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_bottom:
+        value: 1.33199832
+        unit: MPa
+        rel_tol: 1.0e-06
+      timber_axial:
+        value: 2.78872852
+        unit: MPa
+        rel_tol: 1.0e-06
+      timber_bending:
+        value: 4.65326777
+        unit: MPa
+        rel_tol: 1.0e-06
+      timber_shear:
+        value: 0.53559112
+        unit: MPa
+        rel_tol: 2.0e-06
+      connector_force:
+        value: 7.529567
+        unit: kN
+        rel_tol: 1.0e-06
+      cracked_depth:
+        value: 15.5129082
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8401-stiff
+  title: Notches in place of screws
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, Annex
+    B and EN 1992-1-1, 5.3.2.1
+  inputs:
+    beam_spacing: 600 mm
+    slab_thickness: 60 mm
+    beam_width: 140 mm
+    beam_depth: 240 mm
+    concrete_modulus: 31000 MPa
+    timber_modulus: 11000 MPa
+    connector_spacing: 250 mm
+    slip_modulus: 250000 N/mm
+    span: 5 m
+    moment: 20 kN*m
+    shear: 16 kN
+  expect:
+    no_warnings: true
+    results:
+      slab_width:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_factor:
+        value: 0.694165264
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_stiffness:
+        value: 7738.84953
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      concrete_top:
+        value: -5.09788165
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_bottom:
+        value: -0.290965602
+        unit: MPa
+        rel_tol: 1.0e-06
+      timber_axial:
+        value: 2.88688246
+        unit: MPa
+        rel_tol: 1.0e-06
+      timber_bending:
+        value: 3.41135977
+        unit: MPa
+        rel_tol: 1.0e-06
+      timber_shear:
+        value: 0.558151932
+        unit: MPa
+        rel_tol: 2.0e-06
+      connector_force:
+        value: 19.3998501
+        unit: kN
+        rel_tol: 1.0e-06
+      cracked_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-8401-final
+  title: 'Final state with thin slab: concrete all in compression'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, Annex
+    B and EN 1992-1-1, 5.3.2.1
+  inputs:
+    beam_spacing: 700 mm
+    slab_thickness: 40 mm
+    beam_width: 160 mm
+    beam_depth: 320 mm
+    concrete_modulus: 10000 MPa
+    timber_modulus: 7000 MPa
+    connector_spacing: 100 mm
+    slip_modulus: 400000 N/mm
+    span: 7 m
+    moment: 30 kN*m
+    shear: 18 kN
+  expect:
+    no_warnings: true
+    results:
+      slab_width:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_factor:
+        value: 0.986096595
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_stiffness:
+        value: 8148.73531
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      concrete_top:
+        value: -4.42739994
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_bottom:
+        value: -2.95477878
+        unit: MPa
+        rel_tol: 1.0e-06
+      timber_axial:
+        value: 2.01856449
+        unit: MPa
+        rel_tol: 1.0e-06
+      timber_bending:
+        value: 4.12333923
+        unit: MPa
+        rel_tol: 1.0e-06
+      timber_shear:
+        value: 0.439135129
+        unit: MPa
+        rel_tol: 2.0e-06
+      connector_force:
+        value: 6.20103012
+        unit: kN
+        rel_tol: 1.0e-06
+      cracked_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-8401-wide
+  title: 'Beams far apart: only part of the slab counts'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, Annex
+    B and EN 1992-1-1, 5.3.2.1
+  inputs:
+    beam_spacing: 3000 mm
+    slab_thickness: 80 mm
+    beam_width: 200 mm
+    beam_depth: 400 mm
+    concrete_modulus: 31000 MPa
+    timber_modulus: 12000 MPa
+    connector_spacing: 100 mm
+    slip_modulus: 30000 N/mm
+    span: 4 m
+    moment: 60 kN*m
+    shear: 60 kN
+  expect:
+    warnings:
+    - cracked_concrete
+    results:
+      slab_width:
+        value: 1560.0
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_factor:
+        value: 0.111670691
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_stiffness:
+        value: 32025.0525
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      concrete_top:
+        value: -3.39666549
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_bottom:
+        value: 1.24969693
+        unit: MPa
+        rel_tol: 1.0e-06
+      timber_axial:
+        value: 1.67463547
+        unit: MPa
+        rel_tol: 1.0e-06
+      timber_bending:
+        value: 4.49647975
+        unit: MPa
+        rel_tol: 1.0e-06
+      timber_shear:
+        value: 0.846943948
+        unit: MPa
+        rel_tol: 2.0e-06
+      connector_force:
+        value: 13.3970838
+        unit: kN
+        rel_tol: 1.0e-06
+      cracked_depth:
+        value: 21.5169944
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8401-spacing
+  title: Spacing below the width of the beam
+  kind: reject
+  source: ''
+  inputs:
+    beam_spacing: 100 mm
+    slab_thickness: 70 mm
+    gap: 25 mm
+    beam_width: 120 mm
+    beam_depth: 280 mm
+    concrete_modulus: 31000 MPa
+    timber_modulus: 12000 MPa
+    connector_spacing: 125 mm
+    slip_modulus: 12000 N/mm
+    span: 6 m
+    moment: 28 kN*m
+    shear: 18 kN
+  expect_error: invalid_value

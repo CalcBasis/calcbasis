@@ -1,0 +1,212 @@
+calculation: mechanical/X-2302
+cases:
+- id: X-2302-V1
+  title: Feed to the decanter
+  kind: cross_check
+  source: Six balances written as a linear system and solved with numpy; contents made up in the range of butanol and water.
+  inputs:
+    feed: 100 kmol/h
+    feed_fraction: 0.3
+    feed_place: decanter
+    rich_phase: 0.5
+    lean_phase: 0.02
+    vapor_1: 0.25
+    vapor_2: 0.24
+    product_1: 0.999
+    product_2: 0.0001
+  expect:
+    no_warnings: true
+    results:
+      bottoms_1:
+        value: 30.0230253
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottoms_2:
+        value: 69.9769747
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      vapor_flow_1:
+        value: 59.9259586
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      vapor_flow_2:
+        value: 6.32973544
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      rich_flow:
+        value: 89.9489839
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      lean_flow:
+        value: 76.3067101
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      recovery_1:
+        value: 0.999766743
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_per_feed:
+        value: 0.66255694
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2302-V2
+  title: Thin feed to the water column
+  kind: cross_check
+  source: Six balances written as a linear system and solved with numpy; contents made up in the range of butanol and water.
+  inputs:
+    feed: 100 kmol/h
+    feed_fraction: 0.01
+    feed_place: column_2
+    rich_phase: 0.45
+    lean_phase: 0.02
+    vapor_1: 0.25
+    vapor_2: 0.2
+    product_1: 0.995
+    product_2: 0.0002
+  expect:
+    no_warnings: true
+    results:
+      bottoms_1:
+        value: 0.985122638
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottoms_2:
+        value: 99.0148774
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      vapor_flow_1:
+        value: 2.68445919
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      vapor_flow_2:
+        value: 5.33608095
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      rich_flow:
+        value: 3.66958183
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      lean_flow:
+        value: 4.35095832
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      recovery_1:
+        value: 0.980197025
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_per_feed:
+        value: 0.0802054014
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2302-V3
+  title: Wet solvent to the solvent column
+  kind: cross_check
+  source: Six balances written as a linear system and solved with numpy; contents made up in the range of butanol and water.
+  inputs:
+    feed: 40 kmol/h
+    feed_fraction: 0.85
+    feed_place: column_1
+    rich_phase: 0.5
+    lean_phase: 0.02
+    vapor_1: 0.3
+    vapor_2: 0.22
+    product_1: 0.999
+    product_2: 0.0001
+  expect:
+    no_warnings: true
+    results:
+      bottoms_1:
+        value: 34.0334368
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottoms_2:
+        value: 5.96656322
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      vapor_flow_1:
+        value: 14.9134248
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      vapor_flow_2:
+        value: 0.59367304
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      rich_flow:
+        value: 8.94686155
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      lean_flow:
+        value: 6.56023626
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      recovery_1:
+        value: 0.999982451
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_per_feed:
+        value: 0.387677445
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2302-B1
+  title: Pure products
+  kind: boundary
+  source: With products of 1 and 0 the bottoms are the parts of the feed.
+  inputs:
+    feed: 100 kmol/h
+    feed_fraction: 0.3
+    feed_place: decanter
+    rich_phase: 0.5
+    lean_phase: 0.02
+    vapor_1: 0.25
+    vapor_2: 0.25
+    product_1: 1
+    product_2: 0
+  expect:
+    results:
+      bottoms_1:
+        value: 30.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottoms_2:
+        value: 70.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      vapor_flow_1:
+        value: 60.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      vapor_flow_2:
+        value: 6.08695652
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      rich_flow:
+        value: 90.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      lean_flow:
+        value: 76.0869565
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      recovery_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_per_feed:
+        value: 0.660869565
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2302-R1
+  title: Vapour that does not split
+  kind: reject
+  source: A vapour richer than the rich phase condenses to one liquid.
+  inputs:
+    feed: 100 kmol/h
+    feed_fraction: 0.3
+    feed_place: decanter
+    rich_phase: 0.5
+    lean_phase: 0.02
+    vapor_1: 0.6
+    vapor_2: 0.24
+    product_1: 0.999
+    product_2: 0.0001
+  expect_error: out_of_scope

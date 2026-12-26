@@ -1,0 +1,139 @@
+calculation: mechanical/U-6303
+cases:
+- id: U-6303-V1
+  title: Data made with control by the reaction
+  kind: cross_check
+  source: Times made from τ = 60 min, other fits by numpy.
+  inputs:
+    test:
+    - time: 4.30093400 min
+      conversion: 0.2
+    - time: 9.39404008 min
+      conversion: 0.4
+    - time: 15.79162202 min
+      conversion: 0.6
+    - time: 24.91178714 min
+      conversion: 0.8
+    - time: 37.89581101 min
+      conversion: 0.95
+    size: 2 mm
+    other_size: 4 mm
+    other_time: 39.66804599 min
+    other_conversion: 0.7
+  expect:
+    no_warnings: true
+    results:
+      controlling_step:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_reaction:
+        value: 60.0
+        unit: min
+        rel_tol: 1.0e-06
+      error_reaction:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-07
+      time_film:
+        value: 34.4572952
+        unit: min
+        rel_tol: 1.0e-06
+      size_exponent:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6303-V2
+  title: Data made with control by the product layer
+  kind: cross_check
+  source: Times made from τ = 200 min.
+  inputs:
+    test:
+    - time: 2.93567439 min
+      conversion: 0.2
+    - time: 13.17280346 min
+      conversion: 0.4
+    - time: 34.26988601 min
+      conversion: 0.6
+    - time: 74.80288640 min
+      conversion: 0.8
+    - time: 138.56747150 min
+      conversion: 0.95
+  expect:
+    no_warnings: true
+    results:
+      controlling_step:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_layer:
+        value: 200.0
+        unit: min
+        rel_tol: 1.0e-06
+      error_layer:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-07
+- id: U-6303-V3
+  title: Data made with control by the film
+  kind: hand_calculation
+  source: X = t/40.
+  inputs:
+    test:
+    - time: 8.00000000 min
+      conversion: 0.2
+    - time: 16.00000000 min
+      conversion: 0.4
+    - time: 24.00000000 min
+      conversion: 0.6
+    - time: 32.00000000 min
+      conversion: 0.8
+    - time: 38.00000000 min
+      conversion: 0.95
+  expect:
+    no_warnings: true
+    results:
+      controlling_step:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_film:
+        value: 40.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-6303-B1
+  title: Two points at low conversion with scatter
+  kind: boundary
+  source: The test does not tell the steps apart.
+  inputs:
+    test:
+    - time: 1 min
+      conversion: 0.1
+    - time: 2 min
+      conversion: 0.18
+  expect:
+    warnings:
+    - not_clear
+    results:
+      controlling_step:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6303-R1
+  title: Half the data of the other size
+  kind: reject
+  source: Four values are needed.
+  inputs:
+    test:
+    - time: 8.00000000 min
+      conversion: 0.2
+    - time: 16.00000000 min
+      conversion: 0.4
+    - time: 24.00000000 min
+      conversion: 0.6
+    - time: 32.00000000 min
+      conversion: 0.8
+    - time: 38.00000000 min
+      conversion: 0.95
+    size: 2 mm
+  expect_error: missing_input

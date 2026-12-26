@@ -1,0 +1,15 @@
+---
+/** Pitched roof truss. Slots: L (span), h (height), P (load on a panel point), a (length of a panel), C (top chord), T (bottom chord), R (reaction). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 272" role="img" aria-label="A triangular wooden roof truss with six panels, loads on its joints and a support at each end.">
+  <Defs />
+  <path d="M60 180 H400 L230 80 Z M117 146 V180 M173 113 V180 M230 80 V180 M287 113 V180 M343 146 V180 M173 180 L117 146 M230 180 L173 113 M230 180 L287 113 M287 180 L343 146" fill="none" stroke="#c39a5b" stroke-width="7" stroke-linejoin="round" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="117" y1="106" x2="117" y2="140" marker-end="url(#ah)" /><line x1="173" y1="73" x2="173" y2="107" marker-end="url(#ah)" /><line x1="230" y1="40" x2="230" y2="74" marker-end="url(#ah)" /><line x1="287" y1="73" x2="287" y2="107" marker-end="url(#ah)" /><line x1="343" y1="106" x2="343" y2="140" marker-end="url(#ah)" /><line x1="60" y1="226" x2="60" y2="190" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="240" x2="400" y2="240" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="424" y1="80" x2="424" y2="180" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="48" y1="166" x2="105" y2="132" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M60 228 V246 M400 188 V246 M240 80 H430 M406 180 H430" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.P} x={238} y={54} /><Sym s={l.a} x={66} y={140} anchor="end" /><Sym s={l.C} x={318} y={120} /><Sym s={l.T} x={202} y={200} anchor="middle" /><Sym s={l.R} x={48} y={214} anchor="end" /><Sym s={l.L} x={230} y={260} anchor="middle" /><Sym s={l.h} x={432} y={134} /></g>
+  <g class="note"></g>
+</svg>

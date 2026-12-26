@@ -1,0 +1,16 @@
+---
+/** Brick wall with tie columns and bars in the joints. Slots: V (shear), L (length), h (height), bc (width of a column), As (bars in the joints). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 292" role="img" aria-label="A brick wall between two floors with tie columns at its ends and one in the middle, and horizontal bars in four joints.">
+  <Defs />
+  <rect x="90" y="50" width="280" height="144" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M90 66 H370 M90 82 H370 M90 98 H370 M90 114 H370 M90 130 H370 M90 146 H370 M90 162 H370 M90 178 H370" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="80" y="36" width="300" height="14" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="80" y="194" width="300" height="14" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="90" y="50" width="20" height="144" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="220" y="50" width="20" height="144" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="350" y="50" width="20" height="144" fill="#e4e9eb" stroke="#14232b" stroke-width="2" />
+  <path d="M94 82 H366 M94 114 H366 M94 146 H366 M94 178 H366" stroke="#2f6f8f" stroke-width="2.5" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="20" y1="43" x2="76" y2="43" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="410" y1="50" x2="410" y2="194" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="90" y1="234" x2="370" y2="234" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="220" y1="24" x2="240" y2="24" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M384 50 H416 M384 194 H416 M90 212 V240 M370 212 V240 M220 18 V34 M240 18 V34 M170 146 L190 268" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.V} x={28} y={30} /><Sym s={l.L} x={270} y={252} anchor="middle" /><Sym s={l.h} x={418} y={127} /><Sym s={l.bc} x={248} y={28} /><Sym s={l.As} x={186} y={282} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

@@ -1,0 +1,403 @@
+calculation: mechanical/J-4409
+cases:
+- id: J-4409-V1
+  title: Wall of 240 mm with pilasters of 370 by 250 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 11.1.3 and 11.1.4;
+    GB 50003-2011, D.0.1
+  inputs:
+    force: 400 kN
+    side: wall
+    flange_width: 2400 mm
+    wall_thickness: 240 mm
+    pilaster_width: 370 mm
+    projection: 250 mm
+    faces: one
+    effective_height: 4.8 m
+    strength: 1.3 MPa
+    new_strength: 1.69 MPa
+    masonry: fired_brick
+    mortar: M5_or_more
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.565239423
+        unit: '1'
+        rel_tol: 2.0e-05
+      resistance:
+        value: 707.664724
+        unit: kN
+        rel_tol: 2.0e-05
+      slenderness:
+        value: 12.5126684
+        unit: '1'
+        rel_tol: 2.0e-05
+      old_slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.809814758
+        unit: '1'
+        rel_tol: 2.0e-05
+      equivalent_thickness:
+        value: 383.611222
+        unit: mm
+        rel_tol: 2.0e-05
+      centroid:
+        value: 153.900524
+        unit: mm
+        rel_tol: 2.0e-05
+      old_area:
+        value: 576000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      new_area:
+        value: 92500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-4409-eccentric
+  title: Load beside the axis, on the side of the wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 11.1.3 and 11.1.4;
+    GB 50003-2011, D.0.1
+  inputs:
+    force: 250 kN
+    eccentricity: 40 mm
+    side: wall
+    flange_width: 2400 mm
+    wall_thickness: 240 mm
+    pilaster_width: 370 mm
+    projection: 250 mm
+    faces: one
+    effective_height: 4.8 m
+    strength: 1.3 MPa
+    new_strength: 1.69 MPa
+    masonry: fired_brick
+    mortar: M5_or_more
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.490758491
+        unit: '1'
+        rel_tol: 2.0e-05
+      resistance:
+        value: 509.415537
+        unit: kN
+        rel_tol: 2.0e-05
+      slenderness:
+        value: 12.5126684
+        unit: '1'
+        rel_tol: 2.0e-05
+      old_slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.582948684
+        unit: '1'
+        rel_tol: 2.0e-05
+      equivalent_thickness:
+        value: 383.611222
+        unit: mm
+        rel_tol: 2.0e-05
+      centroid:
+        value: 153.900524
+        unit: mm
+        rel_tol: 2.0e-05
+      old_area:
+        value: 576000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      new_area:
+        value: 92500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-4409-pilaster
+  title: Beam that rests on the pilaster
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 11.1.3 and 11.1.4;
+    GB 50003-2011, D.0.1
+  inputs:
+    force: 250 kN
+    eccentricity: 100 mm
+    side: pilaster
+    flange_width: 2400 mm
+    wall_thickness: 240 mm
+    pilaster_width: 370 mm
+    projection: 250 mm
+    faces: one
+    effective_height: 4.8 m
+    strength: 1.3 MPa
+    new_strength: 1.69 MPa
+    masonry: fired_brick
+    mortar: M5_or_more
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.836958483
+        unit: '1'
+        rel_tol: 2.0e-05
+      resistance:
+        value: 298.700599
+        unit: kN
+        rel_tol: 2.0e-05
+      slenderness:
+        value: 12.5126684
+        unit: '1'
+        rel_tol: 2.0e-05
+      old_slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.341817452
+        unit: '1'
+        rel_tol: 2.0e-05
+      equivalent_thickness:
+        value: 383.611222
+        unit: mm
+        rel_tol: 2.0e-05
+      centroid:
+        value: 153.900524
+        unit: mm
+        rel_tol: 2.0e-05
+      old_area:
+        value: 576000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      new_area:
+        value: 92500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-4409-both
+  title: Pilasters on both faces of a block wall, mortar M2.5
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 11.1.3 and 11.1.4;
+    GB 50003-2011, D.0.1
+  inputs:
+    force: 300 kN
+    eccentricity: 20 mm
+    side: wall
+    flange_width: 2000 mm
+    wall_thickness: 190 mm
+    pilaster_width: 390 mm
+    projection: 200 mm
+    faces: both
+    effective_height: 4.5 m
+    strength: 1.5 MPa
+    new_strength: 1.9 MPa
+    masonry: concrete_brick_or_block
+    mortar: M2.5
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.552588292
+        unit: '1'
+        rel_tol: 2.0e-05
+      resistance:
+        value: 542.899668
+        unit: kN
+        rel_tol: 2.0e-05
+      slenderness:
+        value: 10.8009359
+        unit: '1'
+        rel_tol: 2.0e-05
+      old_slenderness:
+        value: 23.6842105
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.672638106
+        unit: '1'
+        rel_tol: 2.0e-05
+      equivalent_thickness:
+        value: 416.630563
+        unit: mm
+        rel_tol: 2.0e-05
+      centroid:
+        value: 295.0
+        unit: mm
+        rel_tol: 2.0e-05
+      old_area:
+        value: 380000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      new_area:
+        value: 156000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-4409-full
+  title: 'Pilaster as wide as the wall: a thicker wall'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 11.1.3 and 11.1.4;
+    GB 50003-2011, D.0.1
+  inputs:
+    force: 300 kN
+    side: wall
+    flange_width: 1000 mm
+    wall_thickness: 240 mm
+    pilaster_width: 1000 mm
+    projection: 120 mm
+    faces: one
+    effective_height: 3.6 m
+    strength: 1.3 MPa
+    new_strength: 1.5 MPa
+    masonry: fired_brick
+    mortar: M5_or_more
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.75456517
+        unit: '1'
+        rel_tol: 2.0e-05
+      resistance:
+        value: 397.579973
+        unit: kN
+        rel_tol: 2.0e-05
+      slenderness:
+        value: 9.89744273
+        unit: '1'
+        rel_tol: 2.0e-05
+      old_slenderness:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.871885906
+        unit: '1'
+        rel_tol: 2.0e-05
+      equivalent_thickness:
+        value: 363.730319
+        unit: mm
+        rel_tol: 2.0e-05
+      centroid:
+        value: 180.0
+        unit: mm
+        rel_tol: 2.0e-05
+      old_area:
+        value: 240000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      new_area:
+        value: 120000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-4409-over
+  title: Force beyond the resistance
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 11.1.3 and 11.1.4;
+    GB 50003-2011, D.0.1
+  inputs:
+    force: 1500 kN
+    side: wall
+    flange_width: 2400 mm
+    wall_thickness: 240 mm
+    pilaster_width: 370 mm
+    projection: 250 mm
+    faces: one
+    effective_height: 4.8 m
+    strength: 1.3 MPa
+    new_strength: 1.69 MPa
+    masonry: fired_brick
+    mortar: M5_or_more
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 2.11964783
+        unit: '1'
+        rel_tol: 2.0e-05
+      resistance:
+        value: 707.664724
+        unit: kN
+        rel_tol: 2.0e-05
+      slenderness:
+        value: 12.5126684
+        unit: '1'
+        rel_tol: 2.0e-05
+      old_slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.809814758
+        unit: '1'
+        rel_tol: 2.0e-05
+      equivalent_thickness:
+        value: 383.611222
+        unit: mm
+        rel_tol: 2.0e-05
+      centroid:
+        value: 153.900524
+        unit: mm
+        rel_tol: 2.0e-05
+      old_area:
+        value: 576000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      new_area:
+        value: 92500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-4409-far
+  title: Eccentricity above 0.6·y
+  kind: reject
+  source: GB 50003, 5.1.5.
+  inputs:
+    force: 400 kN
+    eccentricity: 120 mm
+    side: wall
+    flange_width: 2400 mm
+    wall_thickness: 240 mm
+    pilaster_width: 370 mm
+    projection: 250 mm
+    faces: one
+    effective_height: 4.8 m
+    strength: 1.3 MPa
+    new_strength: 1.69 MPa
+    masonry: fired_brick
+    mortar: M5_or_more
+  expect_error: out_of_scope
+- id: J-4409-wide
+  title: Pilaster wider than its wall
+  kind: reject
+  source: ''
+  inputs:
+    force: 400 kN
+    side: wall
+    flange_width: 2400 mm
+    wall_thickness: 240 mm
+    pilaster_width: 2600 mm
+    projection: 250 mm
+    faces: one
+    effective_height: 4.8 m
+    strength: 1.3 MPa
+    new_strength: 1.69 MPa
+    masonry: fired_brick
+    mortar: M5_or_more
+  expect_error: invalid_value
+- id: J-4409-fresh
+  title: Mortar that has not hardened
+  kind: reject
+  source: ''
+  inputs:
+    force: 400 kN
+    side: wall
+    flange_width: 2400 mm
+    wall_thickness: 240 mm
+    pilaster_width: 370 mm
+    projection: 250 mm
+    faces: one
+    effective_height: 4.8 m
+    strength: 1.3 MPa
+    new_strength: 1.69 MPa
+    masonry: fired_brick
+    mortar: fresh
+  expect_error: out_of_scope

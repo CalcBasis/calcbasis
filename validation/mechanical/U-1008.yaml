@@ -1,0 +1,96 @@
+calculation: mechanical/U-1008
+cases:
+- id: U-1008-V1
+  title: Two streams
+  kind: hand_calculation
+  source: 6 kmol/h of A and 4.5 kmol/h of B in 3 m³/h; (2·20 + 50)/3 = 30 °C.
+  inputs:
+    streams: &id001
+    - flow: 2 m**3/h
+      concentration_a: 3 mol/L
+      temperature: 20 degC
+    - flow: 1 m**3/h
+      concentration_a: 0 mol/L
+      concentration_b: 4.5 mol/L
+      temperature: 50 degC
+  expect:
+    warnings:
+    - b_limits
+    results:
+      flow:
+        value: 3.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      concentration_a:
+        value: 2.0
+        unit: mol/L
+        rel_tol: 1.0e-06
+      concentration_b:
+        value: 1.5
+        unit: mol/L
+        rel_tol: 1.0e-06
+      molar_a:
+        value: 6.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      molar_b:
+        value: 4.5
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_conversion:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-1008-V2
+  title: Enough B
+  kind: hand_calculation
+  source: 0.5 mole of B per mole of A is needed, 0.75 are there.
+  inputs:
+    streams: *id001
+    reactant_coefficient: 0.5
+  expect:
+    no_warnings: true
+    results:
+      highest_conversion:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1008-B1
+  title: One stream without B
+  kind: boundary
+  source: Nothing changes.
+  inputs:
+    streams:
+    - flow: 1 m**3/h
+      concentration_a: 2 mol/L
+  expect:
+    results:
+      concentration_a:
+        value: 2.0
+        unit: mol/L
+        rel_tol: 1.0e-06
+      concentration_b:
+        value: 0.0
+        unit: mol/L
+        abs_tol: 1.0e-09
+      temperature:
+        value: 25.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-1008-R1
+  title: No A
+  kind: reject
+  source: The key reactant is missing.
+  inputs:
+    streams:
+    - flow: 1 m**3/h
+      concentration_a: 0 mol/L
+  expect_error: invalid_value

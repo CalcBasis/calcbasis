@@ -1,0 +1,172 @@
+calculation: mechanical/X-7107
+cases:
+- id: X-7107-P1
+  title: Air, saturated vapour, sharp split
+  kind: published
+  source: 'Thesis of Halvorsen, chapter 2, nitrogen and oxygen with a volatility of 3.89: 0.346 per mole of feed.'
+  inputs:
+    relative_volatility: 3.89
+    feed_fraction: 0.8
+    feed_quality: 0
+  expect:
+    no_warnings: true
+    results:
+      bottom_vapor:
+        value: 0.346
+        unit: kmol/h
+        rel_tol: 0.002
+- id: X-7107-P2
+  title: Air, some oxygen in the nitrogen
+  kind: published
+  source: 'Thesis of Halvorsen, chapter 2, nitrogen and oxygen with a volatility of 3.89: 95.96 % of the oxygen in the bottoms,
+    0.332 per mole of feed.'
+  inputs:
+    relative_volatility: 3.89
+    feed_fraction: 0.8
+    feed_quality: 0
+    heavy_recovery: 0.0404
+  expect:
+    no_warnings: true
+    results:
+      bottom_vapor:
+        value: 0.332
+        unit: kmol/h
+        rel_tol: 0.002
+      distillate:
+        value: 0.808
+        unit: kmol/h
+        rel_tol: 0.001
+- id: X-7107-P3
+  title: Boiling feed, sharp split
+  kind: published
+  source: 'Thesis of Halvorsen, chapter 2, nitrogen and oxygen with a volatility of 3.89: 0.346 + 0.808 = 1.154 per mole
+    of feed.'
+  inputs:
+    relative_volatility: 3.89
+    feed_fraction: 0.808
+  expect:
+    no_warnings: true
+    results:
+      top_vapor:
+        value: 1.154
+        unit: kmol/h
+        rel_tol: 0.001
+- id: X-7107-V1
+  title: Partly vaporized feed
+  kind: cross_check
+  source: Least reflux from the crossing of the feed line with the equilibrium curve (McCabe-Thiele), found with scipy's
+    brentq.
+  inputs:
+    relative_volatility: 2.4
+    feed_fraction: 0.45
+    feed_quality: 0.6
+    light_recovery: 0.98
+    heavy_recovery: 0.03
+    feed_flow: 200 kmol/h
+    latent_heat: 32000 kJ/kmol
+  expect:
+    no_warnings: true
+    results:
+      distillate:
+        value: 91.5
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      top_vapor:
+        value: 255.623845
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottom_vapor:
+        value: 175.623845
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 1.79370322
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_fraction:
+        value: 0.963934426
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottoms_fraction:
+        value: 0.0165898618
+        unit: '1'
+        rel_tol: 1.0e-06
+      reboiler_duty:
+        value: 1561.10084
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-7107-V2
+  title: Cold feed, close boiling
+  kind: cross_check
+  source: As V1.
+  inputs:
+    relative_volatility: 1.3
+    feed_fraction: 0.3
+    feed_quality: 1.2
+    light_recovery: 0.95
+    heavy_recovery: 0.01
+  expect:
+    no_warnings: true
+    results:
+      top_vapor:
+        value: 3.29501337
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottom_vapor:
+        value: 3.49501337
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 10.2842924
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7107-B1
+  title: Boiling feed and sharp split
+  kind: boundary
+  source: V_T = F/(α − 1) + D with α = 2.
+  inputs:
+    relative_volatility: 2
+    feed_fraction: 0.5
+  expect:
+    results:
+      top_vapor:
+        value: 1.5
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottom_vapor:
+        value: 1.5
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_fraction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottoms_fraction:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: X-7107-R1
+  title: Hardly any separation
+  kind: reject
+  source: One stage at the feed is enough.
+  inputs:
+    relative_volatility: 5
+    feed_fraction: 0.5
+    feed_quality: 0.5
+    light_recovery: 0.55
+    heavy_recovery: 0.5
+  expect_error: out_of_scope
+- id: X-7107-R2
+  title: Recoveries exchanged
+  kind: reject
+  source: The light component goes to the top.
+  inputs:
+    relative_volatility: 2
+    feed_fraction: 0.5
+    light_recovery: 0.1
+    heavy_recovery: 0.9
+  expect_error: invalid_value

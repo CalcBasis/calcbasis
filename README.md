@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,934** in total: 5,259 open source, 675 closed source in the hosted service |
-| **Verification cases** | **36,025**: 2,495 from published literature, 13,602 hand calculations, 2,887 cross-checks, 7,600 boundary and 9,441 reject cases |
+| **Calculations** | **6,045** in total: 5,370 open source, 675 closed source in the hosted service |
+| **Verification cases** | **36,861**: 2,544 from published literature, 13,921 hand calculations, 2,944 cross-checks, 7,790 boundary and 9,662 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -582,7 +582,7 @@ complete circuits follow.
 </details>
 
 <details>
-<summary><b>🧪 Process vessel sizing</b> · 110 open, 9 hosted, more being added</summary>
+<summary><b>🧪 Process vessel sizing</b> · 121 open, 9 hosted, more being added</summary>
 
 <br>
 
@@ -595,8 +595,8 @@ complete circuits follow.
 | [Cyclones](https://calcbasis.com/calculations/mechanical/cyclones/) | 4 | – |
 | [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 6 | – |
 | [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 8 | – |
-| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 15 | 1 |
-| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 14 | 1 |
+| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 20 | 1 |
+| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 20 | 1 |
 | [Distillation and absorption stages](https://calcbasis.com/calculations/mechanical/distillation-absorption/) | 4 | – |
 | [Settling, centrifuges and filters](https://calcbasis.com/calculations/mechanical/settling-filtration/) | 6 | – |
 
@@ -650,77 +650,91 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🗼 Distillation and absorption</b> · 72 open, more being added</summary>
+<summary><b>🗼 Distillation and absorption</b> · 117 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 17 |
-| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 20 |
-| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 15 |
-| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 11 |
-| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 9 |
+| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 21 |
+| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 31 |
+| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 22 |
+| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 25 |
+| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 18 |
 
 Properties: vapour pressure and heat of vaporization from the critical point, liquid density at another temperature,
-density and viscosity of a liquid mixture, diffusivity in gases and liquids, Peng-Robinson and Soave-Redlich-Kwong.
-Vapour-liquid equilibrium: Antoine constants, vapour pressure from two or three boiling points, activity coefficients
-by Margules, van Laar, Wilson and NRTL, boiling curves with x-y data, binary azeotropes, bubble and dew points,
-flashes with and without heat, Henry's law and its units. Distillation: balances and feed condition, several feeds and
-side draws, partial condenser and cold reflux, actual trays with the Murphree efficiency, least reflux with a tangent
-pinch, order of columns, batch columns with constant or rising reflux, their heat and time, simple, vacuum and
-molecular distillation, live steam, the products of an existing column, the split of a feed with many components,
-solvent swaps, pressure swing, steam distillation. Absorption: the loop of absorber and stripper, concentrated gases
-and curved equilibrium, warming by the heat of absorption, recirculated liquid, solvent losses, two-film theory,
+density and viscosity of a liquid mixture, diffusivity in gases and liquids at any state, Peng-Robinson and
+Soave-Redlich-Kwong. Vapour-liquid equilibrium: Antoine constants, vapour pressure from two or three boiling points,
+activity coefficients by Margules, van Laar, Wilson and NRTL, constants from infinite dilution, a consistency test of
+data, boiling curves with x-y data, binary azeotropes, bubble and dew points, also with free water, flashes with and
+without heat, Henry's law and its units. Distillation: balances and feed condition, several feeds and side draws,
+partial condenser and cold reflux, actual trays with the Murphree efficiency, least reflux with a tangent pinch, stages
+in closed form and for traces, columns with one section only, the reflux with the least cost, order of columns, batch
+columns with constant or rising reflux, their heat, time and yearly output, total reflux in cycles, simple, vacuum and
+molecular distillation, carrier gas, two columns with a decanter, extractive distillation, live steam, the products of
+an existing column, the split of a feed with many components, solvent swaps, pressure swing, steam distillation.
+Absorption: the loop of absorber and stripper, concentrated gases and curved equilibrium, warming by the heat of
+absorption, recirculated liquid, solvent losses, parallel flow, two towers in series, several components in lean oil,
+bubble columns and spray towers, carbon dioxide in caustic soda, two-film, penetration and surface renewal theory,
 diffusion through a stagnant film, the analogy with heat transfer, forms of the mass transfer coefficient, transfer
 units from a column test, the Hatta number, the enhancement factor and slow reactions in the bulk. Amine circulation,
-lean and rich exchanger and reboiler duty, glycol regeneration, saturation of flue gas, alkali of acid gas scrubbers,
-limestone scrubbers with gypsum and tower size, air stripping of water and its off-gas, condenser and reboiler duties,
-heat balance with feed preheating, column pressure from the coolant, vapour recompression, vent losses, the least work
-of a separation, tests at total reflux, tray temperatures corrected for pressure, fouling and flooding seen from the
-pressure loss. Trays and packings: efficiency of absorber trays, point and tray efficiency, hold-up, loading,
-flooding, pressure loss and transfer units by Billet and Schultes, operating range. More hydraulics are listed under
-process vessel sizing.
+usual strength and loading, lean and rich exchanger and reboiler duty, water content of natural gas, dew point,
+circulation, stages and regeneration of triethylene glycol, physical solvents with flash stages, saturation of flue
+gas, alkali of acid gas scrubbers, limestone scrubbers with gypsum and tower size, scrubbers with ammonia or soda,
+absorption of organic vapours, ammonia in water, air stripping in packed and tray towers and its off-gas, steam
+stripping, oxygen out of water by vacuum or nitrogen, condenser and reboiler duties, heat balance with feed preheating,
+column pressure from the coolant, vapour recompression, two columns that share their heat, intermediate reboilers and
+condensers, vent losses, load of the vacuum system, reflux by gravity, start-up time, the least vapour of a binary
+column, the least work of a separation, tests at total reflux, measured data fitted to the balances, products after a
+change of operation, the tray for temperature control, tray temperatures corrected for pressure, fouling and flooding
+seen from the pressure loss. Trays and packings: diameter with foaming and hole area, sections of two diameters,
+efficiency of absorber trays, point and tray efficiency, hold-up, loading, flooding, pressure loss and transfer units
+by Billet and Schultes, wetted area and coefficients by Onda, three flooding methods side by side, pressure over
+several beds, uneven liquid, chimney trays, gas distributors, layout of valves, two-pass trays, drain holes, operating
+range. More hydraulics are listed under process vessel sizing.
 
 </details>
 
 <details>
-<summary><b>⚗️ Chemical reactors</b> · 116 open, more being added</summary>
+<summary><b>⚗️ Chemical reactors</b> · 152 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Stoichiometry of reactors](https://calcbasis.com/calculations/mechanical/reaction-stoichiometry/) | 6 |
-| [Reaction rates and space velocity](https://calcbasis.com/calculations/mechanical/reaction-kinetics/) | 12 |
-| [Reaction heat and equilibrium](https://calcbasis.com/calculations/mechanical/reaction-heat/) | 11 |
-| [Ideal reactors](https://calcbasis.com/calculations/mechanical/ideal-reactors/) | 17 |
-| [Heat and temperature of reactors](https://calcbasis.com/calculations/mechanical/reactor-heat/) | 14 |
-| [Residence time and real reactors](https://calcbasis.com/calculations/mechanical/residence-time/) | 8 |
-| [Catalyst particles and beds](https://calcbasis.com/calculations/mechanical/catalyst-particles/) | 11 |
+| [Stoichiometry of reactors](https://calcbasis.com/calculations/mechanical/reaction-stoichiometry/) | 10 |
+| [Reaction rates and space velocity](https://calcbasis.com/calculations/mechanical/reaction-kinetics/) | 17 |
+| [Reaction heat and equilibrium](https://calcbasis.com/calculations/mechanical/reaction-heat/) | 14 |
+| [Ideal reactors](https://calcbasis.com/calculations/mechanical/ideal-reactors/) | 20 |
+| [Heat and temperature of reactors](https://calcbasis.com/calculations/mechanical/reactor-heat/) | 15 |
+| [Residence time and real reactors](https://calcbasis.com/calculations/mechanical/residence-time/) | 11 |
+| [Catalyst particles and beds](https://calcbasis.com/calculations/mechanical/catalyst-particles/) | 17 |
 | [Reaction safety](https://calcbasis.com/calculations/mechanical/reaction-safety/) | 11 |
-| [Reactors for waste gas and water](https://calcbasis.com/calculations/mechanical/treatment-reactors/) | 8 |
-| [Gas-solid and slurry reactors](https://calcbasis.com/calculations/mechanical/multiphase-reactors/) | 6 |
+| [Reactors for waste gas and water](https://calcbasis.com/calculations/mechanical/treatment-reactors/) | 13 |
+| [Gas-liquid, gas-solid and slurry reactors](https://calcbasis.com/calculations/mechanical/multiphase-reactors/) | 12 |
 | [Polymerization](https://calcbasis.com/calculations/mechanical/polymer-reactors/) | 7 |
 | [Electrochemical reactors](https://calcbasis.com/calculations/mechanical/electrochemical-reactors/) | 5 |
 
 Stoichiometry: conversion, yield and selectivity, limiting reactant, composition with change of volume, several
-reactions at once, recycle with purge, raw material for a yearly output. Heat and equilibrium: heat of reaction and
-equilibrium constants from the NASA gas data, adiabatic temperature rise, equilibrium conversion, water-gas shift.
-Rates: Arrhenius equation, order from tests with one or several reactants, units of rate constants, half-life,
-adsorption on a catalyst, loss of activity, approach to equilibrium, space velocity. Reactors: batch and its best time,
-semi-batch, stirred tanks alone and in series with their best sizes, start-up, plug flow also for gases that swell,
-laminar flow, recycle, sizes from measured rates, tubes, packed beds with pressure drop, series and parallel reactions.
-Temperature: cooling duty, adiabatic and cooled reactors, several steady states and their stability, beds with cooling
-or cold gas in between, best temperature, dosing limited by the cooling, reflux and loop cooling, scale-up. Real
-reactors: tracer tests with a pulse or a step, residence time distribution, tanks in series, axial dispersion, bypass
-and dead zones. Catalyst particles: effective diffusivity, Thiele modulus and effectiveness factor, apparent activation
-energy, Weisz-Prater and Mears criteria, mass transfer, proportions of a bed, coke burn-off. Solids and slurries:
-shrinking core and shrinking particle, mixed sizes, bubbles in fluidized beds, slurry reactors, hydrogenation. Safety:
-highest temperature after loss of cooling, time to maximum rate, severity grades and hazard classes, critical
-temperature and size by Semenov and Frank-Kamenetskii, phi factor, time left to act, quench and quench tank. Waste gas
-and water: SCR and SNCR against NOx, thermal and catalytic incinerators, explosive limit of waste gas, disinfection
-contact time. Polymers: Carothers equation, gel point, radical polymerization, initiator half-life, copolymer
+reactions at once, recycle with purge, raw material for a yearly output, independent reactions, mixing of feeds. Heat
+and equilibrium: heat of reaction and equilibrium constants from the NASA gas data, adiabatic temperature rise,
+equilibrium conversion, water-gas shift, sulfur dioxide oxidation, carbon formation. Rates: Arrhenius equation, order
+from tests with one or several reactants, Kissinger evaluation of DSC peaks, units of rate constants, half-life, enzyme
+and autocatalytic reactions, adsorption on a catalyst, loss of activity, approach to equilibrium, space velocity.
+Reactors: batch and its best time, semi-batch, stirred tanks alone and in series with their best sizes, start-up, plug
+flow also for gases that swell, laminar flow, recycle, sizes from measured rates, tubes, packed beds with pressure drop,
+series and parallel reactions. Temperature: cooling duty, adiabatic and cooled reactors, several steady states and their
+stability, beds with cooling or cold gas in between, best temperature, dosing limited by the cooling, reflux and loop
+cooling, scale-up. Real reactors: tracer tests with a pulse or a step, residence time distribution, tanks in series,
+axial dispersion, bypass and dead zones, segregation model, mixing time. Catalyst particles: effective diffusivity,
+Thiele modulus and effectiveness factor, apparent activation energy, Weisz-Prater and Mears criteria, mass transfer,
+proportions of a bed, dilution with inert packing, honeycombs, moving beds and risers, coke burn-off. Solids and
+slurries: shrinking core and shrinking particle, mixed sizes, limestone calcination, bubbles and conversion in fluidized
+beds, bubble columns, three-phase beds, slurry reactors, hydrogenation. Safety: highest temperature after loss of
+cooling, time to maximum rate, severity grades and hazard classes, critical temperature and size by Semenov and
+Frank-Kamenetskii, phi factor, time left to act, quench and quench tank. Waste gas and water: SCR and SNCR against NOx,
+thermal and catalytic incinerators, explosive limit of waste gas, disinfection contact time, ultraviolet and
+photochemical reactors. Polymers: Carothers equation, gel point, radical polymerization, initiator half-life, copolymer
 composition, heat. Electrolysis: law of Faraday, limiting current, recirculated tank, cell voltage, size of a plant.
 
 </details>
@@ -899,38 +913,42 @@ compression from test data or in small steps with an equation of state, and the 
 </details>
 
 <details>
-<summary><b>🧱 Masonry and timber structures</b> · 148 open, more being added</summary>
+<summary><b>🧱 Masonry and timber structures</b> · 238 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Strength and stiffness of masonry](https://calcbasis.com/calculations/mechanical/masonry-material/) | 10 |
-| [Masonry buildings: scheme and slenderness](https://calcbasis.com/calculations/mechanical/masonry-buildings/) | 9 |
-| [Strength checks of plain masonry](https://calcbasis.com/calculations/mechanical/masonry-strength-checks/) | 8 |
-| [Lintels, cantilevers and canopies in masonry](https://calcbasis.com/calculations/mechanical/masonry-lintels/) | 5 |
-| [Composite and reinforced masonry](https://calcbasis.com/calculations/mechanical/masonry-reinforced/) | 4 |
-| [Masonry walls to Eurocode 6](https://calcbasis.com/calculations/mechanical/masonry-eurocode/) | 6 |
+| [Strength and stiffness of masonry](https://calcbasis.com/calculations/mechanical/masonry-material/) | 15 |
+| [Masonry buildings: scheme and slenderness](https://calcbasis.com/calculations/mechanical/masonry-buildings/) | 10 |
+| [Strength checks of plain masonry](https://calcbasis.com/calculations/mechanical/masonry-strength-checks/) | 11 |
+| [Lintels, cantilevers and canopies in masonry](https://calcbasis.com/calculations/mechanical/masonry-lintels/) | 10 |
+| [Composite and reinforced masonry](https://calcbasis.com/calculations/mechanical/masonry-reinforced/) | 11 |
+| [Masonry walls to Eurocode 6](https://calcbasis.com/calculations/mechanical/masonry-eurocode/) | 13 |
 | [Masonry walls to IS 1905](https://calcbasis.com/calculations/mechanical/masonry-india/) | 2 |
-| [Timber strengths and factors](https://calcbasis.com/calculations/mechanical/timber-material/) | 9 |
-| [Timber members](https://calcbasis.com/calculations/mechanical/timber-members/) | 20 |
-| [Timber joints to the Chinese code](https://calcbasis.com/calculations/mechanical/timber-joints/) | 13 |
-| [Timber joints to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-joints-en/) | 12 |
-| [Timber floors, walls and bracing to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-systems-en/) | 6 |
-| [Timber in fire](https://calcbasis.com/calculations/mechanical/timber-fire/) | 6 |
+| [Masonry buildings in earthquakes (GB/T 50011)](https://calcbasis.com/calculations/mechanical/masonry-seismic/) | 6 |
+| [Strengthening of masonry (GB 50702)](https://calcbasis.com/calculations/mechanical/masonry-strengthening/) | 11 |
+| [Timber strengths and factors](https://calcbasis.com/calculations/mechanical/timber-material/) | 10 |
+| [Timber members](https://calcbasis.com/calculations/mechanical/timber-members/) | 31 |
+| [Timber joints to the Chinese code](https://calcbasis.com/calculations/mechanical/timber-joints/) | 18 |
+| [Timber joints to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-joints-en/) | 16 |
+| [Timber floors, walls and bracing to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-systems-en/) | 14 |
+| [Timber in fire](https://calcbasis.com/calculations/mechanical/timber-fire/) | 9 |
 | [Light timber frames and cross-laminated timber](https://calcbasis.com/calculations/mechanical/timber-systems/) | 15 |
-| [Timber to the Indian code IS 883](https://calcbasis.com/calculations/mechanical/timber-india/) | 8 |
-| [Timber to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-nds/) | 6 |
-| [Timber joints to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-joints-nds/) | 5 |
-| [Timber walls and diaphragms to the American SDPWS](https://calcbasis.com/calculations/mechanical/timber-systems-us/) | 4 |
+| [Timber to the Indian code IS 883](https://calcbasis.com/calculations/mechanical/timber-india/) | 15 |
+| [Timber to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-nds/) | 10 |
+| [Timber joints to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-joints-nds/) | 6 |
+| [Timber walls and diaphragms to the American SDPWS](https://calcbasis.com/calculations/mechanical/timber-systems-us/) | 5 |
 
 Masonry to the Chinese code GB 50003, Eurocode 6 and the Indian code IS 1905: design strengths with their factors, the
 scheme of a building, slenderness, members under central, eccentric and local load, shear and bending, lintels,
-cantilevers and canopies, reinforced blockwork, walls under wind and basement walls. Timber to the Chinese code GB
-50005, Eurocode 5, the Indian code IS 883 and the American standards NDS, SDPWS and FDS: design strengths with load
-duration, moisture and size, beams, ties, columns, purlins, box and spaced columns, notches and deflection, joints
-with steps, nails, screws, bolts, dowels, staples and truss plates, light timber floors, roofs and shear walls,
-cross-laminated timber, vibration, fire and earthquake.
+wall beams, cantilevers and canopies, reinforced brickwork and blockwork, walls under wind, basement walls, masonry
+buildings in earthquakes to GB/T 50011 and the strengthening of old masonry to GB 50702 and JGJ 116. Timber to the Chinese code GB
+50005 and its glulam code GB/T 50708, Eurocode 5, the Indian code IS 883 and the American standards NDS, SDPWS and FDS: design strengths with load
+duration, moisture and size, beams, curved and tapered glulam, I-joists, ties, columns, purlins, box, built-up and
+spaced columns, notches and deflection, joints with steps, nails, screws, bolts, dowels, rings, staples and truss
+plates, frame corners, flitch beams, glued thin-webbed beams and stressed-skin panels, timber-concrete floors, light
+timber floors, roofs and shear walls, cross-laminated timber, vibration, fire and earthquake.
 
 </details>
 
@@ -1180,7 +1198,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 5,259 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,370 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

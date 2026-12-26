@@ -1,0 +1,96 @@
+calculation: mechanical/U-2204
+cases:
+- id: U-2204-V1
+  title: Two years, first order decay
+  kind: hand_calculation
+  source: 'exp(0.8) = 2.2255 times the fresh mass; start: 1 − 0.1^2.2255.'
+  inputs:
+    fresh_mass: 1000 kg
+    conversion: 0.9
+    decay_constant: 5e-5 1/h
+    run_time: 16000 h
+  expect:
+    no_warnings: true
+    results:
+      charge_result:
+        value: 2225.54093
+        unit: kg
+        rel_tol: 1.0e-06
+      activity_end:
+        value: 0.449328964
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_start:
+        value: 0.994050793
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_use:
+        value: 1112.77046
+        unit: kg
+        rel_tol: 1.0e-06
+      decay_time:
+        value: 20000.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: U-2204-V2
+  title: Second order decay, charge given
+  kind: hand_calculation
+  source: Activity 0.5 after 1/k_d.
+  inputs:
+    fresh_mass: 1000 kg
+    charge: 2000 kg
+    decay_constant: 1e-4 1/h
+    activity_order: 2
+  expect:
+    no_warnings: true
+    results:
+      time_result:
+        value: 10000.0
+        unit: h
+        rel_tol: 1.0e-06
+      activity_end:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_use:
+        value: 1600.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: U-2204-B1
+  title: Constant loss of activity
+  kind: boundary
+  source: 'Order 0: 1 − 0.25 = 0.75 after a quarter of the life.'
+  inputs:
+    fresh_mass: 750 kg
+    run_time: 2500 h
+    decay_constant: 1e-4 1/h
+    activity_order: 0
+  expect:
+    results:
+      charge_result:
+        value: 1000.0
+        unit: kg
+        rel_tol: 1.0e-06
+      activity_end:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2204-R1
+  title: Charge too small
+  kind: reject
+  source: Not enough even when fresh.
+  inputs:
+    fresh_mass: 1000 kg
+    charge: 900 kg
+    decay_constant: 1e-4 1/h
+  expect_error: out_of_scope
+- id: U-2204-R2
+  title: Dead before the end
+  kind: reject
+  source: Order 0 ends after 10,000 h.
+  inputs:
+    fresh_mass: 750 kg
+    run_time: 12000 h
+    decay_constant: 1e-4 1/h
+    activity_order: 0
+  expect_error: out_of_scope

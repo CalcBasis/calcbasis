@@ -1,0 +1,115 @@
+calculation: mechanical/X-4010
+cases:
+- id: X-4010-V1
+  title: Vacuum column with three beds
+  kind: cross_check
+  source: dp/dh = g·P/p integrated down each bed with scipy's solve_ivp.
+  inputs:
+    top_pressure: 5 kPa
+    beds:
+    - height: 4 m
+      gradient: 150 Pa/m
+      reference_pressure: 5 kPa
+      internals_loss: 100 Pa
+    - height: 6 m
+      gradient: 180 Pa/m
+      reference_pressure: 5.7 kPa
+      internals_loss: 120 Pa
+    - height: 3 m
+      gradient: 90 Pa/m
+      reference_pressure: 7 kPa
+      internals_loss: 0 Pa
+  expect:
+    no_warnings: true
+    results:
+      bottom_pressure:
+        value: 7.05902209
+        unit: kPa
+        rel_tol: 1.0e-07
+      total_loss:
+        value: 2.05902209
+        unit: kPa
+        rel_tol: 1.0e-06
+      packing_loss:
+        value: 1.83902209
+        unit: kPa
+        rel_tol: 1.0e-06
+      simple_loss:
+        value: 2.17
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 1.41180442
+        unit: '1'
+        rel_tol: 1.0e-07
+      pressure_1:
+        value: 5.66776436
+        unit: kPa
+        rel_tol: 1.0e-07
+      pressure_2:
+        value: 6.78599977
+        unit: kPa
+        rel_tol: 1.0e-07
+      pressure_3:
+        value: 7.05902209
+        unit: kPa
+        rel_tol: 1.0e-07
+- id: X-4010-V2
+  title: Deep vacuum, two equal beds
+  kind: hand_calculation
+  source: √(1 + 2·0.3·5) = 2 kPa below the first bed, then 2.05 kPa; √(2.05² + 3) = 2.6844 kPa.
+  inputs:
+    top_pressure: 1 kPa
+    beds:
+    - &id001
+      height: 5 m
+      gradient: 300 Pa/m
+      reference_pressure: 1 kPa
+      internals_loss: 50 Pa
+    - *id001
+  expect:
+    no_warnings: true
+    results:
+      pressure_1:
+        value: 2.05
+        unit: kPa
+        rel_tol: 1.0e-06
+      bottom_pressure:
+        value: 2.73374738
+        unit: kPa
+        rel_tol: 1.0e-06
+      simple_loss:
+        value: 3.1
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: X-4010-B1
+  title: 'High pressure: the simple sum'
+  kind: boundary
+  source: At 100 bar the pressure hardly changes along the bed.
+  inputs:
+    top_pressure: 10000 kPa
+    beds:
+    - height: 5 m
+      gradient: 200 Pa/m
+      reference_pressure: 10000 kPa
+  expect:
+    results:
+      total_loss:
+        value: 0.999950005
+        unit: kPa
+        rel_tol: 1.0e-06
+      simple_loss:
+        value: 1.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: X-4010-R1
+  title: Bed without height
+  kind: reject
+  source: A bed needs a height.
+  inputs:
+    top_pressure: 5 kPa
+    beds:
+    - height: 0 m
+      gradient: 150 Pa/m
+      reference_pressure: 5 kPa
+  expect_error: out_of_scope

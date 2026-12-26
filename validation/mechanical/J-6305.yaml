@@ -1,0 +1,323 @@
+calculation: mechanical/J-6305
+cases:
+- id: J-6305-V1
+  title: Notch of 50 mm on the stretched side of 600 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.1.7 to 5.1.9
+  inputs:
+    case: tension_notch
+    width: 170 mm
+    depth: 600 mm
+    remaining_depth: 550 mm
+    force: 60 kN
+    shear_strength: 2 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.572767048
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.1455341
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 104.75463
+        unit: kN
+        rel_tol: 1.0e-06
+      rise:
+        value: 1.19008264
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_area:
+        value: 93500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      notch_depth:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_notch:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6305-pressed
+  title: Notch on the pressed side that reaches 100 mm past the support
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.1.7 to 5.1.9
+  inputs:
+    case: compression_notch
+    width: 170 mm
+    depth: 600 mm
+    remaining_depth: 400 mm
+    force: 60 kN
+    shear_strength: 2 MPa
+    notch_reach: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.481283422
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.962566845
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 124.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      rise:
+        value: 0.727272727
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_area:
+        value: 68000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      notch_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_notch:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6305-pressed-long
+  title: Long notch on the pressed side
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.1.7 to 5.1.9
+  inputs:
+    case: compression_notch
+    width: 170 mm
+    depth: 600 mm
+    remaining_depth: 400 mm
+    force: 60 kN
+    shear_strength: 2 MPa
+    notch_reach: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.661764706
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.32352941
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 90.6666667
+        unit: kN
+        rel_tol: 1.0e-06
+      rise:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_area:
+        value: 68000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      notch_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_notch:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6305-bolts
+  title: Bolts at the end, 400 mm of 500 mm count
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.1.7 to 5.1.9
+  inputs:
+    case: connection
+    width: 150 mm
+    depth: 500 mm
+    remaining_depth: 400 mm
+    force: 30 kN
+    shear_strength: 2 MPa
+    support_distance: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.5859375
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.171875
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 51.2
+        unit: kN
+        rel_tol: 1.0e-06
+      rise:
+        value: 1.5625
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_area:
+        value: 60000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-6305-far
+  title: Connection exactly five depths from the support
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.1.7 to 5.1.9
+  inputs:
+    case: connection
+    width: 150 mm
+    depth: 500 mm
+    remaining_depth: 400 mm
+    force: 30 kN
+    shear_strength: 2 MPa
+    support_distance: 2500 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      rise:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_area:
+        value: 60000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-6305-round
+  title: Round beam of 300 mm with a notch of 30 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.1.7 to 5.1.9
+  inputs:
+    case: tension_notch
+    width: 300 mm
+    remaining_depth: 270 mm
+    force: 40 kN
+    shear_strength: 2 MPa
+    section: circle
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.552733533
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.10546707
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 72.3676015
+        unit: kN
+        rel_tol: 1.0e-06
+      rise:
+        value: 1.2345679
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_area:
+        value: 67007.0384
+        unit: mm**2
+        rel_tol: 1.0e-06
+      notch_depth:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_notch:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6305-deep
+  title: Notch too deep and overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.1.7 to 5.1.9
+  inputs:
+    case: tension_notch
+    width: 170 mm
+    depth: 1000 mm
+    remaining_depth: 850 mm
+    force: 250 kN
+    shear_strength: 2 MPa
+  expect:
+    warnings:
+    - notch_too_deep
+    - overloaded
+    results:
+      utilization:
+        value: 1.79595551
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 3.59191102
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 139.201667
+        unit: kN
+        rel_tol: 1.0e-06
+      rise:
+        value: 1.38408304
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_area:
+        value: 144500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      notch_depth:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_notch:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6305-reach
+  title: Pressed side without the reach of the notch
+  kind: reject
+  source: ''
+  inputs:
+    width: 170 mm
+    depth: 600 mm
+    remaining_depth: 550 mm
+    force: 30 kN
+    shear_strength: 2 MPa
+    case: compression_notch
+  expect_error: missing_input
+- id: J-6305-none
+  title: No notch at all
+  kind: reject
+  source: ''
+  inputs:
+    width: 170 mm
+    depth: 600 mm
+    remaining_depth: 600 mm
+    force: 30 kN
+    shear_strength: 2 MPa
+    case: tension_notch
+  expect_error: out_of_scope
+- id: J-6305-round-bolts
+  title: Round beam on bolts
+  kind: reject
+  source: ''
+  inputs:
+    width: 170 mm
+    depth: 600 mm
+    remaining_depth: 550 mm
+    force: 30 kN
+    shear_strength: 2 MPa
+    case: connection
+    section: circle
+  expect_error: invalid_value

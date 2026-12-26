@@ -1,0 +1,355 @@
+calculation: mechanical/J-4411
+cases:
+- id: J-4411-V1
+  title: Half of the walls with 40 mm of mortar and mesh on both faces
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 116-2009, 5.3.2, 5.3.5 and
+    5.3.8
+  inputs:
+    layer: mesh_40
+    faces: both
+    old_mortar: M1
+    wall_thickness: 240 mm
+    cavity_wall: 'no'
+    strengthened_area: 10 m**2
+    total_area: 20 m**2
+  expect:
+    no_warnings: true
+    results:
+      storey_gain:
+        value: 1.575
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_gain:
+        value: 2.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_gain:
+        value: 2.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_gain:
+        value: 2.96
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4411-370
+  title: Wall of 370 mm, one face
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 116-2009, 5.3.2, 5.3.5 and
+    5.3.8
+  inputs:
+    layer: mesh_40
+    faces: one
+    old_mortar: M2.5
+    wall_thickness: 370 mm
+    seismic_strength: 0.08 MPa
+    cavity_wall: 'no'
+    strengthened_area: 8 m**2
+    total_area: 20 m**2
+  expect:
+    no_warnings: true
+    results:
+      storey_gain:
+        value: 1.03272973
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_gain:
+        value: 1.08182432
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_gain:
+        value: 1.16
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_share:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_gain:
+        value: 1.10027027
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4411-strand
+  title: Strand net on both faces, mortar M5
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 116-2009, 5.3.2, 5.3.5 and
+    5.3.8
+  inputs:
+    layer: strand_80
+    faces: both
+    old_mortar: M5
+    wall_thickness: 240 mm
+    cavity_wall: 'no'
+    strengthened_area: 12 m**2
+    total_area: 24 m**2
+  expect:
+    no_warnings: true
+    results:
+      storey_gain:
+        value: 1.325
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_gain:
+        value: 1.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_gain:
+        value: 1.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_gain:
+        value: 1.45
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4411-concrete
+  title: Concrete layer on walls with mortar M7.5
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 116-2009, 5.3.2, 5.3.5 and
+    5.3.8
+  inputs:
+    layer: concrete
+    faces: one
+    old_mortar: M7.5
+    wall_thickness: 240 mm
+    cavity_wall: 'no'
+    strengthened_area: 6 m**2
+    total_area: 24 m**2
+  expect:
+    no_warnings: true
+    results:
+      storey_gain:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_gain:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_gain:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_share:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4411-cavity
+  title: Cavity wall with mortar layers on both faces
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 116-2009, 5.3.2, 5.3.5 and
+    5.3.8
+  inputs:
+    layer: mesh_30
+    faces: both
+    old_mortar: M0.4
+    wall_thickness: 240 mm
+    cavity_wall: 'yes'
+    strengthened_area: 10 m**2
+    total_area: 10 m**2
+  expect:
+    no_warnings: true
+    results:
+      storey_gain:
+        value: 3.861
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_gain:
+        value: 3.861
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_gain:
+        value: 3.861
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_gain:
+        value: 5.2939
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4411-180
+  title: Thin wall of 180 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 116-2009, 5.3.2, 5.3.5 and
+    5.3.8
+  inputs:
+    layer: mesh_30
+    faces: both
+    old_mortar: M1
+    wall_thickness: 180 mm
+    seismic_strength: 0.1 MPa
+    cavity_wall: 'no'
+    strengthened_area: 5 m**2
+    total_area: 20 m**2
+  expect:
+    no_warnings: true
+    results:
+      storey_gain:
+        value: 1.37083333
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_gain:
+        value: 2.48333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_gain:
+        value: 2.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_share:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_gain:
+        value: 2.96
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4411-all
+  title: All walls strengthened
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 116-2009, 5.3.2, 5.3.5 and
+    5.3.8
+  inputs:
+    layer: mortar_20
+    faces: both
+    old_mortar: M2.5
+    wall_thickness: 240 mm
+    cavity_wall: 'no'
+    strengthened_area: 20 m**2
+    total_area: 20 m**2
+  expect:
+    no_warnings: true
+    results:
+      storey_gain:
+        value: 1.13
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_gain:
+        value: 1.13
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_gain:
+        value: 1.13
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_gain:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4411-none
+  title: 'Thick wall with a thin layer: no gain'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 116-2009, 5.3.2, 5.3.5 and
+    5.3.8
+  inputs:
+    layer: mortar_20
+    faces: one
+    old_mortar: M1
+    wall_thickness: 490 mm
+    seismic_strength: 0.25 MPa
+    cavity_wall: 'no'
+    strengthened_area: 8 m**2
+    total_area: 20 m**2
+  expect:
+    warnings:
+    - no_gain
+    results:
+      storey_gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_gain:
+        value: 1.04
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_share:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_gain:
+        value: 0.93122449
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4411-blank
+  title: Thin layer on one face with mortar M2.5
+  kind: reject
+  source: Table 5.3.2-1 has no value.
+  inputs:
+    layer: mortar_20
+    faces: one
+    old_mortar: M2.5
+    wall_thickness: 240 mm
+    cavity_wall: 'no'
+    strengthened_area: 10 m**2
+    total_area: 20 m**2
+  expect_error: out_of_scope
+- id: J-4411-concrete-m1
+  title: Concrete layer on mortar M1
+  kind: reject
+  source: 5.3.8 has no value.
+  inputs:
+    layer: concrete
+    faces: both
+    old_mortar: M1
+    wall_thickness: 240 mm
+    cavity_wall: 'no'
+    strengthened_area: 10 m**2
+    total_area: 20 m**2
+  expect_error: out_of_scope
+- id: J-4411-strength
+  title: Wall of 370 mm without its shear strength
+  kind: reject
+  source: ''
+  inputs:
+    layer: mesh_40
+    faces: both
+    old_mortar: M1
+    wall_thickness: 370 mm
+    cavity_wall: 'no'
+    strengthened_area: 10 m**2
+    total_area: 20 m**2
+  expect_error: missing_input
+- id: J-4411-area
+  title: More strengthened walls than walls
+  kind: reject
+  source: ''
+  inputs:
+    layer: mesh_40
+    faces: both
+    old_mortar: M1
+    wall_thickness: 240 mm
+    cavity_wall: 'no'
+    strengthened_area: 25 m**2
+    total_area: 20 m**2
+  expect_error: invalid_value
+- id: J-4411-cavity-one
+  title: Cavity wall with one layer
+  kind: reject
+  source: 5.3.2, item 3.
+  inputs:
+    layer: mesh_40
+    faces: one
+    old_mortar: M1
+    wall_thickness: 240 mm
+    cavity_wall: 'yes'
+    strengthened_area: 10 m**2
+    total_area: 20 m**2
+  expect_error: out_of_scope

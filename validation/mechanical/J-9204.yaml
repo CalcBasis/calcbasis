@@ -1,0 +1,374 @@
+calculation: mechanical/J-9204
+cases:
+- id: J-9204-V1
+  title: Seasoned lumber, dry
+  kind: hand_calculation
+  source: 1.5·8 + 12.0 = 24.0 mm.
+  inputs:
+    long_deflection: 8 mm
+    short_deflection: 12.0 mm
+    product: seasoned_lumber
+    span: 6 m
+  expect:
+    no_warnings: true
+    results:
+      total_deflection:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      immediate_deflection:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.96
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9204-seasoned-lumber-wet
+  title: Seasoned lumber, wet
+  kind: hand_calculation
+  source: 2·9 + 11.5 = 29.5 mm.
+  inputs:
+    long_deflection: 9 mm
+    short_deflection: 11.5 mm
+    product: seasoned_lumber
+    moisture: wet
+    span: 6 m
+  expect:
+    warnings:
+    - too_much_deflection
+    results:
+      total_deflection:
+        value: 29.5
+        unit: mm
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      immediate_deflection:
+        value: 20.5
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.18
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9204-unseasoned-lumber-dry
+  title: Unseasoned lumber, dry
+  kind: hand_calculation
+  source: 2·10 + 11.0 = 31.0 mm.
+  inputs:
+    long_deflection: 10 mm
+    short_deflection: 11.0 mm
+    product: unseasoned_lumber
+    span: 6 m
+  expect:
+    warnings:
+    - too_much_deflection
+    results:
+      total_deflection:
+        value: 31.0
+        unit: mm
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      immediate_deflection:
+        value: 21.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.24
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9204-glulam-dry
+  title: Glulam, dry
+  kind: hand_calculation
+  source: 1.5·11 + 10.5 = 27.0 mm.
+  inputs:
+    long_deflection: 11 mm
+    short_deflection: 10.5 mm
+    product: glulam
+    moisture: dry
+    span: 6 m
+  expect:
+    warnings:
+    - too_much_deflection
+    results:
+      total_deflection:
+        value: 27.0
+        unit: mm
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      immediate_deflection:
+        value: 21.5
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.08
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9204-glulam-wet
+  title: Glulam, wet
+  kind: hand_calculation
+  source: 2·12 + 10.0 = 34.0 mm.
+  inputs:
+    long_deflection: 12 mm
+    short_deflection: 10.0 mm
+    product: glulam
+    moisture: wet
+    span: 6 m
+  expect:
+    warnings:
+    - too_much_deflection
+    results:
+      total_deflection:
+        value: 34.0
+        unit: mm
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      immediate_deflection:
+        value: 22.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.36
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9204-i-joist-dry
+  title: I joist, dry
+  kind: hand_calculation
+  source: 1.5·13 + 9.5 = 29.0 mm.
+  inputs:
+    long_deflection: 13 mm
+    short_deflection: 9.5 mm
+    product: i_joist
+    span: 6 m
+  expect:
+    warnings:
+    - too_much_deflection
+    results:
+      total_deflection:
+        value: 29.0
+        unit: mm
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      immediate_deflection:
+        value: 22.5
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.16
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9204-composite-lumber-dry
+  title: Composite lumber, dry
+  kind: hand_calculation
+  source: 1.5·14 + 9.0 = 30.0 mm.
+  inputs:
+    long_deflection: 14 mm
+    short_deflection: 9.0 mm
+    product: composite_lumber
+    span: 6 m
+  expect:
+    warnings:
+    - too_much_deflection
+    results:
+      total_deflection:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      immediate_deflection:
+        value: 23.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9204-wood-panels-dry
+  title: Wood panels, dry
+  kind: hand_calculation
+  source: 2·15 + 8.5 = 38.5 mm.
+  inputs:
+    long_deflection: 15 mm
+    short_deflection: 8.5 mm
+    product: wood_panels
+    span: 6 m
+  expect:
+    warnings:
+    - too_much_deflection
+    results:
+      total_deflection:
+        value: 38.5
+        unit: mm
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      immediate_deflection:
+        value: 23.5
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.54
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9204-clt-dry
+  title: Clt, dry
+  kind: hand_calculation
+  source: 2·16 + 8.0 = 40.0 mm.
+  inputs:
+    long_deflection: 16 mm
+    short_deflection: 8.0 mm
+    product: clt
+    span: 6 m
+  expect:
+    warnings:
+    - too_much_deflection
+    results:
+      total_deflection:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      immediate_deflection:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9204-no-span
+  title: Without a span
+  kind: hand_calculation
+  source: 1.5·4 + 5 = 11 mm.
+  inputs:
+    long_deflection: 4 mm
+    short_deflection: 5 mm
+    product: glulam
+  expect:
+    no_warnings: true
+    results:
+      total_deflection:
+        value: 11.0
+        unit: mm
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      immediate_deflection:
+        value: 9.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-9204-limit
+  title: Exactly at the limit
+  kind: boundary
+  source: 1.5·10 + 10 = 25 mm = 6000/240.
+  inputs:
+    long_deflection: 10 mm
+    short_deflection: 10 mm
+    product: glulam
+    span: 6 m
+  expect:
+    no_warnings: true
+    results:
+      total_deflection:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      immediate_deflection:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9204-wet-clt
+  title: CLT in the wet
+  kind: reject
+  source: The code gives a value for dry service only.
+  inputs:
+    long_deflection: 4 mm
+    short_deflection: 5 mm
+    product: clt
+    moisture: wet
+  expect_error: out_of_scope

@@ -1,0 +1,133 @@
+calculation: mechanical/X-3304
+cases:
+- id: X-3304-V1
+  title: Column of 3 m
+  kind: cross_check
+  source: Chords of the circle integrated with scipy's quad, widths with its root finder.
+  inputs:
+    diameter: 3 m
+    side_share: 0.05
+    centre_share: 0.1
+    liquid_flow: 250 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      side_width:
+        value: 0.291924545
+        unit: m
+        rel_tol: 1.0e-06
+      side_weir:
+        value: 1.77826173
+        unit: m
+        rel_tol: 1.0e-06
+      centre_width:
+        value: 0.235862662
+        unit: m
+        rel_tol: 1.0e-06
+      centre_weir:
+        value: 2.99071376
+        unit: m
+        rel_tol: 1.0e-06
+      path_length:
+        value: 1.09014412
+        unit: m
+        rel_tol: 1.0e-06
+      active_area:
+        value: 5.65486678
+        unit: m**2
+        rel_tol: 1.0e-06
+      active_share:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_load:
+        value: 70.2933645
+        unit: m**3/(m*h)
+        rel_tol: 1.0e-06
+      centre_load:
+        value: 41.7960427
+        unit: m**3/(m*h)
+        rel_tol: 1.0e-06
+      single_load:
+        value: 114.687645
+        unit: m**3/(m*h)
+        rel_tol: 1.0e-06
+- id: X-3304-V2
+  title: Column of 5 m with small downcomers
+  kind: cross_check
+  source: Chords of the circle integrated with scipy's quad, widths with its root finder.
+  inputs:
+    diameter: 5 m
+    side_share: 0.03
+    centre_share: 0.07
+    liquid_flow: 600 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      side_width:
+        value: 0.344033736
+        unit: m
+        rel_tol: 1.0e-06
+      side_weir:
+        value: 2.53125223
+        unit: m
+        rel_tol: 1.0e-06
+      centre_width:
+        value: 0.275028109
+        unit: m
+        rel_tol: 1.0e-06
+      centre_weir:
+        value: 4.99243022
+        unit: m
+        rel_tol: 1.0e-06
+      path_length:
+        value: 2.01845221
+        unit: m
+        rel_tol: 1.0e-06
+      active_area:
+        value: 17.0824101
+        unit: m**2
+        rel_tol: 1.0e-06
+      active_share:
+        value: 0.87
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_load:
+        value: 118.518414
+        unit: m**3/(m*h)
+        rel_tol: 1.0e-06
+      centre_load:
+        value: 60.090975
+        unit: m**3/(m*h)
+        rel_tol: 1.0e-06
+      single_load:
+        value: 183.042462
+        unit: m**3/(m*h)
+        rel_tol: 1.0e-06
+- id: X-3304-B1
+  title: Side weir as long as the radius
+  kind: boundary
+  source: An angle of 60° gives a weir of D/2 and a width of D/2·(1 − √3/2).
+  inputs:
+    diameter: 2 m
+    side_share: 0.028834442811218646
+    centre_share: 0.08
+  expect:
+    results:
+      side_weir:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      side_width:
+        value: 0.133974596
+        unit: m
+        rel_tol: 1.0e-06
+- id: X-3304-R1
+  title: Downcomers too large
+  kind: reject
+  source: 0.4 + 0.4 + 0.3 is more than the column.
+  inputs:
+    diameter: 2 m
+    side_share: 0.4
+    centre_share: 0.3
+  expect_error: out_of_scope

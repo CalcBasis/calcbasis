@@ -1,0 +1,18 @@
+---
+/** Leaning column of a frame and bowed member. Slots: h (height), f (inclination), P (vertical force), l (length), e (bow), N (axial force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="On the left a frame leans sideways from the dashed upright shape; on the right a member bows between its ends.">
+  <Defs />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M60 220 V60 H190 V220" /></g>
+  <path d="M60 220 L86 62 M190 220 L216 62" fill="none" stroke="#c39a5b" stroke-width="9" /><path d="M80 62 H222" fill="none" stroke="#c39a5b" stroke-width="9" />
+  <path d="M46 224 h28 M176 224 h28" stroke="#14232b" stroke-width="2" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M340 60 V220" /></g><path d="M340 60 Q396 140 340 220" fill="none" stroke="#c39a5b" stroke-width="9" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="150" y1="14" x2="150" y2="54" marker-end="url(#ah)" /><line x1="340" y1="14" x2="340" y2="54" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="30" y1="60" x2="30" y2="220" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="342" y1="140" x2="364" y2="140" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="420" y1="60" x2="420" y2="220" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M60 120 A100 100 0 0 1 76 121" fill="none" /><path d="M24 60 H56 M24 220 H44 M350 60 H426 M350 220 H426" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.h} x={22} y={144} anchor="end" /><Sym s={l.f} x={64} y={112} /><Sym s={l.P} x={158} y={26} /><Sym s={l.N} x={348} y={26} /><Sym s={l.e} x={334} y={136} anchor="end" /><Sym s={l.l} x={428} y={144} /></g>
+  <g class="note"></g>
+</svg>

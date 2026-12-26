@@ -1,0 +1,155 @@
+calculation: mechanical/X-7104
+cases:
+- id: X-7104-V1
+  title: Methanol and water
+  kind: cross_check
+  source: Heat balance solved with scipy; the pressure by integrating the equation of Clausius and Clapeyron.
+  inputs:
+    feed: 500 kmol/h
+    reboiler_duty: 30 MJ/kmol
+    condenser_duty: 28 MJ/kmol
+    duty_ratio: 1.1
+    low_condenser: 64.7 degC
+    low_reboiler: 100 degC
+    low_pressure: 101.325 kPa
+    temperature_difference: 10 K
+    heat_of_vaporization: 35.3 kJ/mol
+    steam_temperature: 175 degC
+  expect:
+    no_warnings: true
+    results:
+      hot_feed_share:
+        value: 0.517241379
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat:
+        value: 2370.68966
+        unit: kW
+        rel_tol: 1.0e-06
+      single_heat:
+        value: 4166.66667
+        unit: kW
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.431034483
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_condenser:
+        value: 110.0
+        unit: degC
+        rel_tol: 1.0e-06
+      high_pressure:
+        value: 447.682359
+        unit: kPa
+        rel_tol: 1.0e-06
+      hot_reboiler:
+        value: 145.3
+        unit: degC
+        rel_tol: 1.0e-06
+      steam_difference:
+        value: 29.7
+        unit: K
+        rel_tol: 1.0e-06
+- id: X-7104-V2
+  title: Vacuum column heated by one at pressure
+  kind: cross_check
+  source: Heat balance solved with scipy; the pressure by integrating the equation of Clausius and Clapeyron.
+  inputs:
+    feed: 200 kmol/h
+    reboiler_duty: 45 MJ/kmol
+    condenser_duty: 40 MJ/kmol
+    duty_ratio: 1.25
+    low_condenser: 40 degC
+    low_reboiler: 80 degC
+    low_pressure: 20 kPa
+    temperature_difference: 12 K
+    heat_of_vaporization: 33 kJ/mol
+    steam_temperature: 135 degC
+  expect:
+    warnings:
+    - steam
+    results:
+      hot_feed_share:
+        value: 0.529411765
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat:
+        value: 1654.41176
+        unit: kW
+        rel_tol: 1.0e-06
+      single_heat:
+        value: 2500.0
+        unit: kW
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.338235294
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_condenser:
+        value: 92.0
+        unit: degC
+        rel_tol: 1.0e-06
+      high_pressure:
+        value: 121.590419
+        unit: kPa
+        rel_tol: 1.0e-06
+      hot_reboiler:
+        value: 132.0
+        unit: degC
+        rel_tol: 1.0e-06
+      steam_difference:
+        value: 3.0
+        unit: K
+        rel_tol: 1.0e-06
+- id: X-7104-B1
+  title: Equal duties
+  kind: boundary
+  source: Half the feed goes to each column, and half the heat is saved.
+  inputs:
+    feed: 100 kmol/h
+    reboiler_duty: 36 MJ/kmol
+    condenser_duty: 36 MJ/kmol
+    duty_ratio: 1
+    low_condenser: 60 degC
+    low_reboiler: 90 degC
+    low_pressure: 100 kPa
+    heat_of_vaporization: 35 kJ/mol
+  expect:
+    results:
+      hot_feed_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_heat:
+        value: 1000.0
+        unit: kW
+        rel_tol: 1.0e-06
+      heat:
+        value: 500.0
+        unit: kW
+        rel_tol: 1.0e-06
+      hot_condenser:
+        value: 100.0
+        unit: degC
+        rel_tol: 1.0e-06
+      hot_reboiler:
+        value: 130.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: X-7104-R1
+  title: Reboiler colder than the condenser
+  kind: reject
+  source: The temperatures are exchanged.
+  inputs:
+    feed: 100 kmol/h
+    reboiler_duty: 36 MJ/kmol
+    condenser_duty: 36 MJ/kmol
+    low_condenser: 90 degC
+    low_reboiler: 60 degC
+    low_pressure: 100 kPa
+    heat_of_vaporization: 35 kJ/mol
+  expect_error: invalid_value

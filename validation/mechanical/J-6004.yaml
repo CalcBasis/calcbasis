@@ -1,0 +1,303 @@
+calculation: mechanical/J-6004
+cases:
+- id: J-6004-V1
+  title: Pinned column that grows from 150 to 250 mm on both sides
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 5.1.6
+  inputs:
+    small_width: 150 mm
+    large_width: 250 mm
+    small_depth: 150 mm
+    large_depth: 250 mm
+    length: 4 m
+    ends: pinned_one_taper
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 194.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 194.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 37636.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness_width:
+        value: 71.4247756
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_depth:
+        value: 71.4247756
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 71.4247756
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6004-foot
+  title: Fixed at the large foot, width even
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 5.1.6
+  inputs:
+    small_width: 200 mm
+    small_depth: 200 mm
+    large_depth: 400 mm
+    length: 3 m
+    ends: fixed_at_large_end
+    length_factor: 2.1
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 325.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 65000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 6.3
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness_width:
+        value: 109.119201
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_depth:
+        value: 67.1502775
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 109.119201
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6004-top
+  title: Fixed at the small end
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 5.1.6
+  inputs:
+    small_width: 150 mm
+    large_width: 200 mm
+    small_depth: 180 mm
+    large_depth: 300 mm
+    length: 3.5 m
+    ends: fixed_at_small_end
+    length_factor: 0.8
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 163.125
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 208.8
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 34060.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 2.8
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness_width:
+        value: 59.4604415
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_depth:
+        value: 46.4534699
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 59.4604415
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6004-other
+  title: Support outside the table
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 5.1.6
+  inputs:
+    small_width: 150 mm
+    large_width: 240 mm
+    small_depth: 150 mm
+    large_depth: 240 mm
+    length: 4 m
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 32400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness_width:
+        value: 76.9800359
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_depth:
+        value: 76.9800359
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 76.9800359
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6004-even
+  title: No taper at all, slender
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 5.1.6
+  inputs:
+    small_width: 100 mm
+    large_width: 100 mm
+    small_depth: 200 mm
+    length: 3.6 m
+    ends: pinned_two_tapers
+  expect:
+    warnings:
+    - slender
+    results:
+      effective_width:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 20000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness_width:
+        value: 124.707658
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_depth:
+        value: 62.3538291
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 124.707658
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6004-log
+  title: Log of 160 mm at the thin end, 3 m long
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 4.3.18
+  inputs:
+    section: log
+    small_width: 160 mm
+    length: 3 m
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 173.5
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 173.5
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 23642.2519
+        unit: mm**2
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 69.1642651
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-6004-cylinder
+  title: Log without taper
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 4.3.18
+  inputs:
+    section: log
+    small_width: 200 mm
+    length: 4 m
+    log_taper: 0 mm/m
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 31415.9265
+        unit: mm**2
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-6004-swap
+  title: Largest width below the smallest
+  kind: reject
+  source: ''
+  inputs:
+    small_width: 200 mm
+    large_width: 150 mm
+    small_depth: 200 mm
+    length: 3 m
+  expect_error: invalid_value
+- id: J-6004-nodepth
+  title: Rectangle without a depth
+  kind: reject
+  source: ''
+  inputs:
+    small_width: 200 mm
+    length: 3 m
+  expect_error: missing_input
+- id: J-6004-logside
+  title: Log with a depth
+  kind: reject
+  source: ''
+  inputs:
+    section: log
+    small_width: 200 mm
+    small_depth: 200 mm
+    length: 3 m
+  expect_error: invalid_value

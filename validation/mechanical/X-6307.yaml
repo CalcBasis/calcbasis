@@ -1,0 +1,118 @@
+calculation: mechanical/X-6307
+cases:
+- id: X-6307-V1
+  title: Water with pure nitrogen
+  kind: cross_check
+  source: Tank integrated with scipy's LSODA; the stages in counterflow solved as a linear system with numpy.
+  inputs:
+    liquid: 10 m**3
+    inlet_oxygen: 9 mg/L
+    wanted_oxygen: 0.5 mg/L
+    solubility: 0.034
+  expect:
+    no_warnings: true
+    results:
+      equilibrium_oxygen:
+        value: 0.0
+        unit: mg/L
+        abs_tol: 1.0e-09
+      tank_gas:
+        value: 0.982726398
+        unit: m**3
+        rel_tol: 1.0e-05
+      single_gas:
+        value: 5.78
+        unit: m**3
+        rel_tol: 1.0e-06
+      counterflow_gas:
+        value: 0.736098823
+        unit: m**3
+        rel_tol: 1.0e-06
+      tank_volumes:
+        value: 0.0915680421
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_gas:
+        value: 0.321111111
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: X-6307-V2
+  title: Nitrogen with 0.1 % oxygen, five stages
+  kind: cross_check
+  source: Tank integrated with scipy's LSODA; the stages in counterflow solved as a linear system with numpy.
+  inputs:
+    liquid: 50 m**3
+    inlet_oxygen: 8 mg/L
+    wanted_oxygen: 0.1 mg/L
+    solubility: 0.03
+    gas_oxygen: 0.001
+    temperature: 25 degC
+    pressure: 150 kPa
+    saturation: 0.6
+    stages: 5
+  expect:
+    no_warnings: true
+    results:
+      equilibrium_oxygen:
+        value: 0.058085315
+        unit: mg/L
+        rel_tol: 1.0e-06
+      tank_gas:
+        value: 13.1106836
+        unit: m**3
+        rel_tol: 1.0e-05
+      single_gas:
+        value: 471.195239
+        unit: m**3
+        rel_tol: 1.0e-06
+      counterflow_gas:
+        value: 3.88621983
+        unit: m**3
+        rel_tol: 1.0e-06
+      tank_volumes:
+        value: 0.355628345
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_gas:
+        value: 1.49208352
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: X-6307-B1
+  title: One stage in counterflow
+  kind: boundary
+  source: 'A cascade of one stage is the mixed stage: G = β·V·(c_1 − c_2)/c_2 = 0.03·100·1.'
+  inputs:
+    liquid: 100 m**3
+    inlet_oxygen: 8 mg/L
+    wanted_oxygen: 4 mg/L
+    solubility: 0.03
+    stages: 1
+  expect:
+    results:
+      single_gas:
+        value: 3.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      counterflow_gas:
+        value: 3.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      least_gas:
+        value: 1.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      tank_gas:
+        value: 2.07944154
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: X-6307-R1
+  title: Nitrogen not pure enough
+  kind: reject
+  source: With 1 % oxygen in the gas about 0.45 mg/L stays in water.
+  inputs:
+    liquid: 10 m**3
+    inlet_oxygen: 9 mg/L
+    wanted_oxygen: 0.1 mg/L
+    solubility: 0.034
+    gas_oxygen: 0.01
+  expect_error: out_of_scope

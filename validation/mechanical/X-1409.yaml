@@ -1,0 +1,149 @@
+calculation: mechanical/X-1409
+cases:
+- id: X-1409-V1
+  title: Hexane and toluene with little steam
+  kind: cross_check
+  source: Partial pressures added up with scipy's root finder; vapour pressure of water from IAPWS-95 (iapws package), which
+    the equation in the calculation agrees with.
+  inputs:
+    components:
+    - fraction: 0.6
+      antoine_a: 6.87987
+      antoine_b: 1196.76
+      antoine_c: 219.161
+    - fraction: 0.4
+      antoine_a: 6.95805
+      antoine_b: 1346.77
+      antoine_c: 219.693
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 150 kPa
+    water_fraction: 0.2
+  expect:
+    no_warnings: true
+    results:
+      boiling_temperature:
+        value: 85.6385032
+        unit: degC
+        rel_tol: 0.0002
+      dry_boiling_temperature:
+        value: 103.133297
+        unit: degC
+        rel_tol: 1.0e-06
+      water_share_boiling:
+        value: 0.395538901
+        unit: '1'
+        rel_tol: 0.0005
+      water_dew_point:
+        value: 69.0951742
+        unit: degC
+        rel_tol: 0.0002
+      hydrocarbon_dew_point:
+        value: 101.597409
+        unit: degC
+        rel_tol: 1.0e-06
+      first_drop_temperature:
+        value: 101.597409
+        unit: degC
+        rel_tol: 0.0002
+- id: X-1409-V2
+  title: 'Much steam: water comes first'
+  kind: cross_check
+  source: Partial pressures added up with scipy's root finder; vapour pressure of water from IAPWS-95 (iapws package), which
+    the equation in the calculation agrees with.
+  inputs:
+    components:
+    - fraction: 0.5
+      antoine_a: 6.87987
+      antoine_b: 1196.76
+      antoine_c: 219.161
+    - fraction: 0.5
+      antoine_a: 6.89386
+      antoine_b: 1264.37
+      antoine_c: 216.64
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 200 kPa
+    water_fraction: 0.7
+  expect:
+    warnings:
+    - water_first
+    results:
+      boiling_temperature:
+        value: 93.6604797
+        unit: degC
+        rel_tol: 0.0002
+      dry_boiling_temperature:
+        value: 112.545011
+        unit: degC
+        rel_tol: 1.0e-06
+      water_share_boiling:
+        value: 0.402607186
+        unit: '1'
+        rel_tol: 0.0005
+      water_dew_point:
+        value: 109.291586
+        unit: degC
+        rel_tol: 0.0002
+      hydrocarbon_dew_point:
+        value: 74.0670786
+        unit: degC
+        rel_tol: 1.0e-06
+      first_drop_temperature:
+        value: 109.291586
+        unit: degC
+        rel_tol: 0.0002
+- id: X-1409-B1
+  title: Toluene alone with water
+  kind: boundary
+  source: With one component the sum has one term; toluene and water boil together near 84 °C at one atmosphere.
+  inputs:
+    components:
+    - fraction: 1.0
+      antoine_a: 6.95805
+      antoine_b: 1346.77
+      antoine_c: 219.693
+    - fraction: 0.0
+      antoine_a: 6.89386
+      antoine_b: 1264.37
+      antoine_c: 216.64
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 101.325 kPa
+  expect:
+    results:
+      boiling_temperature:
+        value: 84.3221368
+        unit: degC
+        rel_tol: 0.0002
+      dry_boiling_temperature:
+        value: 110.62142
+        unit: degC
+        rel_tol: 1.0e-06
+      water_share_boiling:
+        value: 0.556092409
+        unit: '1'
+        rel_tol: 0.0005
+- id: X-1409-R1
+  title: Dry gas entered as wet
+  kind: reject
+  source: A share of water of 1 leaves no hydrocarbon.
+  inputs:
+    components:
+    - fraction: 1.0
+      antoine_a: 6.95805
+      antoine_b: 1346.77
+      antoine_c: 219.693
+    - fraction: 0.0
+      antoine_a: 6.89386
+      antoine_b: 1264.37
+      antoine_c: 216.64
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 101.325 kPa
+    water_fraction: 1
+  expect_error: out_of_scope

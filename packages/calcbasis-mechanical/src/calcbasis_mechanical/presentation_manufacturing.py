@@ -266,6 +266,118 @@ MANUFACTURING_SYMBOLS = {
 }
 
 MANUFACTURING = {
+    "mechanical/Y-1203": {
+        "group": "cutting-basics",
+        "slug": "y-1203-specific-cutting-force-table",
+        "guidance": (
+            "Choose the group by material and hardness. For a known steel, fitted values from your own tests "
+            "with Y-1204 are better than any table. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Y-1406": {
+        "group": "tool-life",
+        "slug": "y-1406-turning-parameter-optimum",
+        "guidance": (
+            "Look at the limits that decide: when power sets the speed, a better grade brings nothing, and "
+            "when roughness sets the feed, a larger nose radius helps. The optimum is flat, so a rounded "
+            "value costs little. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Y-1407": {
+        "group": "tool-life",
+        "slug": "y-1407-turning-stock-pass-split",
+        "guidance": (
+            "Few deep passes nearly always win until power or force stops them; then an extra pass costs "
+            "mostly its return time. Check the deepest pass for chatter. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Y-2105": {
+        "group": "milling",
+        "slug": "y-2105-milling-force-variation",
+        "guidance": (
+            "Take the coefficients from a cutting test or from the specific cutting force at the mean chip "
+            "thickness (Y-1201). A helix that makes the axial depth a multiple of the axial pitch keeps the "
+            "torque even. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Y-4003": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4003-milling-stability-lobes",
+        "guidance": (
+            "Measure frequency, stiffness and damping at the tip of the tool with a hammer test. Without a "
+            "second direction the part or the tool is taken as stiff across the feed, so give both for an "
+            "end mill. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Y-4006": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4006-milled-surface-error",
+        "guidance": (
+            "The error changes sign close to the speeds at which a multiple of the tooth frequency meets the "
+            "natural frequency, so the most productive stable speeds are often inaccurate ones. Use the "
+            "search for the finishing cut. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Y-5010": {
+        "group": "blanking-punching",
+        "slug": "y-5010-strip-nesting-any-outline",
+        "guidance": (
+            "Opposed layouts need a turning strip or a double punch. When two layouts are close, take the "
+            "narrower strip only if the coil is slit to order. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Y-5109": {
+        "group": "sheet-bending",
+        "slug": "y-5109-springback-hardening-tension",
+        "guidance": (
+            "Take K and n from a tension test along the bend line. A pull close to the yield strength "
+            "removes most of the springback, which is why stretch forming holds its shape. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/Y-5211": {
+        "group": "deep-drawing",
+        "slug": "y-5211-deep-drawing-process-plan",
+        "guidance": (
+            "Look at the critical draw first: without annealing it is often a later one, because the sheet "
+            "has hardened. An efficiency of about 0.6 to 0.8 is a usual first guess; fit it to a measured "
+            "force. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Y-6006": {
+        "group": "forging",
+        "slug": "y-6006-die-forging-flash-load",
+        "guidance": (
+            "The ratio of land width to flash thickness decides the load: compare two or three lands before "
+            "you choose the press. The constant pressure rule is on the safe side for the flash and often "
+            "low for a flat, wide cavity. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Y-6104": {
+        "group": "rolling-extrusion-drawing",
+        "slug": "y-6104-cold-rolling-force-tension",
+        "guidance": (
+            "The friction coefficient decides: about 0.03 to 0.1 with rolling oil. Fit it to one measured "
+            "pass of your mill. Tension on either side lowers the force; back tension lowers it more. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/Y-6107": {
+        "group": "rolling-extrusion-drawing",
+        "slug": "y-6107-hot-rolling-pass-schedule",
+        "guidance": (
+            "Equal force uses the stand evenly but gives small last passes when the plate cools. If flatness "
+            "decides, plan the last two passes by hand with less force. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Y-9204": {
+        "group": "production-line-flow",
+        "slug": "y-9204-two-machine-line-buffer",
+        "guidance": (
+            "A buffer worth one to two mean repair times brings most of the gain; more stock helps little. "
+            "When one machine is much weaker, improve that machine first. It is part of the hosted service."
+        ),
+    },
     "mechanical/Y-1001": {
         "group": "cutting-basics",
         "slug": "y-1001-cutting-speed-rpm",

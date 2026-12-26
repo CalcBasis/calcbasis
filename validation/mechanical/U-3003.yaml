@@ -1,0 +1,119 @@
+calculation: mechanical/U-3003
+cases:
+- id: U-3003-V1
+  title: Heat up, hold, cool down
+  kind: cross_check
+  source: Integral of the rate constant by scipy.
+  inputs:
+    history:
+    - time: 0 min
+      temperature: 20 degC
+    - time: 30 min
+      temperature: 80 degC
+    - time: 90 min
+      temperature: 80 degC
+    - time: 110 min
+      temperature: 30 degC
+    order: 1
+    rate_constant: 0.02 1/min
+    reference_temperature: 80 degC
+    activation_energy: 80 kJ/mol
+    concentration: 2 mol/L
+  expect:
+    no_warnings: true
+    results:
+      equivalent_time:
+        value: 70.8355576
+        unit: min
+        rel_tol: 1.0e-07
+      conversion:
+        value: 0.757489714
+        unit: '1'
+        rel_tol: 1.0e-07
+      duration:
+        value: 110.0
+        unit: min
+        rel_tol: 1.0e-06
+      highest_rate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_temperature:
+        value: 74.385985
+        unit: degC
+        rel_tol: 1.0e-07
+- id: U-3003-V2
+  title: Second order with a sharp peak
+  kind: cross_check
+  source: Integral by scipy; X = k·C·t/(1 + k·C·t).
+  inputs:
+    history:
+    - time: 0 min
+      temperature: 60 degC
+    - time: 10 min
+      temperature: 140 degC
+    - time: 25 min
+      temperature: 100 degC
+    order: 2
+    rate_constant_second: 0.01 L/(mol*min)
+    reference_temperature: 100 degC
+    activation_energy: 120 kJ/mol
+    concentration: 1.5 mol/L
+  expect:
+    no_warnings: true
+    results:
+      equivalent_time:
+        value: 233.447075
+        unit: min
+        rel_tol: 1.0e-06
+      conversion:
+        value: 0.777861999
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3003-B1
+  title: Constant temperature
+  kind: boundary
+  source: The batch at the reference temperature.
+  inputs:
+    history:
+    - time: 0 min
+      temperature: 80 degC
+    - time: 50 min
+      temperature: 80 degC
+    order: 1
+    rate_constant: 0.02 1/min
+    reference_temperature: 80 degC
+    activation_energy: 80 kJ/mol
+    concentration: 2 mol/L
+  expect:
+    results:
+      equivalent_time:
+        value: 50.0
+        unit: min
+        rel_tol: 1.0e-06
+      conversion:
+        value: 0.632120559
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_temperature:
+        value: 80.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-3003-R1
+  title: Time goes back
+  kind: reject
+  source: The rows must rise.
+  inputs:
+    history:
+    - time: 0 min
+      temperature: 20 degC
+    - time: 30 min
+      temperature: 80 degC
+    - time: 20 min
+      temperature: 60 degC
+    order: 1
+    rate_constant: 0.02 1/min
+    reference_temperature: 80 degC
+    activation_energy: 80 kJ/mol
+    concentration: 2 mol/L
+  expect_error: invalid_value

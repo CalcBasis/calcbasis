@@ -1,0 +1,380 @@
+calculation: mechanical/J-3202
+cases:
+- id: J-3202-V1
+  title: Column of 370 by 490 mm with concrete in recesses of 250 by 120 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.2.3 and Table
+    8.2.3
+  inputs:
+    force: 700 kN
+    width: 370 mm
+    depth: 490 mm
+    face_thickness: 120 mm
+    face_width: 250 mm
+    strength: 1.69 MPa
+    face: C20
+    effective_height: 5.0 m
+    bar_area: 1000 mm**2
+    bar_grade: HPB300
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 909.00516
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.770072636
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.864897959
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 13.5135135
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.0055157198
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_area:
+        value: 121300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      face_area:
+        value: 60000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_share:
+        value: 0.195050033
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3202-mortar
+  title: Wall with faces of mortar M10, per metre
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.2.3 and Table
+    8.2.3
+  inputs:
+    force: 600 kN
+    width: 1000 mm
+    depth: 310 mm
+    face_thickness: 35 mm
+    strength: 1.5 MPa
+    face: M10
+    effective_height: 3.3 m
+    bar_area: 800 mm**2
+    bar_grade: HPB300
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 705.722489
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.850192546
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.890613944
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.6451613
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.00258064516
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_area:
+        value: 240000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      face_area:
+        value: 70000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_share:
+        value: 0.454316002
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3202-hrb
+  title: Full faces of concrete C25 and bars HRB400
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.2.3 and Table
+    8.2.3
+  inputs:
+    force: 1500 kN
+    width: 490 mm
+    depth: 620 mm
+    face_thickness: 65 mm
+    strength: 1.89 MPa
+    face: C25
+    effective_height: 4.9 m
+    bar_area: 1600 mm**2
+    bar_grade: HRB400
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 1667.4384
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.899583455
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.932666228
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.00526662278
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_area:
+        value: 240100.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      face_area:
+        value: 63700.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_share:
+        value: 0.253822674
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3202-short
+  title: 'Slenderness below 8: the first row holds; little steel'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.2.3 and Table
+    8.2.3
+  inputs:
+    force: 500 kN
+    width: 490 mm
+    depth: 490 mm
+    face_thickness: 60 mm
+    strength: 1.5 MPa
+    face: C20
+    effective_height: 3.0 m
+    bar_area: 300 mm**2
+    bar_grade: HPB300
+  expect:
+    warnings:
+    - few_bars
+    results:
+      capacity:
+        value: 846.324399
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.59079001
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.922494794
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 6.12244898
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.00124947938
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_area:
+        value: 181300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      face_area:
+        value: 58800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_share:
+        value: 0.296425885
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3202-slender
+  title: Slenderness of 28, thick faces of weak mortar, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.2.3 and Table
+    8.2.3
+  inputs:
+    force: 900 kN
+    width: 370 mm
+    depth: 370 mm
+    face_thickness: 60 mm
+    strength: 1.5 MPa
+    face: M7.5
+    effective_height: 10.36 m
+    bar_area: 1000 mm**2
+    bar_grade: HPB300
+  expect:
+    warnings:
+    - thick_mortar
+    - weak_mortar
+    - overloaded
+    results:
+      capacity:
+        value: 262.658426
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 3.42650344
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.533046019
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 28.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.0073046019
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_area:
+        value: 92500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      face_area:
+        value: 44400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_share:
+        value: 0.281582953
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3202-many
+  title: More than 1 % of bars
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.2.3 and Table
+    8.2.3
+  inputs:
+    force: 800 kN
+    width: 490 mm
+    depth: 490 mm
+    face_thickness: 60 mm
+    strength: 1.5 MPa
+    face: C20
+    effective_height: 4.5 m
+    bar_area: 3000 mm**2
+    bar_grade: HPB300
+  expect:
+    warnings:
+    - many_bars
+    results:
+      capacity:
+        value: 1626.94164
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.491720156
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.988163265
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 9.18367347
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.0124947938
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_area:
+        value: 181300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      face_area:
+        value: 58800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_share:
+        value: 0.165175562
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3202-high
+  title: Slenderness beyond the table
+  kind: reject
+  source: ''
+  inputs:
+    force: 700 kN
+    width: 370 mm
+    depth: 490 mm
+    face_thickness: 120 mm
+    face_width: 250 mm
+    strength: 1.69 MPa
+    face: C20
+    effective_height: 11 m
+    bar_area: 1000 mm**2
+    bar_grade: HPB300
+  expect_error: out_of_scope
+- id: J-3202-faces
+  title: Faces as deep as the section
+  kind: reject
+  source: ''
+  inputs:
+    force: 700 kN
+    width: 370 mm
+    depth: 490 mm
+    face_thickness: 250 mm
+    face_width: 250 mm
+    strength: 1.69 MPa
+    face: C20
+    effective_height: 5.0 m
+    bar_area: 1000 mm**2
+    bar_grade: HPB300
+  expect_error: invalid_value
+- id: J-3202-wide
+  title: Faces wider than the section
+  kind: reject
+  source: ''
+  inputs:
+    force: 700 kN
+    width: 370 mm
+    depth: 490 mm
+    face_thickness: 120 mm
+    face_width: 400 mm
+    strength: 1.69 MPa
+    face: C20
+    effective_height: 5.0 m
+    bar_area: 1000 mm**2
+    bar_grade: HPB300
+  expect_error: invalid_value

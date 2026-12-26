@@ -8127,6 +8127,162 @@ _PLANNED = (
         keywords=("solar absorptance table", "solar absorptance of building materials", "absorptance of roof finish", "absorptivity of wall paint", "GB 50176 table B.5", "solar reflectance opaque surface", "太阳辐射吸收系数表", "太阳辐射吸收系数", "常用围护结构表面吸收系数", "外墙涂料吸收系数", "屋面太阳吸收率",),
         related=("mechanical/H-7006", "mechanical/H-7005", "mechanical/H-7103",),
     ),
+    PlannedCalculation(
+        id="mechanical/Y-1203",
+        name="Specific cutting force of material groups (Iscar table)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Specific cutting force kc1 and exponent mc of 31 material groups of steel, stainless steel, cast iron, superalloy, titanium and hardened metal, with the cutting force and power that follow for a chip."
+        ),
+        methods=("Iscar catalogue, material groups with kc1 and mc",),
+        keywords=("kc1.1 table", "specific cutting force table", "material group", "VDI 3323", "mc exponent", "cutting force by material", "单位切削力表", "材料组", "比切削力", "切削力系数表", "切削功率",),
+        related=("mechanical/Y-1201", "mechanical/Y-1204", "mechanical/Y-1205", "mechanical/Y-1406",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Y-1406",
+        name="Best cutting speed and feed in turning under limits",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Cutting speed and feed with the lowest cost or the shortest time per part in turning, within the limits of power, cutting force, roughness, spindle speed, feed and tool life; names the limit that decides."
+        ),
+        methods=("Taylor tool life and specific cutting force under limits (own derivation)",),
+        keywords=("optimum cutting parameters", "machining economics", "cost per part", "power limit", "roughness limit", "extended Taylor", "切削参数优化", "最低成本", "最高生产率", "功率约束", "粗糙度约束",),
+        related=("mechanical/Y-1401", "mechanical/Y-1403", "mechanical/Y-1404", "mechanical/Y-2001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Y-1407",
+        name="Best split of turning stock into passes",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number and depth of the roughing passes in turning, with one finishing pass, that give the shortest time or the lowest cost per part within the limits of power, force, cutting speed and depth."
+        ),
+        methods=("Dynamic programming over turning passes (own derivation)",),
+        keywords=("multi-pass turning", "depth of cut allocation", "roughing passes", "finishing pass", "machining economics", "dynamic programming", "多道次车削", "余量分配", "粗加工次数", "精车余量", "背吃刀量优化",),
+        related=("mechanical/Y-1406", "mechanical/Y-1401", "mechanical/Y-1403", "mechanical/Y-2006",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Y-2105",
+        name="Milling force over one turn of the cutter",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Forces in feed and cross direction, torque and power of an end mill while its teeth turn through the cut, with helix angle and edge forces; gives the peaks, the means and the values at a chosen angle."
+        ),
+        methods=("Mechanistic force model of a helical end mill (own derivation)",),
+        keywords=("milling force", "instantaneous force", "end mill", "helix angle", "peak force", "torque ripple", "mechanistic model", "铣削力", "瞬时切削力", "螺旋角", "切削力波动", "峰值力",),
+        related=("mechanical/Y-1201", "mechanical/Y-2103", "mechanical/Y-2108", "mechanical/Y-4003",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Y-4003",
+        name="Stability lobes of milling: depth of cut without chatter",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest axial depth of an end mill or face mill without regenerative chatter at a spindle speed, the depth that is stable at every speed, and the speed within a range that allows the deepest cut."
+        ),
+        methods=("Averaged directional factors, zero order solution (own derivation)",),
+        keywords=("chatter", "stability lobe", "milling stability", "regenerative chatter", "spindle speed", "zero order", "颤振", "稳定叶瓣图", "铣削稳定性", "临界切深", "主轴转速",),
+        related=("mechanical/Y-4004", "mechanical/Y-4005", "mechanical/Y-2105", "mechanical/Y-4001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Y-4006",
+        name="Error of a milled wall from the vibration of the cutter",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Material left on, or cut too deep from, a wall milled with an end mill that vibrates with the teeth: error over the height of the wall at a spindle speed, and the speed in a range with the smallest error."
+        ),
+        methods=("Forced vibration of the cutter as a Fourier series (own derivation)",),
+        keywords=("surface location error", "milling accuracy", "overcut", "undercut", "forced vibration", "tool deflection", "表面定位误差", "铣削加工误差", "过切", "欠切", "受迫振动", "让刀",),
+        related=("mechanical/Y-2105", "mechanical/Y-4003", "mechanical/Y-4001", "mechanical/Y-4002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Y-5010",
+        name="Nesting of a blank with any outline on the strip",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Angle, pitch and strip width that waste the least sheet when a blank with any outline is punched in one row, all the same way round or in turns head to tail, with a bridge between the blanks."
+        ),
+        methods=("Closest pitch of two polygons on a strip (own derivation)",),
+        keywords=("nesting", "strip layout", "blank layout", "material utilisation", "pitch", "bridge", "head to tail", "排样", "异形件排样", "材料利用率", "搭边", "对排", "冲裁步距",),
+        related=("mechanical/Y-5008", "mechanical/Y-5009", "mechanical/Y-5007", "mechanical/Y-5001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Y-5109",
+        name="Springback of hardening sheet, with tension",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Springback of a wide bend in sheet that hardens by a power law, with or without a pull along the sheet; gives the bending moment, the final radius and angle, or the tool radius for a wanted radius."
+        ),
+        methods=("Bending of a hardening sheet with tension (own derivation)",),
+        keywords=("springback", "strain hardening", "stretch bending", "power law", "overbend", "bending moment", "回弹", "硬化指数", "拉弯", "幂硬化", "弯矩",),
+        related=("mechanical/Y-5108", "mechanical/Y-5210", "mechanical/Y-5101", "mechanical/Y-5304",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Y-5211",
+        name="Deep drawing of a cup from blank to last draw",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Whole plan for a round cup: blank, number of draws, diameter, depth, force and tearing load of each draw with strain hardening, with or without annealing between the draws, and the drawing work."
+        ),
+        methods=("Equal surface, ideal drawing work and plane strain necking (own derivation)",),
+        keywords=("deep drawing process", "multi-stage drawing", "redrawing", "drawing force", "strain hardening", "annealing", "多道次拉深", "拉深工艺计算", "再拉深", "拉深力", "中间退火", "毛坯尺寸",),
+        related=("mechanical/Y-5201", "mechanical/Y-5206", "mechanical/Y-5203", "mechanical/Y-5204", "mechanical/Y-5207",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Y-6006",
+        name="Closed-die forging load from the flash",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Load at the end of closed-die forging from the stress that the thin flash builds up at the edge of the cavity, for round and for long parts, by the simple rule of constant pressure and by the slab method."
+        ),
+        methods=("Slab method for the flash; report AD0752588",),
+        keywords=("closed-die forging", "impression die", "flash land", "flash stress", "forging load", "slab method", "模锻力", "飞边槽", "飞边应力", "飞边桥部", "闭式模锻", "开式模锻",),
+        related=("mechanical/Y-6005", "mechanical/Y-6003", "mechanical/Y-6011", "mechanical/Y-6008",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Y-6104",
+        name="Cold rolling force with strip tension and roll flattening",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Roll force, torque, neutral point and forward slip of a cold rolling pass from the friction hill, with hardening of the strip, tension on both sides and flattening of the rolls (Bland and Ford, Hitchcock)."
+        ),
+        methods=("Slab equation with friction hill, strip tension and flattened roll (own derivation)",),
+        keywords=("cold rolling", "roll force", "Bland Ford", "strip tension", "roll flattening", "Hitchcock", "forward slip", "neutral point", "冷轧", "轧制力", "前张力", "后张力", "轧辊压扁", "前滑", "中性角",),
+        related=("mechanical/Y-6102", "mechanical/Y-6103", "mechanical/Y-6101", "mechanical/Y-6108",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Y-6107",
+        name="Hot rolling pass schedule with loss of temperature",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Splits the reduction of a hot rolled plate over the passes so that force, torque or reduction is equal in all of them, and follows the temperature through radiation, contact with the rolls and the heat of deformation."
+        ),
+        methods=("Slab method with sticking friction and heat balance (own derivation)",),
+        keywords=("pass schedule", "hot rolling", "reduction per pass", "temperature drop", "radiation loss", "rolling force", "压下规程", "道次压下分配", "热轧温降", "轧制力", "辐射温降", "等负荷分配",),
+        related=("mechanical/Y-6101", "mechanical/Y-6102", "mechanical/Y-6103", "mechanical/Y-6011",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Y-9204",
+        name="Line of two machines with a buffer: output and buffer size",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Efficiency and output of two machines that break down at random with a buffer of limited size between them, the mean stock, the time blocked or starved, and the buffer that a wanted output needs."
+        ),
+        methods=("Markov chain of two unreliable machines with a buffer (own derivation)",),
+        keywords=("buffer size", "transfer line", "two machine line", "decoupling", "blocking", "starvation", "availability", "缓冲容量", "缓冲区", "产线平衡", "故障", "在制品", "节拍",),
+        related=("mechanical/Y-9201", "mechanical/Y-9202", "mechanical/Y-9203", "mechanical/Y-9004",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

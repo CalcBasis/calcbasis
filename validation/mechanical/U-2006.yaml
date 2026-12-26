@@ -1,0 +1,95 @@
+calculation: mechanical/U-2006
+cases:
+- id: U-2006-V1
+  title: No inhibitor, 90 %
+  kind: hand_calculation
+  source: '0.01·0.2/0.25 = 0.008; (0.05·ln 10 + 0.18)/0.01; tank at 0.02 mol/L: 0.18/(0.01·0.02/0.07).'
+  inputs:
+    highest_rate: 0.01 mol/(L*min)
+    michaelis_constant: 0.05 mol/L
+    substrate: 0.2 mol/L
+    conversion: 0.9
+  expect:
+    no_warnings: true
+    results:
+      rate:
+        value: 0.008
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      rate_share:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      batch_time:
+        value: 29.5129255
+        unit: min
+        rel_tol: 1.0e-06
+      tank_time:
+        value: 63.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-2006-V2
+  title: Mixed and substrate inhibition
+  kind: cross_check
+  source: Rate law integrated by scipy.
+  inputs:
+    highest_rate: 0.01 mol/(L*min)
+    michaelis_constant: 0.05 mol/L
+    substrate: 0.2 mol/L
+    inhibitor: 0.02 mol/L
+    competitive_constant: 0.01 mol/L
+    uncompetitive_constant: 0.04 mol/L
+    substrate_constant: 0.1 mol/L
+    conversion: 0.95
+  expect:
+    warnings:
+    - too_much_substrate
+    results:
+      rate:
+        value: 0.00235294118
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      apparent_highest_rate:
+        value: 0.00666666667
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      apparent_constant:
+        value: 0.1
+        unit: mol/L
+        rel_tol: 1.0e-06
+      best_substrate:
+        value: 0.122474486
+        unit: mol/L
+        rel_tol: 1.0e-06
+      batch_time:
+        value: 93.3859841
+        unit: min
+        rel_tol: 1.0e-06
+      tank_time:
+        value: 315.4
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-2006-B1
+  title: Substrate at the Michaelis constant
+  kind: boundary
+  source: Half the highest rate.
+  inputs:
+    highest_rate: 0.01 mol/(L*min)
+    michaelis_constant: 0.05 mol/L
+    substrate: 0.05 mol/L
+  expect:
+    results:
+      rate_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2006-R1
+  title: Inhibitor without constant
+  kind: reject
+  source: One constant is needed.
+  inputs:
+    highest_rate: 0.01 mol/(L*min)
+    michaelis_constant: 0.05 mol/L
+    substrate: 0.2 mol/L
+    inhibitor: 0.02 mol/L
+  expect_error: missing_input

@@ -1,0 +1,120 @@
+calculation: mechanical/U-9302
+cases:
+- id: U-9302-V1
+  title: 'Example of the manual: clearwell'
+  kind: published
+  source: 'Printed: CT 65.0 over 145 gives 0.448 and 1.34 logs.'
+  inputs:
+    segments:
+    - residual: 0.8 mg/L
+      contact_time: 81.3 min
+      ct_giardia: 145 min*mg/L
+  expect:
+    no_warnings: true
+    results:
+      ct_total:
+        value: 65.0
+        unit: min*mg/L
+        rel_tol: 0.002
+      giardia_ratio:
+        value: 0.448
+        unit: '1'
+        rel_tol: 0.002
+      giardia_logs:
+        value: 1.34
+        unit: '1'
+        rel_tol: 0.005
+- id: U-9302-V2
+  title: Three segments as in worksheet 2 of the manual
+  kind: published
+  source: Printed ratios 0.137, 0.365 and 0.002 with the sum 0.504.
+  inputs:
+    segments:
+    - residual: 1 mg/L
+      contact_time: 13.7 min
+      ct_giardia: 100 min*mg/L
+      ct_virus: 0 min*mg/L
+    - residual: 1 mg/L
+      contact_time: 36.5 min
+      ct_giardia: 100 min*mg/L
+      ct_virus: 0 min*mg/L
+    - residual: 1 mg/L
+      contact_time: 0.2 min
+      ct_giardia: 100 min*mg/L
+      ct_virus: 0 min*mg/L
+  expect:
+    no_warnings: true
+    results:
+      giardia_ratio:
+        value: 0.504
+        unit: '1'
+        rel_tol: 1.0e-06
+      giardia_logs:
+        value: 1.512
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_step:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9302-V3
+  title: Giardia and viruses
+  kind: hand_calculation
+  source: 20/80 + 30/60 = 0.75; 20/4 + 30/600 = 5.05.
+  inputs:
+    segments:
+    - residual: 1 mg/L
+      contact_time: 20 min
+      ct_giardia: 80 min*mg/L
+      ct_virus: 4 min*mg/L
+    - residual: 2 mg/L
+      contact_time: 15 min
+      ct_giardia: 60 min*mg/L
+      ct_virus: 600 min*mg/L
+  expect:
+    no_warnings: true
+    results:
+      giardia_logs:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      virus_logs:
+        value: 20.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_step:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9302-B1
+  title: Short of both
+  kind: boundary
+  source: 0.1·3 = 0.3 and 0.2·4 = 0.8 logs.
+  inputs:
+    segments:
+    - residual: 1 mg/L
+      contact_time: 10 min
+      ct_giardia: 100 min*mg/L
+      ct_virus: 50 min*mg/L
+  expect:
+    warnings:
+    - giardia_short
+    - virus_short
+    results:
+      giardia_logs:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      virus_logs:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9302-R1
+  title: No required value
+  kind: reject
+  source: There is nothing to compare with.
+  inputs:
+    segments:
+    - residual: 1 mg/L
+      contact_time: 10 min
+  expect_error: missing_input

@@ -1,0 +1,236 @@
+calculation: mechanical/X-2013
+cases:
+- id: X-2013-V1
+  title: Benzene and toluene, against a reflux of 3
+  kind: cross_check
+  source: Stages from the eigenvalues of the matrix of the recursion (numpy), least cost with scipy's bounded search.
+  inputs:
+    relative_volatility: 2.5
+    feed_fraction: 0.5
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+    feed_quality: 1
+    distillate: 50 kmol/h
+    stage_cost: 4000
+    reference_vapor: 150 kmol/h
+    size_exponent: 0.5
+    vapor_cost: 0.02
+    hours: 8000 h
+    reflux_ratio: 3
+  expect:
+    no_warnings: true
+    results:
+      minimum_reflux:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_reflux:
+        value: 1.77159995
+        unit: '1'
+        rel_tol: 0.0001
+      best_factor:
+        value: 1.61054541
+        unit: '1'
+        rel_tol: 0.0001
+      stages:
+        value: 11.1478113
+        unit: '1'
+        rel_tol: 0.001
+      vapor_flow:
+        value: 138.579997
+        unit: kmol/h
+        rel_tol: 0.0001
+      total_cost:
+        value: 65033.0048
+        unit: '1'
+        rel_tol: 1.0e-07
+      stage_costs:
+        value: 42860.2052
+        unit: '1'
+        rel_tol: 0.001
+      vapor_costs:
+        value: 22172.7996
+        unit: '1'
+        rel_tol: 0.0001
+      compared_cost:
+        value: 72618.18
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_cost:
+        value: 0.11663578
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-2013-V2
+  title: Dear heat and a narrow split
+  kind: cross_check
+  source: Stages from the eigenvalues of the matrix of the recursion (numpy), least cost with scipy's bounded search.
+  inputs:
+    relative_volatility: 1.5
+    feed_fraction: 0.4
+    distillate_fraction: 0.98
+    bottoms_fraction: 0.02
+    feed_quality: 1
+    distillate: 100 kmol/h
+    stage_cost: 3000
+    reference_vapor: 500 kmol/h
+    size_exponent: 0.6
+    vapor_cost: 0.1
+    hours: 8000 h
+    reflux_ratio: 8
+  expect:
+    no_warnings: true
+    results:
+      minimum_reflux:
+        value: 4.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_reflux:
+        value: 5.14779496
+        unit: '1'
+        rel_tol: 0.0001
+      best_factor:
+        value: 1.07245728
+        unit: '1'
+        rel_tol: 0.0001
+      stages:
+        value: 49.9550981
+        unit: '1'
+        rel_tol: 0.001
+      vapor_flow:
+        value: 614.779496
+        unit: kmol/h
+        rel_tol: 0.0001
+      total_cost:
+        value: 661472.358
+        unit: '1'
+        rel_tol: 1.0e-07
+      stage_costs:
+        value: 169648.761
+        unit: '1'
+        rel_tol: 0.001
+      vapor_costs:
+        value: 491823.597
+        unit: '1'
+        rel_tol: 0.0001
+      compared_cost:
+        value: 848085.512
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_cost:
+        value: 0.282117841
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-2013-V3
+  title: Feed half vaporized
+  kind: cross_check
+  source: Stages from the eigenvalues of the matrix of the recursion (numpy), least cost with scipy's bounded search.
+  inputs:
+    relative_volatility: 2.0
+    feed_fraction: 0.5
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+    feed_quality: 0.5
+    distillate: 80 kmol/h
+    stage_cost: 5000
+    reference_vapor: 300 kmol/h
+    size_exponent: 0.5
+    vapor_cost: 0.05
+    hours: 7500 h
+  expect:
+    no_warnings: true
+    results:
+      minimum_reflux:
+        value: 2.12279221
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_reflux:
+        value: 2.64457704
+        unit: '1'
+        rel_tol: 0.0001
+      best_factor:
+        value: 1.24580118
+        unit: '1'
+        rel_tol: 0.0001
+      stages:
+        value: 17.241262
+        unit: '1'
+        rel_tol: 0.001
+      vapor_flow:
+        value: 291.566163
+        unit: kmol/h
+        rel_tol: 0.0001
+      total_cost:
+        value: 194323.233
+        unit: '1'
+        rel_tol: 1.0e-07
+      stage_costs:
+        value: 84985.9218
+        unit: '1'
+        rel_tol: 0.001
+      vapor_costs:
+        value: 109337.311
+        unit: '1'
+        rel_tol: 0.0001
+- id: X-2013-B1
+  title: Tower cost independent of its diameter
+  kind: boundary
+  source: With the exponent 0 only the number of stages counts; the balance of the two slopes was solved with numpy and
+    scipy.
+  inputs:
+    relative_volatility: 2.5
+    feed_fraction: 0.5
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+    distillate: 50 kmol/h
+    stage_cost: 4000
+    reference_vapor: 150 kmol/h
+    size_exponent: 0
+    vapor_cost: 0.02
+  expect:
+    results:
+      minimum_reflux:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_reflux:
+        value: 2.23259753
+        unit: '1'
+        rel_tol: 0.0001
+      best_factor:
+        value: 2.02963412
+        unit: '1'
+        rel_tol: 0.0001
+      stages:
+        value: 9.8354488
+        unit: '1'
+        rel_tol: 0.001
+      vapor_flow:
+        value: 161.629877
+        unit: kmol/h
+        rel_tol: 0.0001
+      total_cost:
+        value: 65202.5754
+        unit: '1'
+        rel_tol: 1.0e-07
+      stage_costs:
+        value: 39341.7952
+        unit: '1'
+        rel_tol: 0.001
+      vapor_costs:
+        value: 25860.7802
+        unit: '1'
+        rel_tol: 0.0001
+- id: X-2013-R1
+  title: Feed richer than the distillate
+  kind: reject
+  source: The feed must lie between both products.
+  inputs:
+    relative_volatility: 2.5
+    feed_fraction: 0.97
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+    distillate: 50 kmol/h
+    stage_cost: 4000
+    reference_vapor: 150 kmol/h
+    vapor_cost: 0.02
+  expect_error: invalid_value
