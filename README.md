@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **6,174** in total: 5,479 open source, 695 closed source in the hosted service |
-| **Verification cases** | **37,463**: 2,576 from published literature, 13,995 hand calculations, 3,115 cross-checks, 7,939 boundary and 9,838 reject cases |
+| **Calculations** | **6,190** in total: 5,472 open source, 718 closed source in the hosted service |
+| **Verification cases** | **37,416**: 2,576 from published literature, 13,995 hand calculations, 3,096 cross-checks, 7,930 boundary and 9,819 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -697,24 +697,24 @@ range. More hydraulics are listed under process vessel sizing.
 </details>
 
 <details>
-<summary><b>⚗️ Chemical reactors</b> · 167 open, more being added</summary>
+<summary><b>⚗️ Chemical reactors</b> · 167 open, 23 hosted, more being added</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Stoichiometry of reactors](https://calcbasis.com/calculations/mechanical/reaction-stoichiometry/) | 10 |
-| [Reaction rates and space velocity](https://calcbasis.com/calculations/mechanical/reaction-kinetics/) | 17 |
-| [Reaction heat and equilibrium](https://calcbasis.com/calculations/mechanical/reaction-heat/) | 14 |
-| [Ideal reactors](https://calcbasis.com/calculations/mechanical/ideal-reactors/) | 20 |
-| [Heat and temperature of reactors](https://calcbasis.com/calculations/mechanical/reactor-heat/) | 16 |
-| [Residence time and real reactors](https://calcbasis.com/calculations/mechanical/residence-time/) | 11 |
-| [Catalyst particles and beds](https://calcbasis.com/calculations/mechanical/catalyst-particles/) | 18 |
-| [Reaction safety](https://calcbasis.com/calculations/mechanical/reaction-safety/) | 16 |
-| [Reactors for waste gas and water](https://calcbasis.com/calculations/mechanical/treatment-reactors/) | 14 |
-| [Gas-liquid, gas-solid and slurry reactors](https://calcbasis.com/calculations/mechanical/multiphase-reactors/) | 19 |
-| [Polymerization](https://calcbasis.com/calculations/mechanical/polymer-reactors/) | 7 |
-| [Electrochemical reactors](https://calcbasis.com/calculations/mechanical/electrochemical-reactors/) | 5 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Stoichiometry of reactors](https://calcbasis.com/calculations/mechanical/reaction-stoichiometry/) | 10 | 2 |
+| [Reaction rates and space velocity](https://calcbasis.com/calculations/mechanical/reaction-kinetics/) | 17 | 1 |
+| [Reaction heat and equilibrium](https://calcbasis.com/calculations/mechanical/reaction-heat/) | 14 | – |
+| [Ideal reactors](https://calcbasis.com/calculations/mechanical/ideal-reactors/) | 20 | 2 |
+| [Heat and temperature of reactors](https://calcbasis.com/calculations/mechanical/reactor-heat/) | 16 | 8 |
+| [Residence time and real reactors](https://calcbasis.com/calculations/mechanical/residence-time/) | 11 | 2 |
+| [Catalyst particles and beds](https://calcbasis.com/calculations/mechanical/catalyst-particles/) | 18 | 2 |
+| [Reaction safety](https://calcbasis.com/calculations/mechanical/reaction-safety/) | 16 | 2 |
+| [Reactors for waste gas and water](https://calcbasis.com/calculations/mechanical/treatment-reactors/) | 14 | 1 |
+| [Gas-liquid, gas-solid and slurry reactors](https://calcbasis.com/calculations/mechanical/multiphase-reactors/) | 19 | 2 |
+| [Polymerization](https://calcbasis.com/calculations/mechanical/polymer-reactors/) | 7 | 1 |
+| [Electrochemical reactors](https://calcbasis.com/calculations/mechanical/electrochemical-reactors/) | 5 | – |
 
 Stoichiometry: conversion, yield and selectivity, limiting reactant, composition with change of volume, several
 reactions at once, recycle with purge, raw material for a yearly output, independent reactions, mixing of feeds. Heat
@@ -737,6 +737,12 @@ Frank-Kamenetskii, phi factor, time left to act, quench and quench tank. Waste g
 thermal and catalytic incinerators, explosive limit of waste gas, disinfection contact time, ultraviolet and
 photochemical reactors. Polymers: Carothers equation, gel point, radical polymerization, initiator half-life, copolymer
 composition, heat. Electrolysis: law of Faraday, limiting current, recirculated tank, cell voltage, size of a plant.
+
+Hosted: equilibrium of a gas with many reactions, steam reforming, kinetics fitted to many tests at once, membrane
+reactors, networks of reactions, maximum mixedness and two-tank models, temperature over time or along the reactor with
+cooling, best inlet temperatures of several beds, autothermal reactors, cooled fixed beds with their hot spot and
+runaway limit, catalyst pellets with heat of reaction, radial flow, fluidized bed and bubble column design, the target
+temperature line, relief over time, chain length distributions, and the CT tables of the US EPA.
 
 </details>
 

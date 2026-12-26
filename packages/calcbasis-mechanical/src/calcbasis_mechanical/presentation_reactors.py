@@ -2673,4 +2673,212 @@ REACTORS = {
             r"m_C = \frac{Q_R \theta_s}{c_C \, \Delta t_C}, \quad V_C = \frac{m_C}{\rho_C}",
         ],
     },
+    "mechanical/U-1206": {
+        "group": "reaction-stoichiometry",
+        "slug": "u-1206-simultaneous-gas-equilibrium",
+        "guidance": (
+            "Use this when more than one reaction runs, such as in reformers, gasifiers and burners. List "
+            "every gas that may form, also with no feed. For one reaction mechanical/U-1203 is enough. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/U-1208": {
+        "group": "reaction-stoichiometry",
+        "slug": "u-1208-steam-methane-reforming-equilibrium",
+        "guidance": (
+            "Use this for the outlet of primary reformers and pre-reformers. Raise the steam ratio or the "
+            "temperature to lower the methane slip. For other gas mixtures use mechanical/U-1206. It is part "
+            "of the hosted service."
+        ),
+    },
+    "mechanical/U-2106": {
+        "group": "reaction-kinetics",
+        "slug": "u-2106-nonlinear-kinetic-fit",
+        "guidance": (
+            "Use this when tests at several temperatures and concentrations are at hand. It fits all of them "
+            "at once, which uses the data better than a line for each temperature. A single run can be read "
+            "with mechanical/U-2102. It is part of the hosted service."
+        ),
+    },
+    "mechanical/U-3208": {
+        "group": "ideal-reactors",
+        "slug": "u-3208-membrane-reactor-conversion",
+        "guidance": (
+            "Use this for dehydrogenations and other reactions that stop at an equilibrium. Compare the "
+            "conversion with that without the membrane; the gain is small if the membrane is much slower or "
+            "much faster than the reaction. It is part of the hosted service."
+        ),
+    },
+    "mechanical/U-3306": {
+        "group": "ideal-reactors",
+        "slug": "u-3306-reaction-network-concentrations",
+        "guidance": (
+            "Use this when several reactions run side by side or after one another. Number the species and "
+            "the reactions, then write one row for every species of every reaction. For two simple cases "
+            "mechanical/U-3007 and mechanical/U-3304 give closed solutions. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/U-4107": {
+        "group": "residence-time",
+        "slug": "u-4107-maximum-mixedness-conversion",
+        "guidance": (
+            "Use this next to mechanical/U-4106 to see how much the mixing on the small scale matters. If "
+            "both bounds lie close together, a finer model is not worth the effort. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/U-4109": {
+        "group": "residence-time",
+        "slug": "u-4109-two-tanks-with-interchange",
+        "guidance": (
+            "Use this for a tank with a zone that the stirrer hardly reaches, such as above a baffle or in a "
+            "viscous mixture. For a zone that never exchanges and a bypass use mechanical/U-4108. It is part "
+            "of the hosted service."
+        ),
+    },
+    "mechanical/U-5007": {
+        "group": "reactor-heat",
+        "slug": "u-5007-cooled-batch-temperature-profile",
+        "guidance": (
+            "Use this to see whether a jacket holds an exothermic batch. If the peak is too high, start "
+            "colder, use a larger area or feed one reactant slowly (mechanical/U-5008). It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/U-5008": {
+        "group": "reactor-heat",
+        "slug": "u-5008-cooled-semibatch-temperature",
+        "guidance": (
+            "Use this for a reaction that is controlled by the feed. If the MTSR is too high, feed more "
+            "slowly or react hotter so that less B builds up. mechanical/U-3005 covers a constant "
+            "temperature. It is part of the hosted service."
+        ),
+    },
+    "mechanical/U-5102": {
+        "group": "reactor-heat",
+        "slug": "u-5102-cooled-tubular-reactor",
+        "guidance": (
+            "Use this for liquids, and for gases with little change of volume, in jacketed tubes. For "
+            "catalyst in tubes use mechanical/U-5108; without cooling use mechanical/U-5101. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/U-5104": {
+        "group": "reactor-heat",
+        "slug": "u-5104-optimal-bed-inlet-temperatures",
+        "guidance": (
+            "Use this to share out the catalyst of a converter with cooling between the beds. "
+            "mechanical/U-5103 gives the number of beds near equilibrium, mechanical/U-5106 the best "
+            "temperature at one conversion. It is part of the hosted service."
+        ),
+    },
+    "mechanical/U-5107": {
+        "group": "reactor-heat",
+        "slug": "u-5107-autothermal-reactor-heat-exchanger",
+        "guidance": (
+            "Use this to size the exchanger of a reactor that keeps itself hot and to find the preheat "
+            "needed at the start. More transfer units lower the blow-out temperature but also make the hot "
+            "state hotter. It is part of the hosted service."
+        ),
+    },
+    "mechanical/U-5108": {
+        "group": "reactor-heat",
+        "slug": "u-5108-multitubular-reactor-hot-spot",
+        "guidance": (
+            "Use this for partial oxidations and hydrogenations in tubes with a salt bath or boiling water. "
+            "If the hot spot is too high, lower the bath temperature, dilute the first metres of catalyst "
+            "(mechanical/U-5112) or use thinner tubes. It is part of the hosted service."
+        ),
+    },
+    "mechanical/U-5110": {
+        "group": "reactor-heat",
+        "slug": "u-5110-fixed-bed-parametric-sensitivity",
+        "guidance": (
+            "Use this after mechanical/U-5108 to see how close a tube is to runaway. A wider margin comes "
+            "from thinner tubes, a leaner feed or diluted catalyst in the first metres. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/U-5111": {
+        "group": "reactor-heat",
+        "slug": "u-5111-radial-profile-packed-bed",
+        "guidance": (
+            "Use this after mechanical/U-5108 when the Biot number of the bed is above 1 or the tube is "
+            "close to runaway. The axis is what the catalyst feels: compare it with the limit of the "
+            "catalyst. It is part of the hosted service."
+        ),
+    },
+    "mechanical/U-6006": {
+        "group": "catalyst-particles",
+        "slug": "u-6006-non-isothermal-effectiveness-factor",
+        "guidance": (
+            "Use this when the greatest rise of temperature in the pellet times the activation energy "
+            "matters: β·γ above about 0.3 for a result that differs from mechanical/U-6003 by more than a "
+            "little. It is part of the hosted service."
+        ),
+    },
+    "mechanical/U-6104": {
+        "group": "catalyst-particles",
+        "slug": "u-6104-radial-flow-bed-distribution",
+        "guidance": (
+            "Use this to size the channels of a radial flow converter. Raise the pressure loss of the pipe "
+            "wall or widen the channels until the unevenness is small. The u arrangement is often more even "
+            "than z. It is part of the hosted service."
+        ),
+    },
+    "mechanical/U-6204": {
+        "group": "multiphase-reactors",
+        "slug": "u-6204-fluidized-bed-reactor-size",
+        "guidance": (
+            "Use this to size a bubbling bed or to check a given charge. It chains mechanical/U-6201 and "
+            "mechanical/U-6205 and finds the bed height. Vary the bubble size with the wake share and the "
+            "distributor. It is part of the hosted service."
+        ),
+    },
+    "mechanical/U-7011": {
+        "group": "multiphase-reactors",
+        "slug": "u-7011-bubble-column-reactor-volume",
+        "guidance": (
+            "Use this for oxidations, hydrogenations and carbonations in a bubble column. A transfer share "
+            "near 1 means that more interface helps, near 0 that more liquid or a hotter reactor helps. It "
+            "is part of the hosted service."
+        ),
+    },
+    "mechanical/U-8008": {
+        "group": "reaction-safety",
+        "slug": "u-8008-semibatch-target-temperature",
+        "guidance": (
+            "Use this to choose the coolant temperature and the dosing time. Too cold a coolant is the "
+            "dangerous side: the reactant collects and reacts later all at once. Raise the temperature or "
+            "slow down the dosing until the overshoot is negative. It is part of the hosted service."
+        ),
+    },
+    "mechanical/U-8207": {
+        "group": "reaction-safety",
+        "slug": "u-8207-dynamic-runaway-venting",
+        "guidance": (
+            "Use this to check a vent sized with mechanical/U-8201 or mechanical/U-8202, which take mean "
+            "values, and to see how fast the vessel empties. Compare mixture and vapour to learn how much "
+            "foaming matters. It is part of the hosted service."
+        ),
+    },
+    "mechanical/U-9010": {
+        "group": "polymer-reactors",
+        "slug": "u-9010-chain-length-distribution",
+        "guidance": (
+            "Use this to see what the change from a batch to a continuous tank does to the polymer. Step "
+            "growth and living polymers become much broader in a tank; radical polymers become narrower, as "
+            "the monomer concentration is constant there. It is part of the hosted service."
+        ),
+    },
+    "mechanical/U-9303": {
+        "group": "treatment-reactors",
+        "slug": "u-9303-ct-value-tables",
+        "guidance": (
+            "Use this for the disinfection credit of one basin with the tables of the authority. "
+            "mechanical/U-9301 gives the effective contact time and the regression for free chlorine. It is "
+            "part of the hosted service."
+        ),
+    },
 }

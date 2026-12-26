@@ -6472,7 +6472,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "用多少年总共花多少钱",
     ),
     "mechanical/Q-1108": ("pays for itself", "years to pay back a VFD", "收回投资", "几年回本", "变频器回本"),
-    "mechanical/Q-1201": ("pump curve equation", "polynomial head curve", "水泵曲线方程"),
+    "mechanical/Q-1201": ("pump curve equation", "polynomial head curve", "水泵曲线方程", "水泵曲线 几个点 拟合成公式"),
     "mechanical/Q-1202": ("pump test data at different speed", "试验数据换算转速"),
     "mechanical/Q-1204": (
         "pump curve too flat",
