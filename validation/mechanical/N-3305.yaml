@@ -1,0 +1,217 @@
+calculation: mechanical/N-3305
+cases:
+- id: N-3305-V1
+  title: Clean room of 80 m², class 7 at 0.5 µm
+  kind: hand_calculation
+  source: √80 = 8.944, so nine points, and 20/352000·1000 = 0.0568 L is below the 2 L the clause sets, so 2 L are taken
+    at each point.
+  inputs:
+    area: 80 m**2
+    class_limit: 352000 1/m**3
+  expect:
+    warnings:
+    - sample_too_short
+    results:
+      points:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      points_exact:
+        value: 8.94427191
+        unit: '1'
+        rel_tol: 1.0e-06
+      sample_volume:
+        value: 0.0568181818
+        unit: L
+        rel_tol: 1.0e-06
+      sample_volume_used:
+        value: 2.0
+        unit: L
+        rel_tol: 1.0e-06
+      sample_time:
+        value: 0.706713781
+        unit: min
+        rel_tol: 1.0e-06
+      total_volume:
+        value: 18.0
+        unit: L
+        rel_tol: 1.0e-06
+      repeats:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3305-V2
+  title: Class 5 room, counter of one cubic foot a minute times ten
+  kind: hand_calculation
+  source: At 3520 particles a m³ each sample needs 5.68 L, which the larger counter draws in 0.2 min, below the minute the
+    clause sets.
+  inputs:
+    area: 36 m**2
+    class_limit: 3520 1/m**3
+    counter_flow: 28.3 L/min
+  expect:
+    warnings:
+    - sample_too_short
+    results:
+      points:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      points_exact:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sample_volume:
+        value: 5.68181818
+        unit: L
+        rel_tol: 1.0e-06
+      sample_volume_used:
+        value: 5.68181818
+        unit: L
+        rel_tol: 1.0e-06
+      sample_time:
+        value: 0.20077096
+        unit: min
+        rel_tol: 1.0e-06
+      total_volume:
+        value: 34.0909091
+        unit: L
+        rel_tol: 1.0e-06
+      repeats:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3305-V3
+  title: Large room tested with too few points
+  kind: hand_calculation
+  source: √400 = 20 points are asked for and only 15 are used.
+  inputs:
+    area: 400 m**2
+    class_limit: 35200 1/m**3
+    points_given: 15
+  expect:
+    warnings:
+    - sample_too_short
+    - too_few_points
+    results:
+      points:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      points_exact:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sample_volume:
+        value: 0.568181818
+        unit: L
+        rel_tol: 1.0e-06
+      sample_volume_used:
+        value: 2.0
+        unit: L
+        rel_tol: 1.0e-06
+      sample_time:
+        value: 0.706713781
+        unit: min
+        rel_tol: 1.0e-06
+      total_volume:
+        value: 40.0
+        unit: L
+        rel_tol: 1.0e-06
+      repeats:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3305-B1
+  title: Room so small that one point will do
+  kind: boundary
+  source: Below 1 m² a single point is enough, and the clause then wants it sampled three times.
+  inputs:
+    area: 0.8 m**2
+    class_limit: 352 1/m**3
+  expect:
+    results:
+      points:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      points_exact:
+        value: 0.894427191
+        unit: '1'
+        rel_tol: 1.0e-06
+      sample_volume:
+        value: 56.8181818
+        unit: L
+        rel_tol: 1.0e-06
+      sample_volume_used:
+        value: 56.8181818
+        unit: L
+        rel_tol: 1.0e-06
+      sample_time:
+        value: 20.077096
+        unit: min
+        rel_tol: 1.0e-06
+      total_volume:
+        value: 56.8181818
+        unit: L
+        rel_tol: 1.0e-06
+      repeats:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3305-B2
+  title: Counter slower than the clause allows
+  kind: boundary
+  source: Half a litre a minute is below the 1 L the clause asks for.
+  inputs:
+    area: 25 m**2
+    class_limit: 352000 1/m**3
+    counter_flow: 0.5 L/min
+  expect:
+    warnings:
+    - counter_too_slow
+    results:
+      points:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      points_exact:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sample_volume:
+        value: 0.0568181818
+        unit: L
+        rel_tol: 1.0e-06
+      sample_volume_used:
+        value: 2.0
+        unit: L
+        rel_tol: 1.0e-06
+      sample_time:
+        value: 4.0
+        unit: min
+        rel_tol: 1.0e-06
+      total_volume:
+        value: 10.0
+        unit: L
+        rel_tol: 1.0e-06
+      repeats:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3305-R1
+  title: Room without area
+  kind: reject
+  source: The number of points comes from the area.
+  inputs:
+    area: 0 m**2
+    class_limit: 352000 1/m**3
+  expect_error: out_of_scope
+- id: N-3305-R2
+  title: Class limit of zero
+  kind: reject
+  source: The sample volume divides by the limit.
+  inputs:
+    area: 50 m**2
+    class_limit: 0 1/m**3
+  expect_error: out_of_scope

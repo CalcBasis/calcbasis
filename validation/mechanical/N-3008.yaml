@@ -1,0 +1,204 @@
+calculation: mechanical/N-3008
+cases:
+- id: N-3008-V1
+  title: Sources low in a shop 10 m tall
+  kind: hand_calculation
+  source: m2 reads 0.80 at 5 m and m3 reads 1.07 at a radiant share of 0.50, so m = 0.6·0.8·1.07 = 0.5136, and the gradient
+    gives 32 + 0.7·8 = 37.6 °C at the outlet.
+  inputs:
+    plan_factor: 0.6
+    source_height: 5 m
+    radiant_share: 0.5
+    indoor_temperature: 32 degC
+    height: 10 m
+    gradient: 0.7 K/m
+    supply_temperature: 28 degC
+  expect:
+    no_warnings: true
+    results:
+      plan_factor_used:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      radiant_factor:
+        value: 1.07
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_coefficient:
+        value: 0.5136
+        unit: '1'
+        rel_tol: 1.0e-06
+      rise_above_room:
+        value: 5.6
+        unit: K
+        rel_tol: 1.0e-06
+      exhaust_by_gradient:
+        value: 37.6
+        unit: degC
+        rel_tol: 1.0e-06
+      exhaust_by_coefficient:
+        value: 35.788162
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-3008-V2
+  title: Sources part way up, much of their heat radiant
+  kind: hand_calculation
+  source: Both factors are read between the lines of their tables.
+  inputs:
+    plan_factor: 0.35
+    source_height: 9 m
+    radiant_share: 0.62
+    indoor_temperature: 30 degC
+    height: 12 m
+    gradient: 0.5 K/m
+    supply_temperature: 26 degC
+  expect:
+    no_warnings: true
+    results:
+      plan_factor_used:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      radiant_factor:
+        value: 1.228
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_coefficient:
+        value: 0.268625
+        unit: '1'
+        rel_tol: 1.0e-06
+      rise_above_room:
+        value: 5.0
+        unit: K
+        rel_tol: 1.0e-06
+      exhaust_by_gradient:
+        value: 35.0
+        unit: degC
+        rel_tol: 1.0e-06
+      exhaust_by_coefficient:
+        value: 40.8906468
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-3008-V3
+  title: Sources right on the floor
+  kind: hand_calculation
+  source: At 2 m and a radiant share of 0.40 both factors are 1, so m is the plan factor itself.
+  inputs:
+    plan_factor: 0.8
+    source_height: 2 m
+    radiant_share: 0.4
+  expect:
+    no_warnings: true
+    results:
+      plan_factor_used:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      radiant_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_coefficient:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3008-B1
+  title: Sources above the table and a radiant share beyond it
+  kind: boundary
+  source: Both tables are held at their last line, and both are flagged.
+  inputs:
+    plan_factor: 0.5
+    source_height: 18 m
+    radiant_share: 0.8
+  expect:
+    warnings:
+    - share_above_table
+    - height_above_table
+    results:
+      plan_factor_used:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      radiant_factor:
+        value: 1.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_coefficient:
+        value: 0.3625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3008-B2
+  title: Shop taller than table H.0.2 covers
+  kind: boundary
+  source: A shop of 20 m is outside the 5 m to 15 m of the table.
+  inputs:
+    plan_factor: 0.45
+    source_height: 6 m
+    radiant_share: 0.55
+    indoor_temperature: 28 degC
+    height: 20 m
+    gradient: 0.4 K/m
+    supply_temperature: 24 degC
+  expect:
+    warnings:
+    - height_outside_table
+    results:
+      plan_factor_used:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      radiant_factor:
+        value: 1.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_coefficient:
+        value: 0.378
+        unit: '1'
+        rel_tol: 1.0e-06
+      rise_above_room:
+        value: 7.2
+        unit: K
+        rel_tol: 1.0e-06
+      exhaust_by_gradient:
+        value: 35.2
+        unit: degC
+        rel_tol: 1.0e-06
+      exhaust_by_coefficient:
+        value: 34.5820106
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-3008-R1
+  title: Plan factor above one
+  kind: reject
+  source: The factor m1 of figure H.0.3 ends at 1.
+  inputs:
+    plan_factor: 1.3
+    source_height: 6 m
+  expect_error: out_of_scope
+- id: N-3008-R2
+  title: Source height left out
+  kind: reject
+  source: The factor for the height needs it.
+  inputs:
+    plan_factor: 0.5
+  expect_error: missing_input
