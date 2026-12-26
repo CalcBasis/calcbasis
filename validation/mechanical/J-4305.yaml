@@ -1,0 +1,370 @@
+calculation: mechanical/J-4305
+cases:
+- id: J-4305-V1
+  title: Wall of 240 mm after a fire
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of T/CECS 252-2019 and GB 50003-2011,
+    J.0.1 to J.0.7 and B.0.1
+  inputs:
+    brick_strength: 10 MPa
+    mortar_strength: 5 MPa
+    brick_share: 0.8
+    mortar_share: 0.6
+    load: 140 kN
+    area: 0.24 m**2
+    slenderness: 14
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 1.20184523
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_strength:
+        value: 2.66946952
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_left:
+        value: 0.801671779
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension:
+        value: 0.102419412
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_flexure:
+        value: 0.181594702
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_flexure:
+        value: 0.0907973509
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 0.0907973509
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.718390805
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 207.214695
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.675627759
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4305-pier
+  title: Small pier, strong mortar
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of T/CECS 252-2019 and GB 50003-2011,
+    J.0.1 to J.0.7 and B.0.1
+  inputs:
+    brick_strength: 15 MPa
+    mortar_strength: 10 MPa
+    brick_share: 0.9
+    mortar_share: 0.75
+    adjustment: 0.88
+    load: 180 kN
+    area: 0.18 m**2
+    slenderness: 10
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 1.73156014
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_strength:
+        value: 4.37050207
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_left:
+        value: 0.851024723
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension:
+        value: 0.142506592
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_flexure:
+        value: 0.252671262
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_flexure:
+        value: 0.126335631
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 0.126335631
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.869565217
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 271.026805
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.664140951
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4305-poor
+  title: Mortar below 1 MPa
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of T/CECS 252-2019 and GB 50003-2011,
+    J.0.1 to J.0.7 and B.0.1
+  inputs:
+    brick_strength: 10 MPa
+    mortar_strength: 2.5 MPa
+    brick_share: 0.7
+    mortar_share: 0.3
+    load: 30 kN
+    area: 0.24 m**2
+    slenderness: 12
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 0.880099582
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_strength:
+        value: 1.95482658
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_left:
+        value: 0.674490392
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension:
+        value: 0.0512097059
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_flexure:
+        value: 0.0907973509
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_flexure:
+        value: 0.0453986755
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 0.0453986755
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.43554007
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 91.9964719
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.326099462
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4305-only
+  title: Only the strengths
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of T/CECS 252-2019 and GB 50003-2011,
+    J.0.1 to J.0.7 and B.0.1
+  inputs:
+    brick_strength: 10 MPa
+    mortar_strength: 5 MPa
+    brick_share: 0.5
+    mortar_share: 0.5
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 0.922658632
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_strength:
+        value: 2.0493563
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_left:
+        value: 0.615444791
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension:
+        value: 0.0934957037
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_flexure:
+        value: 0.165772524
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_flexure:
+        value: 0.0828862621
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 0.0828862621
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4305-over
+  title: Load too large
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of T/CECS 252-2019 and GB 50003-2011,
+    J.0.1 to J.0.7 and B.0.1
+  inputs:
+    brick_strength: 10 MPa
+    mortar_strength: 5 MPa
+    brick_share: 0.5
+    mortar_share: 0.3
+    load: 300 kN
+    area: 0.24 m**2
+    slenderness: 14
+  expect:
+    warnings:
+    - overloaded
+    results:
+      strength:
+        value: 0.867691735
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_strength:
+        value: 1.92726699
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_left:
+        value: 0.578779995
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension:
+        value: 0.0724214606
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_flexure:
+        value: 0.128406845
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_flexure:
+        value: 0.0642034226
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 0.0642034226
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.361794501
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 75.3422635
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 3.98182887
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4305-dust
+  title: Mortar without any strength
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of T/CECS 252-2019 and GB 50003-2011,
+    J.0.1 to J.0.7 and B.0.1
+  inputs:
+    brick_strength: 10 MPa
+    mortar_strength: 5 MPa
+    brick_share: 0.8
+    mortar_share: 0
+    load: 10 kN
+    area: 0.24 m**2
+    slenderness: 3
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 0.595956313
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_strength:
+        value: 1.32370389
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_left:
+        value: 0.397523196
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      toothed_flexure:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      bed_flexure:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      shear:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 143.029515
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0699156394
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4305-cold
+  title: 'Before the fire: values of the design tables'
+  kind: cross_check
+  source: 'GB 50003-2011, Tables 3.2.1-1 and 3.2.2: design values of MU10 with M5, 1.50, 0.13, 0.23, 0.11 and 0.11
+    MPa.'
+  inputs:
+    brick_strength: 10 MPa
+    mortar_strength: 5 MPa
+    brick_share: 1
+    mortar_share: 1
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 1.5
+        unit: MPa
+        rel_tol: 0.0034000000000000002
+      tension:
+        value: 0.13
+        unit: MPa
+        rel_tol: 0.03923076923076923
+      toothed_flexure:
+        value: 0.23
+        unit: MPa
+        rel_tol: 0.022173913043478263
+      bed_flexure:
+        value: 0.11
+        unit: MPa
+        rel_tol: 0.08
+      shear:
+        value: 0.11
+        unit: MPa
+        rel_tol: 0.08
+- id: J-4305-part
+  title: Load without the area
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of T/CECS 252-2019 and GB 50003-2011,
+    J.0.7
+  inputs:
+    brick_strength: 10 MPa
+    mortar_strength: 5 MPa
+    brick_share: 0.8
+    mortar_share: 0.6
+    load: 100 kN
+  expect_error: missing_input

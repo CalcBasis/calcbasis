@@ -1101,3 +1101,33 @@ jgj217 = _read(
     2010,
     _LIBRARY + "140466b1c8.html",
 )
+
+
+# ---- brick chimneys, old masonry after fire, cores ----
+gb50051 = _read("GB 50051-2013, Code for design of chimneys", _MOHURD, 2013, _LIBRARY + "be7f676dfa.html")
+jgj368 = _read(
+    "JGJ/T 368-2015, Technical specification for masonry shear strength and mortar strength by drilled cores",
+    _MOHURD,
+    2015,
+    _LIBRARY + "cfe3854084.html",
+)
+cecs252 = _read(
+    "T/CECS 252-2019, Standard for the appraisal of building structures after fire",
+    "China Association for Engineering Construction Standardization (CECS)",
+    2019,
+    _LIBRARY + "caebec6a.html",
+)
+CHIMNEY_SCOPE = (
+    "Follows GB 50051-2013. GB/T 50051-2021 has replaced it, so take the result as a first estimate and check it "
+    "against the new edition."
+)
+
+
+def ring_section(outer: float, wall: float) -> tuple[float, float, float]:
+    """Area, radius of gyration and core distance of a round wall, all in the unit of the inputs."""
+    inner = outer - 2.0 * wall
+    return (
+        math.pi * (outer**2 - inner**2) / 4.0,
+        math.sqrt(outer**2 + inner**2) / 4.0,
+        (outer**2 + inner**2) / (8.0 * outer),
+    )

@@ -1,0 +1,197 @@
+calculation: mechanical/J-4103
+cases:
+- id: J-4103-V1
+  title: Only the extra forces
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of JGJ 248-2012, 4.1.12 and 5.4.9
+  inputs:
+    wall_shear: 280 kN
+    storey_height: 4.2 m
+    span: 6 m
+  expect:
+    no_warnings: true
+    results:
+      added_force:
+        value: 196.0
+        unit: kN
+        rel_tol: 1.0e-06
+      added_shear:
+        value: 280.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4103-one
+  title: Wall between two columns
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of JGJ 248-2012, 4.1.12 and 5.4.9
+  inputs:
+    wall_shear: 280 kN
+    storey_height: 4.2 m
+    span: 6 m
+    columns:
+    - top_moment: 120 kN*m
+      bottom_moment: 130 kN*m
+      clear_height: 3.6 m
+      walls: 1
+    - top_moment: 110 kN*m
+      bottom_moment: 130 kN*m
+      clear_height: 3.6 m
+      walls: 1
+    total_shear: 420 kN
+    wall_strength: 0.19 MPa
+    wall_area: 1.32 m**2
+  expect:
+    no_warnings: true
+    results:
+      added_force:
+        value: 196.0
+        unit: kN
+        rel_tol: 1.0e-06
+      added_shear:
+        value: 280.0
+        unit: kN
+        rel_tol: 1.0e-06
+      column_part:
+        value: 170.138889
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_part:
+        value: 348.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 518.472222
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.810072328
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4103-three
+  title: Two walls, three columns, with openings
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of JGJ 248-2012, 4.1.12 and 5.4.9
+  inputs:
+    wall_shear: 350 kN
+    storey_height: 3.9 m
+    span: 5.4 m
+    columns:
+    - top_moment: 120 kN*m
+      bottom_moment: 130 kN*m
+      clear_height: 3.4 m
+      walls: 1
+    - top_moment: 150 kN*m
+      bottom_moment: 160 kN*m
+      clear_height: 3.4 m
+      walls: 2
+    - top_moment: 120 kN*m
+      bottom_moment: 130 kN*m
+      clear_height: 3.4 m
+      walls: 1
+    total_shear: 700 kN
+    wall_strength: 0.17 MPa
+    wall_area: 1.9 m**2
+    opening: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      added_force:
+        value: 252.777778
+        unit: kN
+        rel_tol: 1.0e-06
+      added_shear:
+        value: 350.0
+        unit: kN
+        rel_tol: 1.0e-06
+      column_part:
+        value: 354.779412
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_part:
+        value: 358.888889
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 713.668301
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.980847824
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4103-weak
+  title: Shear too large
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of JGJ 248-2012, 4.1.12 and 5.4.9
+  inputs:
+    wall_shear: 280 kN
+    storey_height: 4.2 m
+    span: 6 m
+    columns:
+    - top_moment: 60 kN*m
+      bottom_moment: 60 kN*m
+      clear_height: 3.6 m
+      walls: 1
+    - top_moment: 60 kN*m
+      bottom_moment: 60 kN*m
+      clear_height: 3.6 m
+      walls: 1
+    total_shear: 500 kN
+    wall_strength: 0.15 MPa
+    wall_area: 1.1 m**2
+  expect:
+    warnings:
+    - overloaded
+    results:
+      added_force:
+        value: 196.0
+        unit: kN
+        rel_tol: 1.0e-06
+      added_shear:
+        value: 280.0
+        unit: kN
+        rel_tol: 1.0e-06
+      column_part:
+        value: 83.3333333
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_part:
+        value: 229.166667
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 312.5
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4103-square
+  title: Span equal to the height
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of JGJ 248-2012, 4.1.12 and 5.4.9
+  inputs:
+    wall_shear: 200 kN
+    storey_height: 4 m
+    span: 4 m
+  expect:
+    no_warnings: true
+    results:
+      added_force:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      added_shear:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4103-part
+  title: Strength asked for without the wall
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of JGJ 248-2012, 5.4.9
+  inputs:
+    wall_shear: 280 kN
+    storey_height: 4.2 m
+    span: 6 m
+    total_shear: 420 kN
+  expect_error: missing_input

@@ -1,0 +1,490 @@
+calculation: mechanical/J-4505
+cases:
+- id: J-4505-V1
+  title: Dry inner wall, 30 years old
+  kind: hand_calculation
+  source: Read by hand from GB 50292-2015, Annex E.
+  inputs:
+    environment: I-A
+    unit_grade: 10
+    mortar_grade: 5
+    age: 30 yr
+    damage: none
+  expect:
+    no_warnings: true
+    results:
+      remaining_life:
+        value: 30.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_age:
+        value: 30.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_damage:
+        value: 50.0
+        unit: yr
+        rel_tol: 1.0e-06
+      least_unit:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_mortar:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      steps_short:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4505-plaster
+  title: Plastered outer wall, 20 years, light weathering
+  kind: hand_calculation
+  source: Read by hand from GB 50292-2015, Annex E.
+  inputs:
+    environment: I-B
+    unit_grade: 10
+    mortar_grade: 2.5
+    age: 20 yr
+    damage: light_weathering
+    covered: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      remaining_life:
+        value: 30.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_age:
+        value: 50.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_damage:
+        value: 30.0
+        unit: yr
+        rel_tol: 1.0e-06
+      least_unit:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_mortar:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      steps_short:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4505-one
+  title: Mortar one grade short, light weathering
+  kind: hand_calculation
+  source: Read by hand from GB 50292-2015, Annex E.
+  inputs:
+    environment: I-B
+    unit_grade: 10
+    mortar_grade: 2.5
+    age: 20 yr
+    damage: light_weathering
+  expect:
+    warnings:
+    - one_grade_short
+    results:
+      remaining_life:
+        value: 20.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_age:
+        value: 40.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_damage:
+        value: 20.0
+        unit: yr
+        rel_tol: 1.0e-06
+      least_unit:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_mortar:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steps_short:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4505-two
+  title: Mortar three grades short in frost
+  kind: hand_calculation
+  source: Read by hand from GB 50292-2015, Annex E.
+  inputs:
+    environment: II-D
+    unit_grade: 20
+    mortar_grade: 2.5
+    age: 20 yr
+    damage: light_frost
+  expect:
+    warnings:
+    - not_durable
+    results:
+      remaining_life:
+        value: 0.0
+        unit: yr
+        abs_tol: 1.0e-06
+      life_by_age:
+        value: 40.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_damage:
+        value: 0.0
+        unit: yr
+        abs_tol: 1.0e-06
+      least_unit:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_mortar:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steps_short:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4505-deep
+  title: Deep weathering, one grade short
+  kind: hand_calculation
+  source: Read by hand from GB 50292-2015, Annex E.
+  inputs:
+    environment: I-C
+    unit_grade: 10
+    mortar_grade: 7.5
+    age: 15 yr
+    damage: deep_weathering
+  expect:
+    warnings:
+    - one_grade_short
+    results:
+      remaining_life:
+        value: 10.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_age:
+        value: 45.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_damage:
+        value: 10.0
+        unit: yr
+        rel_tol: 1.0e-06
+      least_unit:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_mortar:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      steps_short:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4505-frost
+  title: Wide frost, one grade short
+  kind: hand_calculation
+  source: Read by hand from GB 50292-2015, Annex E.
+  inputs:
+    environment: II-C
+    unit_kind: autoclaved
+    unit_grade: 15
+    mortar_grade: 7.5
+    age: 15 yr
+    damage: wide_frost
+  expect:
+    warnings:
+    - one_grade_short
+    results:
+      remaining_life:
+        value: 5.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_age:
+        value: 45.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_damage:
+        value: 5.0
+        unit: yr
+        rel_tol: 1.0e-06
+      least_unit:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_mortar:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      steps_short:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4505-bars
+  title: Bars with 45 mm cover inside a damp house
+  kind: hand_calculation
+  source: Read by hand from GB 50292-2015, Annex E.
+  inputs:
+    environment: I-B
+    unit_grade: 15
+    mortar_grade: 10
+    age: 15 yr
+    damage: none
+    bar_cover: 45 mm
+  expect:
+    no_warnings: true
+    results:
+      remaining_life:
+        value: 25.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_age:
+        value: 45.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_damage:
+        value: 50.0
+        unit: yr
+        rel_tol: 1.0e-06
+      least_unit:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_mortar:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steps_short:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      life_by_bars:
+        value: 25.0
+        unit: yr
+        rel_tol: 1.0e-06
+- id: J-4505-bars_thin
+  title: Cover of the bars too thin
+  kind: hand_calculation
+  source: Read by hand from GB 50292-2015, Annex E.
+  inputs:
+    environment: I-B
+    unit_grade: 15
+    mortar_grade: 10
+    age: 15 yr
+    damage: none
+    bar_cover: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      remaining_life:
+        value: 0.0
+        unit: yr
+        abs_tol: 1.0e-06
+      life_by_age:
+        value: 45.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_damage:
+        value: 50.0
+        unit: yr
+        rel_tol: 1.0e-06
+      least_unit:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_mortar:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steps_short:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      life_by_bars:
+        value: 0.0
+        unit: yr
+        abs_tol: 1.0e-06
+- id: J-4505-block
+  title: Blocks with lime mortar
+  kind: hand_calculation
+  source: Read by hand from GB 50292-2015, Annex E.
+  inputs:
+    environment: I-A
+    unit_kind: concrete_block
+    unit_grade: 7.5
+    mortar_kind: lime
+    mortar_grade: 2.5
+    age: 40 yr
+    damage: none
+  expect:
+    no_warnings: true
+    results:
+      remaining_life:
+        value: 20.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_age:
+        value: 20.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_damage:
+        value: 50.0
+        unit: yr
+        rel_tol: 1.0e-06
+      least_unit:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_mortar:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      steps_short:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4505-ten
+  title: Right at 10 years
+  kind: boundary
+  source: Read by hand from GB 50292-2015, Annex E.
+  inputs:
+    environment: I-A
+    unit_grade: 10
+    mortar_grade: 2.5
+    age: 10 yr
+    damage: none
+  expect:
+    no_warnings: true
+    results:
+      remaining_life:
+        value: 50.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_age:
+        value: 50.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_damage:
+        value: 50.0
+        unit: yr
+        rel_tol: 1.0e-06
+      least_unit:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_mortar:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      steps_short:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4505-fifty
+  title: Right at 50 years with plaster
+  kind: boundary
+  source: Read by hand from GB 50292-2015, Annex E.
+  inputs:
+    environment: I-A
+    unit_grade: 10
+    mortar_grade: 2.5
+    age: 50 yr
+    damage: none
+    covered: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      remaining_life:
+        value: 20.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_age:
+        value: 20.0
+        unit: yr
+        rel_tol: 1.0e-06
+      life_by_damage:
+        value: 50.0
+        unit: yr
+        rel_tol: 1.0e-06
+      least_unit:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_mortar:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      steps_short:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4505-old
+  title: Older than the table
+  kind: boundary
+  source: Read by hand from GB 50292-2015, Annex E.
+  inputs:
+    environment: I-A
+    unit_grade: 10
+    mortar_grade: 2.5
+    age: 75 yr
+    damage: none
+  expect:
+    warnings:
+    - beyond_table
+    results:
+      remaining_life:
+        value: 0.0
+        unit: yr
+        abs_tol: 1.0e-06
+      life_by_age:
+        value: 0.0
+        unit: yr
+        abs_tol: 1.0e-06
+      life_by_damage:
+        value: 50.0
+        unit: yr
+        rel_tol: 1.0e-06
+      least_unit:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_mortar:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      steps_short:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4505-lime
+  title: Lime mortar outside
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of GB 50292-2015, Table E.2.1
+  inputs:
+    environment: I-C
+    mortar_kind: lime
+    unit_grade: 15
+    mortar_grade: 5
+    age: 20 yr
+    damage: none
+  expect_error: invalid_value
+- id: J-4505-salt
+  title: Plain bars in sea air
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of GB 50292-2015, E.3
+  inputs:
+    environment: III
+    unit_grade: 15
+    mortar_grade: 10
+    age: 20 yr
+    damage: none
+    bar_cover: 60 mm
+  expect_error: invalid_value

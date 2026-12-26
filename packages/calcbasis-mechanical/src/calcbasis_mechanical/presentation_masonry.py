@@ -817,6 +817,57 @@ MASONRY_SYMBOLS = {
     "ξ_3": r"\xi_{3}",
     "k_τ": r"k_{τ}",
     "f_z": r"f_{z}",
+    "θ_0": r"\theta_{0}",
+    "θ_f": r"\theta_{f}",
+    "N_θ": r"N_{\theta}",
+    "N_φ": r"N_{\varphi}",
+    "σ_θ": r"\sigma_{\theta}",
+    "σ_φ": r"\sigma_{\varphi}",
+    "θ_n": r"\theta_{n}",
+    "b_t": r"b_{t}",
+    "k_u": r"k_{u}",
+    "h_F": r"h_{F}",
+    "σ_toe": r"\sigma_{toe}",
+    "σ_heel": r"\sigma_{heel}",
+    "K_t": r"K_{t}",
+    "K_s": r"K_{s}",
+    "H_f": r"H_{f}",
+    "H_n": r"H_{n}",
+    "A_w": r"A_{w}",
+    "V_a": r"V_{a}",
+    "C_t1": r"C_{t1}",
+    "C_t2": r"C_{t2}",
+    "k_f": r"k_{f}",
+    "f_tt": r"f_{tt}",
+    "f_tv": r"f_{tv}",
+    "φ_t": r"\varphi_{t}",
+    "t_u": r"t_{u}",
+    "t_sc": r"t_{sc}",
+    "t_a": r"t_{a}",
+    "t_d": r"t_{d}",
+    "t_b": r"t_{b}",
+    "MU_min": r"MU_{min}",
+    "f_ve": r"f_{ve}",
+    "f_cue": r"f_{cue}",
+    "m_fv": r"m_{fv}",
+    "s_fv": r"s_{fv}",
+    "δ_v": r"\delta_{v}",
+    "m_cu": r"m_{cu}",
+    "δ_cu": r"\delta_{cu}",
+    "h_d": r"h_{d}",
+    "e_k": r"e_{k}",
+    "r_com": r"r_{com}",
+    "r_1": r"r_{1}",
+    "T_d": r"T_{d}",
+    "f_yt": r"f_{yt}",
+    "ε_t": r"ε_{t}",
+    "E_mt": r"E_{mt}",
+    "E_sh": r"E_{sh}",
+    "M_Ek": r"M_{Ek}",
+    "M_Wk": r"M_{Wk}",
+    "G_k": r"G_{k}",
+    "F_Evk": r"F_{Evk}",
+    "N_n": r"N_{n}",
 }
 
 MASONRY = {
@@ -3610,6 +3661,143 @@ MASONRY = {
             r"\text{mortar: } f_2 = (33.30 \xi_4 \xi_5 N - 1.10)^{1.09}",
             r"\xi_4 = \frac{1}{0.05 r + 1}, \quad \xi_5 = \frac{1}{0.03 t (0.10 t + 1) + 0.40}",
             r"\text{solid brick: } f_1 = 0.02 R^2 - 0.45 R + 1.25; \quad \text{perforated: } f_1 = 0.0017 R^{2.48}",
+        ],
+    },
+    "mechanical/J-3705": {
+        "group": "masonry-arches",
+        "slug": "j-3705-masonry-dome-membrane-forces",
+        "featured_case": "J-3705-V1",
+        "guidance": (
+            "Look at the foot first and then at the neutral angle: under its own weight a closed dome "
+            "pushes in its rings down to about 51.8° from the top. Iron chains in old domes sit a little "
+            "below that level."
+        ),
+        "formulas_latex": [
+            r"N_\theta = \frac{g R (\cos\theta_0 - \cos\theta) + \frac{p R}{2} (\sin^2\theta - \sin^2\theta_0) + P \sin\theta_0}{\sin^2\theta}",
+            r"N_\varphi = g R \cos\theta + p R \cos^2\theta - N_\theta",
+            r"H = N_\theta \cos\theta_f, \quad T = H R \sin\theta_f \text{ at the foot}",
+        ],
+    },
+    "mechanical/J-3706": {
+        "group": "masonry-strength-checks",
+        "slug": "j-3706-gravity-masonry-dam-pier",
+        "featured_case": "J-3706-V1",
+        "guidance": (
+            "Check every level where the section changes, not only the base. Look at the empty state too: "
+            "without water the weight sits near the upright face, and the stress there can be the largest "
+            "of all."
+        ),
+        "formulas_latex": [
+            r"G = \gamma_m h L \frac{b_t + b}{2}, \quad U = \frac{k_u \gamma_w h_w b L}{2}, \quad E = \frac{\gamma_w h_w^2 L}{2}",
+            r"\sigma = \frac{V}{b L} \left(1 \pm \frac{6 e}{b}\right), \quad e \le \frac{b}{6}",
+            r"\sigma_{toe} = \frac{2 V}{3 L \left(\frac{b}{2} - e\right)}, \quad e > \frac{b}{6}",
+            r"K_s = \frac{\mu V}{H}",
+        ],
+    },
+    "mechanical/J-4103": {
+        "group": "masonry-seismic",
+        "slug": "j-4103-ground-frame-brick-infill",
+        "featured_case": "J-4103-V1",
+        "guidance": (
+            "Add the extra force and shear to those of the frame before you check the columns and their "
+            "foundations. The wall works like a diagonal strut, so the joint at the top of the column "
+            "needs dense stirrups."
+        ),
+        "formulas_latex": [
+            r"N_a = \frac{V_w H_f}{l}, \quad V_a = V_w",
+            r"V \le \frac{1}{\gamma_{REc}} \sum \frac{M_u + M_l}{H_0} + \frac{1}{\gamma_{REw}} f_{vE} A_{w0}",
+            r"H_0 = H_n \text{ or } \tfrac{2}{3} H_n \text{ (walls at both sides)}; \quad A_{w0} = 1.25 A_w \text{ (no opening)}",
+        ],
+    },
+    "mechanical/J-4305": {
+        "group": "masonry-appraisal",
+        "slug": "j-4305-brickwork-strength-after-fire",
+        "featured_case": "J-4305-V1",
+        "guidance": (
+            "Take samples of bricks and mortar from the burnt side and from a side that stayed cold; "
+            "their ratio is the best value for the shares left. Mortar that crumbles in the hand has lost "
+            "its strength: enter 0 for it."
+        ),
+        "formulas_latex": [
+            r"f_{tm} = 0.78 \sqrt{C_{t1} f_1} \left(1 + 0.07 C_{t2} f_2\right) k_2",
+            r"f_t = \gamma_a f_{tm} \frac{1 - 1.645 \cdot 0.17}{1.6}; \quad \text{others: } k \sqrt{C_{t2} f_2}\, \frac{1 - 1.645 \cdot 0.20}{1.6}",
+            r"N \le \varphi_t f_t A, \quad \varphi_t = \frac{1}{1 + \alpha \beta^2}",
+        ],
+    },
+    "mechanical/J-4505": {
+        "group": "masonry-appraisal",
+        "slug": "j-4505-masonry-remaining-service-life",
+        "featured_case": "J-4505-V1",
+        "guidance": (
+            "Test bricks and mortar at the worst places, near the ground and below leaking gutters. A new "
+            "plaster coat on a sound wall buys about ten years; repairing the joints and stopping the "
+            "water does more."
+        ),
+        "formulas_latex": [
+            r"t_{sc} = \min(t_a,\ t_d,\ t_b)",
+            r"t_a = 50\ (t_u \le 10),\ 30\ (t_u = 30),\ 10\ (t_u = 50); \quad +10 \text{ with plaster}",
+            r"t_d = 50,\ 30,\ 20,\ 15,\ 10 \text{ by damage}; \quad -10 \text{ for one grade short}; \quad 0 \text{ for two}",
+        ],
+    },
+    "mechanical/J-4514": {
+        "group": "masonry-appraisal",
+        "slug": "j-4514-drilled-core-shear-strength",
+        "featured_case": "J-4514-V1",
+        "guidance": (
+            "Drill where the wall carries little load and let the cores dry before the test. Compare the "
+            "result with the shear strength in GB 50003 for the mortar that the drawings show; the two "
+            "differ most where the joints are not full."
+        ),
+        "formulas_latex": [
+            r"\tau = \frac{N_v}{2 A}",
+            r"f_v = a \tau^b, \quad f_{cu} = c \tau^d; \quad \text{fired solid: } 0.693 \tau^{0.770},\ 14.73 \tau^{0.88}",
+            r"\text{lot: } f_{ve} = m_{fv} - k s_{fv}; \quad \text{member: lowest value}",
+            r"\text{lot: } f_{cue} = \min(0.91 m_{cu},\ 1.18 f_{min}) \text{ (new)},\ \min(m_{cu},\ 1.33 f_{min}) \text{ (old)}",
+        ],
+    },
+    "mechanical/J-4601": {
+        "group": "masonry-strength-checks",
+        "slug": "j-4601-brick-chimney-section",
+        "featured_case": "J-4601-V1",
+        "guidance": (
+            "Check each section where the wall gets thinner and the foot. Take the least weight for the "
+            "check: a light chimney lets the load wander further from the centre, and the limits for its "
+            "place often govern, not the strength."
+        ),
+        "formulas_latex": [
+            r"N \le \varphi f A",
+            r"\varphi = \frac{1}{1 + \left(\frac{e_0}{i} + \beta \sqrt{\alpha}\right)^2}, \quad \beta = \frac{h_d}{d}",
+            r"e_k \le r_{com} = \frac{W}{A}, \quad e_0 \le 0.6 a",
+        ],
+    },
+    "mechanical/J-4602": {
+        "group": "masonry-reinforced",
+        "slug": "j-4602-chimney-hoops-ring-bars",
+        "featured_case": "J-4602-V1",
+        "guidance": (
+            "Use the hottest gas and the coldest winter air for the temperature difference. If much steel "
+            "comes out, a better lining or more insulation is cheaper than more hoops, because it lowers "
+            "the difference in the brick wall."
+        ),
+        "formulas_latex": [
+            r"\text{hoops: } A_h = 500 \frac{r_2}{f_{at}} \varepsilon_m E_{mt} \ln\left(1 + \frac{t \varepsilon_m}{r_1 \varepsilon_t}\right)",
+            r"\varepsilon_t = \frac{\gamma_t t \alpha_m T_d}{r_2 \ln(r_2/r_1)}, \quad \varepsilon_m = \varepsilon_t - \frac{f_{at}}{E_{sh}}, \quad E_{sh} = \frac{E}{1 + \frac{n}{6 r_2}}",
+            r"\begin{aligned} \text{bars: } A_h &= 500 \frac{r_s \eta}{f_{yt}} \varepsilon_m E_{mt} \ln\left(1 + \frac{t_0 \varepsilon_m}{r_1 \varepsilon_t}\right) \\ \varepsilon_t &= \frac{\gamma_t t_0 \alpha_m T_d}{r_s \ln(r_s/r_1)}, \quad \varepsilon_m = \varepsilon_t - \psi_{st} \frac{f_{yt}}{E} \\ t_0 &= t - a, \quad r_s = r_1 + t_0 \end{aligned}",
+        ],
+    },
+    "mechanical/J-4603": {
+        "group": "masonry-seismic",
+        "slug": "j-4603-chimney-seismic-upright-bars",
+        "featured_case": "J-4603-V1",
+        "guidance": (
+            "Take the weight on the low side: it closes the joints, so less weight means more steel. "
+            "Repeat the calculation where the wall gets thinner, because the upper sections often need "
+            "more bars than the foot."
+        ),
+        "formulas_latex": [
+            r"A_s = \frac{\beta M - N_n r_p}{r_p f_{yt}}, \quad N_n = 1.0 G_k - 0.5 F_{Evk}",
+            r"M = 1.3 M_{Ek} + 0.2 \cdot 1.4 M_{Wk}",
+            r"\beta = \frac{\theta}{\sin\theta}, \quad \theta = \pi - \frac{\sin\theta}{a_c}, \quad a_c = \frac{M}{\varphi_0 r_p A f - N_n r_p}",
         ],
     },
 }

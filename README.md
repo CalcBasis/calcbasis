@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **6,359** in total: 5,641 open source, 718 closed source in the hosted service |
-| **Verification cases** | **38,571**: 2,589 from published literature, 14,561 hand calculations, 3,161 cross-checks, 8,161 boundary and 10,099 reject cases |
+| **Calculations** | **6,368** in total: 5,650 open source, 718 closed source in the hosted service |
+| **Verification cases** | **38,653**: 2,589 from published literature, 14,611 hand calculations, 3,163 cross-checks, 8,177 boundary and 10,113 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -920,7 +920,7 @@ compression from test data or in small steps with an equation of state, and the 
 </details>
 
 <details>
-<summary><b>🧱 Masonry and timber structures</b> · 352 open, more being added</summary>
+<summary><b>🧱 Masonry and timber structures</b> · 361 open, more being added</summary>
 
 <br>
 
@@ -928,15 +928,15 @@ compression from test data or in small steps with an equation of state, and the 
 | --- | ---: |
 | [Strength and stiffness of masonry](https://calcbasis.com/calculations/mechanical/masonry-material/) | 21 |
 | [Masonry buildings: scheme and slenderness](https://calcbasis.com/calculations/mechanical/masonry-buildings/) | 18 |
-| [Strength checks of plain masonry](https://calcbasis.com/calculations/mechanical/masonry-strength-checks/) | 17 |
+| [Strength checks of plain masonry](https://calcbasis.com/calculations/mechanical/masonry-strength-checks/) | 19 |
 | [Lintels, cantilevers and canopies in masonry](https://calcbasis.com/calculations/mechanical/masonry-lintels/) | 11 |
-| [Composite and reinforced masonry](https://calcbasis.com/calculations/mechanical/masonry-reinforced/) | 24 |
+| [Composite and reinforced masonry](https://calcbasis.com/calculations/mechanical/masonry-reinforced/) | 25 |
 | [Masonry walls to Eurocode 6](https://calcbasis.com/calculations/mechanical/masonry-eurocode/) | 19 |
 | [Masonry walls to IS 1905](https://calcbasis.com/calculations/mechanical/masonry-india/) | 21 |
-| [Masonry buildings in earthquakes (GB/T 50011)](https://calcbasis.com/calculations/mechanical/masonry-seismic/) | 15 |
+| [Masonry buildings in earthquakes (GB/T 50011)](https://calcbasis.com/calculations/mechanical/masonry-seismic/) | 17 |
 | [Strengthening of masonry (GB 50702)](https://calcbasis.com/calculations/mechanical/masonry-strengthening/) | 12 |
-| [Testing and appraisal of old masonry](https://calcbasis.com/calculations/mechanical/masonry-appraisal/) | 10 |
-| [Masonry arches](https://calcbasis.com/calculations/mechanical/masonry-arches/) | 3 |
+| [Testing and appraisal of old masonry](https://calcbasis.com/calculations/mechanical/masonry-appraisal/) | 13 |
+| [Masonry arches](https://calcbasis.com/calculations/mechanical/masonry-arches/) | 4 |
 | [Timber strengths and factors](https://calcbasis.com/calculations/mechanical/timber-material/) | 11 |
 | [Timber members](https://calcbasis.com/calculations/mechanical/timber-members/) | 33 |
 | [Timber joints to the Chinese code](https://calcbasis.com/calculations/mechanical/timber-joints/) | 18 |
@@ -1212,7 +1212,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 5,641 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,650 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

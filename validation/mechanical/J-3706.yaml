@@ -1,0 +1,428 @@
+calculation: mechanical/J-3706
+cases:
+- id: J-3706-V1
+  title: Stone dam 6 m high with full uplift
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine: weights, water and uplift by numerical integrals, moments
+    about the upright face.'
+  inputs:
+    top_width: 1.2 m
+    base_width: 5.4 m
+    height: 6 m
+    density: 24 kN/m**3
+    water_depth: 5.5 m
+  expect:
+    no_warnings: true
+    results:
+      toe_stress:
+        value: 0.0630829475
+        unit: MPa
+        rel_tol: 1.0e-06
+      heel_stress:
+        value: 0.0589620525
+        unit: MPa
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.0303888365
+        unit: m
+        rel_tol: 1.0e-06
+      open_joint:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+      vertical_force:
+        value: 329.5215
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 148.37625
+        unit: kN
+        rel_tol: 1.0e-06
+      self_weight:
+        value: 475.2
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 2.10449734
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_safety:
+        value: 1.44355296
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3706-drained
+  title: Drains halve the uplift
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine: weights, water and uplift by numerical integrals, moments
+    about the upright face.'
+  inputs:
+    top_width: 1.2 m
+    base_width: 4.6 m
+    height: 6 m
+    density: 24 kN/m**3
+    water_depth: 5.5 m
+    uplift: 0.5
+    friction: 0.7
+  expect:
+    no_warnings: true
+    results:
+      toe_stress:
+        value: 0.0869328332
+        unit: MPa
+        rel_tol: 1.0e-06
+      heel_stress:
+        value: 0.0676548842
+        unit: MPa
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.0956076014
+        unit: m
+        rel_tol: 1.0e-06
+      open_joint:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+      vertical_force:
+        value: 355.55175
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 148.37625
+        unit: kN
+        rel_tol: 1.0e-06
+      self_weight:
+        value: 417.6
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 2.6953668
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_safety:
+        value: 1.67739935
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3706-empty
+  title: 'Empty dam: most stress at the upright face'
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine: weights, water and uplift by numerical integrals, moments
+    about the upright face.'
+  inputs:
+    top_width: 1.2 m
+    base_width: 4.6 m
+    height: 6 m
+    density: 24 kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      toe_stress:
+        value: 0.00979962193
+        unit: MPa
+        rel_tol: 1.0e-06
+      heel_stress:
+        value: 0.171765595
+        unit: MPa
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: -0.683908046
+        unit: m
+        rel_tol: 1.0e-06
+      open_joint:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+      vertical_force:
+        value: 417.6
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      self_weight:
+        value: 417.6
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3706-pier
+  title: Bridge pier with a brake force
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine: weights, water and uplift by numerical integrals, moments
+    about the upright face.'
+  inputs:
+    top_width: 2 m
+    base_width: 2 m
+    height: 7 m
+    length: 8 m
+    density: 24 kN/m**3
+    top_load: 1800 kN
+    top_load_place: 1 m
+    side_force: 60 kN
+    side_force_height: 7 m
+  expect:
+    no_warnings: true
+    results:
+      toe_stress:
+        value: 0.35925
+        unit: MPa
+        rel_tol: 1.0e-06
+      heel_stress:
+        value: 0.20175
+        unit: MPa
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.0935828877
+        unit: m
+        rel_tol: 1.0e-06
+      open_joint:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+      vertical_force:
+        value: 4488.0
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      self_weight:
+        value: 2688.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 10.6857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_safety:
+        value: 48.62
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3706-open
+  title: Resultant outside the middle third
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine: weights, water and uplift by numerical integrals, moments
+    about the upright face.'
+  inputs:
+    top_width: 1 m
+    base_width: 3.0 m
+    height: 6 m
+    density: 24 kN/m**3
+    water_depth: 5 m
+  expect:
+    warnings:
+    - joint_opens
+    results:
+      toe_stress:
+        value: 0.152897138
+        unit: MPa
+        rel_tol: 1.0e-06
+      heel_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      eccentricity:
+        value: 0.565057712
+        unit: m
+        rel_tol: 1.0e-06
+      open_joint:
+        value: 0.195173137
+        unit: m
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 214.425
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 122.625
+        unit: kN
+        rel_tol: 1.0e-06
+      self_weight:
+        value: 288.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 1.57030083
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_safety:
+        value: 1.1366055
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3706-slide
+  title: Smooth base
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine: weights, water and uplift by numerical integrals, moments
+    about the upright face.'
+  inputs:
+    top_width: 1.2 m
+    base_width: 5.4 m
+    height: 6 m
+    density: 24 kN/m**3
+    water_depth: 5.5 m
+    friction: 0.4
+  expect:
+    warnings:
+    - slides
+    results:
+      toe_stress:
+        value: 0.0630829475
+        unit: MPa
+        rel_tol: 1.0e-06
+      heel_stress:
+        value: 0.0589620525
+        unit: MPa
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.0303888365
+        unit: m
+        rel_tol: 1.0e-06
+      open_joint:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+      vertical_force:
+        value: 329.5215
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 148.37625
+        unit: kN
+        rel_tol: 1.0e-06
+      self_weight:
+        value: 475.2
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 2.10449734
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_safety:
+        value: 0.888340284
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3706-middle
+  title: Load in the middle, no level force
+  kind: boundary
+  source: 'Worked out in Python apart from the engine: weights, water and uplift by numerical integrals, moments
+    about the upright face.'
+  inputs:
+    top_width: 2 m
+    base_width: 2 m
+    height: 5 m
+    density: 24 kN/m**3
+    top_load: 400 kN
+    top_load_place: 1 m
+  expect:
+    no_warnings: true
+    results:
+      toe_stress:
+        value: 0.32
+        unit: MPa
+        rel_tol: 1.0e-06
+      heel_stress:
+        value: 0.32
+        unit: MPa
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+      open_joint:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+      vertical_force:
+        value: 640.0
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      self_weight:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3706-third
+  title: Resultant right at the middle third
+  kind: boundary
+  source: 'Worked out in Python apart from the engine: weights, water and uplift by numerical integrals, moments
+    about the upright face.'
+  inputs:
+    top_width: 2 m
+    base_width: 2 m
+    height: 5 m
+    density: 24 kN/m**3
+    side_force: 16.0 kN
+    side_force_height: 5 m
+  expect:
+    no_warnings: true
+    results:
+      toe_stress:
+        value: 0.24
+        unit: MPa
+        rel_tol: 1.0e-06
+      heel_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      eccentricity:
+        value: 0.333333333
+        unit: m
+        rel_tol: 1.0e-06
+      open_joint:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+      vertical_force:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-06
+      self_weight:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_safety:
+        value: 9.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3706-tips
+  title: Slender wall tips over
+  kind: reject
+  source: 'Worked out in Python apart from the engine: balance'
+  inputs:
+    top_width: 0.5 m
+    base_width: 1 m
+    height: 5 m
+    density: 22 kN/m**3
+    water_depth: 5 m
+  expect_error: out_of_scope
+- id: J-3706-flood
+  title: Water over the top
+  kind: reject
+  source: 'Worked out in Python apart from the engine: balance'
+  inputs:
+    top_width: 1 m
+    base_width: 4 m
+    height: 5 m
+    density: 22 kN/m**3
+    water_depth: 6 m
+  expect_error: out_of_scope
+- id: J-3706-upside
+  title: Wider at the top
+  kind: reject
+  source: 'Worked out in Python apart from the engine: geometry'
+  inputs:
+    top_width: 3 m
+    base_width: 2 m
+    height: 5 m
+    density: 22 kN/m**3
+  expect_error: out_of_scope

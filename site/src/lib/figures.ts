@@ -54,6 +54,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'mason-grout' | 'mason-plan' | 'mason-wind' | 'mason-beam-end' | 'mason-pilaster' | 'mason-slender' | 'mason-stiffened' | 'mason-stepped' | 'mason-eccentric' | 'mason-patch' | 'mason-beam-bearing' | 'mason-pad' | 'mason-spreader' | 'mason-bending' | 'mason-shear'
   | 'mason-dry-mix' | 'mason-lean' | 'mason-core' | 'mason-chases' | 'mason-corbel' | 'mason-span-limits' | 'mason-deep-shear' | 'mason-anchorage' | 'mason-prestress' | 'mason-panel-floor' | 'mason-weak-wall' | 'mason-earth-house' | 'mason-gap' | 'mason-fire-wall' | 'mason-belts'
   | 'mason-stone-cube' | 'mason-channel-wall' | 'mason-block-pad' | 'mason-ring-beam' | 'mason-module-section' | 'mason-filled-wall' | 'mason-aac-shear' | 'mason-sway-beam' | 'mason-adobe-rooms' | 'mason-survey-plan' | 'mason-edge-beam' | 'mason-push-out' | 'mason-tube-slice' | 'mason-point-load'
+  | 'mason-chimney' | 'mason-chimney-hoops' | 'mason-chimney-bars' | 'mason-built-in-wall' | 'mason-burnt-wall' | 'mason-old-wall' | 'mason-core-shear' | 'mason-dome' | 'mason-dam-block'
   | 'mason-mortar-mix' | 'mason-prism' | 'mason-floor-ecc' | 'mason-cross-walls' | 'mason-parapet' | 'mason-panel-wind' | 'mason-shear-section' | 'mason-triangle' | 'mason-confined-load' | 'mason-tie-detail' | 'mason-wall-index' | 'mason-arch-ring' | 'mason-flat-arch' | 'mason-hinged-arch' | 'mason-seismic-pier' | 'mason-simple-plan' | 'mason-bands'
   | 'mason-stone' | 'mason-aac-block' | 'mason-joints' | 'mason-infill-ties' | 'mason-aac-panel' | 'mason-wall-plan' | 'mason-strong-storeys' | 'mason-cracked' | 'mason-jack-test' | 'mason-push-test' | 'mason-rebound' | 'mason-zone-scatter'
   | 'mason-portal' | 'mason-tipping' | 'mason-held-panel' | 'mason-flanged' | 'mason-link-beam' | 'mason-bar-lap' | 'mason-seismic-base' | 'mason-wall-bars' | 'mason-frame-base' | 'mason-frame-shear'
@@ -8971,6 +8972,51 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'mason-point-load', title: 'Point load and rebound hammer',
     labels: { f: 'f_z', lo: 'f_min', hi: 'f_max' },
     caption: 'The points crack a flat piece of mortar; the hammer rebounds from the face of a brick.',
+  },
+  'mechanical/J-4601': {
+    figure: 'mason-chimney', title: 'Brick chimney in the wind',
+    labels: { N: 'N', M: 'M', hd: 'h_d', d: 'd', t: 't', e: 'e_0' },
+    caption: 'The section is checked at the red level. The dot is the place of the load.',
+  },
+  'mechanical/J-4602': {
+    figure: 'mason-chimney-hoops', title: 'Hot wall held by hoops',
+    labels: { r1: 'r_1', t: 't', dT: 'T_d', Ah: 'A_h' },
+    caption: 'The hot inner face wants to grow, and the hoops hold the cooler outer face together.',
+  },
+  'mechanical/J-4603': {
+    figure: 'mason-chimney-bars', title: 'Section with upright bars',
+    labels: { th: 'θ', M: 'M', As: 'A_s', t: 't', N: 'N_n' },
+    caption: 'The shaded part is in compression, the bars in the rest pull.',
+  },
+  'mechanical/J-4103': {
+    figure: 'mason-built-in-wall', title: 'Brick wall built into the frame',
+    labels: { V: 'V_w', Hf: 'H_f', l: 'l', dN: 'N_a', dV: 'V_a' },
+    caption: 'The wall pushes one column down and lifts the other.',
+  },
+  'mechanical/J-4305': {
+    figure: 'mason-burnt-wall', title: 'Wall after a fire on one side',
+    labels: { N: 'N', f1: 'f_1', f2: 'f_2', f: 'f_t' },
+    caption: 'Bricks and mortar near the fire have lost the most strength.',
+  },
+  'mechanical/J-4505': {
+    figure: 'mason-old-wall', title: 'Old wall in the weather',
+    labels: { MU: 'MU', Mg: 'M', c: 'c', tu: 't_u' },
+    caption: 'Weathered bricks, weak mortar and thin cover shorten the life of the wall.',
+  },
+  'mechanical/J-4514': {
+    figure: 'mason-core-shear', title: 'Core drilled out and sheared',
+    labels: { N: 'N_v', A: 'A', tau: 'f_ve' },
+    caption: 'Both bed joints carry half of the load.',
+  },
+  'mechanical/J-3705': {
+    figure: 'mason-dome', title: 'Dome with a lantern',
+    labels: { R: 'R', th: 'θ', P: 'P', Nt: 'N_θ', Nf: 'N_φ', T: 'T' },
+    caption: 'The forces along the meridian push outward at the foot, where a tie ring holds them.',
+  },
+  'mechanical/J-3706': {
+    figure: 'mason-dam-block', title: 'Dam on its base',
+    labels: { bt: 'b_t', b: 'b', h: 'h', hw: 'h_w', U: 'k_u', V: 'V', s1: 'σ_heel', s2: 'σ_toe' },
+    caption: 'Water pushes from the left and lifts from below.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',
