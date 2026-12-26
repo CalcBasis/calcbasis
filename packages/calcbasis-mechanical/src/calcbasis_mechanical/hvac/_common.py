@@ -1214,6 +1214,104 @@ OSHA_SPRAY = Source(
 )
 
 
+GB_50050_BALANCE = Source(
+    title="GB/T 50050-2017 Code for design of industrial recirculating cooling water treatment (工业循环冷却水处理设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2017,
+    license_status="method_cited",
+    section="Clause 5.0.6 with table 5.0.6, and clause 3.1.11 on article-45645",
+    url="https://gf.cabr-fire.com/article-45781.htm",
+    note="Read for the water an open recirculating cooling system needs: the evaporation from the tower, the blowdown and the drift, how the make-up follows from the cycles of concentration, and the evaporation coefficient against the air temperature at the tower. The formulas and the table were read from the pictures on those pages.",
+)
+GB_50050_SIDESTREAM = Source(
+    title="GB/T 50050-2017 Code for design of industrial recirculating cooling water treatment (工业循环冷却水处理设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2017,
+    license_status="method_cited",
+    section="Clauses 4.0.3 and 4.0.4",
+    url="https://gf.cabr-fire.com/article-45780.htm",
+    note="Read for the side stream a system needs to hold a substance or the suspended solids at their limit, with the dust the tower washes out of the air and the settling coefficient of 0.2. The formulas were read from the pictures on that page.",
+)
+GB_50050_VOLUME = Source(
+    title="GB/T 50050-2017 Code for design of industrial recirculating cooling water treatment (工业循环冷却水处理设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2017,
+    license_status="method_cited",
+    section="Clauses 3.2.1 to 3.2.3",
+    url="https://gf.cabr-fire.com/article-45744.htm",
+    note="Read for the water a recirculating cooling system holds and for the time the treatment chemicals stay in it. The formulas were read from the pictures on that page.",
+)
+GB_50050_DOSING = Source(
+    title="GB/T 50050-2017 Code for design of industrial recirculating cooling water treatment (工业循环冷却水处理设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2017,
+    license_status="method_cited",
+    section="Clauses 3.3.5 to 3.3.7, and clause 3.5.6 on article-45778",
+    url="https://gf.cabr-fire.com/article-45749.htm",
+    note="Read for the first charge and the running dose of the scale and corrosion inhibitor, for the dose of the oxidising biocide and for the sulphuric acid that holds the alkalinity down. The formulas were read from the pictures on those pages.",
+)
+GB_50346_LEAK = Source(
+    title="GB 50346-2011 Architectural and technical code for biosafety laboratories (生物安全实验室建筑技术规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2011,
+    license_status="method_cited",
+    section="Clauses 10.1.7 and 10.1.8",
+    url="https://gf.cabr-fire.com/article-48225.htm",
+    note="Read for the way a high efficiency filter of a biosafety laboratory is scanned for leaks: the concentration the upstream side has to reach, the counts and the transmittance that count as a leak, and the efficiency the filter has to show when it is judged by its efficiency instead.",
+)
+GB_21455_SEER = Source(
+    title="GB 21455-2019 Minimum allowable values of the energy efficiency and energy efficiency grades for room air conditioners (房间空气调节器能效限定值及能效等级)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2019,
+    license_status="method_cited",
+    section="Annex A, clauses A.1 to A.4 with tables A.1 to A.4",
+    url="https://gf.cabr-fire.com/article-54439.htm",
+    note="Read for the seasonal energy efficiency ratio of a room air conditioner: the building load line, the capacity and the power against the outdoor temperature, the part load factor with its degradation coefficient, and the sums over the temperature bins, for a fixed speed and for a variable speed machine. The formulas were read from the pictures on that page.",
+)
+GB_50157_VENT = Source(
+    title="GB 50157-2013 Code for design of metro (地铁设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2013,
+    license_status="method_cited",
+    section="Clauses 13.2.3 to 13.2.9 and 13.2.13 to 13.2.21",
+    url="https://gf.cabr-fire.com/article-11693.htm",
+    note="Read for the fresh air a passenger of a metro station or a running tunnel has to be given, for the carbon dioxide and the dust the air may hold, for the temperatures the air has to stay within and for the share of fresh air of the supply.",
+)
+JGJ_174_SYSTEM = Source(
+    title="JGJ 174-2010 Technical specification for multi-connected split air conditioning system (多联机空调系统工程技术规程)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2010,
+    license_status="method_cited",
+    section="Clauses 3.4.2 and 3.4.4 with their explanations",
+    url="https://gf.cabr-fire.com/article-10940.htm",
+    note="Read for what a multi-split system has to satisfy: the equivalent length of the refrigerant pipes, the coefficient of performance it still has to reach at full load, the height differences, and the corrections that carry the rated capacity of the outdoor unit to the design condition.",
+)
+AHRI_550_590 = Source(
+    title="ANSI/AHRI Standard 550/590 (I-P)-2023 Performance rating of water-chilling and heat pump "
+    "water-heating packages using the vapor compression cycle",
+    publisher="Air-Conditioning, Heating, and Refrigeration Institute; free text of the publisher",
+    year=2023,
+    license_status="method_cited",
+    section="Clause 5.4.3 with equations 22 to 31 and table 6",
+    url="https://www.ahrinet.org/system/files/2023-06/ANSI%20AHRI%20Standard%20550%20590-2023%20%28I-P%29.pdf",
+    note="Read for the part load efficiency of a chiller: the weights of the four load points, the condenser "
+    "temperatures each point is run at, the way a machine that cannot unload that far is handled, and what "
+    "separates the non-standard rating from the integrated one.",
+)
+APMV_PAPER = Source(
+    title="Zhang, Yao and Li, An improved approach for solving the adaptive coefficient in the aPMV index, "
+    "Building and Environment 256 (2024) 111481",
+    publisher="Elsevier; author copy on the mirror of the repository of the University of Reading",
+    year=2024,
+    license_status="method_cited",
+    section="Section 2.1 with table 1",
+    url="https://reading-clone.eprints-hosting.org/116593/1/aPMV%20calculation-R2%20Cent%20AUR.pdf",
+    note="Read for the adaptive predicted mean vote of GB/T 50785-2012, aPMV = PMV/(1 + lambda*PMV), and for "
+    "the adaptive coefficients that standard gives for the climate zones of China and for two kinds of "
+    "building. The standard itself was not read; the paper quotes its coefficients.",
+)
+
+
 def own(title: str, note: str) -> Source:
     return Source(title=title, publisher="CalcBasis", license_status="own_derivation", note=note)
 

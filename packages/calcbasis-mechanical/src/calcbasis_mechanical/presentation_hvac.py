@@ -436,6 +436,25 @@ HVAC_SYMBOLS = {
     "λ_tu": r"\lambda_{tu}",
     "Q_tu": r"Q_{tu}",
     "K_tu": r"K_{tu}",
+    "aPMV": r"aPMV",
+    "T_100": r"T_{100}",
+    "φ_ful(35)": r"\varphi_{ful(35)}",
+    "P_ful(35)": r"P_{ful(35)}",
+    "φ_ful(29)": r"\varphi_{ful(29)}",
+    "P_ful(29)": r"P_{ful(29)}",
+    "SEER": r"SEER",
+    "CSTL": r"CSTL",
+    "CSTE": r"CSTE",
+    "Σn": r"Σn",
+    "COP_0": r"COP_0",
+    "Me": r"Me",
+    "δT": r"δT",
+    "t_wb1": r"t_{wb1}",
+    "C_ms": r"C_{ms}",
+    "C_rs": r"C_{rs}",
+    "C_ss": r"C_{ss}",
+    "C_mi": r"C_{mi}",
+    "C_ri": r"C_{ri}",
 }
 
 HVAC = {
@@ -610,6 +629,21 @@ HVAC = {
             r"\begin{gathered} t_U = t_n + 2.5 + \Delta t_v, \ t_n + 3.5 + \Delta t_v \quad \text{(ASHRAE 55)} \\ t_U = t_n + 2 + \Delta t_v, \ t_n + 3 + \Delta t_v, \ t_n + 4 + \Delta t_v \quad \text{(EN 16798-1)} \end{gathered}",
             r"\Delta t_v = 1.2 \ (0.6 \ \text{m/s}), \ 1.8 \ (0.9 \ \text{m/s}), \ 2.2 \ \text{K} \ (1.2 \ \text{m/s}), \quad t_o \ge 25 \, ^\circ\text{C}",
             r"\Delta t_n = t_o - t_n",
+        ],
+    },
+    "mechanical/N-1107": {
+        "group": "thermal-comfort",
+        "slug": "n-1107-adaptive-pmv",
+        "featured_case": "N-1107-V1",
+        "guidance": (
+            "Use this for a room that is not cooled or heated by machine. For the vote of Fanger itself "
+            "use mechanical/N-1101."
+        ),
+        "formulas_latex": [
+            r"aPMV = \frac{PMV}{1 + \lambda \, PMV}",
+            r"\text{severe cold and cold: } \lambda = 0.24 \ (PMV \ge 0), \ -0.50 \ (PMV < 0)",
+            r"\text{education } 0.21 / -0.29; \ \text{other zones } 0.21 / -0.49, \ \text{education } 0.17 / -0.28",
+            r"\Delta = aPMV - PMV",
         ],
     },
     "mechanical/N-1108": {
@@ -1803,6 +1837,22 @@ HVAC = {
             r"Q = \max (Q_1, \ Q_2), \quad Q_f = k_f Q",
         ],
     },
+    "mechanical/N-3212": {
+        "group": "ventilation",
+        "slug": "n-3212-metro-station-fresh-air",
+        "featured_case": "N-3212-V1",
+        "guidance": (
+            "Use this for the fresh air of an underground station. For the fresh air of ordinary rooms "
+            "use mechanical/N-1201."
+        ),
+        "formulas_latex": [
+            r"L_x = 12.6 \, n \ \text{(closed mode, passengers)}",
+            r"L_x = 30 \, n \ \text{(open mode, and staff rooms)}",
+            r"L_m = 0.1 \, L_s",
+            r"C = C_o + \frac{n \, g}{1000 \, L_x}",
+            r"C \le 0.15 \ \% \ \text{(public)}, \quad C \le 0.10 \ \% \ \text{(staff rooms)}",
+        ],
+    },
     "mechanical/N-3301": {
         "group": "ventilation",
         "slug": "n-3301-clean-room-class",
@@ -1921,6 +1971,22 @@ HVAC = {
             r"L_s = L_p - \Delta L",
             r"n_e = \frac{n}{k}",
             r"\tau = -\frac{\ln (1 - x)}{n_e}",
+        ],
+    },
+    "mechanical/N-3310": {
+        "group": "ventilation",
+        "slug": "n-3310-filter-leak-scan",
+        "featured_case": "N-3310-V1",
+        "guidance": (
+            "Use this for the leak scan of a filter after it is installed. For the air changes of the "
+            "room use mechanical/N-3301."
+        ),
+        "formulas_latex": [
+            r"P = \frac{C_d}{C_u}",
+            r"\eta = (1 - P) \times 100 \ \%",
+            r"C_u \ge 4000 \ \mathrm{pc/L} \ (\ge 0.5 \ \mu\mathrm{m})",
+            r"C_d > 3 \ \mathrm{pc/L} \ \text{or} \ P > 0.01 \ \% \ \Rightarrow \ \text{leak}",
+            r"\eta < 99.99 \ \% \ \Rightarrow \ \text{the filter fails}",
         ],
     },
     "mechanical/N-3401": {
@@ -3436,6 +3502,22 @@ HVAC = {
             r"q_f = \frac{V}{A_f}",
         ],
     },
+    "mechanical/N-6109": {
+        "group": "room-air-distribution",
+        "slug": "n-6109-air-curtain-momentum",
+        "featured_case": "N-6109-V1",
+        "guidance": (
+            "Use this for the jet an air curtain has to blow. For the air that crosses an open door use "
+            "mechanical/N-3204."
+        ),
+        "formulas_latex": [
+            r"\Delta p(y) = (\rho_w - \rho_n) g (y - y_0) + p_w",
+            r"F = \int_0^H |\Delta p(y)| \, \mathrm{d}y",
+            r"J = \rho_j b v_0^2",
+            r"v_r = \sqrt{\frac{k F}{\rho_j b}}",
+            r"L = 3600 \, b \, B \, v_0",
+        ],
+    },
     "mechanical/N-6110": {
         "group": "room-air-distribution",
         "slug": "n-6110-cold-downdraught",
@@ -4564,6 +4646,23 @@ HVAC = {
             r"u = \frac{IPLV_r}{IPLV}",
         ],
     },
+    "mechanical/N-8302": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8302-chiller-part-load",
+        "featured_case": "N-8302-V1",
+        "guidance": (
+            "Use this for the part load figure of a chiller. For its full load efficiency at one "
+            "condition use mechanical/N-8301."
+        ),
+        "formulas_latex": [
+            r"IPLV = 0.01 A + 0.42 B + 0.45 C + 0.12 D",
+            r"C_D = 1.13 - 0.13 \, LF, \quad LF = \frac{\%Load \cdot Q_{100\%}}{Q_{min}}",
+            r"\text{water cooled: } 85, \ 75, \ 65, \ 65 \ ^\circ\mathrm{F} \ \text{entering}",
+            r"\text{air cooled: } 95, \ 80, \ 65, \ 55 \ ^\circ\mathrm{F} \ \text{entering}",
+            r"\text{corrected efficiency} = \frac{\text{measured efficiency}}{C_D}",
+            r"\text{non-standard: a straight line up to } T_{100\%}",
+        ],
+    },
     "mechanical/N-8303": {
         "group": "refrigeration-heat-pumps",
         "slug": "n-8303-seer2-hspf2",
@@ -4594,6 +4693,38 @@ HVAC = {
             r"C_D = -0.13 LF + 1.13",
             r"P = P_T + q \cdot PTPR",
             r"IEER = 0.020 EER_A + 0.617 EER_B + 0.238 EER_C + 0.125 EER_D",
+        ],
+    },
+    "mechanical/N-8306": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8306-room-air-conditioner-seer",
+        "featured_case": "N-8306-V1",
+        "guidance": (
+            "Use this for a room air conditioner with a fixed speed compressor. For the American figure "
+            "use mechanical/N-8303."
+        ),
+        "formulas_latex": [
+            r"L_c(t_j) = \phi_{ful}(35) \frac{t_j - 23}{35 - 23}",
+            r"\phi_{ful}(t_j) = \phi_{ful}(35) + \frac{\phi_{ful}(29) - \phi_{ful}(35)}{35 - 29} (35 - t_j)",
+            r"X(t_j) = \frac{L_c(t_j)}{\phi_{ful}(t_j)}, \quad PLF(t_j) = 1 - C_D [1 - X(t_j)]",
+            r"CSTE = \sum \frac{X(t_j) P_{ful}(t_j) n_j}{PLF(t_j)}",
+            r"CSTL = \sum L_c(t_j) n_j \ \text{below the balance point}, \ \sum \phi_{ful}(t_j) n_j \ \text{above it}",
+            r"SEER = \frac{CSTL}{CSTE}",
+        ],
+    },
+    "mechanical/N-8307": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8307-multi-split-correction",
+        "featured_case": "N-8307-V1",
+        "guidance": (
+            "Use this for the capacity a multi split system really gives. For its seasonal figure use "
+            "mechanical/N-8306."
+        ),
+        "formulas_latex": [
+            r"Q = Q_0 f_L f_R f_D",
+            r"COP = \frac{Q}{N_0 f_R f_D}",
+            r"R = \frac{Q_i}{Q_0}",
+            r"COP \ge 2.80 \ \text{at the longest pipe, or} \ L \le 70 \ \mathrm{m}",
         ],
     },
     "mechanical/N-8309": {
@@ -5075,6 +5206,49 @@ HVAC = {
             r"P = P_F + P_p",
         ],
     },
+    "mechanical/N-9010": {
+        "group": "cooling-towers",
+        "slug": "n-9010-crossflow-tower",
+        "featured_case": "N-9010-V1",
+        "guidance": (
+            "Use this for a tower where the air crosses the falling water. For a counterflow tower use "
+            "mechanical/N-9005."
+        ),
+        "formulas_latex": [
+            r"\Delta t_w = \frac{Me \, (h_s(t_w) - h_a)}{n}, \quad \text{per cell}",
+            r"\Delta h_a = \frac{Me \, \lambda \, (h_s(t_w) - h_a)}{n}, \quad \text{per cell}",
+            r"T_c = \text{mean of the columns}, \quad h_2 = \text{mean of the rows}",
+            r"\text{the water falls down the rows, the air crosses the columns}",
+            r"\varepsilon = \frac{T_h - T_c}{T_h - t_{wb}}",
+        ],
+    },
+    "mechanical/N-9012": {
+        "group": "cooling-towers",
+        "slug": "n-9012-closed-circuit-tower",
+        "featured_case": "N-9012-V1",
+        "guidance": (
+            "Use this for a tower where the fluid stays inside a coil. For an open tower use mechanical/N-9005."
+        ),
+        "formulas_latex": [
+            r"\mathrm{d}Q = \frac{UA (t_f - t_s)}{n} = \frac{K_a (h_s(t_s) - h_a)}{n}",
+            r"\mathrm{d}t_f = \frac{\mathrm{d}Q}{m_f c_f}, \quad \mathrm{d}h_a = \frac{\mathrm{d}Q}{m_a}",
+            r"Q = m_f c_f (t_1 - t_2)",
+            r"\text{the film settles where the two are equal, which fixes } t_s \ \text{in each step}",
+            r"m_e \approx \frac{Q}{2450}",
+        ],
+    },
+    "mechanical/N-9013": {
+        "group": "cooling-towers",
+        "slug": "n-9013-natural-draught-tower",
+        "featured_case": "N-9013-V1",
+        "guidance": ("Use this for the air a shell draws by itself. For the air a fan moves use mechanical/N-9003."),
+        "formulas_latex": [
+            r"\rho = \frac{(1 + w) p}{R T (1 + 1.608 w)}",
+            r"\Delta p = (\rho_1 - \rho_2) g H",
+            r"\Delta p = \frac{\xi \rho_m v^2}{2}",
+            r"v = \sqrt{\frac{2 \Delta p}{\xi \rho_m}}, \quad V = A v",
+        ],
+    },
     "mechanical/N-9101": {
         "group": "cooling-towers",
         "slug": "n-9101-tower-evaporation-loss",
@@ -5109,6 +5283,23 @@ HVAC = {
             r"\Delta M = M_0 - M_w, \quad x_M = \frac{\Delta M}{M_0}",
         ],
     },
+    "mechanical/N-9103": {
+        "group": "cooling-towers",
+        "slug": "n-9103-cooling-water-make-up",
+        "featured_case": "N-9103-V1",
+        "guidance": (
+            "Use this for the water an open cooling system loses and takes in. For the volume it holds "
+            "use mechanical/N-9105."
+        ),
+        "formulas_latex": [
+            r"Q_m = Q_e + Q_b + Q_w",
+            r"Q_e = k \, \Delta t \, Q_r, \quad k = 0.0008 \ \text{to} \ 0.0016",
+            r"N = \frac{Q_m}{Q_b + Q_w}, \quad Q_m = \frac{Q_e N}{N - 1}",
+            r"Q_b = Q_m - Q_e - Q_w",
+            r"Q_{si} = \frac{Q_m C_{mi} - (Q_b + Q_w) C_{ri}}{C_{ri} - C_{si}}",
+            r"Q_{sf} = \frac{Q_m C_{ms} + K_s A C - (Q_b + Q_w) C_{rs}}{C_{rs} - C_{ss}}",
+        ],
+    },
     "mechanical/N-9104": {
         "group": "cooling-towers",
         "slug": "n-9104-open-system-makeup",
@@ -5126,6 +5317,35 @@ HVAC = {
             r"Q_m = Q_e + Q_b + Q_w",
             r"s_m = \frac{Q_m}{Q_r}",
             r"V_a = Q_m \tau_a",
+        ],
+    },
+    "mechanical/N-9105": {
+        "group": "cooling-towers",
+        "slug": "n-9105-system-water-volume",
+        "featured_case": "N-9105-V1",
+        "guidance": (
+            "Use this for the water a cooling system holds. For the water it loses and takes in use mechanical/N-9103."
+        ),
+        "formulas_latex": [
+            r"T_d = \frac{V}{Q_b + Q_w}",
+            r"V = V_e + V_r + V_t \ \text{(open system)}",
+            r"V = V_p + V_e + V_r + V_k \ \text{(closed system)}",
+            r"G_f = \frac{V g}{1000}",
+        ],
+    },
+    "mechanical/N-9106": {
+        "group": "cooling-towers",
+        "slug": "n-9106-water-treatment-dosing",
+        "featured_case": "N-9106-V1",
+        "guidance": (
+            "Use this for the chemicals a cooling system needs. For the water it loses use mechanical/N-9103."
+        ),
+        "formulas_latex": [
+            r"G_f = \frac{V g}{1000}",
+            r"G_r = \frac{(Q_b + Q_w) g}{1000} \ \text{(open system)}",
+            r"G_r = \frac{Q_m g}{1000} \ \text{(closed system)}",
+            r"G_o = \frac{Q_r g_o}{1000}",
+            r"A_c = \frac{(M_m - M_r / N) Q_m}{1000}",
         ],
     },
     "mechanical/N-9108": {

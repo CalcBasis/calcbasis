@@ -1,0 +1,163 @@
+calculation: mechanical/N-1107
+cases:
+- id: N-1107-V1
+  title: Warm vote in a dwelling in the cold zone
+  kind: hand_calculation
+  source: 'λ = 0.24 for a warm vote: aPMV = 1.2/(1 + 0.24·1.2) = 0.9317, which is inside grade 2.'
+  inputs:
+    pmv: 1.2
+  expect:
+    no_warnings: true
+    results:
+      adaptive_pmv:
+        value: 0.931677019
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient_used:
+        value: 0.24
+        unit: '1'
+        rel_tol: 1.0e-06
+      shift:
+        value: -0.268322981
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1107-V2
+  title: Cool vote in the same building
+  kind: hand_calculation
+  source: λ = −0.50 for a cool vote pulls the vote up towards neutral.
+  inputs:
+    pmv: -1.0
+  expect:
+    no_warnings: true
+    results:
+      adaptive_pmv:
+        value: -0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient_used:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1107-V3
+  title: School in the hot summer and cold winter zone
+  kind: cross_check
+  source: λ = 0.17 for a warm vote in an education building of the other zones.
+  inputs:
+    pmv: 0.9
+    climate: warm
+    building: education
+  expect:
+    no_warnings: true
+    results:
+      adaptive_pmv:
+        value: 0.78057242
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient_used:
+        value: 0.17
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1107-V4
+  title: Cool vote in a school of the cold zone
+  kind: cross_check
+  source: λ = −0.29 there.
+  inputs:
+    pmv: -1.4
+    climate: cold
+    building: education
+  expect:
+    no_warnings: true
+    results:
+      coefficient_used:
+        value: -0.29
+        unit: '1'
+        rel_tol: 1.0e-06
+      adaptive_pmv:
+        value: -0.995732575
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1107-V5
+  title: Coefficient measured in the building itself
+  kind: cross_check
+  source: A coefficient handed in is used as it stands.
+  inputs:
+    pmv: 1.5
+    coefficient: 0.4
+  expect:
+    no_warnings: true
+    results:
+      coefficient_used:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      adaptive_pmv:
+        value: 0.9375
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1107-B1
+  title: Neutral vote
+  kind: boundary
+  source: At zero the index moves nothing.
+  inputs:
+    pmv: 0.0
+  expect:
+    results:
+      adaptive_pmv:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shift:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1107-P1
+  title: Very warm room
+  kind: hand_calculation
+  source: Beyond one the room is outside the three grades.
+  inputs:
+    pmv: 3.0
+    coefficient: 0.1
+  expect:
+    warnings:
+    - outside_the_grades
+    results:
+      adaptive_pmv:
+        value: 2.30769231
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1107-R1
+  title: Coefficient with the wrong sign
+  kind: reject
+  source: A negative coefficient with a large warm vote makes the denominator zero or less.
+  inputs:
+    pmv: 2.5
+    coefficient: -0.5
+  expect_error: out_of_scope

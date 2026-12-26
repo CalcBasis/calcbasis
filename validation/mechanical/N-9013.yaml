@@ -1,0 +1,242 @@
+calculation: mechanical/N-9013
+cases:
+- id: N-9013-V1
+  title: Shell 90 m above the fill, air leaving saturated at 32 °C
+  kind: cross_check
+  source: The two moist densities are worked out again here from the humidity at the wet bulb and the saturation humidity,
+    and the balance is solved for the velocity.
+  inputs:
+    shell_height: 90 m
+    throat_area: 3000 m**2
+    loss_coefficient: '12'
+    inlet_temperature: 30 degC
+    inlet_wet_bulb: 22 degC
+    outlet_temperature: 32 degC
+  expect:
+    no_warnings: true
+    results:
+      draught:
+        value: 16.7284401
+        unit: Pa
+        rel_tol: 1.0e-06
+      air_velocity:
+        value: 1.55997098
+        unit: m/s
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 4679.91295
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 5335.15649
+        unit: kg/s
+        rel_tol: 1.0e-06
+      inlet_density:
+        value: 1.15517745
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      outlet_density:
+        value: 1.13622383
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      resistance:
+        value: 16.7284401
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-9013-V2
+  title: With the water flow, to get the water to air ratio
+  kind: cross_check
+  source: 6 000 kg/s of water over the dry air the tower draws.
+  inputs:
+    shell_height: 90 m
+    throat_area: 3000 m**2
+    loss_coefficient: '12'
+    inlet_temperature: 30 degC
+    inlet_wet_bulb: 22 degC
+    outlet_temperature: 32 degC
+    water_flow: 6000 kg/s
+  expect:
+    no_warnings: true
+    results:
+      draught:
+        value: 16.7284401
+        unit: Pa
+        rel_tol: 1.0e-06
+      air_velocity:
+        value: 1.55997098
+        unit: m/s
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 4679.91295
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 5335.15649
+        unit: kg/s
+        rel_tol: 1.0e-06
+      inlet_density:
+        value: 1.15517745
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      outlet_density:
+        value: 1.13622383
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      resistance:
+        value: 16.7284401
+        unit: Pa
+        rel_tol: 1.0e-06
+      water_air_ratio:
+        value: 1.12461556
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9013-V3
+  title: Air leaving at nine tenths of saturation
+  kind: cross_check
+  source: Slightly drier air is heavier, so the draught falls.
+  inputs:
+    shell_height: 90 m
+    throat_area: 3000 m**2
+    loss_coefficient: '12'
+    inlet_temperature: 30 degC
+    inlet_wet_bulb: 22 degC
+    outlet_temperature: 32 degC
+    outlet_saturation: 0.9
+  expect:
+    no_warnings: true
+    results:
+      draught:
+        value: 14.9923522
+        unit: Pa
+        rel_tol: 1.0e-06
+      air_velocity:
+        value: 1.47617334
+        unit: m/s
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 4428.52002
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 5048.56556
+        unit: kg/s
+        rel_tol: 1.0e-06
+      inlet_density:
+        value: 1.15517745
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      outlet_density:
+        value: 1.13819085
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      resistance:
+        value: 14.9923522
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-9013-V4
+  title: Smaller tower in cool weather
+  kind: cross_check
+  source: A 40 m shell with a tighter fill.
+  inputs:
+    shell_height: 40 m
+    throat_area: 800 m**2
+    loss_coefficient: '18'
+    inlet_temperature: 10 degC
+    inlet_wet_bulb: 7 degC
+    outlet_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      draught:
+        value: 19.3335464
+        unit: Pa
+        rel_tol: 1.0e-06
+      air_velocity:
+        value: 1.32790187
+        unit: m/s
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 1062.32149
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 1313.80397
+        unit: kg/s
+        rel_tol: 1.0e-06
+      inlet_density:
+        value: 1.24289518
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      outlet_density:
+        value: 1.19360836
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      resistance:
+        value: 19.3335464
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-9013-B1
+  title: Air leaving only a little warmer
+  kind: boundary
+  source: A small difference of density gives a small draught.
+  inputs:
+    shell_height: 90 m
+    throat_area: 3000 m**2
+    loss_coefficient: '12'
+    inlet_temperature: 30 degC
+    inlet_wet_bulb: 29 degC
+    outlet_temperature: 30.2 degC
+  expect:
+    results:
+      draught:
+        value: 2.01596046
+        unit: Pa
+        rel_tol: 1.0e-06
+      air_velocity:
+        value: 0.541439809
+        unit: m/s
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 1624.31943
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 1817.74318
+        unit: kg/s
+        rel_tol: 1.0e-06
+      inlet_density:
+        value: 1.14726285
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      outlet_density:
+        value: 1.14497873
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      resistance:
+        value: 2.01596046
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-9013-R1
+  title: Wet bulb above the dry bulb
+  kind: reject
+  source: That reading cannot be.
+  inputs:
+    shell_height: 90 m
+    throat_area: 3000 m**2
+    loss_coefficient: '12'
+    inlet_temperature: 25 degC
+    inlet_wet_bulb: 28 degC
+    outlet_temperature: 32 degC
+  expect_error: out_of_scope
+- id: N-9013-R2
+  title: Air leaving colder than it entered
+  kind: reject
+  source: Then the tower makes no draught at all.
+  inputs:
+    shell_height: 90 m
+    throat_area: 3000 m**2
+    loss_coefficient: '12'
+    inlet_temperature: 30 degC
+    inlet_wet_bulb: 22 degC
+    outlet_temperature: 15 degC
+  expect_error: out_of_scope

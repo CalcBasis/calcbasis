@@ -1,0 +1,357 @@
+calculation: mechanical/N-8306
+cases:
+- id: N-8306-V1
+  title: Split room air conditioner of 3.5 kW over the national hours
+  kind: cross_check
+  source: Annex A with the hours of table B.1 and the values of table A.3 at 29 °C, 1.077 and 0.914 times the rated ones;
+    the model is run again here step by step.
+  inputs:
+    rated_capacity: 3500 W
+    rated_power: 1050 W
+    low_capacity: 3769.5 W
+    low_power: 959.7 W
+    bins: &id001
+    - &id002
+      temperature: 24 degC
+      hours: 54 h
+    - &id003
+      temperature: 25 degC
+      hours: 96 h
+    - &id004
+      temperature: 26 degC
+      hours: 97 h
+    - &id005
+      temperature: 27 degC
+      hours: 113 h
+    - &id006
+      temperature: 28 degC
+      hours: 98 h
+    - &id007
+      temperature: 29 degC
+      hours: 96 h
+    - &id008
+      temperature: 30 degC
+      hours: 110 h
+    - &id009
+      temperature: 31 degC
+      hours: 107 h
+    - &id010
+      temperature: 32 degC
+      hours: 105 h
+    - &id011
+      temperature: 33 degC
+      hours: 94 h
+    - &id012
+      temperature: 34 degC
+      hours: 76 h
+    - &id013
+      temperature: 35 degC
+      hours: 61 h
+    - &id014
+      temperature: 36 degC
+      hours: 22 h
+    - &id015
+      temperature: 37 degC
+      hours: 5 h
+    - &id016
+      temperature: 38 degC
+      hours: 2 h
+  expect:
+    warnings:
+    - load_above_capacity
+    results:
+      seasonal_efficiency:
+        value: 3.37074604
+        unit: '1'
+        rel_tol: 1.0e-06
+      seasonal_load:
+        value: 2180.54317
+        unit: kW*h
+        rel_tol: 1.0e-06
+      seasonal_energy:
+        value: 646.90224
+        unit: kW*h
+        rel_tol: 1.0e-06
+      season_hours:
+        value: 1136.0
+        unit: h
+        rel_tol: 1.0e-06
+      rated_efficiency:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      oversize_hours:
+        value: 1046.0
+        unit: h
+        rel_tol: 1.0e-06
+      shortfall_hours:
+        value: 90.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-8306-V2
+  title: The same machine with no degradation at all
+  kind: cross_check
+  source: With C_D = 0 the cycling costs nothing and the figure is higher.
+  inputs:
+    rated_capacity: 3500 W
+    rated_power: 1050 W
+    low_capacity: 3769.5 W
+    low_power: 959.7 W
+    bins: *id001
+    degradation: 0.0
+  expect:
+    warnings:
+    - load_above_capacity
+    results:
+      seasonal_efficiency:
+        value: 3.68130231
+        unit: '1'
+        rel_tol: 1.0e-06
+      seasonal_load:
+        value: 2180.54317
+        unit: kW*h
+        rel_tol: 1.0e-06
+      seasonal_energy:
+        value: 592.329286
+        unit: kW*h
+        rel_tol: 1.0e-06
+      season_hours:
+        value: 1136.0
+        unit: h
+        rel_tol: 1.0e-06
+      rated_efficiency:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      oversize_hours:
+        value: 1046.0
+        unit: h
+        rel_tol: 1.0e-06
+      shortfall_hours:
+        value: 90.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-8306-V3
+  title: A season that stops at 30 °C
+  kind: cross_check
+  source: Only the first seven bins of the table.
+  inputs:
+    rated_capacity: 3500 W
+    rated_power: 1050 W
+    low_capacity: 3769.5 W
+    low_power: 959.7 W
+    bins:
+    - temperature: 24 degC
+      hours: 54 h
+    - temperature: 25 degC
+      hours: 96 h
+    - temperature: 26 degC
+      hours: 97 h
+    - temperature: 27 degC
+      hours: 113 h
+    - temperature: 28 degC
+      hours: 98 h
+    - temperature: 29 degC
+      hours: 96 h
+    - temperature: 30 degC
+      hours: 110 h
+  expect:
+    no_warnings: true
+    results:
+      seasonal_efficiency:
+        value: 3.41350025
+        unit: '1'
+        rel_tol: 1.0e-06
+      seasonal_load:
+        value: 823.958333
+        unit: kW*h
+        rel_tol: 1.0e-06
+      seasonal_energy:
+        value: 241.382239
+        unit: kW*h
+        rel_tol: 1.0e-06
+      season_hours:
+        value: 664.0
+        unit: h
+        rel_tol: 1.0e-06
+      rated_efficiency:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      oversize_hours:
+        value: 664.0
+        unit: h
+        rel_tol: 1.0e-06
+      shortfall_hours:
+        value: 0.0
+        unit: h
+        abs_tol: 1.0e-09
+- id: N-8306-V4
+  title: Machine too small for the hottest hours
+  kind: cross_check
+  source: Where the load is above the capacity the machine runs without stopping.
+  inputs:
+    rated_capacity: 2000 W
+    rated_power: 700 W
+    low_capacity: 2000 W
+    low_power: 640 W
+    bins: *id001
+  expect:
+    warnings:
+    - load_above_capacity
+    results:
+      seasonal_efficiency:
+        value: 2.77555229
+        unit: '1'
+        rel_tol: 1.0e-06
+      seasonal_load:
+        value: 1247.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      seasonal_energy:
+        value: 449.279953
+        unit: kW*h
+        rel_tol: 1.0e-06
+      season_hours:
+        value: 1136.0
+        unit: h
+        rel_tol: 1.0e-06
+      rated_efficiency:
+        value: 2.85714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      oversize_hours:
+        value: 1046.0
+        unit: h
+        rel_tol: 1.0e-06
+      shortfall_hours:
+        value: 90.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-8306-B1
+  title: One bin at the rated condition
+  kind: boundary
+  source: At 35 °C the load is the whole capacity, so the machine runs on and the figure is the rated efficiency.
+  inputs:
+    rated_capacity: 3500 W
+    rated_power: 1050 W
+    low_capacity: 3769.5 W
+    low_power: 959.7 W
+    bins:
+    - temperature: 35 degC
+      hours: 100 h
+  expect:
+    warnings:
+    - load_above_capacity
+    results:
+      seasonal_efficiency:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      seasonal_load:
+        value: 350.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      seasonal_energy:
+        value: 105.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      season_hours:
+        value: 100.0
+        unit: h
+        rel_tol: 1.0e-06
+      rated_efficiency:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      oversize_hours:
+        value: 0.0
+        unit: h
+        abs_tol: 1.0e-09
+      shortfall_hours:
+        value: 100.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-8306-B2
+  title: A bin with no hours in it
+  kind: boundary
+  source: A line of the table with zero hours changes nothing.
+  inputs:
+    rated_capacity: 3500 W
+    rated_power: 1050 W
+    low_capacity: 3769.5 W
+    low_power: 959.7 W
+    bins:
+    - *id002
+    - *id003
+    - *id004
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - *id009
+    - *id010
+    - *id011
+    - *id012
+    - *id013
+    - *id014
+    - *id015
+    - *id016
+    - temperature: 39 degC
+      hours: 0 h
+  expect:
+    warnings:
+    - load_above_capacity
+    results:
+      seasonal_efficiency:
+        value: 3.37074604
+        unit: '1'
+        rel_tol: 1.0e-06
+      seasonal_load:
+        value: 2180.54317
+        unit: kW*h
+        rel_tol: 1.0e-06
+      seasonal_energy:
+        value: 646.90224
+        unit: kW*h
+        rel_tol: 1.0e-06
+      season_hours:
+        value: 1136.0
+        unit: h
+        rel_tol: 1.0e-06
+      rated_efficiency:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      oversize_hours:
+        value: 1046.0
+        unit: h
+        rel_tol: 1.0e-06
+      shortfall_hours:
+        value: 90.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-8306-R1
+  title: Every bin empty
+  kind: reject
+  source: A season with no hours has nothing to average over.
+  inputs:
+    rated_capacity: 3500 W
+    rated_power: 1050 W
+    low_capacity: 3769.5 W
+    low_power: 959.7 W
+    bins:
+    - temperature: 30 degC
+      hours: 0 h
+  expect_error: out_of_scope
+- id: N-8306-R2
+  title: A line of the table that makes the capacity run out
+  kind: reject
+  source: A capacity at 29 °C far below the rated one puts the straight line of equation A.4 through zero inside the season.
+  inputs:
+    rated_capacity: 3500 W
+    rated_power: 1050 W
+    low_capacity: 500 W
+    low_power: 959.7 W
+    bins: *id001
+  expect_error: out_of_scope
