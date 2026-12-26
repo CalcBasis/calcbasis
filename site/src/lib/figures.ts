@@ -12867,7 +12867,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/X-2008': {
     figure: 'murphree-steps', title: 'Real trays in the x-y diagram',
-    labels: { xD: 'x_D', xF: 'x_F', xW: 'x_W', E: 'E_1' },
+    labels: { xD: 'x_D', xF: 'x_F', xW: 'x_W' },
     caption: 'A tray only reaches the dashed curve, so there are more steps than with ideal trays. The last step is the reboiler.',
   },
   'mechanical/X-2010': {

@@ -252,3 +252,57 @@ def test_direct_sequence_wins_when_the_lightest_dominates():
     many_heavy = [dict(zip(names, (f"{f} kmol/h", a), strict=True)) for f, a in ((5, 4), (5, 2), (90, 1))]
     assert _run("X-2110", components=many_light)["best_first_cut"] == 1
     assert _run("X-2110", components=many_heavy)["best_first_cut"] == 2
+
+
+def test_real_trays_approach_the_ideal_ones():
+    base = {"relative_volatility": 2.5, "feed_fraction": 0.5, "top_fraction": 0.95, "bottom_fraction": 0.05}
+    last = math.inf
+    for share in (0.4, 0.6, 0.8, 1.0):
+        out = _run("X-2008", **base, reflux_ratio=1.8, efficiency=share)
+        assert out["trays"] < last
+        last = out["trays"]
+    assert last == pytest.approx(out["ideal_trays"])
+    # the reboiler is one more ideal stage in X-2004
+    column = _run(
+        "X-2004",
+        relative_volatility=2.5,
+        streams=[{"flow": "100 kmol/h", "fraction": 0.5}],
+        top_fraction=0.95,
+        bottom_fraction=0.05,
+        reflux_ratio=1.8,
+    )
+    assert math.ceil(column["stages"]) == math.ceil(last) + 1
+
+
+def test_mixing_lies_between_the_mixed_tray_and_plug_flow():
+    base = {"gas_units": 2, "liquid_units": 6, "stripping_factor": 1.2}
+    low = _run("X-3203", **base, mixing="mixed")["tray_efficiency"]
+    high = _run("X-3203", **base, mixing="plug")["tray_efficiency"]
+    last = low
+    for peclet in (0.1, 1, 10, 100, 1000):
+        value = _run("X-3203", **base, mixing="partly", peclet=peclet)["tray_efficiency"]
+        assert last < value < high
+        last = value
+    assert last == pytest.approx(high, rel=2e-3)
+
+
+def test_packing_methods_share_their_hold_up():
+    liquid = {
+        "liquid_flow": "15000 kg/h",
+        "liquid_density": "998 kg/m**3",
+        "liquid_viscosity": "1 mPa*s",
+        "column_diameter": "1000 mm",
+        "packing_area": "190 1/m",
+        "void_share": 0.68,
+        "holdup_constant": 0.577,
+    }
+    gas = {"gas_flow": "2000 kg/h", "gas_density": "1.2 kg/m**3", "gas_viscosity": "0.018 mPa*s"}
+    held = _run("X-4001", **liquid)["holdup"]
+    assert _run("X-4003", **liquid, **gas, pressure_constant=1.329)["holdup"] == pytest.approx(held)
+
+
+def test_sulfur_balance_of_the_limestone_scrubber():
+    out = _run("X-6103", sulfur_dioxide="1000 kg/h", removal=0.9, evaporation="20000 kg/h")
+    gas = out["removed"] + out["limestone"] + out["oxidation_air"] * 0.2314 + out["makeup_water"] - 20000
+    solid = out["byproduct"] + out["carbon_dioxide"]
+    assert gas == pytest.approx(solid, rel=1e-4)

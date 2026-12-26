@@ -667,16 +667,19 @@ density and viscosity of a liquid mixture, diffusivity in gases and liquids, Pen
 Vapour-liquid equilibrium: Antoine constants, vapour pressure from two or three boiling points, activity coefficients
 by Margules, van Laar, Wilson and NRTL, boiling curves with x-y data, binary azeotropes, bubble and dew points,
 flashes with and without heat, Henry's law and its units. Distillation: balances and feed condition, several feeds and
-side draws, partial condenser and cold reflux, order of columns, batch columns with constant or rising reflux, their
-heat and time, simple, vacuum and molecular distillation, live steam, the products of an existing column, the split of
-a feed with many components, solvent swaps, pressure swing, steam distillation. Absorption: the loop of absorber and
-stripper, concentrated gases and curved equilibrium, warming by the heat of absorption, recirculated liquid, solvent
-losses, two-film theory, diffusion through a stagnant film, the analogy with heat transfer, forms of the mass transfer
-coefficient, transfer units from a column test, the Hatta number, the enhancement factor and slow reactions in the
-bulk. Amine circulation, lean and rich exchanger and reboiler duty, glycol regeneration, saturation of flue gas, air
-stripping of water, condenser and reboiler duties, heat balance with feed preheating, column pressure from the
-coolant, vapour recompression, vent losses, the least work of a separation, tests at total reflux, tray temperatures
-corrected for pressure, fouling and flooding seen from the pressure loss. Tray and packing hydraulics are listed under
+side draws, partial condenser and cold reflux, actual trays with the Murphree efficiency, least reflux with a tangent
+pinch, order of columns, batch columns with constant or rising reflux, their heat and time, simple, vacuum and
+molecular distillation, live steam, the products of an existing column, the split of a feed with many components,
+solvent swaps, pressure swing, steam distillation. Absorption: the loop of absorber and stripper, concentrated gases
+and curved equilibrium, warming by the heat of absorption, recirculated liquid, solvent losses, two-film theory,
+diffusion through a stagnant film, the analogy with heat transfer, forms of the mass transfer coefficient, transfer
+units from a column test, the Hatta number, the enhancement factor and slow reactions in the bulk. Amine circulation,
+lean and rich exchanger and reboiler duty, glycol regeneration, saturation of flue gas, alkali of acid gas scrubbers,
+limestone scrubbers with gypsum and tower size, air stripping of water and its off-gas, condenser and reboiler duties,
+heat balance with feed preheating, column pressure from the coolant, vapour recompression, vent losses, the least work
+of a separation, tests at total reflux, tray temperatures corrected for pressure, fouling and flooding seen from the
+pressure loss. Trays and packings: efficiency of absorber trays, point and tray efficiency, hold-up, loading,
+flooding, pressure loss and transfer units by Billet and Schultes, operating range. More hydraulics are listed under
 process vessel sizing.
 
 </details>
