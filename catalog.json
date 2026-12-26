@@ -1505,7 +1505,7 @@
   },
   "counts": {
     "available": 5746,
-    "hosted": 718,
+    "hosted": 771,
     "planned": 0
   },
   "engine_changes": [
@@ -725018,6 +725018,102 @@
       "featured_case": "J-2004-V1"
     },
     {
+      "id": "mechanical/J-2005",
+      "name": "Bearing wall of a multi-storey building, checked storey by storey (GB 50003)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Takes the loads down a bearing wall of a building with a rigid scheme. In each storey it checks the section below the floor with its eccentricity, the foot of the wall and the masonry under the beam.",
+      "methods": [
+        "GB 50003-2011, 4.2, 5.1 and 5.2"
+      ],
+      "related": [
+        "mechanical/J-2001",
+        "mechanical/J-2102",
+        "mechanical/J-1304",
+        "mechanical/J-1401",
+        "mechanical/J-1303"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "多层房屋承重墙逐层承载力验算（GB 50003）",
+      "keywords": [
+        "multi-storey masonry wall",
+        "load bearing wall",
+        "storey by storey",
+        "wall eccentricity floor beam",
+        "load rundown",
+        "多层房屋",
+        "承重墙",
+        "逐层验算",
+        "纵墙承载力",
+        "偏心受压",
+        "masonry",
+        "砌体结构",
+        "GB 50003"
+      ],
+      "group": "masonry-buildings",
+      "slug": "j-2005-multi-storey-bearing-wall",
+      "guidance": "Enter the storeys from the top down with design loads for one bay. The answer names the storey and the place that govern, so you can see where a stronger mortar or a thicker wall helps. Run it once more with less imposed load on the upper floors, because a smaller load from above can make the eccentricity larger. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/J-2006",
+      "name": "Brick columns of a single storey hall: frame forces and all checks (GB 50003)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds the moments in the two brick columns of a one-bay hall from the roof and the wind, for the elastic, semi-rigid or rigid scheme, and checks the columns along their height for strength, eccentricity and slenderness.",
+      "methods": [
+        "GB 50003-2011, 4.2, 5.1 and 6.1"
+      ],
+      "related": [
+        "mechanical/J-1301",
+        "mechanical/J-1302",
+        "mechanical/J-1305",
+        "mechanical/J-1401",
+        "mechanical/J-1403",
+        "mechanical/J-2001",
+        "mechanical/J-2003"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "单层厂房砖柱、壁柱成套验算（GB 50003）",
+      "keywords": [
+        "brick column single storey building",
+        "masonry bent frame",
+        "pilaster wall wind",
+        "one-bay hall brick piers",
+        "单层厂房砖柱",
+        "壁柱",
+        "排架计算",
+        "弹性方案",
+        "刚弹性方案",
+        "砖柱验算",
+        "GB 50003",
+        "masonry",
+        "砌体结构"
+      ],
+      "group": "masonry-buildings",
+      "slug": "j-2006-gb-single-storey-columns",
+      "guidance": "The eccentricity under wind with little roof load often governs. If it is too large, use a deeper pilaster or reinforced masonry, because a stronger brick does not help. Closer cross walls make the building stiffer and cut the moments. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/J-2007",
       "name": "Compression of a wall of autoclaved aerated concrete blocks (JGJ/T 17)",
       "version": "1.0.0",
@@ -726892,6 +726988,50 @@
         }
       ],
       "featured_case": "J-2104-V1"
+    },
+    {
+      "id": "mechanical/J-2105",
+      "name": "Smallest rigid pad under a beam on masonry (GB 50003)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds the narrowest rigid concrete pad that keeps the masonry under a beam end safe, or tells that no pad is needed.",
+      "methods": [
+        "GB 50003-2011, 5.2.4 and 5.2.5"
+      ],
+      "related": [
+        "mechanical/J-2103",
+        "mechanical/J-2102",
+        "mechanical/J-2104"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "梁端刚性垫块尺寸选择（GB 50003）",
+      "keywords": [
+        "bearing pad size",
+        "padstone",
+        "rigid pad",
+        "beam bearing on masonry",
+        "concrete pad under beam",
+        "刚性垫块",
+        "垫块尺寸",
+        "梁垫设计",
+        "局部受压",
+        "masonry",
+        "砌体结构",
+        "GB 50003"
+      ],
+      "group": "masonry-strength-checks",
+      "slug": "j-2105-rigid-pad-size",
+      "guidance": "Take the stress above from the loads of the storeys over the beam. If the pad gets wider than about three times the beam, a stronger mortar or a bearing beam along the wall is often the better choice. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/J-2106",
@@ -730717,6 +730857,48 @@
         }
       ],
       "featured_case": "J-2308-V1"
+    },
+    {
+      "id": "mechanical/J-2309",
+      "name": "Outer wall panel of reinforced aerated concrete: wind, earthquake and longest span (JGJ/T 17)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Checks a reinforced aerated concrete panel in an outer wall under wind pressure, suction and earthquake for bending, shear, cracks and deflection, and gives the longest span and the force on its fixings.",
+      "methods": [
+        "JGJ/T 17-2020, 5.4 and 5.3.4"
+      ],
+      "related": [
+        "mechanical/J-2308",
+        "mechanical/J-2303"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "配筋加气混凝土外墙板抗风成套设计（JGJ/T 17）",
+      "keywords": [
+        "AAC wall panel wind",
+        "ALC panel design",
+        "autoclaved aerated concrete cladding panel",
+        "加气混凝土墙板",
+        "ALC 板",
+        "外墙板抗风",
+        "墙板连接件",
+        "JGJ/T 17",
+        "蒸压加气混凝土板",
+        "masonry",
+        "砌体结构"
+      ],
+      "group": "masonry-reinforced",
+      "slug": "j-2309-gb-aerated-wall-panel",
+      "guidance": "Take the suction at the corners of the building, which is often twice the pressure. Cracks usually govern thin panels, so more steel does not help much there: use a thicker panel or a shorter span. The two faces need bars of their own. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/J-2401",
@@ -734816,6 +734998,52 @@
       "featured_case": "J-2413-V1"
     },
     {
+      "id": "mechanical/J-2414",
+      "name": "Bearing wall of a multi-storey building, storey by storey (EN 1996)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Takes the floors down a bearing wall, finds the moments at each joint of wall and floor from the frame of Annex C, and checks the top, the middle and the foot of the wall in every storey.",
+      "methods": [
+        "EN 1996-1-1:2005, 6.1.2, 5.5.1 and Annex C"
+      ],
+      "related": [
+        "mechanical/J-1307",
+        "mechanical/J-2401",
+        "mechanical/J-1101",
+        "mechanical/J-2406",
+        "mechanical/J-2005"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "欧标多层承重墙逐层成套验算（EN 1996）",
+      "keywords": [
+        "multi-storey masonry wall eurocode",
+        "EN 1996-1-1 wall design",
+        "load rundown masonry",
+        "floor wall joint moment",
+        "storey by storey wall check",
+        "欧标砌体墙",
+        "多层承重墙",
+        "逐层验算",
+        "墙与楼板节点弯矩",
+        "EN 1996",
+        "masonry",
+        "砌体结构"
+      ],
+      "group": "masonry-eurocode",
+      "slug": "j-2414-ec6-multi-storey-wall",
+      "guidance": "Enter the storeys from the roof down. The top storey often governs although it carries least, because there is little load to bring the reaction of the roof slab back to the axis; the lowest storey governs by its load. Compare the utilization of the three places before you change the masonry. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/J-2501",
       "name": "Masonry wall or column under vertical load (IS 1905)",
       "version": "1.0.0",
@@ -736921,6 +737149,52 @@
       "featured_case": "J-2507-V1"
     },
     {
+      "id": "mechanical/J-2508",
+      "name": "Bearing wall of a multi-storey building with choice of the mortar (IS 1905)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Takes the loads down a bearing wall by IS 1905, finds the basic stress that each storey needs, and chooses the weakest mortar of the code that gives it with your bricks.",
+      "methods": [
+        "IS 1905:1987, 5.4 and 5.5"
+      ],
+      "related": [
+        "mechanical/J-2501",
+        "mechanical/J-1108",
+        "mechanical/J-1309",
+        "mechanical/J-2505",
+        "mechanical/J-1310"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "印度多层承重砖墙逐层设计与砂浆选择（IS 1905）",
+      "keywords": [
+        "IS 1905 load bearing wall design",
+        "multi storey brick building",
+        "basic compressive stress",
+        "choose mortar grade",
+        "SP 20 example",
+        "印度规范",
+        "多层砖房",
+        "承重墙设计",
+        "砂浆等级选择",
+        "load bearing masonry India",
+        "masonry",
+        "砌体结构"
+      ],
+      "group": "masonry-india",
+      "slug": "j-2508-is1905-multi-storey-wall",
+      "guidance": "Enter the storeys from the roof down and leave mortar at find. If even H1 is not enough, stronger bricks help more than a richer mortar. A strong mortar also cracks more easily, so do not take a better grade than the one found. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/J-3001",
       "name": "Loads on a lintel in a masonry wall (GB 50003)",
       "version": "1.0.0",
@@ -737531,6 +737805,52 @@
         }
       ],
       "featured_case": "J-3002-V1"
+    },
+    {
+      "id": "mechanical/J-3003",
+      "name": "Reinforced concrete lintel in a masonry wall: loads, bars, stirrups and bearing (GB 50003)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Designs a concrete lintel over an opening: the part of the wall and floor that loads it, bending bars, stirrups and the masonry under its ends.",
+      "methods": [
+        "GB 50003-2011, 7.2, and GB/T 50010"
+      ],
+      "related": [
+        "mechanical/J-3001",
+        "mechanical/J-3002",
+        "mechanical/J-2101",
+        "mechanical/J-3011"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "钢筋混凝土过梁设计（荷载、配筋与支承局压）",
+      "keywords": [
+        "reinforced concrete lintel",
+        "lintel design",
+        "lintel over window opening",
+        "lintel bearing",
+        "lintel reinforcement",
+        "钢筋混凝土过梁",
+        "过梁配筋",
+        "门窗过梁",
+        "过梁荷载",
+        "过梁支承",
+        "masonry",
+        "砌体结构",
+        "GB 50003"
+      ],
+      "group": "masonry-lintels",
+      "slug": "j-3003-concrete-lintel-design",
+      "guidance": "Use it for openings that are too wide for a brick lintel, or when a floor sits close above the opening. A bearing length of 240 mm is common; if the bearing check fails, a longer bearing helps more than a deeper lintel. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/J-3004",
@@ -739002,6 +739322,53 @@
         }
       ],
       "featured_case": "J-3007-V1"
+    },
+    {
+      "id": "mechanical/J-3008",
+      "name": "Wall beam: complete design of the concrete beam and the wall on it (GB 50003)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Designs a concrete beam that carries a masonry wall and the floors above, simple, continuous or on a frame: forces with composite action, bars, stirrups, and the shear and bearing of the wall.",
+      "methods": [
+        "GB 50003-2011, 7.3"
+      ],
+      "related": [
+        "mechanical/J-3004",
+        "mechanical/J-3005",
+        "mechanical/J-3006",
+        "mechanical/J-3007",
+        "mechanical/J-4102"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "墙梁成套设计：简支、连续与框支（GB 50003）",
+      "keywords": [
+        "wall beam design",
+        "transfer beam masonry wall",
+        "composite wall beam",
+        "frame supported wall beam",
+        "continuous wall beam",
+        "墙梁设计",
+        "托梁配筋",
+        "框支墙梁",
+        "连续墙梁",
+        "简支墙梁",
+        "masonry",
+        "砌体结构",
+        "GB 50003"
+      ],
+      "group": "masonry-lintels",
+      "slug": "j-3008-wall-beam-design",
+      "guidance": "Check the sizes with mechanical/J-3004 first. The shear of the wall usually governs the design; a ring beam on top of the wall and wider cross walls help more there than a deeper beam. With tie columns at all supports the check of the wall falls away. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/J-3009",
@@ -746305,6 +746672,53 @@
       "featured_case": "J-3307-V1"
     },
     {
+      "id": "mechanical/J-3308",
+      "name": "Reinforced block wall: axial force and moment interaction curve (GB 50003)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Traces the curve of axial force and in-plane moment that a grouted, reinforced block wall carries, gives its key points, and shows where your load lies.",
+      "methods": [
+        "GB 50003-2011, 9.2"
+      ],
+      "related": [
+        "mechanical/J-3301",
+        "mechanical/J-3302",
+        "mechanical/J-3303",
+        "mechanical/J-3304",
+        "mechanical/J-1003"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "配筋砌块砌体剪力墙 N-M 相关曲线（GB 50003）",
+      "keywords": [
+        "reinforced masonry interaction diagram",
+        "block shear wall N-M curve",
+        "axial force moment interaction",
+        "balanced point masonry",
+        "grouted block wall",
+        "配筋砌块剪力墙",
+        "N-M相关曲线",
+        "界限轴力",
+        "偏心受压承载力",
+        "灌孔砌块",
+        "masonry",
+        "砌体结构",
+        "GB 50003"
+      ],
+      "group": "masonry-reinforced",
+      "slug": "j-3308-reinforced-block-wall-interaction",
+      "guidance": "Run it for the load case with the least axial force as well as for the largest: below the balanced point more axial force makes the wall stronger, above it weaker. Compare your force with the balanced one to see whether the wall fails with a warning. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/J-3309",
       "name": "Reinforced concrete module masonry: compression, bending and shear (CJJ/T 230)",
       "version": "1.0.0",
@@ -746726,6 +747140,52 @@
         }
       ],
       "featured_case": "J-3309-V1"
+    },
+    {
+      "id": "mechanical/J-3310",
+      "name": "Tank or chamber of reinforced concrete modules: walls and floating (CJJ/T 230)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Checks the walls of a rectangular tank or chamber of grouted concrete modules for water inside with no soil outside, and for soil and ground water outside with the tank empty, and the tank against floating.",
+      "methods": [
+        "CJJ/T 230-2015, 5.2 and 5.4"
+      ],
+      "related": [
+        "mechanical/J-1010",
+        "mechanical/J-3309",
+        "mechanical/J-2107",
+        "mechanical/C-5407"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "配筋混凝土模块砌体水池、检查井成套设计（CJJ/T 230）",
+      "keywords": [
+        "reinforced block masonry tank",
+        "concrete module manhole",
+        "masonry water tank wall",
+        "septic tank wall design",
+        "模块砌体水池",
+        "检查井",
+        "化粪池",
+        "调蓄池",
+        "池壁配筋",
+        "抗浮",
+        "CJJ/T 230",
+        "masonry",
+        "砌体结构"
+      ],
+      "group": "masonry-reinforced",
+      "slug": "j-3310-gb-module-masonry-tank",
+      "guidance": "Water tests with no soil outside usually govern the inner bars at the foot. The outer bars there follow from the soil. For a tank that stays half buried, give the true soil height: more soil does not help the water case here. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/J-3311",
@@ -756956,6 +757416,53 @@
       "featured_case": "J-4008-V1"
     },
     {
+      "id": "mechanical/J-4009",
+      "name": "Multi-storey masonry building: seismic check of all walls in one direction (GB/T 50011)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds the seismic forces of a multi-storey masonry building by the base shear method, shares each storey shear among the walls, and checks every wall in every storey.",
+      "methods": [
+        "GB/T 50011-2010 (2024 edition), 5.2 and 7.2"
+      ],
+      "related": [
+        "mechanical/J-4001",
+        "mechanical/J-4002",
+        "mechanical/J-4003",
+        "mechanical/J-4004",
+        "mechanical/J-4005"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "多层砌体房屋抗震成套验算（GB/T 50011）",
+      "keywords": [
+        "masonry building seismic design",
+        "base shear method masonry",
+        "storey shear distribution walls",
+        "seismic check brick building",
+        "multi-storey brick house earthquake",
+        "多层砌体房屋",
+        "底部剪力法",
+        "抗震验算",
+        "楼层剪力分配",
+        "墙段抗震承载力",
+        "masonry",
+        "砌体结构",
+        "GB 50011"
+      ],
+      "group": "masonry-seismic",
+      "slug": "j-4009-masonry-building-seismic-check",
+      "guidance": "Start with the walls as they are drawn. The lowest storey governs most often, but the storey where the mortar gets weaker is the next one to look at. For the governing wall go on to mechanical/J-4005 and add bars in the joints or tie columns there. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/J-4010",
       "name": "Reinforced block wall in an earthquake: design shear and section limit (GB 50003)",
       "version": "1.0.0",
@@ -759708,6 +760215,50 @@
       "featured_case": "J-4103-V1"
     },
     {
+      "id": "mechanical/J-4105",
+      "name": "Weak storey of a masonry building on a ground-floor frame in a rare earthquake (JGJ 248)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Works out the ultimate shear capacity of the frame storeys and of the first masonry storey above them, compares each with the shear of the rare earthquake, and tells which storey is the weak one.",
+      "methods": [
+        "JGJ 248-2012, chapter 7 and Annex C"
+      ],
+      "related": [
+        "mechanical/J-4101",
+        "mechanical/J-4102",
+        "mechanical/J-4103"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "底部框架房屋层间极限受剪承载力与薄弱层判别（JGJ 248）",
+      "keywords": [
+        "soft storey masonry over frame",
+        "weak storey check",
+        "ultimate storey shear capacity",
+        "yield strength coefficient",
+        "薄弱层判别",
+        "层间极限受剪承载力",
+        "屈服强度系数",
+        "底部框架抗震墙",
+        "JGJ 248 附录 C",
+        "罕遇地震",
+        "masonry",
+        "砌体结构"
+      ],
+      "group": "masonry-seismic",
+      "slug": "j-4105-gb-weak-storey",
+      "guidance": "Aim for a ratio between 0.8 and 0.9: then the frame yields a little before the masonry breaks. The shears must come from an elastic analysis with the seismic coefficient of the rare earthquake. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/J-4201",
       "name": "Behaviour factor and wall proportions of masonry buildings (EN 1998-1)",
       "version": "1.0.0",
@@ -761561,6 +762112,50 @@
         }
       ],
       "featured_case": "J-4206-V1"
+    },
+    {
+      "id": "mechanical/J-4301",
+      "name": "Least thickness of masonry walls for fire resistance (EN 1996-1-2)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Reads the least thickness of a separating masonry wall for fire resistance of 30 to 240 minutes, for clay, calcium silicate, aggregate concrete and aerated concrete units, and rates a given wall.",
+      "methods": [
+        "EN 1996-1-2:2005, Annex B"
+      ],
+      "related": [
+        "mechanical/J-4302",
+        "mechanical/J-4305"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "砌体墙耐火最小厚度查表（EN 1996-1-2）",
+      "keywords": [
+        "masonry wall fire resistance thickness",
+        "REI 120 brick wall",
+        "EI 60 block wall",
+        "EN 1996-1-2 Annex B",
+        "fire wall thickness Eurocode 6",
+        "minimum wall thickness fire",
+        "耐火极限",
+        "砌体墙耐火",
+        "防火墙厚度",
+        "欧标砌体耐火",
+        "EN 1996-1-2",
+        "masonry",
+        "砌体结构"
+      ],
+      "group": "masonry-eurocode",
+      "slug": "j-4301-ec6-wall-fire-thickness",
+      "guidance": "The load level is the load in the fire over the design resistance of the wall when cold. In a building with full use of the strength it is near 0.7, so lightly loaded walls get the smaller thickness. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/J-4302",
@@ -770573,6 +771168,51 @@
       "featured_case": "J-4603-V1"
     },
     {
+      "id": "mechanical/J-4604",
+      "name": "Brick chimney section by section: weight, wind, strength and hoops (GB 50051)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Adds up the weight and the wind moment of a tapered brick chimney from the top down, checks strength, cracks and the place of the load at the foot of every section, and sizes the steel against heat.",
+      "methods": [
+        "GB 50051-2013, chapter 6"
+      ],
+      "related": [
+        "mechanical/J-4601",
+        "mechanical/J-4602",
+        "mechanical/J-4603",
+        "mechanical/L-4409",
+        "mechanical/C-9005"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "砖烟囱分节成套设计（GB 50051）",
+      "keywords": [
+        "brick chimney design",
+        "masonry stack wind check",
+        "chimney hoops",
+        "砖烟囱",
+        "烟囱分节计算",
+        "环向钢箍",
+        "筒壁计算",
+        "截顶圆锥",
+        "GB 50051",
+        "masonry",
+        "砌体结构"
+      ],
+      "group": "masonry-strength-checks",
+      "slug": "j-4604-gb-brick-chimney-design",
+      "guidance": "Cracks under the characteristic wind mostly govern tall chimneys: the load leaves the core. More weight or a wider foot helps, while stronger brick does not. Take the wind load of each section from mechanical/L-4409 with its height and gust factors. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/J-5001",
       "name": "Design strength of sawn timber and logs (GB 50005)",
       "version": "1.0.0",
@@ -771691,6 +772331,54 @@
         }
       ],
       "featured_case": "J-5005-V1"
+    },
+    {
+      "id": "mechanical/J-5006",
+      "name": "Design values of imported structural timber (GB 50005)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Reads the design strengths and the modulus of elasticity of sawn timbers and machine graded lumber from North America, of European classes C14 to C40 and of New Zealand classes SG6 to SG15, with their size factors.",
+      "methods": [
+        "GB 50005-2017, Annex D"
+      ],
+      "related": [
+        "mechanical/J-5001",
+        "mechanical/J-5002",
+        "mechanical/J-5004",
+        "mechanical/J-6106",
+        "mechanical/J-6204"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "进口结构用材强度设计值查表（GB 50005 附录 D）",
+      "keywords": [
+        "imported timber design value China",
+        "GB 50005 appendix D",
+        "C24 design strength GB",
+        "进口木材强度设计值",
+        "进口结构材",
+        "北美方木",
+        "机械分级规格材",
+        "欧洲结构材 C24",
+        "新西兰结构材 SG8",
+        "花旗松落叶松",
+        "铁杉冷杉",
+        "GB 50005",
+        "timber",
+        "木结构"
+      ],
+      "group": "timber-material",
+      "slug": "j-5006-gb-imported-timber",
+      "guidance": "Take the grade from the stamp, then multiply the result by the factors of mechanical/J-5002 for the building and the loads. The checks of beams and columns take the values from there. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/J-5007",
@@ -773705,6 +774393,52 @@
       "featured_case": "J-5201-V1"
     },
     {
+      "id": "mechanical/J-5202",
+      "name": "Permissible stresses by species (IS 883)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Reads density, modulus of elasticity and permissible stresses of 146 kinds of Indian timber by species and origin, and applies the factors for location, grade, slope of grain, durability and duration of load.",
+      "methods": [
+        "IS 883:2016, Table 1"
+      ],
+      "related": [
+        "mechanical/J-5201",
+        "mechanical/J-6601",
+        "mechanical/J-6603"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "印度树种容许应力查表（IS 883）",
+      "keywords": [
+        "IS 883 species table",
+        "sal timber stress",
+        "teak permissible stress",
+        "deodar",
+        "Indian timber species",
+        "permissible stresses of timber species",
+        "IS 883 Table 1",
+        "印度木材",
+        "树种容许应力",
+        "柚木",
+        "娑罗双",
+        "雪松",
+        "timber",
+        "India"
+      ],
+      "group": "timber-india",
+      "slug": "j-5202-is883-species-stresses",
+      "guidance": "The same species has different values by origin, so choose the place that is closest. Teak from Uttar Pradesh is in group B and teak from Madhya Pradesh in group C. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/J-5203",
       "name": "Adjusted design value of wood (NDS)",
       "version": "1.0.0",
@@ -774216,6 +774950,102 @@
         }
       ],
       "featured_case": "J-5203-V1"
+    },
+    {
+      "id": "mechanical/J-5204",
+      "name": "Design values of sawn lumber by species and grade (NDS)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Reads the reference design values of 45 North American species and all their grades, for dimension lumber and for timbers, and applies the factors of the tables for size, flat use, repetitive members and wet service.",
+      "methods": [
+        "NDS Supplement, Tables 4A, 4B and 4D"
+      ],
+      "related": [
+        "mechanical/J-5203",
+        "mechanical/J-5205",
+        "mechanical/J-6701",
+        "mechanical/J-6703",
+        "mechanical/J-6709"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "美国锯材设计值查表（NDS）",
+      "keywords": [
+        "NDS design values table",
+        "lumber species and grade",
+        "Douglas fir-larch No. 2",
+        "southern pine design values",
+        "spruce-pine-fir",
+        "hem-fir",
+        "Fb Ft Fv Fc E Emin",
+        "Table 4A 4B 4D",
+        "NDS Supplement",
+        "锯材设计值",
+        "树种等级",
+        "花旗松",
+        "南方松",
+        "美国木结构",
+        "timber"
+      ],
+      "group": "timber-nds",
+      "slug": "j-5204-nds-lumber-design-values",
+      "guidance": "Give the species and grade from the stamp and the nominal size in inches. The result holds the factors that depend on size, position and moisture. Take it on to mechanical/J-5203 for load duration, or straight into the checks of beams and columns. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/J-5205",
+      "name": "Design values of glulam beams by stress class (NDS)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Reads the reference design values of the softwood glulam stress classes 16F to 30F for bending about both axes and for axial load, with the factors for volume, flat use and wet service.",
+      "methods": [
+        "NDS Supplement, Table 5A"
+      ],
+      "related": [
+        "mechanical/J-5203",
+        "mechanical/J-5204",
+        "mechanical/J-6701",
+        "mechanical/J-6706"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "美国胶合木梁应力等级设计值（NDS）",
+      "keywords": [
+        "glulam design values",
+        "glulam stress class",
+        "24F-1.8E",
+        "24F-V4",
+        "glulam volume factor",
+        "Table 5A",
+        "NDS Supplement",
+        "ANSI 117",
+        "胶合木设计值",
+        "胶合木强度等级",
+        "体积系数",
+        "美国胶合木",
+        "glulam",
+        "timber"
+      ],
+      "group": "timber-nds",
+      "slug": "j-5205-nds-glulam-design-values",
+      "guidance": "For a simple span under uniform load the length is the span. Use F_bV when the beam is held against lateral buckling. If it is not, find C_L with mechanical/J-6701 and use the lower of C_L and C_V. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/J-5303",
@@ -777757,6 +778587,53 @@
       "featured_case": "J-6105-V1"
     },
     {
+      "id": "mechanical/J-6106",
+      "name": "Timber beam: smallest depth for bending, shear and deflection (GB 50005)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds the smallest depth of a sawn timber beam on two supports that satisfies bending with lateral buckling, shear and deflection, or checks a given depth.",
+      "methods": [
+        "GB 50005-2017, 5.2"
+      ],
+      "related": [
+        "mechanical/J-6101",
+        "mechanical/J-6102",
+        "mechanical/J-6104",
+        "mechanical/J-8503",
+        "mechanical/J-5002"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "方木梁截面选择：受弯、受剪与挠度（GB 50005）",
+      "keywords": [
+        "timber beam design",
+        "sawn timber beam size",
+        "wood beam depth",
+        "beam section selection",
+        "joist size",
+        "木梁设计",
+        "木梁截面选择",
+        "方木梁",
+        "选截面",
+        "挠度控制",
+        "timber",
+        "木结构",
+        "GB 50005"
+      ],
+      "group": "timber-members",
+      "slug": "j-6106-sawn-timber-beam-design",
+      "guidance": "Start with a width of about half of the depth you expect. For floors the deflection governs most of the time, so a better grade hardly helps, but a little more depth does. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/J-6201",
       "name": "Timber member in tension and bending (GB 50005)",
       "version": "1.0.0",
@@ -778750,6 +779627,52 @@
         }
       ],
       "featured_case": "J-6203-V1"
+    },
+    {
+      "id": "mechanical/J-6204",
+      "name": "Timber column: smallest section for axial load and bending (GB 50005)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds the smallest square, round or rectangular sawn timber column for a load, with or without bending, from its length and its ends, or checks a given size.",
+      "methods": [
+        "GB 50005-2017, 5.1 and 5.3"
+      ],
+      "related": [
+        "mechanical/J-6002",
+        "mechanical/J-6003",
+        "mechanical/J-6202",
+        "mechanical/J-6106"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "木柱截面选择：轴压与压弯（GB 50005）",
+      "keywords": [
+        "timber column design",
+        "wood post size",
+        "sawn timber post",
+        "column section selection",
+        "timber beam column",
+        "木柱设计",
+        "木柱截面选择",
+        "圆木柱",
+        "压弯木柱",
+        "长细比",
+        "timber",
+        "木结构",
+        "GB 50005"
+      ],
+      "group": "timber-members",
+      "slug": "j-6204-sawn-timber-column-design",
+      "guidance": "Posts with a small load are ruled by the slenderness limit, not by strength. A side support in the weak direction then saves more timber than a better grade. Enter the eccentricity when a beam sits on one side of the post. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/J-6301",
@@ -784013,6 +784936,55 @@
         }
       ],
       "featured_case": "J-6411-V1"
+    },
+    {
+      "id": "mechanical/J-6412",
+      "name": "Timber beam: choice of the depth for strength, stability and deflection (EN 1995-1-1)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds the least depth of a simple timber beam under an even load to Eurocode 5, or checks a given one: bending with lateral buckling, shear, bearing at the support and deflection with creep.",
+      "methods": [
+        "EN 1995-1-1:2004+A1:2008, 6.1, 6.3.3 and 7.2"
+      ],
+      "related": [
+        "mechanical/J-5101",
+        "mechanical/J-6403",
+        "mechanical/J-6404",
+        "mechanical/J-6407",
+        "mechanical/J-6411"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "欧标木梁成套设计：选梁高（EN 1995-1-1）",
+      "keywords": [
+        "timber beam design eurocode 5",
+        "joist size",
+        "beam depth EN 1995",
+        "C24 beam",
+        "glulam beam design",
+        "lateral torsional buckling timber",
+        "final deflection creep",
+        "木梁设计",
+        "木梁截面选择",
+        "梁高计算",
+        "EN 1995",
+        "Eurocode 5",
+        "timber",
+        "木结构",
+        "欧标"
+      ],
+      "group": "timber-members",
+      "slug": "j-6412-ec5-timber-beam-design",
+      "guidance": "Deflection usually governs long beams and shear short ones. If bearing governs, a deeper beam does not help: make the support longer or the beam wider. Give the depth to check a beam that exists. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/J-6501",
@@ -792166,6 +793138,55 @@
       "featured_case": "J-6708-V1"
     },
     {
+      "id": "mechanical/J-6709",
+      "name": "Wood beam or beam-column: choice of the depth (NDS 2024)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds the least depth of a simple wood beam, with or without axial compression, to the NDS, or checks a given one: bending, shear, bearing, buckling, combined stress and deflection.",
+      "methods": [
+        "ANSI/AWC NDS-2024, chapter 3"
+      ],
+      "related": [
+        "mechanical/J-5203",
+        "mechanical/J-6701",
+        "mechanical/J-6702",
+        "mechanical/J-6703",
+        "mechanical/J-6704"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "美标木梁、木柱成套设计：选截面高度（NDS 2024）",
+      "keywords": [
+        "wood beam design NDS",
+        "beam-column wood design",
+        "joist size lumber",
+        "stud design axial and bending",
+        "long-term deflection wood",
+        "美标木梁",
+        "木柱设计",
+        "压弯木构件",
+        "截面选择",
+        "ASD wood design",
+        "NDS 2024",
+        "AWC",
+        "timber",
+        "木结构",
+        "美标"
+      ],
+      "group": "timber-nds",
+      "slug": "j-6709-nds-beam-column-design",
+      "guidance": "Run the load cases with their own duration factors, because dead load alone can govern with 0.9. For studs give the sheathing as support and leave unbraced_length out. Take the next size that you can buy, then check it by giving its real depth. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/J-7001",
       "name": "Single step joint of a timber truss (GB 50005)",
       "version": "1.0.0",
@@ -794896,6 +795917,53 @@
         }
       ],
       "featured_case": "J-7009-V1"
+    },
+    {
+      "id": "mechanical/J-7010",
+      "name": "Bolted timber splice: number of bolts, rows and spacing (GB 50005)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Designs a bolted joint that pulls along the grain, with timber or steel side plates: the fewest bolts, their rows, spacing and end distances, and the net section of the timber.",
+      "methods": [
+        "GB 50005-2017, 6.2"
+      ],
+      "related": [
+        "mechanical/J-7004",
+        "mechanical/J-7005",
+        "mechanical/J-7006",
+        "mechanical/J-7009",
+        "mechanical/J-7014"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "木结构螺栓群连接设计：螺栓数、排列与净截面（GB 50005）",
+      "keywords": [
+        "bolted timber joint design",
+        "timber splice",
+        "number of bolts",
+        "bolt group",
+        "steel side plate",
+        "螺栓连接设计",
+        "木夹板",
+        "钢夹板",
+        "螺栓数量",
+        "受拉接头",
+        "timber",
+        "木结构",
+        "GB 50005"
+      ],
+      "group": "timber-joints",
+      "slug": "j-7010-bolted-timber-joint-design",
+      "guidance": "Try two or three bolt sizes. Thin bolts fail by bending, which is tough and warns before the end; thick bolts in thin timber crush or split it. If the net section stops you, use fewer rows with more bolts in each. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/J-7011",
@@ -797653,6 +798721,53 @@
         }
       ],
       "featured_case": "J-7106-V1"
+    },
+    {
+      "id": "mechanical/J-7107",
+      "name": "Chord splice with toothed plates: choice of the plate size (GB 50005)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds the smallest pair of toothed plates for a splice in a truss chord: teeth, tension and bending of the plates, slip in service and the net section of the chord.",
+      "methods": [
+        "GB 50005-2017, 6.3"
+      ],
+      "related": [
+        "mechanical/J-7101",
+        "mechanical/J-7102",
+        "mechanical/J-7104",
+        "mechanical/J-7105",
+        "mechanical/J-7106"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "齿板弦杆对接节点设计：选板宽与板长（GB 50005）",
+      "keywords": [
+        "truss plate splice design",
+        "toothed plate size",
+        "nail plate chord splice",
+        "light wood truss joint",
+        "metal plate connector",
+        "齿板设计",
+        "弦杆对接",
+        "齿板尺寸",
+        "轻型木桁架节点",
+        "板齿承载力",
+        "timber",
+        "木结构",
+        "GB 50005"
+      ],
+      "group": "timber-joints",
+      "slug": "j-7107-truss-plate-splice-design",
+      "guidance": "Enter the strengths of one type of plate and compare types by the plate area. If the tension of the plate governs, a longer plate does not help: take a wider one, with a filler if it stands out from the chord. Place splices near a quarter of the panel, where the moment is small. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/J-7201",
@@ -802155,6 +803270,55 @@
         }
       ],
       "featured_case": "J-7214-V1"
+    },
+    {
+      "id": "mechanical/J-7215",
+      "name": "Bolted or dowelled tension joint: number and layout of the fasteners (EN 1995-1-1)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds the fewest bolts or dowels for a timber member in tension along the grain to Eurocode 5, with timber sides, outer steel plates or a slotted-in plate, and checks the net section and block shear.",
+      "methods": [
+        "EN 1995-1-1:2004+A1:2008, 8.2, 8.5, 8.6 and Annex A"
+      ],
+      "related": [
+        "mechanical/J-7201",
+        "mechanical/J-7202",
+        "mechanical/J-7206",
+        "mechanical/J-7207",
+        "mechanical/J-7211"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "欧标螺栓、销群连接成套设计（EN 1995-1-1）",
+      "keywords": [
+        "bolted timber connection eurocode 5",
+        "dowelled joint design",
+        "slotted-in steel plate",
+        "number of bolts timber",
+        "block shear timber",
+        "effective number of bolts",
+        "欧标螺栓连接",
+        "木结构销连接",
+        "内插钢板",
+        "螺栓群设计",
+        "EN 1995",
+        "Eurocode 5",
+        "timber",
+        "木结构",
+        "欧标"
+      ],
+      "group": "timber-joints-en",
+      "slug": "j-7215-ec5-bolted-joint-design",
+      "guidance": "Slender fasteners bend before the timber splits, so several thin dowels beat a few thick bolts. A slotted-in plate gives two shear planes and hides the steel, which also helps in a fire. If block shear governs, more rows or a longer row help more than thicker fasteners. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/J-7216",
@@ -807533,6 +808697,55 @@
       "featured_case": "J-7506-V1"
     },
     {
+      "id": "mechanical/J-7507",
+      "name": "Bolted wood splice in double shear: number and layout of the bolts (NDS 2024)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds the fewest bolts for a load along the grain to the NDS, with wood or steel side members: yield limits, group action, spacing for the full design value, net section and tear-out.",
+      "methods": [
+        "ANSI/AWC NDS-2024, 11.3.6, 12.3, 12.5 and Appendix E"
+      ],
+      "related": [
+        "mechanical/J-7501",
+        "mechanical/J-7504",
+        "mechanical/J-7506",
+        "mechanical/J-5203",
+        "mechanical/J-7010"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "美标木结构螺栓连接成套设计（NDS 2024）",
+      "keywords": [
+        "bolted wood connection design NDS",
+        "number of bolts wood splice",
+        "group action factor",
+        "row tear-out",
+        "steel side plates wood",
+        "double shear bolts",
+        "美标螺栓连接",
+        "木结构螺栓数量",
+        "群栓系数",
+        "撕裂验算",
+        "NDS 2024",
+        "AWC",
+        "timber",
+        "木结构",
+        "美标"
+      ],
+      "group": "timber-joints-nds",
+      "slug": "j-7507-nds-bolted-joint-design",
+      "guidance": "Put the load duration factor into the factor and into both wood strengths. If the wood tears out first, more bolts in a row or thicker members help; if the bolts govern, try the next diameter. Mode 4 or 3 is the tough failure to aim for. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/J-7508",
       "name": "Truss plate joint: contact area, plate width and net wood (US, TPI 1-1985)",
       "version": "1.0.0",
@@ -812011,6 +813224,56 @@
       "featured_case": "J-8010-V1"
     },
     {
+      "id": "mechanical/J-8011",
+      "name": "Light timber frame building under wind or earthquake: floors, walls, hold-downs and drift (GB 50005)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Takes the horizontal forces of up to three storeys down through floors and shear walls: shares each storey force among the walls, and checks shear, hold-downs, floor shear and drift for the whole building.",
+      "methods": [
+        "GB 50005-2017, chapter 9"
+      ],
+      "related": [
+        "mechanical/J-8002",
+        "mechanical/J-8003",
+        "mechanical/J-8004",
+        "mechanical/J-8005",
+        "mechanical/J-8006",
+        "mechanical/J-8007",
+        "mechanical/J-9102"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "轻型木结构房屋侧向成套设计（GB 50005）",
+      "keywords": [
+        "light timber frame lateral design",
+        "wood shear wall building",
+        "hold-down force multi-storey",
+        "shear wall drift stack",
+        "轻型木结构抗侧力",
+        "剪力墙成套设计",
+        "抗拔件",
+        "楼盖抗剪",
+        "木结构房屋抗震",
+        "木结构抗风",
+        "GB 50005",
+        "timber",
+        "木结构",
+        "国标"
+      ],
+      "group": "timber-systems",
+      "slug": "j-8011-timber-house-lateral",
+      "guidance": "Hold-downs of the lowest storey usually govern short walls: longer walls help more than stronger panels. Give the drift its own characteristic force with service_share. For an earthquake take the factor of Table 4.2.10 from mechanical/J-9102. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/J-8014",
       "name": "Timber-framed infill wall under wind and earthquake (GB/T 50361)",
       "version": "1.0.0",
@@ -813282,6 +814545,57 @@
         }
       ],
       "featured_case": "J-8104-V1"
+    },
+    {
+      "id": "mechanical/J-8105",
+      "name": "Light timber roof truss: forces, members, bearing and deflection (JGJ/T 265)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Analyses a pitched roof truss of dimension lumber as a frame with continuous chords and hinged webs, for full load and load on one half, and checks chords, webs, bearing and deflection.",
+      "methods": [
+        "JGJ/T 265-2012, chapters 5 and 6"
+      ],
+      "related": [
+        "mechanical/J-8101",
+        "mechanical/J-8103",
+        "mechanical/J-8104",
+        "mechanical/J-6201",
+        "mechanical/J-6202",
+        "mechanical/J-7101",
+        "mechanical/J-7107"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "轻型木桁架成套设计（JGJ/T 265）",
+      "keywords": [
+        "light wood truss design",
+        "fink truss analysis",
+        "howe truss timber",
+        "king post truss",
+        "roof truss member forces",
+        "轻型木桁架",
+        "齿板桁架",
+        "屋架内力",
+        "芬克桁架",
+        "JGJ/T 265",
+        "规格材桁架",
+        "GB 50005",
+        "timber",
+        "木结构",
+        "国标"
+      ],
+      "group": "timber-systems",
+      "slug": "j-8105-gb-light-truss-design",
+      "guidance": "The top chord usually governs through bending between the nodes: more panels help more than deeper wood. If the webs govern, hold them at the middle. Load on one half of the roof often gives the largest web forces. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/J-8106",
@@ -819794,6 +821108,52 @@
       "featured_case": "J-8304-V1"
     },
     {
+      "id": "mechanical/J-8307",
+      "name": "Floor of cross-laminated timber: all checks and the longest span (GB 50005)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Checks a simply supported floor or roof panel of cross-laminated timber for bending, rolling shear and deflection, with the permanent load alone as a second case, and gives the longest span of the layup.",
+      "methods": [
+        "GB 50005-2017, Annex G and 8.0.3"
+      ],
+      "related": [
+        "mechanical/J-8301",
+        "mechanical/J-8302",
+        "mechanical/J-8303",
+        "mechanical/J-5002"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "正交胶合木楼板成套设计（GB 50005）",
+      "keywords": [
+        "CLT floor design",
+        "cross-laminated timber slab span",
+        "CLT panel longest span",
+        "CLT 楼板",
+        "正交胶合木楼板",
+        "正交胶合木跨度",
+        "滚剪",
+        "GB 50005 附录 G",
+        "mass timber floor",
+        "GB 50005",
+        "timber",
+        "木结构",
+        "国标"
+      ],
+      "group": "timber-systems",
+      "slug": "j-8307-gb-clt-floor-design",
+      "guidance": "Deflection governs most floors. More depth in the outer layers helps more than an extra cross layer. The strength comes from Annex D or Table 4.3.1-3 for the wood of the outer layers. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/J-8401",
       "name": "Timber-concrete composite beam, gamma method (Eurocode 5)",
       "version": "1.0.0",
@@ -822684,6 +824044,52 @@
         }
       ],
       "featured_case": "J-8502-V1"
+    },
+    {
+      "id": "mechanical/J-8503",
+      "name": "Largest span of a timber joist or beam for a floor load (GB 50005)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Largest span of a joist with one span for given floor loads, spacing and section, from bending, shear and the limit of the deflection.",
+      "methods": [
+        "GB 50005-2017, 5.2"
+      ],
+      "related": [
+        "mechanical/J-6106",
+        "mechanical/J-9201",
+        "mechanical/J-6104",
+        "mechanical/J-5002"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "木搁栅最大跨度：强度与挠度反算（GB 50005）",
+      "keywords": [
+        "joist span",
+        "maximum span timber joist",
+        "floor joist span table",
+        "allowable span",
+        "joist spacing",
+        "木搁栅跨度",
+        "搁栅最大跨度",
+        "楼盖搁栅",
+        "搁栅间距",
+        "允许跨度",
+        "timber",
+        "木结构",
+        "GB 50005"
+      ],
+      "group": "timber-systems",
+      "slug": "j-8503-timber-joist-span",
+      "guidance": "Use this to fill a span table for a floor or to see quickly whether a joist from the store will do. Include the weight of the joist itself in the dead load. It is part of the hosted service.",
+      "updated": "2026-12-26T14:19:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/J-8504",
@@ -1115533,7 +1116939,7 @@
       "group": "ventilation",
       "slug": "n-1207-pm25-source",
       "guidance": "Use this for the dust the people in a room give off. For the dust that comes in with the outdoor air use mechanical/N-1205.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:12:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1115894,7 +1117300,7 @@
       "group": "ventilation",
       "slug": "n-1208-emission-rate",
       "guidance": "Use this for the rate a material gives off a pollutant. For what the room then settles at use mechanical/N-1204.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:12:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1117150,7 +1118556,7 @@
       "group": "ventilation",
       "slug": "n-1212-purge-time",
       "guidance": "Use this for the time a room needs to clear itself. For the level it settles at while something keeps making the pollutant use mechanical/N-1204.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:12:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1122044,7 +1123450,7 @@
       "group": "building-loads",
       "slug": "n-2114-rule-of-thumb-load",
       "guidance": "Use this for a first estimate before the building is drawn. For a load you can design on use mechanical/N-2101.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:12:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1127392,7 +1128798,7 @@
       "group": "ventilation",
       "slug": "n-3010-industrial-ventilation-air",
       "guidance": "Use this for the air a workshop needs for its heat and its moisture. For the heat balance of a heated workshop use mechanical/N-2014.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:13:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1127692,7 +1129098,7 @@
       "group": "thermal-comfort",
       "slug": "n-3011-ceiling-fan",
       "guidance": "Use this for a fan that keeps people comfortable. For the comfort it buys use mechanical/N-1101.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:12:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1127935,7 +1129341,7 @@
       "group": "ventilation",
       "slug": "n-3109-solvent-dilution",
       "guidance": "Use this for the air that dilutes a solvent to its limit. For a hood that catches it at the source use mechanical/N-3101.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:13:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1128498,7 +1129904,7 @@
       "group": "ventilation",
       "slug": "n-3112-exhaust-makeup-pressure",
       "guidance": "Use this for the pressure a room settles at. For several rooms at once use mechanical/N-3406.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:12:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1130455,7 +1131861,7 @@
       "group": "ventilation",
       "slug": "n-3206-toilet-bath-ventilation",
       "guidance": "Use this for the air of a toilet or a bath room. For the air of a kitchen use mechanical/N-3207.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:12:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1131134,7 +1132540,7 @@
       "group": "ventilation",
       "slug": "n-3208-boiler-room-air",
       "guidance": "Use this for the air of a boiler room and of its burners. For the chimney itself use mechanical/N-8309.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:12:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1132941,7 +1134347,7 @@
       "group": "ventilation",
       "slug": "n-3309-isolation-room-pressure",
       "guidance": "Use this for the air of an isolation room. For the time any room needs to clear itself use mechanical/N-1212.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:12:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1135065,7 +1136471,7 @@
       "group": "ventilation",
       "slug": "n-3406-multizone-network",
       "guidance": "Use this for the pressures and flows of a few rooms at once. For one room against the places around it use mechanical/N-3112.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:12:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1135395,7 +1136801,7 @@
       "group": "ventilation",
       "slug": "n-3407-multizone-contaminant",
       "guidance": "Use this for a pollutant that spreads between rooms. For the flows themselves use mechanical/N-3406.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:12:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1158512,7 +1159918,7 @@
       "group": "room-air-distribution",
       "slug": "n-6106-outlet-velocity",
       "guidance": "Use this for the size of a grille or a louver. For the jet it throws use mechanical/N-6001.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:12:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1160415,7 +1161821,7 @@
       "group": "room-air-distribution",
       "slug": "n-6203-duct-insulation-condensation",
       "guidance": "Use this for the insulation a cold duct needs. For the heat a duct gains through a warm space use heat/H-3108.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:12:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1173138,7 +1174544,7 @@
       "group": "refrigeration-heat-pumps",
       "slug": "n-8104-wilson-plot",
       "guidance": "Use this to split a measured overall coefficient into its two sides. For the coefficient inside the tube from a correlation use heat/H-1203.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:12:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1175783,7 +1177189,7 @@
       "group": "refrigeration-heat-pumps",
       "slug": "n-8202-ammonia-water-cycle",
       "guidance": "Use this for an ammonia-water machine with a rectifier. For a lithium bromide machine use mechanical/N-8201.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:12:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1183381,7 +1184787,7 @@
       "group": "refrigeration-heat-pumps",
       "slug": "n-8507-plank-freezing-time",
       "guidance": "Use this for the time a piece of food needs to freeze. For the load the cold store then needs use mechanical/N-8504.",
-      "updated": "2026-12-26T15:04:02+00:00",
+      "updated": "2026-12-26T15:12:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1653906,6 +1655312,94 @@
       "featured_case": "X-1008-V1"
     },
     {
+      "id": "mechanical/X-1009",
+      "name": "Vapour pressure and boiling point of 415 substances from stored constants",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Vapour pressure at a temperature, boiling point at a pressure, heat of vaporization and Antoine constants of a substance from a list of 415.",
+      "methods": [
+        "Vapour pressure curves of the ChemSep collection"
+      ],
+      "related": [
+        "mechanical/X-1001",
+        "mechanical/X-1010",
+        "mechanical/X-1401",
+        "mechanical/X-1002"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "415 种物质的蒸气压、沸点与安托万常数查询",
+      "keywords": [
+        "vapour pressure database",
+        "Antoine constants table",
+        "vapor pressure of common chemicals",
+        "boiling point at reduced pressure",
+        "Antoine coefficients lookup",
+        "saturation pressure solvent",
+        "蒸气压 查询",
+        "安托因常数 表",
+        "物质沸点 查询",
+        "减压沸点",
+        "饱和蒸气压 数据"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1009-vapor-pressure-data",
+      "guidance": "Use this for the vapour pressure or the boiling point of a common substance when you have no constants. The Antoine constants fit the inputs of mechanical/X-1001 and the bubble point and flash calculations: choose kPa and log10 there and temperatures in °C. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/X-1010",
+      "name": "Critical constants, boiling point and acentric factor of 431 substances",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Molar mass, critical temperature, pressure and volume, acentric factor, melting and boiling point of a substance from a list of 431, with its reduced state.",
+      "methods": [
+        "Constants of the ChemSep collection"
+      ],
+      "related": [
+        "mechanical/X-1009",
+        "mechanical/X-1003",
+        "mechanical/X-1301",
+        "mechanical/X-1007"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "431 种物质的临界参数与偏心因子查询",
+      "keywords": [
+        "critical temperature table",
+        "critical pressure lookup",
+        "acentric factor table",
+        "critical constants of chemicals",
+        "molar mass lookup",
+        "reduced temperature and pressure",
+        "临界温度 查询",
+        "临界压力 表",
+        "偏心因子 查询",
+        "临界参数 数据",
+        "物性常数 查询"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1010-critical-data",
+      "guidance": "Use this for the critical constants and the acentric factor that mechanical/X-1301 and mechanical/X-1003 ask for. The names are plain English with underscores; when a name is not in the table, the reply gives the closest ones. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/X-1101",
       "name": "Density and viscosity of a liquid mixture from its components",
       "version": "1.0.0",
@@ -1658253,6 +1659747,50 @@
       "featured_case": "X-1208-V1"
     },
     {
+      "id": "mechanical/X-1209",
+      "name": "Regression of NRTL or Wilson constants from measured vapour-liquid data of two substances",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Least squares fit of the two binary constants of NRTL or Wilson to measured boiling points or pressures, with or without vapour compositions, with their uncertainty and the deviations that remain.",
+      "methods": [
+        "Least squares fit of activity coefficient models"
+      ],
+      "related": [
+        "mechanical/X-1204",
+        "mechanical/X-1210",
+        "mechanical/X-1211",
+        "mechanical/X-1203"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "由实测气液平衡数据回归 NRTL、威尔逊方程参数",
+      "keywords": [
+        "regression of VLE data",
+        "fit NRTL parameters to experimental data",
+        "Wilson parameters from data",
+        "least squares activity model",
+        "T-x-y data regression",
+        "P-x data Barker method",
+        "汽液平衡数据 回归",
+        "NRTL 参数 拟合",
+        "威尔逊参数 回归",
+        "试验数据 最小二乘",
+        "活度系数 参数 回归"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1209-binary-regression",
+      "guidance": "Use this when you have measured boiling points or pressures of two substances. Check the data first with mechanical/X-1210; then use the constants in mechanical/X-1204 or in the flash calculations. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/X-1210",
       "name": "Consistency of binary vapour-liquid data: area test",
       "version": "1.0.0",
@@ -1658493,6 +1660031,93 @@
         }
       ],
       "featured_case": "X-1210-V1"
+    },
+    {
+      "id": "mechanical/X-1211",
+      "name": "Binary parameters of NRTL, Wilson and UNIQUAC from a table, with activity coefficients",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Stored binary parameters of NRTL, Wilson or UNIQUAC for two substances: constants at a temperature, activity coefficients, vapour above the liquid and azeotrope.",
+      "methods": [
+        "Binary parameters of the ChemSep collection"
+      ],
+      "related": [
+        "mechanical/X-1204",
+        "mechanical/X-1206",
+        "mechanical/X-1203",
+        "mechanical/X-1213"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "NRTL、威尔逊、UNIQUAC 二元参数查询",
+      "keywords": [
+        "NRTL parameters table",
+        "Wilson parameters lookup",
+        "UNIQUAC interaction parameters",
+        "binary interaction parameters database",
+        "activity coefficient ethanol water",
+        "azeotrope of two substances",
+        "NRTL 参数 查询",
+        "威尔逊参数 表",
+        "二元交互参数 查询",
+        "活度系数 参数",
+        "共沸 查询"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1211-binary-parameters",
+      "guidance": "Use this before mechanical/X-1204: constant_12, constant_21 and the nonrandomness are its constants for the pair at this temperature. Try NRTL first; if the table has no pair, the reply names the models that have it. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/X-1212",
+      "name": "Activity coefficients from the structure of the molecules: UNIFAC for up to four of 310 substances",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Activity coefficients of a liquid mixture estimated from the groups of the molecules, with the coefficients at high dilution, the boiling pressure and the vapour.",
+      "methods": [
+        "UNIFAC"
+      ],
+      "related": [
+        "mechanical/X-1204",
+        "mechanical/X-1211",
+        "mechanical/X-1407",
+        "mechanical/X-1214"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "UNIFAC 基团贡献法求活度系数（310 种物质）",
+      "keywords": [
+        "UNIFAC",
+        "group contribution activity coefficient",
+        "estimate activity coefficients without data",
+        "predict VLE without measurements",
+        "infinite dilution activity coefficient estimate",
+        "UNIFAC 基团贡献法",
+        "活度系数 估算",
+        "无试验数据 汽液平衡 预测",
+        "基团贡献 活度系数",
+        "无限稀释活度系数 估算"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1212-unifac-activity",
+      "guidance": "Use this only when there are no measured constants: try mechanical/X-1211 first. The result is an estimate, good for a first look at a new mixture. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/X-1213",
@@ -1658857,6 +1660482,50 @@
         }
       ],
       "featured_case": "X-1213-V1"
+    },
+    {
+      "id": "mechanical/X-1214",
+      "name": "Do two liquids mix? Miscibility gap and heterogeneous azeotrope from NRTL or Margules constants",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Whether a liquid of two substances splits in two layers, the compositions and amounts of the layers, and the heterogeneous azeotrope above them, from the constants of NRTL or Margules.",
+      "methods": [
+        "Equal activities in two liquids"
+      ],
+      "related": [
+        "mechanical/X-1204",
+        "mechanical/X-1211",
+        "mechanical/X-2302",
+        "mechanical/X-1407"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "两种液体的互溶度间隙与非均相共沸",
+      "keywords": [
+        "liquid-liquid equilibrium binary",
+        "miscibility gap",
+        "mutual solubility from NRTL",
+        "phase split two liquids",
+        "heterogeneous azeotrope composition",
+        "spinodal and binodal",
+        "液液平衡 两组分",
+        "液液分层 判别",
+        "互溶度 NRTL",
+        "非均相共沸 组成",
+        "分层组成"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1214-liquid-liquid-split",
+      "guidance": "Use this to see whether a pair forms two layers and what they hold, for example for the decanter of mechanical/X-2302. Take constants that were fitted to solubilities where you can. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/X-1215",
@@ -1659582,6 +1661251,47 @@
         }
       ],
       "featured_case": "X-1301-V1"
+    },
+    {
+      "id": "mechanical/X-1304",
+      "name": "Interaction parameter k_ij of Peng-Robinson from a table, with the fugacities of a pair",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Stored interaction parameter k_12 of the Peng-Robinson equation for two substances, with the K-values, bubble point pressure and vapour of a mixture at high pressure.",
+      "methods": [
+        "Peng-Robinson with interaction parameters of the ChemSep collection"
+      ],
+      "related": [
+        "mechanical/X-1301",
+        "mechanical/X-1010",
+        "mechanical/X-1003"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "PR 方程二元交互系数 kij 查询",
+      "keywords": [
+        "kij Peng-Robinson table",
+        "binary interaction parameter lookup",
+        "cubic equation of state kij",
+        "high pressure bubble point",
+        "carbon dioxide methane kij",
+        "PR 方程 交互系数",
+        "kij 查询",
+        "二元交互系数 表",
+        "高压 泡点压力"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1304-interaction-parameters",
+      "guidance": "Use this for the interaction parameters that mechanical/X-1301 asks for with gases and hydrocarbons under pressure. Give a temperature and a liquid as well to see the bubble point with and without the parameter. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/X-1305",
@@ -1662188,6 +1663898,94 @@
       "featured_case": "X-1405-V1"
     },
     {
+      "id": "mechanical/X-1407",
+      "name": "Three-phase flash of up to four substances: vapour and two liquids with UNIFAC",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Number, amounts and compositions of the phases of a mixture at a temperature and a pressure, with up to two liquids and a vapour, with activity coefficients by UNIFAC.",
+      "methods": [
+        "Three-phase flash with a stability test"
+      ],
+      "related": [
+        "mechanical/X-1212",
+        "mechanical/X-1403",
+        "mechanical/X-1409",
+        "mechanical/X-2302"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "三相闪蒸：气相与两个液相（UNIFAC）",
+      "keywords": [
+        "three phase flash",
+        "VLLE flash",
+        "vapour liquid liquid equilibrium",
+        "two liquid phases and vapour",
+        "decanter and vapour split",
+        "heterogeneous mixture flash",
+        "三相闪蒸",
+        "汽液液平衡",
+        "液液分层 闪蒸",
+        "汽液液三相",
+        "两液相 闪蒸"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1407-three-phase-flash",
+      "guidance": "Use this when water and organic liquids are together, or when mechanical/X-1212 warns of two liquids. For a mixture that surely forms one liquid mechanical/X-1403 is enough. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/X-1408",
+      "name": "High pressure flash of hydrocarbons and gases with Peng-Robinson and stored constants",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Vapour and liquid of up to eight hydrocarbons and gases at a temperature and a pressure by the Peng-Robinson equation, with stored critical data and interaction parameters: amounts, compositions and densities.",
+      "methods": [
+        "Isothermal flash with the Peng-Robinson equation"
+      ],
+      "related": [
+        "mechanical/X-1301",
+        "mechanical/X-1304",
+        "mechanical/X-1403",
+        "mechanical/X-1010"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "高压闪蒸：烃类与气体（PR 方程）",
+      "keywords": [
+        "Peng-Robinson flash",
+        "high pressure flash",
+        "equation of state flash",
+        "natural gas liquids flash",
+        "LPG flash calculation",
+        "phi-phi flash",
+        "PR 方程 闪蒸",
+        "状态方程 闪蒸",
+        "高压 闪蒸 烃类",
+        "天然气 凝液 闪蒸",
+        "液化气 闪蒸"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1408-high-pressure-flash",
+      "guidance": "Use this for hydrocarbons and gases above about 5 bar, where Raoult no longer holds. Below that, and for polar substances, take mechanical/X-1403 or mechanical/X-1407. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/X-1409",
       "name": "Hydrocarbons with water: boiling point, dew points and free water",
       "version": "1.0.0",
@@ -1663398,6 +1665196,49 @@
         }
       ],
       "featured_case": "X-1502-V1"
+    },
+    {
+      "id": "mechanical/X-1503",
+      "name": "Henry constants of 24 gases in water from a table",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Stored Henry constant of a gas in water at a temperature in the usual units, with the dissolved gas at a partial pressure and the heat of solution.",
+      "methods": [
+        "Henry constants of gases in water"
+      ],
+      "related": [
+        "mechanical/X-1501",
+        "mechanical/X-1502",
+        "mechanical/X-6301",
+        "mechanical/X-6307"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "24 种气体在水中的亨利常数查询",
+      "keywords": [
+        "Henry constant table water",
+        "Henry law constant oxygen",
+        "solubility of gases in water",
+        "Henry constant temperature dependence",
+        "dissolved oxygen saturation",
+        "亨利常数 查询",
+        "气体溶解度 水",
+        "亨利系数 表",
+        "氧 水 溶解度",
+        "二氧化碳 亨利常数"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1503-henry-data",
+      "guidance": "Use this for common gases in clean water between 0 °C and 60 °C. For other units or other solvents convert with mechanical/X-1501; for salt water continue with mechanical/X-1502. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/X-1506",
@@ -1668437,6 +1670278,50 @@
       "featured_case": "X-2103-V1"
     },
     {
+      "id": "mechanical/X-2104",
+      "name": "Shortcut design of a multicomponent column with stored properties: temperatures, volatilities, stages and duties",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Shortcut design of a column for up to eight substances from a list: top and bottom temperature, relative volatilities, least reflux, stages, feed stage and duties from stored vapour pressures and heats.",
+      "methods": [
+        "Fenske-Underwood-Gilliland with stored properties"
+      ],
+      "related": [
+        "mechanical/S-4011",
+        "mechanical/X-2106",
+        "mechanical/X-2101",
+        "mechanical/X-7001"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "自带物性的多组分精馏简捷设计：温度、挥发度、塔板数与热负荷",
+      "keywords": [
+        "shortcut distillation with properties",
+        "Fenske Underwood Gilliland automatic volatility",
+        "multicomponent column design",
+        "column temperatures and duties",
+        "DSTWU",
+        "depentanizer benzene toluene xylene column",
+        "多组分精馏 简捷计算",
+        "塔顶温度 塔釜温度",
+        "自动 相对挥发度",
+        "精馏塔 初步设计",
+        "FUG 法"
+      ],
+      "group": "distillation-methods",
+      "slug": "x-2104-shortcut-with-properties",
+      "guidance": "Use this for the first size of a column with hydrocarbons or other substances that behave alike: names, flows, two keys and a pressure are enough. If you have your own volatilities take mechanical/S-4011. Check the result with mechanical/X-2106. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/X-2105",
       "name": "Multicomponent distillation tray by tray: products of a given column",
       "version": "1.0.0",
@@ -1668851,6 +1670736,139 @@
         }
       ],
       "featured_case": "X-2105-V1"
+    },
+    {
+      "id": "mechanical/X-2106",
+      "name": "Rigorous multicomponent column: stage by stage balances of mass, equilibrium and heat",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Stage by stage calculation of a column with up to eight substances and constant pressure loss per stage: products, temperatures, flows and duties for given stages, reflux and distillate.",
+      "methods": [
+        "Bubble point method (Wang-Henke)"
+      ],
+      "related": [
+        "mechanical/X-2104",
+        "mechanical/X-2105",
+        "mechanical/X-2009",
+        "mechanical/S-4011"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "多组分精馏严格逐板计算（泡点法）",
+      "keywords": [
+        "rigorous distillation calculation",
+        "MESH equations",
+        "bubble point method",
+        "Wang Henke",
+        "column simulation multicomponent",
+        "tray by tray with heat balance",
+        "RADFRAC",
+        "严格精馏计算",
+        "逐板计算 热量衡算",
+        "泡点法",
+        "MESH 方程",
+        "多组分精馏 模拟"
+      ],
+      "group": "distillation-methods",
+      "slug": "x-2106-bubble-point-column",
+      "guidance": "Use this after mechanical/X-2104: enter its stages, feed stage, reflux and distillate, then change them until the products fit. The largest flow of vapour sizes the diameter, for example with mechanical/S-4001. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/X-2107",
+      "name": "Rigorous column for mixtures that are not ideal, such as alcohols with water, with UNIFAC",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Stage by stage calculation of a column with up to six substances and activity coefficients by UNIFAC: products, temperatures, flows and duties for given stages, reflux and distillate.",
+      "methods": [
+        "Rigorous column with activity coefficients"
+      ],
+      "related": [
+        "mechanical/X-2106",
+        "mechanical/X-2108",
+        "mechanical/X-1212",
+        "mechanical/X-2303"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "非理想物系严格精馏塔计算（UNIFAC）",
+      "keywords": [
+        "rigorous distillation non-ideal",
+        "ethanol water column simulation",
+        "azeotropic column rigorous",
+        "Naphtali Sandholm",
+        "simultaneous correction method",
+        "UNIFAC column",
+        "RADFRAC NRTL column",
+        "非理想体系 精馏 严格计算",
+        "乙醇 水 精馏塔 模拟",
+        "同时校正法",
+        "甲醇 水 精馏 逐板"
+      ],
+      "group": "distillation-methods",
+      "slug": "x-2107-nonideal-column",
+      "guidance": "Use this for alcohols, ketones, esters and water, where relative volatilities change along the column. For hydrocarbons mechanical/X-2106 is enough. Start with a generous reflux and few stages. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/X-2108",
+      "name": "Rigorous column with several feeds, side draws and intermediate heat exchangers",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Stage by stage calculation of a column with up to six substances, five feeds, three side draws and heaters or coolers on any stage: products, temperatures, flows and duties.",
+      "methods": [
+        "Newton's method for all stages together"
+      ],
+      "related": [
+        "mechanical/X-2106",
+        "mechanical/X-2107",
+        "mechanical/X-2004",
+        "mechanical/X-7106"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "多进料、侧线与中间换热的严格精馏塔计算",
+      "keywords": [
+        "rigorous distillation side draw",
+        "multiple feed column simulation",
+        "side stream column",
+        "intercooler pumparound column",
+        "intermediate reboiler column rigorous",
+        "complex column MESH",
+        "侧线采出 精馏 严格计算",
+        "多进料 精馏塔 模拟",
+        "中间再沸器 精馏",
+        "中间冷凝器 塔 计算",
+        "复杂塔 严格计算"
+      ],
+      "group": "distillation-methods",
+      "slug": "x-2108-side-draw-column",
+      "guidance": "Use this when a column has more than one feed, a side draw or a heat exchanger between the ends. First run it without draws and exchangers, then add them one by one. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/X-2110",
@@ -1671851,6 +1673869,49 @@
         }
       ],
       "featured_case": "X-2208-V1"
+    },
+    {
+      "id": "mechanical/X-2209",
+      "name": "Batch distillation of several substances with cuts: composition of every fraction over time",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Course of a batch column with up to six substances and constant reflux in every cut: composition of the cuts, residue, temperatures, vapour and time.",
+      "methods": [
+        "Batch column followed over time"
+      ],
+      "related": [
+        "mechanical/X-2204",
+        "mechanical/X-2202",
+        "mechanical/X-2206",
+        "mechanical/X-2208"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "多组分间歇精馏分段馏分计算",
+      "keywords": [
+        "multicomponent batch distillation simulation",
+        "batch distillation cuts",
+        "slop cut intermediate fraction",
+        "batch column fractions",
+        "solvent recovery batch still",
+        "多组分 间歇精馏",
+        "间歇精馏 切割方案",
+        "馏分 过渡馏分",
+        "间歇精馏 动态模拟",
+        "溶剂回收 间歇精馏"
+      ],
+      "group": "distillation-methods",
+      "slug": "x-2209-batch-cuts",
+      "guidance": "Use this to plan the fractions of a batch column: change amounts and reflux of the cuts until the products are pure enough and the slop cuts small. For two substances with rising reflux see mechanical/X-2205. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/X-2210",
@@ -1675526,6 +1677587,50 @@
         }
       ],
       "featured_case": "X-2402-V1"
+    },
+    {
+      "id": "mechanical/X-2405",
+      "name": "Reactive distillation: rigorous column with one liquid reaction on some of the stages",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Stage by stage calculation of a column with up to six substances and a reversible catalysed reaction in the liquid of chosen stages: conversion, products, temperatures, flows and duties.",
+      "methods": [
+        "Rigorous column with a reaction on some stages"
+      ],
+      "related": [
+        "mechanical/X-2108",
+        "mechanical/X-2107",
+        "mechanical/X-1212"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "反应精馏严格塔板计算",
+      "keywords": [
+        "reactive distillation",
+        "reactive distillation column simulation",
+        "catalytic distillation",
+        "MTBE column",
+        "methyl acetate reactive distillation",
+        "equilibrium stage reaction column",
+        "esterification column",
+        "反应精馏",
+        "反应精馏 逐板计算",
+        "催化精馏",
+        "MTBE 反应精馏",
+        "酯化 反应精馏塔"
+      ],
+      "group": "distillation-methods",
+      "slug": "x-2405-reactive-distillation",
+      "guidance": "Use this when a reversible liquid reaction and distillation share one column. Run the column without a reaction in mechanical/X-2108 first, then compare several places of the catalyst and several reflux ratios: more reflux does not always give more conversion. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/X-2407",
@@ -1681180,6 +1683285,51 @@
       "featured_case": "X-3305-V1"
     },
     {
+      "id": "mechanical/X-3306",
+      "name": "Preliminary design of a sieve tray column: diameter, tray layout, pressure loss, weeping, downcomer, efficiency and height",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Goes from flows, densities and ideal stages to the whole column: trays, diameter in steps of the maker, hole pattern, pressure loss, weeping at part load, entrainment, filling of the downcomer and height.",
+      "methods": [
+        "Sieve tray design with Fair's flooding velocity"
+      ],
+      "related": [
+        "mechanical/X-3002",
+        "mechanical/X-3302",
+        "mechanical/X-3301",
+        "mechanical/S-4003",
+        "mechanical/S-4009"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "筛板精馏塔工艺设计：塔径、板面布置、压降、漏液与塔高",
+      "keywords": [
+        "sieve tray column design",
+        "tray column preliminary design",
+        "distillation column sizing complete",
+        "tray layout design",
+        "tray hydraulics check",
+        "tower sizing sieve trays",
+        "板式塔 设计",
+        "筛板塔 初步设计",
+        "塔板 布置 计算",
+        "塔板 水力学 校核",
+        "精馏塔 塔径 塔高 设计"
+      ],
+      "group": "tray-columns",
+      "slug": "x-3306-sieve-tray-design",
+      "guidance": "Use this for the first complete design of a sieve tray column. Read the three chart values for a guessed diameter, run it, and read them again for the diameter it returns. For a single check use mechanical/S-4003 to mechanical/S-4006. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/X-3307",
       "name": "Tray revamp: capacity gained with new trays in an existing column",
       "version": "1.0.0",
@@ -1684905,6 +1687055,50 @@
       "featured_case": "X-4109-V1"
     },
     {
+      "id": "mechanical/X-4110",
+      "name": "Height of a packed distillation column for two substances from the film heights, without HETP",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Integrates the exchange of matter between vapour and liquid along a packed column for two real substances: height of both sections, transfer units, compositions at the interface and the plate height that would give the same.",
+      "methods": [
+        "Two-film integration over the packing"
+      ],
+      "related": [
+        "mechanical/X-4102",
+        "mechanical/X-4106",
+        "mechanical/S-4105",
+        "mechanical/X-2009"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "按气膜、液膜传质单元高度计算填料精馏塔高度",
+      "keywords": [
+        "rate-based packed column",
+        "non-equilibrium stage model",
+        "two film theory packed distillation",
+        "transfer units distillation",
+        "HETP from transfer units",
+        "packed height binary distillation",
+        "填料精馏塔 高度",
+        "非平衡级 模型",
+        "传质单元 填料塔 精馏",
+        "双膜理论 填料塔",
+        "等板高度 计算"
+      ],
+      "group": "packed-columns",
+      "slug": "x-4110-rate-based-packing",
+      "guidance": "Use this when film heights are known and no plate height is at hand, or to see which film holds the resistance. For absorbers and strippers with dilute gases use mechanical/X-4102. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/X-4202",
       "name": "Spray nozzles in a column: number, circle covered and height",
       "version": "1.0.0",
@@ -1686073,6 +1688267,51 @@
         }
       ],
       "featured_case": "X-4208-V1"
+    },
+    {
+      "id": "mechanical/X-4209",
+      "name": "Preliminary design of a packed column: diameter, beds, pressure loss, wetting, liquid distributor, weight and height",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Goes from flows, densities and the packing to the whole column: diameter in steps of the maker, height and number of beds, pressure loss, wetting, pour points and holes of the distributor, weight and total height.",
+      "methods": [
+        "Packed column design with the Eckert correlation"
+      ],
+      "related": [
+        "mechanical/S-4101",
+        "mechanical/S-4103",
+        "mechanical/S-4109",
+        "mechanical/X-4010",
+        "mechanical/X-4208"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "填料塔工艺设计：塔径、分段、压降、润湿、分布器与塔高",
+      "keywords": [
+        "packed column design",
+        "packed tower sizing complete",
+        "random packing column preliminary design",
+        "scrubber sizing",
+        "packed bed absorber design",
+        "stripper sizing packing",
+        "填料塔 设计",
+        "填料塔 塔径 床高 计算",
+        "填料吸收塔 初步设计",
+        "液体分布器 填料塔",
+        "洗涤塔 设计"
+      ],
+      "group": "packed-columns",
+      "slug": "x-4209-packed-column-design",
+      "guidance": "Use this for the first complete design of an absorber, stripper, scrubber or packed distillation column. Find the transfer units or ideal stages first, for example with mechanical/X-5001 or mechanical/S-4011. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/X-5001",
@@ -1693208,6 +1695447,50 @@
       "featured_case": "X-5206-V1"
     },
     {
+      "id": "mechanical/X-5208",
+      "name": "Packed absorber with a chemical reaction: enhancement factor, temperature and height, segment by segment",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Follows gas and liquid along a packed column in which the absorbed gas reacts at once with a dissolved reactant, with the enhancement factor, the heat of reaction and the evaporation of water at every height.",
+      "methods": [
+        "Film model with a fast second order reaction, along the packing"
+      ],
+      "related": [
+        "mechanical/X-5203",
+        "mechanical/X-5302",
+        "mechanical/X-4101",
+        "mechanical/X-6001"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "化学吸收填料塔逐段计算：增强因子、温度与塔高",
+      "keywords": [
+        "chemical absorption column",
+        "reactive absorption packed column",
+        "enhancement factor absorber profile",
+        "caustic scrubber packed height",
+        "amine absorber rate based",
+        "CO2 absorption sodium hydroxide column",
+        "化学吸收 填料塔",
+        "增强因子 逐段计算",
+        "碱液 吸收 二氧化碳",
+        "反应吸收 塔高",
+        "胺液 吸收塔 温度"
+      ],
+      "group": "absorption-stripping",
+      "slug": "x-5208-reactive-absorber",
+      "guidance": "Use this when the solvent holds a reactant, such as caustic soda or an amine far from saturation, and the reaction and the heat change along the packing. For one place in the column use mechanical/X-5203; without a reaction use mechanical/X-5302. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/X-5301",
       "name": "Adiabatic absorption: warming of the liquid, least solvent and stages",
       "version": "1.0.0",
@@ -1693569,6 +1695852,50 @@
         }
       ],
       "featured_case": "X-5301-V1"
+    },
+    {
+      "id": "mechanical/X-5302",
+      "name": "Temperature profile of a packed absorber with heat of absorption and evaporation of water",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Solves the exchange of gas, water vapour and heat along a packed column with an aqueous solvent: temperature bulge, outlet gas and liquid, removal and evaporated water.",
+      "methods": [
+        "Heat and mass balances along the packing"
+      ],
+      "related": [
+        "mechanical/X-5301",
+        "mechanical/X-5304",
+        "mechanical/X-4101",
+        "mechanical/X-6001"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "填料吸收塔温度分布：溶解热与水蒸发",
+      "keywords": [
+        "temperature bulge absorber",
+        "absorber temperature profile",
+        "non-isothermal absorption packed column",
+        "heat of absorption packed column",
+        "ammonia absorption temperature rise",
+        "adiabatic absorber rate based",
+        "吸收塔 温度分布",
+        "温度鼓包",
+        "非等温 吸收",
+        "吸收热 填料塔",
+        "氨 吸收 温升"
+      ],
+      "group": "absorption-stripping",
+      "slug": "x-5302-absorber-temperature",
+      "guidance": "Use this when a gas sets much heat free in water, or when hot dry gas meets a cold solvent. Start with mechanical/X-5301 for the least liquid; come here for the height of the packing and the place of the bulge. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/X-5304",
@@ -1696562,6 +1698889,51 @@
         }
       ],
       "featured_case": "X-6011-V1"
+    },
+    {
+      "id": "mechanical/X-6013",
+      "name": "Amine unit for sour gas: circulation, temperatures, heat exchanger, reboiler, coolers and pump together",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Closes the mass and heat balances of a whole amine unit: solution flow, rich solution temperature, lean-rich exchanger, regenerator, condenser, lean cooler, pump and steam.",
+      "methods": [
+        "Mass and heat balances of an amine unit"
+      ],
+      "related": [
+        "mechanical/X-6001",
+        "mechanical/X-6002",
+        "mechanical/X-6003",
+        "mechanical/X-6004",
+        "mechanical/X-6011"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "胺法脱硫脱碳装置整体衡算：循环量、换热与再沸器",
+      "keywords": [
+        "amine unit design",
+        "gas sweetening plant balance",
+        "amine treating complete calculation",
+        "MEA DEA MDEA plant",
+        "acid gas removal unit",
+        "lean rich exchanger reboiler duty circulation",
+        "CO2 capture amine energy",
+        "胺法脱硫 计算",
+        "醇胺 脱碳 装置",
+        "天然气 脱硫 全流程",
+        "胺液 循环量 再沸器"
+      ],
+      "group": "gas-treating",
+      "slug": "x-6013-amine-unit",
+      "guidance": "Use this for the first heat and mass balance of a whole amine unit, and to see how approach, loadings and reflux trade against each other. For one piece of equipment use mechanical/X-6001, mechanical/X-6003 or mechanical/X-6004. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/X-6101",
@@ -1707666,6 +1710038,50 @@
         }
       ],
       "featured_case": "X-7107-V1"
+    },
+    {
+      "id": "mechanical/X-7108",
+      "name": "Heat integration of a distillation column with a process: place against the pinch and saving",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Puts the condenser and reboiler of a column into the heat balance of hot and cold streams by temperature: least utilities with and without it, the pinch, the saving, and the shift of temperature that saves most.",
+      "methods": [
+        "Pinch analysis with a column"
+      ],
+      "related": [
+        "mechanical/X-7101",
+        "mechanical/X-7104",
+        "mechanical/X-7103",
+        "mechanical/X-7201"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "精馏塔与全厂过程的热集成（夹点）",
+      "keywords": [
+        "column heat integration",
+        "grand composite curve distillation column",
+        "pinch analysis column",
+        "appropriate placement distillation",
+        "problem table algorithm column",
+        "heat cascade reboiler condenser",
+        "塔的热集成",
+        "夹点分析 精馏塔",
+        "总组合曲线",
+        "精馏塔 热集成 位置",
+        "夹点技术 公用工程"
+      ],
+      "group": "column-energy",
+      "slug": "x-7108-column-heat-integration",
+      "guidance": "Use this to see whether a column can live on the spare heat of a process or feed its condenser heat into it. A column fits above or below the pinch, never across it; the search over a shift tells how far its pressure has to move. It is part of the hosted service.",
+      "updated": "2026-12-26T14:01:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/X-7201",

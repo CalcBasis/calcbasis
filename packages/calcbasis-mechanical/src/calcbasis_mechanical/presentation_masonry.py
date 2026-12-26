@@ -913,6 +913,137 @@ MASONRY_SYMBOLS = {
 }
 
 MASONRY = {
+    "mechanical/J-2005": {
+        "group": "masonry-buildings",
+        "slug": "j-2005-multi-storey-bearing-wall",
+        "guidance": (
+            "Enter the storeys from the top down with design loads for one bay. The answer names the storey "
+            "and the place that govern, so you can see where a stronger mortar or a thicker wall helps. Run "
+            "it once more with less imposed load on the upper floors, because a smaller load from above can "
+            "make the eccentricity larger. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-2006": {
+        "group": "masonry-buildings",
+        "slug": "j-2006-gb-single-storey-columns",
+        "guidance": (
+            "The eccentricity under wind with little roof load often governs. If it is too large, use a "
+            "deeper pilaster or reinforced masonry, because a stronger brick does not help. Closer cross "
+            "walls make the building stiffer and cut the moments. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-2105": {
+        "group": "masonry-strength-checks",
+        "slug": "j-2105-rigid-pad-size",
+        "guidance": (
+            "Take the stress above from the loads of the storeys over the beam. If the pad gets wider than "
+            "about three times the beam, a stronger mortar or a bearing beam along the wall is often the "
+            "better choice. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-2309": {
+        "group": "masonry-reinforced",
+        "slug": "j-2309-gb-aerated-wall-panel",
+        "guidance": (
+            "Take the suction at the corners of the building, which is often twice the pressure. Cracks "
+            "usually govern thin panels, so more steel does not help much there: use a thicker panel or a "
+            "shorter span. The two faces need bars of their own. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-2414": {
+        "group": "masonry-eurocode",
+        "slug": "j-2414-ec6-multi-storey-wall",
+        "guidance": (
+            "Enter the storeys from the roof down. The top storey often governs although it carries least, "
+            "because there is little load to bring the reaction of the roof slab back to the axis; the "
+            "lowest storey governs by its load. Compare the utilization of the three places before you "
+            "change the masonry. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-2508": {
+        "group": "masonry-india",
+        "slug": "j-2508-is1905-multi-storey-wall",
+        "guidance": (
+            "Enter the storeys from the roof down and leave mortar at find. If even H1 is not enough, "
+            "stronger bricks help more than a richer mortar. A strong mortar also cracks more easily, so do "
+            "not take a better grade than the one found. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-3003": {
+        "group": "masonry-lintels",
+        "slug": "j-3003-concrete-lintel-design",
+        "guidance": (
+            "Use it for openings that are too wide for a brick lintel, or when a floor sits close above the "
+            "opening. A bearing length of 240 mm is common; if the bearing check fails, a longer bearing "
+            "helps more than a deeper lintel. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-3008": {
+        "group": "masonry-lintels",
+        "slug": "j-3008-wall-beam-design",
+        "guidance": (
+            "Check the sizes with mechanical/J-3004 first. The shear of the wall usually governs the design; "
+            "a ring beam on top of the wall and wider cross walls help more there than a deeper beam. With "
+            "tie columns at all supports the check of the wall falls away. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-3308": {
+        "group": "masonry-reinforced",
+        "slug": "j-3308-reinforced-block-wall-interaction",
+        "guidance": (
+            "Run it for the load case with the least axial force as well as for the largest: below the "
+            "balanced point more axial force makes the wall stronger, above it weaker. Compare your force "
+            "with the balanced one to see whether the wall fails with a warning. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/J-3310": {
+        "group": "masonry-reinforced",
+        "slug": "j-3310-gb-module-masonry-tank",
+        "guidance": (
+            "Water tests with no soil outside usually govern the inner bars at the foot. The outer bars "
+            "there follow from the soil. For a tank that stays half buried, give the true soil height: more "
+            "soil does not help the water case here. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-4009": {
+        "group": "masonry-seismic",
+        "slug": "j-4009-masonry-building-seismic-check",
+        "guidance": (
+            "Start with the walls as they are drawn. The lowest storey governs most often, but the storey "
+            "where the mortar gets weaker is the next one to look at. For the governing wall go on to "
+            "mechanical/J-4005 and add bars in the joints or tie columns there. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/J-4105": {
+        "group": "masonry-seismic",
+        "slug": "j-4105-gb-weak-storey",
+        "guidance": (
+            "Aim for a ratio between 0.8 and 0.9: then the frame yields a little before the masonry breaks. "
+            "The shears must come from an elastic analysis with the seismic coefficient of the rare "
+            "earthquake. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-4301": {
+        "group": "masonry-eurocode",
+        "slug": "j-4301-ec6-wall-fire-thickness",
+        "guidance": (
+            "The load level is the load in the fire over the design resistance of the wall when cold. In a "
+            "building with full use of the strength it is near 0.7, so lightly loaded walls get the smaller "
+            "thickness. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-4604": {
+        "group": "masonry-strength-checks",
+        "slug": "j-4604-gb-brick-chimney-design",
+        "guidance": (
+            "Cracks under the characteristic wind mostly govern tall chimneys: the load leaves the core. "
+            "More weight or a wider foot helps, while stronger brick does not. Take the wind load of each "
+            "section from mechanical/L-4409 with its height and gust factors. It is part of the hosted "
+            "service."
+        ),
+    },
     "mechanical/J-1001": {
         "group": "masonry-material",
         "slug": "j-1001-brick-masonry-strength",

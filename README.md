@@ -86,7 +86,7 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **6,464** in total: 5,746 open source, 718 closed source in the hosted service |
+| **Calculations** | **6,517** in total: 5,746 open source, 771 closed source in the hosted service |
 | **Verification cases** | **39,321**: 2,628 from published literature, 14,789 hand calculations, 3,311 cross-checks, 8,309 boundary and 10,284 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
@@ -582,7 +582,7 @@ complete circuits follow.
 </details>
 
 <details>
-<summary><b>🧪 Process vessel sizing</b> · 130 open, 9 hosted, more being added</summary>
+<summary><b>🧪 Process vessel sizing</b> · 130 open, 12 hosted, more being added</summary>
 
 <br>
 
@@ -595,8 +595,8 @@ complete circuits follow.
 | [Cyclones](https://calcbasis.com/calculations/mechanical/cyclones/) | 4 | – |
 | [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 6 | – |
 | [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 8 | – |
-| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 28 | 1 |
-| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 21 | 1 |
+| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 28 | 2 |
+| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 21 | 3 |
 | [Distillation and absorption stages](https://calcbasis.com/calculations/mechanical/distillation-absorption/) | 4 | – |
 | [Settling, centrifuges and filters](https://calcbasis.com/calculations/mechanical/settling-filtration/) | 6 | – |
 
@@ -650,17 +650,17 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🗼 Distillation and absorption</b> · 158 open, more being added</summary>
+<summary><b>🗼 Distillation and absorption</b> · 158 open, 20 hosted, more being added</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 34 |
-| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 40 |
-| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 31 |
-| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 29 |
-| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 24 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 34 | 10 |
+| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 40 | 6 |
+| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 31 | 2 |
+| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 29 | 1 |
+| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 24 | 1 |
 
 Properties: vapour pressure and heat of vaporization from the critical point, the Wagner equation, acentric factor,
 liquid density at another temperature, density and viscosity of a liquid mixture, surface tension of liquids and
@@ -693,6 +693,12 @@ efficiency of absorber trays, point and tray efficiency, hold-up, loading, flood
 by Billet and Schultes, wetted area and coefficients by Onda, three flooding methods side by side, pressure over
 several beds, uneven liquid, chimney trays, gas distributors, layout of valves, two-pass trays, drain holes, operating
 range. More hydraulics are listed under process vessel sizing.
+
+Hosted: vapour pressure and critical constants of about 400 substances, stored parameters of NRTL, Wilson, UNIQUAC and
+Peng-Robinson, Henry constants of gases in water, the regression of measured equilibrium data, UNIFAC, flashes with
+two liquids and at high pressure, the shortcut design of a column from the names of the substances, rigorous columns,
+also for mixtures that are not ideal, with side draws and in batches, reactive distillation, whole designs of sieve
+tray and packed columns, absorbers with heat and reaction, amine units and the heat integration of a column.
 
 </details>
 
@@ -920,36 +926,36 @@ compression from test data or in small steps with an equation of state, and the 
 </details>
 
 <details>
-<summary><b>🧱 Masonry and timber structures</b> · 387 open, more being added</summary>
+<summary><b>🧱 Masonry and timber structures</b> · 387 open, 30 hosted, more being added</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Strength and stiffness of masonry](https://calcbasis.com/calculations/mechanical/masonry-material/) | 23 |
-| [Masonry buildings: scheme and slenderness](https://calcbasis.com/calculations/mechanical/masonry-buildings/) | 19 |
-| [Strength checks of plain masonry](https://calcbasis.com/calculations/mechanical/masonry-strength-checks/) | 19 |
-| [Lintels, cantilevers and canopies in masonry](https://calcbasis.com/calculations/mechanical/masonry-lintels/) | 12 |
-| [Composite and reinforced masonry](https://calcbasis.com/calculations/mechanical/masonry-reinforced/) | 31 |
-| [Masonry walls to Eurocode 6](https://calcbasis.com/calculations/mechanical/masonry-eurocode/) | 19 |
-| [Masonry walls to IS 1905](https://calcbasis.com/calculations/mechanical/masonry-india/) | 21 |
-| [Masonry buildings in earthquakes (GB/T 50011)](https://calcbasis.com/calculations/mechanical/masonry-seismic/) | 17 |
-| [Strengthening of masonry (GB 50702)](https://calcbasis.com/calculations/mechanical/masonry-strengthening/) | 12 |
-| [Testing and appraisal of old masonry](https://calcbasis.com/calculations/mechanical/masonry-appraisal/) | 13 |
-| [Masonry arches](https://calcbasis.com/calculations/mechanical/masonry-arches/) | 4 |
-| [Timber strengths and factors](https://calcbasis.com/calculations/mechanical/timber-material/) | 13 |
-| [Timber members](https://calcbasis.com/calculations/mechanical/timber-members/) | 33 |
-| [Timber joints to the Chinese code](https://calcbasis.com/calculations/mechanical/timber-joints/) | 21 |
-| [Timber joints to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-joints-en/) | 18 |
-| [Timber floors, walls and bracing to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-systems-en/) | 17 |
-| [Timber in fire](https://calcbasis.com/calculations/mechanical/timber-fire/) | 12 |
-| [Light timber frames and cross-laminated timber](https://calcbasis.com/calculations/mechanical/timber-systems/) | 33 |
-| [Timber to the Indian code IS 883](https://calcbasis.com/calculations/mechanical/timber-india/) | 15 |
-| [Timber to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-nds/) | 11 |
-| [Timber joints to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-joints-nds/) | 7 |
-| [Timber walls and diaphragms to the American SDPWS](https://calcbasis.com/calculations/mechanical/timber-systems-us/) | 6 |
-| [Old and historic timber](https://calcbasis.com/calculations/mechanical/timber-heritage/) | 6 |
-| [Timber bridges](https://calcbasis.com/calculations/mechanical/timber-bridges/) | 5 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Strength and stiffness of masonry](https://calcbasis.com/calculations/mechanical/masonry-material/) | 23 | – |
+| [Masonry buildings: scheme and slenderness](https://calcbasis.com/calculations/mechanical/masonry-buildings/) | 19 | 2 |
+| [Strength checks of plain masonry](https://calcbasis.com/calculations/mechanical/masonry-strength-checks/) | 19 | 2 |
+| [Lintels, cantilevers and canopies in masonry](https://calcbasis.com/calculations/mechanical/masonry-lintels/) | 12 | 2 |
+| [Composite and reinforced masonry](https://calcbasis.com/calculations/mechanical/masonry-reinforced/) | 31 | 3 |
+| [Masonry walls to Eurocode 6](https://calcbasis.com/calculations/mechanical/masonry-eurocode/) | 19 | 2 |
+| [Masonry walls to IS 1905](https://calcbasis.com/calculations/mechanical/masonry-india/) | 21 | 1 |
+| [Masonry buildings in earthquakes (GB/T 50011)](https://calcbasis.com/calculations/mechanical/masonry-seismic/) | 17 | 2 |
+| [Strengthening of masonry (GB 50702)](https://calcbasis.com/calculations/mechanical/masonry-strengthening/) | 12 | – |
+| [Testing and appraisal of old masonry](https://calcbasis.com/calculations/mechanical/masonry-appraisal/) | 13 | – |
+| [Masonry arches](https://calcbasis.com/calculations/mechanical/masonry-arches/) | 4 | – |
+| [Timber strengths and factors](https://calcbasis.com/calculations/mechanical/timber-material/) | 13 | 1 |
+| [Timber members](https://calcbasis.com/calculations/mechanical/timber-members/) | 33 | 3 |
+| [Timber joints to the Chinese code](https://calcbasis.com/calculations/mechanical/timber-joints/) | 21 | 2 |
+| [Timber joints to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-joints-en/) | 18 | 1 |
+| [Timber floors, walls and bracing to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-systems-en/) | 17 | – |
+| [Timber in fire](https://calcbasis.com/calculations/mechanical/timber-fire/) | 12 | – |
+| [Light timber frames and cross-laminated timber](https://calcbasis.com/calculations/mechanical/timber-systems/) | 33 | 4 |
+| [Timber to the Indian code IS 883](https://calcbasis.com/calculations/mechanical/timber-india/) | 15 | 1 |
+| [Timber to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-nds/) | 11 | 3 |
+| [Timber joints to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-joints-nds/) | 7 | 1 |
+| [Timber walls and diaphragms to the American SDPWS](https://calcbasis.com/calculations/mechanical/timber-systems-us/) | 6 | – |
+| [Old and historic timber](https://calcbasis.com/calculations/mechanical/timber-heritage/) | 6 | – |
+| [Timber bridges](https://calcbasis.com/calculations/mechanical/timber-bridges/) | 5 | – |
 
 Masonry to the Chinese code GB 50003, Eurocode 6 and the Indian code IS 1905: design strengths with their factors, the
 scheme of a building, slenderness, members under central, eccentric and local load, shear and bending, lintels,

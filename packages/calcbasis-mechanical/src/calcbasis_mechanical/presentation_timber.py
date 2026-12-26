@@ -1168,6 +1168,152 @@ TIMBER_SYMBOLS = {
 }
 
 TIMBER = {
+    "mechanical/J-5006": {
+        "group": "timber-material",
+        "slug": "j-5006-gb-imported-timber",
+        "guidance": (
+            "Take the grade from the stamp, then multiply the result by the factors of mechanical/J-5002 for "
+            "the building and the loads. The checks of beams and columns take the values from there. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/J-5202": {
+        "group": "timber-india",
+        "slug": "j-5202-is883-species-stresses",
+        "guidance": (
+            "The same species has different values by origin, so choose the place that is closest. Teak from "
+            "Uttar Pradesh is in group B and teak from Madhya Pradesh in group C. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/J-5204": {
+        "group": "timber-nds",
+        "slug": "j-5204-nds-lumber-design-values",
+        "guidance": (
+            "Give the species and grade from the stamp and the nominal size in inches. The result holds the "
+            "factors that depend on size, position and moisture. Take it on to mechanical/J-5203 for load "
+            "duration, or straight into the checks of beams and columns. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-5205": {
+        "group": "timber-nds",
+        "slug": "j-5205-nds-glulam-design-values",
+        "guidance": (
+            "For a simple span under uniform load the length is the span. Use F_bV when the beam is held "
+            "against lateral buckling. If it is not, find C_L with mechanical/J-6701 and use the lower of "
+            "C_L and C_V. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-6106": {
+        "group": "timber-members",
+        "slug": "j-6106-sawn-timber-beam-design",
+        "guidance": (
+            "Start with a width of about half of the depth you expect. For floors the deflection governs "
+            "most of the time, so a better grade hardly helps, but a little more depth does. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/J-6204": {
+        "group": "timber-members",
+        "slug": "j-6204-sawn-timber-column-design",
+        "guidance": (
+            "Posts with a small load are ruled by the slenderness limit, not by strength. A side support in "
+            "the weak direction then saves more timber than a better grade. Enter the eccentricity when a "
+            "beam sits on one side of the post. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-6412": {
+        "group": "timber-members",
+        "slug": "j-6412-ec5-timber-beam-design",
+        "guidance": (
+            "Deflection usually governs long beams and shear short ones. If bearing governs, a deeper beam "
+            "does not help: make the support longer or the beam wider. Give the depth to check a beam that "
+            "exists. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-6709": {
+        "group": "timber-nds",
+        "slug": "j-6709-nds-beam-column-design",
+        "guidance": (
+            "Run the load cases with their own duration factors, because dead load alone can govern with "
+            "0.9. For studs give the sheathing as support and leave unbraced_length out. Take the next size "
+            "that you can buy, then check it by giving its real depth. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-7010": {
+        "group": "timber-joints",
+        "slug": "j-7010-bolted-timber-joint-design",
+        "guidance": (
+            "Try two or three bolt sizes. Thin bolts fail by bending, which is tough and warns before the "
+            "end; thick bolts in thin timber crush or split it. If the net section stops you, use fewer rows "
+            "with more bolts in each. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-7107": {
+        "group": "timber-joints",
+        "slug": "j-7107-truss-plate-splice-design",
+        "guidance": (
+            "Enter the strengths of one type of plate and compare types by the plate area. If the tension of "
+            "the plate governs, a longer plate does not help: take a wider one, with a filler if it stands "
+            "out from the chord. Place splices near a quarter of the panel, where the moment is small. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/J-7215": {
+        "group": "timber-joints-en",
+        "slug": "j-7215-ec5-bolted-joint-design",
+        "guidance": (
+            "Slender fasteners bend before the timber splits, so several thin dowels beat a few thick bolts. "
+            "A slotted-in plate gives two shear planes and hides the steel, which also helps in a fire. If "
+            "block shear governs, more rows or a longer row help more than thicker fasteners. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/J-7507": {
+        "group": "timber-joints-nds",
+        "slug": "j-7507-nds-bolted-joint-design",
+        "guidance": (
+            "Put the load duration factor into the factor and into both wood strengths. If the wood tears "
+            "out first, more bolts in a row or thicker members help; if the bolts govern, try the next "
+            "diameter. Mode 4 or 3 is the tough failure to aim for. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-8011": {
+        "group": "timber-systems",
+        "slug": "j-8011-timber-house-lateral",
+        "guidance": (
+            "Hold-downs of the lowest storey usually govern short walls: longer walls help more than "
+            "stronger panels. Give the drift its own characteristic force with service_share. For an "
+            "earthquake take the factor of Table 4.2.10 from mechanical/J-9102. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/J-8105": {
+        "group": "timber-systems",
+        "slug": "j-8105-gb-light-truss-design",
+        "guidance": (
+            "The top chord usually governs through bending between the nodes: more panels help more than "
+            "deeper wood. If the webs govern, hold them at the middle. Load on one half of the roof often "
+            "gives the largest web forces. It is part of the hosted service."
+        ),
+    },
+    "mechanical/J-8307": {
+        "group": "timber-systems",
+        "slug": "j-8307-gb-clt-floor-design",
+        "guidance": (
+            "Deflection governs most floors. More depth in the outer layers helps more than an extra cross "
+            "layer. The strength comes from Annex D or Table 4.3.1-3 for the wood of the outer layers. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/J-8503": {
+        "group": "timber-systems",
+        "slug": "j-8503-timber-joist-span",
+        "guidance": (
+            "Use this to fill a span table for a floor or to see quickly whether a joist from the store will "
+            "do. Include the weight of the joist itself in the dead load. It is part of the hosted service."
+        ),
+    },
     "mechanical/J-5101": {
         "group": "timber-material",
         "slug": "j-5101-eurocode-timber-design-strength",
