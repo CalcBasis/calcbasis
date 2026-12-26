@@ -82,6 +82,14 @@ TIMBER_GROUPS = {
             "factors, and wood failure around the fasteners to NDS 2024."
         ),
     },
+    "timber-systems-us": {
+        "name": "Timber walls and diaphragms to the American SDPWS",
+        "name_zh": "木剪力墙与横隔（美国标准 SDPWS）",
+        "description": (
+            "Sheathed wood-frame shear walls with and without openings, their drift and tie-downs, and "
+            "floor and roof diaphragms to SDPWS 2027."
+        ),
+    },
 }
 
 TIMBER_SYMBOLS = {
@@ -631,6 +639,52 @@ TIMBER_SYMBOLS = {
     "Z_α'": r"Z_\alpha'",
     "γ": r"\gamma",
     "α": r"\alpha",
+    "ν_n": r"\nu_{n}",
+    "ν_n2": r"\nu_{n2}",
+    "ν_r": r"\nu_{r}",
+    "ν_max": r"\nu_{max}",
+    "G_a": r"G_{a}",
+    "G_a1": r"G_{a1}",
+    "G_a2": r"G_{a2}",
+    "k_G": r"k_{G}",
+    "C_ub": r"C_{ub}",
+    "C_o": r"C_{o}",
+    "L_w": r"L_{w}",
+    "A_o": r"A_{o}",
+    "n_1": r"n_{1}",
+    "n_2": r"n_{2}",
+    "b_eff": r"b_{eff}",
+    "Δ_a": r"\Delta_{a}",
+    "Δ_c": r"\Delta_{c}",
+    "δ_b": r"\delta_{b}",
+    "δ_s": r"\delta_{s}",
+    "δ_a": r"\delta_{a}",
+    "δ_c": r"\delta_{c}",
+    "w_D": r"w_{D}",
+    "T_a": r"T_{a}",
+    "n_d": r"n_{d}",
+    "l_ed": r"l_{ed}",
+    "l_eb": r"l_{eb}",
+    "E_min": r"E_{min}",
+    "N_f": r"N_{f}",
+    "V_f": r"V_{f}",
+    "P_f": r"P_{f}",
+    "b_f": r"b_{f}",
+    "d_f": r"d_{f}",
+    "a_char": r"a_{char}",
+    "a_eff": r"a_{eff}",
+    "F_b": r"F_{b}",
+    "F_c": r"F_{c}",
+    "ν_n'": r"\nu_n'",
+    "ν": r"\nu",
+    "Σx": r"\sum x",
+    "Σb_i": r"\sum b_i",
+    "δ": r"\delta",
+    "δ/h": r"\delta/h",
+    "A_fhs/A_w": r"A_{fhs}/A_w",
+    "A_o/A_w": r"A_o/A_w",
+    "h/b": r"h/b",
+    "L/W": r"L/W",
 }
 
 TIMBER = {
@@ -2252,6 +2306,95 @@ TIMBER = {
             r"Z_{NT} = F_t' t (w - n_r D_h)",
             r"Z_{RT} = \sum n_i F_v' t s_c,\quad s_c = \min(e_p, s)",
             r"Z_{GT} = \frac{Z_{RT,1}}{2} + \frac{Z_{RT,n}}{2} + F_t' t (n_r - 1)(s_r - D_h)",
+        ],
+    },
+    "mechanical/J-8204": {
+        "group": "timber-systems-us",
+        "slug": "j-8204-sdpws-shear-wall-capacity",
+        "featured_case": "J-8204-V1",
+        "guidance": (
+            "A narrow wall loses strength and drifts more. When the utilization is above 1, close the "
+            "nail spacing at the panel edges before you add length, because the nails set the nominal "
+            "value. The seismic value is lower than the wind value for the same wall."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned}\nu_r &= \nu_n'/2.8 \text{ or } 0.5\,\nu_n' \text{ (seismic: ASD, LRFD)}\\ \nu_r &= \nu_n'/2 \text{ or } 0.8\,\nu_n' \text{ (wind: ASD, LRFD)}\end{aligned}",
+            r"\nu_n' = \nu_n k_G C_{ub} k_b,\quad V_r = \nu_r b",
+            r"k_b = \begin{cases}1.25 - 0.125\,h/b & \text{panels, } h/b > 2\\ 1.09 - 0.09\,h/b & \text{fiberboard, } h/b > 1\end{cases}",
+            r"\text{sharing by capacity: } k_b = 2b/h \text{ or } 0.1 + 0.9\,b/h",
+            r"k_G = 1 - (0.5 - G) \le 1",
+            r"\text{same: } \nu_n = \min\!\left(\tfrac{\nu_{n1}}{G_{a1}}, \tfrac{\nu_{n2}}{G_{a2}}\right)(G_{a1} + G_{a2})",
+            r"\begin{aligned}\text{different: } \nu_n &= \max(2\min(\nu_{n1}, \nu_{n2}),\ \nu_{n1},\ \nu_{n2})\\ \text{gypsum, wind: } \nu_n &= \nu_{n1} + \nu_{n2}\end{aligned}",
+        ],
+    },
+    "mechanical/J-8205": {
+        "group": "timber-systems-us",
+        "slug": "j-8205-sdpws-diaphragm",
+        "featured_case": "J-8205-V1",
+        "guidance": (
+            "The shear part is usually the largest, so closer nails or blocked edges stiffen a diaphragm "
+            "more than bigger chords. Compare the deflection with the drift of the walls below to see if "
+            "the diaphragm is flexible or rigid."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned}\nu_r &= \nu_n'/2.8 \text{ or } 0.5\,\nu_n' \text{ (seismic: ASD, LRFD)}\\ \nu_r &= \nu_n'/2 \text{ or } 0.8\,\nu_n' \text{ (wind: ASD, LRFD)}\end{aligned}",
+            r"\text{span: } \nu = \frac{wL}{2W},\quad T = \frac{wL^2}{8W}",
+            r"\begin{aligned}\text{cantilever: } \nu &= wL/W,\quad T = wL^2/(2W)\\ \text{load at the end: } \nu &= P/W,\quad T = PL/W\end{aligned}",
+            r"\begin{aligned}\text{span: } \delta &= \frac{5\nu L^3}{8EAW} + \frac{0.25\nu L}{1000G_a} + \frac{\sum x\Delta_c}{2W}\\ &\text{(lb/ft, ft, psi, in}^2\text{, kips/in)}\end{aligned}",
+            r"\text{cantilever: } \delta = \frac{3\nu L^3}{EAW} + \frac{0.5\nu L}{1000G_a} + \frac{\sum x\Delta_c}{W}",
+            r"\text{load at the end: } \delta = \frac{8\nu L^3}{EAW} + \frac{\nu L}{1000G_a} + \frac{\sum x\Delta_c}{W}",
+        ],
+    },
+    "mechanical/J-8206": {
+        "group": "timber-systems-us",
+        "slug": "j-8206-sdpws-perforated-shear-wall",
+        "featured_case": "J-8206-V1",
+        "guidance": (
+            "Lower openings hurt less than tall ones, because the sheathing above and below them helps. "
+            "If the strength is not enough, tie down each part and treat the parts as separate walls with "
+            "J-8204, or strap the corners of the openings."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned}\nu_r &= \nu_n'/2.8 \text{ or } 0.5\,\nu_n' \text{ (seismic: ASD, LRFD)}\\ \nu_r &= \nu_n'/2 \text{ or } 0.8\,\nu_n' \text{ (wind: ASD, LRFD)}\end{aligned}",
+            r"V_r = \nu_r C_o \sum b_i",
+            r"C_o = \frac{A_w}{3A_o + A_{fhs}} \le 1,\quad A_w = hL_w,\ A_{fhs} = h\sum n b",
+            r"\sum b_i = \sum n b k,\quad k = \begin{cases}1 & h/b \le 2\\ 2b/h & h/b \le 3.5\\ 0 & h/b > 3.5\end{cases}",
+            r"\nu_{max} = \frac{V}{C_o\sum b_i},\quad T = \frac{Vh}{C_o\sum b_i}",
+        ],
+    },
+    "mechanical/J-8207": {
+        "group": "timber-systems-us",
+        "slug": "j-8207-sdpws-shear-wall-deflection",
+        "featured_case": "J-8207-V1",
+        "guidance": (
+            "In narrow walls the anchor slip often gives the largest part, since it grows with h/b. A "
+            "stiffer anchor or a rod that takes up shrinkage then helps more than closer nails. Use the "
+            "stiffness of each wall to share the force in a line."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned}\delta &= \frac{8\nu h^3}{EAb} + \frac{\nu h}{1000G_a} + \frac{h\Delta_a}{b}\\ &\text{(lb/ft, ft, psi, in}^2\text{, kips/in, in)}\end{aligned}",
+            r"\nu = \frac{V}{C_o b},\quad \nu/C_{ub} \text{ in } \delta \text{ for unblocked panels}",
+            r"\text{fiberboard, } h/b > 1:\ \delta\sqrt{h/b}",
+            r"T = \frac{Vh}{C_o b_{eff}},\quad T_a = T - \frac{w_D b^2}{2b_{eff}} \ge 0",
+        ],
+    },
+    "mechanical/J-9013": {
+        "group": "timber-fire",
+        "slug": "j-9013-fds-exposed-timber",
+        "featured_case": "J-9013-V1",
+        "guidance": (
+            "The first hour costs 1.5 in of char and 1.8 in of strength per face. Slender members lose "
+            "most, so a column that is well used before the fire often governs. A layer of gypsum board "
+            "or wood adds time before charring starts."
+        ),
+        "formulas_latex": [
+            r"a_{char} = \beta_n \cdot 1\,\text{h}\left(\frac{t}{1\,\text{h}}\right)^{0.813},\quad a_{eff} = 1.2a_{char}",
+            r"b_f = b - n_b a_{eff},\quad d_f = d - n_d a_{eff}",
+            r"M_f = 2.85F_b\min(C_L, C_V)\frac{b_f d_f^2}{6}\ \text{(glulam; else } C_L C_V)",
+            r"\begin{aligned}V_f &= 2.75F_v\tfrac23 b_f d_f,\quad N_f = 2.85F_t b_f d_f\\ P_f &= 2.58F_c C_P b_f d_f\end{aligned}",
+            r"\begin{aligned}C_L&:\ \alpha = \frac{2.03 \cdot 1.2E_{min}b_f^2}{l_e d_f \cdot 2.85F_b}\\ C_P&:\ \alpha = \frac{2.03 \cdot 0.822E_{min}}{(l/d)^2 \cdot 2.58F_c}\end{aligned}",
+            r"C = \frac{1+\alpha}{2c} - \sqrt{\left(\frac{1+\alpha}{2c}\right)^2 - \frac{\alpha}{c}}",
+            r"\frac{N_t}{N_f} + \frac{M}{2.85F_b C_V S_f} \le 1,\quad \frac{M/S_f - N_t/A_f}{2.85F_b C_L} \le 1",
         ],
     },
 }

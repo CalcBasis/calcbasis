@@ -701,3 +701,52 @@ def dowel_yield(d: float, main: tuple, side: tuple, bending: float, terms: tuple
         "mode_3s": planes * k3 * d * short * f_main / (2.0 + r) / bend,
         "mode_4": planes * d**2 / bend * math.sqrt(2.0 * f_main * bending / (3.0 * (1.0 + r))),
     }
+
+
+# ---- American wind and seismic provisions, and fire design ----
+sdpws2027 = _read(
+    "ANSI/AWC SDPWS-2027, Special Design Provisions for Wind and Seismic",
+    "American Wood Council",
+    2027,
+    "https://awc.org/resources/2027-sdpws/",
+)
+fds2024 = _read(
+    "ANSI/AWC FDS-2024, Fire Design Specification for Wood Construction",
+    "American Wood Council",
+    2024,
+    "https://web-media.awc.org/wp-content/uploads/2023/11/17210021/AWC_FDS2024_with-Commentary_20240710_AWCWebsite.pdf",
+)
+SDPWS_SCOPE = "Follows SDPWS 2027. Take the force from the same load type and method, ASD or LRFD, as the strength."
+SDPWS_LOAD = Param("load", "What the force comes from.", kind="choice", choices=("wind", "seismic"))
+SDPWS_METHOD = Param(
+    "method",
+    "Design method of the force.",
+    kind="choice",
+    choices=("ASD", "LRFD"),
+    required=False,
+    default="ASD",
+    default_reason="allowable stress design",
+)
+SDPWS_NOMINAL = positive(
+    "nominal_shear",
+    "Nominal unit shear capacity from the tables of SDPWS for the sheathing and its nails.",
+    "kN/m",
+    "ν_n",
+)
+SDPWS_GRAVITY = Param(
+    "gravity",
+    "Specific gravity of the framing. Below 0.5 it lowers the value of wood structural panels.",
+    symbol="G",
+    required=False,
+    default=0.5,
+    default_reason="Douglas fir-larch, no reduction",
+    hard_min=0.31,
+    hard_max=0.73,
+)
+
+
+def sdpws_factor(load: str, method: str) -> float:
+    """Factor on the nominal shear capacity, 4.1.4."""
+    if load == "seismic":
+        return 1.0 / 2.8 if method == "ASD" else 0.5
+    return 0.5 if method == "ASD" else 0.8

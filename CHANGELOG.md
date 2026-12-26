@@ -147,6 +147,10 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/J-8201` 1.0.0 · added · First release.
 - `mechanical/J-8202` 1.0.0 · added · First release.
 - `mechanical/J-8203` 1.0.0 · added · First release.
+- `mechanical/J-8204` 1.0.0 · added · First release.
+- `mechanical/J-8205` 1.0.0 · added · First release.
+- `mechanical/J-8206` 1.0.0 · added · First release.
+- `mechanical/J-8207` 1.0.0 · added · First release.
 - `mechanical/J-8301` 1.0.0 · added · First release.
 - `mechanical/J-8302` 1.0.0 · added · First release.
 - `mechanical/J-8303` 1.0.0 · added · First release.
@@ -156,6 +160,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/J-9005` 1.0.0 · added · First release.
 - `mechanical/J-9006` 1.0.0 · added · First release.
 - `mechanical/J-9012` 1.0.0 · added · First release.
+- `mechanical/J-9013` 1.0.0 · added · First release.
 - `mechanical/J-9101` 1.0.0 · added · First release.
 - `mechanical/J-9102` 1.0.0 · added · First release.
 - `mechanical/J-9201` 1.0.0 · added · First release.

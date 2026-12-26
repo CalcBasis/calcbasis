@@ -1037,6 +1037,11 @@
       "name_zh": "木结构连接（美国标准 NDS）",
       "description": "Bolts, lag screws, wood screws and nails in shear and withdrawal, group action and geometry factors, and wood failure around the fasteners to NDS 2024."
     },
+    "timber-systems-us": {
+      "name": "Timber walls and diaphragms to the American SDPWS",
+      "name_zh": "木剪力墙与横隔（美国标准 SDPWS）",
+      "description": "Sheathed wood-frame shear walls with and without openings, their drift and tie-downs, and floor and roof diaphragms to SDPWS 2027."
+    },
     "humid-air": {
       "name": "Humid air",
       "name_zh": "湿空气",
@@ -1184,7 +1189,7 @@
     }
   },
   "counts": {
-    "available": 4520,
+    "available": 4525,
     "hosted": 675,
     "planned": 0
   },
@@ -500507,7 +500512,7 @@
           "description": "Deflection over height.",
           "unit": "1",
           "symbol": "δ/h",
-          "symbol_latex": "\\mathrm{\\delta/h}"
+          "symbol_latex": "\\delta/h"
         },
         {
           "name": "amplified_deflection",
@@ -500638,7 +500643,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7134-shear-wall-deflection",
       "guidance": "Use this for the drift of a stud wall sheathed with wood panels or thin steel sheet. Take the hold-down deformation from its product report at the force of the wall. Check the strength first, because the equation holds only up to the nominal strength.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-23T02:12:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -745159,7 +745164,7 @@
       "group": "timber-joints-nds",
       "slug": "j-7501-nds-dowel-yield-limit",
       "guidance": "The smallest mode governs. Modes I and II mean a stout fastener in thin wood: thicker members help. Modes III and IV mean the fastener bends, and a larger diameter or stronger steel helps. The tables of the standard round the result to 10 lb for bolts and to 1 lb for nails.",
-      "updated": "2026-12-26T03:49:39+00:00",
+      "updated": "2026-12-26T03:51:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -745507,7 +745512,7 @@
       "group": "timber-joints-nds",
       "slug": "j-7502-nds-screw-nail-withdrawal",
       "guidance": "Smooth nails hold poorly in light wood, and still less after it has dried: use ring shank nails or screws where the wind pulls. With thin sheathing the head often pulls through before the shank comes out, so give the head as well.",
-      "updated": "2026-12-26T03:49:39+00:00",
+      "updated": "2026-12-26T03:51:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -745709,7 +745714,7 @@
       "group": "timber-joints-nds",
       "slug": "j-7503-nds-combined-lateral-withdrawal",
       "guidance": "Work out both values with the same factors for load duration and moisture. For hangers and ledgers under gravity and wind check the case with the larger pull too: withdrawal is mostly the weaker direction.",
-      "updated": "2026-12-26T03:49:39+00:00",
+      "updated": "2026-12-26T03:51:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -746135,7 +746140,7 @@
       "group": "timber-joints-nds",
       "slug": "j-7504-nds-group-geometry-factor",
       "guidance": "The first and last fasteners of a long row take the most load, so two short rows carry more than one long row. The smallest geometry factor of any fastener counts for all. Use 7 D to the end in tension and 4 D between bolts to avoid it.",
-      "updated": "2026-12-26T03:49:39+00:00",
+      "updated": "2026-12-26T03:51:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -746497,7 +746502,7 @@
       "group": "timber-joints-nds",
       "slug": "j-7506-nds-wood-tear-out",
       "guidance": "With large bolts close together the wood tears out before the bolts reach their value. More distance between the bolts in a row helps row tear-out, more distance between the rows helps group tear-out. Check the thinner of the joined members.",
-      "updated": "2026-12-26T03:49:39+00:00",
+      "updated": "2026-12-26T03:51:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -750465,6 +750470,1555 @@
       "featured_case": "J-8203-V1"
     },
     {
+      "id": "mechanical/J-8204",
+      "name": "Shear strength of a wood-frame shear wall (SDPWS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "ASD or LRFD shear strength of a sheathed wood-frame shear wall for wind or earthquake, with the height-to-length limit and factor, unblocked panels, light framing wood and sheathing on both sides.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "What the force comes from.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "wind",
+            "seismic"
+          ]
+        },
+        {
+          "name": "method",
+          "description": "Design method of the force.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ASD",
+            "LRFD"
+          ],
+          "default": {
+            "value": "ASD",
+            "reason": "allowable stress design"
+          }
+        },
+        {
+          "name": "system",
+          "description": "Sheathing. panels: wood structural panels with all edges blocked. high_capacity: the one-sided walls of Table 4.3E. _blocked: gypsum or plaster on blocked framing.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "panels",
+            "panels_unblocked",
+            "high_capacity",
+            "fiberboard",
+            "particleboard",
+            "diagonal_lumber",
+            "gypsum",
+            "gypsum_blocked",
+            "plaster",
+            "plaster_blocked"
+          ],
+          "default": {
+            "value": "panels",
+            "reason": "wood structural panels, blocked"
+          }
+        },
+        {
+          "name": "nominal_shear",
+          "description": "Nominal unit shear capacity from the tables of SDPWS for the sheathing and its nails.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν_n",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "\\nu_n"
+        },
+        {
+          "name": "height",
+          "description": "Height of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "length",
+          "description": "Length of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "gravity",
+          "description": "Specific gravity of the framing. Below 0.5 it lowers the value of wood structural panels.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.31,
+            "hard_min_exclusive": false,
+            "hard_max": 0.73,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "Douglas fir-larch, no reduction",
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "stud_spacing",
+          "description": "Unblocked panels: spacing of the studs.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "12 in",
+            "16 in",
+            "20 in",
+            "24 in"
+          ],
+          "default": {
+            "value": "24 in",
+            "reason": "widest spacing"
+          }
+        },
+        {
+          "name": "field_nails",
+          "description": "Unblocked panels: nail spacing on the studs between the edges. The edge nails are 6 in apart.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "6 in",
+            "12 in"
+          ],
+          "default": {
+            "value": "12 in",
+            "reason": "widest spacing"
+          }
+        },
+        {
+          "name": "other_face",
+          "description": "Sheathing of the other face. same: the same system. gypsum: gypsum wallboard behind panels or fiberboard, wind only. different: any other system.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "same",
+            "gypsum",
+            "different"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "one face"
+          }
+        },
+        {
+          "name": "other_nominal",
+          "description": "Nominal unit shear capacity of the other face, with the factors of its own system if that is not the same.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν_n2",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "\\nu_{n2}"
+        },
+        {
+          "name": "stiffness",
+          "description": "Apparent shear stiffness of the first face from the tables. Needed for the same system on both faces.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_a1",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "G_{a1}"
+        },
+        {
+          "name": "other_stiffness",
+          "description": "Apparent shear stiffness of the other face.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_a2",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "G_{a2}"
+        },
+        {
+          "name": "sharing",
+          "description": "How the walls of a line share the force. stiffness: with equal deflection. capacity: in proportion to their strength, which lowers narrow walls of panels or fiberboard more.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "stiffness",
+            "capacity"
+          ],
+          "default": {
+            "value": "stiffness",
+            "reason": "equal deflection"
+          }
+        },
+        {
+          "name": "force",
+          "description": "Shear force on the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "capacity only",
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1. 0 without a force.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "design_shear",
+          "description": "Shear strength of the wall.",
+          "unit": "kN",
+          "symbol": "V_r",
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "unit_strength",
+          "description": "Shear strength per length.",
+          "unit": "kN/m",
+          "symbol": "ν_r",
+          "symbol_latex": "\\nu_r"
+        },
+        {
+          "name": "nominal_total",
+          "description": "Nominal unit shear capacity with all factors.",
+          "unit": "kN/m",
+          "symbol": "ν_n'",
+          "symbol_latex": "\\nu_n'"
+        },
+        {
+          "name": "aspect_ratio",
+          "description": "Height over length.",
+          "unit": "1",
+          "symbol": "h/b",
+          "symbol_latex": "h/b"
+        },
+        {
+          "name": "aspect_factor",
+          "description": "Factor for a narrow wall.",
+          "unit": "1",
+          "symbol": "k_b",
+          "symbol_latex": "k_b"
+        },
+        {
+          "name": "unblocked_factor",
+          "description": "Factor for unblocked panels.",
+          "unit": "1",
+          "symbol": "C_ub",
+          "symbol_latex": "C_{ub}"
+        },
+        {
+          "name": "gravity_factor",
+          "description": "Factor for the framing wood.",
+          "unit": "1",
+          "symbol": "k_G",
+          "symbol_latex": "k_{G}"
+        },
+        {
+          "name": "total_stiffness",
+          "description": "Apparent shear stiffness of both faces. 0 if it was not given.",
+          "unit": "kN/mm",
+          "symbol": "G_a",
+          "symbol_latex": "G_{a}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ν_r = ν_n'/2.8 (seismic, ASD), 0.5·ν_n' (seismic, LRFD), ν_n'/2 (wind, ASD), 0.8·ν_n' (wind, LRFD)",
+          "latex": "\\begin{aligned}\\nu_r &= \\nu_n'/2.8 \\text{ or } 0.5\\,\\nu_n' \\text{ (seismic: ASD, LRFD)}\\\\ \\nu_r &= \\nu_n'/2 \\text{ or } 0.8\\,\\nu_n' \\text{ (wind: ASD, LRFD)}\\end{aligned}"
+        },
+        {
+          "text": "ν_n' = ν_n·k_G·C_ub·k_b, V_r = ν_r·b",
+          "latex": "\\nu_n' = \\nu_n k_G C_{ub} k_b,\\quad V_r = \\nu_r b"
+        },
+        {
+          "text": "k_b = 1.25 - 0.125·h/b for panels with h/b > 2, 1.09 - 0.09·h/b for fiberboard with h/b > 1",
+          "latex": "k_b = \\begin{cases}1.25 - 0.125\\,h/b & \\text{panels, } h/b > 2\\\\ 1.09 - 0.09\\,h/b & \\text{fiberboard, } h/b > 1\\end{cases}"
+        },
+        {
+          "text": "sharing by capacity: k_b = 2·b/h for panels, 0.1 + 0.9·b/h for fiberboard",
+          "latex": "\\text{sharing by capacity: } k_b = 2b/h \\text{ or } 0.1 + 0.9\\,b/h"
+        },
+        {
+          "text": "k_G = 1 - (0.5 - G) ≤ 1",
+          "latex": "k_G = 1 - (0.5 - G) \\le 1"
+        },
+        {
+          "text": "same system on both faces: ν_n = min(ν_n1/G_a1, ν_n2/G_a2)·(G_a1 + G_a2)",
+          "latex": "\\text{same: } \\nu_n = \\min\\!\\left(\\tfrac{\\nu_{n1}}{G_{a1}}, \\tfrac{\\nu_{n2}}{G_{a2}}\\right)(G_{a1} + G_{a2})"
+        },
+        {
+          "text": "different systems: ν_n = max(2·min(ν_n1, ν_n2), max(ν_n1, ν_n2)); gypsum behind panels in wind: ν_n1 + ν_n2",
+          "latex": "\\begin{aligned}\\text{different: } \\nu_n &= \\max(2\\min(\\nu_{n1}, \\nu_{n2}),\\ \\nu_{n1},\\ \\nu_{n2})\\\\ \\text{gypsum, wind: } \\nu_n &= \\nu_{n1} + \\nu_{n2}\\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "The wall has no openings, and collectors bring the force in along its full length.",
+        "Framing, nails and edge distances follow 4.3.6 and 4.3.7.",
+        "Unblocked panels: nominal_shear is the value for blocked panels with studs at 24 in and edge nails at 6 in."
+      ],
+      "limitations": [
+        "Follows SDPWS 2027. Take the force from the same load type and method, ASD or LRFD, as the strength.",
+        "The nominal values themselves are not in this calculation; read them from Tables 4.3A to 4.3E.",
+        "The two faces must each meet the limit of h/b of their own system. Gypsum behind panels in wind may go to 3.5.",
+        "Deflection and tie-downs: J-8207. Walls with openings: J-8206. Cross-laminated timber walls are not covered.",
+        "Some seismic design categories do not allow gypsum, plaster, fiberboard or particleboard; check the building code."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC SDPWS-2027, Special Design Provisions for Wind and Seismic",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2027,
+          "section": "4.1.4, 4.3.3, 4.3.5, Tables 4.3.3, 4.3.5.3",
+          "url": "https://awc.org/resources/2027-sdpws/",
+          "note": "Shear capacities, aspect ratios, unblocked walls and walls sheathed on both faces. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-8205",
+        "mechanical/J-8206",
+        "mechanical/J-8207",
+        "mechanical/J-8203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 27,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 16,
+          "published": 2,
+          "reject": 7
+        },
+        "file": "validation/mechanical/J-8204.yaml"
+      },
+      "name_zh": "美标轻型木结构剪力墙抗剪（SDPWS）",
+      "keywords": [
+        "shear wall",
+        "aspect ratio",
+        "unit shear",
+        "wood structural panel",
+        "plywood",
+        "OSB",
+        "gypsum wallboard",
+        "fiberboard",
+        "unblocked",
+        "double-sided",
+        "剪力墙",
+        "高宽比",
+        "单位剪力",
+        "木基结构板",
+        "石膏板",
+        "无封边",
+        "SDPWS",
+        "SDPWS 2027",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "SDPWS shear wall",
+        "wood shear wall capacity plf",
+        "shear wall aspect ratio 3.5:1",
+        "allowable shear OSB wall",
+        "unblocked shear wall factor Cub",
+        "plywood shear wall seismic",
+        "美标 木剪力墙 抗剪"
+      ],
+      "group": "timber-systems-us",
+      "slug": "j-8204-sdpws-shear-wall-capacity",
+      "guidance": "A narrow wall loses strength and drifts more. When the utilization is above 1, close the nail spacing at the panel edges before you add length, because the nails set the nominal value. The seismic value is lower than the wind value for the same wall.",
+      "updated": "2026-12-26T04:00:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-8204-V1"
+    },
+    {
+      "id": "mechanical/J-8205",
+      "name": "Shear, chord force and deflection of a wood diaphragm (SDPWS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Unit shear, chord force and deflection of a sheathed wood-frame floor or roof diaphragm on two walls or as a cantilever, with the length-to-width limits and the ASD or LRFD shear strength.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "What the force comes from.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "wind",
+            "seismic"
+          ]
+        },
+        {
+          "name": "method",
+          "description": "Design method of the force.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ASD",
+            "LRFD"
+          ],
+          "default": {
+            "value": "ASD",
+            "reason": "allowable stress design"
+          }
+        },
+        {
+          "name": "case",
+          "description": "span: on a wall at each end, even load. cantilever: free at one end, even load. cantilever_end: free at one end, point load there.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "span",
+            "cantilever",
+            "cantilever_end"
+          ],
+          "default": {
+            "value": "span",
+            "reason": "two walls"
+          }
+        },
+        {
+          "name": "system",
+          "description": "Sheathing: wood structural panels with or without blocked edges, or boards.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "panels",
+            "panels_unblocked",
+            "horizontal_lumber",
+            "diagonal_lumber",
+            "double_diagonal_lumber"
+          ],
+          "default": {
+            "value": "panels",
+            "reason": "wood structural panels, blocked"
+          }
+        },
+        {
+          "name": "line_load",
+          "description": "Even load along the diaphragm. Needed for span and cantilever.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "end_load",
+          "description": "Load at the free end. Needed for cantilever_end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "length",
+          "description": "Length between the walls, or from the last wall to the free end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "width",
+          "description": "Width in the direction of the load, between the chords.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "nominal_shear",
+          "description": "Nominal unit shear capacity from the tables of SDPWS for the sheathing and its nails.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν_n",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "\\nu_n"
+        },
+        {
+          "name": "gravity",
+          "description": "Specific gravity of the framing. Below 0.5 it lowers the value of wood structural panels.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.31,
+            "hard_min_exclusive": false,
+            "hard_max": 0.73,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "Douglas fir-larch, no reduction",
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "stiffness",
+          "description": "Apparent shear stiffness from the tables, with slip of the nails.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_a",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "G_{a}"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity of the chords.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "chord_area",
+          "description": "Area of one chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "splice_slip",
+          "description": "Slip of one chord splice under the load, as an average weighted by distance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "chords without splices",
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta_c"
+        },
+        {
+          "name": "splice_distances",
+          "description": "Sum over the splices of both chords of the distance to the nearest wall, or for a cantilever to the free end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Σx",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "chords without splices",
+            "unit": "m"
+          },
+          "symbol_latex": "\\Sigma x"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1. 0 without a force.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection at midspan or at the free end.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "unit_shear",
+          "description": "Largest unit shear from the load.",
+          "unit": "kN/m",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "unit_strength",
+          "description": "Shear strength per width.",
+          "unit": "kN/m",
+          "symbol": "ν_r",
+          "symbol_latex": "\\nu_r"
+        },
+        {
+          "name": "chord_force",
+          "description": "Largest tension and compression in the chords.",
+          "unit": "kN",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "bending_part",
+          "description": "Deflection from the chords in tension and compression.",
+          "unit": "mm",
+          "symbol": "δ_b",
+          "symbol_latex": "\\delta_b"
+        },
+        {
+          "name": "shear_part",
+          "description": "Deflection from shear and nail slip.",
+          "unit": "mm",
+          "symbol": "δ_s",
+          "symbol_latex": "\\delta_s"
+        },
+        {
+          "name": "splice_part",
+          "description": "Deflection from the slip of the chord splices.",
+          "unit": "mm",
+          "symbol": "δ_c",
+          "symbol_latex": "\\delta_c"
+        },
+        {
+          "name": "aspect_ratio",
+          "description": "Length over width.",
+          "unit": "1",
+          "symbol": "L/W",
+          "symbol_latex": "L/W"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ν_r = ν_n'/2.8 (seismic, ASD), 0.5·ν_n' (seismic, LRFD), ν_n'/2 (wind, ASD), 0.8·ν_n' (wind, LRFD)",
+          "latex": "\\begin{aligned}\\nu_r &= \\nu_n'/2.8 \\text{ or } 0.5\\,\\nu_n' \\text{ (seismic: ASD, LRFD)}\\\\ \\nu_r &= \\nu_n'/2 \\text{ or } 0.8\\,\\nu_n' \\text{ (wind: ASD, LRFD)}\\end{aligned}"
+        },
+        {
+          "text": "span: ν = w·L/(2·W), T = w·L²/(8·W)",
+          "latex": "\\text{span: } \\nu = \\frac{wL}{2W},\\quad T = \\frac{wL^2}{8W}"
+        },
+        {
+          "text": "cantilever: ν = w·L/W, T = w·L²/(2·W); load at the end: ν = P/W, T = P·L/W",
+          "latex": "\\begin{aligned}\\text{cantilever: } \\nu &= wL/W,\\quad T = wL^2/(2W)\\\\ \\text{load at the end: } \\nu &= P/W,\\quad T = PL/W\\end{aligned}"
+        },
+        {
+          "text": "span: δ = 5·ν·L³/(8·E·A·W) + 0.25·ν·L/(1000·G_a) + Σ(x·Δ_c)/(2·W) (lb/ft, ft, psi, in², kips/in)",
+          "latex": "\\begin{aligned}\\text{span: } \\delta &= \\frac{5\\nu L^3}{8EAW} + \\frac{0.25\\nu L}{1000G_a} + \\frac{\\sum x\\Delta_c}{2W}\\\\ &\\text{(lb/ft, ft, psi, in}^2\\text{, kips/in)}\\end{aligned}"
+        },
+        {
+          "text": "cantilever: δ = 3·ν·L³/(E·A·W) + 0.5·ν·L/(1000·G_a) + Σ(x·Δ_c)/W",
+          "latex": "\\text{cantilever: } \\delta = \\frac{3\\nu L^3}{EAW} + \\frac{0.5\\nu L}{1000G_a} + \\frac{\\sum x\\Delta_c}{W}"
+        },
+        {
+          "text": "load at the end: δ = 8·ν·L³/(E·A·W) + ν·L/(1000·G_a) + Σ(x·Δ_c)/W",
+          "latex": "\\text{load at the end: } \\delta = \\frac{8\\nu L^3}{EAW} + \\frac{\\nu L}{1000G_a} + \\frac{\\sum x\\Delta_c}{W}"
+        }
+      ],
+      "assumptions": [
+        "The load is even along the length, and the sheathing and nails are the same everywhere.",
+        "The two chords are alike and stand the distance W apart."
+      ],
+      "limitations": [
+        "Follows SDPWS 2027. Take the force from the same load type and method, ASD or LRFD, as the strength.",
+        "The nominal values and G_a are not in this calculation; read them from Tables 4.2A to 4.2D.",
+        "With a torsional irregularity in an earthquake the length-to-width limits are lower; see 4.2.5 and 4.2.6.",
+        "The sum of deflection of an open front with the drift of the walls and with torsion is not made here.",
+        "Openings, collectors, subdiaphragms and concrete or masonry walls tied to the diaphragm are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC SDPWS-2027, Special Design Provisions for Wind and Seismic",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2027,
+          "section": "4.1.4, 4.2.2 to 4.2.6, Tables 4.2.2 and 4.2.3",
+          "url": "https://awc.org/resources/2027-sdpws/",
+          "note": "Shear capacities, aspect ratios, deflection equations and open front structures. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-8204",
+        "mechanical/J-8206",
+        "mechanical/J-8207",
+        "mechanical/J-8201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 16,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 4,
+          "published": 3,
+          "reject": 6
+        },
+        "file": "validation/mechanical/J-8205.yaml"
+      },
+      "name_zh": "美标木楼盖、屋盖横隔（SDPWS）",
+      "keywords": [
+        "diaphragm",
+        "chord force",
+        "unit shear",
+        "deflection",
+        "cantilever diaphragm",
+        "open front structure",
+        "chord splice slip",
+        "roof",
+        "floor",
+        "楼盖",
+        "屋盖",
+        "横隔",
+        "弦杆力",
+        "挠度",
+        "悬挑横隔",
+        "SDPWS",
+        "SDPWS 2027",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "SDPWS diaphragm deflection",
+        "wood diaphragm unit shear",
+        "chord force diaphragm",
+        "roof diaphragm plywood",
+        "cantilever diaphragm deflection",
+        "美标 横隔 挠度"
+      ],
+      "group": "timber-systems-us",
+      "slug": "j-8205-sdpws-diaphragm",
+      "guidance": "The shear part is usually the largest, so closer nails or blocked edges stiffen a diaphragm more than bigger chords. Compare the deflection with the drift of the walls below to see if the diaphragm is flexible or rigid.",
+      "updated": "2026-12-26T04:00:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-8205-V1"
+    },
+    {
+      "id": "mechanical/J-8206",
+      "name": "Wood shear wall with openings, perforated method (SDPWS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear strength of a wood-frame shear wall with doors and windows that is tied down only at its two ends, with the opening factor, the length of narrow segments, the largest unit shear and the end forces.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "What the force comes from.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "wind",
+            "seismic"
+          ]
+        },
+        {
+          "name": "method",
+          "description": "Design method of the force.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ASD",
+            "LRFD"
+          ],
+          "default": {
+            "value": "ASD",
+            "reason": "allowable stress design"
+          }
+        },
+        {
+          "name": "nominal_shear",
+          "description": "Nominal unit shear capacity from the tables of SDPWS for the sheathing and its nails.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν_n",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "\\nu_n"
+        },
+        {
+          "name": "height",
+          "description": "Height of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "wall_length",
+          "description": "Length of the whole wall with its openings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_w"
+        },
+        {
+          "name": "opening_area",
+          "description": "Area of all openings, clear height times width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_o",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_o"
+        },
+        {
+          "name": "segments",
+          "description": "Number of full-height parts with the length segment_length. One part stands at each end of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_1"
+        },
+        {
+          "name": "segment_length",
+          "description": "Length of one of these parts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "other_segments",
+          "description": "Number of full-height parts of another length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0,
+            "reason": "all parts are equal",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "other_length",
+          "description": "Length of one of the other parts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b_2"
+        },
+        {
+          "name": "force",
+          "description": "Shear force on the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "capacity only",
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1. 0 without a force.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "design_shear",
+          "description": "Shear strength of the wall.",
+          "unit": "kN",
+          "symbol": "V_r",
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "opening_factor",
+          "description": "Factor for the openings.",
+          "unit": "1",
+          "symbol": "C_o",
+          "symbol_latex": "C_{o}"
+        },
+        {
+          "name": "effective_length",
+          "description": "Sum of the lengths of the parts, less for narrow ones.",
+          "unit": "m",
+          "symbol": "Σb_i",
+          "symbol_latex": "\\sum b_i"
+        },
+        {
+          "name": "full_height_share",
+          "description": "Full-height sheathing over the area of the wall.",
+          "unit": "1",
+          "symbol": "A_fhs/A_w",
+          "symbol_latex": "A_{fhs}/A_w"
+        },
+        {
+          "name": "opening_share",
+          "description": "Openings over the area of the wall.",
+          "unit": "1",
+          "symbol": "A_o/A_w",
+          "symbol_latex": "A_o/A_w"
+        },
+        {
+          "name": "largest_unit_shear",
+          "description": "Largest unit shear. It also acts as an even uplift on the bottom plate.",
+          "unit": "kN/m",
+          "symbol": "ν_max",
+          "symbol_latex": "\\nu_{max}"
+        },
+        {
+          "name": "end_force",
+          "description": "Tension and compression at the ends of the wall, before dead load.",
+          "unit": "kN",
+          "symbol": "T",
+          "symbol_latex": "T"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ν_r = ν_n'/2.8 (seismic, ASD), 0.5·ν_n' (seismic, LRFD), ν_n'/2 (wind, ASD), 0.8·ν_n' (wind, LRFD)",
+          "latex": "\\begin{aligned}\\nu_r &= \\nu_n'/2.8 \\text{ or } 0.5\\,\\nu_n' \\text{ (seismic: ASD, LRFD)}\\\\ \\nu_r &= \\nu_n'/2 \\text{ or } 0.8\\,\\nu_n' \\text{ (wind: ASD, LRFD)}\\end{aligned}"
+        },
+        {
+          "text": "V_r = ν_r·C_o·Σb_i",
+          "latex": "V_r = \\nu_r C_o \\sum b_i"
+        },
+        {
+          "text": "C_o = A_w/(3·A_o + A_fhs) ≤ 1, A_w = h·L_w, A_fhs = h·(n1·b1 + n2·b2)",
+          "latex": "C_o = \\frac{A_w}{3A_o + A_{fhs}} \\le 1,\\quad A_w = hL_w,\\ A_{fhs} = h\\sum n b"
+        },
+        {
+          "text": "Σb_i = Σ n·b·k, k = 1 for h/b ≤ 2, 2·b/h up to 3.5, 0 above",
+          "latex": "\\sum b_i = \\sum n b k,\\quad k = \\begin{cases}1 & h/b \\le 2\\\\ 2b/h & h/b \\le 3.5\\\\ 0 & h/b > 3.5\\end{cases}"
+        },
+        {
+          "text": "ν_max = V/(C_o·Σb_i), T = V·h/(C_o·Σb_i)",
+          "latex": "\\nu_{max} = \\frac{V}{C_o\\sum b_i},\\quad T = \\frac{Vh}{C_o\\sum b_i}"
+        }
+      ],
+      "assumptions": [
+        "Blocked wood structural panels on one or both faces, also above and below the openings.",
+        "A full-height part stands at each end, and a collector runs over the whole wall.",
+        "The top and the bottom of the wall are level."
+      ],
+      "limitations": [
+        "Follows SDPWS 2027. Take the force from the same load type and method, ASD or LRFD, as the strength.",
+        "The nominal value is not in this calculation. Read it from Table 4.3A with its factor for the framing wood, or take unit values of both faces together from J-8204 with a wall of h/b up to 2.",
+        "Sheathed areas with weaker nailing count as openings.",
+        "Dead load that holds the ends down is not taken off the end force.",
+        "Straps around openings (force transfer) are another method and are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC SDPWS-2027, Special Design Provisions for Wind and Seismic",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2027,
+          "section": "4.1.4, 4.3.2.3, 4.3.3.4, 4.3.5.6, 4.3.6.4",
+          "url": "https://awc.org/resources/2027-sdpws/",
+          "note": "Perforated shear walls: limits, opening factor, unit shear and end forces. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-8204",
+        "mechanical/J-8205",
+        "mechanical/J-8207"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 20,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 9,
+          "reject": 6
+        },
+        "file": "validation/mechanical/J-8206.yaml"
+      },
+      "name_zh": "美标开洞木剪力墙，穿孔墙法（SDPWS）",
+      "keywords": [
+        "perforated shear wall",
+        "opening",
+        "window",
+        "door",
+        "shear capacity adjustment factor",
+        "Co",
+        "hold-down",
+        "full-height sheathing",
+        "开洞剪力墙",
+        "穿孔剪力墙",
+        "门窗",
+        "抗拔",
+        "洞口折减",
+        "SDPWS",
+        "SDPWS 2027",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "perforated shear wall SDPWS",
+        "shear wall with window openings",
+        "Co factor",
+        "shear capacity adjustment factor openings",
+        "hold-down only at ends",
+        "美标 开洞 剪力墙"
+      ],
+      "group": "timber-systems-us",
+      "slug": "j-8206-sdpws-perforated-shear-wall",
+      "guidance": "Lower openings hurt less than tall ones, because the sheathing above and below them helps. If the strength is not enough, tie down each part and treat the parts as separate walls with J-8204, or strap the corners of the openings.",
+      "updated": "2026-12-26T04:00:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-8206-V1"
+    },
+    {
+      "id": "mechanical/J-8207",
+      "name": "Drift and tie-down force of a wood shear wall (SDPWS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Deflection of a wood-frame shear wall from its end posts, nail slip and anchors, with its stiffness and the tension and compression at its ends, also for unblocked, fiberboard and perforated walls.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force",
+          "description": "Shear force on the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "height",
+          "description": "Height of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "length",
+          "description": "Length of the wall. Perforated wall: the sum Σb_i of J-8206.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "arm",
+          "description": "Distance between the centers of the tension and the compression at the ends. Without it the length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_eff",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b_{\\mathrm{eff}}"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity of the end posts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "post_area",
+          "description": "Area of one end post.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "stiffness",
+          "description": "Apparent shear stiffness from the tables, with slip of the nails.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_a",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "G_{a}"
+        },
+        {
+          "name": "anchor_slip",
+          "description": "Vertical movement at the ends under this force: slip and stretch of the anchor, shrinkage, crushing of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δ_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta_{a}"
+        },
+        {
+          "name": "unblocked_factor",
+          "description": "Factor of unblocked panels, C_ub of J-8204.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_ub",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "blocked panels",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{ub}"
+        },
+        {
+          "name": "opening_factor",
+          "description": "Factor of a perforated wall, C_o of J-8206.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no openings",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{o}"
+        },
+        {
+          "name": "fiberboard",
+          "description": "yes: structural fiberboard, which moves more when h/b is above 1.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "wood structural panels"
+          }
+        },
+        {
+          "name": "dead_load",
+          "description": "Even dead load on the wall that holds it down, with the load factor of the combination.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_D",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no help from dead load",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_{D}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deflection",
+          "description": "Deflection of the top of the wall.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "drift_ratio",
+          "description": "Deflection over the height.",
+          "unit": "1",
+          "symbol": "δ/h",
+          "symbol_latex": "\\delta/h"
+        },
+        {
+          "name": "bending_part",
+          "description": "Deflection from the end posts.",
+          "unit": "mm",
+          "symbol": "δ_b",
+          "symbol_latex": "\\delta_b"
+        },
+        {
+          "name": "shear_part",
+          "description": "Deflection from shear and nail slip.",
+          "unit": "mm",
+          "symbol": "δ_s",
+          "symbol_latex": "\\delta_s"
+        },
+        {
+          "name": "anchor_part",
+          "description": "Deflection from the anchors.",
+          "unit": "mm",
+          "symbol": "δ_a",
+          "symbol_latex": "\\delta_{a}"
+        },
+        {
+          "name": "wall_stiffness",
+          "description": "Force over deflection.",
+          "unit": "kN/mm",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "unit_shear",
+          "description": "Unit shear from the force.",
+          "unit": "kN/m",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "end_force",
+          "description": "Tension and compression at the ends before dead load.",
+          "unit": "kN",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "anchor_force",
+          "description": "Tension that is left for the anchor with the dead load. 0 without uplift.",
+          "unit": "kN",
+          "symbol": "T_a",
+          "symbol_latex": "T_{a}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "δ = 8·ν·h³/(E·A·b) + ν·h/(1000·G_a) + h·Δ_a/b (lb/ft, ft, psi, in², kips/in, in)",
+          "latex": "\\begin{aligned}\\delta &= \\frac{8\\nu h^3}{EAb} + \\frac{\\nu h}{1000G_a} + \\frac{h\\Delta_a}{b}\\\\ &\\text{(lb/ft, ft, psi, in}^2\\text{, kips/in, in)}\\end{aligned}"
+        },
+        {
+          "text": "ν = V/(C_o·b), divided by C_ub in the deflection of unblocked panels",
+          "latex": "\\nu = \\frac{V}{C_o b},\\quad \\nu/C_{ub} \\text{ in } \\delta \\text{ for unblocked panels}"
+        },
+        {
+          "text": "fiberboard with h/b > 1: δ times √(h/b)",
+          "latex": "\\text{fiberboard, } h/b > 1:\\ \\delta\\sqrt{h/b}"
+        },
+        {
+          "text": "T = V·h/(C_o·b_eff), T_a = T - w_D·b²/(2·b_eff) ≥ 0",
+          "latex": "T = \\frac{Vh}{C_o b_{eff}},\\quad T_a = T - \\frac{w_D b^2}{2b_{eff}} \\ge 0"
+        }
+      ],
+      "assumptions": [
+        "The wall stands on a stiff base, for example a foundation. Movement of a floor below adds to the drift.",
+        "The anchor slip belongs to this force: find the force first, then the slip from the data of the anchor."
+      ],
+      "limitations": [
+        "Follows SDPWS 2027. Take the force from the same load type and method, ASD or LRFD, as the strength.",
+        "G_a is not in this calculation; read it from Tables 4.3A to 4.3E. For unblocked panels take that of studs at 24 in and nails at 6 in and 12 in.",
+        "The value is the elastic one. For an earthquake multiply it as ASCE 7 says before you compare it with the allowed story drift.",
+        "The rules on height over length and the shear strength are in J-8204 and J-8206. Strength of the end posts, anchor and plate is not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC SDPWS-2027, Special Design Provisions for Wind and Seismic",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2027,
+          "section": "4.3.4, 4.3.6.4",
+          "url": "https://awc.org/resources/2027-sdpws/",
+          "note": "Deflection of shear walls and forces of their tension and compression chords. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-8204",
+        "mechanical/J-8205",
+        "mechanical/J-8206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-8207.yaml"
+      },
+      "name_zh": "美标木剪力墙位移与抗拔力（SDPWS）",
+      "keywords": [
+        "shear wall deflection",
+        "drift",
+        "hold-down",
+        "tie-down",
+        "overturning",
+        "stiffness",
+        "anchor slip",
+        "end post",
+        "剪力墙位移",
+        "层间位移",
+        "抗拔锚固",
+        "倾覆",
+        "刚度",
+        "端柱",
+        "SDPWS",
+        "SDPWS 2027",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "shear wall drift SDPWS",
+        "hold-down force wood wall",
+        "overturning shear wall tension",
+        "shear wall stiffness kips/in",
+        "anchor elongation drift",
+        "美标 剪力墙 位移"
+      ],
+      "group": "timber-systems-us",
+      "slug": "j-8207-sdpws-shear-wall-deflection",
+      "guidance": "In narrow walls the anchor slip often gives the largest part, since it grows with h/b. A stiffer anchor or a rod that takes up shrinkage then helps more than closer nails. Use the stiffness of each wall to share the force in a line.",
+      "updated": "2026-12-26T04:00:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-8207-V1"
+    },
+    {
       "id": "mechanical/J-8301",
       "name": "Cross-laminated timber in bending (GB 50005)",
       "version": "1.0.0",
@@ -753013,6 +754567,546 @@
         }
       ],
       "featured_case": "J-9012-V1"
+    },
+    {
+      "id": "mechanical/J-9013",
+      "name": "Exposed timber beam, tie or column in fire (AWC FDS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Char depth and strength of an exposed wood beam, tie or column after up to two hours of standard fire: bending, shear, tension and compression with the section that is left.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "time",
+          "description": "Fire resistance time.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 120.0000001,
+            "unit": "min"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "char_rate",
+          "description": "Nominal char rate of the first hour.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_n",
+          "unit": "mm/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm/min"
+          },
+          "default": {
+            "value": 0.635,
+            "reason": "1.5 in per hour, softwood",
+            "unit": "mm/min"
+          },
+          "symbol_latex": "\\beta_n"
+        },
+        {
+          "name": "width",
+          "description": "Width of the section before the fire.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the section before the fire, in the plane of bending.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "side_faces",
+          "description": "Number of side faces in the fire. They take from the width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "both sides",
+            "unit": "1"
+          },
+          "symbol_latex": "n_b"
+        },
+        {
+          "name": "edge_faces",
+          "description": "Number of top and bottom faces in the fire. They take from the depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "fire on three sides",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{d}"
+        },
+        {
+          "name": "material",
+          "description": "For the stability of a column and the volume factor.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "sawn",
+            "glulam"
+          ],
+          "default": {
+            "value": "sawn",
+            "reason": "sawn or composite lumber"
+          }
+        },
+        {
+          "name": "bending_strength",
+          "description": "Reference bending value F_b with C_F and C_fu of the section before the fire, without C_D, C_M and C_t. Needed with moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_b"
+        },
+        {
+          "name": "volume_factor",
+          "description": "Volume factor of glulam for the section before the fire. Glulam takes the smaller of C_V and C_L, others take both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_V",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no reduction",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{V}"
+        },
+        {
+          "name": "beam_length",
+          "description": "Effective length of the beam for buckling, l_e of J-6701.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_e",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_e"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Reference shear value F_v. Needed with shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_v"
+        },
+        {
+          "name": "tension_strength",
+          "description": "Reference tension value F_t with C_F. Needed with tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_t"
+        },
+        {
+          "name": "compression_strength",
+          "description": "Reference compression value F_c with C_F. Needed with compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "modulus_min",
+          "description": "Reference modulus E_min. Needed with beam_length or a column length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_min",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{min}"
+        },
+        {
+          "name": "length_deep",
+          "description": "Effective length of a column for buckling across the depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_ed",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "held",
+            "unit": "m"
+          },
+          "symbol_latex": "l_{ed}"
+        },
+        {
+          "name": "length_wide",
+          "description": "Effective length of a column for buckling across the width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_eb",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "held",
+            "unit": "m"
+          },
+          "symbol_latex": "l_{eb}"
+        },
+        {
+          "name": "moment",
+          "description": "Bending moment in the fire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "capacity only",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "shear",
+          "description": "Shear force in the fire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "capacity only",
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "tension",
+          "description": "Tension in the fire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_t",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "capacity only",
+            "unit": "kN"
+          },
+          "symbol_latex": "N_t"
+        },
+        {
+          "name": "compression",
+          "description": "Compression in the fire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "capacity only",
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization, for tension and bending together with their sum. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "char_depth",
+          "description": "Depth of the char.",
+          "unit": "mm",
+          "symbol": "a_char",
+          "symbol_latex": "a_{char}"
+        },
+        {
+          "name": "effective_depth",
+          "description": "Char depth with the heated wood behind it.",
+          "unit": "mm",
+          "symbol": "a_eff",
+          "symbol_latex": "a_{eff}"
+        },
+        {
+          "name": "width_left",
+          "description": "Width that still carries.",
+          "unit": "mm",
+          "symbol": "b_f",
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "depth_left",
+          "description": "Depth that still carries.",
+          "unit": "mm",
+          "symbol": "d_f",
+          "symbol_latex": "d_{f}"
+        },
+        {
+          "name": "moment_strength",
+          "description": "Bending strength in the fire. 0 without F_b.",
+          "unit": "kN*m",
+          "symbol": "M_f",
+          "symbol_latex": "M_f"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Shear strength in the fire. 0 without F_v.",
+          "unit": "kN",
+          "symbol": "V_f",
+          "symbol_latex": "V_f"
+        },
+        {
+          "name": "tension_resistance",
+          "description": "Tension strength in the fire. 0 without F_t.",
+          "unit": "kN",
+          "symbol": "N_f",
+          "symbol_latex": "N_f"
+        },
+        {
+          "name": "compression_resistance",
+          "description": "Compression strength in the fire. 0 without F_c.",
+          "unit": "kN",
+          "symbol": "P_f",
+          "symbol_latex": "P_f"
+        },
+        {
+          "name": "beam_factor",
+          "description": "Stability factor of the beam in the fire.",
+          "unit": "1",
+          "symbol": "C_L",
+          "symbol_latex": "C_L"
+        },
+        {
+          "name": "column_factor",
+          "description": "Stability factor of the column in the fire.",
+          "unit": "1",
+          "symbol": "C_P",
+          "symbol_latex": "C_{P}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "a_char = β_n·1 h·(t/1 h)^0.813, a_eff = 1.2·a_char",
+          "latex": "a_{char} = \\beta_n \\cdot 1\\,\\text{h}\\left(\\frac{t}{1\\,\\text{h}}\\right)^{0.813},\\quad a_{eff} = 1.2a_{char}"
+        },
+        {
+          "text": "b_f = b - n_b·a_eff, d_f = d - n_d·a_eff",
+          "latex": "b_f = b - n_b a_{eff},\\quad d_f = d - n_d a_{eff}"
+        },
+        {
+          "text": "M_f = 2.85·F_b·min(C_L, C_V)·b_f·d_f²/6 for glulam, 2.85·F_b·C_L·C_V for others",
+          "latex": "M_f = 2.85F_b\\min(C_L, C_V)\\frac{b_f d_f^2}{6}\\ \\text{(glulam; else } C_L C_V)"
+        },
+        {
+          "text": "V_f = 2.75·F_v·2/3·b_f·d_f, N_f = 2.85·F_t·b_f·d_f, P_f = 2.58·F_c·C_P·b_f·d_f",
+          "latex": "\\begin{aligned}V_f &= 2.75F_v\\tfrac23 b_f d_f,\\quad N_f = 2.85F_t b_f d_f\\\\ P_f &= 2.58F_c C_P b_f d_f\\end{aligned}"
+        },
+        {
+          "text": "C_L from 2.03·1.2·E_min·b_f²/(l_e·d_f) over 2.85·F_b, C_P from 2.03·0.822·E_min/(l/d)² over 2.58·F_c, with the equations of the NDS",
+          "latex": "\\begin{aligned}C_L&:\\ \\alpha = \\frac{2.03 \\cdot 1.2E_{min}b_f^2}{l_e d_f \\cdot 2.85F_b}\\\\ C_P&:\\ \\alpha = \\frac{2.03 \\cdot 0.822E_{min}}{(l/d)^2 \\cdot 2.58F_c}\\end{aligned}"
+        },
+        {
+          "text": "C = (1 + α)/(2·c) - √(((1 + α)/(2·c))² - α/c), c = 0.95 for beams, 0.8 sawn and 0.9 glulam for columns",
+          "latex": "C = \\frac{1+\\alpha}{2c} - \\sqrt{\\left(\\frac{1+\\alpha}{2c}\\right)^2 - \\frac{\\alpha}{c}}"
+        },
+        {
+          "text": "tension with bending: N_t/N_f + M/(2.85·F_b·C_V·S_f) ≤ 1 and (M/S_f - N_t/A_f)/(2.85·F_b·C_L) ≤ 1",
+          "latex": "\\frac{N_t}{N_f} + \\frac{M}{2.85F_b C_V S_f} \\le 1,\\quad \\frac{M/S_f - N_t/A_f}{2.85F_b C_L} \\le 1"
+        }
+      ],
+      "assumptions": [
+        "Standard fire of ASTM E119 or UL 263, and the wood is not protected.",
+        "The loads are those of allowable stress design, with their full value during the fire."
+      ],
+      "limitations": [
+        "Follows FDS 2024, which NDS 2024 chapter 16 matches for solid members. Values of LRFD do not fit here.",
+        "Sawn lumber and timbers, softwood glulam, LVL, PSL and LSL. Cross-laminated timber chars by layers and is not covered.",
+        "Glulam beams need extra outer tension laminations for 1 h and more, see 3.3 of the standard.",
+        "Compression across the grain at supports loses 1.5 times the char depth and is not checked. Connections need their own protection.",
+        "Compression with bending is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC FDS-2024, Fire Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "3.2, 3.3, Tables 3.3.1.2 and 3.3.2",
+          "url": "https://web-media.awc.org/wp-content/uploads/2023/11/17210021/AWC_FDS2024_with-Commentary_20240710_AWCWebsite.pdf",
+          "note": "Char depth, effective char depth, adjustment factors to average strength and design of exposed members. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-9006",
+        "mechanical/J-6701",
+        "mechanical/J-6703"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 20,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "published": 6,
+          "reject": 7
+        },
+        "file": "validation/mechanical/J-9013.yaml"
+      },
+      "name_zh": "美标外露木构件抗火（FDS）",
+      "keywords": [
+        "FDS",
+        "FDS 2024",
+        "AWC",
+        "fire resistance",
+        "char depth",
+        "effective char depth",
+        "exposed wood",
+        "heavy timber",
+        "glulam",
+        "beam",
+        "column",
+        "ASTM E119",
+        "NDS chapter 16",
+        "抗火",
+        "炭化深度",
+        "外露木构件",
+        "胶合木",
+        "美国木结构",
+        "NDS chapter 16 fire design",
+        "char depth 1.8 in one hour",
+        "mass timber fire resistance",
+        "exposed glulam beam fire rating",
+        "TR10 wood fire",
+        "heavy timber column fire",
+        "美标 木结构 抗火 炭化"
+      ],
+      "group": "timber-fire",
+      "slug": "j-9013-fds-exposed-timber",
+      "guidance": "The first hour costs 1.5 in of char and 1.8 in of strength per face. Slender members lose most, so a column that is well used before the fire often governs. A layer of gypsum board or wood adds time before charring starts.",
+      "updated": "2026-12-26T04:00:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-9013-V1"
     },
     {
       "id": "mechanical/J-9101",
@@ -926935,7 +929029,7 @@
           "description": "Axial clearance after the loss.",
           "unit": "um",
           "symbol": "G_a1",
-          "symbol_latex": "G_{\\mathrm{a1}}"
+          "symbol_latex": "G_{a1}"
         },
         {
           "name": "working_angle",
@@ -927049,7 +929143,7 @@
       "group": "rolling-bearings",
       "slug": "m-3011-bearing-contact-angle",
       "guidance": "Use this to see how much a shaft can move along its axis in a deep groove ball bearing, or what contact angle a clearance gives. A few micrometres of radial clearance already allow about ten times as much axial play. Take off what the press fit and a warm shaft cost.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-22T16:58:13+00:00",
       "changes": [
         {
           "version": "1.0.0",

@@ -405,3 +405,35 @@ def test_nds_group_action_tends_to_one_for_stiff_members():
     ]
     assert factors == sorted(factors)
     assert factors[-1] == pytest.approx(1.0, abs=1e-6)
+
+
+def test_sdpws_deflection_terms_match_beam_theory():
+    # A diaphragm is a beam with I = A*W**2/2 and shear stiffness G_a*W.
+    w, length, width, area, modulus, stiffness = 3.0, 20.0, 10.0, 6000.0, 11.0, 2.5
+    common = {"load": "wind", "nominal_shear": "20 kN/m", "length": f"{length} m", "width": f"{width} m"}
+    common |= {"chord_area": f"{area} mm**2", "modulus": f"{modulus} GPa", "stiffness": f"{stiffness} kN/mm"}
+    inertia = area * (width * 1e3) ** 2 / 2
+    long = length * 1e3
+    rigid = modulus * 1e3 * inertia
+    span = _run("J-8205", line_load=f"{w} kN/m", **common)
+    assert span["bending_part"] == pytest.approx(5 * w * long**4 / (384 * rigid), rel=1e-9)
+    assert span["shear_part"] == pytest.approx(w * long**2 / 8 / (stiffness * 1e3 * width * 1e3), rel=1e-9)
+    free = _run("J-8205", case="cantilever", line_load=f"{w} kN/m", **common)
+    assert free["bending_part"] == pytest.approx(w * long**4 / (8 * rigid), rel=1e-9)
+    end = _run("J-8205", case="cantilever_end", end_load="30 kN", **common)
+    assert end["bending_part"] == pytest.approx(30e3 * long**3 / (3 * rigid), rel=1e-9)
+
+
+def test_sdpws_perforated_wall_without_openings_equals_a_plain_wall():
+    wall = {"load": "seismic", "nominal_shear": "15 kN/m", "height": "2.5 m", "force": "10 kN"}
+    plain = _run("J-8204", length="5 m", **wall)
+    holes = _run("J-8206", wall_length="5 m", opening_area="0 m**2", segments=1, segment_length="5 m", **wall)
+    assert holes["design_shear"] == pytest.approx(plain["design_shear"], rel=1e-12)
+
+
+def test_fds_strength_falls_with_time():
+    beam = {"width": "200 mm", "depth": "400 mm", "bending_strength": "12 MPa", "beam_length": "6 m"}
+    strengths = [
+        _run("J-9013", time=f"{t} min", modulus_min="4000 MPa", **beam)["moment_strength"] for t in range(10, 121, 10)
+    ]
+    assert strengths == sorted(strengths, reverse=True)

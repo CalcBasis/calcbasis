@@ -1,0 +1,516 @@
+calculation: mechanical/J-8206
+cases:
+- id: J-8206-V1
+  title: Wall of 30 ft with a door and a window
+  kind: hand_calculation
+  source: C_o = 240/(3·50 + 8·20) = 0.774, V_r = 980/2·0.774·20 = 7587 lb.
+  inputs:
+    load: wind
+    nominal_shear: 14.3020248785 kN/m
+    height: 8 ft
+    wall_length: 30 ft
+    opening_area: 50 ft**2
+    segments: 4
+    segment_length: 5 ft
+    force: 22.2411080763 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.659013605
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 33.7490879
+        unit: kN
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 0.774193548
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 20.0
+        unit: ft
+        rel_tol: 1.0e-06
+      full_height_share:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_share:
+        value: 0.208333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_unit_shear:
+        value: 4.71261449
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_force:
+        value: 11.4912392
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8206-awc
+  title: 'AWC E3.3: 9231 lb and 3538 lb'
+  kind: published
+  source: 'AWC Example E3.3, as reported in the Tekla Tedds verification of perforated walls under wind: C_o = 0.78,
+    Σb_i = 18 ft, 1315 lb/ft, 5520 lb. The source does not print the lengths; nine parts of 3 ft give 18 ft and
+    the openings are set to give 0.78.'
+  inputs:
+    load: wind
+    nominal_shear: 19.1909823624 kN/m
+    height: 9 ft
+    wall_length: 40 ft
+    opening_area: 72.84615384615385 ft**2
+    segments: 9
+    segment_length: 3 ft
+    force: 24.5541833162 kN
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 18.0
+        unit: ft
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 0.78
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 41.0615337
+        unit: kN
+        rel_tol: 0.0002
+      end_force:
+        value: 15.7378081
+        unit: kN
+        rel_tol: 0.0002
+- id: J-8206-table-10-90
+  title: 'Table 4.3.5.6: 10% full height, 90% openings, 0.36'
+  kind: published
+  source: SDPWS 2027, Table 4.3.5.6. Printed to two decimals.
+  inputs:
+    load: wind
+    nominal_shear: 14.5939029372 kN/m
+    height: 8 ft
+    wall_length: 40 ft
+    opening_area: 288.0 ft**2
+    segments: 1
+    segment_length: 4.0 ft
+  expect:
+    no_warnings: true
+    results:
+      opening_factor:
+        value: 0.36
+        unit: '1'
+        rel_tol: 0.0099
+- id: J-8206-table-10-50
+  title: 'Table 4.3.5.6: 10% full height, 50% openings, 0.63'
+  kind: published
+  source: SDPWS 2027, Table 4.3.5.6. Printed to two decimals.
+  inputs:
+    load: wind
+    nominal_shear: 14.5939029372 kN/m
+    height: 8 ft
+    wall_length: 40 ft
+    opening_area: 160.0 ft**2
+    segments: 1
+    segment_length: 4.0 ft
+  expect:
+    no_warnings: true
+    results:
+      opening_factor:
+        value: 0.63
+        unit: '1'
+        rel_tol: 0.0099
+- id: J-8206-table-30-30
+  title: 'Table 4.3.5.6: 30% full height, 30% openings, 0.83'
+  kind: published
+  source: SDPWS 2027, Table 4.3.5.6. Printed to two decimals.
+  inputs:
+    load: wind
+    nominal_shear: 14.5939029372 kN/m
+    height: 8 ft
+    wall_length: 40 ft
+    opening_area: 96.0 ft**2
+    segments: 1
+    segment_length: 12.0 ft
+  expect:
+    no_warnings: true
+    results:
+      opening_factor:
+        value: 0.83
+        unit: '1'
+        rel_tol: 0.0099
+- id: J-8206-table-30-60
+  title: 'Table 4.3.5.6: 30% full height, 60% openings, 0.48'
+  kind: published
+  source: SDPWS 2027, Table 4.3.5.6. Printed to two decimals.
+  inputs:
+    load: wind
+    nominal_shear: 14.5939029372 kN/m
+    height: 8 ft
+    wall_length: 40 ft
+    opening_area: 192.0 ft**2
+    segments: 1
+    segment_length: 12.0 ft
+  expect:
+    no_warnings: true
+    results:
+      opening_factor:
+        value: 0.48
+        unit: '1'
+        rel_tol: 0.0099
+- id: J-8206-table-50-20
+  title: 'Table 4.3.5.6: 50% full height, 20% openings, 0.91'
+  kind: published
+  source: SDPWS 2027, Table 4.3.5.6. Printed to two decimals.
+  inputs:
+    load: wind
+    nominal_shear: 14.5939029372 kN/m
+    height: 8 ft
+    wall_length: 40 ft
+    opening_area: 64.0 ft**2
+    segments: 1
+    segment_length: 20.0 ft
+  expect:
+    no_warnings: true
+    results:
+      opening_factor:
+        value: 0.91
+        unit: '1'
+        rel_tol: 0.0099
+- id: J-8206-table-50-50
+  title: 'Table 4.3.5.6: 50% full height, 50% openings, 0.5'
+  kind: published
+  source: SDPWS 2027, Table 4.3.5.6. Printed to two decimals.
+  inputs:
+    load: wind
+    nominal_shear: 14.5939029372 kN/m
+    height: 8 ft
+    wall_length: 40 ft
+    opening_area: 160.0 ft**2
+    segments: 1
+    segment_length: 20.0 ft
+  expect:
+    no_warnings: true
+    results:
+      opening_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 0.0099
+- id: J-8206-table-70-30
+  title: 'Table 4.3.5.6: 70% full height, 30% openings, 0.63'
+  kind: published
+  source: SDPWS 2027, Table 4.3.5.6. Printed to two decimals.
+  inputs:
+    load: wind
+    nominal_shear: 14.5939029372 kN/m
+    height: 8 ft
+    wall_length: 40 ft
+    opening_area: 96.0 ft**2
+    segments: 1
+    segment_length: 28.0 ft
+  expect:
+    no_warnings: true
+    results:
+      opening_factor:
+        value: 0.63
+        unit: '1'
+        rel_tol: 0.0099
+- id: J-8206-table-90-10
+  title: 'Table 4.3.5.6: 90% full height, 10% openings, 0.83'
+  kind: published
+  source: SDPWS 2027, Table 4.3.5.6. Printed to two decimals.
+  inputs:
+    load: wind
+    nominal_shear: 14.5939029372 kN/m
+    height: 8 ft
+    wall_length: 40 ft
+    opening_area: 32.0 ft**2
+    segments: 1
+    segment_length: 36.0 ft
+  expect:
+    no_warnings: true
+    results:
+      opening_factor:
+        value: 0.83
+        unit: '1'
+        rel_tol: 0.0099
+- id: J-8206-mixed
+  title: Parts of three kinds of length ratio
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.3.5.6, 4.3.3.4,
+    4.3.6.4: h/b = 1.8 counts in full, 3.0 by 2·b/h.'
+  inputs:
+    load: seismic
+    method: LRFD
+    nominal_shear: 19.993647024 kN/m
+    height: 9 ft
+    wall_length: 32 ft
+    opening_area: 60 ft**2
+    segments: 2
+    segment_length: 5 ft
+    other_segments: 3
+    other_length: 3 ft
+    force: 17.792886461 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.44479927
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 40.0020586
+        unit: kN
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 0.820512821
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 16.0
+        unit: ft
+        rel_tol: 1.0e-06
+      full_height_share:
+        value: 0.59375
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_share:
+        value: 0.208333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_unit_shear:
+        value: 4.4465798
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_force:
+        value: 12.1978577
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8206-too-slim
+  title: Slim parts count for the sheathing only
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.3.5.6, 4.3.3.4,
+    4.3.6.4: h/b = 4.5 gives no length.'
+  inputs:
+    load: seismic
+    nominal_shear: 19.993647024 kN/m
+    height: 9 ft
+    wall_length: 32 ft
+    opening_area: 60 ft**2
+    segments: 3
+    segment_length: 5 ft
+    other_segments: 2
+    other_length: 2 ft
+    force: 13.3446648458 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.498175182
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 26.7870928
+        unit: kN
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 0.820512821
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 15.0
+        unit: ft
+        rel_tol: 1.0e-06
+      full_height_share:
+        value: 0.59375
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_share:
+        value: 0.208333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_unit_shear:
+        value: 3.55726384
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_force:
+        value: 9.75828617
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8206-low-openings
+  title: C_o stops at 1
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.3.5.6, 4.3.3.4,
+    4.3.6.4
+  inputs:
+    load: wind
+    nominal_shear: 14.3020248785 kN/m
+    height: 8 ft
+    wall_length: 30 ft
+    opening_area: 10 ft**2
+    segments: 2
+    segment_length: 8 ft
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_shear:
+        value: 34.8740575
+        unit: kN
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 16.0
+        unit: ft
+        rel_tol: 1.0e-06
+      full_height_share:
+        value: 0.533333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_share:
+        value: 0.0416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_unit_shear:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-06
+      end_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-8206-over
+  title: Overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.3.5.6, 4.3.3.4,
+    4.3.6.4
+  inputs:
+    load: wind
+    nominal_shear: 14.3020248785 kN/m
+    height: 8 ft
+    wall_length: 30 ft
+    opening_area: 50 ft**2
+    segments: 4
+    segment_length: 5 ft
+    force: 35.5857729221 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.05442177
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 33.7490879
+        unit: kN
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 0.774193548
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 20.0
+        unit: ft
+        rel_tol: 1.0e-06
+      full_height_share:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_share:
+        value: 0.208333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_unit_shear:
+        value: 7.54018318
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_force:
+        value: 18.3859827
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8206-tall
+  title: Higher than 20 ft
+  kind: reject
+  source: 4.3.2.3.
+  inputs:
+    load: wind
+    nominal_shear: 14.3020248785 kN/m
+    height: 21 ft
+    wall_length: 60 ft
+    opening_area: 50 ft**2
+    segments: 2
+    segment_length: 12 ft
+  expect_error: out_of_scope
+- id: J-8206-strong
+  title: Nominal value above 2435 lb/ft
+  kind: reject
+  source: 4.3.2.3.
+  inputs:
+    load: wind
+    nominal_shear: 37.9441476367 kN/m
+    height: 8 ft
+    wall_length: 30 ft
+    opening_area: 50 ft**2
+    segments: 4
+    segment_length: 5 ft
+  expect_error: out_of_scope
+- id: J-8206-parts
+  title: Parts longer than the wall
+  kind: reject
+  source: They do not fit.
+  inputs:
+    load: wind
+    nominal_shear: 14.3020248785 kN/m
+    height: 8 ft
+    wall_length: 18 ft
+    opening_area: 5 ft**2
+    segments: 4
+    segment_length: 5 ft
+  expect_error: out_of_scope
+- id: J-8206-openings
+  title: Openings that do not fit
+  kind: reject
+  source: Only 80 ft² are left.
+  inputs:
+    load: wind
+    nominal_shear: 14.3020248785 kN/m
+    height: 8 ft
+    wall_length: 30 ft
+    opening_area: 90 ft**2
+    segments: 4
+    segment_length: 5 ft
+  expect_error: out_of_scope
+- id: J-8206-none
+  title: All parts too slim
+  kind: reject
+  source: h/b = 4.
+  inputs:
+    load: wind
+    nominal_shear: 14.3020248785 kN/m
+    height: 8 ft
+    wall_length: 30 ft
+    opening_area: 50 ft**2
+    segments: 4
+    segment_length: 2 ft
+  expect_error: out_of_scope
+- id: J-8206-no-length
+  title: Other parts without a length
+  kind: reject
+  source: It is needed.
+  inputs:
+    load: wind
+    nominal_shear: 14.3020248785 kN/m
+    height: 8 ft
+    wall_length: 30 ft
+    opening_area: 50 ft**2
+    segments: 4
+    segment_length: 5 ft
+    other_segments: 2
+  expect_error: missing_input

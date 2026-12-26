@@ -49,6 +49,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'timber-step' | 'timber-two-steps' | 'timber-dowel' | 'timber-spacing' | 'timber-lag' | 'timber-tie-rod' | 'timber-splice-plate' | 'timber-web-plate'
   | 'timber-slot-plate' | 'timber-steel-side' | 'timber-nail-pull' | 'timber-staple' | 'timber-screw' | 'timber-hanger' | 'timber-block-shear'
   | 'timber-layers' | 'timber-bracing' | 'timber-diaphragm' | 'timber-wall-panels' | 'timber-wall-length' | 'timber-char' | 'timber-floor-point'
+  | 'timber-shear-wall'
   | 'timber-sloped-load' | 'timber-bolt-row' | 'timber-tear-out'
   | 'timber-grain-slope' | 'timber-grain-angle' | 'timber-beam-shapes' | 'timber-top-notch' | 'timber-box-column' | 'timber-spaced-column'
   | 'timber-rolling' | 'timber-clt-floor' | 'timber-floor-shear' | 'timber-floor-opening' | 'timber-wall-piers' | 'timber-wall-hold-down' | 'timber-wall-drift' | 'timber-wall-share' | 'timber-stud' | 'timber-truss-member' | 'timber-roof-batten' | 'timber-clt' | 'timber-deck' | 'timber-char-left' | 'timber-fire-member' | 'timber-storeys' | 'timber-joist-floor'
@@ -7252,6 +7253,31 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'timber-tear-out', title: 'Block that tears out between two rows',
     labels: { T: 'T', e: 'e_p', s: 's', r: 's_r', w: 'w' },
     caption: 'The wood shears along the rows and tears across the last bolts.',
+  },
+  'mechanical/J-8204': {
+    figure: 'timber-shear-wall', title: 'Wall with sheathed panels',
+    labels: { V: 'V', v: 'ν_r', h: 'h', b: 'b' },
+    caption: 'Nails at the edges of the panels carry the shear.',
+  },
+  'mechanical/J-8205': {
+    figure: 'timber-diaphragm', title: 'Floor or roof seen from above',
+    labels: { q: 'w', l: 'L', b: 'W', F: 'T', v: 'ν' },
+    caption: 'The chords carry tension and compression, the panels carry the shear to the walls.',
+  },
+  'mechanical/J-8206': {
+    figure: 'timber-wall-piers', title: 'Wall with a door and a window',
+    labels: { V: 'V', h: 'h', l: 'b_1', f: 'ν_max' },
+    caption: 'Only the full-height parts beside the openings count.',
+  },
+  'mechanical/J-8207': {
+    figure: 'timber-wall-hold-down', title: 'Shear wall held down at its ends',
+    labels: { V: 'V', h: 'h', B: 'b_eff', T: 'T_a', C: 'T', G: 'w_D' },
+    caption: 'The end on the side of the force lifts, the other end is pressed down.',
+  },
+  'mechanical/J-9013': {
+    figure: 'timber-fire-member', title: 'Section that is left after the fire',
+    labels: { b: 'b_f', h: 'd_f', M: 'M', N: 'P' },
+    caption: 'The char and the hot wood behind it carry nothing.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',
