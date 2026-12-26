@@ -1,0 +1,149 @@
+calculation: mechanical/J-1103
+cases:
+- id: J-1103-V1
+  title: Clay bricks in M5
+  kind: hand_calculation
+  source: 0.20 + 0.4·0.5 = 0.40 MPa.
+  inputs:
+    unit_material: clay
+    mortar: general
+    mortar_strength: 5 MPa
+    compressive_stress: 0.5 MPa
+    unit_strength: 15 MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 0.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      initial_strength_used:
+        value: 0.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 0.975
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1103-V2
+  title: Upright joints without mortar
+  kind: hand_calculation
+  source: 0.5·0.20 + 0.4·0.5 = 0.30 MPa.
+  inputs:
+    unit_material: clay
+    mortar: general
+    mortar_strength: 5 MPa
+    compressive_stress: 0.5 MPa
+    unit_strength: 15 MPa
+    joints: unfilled
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 0.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 0.675
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1103-V3
+  title: Shell bedding
+  kind: hand_calculation
+  source: 'Strips of 60 mm on a wall of 200 mm: 0.3·0.20 + 0.2 = 0.26 MPa.'
+  inputs:
+    unit_material: clay
+    mortar: general
+    mortar_strength: 5 MPa
+    compressive_stress: 0.5 MPa
+    unit_strength: 15 MPa
+    joints: shell_bedded
+    strip_width: 60 mm
+    wall_thickness: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 0.26
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1103-V4
+  title: Calcium silicate in thin layer mortar
+  kind: hand_calculation
+  source: 0.40 + 0.4·0.3 = 0.52 MPa.
+  inputs:
+    unit_material: calcium_silicate
+    mortar: thin_layer
+    compressive_stress: 0.3 MPa
+    unit_strength: 12 MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 0.52
+        unit: MPa
+        rel_tol: 1.0e-06
+      initial_strength_used:
+        value: 0.4
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1103-B1
+  title: Limit from the units
+  kind: boundary
+  source: '4 MPa units: 0.065·4 = 0.26 MPa.'
+  inputs:
+    unit_material: aerated_concrete
+    mortar: lightweight
+    compressive_stress: 0.8 MPa
+    unit_strength: 4 MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 0.26
+        unit: MPa
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 0.26
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1103-B2
+  title: Between two classes of mortar
+  kind: boundary
+  source: 9.5 MPa counts as M2.5 to M9.
+  inputs:
+    unit_material: clay
+    mortar: general
+    mortar_strength: 9.5 MPa
+    compressive_stress: 0 MPa
+    unit_strength: 15 MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 0.2
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1103-R1
+  title: Strips missing
+  kind: reject
+  source: Shell bedding needs its widths.
+  inputs:
+    unit_material: clay
+    mortar: general
+    mortar_strength: 5 MPa
+    compressive_stress: 0.5 MPa
+    unit_strength: 15 MPa
+    joints: shell_bedded
+  expect_error: missing_input
+- id: J-1103-R2
+  title: Mortar too weak
+  kind: reject
+  source: 0.5 MPa is below the table.
+  inputs:
+    unit_material: clay
+    mortar: general
+    mortar_strength: 0.5 MPa
+    compressive_stress: 0.5 MPa
+    unit_strength: 15 MPa
+  expect_error: out_of_scope

@@ -1,0 +1,219 @@
+calculation: mechanical/J-2402
+cases:
+- id: J-2402-V1
+  title: Beam on a brick wall
+  kind: hand_calculation
+  source: 1 m from the end; the limit 1.25 + 1000/4800 = 1.458 is not reached.
+  inputs:
+    force: 60 kN
+    bearing_length: 200 mm
+    bearing_depth: 150 mm
+    wall_thickness: 215 mm
+    load_height: 2.4 m
+    end_distance: 1000 mm
+    strength: 2 MPa
+    units: group_1
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.685714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 87.5
+        unit: kN
+        rel_tol: 1.0e-06
+      enhancement_factor:
+        value: 1.45833333
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_stress:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      spread_length:
+        value: 1585.64065
+        unit: mm
+        rel_tol: 1.0e-06
+      spread_load:
+        value: 37.8395951
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-2402-V2
+  title: Beam at the end of a wall
+  kind: hand_calculation
+  source: 'No help from the free side: at most 1.25.'
+  inputs:
+    force: 50 kN
+    bearing_length: 200 mm
+    bearing_depth: 150 mm
+    wall_thickness: 215 mm
+    load_height: 2.4 m
+    end_distance: 0 mm
+    strength: 2 MPa
+    units: group_1
+    far_distance: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+      enhancement_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_stress:
+        value: 1.66666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      spread_length:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spread_load:
+        value: 62.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-2402-V3
+  title: Hollow blocks, overloaded
+  kind: hand_calculation
+  source: The factor is 1.
+  inputs:
+    force: 80 kN
+    bearing_length: 200 mm
+    bearing_depth: 150 mm
+    wall_thickness: 215 mm
+    load_height: 2.4 m
+    end_distance: 1000 mm
+    strength: 2 MPa
+    units: other
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      enhancement_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_stress:
+        value: 2.66666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      spread_length:
+        value: 1585.64065
+        unit: mm
+        rel_tol: 1.0e-06
+      spread_load:
+        value: 50.4527934
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-2402-B1
+  title: Pier with the bearing over its full area
+  kind: boundary
+  source: 'The share counts with 0.45: 1.5 − 0.495 = 1.005.'
+  inputs:
+    force: 50 kN
+    bearing_length: 300 mm
+    bearing_depth: 215 mm
+    wall_thickness: 215 mm
+    load_height: 2.4 m
+    end_distance: 0 mm
+    strength: 2 MPa
+    units: group_1
+    far_distance: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      enhancement_factor:
+        value: 1.005
+        unit: '1'
+        rel_tol: 1.0e-06
+      spread_length:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2402-B2
+  title: Ends given the other way round
+  kind: boundary
+  source: The nearer end decides, whatever the order.
+  inputs:
+    force: 60 kN
+    bearing_length: 200 mm
+    bearing_depth: 150 mm
+    wall_thickness: 215 mm
+    load_height: 2.4 m
+    end_distance: 3000 mm
+    strength: 2 MPa
+    units: group_1
+    far_distance: 1000 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.685714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 87.5
+        unit: kN
+        rel_tol: 1.0e-06
+      enhancement_factor:
+        value: 1.45833333
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_stress:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      spread_length:
+        value: 1585.64065
+        unit: mm
+        rel_tol: 1.0e-06
+      spread_load:
+        value: 37.8395951
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-2402-R1
+  title: Load too far off centre
+  kind: reject
+  source: 60 mm is more than 215/4.
+  inputs:
+    force: 60 kN
+    bearing_length: 200 mm
+    bearing_depth: 150 mm
+    wall_thickness: 215 mm
+    load_height: 2.4 m
+    end_distance: 1000 mm
+    strength: 2 MPa
+    units: group_1
+    eccentricity: 60 mm
+  expect_error: out_of_scope
+- id: J-2402-R2
+  title: Bearing deeper than the wall
+  kind: reject
+  source: 250 mm on 215 mm.
+  inputs:
+    force: 60 kN
+    bearing_length: 200 mm
+    bearing_depth: 250 mm
+    wall_thickness: 215 mm
+    load_height: 2.4 m
+    end_distance: 1000 mm
+    strength: 2 MPa
+    units: group_1
+  expect_error: out_of_scope

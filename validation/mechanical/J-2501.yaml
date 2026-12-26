@@ -1,0 +1,227 @@
+calculation: mechanical/J-2501
+cases:
+- id: J-2501-V1
+  title: SP 20, Example 7
+  kind: published
+  source: 39 kN/m at 50.7 mm on 220 mm. The handbook finds 178 mm in compression, 0.44 MPa and k_s = 0.59.
+  inputs:
+    load: 39 kN
+    length: 1000 mm
+    thickness: 220 mm
+    eccentricity: 50.7 mm
+    slenderness: 16
+    mortar: M1
+    unit_strength: 7.5 MPa
+  expect:
+    no_warnings: true
+    results:
+      compressive_stress:
+        value: 0.44
+        unit: MPa
+        rel_tol: 0.005
+      compressed_thickness:
+        value: 177.9
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_reduction_factor:
+        value: 0.59
+        unit: '1'
+        rel_tol: 0.005
+- id: J-2501-V2
+  title: SP 20, Example 3
+  kind: published
+  source: 71.5 kN/m on 190 mm, slenderness 12.3, modular bricks of 5 MPa in M3. The handbook finds 0.376 MPa and
+    k_s = 0.83.
+  inputs:
+    load: 286 kN
+    length: 4000 mm
+    thickness: 190 mm
+    slenderness: 12.3
+    mortar: M3
+    unit_strength: 5 MPa
+    unit_shape: 1.0
+  expect:
+    no_warnings: true
+    results:
+      compressive_stress:
+        value: 0.376
+        unit: MPa
+        rel_tol: 0.002
+      stress_reduction_factor:
+        value: 0.83
+        unit: '1'
+        rel_tol: 0.002
+      shape_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.920756196
+        unit: '1'
+        rel_tol: 0.004
+- id: J-2501-V3
+  title: SP 20, Example 4
+  kind: published
+  source: 44 kN on 600 by 190 mm. The handbook finds 0.386 MPa and k_a = 0.87. It reads k_s = 0.665 at a slenderness
+    of 19.8, but its own table gives 0.625, which is used here.
+  inputs:
+    load: 44 kN
+    length: 600 mm
+    thickness: 190 mm
+    slenderness: 19.8
+    mortar: M1
+    unit_strength: 7.5 MPa
+    unit_shape: 1.0
+  expect:
+    warnings:
+    - slender_column
+    results:
+      compressive_stress:
+        value: 0.386
+        unit: MPa
+        rel_tol: 0.002
+      area_factor:
+        value: 0.87
+        unit: '1'
+        rel_tol: 0.002
+      stress_reduction_factor:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2501-V4
+  title: Load inside the middle third
+  kind: hand_calculation
+  source: 'e = t/12, slenderness 10: 0.5 MPa·(1 + 0.5) against 1.25·0.96·0.87.'
+  inputs:
+    load: 400 kN
+    length: 4000 mm
+    thickness: 240 mm
+    eccentricity: 20 mm
+    slenderness: 10
+    mortar: M1
+    unit_strength: 10 MPa
+  expect:
+    no_warnings: true
+    results:
+      compressive_stress:
+        value: 0.625
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 1.044
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.598659004
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 668.16
+        unit: kN
+        rel_tol: 1.0e-06
+      compressed_thickness:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2501-B1
+  title: Load just at t/24
+  kind: boundary
+  source: No bending stress and no increase.
+  inputs:
+    load: 400 kN
+    length: 4000 mm
+    thickness: 240 mm
+    eccentricity: 10 mm
+    slenderness: 10
+    mortar: M1
+    unit_strength: 10 MPa
+  expect:
+    no_warnings: true
+    results:
+      compressive_stress:
+        value: 0.416666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 0.8448
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-2501-B2
+  title: Load at t/6
+  kind: boundary
+  source: 'The stress at the other edge is zero: twice the mean stress.'
+  inputs:
+    load: 400 kN
+    length: 4000 mm
+    thickness: 240 mm
+    eccentricity: 40 mm
+    slenderness: 10
+    mortar: M1
+    unit_strength: 10 MPa
+  expect:
+    no_warnings: true
+    results:
+      compressive_stress:
+        value: 0.833333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 1.02
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressed_thickness:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2501-B3
+  title: Too much load
+  kind: boundary
+  source: Twice the capacity of 0.96·0.8 MN.
+  inputs:
+    load: 1536 kN
+    length: 4000 mm
+    thickness: 200 mm
+    slenderness: 6
+    mortar: M1
+    unit_strength: 10 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 768.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2501-R1
+  title: Load near the edge
+  kind: reject
+  source: e = 0.4 t.
+  inputs:
+    load: 40 kN
+    length: 1000 mm
+    thickness: 200 mm
+    eccentricity: 80 mm
+    slenderness: 10
+    mortar: M1
+    unit_strength: 10 MPa
+  expect_error: out_of_scope
+- id: J-2501-R2
+  title: Too slender
+  kind: reject
+  source: 30 is above 27.
+  inputs:
+    load: 40 kN
+    length: 1000 mm
+    thickness: 200 mm
+    slenderness: 30
+    mortar: M1
+    unit_strength: 10 MPa
+  expect_error: out_of_scope

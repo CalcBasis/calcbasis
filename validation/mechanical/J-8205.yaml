@@ -1,0 +1,573 @@
+calculation: mechanical/J-8205
+cases:
+- id: J-8205-V1
+  title: Roof of 80 ft by 40 ft in wind
+  kind: hand_calculation
+  source: ν = 200·80/80 = 200 lb/ft, T = 200·80²/320 = 4000 lb, shear part 0.25·200·80/14000 = 0.2857 in.
+  inputs:
+    load: wind
+    case: span
+    line_load: 2.91878058744 kN/m
+    length: 80 ft
+    width: 40 ft
+    nominal_shear: 8.75634176232 kN/m
+    stiffness: 2.45177571781 kN/mm
+    modulus: 1600000.0 psi
+    chord_area: 10.5 in**2
+    splice_slip: 0.03 in
+    splice_distances: 160 ft
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.440952381
+        unit: in
+        rel_tol: 1.0e-06
+      unit_shear:
+        value: 2.91878059
+        unit: kN/m
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 4.37817088
+        unit: kN/m
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 17.7928865
+        unit: kN
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.0952380952
+        unit: in
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 0.285714286
+        unit: in
+        rel_tol: 1.0e-06
+      splice_part:
+        value: 0.06
+        unit: in
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8205-apa
+  title: 'APA example: 413 lb/ft and 19814 lb'
+  kind: published
+  source: 'APA, Designing Engineered Wood Diaphragm Systems (handout): 516 lb/ft on 192 ft by 120 ft. Only the forces
+    are published.'
+  inputs:
+    load: wind
+    case: span
+    line_load: 7.5304539156 kN/m
+    length: 192 ft
+    width: 120 ft
+    nominal_shear: 14.5939029372 kN/m
+    stiffness: 3.50253673973 kN/mm
+    modulus: 1600000.0 psi
+    chord_area: 20 in**2
+  expect:
+    no_warnings: true
+    results:
+      unit_shear:
+        value: 6.02728191
+        unit: kN/m
+        rel_tol: 0.002
+      chord_force:
+        value: 88.1370631
+        unit: kN
+        rel_tol: 0.0002
+- id: J-8205-apa-across
+  title: 'APA example across: 164 lb/ft and 4922 lb'
+  kind: published
+  source: 'APA, Designing Engineered Wood Diaphragm Systems (handout): 525 lb/ft on 120 ft by 192 ft. Only the forces
+    are published.'
+  inputs:
+    load: wind
+    case: span
+    line_load: 7.66179904203 kN/m
+    length: 120 ft
+    width: 192 ft
+    nominal_shear: 14.5939029372 kN/m
+    stiffness: 3.50253673973 kN/mm
+    modulus: 1600000.0 psi
+    chord_area: 20 in**2
+  expect:
+    no_warnings: true
+    results:
+      unit_shear:
+        value: 2.39340008
+        unit: kN/m
+        rel_tol: 0.002
+      chord_force:
+        value: 21.8941468
+        unit: kN
+        rel_tol: 0.0002
+- id: J-8205-woodworks
+  title: 'WoodWorks cantilever of 35 ft: 0.267 in'
+  kind: published
+  source: 'WoodWorks, Design Example of a Cantilever Wood Diaphragm (July 2026), 7.5: 236 lb/ft, 0.0271 + 0.165
+    + 0.075 in.'
+  inputs:
+    load: seismic
+    case: cantilever
+    line_load: 3.93618410649 kN/m
+    length: 35 ft
+    width: 40 ft
+    nominal_shear: 10.215732056 kN/m
+    stiffness: 4.37817092466 kN/mm
+    modulus: 1700000.0 psi
+    chord_area: 16.5 in**2
+    splice_slip: 0.001 in
+    splice_distances: 2992 ft
+  expect:
+    no_warnings: true
+    results:
+      unit_shear:
+        value: 3.44416109
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.0271
+        unit: in
+        rel_tol: 0.003
+      shear_part:
+        value: 0.165
+        unit: in
+        rel_tol: 0.002
+      splice_part:
+        value: 0.075
+        unit: in
+        rel_tol: 0.004
+      deflection:
+        value: 0.267
+        unit: in
+        rel_tol: 0.003
+- id: J-8205-cantilever
+  title: Cantilever with light framing
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.2.2, 4.2.3, Table
+    4.2.3
+  inputs:
+    load: seismic
+    method: LRFD
+    case: cantilever
+    line_load: 2.18908544058 kN/m
+    length: 20 ft
+    width: 30 ft
+    nominal_shear: 11.6751223498 kN/m
+    gravity: 0.43
+    stiffness: 3.15228306576 kN/mm
+    modulus: 1500000.0 psi
+    chord_area: 12 in**2
+    splice_slip: 0.02 in
+    splice_distances: 30 ft
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.268817204
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.08
+        unit: in
+        rel_tol: 1.0e-06
+      unit_shear:
+        value: 1.45939029
+        unit: kN/m
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 5.42893189
+        unit: kN/m
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 4.44822162
+        unit: kN
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.00444444444
+        unit: in
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 0.0555555556
+        unit: in
+        rel_tol: 1.0e-06
+      splice_part:
+        value: 0.02
+        unit: in
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8205-end-load
+  title: Cantilever with a load at its end
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.2.2, 4.2.3, Table
+    4.2.3
+  inputs:
+    load: seismic
+    case: cantilever_end
+    system: panels_unblocked
+    end_load: 17.792886461 kN
+    length: 18 ft
+    width: 24 ft
+    nominal_shear: 9.34009787981 kN/m
+    stiffness: 2.6269025548 kN/mm
+    modulus: 1600000.0 psi
+    chord_area: 10.5 in**2
+    splice_slip: 0.02 in
+    splice_distances: 24 ft
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.729166667
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.239285714
+        unit: in
+        rel_tol: 1.0e-06
+      unit_shear:
+        value: 2.43231716
+        unit: kN/m
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 3.33574924
+        unit: kN/m
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 13.3446648
+        unit: kN
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.0192857143
+        unit: in
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 0.2
+        unit: in
+        rel_tol: 1.0e-06
+      splice_part:
+        value: 0.02
+        unit: in
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8205-boards
+  title: Floor of diagonal boards
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.2.2, 4.2.3, Table
+    4.2.3
+  inputs:
+    load: seismic
+    case: span
+    system: diagonal_lumber
+    line_load: 2.18908544058 kN/m
+    length: 60 ft
+    width: 30 ft
+    nominal_shear: 8.75634176232 kN/m
+    gravity: 0.42
+    stiffness: 1.05076102192 kN/mm
+    modulus: 1400000.0 psi
+    chord_area: 8.25 in**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.433441558
+        unit: in
+        rel_tol: 1.0e-06
+      unit_shear:
+        value: 2.18908544
+        unit: kN/m
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 3.12726492
+        unit: kN/m
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 10.0084986
+        unit: kN
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.0584415584
+        unit: in
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 0.375
+        unit: in
+        rel_tol: 1.0e-06
+      splice_part:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+      aspect_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8205-overhang
+  title: Overhang of 6 ft that is narrow
+  kind: boundary
+  source: Exception of 4.2.6.1. Worked out in Python apart from the engine, from the printed equations of SDPWS
+    2027, 4.2.2, 4.2.3, Table 4.2.3
+  inputs:
+    load: seismic
+    case: cantilever
+    line_load: 0.437817088116 kN/m
+    length: 6 ft
+    width: 3 ft
+    nominal_shear: 8.75634176232 kN/m
+    stiffness: 2.45177571781 kN/mm
+    modulus: 1600000.0 psi
+    chord_area: 8.25 in**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.28
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.013838961
+        unit: in
+        rel_tol: 1.0e-06
+      unit_shear:
+        value: 0.875634176
+        unit: kN/m
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 3.12726492
+        unit: kN/m
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 0.800679891
+        unit: kN
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.000981818182
+        unit: in
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 0.0128571429
+        unit: in
+        rel_tol: 1.0e-06
+      splice_part:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+      aspect_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8205-wind-cantilever
+  title: Cantilever of L/W = 2 in wind
+  kind: boundary
+  source: The limit of 1.5 is for earthquakes. Worked out in Python apart from the engine, from the printed equations
+    of SDPWS 2027, 4.2.2, 4.2.3, Table 4.2.3
+  inputs:
+    load: wind
+    case: cantilever
+    line_load: 0.875634176232 kN/m
+    length: 40 ft
+    width: 20 ft
+    nominal_shear: 13.1345126435 kN/m
+    stiffness: 2.45177571781 kN/mm
+    modulus: 1600000.0 psi
+    chord_area: 16.5 in**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.266666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.215064935
+        unit: in
+        rel_tol: 1.0e-06
+      unit_shear:
+        value: 1.75126835
+        unit: kN/m
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 6.56725632
+        unit: kN/m
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 10.6757319
+        unit: kN
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.0436363636
+        unit: in
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 0.171428571
+        unit: in
+        rel_tol: 1.0e-06
+      splice_part:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+      aspect_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8205-over
+  title: Overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.2.2, 4.2.3, Table
+    4.2.3
+  inputs:
+    load: seismic
+    case: span
+    line_load: 2.91878058744 kN/m
+    length: 80 ft
+    width: 40 ft
+    nominal_shear: 5.83756117488 kN/m
+    stiffness: 2.45177571781 kN/mm
+    modulus: 1600000.0 psi
+    chord_area: 10.5 in**2
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.380952381
+        unit: in
+        rel_tol: 1.0e-06
+      unit_shear:
+        value: 2.91878059
+        unit: kN/m
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 2.08484328
+        unit: kN/m
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 17.7928865
+        unit: kN
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.0952380952
+        unit: in
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 0.285714286
+        unit: in
+        rel_tol: 1.0e-06
+      splice_part:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+      aspect_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8205-long
+  title: L/W above 4
+  kind: reject
+  source: Table 4.2.2.
+  inputs:
+    load: wind
+    case: span
+    line_load: 0.72969514686 kN/m
+    length: 90 ft
+    width: 20 ft
+    nominal_shear: 8.75634176232 kN/m
+    stiffness: 2.45177571781 kN/mm
+    modulus: 1600000.0 psi
+    chord_area: 10 in**2
+  expect_error: out_of_scope
+- id: J-8205-open-narrow
+  title: Open front with L/W above 1.5
+  kind: reject
+  source: 4.2.6.1.
+  inputs:
+    load: seismic
+    case: cantilever
+    line_load: 0.72969514686 kN/m
+    length: 32 ft
+    width: 20 ft
+    nominal_shear: 8.75634176232 kN/m
+    stiffness: 2.45177571781 kN/mm
+    modulus: 1600000.0 psi
+    chord_area: 10 in**2
+  expect_error: out_of_scope
+- id: J-8205-open-deep
+  title: Open front deeper than 35 ft
+  kind: reject
+  source: 4.2.6.1.
+  inputs:
+    load: seismic
+    case: cantilever
+    line_load: 0.72969514686 kN/m
+    length: 36 ft
+    width: 40 ft
+    nominal_shear: 8.75634176232 kN/m
+    stiffness: 2.45177571781 kN/mm
+    modulus: 1600000.0 psi
+    chord_area: 10 in**2
+  expect_error: out_of_scope
+- id: J-8205-open-boards
+  title: Open front with straight boards
+  kind: reject
+  source: 4.2.6.1.
+  inputs:
+    load: seismic
+    case: cantilever
+    system: horizontal_lumber
+    line_load: 0.72969514686 kN/m
+    length: 20 ft
+    width: 40 ft
+    nominal_shear: 1.45939029372 kN/m
+    stiffness: 0.350253673973 kN/mm
+    modulus: 1600000.0 psi
+    chord_area: 10 in**2
+  expect_error: out_of_scope
+- id: J-8205-no-load
+  title: Span without its load
+  kind: reject
+  source: It is needed.
+  inputs:
+    load: wind
+    case: span
+    length: 80 ft
+    width: 40 ft
+    nominal_shear: 8.75634176232 kN/m
+    stiffness: 2.45177571781 kN/mm
+    modulus: 1600000.0 psi
+    chord_area: 10.5 in**2
+  expect_error: missing_input
+- id: J-8205-no-end-load
+  title: Load at the end not given
+  kind: reject
+  source: It is needed.
+  inputs:
+    load: wind
+    case: cantilever_end
+    line_load: 2.91878058744 kN/m
+    length: 80 ft
+    width: 40 ft
+    nominal_shear: 8.75634176232 kN/m
+    stiffness: 2.45177571781 kN/mm
+    modulus: 1600000.0 psi
+    chord_area: 10.5 in**2
+  expect_error: missing_input

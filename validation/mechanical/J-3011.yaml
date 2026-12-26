@@ -1,0 +1,145 @@
+calculation: mechanical/J-3011
+cases:
+- id: J-3011-V1
+  title: Canopy of 1 m above a door of 1.5 m
+  kind: hand_calculation
+  source: 't = 240 mm: x_0 = 0.13·240 = 31.2 mm. Area of the masonry summed over its height.'
+  inputs:
+    projection: 1 m
+    canopy_width: 2 m
+    area_load: 4 kN/m**2
+    tip_load: 1 kN
+    wall_thickness: 240 mm
+    beam_depth: 240 mm
+    clear_span: 1.5 m
+    beam_length: 2.5 m
+    wall_height: 6 m
+    wall_weight: 5.24 kN/m**2
+  expect:
+    no_warnings: true
+    results:
+      overturning_moment:
+        value: 5.2808
+        unit: kN*m
+        rel_tol: 1.0e-06
+      resisting_moment:
+        value: 8.7246
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.605277033
+        unit: '1'
+        rel_tol: 1.0e-05
+      wall_area:
+        value: 23.4375
+        unit: m**2
+        rel_tol: 1.0e-05
+      tipping_distance:
+        value: 31.2
+        unit: mm
+        rel_tol: 1.0e-06
+      spread:
+        value: 0.75
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-3011-V2
+  title: Low wall with a window, overloaded
+  kind: hand_calculation
+  source: 2 m of masonry less a window of 1.8 m².
+  inputs:
+    projection: 1.2 m
+    canopy_width: 2.4 m
+    area_load: 4.5 kN/m**2
+    tip_load: 1 kN
+    wall_thickness: 370 mm
+    beam_depth: 300 mm
+    clear_span: 1.8 m
+    beam_length: 2.8 m
+    wall_height: 2 m
+    wall_weight: 7.6 kN/m**2
+    opening_area: 1.8 m**2
+    floor_load: 5 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      overturning_moment:
+        value: 9.647476
+        unit: kN*m
+        rel_tol: 1.0e-06
+      resisting_moment:
+        value: 6.03279968
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.59917062
+        unit: '1'
+        rel_tol: 1.0e-05
+      wall_area:
+        value: 6.59
+        unit: m**2
+        rel_tol: 1.0e-05
+      tipping_distance:
+        value: 48.1
+        unit: mm
+        rel_tol: 1.0e-06
+      spread:
+        value: 0.9
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-3011-B1
+  title: Wall lower than half the door
+  kind: boundary
+  source: The spread ends at the top of the wall, at 0.5 m.
+  inputs:
+    projection: 0.3 m
+    canopy_width: 1 m
+    area_load: 3 kN/m**2
+    wall_thickness: 370 mm
+    beam_depth: 150 mm
+    clear_span: 1.2 m
+    beam_length: 1.7 m
+    wall_height: 0.5 m
+    wall_weight: 7.6 kN/m**2
+  expect:
+    no_warnings: true
+    results:
+      overturning_moment:
+        value: 0.1755
+        unit: kN*m
+        rel_tol: 1.0e-06
+      resisting_moment:
+        value: 0.93632
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.187435919
+        unit: '1'
+        rel_tol: 1.0e-05
+      wall_area:
+        value: 1.1
+        unit: m**2
+        rel_tol: 1.0e-05
+      tipping_distance:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spread:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-3011-R1
+  title: Beam as long as the door is wide
+  kind: reject
+  source: It would have no bearing.
+  inputs:
+    projection: 1 m
+    canopy_width: 2 m
+    area_load: 4 kN/m**2
+    wall_thickness: 240 mm
+    beam_depth: 240 mm
+    clear_span: 1.5 m
+    beam_length: 1.5 m
+    wall_height: 6 m
+    wall_weight: 5.24 kN/m**2
+  expect_error: invalid_value

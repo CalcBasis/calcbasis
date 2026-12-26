@@ -1,0 +1,65 @@
+calculation: mechanical/J-7104
+cases:
+- id: J-7104-V1
+  title: Web with 9 kN in service
+  kind: hand_calculation
+  source: 1.3·10000 = 13 kN.
+  inputs:
+    force: 9 kN
+    plate_area: 10000 mm**2
+    slip_strength: 1.3 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.692307692
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 13.0
+        unit: kN
+        rel_tol: 1.0e-06
+      required_area:
+        value: 6923.07692
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-7104-B1
+  title: Exactly at the limit
+  kind: boundary
+  source: 13 kN.
+  inputs:
+    force: 13 kN
+    plate_area: 10000 mm**2
+    slip_strength: 1.3 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7104-B2
+  title: Too much force
+  kind: boundary
+  source: 15 kN.
+  inputs:
+    force: 15 kN
+    plate_area: 10000 mm**2
+    slip_strength: 1.3 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.15384615
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7104-R1
+  title: No area
+  kind: reject
+  source: It must be positive.
+  inputs:
+    force: 9 kN
+    plate_area: 0 mm**2
+    slip_strength: 1.3 MPa
+  expect_error: out_of_scope

@@ -1,0 +1,235 @@
+calculation: mechanical/J-6002
+cases:
+- id: J-6002-V1
+  title: Post of TC13B, 150 by 150 mm, 3 m
+  kind: hand_calculation
+  source: 'λ = 69.3: φ = 1/(1 + 4800/4234).'
+  inputs:
+    wood: other_sawn
+    force: 100 kN
+    width: 150 mm
+    depth: 150 mm
+    effective_length_depth: 3 m
+    effective_length_width: 3 m
+    compressive_strength: 10 MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 69.2820323
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_width:
+        value: 0.468677444
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 105.452425
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.94829493
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 0.444444444
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6002-V2
+  title: Log of 200 mm, 4 m, TC17
+  kind: cross_check
+  source: λ = 80 is above 75. The commentary gives φ = 3000/λ² for this group.
+  inputs:
+    wood: strong
+    force: 100 kN
+    section: circle
+    width: 200 mm
+    effective_length_depth: 4 m
+    effective_length_width: 4 m
+    compressive_strength: 15 MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_width:
+        value: 0.46875
+        unit: '1'
+        rel_tol: 0.002
+- id: J-6002-V3
+  title: Slender post of TC11
+  kind: cross_check
+  source: λ = 103.9 is above 91. The commentary gives φ = 2800/λ².
+  inputs:
+    wood: other_sawn
+    force: 50 kN
+    width: 120 mm
+    depth: 150 mm
+    effective_length_depth: 3 m
+    effective_length_width: 3.6 m
+    compressive_strength: 10 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      slenderness:
+        value: 103.923048
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_width:
+        value: 0.259259259
+        unit: '1'
+        rel_tol: 0.006
+- id: J-6002-V4
+  title: Glulam with E_k = 9000 and f_ck = 20 MPa
+  kind: hand_calculation
+  source: λ = 60.6 is below 3.45·√472.5 = 75.
+  inputs:
+    wood: glulam
+    force: 300 kN
+    width: 200 mm
+    depth: 300 mm
+    effective_length_depth: 3.5 m
+    effective_length_width: 3.5 m
+    compressive_strength: 16.9 MPa
+    compressive_strength_k: 20 MPa
+    modulus_k: 9000 MPa
+  expect:
+    no_warnings: true
+    results:
+      factor_width:
+        value: 0.824018712
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 835.554974
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_depth:
+        value: 0.913310709
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6002-V5
+  title: Notch inside the section
+  kind: hand_calculation
+  source: A_0 = 0.9·A and 17000 mm² net.
+  inputs:
+    wood: other_sawn
+    force: 90 kN
+    width: 150 mm
+    depth: 150 mm
+    effective_length_depth: 3 m
+    effective_length_width: 3 m
+    compressive_strength: 10 MPa
+    notch: inside
+    net_area: 17000 mm**2
+  expect:
+    no_warnings: true
+    results:
+      stability_utilization:
+        value: 0.94829493
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 0.529411765
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6002-V6
+  title: Notches on both edges
+  kind: hand_calculation
+  source: A_0 is the net area.
+  inputs:
+    wood: other_sawn
+    force: 70 kN
+    width: 150 mm
+    depth: 150 mm
+    effective_length_depth: 3 m
+    effective_length_width: 3 m
+    compressive_strength: 10 MPa
+    notch: edges
+    net_area: 17000 mm**2
+  expect:
+    no_warnings: true
+    results:
+      stability_utilization:
+        value: 0.878567362
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6002-B1
+  title: Short block with a deep hole
+  kind: boundary
+  source: Strength governs.
+  inputs:
+    wood: other_sawn
+    force: 100 kN
+    width: 150 mm
+    depth: 150 mm
+    effective_length_depth: 0.3 m
+    effective_length_width: 0.3 m
+    compressive_strength: 10 MPa
+    net_area: 10000 mm**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6002-B2
+  title: Too slender and overloaded
+  kind: boundary
+  source: λ = 138.6.
+  inputs:
+    wood: other_sawn
+    force: 100 kN
+    width: 150 mm
+    depth: 150 mm
+    effective_length_depth: 3 m
+    effective_length_width: 6 m
+    compressive_strength: 10 MPa
+  expect:
+    warnings:
+    - overloaded
+    - slender
+    results:
+      slenderness:
+        value: 138.564065
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 3.03371029
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6002-R1
+  title: Glulam without its modulus
+  kind: reject
+  source: E_k and f_ck are needed.
+  inputs:
+    wood: glulam
+    force: 100 kN
+    width: 150 mm
+    depth: 150 mm
+    effective_length_depth: 3 m
+    effective_length_width: 3 m
+    compressive_strength: 10 MPa
+  expect_error: missing_input
+- id: J-6002-R2
+  title: Net area too large
+  kind: reject
+  source: Above the section.
+  inputs:
+    wood: other_sawn
+    force: 100 kN
+    width: 150 mm
+    depth: 150 mm
+    effective_length_depth: 3 m
+    effective_length_width: 3 m
+    compressive_strength: 10 MPa
+    net_area: 30000 mm**2
+  expect_error: out_of_scope

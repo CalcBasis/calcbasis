@@ -1,0 +1,165 @@
+calculation: mechanical/J-6607
+cases:
+- id: J-6607-V1
+  title: Top chord 100 mm x 150 mm, 30 kN and 1.5 kN·m
+  kind: hand_calculation
+  source: 2/5 + 4/12 = 0.4 + 0.3333 = 0.7333.
+  inputs:
+    action: compression
+    force: 30 kN
+    moment: 1.5 kN*m
+    width: 100 mm
+    depth: 150 mm
+    bending_strength: 12 MPa
+    axial_strength: 5 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.733333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 4.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6607-tie
+  title: Tie with holes
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.7
+  inputs:
+    action: tension
+    force: 40 kN
+    moment: 0.8 kN*m
+    width: 75 mm
+    depth: 150 mm
+    net_area: 9000 mm**2
+    bending_strength: 12 MPa
+    axial_strength: 12 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.607407407
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 0.37037037
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.237037037
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 4.44444444
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 2.84444444
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6607-purlin
+  title: Purlin on a slope
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.7 and 7.5.9.5
+  inputs:
+    action: none
+    moment: 1.8 kN*m
+    moment_weak: 0.4 kN*m
+    width: 75 mm
+    depth: 150 mm
+    bending_strength: 12 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.77037037
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      bending_part:
+        value: 0.77037037
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      bending_stress:
+        value: 9.24444444
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6607-over
+  title: Overloaded in both directions
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.7
+  inputs:
+    action: compression
+    force: 40 kN
+    moment: 2.5 kN*m
+    moment_weak: 0.5 kN*m
+    width: 100 mm
+    depth: 150 mm
+    bending_strength: 12 MPa
+    axial_strength: 5 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.25555556
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 0.533333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.722222222
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 2.66666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 8.66666667
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6607-nothing
+  title: No load
+  kind: reject
+  source: A force or a moment is needed.
+  inputs:
+    action: compression
+    width: 100 mm
+    depth: 150 mm
+    bending_strength: 12 MPa
+  expect_error: missing_input
+- id: J-6607-no-strength
+  title: Force without its stress
+  kind: reject
+  source: The axial stress is needed.
+  inputs:
+    action: tension
+    force: 10 kN
+    width: 100 mm
+    depth: 150 mm
+    bending_strength: 12 MPa
+  expect_error: missing_input

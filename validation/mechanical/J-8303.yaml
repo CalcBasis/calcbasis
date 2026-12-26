@@ -1,0 +1,189 @@
+calculation: mechanical/J-8303
+cases:
+- id: J-8303-V1
+  title: Three layers of 40 mm over 4 m, 3 kN/m²
+  kind: hand_calculation
+  source: w = 5 · 3 · 4000⁴/(384 · 1.38667e12) = 7.21 mm, limit 16 mm.
+  inputs:
+    layers:
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 0
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    load: 3 kN/m**2
+    span: 4 m
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 7.21153846
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.450721154
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 1386.66667
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      longest_span:
+        value: 5.21703813
+        unit: m
+        rel_tol: 1.0e-06
+      panel_depth:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8303-five-layers
+  title: Five layers over 5 m, l/400
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 Annex G
+  inputs:
+    layers:
+    - thickness: 35 mm
+      along: 1
+      modulus: 11000 MPa
+    - thickness: 30 mm
+      along: 0
+      modulus: 8000 MPa
+    - thickness: 35 mm
+      along: 1
+      modulus: 9000 MPa
+    - thickness: 30 mm
+      along: 0
+      modulus: 8000 MPa
+    - thickness: 35 mm
+      along: 1
+      modulus: 11000 MPa
+    load: 4 kN/m**2
+    span: 5 m
+    limit_ratio: 400
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 9.67657031
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.774125625
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 3364.01042
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      longest_span:
+        value: 5.44543849
+        unit: m
+        rel_tol: 1.0e-06
+      panel_depth:
+        value: 165.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8303-soft
+  title: Span that is too long
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 Annex G
+  inputs:
+    layers:
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 0
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    load: 4 kN/m**2
+    span: 6 m
+  expect:
+    warnings:
+    - too_soft
+    results:
+      deflection:
+        value: 48.6778846
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.02824519
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 1386.66667
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      longest_span:
+        value: 4.73999371
+        unit: m
+        rel_tol: 1.0e-06
+      panel_depth:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8303-short
+  title: Span below 10 depths
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 Annex G
+  inputs:
+    layers:
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 0
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    load: 4 kN/m**2
+    span: 1 m
+  expect:
+    warnings:
+    - short_span
+    results:
+      deflection:
+        value: 0.0375600962
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.00939002404
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 1386.66667
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      longest_span:
+        value: 4.73999371
+        unit: m
+        rel_tol: 1.0e-06
+      panel_depth:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8303-lopsided
+  title: Layers that differ from face to face
+  kind: reject
+  source: The method needs a symmetrical panel.
+  inputs:
+    layers:
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    - thickness: 30 mm
+      along: 0
+      modulus: 10000 MPa
+    - thickness: 30 mm
+      along: 1
+      modulus: 10000 MPa
+    load: 3 kN/m**2
+    span: 4 m
+  expect_error: out_of_scope

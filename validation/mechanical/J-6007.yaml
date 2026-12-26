@@ -1,0 +1,171 @@
+calculation: mechanical/J-6007
+cases:
+- id: J-6007-V1
+  title: Beam on a wall plate
+  kind: hand_calculation
+  source: 20000/10000 = 2 MPa.
+  inputs:
+    force: 20 kN
+    contact_width: 100 mm
+    contact_length: 100 mm
+    bearing_strength: 2.9 MPa
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength:
+        value: 2.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 29.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.689655172
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6007-V2
+  title: Dimension lumber on a short support
+  kind: hand_calculation
+  source: 'l_b = 89 mm: 1.13 - 0.03·14/25.'
+  inputs:
+    force: 15 kN
+    contact_width: 40 mm
+    contact_length: 89 mm
+    bearing_strength: 4 MPa
+    use_factors: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 1.1132
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 15.851968
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6007-V3
+  title: Flat member below a post
+  kind: hand_calculation
+  source: 'Width 1.5 times the depth: 1.075; high bending stress.'
+  inputs:
+    force: 10 kN
+    contact_width: 140 mm
+    contact_length: 40 mm
+    bearing_strength: 4 MPa
+    use_factors: 'yes'
+    high_bending: 'yes'
+    section_ratio: 1.5
+  expect:
+    no_warnings: true
+    results:
+      size_factor:
+        value: 1.075
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 24.08
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6007-V4
+  title: Notched joint at 30°
+  kind: hand_calculation
+  source: As for mechanical/J-5003.
+  inputs:
+    force: 60 kN
+    contact_width: 150 mm
+    contact_length: 60 mm
+    angle: 30 deg
+    bearing_strength: 2.9 MPa
+    compressive_strength: 12 MPa
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 8.61919505
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.773467433
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6007-B1
+  title: Along the grain
+  kind: boundary
+  source: At 0° no strength across is needed.
+  inputs:
+    force: 100 kN
+    contact_width: 100 mm
+    contact_length: 100 mm
+    angle: 0 deg
+    compressive_strength: 10 MPa
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6007-B2
+  title: Very short and very flat
+  kind: boundary
+  source: 1.75·1.15.
+  inputs:
+    force: 1 kN
+    contact_width: 140 mm
+    contact_length: 12.5 mm
+    bearing_strength: 4 MPa
+    use_factors: 'yes'
+    section_ratio: 2.5
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 1.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6007-R1
+  title: Strength missing
+  kind: reject
+  source: At 30° both are needed.
+  inputs:
+    force: 20 kN
+    contact_width: 100 mm
+    contact_length: 100 mm
+    bearing_strength: 2.9 MPa
+    angle: 30 deg
+  expect_error: missing_input
+- id: J-6007-R2
+  title: Factors at an angle
+  kind: reject
+  source: Only across the grain.
+  inputs:
+    force: 20 kN
+    contact_width: 100 mm
+    contact_length: 100 mm
+    bearing_strength: 2.9 MPa
+    angle: 30 deg
+    compressive_strength: 12 MPa
+    use_factors: 'yes'
+  expect_error: out_of_scope

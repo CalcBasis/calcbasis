@@ -1,0 +1,174 @@
+calculation: mechanical/J-6411
+cases:
+- id: J-6411-V1
+  title: Swedish Wood, Design of timber structures, volume 3 (2022), Example 7.1
+  kind: published
+  source: Joist 45 by 220 mm at 0.6 m. The book prints 18.2 mm at once (l/250) and 22.8 mm after creep; it rounds
+    on the way.
+  inputs:
+    span: 4.5 m
+    width: 45 mm
+    depth: 220 mm
+    permanent_load: 0.3 kN/m
+    variable_load: 1.2 kN/m
+    quasi_permanent: 0.3
+    mean_modulus: 11000 MPa
+    material: solid_timber
+    service_class: '1'
+  expect:
+    warnings:
+    - too_soft
+    results:
+      instantaneous:
+        value: 18.2
+        unit: mm
+        rel_tol: 0.005
+      final:
+        value: 22.8
+        unit: mm
+        rel_tol: 0.015
+      creep_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.26666667
+        unit: '1'
+        rel_tol: 0.015
+- id: J-6411-V2
+  title: With shear deflection and precamber
+  kind: hand_calculation
+  source: k_def = 0.8; 5 mm of precamber.
+  inputs:
+    span: 4 m
+    width: 80 mm
+    depth: 200 mm
+    permanent_load: 1 kN/m
+    variable_load: 1 kN/m
+    quasi_permanent: 0.3
+    mean_modulus: 11000 MPa
+    shear_modulus: 690 MPa
+    material: solid_timber
+    service_class: '2'
+    precamber: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      from_permanent:
+        value: 5.89920949
+        unit: mm
+        rel_tol: 1.0e-06
+      instantaneous:
+        value: 11.798419
+        unit: mm
+        rel_tol: 1.0e-06
+      final:
+        value: 17.9335968
+        unit: mm
+        rel_tol: 1.0e-06
+      net_final:
+        value: 12.9335968
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.884881423
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6411-V3
+  title: Cantilever
+  kind: hand_calculation
+  source: l⁴/(8·E·I); limits l/150, l/125 and l/75.
+  inputs:
+    span: 1.5 m
+    width: 80 mm
+    depth: 200 mm
+    permanent_load: 1 kN/m
+    variable_load: 1 kN/m
+    quasi_permanent: 0.3
+    mean_modulus: 11000 MPa
+    material: solid_timber
+    service_class: '2'
+    beam: cantilever
+  expect:
+    no_warnings: true
+    results:
+      instantaneous:
+        value: 2.15731534
+        unit: mm
+        rel_tol: 1.0e-06
+      final:
+        value: 3.27911932
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.273259943
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6411-V4
+  title: Strict limits
+  kind: hand_calculation
+  source: l/500, l/350 and l/300 for the simple beam.
+  inputs:
+    span: 4 m
+    width: 80 mm
+    depth: 200 mm
+    permanent_load: 1 kN/m
+    variable_load: 1 kN/m
+    quasi_permanent: 0.3
+    mean_modulus: 11000 MPa
+    shear_modulus: 690 MPa
+    material: solid_timber
+    service_class: '2'
+    limit_instantaneous: 500
+    limit_net: 350
+    limit_final: 300
+  expect:
+    warnings:
+    - too_soft
+    results:
+      utilization:
+        value: 1.56918972
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6411-B1
+  title: Variable load that never stays
+  kind: boundary
+  source: 'ψ_2 = 0 and no permanent load: no creep.'
+  inputs:
+    span: 4 m
+    width: 80 mm
+    depth: 200 mm
+    permanent_load: 0 kN/m
+    variable_load: 1 kN/m
+    quasi_permanent: 0
+    mean_modulus: 11000 MPa
+    shear_modulus: 690 MPa
+    material: solid_timber
+    service_class: '2'
+  expect:
+    no_warnings: true
+    results:
+      instantaneous:
+        value: 5.89920949
+        unit: mm
+        rel_tol: 1.0e-06
+      final:
+        value: 5.89920949
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6411-R1
+  title: No load
+  kind: reject
+  source: Both loads are zero.
+  inputs:
+    span: 4 m
+    width: 80 mm
+    depth: 200 mm
+    permanent_load: 0 kN/m
+    variable_load: 0 kN/m
+    quasi_permanent: 0.3
+    mean_modulus: 11000 MPa
+    shear_modulus: 690 MPa
+    material: solid_timber
+    service_class: '2'
+  expect_error: missing_input

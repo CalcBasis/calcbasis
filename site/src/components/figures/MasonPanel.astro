@@ -1,0 +1,17 @@
+---
+/** Wall panel under wind with its yield lines. Slots: W (wind), l (length), h (height), t (thickness), M2 (moment along the wall), M1 (upright moment). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 254" role="img" aria-label="A wall panel held at its edges, with cracks from the corners. On the right the section with the wind load.">
+  <Defs />
+  <rect x="60" y="40" width="240" height="160" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M60 56 H300 M60 72 H300 M60 88 H300 M60 104 H300 M60 120 H300 M60 136 H300 M60 152 H300 M60 168 H300 M60 184 H300" fill="none" stroke="#c9a48e" stroke-width="1" /><path d="M60 40 l-8 8 M60 50 l-8 8 M60 60 l-8 8 M60 70 l-8 8 M60 80 l-8 8 M60 90 l-8 8 M60 100 l-8 8 M60 110 l-8 8 M60 120 l-8 8 M60 130 l-8 8 M60 140 l-8 8 M60 150 l-8 8 M60 160 l-8 8 M60 170 l-8 8 M60 180 l-8 8 M60 190 l-8 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M300 40 l8 8 M300 50 l8 8 M300 60 l8 8 M300 70 l8 8 M300 80 l8 8 M300 90 l8 8 M300 100 l8 8 M300 110 l8 8 M300 120 l8 8 M300 130 l8 8 M300 140 l8 8 M300 150 l8 8 M300 160 l8 8 M300 170 l8 8 M300 180 l8 8 M300 190 l8 8" fill="none" stroke="#14232b" stroke-width="1" />
+  <path d="M60 40 L140 120 L60 200 M300 40 L220 120 L300 200 M140 120 H220" fill="none" stroke="#b3402a" stroke-width="3" />
+  <rect x="400" y="40" width="20" height="160" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M400 56 H420 M400 72 H420 M400 88 H420 M400 104 H420 M400 120 H420 M400 136 H420 M400 152 H420 M400 168 H420 M400 184 H420" fill="none" stroke="#c9a48e" stroke-width="1" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="364" y1="52" x2="398" y2="52" marker-end="url(#ah)" /><line x1="364" y1="76" x2="398" y2="76" marker-end="url(#ah)" /><line x1="364" y1="100" x2="398" y2="100" marker-end="url(#ah)" /><line x1="364" y1="124" x2="398" y2="124" marker-end="url(#ah)" /><line x1="364" y1="148" x2="398" y2="148" marker-end="url(#ah)" /><line x1="364" y1="172" x2="398" y2="172" marker-end="url(#ah)" /><line x1="364" y1="196" x2="398" y2="196" marker-end="url(#ah)" /><path d="M364 52 V196" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="226" x2="300" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="28" y1="40" x2="28" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="400" y1="226" x2="420" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M60 204 V232 M300 204 V232 M400 204 V232 M420 204 V232" stroke-width="1" /></g>
+  <path d="M150 74 H210 M180 140 V186" stroke="#2f6f8f" stroke-width="2" />
+  <g class="sym"><Sym s={l.l} x={180} y={244} anchor="middle" /><Sym s={l.h} x={18} y={124} anchor="middle" /><Sym s={l.t} x={410} y={244} anchor="middle" /><Sym s={l.W} x={352} y={124} anchor="end" /><Sym s={l.M2} x={180} y={66} anchor="middle" /><Sym s={l.M1} x={188} y={168} /></g>
+  <g class="note"></g>
+</svg>
