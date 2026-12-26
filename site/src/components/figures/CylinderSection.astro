@@ -2,6 +2,7 @@
 /** Section through a single-rod double-acting cylinder, piston side on the left.
  *  Slots: D (bore), d (rod), cap (what is marked on the piston side), rod (what is marked on the rod side),
  *  F (force at the rod end), v (speed of the rod), qin (flow into the piston side), qout (flow out of the rod side),
+ *  dp (pressure drop of a throttle in the line to the piston side),
  *  loop (flow led from the rod side back to the piston side; replaces qout). */
 import Defs from "./Defs.astro";
 import Sym from "./Sym.astro";
@@ -23,6 +24,7 @@ const ports = l.qin || l.qout || l.loop;
   </g>}
   <g stroke="#1f6f8b" stroke-width="2" fill="none">
     {l.qin && <line x1="112" y1="232" x2="112" y2="164" marker-end="url(#ah)" />}
+    {l.dp && <path d="M102 192 Q111 200 102 208" stroke="#14232b" />}{l.dp && <path d="M122 192 Q113 200 122 208" stroke="#14232b" />}
     {l.qout && !l.loop && <line x1="290" y1="160" x2="290" y2="226" marker-end="url(#ah)" />}
     {l.loop && <path d="M290 160 V204 H118" marker-end="url(#ah)" />}
   </g>
@@ -36,7 +38,7 @@ const ports = l.qin || l.qout || l.loop;
     <Sym s={l.D} x={44} y={115} anchor="end" /><Sym s={l.d} x={344} y={146} />
     <Sym s={l.cap} x={138} y={115} anchor="middle" /><Sym s={l.rod} x={250} y={90} anchor="middle" />
     <Sym s={l.v} x={350} y={40} anchor="middle" />
-    <Sym s={l.qin} x={122} y={232} /><Sym s={l.loop ? undefined : l.qout} x={300} y={214} /><Sym s={l.loop} x={204} y={196} anchor="middle" />
+    <Sym s={l.qin} x={122} y={232} /><Sym s={l.dp} x={130} y={205} /><Sym s={l.loop ? undefined : l.qout} x={300} y={214} /><Sym s={l.loop} x={204} y={196} anchor="middle" />
   </g>
   <g class="sym load"><Sym s={l.F} x={398} y={98} anchor="middle" /></g>
   <g class="note"><text x="138" y="50" text-anchor="middle">piston side</text><text x="250" y="50" text-anchor="middle">rod side</text></g>
