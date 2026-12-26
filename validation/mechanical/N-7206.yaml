@@ -1,0 +1,188 @@
+calculation: mechanical/N-7206
+cases:
+- id: N-7206-V1
+  title: Floor heating fed from a boiler circuit
+  kind: hand_calculation
+  source: u = (80 − 45)/(45 − 35) = 3.5, so one part in 4.5 comes from the hot side.
+  inputs:
+    load: 60 kW
+    primary_temperature: 80 degC
+    secondary_supply: 45 degC
+    secondary_return: 35 degC
+  expect:
+    no_warnings: true
+    results:
+      mixing_ratio:
+        value: 3.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      mixed_share:
+        value: 0.777777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      secondary_flow:
+        value: 5.15907137
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      primary_flow:
+        value: 1.1464603
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      recirculated_flow:
+        value: 4.01261106
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pump_flow:
+        value: 5.15907137
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      primary_difference:
+        value: 45.0
+        unit: K
+        rel_tol: 1.0e-06
+      secondary_difference:
+        value: 10.0
+        unit: K
+        rel_tol: 1.0e-06
+- id: N-7206-V2
+  title: Radiator circuit mixed down from a network
+  kind: hand_calculation
+  source: With the pump in the mixed branch it moves only the water that comes back round.
+  inputs:
+    load: 120 kW
+    primary_temperature: 95 degC
+    secondary_supply: 60 degC
+    secondary_return: 45 degC
+    pump: mixing_only
+  expect:
+    no_warnings: true
+    results:
+      mixing_ratio:
+        value: 2.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      mixed_share:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      secondary_flow:
+        value: 6.87876182
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      primary_flow:
+        value: 2.06362855
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      recirculated_flow:
+        value: 4.81513328
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pump_flow:
+        value: 4.81513328
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      primary_difference:
+        value: 50.0
+        unit: K
+        rel_tol: 1.0e-06
+      secondary_difference:
+        value: 15.0
+        unit: K
+        rel_tol: 1.0e-06
+- id: N-7206-V3
+  title: Hot network, low temperature floor
+  kind: hand_calculation
+  source: Ten parts are mixed back for one drawn in, which leaves the valve of the hot side very small.
+  inputs:
+    load: 40 kW
+    primary_temperature: 90 degC
+    secondary_supply: 40 degC
+    secondary_return: 35 degC
+  expect:
+    no_warnings: true
+    results:
+      mixing_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mixed_share:
+        value: 0.909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      secondary_flow:
+        value: 6.87876182
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      primary_flow:
+        value: 0.625341984
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      recirculated_flow:
+        value: 6.25341984
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pump_flow:
+        value: 6.87876182
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      primary_difference:
+        value: 55.0
+        unit: K
+        rel_tol: 1.0e-06
+      secondary_difference:
+        value: 5.0
+        unit: K
+        rel_tol: 1.0e-06
+- id: N-7206-B1
+  title: Mixing ratio of exactly one
+  kind: boundary
+  source: When the hot side is as far over the supply as the supply is over the return, half the water comes from each.
+  inputs:
+    load: 50 kW
+    primary_temperature: 60 degC
+    secondary_supply: 45 degC
+    secondary_return: 30 degC
+  expect:
+    results:
+      mixing_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mixed_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      secondary_flow:
+        value: 2.86615076
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      primary_flow:
+        value: 1.43307538
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      recirculated_flow:
+        value: 1.43307538
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pump_flow:
+        value: 2.86615076
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      primary_difference:
+        value: 30.0
+        unit: K
+        rel_tol: 1.0e-06
+      secondary_difference:
+        value: 15.0
+        unit: K
+        rel_tol: 1.0e-06
+- id: N-7206-R1
+  title: Hot side no warmer than the circuit
+  kind: reject
+  source: Mixing cannot lift the supply above the hot side.
+  inputs:
+    load: 50 kW
+    primary_temperature: 45 degC
+    secondary_supply: 45 degC
+    secondary_return: 35 degC
+  expect_error: out_of_scope

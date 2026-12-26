@@ -330,6 +330,15 @@ HVAC_SYMBOLS = {
     "GCR": r"GCR",
     "Ka": r"Ka",
     "ρ_mix": r"\rho_{mix}",
+    "K_pj": r"K_{pj}",
+    "ρ_2c": r"\rho_{2c}",
+    "t_ao": r"t_{ao}",
+    "UA_0": r"UA_0",
+    "ΔP_w": r"\Delta P_w",
+    "t_gd": r"t_{gd}",
+    "t_hd": r"t_{hd}",
+    "Q̄": r"Q̄",
+    "ΔP_p": r"\Delta P_p",
 }
 
 HVAC = {
@@ -719,6 +728,48 @@ HVAC = {
             r"Q_a = 0.28 \cdot 1.01 \, \rho_w L (t_n - t_{wn})",
         ],
     },
+    "mechanical/N-2007": {
+        "group": "building-loads",
+        "slug": "n-2007-dwelling-interheat",
+        "featured_case": "N-2007-V1",
+        "guidance": (
+            "Use this for a room of a dwelling that is metered on its own. For the load of the room "
+            "itself use mechanical/N-2001."
+        ),
+        "formulas_latex": [
+            r"Q = \alpha \, Q_j + q_h M",
+            r"Q_s = 1.1 \, Q_j \quad \text{(risers and whole building)}",
+        ],
+    },
+    "mechanical/N-2008": {
+        "group": "building-loads",
+        "slug": "n-2008-local-radiant-load",
+        "featured_case": "N-2008-V1",
+        "guidance": (
+            "Use this when the floor heats only part of a room. For a floor that heats the whole room use "
+            "mechanical/N-2001."
+        ),
+        "formulas_latex": [
+            r"K = \frac{A_h}{A_r}",
+            r"k: 1 \ (K \ge 0.75), \ 0.72 \ (0.55), \ 0.54 \ (0.40), \ 0.38 \ (0.25), \ 0.30 \ (K \le 0.20)",
+            r"\beta_h = \min \left( 0.01 \, \frac{H - 4 \ \text{m}}{\text{m}}, \ 0.08 \right), \quad H > 4 \ \text{m}",
+            r"Q = k \, Q_q (1 + \beta_h)",
+            r"t_r = t_c - 2 \ \text{K}",
+        ],
+    },
+    "mechanical/N-2009": {
+        "group": "building-loads",
+        "slug": "n-2009-ground-floor-loss",
+        "featured_case": "N-2009-V1",
+        "guidance": (
+            "Use this for a floor laid on the ground. For an insulated floor work the layers out with "
+            "mechanical/H-3101."
+        ),
+        "formulas_latex": [
+            r"Q_2 = F_d \, K_{pj,d} (t_n - t_w)",
+            r"\beta_h = \min \left( 0.02 \, \frac{h - 4 \ \text{m}}{\text{m}}, \ 0.15 \right), \quad h > 4 \ \text{m}",
+        ],
+    },
     "mechanical/N-2011": {
         "group": "building-loads",
         "slug": "n-2011-heating-load-steady-state",
@@ -734,6 +785,37 @@ HVAC = {
             r"Q_{l,inf} = \frac{\rho V_i}{3600} h_{fg} (W_i - W_o) \cdot 1000",
             r"Q = Q_f + Q_{s,inf} + Q_{l,inf} + Q_{s,vent} + Q_{l,vent}",
             r"Q_d = k \, Q",
+        ],
+    },
+    "mechanical/N-2013": {
+        "group": "building-loads",
+        "slug": "n-2013-preheat-load",
+        "featured_case": "N-2013-V1",
+        "guidance": (
+            "Use this for the warm up of a building after a setback. For the steady load use mechanical/N-2001."
+        ),
+        "formulas_latex": [
+            r"t(\tau) = t_w + \frac{Q_p}{UA} + \left( t_b - t_w - \frac{Q_p}{UA} \right) e^{-\tau/T}",
+            r"T = \frac{C}{UA}",
+            r"\tau = T \ln \frac{Q_p/UA + t_w - t_b}{Q_p/UA + t_w - t_n}",
+            r"Q_p = UA \, \frac{\theta_n - \theta_b e^{-\tau/T}}{1 - e^{-\tau/T}}, \quad \theta = t - t_w",
+        ],
+    },
+    "mechanical/N-2014": {
+        "group": "building-loads",
+        "slug": "n-2014-workshop-heat-balance",
+        "featured_case": "N-2014-V1",
+        "guidance": (
+            "Use this for a workshop where fans take air out. For the air that leaks through gaps alone "
+            "use mechanical/N-2003."
+        ),
+        "formulas_latex": [
+            r"L_j = \max(L_p - L_s, \ 0)",
+            r"Q_j = \frac{\rho c_p L_j (t_n - t_w)}{3.6}",
+            r"Q_s = \frac{\rho c_p L_s (t_s - t_w)}{3.6}",
+            r"Q_c = \frac{\rho c_p L_s (t_n - t_s)}{3.6}",
+            r"Q_n = Q_w + Q_j + Q_c - Q_i",
+            r"Q = Q_n + Q_s",
         ],
     },
     "mechanical/N-2101": {
@@ -820,6 +902,24 @@ HVAC = {
             r"Q_l = (1 - \eta_w) \, m_a (W_o - W_i)(2501 + 1.86 \, t_i)",
             r"Q_f = Q_s + Q_l",
             r"G_w = 3600 \, (1 - \eta_w) \, m_a (W_o - W_i)",
+        ],
+    },
+    "mechanical/N-2111": {
+        "group": "building-loads",
+        "slug": "n-2111-temperature-rise-load",
+        "featured_case": "N-2111-V1",
+        "guidance": (
+            "Use this for what the transport adds to the load of the chiller. For the gain of a duct "
+            "through a warm space use mechanical/H-3108."
+        ),
+        "formulas_latex": [
+            r"\Delta t_f = \frac{0.0008 \, H \, \eta}{\eta_1 \eta_2}",
+            r"\eta = 1 \ \text{(motor in the air)}, \quad \eta = \eta_2 \ \text{(outside)}",
+            r"Q_f = \frac{\rho c_p L \, \Delta t_f}{3600}",
+            r"\Delta t_p = \frac{g H_p}{c_w \eta_p}",
+            r"Q_p = \frac{\rho_w c_w G \, \Delta t_p}{3600}",
+            r"\beta_l = 0.10 \ (l > 20 \ \text{m}), \ 0.05 \ (10 \ \text{to} \ 20 \ \text{m}), \ 0",
+            r"Q = Q_0 + Q_f + Q_p + Q_l",
         ],
     },
     "mechanical/N-2116": {
@@ -2860,6 +2960,20 @@ HVAC = {
             r"\Delta P_j = \zeta \frac{\rho v^2}{2}, \quad \Delta P = R \, l + \Delta P_j",
         ],
     },
+    "mechanical/N-7010": {
+        "group": "heating-cooling-terminals",
+        "slug": "n-7010-heating-cable",
+        "featured_case": "N-7010-V1",
+        "guidance": (
+            "Use this for an electric cable in a floor. For the heat the floor gives off use mechanical/N-7001."
+        ),
+        "formulas_latex": [
+            r"L \ge \frac{(1 + \delta) \beta \, Q_1}{P_x}",
+            r"S \approx 1000 \, \frac{F_r}{L}",
+            r"P = L \, P_x",
+            r"I = \frac{P}{U}",
+        ],
+    },
     "mechanical/N-7011": {
         "group": "heating-cooling-terminals",
         "slug": "n-7011-radiant-cooling-dew-point",
@@ -2875,6 +2989,33 @@ HVAC = {
             r"q_m = \alpha_t (t_i - t_{sm})",
             r"t_s = \frac{t_{wg} + \alpha_t R_w t_i}{1 + \alpha_t R_w}",
             r"\Delta t_r = t_s - t_{dp}",
+        ],
+    },
+    "mechanical/N-7012": {
+        "group": "heating-cooling-terminals",
+        "slug": "n-7012-ceiling-radiant-panel",
+        "featured_case": "N-7012-V1",
+        "guidance": ("Use this for hot water panels under a roof. For a radiant floor use mechanical/N-7001."),
+        "formulas_latex": [
+            r"k_a: 1 \ (0°), \ 1.022 \ (10°), \ 1.043 \ (20°), \ 1.066 \ (30°), \ 1.088 \ (40°)",
+            r"Q_e = k_a Q_m, \quad \text{divided by } 1.18 \text{ below the least flow}",
+            r"n = \lceil Q / Q_e \rceil",
+            r"t_{pj} = \frac{t_g + t_h}{2}",
+            r"G = \frac{Q}{1.163 (t_g - t_h)}",
+            r"x_p = \frac{n A_p}{A_c}",
+        ],
+    },
+    "mechanical/N-7013": {
+        "group": "heating-cooling-terminals",
+        "slug": "n-7013-unit-heater-layout",
+        "featured_case": "N-7013-V1",
+        "guidance": ("Use this for small hung unit heaters. For the jet of a grille use mechanical/N-6001."),
+        "formulas_latex": [
+            r"\frac{Q}{Q_m} = \frac{t_p - t_n}{t_p - 15 \ \text{°C}}",
+            r"n_q = \lceil Q_r / Q \rceil, \quad n_v = \lceil 1.5 \, V / L \rceil",
+            r"n = \max(n_q, \ n_v)",
+            r"\Delta t = \frac{Q}{\rho c_p L / 3600}, \quad t_s = t_n + \Delta t",
+            r"X = 11.3 \, V_o D",
         ],
     },
     "mechanical/N-7101": {
@@ -2942,6 +3083,22 @@ HVAC = {
             r"u = \frac{x_m}{x_a}",
         ],
     },
+    "mechanical/N-7105": {
+        "group": "hydronic-systems",
+        "slug": "n-7105-single-pipe-riser",
+        "featured_case": "N-7105-V1",
+        "guidance": (
+            "Use this for radiators one after another on a riser. For the curve of the whole system use "
+            "mechanical/N-7207."
+        ),
+        "formulas_latex": [
+            r"G = \frac{Q}{1.163 (t_g - t_h)}",
+            r"t_{i+1} = t_i - \frac{Q_i}{1.163 \, G}",
+            r"\Delta t_i = \frac{t_i + t_{i+1}}{2} - t_{n,i}",
+            r"f_i = \left( \frac{\Delta t_0}{\Delta t_i} \right)^{1 + b}",
+            r"f = \frac{\sum f_i Q_i}{\sum Q_i}",
+        ],
+    },
     "mechanical/N-7106": {
         "group": "hydronic-systems",
         "slug": "n-7106-index-loop",
@@ -2975,6 +3132,22 @@ HVAC = {
             r"\Delta P_o = \frac{1}{1000} \left( \frac{316 \, G}{K_{vs}} \right)^2",
         ],
     },
+    "mechanical/N-7108": {
+        "group": "hydronic-systems",
+        "slug": "n-7108-bypass-valve",
+        "featured_case": "N-7108-V1",
+        "guidance": (
+            "Use this for the bypass that holds the pressure of a water system. For a control valve on a "
+            "coil use mechanical/N-7109."
+        ),
+        "formulas_latex": [
+            r"G_t = x_t G_0, \quad G_p = \max(G_{min} - G_t, \ 0)",
+            r"K_v = \frac{316 \, G_p}{\sqrt{\Delta P_v \ \text{[Pa]}}} = \frac{G_p}{\sqrt{\Delta P_v \ \text{[bar]}}}",
+            r"C_v = 1.167 \, K_v",
+            r"P_v = \frac{\Delta P_v}{\Delta P_v + \Delta P_c}",
+            r"w = \frac{G_p}{3600 \, \pi d^2 / 4}",
+        ],
+    },
     "mechanical/N-7109": {
         "group": "hydronic-systems",
         "slug": "n-7109-control-valve-authority",
@@ -2990,6 +3163,34 @@ HVAC = {
             r"\Delta P = \Delta P_{min} + \Delta P_c, \quad S = \frac{\Delta P_{min}}{\Delta P}",
             r"\varphi = R_v^{l_v/100 - 1} \ \text{or} \ \frac{l_v}{100} \ \text{(linear)}",
             r"q_l = \frac{100}{\sqrt{1 - S + S/\varphi^2}}",
+        ],
+    },
+    "mechanical/N-7110": {
+        "group": "hydronic-systems",
+        "slug": "n-7110-steam-valve-capacity",
+        "featured_case": "N-7110-V1",
+        "guidance": ("Use this for a control valve on steam. For a valve on water use mechanical/N-7109."),
+        "formulas_latex": [
+            r"K_v = \frac{10 \, G_q}{\sqrt{\rho_2 (P_1 - P_2)}}, \quad P_2 > 0.5 P_1",
+            r"K_v = \frac{14.14 \, G_q}{\sqrt{\rho_{2c} P_1}}, \quad P_2 \le 0.5 P_1",
+            r"C_v = 1.167 \, K_v",
+            r"\rho = \frac{p}{R T}, \quad R = 461.5 \ \text{J/(kg·K)}",
+        ],
+    },
+    "mechanical/N-7111": {
+        "group": "hydronic-systems",
+        "slug": "n-7111-coil-valve-match",
+        "featured_case": "N-7111-V1",
+        "guidance": (
+            "Use this for the line of output against valve opening. For the authority of the valve alone "
+            "use mechanical/N-7109."
+        ),
+        "formulas_latex": [
+            r"\varphi_i = R^{x - 1} \ \text{(equal percentage)}, \quad \varphi_i = x \ \text{(linear)}",
+            r"\varphi = \frac{\varphi_i}{\sqrt{P_v + (1 - P_v) \varphi_i^2}}",
+            r"UA = UA_0 \, \varphi^{\,m}",
+            r"\varepsilon = \frac{1 - e^{-NTU(1 - C_r)}}{1 - C_r e^{-NTU(1 - C_r)}}",
+            r"Q = \varepsilon \, C_{min} (t_w - t_a)",
         ],
     },
     "mechanical/N-7112": {
@@ -3064,6 +3265,21 @@ HVAC = {
             r"\tau_f = \frac{V_s}{G_p}",
         ],
     },
+    "mechanical/N-7203": {
+        "group": "hydronic-systems",
+        "slug": "n-7203-glycol-correction",
+        "featured_case": "N-7203-V1",
+        "guidance": (
+            "Use this when a water system is filled with glycol. For the pipe friction itself use mechanical/P-201."
+        ),
+        "formulas_latex": [
+            r"G = \frac{3600 \, Q}{\rho c \, \Delta t}",
+            r"k_G = \frac{\rho_w c_w}{\rho c}",
+            r"k_P = \frac{\rho}{\rho_w} \left( \frac{\mu}{\mu_w} \right)^{0.25} k_G^{1.75}",
+            r"k_W = k_P k_G",
+            r"k_h = \left( \frac{\rho}{\rho_w} \right)^{0.8} \left( \frac{c}{c_w} \right)^{0.4} \left( \frac{\lambda}{\lambda_w} \right)^{0.6} \left( \frac{\mu_w}{\mu} \right)^{0.4} k_G^{0.8}",
+        ],
+    },
     "mechanical/N-7204": {
         "group": "hydronic-systems",
         "slug": "n-7204-buffer-tank",
@@ -3077,6 +3293,64 @@ HVAC = {
             r"V_b = \max(V_n - V_s, \ 0)",
             r"\tau_a = \frac{4186.8 \, (V_s + V_t) \, \Delta t_b}{60 \, (Q_{min} - Q_l)}",
             r"n_h = \frac{3600 \, Q_{min}}{4 \cdot 4186.8 \, (V_s + V_t) \, \Delta t_b}",
+        ],
+    },
+    "mechanical/N-7205": {
+        "group": "hydronic-systems",
+        "slug": "n-7205-substation-exchangers",
+        "featured_case": "N-7205-V1",
+        "guidance": (
+            "Use this to choose the exchangers of a substation. For the exchanger itself use mechanical/V-9501."
+        ),
+        "formulas_latex": [
+            r"Q = k \, Q_0, \quad k \ \text{from table 8.11.3}",
+            r"Q_i = \frac{Q}{n}",
+            r"Q_r = \max \left( \frac{Q}{n}, \ \frac{x_0 Q_0}{n - 1} \right)",
+            r"Q_n = (n - 1) Q_r",
+            r"G = \frac{Q_0}{1.163 \, \Delta t}",
+        ],
+    },
+    "mechanical/N-7206": {
+        "group": "hydronic-systems",
+        "slug": "n-7206-mixing-station",
+        "featured_case": "N-7206-V1",
+        "guidance": (
+            "Use this for a station that mixes hot water down for a low temperature circuit. For the heat "
+            "of the floor use mechanical/N-7001."
+        ),
+        "formulas_latex": [
+            r"u = \frac{t_1 - t_2}{t_2 - t_3}",
+            r"G_2 = \frac{Q}{1.163 (t_2 - t_3)}",
+            r"G_1 = \frac{G_2}{1 + u}",
+            r"G_u = G_2 - G_1 = u \, G_1",
+        ],
+    },
+    "mechanical/N-7207": {
+        "group": "hydronic-systems",
+        "slug": "n-7207-heating-curve",
+        "featured_case": "N-7207-V1",
+        "guidance": (
+            "Use this for the water temperatures at part load. For one riser of radiators use mechanical/N-7105."
+        ),
+        "formulas_latex": [
+            r"\bar{Q} = \frac{t_n - t_w}{t_n - t_{wd}}",
+            r"\Delta t = \Delta t_d \, \bar{Q}^{\,1/(1 + b)}",
+            r"t_g = t_n + \Delta t + \frac{t_{gd} - t_{hd}}{2} \cdot \frac{\bar{Q}}{\bar{G}}",
+            r"t_h = t_n + \Delta t - \frac{t_{gd} - t_{hd}}{2} \cdot \frac{\bar{Q}}{\bar{G}}",
+            r"\text{quantity control: } t_g = t_{gd}, \ \bar{G} \ \text{follows}",
+        ],
+    },
+    "mechanical/N-7208": {
+        "group": "hydronic-systems",
+        "slug": "n-7208-heat-meter",
+        "featured_case": "N-7208-V1",
+        "guidance": ("Use this to size a heat meter. For the flow of the circuit itself use mechanical/N-7201."),
+        "formulas_latex": [
+            r"q = \frac{3600 \, Q}{\rho c \, \Delta t}",
+            r"\Delta P = \Delta P_p \left( \frac{q}{q_p} \right)^2",
+            r"q_i = \frac{q_p}{r_d}",
+            r"Q_i = \frac{\rho c \, q_i \Delta t}{3600}",
+            r"E = Q \tau",
         ],
     },
     "mechanical/N-8001": {

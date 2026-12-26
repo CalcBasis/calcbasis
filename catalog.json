@@ -1504,7 +1504,7 @@
     }
   },
   "counts": {
-    "available": 5641,
+    "available": 5659,
     "hosted": 718,
     "planned": 0
   },
@@ -1105242,6 +1105242,688 @@
       "featured_case": "N-2003-V1"
     },
     {
+      "id": "mechanical/N-2007",
+      "name": "Heat load of a dwelling with its own meter: intermittent running and heat between dwellings",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design heat load of a room in a dwelling that is metered on its own or heated by its own boiler, after the explanation of clause 3.3.7 of JGJ 142: the heat loss raised by the factor for intermittent heating plus the heat that flows to the dwellings around it, and the load that the risers and the whole building are sized for, which leaves that heat out.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "room_loss",
+          "description": "Heat loss of the room, worked out as for a radiant heated room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_j",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "Q_{j}"
+        },
+        {
+          "name": "floor_area",
+          "description": "Usable floor area of the room, for the heat between dwellings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "intermittent_factor",
+          "description": "Factor for intermittent heating. Table 3 of the explanation gives, for central hot water: 1.1 with a concrete filled floor, 1.2 to 1.3 with a grooved insulation board or a heating panel; for a boiler of the dwelling itself: 1.3 and 1.4 to 1.5; for a heating cable: 1.3 and 1.4 to 1.5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "central hot water with a concrete filled floor",
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "interheat_flux",
+          "description": "Mean heat that leaves the room through the walls and floors it shares with the dwellings around it, per m² of its floor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_h",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "W/m**2"
+          },
+          "default": {
+            "value": 7.0,
+            "reason": "the value the explanation gives",
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "q_{h}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_load",
+          "description": "Load the room is sized for: the heat loss with both additions.",
+          "unit": "W",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "riser_load",
+          "description": "Load of the risers and of the whole building, which leaves the heat between dwellings out.",
+          "unit": "W",
+          "symbol": "Q_s",
+          "symbol_latex": "Q_s"
+        },
+        {
+          "name": "interheat",
+          "description": "Heat that goes to the dwellings around the room.",
+          "unit": "W",
+          "symbol": "Q_h",
+          "symbol_latex": "Q_{h}"
+        },
+        {
+          "name": "intermittent_addition",
+          "description": "Heat added for intermittent running.",
+          "unit": "W",
+          "symbol": "Q_a",
+          "symbol_latex": "Q_{a}"
+        },
+        {
+          "name": "load_per_area",
+          "description": "Design load per m² of floor.",
+          "unit": "W/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "addition_share",
+          "description": "How much larger the design load is than the heat loss.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q = α·Q_j + q_h·M",
+          "latex": "Q = \\alpha \\, Q_j + q_h M"
+        },
+        {
+          "text": "Q_s = α·Q_j, with α = 1.1 for the risers and the building",
+          "latex": "Q_s = 1.1 \\, Q_j \\quad \\text{(risers and whole building)}"
+        }
+      ],
+      "assumptions": [
+        "The heat loss is the one of a radiant heated room: the floor and the walls that carry the pipes lose nothing outwards, as clause 3.3.5 says.",
+        "The heat between dwellings is a mean over the room, not worked out wall by wall."
+      ],
+      "limitations": [
+        "The factor for intermittent heating depends on the heat source, on how the heat is charged for and on the mass of the floor. Table 3 of the explanation is a guide; a measured value of the same kind of building is better.",
+        "The 7 W/m² are for dwellings where the rooms around are heated to the same temperature but may be switched off. A room over an unheated space loses more, and that loss belongs in the heat loss itself.",
+        "The riser load uses 1.1, as the explanation says, whatever factor the rooms were worked out with.",
+        "The clause is an explanation, not a rule of the code."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 142-2012 Technical specification for radiant heating and cooling (辐射供暖供冷技术规程)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2012,
+          "section": "Clauses 3.3.2, 3.3.3, 3.3.4, 3.3.6 and 3.3.7 with table 3.3.3 and the explanations of clauses 3.3.3 and 3.3.7",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/d6732634.html",
+          "note": "Read for the lower design temperature of a radiant room, the factors of a local radiant system, the addition for height, and the heat between dwellings with the factor for intermittent heating of table 3 of the explanation. The tables were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-2008",
+        "mechanical/N-2001",
+        "mechanical/N-7001",
+        "mechanical/N-7010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-2007.yaml"
+      },
+      "name_zh": "分户热计量住宅的间歇供暖与户间传热附加",
+      "keywords": [
+        "heat between dwellings",
+        "intermittent heating factor",
+        "dwelling heat metering",
+        "load of a radiant floor dwelling",
+        "riser load of a building",
+        "户间传热",
+        "间歇供暖修正系数",
+        "分户热计量",
+        "辐射供暖热负荷附加",
+        "立干管热负荷",
+        "heat transfer between dwellings",
+        "intermittent heating factor radiant",
+        "户间传热负荷"
+      ],
+      "group": "building-loads",
+      "slug": "n-2007-dwelling-interheat",
+      "guidance": "Use this for a room of a dwelling that is metered on its own. For the load of the room itself use mechanical/N-2001.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-2007-V1"
+    },
+    {
+      "id": "mechanical/N-2008",
+      "name": "Heat load of radiant floor heating that covers only part of a room, with the addition for height",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat load of a radiant floor that heats part of a room after clause 3.3.3 of JGJ 142: the load of heating the whole room multiplied by the factor that belongs to the share of the floor that is heated, with the addition for a room higher than 4 m of clause 3.3.6 and the design temperature that clause 3.3.2 allows to be 2 °C lower.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "whole_room_load",
+          "description": "Heat loss of the room when the whole of it is heated by the floor, before the additions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_q",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "Q_{q}"
+        },
+        {
+          "name": "heated_area",
+          "description": "Area of the floor that carries the pipes or the cable.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_h",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_h"
+        },
+        {
+          "name": "room_area",
+          "description": "Floor area of the whole room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_r",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "height",
+          "description": "Height of the room. Above 4 m, 1 % is added for every metre, up to 8 %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 30.0,
+            "unit": "m"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "a usual room, with no addition",
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "convective_temperature",
+          "description": "Design temperature of the room with convective heating, to report the temperature a radiant floor may be designed for.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_c",
+          "unit": "degC",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "area_ratio",
+          "description": "Share of the room that is heated.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "factor",
+          "description": "Factor of table 3.3.3 for that share.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "local_load",
+          "description": "Load of the local system, before the addition for height.",
+          "unit": "W",
+          "symbol": "Q_l",
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "height_addition",
+          "description": "Addition for the height of the room.",
+          "unit": "1",
+          "symbol": "β_h",
+          "symbol_latex": "\\beta_h"
+        },
+        {
+          "name": "design_load",
+          "description": "Load the local system is sized for.",
+          "unit": "W",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "load_per_heated_area",
+          "description": "Design load per m² of heated floor.",
+          "unit": "W/m**2",
+          "symbol": "q_h",
+          "symbol_latex": "q_{h}"
+        },
+        {
+          "name": "radiant_temperature",
+          "description": "Design temperature that clause 3.3.2 allows for whole floor radiant heating: 2 °C under the convective one.",
+          "unit": "degC",
+          "symbol": "t_r",
+          "symbol_latex": "t_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "K = A_h/A_r",
+          "latex": "K = \\frac{A_h}{A_r}"
+        },
+        {
+          "text": "k from table 3.3.3: 1 at K ≥ 0.75, 0.72 at 0.55, 0.54 at 0.40",
+          "latex": "k: 1 \\ (K \\ge 0.75), \\ 0.72 \\ (0.55), \\ 0.54 \\ (0.40), \\ 0.38 \\ (0.25), \\ 0.30 \\ (K \\le 0.20)"
+        },
+        {
+          "text": "0.38 at 0.25 and 0.30 at K ≤ 0.20, with a straight line between them",
+          "latex": "\\beta_h = \\min \\left( 0.01 \\, \\frac{H - 4 \\ \\text{m}}{\\text{m}}, \\ 0.08 \\right), \\quad H > 4 \\ \\text{m}"
+        },
+        {
+          "text": "β_h = min(0.01·(H − 4 m)/m, 0.08) for H > 4 m",
+          "latex": "Q = k \\, Q_q (1 + \\beta_h)"
+        },
+        {
+          "text": "Q = k·Q_q·(1 + β_h)",
+          "latex": "t_r = t_c - 2 \\ \\text{K}"
+        }
+      ],
+      "assumptions": [
+        "The load of heating the whole room is worked out first, as clause 3.3.1 asks, by GB 50736.",
+        "Between the shares of table 3.3.3 the factor is read in a straight line, which the code does not spell out.",
+        "The addition for height is put on the load of the local system, as clause 3.3.6 puts it on the sum of the basic loss and its additions."
+      ],
+      "limitations": [
+        "The factors of table 3.3.3 are for a floor that heats the part of the room where people are. A heated strip along an outside wall of the same area does not behave the same way.",
+        "A room deeper than 6 m should be split at 6 m from the outside wall and each part worked out on its own, which clause 3.3.4 asks and this calculation does not do.",
+        "The 2 °C that clause 3.3.2 allows are for whole floor radiant heating, not for a local system.",
+        "Stairwells are left out of the addition for height."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 142-2012 Technical specification for radiant heating and cooling (辐射供暖供冷技术规程)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2012,
+          "section": "Clauses 3.3.2, 3.3.3, 3.3.4, 3.3.6 and 3.3.7 with table 3.3.3 and the explanations of clauses 3.3.3 and 3.3.7",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/d6732634.html",
+          "note": "Read for the lower design temperature of a radiant room, the factors of a local radiant system, the addition for height, and the heat between dwellings with the factor for intermittent heating of table 3 of the explanation. The tables were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-2007",
+        "mechanical/N-2001",
+        "mechanical/N-7001",
+        "mechanical/N-1001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-2008.yaml"
+      },
+      "name_zh": "地面辐射局部供暖热负荷与高度附加",
+      "keywords": [
+        "local radiant heating",
+        "partly heated floor",
+        "factor of table 3.3.3",
+        "addition for height of a radiant room",
+        "design temperature of a radiant room",
+        "局部辐射供暖",
+        "局部供暖热负荷",
+        "计算系数",
+        "高度附加率",
+        "辐射供暖设计温度",
+        "local radiant heating factor",
+        "partly heated floor load",
+        "局部供暖面积比",
+        "地面辐射高度附加"
+      ],
+      "group": "building-loads",
+      "slug": "n-2008-local-radiant-load",
+      "guidance": "Use this when the floor heats only part of a room. For a floor that heats the whole room use mechanical/N-2001.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-2008-V1"
+    },
+    {
+      "id": "mechanical/N-2009",
+      "name": "Heat a floor laid on the ground loses, with the mean transfer coefficient of the technical measures",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat that a floor laid on the ground loses by the difference of the temperatures, after clause 2.2.7 of the technical measures: the mean transfer coefficient of an uninsulated floor, which table 2.2.7-1 gives by the depth of a room with one outside wall, over the whole area of the floor, with the addition for a room higher than 4 m.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "floor_area",
+          "description": "Area of the floor of the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_d",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "F_{d}"
+        },
+        {
+          "name": "walls",
+          "description": "one: the room has one outside wall, so the coefficient may be read from the depth. other: give the coefficient yourself.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "one",
+            "other"
+          ],
+          "default": {
+            "value": "one",
+            "reason": "the case that table 2.2.7-1 covers"
+          }
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the room from the outside wall. Only used when the room has one outside wall and no coefficient is given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 30.0,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "coefficient",
+          "description": "Mean transfer coefficient of the floor. Table 2.2.7-1 gives, for a room with one outside wall, 0.4 at a depth of 3.0 to 3.6 m, 0.35 at 3.9 to 4.5 m, 0.30 at 4.8 to 6.0 m, 0.25 at 6.6 to 8.4 m and 0.2 at 9 m.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_d",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "K_d"
+        },
+        {
+          "name": "indoor_temperature",
+          "description": "Design temperature of the room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 18.0,
+            "reason": "a heated room of a dwelling",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "outdoor_temperature",
+          "description": "Outdoor design temperature for heating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "height",
+          "description": "Height of the room, for the addition of clause 2.2.9: 2 % for every metre over 4 m, up to 15 %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 30.0,
+            "unit": "m"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "a usual room, with no addition",
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_loss",
+          "description": "Heat the floor loses, with the addition for height.",
+          "unit": "W",
+          "symbol": "Q_2",
+          "symbol_latex": "Q_2"
+        },
+        {
+          "name": "basic_loss",
+          "description": "Heat the floor loses before the addition.",
+          "unit": "W",
+          "symbol": "Q_b",
+          "symbol_latex": "Q_b"
+        },
+        {
+          "name": "coefficient_used",
+          "description": "Mean transfer coefficient the result was worked out with.",
+          "unit": "W/(m**2*K)",
+          "symbol": "K_pj",
+          "symbol_latex": "K_{pj}"
+        },
+        {
+          "name": "height_addition",
+          "description": "Addition for the height of the room.",
+          "unit": "1",
+          "symbol": "β_h",
+          "symbol_latex": "\\beta_h"
+        },
+        {
+          "name": "flux",
+          "description": "Heat the floor loses per m².",
+          "unit": "W/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_2 = F_d·K_pj,d·(t_n − t_w)",
+          "latex": "Q_2 = F_d \\, K_{pj,d} (t_n - t_w)"
+        },
+        {
+          "text": "β_h = min(0.02·(h − 4 m)/m, 0.15) for h > 4 m",
+          "latex": "\\beta_h = \\min \\left( 0.02 \\, \\frac{h - 4 \\ \\text{m}}{\\text{m}}, \\ 0.15 \\right), \\quad h > 4 \\ \\text{m}"
+        }
+      ],
+      "assumptions": [
+        "The floor is not insulated, which is what the coefficients of table 2.2.7-1 are for.",
+        "The coefficient already holds for the whole area of the floor, so the floor is not split into bands.",
+        "Only the difference of the temperatures counts, not the heat that the ground stores over the year."
+      ],
+      "limitations": [
+        "Table 2.2.7-1 is for a room with one outside wall. A room with two neighbouring outside walls has larger coefficients, which table 2.2.7-2 gives by depth and width; that whole table is not in this calculation, so the coefficient has to be given.",
+        "A room with three or four outside walls is split first, as the notes of the table ask, and each part worked out on its own.",
+        "For an insulated floor the coefficients do not hold. The loss is then worked out from the layers, for example with mechanical/H-3101.",
+        "The part of a room deeper than 6 m is read at that depth in the table, as note 1 says."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning (全国民用建筑工程设计技术措施 暖通空调·动力)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2009,
+          "section": "Clauses 2.2.7 and 2.2.9 with formula 2.2.7 and table 2.2.7-1",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/ae16f016.html",
+          "note": "Read for the heat that a floor on the ground loses with the mean transfer coefficient of an uninsulated floor, and for the addition for the height of a room. Table 2.2.7-2, for a room with two outside walls, is a whole table of values and is not included."
+        }
+      ],
+      "related": [
+        "mechanical/N-2001",
+        "mechanical/N-2007",
+        "mechanical/N-1001",
+        "mechanical/H-3101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-2009.yaml"
+      },
+      "name_zh": "贴土地面的温差传热耗热量",
+      "keywords": [
+        "ground floor heat loss",
+        "floor on soil",
+        "mean transfer coefficient of a floor",
+        "uninsulated ground floor",
+        "basement floor loss",
+        "地面温差传热耗热量",
+        "贴土地面",
+        "平均传热系数",
+        "非保温地面",
+        "地下室传热",
+        "mean transfer coefficient uninsulated floor",
+        "非保温地面平均传热系数",
+        "地面耗热量"
+      ],
+      "group": "building-loads",
+      "slug": "n-2009-ground-floor-loss",
+      "guidance": "Use this for a floor laid on the ground. For an insulated floor work the layers out with mechanical/H-3101.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-2009-V1"
+    },
+    {
       "id": "mechanical/N-2011",
       "name": "Heating load of a building: fabric, infiltration and ventilation at steady state",
       "version": "1.0.0",
@@ -1105715,6 +1106397,614 @@
         }
       ],
       "featured_case": "N-2011-V1"
+    },
+    {
+      "id": "mechanical/N-2013",
+      "name": "Preheating of an intermittently heated building: the time it takes and the power it needs",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Time a building takes to come back from its setback temperature to its design temperature with a given heating power, or the power it needs to be back in a given time, from the lumped capacity of the building: one temperature, one loss coefficient and one thermal mass.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "loss_coefficient",
+          "description": "Heat the building loses per degree: the sum of the envelope and the air, worked out at the design condition.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "UA",
+          "unit": "W/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/K"
+          },
+          "symbol_latex": "UA"
+        },
+        {
+          "name": "capacity",
+          "description": "Thermal mass of the building that takes part in the swing: the heat it stores per degree. About 60 to 150 kJ/K for every m² of floor in a light building, 150 to 400 kJ/K in a heavy one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "kJ/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000000.0,
+            "unit": "kJ/K"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "design_temperature",
+          "description": "Temperature the room is to reach.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 18.0,
+            "reason": "a heated room of a dwelling",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "setback_temperature",
+          "description": "Temperature the room has fallen to before the preheating starts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "degC",
+          "range": {
+            "hard_min": -30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "outdoor_temperature",
+          "description": "Temperature outdoors during the preheating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 25.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "power",
+          "description": "Heat the plant can put into the building while it preheats. Give this, or the time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_p",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W"
+          },
+          "symbol_latex": "Q_{p}"
+        },
+        {
+          "name": "time",
+          "description": "Time the preheating may take. Give this, or the power.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 240.0,
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preheat_time",
+          "description": "Time the building takes to reach the design temperature.",
+          "unit": "h",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "required_power",
+          "description": "Heat the plant has to put in to be there in time.",
+          "unit": "W",
+          "symbol": "Q_p",
+          "symbol_latex": "Q_{p}"
+        },
+        {
+          "name": "steady_load",
+          "description": "Heat the building loses at the design temperature.",
+          "unit": "W",
+          "symbol": "Q_0",
+          "symbol_latex": "Q_{0}"
+        },
+        {
+          "name": "preheat_factor",
+          "description": "Preheating power over the steady load.",
+          "unit": "1",
+          "symbol": "β_p",
+          "symbol_latex": "\\beta_p"
+        },
+        {
+          "name": "time_constant",
+          "description": "Thermal time constant of the building, C over UA.",
+          "unit": "h",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "final_temperature",
+          "description": "Temperature the building reaches in the given time.",
+          "unit": "degC",
+          "symbol": "t_e",
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "steady_temperature",
+          "description": "Temperature the building would settle at with this power.",
+          "unit": "degC",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "preheat_energy",
+          "description": "Heat the plant puts in over the preheating.",
+          "unit": "kW*h",
+          "symbol": "E",
+          "symbol_latex": "E"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t(τ) = t_w + Q_p/UA + (t_b − t_w − Q_p/UA)·e^(−τ·UA/C)",
+          "latex": "t(\\tau) = t_w + \\frac{Q_p}{UA} + \\left( t_b - t_w - \\frac{Q_p}{UA} \\right) e^{-\\tau/T}"
+        },
+        {
+          "text": "T = C/UA",
+          "latex": "T = \\frac{C}{UA}"
+        },
+        {
+          "text": "τ = T·ln[(Q_p/UA + t_w − t_b)/(Q_p/UA + t_w − t_n)]",
+          "latex": "\\tau = T \\ln \\frac{Q_p/UA + t_w - t_b}{Q_p/UA + t_w - t_n}"
+        },
+        {
+          "text": "Q_p = UA·(θ_n − θ_b·e^(−τ/T))/(1 − e^(−τ/T)), θ = t − t_w",
+          "latex": "Q_p = UA \\, \\frac{\\theta_n - \\theta_b e^{-\\tau/T}}{1 - e^{-\\tau/T}}, \\quad \\theta = t - t_w"
+        }
+      ],
+      "assumptions": [
+        "The building is one body at one temperature: the air, the walls and what is in the room all follow the same curve.",
+        "The loss coefficient and the thermal mass do not change over the preheating.",
+        "Outdoors stays at one temperature, and the sun and the people and the lights add nothing.",
+        "The plant keeps its power until the temperature is reached."
+      ],
+      "limitations": [
+        "One time constant stands for the whole building. A heavy building really has a fast part, the air and the furniture, and a slow one, the walls; the air comes up long before the walls do, so a person feels warm earlier than this model says.",
+        "The thermal mass that takes part depends on how long the swing is. The deeper layers of a heavy wall do not follow a swing of a few hours.",
+        "The power is what reaches the room, not what the boiler burns.",
+        "Where the plant cannot hold the power, for example because the radiators cannot give it off at their water temperature, the time is longer than this."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Lumped capacity of a building",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The building is one body: its heat balance is C·dt/dτ = Q_p − UA·(t − t_w), whose solution is the exponential curve above. No empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/N-2001",
+        "mechanical/N-2007",
+        "mechanical/N-7207",
+        "mechanical/N-8406"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-2013.yaml"
+      },
+      "name_zh": "间歇供暖的预热时间与预热负荷",
+      "keywords": [
+        "preheat time",
+        "intermittent heating",
+        "setback recovery",
+        "lumped capacity of a building",
+        "warm up power",
+        "night setback",
+        "预热时间",
+        "间歇供暖",
+        "预热负荷",
+        "集总热容",
+        "温控回升",
+        "lumped capacity preheat",
+        "night setback recovery time",
+        "集总热容模型",
+        "升温时间 供暖"
+      ],
+      "group": "building-loads",
+      "slug": "n-2013-preheat-load",
+      "guidance": "Use this for the warm up of a building after a setback. For the steady load use mechanical/N-2001.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-2013-V1"
+    },
+    {
+      "id": "mechanical/N-2014",
+      "name": "Heat balance of a ventilated workshop: air that leaves, air that is blown in and the heating that is left",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heating a workshop needs when air is drawn out of it: the balance of the air that the fans take out against the air they blow in, the outside air that leaks in to make up the rest, the heat to bring both up to the room temperature, and what the machines and the people inside already give.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "envelope_loss",
+          "description": "Heat the walls, the roof, the windows and the floor lose.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_w",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "Q_w"
+        },
+        {
+          "name": "exhaust",
+          "description": "Air the fans take out of the room, both the hoods and the general exhaust.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_p",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "L_p"
+        },
+        {
+          "name": "supply",
+          "description": "Air the fans blow into the room, before it is heated.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_s",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no supply fans",
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature the supply air is blown in at. Below the room temperature it carries some of the heating itself.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "air blown in at the room temperature",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "indoor_temperature",
+          "description": "Design temperature of the room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 18.0,
+            "reason": "a workshop with light work",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "outdoor_temperature",
+          "description": "Outdoor design temperature for heating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "internal_gains",
+          "description": "Heat the machines, the lights and the people give off and that may be counted on all through the heating season.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_i",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "nothing that can be counted on",
+            "unit": "W"
+          },
+          "symbol_latex": "Q_i"
+        },
+        {
+          "name": "density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at about 20 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the air at constant pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_p",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 1.005,
+            "reason": "dry air near room temperature",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_p"
+        },
+        {
+          "name": "volume",
+          "description": "Volume of the room, for the air changes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "infiltration",
+          "description": "Outside air that leaks in because more air leaves than is blown in.",
+          "unit": "m**3/h",
+          "symbol": "L_j",
+          "symbol_latex": "L_j"
+        },
+        {
+          "name": "infiltration_load",
+          "description": "Heat to bring that air up to the room temperature.",
+          "unit": "W",
+          "symbol": "Q_j",
+          "symbol_latex": "Q_{j}"
+        },
+        {
+          "name": "supply_load",
+          "description": "Heat to bring the supply air from outdoors to the temperature it is blown in at.",
+          "unit": "W",
+          "symbol": "Q_s",
+          "symbol_latex": "Q_s"
+        },
+        {
+          "name": "supply_credit",
+          "description": "Heat the supply air carries into the room, counted against the loss. Negative when it is blown in colder than the room.",
+          "unit": "W",
+          "symbol": "Q_c",
+          "symbol_latex": "Q_{c}"
+        },
+        {
+          "name": "room_load",
+          "description": "Heating the room itself needs: the envelope, the air that leaks in and the air that is blown in colder, less the gains.",
+          "unit": "W",
+          "symbol": "Q_n",
+          "symbol_latex": "Q_n"
+        },
+        {
+          "name": "total_load",
+          "description": "Heating the whole of it needs: the room and the heater of the supply air together.",
+          "unit": "W",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "air_changes",
+          "description": "Air changes by the air that leaves.",
+          "unit": "1/h",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "balance",
+          "description": "Air that is blown in over air that leaves. Below 1 the room is under a negative pressure.",
+          "unit": "1",
+          "symbol": "k_b",
+          "symbol_latex": "k_b"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L_j = max(L_p − L_s, 0)",
+          "latex": "L_j = \\max(L_p - L_s, \\ 0)"
+        },
+        {
+          "text": "Q_j = ρ·c_p·L_j·(t_n − t_w)/3.6",
+          "latex": "Q_j = \\frac{\\rho c_p L_j (t_n - t_w)}{3.6}"
+        },
+        {
+          "text": "Q_s = ρ·c_p·L_s·(t_s − t_w)/3.6",
+          "latex": "Q_s = \\frac{\\rho c_p L_s (t_s - t_w)}{3.6}"
+        },
+        {
+          "text": "Q_c = ρ·c_p·L_s·(t_n − t_s)/3.6",
+          "latex": "Q_c = \\frac{\\rho c_p L_s (t_n - t_s)}{3.6}"
+        },
+        {
+          "text": "Q_n = Q_w + Q_j + Q_c − Q_i",
+          "latex": "Q_n = Q_w + Q_j + Q_c - Q_i"
+        },
+        {
+          "text": "Q = Q_n + Q_s",
+          "latex": "Q = Q_n + Q_s"
+        }
+      ],
+      "assumptions": [
+        "The air that leaks in comes from outdoors at the outdoor temperature, and it is exactly what the balance of the fans leaves over.",
+        "The room is at one temperature, so the air that leaves carries the room temperature out.",
+        "The gains are those that are there whenever the room is heated."
+      ],
+      "limitations": [
+        "Where the fans blow in more air than they take out, the room is under a positive pressure and the air that leaks out carries heat with it. The balance then gives no infiltration, but the loss through the gaps is not zero.",
+        "The air that leaks in really comes in at the gaps and the doors, so part of the room is colder than the mean. The balance says nothing about that.",
+        "Air that leaves a hood over a hot process is warmer than the room; its heat has to be put in the gains, not here.",
+        "Doors that stand open are not in the balance. Use mechanical/N-2003 or mechanical/N-3405 for them."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of the air and of the heat of a room",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The air that leaks in is what the fans leave over, and each stream carries ρ·c_p·L·Δt. Both balances follow from the definitions. No empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/N-2001",
+        "mechanical/N-3001",
+        "mechanical/N-2003",
+        "mechanical/N-3004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-2014.yaml"
+      },
+      "name_zh": "厂房通风热平衡与补风加热负荷",
+      "keywords": [
+        "industrial ventilation heat load",
+        "make-up air heating",
+        "air balance of a workshop",
+        "heat balance with exhaust",
+        "infiltration from a negative pressure",
+        "厂房通风热负荷",
+        "热平衡",
+        "风量平衡",
+        "补风加热",
+        "机械排风",
+        "make-up air heating load",
+        "air balance workshop infiltration",
+        "机械排风补风加热",
+        "风量平衡 热负荷"
+      ],
+      "group": "building-loads",
+      "slug": "n-2014-workshop-heat-balance",
+      "guidance": "Use this for a workshop where fans take air out. For the air that leaks through gaps alone use mechanical/N-2003.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-2014-V1"
     },
     {
       "id": "mechanical/N-2101",
@@ -1107483,6 +1108773,413 @@
         }
       ],
       "featured_case": "N-2110-V1"
+    },
+    {
+      "id": "mechanical/N-2111",
+      "name": "Cooling load that the fan, the pump and a leaking duct add to the cold source",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Additions that clause 5.2 of the technical measures puts on the load of the cold source: the temperature a fan adds to the air it moves and the load that follows, the temperature a pump adds to the water it moves, and the loss of a supply duct that leaks, with the share each of them is of the load.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "air_flow",
+          "description": "Air the fan moves.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "fan_pressure",
+          "description": "Total pressure the fan makes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000.0,
+            "unit": "Pa"
+          },
+          "default": {
+            "value": 800.0,
+            "reason": "a usual air handling unit",
+            "unit": "Pa"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "fan_efficiency",
+          "description": "Efficiency of the fan at its working point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.6,
+            "reason": "a usual centrifugal fan",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_1"
+        },
+        {
+          "name": "motor_efficiency",
+          "description": "Efficiency of the motor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.85,
+            "reason": "the value the clause works its table out with",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_2"
+        },
+        {
+          "name": "motor",
+          "description": "in_air: the motor sits in the air stream, so all of its loss ends up in the air. out_of_air: it sits outside, and only the shaft power does.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "in_air",
+            "out_of_air"
+          ],
+          "default": {
+            "value": "out_of_air",
+            "reason": "the usual arrangement of an air handling unit"
+          }
+        },
+        {
+          "name": "supply_difference",
+          "description": "Difference between the room and the supply air, to report what share of it the fan takes up.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_0",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 30.0,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta t_0"
+        },
+        {
+          "name": "water_flow",
+          "description": "Water the pump moves, for the rise the pump adds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "pump_head",
+          "description": "Head of the pump.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_p",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{p}"
+        },
+        {
+          "name": "pump_efficiency",
+          "description": "Efficiency of the pump at its working point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "a usual end suction pump",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_p"
+        },
+        {
+          "name": "duct_length",
+          "description": "Length of the supply duct that runs outside the conditioned space, for the leakage of clause 5.2.7: 10 % over 20 m, 5 % from 10 to 20 m, nothing below 10 m.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "base_load",
+          "description": "Load of the air handling unit, for the leakage and for the shares.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_0",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_{0}"
+        },
+        {
+          "name": "density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at about 20 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the air at constant pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_p",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 1.005,
+            "reason": "dry air near room temperature",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fan_temperature_rise",
+          "description": "Temperature the fan adds to the air.",
+          "unit": "K",
+          "symbol": "Δt_f",
+          "symbol_latex": "\\Delta t_f"
+        },
+        {
+          "name": "fan_load",
+          "description": "Cooling load of that rise.",
+          "unit": "kW",
+          "symbol": "Q_f",
+          "symbol_latex": "Q_f"
+        },
+        {
+          "name": "fan_share",
+          "description": "That rise over the supply difference.",
+          "unit": "1",
+          "symbol": "x_f",
+          "symbol_latex": "x_f"
+        },
+        {
+          "name": "pump_temperature_rise",
+          "description": "Temperature the pump adds to the water.",
+          "unit": "K",
+          "symbol": "Δt_p",
+          "symbol_latex": "\\Delta t_p"
+        },
+        {
+          "name": "pump_load",
+          "description": "Cooling load of that rise.",
+          "unit": "kW",
+          "symbol": "Q_p",
+          "symbol_latex": "Q_{p}"
+        },
+        {
+          "name": "leakage_rate",
+          "description": "Addition for a leaking supply duct.",
+          "unit": "1",
+          "symbol": "β_l",
+          "symbol_latex": "\\beta_l"
+        },
+        {
+          "name": "leakage_load",
+          "description": "Cooling load of that leakage.",
+          "unit": "kW",
+          "symbol": "Q_l",
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "total_addition",
+          "description": "The three additions together.",
+          "unit": "kW",
+          "symbol": "Q_a",
+          "symbol_latex": "Q_{a}"
+        },
+        {
+          "name": "total_load",
+          "description": "Load of the cold source: the load of the unit with the additions.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "addition_share",
+          "description": "The additions over the load of the unit.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Δt_f = 0.0008·H·η/(η_1·η_2)",
+          "latex": "\\Delta t_f = \\frac{0.0008 \\, H \\, \\eta}{\\eta_1 \\eta_2}"
+        },
+        {
+          "text": "η = 1 when the motor sits in the air stream, η = η_2 when it does not",
+          "latex": "\\eta = 1 \\ \\text{(motor in the air)}, \\quad \\eta = \\eta_2 \\ \\text{(outside)}"
+        },
+        {
+          "text": "Q_f = ρ·c_p·L·Δt_f/3600",
+          "latex": "Q_f = \\frac{\\rho c_p L \\, \\Delta t_f}{3600}"
+        },
+        {
+          "text": "Δt_p = g·H_p/(c_w·η_p)",
+          "latex": "\\Delta t_p = \\frac{g H_p}{c_w \\eta_p}"
+        },
+        {
+          "text": "Q_p = ρ_w·c_w·G·Δt_p/3600",
+          "latex": "Q_p = \\frac{\\rho_w c_w G \\, \\Delta t_p}{3600}"
+        },
+        {
+          "text": "β_l = 0.10 over 20 m, 0.05 from 10 to 20 m, 0 below",
+          "latex": "\\beta_l = 0.10 \\ (l > 20 \\ \\text{m}), \\ 0.05 \\ (10 \\ \\text{to} \\ 20 \\ \\text{m}), \\ 0"
+        },
+        {
+          "text": "Q = Q_0 + Q_f + Q_p + Q_l",
+          "latex": "Q = Q_0 + Q_f + Q_p + Q_l"
+        }
+      ],
+      "assumptions": [
+        "All of the work the fan does on the air ends up as heat in it, which formula 5.2.5 assumes.",
+        "All of the work the pump does on the water ends up as heat in it, and the motor sits outside the water.",
+        "Water has 1000 kg/m³ and 4.1868 kJ/(kg·K).",
+        "The rise of the fan is worked out with the pressure and the efficiencies at the working point, not at the rated one."
+      ],
+      "limitations": [
+        "The rises of the fan and of the pump are the work that becomes heat. What the casings pick up from the room around them is not in them, as the note of table 5.2.5 says.",
+        "The clause gives the rise of ducts, of pipes and of tanks in tables of estimated values, which are not in this calculation. Where a duct runs through a warm space, work its gain out from the layers, for example with mechanical/H-3108.",
+        "The leakage rates are for supply ducts. The clause does not count them where both the supply and the return run inside the conditioned space, and it does not put them in the pressure drop of the duct.",
+        "The page of the technical measures leaves the efficiency of the fan out of the list of symbols of formula 5.2.5; it is read here as the efficiency of the fan at its working point, which is what the two forms of the formula need."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning (全国民用建筑工程设计技术措施 暖通空调·动力)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2009,
+          "section": "Clauses 5.2.4, 5.2.5 and 5.2.7 with formula 5.2.5",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/ae16f016.html",
+          "note": "Read for the temperature a fan adds to the air, for the additions that belong in the load of the cold source, and for the loss of a supply duct that leaks. The tables of estimated rises of ducts, pumps and pipes are whole tables of values and are not included; the page also leaves the fan efficiency of formula 5.2.5 unnamed."
+        }
+      ],
+      "related": [
+        "mechanical/Q-1105",
+        "mechanical/N-2101",
+        "mechanical/N-5109",
+        "mechanical/H-3108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-2111.yaml"
+      },
+      "name_zh": "风机、水泵与风管温升引起的附加冷负荷",
+      "keywords": [
+        "fan temperature rise",
+        "pump temperature rise",
+        "duct leakage cooling load",
+        "additions to the load of the chiller",
+        "heat the fan motor adds",
+        "风机温升",
+        "水泵温升",
+        "风管漏风",
+        "冷源附加冷负荷",
+        "输送能耗附加",
+        "fan temperature rise cooling load",
+        "duct leakage addition"
+      ],
+      "group": "building-loads",
+      "slug": "n-2111-temperature-rise-load",
+      "guidance": "Use this for what the transport adds to the load of the chiller. For the gain of a duct through a warm space use mechanical/H-3108.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-2111-V1"
     },
     {
       "id": "mechanical/N-2116",
@@ -1144478,6 +1146175,270 @@
       "featured_case": "N-7009-V1"
     },
     {
+      "id": "mechanical/N-7010",
+      "name": "Length and spacing of a heating cable in a floor (JGJ 142)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Length a heating cable has to have and the spacing it is laid at, after clause 3.7.2 of JGJ 142: the heat the floor gives upwards raised by the share that goes downwards and by the factor for furniture that stands on the floor, over the power of a metre of the cable, with the spacing that this length makes on the area that carries it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "upward_heat",
+          "description": "Heat the floor has to give upwards into the room, from clause 3.4.5.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_1",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "Q_1"
+        },
+        {
+          "name": "downward_share",
+          "description": "Share of the power of the cable that goes downwards, from table 3.7.2. With a board of expanded polystyrene: 0.16 under tiles, 0.21 under a plastic covering, 0.23 under a wooden floor, 0.27 under a carpet. With foamed cement: 0.15, 0.21, 0.23 and 0.26.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.6,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.16,
+            "reason": "a board of expanded polystyrene under tiles",
+            "unit": "1"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Factor for the furniture and the other things that stand on the floor and cover part of it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "a floor that is mostly free",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "linear_power",
+          "description": "Power of a metre of the cable at its rated resistance, from the product.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_x",
+          "unit": "W/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "W/m"
+          },
+          "symbol_latex": "P_{x}"
+        },
+        {
+          "name": "cable_area",
+          "description": "Area of the floor that carries the cable.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_r",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "F_r"
+        },
+        {
+          "name": "voltage",
+          "description": "Voltage the cable runs on, to report the current.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U",
+          "unit": "V",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "V"
+          },
+          "default": {
+            "value": 220.0,
+            "reason": "a single phase supply",
+            "unit": "V"
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "rated_current",
+          "description": "Rated current of the thermostat, to report how many loops the room needs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_n",
+          "unit": "A",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "A"
+          },
+          "symbol_latex": "I_{n}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cable_length",
+          "description": "Length of cable the room needs.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "spacing",
+          "description": "Spacing the cable is laid at.",
+          "unit": "mm",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "total_power",
+          "description": "Power of the cable.",
+          "unit": "W",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "power_per_area",
+          "description": "Power per m² of the floor that carries the cable.",
+          "unit": "W/m**2",
+          "symbol": "p_a",
+          "symbol_latex": "p_{a}"
+        },
+        {
+          "name": "current",
+          "description": "Current the cable draws.",
+          "unit": "A",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "loops",
+          "description": "Loops the room needs so that none of them passes the rated current of the thermostat.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L ≥ (1 + δ)·β·Q_1/P_x",
+          "latex": "L \\ge \\frac{(1 + \\delta) \\beta \\, Q_1}{P_x}"
+        },
+        {
+          "text": "S ≈ 1000·F_r/L",
+          "latex": "S \\approx 1000 \\, \\frac{F_r}{L}"
+        },
+        {
+          "text": "P = L·P_x",
+          "latex": "P = L \\, P_x"
+        },
+        {
+          "text": "I = P/U",
+          "latex": "I = \\frac{P}{U}"
+        }
+      ],
+      "assumptions": [
+        "The cable gives its rated linear power along the whole of its length.",
+        "The spacing follows from the length laid out over the area, so the cable is laid in parallel runs of the same spacing, as clause 3.7.4 advises.",
+        "The heat that goes downwards is the share of table 3.7.2, which was measured with the cable at 45 °C and a spacing of 200 mm."
+      ],
+      "limitations": [
+        "The spacing must not fall under 100 mm, which clause 3.7.1 sets so that the runs do not touch. Where it does, a cable of a smaller linear power is needed.",
+        "The cable keeps 100 mm from the inside face of an outside wall and 200 to 300 mm from an inside wall, which this calculation does not check.",
+        "The shares of table 3.7.2 hold for the thicknesses the note of the table names: 20 mm of insulation with 40 mm of filling for expanded polystyrene, 40 mm with 35 mm for foamed cement. Another build-up sends another share downwards.",
+        "The length that comes out has to be rounded to a length the product is made in, and the spacing worked out again from it.",
+        "The loops only follow from the current. The largest power and the largest length of one cable of the product also hold, as clause 3.7.3 says."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 142-2012 Technical specification for radiant heating and cooling (辐射供暖供冷技术规程)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2012,
+          "section": "Clauses 3.7.1 to 3.7.4 with formulas 3.7.2-1 and 3.7.2-2 and table 3.7.2",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/d6732634.html",
+          "note": "Read for the length and the spacing of a heating cable, the share of its power that goes downwards, and the least spacing and the distances to the walls. Table 3.7.2 was read from the picture on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-7001",
+        "mechanical/N-2007",
+        "mechanical/N-2008",
+        "mechanical/N-7002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-7010.yaml"
+      },
+      "name_zh": "加热电缆长度与布线间距",
+      "keywords": [
+        "heating cable length",
+        "cable spacing",
+        "electric floor heating",
+        "downward heat of a heated floor",
+        "linear power of a cable",
+        "加热电缆长度",
+        "布线间距",
+        "发热电缆",
+        "向下传热比例",
+        "线功率",
+        "heating cable spacing floor",
+        "downward heat share cable",
+        "发热电缆布线间距"
+      ],
+      "group": "heating-cooling-terminals",
+      "slug": "n-7010-heating-cable",
+      "guidance": "Use this for an electric cable in a floor. For the heat the floor gives off use mechanical/N-7001.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-7010-V1"
+    },
+    {
       "id": "mechanical/N-7011",
       "name": "Radiant cooling without condensation: lowest water temperature",
       "version": "1.0.0",
@@ -1144798,6 +1146759,672 @@
         }
       ],
       "featured_case": "N-7011-V1"
+    },
+    {
+      "id": "mechanical/N-7012",
+      "name": "Hot water ceiling panels: effective output, number of panels and the checks of GB 50736",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective output of a hot water ceiling panel after clause 5.4.14 of GB 50736: the rated output corrected for the angle it hangs at and for a flow that is not turbulent, the panels a room needs, the water they carry, and the checks on the height of the room and on the water temperature that clauses 5.4.11 to 5.4.13 set.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat_load",
+          "description": "Heat load of the room or of the zone the panels heat.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "panel_output",
+          "description": "Rated output of one panel at the water temperatures and the room temperature of the job, from the product.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_m",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "Q_m"
+        },
+        {
+          "name": "tilt",
+          "description": "Angle between the panel and the horizontal. Table 5.4.14 goes to 40°.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "a panel that hangs flat",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "flow_state",
+          "description": "turbulent: the water in the panel reaches the least flow the product asks for. below_minimum: it does not, so the output is divided by the 1.18 of clause 5.4.14.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "turbulent",
+            "below_minimum"
+          ],
+          "default": {
+            "value": "turbulent",
+            "reason": "the state the panels are rated in"
+          }
+        },
+        {
+          "name": "mounting_height",
+          "description": "Height the panels hang at. Clause 5.4.11 covers buildings of 3 m to 30 m.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50.0,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature of the water going in. Clause 5.4.12 advises 40 °C to 95 °C.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_g",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 130.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "return_temperature",
+          "description": "Temperature of the water coming back.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_h",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 130.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "ceiling_area",
+          "description": "Area of the ceiling, to report what share of it the panels cover. Table 5.4.15 reads the highest mean water temperature from that share and the height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_c",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "panel_area",
+          "description": "Area of one panel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_p",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_p"
+        },
+        {
+          "name": "roof_share",
+          "description": "Share of the heat loss of the room that goes through the roof. Over 0.30 clause 5.4.13 asks for more insulation there.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "angle_factor",
+          "description": "Correction for the angle, from table 5.4.14.",
+          "unit": "1",
+          "symbol": "k_a",
+          "symbol_latex": "k_{a}"
+        },
+        {
+          "name": "effective_output",
+          "description": "Output one panel really gives.",
+          "unit": "W",
+          "symbol": "Q_e",
+          "symbol_latex": "Q_{e}"
+        },
+        {
+          "name": "panel_count",
+          "description": "Panels the room needs.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "installed_output",
+          "description": "Output of the panels that are put in.",
+          "unit": "W",
+          "symbol": "Q_i",
+          "symbol_latex": "Q_i"
+        },
+        {
+          "name": "mean_water_temperature",
+          "description": "Mean temperature of the water in the panels.",
+          "unit": "degC",
+          "symbol": "t_pj",
+          "symbol_latex": "t_{pj}"
+        },
+        {
+          "name": "water_flow",
+          "description": "Water the panels carry.",
+          "unit": "m**3/h",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "coverage",
+          "description": "Share of the ceiling the panels cover.",
+          "unit": "1",
+          "symbol": "x_p",
+          "symbol_latex": "x_p"
+        },
+        {
+          "name": "load_per_panel",
+          "description": "Heat load over the number of panels.",
+          "unit": "W",
+          "symbol": "q_p",
+          "symbol_latex": "q_{p}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "k_a from table 5.4.14: 1 at 0°, 1.022 at 10°, 1.043 at 20°",
+          "latex": "k_a: 1 \\ (0°), \\ 1.022 \\ (10°), \\ 1.043 \\ (20°), \\ 1.066 \\ (30°), \\ 1.088 \\ (40°)"
+        },
+        {
+          "text": "1.066 at 30° and 1.088 at 40°, with a straight line between them",
+          "latex": "Q_e = k_a Q_m, \\quad \\text{divided by } 1.18 \\text{ below the least flow}"
+        },
+        {
+          "text": "Q_e = k_a·Q_m, divided by 1.18 when the flow stays under the least flow",
+          "latex": "n = \\lceil Q / Q_e \\rceil"
+        },
+        {
+          "text": "n = ceil(Q/Q_e)",
+          "latex": "t_{pj} = \\frac{t_g + t_h}{2}"
+        },
+        {
+          "text": "t_pj = (t_g + t_h)/2",
+          "latex": "G = \\frac{Q}{1.163 (t_g - t_h)}"
+        },
+        {
+          "text": "G = Q/[1.163·(t_g − t_h)]",
+          "latex": "x_p = \\frac{n A_p}{A_c}"
+        }
+      ],
+      "assumptions": [
+        "The rated output of the panel holds for the water temperatures and the room temperature of the job; it is not corrected for them here.",
+        "Water has 1000 kg/m³ and 4.1868 kJ/(kg·K), which make the 1.163 Wh/(kg·K) of the flow.",
+        "The panels of a room all carry the same water temperatures."
+      ],
+      "limitations": [
+        "Table 5.4.14 stops at 40°. A panel that hangs steeper than that is outside the code.",
+        "The highest mean water temperature of table 5.4.15 depends on the height and on the share of the ceiling that is covered. That whole table is not in this calculation, so the mean temperature is only reported, not checked against it.",
+        "The output of a panel is measured with the water turbulent. The 1.18 of the code is a safety factor for a flow under that, not a real characteristic of the panel.",
+        "Gas fired radiant heaters follow clauses 5.6.1 to 5.6.9 and not this calculation: they hang at least 3 m high, at least two of them light a workplace, and the heaters along the outside walls should carry at least 60 % of the load."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings (民用建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2012,
+          "section": "Clauses 5.4.11 to 5.4.15 with table 5.4.14, and clauses 5.6.3 to 5.6.6",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/908efaf8.html",
+          "note": "Read for the heights and water temperatures of hot water ceiling panels, the correction of their output when they hang at an angle, the safety factor of 1.18 when the flow is not turbulent, and the rules for gas fired radiant heaters. Table 5.4.15, of the highest mean water temperature, is a whole table of values and is not included."
+        }
+      ],
+      "related": [
+        "mechanical/N-7001",
+        "mechanical/N-7002",
+        "mechanical/N-2008",
+        "mechanical/N-5004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-7012.yaml"
+      },
+      "name_zh": "热水吊顶辐射板有效散热量与块数",
+      "keywords": [
+        "hot water ceiling panel",
+        "radiant panel output",
+        "tilted radiant panel",
+        "panel heating of a hall",
+        "high bay radiant heating",
+        "热水吊顶辐射板",
+        "有效散热量",
+        "安装角度修正",
+        "辐射板供暖",
+        "吊顶辐射供暖",
+        "ceiling radiant panel angle correction",
+        "hot water panel heating hall",
+        "吊顶辐射板安装角度修正",
+        "辐射板块数"
+      ],
+      "group": "heating-cooling-terminals",
+      "slug": "n-7012-ceiling-radiant-panel",
+      "guidance": "Use this for hot water panels under a roof. For a radiant floor use mechanical/N-7001.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-7012-V1"
+    },
+    {
+      "id": "mechanical/N-7013",
+      "name": "Unit heaters: output at the air that reaches them, number, throw and supply temperature",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Small unit heaters of a hall after clauses 2.8.10 to 2.8.12 of the technical measures: the output corrected from the 15 °C the rating is taken at to the air that really reaches the heater, the number the load and the air changes ask for, the temperature the air leaves at and the throw of a heater that blows horizontally.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat_load",
+          "description": "Heat load of the hall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_r",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "Q_r"
+        },
+        {
+          "name": "rated_output",
+          "description": "Rated output of one heater, taken with the air going in at 15 °C.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_m",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "Q_m"
+        },
+        {
+          "name": "medium_temperature",
+          "description": "Mean temperature of the water or the steam in the heater.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_p",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 180.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "entering_temperature",
+          "description": "Temperature of the air that really reaches the heater, which is the room temperature when it takes its air from the room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 15.0,
+            "reason": "the temperature the rating is taken at",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "unit_flow",
+          "description": "Air one heater moves.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "outlet_velocity",
+          "description": "Velocity at the outlet of the heater.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_o",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 30.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "V_o"
+        },
+        {
+          "name": "outlet_diameter",
+          "description": "Equivalent diameter of the outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "room_volume",
+          "description": "Volume of the hall, for the air changes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at about 20 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the air at constant pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_p",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 1.005,
+            "reason": "dry air near room temperature",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "actual_output",
+          "description": "Output one heater gives at the air that reaches it.",
+          "unit": "W",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "correction",
+          "description": "Output over the rated output.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "units_for_load",
+          "description": "Heaters the load asks for.",
+          "unit": "1",
+          "symbol": "n_q",
+          "symbol_latex": "n_{q}"
+        },
+        {
+          "name": "units_for_changes",
+          "description": "Heaters the 1.5 air changes an hour of clause 2.8.11 ask for.",
+          "unit": "1",
+          "symbol": "n_v",
+          "symbol_latex": "n_{v}"
+        },
+        {
+          "name": "unit_count",
+          "description": "Heaters to put in: the larger of the two.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "air_changes",
+          "description": "Air changes the heaters that are put in make.",
+          "unit": "1/h",
+          "symbol": "n_a",
+          "symbol_latex": "n_{a}"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature the air leaves the heater at.",
+          "unit": "degC",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "temperature_rise",
+          "description": "Temperature the heater adds to the air.",
+          "unit": "K",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "throw",
+          "description": "Throw of a heater that blows horizontally.",
+          "unit": "m",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "height_minimum",
+          "description": "Lowest mounting height clause 2.8.11 gives for this outlet velocity.",
+          "unit": "m",
+          "symbol": "h_min",
+          "symbol_latex": "h_{min}"
+        },
+        {
+          "name": "height_maximum",
+          "description": "Highest mounting height it gives.",
+          "unit": "m",
+          "symbol": "h_max",
+          "symbol_latex": "h_{\\max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q/Q_m = (t_p − t_n)/(t_p − 15 °C)",
+          "latex": "\\frac{Q}{Q_m} = \\frac{t_p - t_n}{t_p - 15 \\ \\text{°C}}"
+        },
+        {
+          "text": "n_q = ceil(Q_r/Q)",
+          "latex": "n_q = \\lceil Q_r / Q \\rceil, \\quad n_v = \\lceil 1.5 \\, V / L \\rceil"
+        },
+        {
+          "text": "n_v = ceil(1.5·V/L)",
+          "latex": "n = \\max(n_q, \\ n_v)"
+        },
+        {
+          "text": "Δt = Q/(ρ·c_p·L/3600), t_s = t_n + Δt",
+          "latex": "\\Delta t = \\frac{Q}{\\rho c_p L / 3600}, \\quad t_s = t_n + \\Delta t"
+        },
+        {
+          "text": "X = 11.3·V_o·D",
+          "latex": "X = 11.3 \\, V_o D"
+        }
+      ],
+      "assumptions": [
+        "The rating of the heater is taken with the air going in at 15 °C, as the clause says, and its output follows the difference to the temperature of the medium in a straight line.",
+        "The air a heater takes in is the air of the room, unless another temperature is given.",
+        "The heaters of the hall are all of the same kind."
+      ],
+      "limitations": [
+        "The output follows the difference of the temperatures in a straight line, which holds near the rating. Far from it the real characteristic of the coil bends.",
+        "The throw is an estimate for a heater that blows horizontally; the clause asks for the value of the maker where there is one.",
+        "The jets have to meet each other in plan and make one circle of air in the hall, and the heaters should not sit along an outside wall. Where they blow straight down, the jets have to meet 2 m over the floor. None of that is checked here.",
+        "The supply temperature should be at least 35 °C and not over 55 °C, which the result is checked against.",
+        "Large floor standing unit heaters follow clause 2.8.13 and not this calculation."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning (全国民用建筑工程设计技术措施 暖通空调·动力)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2009,
+          "section": "Clauses 2.8.10, 2.8.11 and 2.8.12 with formulas 2.8.10 and 2.8.12",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/ae16f016.html",
+          "note": "Read for the correction of the rated output of a unit heater to another entering air temperature, the air changes, the supply temperature and the mounting height of small hung unit heaters, and the throw of one that blows horizontally."
+        }
+      ],
+      "related": [
+        "mechanical/N-7001",
+        "mechanical/N-7004",
+        "mechanical/N-6001",
+        "mechanical/N-2014"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-7013.yaml"
+      },
+      "name_zh": "暖风机供热量修正、台数与射程",
+      "keywords": [
+        "unit heater",
+        "air heater output correction",
+        "throw of a unit heater",
+        "air changes of unit heaters",
+        "supply temperature of a unit heater",
+        "暖风机",
+        "供热量修正",
+        "射程",
+        "换气次数",
+        "送风温度",
+        "unit heater entering air correction",
+        "暖风机射程",
+        "暖风机换气次数"
+      ],
+      "group": "heating-cooling-terminals",
+      "slug": "n-7013-unit-heater-layout",
+      "guidance": "Use this for small hung unit heaters. For the jet of a grille use mechanical/N-6001.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-7013-V1"
     },
     {
       "id": "mechanical/N-7101",
@@ -1145669,6 +1148296,307 @@
       "featured_case": "N-7104-V1"
     },
     {
+      "id": "mechanical/N-7105",
+      "name": "Radiators one after another on a single pipe riser: water temperatures and the area each one needs",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Water temperatures down a single pipe riser where the radiators sit one after another: the flow of the riser from its load, the temperature in front of and behind each radiator, the difference each one works at, and how much larger its area has to be than that of a radiator at the rated difference.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "radiators",
+          "description": "Radiators on the riser, in the order the water passes them.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "load",
+              "description": "Heat this radiator gives off.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Q_i",
+              "unit": "W",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "W"
+              },
+              "symbol_latex": "Q_i"
+            },
+            {
+              "name": "room_temperature",
+              "description": "Temperature of the room this radiator stands in.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "t_n",
+              "unit": "degC",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 40.0,
+                "unit": "degC"
+              },
+              "default": {
+                "value": 18.0,
+                "reason": "a heated room of a dwelling",
+                "unit": "degC"
+              },
+              "symbol_latex": "t_n"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 30
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature of the water going into the riser.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_g",
+          "unit": "degC",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 130.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 85.0,
+            "reason": "a usual hot water system of 85/60",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "return_temperature",
+          "description": "Temperature of the water leaving the riser.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_h",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 120.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 60.0,
+            "reason": "a usual hot water system of 85/60",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "rated_difference",
+          "description": "Difference between the mean water and the room that the output of the radiator is rated at. Chinese catalogues use 64.5 K, which is 95/70 with a room at 18 °C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_0",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "K"
+          },
+          "default": {
+            "value": 64.5,
+            "reason": "the difference Chinese catalogues are rated at",
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta t_0"
+        },
+        {
+          "name": "exponent",
+          "description": "Exponent of the radiator: its output grows with the difference raised to 1 + b. Between 0.2 and 0.4 for most radiators.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.6,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "a usual radiator",
+            "unit": "1"
+          },
+          "symbol_latex": "b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "water_flow",
+          "description": "Water the riser carries.",
+          "unit": "m**3/h",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "total_load",
+          "description": "Load of the riser.",
+          "unit": "W",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "radiator_count",
+          "description": "Radiators on the riser.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "first_difference",
+          "description": "Difference the first radiator works at.",
+          "unit": "K",
+          "symbol": "Δt_1",
+          "symbol_latex": "\\Delta t_1"
+        },
+        {
+          "name": "last_difference",
+          "description": "Difference the last radiator works at.",
+          "unit": "K",
+          "symbol": "Δt_n",
+          "symbol_latex": "\\Delta t_n"
+        },
+        {
+          "name": "last_entering_temperature",
+          "description": "Temperature of the water going into the last radiator.",
+          "unit": "degC",
+          "symbol": "t_e",
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "largest_factor",
+          "description": "Largest area factor on the riser.",
+          "unit": "1",
+          "symbol": "f_max",
+          "symbol_latex": "f_{max}"
+        },
+        {
+          "name": "mean_factor",
+          "description": "Area of the whole riser over the area the same radiators would need at the rated difference.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "area_increase",
+          "description": "How much more area the riser needs than radiators at the rated difference.",
+          "unit": "1",
+          "symbol": "Δf",
+          "symbol_latex": "\\Delta f"
+        },
+        {
+          "name": "temperature_drop",
+          "description": "Temperature the water loses down the riser.",
+          "unit": "K",
+          "symbol": "Δt_r",
+          "symbol_latex": "\\Delta t_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G = Q/[1.163·(t_g − t_h)]",
+          "latex": "G = \\frac{Q}{1.163 (t_g - t_h)}"
+        },
+        {
+          "text": "t_(i+1) = t_i − Q_i/(1.163·G)",
+          "latex": "t_{i+1} = t_i - \\frac{Q_i}{1.163 \\, G}"
+        },
+        {
+          "text": "Δt_i = (t_i + t_(i+1))/2 − t_n,i",
+          "latex": "\\Delta t_i = \\frac{t_i + t_{i+1}}{2} - t_{n,i}"
+        },
+        {
+          "text": "f_i = (Δt_0/Δt_i)^(1 + b)",
+          "latex": "f_i = \\left( \\frac{\\Delta t_0}{\\Delta t_i} \\right)^{1 + b}"
+        },
+        {
+          "text": "f = Σ(f_i·Q_i)/ΣQ_i",
+          "latex": "f = \\frac{\\sum f_i Q_i}{\\sum Q_i}"
+        }
+      ],
+      "assumptions": [
+        "All of the water of the riser passes every radiator, which is what a single pipe riser in straight flow does.",
+        "Water has 1000 kg/m³ and 4.1868 kJ/(kg·K), which make 1.163 Wh/(kg·K).",
+        "The pipes between the radiators lose nothing; what they do give off is counted as part of the load of the rooms.",
+        "The output of a radiator follows the difference between its mean water and the room raised to 1 + b."
+      ],
+      "limitations": [
+        "The order of the radiators matters: the one at the end works at the smallest difference and needs the most area. Putting the large loads first makes that worse.",
+        "The riser is worked out at the design condition. At part load the drops down the riser change, and the last radiator loses more of its output than the first.",
+        "A riser with bypasses around the radiators carries only part of the water through each of them, and the drops are then smaller than these.",
+        "The exponent and the rated difference both come from the catalogue of the radiator; the factor is only as good as they are."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance down a riser and the characteristic of a radiator",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Each radiator takes its heat out of the same stream of water, and the output of a radiator follows the difference of the temperatures raised to 1 + b, which is how its catalogue is written. No further constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/N-7001",
+        "mechanical/N-7002",
+        "mechanical/N-7207",
+        "mechanical/N-7004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-7105.yaml"
+      },
+      "name_zh": "单管顺流立管各组散热器的水温与面积修正",
+      "keywords": [
+        "single pipe riser",
+        "radiators in series",
+        "water temperature down a riser",
+        "area correction of a radiator",
+        "radiator exponent",
+        "单管顺流",
+        "立管水温",
+        "散热器串联",
+        "面积修正",
+        "散热器指数",
+        "radiators in series riser",
+        "area correction radiator exponent",
+        "散热器串联 面积修正",
+        "立管温降"
+      ],
+      "group": "hydronic-systems",
+      "slug": "n-7105-single-pipe-riser",
+      "guidance": "Use this for radiators one after another on a riser. For the curve of the whole system use mechanical/N-7207.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-7105-V1"
+    },
+    {
       "id": "mechanical/N-7106",
       "name": "Index loop of a water system with direct or reverse return",
       "version": "1.0.0",
@@ -1146159,6 +1149087,255 @@
       "featured_case": "N-7107-V1"
     },
     {
+      "id": "mechanical/N-7108",
+      "name": "Differential pressure bypass valve: the flow it carries, its flow capacity and its authority",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bypass between the supply and the return that holds the pressure of a water system when the terminals close: the flow it has to carry so that the pumps and the chillers keep their least flow, the flow capacity the valve needs at the pressure it is set to, and the authority it has over the circuit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_flow",
+          "description": "Flow of the system at full load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_0",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "G_0"
+        },
+        {
+          "name": "minimum_flow",
+          "description": "Least flow the pumps and the chillers have to keep. Often the flow of the smallest chiller, or a share of the design flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_min",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "G_{min}"
+        },
+        {
+          "name": "smallest_load_flow",
+          "description": "Smallest share of the design flow that the terminals themselves still pass. Zero when they can all close.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "terminals that can all close",
+            "unit": "1"
+          },
+          "symbol_latex": "x_t"
+        },
+        {
+          "name": "differential_pressure",
+          "description": "Pressure the valve is set to open at: the difference between the supply and the return where it sits.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΔP_v",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta P_v"
+        },
+        {
+          "name": "circuit_pressure",
+          "description": "Pressure the rest of the circuit loses at the bypass flow, to report the authority of the valve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔP_c",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta P_c"
+        },
+        {
+          "name": "diameter",
+          "description": "Inside diameter of the bypass pipe, to report the velocity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bypass_flow",
+          "description": "Flow the valve has to carry.",
+          "unit": "m**3/h",
+          "symbol": "G_p",
+          "symbol_latex": "G_{p}"
+        },
+        {
+          "name": "bypass_share",
+          "description": "That flow over the design flow.",
+          "unit": "1",
+          "symbol": "x_p",
+          "symbol_latex": "x_p"
+        },
+        {
+          "name": "flow_capacity",
+          "description": "Flow capacity the valve needs: the flow it passes at a difference of 1 bar.",
+          "unit": "m**3/h",
+          "symbol": "K_v",
+          "symbol_latex": "K_v"
+        },
+        {
+          "name": "cv",
+          "description": "The same capacity in the American form, Cv = 1.167·Kv.",
+          "unit": "1",
+          "symbol": "C_v",
+          "symbol_latex": "C_{v}"
+        },
+        {
+          "name": "authority",
+          "description": "Authority of the valve: its own pressure over the pressure of the whole branch.",
+          "unit": "1",
+          "symbol": "P_v",
+          "symbol_latex": "P_{v}"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity in the bypass pipe at that flow.",
+          "unit": "m/s",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "terminal_flow",
+          "description": "Flow the terminals still pass when the bypass is wide open.",
+          "unit": "m**3/h",
+          "symbol": "G_t",
+          "symbol_latex": "G_{t}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G_t = x_t·G_0",
+          "latex": "G_t = x_t G_0, \\quad G_p = \\max(G_{min} - G_t, \\ 0)"
+        },
+        {
+          "text": "G_p = max(G_min − G_t, 0)",
+          "latex": "K_v = \\frac{316 \\, G_p}{\\sqrt{\\Delta P_v \\ \\text{[Pa]}}} = \\frac{G_p}{\\sqrt{\\Delta P_v \\ \\text{[bar]}}}"
+        },
+        {
+          "text": "K_v = 316·G_p/√(ΔP_v in Pa) = G_p/√(ΔP_v in bar)",
+          "latex": "C_v = 1.167 \\, K_v"
+        },
+        {
+          "text": "C_v = 1.167·K_v",
+          "latex": "P_v = \\frac{\\Delta P_v}{\\Delta P_v + \\Delta P_c}"
+        },
+        {
+          "text": "P_v = ΔP_v/(ΔP_v + ΔP_c)",
+          "latex": "w = \\frac{G_p}{3600 \\, \\pi d^2 / 4}"
+        }
+      ],
+      "assumptions": [
+        "The valve passes its flow capacity times the square root of the pressure across it, which is how the capacity is defined.",
+        "The water is near 1000 kg/m³, as the definition of the flow capacity assumes.",
+        "The bypass makes up exactly the flow the terminals no longer pass."
+      ],
+      "limitations": [
+        "The capacity is the one the valve needs wide open. The valve that is chosen should have a capacity just over it, as clause 11.3.3 says, and not far over, or it will control badly.",
+        "The authority is reported for the pressure of the branch that is given. Where the pump has a variable speed, that pressure moves and so does the authority.",
+        "A bypass that carries a large share of the design flow mixes a lot of warm water back into the supply. Where that cannot be allowed, the plant has to be split into more and smaller machines instead.",
+        "Where the pressure is held by the speed of the pump, a bypass may not be needed at all."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning (全国民用建筑工程设计技术措施 暖通空调·动力)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2009,
+          "section": "Clause 11.3.3 with formulas 11.3.3-1 to 11.3.3-3",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/ae16f016.html",
+          "note": "Read for the flow capacity of a control valve on water and on steam, with the critical flow when the pressure after the valve falls to half of the pressure before it, and for the relation Cv = 1.167·Kv."
+        }
+      ],
+      "related": [
+        "mechanical/N-7107",
+        "mechanical/N-7109",
+        "mechanical/N-7110",
+        "mechanical/N-5114"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-7108.yaml"
+      },
+      "name_zh": "压差旁通阀的旁通流量、流通能力与阀权度",
+      "keywords": [
+        "differential pressure bypass valve",
+        "bypass flow",
+        "flow capacity Kv",
+        "valve authority",
+        "least flow of a chiller",
+        "压差旁通阀",
+        "旁通流量",
+        "流通能力",
+        "阀权度",
+        "最小流量",
+        "differential pressure bypass flow capacity",
+        "minimum chiller flow bypass",
+        "旁通阀流通能力",
+        "冷水机组最小流量"
+      ],
+      "group": "hydronic-systems",
+      "slug": "n-7108-bypass-valve",
+      "guidance": "Use this for the bypass that holds the pressure of a water system. For a control valve on a coil use mechanical/N-7109.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-7108-V1"
+    },
+    {
       "id": "mechanical/N-7109",
       "name": "Control valve of a coil: flow coefficient, authority and flow at part opening",
       "version": "1.0.0",
@@ -1146438,6 +1149615,659 @@
         }
       ],
       "featured_case": "N-7109-V1"
+    },
+    {
+      "id": "mechanical/N-7110",
+      "name": "Flow capacity of a steam control valve, with the critical flow of the technical measures",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow capacity a control valve on steam needs after clause 11.3.3 of the technical measures: one form while the pressure behind the valve stays over half of the pressure in front of it, and another once it falls to half or below, where the flow goes critical and no longer grows when the pressure behind it falls further.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "steam_flow",
+          "description": "Steam the valve has to pass.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_q",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "G_{q}"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Absolute pressure in front of the valve.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_1"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute pressure behind the valve, which is the pressure of the condensate side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_2"
+        },
+        {
+          "name": "steam_temperature",
+          "description": "Temperature of the steam in front of the valve, which is the saturation temperature at that pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 350.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "outlet_density",
+          "description": "Density of the steam behind the valve, at the pressure behind it and the temperature in front. Left out, it is worked out as an ideal gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_2",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50.0,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_2"
+        },
+        {
+          "name": "critical_density",
+          "description": "Density of the steam at half of the pressure in front and the temperature in front. Left out, it is worked out as an ideal gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_2c",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50.0,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{2c}"
+        },
+        {
+          "name": "margin",
+          "description": "How much larger than the result the valve that is chosen should be.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "a valve just over the result, as the clause asks",
+            "unit": "1"
+          },
+          "symbol_latex": "k_m"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flow_capacity",
+          "description": "Flow capacity the valve needs.",
+          "unit": "m**3/h",
+          "symbol": "K_v",
+          "symbol_latex": "K_v"
+        },
+        {
+          "name": "selected_capacity",
+          "description": "Capacity of the valve to look for, with the margin.",
+          "unit": "m**3/h",
+          "symbol": "K_s",
+          "symbol_latex": "K_s"
+        },
+        {
+          "name": "cv",
+          "description": "The same capacity in the American form, Cv = 1.167·Kv.",
+          "unit": "1",
+          "symbol": "C_v",
+          "symbol_latex": "C_{v}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Pressure behind the valve over the pressure in front of it.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "critical",
+          "description": "1 when the flow is critical, 0 when it is not.",
+          "unit": "1",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "pressure_drop",
+          "description": "Pressure the valve takes.",
+          "unit": "kPa",
+          "symbol": "ΔP",
+          "symbol_latex": "\\Delta P"
+        },
+        {
+          "name": "density_used",
+          "description": "Density the capacity was worked out with.",
+          "unit": "kg/m**3",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "K_v = 10·G_q/√[ρ_2·(P_1 − P_2)] while P_2 > 0.5·P_1, with the pressures in Pa",
+          "latex": "K_v = \\frac{10 \\, G_q}{\\sqrt{\\rho_2 (P_1 - P_2)}}, \\quad P_2 > 0.5 P_1"
+        },
+        {
+          "text": "K_v = 14.14·G_q/√(ρ_2c·P_1) once P_2 ≤ 0.5·P_1",
+          "latex": "K_v = \\frac{14.14 \\, G_q}{\\sqrt{\\rho_{2c} P_1}}, \\quad P_2 \\le 0.5 P_1"
+        },
+        {
+          "text": "C_v = 1.167·K_v",
+          "latex": "C_v = 1.167 \\, K_v"
+        },
+        {
+          "text": "ρ = p/(R·T) with R = 461.5 J/(kg·K) when no density is given",
+          "latex": "\\rho = \\frac{p}{R T}, \\quad R = 461.5 \\ \\text{J/(kg·K)}"
+        }
+      ],
+      "assumptions": [
+        "The steam in front of the valve is dry and saturated at the pressure that is given, so its temperature is the saturation temperature.",
+        "The steam keeps that temperature as it goes through the valve, which is what the clause assumes when it reads both densities at that temperature.",
+        "Where no density is given, the steam is taken as an ideal gas with a gas constant of 461.5 J/(kg·K)."
+      ],
+      "limitations": [
+        "The ideal gas law gives a density a few percent under the real one near saturation, and the capacity a few percent over. Where it matters, read both densities from steam tables and give them.",
+        "The capacity that comes out is the one the valve needs wide open. Clause 11.3.3 asks for a valve just over it, one size up where the sizes allow.",
+        "A valve on steam has to close tightly, so clause 11.3.4 asks for a single seated valve.",
+        "The noise and the wear of a valve that runs critical are not in the calculation, and they often decide the choice."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning (全国民用建筑工程设计技术措施 暖通空调·动力)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2009,
+          "section": "Clause 11.3.3 with formulas 11.3.3-1 to 11.3.3-3",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/ae16f016.html",
+          "note": "Read for the flow capacity of a control valve on water and on steam, with the critical flow when the pressure after the valve falls to half of the pressure before it, and for the relation Cv = 1.167·Kv."
+        }
+      ],
+      "related": [
+        "mechanical/N-7108",
+        "mechanical/N-7109",
+        "mechanical/P-401",
+        "mechanical/N-7205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-7110.yaml"
+      },
+      "name_zh": "蒸汽调节阀流通能力与临界流动",
+      "keywords": [
+        "steam control valve",
+        "flow capacity Kv of steam",
+        "critical flow of a valve",
+        "choked steam valve",
+        "Cv of a steam valve",
+        "蒸汽调节阀",
+        "流通能力",
+        "临界流动",
+        "超临界",
+        "阀门口径",
+        "steam valve Kv critical flow",
+        "choked steam control valve",
+        "蒸汽阀临界流动",
+        "调节阀 Kv 值"
+      ],
+      "group": "hydronic-systems",
+      "slug": "n-7110-steam-valve-capacity",
+      "guidance": "Use this for a control valve on steam. For a valve on water use mechanical/N-7109.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-7110-V1"
+    },
+    {
+      "id": "mechanical/N-7111",
+      "name": "A coil and its control valve together: what the room really gets as the valve opens",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Output of a water coil as its control valve opens: the flow the valve passes at that opening with the authority it has, the coil solved by the effectiveness and the number of transfer units with the water side falling off with the flow, and the line of output against opening that the two make together.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_output",
+          "description": "Output of the coil at full flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_0",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_{0}"
+        },
+        {
+          "name": "design_flow",
+          "description": "Water the coil takes at full flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_0",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "G_0"
+        },
+        {
+          "name": "entering_water",
+          "description": "Temperature of the water going into the coil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 120.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "entering_air",
+          "description": "Temperature of the air going into the coil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "air_flow",
+          "description": "Air the coil takes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "lift",
+          "description": "How far the valve is open, from 0 to 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "a valve half open",
+            "unit": "1"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "characteristic",
+          "description": "How the flow coefficient grows with the opening of the valve.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "equal_percentage",
+            "linear"
+          ],
+          "default": {
+            "value": "equal_percentage",
+            "reason": "advised by clause 9.2.5 of GB 50736 for water"
+          }
+        },
+        {
+          "name": "rangeability",
+          "description": "Ratio of the largest to the smallest flow coefficient that the valve controls.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 30.0,
+            "reason": "usual value of control valves",
+            "unit": "1"
+          },
+          "symbol_latex": "R_{v}"
+        },
+        {
+          "name": "authority",
+          "description": "Authority of the valve: the pressure it takes wide open over the pressure of the whole branch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "the value usually aimed at",
+            "unit": "1"
+          },
+          "symbol_latex": "P_{v}"
+        },
+        {
+          "name": "flow_exponent",
+          "description": "How the heat transfer of the coil follows the water flow: UA grows with the flow raised to this. About 0.8 for the water film alone, about 0.3 to 0.5 for a coil where the air side carries most of the resistance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "a coil where the air side carries most of the resistance",
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at about 20 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the air at constant pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_p",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 1.005,
+            "reason": "dry air near room temperature",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "valve_share",
+          "description": "Share of its own capacity the valve passes at this opening, before the authority.",
+          "unit": "1",
+          "symbol": "φ_i",
+          "symbol_latex": "\\varphi_i"
+        },
+        {
+          "name": "flow_share",
+          "description": "Share of the design flow that really goes through.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "water_flow",
+          "description": "Water that goes through.",
+          "unit": "m**3/h",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "output",
+          "description": "Output of the coil.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "output_share",
+          "description": "Output over the design output.",
+          "unit": "1",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "leaving_water",
+          "description": "Temperature of the water coming back.",
+          "unit": "degC",
+          "symbol": "t_wo",
+          "symbol_latex": "t_{\\mathrm{wo}}"
+        },
+        {
+          "name": "leaving_air",
+          "description": "Temperature of the air leaving the coil.",
+          "unit": "degC",
+          "symbol": "t_ao",
+          "symbol_latex": "t_{ao}"
+        },
+        {
+          "name": "effectiveness",
+          "description": "Effectiveness of the coil at this flow.",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "ntu",
+          "description": "Number of transfer units at this flow.",
+          "unit": "1",
+          "symbol": "NTU",
+          "symbol_latex": "NTU"
+        },
+        {
+          "name": "design_ua",
+          "description": "Heat transfer of the coil at full flow.",
+          "unit": "kW/K",
+          "symbol": "UA_0",
+          "symbol_latex": "UA_0"
+        },
+        {
+          "name": "deviation",
+          "description": "Output over opening: how far the line lies over the straight one.",
+          "unit": "1",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "φ_i = R^(x − 1) for an equal percentage valve, φ_i = x for a linear one",
+          "latex": "\\varphi_i = R^{x - 1} \\ \\text{(equal percentage)}, \\quad \\varphi_i = x \\ \\text{(linear)}"
+        },
+        {
+          "text": "φ = φ_i/√[P_v + (1 − P_v)·φ_i²]",
+          "latex": "\\varphi = \\frac{\\varphi_i}{\\sqrt{P_v + (1 - P_v) \\varphi_i^2}}"
+        },
+        {
+          "text": "UA = UA_0·φ^m",
+          "latex": "UA = UA_0 \\, \\varphi^{\\,m}"
+        },
+        {
+          "text": "ε = (1 − e^(−NTU·(1 − C_r)))/(1 − C_r·e^(−NTU·(1 − C_r))) in counterflow",
+          "latex": "\\varepsilon = \\frac{1 - e^{-NTU(1 - C_r)}}{1 - C_r e^{-NTU(1 - C_r)}}"
+        },
+        {
+          "text": "Q = ε·C_min·(t_w − t_a)",
+          "latex": "Q = \\varepsilon \\, C_{min} (t_w - t_a)"
+        }
+      ],
+      "assumptions": [
+        "The coil works dry: only sensible heat passes, so a cooling coil that takes water out of the air is not covered.",
+        "The capacity rate of the air does not change, only that of the water.",
+        "The heat transfer of the coil follows the water flow raised to one exponent over the whole range.",
+        "The pressure of the branch stays as it is while the valve moves, which is what the authority assumes."
+      ],
+      "limitations": [
+        "The authority is taken at the branch the valve sits in. In a real system it changes as the other valves move.",
+        "Where the air gives up water, the coil carries latent heat as well and this model gives too little output. Use mechanical/N-5102 for a wet coil.",
+        "The flow exponent stands for the whole coil. Measured values of the same coil are better than the usual range.",
+        "At a small opening the real valve leaks and sticks, and the line below about 5 % of the flow means little."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A valve and a coil solved together",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The characteristic of the valve, the authority written as the square root form, and the effectiveness of a counterflow exchanger are each their own definition. Only the exponent of the heat transfer against the flow is an input."
+        }
+      ],
+      "related": [
+        "mechanical/N-5101",
+        "mechanical/N-5102",
+        "mechanical/N-7109",
+        "mechanical/N-7108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-7111.yaml"
+      },
+      "name_zh": "盘管与调节阀的实际工作特性",
+      "keywords": [
+        "valve and coil together",
+        "installed characteristic",
+        "equal percentage valve",
+        "coil part load",
+        "effectiveness NTU of a coil",
+        "阀门流量特性",
+        "盘管部分负荷",
+        "等百分比",
+        "阀权度",
+        "实际工作特性",
+        "installed characteristic valve coil",
+        "equal percentage valve coil",
+        "实际工作特性 等百分比",
+        "盘管部分负荷换热"
+      ],
+      "group": "hydronic-systems",
+      "slug": "n-7111-coil-valve-match",
+      "guidance": "Use this for the line of output against valve opening. For the authority of the valve alone use mechanical/N-7109.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-7111-V1"
     },
     {
       "id": "mechanical/N-7112",
@@ -1147807,6 +1151637,378 @@
       "featured_case": "N-7202-V1"
     },
     {
+      "id": "mechanical/N-7203",
+      "name": "Glycol in a water system: the flow, the pressure drop, the pump and the coil against the same system on water",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "What changes when a water system is filled with a glycol solution: the flow that carries the same heat at the same temperature difference, the friction of the pipes with the density and the viscosity of the solution, the power the pump then needs, and the heat transfer that falls off with it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "Heat the system carries.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "temperature_difference",
+          "description": "Difference between the supply and the return.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δt",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "density",
+          "description": "Density of the solution at the mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 800.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1200.0,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the solution at the mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.5,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "viscosity",
+          "description": "Dynamic viscosity of the solution at the mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the solution, to report how the heat transfer changes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "water_density",
+          "description": "Density of the water the system was worked out with.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_w",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 900.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1100.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1000.0,
+            "reason": "water near room temperature",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_w"
+        },
+        {
+          "name": "water_specific_heat",
+          "description": "Specific heat of that water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_w",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 3.5,
+            "hard_min_exclusive": false,
+            "hard_max": 4.5,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 4.1868,
+            "reason": "water near room temperature",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_w"
+        },
+        {
+          "name": "water_viscosity",
+          "description": "Dynamic viscosity of that water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_w",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "mPa*s"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "water near 20 °C",
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_w"
+        },
+        {
+          "name": "water_conductivity",
+          "description": "Thermal conductivity of that water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_w",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "W/(m*K)"
+          },
+          "default": {
+            "value": 0.6,
+            "reason": "water near 20 °C",
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "\\lambda_w"
+        },
+        {
+          "name": "water_pressure_drop",
+          "description": "Pressure the system loses with water at its design flow, to report what it loses with the solution.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔP_w",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta P_w"
+        },
+        {
+          "name": "pump_efficiency",
+          "description": "Efficiency of the pump at its working point, to report its power.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "a usual end suction pump",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flow",
+          "description": "Flow of the solution.",
+          "unit": "m**3/h",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass the pump moves.",
+          "unit": "kg/h",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "water_flow",
+          "description": "Flow the same duty needs with water.",
+          "unit": "m**3/h",
+          "symbol": "G_w",
+          "symbol_latex": "G_w"
+        },
+        {
+          "name": "flow_factor",
+          "description": "Flow of the solution over the flow of water.",
+          "unit": "1",
+          "symbol": "k_G",
+          "symbol_latex": "k_{G}"
+        },
+        {
+          "name": "pressure_factor",
+          "description": "Pressure the system loses with the solution over what it loses with water.",
+          "unit": "1",
+          "symbol": "k_P",
+          "symbol_latex": "k_{P}"
+        },
+        {
+          "name": "pressure_drop",
+          "description": "Pressure the system loses with the solution.",
+          "unit": "kPa",
+          "symbol": "ΔP",
+          "symbol_latex": "\\Delta P"
+        },
+        {
+          "name": "power_factor",
+          "description": "Pump power with the solution over the power with water.",
+          "unit": "1",
+          "symbol": "k_W",
+          "symbol_latex": "k_{W}"
+        },
+        {
+          "name": "pump_power",
+          "description": "Power the pump takes with the solution.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "transfer_factor",
+          "description": "Heat transfer inside the tubes with the solution over the one with water.",
+          "unit": "1",
+          "symbol": "k_h",
+          "symbol_latex": "k_{h}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G = 3600·Q/(ρ·c·Δt)",
+          "latex": "G = \\frac{3600 \\, Q}{\\rho c \\, \\Delta t}"
+        },
+        {
+          "text": "k_G = (ρ_w·c_w)/(ρ·c)",
+          "latex": "k_G = \\frac{\\rho_w c_w}{\\rho c}"
+        },
+        {
+          "text": "k_P = (ρ/ρ_w)·(μ/μ_w)^0.25·k_G^1.75",
+          "latex": "k_P = \\frac{\\rho}{\\rho_w} \\left( \\frac{\\mu}{\\mu_w} \\right)^{0.25} k_G^{1.75}"
+        },
+        {
+          "text": "k_W = k_P·k_G",
+          "latex": "k_W = k_P k_G"
+        },
+        {
+          "text": "k_h = (ρ/ρ_w)^0.8·(c/c_w)^0.4·(λ/λ_w)^0.6·(μ_w/μ)^0.4·k_G^0.8",
+          "latex": "k_h = \\left( \\frac{\\rho}{\\rho_w} \\right)^{0.8} \\left( \\frac{c}{c_w} \\right)^{0.4} \\left( \\frac{\\lambda}{\\lambda_w} \\right)^{0.6} \\left( \\frac{\\mu_w}{\\mu} \\right)^{0.4} k_G^{0.8}"
+        }
+      ],
+      "assumptions": [
+        "The flow is turbulent in the pipes, so the friction follows the form of Blasius, where the pressure drop goes with the flow raised to 1.75 and the viscosity raised to 0.25.",
+        "The heat transfer inside the tubes follows the form of Dittus and Boelter, with heating of the fluid.",
+        "The properties are taken at the mean temperature of the solution and do not change along the circuit.",
+        "The same pipes and the same terminals are used, only the fluid changes."
+      ],
+      "limitations": [
+        "A glycol solution gets thick as it cools. Near 0 °C and below, the flow in small pipes can leave the turbulent range, and then neither the friction nor the heat transfer follows these forms.",
+        "The factor for the heat transfer is for the film inside the tubes alone. What a whole coil gives off changes far less, because the air side carries much of the resistance.",
+        "The properties have to come from the maker of the glycol for the mixture and the temperature of the job. The usual tables of ethylene and propylene glycol differ from each other.",
+        "Glycol attacks some seals and zinc coatings, and it has to be kept inhibited. None of that is in the numbers."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Properties of a fluid in the usual turbulent forms",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The flow follows from the heat and the heat capacity of the stream; the friction follows the form of Blasius and the heat transfer the form of Dittus and Boelter, both of which are published correlations used here only as ratios."
+        }
+      ],
+      "related": [
+        "mechanical/N-7201",
+        "mechanical/N-7202",
+        "mechanical/P-201",
+        "mechanical/N-8302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-7203.yaml"
+      },
+      "name_zh": "乙二醇溶液系统的流量、阻力与换热修正",
+      "keywords": [
+        "glycol correction",
+        "antifreeze solution flow",
+        "pressure drop of glycol",
+        "pump power with glycol",
+        "heat transfer of a glycol solution",
+        "乙二醇溶液",
+        "防冻液修正",
+        "流量修正",
+        "阻力修正",
+        "换热修正",
+        "glycol antifreeze correction factors",
+        "防冻液系统修正",
+        "乙二醇换热修正"
+      ],
+      "group": "hydronic-systems",
+      "slug": "n-7203-glycol-correction",
+      "guidance": "Use this when a water system is filled with glycol. For the pipe friction itself use mechanical/P-201.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-7203-V1"
+    },
+    {
       "id": "mechanical/N-7204",
       "name": "Buffer tank of a chiller or heat pump: volume for the shortest running time",
       "version": "1.0.0",
@@ -1148033,6 +1152235,1126 @@
         }
       ],
       "featured_case": "N-7204-V1"
+    },
+    {
+      "id": "mechanical/N-7205",
+      "name": "Heat exchangers of a substation: the factor on the load, the number and what is left when one stops",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Choosing the heat exchangers of a substation after clause 8.11.3 of GB 50736: the design load raised by the factor that belongs to the kind of system, shared over two to four exchangers, and the check that the ones left over still carry enough heat when one of them stops.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_load",
+          "description": "Design heat load of the system the exchangers serve.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_0",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_{0}"
+        },
+        {
+          "name": "system",
+          "description": "heating: heating or hot water from a heat network. cooling: chilled water. heat_pump: the water side of a water source heat pump.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "heating",
+            "cooling",
+            "heat_pump"
+          ],
+          "default": {
+            "value": "heating",
+            "reason": "a substation of a heat network"
+          }
+        },
+        {
+          "name": "factor",
+          "description": "Factor put on the design load. Table 8.11.3 gives 1.1 to 1.15 for heating, 1.05 to 1.1 for cooling and 1.15 to 1.25 for a water source heat pump. Left out, the lower end of the band is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "number",
+          "description": "Number of exchangers. Clause 8.11.3 asks for at least two and at most four.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2.0,
+            "reason": "the least the clause allows",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "climate",
+          "description": "severe_cold: 70 % of the heat has to be left. cold: 65 %. other: no share is set, so only the capacity is reported.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "severe_cold",
+            "cold",
+            "other"
+          ],
+          "default": {
+            "value": "cold",
+            "reason": "the zone the clause names first"
+          }
+        },
+        {
+          "name": "temperature_difference",
+          "description": "Difference between the supply and the return on the side that is served, to report the water flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "factor_used",
+          "description": "Factor the capacity was worked out with.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "total_capacity",
+          "description": "Capacity all of the exchangers together have to have.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "unit_capacity",
+          "description": "Capacity of one exchanger when the total is shared evenly.",
+          "unit": "kW",
+          "symbol": "Q_i",
+          "symbol_latex": "Q_i"
+        },
+        {
+          "name": "required_unit",
+          "description": "Capacity one exchanger has to have so that both rules hold.",
+          "unit": "kW",
+          "symbol": "Q_r",
+          "symbol_latex": "Q_r"
+        },
+        {
+          "name": "remaining_capacity",
+          "description": "Heat the others carry when one of them stops.",
+          "unit": "kW",
+          "symbol": "Q_n",
+          "symbol_latex": "Q_n"
+        },
+        {
+          "name": "remaining_share",
+          "description": "That heat over the design load.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "required_share",
+          "description": "Share the code asks for in this climate.",
+          "unit": "1",
+          "symbol": "x_0",
+          "symbol_latex": "x_0"
+        },
+        {
+          "name": "water_flow",
+          "description": "Water the exchangers carry on the side that is served.",
+          "unit": "m**3/h",
+          "symbol": "G",
+          "symbol_latex": "G"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q = k·Q_0, with k from table 8.11.3",
+          "latex": "Q = k \\, Q_0, \\quad k \\ \\text{from table 8.11.3}"
+        },
+        {
+          "text": "Q_i = Q/n",
+          "latex": "Q_i = \\frac{Q}{n}"
+        },
+        {
+          "text": "Q_r = max(Q/n, x_0·Q_0/(n − 1)) for a heating system",
+          "latex": "Q_r = \\max \\left( \\frac{Q}{n}, \\ \\frac{x_0 Q_0}{n - 1} \\right)"
+        },
+        {
+          "text": "Q_n = (n − 1)·Q_r",
+          "latex": "Q_n = (n - 1) Q_r"
+        },
+        {
+          "text": "G = Q_0/[1.163·Δt]",
+          "latex": "G = \\frac{Q_0}{1.163 \\, \\Delta t}"
+        }
+      ],
+      "assumptions": [
+        "The exchangers are all of the same size.",
+        "The factor stands for the working point drifting away from the one the exchanger was chosen at: fouling, a water temperature that moves, a flow that is not what was planned.",
+        "Water has 1000 kg/m³ and 4.1868 kJ/(kg·K), which make 1.163 Wh/(kg·K)."
+      ],
+      "limitations": [
+        "The share that has to be left is for heating. Clause 8.11.3 does not ask it of a cooling system, because cooling is not about safety.",
+        "Where the rule about one exchanger stopping already makes the exchangers larger than the factor does, the explanation says the factor is not put on top of it, which is how the capacity is worked out here.",
+        "The factor is a band. The lower end belongs to a system whose working point is known well; the upper end to one where the water quality or the water temperature is not.",
+        "What the exchanger itself has to be, its area and its plates, follows from the temperatures and the fouling. Use mechanical/V-9501 and the exchanger calculations for that."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings (民用建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2012,
+          "section": "Clauses 8.11.1 to 8.11.3 with table 8.11.3",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/908efaf8.html",
+          "note": "Read for the number of heat exchangers of a substation, the factor added to the design load when they are chosen, and the heat that the rest have to carry when one of them stops."
+        }
+      ],
+      "related": [
+        "mechanical/N-7201",
+        "mechanical/N-7202",
+        "mechanical/N-7110",
+        "mechanical/V-9501"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-7205.yaml"
+      },
+      "name_zh": "换热站换热器附加系数、台数与停运校核",
+      "keywords": [
+        "heat exchanger of a substation",
+        "added factor of table 8.11.3",
+        "number of heat exchangers",
+        "one exchanger out of service",
+        "district heating substation",
+        "换热站",
+        "换热器选型",
+        "附加系数",
+        "台数",
+        "一台停运",
+        "heat exchanger selection factor substation",
+        "换热器台数",
+        "一台停运 保证率"
+      ],
+      "group": "hydronic-systems",
+      "slug": "n-7205-substation-exchangers",
+      "guidance": "Use this to choose the exchangers of a substation. For the exchanger itself use mechanical/V-9501.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-7205-V1"
+    },
+    {
+      "id": "mechanical/N-7206",
+      "name": "Mixing station: the mixing ratio, the flows of both sides and the pump",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mixing station that brings hot water from a network or a boiler down to the temperature a floor heating or a low temperature circuit wants: the mixing ratio from the three temperatures, the flow of the circuit from its load, the flow drawn from the hot side, the water that is mixed back, and what the mixing pump has to move.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "Heat the circuit carries.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "primary_temperature",
+          "description": "Temperature of the water coming from the hot side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "secondary_supply",
+          "description": "Temperature the circuit is to be fed at.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "secondary_return",
+          "description": "Temperature coming back from the circuit.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_3",
+          "unit": "degC",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 95.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_3"
+        },
+        {
+          "name": "pump",
+          "description": "secondary: the pump moves the whole flow of the circuit. mixing_only: it moves only the water that is mixed back.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "secondary",
+            "mixing_only"
+          ],
+          "default": {
+            "value": "secondary",
+            "reason": "the usual arrangement of a floor heating station"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mixing_ratio",
+          "description": "Water mixed back for every part drawn from the hot side.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "mixed_share",
+          "description": "Share of the circuit flow that is mixed back.",
+          "unit": "1",
+          "symbol": "x_u",
+          "symbol_latex": "x_u"
+        },
+        {
+          "name": "secondary_flow",
+          "description": "Water the circuit carries.",
+          "unit": "m**3/h",
+          "symbol": "G_2",
+          "symbol_latex": "G_2"
+        },
+        {
+          "name": "primary_flow",
+          "description": "Water drawn from the hot side.",
+          "unit": "m**3/h",
+          "symbol": "G_1",
+          "symbol_latex": "G_1"
+        },
+        {
+          "name": "recirculated_flow",
+          "description": "Water mixed back from the return of the circuit.",
+          "unit": "m**3/h",
+          "symbol": "G_u",
+          "symbol_latex": "G_{u}"
+        },
+        {
+          "name": "pump_flow",
+          "description": "Water the mixing pump has to move.",
+          "unit": "m**3/h",
+          "symbol": "G_p",
+          "symbol_latex": "G_{p}"
+        },
+        {
+          "name": "primary_difference",
+          "description": "Difference the hot side works at.",
+          "unit": "K",
+          "symbol": "Δt_1",
+          "symbol_latex": "\\Delta t_1"
+        },
+        {
+          "name": "secondary_difference",
+          "description": "Difference the circuit works at.",
+          "unit": "K",
+          "symbol": "Δt_2",
+          "symbol_latex": "\\Delta t_2"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "u = (t_1 − t_2)/(t_2 − t_3)",
+          "latex": "u = \\frac{t_1 - t_2}{t_2 - t_3}"
+        },
+        {
+          "text": "G_2 = Q/[1.163·(t_2 − t_3)]",
+          "latex": "G_2 = \\frac{Q}{1.163 (t_2 - t_3)}"
+        },
+        {
+          "text": "G_1 = G_2/(1 + u)",
+          "latex": "G_1 = \\frac{G_2}{1 + u}"
+        },
+        {
+          "text": "G_u = G_2 − G_1 = u·G_1",
+          "latex": "G_u = G_2 - G_1 = u \\, G_1"
+        }
+      ],
+      "assumptions": [
+        "The mixing is adiabatic: the two streams only mix, and the station itself loses nothing.",
+        "Water has 1000 kg/m³ and 4.1868 kJ/(kg·K), and the specific heat is the same on both sides of the mixing point.",
+        "The whole flow of the circuit passes the mixing point."
+      ],
+      "limitations": [
+        "The temperature the circuit is fed at has to lie between its return and the hot side. Where it does not, the station cannot do it by mixing.",
+        "The heat the hot side gives up is the heat of the circuit, so the hot side works at a larger difference and a smaller flow. A hot side that has to keep a set return temperature may need a different arrangement.",
+        "The head of the mixing pump follows from the circuit it serves, not from the mixing. Work it out with the pipe calculations.",
+        "A two port valve on the hot side and a three port valve in the mixing point behave differently at part load; this is the design point only."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of a mixing point",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The two streams mix adiabatically, so the mixing ratio follows from the three temperatures and the flows from the heat. No empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/N-7201",
+        "mechanical/N-7202",
+        "mechanical/N-7001",
+        "mechanical/N-7111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-7206.yaml"
+      },
+      "name_zh": "混水装置的混合比与混水泵流量",
+      "keywords": [
+        "mixing station",
+        "mixing ratio",
+        "injection circuit",
+        "mixing pump flow",
+        "floor heating mixing",
+        "混水装置",
+        "混合比",
+        "混水泵",
+        "混水比",
+        "二次侧流量",
+        "mixing station injection circuit",
+        "mixing pump flow floor heating",
+        "混水比 混水泵流量",
+        "地暖混水"
+      ],
+      "group": "hydronic-systems",
+      "slug": "n-7206-mixing-station",
+      "guidance": "Use this for a station that mixes hot water down for a low temperature circuit. For the heat of the floor use mechanical/N-7001.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-7206-V1"
+    },
+    {
+      "id": "mechanical/N-7207",
+      "name": "Heating curve of a system of radiators: water temperatures at part load, by temperature, by flow or by both",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Water temperatures a heating system has to run at when it is not cold outside: the relative load from the temperatures, the supply and the return of control by temperature alone, of control by flow alone, or of a given relative flow, worked out from the exponent of the radiators.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "indoor_temperature",
+          "description": "Design temperature of the rooms.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 18.0,
+            "reason": "a heated room of a dwelling",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "design_outdoor",
+          "description": "Outdoor design temperature for heating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_wd",
+          "unit": "degC",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 15.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{wd}"
+        },
+        {
+          "name": "outdoor_temperature",
+          "description": "Temperature outdoors now.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 25.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "design_supply",
+          "description": "Supply temperature at the design condition.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_gd",
+          "unit": "degC",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 85.0,
+            "reason": "a usual hot water system of 85/60",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{gd}"
+        },
+        {
+          "name": "design_return",
+          "description": "Return temperature at the design condition.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_hd",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 140.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 60.0,
+            "reason": "a usual hot water system of 85/60",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{hd}"
+        },
+        {
+          "name": "exponent",
+          "description": "Exponent of the radiators: their output grows with the difference raised to 1 + b.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.6,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "a usual radiator",
+            "unit": "1"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "control",
+          "description": "quality: the flow stays as it is and only the temperatures move. quantity: the supply stays at its design value and the flow moves. given_flow: you give the relative flow.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "quality",
+            "quantity",
+            "given_flow"
+          ],
+          "default": {
+            "value": "quality",
+            "reason": "the way a heat network is usually run"
+          }
+        },
+        {
+          "name": "relative_flow",
+          "description": "Flow now over the design flow, for control by a given flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Ḡ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the design flow",
+            "unit": "1"
+          },
+          "symbol_latex": "Ḡ"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "relative_load",
+          "description": "Load now over the design load.",
+          "unit": "1",
+          "symbol": "Q̄",
+          "symbol_latex": "Q̄"
+        },
+        {
+          "name": "relative_flow_used",
+          "description": "Relative flow the result was worked out with.",
+          "unit": "1",
+          "symbol": "Ḡ",
+          "symbol_latex": "Ḡ"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature the water has to go out at.",
+          "unit": "degC",
+          "symbol": "t_g",
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "return_temperature",
+          "description": "Temperature it comes back at.",
+          "unit": "degC",
+          "symbol": "t_h",
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "mean_temperature",
+          "description": "Mean temperature of the water in the radiators.",
+          "unit": "degC",
+          "symbol": "t_pj",
+          "symbol_latex": "t_{pj}"
+        },
+        {
+          "name": "difference",
+          "description": "Difference between that mean and the room.",
+          "unit": "K",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "system_difference",
+          "description": "Difference between the supply and the return now.",
+          "unit": "K",
+          "symbol": "Δt_s",
+          "symbol_latex": "\\Delta t_s"
+        },
+        {
+          "name": "design_difference",
+          "description": "Difference between the design mean and the room.",
+          "unit": "K",
+          "symbol": "Δt_d",
+          "symbol_latex": "\\Delta t_d"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q̄ = (t_n − t_w)/(t_n − t_wd)",
+          "latex": "\\bar{Q} = \\frac{t_n - t_w}{t_n - t_{wd}}"
+        },
+        {
+          "text": "Δt = Δt_d·Q̄^(1/(1 + b))",
+          "latex": "\\Delta t = \\Delta t_d \\, \\bar{Q}^{\\,1/(1 + b)}"
+        },
+        {
+          "text": "t_g = t_n + Δt + 0.5·(t_gd − t_hd)·Q̄/Ḡ",
+          "latex": "t_g = t_n + \\Delta t + \\frac{t_{gd} - t_{hd}}{2} \\cdot \\frac{\\bar{Q}}{\\bar{G}}"
+        },
+        {
+          "text": "t_h = t_n + Δt − 0.5·(t_gd − t_hd)·Q̄/Ḡ",
+          "latex": "t_h = t_n + \\Delta t - \\frac{t_{gd} - t_{hd}}{2} \\cdot \\frac{\\bar{Q}}{\\bar{G}}"
+        },
+        {
+          "text": "control by flow: t_g is held and Ḡ follows from the same two equations",
+          "latex": "\\text{quantity control: } t_g = t_{gd}, \\ \\bar{G} \\ \\text{follows}"
+        }
+      ],
+      "assumptions": [
+        "The output of a radiator follows the difference between its mean water and the room raised to 1 + b, with the same exponent at every load.",
+        "The rooms stay at their design temperature at every outdoor temperature.",
+        "The sun, the people and the lights add nothing, so the load falls off in a straight line with the temperature outdoors.",
+        "The flow of the water does not change the output of the radiator except through the temperatures."
+      ],
+      "limitations": [
+        "The curve is for radiators. A floor heating circuit, a fan coil or a heater in an air handling unit each follow another law, and a system that has several of them cannot be run on one curve.",
+        "Control by flow alone leaves the radiators at the end of a riser short, because the drops down the riser grow as the flow falls. Most networks only let the flow fall so far.",
+        "The gains of the sun and of the people are not in the relative load, so the curve runs a little warm in spring and autumn.",
+        "Above the design condition, where it is colder outside than the design temperature, the curve is read beyond what the system was sized for."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heating curve from the characteristic of a radiator",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The load falls off in a straight line with the temperature outdoors, and the output of a radiator follows the difference of the temperatures raised to 1 + b. The two give the supply and the return at any load."
+        }
+      ],
+      "related": [
+        "mechanical/N-7105",
+        "mechanical/N-7001",
+        "mechanical/N-2013",
+        "mechanical/N-7201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-7207.yaml"
+      },
+      "name_zh": "供热质调节与量调节的供回水温度曲线",
+      "keywords": [
+        "heating curve",
+        "quality control",
+        "quantity control",
+        "part load water temperature",
+        "radiator exponent",
+        "供热质调节",
+        "量调节",
+        "供回水温度曲线",
+        "相对流量",
+        "相对热负荷",
+        "heating curve quality quantity control",
+        "part load water temperature radiator",
+        "供热调节曲线",
+        "相对热负荷 供水温度"
+      ],
+      "group": "hydronic-systems",
+      "slug": "n-7207-heating-curve",
+      "guidance": "Use this for the water temperatures at part load. For one riser of radiators use mechanical/N-7105.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-7207-V1"
+    },
+    {
+      "id": "mechanical/N-7208",
+      "name": "Heat meter: the heat it reads, the flow it is chosen for and what it can still measure",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat meter on a heating or cooling circuit: the heat that the flow and the two temperatures make, the flow at the design load against the permanent flow of the meter, the pressure the meter takes at that flow, and the smallest flow and load it can still read.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "Heat the circuit carries at the design condition.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature going out.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_g",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "return_temperature",
+          "description": "Temperature coming back.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_h",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 145.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "permanent_flow",
+          "description": "Permanent flow of the meter, the flow it is named for.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_p",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "q_{p}"
+        },
+        {
+          "name": "meter_pressure_drop",
+          "description": "Pressure the meter takes at its permanent flow, from the product.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔP_p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 25.0,
+            "reason": "the most that EN 1434 allows at the permanent flow",
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta P_p"
+        },
+        {
+          "name": "dynamic_range",
+          "description": "Permanent flow over the smallest flow the meter still reads, from the product.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 100.0,
+            "reason": "a usual meter of class 2",
+            "unit": "1"
+          },
+          "symbol_latex": "r_{d}"
+        },
+        {
+          "name": "density",
+          "description": "Density of the water at the mean temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 800.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1100.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1000.0,
+            "reason": "water near room temperature",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the water at the mean temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 3.5,
+            "hard_min_exclusive": false,
+            "hard_max": 4.5,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 4.1868,
+            "reason": "water near room temperature",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "hours",
+          "description": "Hours the circuit runs at this load, to report the heat it meters.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 8760.0,
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_flow",
+          "description": "Flow at the design load.",
+          "unit": "m**3/h",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "flow_ratio",
+          "description": "Design flow over the permanent flow of the meter.",
+          "unit": "1",
+          "symbol": "x_q",
+          "symbol_latex": "x_{q}"
+        },
+        {
+          "name": "pressure_drop",
+          "description": "Pressure the meter takes at the design flow.",
+          "unit": "kPa",
+          "symbol": "ΔP",
+          "symbol_latex": "\\Delta P"
+        },
+        {
+          "name": "minimum_flow",
+          "description": "Smallest flow the meter still reads.",
+          "unit": "m**3/h",
+          "symbol": "q_i",
+          "symbol_latex": "q_i"
+        },
+        {
+          "name": "minimum_load",
+          "description": "Load at which the flow reaches that smallest flow.",
+          "unit": "kW",
+          "symbol": "Q_i",
+          "symbol_latex": "Q_i"
+        },
+        {
+          "name": "load_turndown",
+          "description": "Design load over that smallest load.",
+          "unit": "1",
+          "symbol": "r_q",
+          "symbol_latex": "r_{q}"
+        },
+        {
+          "name": "temperature_difference",
+          "description": "Difference between the two temperatures.",
+          "unit": "K",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "metered_heat",
+          "description": "Heat the meter counts over the hours.",
+          "unit": "kW*h",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass that goes through.",
+          "unit": "kg/h",
+          "symbol": "M",
+          "symbol_latex": "M"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q = 3600·Q/(ρ·c·Δt)",
+          "latex": "q = \\frac{3600 \\, Q}{\\rho c \\, \\Delta t}"
+        },
+        {
+          "text": "ΔP = ΔP_p·(q/q_p)²",
+          "latex": "\\Delta P = \\Delta P_p \\left( \\frac{q}{q_p} \\right)^2"
+        },
+        {
+          "text": "q_i = q_p/r_d",
+          "latex": "q_i = \\frac{q_p}{r_d}"
+        },
+        {
+          "text": "Q_i = ρ·c·q_i·Δt/3600",
+          "latex": "Q_i = \\frac{\\rho c \\, q_i \\Delta t}{3600}"
+        },
+        {
+          "text": "E = Q·τ",
+          "latex": "E = Q \\tau"
+        }
+      ],
+      "assumptions": [
+        "The heat is the flow times the density, the specific heat and the difference of the two temperatures, all taken at the mean temperature of the water.",
+        "The pressure the meter takes grows with the square of the flow.",
+        "The difference of the temperatures stays the same as the load falls, so the flow follows the load."
+      ],
+      "limitations": [
+        "A real meter works out the heat from the enthalpy of the water at the two temperatures, taken at the place the flow is measured. Over a difference of a few tens of kelvin that comes to the same thing within a fraction of a percent; over a wide range of temperature or pressure it does not.",
+        "The error of the meter grows as the flow falls towards its smallest. Choosing a meter whose permanent flow is far over the design flow leaves most of the year in the poor part of its range.",
+        "Where the difference of the temperatures falls at part load, as it does in many systems, the flow falls less than the load and the meter stays in a better part of its range than this says.",
+        "The pressure at the permanent flow comes from the product. The 25 kPa used when none is given is the most that EN 1434 allows, not what a given meter takes."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat of a stream of water and the square law of a meter",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The heat is the flow times the heat capacity and the difference of the temperatures, and the pressure a meter takes grows with the square of the flow. No empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/N-7201",
+        "mechanical/N-7202",
+        "mechanical/N-7108",
+        "mechanical/N-7207"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-7208.yaml"
+      },
+      "name_zh": "热量表计量热量与流量选型",
+      "keywords": [
+        "heat meter",
+        "energy meter sizing",
+        "permanent flow of a meter",
+        "minimum flow of a heat meter",
+        "metered heat",
+        "热量表",
+        "计量热量",
+        "公称流量",
+        "最小流量",
+        "热计量",
+        "heat meter permanent flow sizing",
+        "minimum flow heat meter",
+        "热计量表选型",
+        "热量表最小流量"
+      ],
+      "group": "hydronic-systems",
+      "slug": "n-7208-heat-meter",
+      "guidance": "Use this to size a heat meter. For the flow of the circuit itself use mechanical/N-7201.",
+      "updated": "2026-12-26T11:06:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-7208-V1"
     },
     {
       "id": "mechanical/N-8001",

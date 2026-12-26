@@ -1,0 +1,208 @@
+calculation: mechanical/N-7203
+cases:
+- id: N-7203-V1
+  title: Thirty percent ethylene glycol at 0 °C
+  kind: hand_calculation
+  source: The heat capacity of the stream falls, so the flow rises by 4186.8/(1050·3.6).
+  inputs:
+    load: 300 kW
+    temperature_difference: 5 K
+    density: 1050 kg/m**3
+    specific_heat: 3.6 kJ/(kg*K)
+    viscosity: 3.5 mPa*s
+    conductivity: 0.45 W/(m*K)
+    water_pressure_drop: 200 kPa
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 57.1428571
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 60000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 51.5907137
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_factor:
+        value: 1.10761905
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 1.71747149
+        unit: '1'
+        rel_tol: 1.0e-06
+      power_factor:
+        value: 1.90230414
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 343.494299
+        unit: kPa
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 7.78898637
+        unit: kW
+        rel_tol: 1.0e-06
+      transfer_factor:
+        value: 0.541553574
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7203-V2
+  title: Lighter mixture at a larger difference
+  kind: hand_calculation
+  source: A weaker solution is nearer to water in every factor.
+  inputs:
+    load: 150 kW
+    temperature_difference: 6 K
+    density: 1035 kg/m**3
+    specific_heat: 3.8 kJ/(kg*K)
+    viscosity: 2.2 mPa*s
+    conductivity: 0.48 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 22.8832952
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 23684.2105
+        unit: kg/h
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 21.4961307
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_factor:
+        value: 1.06453089
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 1.40628386
+        unit: '1'
+        rel_tol: 1.0e-06
+      power_factor:
+        value: 1.49703261
+        unit: '1'
+        rel_tol: 1.0e-06
+      transfer_factor:
+        value: 0.663321948
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7203-V3
+  title: Cold propylene glycol, very thick
+  kind: hand_calculation
+  source: Fifteen times the viscosity of water is past where the turbulent forms are safe.
+  inputs:
+    load: 200 kW
+    temperature_difference: 5 K
+    density: 1060 kg/m**3
+    specific_heat: 3.4 kJ/(kg*K)
+    viscosity: 15 mPa*s
+    conductivity: 0.42 W/(m*K)
+    water_pressure_drop: 150 kPa
+  expect:
+    warnings:
+    - thick_solution
+    results:
+      flow:
+        value: 39.9556049
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 42352.9412
+        unit: kg/h
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 34.3938091
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_factor:
+        value: 1.16170921
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 2.71174712
+        unit: '1'
+        rel_tol: 1.0e-06
+      power_factor:
+        value: 3.15026161
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 406.762068
+        unit: kPa
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 6.4493748
+        unit: kW
+        rel_tol: 1.0e-06
+      transfer_factor:
+        value: 0.297018595
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7203-B1
+  title: The solution is water itself
+  kind: boundary
+  source: With the properties of water every factor is 1.
+  inputs:
+    load: 100 kW
+    temperature_difference: 5 K
+    density: 1000 kg/m**3
+    specific_heat: 4.1868 kJ/(kg*K)
+    viscosity: 1 mPa*s
+    conductivity: 0.6 W/(m*K)
+    water_pressure_drop: 100 kPa
+  expect:
+    results:
+      flow:
+        value: 17.1969046
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 17196.9046
+        unit: kg/h
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 17.1969046
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      power_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 0.682416848
+        unit: kW
+        rel_tol: 1.0e-06
+      transfer_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7203-R1
+  title: Specific heat of a gas
+  kind: reject
+  source: A liquid solution cannot have a specific heat of 1.2 kJ/(kg·K).
+  inputs:
+    load: 100 kW
+    temperature_difference: 5 K
+    density: 1050 kg/m**3
+    specific_heat: 1.2 kJ/(kg*K)
+    viscosity: 3 mPa*s
+  expect_error: out_of_scope

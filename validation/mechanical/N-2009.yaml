@@ -1,0 +1,178 @@
+calculation: mechanical/N-2009
+cases:
+- id: N-2009-V1
+  title: Room 4 m deep on the ground
+  kind: hand_calculation
+  source: 'A depth of 4 m gives 0.35 W/(m²·K): 24·0.35·27 = 226.8 W.'
+  inputs:
+    floor_area: 24 m**2
+    depth: 4 m
+    outdoor_temperature: -9 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_loss:
+        value: 226.8
+        unit: W
+        rel_tol: 1.0e-06
+      basic_loss:
+        value: 226.8
+        unit: W
+        rel_tol: 1.0e-06
+      coefficient_used:
+        value: 0.35
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      height_addition:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      flux:
+        value: 9.45
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2009-V2
+  title: Coefficient given for a room with two outside walls
+  kind: hand_calculation
+  source: 60·0.30·28 = 504 W.
+  inputs:
+    floor_area: 60 m**2
+    walls: other
+    coefficient: 0.30 W/(m**2*K)
+    indoor_temperature: 16 degC
+    outdoor_temperature: -12 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_loss:
+        value: 504.0
+        unit: W
+        rel_tol: 1.0e-06
+      basic_loss:
+        value: 504.0
+        unit: W
+        rel_tol: 1.0e-06
+      coefficient_used:
+        value: 0.3
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      height_addition:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      flux:
+        value: 8.4
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2009-V3
+  title: Deep high room in a severe cold zone
+  kind: hand_calculation
+  source: At 10 m the table gives 0.2, and 6 % is added for the height.
+  inputs:
+    floor_area: 90 m**2
+    depth: 10 m
+    outdoor_temperature: -20 degC
+    height: 7 m
+  expect:
+    no_warnings: true
+    results:
+      heat_loss:
+        value: 725.04
+        unit: W
+        rel_tol: 1.0e-06
+      basic_loss:
+        value: 684.0
+        unit: W
+        rel_tol: 1.0e-06
+      coefficient_used:
+        value: 0.2
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      height_addition:
+        value: 0.06
+        unit: '1'
+        rel_tol: 1.0e-06
+      flux:
+        value: 8.056
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2009-B1
+  title: At the edge of the first band
+  kind: boundary
+  source: 3.6 m is the last depth of the first band, 0.4 W/(m²·K).
+  inputs:
+    floor_area: 30 m**2
+    depth: 3.6 m
+    outdoor_temperature: -9 degC
+  expect:
+    results:
+      heat_loss:
+        value: 324.0
+        unit: W
+        rel_tol: 1.0e-06
+      basic_loss:
+        value: 324.0
+        unit: W
+        rel_tol: 1.0e-06
+      coefficient_used:
+        value: 0.4
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      height_addition:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      flux:
+        value: 10.8
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2009-P1
+  title: Shallower than the table
+  kind: cross_check
+  source: Under 3 m the first value of the table is used and a warning is given.
+  inputs:
+    floor_area: 30 m**2
+    depth: 2.5 m
+    outdoor_temperature: -9 degC
+  expect:
+    warnings:
+    - shallow_room
+    results:
+      heat_loss:
+        value: 324.0
+        unit: W
+        rel_tol: 1.0e-06
+      basic_loss:
+        value: 324.0
+        unit: W
+        rel_tol: 1.0e-06
+      coefficient_used:
+        value: 0.4
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      height_addition:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      flux:
+        value: 10.8
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2009-R1
+  title: Neither coefficient nor depth
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    floor_area: 30 m**2
+    outdoor_temperature: -9 degC
+  expect_error: missing_input
+- id: N-2009-R2
+  title: Warmer outdoors
+  kind: reject
+  source: The floor loses nothing when it is warmer outside.
+  inputs:
+    floor_area: 30 m**2
+    depth: 4 m
+    indoor_temperature: 18 degC
+    outdoor_temperature: 20 degC
+  expect_error: out_of_scope

@@ -1,0 +1,285 @@
+calculation: mechanical/N-7105
+cases:
+- id: N-7105-V1
+  title: Riser of four radiators in a dwelling
+  kind: hand_calculation
+  source: The flow is 4100/(1.163·25) and each radiator drops the water by its own load.
+  inputs:
+    radiators:
+    - load: 1200.0 W
+    - load: 1000.0 W
+    - load: 1000.0 W
+    - load: 900.0 W
+  expect:
+    no_warnings: true
+    results:
+      water_flow:
+        value: 0.164
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      total_load:
+        value: 4100.0
+        unit: W
+        rel_tol: 1.0e-06
+      radiator_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_difference:
+        value: 63.3414634
+        unit: K
+        rel_tol: 1.0e-06
+      last_difference:
+        value: 44.7439024
+        unit: K
+        rel_tol: 1.0e-06
+      last_entering_temperature:
+        value: 65.4878049
+        unit: degC
+        rel_tol: 1.0e-06
+      largest_factor:
+        value: 1.60869463
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 1.2765506
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_increase:
+        value: 0.276550604
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: 25.0
+        unit: K
+        rel_tol: 1.0e-06
+- id: N-7105-V2
+  title: Five radiators, rooms at different temperatures
+  kind: hand_calculation
+  source: The same drop each time, but the difference of each radiator follows its own room.
+  inputs:
+    radiators:
+    - load: 1500.0 W
+      room_temperature: 20.0 degC
+    - load: 1500.0 W
+      room_temperature: 20.0 degC
+    - load: 1500.0 W
+      room_temperature: 18.0 degC
+    - load: 1500.0 W
+      room_temperature: 18.0 degC
+    - load: 1500.0 W
+      room_temperature: 16.0 degC
+    supply_temperature: 95 degC
+    return_temperature: 70 degC
+  expect:
+    no_warnings: true
+    results:
+      water_flow:
+        value: 0.3
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      total_load:
+        value: 7500.0
+        unit: W
+        rel_tol: 1.0e-06
+      radiator_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_difference:
+        value: 72.5
+        unit: K
+        rel_tol: 1.0e-06
+      last_difference:
+        value: 56.5
+        unit: K
+        rel_tol: 1.0e-06
+      last_entering_temperature:
+        value: 75.0
+        unit: degC
+        rel_tol: 1.0e-06
+      largest_factor:
+        value: 1.18785833
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 1.02001093
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_increase:
+        value: 0.0200109342
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: 25.0
+        unit: K
+        rel_tol: 1.0e-06
+- id: N-7105-V3
+  title: Low temperature riser, another exponent
+  kind: hand_calculation
+  source: At 75/50 the last radiator works far under the rated difference.
+  inputs:
+    radiators:
+    - load: 2000.0 W
+    - load: 2000.0 W
+    - load: 2000.0 W
+    supply_temperature: 75 degC
+    return_temperature: 50 degC
+    exponent: 0.25
+  expect:
+    no_warnings: true
+    results:
+      water_flow:
+        value: 0.24
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      total_load:
+        value: 6000.0
+        unit: W
+        rel_tol: 1.0e-06
+      radiator_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_difference:
+        value: 52.8333333
+        unit: K
+        rel_tol: 1.0e-06
+      last_difference:
+        value: 36.1666667
+        unit: K
+        rel_tol: 1.0e-06
+      last_entering_temperature:
+        value: 58.3333333
+        unit: degC
+        rel_tol: 1.0e-06
+      largest_factor:
+        value: 2.06093379
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 1.64485634
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_increase:
+        value: 0.644856343
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: 25.0
+        unit: K
+        rel_tol: 1.0e-06
+- id: N-7105-B1
+  title: One radiator on the riser
+  kind: boundary
+  source: With one radiator the mean of the supply and the return is the mean water of the system.
+  inputs:
+    radiators:
+    - load: 1000 W
+  expect:
+    results:
+      water_flow:
+        value: 0.04
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      total_load:
+        value: 1000.0
+        unit: W
+        rel_tol: 1.0e-06
+      radiator_count:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_difference:
+        value: 54.5
+        unit: K
+        rel_tol: 1.0e-06
+      last_difference:
+        value: 54.5
+        unit: K
+        rel_tol: 1.0e-06
+      last_entering_temperature:
+        value: 85.0
+        unit: degC
+        rel_tol: 1.0e-06
+      largest_factor:
+        value: 1.24483611
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 1.24483611
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_increase:
+        value: 0.244836105
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: 25.0
+        unit: K
+        rel_tol: 1.0e-06
+- id: N-7105-P1
+  title: Very low water, the last radiator barely works
+  kind: cross_check
+  source: Under 10 K a small change of the water moves the output a long way.
+  inputs:
+    radiators:
+    - load: 3000 W
+      room_temperature: 20 degC
+    - load: 3000 W
+      room_temperature: 20 degC
+    supply_temperature: 50 degC
+    return_temperature: 30 degC
+  expect:
+    no_warnings: true
+    results:
+      water_flow:
+        value: 0.3
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      total_load:
+        value: 6000.0
+        unit: W
+        rel_tol: 1.0e-06
+      radiator_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_difference:
+        value: 25.0
+        unit: K
+        rel_tol: 1.0e-06
+      last_difference:
+        value: 15.0
+        unit: K
+        rel_tol: 1.0e-06
+      last_entering_temperature:
+        value: 40.0
+        unit: degC
+        rel_tol: 1.0e-06
+      largest_factor:
+        value: 6.66053312
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 5.04452234
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_increase:
+        value: 4.04452234
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: 20.0
+        unit: K
+        rel_tol: 1.0e-06
+- id: N-7105-R1
+  title: Return warmer than the supply
+  kind: reject
+  source: The water has to cool down in the riser.
+  inputs:
+    radiators:
+    - load: 1000 W
+    supply_temperature: 60 degC
+    return_temperature: 70 degC
+  expect_error: out_of_scope
