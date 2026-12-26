@@ -253,6 +253,8 @@ HEAT_SYMBOLS = {
     "ε_1m": r"\varepsilon_{1m}",
     "ε_2m": r"\varepsilon_{2m}",
     "Δt_i": r"\Delta t_i",
+    "R_w/R_d": r"R_w / R_d",
+    "Ψ": r"\Psi",
 }
 
 HEAT = {
@@ -4216,6 +4218,58 @@ HEAT = {
             r"k_m = \frac{1}{t_1 - t_2} \int_{t_2}^{t_1} k(t)\, dt",
             r"k_c = k\left( \frac{t_1 + t_2}{2} \right)",
             r"q = \frac{k_m (t_1 - t_2)}{s}",
+        ],
+    },
+    "mechanical/H-5108": {
+        "group": "equipment-insulation",
+        "slug": "h-5108-wet-insulation-boards",
+        "featured_case": "H-5108-V1",
+        "guidance": (
+            "Use this after a moisture survey of a flat roof, to decide which wet boards to replace. If "
+            "you know the conductivity of your own dry board, enter dry_conductance; the ratio of the "
+            "tests is then applied to it. Where water condenses in a wall see mechanical/H-7304."
+        ),
+        "formulas_latex": [
+            r"w = \frac{100\, m_w}{\rho_w s}, \quad \rho_w = 1000\ \mathrm{kg/m^3}",
+            r"r = b_0 + b_1 w + b_2 w^2",
+            r"\begin{gathered} C_w = r\, C_d \quad \text{(own dry value)} \\ C_w = a_0 + a_1 w + a_2 w^2 \quad \text{(tested roof)} \end{gathered}",
+            r"R_d = \frac{1}{C_d}, \quad R_w = \frac{1}{C_w}",
+            r"\begin{gathered} q = \frac{\Delta t}{1 / C + R_o}, \quad C = C_d,\ C_w \\ \Delta q = q_w - q_d \end{gathered}",
+        ],
+    },
+    "mechanical/H-5112": {
+        "group": "equipment-insulation",
+        "slug": "h-5112-reflective-air-spaces",
+        "featured_case": "H-5112-V1",
+        "guidance": (
+            "Give the depth of the air space on each side of the foil and the two surface temperatures. "
+            "For one space only, leave the other gap out. A single gap with another gas, or at other "
+            "temperatures, is in mechanical/H-3204."
+        ),
+        "formulas_latex": [
+            r"E = \frac{1}{\frac{1}{\varepsilon_a} + \frac{1}{\varepsilon_1} - 1}",
+            r"h_r = 4 \sigma E T_m^3",
+            r"(h_c s)_{50} = f(\Delta t\, s^3)",
+            r"\begin{gathered} h_c = (h_c)_{50} \left[ 1 + a (t_m - 10) \right] \\ a = -0.0018 \quad ((h_c s)_{50} > 0.0433) \\ a = +0.0031 \quad ((h_c s)_{50} < 0.0288) \end{gathered}",
+            r"R_1 = \frac{1}{h_{c1} + h_{r1}}, \quad R_2 = \frac{1}{h_{c2} + h_{r2}}",
+            r"\begin{gathered} R = R_1 + R_i + R_2, \quad q = \frac{t_1 - t_2}{R} \\ \Delta t_1 = q R_1, \quad \Delta t_2 = q R_2 \end{gathered}",
+        ],
+    },
+    "mechanical/H-7403": {
+        "group": "building-thermal",
+        "slug": "h-7403-uk-u-value-conventions",
+        "featured_case": "H-7403-V1",
+        "guidance": (
+            "Work out the U-value of the layers first and enter it as base_transmittance. Ask the maker "
+            "for the point loss of the fixings. For China see mechanical/H-7001."
+        ),
+        "formulas_latex": [
+            r"R_u = \frac{A_i}{H_e + 0.33\, n_a V}, \quad H_e = \sum A_e U_e",
+            r"U_s = \frac{1}{1 / U_0 + R_u}",
+            r"\Delta U_g = 0,\ 0.01 \text{ or } 0.04",
+            r"\begin{gathered} \Delta U_f = n \chi + \Delta U_x, \quad \Delta U_b = \frac{L \Psi}{A} \\ \Delta U_c = 0.30 \end{gathered}",
+            r"\begin{gathered} \Delta U_h = 0.015,\ 0.006 \text{ or } 0.003 \\ \Delta U_l = f (2.0 - U_s) \end{gathered}",
+            r"\begin{gathered} \Delta U = \Delta U_g + \Delta U_f + \Delta U_b + \Delta U_c + \Delta U_h + \Delta U_l \\ U = U_s + \Delta U, \quad R = \frac{1}{U} \end{gathered}",
         ],
     },
     "mechanical/H-7001": {

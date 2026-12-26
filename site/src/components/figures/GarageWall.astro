@@ -1,0 +1,14 @@
+---
+/** Plan of a heated room, the wall to an unheated garage and its outer walls. Slots: U0, Ru, Ai, He, V, na, L, dU. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="The still colder air of the garage acts like one more layer on the wall.">
+  <Defs />
+
+  <rect x="180" y="50" width="28" height="180" fill="#f0dfa8" stroke="#14232b" stroke-width="2" /><path d="M208 50 H410 V230 H208 M208 62 H398 V218 H208" stroke="#14232b" stroke-width="2" fill="none" /><path d="M20 50 H180 M20 230 H180" stroke="#14232b" stroke-width="2" fill="none" /><rect x="188" y="132" width="12" height="16" fill="#14232b" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="130" y1="100" x2="174" y2="100" marker-end="url(#af)" /><line x1="214" y1="100" x2="254" y2="100" marker-end="url(#af)" /><line x1="392" y1="184" x2="440" y2="184" marker-end="url(#af)" /></g><path d="M404 90 Q424 76 444 90" stroke="#2f6f8f" stroke-width="2" fill="none" marker-end="url(#a)" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="200" y1="140" x2="238" y2="160"  /></g>
+  <g class="sym"><Sym s={l.U0} x={194} y={40} anchor="middle" /><Sym s={l.Ru} x={300} y={112} anchor="middle" /><Sym s={l.Ai} x={166} y={206} anchor="end" /><Sym s={l.He} x={420} y={206} /><Sym s={l.V} x={300} y={142} anchor="middle" /><Sym s={l.na} x={426} y={70} anchor="middle" /><Sym s={l.dU} x={242} y={168} /></g><g class="note"><text x="80" y="140" text-anchor="middle">heated</text><text x="330" y="206" text-anchor="middle">unheated</text><text x="432" y="254" text-anchor="middle">outside</text></g>
+</svg>

@@ -9389,7 +9389,7 @@ _PLANNED = (
     ),
     PlannedCalculation(
         id="mechanical/H-7406",
-        name="Insulation thickness of cold store walls, roofs and floors (GB 50072)",
+        name="Cold store walls, roofs and floors: thermal resistance and insulation (GB 50072)",
         tier="cloud",
         availability="hosted",
         summary=(

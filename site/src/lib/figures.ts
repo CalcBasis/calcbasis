@@ -104,6 +104,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'wet-roof-board' | 'foil-spaces' | 'garage-wall'
   | 'refractory-curve'
   | 'filled-matrix' | 'spinning-cylinder' | 'fluid-properties' | 'sooty-flame' | 'two-buried-pipes' | 'ground-point' | 'buried-layered-pipe' | 'yearly-moisture' | 'pin-array'
   | 'two-layer-pipe' | 'cold-sphere' | 'line-with-branches' | 'stopped-pipe' | 'layers-and-joints' | 'dew-surface' | 'jacketed-layer' | 'thickness-cost'
@@ -11249,6 +11250,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'refractory-curve', title: 'Conductivity across a lining',
     labels: { k1: 'k_1', k2: 'k_2', km: 'k_m', t1: 't_1', t2: 't_2', q: 'q', s: 's' },
     caption: 'The points are measured. Between them the curve is a straight line.',
+  },
+  'mechanical/H-5108': {
+    figure: 'wet-roof-board', title: 'Roof board, dry and wet',
+    labels: { s: 's', w: 'w', Cd: 'C_d', Cw: 'C_w', Ro: 'R_o', qd: 'q_d', qw: 'q_w' },
+    caption: 'A roof survey finds the wet parts, for they are warmer outside in winter.',
+  },
+  'mechanical/H-5112': {
+    figure: 'foil-spaces', title: 'Air spaces on both sides of a foil',
+    labels: { t1: 't_1', t2: 't_2', s1: 's_1', s2: 's_2', Ri: 'R_i', R1: 'R_1', R2: 'R_2', ea: 'ε_a', e1: 'ε_1', e2: 'ε_2', eb: 'ε_b', q: 'q' },
+    caption: 'Foil works only where it faces an air space. Pressed against a board it does nothing.',
+  },
+  'mechanical/H-7403': {
+    figure: 'garage-wall', title: 'Wall between a house and its garage',
+    labels: { U0: 'U_0', Ru: 'R_u', Ai: 'A_i', He: 'H_e', V: 'V', na: 'n', dU: 'ΔU_b' },
+    caption: 'Corrections for gaps, posts and fixings are added after the garage is counted.',
   },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',
