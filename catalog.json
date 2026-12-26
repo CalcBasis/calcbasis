@@ -1511,6 +1511,23 @@
   "engine_changes": [
     {
       "date": "2026-12-26",
+      "summary": "An input that a calculation does not have, but a related one does, is now answered with the id of that calculation. The example inputs of run_calculation now belong to the example id.",
+      "reason": "The tool description showed a nut factor next to mechanical/B-02-long, which does not take one.",
+      "references": [
+        {
+          "type": "issue",
+          "number": 678,
+          "url": "https://github.com/CalcBasis/calcbasis/issues/678"
+        },
+        {
+          "type": "pull_request",
+          "number": 679,
+          "url": "https://github.com/CalcBasis/calcbasis/pull/679"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "summary": "A feed can be given per revolution or per tooth (mm/rev, mm/r, in/rev, mm/tooth) and means the length itself, and convert_units does the same: 1 mm/turn is 1 mm. ipr, ipt, ipm and sfm are understood. A length per turn was refused before, except mm/turn, which came out too small by the factor 2π in any length given that way.",
       "reason": "The unit library counts a turn as 2π.",
       "references": [
@@ -95247,7 +95264,7 @@
     },
     {
       "id": "mechanical/B-02-long",
-      "name": "Torque–preload, long form with separate thread and bearing friction",
+      "name": "Bolt torque–preload with separate thread and bearing friction (long form)",
       "version": "1.0.0",
       "tier": "open",
       "availability": "available",
@@ -95570,6 +95587,7 @@
         "拧紧力矩",
         "预紧力",
         "摩擦系数",
+        "bolt torque",
         "preload from torque",
         "torque for a preload",
         "拧多大扭矩",
@@ -95578,7 +95596,7 @@
       "group": "bolted-joints",
       "slug": "b-02-long-torque-preload",
       "guidance": "Use this when you know, or can estimate, the friction in the thread and under the head separately. It works in both directions: torque from preload or preload from torque, and it also returns the thread torque that the stress checks need. If all you have is a nut factor K, use mechanical/B-02-short. For the spread of preload that a torque wrench gives, go on to mechanical/B-03.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-26T19:38:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -95624,8 +95642,8 @@
     },
     {
       "id": "mechanical/B-02-short",
-      "name": "Torque–preload, nut-factor (short) form",
-      "version": "1.0.0",
+      "name": "Bolt torque–preload with a nut factor K (short form)",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Relates tightening torque and bolt preload with a single experimental nut factor K: T = K·F·d. Use when only an overall nut factor is known. Works in both directions (torque → preload or preload → torque). If thread and bearing friction coefficients are known separately, use mechanical/B-02-long instead.",
@@ -95740,6 +95758,14 @@
           "url": "https://ntrs.nasa.gov/citations/19900009424"
         },
         {
+          "title": "NASA-STD-5020B, Requirements for Threaded Fastening Systems in Spaceflight Hardware",
+          "license_status": "public_domain",
+          "publisher": "NASA",
+          "year": 2021,
+          "url": "https://standards.nasa.gov/standard/NASA/NASA-STD-5020",
+          "note": "Equations restated in our own words; the tables of preload variation and factors of safety are not reproduced."
+        },
+        {
           "title": "Standard machine-design theory of preloaded bolted joints (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners)",
           "license_status": "method_cited",
           "note": "Textbook method, restated in our own words."
@@ -95747,10 +95773,12 @@
       ],
       "related": [
         "mechanical/B-02-long",
-        "mechanical/B-05"
+        "mechanical/B-05",
+        "mechanical/B-03",
+        "mechanical/B-52"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 11,
@@ -95774,6 +95802,9 @@
         "拧紧力矩",
         "预紧力",
         "扭矩系数",
+        "bolt torque",
+        "K factor torque",
+        "torque coefficient",
         "preload from torque",
         "torque for a preload",
         "拧多大扭矩",
@@ -95782,8 +95813,28 @@
       "group": "bolted-joints",
       "slug": "b-02-short-nut-factor-torque",
       "guidance": "The quick estimate T = K·F·d, for when a nut factor is known from tests or from experience with the same fasteners and lubrication. It hides the friction in one number, so the result is only as good as K. Use mechanical/B-02-long when the friction coefficients are known or when the thread torque is needed.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-26T19:38:16+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "Warns that a nut factor gives the nominal preload only, with the scatter NASA-STD-5020 allows for and where to calculate the lowest and highest preload.",
+          "reason": "The scatter stood only among the assumptions, so a result could be passed on without it.",
+          "effect_on_results": "None. Only the warning is new.",
+          "references": [
+            {
+              "type": "issue",
+              "number": 678,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/678"
+            },
+            {
+              "type": "pull_request",
+              "number": 679,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/679"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-14",
@@ -100633,6 +100684,8 @@
         "8.8",
         "10.9",
         "12.9",
+        "bolt torque",
+        "property class",
         "recommended tightening torque",
         "torque table",
         "拧多大扭矩",

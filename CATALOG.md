@@ -370,8 +370,8 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/A-9705`](#mechanicala-9705) | One aluminium beam to four codes side by side (GB, EN, US 1967, IS) | `cloud` | hosted | — | — |
 | [`mechanical/A-9706`](#mechanicala-9706) | Change a steel member to aluminium | `open` | available | 1.0.0 | 5 |
 | [`mechanical/B-01`](#mechanicalb-01) | ISO metric thread geometry and tensile stress area | `open` | available | 1.0.0 | 14 |
-| [`mechanical/B-02-long`](#mechanicalb-02-long) | Torque–preload, long form with separate thread and bearing friction | `open` | available | 1.0.0 | 10 |
-| [`mechanical/B-02-short`](#mechanicalb-02-short) | Torque–preload, nut-factor (short) form | `open` | available | 1.0.0 | 11 |
+| [`mechanical/B-02-long`](#mechanicalb-02-long) | Bolt torque–preload with separate thread and bearing friction (long form) | `open` | available | 1.0.0 | 10 |
+| [`mechanical/B-02-short`](#mechanicalb-02-short) | Bolt torque–preload with a nut factor K (short form) | `open` | available | 1.0.1 | 11 |
 | [`mechanical/B-03`](#mechanicalb-03) | Preload scatter of a torque-controlled joint | `open` | available | 1.0.0 | 7 |
 | [`mechanical/B-04`](#mechanicalb-04) | Bolt and clamped-part stiffness, load factor | `cloud` | hosted | — | — |
 | [`mechanical/B-05`](#mechanicalb-05) | Bolt stress under working load and yield safety factor | `open` | available | 1.0.0 | 12 |
@@ -28599,7 +28599,7 @@ Related: `mechanical/B-02-long`, `mechanical/B-05`
 
 ## mechanical/B-02-long
 
-**Torque–preload, long form with separate thread and bearing friction**
+**Bolt torque–preload with separate thread and bearing friction (long form)**
 
 Tier `open` · version 1.0.0 · verified by test cases, open to community checking
 
@@ -28684,9 +28684,9 @@ Related: `mechanical/B-01`, `mechanical/B-02-short`, `mechanical/B-03`, `mechani
 
 ## mechanical/B-02-short
 
-**Torque–preload, nut-factor (short) form**
+**Bolt torque–preload with a nut factor K (short form)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Relates tightening torque and bolt preload with a single experimental nut factor K: T = K·F·d. Use when only an overall nut factor is known. Works in both directions (torque → preload or preload → torque). If thread and bearing friction coefficients are known separately, use mechanical/B-02-long instead.
 
@@ -28729,14 +28729,16 @@ When to use: The quick estimate T = K·F·d, for when a nut factor is known from
 **Methods and sources**
 
 - NASA Reference Publication 1228, Fastener Design Manual (R. T. Barrett) (NASA Lewis Research Center, 1990). Status: public_domain. <https://ntrs.nasa.gov/citations/19900009424>
+- NASA-STD-5020B, Requirements for Threaded Fastening Systems in Spaceflight Hardware (NASA, 2021). Status: public_domain. Equations restated in our own words; the tables of preload variation and factors of safety are not reproduced. <https://standards.nasa.gov/standard/NASA/NASA-STD-5020>
 - Standard machine-design theory of preloaded bolted joints (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners). Status: method_cited. Textbook method, restated in our own words.
 
 **Verification**: 11 cases (2 boundary, 3 hand_calculation, 1 published, 5 reject), in [`validation/mechanical/B-02-short.yaml`](validation/mechanical/B-02-short.yaml).
 
-Related: `mechanical/B-02-long`, `mechanical/B-05`
+Related: `mechanical/B-02-long`, `mechanical/B-05`, `mechanical/B-03`, `mechanical/B-52`
 
 **History**
 
+- 2026-12-26 · 1.0.1 · change · Warns that a nut factor gives the nominal preload only, with the scatter NASA-STD-5020 allows for and where to calculate the lowest and highest preload. ([#678](https://github.com/CalcBasis/calcbasis/issues/678), [#679](https://github.com/CalcBasis/calcbasis/pull/679))
 - 2026-12-14 · 1.0.0 · verification · Added a verification case from a published source. ([#11](https://github.com/CalcBasis/calcbasis/pull/11))
 - 2026-12-14 · 1.0.0 · added · First release. ([#3](https://github.com/CalcBasis/calcbasis/pull/3))
 

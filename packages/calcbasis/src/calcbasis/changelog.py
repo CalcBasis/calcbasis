@@ -177,6 +177,14 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "reason": "The unit library counts a turn as 2π.",
         "pr": 631,
     },
+    {
+        "date": "2026-12-26",
+        "summary": "An input that a calculation does not have, but a related one does, is now answered with the id of "
+        "that calculation. The example inputs of run_calculation now belong to the example id.",
+        "reason": "The tool description showed a nut factor next to mechanical/B-02-long, which does not take one.",
+        "issue": 678,
+        "pr": 679,
+    },
 ]
 
 
