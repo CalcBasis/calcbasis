@@ -1,0 +1,230 @@
+calculation: mechanical/N-3211
+cases:
+- id: N-3211-V1
+  title: Shelter for three hundred people with a gas lock
+  kind: hand_calculation
+  source: The people ask for 1500 m³/h; the leakage of 140 m³/h and the lock of 800 m³/h come to 940 m³/h, so the people
+    govern.
+  inputs:
+    occupants: 300
+    clean_volume: 2000 m**3
+    lock_volume: 20 m**3
+  expect:
+    warnings:
+    - people_govern
+    results:
+      air_supply:
+        value: 1500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      people_demand:
+        value: 1500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pressure_demand:
+        value: 940.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      leakage:
+        value: 140.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      lock_flow:
+        value: 800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_flow:
+        value: 1800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      filters:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3211-V2
+  title: Few people in a large work
+  kind: hand_calculation
+  source: The pressure asks for 210 + 1200 = 1410 m³/h against the 500 m³/h of the people.
+  inputs:
+    occupants: 100
+    clean_volume: 3000 m**3
+    lock_volume: 30 m**3
+  expect:
+    no_warnings: true
+    results:
+      air_supply:
+        value: 1410.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      people_demand:
+        value: 500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pressure_demand:
+        value: 1410.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      leakage:
+        value: 210.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      lock_flow:
+        value: 1200.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_flow:
+        value: 1692.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      filters:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3211-V3
+  title: Work with a laboratory that throws air out
+  kind: cross_check
+  source: The 600 m³/h of the laboratory is added to the leakage and the lock.
+  inputs:
+    occupants: 200
+    clean_volume: 2500 m**3
+    lock_volume: 25 m**3
+    laboratory_exhaust: 600 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      air_supply:
+        value: 1775.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      people_demand:
+        value: 1000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pressure_demand:
+        value: 1775.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      leakage:
+        value: 175.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      lock_flow:
+        value: 1000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_flow:
+        value: 2130.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      filters:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3211-V4
+  title: Seven cubic metres a person for a hospital work
+  kind: cross_check
+  source: A medical work takes 7 m³/(h·p), so the people ask for 2800 m³/h and six filter sets are needed.
+  inputs:
+    occupants: 400
+    clean_volume: 2000 m**3
+    lock_volume: 20 m**3
+    person_rate: 7 m**3/h
+  expect:
+    warnings:
+    - people_govern
+    results:
+      air_supply:
+        value: 2800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      people_demand:
+        value: 2800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pressure_demand:
+        value: 940.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      leakage:
+        value: 140.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      lock_flow:
+        value: 800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_flow:
+        value: 3360.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      filters:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3211-B1
+  title: People and pressure asking for the same air
+  kind: boundary
+  source: 940 m³/h both ways, so the pressure is taken as the one that governs.
+  inputs:
+    occupants: 188
+    clean_volume: 2000 m**3
+    lock_volume: 20 m**3
+  expect:
+    results:
+      air_supply:
+        value: 940.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      people_demand:
+        value: 940.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pressure_demand:
+        value: 940.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      leakage:
+        value: 140.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      lock_flow:
+        value: 800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_flow:
+        value: 1128.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      filters:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3211-R1
+  title: Work with no people
+  kind: reject
+  source: A shelter is sized on the people in it.
+  inputs:
+    occupants: 0
+    clean_volume: 2000 m**3
+    lock_volume: 20 m**3
+  expect_error: out_of_scope

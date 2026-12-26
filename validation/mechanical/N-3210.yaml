@@ -1,0 +1,228 @@
+calculation: mechanical/N-3210
+cases:
+- id: N-3210-V1
+  title: Grade 甲 shelter for two hundred people
+  kind: hand_calculation
+  source: 600 · (0.015 − 0.0025) / (200 · 0.02) = 1.875 h, which is short of the 8 h grade 甲 asks for.
+  inputs:
+    volume: 600 m**3
+    occupants: 200
+  expect:
+    warnings:
+    - below_grade
+    results:
+      time:
+        value: 1.875
+        unit: h
+        rel_tol: 1.0e-06
+      allowed:
+        value: 0.015
+        unit: '1'
+        rel_tol: 1.0e-06
+      headroom:
+        value: 0.0125
+        unit: '1'
+        rel_tol: 1.0e-06
+      production:
+        value: 4.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volume_per_person:
+        value: 3.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      required_time:
+        value: 8.0
+        unit: h
+        rel_tol: 1.0e-06
+      margin:
+        value: -6.125
+        unit: h
+        rel_tol: 1.0e-06
+      meets_grade:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-3210-V2
+  title: Grade 丙 with plenty of room
+  kind: hand_calculation
+  source: 3000 m³ and 150 people give 22.5 h against the 3 h the grade asks for.
+  inputs:
+    volume: 3000 m**3
+    occupants: 150
+    grade: c
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 22.5
+        unit: h
+        rel_tol: 1.0e-06
+      allowed:
+        value: 0.025
+        unit: '1'
+        rel_tol: 1.0e-06
+      headroom:
+        value: 0.0225
+        unit: '1'
+        rel_tol: 1.0e-06
+      production:
+        value: 3.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volume_per_person:
+        value: 20.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      required_time:
+        value: 3.0
+        unit: h
+        rel_tol: 1.0e-06
+      margin:
+        value: 19.5
+        unit: h
+        rel_tol: 1.0e-06
+      meets_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3210-V3
+  title: Grade 乙 after a good airing
+  kind: cross_check
+  source: Starting at 0.15 % instead of 0.25 % leaves 1.85 % of headroom.
+  inputs:
+    volume: 2000 m**3
+    occupants: 100
+    grade: b
+    initial_concentration: 0.0015
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 18.5
+        unit: h
+        rel_tol: 1.0e-06
+      allowed:
+        value: 0.02
+        unit: '1'
+        rel_tol: 1.0e-06
+      headroom:
+        value: 0.0185
+        unit: '1'
+        rel_tol: 1.0e-06
+      production:
+        value: 2.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volume_per_person:
+        value: 20.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      required_time:
+        value: 6.0
+        unit: h
+        rel_tol: 1.0e-06
+      margin:
+        value: 12.5
+        unit: h
+        rel_tol: 1.0e-06
+      meets_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3210-V4
+  title: Level set by hand for people who breathe harder
+  kind: cross_check
+  source: At 25 L/h a person and a limit of 2 %, the shelter holds out 8.75 h.
+  inputs:
+    volume: 1500 m**3
+    occupants: 120
+    grade: given
+    allowed_concentration: 0.02
+    breath_rate: 25 L/h
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 8.75
+        unit: h
+        rel_tol: 1.0e-06
+      allowed:
+        value: 0.02
+        unit: '1'
+        rel_tol: 1.0e-06
+      headroom:
+        value: 0.0175
+        unit: '1'
+        rel_tol: 1.0e-06
+      production:
+        value: 3.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volume_per_person:
+        value: 12.5
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: N-3210-B1
+  title: People packed into a small clean zone
+  kind: boundary
+  source: 1.4 m³ a person is below the 1.5 m³ a shelter is built for.
+  inputs:
+    volume: 140 m**3
+    occupants: 100
+    grade: d
+  expect:
+    warnings:
+    - below_grade
+    - crowded
+    results:
+      time:
+        value: 1.925
+        unit: h
+        rel_tol: 1.0e-06
+      allowed:
+        value: 0.03
+        unit: '1'
+        rel_tol: 1.0e-06
+      headroom:
+        value: 0.0275
+        unit: '1'
+        rel_tol: 1.0e-06
+      production:
+        value: 2.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volume_per_person:
+        value: 1.4
+        unit: m**3
+        rel_tol: 1.0e-06
+      required_time:
+        value: 2.0
+        unit: h
+        rel_tol: 1.0e-06
+      margin:
+        value: -0.075
+        unit: h
+        rel_tol: 1.0e-06
+      meets_grade:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-3210-R1
+  title: Already at the limit when it is shut
+  kind: reject
+  source: There is no headroom left.
+  inputs:
+    volume: 600 m**3
+    occupants: 200
+    initial_concentration: 0.015
+  expect_error: out_of_scope
+- id: N-3210-R2
+  title: Level set by hand but not given
+  kind: reject
+  source: The grade is set by hand, so the limit has to be given too.
+  inputs:
+    volume: 600 m**3
+    occupants: 200
+    grade: given
+  expect_error: missing_input

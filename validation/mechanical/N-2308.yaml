@@ -1,0 +1,256 @@
+calculation: mechanical/N-2308
+cases:
+- id: N-2308-V1
+  title: Single film greenhouse on a cold night
+  kind: hand_calculation
+  source: 6 · 1500 · 20 = 180 kW through the cover and 1.2 · 1.005 · 3000 · 20/3.6 = 20.1 kW with the air that leaks in.
+  inputs:
+    cover_area: 1500 m**2
+    floor_area: 1000 m**2
+    outside_temperature: -5 degC
+  expect:
+    no_warnings: true
+    results:
+      heating_load:
+        value: 200100.0
+        unit: W
+        rel_tol: 1.0e-06
+      cover_loss:
+        value: 180000.0
+        unit: W
+        rel_tol: 1.0e-06
+      infiltration_loss:
+        value: 20100.0
+        unit: W
+        rel_tol: 1.0e-06
+      heating_per_area:
+        value: 200.1
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      sensible_gain:
+        value: 280000.0
+        unit: W
+        rel_tol: 1.0e-06
+      cooling_flow:
+        value: 167164.179
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cooling_changes:
+        value: 55.721393
+        unit: 1/h
+        rel_tol: 1.0e-06
+      flow_per_area:
+        value: 167.164179
+        unit: m**3/(h*m**2)
+        rel_tol: 1.0e-06
+      volume:
+        value: 3000.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: N-2308-V2
+  title: Double film house held at 18 °C
+  kind: hand_calculation
+  source: A double film of 4 W/(m²·K) and half an air change an hour.
+  inputs:
+    cover_area: 900 m**2
+    floor_area: 600 m**2
+    outside_temperature: -12 degC
+    cover_coefficient: 4 W/(m**2*K)
+    air_changes: 0.5 1/h
+    inside_temperature: 18 degC
+  expect:
+    no_warnings: true
+    results:
+      heating_load:
+        value: 117045.0
+        unit: W
+        rel_tol: 1.0e-06
+      cover_loss:
+        value: 108000.0
+        unit: W
+        rel_tol: 1.0e-06
+      infiltration_loss:
+        value: 9045.0
+        unit: W
+        rel_tol: 1.0e-06
+      heating_per_area:
+        value: 195.075
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      sensible_gain:
+        value: 168000.0
+        unit: W
+        rel_tol: 1.0e-06
+      cooling_flow:
+        value: 100298.507
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cooling_changes:
+        value: 55.721393
+        unit: 1/h
+        rel_tol: 1.0e-06
+      flow_per_area:
+        value: 167.164179
+        unit: m**3/(h*m**2)
+        rel_tol: 1.0e-06
+      volume:
+        value: 1800.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: N-2308-V3
+  title: Summer with half the sun shaded out
+  kind: cross_check
+  source: Half of the sun is screened and 60 % of what is left goes into water vapour, so 126 kW is left to be blown away.
+  inputs:
+    cover_area: 1500 m**2
+    floor_area: 1000 m**2
+    outside_temperature: -5 degC
+    irradiance: 900 W/m**2
+    shading: 0.5
+    latent_share: 0.6
+  expect:
+    no_warnings: true
+    results:
+      heating_load:
+        value: 200100.0
+        unit: W
+        rel_tol: 1.0e-06
+      cover_loss:
+        value: 180000.0
+        unit: W
+        rel_tol: 1.0e-06
+      infiltration_loss:
+        value: 20100.0
+        unit: W
+        rel_tol: 1.0e-06
+      heating_per_area:
+        value: 200.1
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      sensible_gain:
+        value: 126000.0
+        unit: W
+        rel_tol: 1.0e-06
+      cooling_flow:
+        value: 75223.8806
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cooling_changes:
+        value: 25.0746269
+        unit: 1/h
+        rel_tol: 1.0e-06
+      flow_per_area:
+        value: 75.2238806
+        unit: m**3/(h*m**2)
+        rel_tol: 1.0e-06
+      volume:
+        value: 3000.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: N-2308-B1
+  title: Bare benches and only 3 K of rise
+  kind: boundary
+  source: With no crop and a small rise the air comes to more than 60 changes an hour.
+  inputs:
+    cover_area: 1500 m**2
+    floor_area: 1000 m**2
+    outside_temperature: -5 degC
+    latent_share: 0.0
+    rise: 3 degC
+  expect:
+    warnings:
+    - very_large_flow
+    results:
+      heating_load:
+        value: 200100.0
+        unit: W
+        rel_tol: 1.0e-06
+      cover_loss:
+        value: 180000.0
+        unit: W
+        rel_tol: 1.0e-06
+      infiltration_loss:
+        value: 20100.0
+        unit: W
+        rel_tol: 1.0e-06
+      heating_per_area:
+        value: 200.1
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      sensible_gain:
+        value: 560000.0
+        unit: W
+        rel_tol: 1.0e-06
+      cooling_flow:
+        value: 557213.93
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cooling_changes:
+        value: 185.737977
+        unit: 1/h
+        rel_tol: 1.0e-06
+      flow_per_area:
+        value: 557.21393
+        unit: m**3/(h*m**2)
+        rel_tol: 1.0e-06
+      volume:
+        value: 3000.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: N-2308-B2
+  title: No colder outside than in
+  kind: boundary
+  source: The greenhouse needs no heat at that hour, and the load comes out below zero.
+  inputs:
+    cover_area: 1500 m**2
+    floor_area: 1000 m**2
+    outside_temperature: 20 degC
+  expect:
+    warnings:
+    - no_heating
+    results:
+      heating_load:
+        value: -50025.0
+        unit: W
+        rel_tol: 1.0e-06
+      cover_loss:
+        value: -45000.0
+        unit: W
+        rel_tol: 1.0e-06
+      infiltration_loss:
+        value: -5025.0
+        unit: W
+        rel_tol: 1.0e-06
+      heating_per_area:
+        value: -50.025
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      sensible_gain:
+        value: 280000.0
+        unit: W
+        rel_tol: 1.0e-06
+      cooling_flow:
+        value: 167164.179
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cooling_changes:
+        value: 55.721393
+        unit: 1/h
+        rel_tol: 1.0e-06
+      flow_per_area:
+        value: 167.164179
+        unit: m**3/(h*m**2)
+        rel_tol: 1.0e-06
+      volume:
+        value: 3000.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: N-2308-R1
+  title: Greenhouse with no cover
+  kind: reject
+  source: The cover has to have an area.
+  inputs:
+    cover_area: 0 m**2
+    floor_area: 1000 m**2
+    outside_temperature: -5 degC
+  expect_error: out_of_scope

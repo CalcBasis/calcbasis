@@ -1,0 +1,269 @@
+calculation: mechanical/N-8410
+cases:
+- id: N-8410-V1
+  title: Solar field of 100 m² with insulated pipes and tank
+  kind: hand_calculation
+  source: The pipe insulation has a resistance of 1.211 m²·K/W, so it loses 41.3 W/m², and the whole loss is 2.5 % of what
+    the collectors gather.
+  inputs:
+    pipe_outer: 0.108 m
+    pipe_inner: 0.048 m
+    pipe_area: 25 m**2
+    tank_area: 18 m**2
+    collector_area: 100 m**2
+  expect:
+    no_warnings: true
+    results:
+      loss_rate:
+        value: 0.0504955826
+        unit: '1'
+        rel_tol: 1.0e-06
+      pipe_flux:
+        value: 41.3326192
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      tank_flux:
+        value: 30.9608541
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      pipe_loss:
+        value: 1033.31548
+        unit: W
+        rel_tol: 1.0e-06
+      tank_loss:
+        value: 557.295374
+        unit: W
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 1590.61085
+        unit: W
+        rel_tol: 1.0e-06
+      collected:
+        value: 31500.0
+        unit: W
+        rel_tol: 1.0e-06
+      pipe_resistance:
+        value: 1.20969832
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      tank_resistance:
+        value: 1.61494253
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: N-8410-V2
+  title: Thinner insulation on a hotter system
+  kind: hand_calculation
+  source: Only 9.5 mm of insulation on the pipe and 40 mm on the tank, with the water at 70 °C.
+  inputs:
+    pipe_outer: 0.076 m
+    pipe_inner: 0.057 m
+    pipe_area: 40 m**2
+    tank_area: 25 m**2
+    collector_area: 150 m**2
+    tank_thickness: 0.04 m
+    water_temperature: 70 degC
+  expect:
+    no_warnings: true
+    results:
+      loss_rate:
+        value: 0.159303622
+        unit: '1'
+        rel_tol: 1.0e-06
+      pipe_flux:
+        value: 154.543383
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      tank_flux:
+        value: 53.814433
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      pipe_loss:
+        value: 6181.73533
+        unit: W
+        rel_tol: 1.0e-06
+      tank_loss:
+        value: 1345.36082
+        unit: W
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 7527.09615
+        unit: W
+        rel_tol: 1.0e-06
+      collected:
+        value: 47250.0
+        unit: W
+        rel_tol: 1.0e-06
+      pipe_resistance:
+        value: 0.388240498
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      tank_resistance:
+        value: 1.11494253
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: N-8410-V3
+  title: Pipes in an unheated roof space in winter
+  kind: cross_check
+  source: At -5 °C around them the pipes lose 60.9 W/m², but a field of 200 m² gathers far more.
+  inputs:
+    pipe_outer: 0.133 m
+    pipe_inner: 0.089 m
+    pipe_area: 30 m**2
+    tank_area: 20 m**2
+    collector_area: 200 m**2
+    conductivity: 0.045 W/(m*K)
+    air_temperature: -5 degC
+    collector_efficiency: 0.5
+  expect:
+    no_warnings: true
+    results:
+      loss_rate:
+        value: 0.0521369081
+        unit: '1'
+        rel_tol: 1.0e-06
+      pipe_flux:
+        value: 91.7321507
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      tank_flux:
+        value: 44.8809524
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      pipe_loss:
+        value: 2751.96452
+        unit: W
+        rel_tol: 1.0e-06
+      tank_loss:
+        value: 897.619048
+        unit: W
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 3649.58357
+        unit: W
+        rel_tol: 1.0e-06
+      collected:
+        value: 70000.0
+        unit: W
+        rel_tol: 1.0e-06
+      pipe_resistance:
+        value: 0.708584716
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      tank_resistance:
+        value: 1.44827586
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: N-8410-B1
+  title: Long poorly insulated run on a small field
+  kind: boundary
+  source: The losses come to more than 30 % of what the collectors gather, far above the 10 to 20 % the annex expects.
+  inputs:
+    pipe_outer: 0.07 m
+    pipe_inner: 0.06 m
+    pipe_area: 60 m**2
+    tank_area: 40 m**2
+    collector_area: 20 m**2
+    tank_thickness: 0.02 m
+    conductivity: 0.09 W/(m*K)
+  expect:
+    warnings:
+    - large_loss_rate
+    results:
+      loss_rate:
+        value: 3.66435811
+        unit: '1'
+        rel_tol: 1.0e-06
+      pipe_flux:
+        value: 285.893965
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      tank_flux:
+        value: 148.295455
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      pipe_loss:
+        value: 17153.6379
+        unit: W
+        rel_tol: 1.0e-06
+      tank_loss:
+        value: 5931.81818
+        unit: W
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 23085.4561
+        unit: W
+        rel_tol: 1.0e-06
+      collected:
+        value: 6300.0
+        unit: W
+        rel_tol: 1.0e-06
+      pipe_resistance:
+        value: 0.174890015
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      tank_resistance:
+        value: 0.337164751
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: N-8410-B2
+  title: Water no warmer than the air around it
+  kind: boundary
+  source: Nothing is lost, and the fluxes come out at zero.
+  inputs:
+    pipe_outer: 0.108 m
+    pipe_inner: 0.048 m
+    pipe_area: 25 m**2
+    tank_area: 18 m**2
+    collector_area: 100 m**2
+    water_temperature: 10 degC
+  expect:
+    warnings:
+    - no_loss
+    results:
+      loss_rate:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      pipe_flux:
+        value: 0.0
+        unit: W/m**2
+        abs_tol: 1.0e-09
+      tank_flux:
+        value: 0.0
+        unit: W/m**2
+        abs_tol: 1.0e-09
+      pipe_loss:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      tank_loss:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      total_loss:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      collected:
+        value: 31500.0
+        unit: W
+        rel_tol: 1.0e-06
+      pipe_resistance:
+        value: 1.20969832
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      tank_resistance:
+        value: 1.61494253
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: N-8410-R1
+  title: Insulation thinner than nothing
+  kind: reject
+  source: The outer diameter has to be above the inner one.
+  inputs:
+    pipe_outer: 0.048 m
+    pipe_inner: 0.048 m
+    pipe_area: 25 m**2
+    tank_area: 18 m**2
+    collector_area: 100 m**2
+  expect_error: out_of_scope

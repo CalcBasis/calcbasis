@@ -1,0 +1,285 @@
+calculation: mechanical/N-8411
+cases:
+- id: N-8411-V1
+  title: Field of 200 m² against coal at 1.2 yuan a kg
+  kind: hand_calculation
+  source: The field saves 321.3 GJ a year, coal gives heat at 0.0585 yuan a MJ, and the discount factor over 15 years is
+    11.65.
+  inputs:
+    collector_area: 200 m**2
+    annual_irradiation: 4200 MJ/m**2
+    extra_cost: 180000
+    fuel_price: 1.2 1/kg
+  expect:
+    no_warnings: true
+    results:
+      annual_saving:
+        value: 321300.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      lifetime_money:
+        value: 32920.9807
+        unit: '1'
+        rel_tol: 1.0e-06
+      discount_factor:
+        value: 12.5295517
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_price:
+        value: 0.0584920743
+        unit: 1/MJ
+        rel_tol: 1.0e-06
+      cost_benefit:
+        value: 0.134453782
+        unit: 1/(kW*h)
+        rel_tol: 1.0e-06
+      cost_benefit_mj:
+        value: 0.0373482726
+        unit: 1/MJ
+        rel_tol: 1.0e-06
+      carbon_saving:
+        value: 625353.828
+        unit: kg
+        rel_tol: 1.0e-06
+      annual_saving_kwh:
+        value: 89250.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      payback:
+        value: 9.57777778
+        unit: a
+        rel_tol: 1.0e-06
+      annual_money:
+        value: 18793.5035
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8411-V2
+  title: Natural gas boiler replaced, over twenty years
+  kind: hand_calculation
+  source: Gas of 35.5 MJ/m³ in a boiler of 0.9 gives heat at 0.1408 yuan a MJ, so the saving pays back well.
+  inputs:
+    collector_area: 500 m**2
+    annual_irradiation: 5000 MJ/m**2
+    extra_cost: 520000
+    fuel_price: 4.5 1/kg
+    heating_value: 35.5 MJ/kg
+    appliance_efficiency: 0.9
+    emission_factor: 1.481
+    years: 20 a
+    collector_efficiency: 0.5
+  expect:
+    no_warnings: true
+    results:
+      annual_saving:
+        value: 1062500.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      lifetime_money:
+        value: 1786079.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      discount_factor:
+        value: 15.9647835
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_price:
+        value: 0.14084507
+        unit: 1/MJ
+        rel_tol: 1.0e-06
+      cost_benefit:
+        value: 0.0880941176
+        unit: 1/(kW*h)
+        rel_tol: 1.0e-06
+      cost_benefit_mj:
+        value: 0.0244705882
+        unit: 1/MJ
+        rel_tol: 1.0e-06
+      carbon_saving:
+        value: 1193123.23
+        unit: kg
+        rel_tol: 1.0e-06
+      annual_saving_kwh:
+        value: 295138.889
+        unit: kW*h
+        rel_tol: 1.0e-06
+      payback:
+        value: 3.47482353
+        unit: a
+        rel_tol: 1.0e-06
+      annual_money:
+        value: 149647.887
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8411-V3
+  title: Discount rate and price rise the same
+  kind: published
+  source: Where d equals e the annex gives PI = n/(1 + d) = 15/1.05 = 14.286.
+  inputs:
+    collector_area: 300 m**2
+    annual_irradiation: 4500 MJ/m**2
+    extra_cost: 260000
+    fuel_price: 1 1/kg
+    discount_rate: 0.05
+    price_rise: 0.05
+  expect:
+    no_warnings: true
+    results:
+      annual_saving:
+        value: 516375.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      lifetime_money:
+        value: 62426.7248
+        unit: '1'
+        rel_tol: 1.0e-06
+      discount_factor:
+        value: 14.2857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_price:
+        value: 0.0487433953
+        unit: 1/MJ
+        rel_tol: 1.0e-06
+      cost_benefit:
+        value: 0.120842411
+        unit: 1/(kW*h)
+        rel_tol: 1.0e-06
+      cost_benefit_mj:
+        value: 0.0335673364
+        unit: 1/MJ
+        rel_tol: 1.0e-06
+      carbon_saving:
+        value: 1005032.94
+        unit: kg
+        rel_tol: 1.0e-06
+      annual_saving_kwh:
+        value: 143437.5
+        unit: kW*h
+        rel_tol: 1.0e-06
+      payback:
+        value: 10.3298107
+        unit: a
+        rel_tol: 1.0e-06
+      annual_money:
+        value: 25169.8707
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8411-B1
+  title: System that does not pay back in ten years
+  kind: boundary
+  source: The money saved over ten years is less than the solar part cost.
+  inputs:
+    collector_area: 150 m**2
+    annual_irradiation: 3800 MJ/m**2
+    extra_cost: 400000
+    fuel_price: 0.8 1/kg
+    years: 10 a
+  expect:
+    warnings:
+    - does_not_pay_back
+    results:
+      annual_saving:
+        value: 218025.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      lifetime_money:
+        value: -360619.87
+        unit: '1'
+        rel_tol: 1.0e-06
+      discount_factor:
+        value: 8.74759615
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_price:
+        value: 0.0389947162
+        unit: 1/MJ
+        rel_tol: 1.0e-06
+      cost_benefit:
+        value: 0.660474716
+        unit: 1/(kW*h)
+        rel_tol: 1.0e-06
+      cost_benefit_mj:
+        value: 0.183465199
+        unit: 1/MJ
+        rel_tol: 1.0e-06
+      carbon_saving:
+        value: 282898.16
+        unit: kg
+        rel_tol: 1.0e-06
+      annual_saving_kwh:
+        value: 60562.5
+        unit: kW*h
+        rel_tol: 1.0e-06
+      payback:
+        value: 47.0487329
+        unit: a
+        rel_tol: 1.0e-06
+      annual_money:
+        value: 8501.823
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8411-B2
+  title: Fuel rising faster than money is discounted
+  kind: boundary
+  source: The discount factor grows with every year that is counted, which the warning says.
+  inputs:
+    collector_area: 200 m**2
+    annual_irradiation: 4200 MJ/m**2
+    extra_cost: 180000
+    fuel_price: 1.2 1/kg
+    discount_rate: 0.03
+    price_rise: 0.08
+  expect:
+    warnings:
+    - price_rises_faster
+    results:
+      annual_saving:
+        value: 321300.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      lifetime_money:
+        value: 172137.559
+        unit: '1'
+        rel_tol: 1.0e-06
+      discount_factor:
+        value: 20.7218929
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_price:
+        value: 0.0584920743
+        unit: 1/MJ
+        rel_tol: 1.0e-06
+      cost_benefit:
+        value: 0.134453782
+        unit: 1/(kW*h)
+        rel_tol: 1.0e-06
+      cost_benefit_mj:
+        value: 0.0373482726
+        unit: 1/MJ
+        rel_tol: 1.0e-06
+      carbon_saving:
+        value: 625353.828
+        unit: kg
+        rel_tol: 1.0e-06
+      annual_saving_kwh:
+        value: 89250.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      payback:
+        value: 9.57777778
+        unit: a
+        rel_tol: 1.0e-06
+      annual_money:
+        value: 18793.5035
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8411-R1
+  title: Field of no area
+  kind: reject
+  source: The saving needs collectors.
+  inputs:
+    collector_area: 0 m**2
+    annual_irradiation: 4200 MJ/m**2
+    extra_cost: 180000
+    fuel_price: 1.2 1/kg
+  expect_error: out_of_scope

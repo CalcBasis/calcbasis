@@ -1,0 +1,206 @@
+calculation: mechanical/N-2307
+cases:
+- id: N-2307-V1
+  title: Worked example of annex A of GB/T 51350
+  kind: published
+  source: 'The example of the annex: (22 + 15.8 + 4 · 2.6) / (32 + 10.7 + 15.8 + 6 · 2.6 + 4 · 2.6) = 48.2 / 84.5 = 57 %.'
+  inputs:
+    heating_energy: 22 kW*h
+    cooling_energy: 15.8 kW*h
+    lighting_energy: 6 kW*h
+    hot_water_energy: 0 kW*h
+    lift_energy: 4 kW*h
+    heating_demand: 32 kW*h
+    cooling_demand: 10.7 kW*h
+    hot_water_demand: 15.8 kW*h
+    heating_renewable: 22 kW*h
+    cooling_renewable: 15.8 kW*h
+    onsite_generation: 4 kW*h
+  expect:
+    no_warnings: true
+    results:
+      energy_value:
+        value: 113.88
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      energy_without_generation:
+        value: 124.28
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      generation_credit:
+        value: 10.4
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      renewable_supply:
+        value: 48.2
+        unit: kW*h
+        rel_tol: 1.0e-06
+      total_demand:
+        value: 84.5
+        unit: kW*h
+        rel_tol: 1.0e-06
+      renewable_ratio:
+        value: 0.570414201
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2307-V2
+  title: Office block brought to primary energy
+  kind: hand_calculation
+  source: Every kind of energy is electricity, so the sum is 65 kWh · 2.6 / 2000 m² = 0.0845 kWh/m².
+  inputs:
+    heating_energy: 18 kW*h
+    cooling_energy: 22 kW*h
+    lighting_energy: 13 kW*h
+    hot_water_energy: 9 kW*h
+    lift_energy: 3 kW*h
+    area: 2000 m**2
+  expect:
+    no_warnings: true
+    results:
+      energy_value:
+        value: 0.0845
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      energy_without_generation:
+        value: 0.0845
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      generation_credit:
+        value: 0.0
+        unit: kW*h/m**2
+        abs_tol: 1.0e-09
+- id: N-2307-V3
+  title: District heat and photovoltaic generation
+  kind: cross_check
+  source: Heat at 1.22 and the rest at 2.6; the generation of 120 MWh takes 62.4 kWh/m² off.
+  inputs:
+    heating_energy: 60000 kW*h
+    cooling_energy: 80000 kW*h
+    lighting_energy: 40000 kW*h
+    hot_water_energy: 20000 kW*h
+    lift_energy: 8000 kW*h
+    area: 5000 m**2
+    heating_factor: 1.22
+    onsite_generation: 120000 kW*h
+    reference_value: 55 kW*h/m**2
+  expect:
+    no_warnings: true
+    results:
+      energy_value:
+        value: 29.2
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      energy_without_generation:
+        value: 91.6
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      generation_credit:
+        value: 62.4
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      envelope_saving:
+        value: 0.665454545
+        unit: '1'
+        rel_tol: 1.0e-06
+      overall_saving:
+        value: 0.469090909
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2307-V4
+  title: Ground source heat pump counted on the heating side
+  kind: cross_check
+  source: The heat from the ground and from the sun covers 28 kWh of the 129 kWh the building asks for.
+  inputs:
+    heating_energy: 30 kW*h
+    cooling_energy: 20 kW*h
+    lighting_energy: 15 kW*h
+    hot_water_energy: 10 kW*h
+    lift_energy: 5 kW*h
+    heating_demand: 40 kW*h
+    cooling_demand: 25 kW*h
+    hot_water_demand: 12 kW*h
+    heating_renewable: 20 kW*h
+    hot_water_renewable: 8 kW*h
+  expect:
+    no_warnings: true
+    results:
+      energy_value:
+        value: 208.0
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      energy_without_generation:
+        value: 208.0
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      generation_credit:
+        value: 0.0
+        unit: kW*h/m**2
+        abs_tol: 1.0e-09
+      renewable_supply:
+        value: 28.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      total_demand:
+        value: 129.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      renewable_ratio:
+        value: 0.217054264
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2307-B1
+  title: More renewable energy than the building asks for
+  kind: boundary
+  source: The share comes out above 1, which the standard does not expect.
+  inputs:
+    heating_energy: 10 kW*h
+    cooling_energy: 10 kW*h
+    lighting_energy: 10 kW*h
+    hot_water_energy: 10 kW*h
+    lift_energy: 0 kW*h
+    heating_demand: 10 kW*h
+    cooling_demand: 10 kW*h
+    hot_water_demand: 10 kW*h
+    heating_renewable: 40 kW*h
+    cooling_renewable: 30 kW*h
+    hot_water_renewable: 30 kW*h
+  expect:
+    warnings:
+    - renewable_above_demand
+    results:
+      energy_value:
+        value: 104.0
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      energy_without_generation:
+        value: 104.0
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      generation_credit:
+        value: 0.0
+        unit: kW*h/m**2
+        abs_tol: 1.0e-09
+      renewable_supply:
+        value: 100.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      total_demand:
+        value: 56.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      renewable_ratio:
+        value: 1.78571429
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2307-R1
+  title: Reference building of no energy at all
+  kind: reject
+  source: The saving rate would divide by zero.
+  inputs:
+    heating_energy: 10 kW*h
+    cooling_energy: 10 kW*h
+    lighting_energy: 10 kW*h
+    hot_water_energy: 10 kW*h
+    lift_energy: 0 kW*h
+    reference_value: 0 kW*h/m**2
+  expect_error: out_of_scope

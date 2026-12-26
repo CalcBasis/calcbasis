@@ -1,0 +1,244 @@
+calculation: mechanical/N-3205
+cases:
+- id: N-3205-V1
+  title: Maintenance hall with twelve bays
+  kind: hand_calculation
+  source: 0.75 cfm/ft² is 13.716 m³/(h·m²), so 1200 m² asks for 16459 m³/h on standby, and four exhaust inlets add 9512
+    m³/h.
+  inputs:
+    shop_area: 1200 m**2
+    repair_bays: 12
+    exhaust_inlets: 4
+  expect:
+    no_warnings: true
+    results:
+      standby_exhaust:
+        value: 16459.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      alarm_exhaust:
+        value: 32918.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      vehicle_exhaust:
+        value: 9512.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      standby_total:
+        value: 25971.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      alarm_total:
+        value: 42430.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      standby_changes:
+        value: 3.048
+        unit: 1/h
+        rel_tol: 1.0e-06
+      alarm_changes:
+        value: 6.096
+        unit: 1/h
+        rel_tol: 1.0e-06
+      detectors:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      duct_area:
+        value: 0.176148148
+        unit: m**2
+        rel_tol: 1.0e-06
+      duct_diameter:
+        value: 473.580815
+        unit: mm
+        rel_tol: 1.0e-06
+- id: N-3205-V2
+  title: Eight bays, one sensor of each kind
+  kind: published
+  source: Clause 3-7 asks for one carbon monoxide and one nitrogen dioxide sensor for every eight bays.
+  inputs:
+    shop_area: 800 m**2
+    repair_bays: 8
+  expect:
+    no_warnings: true
+    results:
+      standby_exhaust:
+        value: 10972.8
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      alarm_exhaust:
+        value: 21945.6
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      vehicle_exhaust:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      standby_total:
+        value: 10972.8
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      alarm_total:
+        value: 21945.6
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      standby_changes:
+        value: 3.048
+        unit: 1/h
+        rel_tol: 1.0e-06
+      alarm_changes:
+        value: 6.096
+        unit: 1/h
+        rel_tol: 1.0e-06
+      detectors:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3205-V3
+  title: Exhaust duct at the top of the velocity range
+  kind: hand_calculation
+  source: 4756 m³/h at 23 m/s needs 0.0574 m², which is a round duct of 270 mm.
+  inputs:
+    shop_area: 600 m**2
+    exhaust_inlets: 2
+    transport_velocity: 23 m/s
+  expect:
+    no_warnings: true
+    results:
+      standby_exhaust:
+        value: 8229.6
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      alarm_exhaust:
+        value: 16459.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      vehicle_exhaust:
+        value: 4756.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      standby_total:
+        value: 12985.6
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      alarm_total:
+        value: 21215.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      standby_changes:
+        value: 3.048
+        unit: 1/h
+        rel_tol: 1.0e-06
+      alarm_changes:
+        value: 6.096
+        unit: 1/h
+        rel_tol: 1.0e-06
+      duct_area:
+        value: 0.0574396135
+        unit: m**2
+        rel_tol: 1.0e-06
+      duct_diameter:
+        value: 270.433702
+        unit: mm
+        rel_tol: 1.0e-06
+- id: N-3205-V4
+  title: Galley of the same building
+  kind: hand_calculation
+  source: The make up air equals the hood, at most 75 % of the supply may be recirculated, and a quarter of the dishwashing
+    exhaust is taken at the ceiling.
+  inputs:
+    shop_area: 400 m**2
+    kitchen_hood_exhaust: 3000 m**3/h
+    kitchen_supply: 4000 m**3/h
+    dishwashing_exhaust: 1200 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      standby_exhaust:
+        value: 5486.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      alarm_exhaust:
+        value: 10972.8
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      vehicle_exhaust:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      standby_total:
+        value: 5486.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      alarm_total:
+        value: 10972.8
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      standby_changes:
+        value: 3.048
+        unit: 1/h
+        rel_tol: 1.0e-06
+      alarm_changes:
+        value: 6.096
+        unit: 1/h
+        rel_tol: 1.0e-06
+      kitchen_make_up:
+        value: 3000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      recirculation_limit:
+        value: 3000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      ceiling_exhaust:
+        value: 300.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3205-B1
+  title: A single bay still needs its two sensors
+  kind: boundary
+  source: One bay rounds up to one set of sensors.
+  inputs:
+    shop_area: 500 m**2
+    repair_bays: 1
+  expect:
+    results:
+      standby_exhaust:
+        value: 6858.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      alarm_exhaust:
+        value: 13716.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      vehicle_exhaust:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      standby_total:
+        value: 6858.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      alarm_total:
+        value: 13716.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      standby_changes:
+        value: 3.048
+        unit: 1/h
+        rel_tol: 1.0e-06
+      alarm_changes:
+        value: 6.096
+        unit: 1/h
+        rel_tol: 1.0e-06
+      detectors:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3205-R1
+  title: Shop with no floor
+  kind: reject
+  source: The rates are per unit area.
+  inputs:
+    shop_area: 0 m**2
+  expect_error: out_of_scope

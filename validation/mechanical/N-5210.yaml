@@ -1,0 +1,240 @@
+calculation: mechanical/N-5210
+cases:
+- id: N-5210-V1
+  title: Office system over three thousand hours
+  kind: hand_calculation
+  source: At 60 % flow the setpoint falls to 228 Pa, so the fan takes 2.53 kW instead of 5.56 kW.
+  inputs:
+    design_flow: 40000 m**3/h
+    operation:
+    - flow_share: 1.0
+      hours: 400 h
+    - flow_share: 0.8
+      hours: 900 h
+    - flow_share: 0.6
+      hours: 1200 h
+    - flow_share: 0.4
+      hours: 500 h
+  expect:
+    no_warnings: true
+    results:
+      design_power:
+        value: 9.25925926
+        unit: kW
+        rel_tol: 1.0e-06
+      duct_loss:
+        value: 425.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      fixed_energy:
+        value: 18888.8889
+        unit: kW*h
+        rel_tol: 1.0e-06
+      reset_energy:
+        value: 11900.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      saving:
+        value: 6988.88889
+        unit: kW*h
+        rel_tol: 1.0e-06
+      saving_share:
+        value: 0.37
+        unit: '1'
+        rel_tol: 1.0e-06
+      hours:
+        value: 3000.0
+        unit: h
+        rel_tol: 1.0e-06
+      lowest_share:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      reset_pressure:
+        value: 143.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-5210-V2
+  title: Design point alone
+  kind: hand_calculation
+  source: 40000 m³/h against 500 Pa at an efficiency of 0.6 takes 9.26 kW.
+  inputs:
+    design_flow: 40000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      design_power:
+        value: 9.25925926
+        unit: kW
+        rel_tol: 1.0e-06
+      duct_loss:
+        value: 425.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-5210-V3
+  title: Reset held above a floor of 150 Pa
+  kind: cross_check
+  source: At a quarter of the flow the parabola would ask for 131 Pa, so the floor of 150 Pa holds instead.
+  inputs:
+    design_flow: 20000 m**3/h
+    design_pressure: 600 Pa
+    terminal_pressure: 100 Pa
+    minimum_setpoint: 150 Pa
+    operation:
+    - flow_share: 0.9
+      hours: 1000 h
+    - flow_share: 0.5
+      hours: 2000 h
+    - flow_share: 0.25
+      hours: 1000 h
+  expect:
+    warnings:
+    - deep_turndown
+    results:
+      design_power:
+        value: 5.55555556
+        unit: kW
+        rel_tol: 1.0e-06
+      duct_loss:
+        value: 500.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      fixed_energy:
+        value: 11944.4444
+        unit: kW*h
+        rel_tol: 1.0e-06
+      reset_energy:
+        value: 6638.88889
+        unit: kW*h
+        rel_tol: 1.0e-06
+      saving:
+        value: 5305.55556
+        unit: kW*h
+        rel_tol: 1.0e-06
+      saving_share:
+        value: 0.444186047
+        unit: '1'
+        rel_tol: 1.0e-06
+      hours:
+        value: 4000.0
+        unit: h
+        rel_tol: 1.0e-06
+      lowest_share:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      reset_pressure:
+        value: 150.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-5210-B1
+  title: System that almost never turns down
+  kind: boundary
+  source: Nearly all the hours are at the design flow, so the reset saves little.
+  inputs:
+    design_flow: 30000 m**3/h
+    operation:
+    - flow_share: 1.0
+      hours: 8000 h
+    - flow_share: 0.9
+      hours: 1000 h
+  expect:
+    warnings:
+    - over_a_year
+    results:
+      design_power:
+        value: 6.94444444
+        unit: kW
+        rel_tol: 1.0e-06
+      duct_loss:
+        value: 425.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      fixed_energy:
+        value: 61805.5556
+        unit: kW*h
+        rel_tol: 1.0e-06
+      reset_energy:
+        value: 60796.1806
+        unit: kW*h
+        rel_tol: 1.0e-06
+      saving:
+        value: 1009.375
+        unit: kW*h
+        rel_tol: 1.0e-06
+      saving_share:
+        value: 0.0163314607
+        unit: '1'
+        rel_tol: 1.0e-06
+      hours:
+        value: 9000.0
+        unit: h
+        rel_tol: 1.0e-06
+      lowest_share:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      reset_pressure:
+        value: 419.25
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-5210-B2
+  title: Hours that add up to more than a year
+  kind: boundary
+  source: 9500 h is more than the 8760 h of a year.
+  inputs:
+    design_flow: 25000 m**3/h
+    operation:
+    - flow_share: 0.5
+      hours: 5000 h
+    - flow_share: 0.5
+      hours: 4500 h
+  expect:
+    warnings:
+    - over_a_year
+    results:
+      design_power:
+        value: 5.78703704
+        unit: kW
+        rel_tol: 1.0e-06
+      duct_loss:
+        value: 425.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      fixed_energy:
+        value: 27488.4259
+        unit: kW*h
+        rel_tol: 1.0e-06
+      reset_energy:
+        value: 9964.5544
+        unit: kW*h
+        rel_tol: 1.0e-06
+      saving:
+        value: 17523.8715
+        unit: kW*h
+        rel_tol: 1.0e-06
+      saving_share:
+        value: 0.6375
+        unit: '1'
+        rel_tol: 1.0e-06
+      hours:
+        value: 9500.0
+        unit: h
+        rel_tol: 1.0e-06
+      lowest_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      reset_pressure:
+        value: 181.25
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-5210-R1
+  title: Terminal that needs the whole setpoint
+  kind: reject
+  source: There would be nothing left to reset.
+  inputs:
+    design_flow: 40000 m**3/h
+    design_pressure: 300 Pa
+    terminal_pressure: 300 Pa
+  expect_error: out_of_scope

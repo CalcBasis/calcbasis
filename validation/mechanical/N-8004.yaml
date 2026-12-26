@@ -1,0 +1,295 @@
+calculation: mechanical/N-8004
+cases:
+- id: N-8004-V1
+  title: Low temperature store at -55 °C
+  kind: hand_calculation
+  source: The best middle temperature is √(218.15 · 313.15) + 2.5 = -11.3 °C, where the low stage reaches a COP of 2.25
+    and the whole machine 0.86.
+  inputs:
+    cooling_load: 50 kW
+  expect:
+    no_warnings: true
+    results:
+      cop:
+        value: 0.925578208
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_power:
+        value: 54.0202865
+        unit: kW
+        rel_tol: 1.0e-06
+      low_power:
+        value: 23.2861404
+        unit: kW
+        rel_tol: 1.0e-06
+      high_power:
+        value: 30.7341461
+        unit: kW
+        rel_tol: 1.0e-06
+      cascade_load:
+        value: 73.2861404
+        unit: kW
+        rel_tol: 1.0e-06
+      rejected:
+        value: 104.020287
+        unit: kW
+        rel_tol: 1.0e-06
+      low_cop:
+        value: 2.14719997
+        unit: '1'
+        rel_tol: 1.0e-06
+      high_cop:
+        value: 2.38451851
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_intermediate:
+        value: -9.28115622
+        unit: degC
+        rel_tol: 1.0e-06
+      low_lift:
+        value: 45.7188438
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      high_lift:
+        value: 54.2811562
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-8004-V2
+  title: Colder store with the two enthalpy differences given
+  kind: hand_calculation
+  source: At -70 °C the low circuit lifts to -16.6 °C and the machine reaches a COP of 0.60.
+  inputs:
+    cooling_load: 100 kW
+    evaporating_temperature: -70 degC
+    condensing_temperature: 35 degC
+    low_enthalpy: 120 kJ/kg
+    high_enthalpy: 150 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      cop:
+        value: 0.772400964
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_power:
+        value: 129.466436
+        unit: kW
+        rel_tol: 1.0e-06
+      low_power:
+        value: 54.2032587
+        unit: kW
+        rel_tol: 1.0e-06
+      high_power:
+        value: 75.2631773
+        unit: kW
+        rel_tol: 1.0e-06
+      cascade_load:
+        value: 154.203259
+        unit: kW
+        rel_tol: 1.0e-06
+      rejected:
+        value: 229.466436
+        unit: kW
+        rel_tol: 1.0e-06
+      low_cop:
+        value: 1.84490753
+        unit: '1'
+        rel_tol: 1.0e-06
+      high_cop:
+        value: 2.04885396
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_intermediate:
+        value: -20.448736
+        unit: degC
+        rel_tol: 1.0e-06
+      low_lift:
+        value: 49.551264
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      high_lift:
+        value: 60.448736
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      low_flow:
+        value: 0.833333333
+        unit: kg/s
+        rel_tol: 1.0e-06
+      high_flow:
+        value: 1.02802172
+        unit: kg/s
+        rel_tol: 1.0e-06
+- id: N-8004-V3
+  title: Middle temperature set by hand
+  kind: cross_check
+  source: Setting -20 °C instead of the best -11.8 °C gives the low stage an easier lift and the high stage a harder one.
+  inputs:
+    cooling_load: 30 kW
+    intermediate_temperature: -20 degC
+    cascade_difference: 4 degC
+  expect:
+    warnings:
+    - far_from_best
+    results:
+      cop:
+        value: 0.949263638
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_power:
+        value: 31.6034438
+        unit: kW
+        rel_tol: 1.0e-06
+      low_power:
+        value: 10.6960043
+        unit: kW
+        rel_tol: 1.0e-06
+      high_power:
+        value: 20.9074395
+        unit: kW
+        rel_tol: 1.0e-06
+      cascade_load:
+        value: 40.6960043
+        unit: kW
+        rel_tol: 1.0e-06
+      rejected:
+        value: 61.6034438
+        unit: kW
+        rel_tol: 1.0e-06
+      low_cop:
+        value: 2.80478571
+        unit: '1'
+        rel_tol: 1.0e-06
+      high_cop:
+        value: 1.94648437
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_intermediate:
+        value: -9.78115622
+        unit: degC
+        rel_tol: 1.0e-06
+      low_lift:
+        value: 35.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      high_lift:
+        value: 64.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-8004-B1
+  title: Middle temperature far above the best one
+  kind: boundary
+  source: 10 °C is more than 10 K from the -11.3 °C that makes the work least.
+  inputs:
+    cooling_load: 40 kW
+    intermediate_temperature: 10 degC
+  expect:
+    warnings:
+    - far_from_best
+    results:
+      cop:
+        value: 0.925556777
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_power:
+        value: 43.2172299
+        unit: kW
+        rel_tol: 1.0e-06
+      low_power:
+        value: 26.4853439
+        unit: kW
+        rel_tol: 1.0e-06
+      high_power:
+        value: 16.7318859
+        unit: kW
+        rel_tol: 1.0e-06
+      cascade_load:
+        value: 66.4853439
+        unit: kW
+        rel_tol: 1.0e-06
+      rejected:
+        value: 83.2172299
+        unit: kW
+        rel_tol: 1.0e-06
+      low_cop:
+        value: 1.51026923
+        unit: '1'
+        rel_tol: 1.0e-06
+      high_cop:
+        value: 3.97357143
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_intermediate:
+        value: -9.28115622
+        unit: degC
+        rel_tol: 1.0e-06
+      low_lift:
+        value: 65.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      high_lift:
+        value: 35.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-8004-B2
+  title: Low stage evaporating above -30 °C
+  kind: boundary
+  source: A cascade earns nothing there, which the warning says.
+  inputs:
+    cooling_load: 60 kW
+    evaporating_temperature: -25 degC
+  expect:
+    warnings:
+    - warm_for_a_cascade
+    results:
+      cop:
+        value: 1.55578905
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_power:
+        value: 38.5656397
+        unit: kW
+        rel_tol: 1.0e-06
+      low_power:
+        value: 17.7913124
+        unit: kW
+        rel_tol: 1.0e-06
+      high_power:
+        value: 20.7743273
+        unit: kW
+        rel_tol: 1.0e-06
+      cascade_load:
+        value: 77.7913124
+        unit: kW
+        rel_tol: 1.0e-06
+      rejected:
+        value: 98.5656397
+        unit: kW
+        rel_tol: 1.0e-06
+      low_cop:
+        value: 3.3724325
+        unit: '1'
+        rel_tol: 1.0e-06
+      high_cop:
+        value: 3.74458875
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_intermediate:
+        value: 8.11185625
+        unit: degC
+        rel_tol: 1.0e-06
+      low_lift:
+        value: 33.1118563
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      high_lift:
+        value: 36.8881437
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-8004-R1
+  title: Middle temperature above the condensing temperature
+  kind: reject
+  source: The high stage would have no lift left.
+  inputs:
+    cooling_load: 50 kW
+    intermediate_temperature: 45 degC
+  expect_error: out_of_scope

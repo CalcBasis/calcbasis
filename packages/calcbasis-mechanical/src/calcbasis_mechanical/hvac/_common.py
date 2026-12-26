@@ -930,6 +930,129 @@ GB_50495_OLD = _chinese(
 )
 
 
+LBNL_SUPERPOSITION = Source(
+    title="Infiltration in ASHRAE's Residential Ventilation Standards, LBNL-1419E",
+    publisher="Lawrence Berkeley National Laboratory",
+    year=2008,
+    license_status="method_cited",
+    section="Sections on superposition and infiltration efficiency, equations 11 and 12, tables 1 to 3",
+    url="https://www.osti.gov/servlets/purl/943513",
+    note="Read for the way the report adds mechanical ventilation to infiltration: a balanced flow adds "
+    "straight, an unbalanced flow and the infiltration add in quadrature, and the infiltration counts only "
+    "with its efficiency. The efficiencies of the tables are for the cities and the exposure periods of the "
+    "report.",
+)
+GBT_51350 = _chinese(
+    "GB/T 51350-2019 Technical standard for nearly zero energy buildings "
+    "(\u8fd1\u96f6\u80fd\u8017\u5efa\u7b51\u6280\u672f\u6807\u51c6)",
+    2019,
+    "Annex A, clauses A.1.5 to A.1.11 and A.3.1, A.3.2, with table A.1.11",
+    "jianzhu/841615d23c.html",
+    "Read for the energy use of a building brought to one figure with the conversion factors, for the share of "
+    "renewable energy, and for the two saving rates of a public building. The formulas and the table were read "
+    "from the pictures on that page, and the worked example of the explanation is one of the cases here.",
+)
+RFJ_013_ISOLATION = _chinese(
+    "RFJ 013-2010 Code for design of chemical defence of civil air defence works "
+    "(\u4eba\u6c11\u9632\u7a7a\u5de5\u7a0b\u9632\u5316\u8bbe\u8ba1\u89c4\u8303)",
+    2010,
+    "Clause 4.1.4 with tables 4.1.1 and 4.1.4",
+    "xiaofang/bd3e5c9c.html",
+    "Read for the time a shut work can hold out on the air inside it before the carbon dioxide reaches the "
+    "level its chemical defence grade allows. The formula and the tables were read from the pictures on that "
+    "page.",
+)
+RFJ_013_FILTER = _chinese(
+    "RFJ 013-2010 Code for design of chemical defence of civil air defence works "
+    "(\u4eba\u6c11\u9632\u7a7a\u5de5\u7a0b\u9632\u5316\u8bbe\u8ba1\u89c4\u8303)",
+    2010,
+    "Clauses 5.2.5 and 5.2.6",
+    "xiaofang/bd3e5c9c.html",
+    "Read for the air a work takes in through its filters: the larger of what the people need and what keeps "
+    "the work above the outside pressure with the air changes of the smallest gas lock, and for the 1.2 the "
+    "fan is chosen with. The formulas were read from the picture on that page.",
+)
+UFC_3_410_01 = Source(
+    title="UFC 3-410-01 Heating, ventilating, and air conditioning systems (change 1)",
+    publisher="United States Department of Defense, Whole Building Design Guide",
+    year=2025,
+    license_status="method_cited",
+    section="Clauses 2-5.12 and 2-5.13",
+    url="https://www.wbdg.org/FFC/DOD/UFC/ufc_3_410_01_2025_c1.pdf",
+    note="Read for the two stages of exhaust of a vehicle maintenance area, 0.75 and 1.50 cfm per square foot, "
+    "for the 1400 cfm of a vehicle exhaust inlet and the one pair of detectors every eight repair bays, and "
+    "for the kitchen rules that at most 75 % of the air may be recirculated and that about 25 % of the "
+    "dishwashing exhaust is taken at ceiling level.",
+)
+EU_1253_SEC = Source(
+    title="Commission Regulation (EU) No 1253/2014 implementing Directive 2009/125/EC with regard to ecodesign "
+    "requirements for ventilation units",
+    publisher="European Union; text as kept by the United Kingdom on legislation.gov.uk",
+    year=2014,
+    license_status="method_cited",
+    section="Annex II and annex VIII with table 1",
+    url="https://www.legislation.gov.uk/eur/2014/1253/data.html",
+    note="Read for the specific energy consumption of a residential ventilation unit, for the defaults of the "
+    "three climates and of the control, the typology and the drive, and for the limits of 0 and -20 kWh/(m²·a) "
+    "that a unit has to meet.",
+)
+EU_1254_LABEL = Source(
+    title="Commission Delegated Regulation (EU) No 1254/2014 with regard to energy labelling of residential "
+    "ventilation units",
+    publisher="European Union; text as kept by the United Kingdom on legislation.gov.uk",
+    year=2014,
+    license_status="method_cited",
+    section="Annex II table 1 and annex VIII",
+    url="https://www.legislation.gov.uk/eur/2014/1254/data.html",
+    note="Read for the classes of the specific energy consumption from A+ to G and for the yearly electricity "
+    "and the yearly heating saved that go on the label.",
+)
+AHRI_210_240 = Source(
+    title="ANSI/AHRI Standard 210/240-2023 (2020) Performance rating of unitary air-conditioning and air-source "
+    "heat pump equipment",
+    publisher="Air-Conditioning, Heating, and Refrigeration Institute; copy of law.resource.org",
+    year=2023,
+    license_status="method_cited",
+    section="Clauses 6.1.3.1, 6.1.3.2, 11.2.1.1 and 11.2.2.1 with table 14",
+    url="https://law.resource.org/pub/us/cfr/ibr/inc/ansi/ahri.0210-0240.2020.2023.pdf",
+    note="Read for SEER2 of a single stage system and for HSPF2 over the eighteen temperature bins of a climate "
+    "region, with the load line, the capacity and power between the test points, the part load factor, the "
+    "resistance heat and the defrost factor.",
+)
+AHRI_600 = Source(
+    title="ANSI/AHRI Standard 600-2023 (I-P) Performance rating of water-source heat pumps",
+    publisher="Air-Conditioning, Heating, and Refrigeration Institute; copy of law.resource.org",
+    year=2023,
+    license_status="method_cited",
+    section="Clauses 6.3.5 to 6.3.9 with tables 9 and 10",
+    url="https://law.resource.org/pub/us/cfr/ibr/inc/ansi/ahri.0600.2023.pdf",
+    note="Read for the four rating points of the integrated energy efficiency ratio of a water-source heat "
+    "pump, for the power of the pump and the tower that is added at each point, for the cyclic degradation "
+    "where the unit cannot turn down far enough, and for the weights of the mean.",
+)
+GB_50495_LOSS = _chinese(
+    "GB 50495-2009 Technical code for solar heating system (\u592a\u9633\u80fd\u4f9b\u70ed\u91c7\u6696"
+    "\u5de5\u7a0b\u6280\u672f\u89c4\u8303)",
+    2009,
+    "Annex D, clauses D.0.1 to D.0.5",
+    "nuantong/c9247024.html",
+    "Read for the heat a solar heating system loses from its pipes and its tank and for the share of the "
+    "collected heat that this is. The formulas were read from the pictures on that page. The edition of 2019 "
+    "replaces it and was not read.",
+)
+GB_50495_BENEFIT = _chinese(
+    "GB 50495-2009 Technical code for solar heating system (\u592a\u9633\u80fd\u4f9b\u70ed\u91c7\u6696"
+    "\u5de5\u7a0b\u6280\u672f\u89c4\u8303)",
+    2009,
+    "Annex F, clauses F.0.1 to F.0.6 with table F.0.6",
+    "nuantong/c9247024.html",
+    "Read for the energy a solar heating system saves in a year, for the money it saves over its life with the "
+    "discount factor, for the cost of each kWh saved and for the carbon dioxide that is not given off. The "
+    "formulas and the table were read from the pictures on that page. The edition of 2019 replaces it and was "
+    "not read.",
+)
+
+
 def own(title: str, note: str) -> Source:
     return Source(title=title, publisher="CalcBasis", license_status="own_derivation", note=note)
 
