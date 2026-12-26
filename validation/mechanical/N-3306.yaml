@@ -1,0 +1,277 @@
+calculation: mechanical/N-3306
+cases:
+- id: N-3306-V1
+  title: Five points in a class 6 room
+  kind: cross_check
+  source: The mean is 2978 and the standard deviation 254.9 particles a m³; with t = 2.132 for four degrees of freedom the
+    upper 95 % limit is 3221, well inside the class. The t value was checked against the t distribution of SciPy.
+  inputs:
+    counts:
+    - value: 2850.0 1/m**3
+    - value: 3100.0 1/m**3
+    - value: 2640.0 1/m**3
+    - value: 3320.0 1/m**3
+    - value: 2980.0 1/m**3
+    class_limit: 35200 1/m**3
+  expect:
+    no_warnings: true
+    results:
+      point_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean:
+        value: 2978.0
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      standard_deviation:
+        value: 256.16401
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      standard_error:
+        value: 114.560028
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      t_value:
+        value: 2.13184679
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_confidence_limit:
+        value: 3222.22443
+        unit: 1/m**3
+        rel_tol: 0.0032232244273903664
+      governing_value:
+        value: 3222.22443
+        unit: 1/m**3
+        rel_tol: 0.0032232244273903664
+      meets:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3306-V2
+  title: Eight points whose limit just fails
+  kind: cross_check
+  source: The mean of 33875 is inside the class but the confidence limit of 36287 is not, and one point is above it too.
+  inputs:
+    counts:
+    - value: 31000.0 1/m**3
+    - value: 29500.0 1/m**3
+    - value: 34000.0 1/m**3
+    - value: 41000.0 1/m**3
+    - value: 36500.0 1/m**3
+    - value: 30500.0 1/m**3
+    - value: 33000.0 1/m**3
+    - value: 35500.0 1/m**3
+    class_limit: 35200 1/m**3
+  expect:
+    warnings:
+    - above_class
+    - point_above_class
+    results:
+      point_count:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean:
+        value: 33875.0
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      standard_deviation:
+        value: 3777.28171
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      standard_error:
+        value: 1335.47076
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      t_value:
+        value: 1.89457861
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_confidence_limit:
+        value: 36405.1543
+        unit: 1/m**3
+        rel_tol: 0.03640615432397456
+      governing_value:
+        value: 36405.1543
+        unit: 1/m**3
+        rel_tol: 0.03640615432397456
+      meets:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-3306-V3
+  title: Twelve points, where the mean alone is judged
+  kind: cross_check
+  source: Above ten points clause A.5.2 judges the mean itself, so no confidence limit is worked out.
+  inputs:
+    counts:
+    - value: 990.0 1/m**3
+    - value: 1050.0 1/m**3
+    - value: 870.0 1/m**3
+    - value: 1120.0 1/m**3
+    - value: 960.0 1/m**3
+    - value: 1010.0 1/m**3
+    - value: 930.0 1/m**3
+    - value: 1080.0 1/m**3
+    - value: 900.0 1/m**3
+    - value: 1150.0 1/m**3
+    - value: 1020.0 1/m**3
+    - value: 880.0 1/m**3
+    class_limit: 3520 1/m**3
+  expect:
+    warnings:
+    - mean_only
+    results:
+      point_count:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean:
+        value: 996.666667
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      standard_deviation:
+        value: 92.4744027
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      standard_error:
+        value: 26.6950606
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      governing_value:
+        value: 996.666667
+        unit: 1/m**3
+        rel_tol: 0.0009976666666666665
+      meets:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3306-V4
+  title: Two points, the widest t value of all
+  kind: cross_check
+  source: With one degree of freedom t is 6.314, so two points buy very little.
+  inputs:
+    counts:
+    - value: 500.0 1/m**3
+    - value: 700.0 1/m**3
+  expect:
+    no_warnings: true
+    results:
+      point_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean:
+        value: 600.0
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      standard_deviation:
+        value: 141.421356
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      standard_error:
+        value: 100.0
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      t_value:
+        value: 6.31375151
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_confidence_limit:
+        value: 1231.37515
+        unit: 1/m**3
+        rel_tol: 0.0012323751514675034
+      governing_value:
+        value: 1231.37515
+        unit: 1/m**3
+        rel_tol: 0.0012323751514675034
+- id: N-3306-B1
+  title: A single point
+  kind: boundary
+  source: One point gives no spread, so only the mean is reported.
+  inputs:
+    counts:
+    - value: 1200 1/m**3
+    class_limit: 3520 1/m**3
+  expect:
+    warnings:
+    - single_point
+    results:
+      point_count:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean:
+        value: 1200.0
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      governing_value:
+        value: 1200.0
+        unit: 1/m**3
+        rel_tol: 0.0012009999999999998
+      meets:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3306-B2
+  title: Four points that all read the same
+  kind: boundary
+  source: With no spread the confidence limit falls on the mean.
+  inputs:
+    counts:
+    - value: 800 1/m**3
+    - value: 800 1/m**3
+    - value: 800 1/m**3
+    - value: 800 1/m**3
+    class_limit: 3520 1/m**3
+  expect:
+    results:
+      point_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean:
+        value: 800.0
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      standard_deviation:
+        value: 0.0
+        unit: 1/m**3
+        abs_tol: 1.0e-09
+      standard_error:
+        value: 0.0
+        unit: 1/m**3
+        abs_tol: 1.0e-09
+      t_value:
+        value: 2.35336343
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_confidence_limit:
+        value: 800.0
+        unit: 1/m**3
+        rel_tol: 0.000801
+      governing_value:
+        value: 800.0
+        unit: 1/m**3
+        rel_tol: 0.000801
+      meets:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3306-R1
+  title: No counts at all
+  kind: reject
+  source: The statistics need at least one point.
+  inputs:
+    counts: []
+  expect_error: invalid_value
+- id: N-3306-R2
+  title: A count below zero
+  kind: reject
+  source: A particle count cannot be negative.
+  inputs:
+    counts:
+    - value: -5 1/m**3
+    - value: 100 1/m**3
+  expect_error: out_of_scope

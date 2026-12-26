@@ -18,7 +18,6 @@ def _built():
         cases=validation.load_cases(ROOT / "validation"),
         cases_root=ROOT,
         presentation=calcbasis_mechanical.CATALOG_PRESENTATION,
-        planned_source=Path(calcbasis_mechanical.planned.__file__),
         changes=calcbasis_mechanical.CATALOG_CHANGES,
     )
 
@@ -36,8 +35,7 @@ def test_committed_catalog_is_up_to_date():
     built = _catalog()
     lock = catalog.finish(built)
     on_disk = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
-    # "updated" comes from git history, not from the code, so it is not compared.
-    assert catalog.without_dates(on_disk) == catalog.without_dates(built), f"Run: {REGENERATE}"
+    assert on_disk == built, f"Run: {REGENERATE}"
     assert (ROOT / "CATALOG.md").read_text(encoding="utf-8") == catalog.render_markdown(built), f"Run: {REGENERATE}"
     assert json.loads((ROOT / "catalog.lock.json").read_text(encoding="utf-8")) == lock, (
         f"A calculation's definition changed. Bump its version and add a CATALOG_CHANGES entry, then run: {REGENERATE}"
@@ -53,6 +51,12 @@ def test_every_calculation_has_a_change_history():
         if entry["availability"] == "available":
             assert entry["changes"][-1]["kind"] == "added", entry["id"]
             assert entry["changes"][0]["version"] == entry["version"], entry["id"]
+
+
+def test_updated_is_the_date_of_the_newest_change():
+    for entry in _catalog()["calculations"]:
+        if entry["changes"]:
+            assert entry["updated"] == max(change["date"] for change in entry["changes"]), entry["id"]
 
 
 def test_change_history_rules():
@@ -226,6 +230,7 @@ def test_schema_2_fields_for_the_website():
         "freezing-heat-storage",
         "thermal-radiation",
         "equipment-insulation",
+        "insulation-gb50264",
         "furnaces",
         "cryogenic-insulation",
         "electronics-cooling",
@@ -1825,6 +1830,8 @@ def test_published_slugs_never_change():
         "mechanical/W-700": "w-700-deposition-rate",
         "mechanical/W-800": "w-800-transverse-shrinkage",
         "mechanical/N-1001": "n-1001-summer-day-temperature",
+        "mechanical/N-1002": "n-1002-simplified-design-temperatures",
+        "mechanical/N-1003": "n-1003-design-parameter-ranks",
         "mechanical/N-1007": "n-1007-degree-days",
         "mechanical/N-1101": "n-1101-pmv-ppd",
         "mechanical/N-1102": "n-1102-mean-radiant-temperature",
@@ -1850,10 +1857,12 @@ def test_published_slugs_never_change():
         "mechanical/N-1214": "n-1214-ventilation-superposition",
         "mechanical/N-2001": "n-2001-room-heating-load",
         "mechanical/N-2003": "n-2003-cold-air-through-gaps",
+        "mechanical/N-2004": "n-2004-infiltration-air-changes",
         "mechanical/N-2007": "n-2007-dwelling-interheat",
         "mechanical/N-2008": "n-2008-local-radiant-load",
         "mechanical/N-2009": "n-2009-ground-floor-loss",
         "mechanical/N-2011": "n-2011-heating-load-steady-state",
+        "mechanical/N-2012": "n-2012-minimum-thermal-resistance",
         "mechanical/N-2013": "n-2013-preheat-load",
         "mechanical/N-2014": "n-2014-workshop-heat-balance",
         "mechanical/N-2101": "n-2101-envelope-cooling-load",
@@ -1862,6 +1871,7 @@ def test_published_slugs_never_change():
         "mechanical/N-2109": "n-2109-cooling-load-summary",
         "mechanical/N-2110": "n-2110-fresh-air-load",
         "mechanical/N-2111": "n-2111-temperature-rise-load",
+        "mechanical/N-2113": "n-2113-industrial-sol-air-load",
         "mechanical/N-2114": "n-2114-rule-of-thumb-load",
         "mechanical/N-2116": "n-2116-data-room-load",
         "mechanical/N-2201": "n-2201-cltd-wall-roof",
@@ -1871,6 +1881,8 @@ def test_published_slugs_never_change():
         "mechanical/N-2207": "n-2207-coil-load-bypass",
         "mechanical/N-2210": "n-2210-room-free-running",
         "mechanical/N-2303": "n-2303-equivalent-full-load-hours",
+        "mechanical/N-2304": "n-2304-pool-hall-moisture",
+        "mechanical/N-2305": "n-2305-pool-heating-load",
         "mechanical/N-2306": "n-2306-kitchen-ventilation",
         "mechanical/N-2307": "n-2307-nearly-zero-energy",
         "mechanical/N-2308": "n-2308-greenhouse-load",
@@ -1879,11 +1891,16 @@ def test_published_slugs_never_change():
         "mechanical/N-3004": "n-3004-stack-ventilation",
         "mechanical/N-3005": "n-3005-wind-ventilation",
         "mechanical/N-3006": "n-3006-wind-and-stack",
+        "mechanical/N-3007": "n-3007-natural-ventilation-flow",
+        "mechanical/N-3008": "n-3008-effective-heat-coefficient",
         "mechanical/N-3010": "n-3010-industrial-ventilation-air",
         "mechanical/N-3011": "n-3011-ceiling-fan",
         "mechanical/N-3012": "n-3012-night-cooling",
+        "mechanical/N-3104": "n-3104-receiving-hood-flow",
+        "mechanical/N-3106": "n-3106-spray-booth-exhaust",
         "mechanical/N-3109": "n-3109-solvent-dilution",
         "mechanical/N-3110": "n-3110-explosion-dilution",
+        "mechanical/N-3111": "n-3111-air-shower-outlet",
         "mechanical/N-3112": "n-3112-exhaust-makeup-pressure",
         "mechanical/N-3113": "n-3113-emergency-ventilation",
         "mechanical/N-3201": "n-3201-refrigeration-plant-room",
@@ -1901,6 +1918,9 @@ def test_published_slugs_never_change():
         "mechanical/N-3302": "n-3302-clean-room-air",
         "mechanical/N-3303": "n-3303-unidirectional-cleanroom",
         "mechanical/N-3304": "n-3304-pressure-air",
+        "mechanical/N-3305": "n-3305-clean-room-sampling",
+        "mechanical/N-3306": "n-3306-clean-room-evaluation",
+        "mechanical/N-3308": "n-3308-operating-room-supply",
         "mechanical/N-3309": "n-3309-isolation-room-pressure",
         "mechanical/N-3401": "n-3401-blower-door",
         "mechanical/N-3402": "n-3402-leakage-area",
@@ -2076,8 +2096,11 @@ def test_published_slugs_never_change():
         "mechanical/N-8411": "n-8411-solar-benefit",
         "mechanical/N-8413": "n-8413-collector-row-spacing",
         "mechanical/N-8501": "n-8501-cold-room-loads",
+        "mechanical/N-8502": "n-8502-cold-store-capacity",
+        "mechanical/N-8503": "n-8503-freezing-room-capacity",
         "mechanical/N-8504": "n-8504-goods-cooling",
         "mechanical/N-8505": "n-8505-cold-room-air",
+        "mechanical/N-8506": "n-8506-cold-store-floor-heating",
         "mechanical/N-8507": "n-8507-plank-freezing-time",
         "mechanical/N-9001": "n-9001-tower-range-approach",
         "mechanical/N-9002": "n-9002-merkel-number",
@@ -3638,6 +3661,23 @@ def test_published_slugs_never_change():
         "mechanical/H-6103": "h-6103-pipe-thaw-zone",
         "mechanical/H-6104": "h-6104-board-over-pipe",
         "mechanical/H-6105": "h-6105-circulation-against-freezing",
+        "mechanical/H-3007": "h-3007-wind-on-insulated-pipe",
+        "mechanical/H-5001": "h-5001-economic-thickness-pipe-gb50264",
+        "mechanical/H-5002": "h-5002-economic-thickness-flat-gb50264",
+        "mechanical/H-5003": "h-5003-permitted-loss-thickness-gb50264",
+        "mechanical/H-5004": "h-5004-two-layers-gb50264",
+        "mechanical/H-5005": "h-5005-condensation-thickness-gb50264",
+        "mechanical/H-5006": "h-5006-condensation-two-layers-gb50264",
+        "mechanical/H-5007": "h-5007-surface-temperature-thickness-gb50264",
+        "mechanical/H-5008": "h-5008-freeze-delay-thickness-gb50264",
+        "mechanical/H-5009": "h-5009-temperature-drop-thickness-gb50264",
+        "mechanical/H-5010": "h-5010-sphere-cold-insulation-gb50264",
+        "mechanical/H-5011": "h-5011-permitted-cold-loss-gb50264",
+        "mechanical/H-5012": "h-5012-loss-surface-temperature-gb50264",
+        "mechanical/H-5013": "h-5013-surface-coefficient-gb50264",
+        "mechanical/H-5014": "h-5014-energy-insulation-prices-gb50264",
+        "mechanical/H-5015": "h-5015-cold-insulation-values-gb50264",
+        "mechanical/H-5106": "h-5106-insulation-layers-joints-gb50264",
         "mechanical/H-7001": "h-7001-wall-transmittance-gb",
         "mechanical/H-7002": "h-7002-mixed-wall-gb",
         "mechanical/H-7003": "h-7003-mean-transmittance-gb",

@@ -1,0 +1,208 @@
+calculation: mechanical/H-5012
+cases:
+- id: H-5012-V1
+  title: Two layers on a steam pipe
+  kind: hand_calculation
+  source: Resistances per metre.
+  inputs:
+    body: pipe
+    pipe_diameter: 325 mm
+    medium_temperature: 450 degC
+    ambient_temperature: 20 degC
+    thickness: 80 mm
+    conductivity: 0.08 W/(m*K)
+    outer_thickness: 60 mm
+    outer_conductivity: 0.05 W/(m*K)
+    surface_coefficient: 11 W/(m**2*K)
+    length: 120 m
+    outer_material_limit: 350 degC
+    flux_limit: 200 W/m**2
+  expect:
+    no_warnings: true
+    results:
+      outer_diameter:
+        value: 605.0
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 146.150904
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      line_loss:
+        value: 277.783696
+        unit: W/m
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 33.2864458
+        unit: degC
+        rel_tol: 1.0e-06
+      interface_temperature:
+        value: 228.767866
+        unit: degC
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 33.3340436
+        unit: kW
+        rel_tol: 1.0e-06
+      mean_inner:
+        value: 339.383933
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_outer:
+        value: 131.027156
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5012-V2
+  title: Flat wall with one layer
+  kind: hand_calculation
+  source: 430/(1 + 1/11).
+  inputs:
+    body: flat
+    medium_temperature: 450 degC
+    ambient_temperature: 20 degC
+    thickness: 80 mm
+    conductivity: 0.08 W/(m*K)
+    surface_coefficient: 11 W/(m**2*K)
+    area: 50 m**2
+  expect:
+    warnings:
+    - hot_surface
+    results:
+      heat_flux:
+        value: 394.166667
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 19.7083333
+        unit: kW
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 55.8333333
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_inner:
+        value: 252.916667
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5012-V3
+  title: Cold sphere with two layers
+  kind: hand_calculation
+  source: Whole resistances of two shells and the surface.
+  inputs:
+    body: sphere
+    pipe_diameter: 3 m
+    medium_temperature: -40 degC
+    ambient_temperature: 25 degC
+    thickness: 100 mm
+    conductivity: 0.025 W/(m*K)
+    outer_thickness: 50 mm
+    outer_conductivity: 0.035 W/(m*K)
+    surface_coefficient: 8.141 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      total_loss:
+        value: -0.362559465
+        unit: kW
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: -10.5974529
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      interface_temperature:
+        value: 8.08594253
+        unit: degC
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 23.6982615
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5012-P1
+  title: One layer above the limit
+  kind: hand_calculation
+  source: Warning for the loss.
+  inputs:
+    body: pipe
+    pipe_diameter: 325 mm
+    medium_temperature: 450 degC
+    ambient_temperature: 20 degC
+    thickness: 80 mm
+    conductivity: 0.08 W/(m*K)
+    surface_coefficient: 11 W/(m**2*K)
+    flux_limit: 100 W/m**2
+  expect:
+    warnings:
+    - above_limit
+    results:
+      line_loss:
+        value: 502.287645
+        unit: W/m
+        rel_tol: 1.0e-06
+- id: H-5012-B1
+  title: Very large pipe
+  kind: boundary
+  source: Like a flat wall.
+  inputs:
+    body: pipe
+    pipe_diameter: 1000000 m
+    medium_temperature: 450 degC
+    ambient_temperature: 20 degC
+    thickness: 80 mm
+    conductivity: 0.08 W/(m*K)
+    outer_thickness: 60 mm
+    outer_conductivity: 0.05 W/(m*K)
+    surface_coefficient: 11 W/(m**2*K)
+    outer_material_limit: 350 degC
+    flux_limit: 200 W/m**2
+  expect:
+    results:
+      heat_flux:
+        value: 187.698413
+        unit: W/m**2
+        rel_tol: 1.0e-05
+      interface_temperature:
+        value: 262.301587
+        unit: degC
+        rel_tol: 1.0e-05
+- id: H-5012-R1
+  title: Outer layer without conductivity
+  kind: reject
+  source: Both are needed.
+  inputs:
+    body: pipe
+    pipe_diameter: 325 mm
+    medium_temperature: 450 degC
+    ambient_temperature: 20 degC
+    thickness: 80 mm
+    conductivity: 0.08 W/(m*K)
+    outer_thickness: 60 mm
+    surface_coefficient: 11 W/(m**2*K)
+    length: 120 m
+    outer_material_limit: 350 degC
+    flux_limit: 200 W/m**2
+  expect_error: missing_input
+- id: H-5012-R2
+  title: Sphere without diameter
+  kind: reject
+  source: It is needed.
+  inputs:
+    body: sphere
+    medium_temperature: 450 degC
+    ambient_temperature: 20 degC
+    thickness: 80 mm
+    conductivity: 0.08 W/(m*K)
+    surface_coefficient: 11 W/(m**2*K)
+  expect_error: missing_input
+- id: H-5012-R3
+  title: Equal temperatures
+  kind: reject
+  source: No heat flows.
+  inputs:
+    body: pipe
+    pipe_diameter: 325 mm
+    medium_temperature: 20 degC
+    ambient_temperature: 20 degC
+    thickness: 80 mm
+    conductivity: 0.08 W/(m*K)
+    surface_coefficient: 11 W/(m**2*K)
+  expect_error: out_of_scope

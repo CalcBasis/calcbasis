@@ -1,0 +1,14 @@
+---
+/** A pipe full of standing liquid and its temperature against the time. Slots: T0, Tfr, Ta, tf, tb, D0, D, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="The liquid and the wall of the pipe give up their heat through the insulation. Thicker insulation makes the curve flatter.">
+  <Defs />
+
+  <circle cx="110" cy="128" r="86" fill="#f0dfa8" stroke="#14232b" stroke-width="2" /><circle cx="110" cy="128" r="54" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><circle cx="110" cy="128" r="44" fill="#8fb9cf" stroke="#14232b" stroke-width="2" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="68" y1="128" x2="152" y2="128" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="110" y1="72" x2="110" y2="44" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="56" y1="132" x2="56" y2="254"  /><line x1="164" y1="132" x2="164" y2="254"  /><line x1="58" y1="246" x2="162" y2="246" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <path d="M250 40 V256 H440" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M250 64 Q318 130 420 164" stroke="#b93a0a" stroke-width="2.5" fill="none" /><path d="M250 64 Q266 190 360 212" stroke="#b93a0a" stroke-width="2.5" fill="none" stroke-dasharray="5 4" /><g stroke="#3a4a52" stroke-width="1" fill="none" stroke-dasharray="4 4"><line x1="250" y1="150" x2="436" y2="150"  /><line x1="250" y1="222" x2="436" y2="222"  /><line x1="379" y1="150" x2="379" y2="256"  /><line x1="271" y1="150" x2="271" y2="256"  /></g>
+  <g class="sym"><Sym s={l.T0} x={244} y={68} anchor="end" /><Sym s={l.Tfr} x={244} y={154} anchor="end" /><Sym s={l.Ta} x={244} y={226} anchor="end" /><Sym s={l.tf} x={379} y={274} anchor="middle" /><Sym s={l.tb} x={271} y={274} anchor="middle" /><Sym s={l.D0} x={110} y={264} anchor="middle" /><Sym s={l.D} x={110} y={120} anchor="middle" /><Sym s={l.s} x={118} y={62} /></g><g class="note"><text x="430" y="186" text-anchor="end">insulated</text><text x="322" y="218" text-anchor="middle">bare</text></g>
+</svg>

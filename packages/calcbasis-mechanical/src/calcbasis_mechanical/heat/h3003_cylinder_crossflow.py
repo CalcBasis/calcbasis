@@ -7,18 +7,9 @@ import math
 from calcbasis import CalcError, Calculation, Output, register
 
 from ._common import positive, scope_error, temperature
-from ._convection import AHTT_CYLINDER, FLUID, FLUID_TEMPERATURE, need_range, prandtl
+from ._convection import AHTT_CYLINDER, FLUID, FLUID_TEMPERATURE, cylinder_nusselt, need_range, prandtl
 
 CALC_ID = "mechanical/H-3003"
-
-
-def _nusselt(re: float, pr: float) -> float:
-    if re * pr <= 0.2:
-        return 1.0 / (0.8237 - math.log(math.sqrt(re * pr)))
-    base = 0.62 * math.sqrt(re) * pr ** (1.0 / 3.0) / (1.0 + (0.4 / pr) ** (2.0 / 3.0)) ** 0.25
-    if 4e4 < re < 4e5:
-        return 0.3 + base * (1.0 + math.sqrt(re / 282000.0))
-    return 0.3 + base * (1.0 + (re / 282000.0) ** 0.625) ** 0.8
 
 
 def _formula(v, ctx):
@@ -36,7 +27,7 @@ def _formula(v, ctx):
             raise scope_error(CALC_ID, "a heat loss needs a surface warmer than the stream.", "Check the temperatures.")
         wanted = v["heat_loss"] / (math.pi * k * rise)
         low, high = 0.2001 / pr, 4e4
-        if not (low < high and _nusselt(low, pr) <= wanted <= _nusselt(high, pr)):
+        if not (low < high and cylinder_nusselt(low, pr) <= wanted <= cylinder_nusselt(high, pr)):
             raise scope_error(
                 CALC_ID,
                 f"no speed with Pe above 0.2 and Re up to 40 000 gives a Nusselt number of {wanted:.4g}.",
@@ -44,8 +35,8 @@ def _formula(v, ctx):
             )
         for _ in range(200):
             re = math.sqrt(low * high)
-            low, high = (re, high) if _nusselt(re, pr) < wanted else (low, re)
-    nu = _nusselt(re, pr)
+            low, high = (re, high) if cylinder_nusselt(re, pr) < wanted else (low, re)
+    nu = cylinder_nusselt(re, pr)
     h = nu * k / d
     return {
         "reynolds": re,

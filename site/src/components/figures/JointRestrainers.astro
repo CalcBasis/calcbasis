@@ -1,0 +1,24 @@
+---
+/** Bridge joint with restrainer cables between two frames. Slots: W1, W2, Das, Lr, Dr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="Two parts of a bridge meet on a seat. Cables through the joint tie them together.">
+  <Defs />
+  <path d="M20 60 H224 V104 H196 V140 H20 Z" fill="#efe6d5" stroke="#14232b" stroke-width="2" />
+  <path d="M236 60 H420 V140 H204 V112 H236 Z" fill="#efe6d5" stroke="#14232b" stroke-width="2" />
+  <line x1="130" y1="122" x2="310" y2="122" stroke="#2f6f8f" stroke-width="3" />
+  <rect x="122" y="112" width="8" height="20" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="310" y="112" width="8" height="20" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M126 138 V176 M314 138 V176" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="128" y1="168" x2="312" y2="168" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M204 56 V24 M224 56 V24" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="205" y1="32" x2="223" y2="32" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="60" y1="206" x2="24" y2="206" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="380" y1="206" x2="416" y2="206" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.Lr} x={220} y={188} anchor="middle" /><Sym s={l.Das} x={232} y={36} /></g>
+  <g class="sym load halo"><Sym s={l.W1} x={100} y={98} anchor="middle" /><Sym s={l.W2} x={330} y={98} anchor="middle" /></g>
+  <g class="note"><text x="220" y="210" text-anchor="middle">the two frames move apart</text></g>
+</svg>

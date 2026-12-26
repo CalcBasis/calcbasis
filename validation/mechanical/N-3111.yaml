@@ -1,0 +1,221 @@
+calculation: mechanical/N-3111
+cases:
+- id: N-3111-V1
+  title: Round outlet 0.5 m across, 2 m above the work place
+  kind: hand_calculation
+  source: d_s = 6.8·(0.076·2 + 0.145·0.5) = 1.527 m; with a·s/d_0 + 0.145 = 0.449 the outlet has to blow 2.31 m/s and send
+    air at 26.9 °C.
+  inputs:
+    distance: 2 m
+    outlet_diameter: 0.5 m
+    work_velocity: 2.5 m/s
+    indoor_temperature: 32 degC
+    work_temperature: 28 degC
+  expect:
+    no_warnings: true
+    results:
+      jet_width:
+        value: 1.5266
+        unit: m
+        rel_tol: 1.0e-06
+      outlet_velocity:
+        value: 2.31443299
+        unit: m/s
+        rel_tol: 1.0e-06
+      outlet_area:
+        value: 0.196349541
+        unit: m**2
+        rel_tol: 1.0e-06
+      outlet_flow:
+        value: 1635.97628
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      equivalent_diameter:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+      spread_ratio:
+        value: 3.0532
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 26.8685714
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-3111-V2
+  title: Swirl outlet, read further along figure J.0.2
+  kind: hand_calculation
+  source: A swirl outlet spreads with 0.087, and b and c were read lower down the figure.
+  inputs:
+    distance: 3 m
+    spread: 0.087
+    outlet_diameter: 0.8 m
+    work_velocity: 3 m/s
+    velocity_decay: 0.3
+    indoor_temperature: 34 degC
+    work_temperature: 29 degC
+    temperature_decay: 0.28
+  expect:
+    no_warnings: true
+    results:
+      jet_width:
+        value: 2.5636
+        unit: m
+        rel_tol: 1.0e-06
+      outlet_velocity:
+        value: 4.7125
+        unit: m/s
+        rel_tol: 1.0e-06
+      outlet_area:
+        value: 0.502654825
+        unit: m**2
+        rel_tol: 1.0e-06
+      outlet_flow:
+        value: 8527.5391
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      equivalent_diameter:
+        value: 0.8
+        unit: m
+        rel_tol: 1.0e-06
+      spread_ratio:
+        value: 3.2045
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 25.5848214
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-3111-V3
+  title: Square outlet of 0.6 m by 0.6 m
+  kind: hand_calculation
+  source: A rectangular outlet uses 0.164·√(AB) in place of 0.145·d_0.
+  inputs:
+    distance: 2.5 m
+    outlet_width: 0.6 m
+    outlet_length: 0.6 m
+    work_velocity: 2 m/s
+    velocity_decay: 0.4
+  expect:
+    no_warnings: true
+    results:
+      jet_width:
+        value: 1.96112
+        unit: m
+        rel_tol: 1.0e-06
+      outlet_velocity:
+        value: 2.12819263
+        unit: m/s
+        rel_tol: 1.0e-06
+      outlet_area:
+        value: 0.36
+        unit: m**2
+        rel_tol: 1.0e-06
+      outlet_flow:
+        value: 2758.13765
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      equivalent_diameter:
+        value: 0.6770275
+        unit: m
+        rel_tol: 1.0e-06
+      spread_ratio:
+        value: 2.89666225
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3111-B1
+  title: Outlet far too small for the distance
+  kind: boundary
+  source: At 0.3 m over 4 m the outlet is below the 20 % the annex wants.
+  inputs:
+    distance: 4 m
+    outlet_diameter: 0.3 m
+    work_velocity: 3.5 m/s
+    velocity_decay: 0.2
+  expect:
+    warnings:
+    - diameter_outside_range
+    results:
+      jet_width:
+        value: 2.363
+        unit: m
+        rel_tol: 1.0e-06
+      outlet_velocity:
+        value: 20.2708333
+        unit: m/s
+        rel_tol: 1.0e-06
+      outlet_area:
+        value: 0.0706858347
+        unit: m**2
+        rel_tol: 1.0e-06
+      outlet_flow:
+        value: 5158.29879
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      equivalent_diameter:
+        value: 0.3
+        unit: m
+        rel_tol: 1.0e-06
+      spread_ratio:
+        value: 7.87666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3111-B2
+  title: Work place no colder than the room
+  kind: boundary
+  source: With nothing to cool the outlet temperature falls on the room temperature.
+  inputs:
+    distance: 2 m
+    outlet_diameter: 0.5 m
+    work_velocity: 2 m/s
+    indoor_temperature: 28 degC
+    work_temperature: 28 degC
+  expect:
+    warnings:
+    - no_cooling_needed
+    results:
+      jet_width:
+        value: 1.5266
+        unit: m
+        rel_tol: 1.0e-06
+      outlet_velocity:
+        value: 1.85154639
+        unit: m/s
+        rel_tol: 1.0e-06
+      outlet_area:
+        value: 0.196349541
+        unit: m**2
+        rel_tol: 1.0e-06
+      outlet_flow:
+        value: 1308.78102
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      equivalent_diameter:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+      spread_ratio:
+        value: 3.0532
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 28.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-3111-R1
+  title: Neither diameter nor sides
+  kind: reject
+  source: The outlet has to have a size.
+  inputs:
+    distance: 2 m
+    work_velocity: 2 m/s
+  expect_error: out_of_scope
+- id: N-3111-R2
+  title: Distance of zero
+  kind: reject
+  source: The work place has to be some way from the outlet.
+  inputs:
+    distance: 0 m
+    outlet_diameter: 0.5 m
+    work_velocity: 2 m/s
+  expect_error: out_of_scope

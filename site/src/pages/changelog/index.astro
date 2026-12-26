@@ -1,5 +1,5 @@
 ---
-// The public changelog: the newest days with changes, then one archive page per month. Built from catalog.json.
+// The public changelog: the newest days with changes in short, then one archive page per month. Built from catalog.json.
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/calc/Crumbs.astro';
 import ChangeDays from '../../components/calc/ChangeDays.astro';
@@ -25,8 +25,8 @@ const older = changeDates.length > days.length;
 
   <section class="list-section">
     <h2 class="h-small">Latest changes</h2>
-    <p class="measure small">The {RECENT_DAYS} most recent days with a change. {older ? 'Earlier days are in the archive below.' : 'The archive below has every month.'}</p>
-    <ChangeDays days={days} />
+    <p class="measure small">The {RECENT_DAYS} most recent days with a change. Open a day for the names of its new calculations. {older ? 'Earlier days are in the archive below.' : 'The archive below has every month.'}</p>
+    <ChangeDays days={days} short />
   </section>
 
   <section class="list-section">

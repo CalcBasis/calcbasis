@@ -1,0 +1,239 @@
+calculation: mechanical/N-8506
+cases:
+- id: N-8506-V1
+  title: Freezer floor of 900 m² over silty clay
+  kind: hand_calculation
+  source: The floor loses 900·26.5·0.28 = 6678 W into the room and gets 900·8.5·0.2625 = 2008 W back from the soil, so 4670
+    W have to be blown in, which needs 5321 m³/h.
+  inputs:
+    floor_area: 900 m**2
+    room_temperature: -25 degC
+    soil_temperature: 10 degC
+    floor_transmittance: 0.28 W/(m**2*K)
+    annual_mean: 8 degC
+  expect:
+    no_warnings: true
+    results:
+      floor_loss:
+        value: 6678.0
+        unit: W
+        rel_tol: 1.0e-06
+      soil_gain:
+        value: 2008.125
+        unit: W
+        rel_tol: 1.0e-06
+      soil_transmittance:
+        value: 0.2625
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      climate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heating_duty:
+        value: 4669.875
+        unit: W
+        rel_tol: 1.0e-06
+      duty_per_area:
+        value: 5.18875
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 3062.69822
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-8506-V2
+  title: Store in a mild climate, system running sixteen hours
+  kind: hand_calculation
+  source: A yearly mean of 12 °C raises the duty by 1.15, and sixteen hours of running by another half.
+  inputs:
+    floor_area: 450 m**2
+    room_temperature: -18 degC
+    soil_temperature: 6 degC
+    floor_transmittance: 0.35 W/(m**2*K)
+    floor_temperature: 2 degC
+    soil_conductivity: 1.2 W/(m*K)
+    added_resistance: 0.15 m**2*K/W
+    annual_mean: 12 degC
+    running_hours: 16 h
+  expect:
+    no_warnings: true
+    results:
+      floor_loss:
+        value: 3150.0
+        unit: W
+        rel_tol: 1.0e-06
+      soil_gain:
+        value: 639.053254
+        unit: W
+        rel_tol: 1.0e-06
+      soil_transmittance:
+        value: 0.355029586
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      climate_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      heating_duty:
+        value: 4331.38314
+        unit: W
+        rel_tol: 1.0e-06
+      duty_per_area:
+        value: 9.62529586
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 2840.70118
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-8506-V3
+  title: Large freezer, warmer supply air
+  kind: hand_calculation
+  source: A supply at 14 °C against a return at 4 °C halves the air the ducts need.
+  inputs:
+    floor_area: 1200 m**2
+    room_temperature: -30 degC
+    soil_temperature: 4 degC
+    floor_transmittance: 0.22 W/(m**2*K)
+    annual_mean: 8 degC
+    supply_air: 14 degC
+    return_air: 4 degC
+  expect:
+    no_warnings: true
+    results:
+      floor_loss:
+        value: 8316.0
+        unit: W
+        rel_tol: 1.0e-06
+      soil_gain:
+        value: 787.5
+        unit: W
+        rel_tol: 1.0e-06
+      soil_transmittance:
+        value: 0.2625
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      climate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heating_duty:
+        value: 7528.5
+        unit: W
+        rel_tol: 1.0e-06
+      duty_per_area:
+        value: 6.27375
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 2468.75168
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-8506-B1
+  title: Room barely below the soil
+  kind: boundary
+  source: Where the soil gives more than the room takes, the annex asks for no heating at all.
+  inputs:
+    floor_area: 600 m**2
+    room_temperature: 2 degC
+    soil_temperature: 12 degC
+    floor_transmittance: 0.3 W/(m**2*K)
+    annual_mean: 8 degC
+  expect:
+    warnings:
+    - no_heating_needed
+    results:
+      floor_loss:
+        value: -90.0
+        unit: W
+        rel_tol: 1.0e-06
+      soil_gain:
+        value: 1653.75
+        unit: W
+        rel_tol: 1.0e-06
+      soil_transmittance:
+        value: 0.2625
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      climate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heating_duty:
+        value: -1743.75
+        unit: W
+        rel_tol: 1.0e-06
+      duty_per_area:
+        value: -2.90625
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-8506-B2
+  title: Three hours of running and a warm duct floor
+  kind: boundary
+  source: Both the hours and the temperature of the heating layer are outside what the annex asks for.
+  inputs:
+    floor_area: 500 m**2
+    room_temperature: -20 degC
+    soil_temperature: 8 degC
+    floor_transmittance: 0.3 W/(m**2*K)
+    annual_mean: 8 degC
+    floor_temperature: 3 degC
+    running_hours: 3 h
+  expect:
+    warnings:
+    - hours_below_annex
+    - floor_outside_range
+    results:
+      floor_loss:
+        value: 3450.0
+        unit: W
+        rel_tol: 1.0e-06
+      soil_gain:
+        value: 656.25
+        unit: W
+        rel_tol: 1.0e-06
+      soil_transmittance:
+        value: 0.2625
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      climate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heating_duty:
+        value: 22350.0
+        unit: W
+        rel_tol: 1.0e-06
+      duty_per_area:
+        value: 44.7
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 14658.0594
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-8506-R1
+  title: Return air warmer than the supply
+  kind: reject
+  source: The air has to leave the ducts colder than it came in.
+  inputs:
+    floor_area: 900 m**2
+    room_temperature: -25 degC
+    soil_temperature: 10 degC
+    floor_transmittance: 0.28 W/(m**2*K)
+    annual_mean: 8 degC
+    supply_air: 5 degC
+    return_air: 10 degC
+  expect_error: out_of_scope
+- id: N-8506-R2
+  title: Floor without area
+  kind: reject
+  source: The heat follows from the area of the floor.
+  inputs:
+    floor_area: 0 m**2
+    room_temperature: -25 degC
+    soil_temperature: 10 degC
+    floor_transmittance: 0.28 W/(m**2*K)
+    annual_mean: 8 degC
+  expect_error: out_of_scope

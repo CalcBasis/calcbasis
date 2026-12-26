@@ -1,0 +1,27 @@
+---
+/** Beam with two braces that meet at its middle. Slots: T, C (brace forces), theta, L, w, Q (unbalanced force), Mr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A frame with two braces that rise from the column bases to the middle of the beam. One brace pulls, the other is pressed and has buckled.">
+  <Defs />
+  <line x1="80" y1="80" x2="80" y2="230" stroke="#14232b" stroke-width="6" />
+  <line x1="340" y1="80" x2="340" y2="230" stroke="#14232b" stroke-width="6" />
+  <line x1="80" y1="80" x2="340" y2="80" stroke="#14232b" stroke-width="6" />
+  <path d="M62 230 H98" fill="none" stroke="#14232b" stroke-width="2" /><rect x="62" y="230" width="36" height="8" fill="url(#hatch)" />
+  <path d="M322 230 H358" fill="none" stroke="#14232b" stroke-width="2" /><rect x="322" y="230" width="36" height="8" fill="url(#hatch)" />
+  <line x1="82" y1="228" x2="210" y2="82" stroke="#2f6f8f" stroke-width="3" />
+  <path d="M338 228 Q292 146 210 82" fill="none" stroke="#2f6f8f" stroke-width="3" />
+  <path d="M338 228 L210 82" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  <path d="M80 80 C130 80 160 100 210 100 C260 100 290 80 340 80" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  {l.w && <><path d="M84 40 H336" fill="none" stroke="#b93a0a" stroke-width="1.5" /><line x1="84" y1="40" x2="84" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="126" y1="40" x2="126" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="168" y1="40" x2="168" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="210" y1="40" x2="210" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="252" y1="40" x2="252" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="294" y1="40" x2="294" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="336" y1="40" x2="336" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /></>}
+  <line x1="150" y1="150" x2="126" y2="177" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="306" y1="164" x2="286" y2="138" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="210" y1="106" x2="210" y2="146" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M126 230 A46 46 0 0 0 110.4 195.4" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  {l.L && <><path d="M80 242 V274 M340 242 V274" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="82" y1="266" x2="338" y2="266" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.theta} x={130} y={214} /><Sym s={l.L} x={210} y={260} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.w} x={356} y={50} /><Sym s={l.T} x={122} y={150} anchor="end" /><Sym s={l.C} x={314} y={164} /><Sym s={l.Q} x={220} y={142} /></g>
+</svg>

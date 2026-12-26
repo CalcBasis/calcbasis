@@ -183,6 +183,12 @@ CATALOG_CHANGES = {
     "mechanical/N-1001": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/N-1002": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/N-1003": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/N-1007": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
@@ -258,6 +264,9 @@ CATALOG_CHANGES = {
     "mechanical/N-2003": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/N-2004": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/N-2007": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
@@ -268,6 +277,9 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/N-2011": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/N-2012": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/N-2013": [
@@ -292,6 +304,9 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/N-2111": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/N-2113": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/N-2114": [
@@ -321,6 +336,12 @@ CATALOG_CHANGES = {
     "mechanical/N-2303": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/N-2304": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/N-2305": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/N-2306": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
@@ -345,6 +366,12 @@ CATALOG_CHANGES = {
     "mechanical/N-3006": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/N-3007": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/N-3008": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/N-3010": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
@@ -354,10 +381,19 @@ CATALOG_CHANGES = {
     "mechanical/N-3012": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/N-3104": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/N-3106": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/N-3109": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/N-3110": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/N-3111": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/N-3112": [
@@ -409,6 +445,15 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/N-3304": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/N-3305": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/N-3306": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/N-3308": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/N-3309": [
@@ -936,10 +981,19 @@ CATALOG_CHANGES = {
     "mechanical/N-8501": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/N-8502": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/N-8503": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/N-8504": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/N-8505": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/N-8506": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/N-8507": [
@@ -3100,6 +3154,57 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
     "mechanical/H-6105": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3007": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5001": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5002": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5003": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5004": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5005": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5006": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5007": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5008": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5009": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5010": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5011": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5012": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5013": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5014": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5015": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5106": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
     "mechanical/H-7001": [
@@ -15011,7 +15116,7 @@ CATALOG_CHANGES = {
             "summary": "A warning appears when a closed section is given a φ_b other than 1.0.",
             "reason": "Clause 8.2.1 takes φ_b = 1.0 for closed sections.",
             "effect_on_results": "The numbers are unchanged. New warning closed_section_factor.",
-            "pr": 9999,
+            "pr": 680,
         },
     ],
     "mechanical/G-4204": [
@@ -15030,7 +15135,7 @@ CATALOG_CHANGES = {
             "summary": "The assumptions say that the public copy of the standard prints ε_k in formula C.0.1-1, and why ε_k² is used.",
             "reason": "Readers who compare with that copy find a difference for grades above Q235.",
             "effect_on_results": "None.",
-            "pr": 9999,
+            "pr": 680,
         },
     ],
     "mechanical/G-3209": [
@@ -15062,7 +15167,7 @@ CATALOG_CHANGES = {
             "summary": "A wall thickness of half the diameter or more is refused.",
             "reason": "Such a tube has no bore, so no class applies to it.",
             "effect_on_results": "Results for real tubes are unchanged. For 2·t ≥ D there is an out_of_scope error instead of a class.",
-            "pr": 9999,
+            "pr": 680,
         },
     ],
     "mechanical/G-5210": [
@@ -15298,7 +15403,7 @@ CATALOG_CHANGES = {
             "summary": "The input text says that the load levels top_flange and bottom_flange are the mid-planes of the flanges.",
             "reason": "The text did not say where in the flange the load acts.",
             "effect_on_results": "None.",
-            "pr": 9999,
+            "pr": 680,
         },
     ],
     "mechanical/G-7304": [
@@ -15367,7 +15472,7 @@ CATALOG_CHANGES = {
             "summary": "New member type wall_plaster_finish: walls with plaster or stucco finishes, S or W l/360.",
             "reason": "The table has this row in its later editions.",
             "effect_on_results": "None for the member types that existed before.",
-            "pr": 9999,
+            "pr": 680,
         },
     ],
     "mechanical/G-9207": [
@@ -16417,7 +16522,7 @@ CATALOG_CHANGES = {
             "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
             "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
             "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
-            "pr": 9999,
+            "pr": 680,
         },
     ],
     "mechanical/G-7700": [
@@ -16429,7 +16534,7 @@ CATALOG_CHANGES = {
             "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
             "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
             "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
-            "pr": 9999,
+            "pr": 680,
         },
     ],
     "mechanical/G-7696": [
@@ -16447,7 +16552,7 @@ CATALOG_CHANGES = {
             "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
             "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
             "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
-            "pr": 9999,
+            "pr": 680,
         },
     ],
     "mechanical/G-7690": [
@@ -16459,7 +16564,7 @@ CATALOG_CHANGES = {
             "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
             "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
             "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
-            "pr": 9999,
+            "pr": 680,
         },
     ],
     "mechanical/G-7691": [
@@ -16471,7 +16576,7 @@ CATALOG_CHANGES = {
             "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
             "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
             "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
-            "pr": 9999,
+            "pr": 680,
         },
     ],
     "mechanical/G-7692": [
@@ -16483,7 +16588,7 @@ CATALOG_CHANGES = {
             "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
             "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
             "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
-            "pr": 9999,
+            "pr": 680,
         },
     ],
     "mechanical/G-7693": [
@@ -16495,7 +16600,7 @@ CATALOG_CHANGES = {
             "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
             "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
             "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
-            "pr": 9999,
+            "pr": 680,
         },
     ],
     "mechanical/G-7694": [
@@ -17121,7 +17226,7 @@ CATALOG_CHANGES = {
             "reason": "The value was the mean of the two eaves. In a pitched frame a force at one eaves also squeezes the frame and lifts the apex, so the moments differ.",
             "effect_on_results": "eaves_moment of pitched frames was too low, which is not on the safe side: by 13 % for a pinned frame of 24 m span with 2.5 m rise, by 29 % for a fixed frame of 18 m span with 2 m rise. Flat frames, the sway and the critical load factor are unchanged.",
             "erratum": "E-0027",
-            "pr": 9999,
+            "pr": 680,
             "reported_by": "AI agent auditing the hosted service",
         },
     ],
@@ -17185,7 +17290,7 @@ CATALOG_CHANGES = {
             "summary": "A warning says that only one wind direction was considered when wind_effect_reverse is left out.",
             "reason": "The smallest combination, for uplift or overturning, often comes from the other wind direction.",
             "effect_on_results": "The numbers are unchanged. New warning one_wind_direction.",
-            "pr": 9999,
+            "pr": 680,
         },
     ],
     "mechanical/G-1002": [
@@ -17197,7 +17302,7 @@ CATALOG_CHANGES = {
             "summary": "A warning says that only one wind direction was considered when wind_effect_reverse is left out.",
             "reason": "The smallest combination, for uplift or overturning, often comes from the other wind direction.",
             "effect_on_results": "The numbers are unchanged. New warning one_wind_direction.",
-            "pr": 9999,
+            "pr": 680,
         },
     ],
     "mechanical/G-1005": [
@@ -18100,7 +18205,7 @@ CATALOG_CHANGES = {
             "reason": "The slope at the springings came from an arc sine, which never gives more than 90°.",
             "effect_on_results": "edge_slope only, for a rise above half of the span: 79.6° instead of 100.4° for a rise of 12 m on 20 m. μ3 and the width l_s are unchanged. New warning steep_edges.",
             "erratum": "E-0028",
-            "pr": 9999,
+            "pr": 680,
             "reported_by": "AI agent auditing the hosted service",
         },
     ],

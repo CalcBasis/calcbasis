@@ -1,0 +1,22 @@
+---
+/** Joint of a column and two beams with the hinges in the beams. Slots: Zc1, Zc2, Ze, Sh, dc, Lh. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A column runs through the joint with a beam on each side. The plastic hinges are marked in the beams, outside the column.">
+  <Defs />
+  <rect x="204" y="20" width="32" height="240" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="40" y="120" width="164" height="34" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="236" y="120" width="164" height="34" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M40 127 H204 M40 147 H204 M236 127 H400 M236 147 H400" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <circle cx="160" cy="137" r="10" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="280" cy="137" r="10" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <path d="M214 20 V260 M226 20 V260" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M236 158 V190 M280 158 V190" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="238" y1="182" x2="278" y2="182" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M204 264 V284 M236 264 V284" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="205" y1="276" x2="235" y2="276" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.Sh} x={290} y={190} /><Sym s={l.dc} x={244} y={282} /><Sym s={l.Zc2} x={194} y={60} anchor="end" /><Sym s={l.Zc1} x={194} y={220} anchor="end" /><Sym s={l.Ze} x={330} y={112} /></g>
+</svg>

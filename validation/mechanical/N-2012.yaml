@@ -1,0 +1,175 @@
+calculation: mechanical/N-2012
+cases:
+- id: N-2012-V1
+  title: Brick wall of a dry workshop
+  kind: hand_calculation
+  source: 0.95·1·27·0.11494/7 = 0.4212 m²·K/W, which the wall of 0.5 m²·K/W keeps, and its inner surface sits at 11.79 °C.
+  inputs:
+    indoor_temperature: 18 degC
+    outdoor_temperature: -9 degC
+    factor: 0.95
+    actual_resistance: 0.5 m**2*K/W
+  expect:
+    no_warnings: true
+    results:
+      minimum_resistance:
+        value: 0.421182266
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      maximum_transmittance:
+        value: 2.37426901
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      inner_resistance:
+        value: 0.114942529
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      margin:
+        value: 0.078817734
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      meets:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 11.7931034
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-2012-V2
+  title: Ribbed roof over a cold winter
+  kind: hand_calculation
+  source: A ceiling with ribs has 7.6 W/(m²·K), and a roof allows only 5.5 K.
+  inputs:
+    indoor_temperature: 16 degC
+    outdoor_temperature: -24 degC
+    allowed_drop: 5.5 K
+    inner_film: 7.6 W/(m**2*K)
+    actual_resistance: 0.9 m**2*K/W
+  expect:
+    warnings:
+    - below_minimum
+    results:
+      minimum_resistance:
+        value: 0.956937799
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      maximum_transmittance:
+        value: 1.045
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      inner_resistance:
+        value: 0.131578947
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      margin:
+        value: -0.056937799
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      meets:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      surface_temperature:
+        value: 10.1520468
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-2012-V3
+  title: Floor over an unheated cellar
+  kind: hand_calculation
+  source: The correction of 0.6 takes the cellar into account.
+  inputs:
+    indoor_temperature: 18 degC
+    outdoor_temperature: -12 degC
+    correction: 0.6
+    allowed_drop: 8 K
+  expect:
+    no_warnings: true
+    results:
+      minimum_resistance:
+        value: 0.25862069
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      maximum_transmittance:
+        value: 3.86666667
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      inner_resistance:
+        value: 0.114942529
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: N-2012-B1
+  title: Outer door, which the standard lets through at 0.6
+  kind: boundary
+  source: The door is still below the floor of the clause, so it is flagged.
+  inputs:
+    indoor_temperature: 18 degC
+    outdoor_temperature: -9 degC
+    factor: 0.6
+    actual_resistance: 0.25 m**2*K/W
+  expect:
+    warnings:
+    - below_minimum
+    results:
+      minimum_resistance:
+        value: 0.266009852
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      maximum_transmittance:
+        value: 3.75925926
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      inner_resistance:
+        value: 0.114942529
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      margin:
+        value: -0.0160098522
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      meets:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      surface_temperature:
+        value: 5.5862069
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-2012-B2
+  title: Room barely above the design temperature
+  kind: boundary
+  source: A tenth of a degree asks for almost nothing.
+  inputs:
+    indoor_temperature: 5 degC
+    outdoor_temperature: 4.9 degC
+  expect:
+    results:
+      minimum_resistance:
+        value: 0.00164203612
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      maximum_transmittance:
+        value: 609.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      inner_resistance:
+        value: 0.114942529
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: N-2012-R1
+  title: Room colder than the air outside
+  kind: reject
+  source: The clause is for a heated room.
+  inputs:
+    indoor_temperature: -5 degC
+    outdoor_temperature: 0 degC
+  expect_error: out_of_scope
+- id: N-2012-R2
+  title: Allowed drop of zero
+  kind: reject
+  source: A drop of zero would ask for an endless resistance.
+  inputs:
+    indoor_temperature: 18 degC
+    outdoor_temperature: -9 degC
+    allowed_drop: 0 K
+  expect_error: out_of_scope

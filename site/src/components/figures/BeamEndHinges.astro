@@ -1,0 +1,25 @@
+---
+/** Beam between two columns with a plastic hinge near each end. Slots: Lcl, Sh, w, P, xP, Mpr, Vh. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A beam between two columns. A plastic hinge is marked near each end, and the beam sways with the frame.">
+  <Defs />
+  <rect x="40" y="40" width="30" height="180" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="370" y="40" width="30" height="180" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="70" y="110" width="300" height="30" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M70 116 H370 M70 134 H370" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <circle cx="108" cy="125" r="9" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="332" cy="125" r="9" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  {l.w && <><path d="M74 74 H366" fill="none" stroke="#b93a0a" stroke-width="1.5" /><line x1="74" y1="74" x2="74" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="110.5" y1="74" x2="110.5" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="147" y1="74" x2="147" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="183.5" y1="74" x2="183.5" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="220" y1="74" x2="220" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="256.5" y1="74" x2="256.5" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="293" y1="74" x2="293" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="329.5" y1="74" x2="329.5" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="366" y1="74" x2="366" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /></>}
+  {l.P && <><line x1="180" y1="36" x2="180" y2="104" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <path d="M70 144 V176 M108 144 V176" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="72" y1="168" x2="106" y2="168" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M70 224 V256 M370 224 V256" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="72" y1="248" x2="368" y2="248" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.xP && <><path d="M180 144 V212 M70 176 V212" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="72" y1="204" x2="178" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Sh} x={89} y={192} anchor="middle" /><Sym s={l.Lcl} x={220} y={242} anchor="middle" /><Sym s={l.xP} x={150} y={224} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.w} x={300} y={66} anchor="middle" /><Sym s={l.P} x={190} y={48} /><Sym s={l.Mpr} x={122} y={164} /></g>
+</svg>

@@ -1,0 +1,14 @@
+---
+/** A pipe with two layers of different insulation, cut across. Slots: D0, s1, s2, T0, T1, Ts, Ta, q, k1, k2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="The inner layer stands the temperature of the pipe and brings it down to what the outer layer can take.">
+  <Defs />
+
+  <circle cx="200" cy="136" r="118" fill="#f6e3da" stroke="#14232b" stroke-width="2" /><circle cx="200" cy="136" r="82" fill="#f0dfa8" stroke="#14232b" stroke-width="2" /><circle cx="200" cy="136" r="44" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><circle cx="200" cy="136" r="36" fill="#fff" stroke="#14232b" stroke-width="2" />
+  {l.q && <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="322" y1="136" x2="372" y2="136" marker-end="url(#af)" /><line x1="103" y1="204" x2="68" y2="228" marker-end="url(#af)" /></g>}<g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="200" y1="94" x2="200" y2="56" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="200" y1="52" x2="200" y2="20" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="156" y1="140" x2="156" y2="284"  /><line x1="244" y1="140" x2="244" y2="284"  /><line x1="158" y1="276" x2="242" y2="276" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="271" y1="95" x2="352" y2="62"  /><line x1="283" y1="52" x2="352" y2="28"  /></g>
+  <g class="sym"><Sym s={l.D0} x={200} y={292} anchor="middle" /><Sym s={l.s1} x={208} y={80} /><Sym s={l.s2} x={208} y={42} /><Sym s={l.T0} x={200} y={141} anchor="middle" /><Sym s={l.T1} x={358} y={64} /><Sym s={l.Ts} x={358} y={30} /><Sym s={l.Ta} x={418} y={210} anchor="middle" /><Sym s={l.q} x={380} y={141} /><Sym s={l.k1} x={138} y={140} anchor="middle" /><Sym s={l.k2} x={100} y={140} anchor="middle" /></g>
+</svg>

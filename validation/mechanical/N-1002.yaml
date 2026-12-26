@@ -1,0 +1,367 @@
+calculation: mechanical/N-1002
+cases:
+- id: N-1002-V1
+  title: Station near Beijing, every parameter at once
+  kind: hand_calculation
+  source: 0.57·(−3.6) + 0.43·(−13) = −7.642 °C for heating, which the annex rounds to −8 °C; the summer dry bulb is 0.47·26.8
+    + 0.53·41.9 = 34.803 °C.
+  inputs:
+    coldest_month_mean: -3.6 degC
+    lowest_daily_mean: -13 degC
+    hottest_month_mean: 26.8 degC
+    extreme_maximum: 41.9 degC
+    wet_bulb_month: 21.5 degC
+    wet_bulb_extreme: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      heating_temperature:
+        value: -7.642
+        unit: degC
+        rel_tol: 1.0e-06
+      winter_ac_temperature:
+        value: -10.18
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_ventilation_temperature:
+        value: 31.179
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_dry_bulb:
+        value: 34.803
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_daily_mean:
+        value: 29.82
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_wet_bulb:
+        value: 22.375
+        unit: degC
+        rel_tol: 1.0e-06
+      heating_rounded:
+        value: -8.0
+        unit: degC
+        rel_tol: 1.0e-06
+      winter_ac_rounded:
+        value: -10.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_ventilation_rounded:
+        value: 31.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_dry_bulb_rounded:
+        value: 35.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_daily_mean_rounded:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_wet_bulb_rounded:
+        value: 22.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1002-V2
+  title: Cold station in the north
+  kind: hand_calculation
+  source: In the north the design wet bulb takes 0.72 of the monthly value.
+  inputs:
+    coldest_month_mean: -18 degC
+    lowest_daily_mean: -30 degC
+    hottest_month_mean: 22.5 degC
+    extreme_maximum: 37 degC
+    wet_bulb_month: 18 degC
+    wet_bulb_extreme: 22 degC
+    region: north
+  expect:
+    no_warnings: true
+    results:
+      heating_temperature:
+        value: -23.16
+        unit: degC
+        rel_tol: 1.0e-06
+      winter_ac_temperature:
+        value: -26.4
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_ventilation_temperature:
+        value: 26.705
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_dry_bulb:
+        value: 30.185
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_daily_mean:
+        value: 25.4
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_wet_bulb:
+        value: 19.12
+        unit: degC
+        rel_tol: 1.0e-06
+      heating_rounded:
+        value: -23.0
+        unit: degC
+        rel_tol: 1.0e-06
+      winter_ac_rounded:
+        value: -26.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_ventilation_rounded:
+        value: 27.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_dry_bulb_rounded:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_daily_mean_rounded:
+        value: 25.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_wet_bulb_rounded:
+        value: 19.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1002-V3
+  title: Warm station in the south
+  kind: hand_calculation
+  source: In the south the weight is 0.80, so the design wet bulb stays near the monthly value.
+  inputs:
+    coldest_month_mean: 13 degC
+    lowest_daily_mean: 4 degC
+    hottest_month_mean: 28.5 degC
+    extreme_maximum: 38.6 degC
+    wet_bulb_month: 26 degC
+    wet_bulb_extreme: 29 degC
+    region: south
+  expect:
+    no_warnings: true
+    results:
+      heating_temperature:
+        value: 9.13
+        unit: degC
+        rel_tol: 1.0e-06
+      winter_ac_temperature:
+        value: 6.7
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_ventilation_temperature:
+        value: 31.429
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_dry_bulb:
+        value: 33.853
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_daily_mean:
+        value: 30.52
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_wet_bulb:
+        value: 26.6
+        unit: degC
+        rel_tol: 1.0e-06
+      heating_rounded:
+        value: 9.0
+        unit: degC
+        rel_tol: 1.0e-06
+      winter_ac_rounded:
+        value: 7.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_ventilation_rounded:
+        value: 31.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_dry_bulb_rounded:
+        value: 34.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_daily_mean_rounded:
+        value: 31.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_wet_bulb_rounded:
+        value: 27.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1002-V4
+  title: Only the dry bulb values given
+  kind: hand_calculation
+  source: Without both wet bulb values the design wet bulb is left out.
+  inputs:
+    coldest_month_mean: 0 degC
+    lowest_daily_mean: -10 degC
+    hottest_month_mean: 25 degC
+    extreme_maximum: 38 degC
+  expect:
+    no_warnings: true
+    results:
+      heating_temperature:
+        value: -4.3
+        unit: degC
+        rel_tol: 1.0e-06
+      winter_ac_temperature:
+        value: -7.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_ventilation_temperature:
+        value: 28.77
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_dry_bulb:
+        value: 31.89
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_daily_mean:
+        value: 27.6
+        unit: degC
+        rel_tol: 1.0e-06
+      heating_rounded:
+        value: -4.0
+        unit: degC
+        rel_tol: 1.0e-06
+      winter_ac_rounded:
+        value: -7.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_ventilation_rounded:
+        value: 29.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_dry_bulb_rounded:
+        value: 32.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_daily_mean_rounded:
+        value: 28.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1002-B1
+  title: Record with no spread at all
+  kind: boundary
+  source: Where the extreme is the monthly mean itself, every weighted mean falls on that mean.
+  inputs:
+    coldest_month_mean: 5 degC
+    lowest_daily_mean: 5 degC
+    hottest_month_mean: 30 degC
+    extreme_maximum: 30 degC
+  expect:
+    results:
+      heating_temperature:
+        value: 5.0
+        unit: degC
+        rel_tol: 1.0e-06
+      winter_ac_temperature:
+        value: 5.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_ventilation_temperature:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_dry_bulb:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_daily_mean:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+      heating_rounded:
+        value: 5.0
+        unit: degC
+        rel_tol: 1.0e-06
+      winter_ac_rounded:
+        value: 5.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_ventilation_rounded:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_dry_bulb_rounded:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_daily_mean_rounded:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1002-P1
+  title: Record that cannot be right
+  kind: published
+  source: The lowest daily mean above the coldest month and the extreme below the hottest month are both flagged.
+  inputs:
+    coldest_month_mean: -4 degC
+    lowest_daily_mean: 2 degC
+    hottest_month_mean: 26 degC
+    extreme_maximum: 24 degC
+  expect:
+    warnings:
+    - lowest_above_month
+    - extreme_below_month
+    results:
+      heating_temperature:
+        value: -1.42
+        unit: degC
+        rel_tol: 1.0e-06
+      winter_ac_temperature:
+        value: 0.2
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_ventilation_temperature:
+        value: 25.42
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_dry_bulb:
+        value: 24.94
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_daily_mean:
+        value: 25.6
+        unit: degC
+        rel_tol: 1.0e-06
+      heating_rounded:
+        value: -1.0
+        unit: degC
+        rel_tol: 1.0e-06
+      winter_ac_rounded:
+        value: 0.0
+        unit: degC
+        abs_tol: 1.0e-09
+      summer_ventilation_rounded:
+        value: 25.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_dry_bulb_rounded:
+        value: 25.0
+        unit: degC
+        rel_tol: 1.0e-06
+      summer_daily_mean_rounded:
+        value: 26.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1002-R1
+  title: Monthly mean far beyond the range
+  kind: reject
+  source: A coldest month of −80 °C is outside what the annex covers.
+  inputs:
+    coldest_month_mean: -80 degC
+    lowest_daily_mean: -90 degC
+    hottest_month_mean: 20 degC
+    extreme_maximum: 30 degC
+  expect_error: out_of_scope
+- id: N-1002-R2
+  title: Hottest month left out
+  kind: reject
+  source: The summer parameters need it.
+  inputs:
+    coldest_month_mean: -4 degC
+    lowest_daily_mean: -12 degC
+    extreme_maximum: 38 degC
+  expect_error: missing_input

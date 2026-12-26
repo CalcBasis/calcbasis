@@ -1,0 +1,195 @@
+calculation: mechanical/N-8502
+cases:
+- id: N-8502-V1
+  title: Cold store of 8000 m³ holding frozen meat
+  kind: hand_calculation
+  source: A room between 2001 and 10000 m³ takes 0.55, so 8000·0.55 = 4400 m³ of goods at 250 kg/m³ make 1100 t.
+  inputs:
+    nominal_volume: 8000 m**3
+  expect:
+    no_warnings: true
+    results:
+      tonnage:
+        value: 1100.0
+        unit: t
+        rel_tol: 1.0e-06
+      factor_used:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      goods_volume:
+        value: 4400.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      tonnage_per_volume:
+        value: 0.1375
+        unit: t/m**3
+        rel_tol: 1.0e-06
+- id: N-8502-V2
+  title: Vegetable store, factor cut by a fifth
+  kind: hand_calculation
+  source: A store of fruit and vegetables takes 0.8 of the factor of the table.
+  inputs:
+    nominal_volume: 3000 m**3
+    goods_density: 230 kg/m**3
+    goods: fruit_vegetable
+  expect:
+    no_warnings: true
+    results:
+      tonnage:
+        value: 303.6
+        unit: t
+        rel_tol: 1.0e-06
+      factor_used:
+        value: 0.44
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      goods_volume:
+        value: 1320.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      tonnage_per_volume:
+        value: 0.1012
+        unit: t/m**3
+        rel_tol: 1.0e-06
+- id: N-8502-V3
+  title: Large store of fish in boxes
+  kind: hand_calculation
+  source: Above 15000 m³ the factor is 0.62.
+  inputs:
+    nominal_volume: 20000 m**3
+    goods_density: 400 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      tonnage:
+        value: 4960.0
+        unit: t
+        rel_tol: 1.0e-06
+      factor_used:
+        value: 0.62
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_factor:
+        value: 0.62
+        unit: '1'
+        rel_tol: 1.0e-06
+      goods_volume:
+        value: 12400.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      tonnage_per_volume:
+        value: 0.248
+        unit: t/m**3
+        rel_tol: 1.0e-06
+- id: N-8502-V4
+  title: Factor worked out from the layout itself
+  kind: hand_calculation
+  source: Clause 3.0.3 wants the factor worked out from what the aisles and the pallets take, which overrides the table.
+  inputs:
+    nominal_volume: 5000 m**3
+    factor: 0.42
+  expect:
+    no_warnings: true
+    results:
+      tonnage:
+        value: 525.0
+        unit: t
+        rel_tol: 1.0e-06
+      factor_used:
+        value: 0.42
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      goods_volume:
+        value: 2100.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      tonnage_per_volume:
+        value: 0.105
+        unit: t/m**3
+        rel_tol: 1.0e-06
+- id: N-8502-B1
+  title: Room below the first line of the table
+  kind: boundary
+  source: Under 500 m³ the table does not reach, so its first line is used and flagged.
+  inputs:
+    nominal_volume: 300 m**3
+  expect:
+    warnings:
+    - below_table
+    results:
+      tonnage:
+        value: 30.0
+        unit: t
+        rel_tol: 1.0e-06
+      factor_used:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      goods_volume:
+        value: 120.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      tonnage_per_volume:
+        value: 0.1
+        unit: t/m**3
+        rel_tol: 1.0e-06
+- id: N-8502-B2
+  title: Room right on the edge of two lines
+  kind: boundary
+  source: At 1000 m³ the first line still holds.
+  inputs:
+    nominal_volume: 1000 m**3
+  expect:
+    results:
+      tonnage:
+        value: 100.0
+        unit: t
+        rel_tol: 1.0e-06
+      factor_used:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      goods_volume:
+        value: 400.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      tonnage_per_volume:
+        value: 0.1
+        unit: t/m**3
+        rel_tol: 1.0e-06
+- id: N-8502-R1
+  title: Room without volume
+  kind: reject
+  source: A room has to have a volume.
+  inputs:
+    nominal_volume: 0 m**3
+  expect_error: out_of_scope
+- id: N-8502-R2
+  title: Factor above one
+  kind: reject
+  source: The goods cannot take more than the whole room.
+  inputs:
+    nominal_volume: 5000 m**3
+    factor: 1.2
+  expect_error: out_of_scope
