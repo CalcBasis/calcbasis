@@ -1,0 +1,139 @@
+calculation: mechanical/Y-6004
+cases:
+- id: Y-6004-V1
+  title: Cylindrical head
+  kind: hand_calculation
+  source: l = 13·(32/20)² = 33.28 mm, 1.664 diameters; the largest head uses 60 mm.
+  inputs:
+    bar_diameter: 20 mm
+    head_diameter: 32 mm
+    head_height: 13 mm
+    head_shape: cylinder
+  expect:
+    no_warnings: true
+    results:
+      head_volume:
+        value: 10.4552204
+        unit: cm**3
+        rel_tol: 1.0e-06
+      stock_length:
+        value: 33.28
+        unit: mm
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 1.664
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 0.554666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      strain:
+        value: 0.940007258
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_head:
+        value: 42.9668924
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-6004-V2
+  title: Conical head with 10 % flash
+  kind: cross_check
+  source: The sections of the cone are integrated.
+  inputs:
+    bar_diameter: 20 mm
+    head_diameter: 32 mm
+    head_height: 13 mm
+    head_shape: cone
+    flash_share: 10 percent
+  expect:
+    no_warnings: true
+    results:
+      head_volume:
+        value: 7.02460117
+        unit: cm**3
+        rel_tol: 1.0e-06
+      stock_length:
+        value: 24.596
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_head:
+        value: 58.8110822
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-6004-V3
+  title: Domed head
+  kind: cross_check
+  source: The slices of the ball are integrated.
+  inputs:
+    bar_diameter: 20 mm
+    head_diameter: 32 mm
+    head_height: 13 mm
+    head_shape: dome
+  expect:
+    no_warnings: true
+    results:
+      head_volume:
+        value: 6.37795669
+        unit: cm**3
+        rel_tol: 1.0e-06
+      stock_length:
+        value: 20.3016667
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_head:
+        value: 58.8810187
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-6004-B1
+  title: Exactly three diameters
+  kind: boundary
+  source: 'D = 40 mm, H = 15 mm: 60 mm of bar. Practice stays below 2.5.'
+  inputs:
+    bar_diameter: 20 mm
+    head_shape: cylinder
+    head_diameter: 40 mm
+    head_height: 15 mm
+  expect:
+    warnings:
+    - near_limit
+    results:
+      length_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_head:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-6004-V4
+  title: Too much for one blow
+  kind: hand_calculation
+  source: 'D = 40 mm, H = 20 mm: 80 mm, 4 diameters.'
+  inputs:
+    bar_diameter: 20 mm
+    head_shape: cylinder
+    head_diameter: 40 mm
+    head_height: 20 mm
+  expect:
+    warnings:
+    - buckles
+    results:
+      length_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6004-R1
+  title: Head thinner than the bar
+  kind: reject
+  source: 15 mm on a bar of 20 mm.
+  inputs:
+    bar_diameter: 20 mm
+    head_diameter: 15 mm
+    head_height: 13 mm
+    head_shape: cylinder
+  expect_error: out_of_scope

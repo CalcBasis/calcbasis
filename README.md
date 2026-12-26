@@ -42,6 +42,11 @@ claude mcp add --transport http calcbasis https://mcp.calcbasis.com/mcp
 > engineering certification or sign-off. Formulas, sources and verification cases are public so that anyone
 > can check them.
 
+> [!TIP]
+> **Try to break it.** Run a calculation you already know the answer to. If the result does not match, or the
+> calculation you need is missing, [open an issue](https://github.com/CalcBasis/calcbasis/issues/new/choose).
+> You do not have to be sure, and two fields are enough.
+
 ## Contents
 
 - [Why CalcBasis](#why-calcbasis)
@@ -52,6 +57,7 @@ claude mcp add --transport http calcbasis https://mcp.calcbasis.com/mcp
 - [Run it locally](#run-it-locally)
 - [How it is built](#how-it-is-built)
 - [How results are kept honest](#how-results-are-kept-honest)
+- [Tell us what is wrong or missing](#tell-us-what-is-wrong-or-missing)
 - [Repository layout](#repository-layout)
 - [Contributing](#contributing)
 - [Open core and license](#open-core-and-license)
@@ -75,16 +81,16 @@ Every calculation
 
 ## At a glance
 
-Numbers from the catalog on 2026-12-23. New groups are added as they pass their verification cases, so the
+Numbers from the catalog on 2026-12-26. New groups are added as they pass their verification cases, so the
 [catalog](CATALOG.md) is always the current count.
 
 | | |
 | --- | --- |
-| **Calculations** | **5,128** in total: 4,453 open source, 675 closed source in the hosted service |
-| **Verification cases** | **31,032**: 2,185 from published literature, 12,055 hand calculations, 2,202 cross-checks, 6,481 boundary and 8,109 reject cases |
+| **Calculations** | **5,072** in total: 4,397 open source, 675 closed source in the hosted service |
+| **Verification cases** | **30,741**: 2,161 from published literature, 11,981 hand calculations, 2,151 cross-checks, 6,423 boundary and 8,025 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
-| **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
+| **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
@@ -176,26 +182,26 @@ vortex-induced vibration of stacks, seismic sloshing and lifting lugs.
 </details>
 
 <details>
-<summary><b>🏭 Storage tanks</b> · 97 open, more being added</summary>
+<summary><b>🏭 Storage tanks</b> · 97 open, 15 hosted, more being added</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Tank capacity, volume and mass](https://calcbasis.com/calculations/mechanical/tank-geometry/) | 6 |
-| [Tank shells](https://calcbasis.com/calculations/mechanical/tank-shells/) | 18 |
-| [Tank bottoms](https://calcbasis.com/calculations/mechanical/tank-bottoms/) | 4 |
-| [Tank foundations](https://calcbasis.com/calculations/mechanical/tank-foundations/) | 4 |
-| [Tank roofs](https://calcbasis.com/calculations/mechanical/tank-roofs/) | 11 |
-| [Floating roofs](https://calcbasis.com/calculations/mechanical/tank-floating-roofs/) | 8 |
-| [Wind and anchorage of tanks](https://calcbasis.com/calculations/mechanical/tank-wind/) | 8 |
-| [Tanks under vacuum and flood](https://calcbasis.com/calculations/mechanical/tank-vacuum/) | 4 |
-| [Tanks in earthquakes](https://calcbasis.com/calculations/mechanical/tank-seismic/) | 12 |
-| [Inspection and repair of tanks](https://calcbasis.com/calculations/mechanical/tank-inspection/) | 10 |
-| [Heat and evaporation of tanks](https://calcbasis.com/calculations/mechanical/tank-heat/) | 5 |
-| [Dikes and tank spacing](https://calcbasis.com/calculations/mechanical/tank-yards/) | 2 |
-| [Small and buried tanks](https://calcbasis.com/calculations/mechanical/tank-shop-built/) | 3 |
-| [Silos and bins](https://calcbasis.com/calculations/mechanical/silos/) | 2 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Tank capacity, volume and mass](https://calcbasis.com/calculations/mechanical/tank-geometry/) | 6 | – |
+| [Tank shells](https://calcbasis.com/calculations/mechanical/tank-shells/) | 18 | 6 |
+| [Tank bottoms](https://calcbasis.com/calculations/mechanical/tank-bottoms/) | 4 | – |
+| [Tank foundations](https://calcbasis.com/calculations/mechanical/tank-foundations/) | 4 | – |
+| [Tank roofs](https://calcbasis.com/calculations/mechanical/tank-roofs/) | 11 | 2 |
+| [Floating roofs](https://calcbasis.com/calculations/mechanical/tank-floating-roofs/) | 8 | – |
+| [Wind and anchorage of tanks](https://calcbasis.com/calculations/mechanical/tank-wind/) | 8 | – |
+| [Tanks under vacuum and flood](https://calcbasis.com/calculations/mechanical/tank-vacuum/) | 4 | 2 |
+| [Tanks in earthquakes](https://calcbasis.com/calculations/mechanical/tank-seismic/) | 12 | 1 |
+| [Inspection and repair of tanks](https://calcbasis.com/calculations/mechanical/tank-inspection/) | 10 | 2 |
+| [Heat and evaporation of tanks](https://calcbasis.com/calculations/mechanical/tank-heat/) | 5 | – |
+| [Dikes and tank spacing](https://calcbasis.com/calculations/mechanical/tank-yards/) | 2 | – |
+| [Small and buried tanks](https://calcbasis.com/calculations/mechanical/tank-shop-built/) | 3 | – |
+| [Silos and bins](https://calcbasis.com/calculations/mechanical/silos/) | 2 | 2 |
 
 Capacity, working volume, diameter and height, volume of cone and dome roofs and bottoms, mass of steel and liquid and
 the pressure on the ground, allowable stresses for product and water test, shell course thickness by the 1-foot method,
@@ -224,14 +230,14 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 29 |
-| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 22 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 44 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 41 |
-| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 26 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 36 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 29 | – |
+| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 22 | 1 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 44 | 12 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 41 | 9 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 26 | 4 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 36 | 7 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -294,24 +300,24 @@ unloader girders and the raceway of slewing rings.
 </details>
 
 <details>
-<summary><b>🏗️ Structural steel</b> · 388 open</summary>
+<summary><b>🏗️ Structural steel</b> · 727 open, 109 hosted</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Steel materials and section properties](https://calcbasis.com/calculations/mechanical/steel-sections/) | 35 |
-| [Steel members in tension and compression](https://calcbasis.com/calculations/mechanical/steel-columns/) | 53 |
-| [Steel beams: bending and lateral-torsional buckling](https://calcbasis.com/calculations/mechanical/steel-beams/) | 87 |
-| [Steel members under combined forces](https://calcbasis.com/calculations/mechanical/steel-combined/) | 21 |
-| [Steel frames: second-order effects, imperfections and bracing](https://calcbasis.com/calculations/mechanical/steel-stability/) | 23 |
-| [Steel plate buckling and plate girders](https://calcbasis.com/calculations/mechanical/steel-plates/) | 39 |
-| [Steel joints and connection details](https://calcbasis.com/calculations/mechanical/steel-joints/) | 38 |
-| [Steel trusses, frames and lifting](https://calcbasis.com/calculations/mechanical/steel-systems/) | 41 |
-| [Steel-concrete composite beams](https://calcbasis.com/calculations/mechanical/steel-composite/) | 19 |
-| [Cold-formed steel sections](https://calcbasis.com/calculations/mechanical/steel-cold-formed/) | 17 |
-| [Stainless steel members](https://calcbasis.com/calculations/mechanical/steel-stainless/) | 3 |
-| [Steel in fire](https://calcbasis.com/calculations/mechanical/steel-fire/) | 12 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Steel materials and section properties](https://calcbasis.com/calculations/mechanical/steel-sections/) | 41 | 27 |
+| [Steel members in tension and compression](https://calcbasis.com/calculations/mechanical/steel-columns/) | 57 | 2 |
+| [Steel beams: bending and lateral-torsional buckling](https://calcbasis.com/calculations/mechanical/steel-beams/) | 101 | 10 |
+| [Steel members under combined forces](https://calcbasis.com/calculations/mechanical/steel-combined/) | 32 | 6 |
+| [Steel frames: second-order effects, imperfections and bracing](https://calcbasis.com/calculations/mechanical/steel-stability/) | 35 | 1 |
+| [Steel plate buckling and plate girders](https://calcbasis.com/calculations/mechanical/steel-plates/) | 64 | 7 |
+| [Steel joints and connection details](https://calcbasis.com/calculations/mechanical/steel-joints/) | 81 | 15 |
+| [Steel trusses, frames and lifting](https://calcbasis.com/calculations/mechanical/steel-systems/) | 133 | 21 |
+| [Steel-concrete composite beams](https://calcbasis.com/calculations/mechanical/steel-composite/) | 43 | 5 |
+| [Cold-formed steel sections](https://calcbasis.com/calculations/mechanical/steel-cold-formed/) | 103 | 10 |
+| [Stainless steel members](https://calcbasis.com/calculations/mechanical/steel-stainless/) | 23 | 2 |
+| [Steel in fire](https://calcbasis.com/calculations/mechanical/steel-fire/) | 14 | 3 |
 
 Section classification, columns, beams and beam-columns side by side in AISC 360, EN 1993-1-1 and GB 50017;
 direct analysis and second-order amplifiers, bracing stiffness, plate buckling and plate girders (EN 1993-1-5),
@@ -325,22 +331,22 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 36 |
-| [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 22 |
-| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 38 |
-| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 41 |
-| [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 20 |
-| [Aluminium: plate girders and flat panels](https://calcbasis.com/calculations/mechanical/aluminium-girders/) | 20 |
-| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 43 |
-| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 22 |
-| [Aluminium: fire](https://calcbasis.com/calculations/mechanical/aluminium-fire/) | 11 |
-| [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 19 |
-| [Aluminium: shells and tanks](https://calcbasis.com/calculations/mechanical/aluminium-shells/) | 8 |
-| [Aluminium: curtain walls and railings](https://calcbasis.com/calculations/mechanical/aluminium-facades/) | 9 |
-| [Aluminium: formwork and temporary structures](https://calcbasis.com/calculations/mechanical/aluminium-formwork/) | 6 |
-| [Aluminium: bridges, decks and walkways](https://calcbasis.com/calculations/mechanical/aluminium-decks/) | 10 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 36 | 13 |
+| [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 22 | 1 |
+| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 38 | 1 |
+| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 41 | 6 |
+| [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 20 | 4 |
+| [Aluminium: plate girders and flat panels](https://calcbasis.com/calculations/mechanical/aluminium-girders/) | 20 | 1 |
+| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 43 | 4 |
+| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 22 | 3 |
+| [Aluminium: fire](https://calcbasis.com/calculations/mechanical/aluminium-fire/) | 11 | 6 |
+| [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 19 | 1 |
+| [Aluminium: shells and tanks](https://calcbasis.com/calculations/mechanical/aluminium-shells/) | 8 | 2 |
+| [Aluminium: curtain walls and railings](https://calcbasis.com/calculations/mechanical/aluminium-facades/) | 9 | 4 |
+| [Aluminium: formwork and temporary structures](https://calcbasis.com/calculations/mechanical/aluminium-formwork/) | 6 | – |
+| [Aluminium: bridges, decks and walkways](https://calcbasis.com/calculations/mechanical/aluminium-decks/) | 10 | 2 |
 
 Design strengths, deflection and slenderness limits, strength and width of the heat-affected zone, width-to-thickness
 limits, effective thickness of slender and of welded plates, tension members, columns with one or two axes of symmetry,
@@ -359,32 +365,32 @@ extrusions, profiles with thermal breaks, aluminium fixed to steel, lattice dome
 </details>
 
 <details>
-<summary><b>🧱 Concrete foundations</b> · 440 open, more being added</summary>
+<summary><b>🧱 Concrete foundations</b> · 440 open, 39 hosted, more being added</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Soil properties and field tests](https://calcbasis.com/calculations/mechanical/foundation-soil/) | 17 |
-| [Soil pressure and bearing capacity](https://calcbasis.com/calculations/mechanical/foundation-bearing/) | 32 |
-| [Stress in the ground](https://calcbasis.com/calculations/mechanical/foundation-stress/) | 10 |
-| [Sliding, uplift and floating](https://calcbasis.com/calculations/mechanical/foundation-stability/) | 14 |
-| [Earthquakes and liquefaction](https://calcbasis.com/calculations/mechanical/foundation-seismic/) | 12 |
-| [Settlement and consolidation](https://calcbasis.com/calculations/mechanical/foundation-settlement/) | 36 |
-| [Concrete and reinforcement](https://calcbasis.com/calculations/mechanical/foundation-concrete/) | 20 |
-| [Spread footings](https://calcbasis.com/calculations/mechanical/foundation-footings/) | 64 |
-| [Rafts and elastic ground](https://calcbasis.com/calculations/mechanical/foundation-rafts/) | 22 |
-| [Basement walls, uplift slabs and tanks](https://calcbasis.com/calculations/mechanical/foundation-basements/) | 9 |
-| [Pile foundations](https://calcbasis.com/calculations/mechanical/foundation-piles/) | 64 |
-| [Laterally loaded piles](https://calcbasis.com/calculations/mechanical/foundation-lateral-piles/) | 10 |
-| [Strength of piles](https://calcbasis.com/calculations/mechanical/foundation-pile-bodies/) | 15 |
-| [Pile caps and anchors](https://calcbasis.com/calculations/mechanical/foundation-pile-caps/) | 25 |
-| [Machine foundations](https://calcbasis.com/calculations/mechanical/foundation-machines/) | 46 |
-| [Treated ground](https://calcbasis.com/calculations/mechanical/foundation-ground-treatment/) | 16 |
-| [Mass concrete and site work](https://calcbasis.com/calculations/mechanical/foundation-mass-concrete/) | 10 |
-| [Anchors and grout in concrete](https://calcbasis.com/calculations/mechanical/foundation-anchor-bolts/) | 8 |
-| [Foundations of equipment and tower cranes](https://calcbasis.com/calculations/mechanical/foundation-equipment/) | 4 |
-| [Retaining walls](https://calcbasis.com/calculations/mechanical/foundation-retaining-walls/) | 6 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Soil properties and field tests](https://calcbasis.com/calculations/mechanical/foundation-soil/) | 17 | – |
+| [Soil pressure and bearing capacity](https://calcbasis.com/calculations/mechanical/foundation-bearing/) | 32 | 3 |
+| [Stress in the ground](https://calcbasis.com/calculations/mechanical/foundation-stress/) | 10 | – |
+| [Sliding, uplift and floating](https://calcbasis.com/calculations/mechanical/foundation-stability/) | 14 | 1 |
+| [Earthquakes and liquefaction](https://calcbasis.com/calculations/mechanical/foundation-seismic/) | 12 | – |
+| [Settlement and consolidation](https://calcbasis.com/calculations/mechanical/foundation-settlement/) | 36 | 3 |
+| [Concrete and reinforcement](https://calcbasis.com/calculations/mechanical/foundation-concrete/) | 20 | – |
+| [Spread footings](https://calcbasis.com/calculations/mechanical/foundation-footings/) | 64 | 8 |
+| [Rafts and elastic ground](https://calcbasis.com/calculations/mechanical/foundation-rafts/) | 22 | 3 |
+| [Basement walls, uplift slabs and tanks](https://calcbasis.com/calculations/mechanical/foundation-basements/) | 9 | 2 |
+| [Pile foundations](https://calcbasis.com/calculations/mechanical/foundation-piles/) | 64 | 4 |
+| [Laterally loaded piles](https://calcbasis.com/calculations/mechanical/foundation-lateral-piles/) | 10 | 3 |
+| [Strength of piles](https://calcbasis.com/calculations/mechanical/foundation-pile-bodies/) | 15 | – |
+| [Pile caps and anchors](https://calcbasis.com/calculations/mechanical/foundation-pile-caps/) | 25 | 3 |
+| [Machine foundations](https://calcbasis.com/calculations/mechanical/foundation-machines/) | 46 | 3 |
+| [Treated ground](https://calcbasis.com/calculations/mechanical/foundation-ground-treatment/) | 16 | – |
+| [Mass concrete and site work](https://calcbasis.com/calculations/mechanical/foundation-mass-concrete/) | 10 | 1 |
+| [Anchors and grout in concrete](https://calcbasis.com/calculations/mechanical/foundation-anchor-bolts/) | 8 | – |
+| [Foundations of equipment and tower cranes](https://calcbasis.com/calculations/mechanical/foundation-equipment/) | 4 | 3 |
+| [Retaining walls](https://calcbasis.com/calculations/mechanical/foundation-retaining-walls/) | 6 | 2 |
 
 Soil properties and the correction of blow counts, soil pressure below rectangular, strip, round, ring-shaped and eight-sided footings with one edge lifting off, bearing capacity corrected for width and depth,
 from the shear strength and on rock, after Terzaghi, Meyerhof and Brinch Hansen and to IS 6403, weak layers below the footing, stress in the ground, settlement by layers,
@@ -396,33 +402,33 @@ GB 55003-2021.
 </details>
 
 <details>
-<summary><b>🏢 Concrete structures</b> · 450 open, more being added</summary>
+<summary><b>🏢 Concrete structures</b> · 450 open, 38 hosted, more being added</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Strength, creep and shrinkage of concrete](https://calcbasis.com/calculations/mechanical/concrete-material/) | 12 |
-| [Prestressed concrete](https://calcbasis.com/calculations/mechanical/concrete-prestress/) | 49 |
-| [Tall concrete buildings](https://calcbasis.com/calculations/mechanical/concrete-tall/) | 16 |
-| [Precast and topped concrete](https://calcbasis.com/calculations/mechanical/concrete-precast/) | 21 |
-| [Concrete mix, durability and strength tests](https://calcbasis.com/calculations/mechanical/concrete-mix/) | 11 |
-| [Strengthening of concrete members](https://calcbasis.com/calculations/mechanical/concrete-strengthening/) | 21 |
-| [Concrete tank walls](https://calcbasis.com/calculations/mechanical/concrete-tanks/) | 7 |
-| [Concrete shells and silos](https://calcbasis.com/calculations/mechanical/concrete-shells/) | 16 |
-| [Formwork and shoring](https://calcbasis.com/calculations/mechanical/concrete-formwork/) | 5 |
-| [Concrete in a fire](https://calcbasis.com/calculations/mechanical/concrete-fire/) | 8 |
-| [Analysis of concrete beams and frames](https://calcbasis.com/calculations/mechanical/concrete-analysis/) | 20 |
-| [Concrete beams in bending](https://calcbasis.com/calculations/mechanical/concrete-bending/) | 21 |
-| [Concrete beams in shear](https://calcbasis.com/calculations/mechanical/concrete-shear/) | 19 |
-| [Concrete beams in torsion](https://calcbasis.com/calculations/mechanical/concrete-torsion/) | 10 |
-| [Cracks and deflection of concrete beams](https://calcbasis.com/calculations/mechanical/concrete-cracks/) | 13 |
-| [Concrete frames in earthquakes](https://calcbasis.com/calculations/mechanical/concrete-seismic/) | 26 |
-| [Concrete slabs](https://calcbasis.com/calculations/mechanical/concrete-slabs/) | 37 |
-| [Punching of concrete slabs](https://calcbasis.com/calculations/mechanical/concrete-punching/) | 14 |
-| [Concrete columns](https://calcbasis.com/calculations/mechanical/concrete-columns/) | 41 |
-| [Concrete walls and coupling beams](https://calcbasis.com/calculations/mechanical/concrete-walls/) | 50 |
-| [Concrete joints, corbels and bars](https://calcbasis.com/calculations/mechanical/concrete-joints/) | 33 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Strength, creep and shrinkage of concrete](https://calcbasis.com/calculations/mechanical/concrete-material/) | 12 | 1 |
+| [Prestressed concrete](https://calcbasis.com/calculations/mechanical/concrete-prestress/) | 49 | 1 |
+| [Tall concrete buildings](https://calcbasis.com/calculations/mechanical/concrete-tall/) | 16 | 2 |
+| [Precast and topped concrete](https://calcbasis.com/calculations/mechanical/concrete-precast/) | 21 | – |
+| [Concrete mix, durability and strength tests](https://calcbasis.com/calculations/mechanical/concrete-mix/) | 11 | 3 |
+| [Strengthening of concrete members](https://calcbasis.com/calculations/mechanical/concrete-strengthening/) | 21 | 1 |
+| [Concrete tank walls](https://calcbasis.com/calculations/mechanical/concrete-tanks/) | 7 | 2 |
+| [Concrete shells and silos](https://calcbasis.com/calculations/mechanical/concrete-shells/) | 16 | 1 |
+| [Formwork and shoring](https://calcbasis.com/calculations/mechanical/concrete-formwork/) | 5 | – |
+| [Concrete in a fire](https://calcbasis.com/calculations/mechanical/concrete-fire/) | 8 | 5 |
+| [Analysis of concrete beams and frames](https://calcbasis.com/calculations/mechanical/concrete-analysis/) | 20 | 2 |
+| [Concrete beams in bending](https://calcbasis.com/calculations/mechanical/concrete-bending/) | 21 | 5 |
+| [Concrete beams in shear](https://calcbasis.com/calculations/mechanical/concrete-shear/) | 19 | – |
+| [Concrete beams in torsion](https://calcbasis.com/calculations/mechanical/concrete-torsion/) | 10 | – |
+| [Cracks and deflection of concrete beams](https://calcbasis.com/calculations/mechanical/concrete-cracks/) | 13 | – |
+| [Concrete frames in earthquakes](https://calcbasis.com/calculations/mechanical/concrete-seismic/) | 26 | 4 |
+| [Concrete slabs](https://calcbasis.com/calculations/mechanical/concrete-slabs/) | 37 | 5 |
+| [Punching of concrete slabs](https://calcbasis.com/calculations/mechanical/concrete-punching/) | 14 | – |
+| [Concrete columns](https://calcbasis.com/calculations/mechanical/concrete-columns/) | 41 | 3 |
+| [Concrete walls and coupling beams](https://calcbasis.com/calculations/mechanical/concrete-walls/) | 50 | 2 |
+| [Concrete joints, corbels and bars](https://calcbasis.com/calculations/mechanical/concrete-joints/) | 33 | 1 |
 
 Reinforced concrete beams, slabs, columns and walls to GB/T 50010-2010 (2024 edition): the flange width of T-beams, bending of rectangular, T- and
 I-sections, the limit depth of the compressed zone, number and gaps of the bars, side bars, shear and stirrups, hanger
@@ -445,55 +451,65 @@ Mix design and cube tests, strengthening with concrete, steel plates and carbon 
 </details>
 
 <details>
-<summary><b>🌬️ Loads</b> · 7 open, more being checked</summary>
+<summary><b>🌬️ Loads</b> · 259 open, 73 hosted</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Design basis, dead and live loads](https://calcbasis.com/calculations/mechanical/load-basis/) | 2 |
-| [Wind loads to ASCE 7](https://calcbasis.com/calculations/mechanical/wind-asce/) | 2 |
-| [Wind actions to EN 1991-1-4](https://calcbasis.com/calculations/mechanical/wind-eurocode/) | 1 |
-| [Wind loads to GB 50009](https://calcbasis.com/calculations/mechanical/wind-gb/) | 2 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Design basis, dead and live loads](https://calcbasis.com/calculations/mechanical/load-basis/) | 44 | 5 |
+| [Accidental actions and construction loads](https://calcbasis.com/calculations/mechanical/load-accidental/) | 12 | 2 |
+| [Structural dynamics and impact](https://calcbasis.com/calculations/mechanical/load-dynamics/) | 9 | 3 |
+| [Petrochemical structure loads to GB 51006](https://calcbasis.com/calculations/mechanical/load-petro-gb/) | 10 | – |
+| [Wind loads to ASCE 7](https://calcbasis.com/calculations/mechanical/wind-asce/) | 20 | 12 |
+| [Wind actions to EN 1991-1-4](https://calcbasis.com/calculations/mechanical/wind-eurocode/) | 31 | 14 |
+| [Wind loads to GB 50009](https://calcbasis.com/calculations/mechanical/wind-gb/) | 19 | 11 |
+| [Snow and ice loads to ASCE 7-02](https://calcbasis.com/calculations/mechanical/snow-asce/) | 9 | 1 |
+| [Snow loads to EN 1991-1-3](https://calcbasis.com/calculations/mechanical/snow-eurocode/) | 11 | – |
+| [Snow and ice loads to GB 50009 and GB 50135](https://calcbasis.com/calculations/mechanical/snow-gb/) | 6 | – |
+| [Earthquake loads to ASCE 7-02](https://calcbasis.com/calculations/mechanical/seismic-asce/) | 32 | 11 |
+| [Seismic actions to EN 1998-1](https://calcbasis.com/calculations/mechanical/seismic-eurocode/) | 18 | 3 |
+| [Seismic action to GB 50011 and GB 55002](https://calcbasis.com/calculations/mechanical/seismic-gb/) | 25 | 5 |
+| [Loads to other national codes (Canada, India, Japan, Australia)](https://calcbasis.com/calculations/mechanical/load-india/) | 13 | 6 |
 
-Return periods and probability of exceedance, wind exposure and velocity pressure in the American, European
-and Chinese codes. Snow, seismic and imposed loads follow.
+Return periods, dead, imposed, wind, snow, ice and earthquake loads in the American, European and Chinese codes,
+with some Canadian, Indian, Japanese and Australian rules, and impact, accidental and construction loads.
 
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 411 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 411 open, 159 hosted, more being added</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Fits, tolerances and dimension chains](https://calcbasis.com/calculations/mechanical/fits-tolerances/) | 10 |
-| [Interference fits](https://calcbasis.com/calculations/mechanical/interference-fits/) | 12 |
-| [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 36 |
-| [Critical speeds and shaft vibration](https://calcbasis.com/calculations/mechanical/shaft-vibration/) | 10 |
-| [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 30 |
-| [Contact stress and lubrication](https://calcbasis.com/calculations/mechanical/contact-lubrication/) | 16 |
-| [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 35 |
-| [Linear guides](https://calcbasis.com/calculations/mechanical/linear-motion/) | 4 |
-| [Plain bearings](https://calcbasis.com/calculations/mechanical/plain-bearings/) | 15 |
-| [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 40 |
-| [Gear measurement](https://calcbasis.com/calculations/mechanical/gear-measurement/) | 5 |
-| [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 15 |
-| [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 10 |
-| [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 19 |
-| [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 11 |
-| [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 41 |
-| [Vibration isolation and buffers](https://calcbasis.com/calculations/mechanical/isolation-buffers/) | 6 |
-| [Shaft couplings and universal joints](https://calcbasis.com/calculations/mechanical/couplings/) | 13 |
-| [Wire ropes, drums and tackles](https://calcbasis.com/calculations/mechanical/ropes-hoists/) | 8 |
-| [Adhesive joints](https://calcbasis.com/calculations/mechanical/bonded-joints/) | 4 |
-| [Snap-fits and joints in plastic parts](https://calcbasis.com/calculations/mechanical/plastic-joints/) | 7 |
-| [Seals and packings](https://calcbasis.com/calculations/mechanical/seals/) | 8 |
-| [Clutches and brakes](https://calcbasis.com/calculations/mechanical/clutches-brakes/) | 22 |
-| [Flywheels and drive selection](https://calcbasis.com/calculations/mechanical/drive-selection/) | 13 |
-| [Cams](https://calcbasis.com/calculations/mechanical/cams/) | 11 |
-| [Linkages, indexing and clamping](https://calcbasis.com/calculations/mechanical/linkages/) | 10 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Fits, tolerances and dimension chains](https://calcbasis.com/calculations/mechanical/fits-tolerances/) | 10 | 14 |
+| [Interference fits](https://calcbasis.com/calculations/mechanical/interference-fits/) | 12 | 1 |
+| [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 36 | 25 |
+| [Critical speeds and shaft vibration](https://calcbasis.com/calculations/mechanical/shaft-vibration/) | 10 | 1 |
+| [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 30 | 12 |
+| [Contact stress and lubrication](https://calcbasis.com/calculations/mechanical/contact-lubrication/) | 16 | – |
+| [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 35 | 14 |
+| [Linear guides](https://calcbasis.com/calculations/mechanical/linear-motion/) | 4 | 4 |
+| [Plain bearings](https://calcbasis.com/calculations/mechanical/plain-bearings/) | 15 | 12 |
+| [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 40 | 27 |
+| [Gear measurement](https://calcbasis.com/calculations/mechanical/gear-measurement/) | 5 | – |
+| [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 15 | 1 |
+| [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 10 | 9 |
+| [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 19 | 9 |
+| [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 11 | 5 |
+| [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 41 | 12 |
+| [Vibration isolation and buffers](https://calcbasis.com/calculations/mechanical/isolation-buffers/) | 6 | – |
+| [Shaft couplings and universal joints](https://calcbasis.com/calculations/mechanical/couplings/) | 13 | 1 |
+| [Wire ropes, drums and tackles](https://calcbasis.com/calculations/mechanical/ropes-hoists/) | 8 | 8 |
+| [Adhesive joints](https://calcbasis.com/calculations/mechanical/bonded-joints/) | 4 | – |
+| [Snap-fits and joints in plastic parts](https://calcbasis.com/calculations/mechanical/plastic-joints/) | 7 | – |
+| [Seals and packings](https://calcbasis.com/calculations/mechanical/seals/) | 8 | 3 |
+| [Clutches and brakes](https://calcbasis.com/calculations/mechanical/clutches-brakes/) | 22 | – |
+| [Flywheels and drive selection](https://calcbasis.com/calculations/mechanical/drive-selection/) | 13 | – |
+| [Cams](https://calcbasis.com/calculations/mechanical/cams/) | 11 | 1 |
+| [Linkages, indexing and clamping](https://calcbasis.com/calculations/mechanical/linkages/) | 10 | – |
 
 Clearance and interference of a fit, also at operating temperature, worst-case and statistical tolerance chains,
 press and shrink fits, shafts in torsion and bending, their deflection, fatigue strength and critical speeds, parallel
@@ -508,25 +524,25 @@ and disc springs follow.
 </details>
 
 <details>
-<summary><b>💧 Hydraulics and pneumatics</b> · 277 open, more being added</summary>
+<summary><b>💧 Hydraulics and pneumatics</b> · 277 open, 18 hosted, more being added</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Fluid power basics](https://calcbasis.com/calculations/mechanical/fluid-power-basics/) | 19 |
-| [Hydraulic pumps and motors](https://calcbasis.com/calculations/mechanical/hydraulic-pumps-motors/) | 38 |
-| [Hydraulic cylinders](https://calcbasis.com/calculations/mechanical/hydraulic-cylinders/) | 39 |
-| [Hydraulic valves, orifices and leakage](https://calcbasis.com/calculations/mechanical/hydraulic-valves-leakage/) | 46 |
-| [Hydraulic filters](https://calcbasis.com/calculations/mechanical/hydraulic-filters/) | 10 |
-| [Hydraulic lines and hoses](https://calcbasis.com/calculations/mechanical/hydraulic-lines/) | 14 |
-| [Hydraulic accumulators](https://calcbasis.com/calculations/mechanical/hydraulic-accumulators/) | 17 |
-| [Heating and cooling of hydraulic systems](https://calcbasis.com/calculations/mechanical/hydraulic-heat-balance/) | 8 |
-| [Loads, pump flow and reservoir of hydraulic systems](https://calcbasis.com/calculations/mechanical/hydraulic-system-sizing/) | 16 |
-| [Pressure build-up and dynamics of hydraulic drives](https://calcbasis.com/calculations/mechanical/hydraulic-dynamics/) | 17 |
-| [Pneumatics](https://calcbasis.com/calculations/mechanical/pneumatics/) | 14 |
-| [Compressed air supply and flow](https://calcbasis.com/calculations/mechanical/compressed-air/) | 29 |
-| [Vacuum handling](https://calcbasis.com/calculations/mechanical/vacuum-handling/) | 10 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Fluid power basics](https://calcbasis.com/calculations/mechanical/fluid-power-basics/) | 19 | – |
+| [Hydraulic pumps and motors](https://calcbasis.com/calculations/mechanical/hydraulic-pumps-motors/) | 38 | 2 |
+| [Hydraulic cylinders](https://calcbasis.com/calculations/mechanical/hydraulic-cylinders/) | 39 | 5 |
+| [Hydraulic valves, orifices and leakage](https://calcbasis.com/calculations/mechanical/hydraulic-valves-leakage/) | 46 | 4 |
+| [Hydraulic filters](https://calcbasis.com/calculations/mechanical/hydraulic-filters/) | 10 | – |
+| [Hydraulic lines and hoses](https://calcbasis.com/calculations/mechanical/hydraulic-lines/) | 14 | – |
+| [Hydraulic accumulators](https://calcbasis.com/calculations/mechanical/hydraulic-accumulators/) | 17 | 1 |
+| [Heating and cooling of hydraulic systems](https://calcbasis.com/calculations/mechanical/hydraulic-heat-balance/) | 8 | – |
+| [Loads, pump flow and reservoir of hydraulic systems](https://calcbasis.com/calculations/mechanical/hydraulic-system-sizing/) | 16 | – |
+| [Pressure build-up and dynamics of hydraulic drives](https://calcbasis.com/calculations/mechanical/hydraulic-dynamics/) | 17 | 5 |
+| [Pneumatics](https://calcbasis.com/calculations/mechanical/pneumatics/) | 14 | 1 |
+| [Compressed air supply and flow](https://calcbasis.com/calculations/mechanical/compressed-air/) | 29 | – |
+| [Vacuum handling](https://calcbasis.com/calculations/mechanical/vacuum-handling/) | 10 | – |
 
 Hydraulic power, size, true displacement from a test, flow, flow ripple, piston motion, noise, torque, friction losses
 and efficiency of pumps and motors, the load on gears and bearings of gear pumps, the pv value of pistons and slippers,
@@ -566,23 +582,23 @@ complete circuits follow.
 </details>
 
 <details>
-<summary><b>🧪 Process vessel sizing</b> · 96 open, more being added</summary>
+<summary><b>🧪 Process vessel sizing</b> · 96 open, 9 hosted, more being added</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Settling and gas velocity](https://calcbasis.com/calculations/mechanical/separation-basics/) | 10 |
-| [Gas-liquid separators](https://calcbasis.com/calculations/mechanical/gas-liquid-separators/) | 18 |
-| [Liquid-liquid separators](https://calcbasis.com/calculations/mechanical/liquid-liquid-separators/) | 11 |
-| [Mixing and agitators](https://calcbasis.com/calculations/mechanical/mixing-agitators/) | 14 |
-| [Cyclones](https://calcbasis.com/calculations/mechanical/cyclones/) | 4 |
-| [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 6 |
-| [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 8 |
-| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 8 |
-| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 7 |
-| [Distillation and absorption stages](https://calcbasis.com/calculations/mechanical/distillation-absorption/) | 4 |
-| [Settling, centrifuges and filters](https://calcbasis.com/calculations/mechanical/settling-filtration/) | 6 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Settling and gas velocity](https://calcbasis.com/calculations/mechanical/separation-basics/) | 10 | – |
+| [Gas-liquid separators](https://calcbasis.com/calculations/mechanical/gas-liquid-separators/) | 18 | 3 |
+| [Liquid-liquid separators](https://calcbasis.com/calculations/mechanical/liquid-liquid-separators/) | 11 | 4 |
+| [Mixing and agitators](https://calcbasis.com/calculations/mechanical/mixing-agitators/) | 14 | – |
+| [Cyclones](https://calcbasis.com/calculations/mechanical/cyclones/) | 4 | – |
+| [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 6 | – |
+| [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 8 | – |
+| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 8 | 1 |
+| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 7 | 1 |
+| [Distillation and absorption stages](https://calcbasis.com/calculations/mechanical/distillation-absorption/) | 4 | – |
+| [Settling, centrifuges and filters](https://calcbasis.com/calculations/mechanical/settling-filtration/) | 6 | – |
 
 Settling velocity and size distribution of droplets, the Souders-Brown gas velocity, vertical, horizontal and double-barrel gas-liquid
 separators with their height, nozzles, inlet devices, level settings and residence time, proportions of vessels, mist
@@ -597,17 +613,17 @@ basins, thickeners, centrifuges, bag filters and cake filtration with its test.
 </details>
 
 <details>
-<summary><b>💧 Evaporation, crystallization, drying and extraction</b> · 134 open, more being added</summary>
+<summary><b>💧 Evaporation, crystallization, drying and extraction</b> · 134 open, 19 hosted, more being added</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Humid air](https://calcbasis.com/calculations/mechanical/humid-air/) | 7 |
-| [Evaporators](https://calcbasis.com/calculations/mechanical/evaporators/) | 35 |
-| [Crystallization](https://calcbasis.com/calculations/mechanical/crystallization/) | 21 |
-| [Drying](https://calcbasis.com/calculations/mechanical/drying/) | 47 |
-| [Extraction and leaching](https://calcbasis.com/calculations/mechanical/extraction-leaching/) | 24 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Humid air](https://calcbasis.com/calculations/mechanical/humid-air/) | 7 | – |
+| [Evaporators](https://calcbasis.com/calculations/mechanical/evaporators/) | 35 | 8 |
+| [Crystallization](https://calcbasis.com/calculations/mechanical/crystallization/) | 21 | 3 |
+| [Drying](https://calcbasis.com/calculations/mechanical/drying/) | 47 | 3 |
+| [Extraction and leaching](https://calcbasis.com/calculations/mechanical/extraction-leaching/) | 24 | 5 |
 
 Humid air: state from two properties, heating, cooling with condensation, mixing, evaporative cooling and
 humidification, and the vapour pressure of water. Evaporators: properties of seawater and of salt brine,
@@ -825,7 +841,7 @@ Timber follows.
 </details>
 
 <details>
-<summary><b>🛠️ Machining and manufacturing</b> · 81 open, more being added</summary>
+<summary><b>🛠️ Machining and manufacturing</b> · 114 open, more being added</summary>
 
 <br>
 
@@ -842,6 +858,12 @@ Timber follows.
 | [Machine tools, locating and clamping](https://calcbasis.com/calculations/mechanical/machine-tools-fixtures/) | 12 |
 | [Blanking, punching and shearing](https://calcbasis.com/calculations/mechanical/blanking-punching/) | 9 |
 | [Sheet metal bending](https://calcbasis.com/calculations/mechanical/sheet-bending/) | 6 |
+| [Deep drawing and hole flanging](https://calcbasis.com/calculations/mechanical/deep-drawing/) | 7 |
+| [Sheet metal strain and forming limits](https://calcbasis.com/calculations/mechanical/sheet-strain-limits/) | 4 |
+| [Plate rolling and tube bending](https://calcbasis.com/calculations/mechanical/plate-rolling-tube-bending/) | 5 |
+| [Forging and upsetting](https://calcbasis.com/calculations/mechanical/forging/) | 7 |
+| [Rolling, extrusion and wire drawing](https://calcbasis.com/calculations/mechanical/rolling-extrusion-drawing/) | 6 |
+| [Powder metallurgy](https://calcbasis.com/calculations/mechanical/powder-metallurgy/) | 4 |
 
 Spindle speed, feed and removal rate, torque and power against the limits of a spindle. Chip ratio and shear angle,
 Merchant's circle, cutting force from shear strength or hardness and from the specific cutting force. Cutting
@@ -852,7 +874,9 @@ mills. Drilling torque, thrust and time, tap drills, thread infeed, measurement 
 and dividing heads. Grinding: chip thickness, time, power, bursting speed. Spark erosion, electrochemical machining,
 water jets, laser cutting and profile cutting. Tool tip stiffness, chatter limit, feed axis torque, locating errors,
 clamping force of chucks and fixtures. Blanking and shearing force, clearance, strip layout, punch strength. Press brake
-force, K-factor, flat length, springback, minimum bend radius.
+force, K-factor, flat length, springback, minimum bend radius. Blank size, force and number of draws in deep drawing,
+hole flanging, forming limits, three-roll plate bending, tube bending. Upsetting and die forging force, hammer blows, flat
+rolling, extrusion, wire drawing. Powder compaction, sintering shrinkage, porosity.
 
 </details>
 
@@ -1063,6 +1087,25 @@ flowchart LR
 - **Review status is explicit.** Each result says whether the calculation has had a formal engineering review.
   Today all are `community_verification`: verified by their cases and by reports, not signed off.
 
+## Tell us what is wrong or missing
+
+Tests catch many mistakes, but not all of them. An engineer who compares a result with a textbook, a spreadsheet
+or a finished job sees things that tests do not. That is the help this project needs most.
+
+| What you noticed | What to do |
+| --- | --- |
+| **A result looks wrong**: the number, the formula, the source or a limit | [Report a wrong result](https://github.com/CalcBasis/calcbasis/issues/new?template=calculation-error.yml) |
+| **A calculation is missing** | [Ask for it](https://github.com/CalcBasis/calcbasis/issues/new?template=missing-calculation.yml). Requests help decide what gets built next. |
+| **Something is hard to use**, or you have a question | [Tell us or ask](https://github.com/CalcBasis/calcbasis/issues/new?template=feedback.yml) |
+| **You are working with an agent** | Say: *"That result looks wrong. Report it to CalcBasis."* No GitHub account needed, and your inputs are attached only if you agree. |
+
+You do not have to be sure, and a rough "I expected about 40" is enough to start. Every report is checked against
+the source. A confirmed error is fixed, gets a new verification case so that it does not come back, and goes into
+the [public errata](ERRATA.md) with credit to you if you want it.
+
+Good things to try: a worked example from your textbook, the same case in two design codes, values right at the
+edge of a limit, and inputs that make no sense and should be refused.
+
 ## Repository layout
 
 | Path | What |
@@ -1080,18 +1123,13 @@ flowchart LR
 
 ## Contributing
 
-Corrections are very welcome, especially reports of calculation errors. The value of CalcBasis is that its
-results can be trusted, so the rules are strict on purpose:
+Reports are the contribution that helps most, see [above](#tell-us-what-is-wrong-or-missing). They need no
+paperwork.
 
-1. **Report an error** with the *Calculation error* issue template, or ask your agent to use `report_issue`.
-   Give the calculation id and version, the inputs with units, what you got, what you expected and where the
-   expected value comes from.
-2. **Change or add a calculation** with verification cases, cited sources, a reason for every default, a
-   declared applicability range, and a changelog entry. Standards are cited and restated in our own words;
-   their text and tables are never copied.
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Contributors sign the
-[CLA](CLA.md) (a draft, not yet reviewed by a lawyer).
+To change or add a calculation, bring verification cases, cited sources, a reason for every default, a declared
+applicability range and a changelog entry. Standards are cited and restated in our own words; their text and
+tables are never copied. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Code
+contributors sign the [CLA](CLA.md) (a draft, not yet reviewed by a lawyer).
 
 ## Open core and license
 

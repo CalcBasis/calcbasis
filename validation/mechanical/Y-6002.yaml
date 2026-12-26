@@ -1,0 +1,164 @@
+calculation: mechanical/Y-6002
+cases:
+- id: Y-6002-V1
+  title: Sliding all over
+  kind: cross_check
+  source: Block of the NPTEL example at half the friction. The pressure is followed from the edge to the middle
+    in 40000 steps with friction min(μ·p; k).
+  inputs:
+    width: 142.857142857143 mm
+    height: 28 mm
+    length: 30 mm
+    flow_stress: 244 MPa
+    friction: 0.1
+  expect:
+    no_warnings: true
+    results:
+      edge_pressure:
+        value: 281.746931
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 469.286447
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 367.577451
+        unit: MPa
+        rel_tol: 1.0e-06
+      force:
+        value: 1575.33193
+        unit: kN
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 1.30463693
+        unit: '1'
+        rel_tol: 1.0e-06
+      sticking_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-6002-V2
+  title: Sticking in the middle
+  kind: cross_check
+  source: The pressure is followed from the edge to the middle in 40000 steps with friction min(μ·p; k).
+  inputs:
+    width: 100 mm
+    height: 10 mm
+    length: 500 mm
+    flow_stress: 80 MPa
+    friction: 0.25
+  expect:
+    no_warnings: true
+    results:
+      edge_pressure:
+        value: 92.3760431
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 518.571914
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 291.111008
+        unit: MPa
+        rel_tol: 1.0e-06
+      force:
+        value: 14555.5504
+        unit: kN
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 3.1513691
+        unit: '1'
+        rel_tol: 1.0e-06
+      sticking_width:
+        value: 72.2741128
+        unit: mm
+        rel_tol: 1.0e-05
+- id: Y-6002-V3
+  title: Sticking all over
+  kind: hand_calculation
+  source: 'μ = 0.6: a straight hill, peak 1 + b/(2h) and mean 1 + b/(4h) times Y''.'
+  inputs:
+    width: 80 mm
+    height: 10 mm
+    length: 200 mm
+    flow_stress: 80 MPa
+    friction: 0.6
+  expect:
+    no_warnings: true
+    results:
+      peak_pressure:
+        value: 461.880215
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 277.128129
+        unit: MPa
+        rel_tol: 1.0e-06
+      sticking_width:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6002-B1
+  title: No friction
+  kind: boundary
+  source: The same pressure everywhere.
+  inputs:
+    width: 80 mm
+    height: 80 mm
+    length: 200 mm
+    flow_stress: 80 MPa
+    friction: 0
+  expect:
+    no_warnings: true
+    results:
+      peak_pressure:
+        value: 92.3760431
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 92.3760431
+        unit: MPa
+        rel_tol: 1.0e-06
+      force:
+        value: 1478.01669
+        unit: kN
+        rel_tol: 1.0e-06
+      sticking_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-6002-V4
+  title: Higher than wide
+  kind: hand_calculation
+  source: No friction, 50 mm wide and 60 mm high.
+  inputs:
+    width: 50 mm
+    height: 60 mm
+    length: 200 mm
+    flow_stress: 80 MPa
+    friction: 0
+  expect:
+    warnings:
+    - high_block
+    results:
+      force:
+        value: 923.760431
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-6002-R1
+  title: No height
+  kind: reject
+  source: Height zero.
+  inputs:
+    width: 80 mm
+    height: 0 mm
+    length: 200 mm
+    flow_stress: 80 MPa
+    friction: 0.1
+  expect_error: out_of_scope

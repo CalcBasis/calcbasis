@@ -1,0 +1,119 @@
+calculation: mechanical/Y-5505
+cases:
+- id: Y-5505-V1
+  title: Two diameters
+  kind: hand_calculation
+  source: Outside 100/125, inside 100/75 of 3 mm.
+  inputs:
+    outside_diameter: 50 mm
+    wall: 3 mm
+    bend_radius: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      outer_wall:
+        value: 2.4
+        unit: mm
+        rel_tol: 1.0e-06
+      inner_wall:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thinning:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-06
+      thickening:
+        value: 33.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      outer_strain:
+        value: 25.0
+        unit: percent
+        rel_tol: 1.0e-06
+      bend_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5505-V2
+  title: Shifted neutral line and required wall
+  kind: hand_calculation
+  source: 'Neutral line at 95 mm: outside 95/125; for 2.5 mm order 2.5·125/95.'
+  inputs:
+    outside_diameter: 50 mm
+    wall: 3 mm
+    bend_radius: 100 mm
+    neutral_shift: 5 mm
+    required_wall: 2.5 mm
+  expect:
+    warnings:
+    - wall_too_thin
+    results:
+      outer_wall:
+        value: 2.28
+        unit: mm
+        rel_tol: 1.0e-06
+      inner_wall:
+        value: 3.8
+        unit: mm
+        rel_tol: 1.0e-06
+      order_wall:
+        value: 3.28947368
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_strain:
+        value: 31.5789474
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5505-B1
+  title: Bend of 1.5 diameters
+  kind: boundary
+  source: 'The last ratio without a remark: 75/100 and 75/50.'
+  inputs:
+    outside_diameter: 50 mm
+    wall: 3 mm
+    bend_radius: 75 mm
+  expect:
+    no_warnings: true
+    results:
+      outer_wall:
+        value: 2.25
+        unit: mm
+        rel_tol: 1.0e-06
+      inner_wall:
+        value: 4.5
+        unit: mm
+        rel_tol: 1.0e-06
+      thinning:
+        value: 25.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5505-V3
+  title: One diameter
+  kind: hand_calculation
+  source: 50/75 of the wall is left outside.
+  inputs:
+    outside_diameter: 50 mm
+    wall: 3 mm
+    bend_radius: 50 mm
+  expect:
+    warnings:
+    - tight_bend
+    results:
+      outer_wall:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      inner_wall:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5505-R1
+  title: No inside radius
+  kind: reject
+  source: Radius of half the diameter.
+  inputs:
+    outside_diameter: 50 mm
+    wall: 3 mm
+    bend_radius: 25 mm
+  expect_error: out_of_scope

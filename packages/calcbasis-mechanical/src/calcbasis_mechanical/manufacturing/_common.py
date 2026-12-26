@@ -443,3 +443,203 @@ def k_factor(ratio: float) -> float:
     """K-factor for air forming from inside radius over thickness."""
     least = (4.0 - math.pi) / math.pi
     return min(0.5, least + (0.5 - least) / 3.0 * ratio)
+
+
+def _basra(title: str, section: str, path: str, note: str) -> Source:
+    return Source(
+        title=title,
+        publisher="University of Basrah",
+        license_status="method_cited",
+        section=section,
+        url="https://faculty.uobasrah.edu.iq/uploads/" + path,
+        note=note,
+    )
+
+
+BASRA_ROLL = _basra(
+    "Lecture notes on metal forming: rolling",
+    "Flat rolling, examples 1 to 3",
+    "1628879643.pdf",
+    "Read as extracted text for draft, contact length, force, torque and power. The examples are used as verification "
+    "cases.",
+)
+BASRA_EXTRUSION = _basra(
+    "Lecture notes on metal forming: extrusion",
+    "Johnson equation, die shape factor, examples 4, 6 and 7",
+    "1628879714.pdf",
+    "Read as extracted text for the extrusion strain, the friction term 2·L/D and the shape factor with exponent "
+    "2.25. The examples are used as verification cases.",
+)
+BASRA_WIRE = _basra(
+    "Lecture notes on metal forming: wire and bar drawing",
+    "Draw stress with friction and redundant work, examples 10 and 12",
+    "1628879751.pdf",
+    "Read as extracted text. The examples are used as verification cases.",
+)
+BASRA_CUP = _basra(
+    "Lecture notes on sheet metal working: deep drawing",
+    "Drawing force, holding force, feasibility, examples 24 and 25",
+    "teaching/1628880338.pdf",
+    "Read as extracted text. The examples are used as verification cases. The holding force is printed with π, not "
+    "π/4, in front of the squares of the diameters.",
+)
+
+
+def _sastra(module: int, lecture: int, section: str, note: str) -> Source:
+    return Source(
+        title=f"NPTEL course 112106153, Forming, module {module}, lecture {lecture}",
+        publisher="SASTRA University, NPTEL",
+        license_status="method_cited",
+        section=section,
+        url="https://archive.nptel.ac.in/content/storage2/courses/112106153/Module%20"
+        f"{module}/Lecture%20{lecture}/MF_Module_{module}_Lecture_{lecture}.pdf",
+        note=note,
+    )
+
+
+UPSET_NOTES = _sastra(
+    3,
+    2,
+    "Homogeneous upsetting, equation 8",
+    "Read on the page itself for the factor 1 + 0.4·μ·D/h. The final diameter in its example, 51.97 mm, does not "
+    "follow from constant volume, which gives 36.74 mm, so the example is not used.",
+)
+PLANE_NOTES = _sastra(
+    3,
+    3,
+    "Plane strain upsetting, equations 9 to 13",
+    "Read on the page itself for the pressure under sliding friction. The numbers of its example do not agree with "
+    "each other and are not used. The sticking zone was derived again here.",
+)
+DISC_NOTES = _sastra(
+    3,
+    4,
+    "Upsetting of a disc, equations 21 to 27 and the example",
+    "Read on the page itself for the pressure under sliding friction and its approximate mean. Part b of the example "
+    "is used as a verification case. The sticking zone was derived again here.",
+)
+SASTRA_ROLL = Source(
+    title="NPTEL course 112106153, Forming, module 4, lecture 3, quiz key",
+    publisher="SASTRA University, NPTEL",
+    license_status="method_cited",
+    section="Question 4",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112106153/Module%204/Lecture%203/"
+    "Module_4_Lecture_3_Quiz_Key.pdf",
+    note="Read for the largest draft and for the flow stress with the factor 2/√3 of plane strain. Its contact length, "
+    "17.32 mm, does not follow from its data (38.7 mm), so its force is not used.",
+)
+VSSUT = Source(
+    title="Lecture notes on metal forming",
+    publisher="Veer Surendra Sai University of Technology",
+    license_status="method_cited",
+    section="Forging load with the shape factor of Schey",
+    url="https://www.vssut.ac.in/lecture_notes/lecture1429093331.pdf",
+    note="Read as extracted text for the force as factor times flow stress times area and the three ranges of the factor.",
+)
+OPEN_UPSET = Source(
+    title="Upset forging",
+    publisher="The Open University, OpenLearn",
+    license_status="method_cited",
+    url="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/upset-forging",
+    note="Read for the limit of three bar diameters on the free length and for 2.5 as the usual practice.",
+)
+KEELER = Source(
+    title="Forming limit curves of hot rolled steel sheet, Metals 2024, 14(2), 168",
+    publisher="MDPI",
+    year=2024,
+    license_status="method_cited",
+    section="Equation 2 and table A1",
+    url="https://www.mdpi.com/2075-4701/14/2/168",
+    note="Read for the equation of Keeler, its range and measured values. Rows of the table are used as verification "
+    "cases.",
+)
+THREE_ROLL = Source(
+    title="Three-roll bending of steel plate: models for displacement and force",
+    publisher="PubMed Central, PMC7961704",
+    year=2021,
+    license_status="method_cited",
+    section="Equations 3 to 7 and 13, comparison with finite elements",
+    url="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7961704/",
+    note="Read as extracted text for the geometry of the rolls and the plastic moment. The printed equations for the "
+    "force contradict each other, so the balance of forces was derived again here.",
+)
+SJTU_DRAW = Source(
+    title="Lecture notes on sheet metal working",
+    publisher="Shanghai Jiao Tong University",
+    license_status="method_cited",
+    section="Deep drawing: draw ratios, clearance and radii",
+    url="https://cc.sjtu.edu.cn/Upload/20160219141416650.pdf",
+    note="Read as extracted text. The example of a cup of mild steel is used as a verification case.",
+)
+IITG = Source(
+    title="Lecture notes on metal forming processes",
+    publisher="Indian Institute of Technology Guwahati",
+    license_status="method_cited",
+    section="Deep drawing: plastic strain ratio; wire drawing: greatest reduction",
+    url="https://www.iitg.ac.in/engfac/ganu/public_html/Metal%20forming%20processes_full.pdf",
+    note="Read as extracted text for the mean and planar strain ratio and for the ideal limit of 0.632 in drawing.",
+)
+MILEK = Source(
+    title="Collar drawing of steel sheet with punches of different shape",
+    publisher="T. Milek",
+    year=2024,
+    license_status="method_cited",
+    section="Definition of the collar drawing coefficient",
+    url="https://yadda.icm.edu.pl/yadda/element/bwmeta1.element.baztech-fe486026-2439-4a6f-a1c9-c3f5995a1756/c/"
+    "Milek_2024.pdf",
+    note="Read as extracted text for the coefficient, hole diameter over mean collar diameter. The heights measured "
+    "there belong to another definition of the height and are not compared.",
+)
+AREA = _own("Equal surface before and after drawing", "The sheet keeps its thickness, so the middle surface is kept.")
+TUBE_WALL = _own("Strength of the cup wall", "The wall tears when its section reaches the tensile strength.")
+FLANGING = _own(
+    "Geometry of a flanged hole", "The middle line of the section keeps its length; the edge is only stretched."
+)
+VOLUME_KEPT = _own("Constant volume", "Metal is neither lost nor compressed; losses are added as given shares.")
+PLASTICITY = _own(
+    "Von Mises plasticity of thin sheet", "Plane stress, proportional straining and constant volume of the metal."
+)
+INSTABILITY = _own(
+    "Instability of a stretched sheet",
+    "Diffuse necking when both loads pass their maximum together (Swift), local necking when thinning outruns "
+    "hardening (Hill), with the flow curve K·εⁿ.",
+)
+FIT = _own("Least squares on logarithms", "Straight line through the logarithms of true stress and true strain.")
+ANISOTROPY = _own("Definition of the plastic strain ratio", "Mean over the plane of the sheet and its variation.")
+ROLL_BALANCE = _own(
+    "Balance of a plate on three rolls",
+    "Each side roll pushes along the line from the centre of the bend; its lever about the middle of the plate gives "
+    "the plastic moment.",
+)
+SPRING_PLATE = _own(
+    "Elastic recovery of a bent plate", "The plate is ideally plastic; the moment is taken off elastically."
+)
+TUBE_GEOMETRY = _own("Geometry of a bent tube", "Strains grow in proportion to the distance from the neutral axis.")
+TUBE_MOMENT = _own(
+    "Plastic bending of a round tube", "The whole section yields; friction of the pressure die is added."
+)
+SLAB = _own(
+    "Slab method",
+    "Balance of forces on a thin slice with friction at the tools, with the flow stress the same everywhere.",
+)
+IMPACT = _own("Impact of ram and anvil", "Momentum is kept; what is not left as motion goes into the forging.")
+BITE = _own("Bite of the rolls", "The friction at the first contact must draw the piece in against the roll pressure.")
+COMPACTION = _own("Balance of a slice of powder", "The friction at the wall is in proportion to the radial pressure.")
+MIXTURE = _own("Volumes add up", "Every component keeps its own density; pores make up the rest of the volume.")
+
+
+def mean_flow_stress(strength: float, exponent: float, strain: float) -> float:
+    """Mean of K·εⁿ from no strain to the strain given."""
+    return strength * strain**exponent / (1.0 + exponent)
+
+
+def spring_curvature(curvature: float, limit: float) -> float:
+    """Curvature left after unloading a plate; limit is the curvature at first yield."""
+    if curvature <= limit:
+        return 0.0
+    return curvature - limit * (1.5 - 0.5 * (limit / curvature) ** 2)
+
+
+def growth(x: float) -> float:
+    """(eˣ − 1)/x, also for small x."""
+    return math.expm1(x) / x if x else 1.0

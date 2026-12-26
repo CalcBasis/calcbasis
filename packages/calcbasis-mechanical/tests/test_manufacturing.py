@@ -185,3 +185,31 @@ def test_springback_is_undone_by_the_tool_for_the_finished_part():
         )
         assert part["final_radius"] == pytest.approx(radius, rel=1e-9)
         assert part["final_angle"] == pytest.approx(75, rel=1e-9)
+
+
+def test_drawn_cup_blank_keeps_the_surface_of_a_sharp_cup():
+    out = run("Y-5201", inside_diameter="79 mm", height="50 mm", thickness="1 mm", bottom_radius="0 mm")
+    mean = 80.0
+    assert out["blank_diameter"] == pytest.approx((mean**2 + 4 * mean * 49.5) ** 0.5, rel=1e-6)
+
+
+def test_thin_strip_and_disc_without_friction_carry_the_flow_stress():
+    data = {"height": "10 mm", "flow_stress": "200 MPa", "friction": 0}
+    disc = run("Y-6003", diameter="100 mm", **data)
+    strip = run("Y-6002", width="100 mm", length="1 m", **data)
+    assert disc["mean_pressure"] == pytest.approx(200, rel=1e-9)
+    assert strip["mean_pressure"] == pytest.approx(200 * 2 / 3**0.5, rel=1e-9)
+
+
+def test_greatest_draft_just_bites():
+    pass_ = {"entry_thickness": "20 mm", "roll_radius": "300 mm", "friction": 0.12}
+    limit = run("Y-6101", exit_thickness="18 mm", **pass_)["max_draft"]
+    out = run("Y-6101", exit_thickness=f"{20 - limit!r} mm", **pass_)
+    assert out["needed_friction"] == pytest.approx(0.12, rel=1e-6)
+
+
+def test_fitted_hardening_curve_gives_back_its_exponent():
+    points = [{"strain": f"{100 * x!r} %", "stress": f"{530 * x**0.21!r} MPa"} for x in (0.02, 0.05, 0.1, 0.18)]
+    out = run("Y-5404", data_kind="true", points=points)
+    assert out["hardening_exponent"] == pytest.approx(0.21, rel=1e-9)
+    assert out["strength_coefficient"] == pytest.approx(530, rel=1e-9)

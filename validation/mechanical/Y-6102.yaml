@@ -1,0 +1,180 @@
+calculation: mechanical/Y-6102
+cases:
+- id: Y-6102-V1
+  title: Strip of example 1
+  kind: published
+  source: 'University of Basrah, without the plane strain factor: 175.7 MPa, 1444 kN, 19.8 kN·m, 207 kW.'
+  inputs:
+    width: 300 mm
+    entry_thickness: 25 mm
+    exit_thickness: 22 mm
+    roll_radius: 250 mm
+    strength_coefficient: 275 MPa
+    hardening_exponent: 0.15
+    roll_speed: 50 rpm
+    plane_strain: 'no'
+  expect:
+    no_warnings: true
+    results:
+      mean_flow_stress:
+        value: 175.7
+        unit: MPa
+        rel_tol: 0.001
+      force:
+        value: 1444.25
+        unit: kN
+        rel_tol: 0.001
+      torque:
+        value: 19.8
+        unit: kN*m
+        rel_tol: 0.003
+      power:
+        value: 207.1
+        unit: kW
+        rel_tol: 0.002
+      contact_length:
+        value: 27.4
+        unit: mm
+        rel_tol: 0.001
+- id: Y-6102-V2
+  title: Strip of example 3 in inches
+  kind: published
+  source: 'University of Basrah: 12 in wide, 1 to 0.875 in, radius 10 in, K = 40000 psi: 1535.6 kN, 21.8 kN·m, 228.3
+    kW.'
+  inputs:
+    width: 12 inch
+    entry_thickness: 1 inch
+    exit_thickness: 0.875 inch
+    roll_radius: 10 inch
+    strength_coefficient: 40000 psi
+    hardening_exponent: 0.15
+    roll_speed: 50 rpm
+    plane_strain: 'no'
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 1535.6
+        unit: kN
+        rel_tol: 0.003
+      torque:
+        value: 21.8
+        unit: kN*m
+        rel_tol: 0.003
+      power:
+        value: 228.3
+        unit: kW
+        rel_tol: 0.003
+- id: Y-6102-V3
+  title: NPTEL quiz, flow stress with plane strain
+  kind: published
+  source: 'SASTRA, module 4: 177.87 MPa mean, 205.39 MPa with 2/√3.'
+  inputs:
+    width: 300 mm
+    entry_thickness: 30 mm
+    exit_thickness: 25 mm
+    roll_radius: 300 mm
+    strength_coefficient: 300 MPa
+    hardening_exponent: 0.2
+  expect:
+    no_warnings: true
+    results:
+      mean_flow_stress:
+        value: 177.87
+        unit: MPa
+        rel_tol: 0.001
+      mean_pressure:
+        value: 205.39
+        unit: MPa
+        rel_tol: 0.001
+      force:
+        value: 2386.41615
+        unit: kN
+        rel_tol: 0.001
+- id: Y-6102-V4
+  title: Friction and cold rolling lever
+  kind: cross_check
+  source: The mean flow stress is integrated; friction adds μ·L/(t_0 + t_1); lever 0.4.
+  inputs:
+    width: 300 mm
+    entry_thickness: 25 mm
+    exit_thickness: 22 mm
+    roll_radius: 250 mm
+    strength_coefficient: 275 MPa
+    hardening_exponent: 0.15
+    roll_speed: 50 rpm
+    friction: 0.12
+    arm_factor: 0.4
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 1782.80923
+        unit: kN
+        rel_tol: 1.0e-06
+      torque:
+        value: 19.5296966
+        unit: kN*m
+        rel_tol: 1.0e-06
+      power:
+        value: 204.514505
+        unit: kW
+        rel_tol: 1.0e-06
+      speed:
+        value: 78.5398163
+        unit: m/min
+        rel_tol: 1.0e-06
+- id: Y-6102-B1
+  title: Width of five contact lengths
+  kind: boundary
+  source: The last width without a remark on spreading.
+  inputs:
+    width: 100 mm
+    entry_thickness: 10 mm
+    exit_thickness: 8 mm
+    roll_radius: 200 mm
+    strength_coefficient: 100 MPa
+    hardening_exponent: 0
+  expect:
+    no_warnings: true
+    results:
+      contact_length:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      force:
+        value: 230.940108
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-6102-V5
+  title: Narrow bar
+  kind: hand_calculation
+  source: 60 mm wide with 20 mm of contact.
+  inputs:
+    width: 60 mm
+    entry_thickness: 10 mm
+    exit_thickness: 8 mm
+    roll_radius: 200 mm
+    strength_coefficient: 100 MPa
+    hardening_exponent: 0
+  expect:
+    warnings:
+    - spreads
+    results:
+      force:
+        value: 138.564065
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-6102-R1
+  title: No draft
+  kind: reject
+  source: Same thickness before and after.
+  inputs:
+    width: 300 mm
+    entry_thickness: 25 mm
+    exit_thickness: 25 mm
+    roll_radius: 250 mm
+    strength_coefficient: 275 MPa
+    hardening_exponent: 0.15
+    roll_speed: 50 rpm
+  expect_error: out_of_scope

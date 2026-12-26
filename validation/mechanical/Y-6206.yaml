@@ -1,0 +1,165 @@
+calculation: mechanical/Y-6206
+cases:
+- id: Y-6206-V1
+  title: Wire of example 10
+  kind: published
+  source: 'University of Basrah: 145.4 MPa, factor 1.15, 94.1 MPa, 295.6 N. The contact length is rounded there
+    from 0.97 to 1.0 mm, which makes 0.8 %.'
+  inputs:
+    entry_diameter: 2.5 mm
+    exit_diameter: 2 mm
+    die_angle: 15 deg
+    friction: 0.07
+    strength_coefficient: 205 MPa
+    hardening_exponent: 0.2
+  expect:
+    no_warnings: true
+    results:
+      strain:
+        value: 0.446
+        unit: '1'
+        rel_tol: 0.001
+      mean_flow_stress:
+        value: 145.4
+        unit: MPa
+        rel_tol: 0.001
+      redundancy:
+        value: 1.15
+        unit: '1'
+        rel_tol: 0.01
+      draw_stress:
+        value: 94.1
+        unit: MPa
+        rel_tol: 0.01
+      force:
+        value: 0.2956
+        unit: kN
+        rel_tol: 0.01
+- id: Y-6206-V2
+  title: Bar of example 12
+  kind: published
+  source: 'University of Basrah: 90 to 75 mm, 18°, 105 MPa, 1 m/min: 61.5 MPa, 271.7 kN, 4.53 kW.'
+  inputs:
+    entry_diameter: 90 mm
+    exit_diameter: 75 mm
+    die_angle: 18 deg
+    friction: 0.08
+    strength_coefficient: 105 MPa
+    hardening_exponent: 0
+    exit_speed: 1 m/min
+  expect:
+    no_warnings: true
+    results:
+      reduction:
+        value: 30.56
+        unit: percent
+        rel_tol: 0.001
+      redundancy:
+        value: 1.288
+        unit: '1'
+        rel_tol: 0.001
+      draw_stress:
+        value: 61.5
+        unit: MPa
+        rel_tol: 0.002
+      force:
+        value: 271.7
+        unit: kN
+        rel_tol: 0.002
+      power:
+        value: 4.53
+        unit: kW
+        rel_tol: 0.002
+- id: Y-6206-V3
+  title: Back stress and heat
+  kind: cross_check
+  source: The flow curve is integrated; back stress 40 MPa, 3.6 MJ/(m³·K).
+  inputs:
+    entry_diameter: 8 mm
+    exit_diameter: 7 mm
+    die_angle: 8 deg
+    friction: 0.05
+    strength_coefficient: 600 MPa
+    hardening_exponent: 0.25
+    back_stress: 40 MPa
+    heat_capacity: 3.6 MJ/(m**3*K)
+  expect:
+    no_warnings: true
+    results:
+      draw_stress:
+        value: 181.243511
+        unit: MPa
+        rel_tol: 1.0e-06
+      force:
+        value: 6.97506773
+        unit: kN
+        rel_tol: 1.0e-06
+      exit_flow_stress:
+        value: 431.324963
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_use:
+        value: 0.420201766
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 39.2343087
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: Y-6206-B1
+  title: Long contact
+  kind: boundary
+  source: 'A large reduction at a small angle: the factor stops at 1. The wire of hard metal nearly breaks.'
+  inputs:
+    entry_diameter: 10 mm
+    exit_diameter: 8 mm
+    die_angle: 4 deg
+    friction: 0.02
+    strength_coefficient: 400 MPa
+    hardening_exponent: 0
+  expect:
+    no_warnings: true
+    results:
+      redundancy:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      draw_stress:
+        value: 229.572464
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-6206-V4
+  title: Too much in one die
+  kind: hand_calculation
+  source: 10 to 6 mm with friction 0.1.
+  inputs:
+    entry_diameter: 10 mm
+    exit_diameter: 6 mm
+    die_angle: 8 deg
+    friction: 0.1
+    strength_coefficient: 400 MPa
+    hardening_exponent: 0
+  expect:
+    warnings:
+    - wire_breaks
+    results:
+      reduction:
+        value: 64.0
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_use:
+        value: 1.74859388
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6206-R1
+  title: Wire gets thicker
+  kind: reject
+  source: 2 mm to 2.5 mm.
+  inputs:
+    entry_diameter: 2 mm
+    exit_diameter: 2.5 mm
+    die_angle: 15 deg
+    friction: 0.07
+    strength_coefficient: 205 MPa
+    hardening_exponent: 0.2
+  expect_error: out_of_scope

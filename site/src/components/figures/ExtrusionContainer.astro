@@ -1,0 +1,14 @@
+---
+/** A ram pushes a billet out of a container through a conical die. Slots: F (ram force), D0 (billet), L (length), al (die angle), A1 (section of the bar). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 272" role="img" aria-label="A ram pushes a thick billet through a die. A long thin bar comes out.">
+  <Defs />
+  <path d="M70 48 H350 V116 H334 L300 78 H70 Z M70 232 H350 V164 H334 L300 202 H70 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M110 78 H300 L334 116 H440 V164 H334 L300 202 H110 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="36" y="80" width="74" height="120" fill="#dde3e6" stroke="#14232b" stroke-width="2" />
+  <path d="M30 140 H450" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" />{l.F && <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="4" y1="140" x2="34" y2="140" marker-end="url(#af)" /></g>}<g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="150" y1="80" x2="150" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M110 206 V262 M300 206 V262" /><line x1="112" y1="256" x2="298" y2="256" marker-start="url(#ah)" marker-end="url(#ah)" />{l.al && <><path d="M300 202 H250 M300 202 L262 244" stroke-dasharray="3 3" stroke-opacity="0" /><path d="M334 116 L380 167.4 M334 116 H396" stroke-opacity="0" /><path d="M300 78 H336 M334 116 L300 78" /><path d="M328.0 78.0 L328.0 78.8 L328.0 79.6 L327.9 80.4 L327.8 81.1 L327.7 81.9 L327.6 82.7 L327.5 83.5 L327.3 84.2 L327.1 85.0 L326.9 85.7 L326.7 86.5 L326.4 87.2 L326.2 88.0 L325.9 88.7 L325.6 89.4 L325.2 90.1 L324.9 90.8 L324.5 91.5 L324.1 92.2 L323.7 92.9 L323.3 93.5 L322.8 94.2 L322.4 94.8 L321.9 95.4 L321.4 96.1 L320.9 96.6 L320.4 97.2 L319.8 97.8 L319.2 98.3 L318.7 98.9" /></>}</g>
+  <g class="sym"><Sym s={l.F} x={6} y={130} /><Sym s={l.D0} x={158} y={132} /><Sym s={l.L} x={205} y={250} anchor="middle" /><Sym s={l.al} x={332} y={98} /><Sym s={l.A1} x={392} y={136} anchor="middle" /></g>
+  <g class="note"><text x="210" y="66" text-anchor="middle">container</text><text x="73" y="126" text-anchor="middle">ram</text></g>
+</svg>

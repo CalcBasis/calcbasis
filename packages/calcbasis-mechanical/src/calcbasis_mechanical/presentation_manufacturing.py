@@ -98,6 +98,54 @@ MANUFACTURING_GROUPS = {
             "springback, and the die opening with the shortest flange."
         ),
     },
+    "deep-drawing": {
+        "name": "Deep drawing and hole flanging",
+        "name_zh": "拉深与翻边",
+        "description": (
+            "Blank size of drawn cups, drawing and holding force, number of draws, punch and die sizes, "
+            "ears from the r-value, and the pilot hole of a flanged collar."
+        ),
+    },
+    "sheet-strain-limits": {
+        "name": "Sheet metal strain and forming limits",
+        "name_zh": "板材应变与成形极限",
+        "description": (
+            "Lowest point of the forming limit curve, necking strain of thin sheet, conversion between "
+            "engineering and true strain, and the hardening curve fitted to tensile test points."
+        ),
+    },
+    "plate-rolling-tube-bending": {
+        "name": "Plate rolling and tube bending",
+        "name_zh": "卷板与弯管",
+        "description": (
+            "Setting, springback, force and power of three-roll plate bending, wall thinning, torque and "
+            "cut length of bent tubes."
+        ),
+    },
+    "forging": {
+        "name": "Forging and upsetting",
+        "name_zh": "锻造与镦粗",
+        "description": (
+            "Upsetting force and work, pressure distribution with friction, heading stock, die forging "
+            "force, billet length and hammer blows."
+        ),
+    },
+    "rolling-extrusion-drawing": {
+        "name": "Rolling, extrusion and wire drawing",
+        "name_zh": "轧制、挤压与拉拔",
+        "description": (
+            "Bite, force, torque and power of flat rolling, pressure and force of extrusion, force, power "
+            "and number of dies of wire drawing."
+        ),
+    },
+    "powder-metallurgy": {
+        "name": "Powder metallurgy",
+        "name_zh": "粉末冶金",
+        "description": (
+            "Compaction force and fill depth, pressure loss at the die wall, sintering shrinkage with die "
+            "size, density and porosity."
+        ),
+    },
 }
 
 MANUFACTURING_SYMBOLS = {
@@ -109,6 +157,7 @@ MANUFACTURING_SYMBOLS = {
     "v_co": r"v_{co}",
     "K_ch": r"K_{ch}",
     "ΔU": r"\Delta U",
+    "Δh_max": r"\Delta h_{\max}",
 }
 
 MANUFACTURING = {
@@ -1387,6 +1436,505 @@ MANUFACTURING = {
             r"V = 8 t \text{ (nothing given)}, \quad V = \frac{R_w}{s}",
             r"R = s V",
             r"A_{min} = 0.7 V \text{ (standard)}, \quad A_{min} = 1.1 V \text{ (acute)}",
+        ],
+    },
+    "mechanical/Y-5201": {
+        "group": "deep-drawing",
+        "slug": "y-5201-drawn-cup-blank-diameter",
+        "featured_case": "Y-5201-V1",
+        "guidance": (
+            "Use this for the first blank of a round drawn part. Make a trial with a laser-cut blank "
+            "before the blanking die is built, because the metal does not keep its thickness everywhere."
+        ),
+        "formulas_latex": [
+            r"D = \sqrt{\frac{4 A}{\pi}}",
+            r"A = \frac{\pi c^2}{4} + 2 \pi \rho \left(\frac{\pi c}{4} + \rho\right) + \pi d_m s",
+            r"d_m = d_i + t, \quad \rho = r_p + \frac{t}{2}, \quad c = d_m - 2 \rho",
+        ],
+    },
+    "mechanical/Y-5203": {
+        "group": "deep-drawing",
+        "slug": "y-5203-deep-drawing-force",
+        "featured_case": "Y-5203-V1",
+        "guidance": (
+            "Use this to choose a press for the first draw and to see whether the cup can be drawn in one "
+            "step at all. Add the holding force if the press has only one slide."
+        ),
+        "formulas_latex": [
+            r"F = \pi D_p t \sigma_b \left(\frac{D_b}{D_p} - C\right)",
+            r"F_{max} = \pi (D_p + t) t \sigma_b, \quad u = \frac{F}{F_{max}}",
+            r"\beta = \frac{D_b}{D_p}, \quad r = 1 - \frac{D_p}{D_b}, \quad t_r = \frac{t}{D_b}",
+            r"W = (F + F_h) h",
+        ],
+    },
+    "mechanical/Y-5204": {
+        "group": "deep-drawing",
+        "slug": "y-5204-blank-holder-force",
+        "featured_case": "Y-5204-V1",
+        "guidance": (
+            "Use this as the first setting of the die cushion. Start there, go up when the rim wrinkles "
+            "and down when the bottom tears off."
+        ),
+        "formulas_latex": [
+            r"F_h = c Y \pi (D_b^2 - d_h^2), \quad d_h = D_p + 2.2 t + 2 R_d",
+            r"p_h = \frac{F_h}{A_h}, \quad A_h = \frac{\pi}{4} (D_b^2 - d_h^2)",
+            r"g = \frac{D_b - D_p}{t} \ge 5",
+            r"F_3 = \frac{F}{3}",
+        ],
+    },
+    "mechanical/Y-5206": {
+        "group": "deep-drawing",
+        "slug": "y-5206-number-of-draws",
+        "featured_case": "Y-5206-V1",
+        "guidance": (
+            "Use this to plan the steps of a deep cup. If the reserve is close to 1, add a draw or "
+            "anneal; a tool that works at its limit tears with every change of sheet."
+        ),
+        "formulas_latex": [
+            r"m = \frac{d}{D}",
+            r"m_1 m_2 \cdots m_n \le m",
+            r"k = \left(\frac{m}{m_1 \cdots m_n}\right)^{1/n}",
+            r"d_i = k m_i d_{i-1}, \quad d_0 = D",
+        ],
+    },
+    "mechanical/Y-5207": {
+        "group": "deep-drawing",
+        "slug": "y-5207-draw-die-clearance-radii",
+        "featured_case": "Y-5207-V1",
+        "guidance": (
+            "Use this for the first layout of punch and die. If the wall must be smooth and exact, plan "
+            "an extra sizing step with a clearance of one thickness."
+        ),
+        "formulas_latex": [
+            r"z = c_z t, \quad c_z = 1.0 \ldots 1.2",
+            r"D_d = D_p + 2 z",
+            r"R_d = c_d t, \quad c_d = 5 \ldots 10",
+            r"R_p = 0.7 R_d \ldots R_d",
+        ],
+    },
+    "mechanical/Y-5209": {
+        "group": "deep-drawing",
+        "slug": "y-5209-r-value-earing",
+        "featured_case": "Y-5209-V1",
+        "guidance": (
+            "Use this to compare coils for deep drawing. A high mean value allows a larger draw ratio, "
+            "and a planar value near zero saves trim allowance."
+        ),
+        "formulas_latex": [
+            r"r_m = \frac{r_0 + 2 r_{45} + r_{90}}{4}",
+            r"\Delta r = \frac{r_0 + r_{90} - 2 r_{45}}{2}",
+            r"r = \frac{\varepsilon_w}{\varepsilon_t}",
+        ],
+    },
+    "mechanical/Y-5301": {
+        "group": "deep-drawing",
+        "slug": "y-5301-hole-flanging-pilot-hole",
+        "featured_case": "Y-5301-V1",
+        "guidance": (
+            "Use this for collars that take a thread, a tube or a bearing. Flange against the punching "
+            "direction, so that the burr lies on the inside where the stretch is smaller."
+        ),
+        "formulas_latex": [
+            r"d_0 = D - 2 (H - r - t) - (\pi - 2) \left(r + \frac{t}{2}\right)",
+            r"k = \frac{d_0}{D}, \quad e = \frac{1}{k} - 1, \quad \varepsilon = \ln \frac{1}{k}",
+            r"t_1 = t \sqrt{k}",
+        ],
+    },
+    "mechanical/Y-5401": {
+        "group": "sheet-strain-limits",
+        "slug": "y-5401-forming-limit-flc0",
+        "featured_case": "Y-5401-V1",
+        "guidance": (
+            "Use this to judge circle grid measurements in a tryout when the mill gives no curve. Keep "
+            "about 10 points of strain in reserve for changes between coils."
+        ),
+        "formulas_latex": [
+            r"\mathrm{FLC}_0 = \ln \left(1 + \frac{23.3 + 14.13 t}{21} n\right)",
+            r"e_0 = e^{\mathrm{FLC}_0} - 1",
+            r"m = e_0 - e_1",
+        ],
+    },
+    "mechanical/Y-5402": {
+        "group": "sheet-strain-limits",
+        "slug": "y-5402-sheet-necking-strain",
+        "featured_case": "Y-5402-V1",
+        "guidance": (
+            "Use this to see how the strain path changes the limit of a sheet. In plane strain the limit "
+            "is smallest and equal to the hardening exponent, which is why parts split along flat, wide "
+            "walls."
+        ),
+        "formulas_latex": [
+            r"\alpha = \frac{2 \beta + 1}{2 + \beta}",
+            r"\varepsilon_{1d} = \frac{2 n (2 - \alpha)(1 - \alpha + \alpha^2)}{(1 + \alpha)(4 - 7 \alpha + 4 \alpha^2)}",
+            r"\varepsilon_d = 2 \varepsilon_{1d} \sqrt{\frac{1 + \beta + \beta^2}{3}}",
+            r"\varepsilon_{1l} = \frac{n}{1 + \beta}, \quad \beta \le 0",
+        ],
+    },
+    "mechanical/Y-5403": {
+        "group": "sheet-strain-limits",
+        "slug": "y-5403-true-engineering-strain-thickness",
+        "featured_case": "Y-5403-V1",
+        "guidance": (
+            "Use this to turn circle grid readings or tensile test data into true strains and to find the "
+            "thickness left in a formed part."
+        ),
+        "formulas_latex": [
+            r"\varepsilon = \ln (1 + e)",
+            r"\varepsilon_1 + \varepsilon_2 + \varepsilon_3 = 0",
+            r"t_1 = t e^{\varepsilon_3}, \quad r_t = 1 - e^{\varepsilon_3}",
+            r"\varepsilon_v = \frac{2}{\sqrt{3}} \sqrt{\varepsilon_1^2 + \varepsilon_1 \varepsilon_2 + \varepsilon_2^2}",
+            r"\sigma = s (1 + e_1)",
+        ],
+    },
+    "mechanical/Y-5404": {
+        "group": "sheet-strain-limits",
+        "slug": "y-5404-flow-curve-n-k",
+        "featured_case": "Y-5404-V1",
+        "guidance": (
+            "Use this to get n and K for the forming calculations when only a stress-strain curve is at "
+            "hand. Read six or more points spread evenly between a few percent and the greatest load."
+        ),
+        "formulas_latex": [
+            r"\sigma = K \varepsilon^n, \quad \ln \sigma = \ln K + n \ln \varepsilon",
+            r"\varepsilon = \ln (1 + e), \quad \sigma = s (1 + e)",
+            r"A_g = e^n - 1, \quad \sigma_b = K \left(\frac{n}{e}\right)^n",
+        ],
+    },
+    "mechanical/Y-5501": {
+        "group": "plate-rolling-tube-bending",
+        "slug": "y-5501-three-roll-setting-radius",
+        "featured_case": "Y-5501-V1",
+        "guidance": (
+            "Use this for the first setting of a plate roll and to see how far a plate opens after "
+            "rolling. Approach the radius in several passes and check it with a template."
+        ),
+        "formulas_latex": [
+            r"w = \frac{D_s}{2} + R_1 + t - \sqrt{\left(R_1 + t + \frac{D_s}{2}\right)^2 - \left(\frac{L}{2}\right)^2}",
+            r"\sin \theta = \frac{L}{2 (R_1 + t + D_s/2)}",
+            r"\frac{1}{\rho_f} = \frac{1}{\rho_1} - \frac{1}{R_e} \left(1.5 - 0.5 \left(\frac{\rho_1}{R_e}\right)^2\right), \quad \rho = R + \frac{t}{2}",
+            r"R_e = \frac{E t}{2 Y}",
+        ],
+    },
+    "mechanical/Y-5502": {
+        "group": "plate-rolling-tube-bending",
+        "slug": "y-5502-three-roll-force-power",
+        "featured_case": "Y-5502-V1",
+        "guidance": (
+            "Use this to see whether a plate roll can take a plate of given width and thickness. Compare "
+            "the top roll load with the rating of the machine at its smallest radius, because the load "
+            "grows as the radius shrinks."
+        ),
+        "formulas_latex": [
+            r"M = k_w \sigma_f \frac{b t^2}{4}",
+            r"\sin \theta = \frac{L}{2 (R_1 + t + D_s/2)}",
+            r"N = \frac{M}{(R_1 + t/2) \sin \theta}, \quad F = 2 N \cos \theta",
+            r"T = \frac{M}{R_1 + t/2} + \mu_b (F + 2 N), \quad P = \frac{T v}{\eta}",
+        ],
+    },
+    "mechanical/Y-5505": {
+        "group": "plate-rolling-tube-bending",
+        "slug": "y-5505-tube-bend-wall-thinning",
+        "featured_case": "Y-5505-V1",
+        "guidance": (
+            "Use this to choose the wall of a tube that is bent and then carries pressure. For bends "
+            "below two diameters ask the bender for measured values and order the next standard wall."
+        ),
+        "formulas_latex": [
+            r"t_o = t \frac{R - c}{R + D/2}",
+            r"t_i = t \frac{R - c}{R - D/2}",
+            r"e_o = \frac{D/2 + c}{R - c}",
+            r"t_{ord} = t_{req} \frac{R + D/2}{R - c}",
+        ],
+    },
+    "mechanical/Y-5506": {
+        "group": "plate-rolling-tube-bending",
+        "slug": "y-5506-tube-bending-torque",
+        "featured_case": "Y-5506-V1",
+        "guidance": (
+            "Use this to check whether a tube bender has enough torque for a tube. Without n and K the "
+            "yield strength alone is used, which is too low for soft steel and stainless tubes: add a "
+            "quarter or enter the flow curve."
+        ),
+        "formulas_latex": [
+            r"Z = \frac{D^3 - (D - 2 t)^3}{6}",
+            r"M = Z \sigma_m",
+            r"\sigma_m Z = \int K \left(\frac{y}{R}\right)^n y \, dA \ge Y Z",
+            r"T = M + \mu P \left(R + \frac{D}{2}\right)",
+        ],
+    },
+    "mechanical/Y-5508": {
+        "group": "plate-rolling-tube-bending",
+        "slug": "y-5508-tube-cut-length",
+        "featured_case": "Y-5508-V1",
+        "guidance": (
+            "Use this for cut lists of handrails, hydraulic lines and frames. Mark the starts of the "
+            "bends from the same end that rests against the stop of the bender."
+        ),
+        "formulas_latex": [
+            r"L = \sum s_i + (1 - s) \sum R_i \theta_i",
+            r"s_i = A_i - T_{i-1} - T_i, \quad T_i = R_i \tan \frac{\theta_i}{2}",
+        ],
+    },
+    "mechanical/Y-6001": {
+        "group": "forging",
+        "slug": "y-6001-upsetting-force-work",
+        "featured_case": "Y-6001-V1",
+        "guidance": (
+            "Use this to choose a press for upsetting or the first stage of a forging. The force rises "
+            "steeply near the end of the stroke, so check the lowest height the press has to reach."
+        ),
+        "formulas_latex": [
+            r"F = k_f \sigma_f A_1, \quad \sigma_f = K \varepsilon^n",
+            r"k_f = 1 + \frac{0.4 \mu D_1}{h_1}",
+            r"A_1 h_1 = A_0 h_0, \quad \varepsilon = \ln \frac{h_0}{h_1}",
+            r"W = \int_{h_1}^{h_0} F \, dh",
+        ],
+    },
+    "mechanical/Y-6002": {
+        "group": "forging",
+        "slug": "y-6002-plane-strain-forging-pressure",
+        "featured_case": "Y-6002-V1",
+        "guidance": (
+            "Use this to see how friction and a thin section drive the pressure up, for example in the "
+            "flash of a die or in flattening a bar. Halve the friction to see what better lubrication "
+            "brings."
+        ),
+        "formulas_latex": [
+            r"Y' = \frac{2 \sigma_f}{\sqrt{3}}",
+            r"p = Y' \exp \frac{2 \mu (b/2 - x)}{h}, \quad \mu p < \frac{Y'}{2}",
+            r"b_s = b - \frac{h}{\mu} \ln \frac{1}{2 \mu}",
+            r"p = \frac{Y'}{2 \mu} + Y' \frac{b_s/2 - x}{h}, \quad x < \frac{b_s}{2}",
+            r"F = p_m b l",
+        ],
+    },
+    "mechanical/Y-6003": {
+        "group": "forging",
+        "slug": "y-6003-disc-forging-pressure",
+        "featured_case": "Y-6003-V1",
+        "guidance": (
+            "Use this for thin discs, where the simple rule for upsetting no longer holds. If the peak "
+            "pressure comes near the strength of the die steel, forge in two heats or make the disc "
+            "thicker."
+        ),
+        "formulas_latex": [
+            r"p = \sigma_f \exp \frac{2 \mu (D/2 - r)}{h}, \quad \mu p < \frac{\sigma_f}{\sqrt{3}}",
+            r"D_s = D - \frac{h}{\mu} \ln \frac{1}{\sqrt{3} \mu}",
+            r"p = \frac{\sigma_f}{\sqrt{3} \mu} + \frac{2 \sigma_f (D_s/2 - r)}{\sqrt{3} h}, \quad r < \frac{D_s}{2}",
+            r"F = \int_0^{D/2} 2 \pi p r \, dr = p_m \frac{\pi D^2}{4}",
+            r"p_a = \sigma_f \left(1 + \frac{\mu D}{3 h}\right)",
+        ],
+    },
+    "mechanical/Y-6004": {
+        "group": "forging",
+        "slug": "y-6004-heading-stock-length",
+        "featured_case": "Y-6004-V1",
+        "guidance": (
+            "Use this for bolts, rivets and pins with an upset head. If the ratio is too high, plan a "
+            "cone as a first step, then the final head."
+        ),
+        "formulas_latex": [
+            r"l_0 = \frac{V (1 + f)}{\pi d^2/4}",
+            r"V = \frac{\pi D^2 H}{4}, \quad V = \frac{\pi H (D^2 + D d + d^2)}{12}, \quad V = \frac{\pi H (3 D^2/4 + H^2)}{6}",
+            r"s = \frac{l_0}{d} \le s_{lim}",
+            r"\varepsilon = \ln \frac{l_0}{H}",
+        ],
+    },
+    "mechanical/Y-6005": {
+        "group": "forging",
+        "slug": "y-6005-die-forging-force",
+        "featured_case": "Y-6005-V1",
+        "guidance": (
+            "Use this for a first choice of the press when a new forging is quoted. Take the flow stress "
+            "for the real temperature and speed, because steel at 1000 °C is easily twice as strong as at "
+            "1200 °C."
+        ),
+        "formulas_latex": [
+            r"F = C \sigma_f (A + A_f)",
+            r"C = 1.25 \ldots 2.5, \quad 5 \ldots 8, \quad 8 \ldots 12",
+        ],
+    },
+    "mechanical/Y-6008": {
+        "group": "forging",
+        "slug": "y-6008-forging-stock-length",
+        "featured_case": "Y-6008-V1",
+        "guidance": (
+            "Use this to order bar stock and to set the stop of the shear or saw for a forging. Add the "
+            "plus tolerance of the forging to its mass, because a worn die makes heavier parts."
+        ),
+        "formulas_latex": [
+            r"m_b = \frac{m_f + m_{fl} + m_s}{1 - s}",
+            r"l_b = \frac{m_b}{\rho A}, \quad A = \frac{\pi d^2}{4} \text{ or } d^2",
+            r"n = \left\lfloor \frac{L - e + k}{l_b + k} \right\rfloor",
+        ],
+    },
+    "mechanical/Y-6009": {
+        "group": "forging",
+        "slug": "y-6009-forging-hammer-blows",
+        "featured_case": "Y-6009-V1",
+        "guidance": (
+            "Use this to compare hammers or to see how many blows a preform needs. Take the work from "
+            "mechanical/Y-6001 for each stage and give the stages with thin metal a higher rebound."
+        ),
+        "formulas_latex": [
+            r"E = (m_r g + F_z) H = \frac{m_r v^2}{2}",
+            r"\eta = \frac{m_a}{m_a + m_r} (1 - e^2)",
+            r"v_a = \frac{m_r v (1 + e)}{m_a + m_r}",
+            r"n = \left\lceil \frac{W}{\eta E} \right\rceil",
+        ],
+    },
+    "mechanical/Y-6101": {
+        "group": "rolling-extrusion-drawing",
+        "slug": "y-6101-rolling-bite-contact-length",
+        "featured_case": "Y-6101-V1",
+        "guidance": (
+            "Use this first when a pass schedule is planned. If the piece is not drawn in, taper its "
+            "front end or lower the draft of the first pass."
+        ),
+        "formulas_latex": [
+            r"\Delta h = t_0 - t_1, \quad r = \frac{\Delta h}{t_0}, \quad \varepsilon = \ln \frac{t_0}{t_1}",
+            r"\cos \alpha = 1 - \frac{\Delta h}{2 R}, \quad \mu_{min} = \tan \alpha",
+            r"\Delta h_{max} = 2 R \left(1 - \frac{1}{\sqrt{1 + \mu^2}}\right) \approx \mu^2 R",
+            r"L = \sqrt{R \Delta h}",
+            r"s_f = \frac{v_1 - v_r}{v_r}",
+        ],
+    },
+    "mechanical/Y-6102": {
+        "group": "rolling-extrusion-drawing",
+        "slug": "y-6102-rolling-force-torque-power",
+        "featured_case": "Y-6102-V1",
+        "guidance": (
+            "Use this for the load on a mill stand and for the motor of a small rolling mill. Check the "
+            "bite in mechanical/Y-6101 first, then spread the passes so that every stand carries a "
+            "similar force."
+        ),
+        "formulas_latex": [
+            r"F = k_p \sigma_m w L \left(1 + \frac{\mu L}{t_0 + t_1}\right)",
+            r"\sigma_m = \frac{K \varepsilon^n}{1 + n}, \quad \varepsilon = \ln \frac{t_0}{t_1}",
+            r"L = \sqrt{R (t_0 - t_1)}",
+            r"T = \lambda F L, \quad P = 4 \pi N T",
+        ],
+    },
+    "mechanical/Y-6201": {
+        "group": "rolling-extrusion-drawing",
+        "slug": "y-6201-extrusion-pressure-friction",
+        "featured_case": "Y-6201-V1",
+        "guidance": (
+            "Use this to see how much of the ram force goes into friction and what a shorter billet or "
+            "indirect extrusion would save. For the choice of a press use the higher value of "
+            "mechanical/Y-6202."
+        ),
+        "formulas_latex": [
+            r"R_e = \frac{A_0}{A_1}, \quad \varepsilon = \ln R_e, \quad p_i = \sigma_f \varepsilon",
+            r"p_d = \sigma_f \frac{1 + B}{B} \left(R_e^B - 1\right), \quad B = \frac{\mu}{\tan \alpha}",
+            r"\frac{d p}{d x} = \frac{4 \tau}{D_0}, \quad \tau = \min \left(\mu_c p;\ \frac{\sigma_f}{\sqrt{3}}\right)",
+            r"F = p A_0, \quad v_1 = R_e v",
+        ],
+    },
+    "mechanical/Y-6202": {
+        "group": "rolling-extrusion-drawing",
+        "slug": "y-6202-extrusion-force-johnson",
+        "featured_case": "Y-6202-V1",
+        "guidance": (
+            "Use this to choose the press for a profile. The force is highest when the billet starts to "
+            "move, so enter its full length after upsetting in the container."
+        ),
+        "formulas_latex": [
+            r"p = k_x \sigma_m \left(\varepsilon_x + \frac{2 L}{D_0}\right)",
+            r"\varepsilon_x = a + b \ln R_e, \quad \sigma_m = \frac{K (\ln R_e)^n}{1 + n}",
+            r"k_x = 0.98 + 0.02 \left(\frac{C_x}{C_c}\right)^{2.25}, \quad C_c = 2 \sqrt{\pi A_1}",
+            r"F = p \frac{\pi D_0^2}{4}, \quad P = F v",
+        ],
+    },
+    "mechanical/Y-6206": {
+        "group": "rolling-extrusion-drawing",
+        "slug": "y-6206-wire-drawing-force",
+        "featured_case": "Y-6206-V1",
+        "guidance": (
+            "Use this for one die of a drawing bench or machine. Try several die angles: a small angle "
+            "gives long contact and friction, a large angle gives redundant work, and between them lies "
+            "the smallest force."
+        ),
+        "formulas_latex": [
+            r"\sigma_d = \sigma_m \left(1 + \frac{\mu}{\tan \alpha}\right) \varphi \ln \frac{A_0}{A_1} + \sigma_b",
+            r"\varphi = 0.88 + 0.12 \frac{D_m}{L_c}, \quad D_m = \frac{D_0 + D_1}{2}, \quad L_c = \frac{D_0 - D_1}{2 \sin \alpha}",
+            r"\sigma_m = \frac{K \varepsilon^n}{1 + n}, \quad \sigma_1 = K \varepsilon^n",
+            r"F = \sigma_d A_1, \quad P = F v, \quad \Delta T = \frac{\sigma_d - \sigma_b}{\rho c}",
+        ],
+    },
+    "mechanical/Y-6207": {
+        "group": "rolling-extrusion-drawing",
+        "slug": "y-6207-wire-drawing-passes",
+        "featured_case": "Y-6207-V1",
+        "guidance": (
+            "Use this for a first die schedule. Drawing machines have a fixed speed ratio between the "
+            "capstans, so match the step to it, and take a little less in the last die for a good size."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_{max} = \frac{s (1 + n)}{1 + \mu / \tan \alpha}, \quad r_{max} = 1 - e^{-\varepsilon_{max}}",
+            r"\varepsilon_t = 2 \ln \frac{D_0}{D_n}, \quad n_d = \left\lceil \frac{\varepsilon_t}{\varepsilon_p} \right\rceil",
+            r"r_s = 1 - e^{-\varepsilon_t/n_d}, \quad D_i = D_0 \left(\frac{D_n}{D_0}\right)^{i/n_d}",
+            r"q = e^{\varepsilon_t/n_d}",
+        ],
+    },
+    "mechanical/Y-6301": {
+        "group": "powder-metallurgy",
+        "slug": "y-6301-powder-compaction-press",
+        "featured_case": "Y-6301-V1",
+        "guidance": (
+            "Use this to choose the press and the filling position for a sintered part. Read the pressure "
+            "from the compressibility curve of the powder maker at the density you need."
+        ),
+        "formulas_latex": [
+            r"F = p A, \quad A = \frac{\pi (D^2 - d^2)}{4}",
+            r"F_p = F (1 + s)",
+            r"h_f = h \frac{\rho_g}{\rho_a}",
+            r"m = \rho_g A h",
+        ],
+    },
+    "mechanical/Y-6303": {
+        "group": "powder-metallurgy",
+        "slug": "y-6303-powder-wall-friction-pressure",
+        "featured_case": "Y-6303-V1",
+        "guidance": (
+            "Use this to decide between pressing from one or both ends and to see how tall a bush can be. "
+            "Lubricant in the powder or on the die wall lowers the friction and evens out the density."
+        ),
+        "formulas_latex": [
+            r"p(x) = p_0 \exp \left(-\frac{4 \mu k x}{D - d}\right)",
+            r"p_{min} = p(H) \text{ or } p(H/2)",
+            r"F_w = (p_0 - p_{min}) A",
+            r"H_{max} = \frac{(D - d) \ln (1/s_{min})}{4 \mu k}",
+        ],
+    },
+    "mechanical/Y-6304": {
+        "group": "powder-metallurgy",
+        "slug": "y-6304-sintering-shrinkage-tool-size",
+        "featured_case": "Y-6304-V1",
+        "guidance": (
+            "Use this for the first size of a die or mould for sintered metal, ceramics or injection "
+            "moulded powder. For moulded powder enter the density of the part with its binder and the "
+            "binder as loss of mass."
+        ),
+        "formulas_latex": [
+            r"\frac{V_s}{V_g} = \frac{(1 - w) \rho_g}{\rho_s}",
+            r"(1 - S)^2 (1 - a S) = \frac{V_s}{V_g}",
+            r"z = \frac{1}{(1 - S)(1 + e)}, \quad l_d = z l_s",
+            r"h_g = \frac{h_s}{1 - a S}",
+        ],
+    },
+    "mechanical/Y-6305": {
+        "group": "powder-metallurgy",
+        "slug": "y-6305-powder-mixture-density-porosity",
+        "featured_case": "Y-6305-V1",
+        "guidance": (
+            "Use this to judge a compact or a sintered part by its relative density instead of its "
+            "density alone. Soak the part under vacuum if the open pores are fine."
+        ),
+        "formulas_latex": [
+            r"\rho_t = \frac{\sum w_i}{\sum w_i/\rho_i}",
+            r"D_r = \frac{\rho}{\rho_t}, \quad P = 1 - D_r",
+            r"P_o = \frac{(m_w - m_d) \rho}{\rho_l m_d}, \quad P_c = P - P_o",
+            r"\varphi_1 = \frac{w_1/\rho_1}{\sum w_i/\rho_i}",
         ],
     },
 }
