@@ -7202,6 +7202,31 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b', h: 'D', My: 'M_x', Mz: 'M_y' },
     caption: 'The axial force adds an even stress.',
   },
+  'mechanical/J-6701': {
+    figure: 'timber-tipping', title: 'Slender beam that tips sideways',
+    labels: { M: 'M', l: 'l_u', b: 'b', h: 'd' },
+    caption: 'The compressed edge moves out first and twists the section.',
+  },
+  'mechanical/J-6702': {
+    figure: 'timber-top-notch', title: 'Notch in the upper face at a support',
+    labels: { V: 'V', D: 'd', D2: 'a', e: 'e' },
+    caption: 'A notch of the same depth in the lower face weakens the beam much more.',
+  },
+  'mechanical/J-6703': {
+    figure: 'timber-column', title: 'Column between two held points',
+    labels: { N: 'P', l: 'l_2', b: 'd_2', h: 'd_1' },
+    caption: 'It bows in the direction with the larger slenderness.',
+  },
+  'mechanical/J-6704': {
+    figure: 'timber-section', title: 'Section with moments about both axes',
+    labels: { b: 'd_2', h: 'd_1', My: 'M_1', Mz: 'M_2' },
+    caption: 'The axial load acts at right angles to the drawing.',
+  },
+  'mechanical/J-6705': {
+    figure: 'timber-angle', title: 'Bearing on timber',
+    labels: { N: 'P', l: 'l_b', a: 'θ' },
+    caption: 'Across the grain the angle is 90°.',
+  },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',
     labels: { V: 'V', M: 'M', a: 'a', b: 'b', c: 'c', Rv: 'R_v', Rh: 'R_h', Z: 'Z' },

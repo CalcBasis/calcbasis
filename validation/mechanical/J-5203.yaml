@@ -1,0 +1,610 @@
+calculation: mechanical/J-5203
+cases:
+- id: J-5203-V1
+  title: Repetitive floor joists 2x10 under snow
+  kind: hand_calculation
+  source: 900 · 1.15 · 1.1 · 1.15 = 1309.3 psi.
+  inputs:
+    property: bending
+    reference_value: 900 psi
+    load_duration: two_months
+    size_factor: 1.1
+    repetitive: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      adjusted_value:
+        value: 1309.275
+        unit: psi
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 1.45475
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      incising_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor_used:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      format_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5203-lrfd
+  title: The same joists by LRFD with floor live load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 2.3, 4.3, 5.3, Appendix
+    N
+  inputs:
+    property: bending
+    reference_value: 900 psi
+    method: lrfd
+    time_effect: occupancy
+    size_factor: 1.1
+    repetitive: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      adjusted_value:
+        value: 1966.4172
+        unit: psi
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 2.184908
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      incising_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor_used:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      format_factor:
+        value: 2.54
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5203-wet-hot
+  title: Wet, incised and warm column
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 2.3, 4.3, 5.3, Appendix
+    N
+  inputs:
+    property: compression
+    reference_value: 1350 psi
+    load_duration: ten_minutes
+    moisture: wet
+    wet_factor: 0.8
+    temperature: 45 degC
+    incised: 'yes'
+    stability_factor: 0.6
+  expect:
+    no_warnings: true
+    results:
+      adjusted_value:
+        value: 580.608
+        unit: psi
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 0.43008
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      incising_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      format_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5203-hot-dry
+  title: Glulam in shear at a notch at 60 degrees Celsius
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 2.3, 4.3, 5.3, Appendix
+    N
+  inputs:
+    material: glulam
+    property: shear
+    reference_value: 265 psi
+    load_duration: permanent
+    temperature: 60 degC
+    shear_reduction: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      adjusted_value:
+        value: 120.204
+        unit: psi
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 0.4536
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      incising_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      format_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5203-warm-tension
+  title: Tension at 45 degrees Celsius by LRFD, storage load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 2.3, 4.3, 5.3, Appendix
+    N
+  inputs:
+    property: tension
+    reference_value: 575 psi
+    method: lrfd
+    time_effect: storage
+    temperature: 45 degC
+  expect:
+    no_warnings: true
+    results:
+      adjusted_value:
+        value: 782.46
+        unit: psi
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 1.3608
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      incising_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      format_factor:
+        value: 2.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5203-timber
+  title: 'Beam of 6 x 18 in timber: (12/17.5)^(1/9)'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 2.3, 4.3, 5.3, Appendix
+    N
+  inputs:
+    property: bending
+    reference_value: 1350 psi
+    timber_depth: 17.5 in
+  expect:
+    no_warnings: true
+    results:
+      adjusted_value:
+        value: 1294.57572
+        unit: psi
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 0.958944977
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      incising_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor_used:
+        value: 0.958944977
+        unit: '1'
+        rel_tol: 1.0e-06
+      format_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5203-glulam
+  title: 'Glulam: the lesser of C_L and C_V'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 2.3, 4.3, 5.3, Appendix
+    N
+  inputs:
+    material: glulam
+    property: bending
+    reference_value: 2400 psi
+    stability_factor: 0.95
+    volume_factor: 0.88
+  expect:
+    no_warnings: true
+    results:
+      adjusted_value:
+        value: 2112.0
+        unit: psi
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      incising_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      format_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5203-bearing
+  title: Bearing by LRFD has no time effect
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 2.3, 4.3, 5.3, Appendix
+    N
+  inputs:
+    property: bearing
+    reference_value: 625 psi
+    method: lrfd
+    time_effect: dead
+    bearing_area_factor: 1.25
+  expect:
+    no_warnings: true
+    results:
+      adjusted_value:
+        value: 1174.21875
+        unit: psi
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 1.87875
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      incising_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      format_factor:
+        value: 1.67
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5203-emin
+  title: E_min of an incised truss chord by LRFD
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 2.3, 4.3, 5.3, Appendix
+    N
+  inputs:
+    property: modulus_min
+    reference_value: 580000 psi
+    method: lrfd
+    incised: 'yes'
+    stiffness_factor: 1.2
+  expect:
+    no_warnings: true
+    results:
+      adjusted_value:
+        value: 989155.2
+        unit: psi
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 1.70544
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      incising_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      format_factor:
+        value: 1.76
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5203-modulus
+  title: E takes neither duration nor LRFD factors
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 2.3, 4.3, 5.3, Appendix
+    N
+  inputs:
+    property: modulus
+    reference_value: 1600000 psi
+    method: lrfd
+    time_effect: dead
+  expect:
+    no_warnings: true
+    results:
+      adjusted_value:
+        value: 1600000.0
+        unit: psi
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      incising_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      format_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5203-impact-treated
+  title: Impact on treated wood stops at 1.6
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 2.3, 4.3, 5.3, Appendix
+    N
+  inputs:
+    property: bending
+    reference_value: 1000 psi
+    load_duration: impact
+    treated: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      adjusted_value:
+        value: 1600.0
+        unit: psi
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      incising_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      format_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5203-impact-lrfd
+  title: Impact by LRFD on treated wood stops at 1.0
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 2.3, 4.3, 5.3, Appendix
+    N
+  inputs:
+    property: bending
+    reference_value: 1000 psi
+    method: lrfd
+    time_effect: impact
+    treated: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      adjusted_value:
+        value: 2159.0
+        unit: psi
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 2.159
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      incising_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      format_factor:
+        value: 2.54
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5203-no-wet
+  title: Wet use without its factor
+  kind: reject
+  source: C_M comes from the Supplement.
+  inputs:
+    property: bending
+    reference_value: 1000 psi
+    moisture: wet
+  expect_error: missing_input
+- id: J-5203-wrong-factor
+  title: Bearing factor for bending
+  kind: reject
+  source: It belongs to bearing.
+  inputs:
+    property: bending
+    reference_value: 1000 psi
+    bearing_area_factor: 1.1
+  expect_error: out_of_scope
+- id: J-5203-glulam-incised
+  title: Incised glulam
+  kind: reject
+  source: The factor is for dimension lumber.
+  inputs:
+    property: bending
+    reference_value: 1000 psi
+    material: glulam
+    incised: 'yes'
+  expect_error: out_of_scope
+- id: J-5203-glulam-repetitive
+  title: Repetitive factor for glulam
+  kind: reject
+  source: Table 5.3.1 has none.
+  inputs:
+    property: bending
+    reference_value: 1000 psi
+    material: glulam
+    repetitive: 'yes'
+  expect_error: out_of_scope
+- id: J-5203-sawn-cvr
+  title: Shear reduction for sawn lumber
+  kind: reject
+  source: It is for glulam.
+  inputs:
+    property: shear
+    reference_value: 1000 psi
+    shear_reduction: 'yes'
+  expect_error: out_of_scope
+- id: J-5203-too-hot
+  title: 80 degrees Celsius
+  kind: reject
+  source: 2.3.3 stops at 150 °F.
+  inputs:
+    property: bending
+    reference_value: 1000 psi
+    temperature: 80 degC
+  expect_error: out_of_scope

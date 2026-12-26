@@ -66,6 +66,14 @@ TIMBER_GROUPS = {
             "stresses to IS 883."
         ),
     },
+    "timber-nds": {
+        "name": "Timber to the American standard NDS",
+        "name_zh": "木结构（美国标准 NDS）",
+        "description": (
+            "Adjusted design values, beams with their stability, shear and notches, columns, combined "
+            "loads and bearing to NDS 2024."
+        ),
+    },
 }
 
 TIMBER_SYMBOLS = {
@@ -510,6 +518,61 @@ TIMBER_SYMBOLS = {
     "Z_y": r"Z_{y}",
     "E_c": r"E_{c}",
     "K_r": r"K_{r}",
+    "C_D": r"C_{D}",
+    "C_M": r"C_{M}",
+    "C_i": r"C_{i}",
+    "C_F": r"C_{F}",
+    "C_V": r"C_{V}",
+    "C_T": r"C_{T}",
+    "C_b": r"C_{b}",
+    "C_S": r"C_{S}",
+    "K_e": r"K_{e}",
+    "C_vr": r"C_{vr}",
+    "C_L": r"C_{L}",
+    "C_P": r"C_{P}",
+    "R_B": r"R_{B}",
+    "l_e1": r"l_{e1}",
+    "l_e2": r"l_{e2}",
+    "L_0": r"L_{0}",
+    "F_bE": r"F_{bE}",
+    "F_cE": r"F_{cE}",
+    "F_cE1": r"F_{cE1}",
+    "F_cE2": r"F_{cE2}",
+    "f_b1": r"f_{b1}",
+    "f_b2": r"f_{b2}",
+    "f_v": r"f_{v}",
+    "V_r": r"V_{r}",
+    "d_n": r"d_{n}",
+    "d_e": r"d_{e}",
+    "A_1": r"A_{1}",
+    "A_2": r"A_{2}",
+    "w_u": r"w_{u}",
+    "F_ref": r"F_{ref}",
+    "F_adj": r"F_{adj}",
+    "F_n": r"F_{n}",
+    "U_1": r"U_{1}",
+    "U_2": r"U_{2}",
+    "U_n": r"U_{n}",
+    "P_r": r"P_{r}",
+    "C_fu": r"C_{fu}",
+    "f_p": r"f_{p}",
+    "F_b*": r"F_b^*",
+    "F_b**": r"F_b^{**}",
+    "F_c*": r"F_c^*",
+    "F_b'": r"F_b'",
+    "F_b1'": r"F_{b1}'",
+    "F_b2'": r"F_{b2}'",
+    "F_v'": r"F_v'",
+    "F_c'": r"F_c'",
+    "F_t'": r"F_t'",
+    "F_θ'": r"F_\theta'",
+    "E_min'": r"E_{min}'",
+    "E_min1'": r"E_{min,1}'",
+    "F_c⊥'": r"F_{c\perp}'",
+    "E_min2'": r"E_{min,2}'",
+    "F_a'": r"F_a'",
+    "φ": r"\phi",
+    "λ": r"\lambda",
 }
 
 TIMBER = {
@@ -1939,6 +2002,112 @@ TIMBER = {
             r"\text{tension: } \frac{f_{at}}{f_t} + \frac{f_{ab}}{f_b} \le 1",
             r"f_{ac} = \frac{N}{bD}, \quad f_{at} = \frac{N}{A_n}",
             r"f_{ab} = \frac{6M_x}{bD^2} + \frac{6M_y}{Db^2}",
+        ],
+    },
+    "mechanical/J-5203": {
+        "group": "timber-nds",
+        "slug": "j-5203-nds-adjusted-design-value",
+        "featured_case": "J-5203-V1",
+        "guidance": (
+            "Pick the property, then give only the factors that belong to it; others are refused. For ASD "
+            "use the shortest load of the combination, and check the permanent load alone as well. For "
+            "F_b* and F_c* of the stability checks leave the stability, volume and flat use factors at 1."
+        ),
+        "formulas_latex": [
+            r"\text{ASD: } F' = F C_D C_M C_t C_i \cdots",
+            r"\text{LRFD: } F' = F K_F \phi \lambda C_M C_t C_i \cdots",
+            r"C_D = 0.9,\; 1.0,\; 1.15,\; 1.25,\; 1.6,\; 2.0",
+            r"\lambda = 0.6,\; 0.7,\; 0.8,\; 1.25,\; 0.8,\; 1.0",
+            r"C_F = \left(\frac{12 \text{ in}}{d}\right)^{1/9} \le 1",
+            r"K_F = 2.54,\; 2.70,\; 2.88,\; 2.40,\; 1.67,\; 1.76",
+            r"\phi = 0.85,\; 0.80,\; 0.75,\; 0.90,\; 0.90,\; 0.85",
+        ],
+    },
+    "mechanical/J-6701": {
+        "group": "timber-nds",
+        "slug": "j-6701-nds-beam-bending-stability",
+        "featured_case": "J-6701-V1",
+        "guidance": (
+            "Joists under a nailed floor are held all along: leave the unsupported length out. For uplift "
+            "the lower edge is in compression, and it is often not held. In glulam the lesser of C_L and "
+            "C_V counts, never both."
+        ),
+        "formulas_latex": [
+            r"f_b = \frac{6M}{bd^2} \le F_b' = F_b^* \min(C_L, C_V)",
+            r"C_L = \frac{1 + F_{bE}/F_b^*}{1.9} - \sqrt{\left(\frac{1 + F_{bE}/F_b^*}{1.9}\right)^2 - \frac{F_{bE}/F_b^*}{0.95}}",
+            r"F_{bE} = \frac{1.20E_{min}'}{R_B^2}",
+            r"R_B = \sqrt{\frac{l_e d}{b^2}} \le 50",
+            r"l_e \text{ by Table 3.3.3, for example } 1.63l_u + 3d \text{ for an even load}",
+            r"C_V = \left(\frac{21 \text{ ft}}{L_0}\cdot\frac{12 \text{ in}}{d}\cdot\frac{5.125 \text{ in}}{b}\right)^{1/x} \le 1, \quad x = 20 \text{ or } 10",
+        ],
+    },
+    "mechanical/J-6702": {
+        "group": "timber-nds",
+        "slug": "j-6702-nds-beam-shear-notch",
+        "featured_case": "J-6702-V1",
+        "guidance": (
+            "A notch in the lower face at the support costs the cube of the depth that is left: at one "
+            "quarter cut away 42 % of the shear remains. The code allows no reduction of the load near "
+            "the support for a notched beam. Beams hung low from bolts split the same way."
+        ),
+        "formulas_latex": [
+            r"\text{whole: } V_r = \tfrac{2}{3}F_v' bd, \quad \text{circle: } \tfrac{3}{4}F_v' A",
+            r"\text{tension notch: } V_r = \tfrac{2}{3}F_v' b d_n\left(\frac{d_n}{d}\right)^2",
+            r"\text{tension notch in a circle: } V_r = \tfrac{2}{3}F_v' A_n\left(\frac{d_n}{d}\right)^2",
+            r"\text{compression notch: } V_r = \tfrac{2}{3}F_v' b\left(d - \frac{d - d_n}{d_n}e\right), \quad e \le d_n",
+            r"\text{connection: } V_r = \tfrac{2}{3}F_v' b d_e\left(\frac{d_e}{d}\right)^2 \text{ within } 5d \text{ of the end, else } \tfrac{2}{3}F_v' b d_e",
+            r"\text{glulam at a notch or connection: } F_v' \text{ times } C_{vr} = 0.72",
+        ],
+    },
+    "mechanical/J-6703": {
+        "group": "timber-nds",
+        "slug": "j-6703-nds-wood-column-stability",
+        "featured_case": "J-6703-V1",
+        "guidance": (
+            "Studs in a sheathed wall buckle only across the wall: give 0 for the weak direction. Above a "
+            "slenderness of about 25 a better grade helps little, but bracing at mid-height helps a lot. "
+            "The recommended end factors are a little above the theoretical ones."
+        ),
+        "formulas_latex": [
+            r"f_c = \frac{P}{A} \le F_c' = F_c^* C_P",
+            r"C_P = \frac{1 + F_{cE}/F_c^*}{2c} - \sqrt{\left(\frac{1 + F_{cE}/F_c^*}{2c}\right)^2 - \frac{F_{cE}/F_c^*}{c}}",
+            r"F_{cE} = \frac{0.822E_{min}'}{(l_e/d)^2}",
+            r"c = 0.8 \text{ (sawn)}, \; 0.85 \text{ (round poles)}, \; 0.9 \text{ (glulam)}",
+            r"l_e = K_e l, \quad \frac{l_e}{d} \le 50",
+            r"\text{circle: } d = \frac{\sqrt{\pi}}{2} \text{ times the diameter}",
+        ],
+    },
+    "mechanical/J-6704": {
+        "group": "timber-nds",
+        "slug": "j-6704-nds-combined-bending-axial",
+        "featured_case": "J-6704-V1",
+        "guidance": (
+            "The axial part is squared, so a little compression costs little. The growth of the moment is "
+            "already in the formula: give first-order moments. For studs under wind sheathing holds the "
+            "weak way, so leave length_weak and the beam length out."
+        ),
+        "formulas_latex": [
+            r"\left(\frac{f_c}{F_c'}\right)^2 + \frac{f_{b1}}{F_{b1}'\left(1 - f_c/F_{cE1}\right)} + \frac{f_{b2}}{F_{b2}'\left[1 - f_c/F_{cE2} - (f_{b1}/F_{bE})^2\right]} \le 1",
+            r"\frac{f_c}{F_{cE2}} + \left(\frac{f_{b1}}{F_{bE}}\right)^2 < 1",
+            r"\text{eccentric load: } f_{b1} + f_c\frac{6e_1}{d_1}\left(1 + 0.234\frac{f_c}{F_{cE1}}\right) \text{ in place of } f_{b1}",
+            r"F_{cE} = \frac{0.822E_{min}'}{(l_e/d)^2}, \quad F_{bE} = \frac{1.20E_{min}' d_2^2}{l_e d_1}",
+            r"\text{tension: } \frac{f_t}{F_t'} + \frac{f_b}{F_b^*} \le 1, \quad \frac{f_b - f_t}{F_b^{**}} \le 1",
+        ],
+    },
+    "mechanical/J-6705": {
+        "group": "timber-nds",
+        "slug": "j-6705-nds-wood-bearing-angle",
+        "featured_case": "J-6705-V1",
+        "guidance": (
+            "The effective span of a beam ends at half the needed bearing length. Posts on a sill plate "
+            "often crush the plate long before the post is full: compare both. The bearing area factor "
+            "helps washers and narrow walls, but not beam ends."
+        ),
+        "formulas_latex": [
+            r"\frac{P}{b l_b} \le F_\theta'",
+            r"C_b = \frac{l_b + 0.375 \text{ in}}{l_b} \text{ for } l_b < 6 \text{ in}",
+            r"F_\theta' = \frac{F_c^* F_{c\perp}'}{F_c^*\sin^2\theta + F_{c\perp}'\cos^2\theta}",
+            r"\text{dent of } 0.02 \text{ in: } 0.73F_{c\perp}",
         ],
     },
 }

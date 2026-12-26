@@ -1027,6 +1027,11 @@
       "name_zh": "木结构（印度规范 IS 883）",
       "description": "Permissible stresses, beams, notches, bearing, solid, box and spaced columns and combined stresses to IS 883."
     },
+    "timber-nds": {
+      "name": "Timber to the American standard NDS",
+      "name_zh": "木结构（美国标准 NDS）",
+      "description": "Adjusted design values, beams with their stability, shear and notches, columns, combined loads and bearing to NDS 2024."
+    },
     "humid-air": {
       "name": "Humid air",
       "name_zh": "湿空气",
@@ -1174,7 +1179,7 @@
     }
   },
   "counts": {
-    "available": 4509,
+    "available": 4515,
     "hosted": 675,
     "planned": 0
   },
@@ -523061,14 +523066,14 @@
           "description": "Part of the bottom flange stress from loads on the steel girder.",
           "unit": "MPa",
           "symbol": "f_b1",
-          "symbol_latex": "f_{\\mathrm{b1}}"
+          "symbol_latex": "f_{b1}"
         },
         {
           "name": "bottom_long_term_part",
           "description": "Part of the bottom flange stress from long-term loads.",
           "unit": "MPa",
           "symbol": "f_b2",
-          "symbol_latex": "f_{\\mathrm{b2}}"
+          "symbol_latex": "f_{b2}"
         },
         {
           "name": "bottom_live_part",
@@ -726942,7 +726947,7 @@
       "group": "timber-india",
       "slug": "j-5201-is883-permissible-stresses",
       "guidance": "Start here, then pass the stresses on to the beam and column checks. Shear and the modulus do not depend on the location. A steep grain hurts posts more than beams: at 1 in 10 a post loses a quarter of its strength.",
-      "updated": "2026-12-26T03:27:33+00:00",
+      "updated": "2026-12-26T03:29:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -726953,6 +726958,513 @@
         }
       ],
       "featured_case": "J-5201-V1"
+    },
+    {
+      "id": "mechanical/J-5203",
+      "name": "Adjusted design value of wood (NDS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design value of sawn lumber or glulam from the reference value with the factors for load duration, moisture, temperature, incising, size, repetitive use and stability, by ASD or LRFD.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "material",
+          "description": "sawn: sawn lumber. glulam: structural glued laminated timber.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "sawn",
+            "glulam"
+          ],
+          "default": {
+            "value": "sawn",
+            "reason": "sawn lumber"
+          }
+        },
+        {
+          "name": "property",
+          "description": "bending F_b, tension F_t, shear F_v, compression F_c, bearing F_c across the grain, modulus E, modulus_min E_min.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "bending",
+            "tension",
+            "shear",
+            "compression",
+            "bearing",
+            "modulus",
+            "modulus_min"
+          ]
+        },
+        {
+          "name": "reference_value",
+          "description": "Reference design value from the NDS Supplement.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_ref",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{ref}"
+        },
+        {
+          "name": "method",
+          "description": "asd or lrfd.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "asd",
+            "lrfd"
+          ],
+          "default": {
+            "value": "asd",
+            "reason": "allowable stress design"
+          }
+        },
+        {
+          "name": "load_duration",
+          "description": "ASD: shortest load in the combination. permanent: dead. ten_years: floor live. two_months: snow. seven_days: construction. ten_minutes: wind, earthquake.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "permanent",
+            "ten_years",
+            "two_months",
+            "seven_days",
+            "ten_minutes",
+            "impact"
+          ],
+          "default": {
+            "value": "ten_years",
+            "reason": "floor live load"
+          }
+        },
+        {
+          "name": "time_effect",
+          "description": "LRFD: leading load of the combination. dead: 1.4 D. storage, occupancy or impact live load, roof: roof live, snow or rain, wind_earthquake.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "dead",
+            "storage",
+            "occupancy",
+            "impact",
+            "roof",
+            "wind_earthquake"
+          ],
+          "default": {
+            "value": "occupancy",
+            "reason": "floor live load"
+          }
+        },
+        {
+          "name": "moisture",
+          "description": "wet: sawn lumber above 19 % or glulam at 16 % and more in use.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "dry",
+            "wet"
+          ],
+          "default": {
+            "value": "dry",
+            "reason": "covered structure"
+          }
+        },
+        {
+          "name": "wet_factor",
+          "description": "Wet service factor from the table of the reference value. Needed in wet use.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_M",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{M}"
+        },
+        {
+          "name": "temperature",
+          "description": "Sustained temperature of the wood.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_max": 65.6,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "room temperature",
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "incised",
+          "description": "yes: dimension lumber incised for treatment.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "not incised"
+          }
+        },
+        {
+          "name": "treated",
+          "description": "yes: pressure-treated with water-borne preservative. Caps the impact factors.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "untreated"
+          }
+        },
+        {
+          "name": "repetitive",
+          "description": "yes: at least 3 joists, studs, rafters or planks at 610 mm or less that share the load. Bending of dimension lumber.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "single member"
+          }
+        },
+        {
+          "name": "size_factor",
+          "description": "Size factor C_F from the table, for bending, tension and compression of sawn lumber.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no size factor",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{F}"
+        },
+        {
+          "name": "timber_depth",
+          "description": "Depth of a sawn beam 5 in or thicker. Works out C_F for bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flat_use_factor",
+          "description": "Flat use factor for a load on the wide face, in bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_fu",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "load on the narrow face",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{fu}"
+        },
+        {
+          "name": "stability_factor",
+          "description": "C_L of a beam (J-6701) for bending, or C_P of a column (J-6703) for compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "held against buckling",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{S}"
+        },
+        {
+          "name": "volume_factor",
+          "description": "Volume factor of a glulam beam, for bending. The lesser of it and C_L counts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_V",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no volume factor",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{V}"
+        },
+        {
+          "name": "shear_reduction",
+          "description": "yes: glulam in shear at notches, connections, tapers or under impact.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "prismatic beam under steady load"
+          }
+        },
+        {
+          "name": "bearing_area_factor",
+          "description": "Bearing area factor from J-6705.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "bearing at an end or 6 in long",
+            "unit": "1"
+          },
+          "symbol_latex": "C_b"
+        },
+        {
+          "name": "stiffness_factor",
+          "description": "Buckling stiffness factor C_T of a truss chord, for E_min.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_T",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no sheathing counted",
+            "unit": "1"
+          },
+          "symbol_latex": "C_T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "adjusted_value",
+          "description": "Adjusted design value.",
+          "unit": "MPa",
+          "symbol": "F_adj",
+          "symbol_latex": "F_{adj}"
+        },
+        {
+          "name": "total_factor",
+          "description": "Product of all factors.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "duration_factor",
+          "description": "Load duration factor (ASD) or time effect factor (LRFD).",
+          "unit": "1",
+          "symbol": "C_D",
+          "symbol_latex": "C_{D}"
+        },
+        {
+          "name": "temperature_factor",
+          "description": "Temperature factor.",
+          "unit": "1",
+          "symbol": "C_t",
+          "symbol_latex": "C_t"
+        },
+        {
+          "name": "incising_factor",
+          "description": "Incising factor.",
+          "unit": "1",
+          "symbol": "C_i",
+          "symbol_latex": "C_i"
+        },
+        {
+          "name": "size_factor_used",
+          "description": "Size factor that counts.",
+          "unit": "1",
+          "symbol": "C_F",
+          "symbol_latex": "C_{F}"
+        },
+        {
+          "name": "format_factor",
+          "description": "Format conversion factor, 1 for ASD.",
+          "unit": "1",
+          "symbol": "K_F",
+          "symbol_latex": "K_{F}"
+        },
+        {
+          "name": "resistance_factor",
+          "description": "Resistance factor, 1 for ASD.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ASD: F' = F·C_D·C_M·C_t·C_i·(C_F, C_fu, C_r, C_L, C_V, C_P, C_b, C_T)",
+          "latex": "\\text{ASD: } F' = F C_D C_M C_t C_i \\cdots"
+        },
+        {
+          "text": "LRFD: F' = F·K_F·φ·λ·C_M·C_t·C_i·(C_F, ...)",
+          "latex": "\\text{LRFD: } F' = F K_F \\phi \\lambda C_M C_t C_i \\cdots"
+        },
+        {
+          "text": "C_D = 0.9, 1.0, 1.15, 1.25, 1.6, 2.0 (Table 2.3.2)",
+          "latex": "C_D = 0.9,\\; 1.0,\\; 1.15,\\; 1.25,\\; 1.6,\\; 2.0"
+        },
+        {
+          "text": "λ = 0.6, 0.7, 0.8, 1.25, 0.8, 1.0 (Table N3)",
+          "latex": "\\lambda = 0.6,\\; 0.7,\\; 0.8,\\; 1.25,\\; 0.8,\\; 1.0"
+        },
+        {
+          "text": "C_F = (12 in/d)^(1/9) ≤ 1 for d > 12 in",
+          "latex": "C_F = \\left(\\frac{12 \\text{ in}}{d}\\right)^{1/9} \\le 1"
+        },
+        {
+          "text": "K_F = 2.54 (F_b), 2.70 (F_t), 2.88 (F_v), 2.40 (F_c), 1.67 (F_c⊥), 1.76 (E_min)",
+          "latex": "K_F = 2.54,\\; 2.70,\\; 2.88,\\; 2.40,\\; 1.67,\\; 1.76"
+        },
+        {
+          "text": "φ = 0.85 (F_b), 0.80 (F_t), 0.75 (F_v), 0.90 (F_c, F_c⊥), 0.85 (E_min)",
+          "latex": "\\phi = 0.85,\\; 0.80,\\; 0.75,\\; 0.90,\\; 0.90,\\; 0.85"
+        }
+      ],
+      "assumptions": [
+        "The reference value comes from the current NDS Supplement for the species, grade and size.",
+        "Lumber is incised at most as deep, long and dense as 4.3.8 states."
+      ],
+      "limitations": [
+        "Follows NDS 2024 with its errata to September 2026. Take loads and design values from one method, ASD or LRFD, and never mix them.",
+        "The curvature and taper factors of glulam are not here.",
+        "Decking values already hold the repetitive factor: leave repetitive at no for them.",
+        "Fire-retardant treatment needs the values of its maker."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "2.3, 4.3, 5.3, Appendix N",
+          "url": "https://awc.org/resources/2024-nds/",
+          "note": "Adjustment factors of sawn lumber and glulam, ASD and LRFD. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6701",
+        "mechanical/J-6703",
+        "mechanical/J-6705"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 18,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 9,
+          "reject": 6
+        },
+        "file": "validation/mechanical/J-5203.yaml"
+      },
+      "name_zh": "美标木材调整后设计值（NDS 调整系数）",
+      "keywords": [
+        "adjusted design value",
+        "reference design value",
+        "load duration factor",
+        "wet service factor",
+        "temperature factor",
+        "incising factor",
+        "repetitive member factor",
+        "time effect factor",
+        "调整系数",
+        "荷载持续时间系数",
+        "湿使用系数",
+        "温度系数",
+        "重复构件系数",
+        "NDS",
+        "NDS 2024",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "NDS adjustment factors",
+        "CD CM Ct CF Cr Ci",
+        "allowable stress lumber",
+        "LRFD KF phi lambda wood",
+        "美标 木材 允许应力 调整"
+      ],
+      "group": "timber-nds",
+      "slug": "j-5203-nds-adjusted-design-value",
+      "guidance": "Pick the property, then give only the factors that belong to it; others are refused. For ASD use the shortest load of the combination, and check the permanent load alone as well. For F_b* and F_c* of the stability checks leave the stability, volume and flat use factors at 1.",
+      "updated": "2026-12-26T03:40:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-5203-V1"
     },
     {
       "id": "mechanical/J-5303",
@@ -727133,7 +727645,7 @@
       "group": "timber-material",
       "slug": "j-5303-hankinson-timber-strength",
       "guidance": "The strength falls fast: at 30° most softwoods keep about half of their strength along the grain. Use it for the bearing of rafters and struts on a chord, and for the wood under bolts that pull at an angle.",
-      "updated": "2026-12-26T03:27:33+00:00",
+      "updated": "2026-12-26T03:29:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -733429,7 +733941,7 @@
       "group": "timber-india",
       "slug": "j-6601-is883-beam-bending-deflection",
       "guidance": "Deflection governs most floor joists, because the dead load counts twice. The effective span is the clear span plus half the needed bearing at each end. Round poles gain 18 % by the form factor, deep beams lose up to a fifth.",
-      "updated": "2026-12-26T03:27:33+00:00",
+      "updated": "2026-12-26T03:29:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -733749,7 +734261,7 @@
       "group": "timber-india",
       "slug": "j-6602-is883-beam-shear-notch",
       "guidance": "A bottom notch at the support is worst: a fifth of the depth cut away raises the stress by more than half. Put notches in the upper face, or taper them. Shear seldom governs beams longer than 15 depths.",
-      "updated": "2026-12-26T03:27:33+00:00",
+      "updated": "2026-12-26T03:29:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -734013,7 +734525,7 @@
       "group": "timber-india",
       "slug": "j-6603-is883-timber-bearing",
       "guidance": "Bearing often sets the size of a post under a heavy beam. Spread the load with a hardwood pad or a steel plate, since wood crushed across its grain dents but seldom splits. The needed length also gives the effective span of the beam.",
-      "updated": "2026-12-26T03:27:33+00:00",
+      "updated": "2026-12-26T03:29:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -734298,7 +734810,7 @@
       "group": "timber-india",
       "slug": "j-6604-is883-solid-timber-column",
       "guidance": "Above a slenderness of about 25 only the stiffness of the timber counts, so a stronger grade does not help. Both strength and modulus rise with the factor for short loads. Bracing at mid-height can raise the load up to four times.",
-      "updated": "2026-12-26T03:27:33+00:00",
+      "updated": "2026-12-26T03:29:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -734573,7 +735085,7 @@
       "group": "timber-india",
       "slug": "j-6605-is883-timber-box-column",
       "guidance": "A box needs much less timber than a solid post of the same stiffness, and thin planks are easier to get and to season. Keep the planks at most 5 times as wide as thick, as the Indian handbook SP 33 advises.",
-      "updated": "2026-12-26T03:27:33+00:00",
+      "updated": "2026-12-26T03:29:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -734865,7 +735377,7 @@
       "group": "timber-india",
       "slug": "j-6606-is883-timber-spaced-column",
       "guidance": "Truss chords and posts of two planks with blocks between them are spaced columns. The end blocks clamp the members, which raises the buckling load two and a half times over loose planks. Often the width then governs.",
-      "updated": "2026-12-26T03:27:33+00:00",
+      "updated": "2026-12-26T03:29:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -735143,7 +735655,7 @@
       "group": "timber-india",
       "slug": "j-6607-is883-timber-combined-stress",
       "guidance": "Top chords with purlins between the nodes and posts in outer walls need this check. Wind is short, so all permissible stresses may rise by 1.33, but then check the case without wind too.",
-      "updated": "2026-12-26T03:27:33+00:00",
+      "updated": "2026-12-26T03:29:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -735154,6 +735666,1721 @@
         }
       ],
       "featured_case": "J-6607-V1"
+    },
+    {
+      "id": "mechanical/J-6701",
+      "name": "Wood beam in bending with lateral stability (NDS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending stress of a rectangular sawn or glulam beam against its design value with the beam stability factor and, for glulam, the volume factor.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "width",
+          "description": "Width of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "moment",
+          "description": "Largest moment, by ASD or LRFD.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "bending_strength",
+          "description": "Bending design value with all factors but C_L, C_V and C_fu.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_b*",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_b^*"
+        },
+        {
+          "name": "modulus_min",
+          "description": "Adjusted modulus for stability, E_min' of the reference table with its factors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_min'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{min}'"
+        },
+        {
+          "name": "unsupported_length",
+          "description": "Distance between the points that hold the compression edge sideways. Without it the edge is held all along.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_u",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_u"
+        },
+        {
+          "name": "loading",
+          "description": "Load and side supports by Table 3.3.3. point_braced and the next ones: the loads sit at the side supports. third_points: 2 loads, up to seventh_points: 6. many_points: 7 or more.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "uniform",
+            "point",
+            "point_braced",
+            "third_points",
+            "quarter_points",
+            "fifth_points",
+            "sixth_points",
+            "seventh_points",
+            "many_points",
+            "end_moments",
+            "cantilever_uniform",
+            "cantilever_point",
+            "other"
+          ],
+          "default": {
+            "value": "other",
+            "reason": "any load, by note 1 of the table"
+          }
+        },
+        {
+          "name": "material",
+          "description": "sawn or glulam. glulam adds the volume factor.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "sawn",
+            "southern_pine_glulam",
+            "other_glulam"
+          ],
+          "default": {
+            "value": "sawn",
+            "reason": "sawn lumber"
+          }
+        },
+        {
+          "name": "zero_moment_length",
+          "description": "Glulam: length between the points of zero moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "design_strength",
+          "description": "Adjusted bending design value.",
+          "unit": "MPa",
+          "symbol": "F_b'",
+          "symbol_latex": "F_b'"
+        },
+        {
+          "name": "stability_factor",
+          "description": "Beam stability factor.",
+          "unit": "1",
+          "symbol": "C_L",
+          "symbol_latex": "C_L"
+        },
+        {
+          "name": "volume_factor",
+          "description": "Volume factor, 1 for sawn lumber.",
+          "unit": "1",
+          "symbol": "C_V",
+          "symbol_latex": "C_{V}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness ratio, 0 if the edge is held.",
+          "unit": "1",
+          "symbol": "R_B",
+          "symbol_latex": "R_{B}"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length.",
+          "unit": "m",
+          "symbol": "l_e",
+          "symbol_latex": "l_e"
+        },
+        {
+          "name": "design_moment",
+          "description": "Moment the beam can carry.",
+          "unit": "kN*m",
+          "symbol": "M_r",
+          "symbol_latex": "M_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f_b = 6·M/(b·d²) ≤ F_b' = F_b*·min(C_L, C_V)",
+          "latex": "f_b = \\frac{6M}{bd^2} \\le F_b' = F_b^* \\min(C_L, C_V)"
+        },
+        {
+          "text": "C_L = (1 + F_bE/F_b*)/1.9 - √(((1 + F_bE/F_b*)/1.9)² - (F_bE/F_b*)/0.95)",
+          "latex": "C_L = \\frac{1 + F_{bE}/F_b^*}{1.9} - \\sqrt{\\left(\\frac{1 + F_{bE}/F_b^*}{1.9}\\right)^2 - \\frac{F_{bE}/F_b^*}{0.95}}"
+        },
+        {
+          "text": "F_bE = 1.20·E_min'/R_B²",
+          "latex": "F_{bE} = \\frac{1.20E_{min}'}{R_B^2}"
+        },
+        {
+          "text": "R_B = √(l_e·d/b²) ≤ 50",
+          "latex": "R_B = \\sqrt{\\frac{l_e d}{b^2}} \\le 50"
+        },
+        {
+          "text": "l_e by Table 3.3.3, for example 1.63·l_u + 3·d for an even load",
+          "latex": "l_e \\text{ by Table 3.3.3, for example } 1.63l_u + 3d \\text{ for an even load}"
+        },
+        {
+          "text": "C_V = ((21 ft/L_0)·(12 in/d)·(5.125 in/b))^(1/x) ≤ 1, x = 20 or 10",
+          "latex": "C_V = \\left(\\frac{21 \\text{ ft}}{L_0}\\cdot\\frac{12 \\text{ in}}{d}\\cdot\\frac{5.125 \\text{ in}}{b}\\right)^{1/x} \\le 1, \\quad x = 20 \\text{ or } 10"
+        }
+      ],
+      "assumptions": [
+        "The ends are held against rotation at the supports.",
+        "The load acts on the narrow face."
+      ],
+      "limitations": [
+        "Follows NDS 2024 with its errata to September 2026. Take loads and design values from one method, ASD or LRFD, and never mix them.",
+        "For several spans use the table values with care, or an analysis.",
+        "Check shear with mechanical/J-6702 and bearing with mechanical/J-6705."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "3.3, Table 3.3.3, 5.3.6, Appendix D",
+          "url": "https://awc.org/resources/2024-nds/",
+          "note": "Bending, effective length, beam stability and volume factors. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-5203",
+        "mechanical/J-6702",
+        "mechanical/J-6704",
+        "mechanical/J-6401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 8,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-6701.yaml"
+      },
+      "name_zh": "美标木梁受弯与侧向稳定系数 C_L（NDS）",
+      "keywords": [
+        "beam stability factor",
+        "CL",
+        "lateral buckling",
+        "slenderness ratio RB",
+        "volume factor",
+        "glulam beam",
+        "effective length",
+        "侧向稳定",
+        "梁稳定系数",
+        "体积系数",
+        "受弯",
+        "NDS",
+        "NDS 2024",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "NDS beam stability factor",
+        "wood joist lateral torsional buckling",
+        "glulam volume factor CV",
+        "unbraced length lumber beam",
+        "美标 木梁 侧向失稳"
+      ],
+      "group": "timber-nds",
+      "slug": "j-6701-nds-beam-bending-stability",
+      "guidance": "Joists under a nailed floor are held all along: leave the unsupported length out. For uplift the lower edge is in compression, and it is often not held. In glulam the lesser of C_L and C_V counts, never both.",
+      "updated": "2026-12-26T03:40:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-6701-V1"
+    },
+    {
+      "id": "mechanical/J-6702",
+      "name": "Shear and notches in a wood beam (NDS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design shear of a rectangular or round wood beam, whole, notched at its lower or upper face, or hung from bolts, against the shear force.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "rectangle or circle.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rectangle",
+            "circle"
+          ],
+          "default": {
+            "value": "rectangle",
+            "reason": "a sawn beam"
+          }
+        },
+        {
+          "name": "width",
+          "description": "Width of the beam. Not for a circle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth or diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Adjusted shear design value, for glulam without C_vr.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_v'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_v'"
+        },
+        {
+          "name": "shear_force",
+          "description": "Shear force at the face of the support.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "uniform_load",
+          "description": "Even load on the upper face. The part within one depth of the support is left out for a whole beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "the shear force counts in full",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "weakening",
+          "description": "none. tension_notch: lower face at a support. compression_notch: upper face at a support. inner_compression_notch: upper face away from the end. connection: hung from bolts, lag screws or rings.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "tension_notch",
+            "compression_notch",
+            "inner_compression_notch",
+            "connection"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "a whole beam"
+          }
+        },
+        {
+          "name": "notch_depth",
+          "description": "Depth of the notch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "notch_length",
+          "description": "Length of a compression notch from the inner edge of the support.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "effective_depth",
+          "description": "Connection: depth less the distance from the unloaded edge to the nearest fastener.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{e}"
+        },
+        {
+          "name": "end_distance",
+          "description": "Connection: distance to the end of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_1"
+        },
+        {
+          "name": "material",
+          "description": "sawn or glulam.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "sawn",
+            "glulam"
+          ],
+          "default": {
+            "value": "sawn",
+            "reason": "sawn lumber"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "design_shear",
+          "description": "Adjusted design shear.",
+          "unit": "kN",
+          "symbol": "V_r",
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "counted_shear",
+          "description": "Shear force that counts.",
+          "unit": "kN",
+          "symbol": "V_d",
+          "symbol_latex": "V_d"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Shear stress in the depth that is left, without the notch effect.",
+          "unit": "MPa",
+          "symbol": "f_v",
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "remaining_depth",
+          "description": "Depth that is left.",
+          "unit": "mm",
+          "symbol": "d_n",
+          "symbol_latex": "d_{n}"
+        },
+        {
+          "name": "notch_ratio",
+          "description": "Design shear over that of the whole beam.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "whole: V_r = 2/3·F_v'·b·d, circle: 3/4·F_v'·A",
+          "latex": "\\text{whole: } V_r = \\tfrac{2}{3}F_v' bd, \\quad \\text{circle: } \\tfrac{3}{4}F_v' A"
+        },
+        {
+          "text": "tension notch: V_r = 2/3·F_v'·b·d_n·(d_n/d)²",
+          "latex": "\\text{tension notch: } V_r = \\tfrac{2}{3}F_v' b d_n\\left(\\frac{d_n}{d}\\right)^2"
+        },
+        {
+          "text": "tension notch in a circle: V_r = 2/3·F_v'·A_n·(d_n/d)²",
+          "latex": "\\text{tension notch in a circle: } V_r = \\tfrac{2}{3}F_v' A_n\\left(\\frac{d_n}{d}\\right)^2"
+        },
+        {
+          "text": "compression notch: V_r = 2/3·F_v'·b·(d - e·(d - d_n)/d_n), e ≤ d_n",
+          "latex": "\\text{compression notch: } V_r = \\tfrac{2}{3}F_v' b\\left(d - \\frac{d - d_n}{d_n}e\\right), \\quad e \\le d_n"
+        },
+        {
+          "text": "connection: V_r = 2/3·F_v'·b·d_e·(d_e/d)², without the square from 5·d off the end",
+          "latex": "\\text{connection: } V_r = \\tfrac{2}{3}F_v' b d_e\\left(\\frac{d_e}{d}\\right)^2 \\text{ within } 5d \\text{ of the end, else } \\tfrac{2}{3}F_v' b d_e"
+        },
+        {
+          "text": "glulam at a notch, taper or connection: F_v' times C_vr = 0.72",
+          "latex": "\\text{glulam at a notch or connection: } F_v' \\text{ times } C_{vr} = 0.72"
+        }
+      ],
+      "assumptions": [
+        "The beam rests with its full width on the support, and the even load acts on the opposite face."
+      ],
+      "limitations": [
+        "Follows NDS 2024 with its errata to September 2026. Take loads and design values from one method, ASD or LRFD, and never mix them.",
+        "A single load within one depth of the support may count with x/d of its value; take that off the shear force yourself.",
+        "Notches in the lower face away from the ends are not permitted in timber 3 1/2 in thick or more."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "3.4, 4.4.3, 5.3.10, 5.4.5",
+          "url": "https://awc.org/resources/2024-nds/",
+          "note": "Shear, notches, connections and their limits, with the errata of 2026. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6701",
+        "mechanical/J-6705",
+        "mechanical/J-5203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 18,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 9,
+          "reject": 7
+        },
+        "file": "validation/mechanical/J-6702.yaml"
+      },
+      "name_zh": "美标木梁受剪、切口与连接处受剪（NDS）",
+      "keywords": [
+        "shear",
+        "notch",
+        "end notch",
+        "tension face",
+        "compression face",
+        "bolted hanger",
+        "effective depth",
+        "受剪",
+        "切口",
+        "端部切口",
+        "有效高度",
+        "NDS",
+        "NDS 2024",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "NDS notched beam shear",
+        "joist notch at support",
+        "dn/d squared notch factor",
+        "beam hung from bolts effective depth de",
+        "美标 木梁 切口 抗剪"
+      ],
+      "group": "timber-nds",
+      "slug": "j-6702-nds-beam-shear-notch",
+      "guidance": "A notch in the lower face at the support costs the cube of the depth that is left: at one quarter cut away 42 % of the shear remains. The code allows no reduction of the load near the support for a notched beam. Beams hung low from bolts split the same way.",
+      "updated": "2026-12-26T03:40:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-6702-V1"
+    },
+    {
+      "id": "mechanical/J-6703",
+      "name": "Solid wood column (NDS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design load of a rectangular or round wood column with the column stability factor for both directions, and the check of a reduced section.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "rectangle or circle.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rectangle",
+            "circle"
+          ],
+          "default": {
+            "value": "rectangle",
+            "reason": "a sawn post"
+          }
+        },
+        {
+          "name": "depth",
+          "description": "Larger side d_1, or the diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "width",
+          "description": "Smaller side d_2. Without it the column is square.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "length_strong",
+          "description": "Length between supports for buckling in the direction of d_1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_1"
+        },
+        {
+          "name": "length_weak",
+          "description": "The same in the direction of d_2. Without it the same length; 0 if sheathing holds the column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "l_{2}"
+        },
+        {
+          "name": "ends",
+          "description": "Ends of the column, with the recommended factor. fixed_fixed 0.65, fixed_pinned 0.80, pinned 1.0, fixed_sway 1.2, cantilever 2.1, pinned_sway 2.4.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "pinned",
+            "fixed_fixed",
+            "fixed_pinned",
+            "fixed_sway",
+            "cantilever",
+            "pinned_sway"
+          ],
+          "default": {
+            "value": "pinned",
+            "reason": "hinged ends"
+          }
+        },
+        {
+          "name": "compressive_strength",
+          "description": "Compression design value along the grain with all factors but C_P.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_c*",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_c^*"
+        },
+        {
+          "name": "modulus_min",
+          "description": "Adjusted modulus for stability, E_min' of the reference table with its factors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_min'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{min}'"
+        },
+        {
+          "name": "modulus_min_weak",
+          "description": "E_min' for buckling about the other axis, if it differs, as in glulam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_min2'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{min,2}'"
+        },
+        {
+          "name": "material",
+          "description": "sawn: sawn lumber. round_pole: round poles and piles. glulam: glulam, structural composite lumber and CLT.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "sawn",
+            "round_pole",
+            "glulam"
+          ],
+          "default": {
+            "value": "sawn",
+            "reason": "sawn lumber"
+          }
+        },
+        {
+          "name": "force",
+          "description": "Axial load, by ASD or LRFD.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "net_area",
+          "description": "Net area at holes, where the column cannot buckle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_n",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "design_load",
+          "description": "Load the column can carry.",
+          "unit": "kN",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "design_strength",
+          "description": "Adjusted compression design value.",
+          "unit": "MPa",
+          "symbol": "F_c'",
+          "symbol_latex": "F_c'"
+        },
+        {
+          "name": "stability_factor",
+          "description": "Column stability factor.",
+          "unit": "1",
+          "symbol": "C_P",
+          "symbol_latex": "C_{P}"
+        },
+        {
+          "name": "stress",
+          "description": "Compression stress in the full section.",
+          "unit": "MPa",
+          "symbol": "f_c",
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Larger slenderness ratio of both directions.",
+          "unit": "1",
+          "symbol": "l_e/d",
+          "symbol_latex": "l_{\\mathrm{e/d}}"
+        },
+        {
+          "name": "buckling_stress",
+          "description": "Critical buckling design value.",
+          "unit": "MPa",
+          "symbol": "F_cE",
+          "symbol_latex": "F_{cE}"
+        },
+        {
+          "name": "net_utilization",
+          "description": "Utilization of the net area, 0 without one.",
+          "unit": "1",
+          "symbol": "U_n",
+          "symbol_latex": "U_{n}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f_c = P/A ≤ F_c' = F_c*·C_P",
+          "latex": "f_c = \\frac{P}{A} \\le F_c' = F_c^* C_P"
+        },
+        {
+          "text": "C_P = (1 + F_cE/F_c*)/(2·c) - √(((1 + F_cE/F_c*)/(2·c))² - (F_cE/F_c*)/c)",
+          "latex": "C_P = \\frac{1 + F_{cE}/F_c^*}{2c} - \\sqrt{\\left(\\frac{1 + F_{cE}/F_c^*}{2c}\\right)^2 - \\frac{F_{cE}/F_c^*}{c}}"
+        },
+        {
+          "text": "F_cE = 0.822·E_min'/(l_e/d)²",
+          "latex": "F_{cE} = \\frac{0.822E_{min}'}{(l_e/d)^2}"
+        },
+        {
+          "text": "c = 0.8 (sawn), 0.85 (round poles), 0.9 (glulam)",
+          "latex": "c = 0.8 \\text{ (sawn)}, \\; 0.85 \\text{ (round poles)}, \\; 0.9 \\text{ (glulam)}"
+        },
+        {
+          "text": "l_e = K_e·l, l_e/d ≤ 50",
+          "latex": "l_e = K_e l, \\quad \\frac{l_e}{d} \\le 50"
+        },
+        {
+          "text": "circle: d = √(π)/2 times the diameter",
+          "latex": "\\text{circle: } d = \\frac{\\sqrt{\\pi}}{2} \\text{ times the diameter}"
+        }
+      ],
+      "assumptions": [
+        "The load is central.",
+        "The same end conditions hold in both directions; if not, give effective lengths with pinned ends."
+      ],
+      "limitations": [
+        "Follows NDS 2024 with its errata to September 2026. Take loads and design values from one method, ASD or LRFD, and never mix them.",
+        "Holes in the part that buckles take their area off the section there: give the net depth or width.",
+        "During construction the slenderness may reach 75; that case is not here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "3.6.3, 3.7.1, 3.7.3, Appendix G",
+          "url": "https://awc.org/resources/2024-nds/",
+          "note": "Column stability factor, slenderness, round columns and effective lengths. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-5203",
+        "mechanical/J-6704",
+        "mechanical/J-6706",
+        "mechanical/J-6403"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/J-6703.yaml"
+      },
+      "name_zh": "美标实腹木柱与柱稳定系数 C_P（NDS）",
+      "keywords": [
+        "column stability factor",
+        "CP",
+        "column",
+        "post",
+        "stud",
+        "buckling",
+        "slenderness",
+        "木柱",
+        "柱稳定系数",
+        "长细比",
+        "墙骨柱",
+        "NDS",
+        "NDS 2024",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "NDS column stability factor",
+        "wood post capacity",
+        "4x4 post load",
+        "stud wall axial load",
+        "FcE Fc* c 0.8",
+        "美标 木柱 承载力"
+      ],
+      "group": "timber-nds",
+      "slug": "j-6703-nds-wood-column-stability",
+      "guidance": "Studs in a sheathed wall buckle only across the wall: give 0 for the weak direction. Above a slenderness of about 25 a better grade helps little, but bracing at mid-height helps a lot. The recommended end factors are a little above the theoretical ones.",
+      "updated": "2026-12-26T03:40:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-6703-V1"
+    },
+    {
+      "id": "mechanical/J-6704",
+      "name": "Wood member in bending and axial load (NDS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Interaction check of a rectangular wood member under compression or tension with bending about one or both axes and load eccentricity.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "action",
+          "description": "compression or tension.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "tension"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Wide face d_1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "width",
+          "description": "Narrow face d_2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "force",
+          "description": "Axial load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "bending alone",
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "moment_edge",
+          "description": "Moment from loads on the narrow face, about the strong axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_1",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no moment",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_1"
+        },
+        {
+          "name": "moment_flat",
+          "description": "Moment from loads on the wide face, about the weak axis. Compression only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_2",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no moment",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_2"
+        },
+        {
+          "name": "eccentricity_edge",
+          "description": "Eccentricity of the load along d_1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "central load",
+            "unit": "mm"
+          },
+          "symbol_latex": "e_1"
+        },
+        {
+          "name": "eccentricity_flat",
+          "description": "Eccentricity of the load along d_2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "central load",
+            "unit": "mm"
+          },
+          "symbol_latex": "e_2"
+        },
+        {
+          "name": "axial_strength",
+          "description": "Compression: F_c' with C_P from J-6703. Tension: F_t'.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_a'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_a'"
+        },
+        {
+          "name": "bending_strength_edge",
+          "description": "F_b1' with its factors. In tension without C_V.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_b1'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{b1}'"
+        },
+        {
+          "name": "bending_strength_tension",
+          "description": "Tension: F_b* with all factors but C_L.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_b*",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_b^*"
+        },
+        {
+          "name": "bending_strength_flat",
+          "description": "F_b2' for bending on the wide face.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_b2'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{b2}'"
+        },
+        {
+          "name": "modulus_min",
+          "description": "E_min' for buckling along d_1. Needed in compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_min1'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{min,1}'"
+        },
+        {
+          "name": "modulus_min_weak",
+          "description": "E_min' for buckling about the other axis, if it differs, as in glulam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_min2'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{min,2}'"
+        },
+        {
+          "name": "length_strong",
+          "description": "Effective length for buckling along d_1. Needed in compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_e1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_{e1}"
+        },
+        {
+          "name": "length_weak",
+          "description": "Effective length for buckling along d_2. Without it that way is held.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_e2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_{e2}"
+        },
+        {
+          "name": "beam_effective_length",
+          "description": "Effective length l_e of the beam from J-6701. Without it the edge is held.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_e",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_e"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "interaction",
+          "description": "Sum of Eq. 15.4-1 or 3.9-1.",
+          "unit": "1",
+          "symbol": "U_1",
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "second_check",
+          "description": "Sum of Eq. 15.4-2 or 3.9-2.",
+          "unit": "1",
+          "symbol": "U_2",
+          "symbol_latex": "U_2"
+        },
+        {
+          "name": "axial_stress",
+          "description": "Axial stress.",
+          "unit": "MPa",
+          "symbol": "f_c",
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "bending_stress_edge",
+          "description": "Bending stress about the strong axis, without eccentricity.",
+          "unit": "MPa",
+          "symbol": "f_b1",
+          "symbol_latex": "f_{b1}"
+        },
+        {
+          "name": "bending_stress_flat",
+          "description": "Bending stress about the weak axis, without eccentricity.",
+          "unit": "MPa",
+          "symbol": "f_b2",
+          "symbol_latex": "f_{b2}"
+        },
+        {
+          "name": "amplification_edge",
+          "description": "Growth of the strong-axis bending by the axial load.",
+          "unit": "1",
+          "symbol": "A_1",
+          "symbol_latex": "A_1"
+        },
+        {
+          "name": "amplification_flat",
+          "description": "Growth of the weak-axis bending.",
+          "unit": "1",
+          "symbol": "A_2",
+          "symbol_latex": "A_2"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "compression: (f_c/F_c')² + f_b1/(F_b1'·(1 - f_c/F_cE1)) + f_b2/(F_b2'·(1 - f_c/F_cE2 - (f_b1/F_bE)²)) ≤ 1",
+          "latex": "\\left(\\frac{f_c}{F_c'}\\right)^2 + \\frac{f_{b1}}{F_{b1}'\\left(1 - f_c/F_{cE1}\\right)} + \\frac{f_{b2}}{F_{b2}'\\left[1 - f_c/F_{cE2} - (f_{b1}/F_{bE})^2\\right]} \\le 1"
+        },
+        {
+          "text": "f_c/F_cE2 + (f_b1/F_bE)² < 1",
+          "latex": "\\frac{f_c}{F_{cE2}} + \\left(\\frac{f_{b1}}{F_{bE}}\\right)^2 < 1"
+        },
+        {
+          "text": "eccentric load: f_b1 + f_c·(6·e_1/d_1)·(1 + 0.234·f_c/F_cE1) in place of f_b1",
+          "latex": "\\text{eccentric load: } f_{b1} + f_c\\frac{6e_1}{d_1}\\left(1 + 0.234\\frac{f_c}{F_{cE1}}\\right) \\text{ in place of } f_{b1}"
+        },
+        {
+          "text": "F_cE = 0.822·E_min'/(l_e/d)², F_bE = 1.20·E_min'·d_2²/(l_e·d_1)",
+          "latex": "F_{cE} = \\frac{0.822E_{min}'}{(l_e/d)^2}, \\quad F_{bE} = \\frac{1.20E_{min}' d_2^2}{l_e d_1}"
+        },
+        {
+          "text": "tension: f_t/F_t' + f_b/F_b* ≤ 1, (f_b - f_t)/F_b** ≤ 1",
+          "latex": "\\text{tension: } \\frac{f_t}{F_t'} + \\frac{f_b}{F_b^*} \\le 1, \\quad \\frac{f_b - f_t}{F_b^{**}} \\le 1"
+        }
+      ],
+      "assumptions": [
+        "The largest moments act at the same section.",
+        "An eccentric load acts at the end of the member."
+      ],
+      "limitations": [
+        "Follows NDS 2024 with its errata to September 2026. Take loads and design values from one method, ASD or LRFD, and never mix them.",
+        "For tension the section is taken without holes: give a larger force in proportion if there are any.",
+        "For uniaxial flatwise bending give the moment as moment_flat."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "3.9, 15.4.1",
+          "url": "https://awc.org/resources/2024-nds/",
+          "note": "Interaction of bending with tension and compression, and eccentric loads. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6701",
+        "mechanical/J-6703",
+        "mechanical/J-5203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 7
+        },
+        "file": "validation/mechanical/J-6704.yaml"
+      },
+      "name_zh": "美标木构件压弯、拉弯与双向受弯（NDS）",
+      "keywords": [
+        "beam-column",
+        "combined bending and axial",
+        "biaxial bending",
+        "eccentric load",
+        "interaction",
+        "stud wall wind",
+        "压弯",
+        "拉弯",
+        "双向受弯",
+        "偏心受压",
+        "NDS",
+        "NDS 2024",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "NDS interaction equation 3.9-3",
+        "stud wind and gravity",
+        "eccentric load wood post",
+        "truss chord bending tension",
+        "美标 木柱 压弯"
+      ],
+      "group": "timber-nds",
+      "slug": "j-6704-nds-combined-bending-axial",
+      "guidance": "The axial part is squared, so a little compression costs little. The growth of the moment is already in the formula: give first-order moments. For studs under wind sheathing holds the weak way, so leave length_weak and the beam length out.",
+      "updated": "2026-12-26T03:40:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-6704-V1"
+    },
+    {
+      "id": "mechanical/J-6705",
+      "name": "Bearing of wood across and at an angle to the grain (NDS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bearing stress on wood across, along or at an angle to the grain with the bearing area factor, and the bearing length that is needed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force",
+          "description": "Force on the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "width",
+          "description": "Width of the bearing, across the grain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "length",
+          "description": "Length of the bearing along the grain, or diameter of a washer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{b}"
+        },
+        {
+          "name": "bearing_strength",
+          "description": "Adjusted compression design value across the grain, without C_b.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_c⊥'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{c\\perp}'"
+        },
+        {
+          "name": "position",
+          "description": "end: within 76 mm of the end of the member. inner: farther from it.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "end",
+            "inner"
+          ],
+          "default": {
+            "value": "end",
+            "reason": "the safe case"
+          }
+        },
+        {
+          "name": "angle",
+          "description": "Angle between the force and the grain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "across the grain",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "compressive_strength",
+          "description": "Compression design value along the grain with all factors but C_P, for a force at an angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_c*",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_c^*"
+        },
+        {
+          "name": "area",
+          "description": "Net bearing area, if it is not width times length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_n",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_n"
+        },
+        {
+          "name": "small_deformation",
+          "description": "yes: design for a dent of 0.02 in instead of 0.04 in.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "the usual limit"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "stress",
+          "description": "Bearing stress.",
+          "unit": "MPa",
+          "symbol": "f_p",
+          "symbol_latex": "f_p"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design value for this direction.",
+          "unit": "MPa",
+          "symbol": "F_θ'",
+          "symbol_latex": "F_\\theta'"
+        },
+        {
+          "name": "bearing_area_factor",
+          "description": "Bearing area factor.",
+          "unit": "1",
+          "symbol": "C_b",
+          "symbol_latex": "C_b"
+        },
+        {
+          "name": "design_load",
+          "description": "Force the bearing can carry.",
+          "unit": "kN",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "needed_length",
+          "description": "Length that is needed at this width, without C_b.",
+          "unit": "mm",
+          "symbol": "l_n",
+          "symbol_latex": "l_n"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P/(b·l_b) ≤ F_θ'",
+          "latex": "\\frac{P}{b l_b} \\le F_\\theta'"
+        },
+        {
+          "text": "C_b = (l_b + 0.375 in)/l_b for l_b < 6 in, 3 in or more from the end",
+          "latex": "C_b = \\frac{l_b + 0.375 \\text{ in}}{l_b} \\text{ for } l_b < 6 \\text{ in}"
+        },
+        {
+          "text": "F_θ' = F_c*·F_c⊥'/(F_c*·sin² θ + F_c⊥'·cos² θ)",
+          "latex": "F_\\theta' = \\frac{F_c^* F_{c\\perp}'}{F_c^*\\sin^2\\theta + F_{c\\perp}'\\cos^2\\theta}"
+        },
+        {
+          "text": "dent of 0.02 in: 0.73·F_c⊥",
+          "latex": "\\text{dent of } 0.02 \\text{ in: } 0.73F_{c\\perp}"
+        }
+      ],
+      "assumptions": [
+        "The stress is even over the bearing; the slope of a bent beam does not count, as 3.10.2 states."
+      ],
+      "limitations": [
+        "Follows NDS 2024 with its errata to September 2026. Take loads and design values from one method, ASD or LRFD, and never mix them.",
+        "The design value across the grain rests on a dent of 0.04 in, not on failure, so it takes no load duration factor.",
+        "The reduced value for 0.02 in is given for sawn lumber."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "3.10, 4.2.6, Appendix J",
+          "url": "https://awc.org/resources/2024-nds/",
+          "note": "Bearing, the bearing area factor and the Hankinson formula. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6701",
+        "mechanical/J-6702",
+        "mechanical/J-5303",
+        "mechanical/J-5203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-6705.yaml"
+      },
+      "name_zh": "美标木材横纹与斜纹承压（NDS）",
+      "keywords": [
+        "bearing",
+        "bearing area factor",
+        "Cb",
+        "compression perpendicular to grain",
+        "Hankinson",
+        "support length",
+        "横纹承压",
+        "斜纹承压",
+        "承压面积系数",
+        "支承长度",
+        "NDS",
+        "NDS 2024",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "NDS bearing area factor",
+        "sill plate crushing",
+        "beam bearing length wood",
+        "Fc perp",
+        "美标 木梁 支承长度"
+      ],
+      "group": "timber-nds",
+      "slug": "j-6705-nds-wood-bearing-angle",
+      "guidance": "The effective span of a beam ends at half the needed bearing length. Posts on a sill plate often crush the plate long before the post is full: compare both. The bearing area factor helps washers and narrow walls, but not beam ends.",
+      "updated": "2026-12-26T03:40:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-6705-V1"
     },
     {
       "id": "mechanical/J-7001",

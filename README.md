@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,184** in total: 4,509 open source, 675 closed source in the hosted service |
-| **Verification cases** | **31,619**: 2,188 from published literature, 12,429 hand calculations, 2,159 cross-checks, 6,624 boundary and 8,219 reject cases |
+| **Calculations** | **5,190** in total: 4,515 open source, 675 closed source in the hosted service |
+| **Verification cases** | **31,700**: 2,190 from published literature, 12,469 hand calculations, 2,159 cross-checks, 6,637 boundary and 8,245 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -821,7 +821,7 @@ compression from test data or in small steps with an equation of state, and the 
 </details>
 
 <details>
-<summary><b>🧱 Masonry and timber structures</b> · 132 open, more being added</summary>
+<summary><b>🧱 Masonry and timber structures</b> · 138 open, more being added</summary>
 
 <br>
 
@@ -842,11 +842,12 @@ compression from test data or in small steps with an equation of state, and the 
 | [Timber in fire](https://calcbasis.com/calculations/mechanical/timber-fire/) | 5 |
 | [Light timber frames and cross-laminated timber](https://calcbasis.com/calculations/mechanical/timber-systems/) | 15 |
 | [Timber to the Indian code IS 883](https://calcbasis.com/calculations/mechanical/timber-india/) | 8 |
+| [Timber to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-nds/) | 6 |
 
 Masonry to the Chinese code GB 50003, Eurocode 6 and the Indian code IS 1905: design strengths with their factors, the
 scheme of a building, slenderness, members under central, eccentric and local load, shear and bending, lintels,
 cantilevers and canopies, reinforced blockwork, walls under wind and basement walls. Timber to the Chinese code GB 50005,
-Eurocode 5 and the Indian code IS 883: design strengths with load duration, moisture and size, beams, ties, columns, purlins, box and spaced
+Eurocode 5, the Indian code IS 883 and the American standard NDS: design strengths with load duration, moisture and size, beams, ties, columns, purlins, box and spaced
 columns, notches and deflection, joints with steps, nails, screws, bolts, dowels, staples and truss plates, light timber floors, roofs and
 shear walls, cross-laminated timber, vibration, fire and earthquake.
 
@@ -1023,7 +1024,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,509 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,515 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

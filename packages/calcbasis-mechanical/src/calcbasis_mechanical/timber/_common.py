@@ -645,3 +645,24 @@ def is_column_stress(ratio: float, strength: float, modulus: float, restraint: f
         return strength * (1.0 - (ratio / limit) ** 4 / 3.0), limit, "intermediate"
     # The printed equation for long columns starts at 0.96 f_cp, where the one for intermediate columns ends at 2/3 f_cp.
     return min(2.0 / 3.0 * strength, 0.329 * restraint * modulus / ratio**2), limit, "long"
+
+
+# ---- Timber to the American standard NDS ----
+nds2024 = _read(
+    "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+    "American Wood Council",
+    2024,
+    "https://awc.org/resources/2024-nds/",
+)
+NDS_SCOPE = "Follows NDS 2024 with its errata to September 2026. Take loads and design values from one method, ASD or LRFD, and never mix them."
+NDS_E_MIN = positive(
+    "modulus_min", "Adjusted modulus for stability, E_min' of the reference table with its factors.", "MPa", "E_min'"
+)
+NDS_COLUMN_C = {"sawn": 0.8, "round_pole": 0.85, "glulam": 0.9}
+
+
+def nds_stability(ratio: float, c: float) -> float:
+    """Stability factor of a beam (c = 0.95) or a column from the buckling stress over the strength."""
+    half = (1.0 + ratio) / (2.0 * c)
+    # The same root as printed, written so that it stays exact when the buckling stress is very small or very large.
+    return ratio / c / (half + math.sqrt(half**2 - ratio / c))

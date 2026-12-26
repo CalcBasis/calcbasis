@@ -355,3 +355,30 @@ def test_indian_bearing_at_an_angle_is_the_hankinson_strength():
     )
     curve = _run("J-5303", strength_along="7.8 MPa", strength_across="2.5 MPa", **strengths)
     assert bearing["permissible_stress"] == pytest.approx(curve["strength"], rel=1e-12)
+
+
+def test_nds_stability_factors_stay_between_zero_and_one():
+    post = {"depth": "5.5 in", "compressive_strength": "1000 psi", "modulus_min": "470000 psi", "force": "1 kN"}
+    factors = [_run("J-6703", length_strong=f"{length} ft", **post)["stability_factor"] for length in range(1, 23)]
+    assert factors == sorted(factors, reverse=True)
+    assert 0.99 < factors[0] < 1.0
+    beam = {"width": "1.5 in", "depth": "11.25 in", "moment": "1 kN*m", "bending_strength": "1000 psi"}
+    beam |= {"modulus_min": "580000 psi", "loading": "end_moments"}
+    factors = [_run("J-6701", unsupported_length=f"{length} ft", **beam)["stability_factor"] for length in range(1, 23)]
+    assert factors == sorted(factors, reverse=True)
+    assert factors[0] < 1.0
+
+
+def test_nds_eccentric_load_without_eccentricity_is_the_plain_interaction():
+    member = {
+        "action": "compression",
+        "depth": "7.5 in",
+        "width": "5.5 in",
+        "force": "40 kN",
+        "axial_strength": "700 psi",
+    }
+    member |= {"bending_strength_edge": "1300 psi", "bending_strength_flat": "1300 psi", "modulus_min": "470000 psi"}
+    member |= {"length_strong": "12 ft", "length_weak": "12 ft", "moment_edge": "1 kN*m"}
+    plain = _run("J-6704", **member)["interaction"]
+    assert _run("J-6704", eccentricity_edge="0.001 mm", **member)["interaction"] == pytest.approx(plain, rel=1e-4)
+    assert _run("J-6704", eccentricity_edge="10 mm", **member)["interaction"] > plain
