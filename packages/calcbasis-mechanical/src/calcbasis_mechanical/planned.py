@@ -8920,6 +8920,366 @@ _PLANNED = (
         related=("mechanical/X-7101", "mechanical/X-7104", "mechanical/X-7103", "mechanical/X-7201",),
     ),
     PlannedCalculation(
+        id="mechanical/J-2005",
+        name="Bearing wall of a multi-storey building, checked storey by storey (GB 50003)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Takes the loads down a bearing wall of a building with a rigid scheme. In each storey it checks the section below the floor with its eccentricity, the foot of the wall and the masonry under the beam."
+        ),
+        methods=("GB 50003-2011, 4.2, 5.1 and 5.2",),
+        keywords=("multi-storey masonry wall", "load bearing wall", "storey by storey", "wall eccentricity floor beam", "load rundown", "多层房屋", "承重墙", "逐层验算", "纵墙承载力", "偏心受压", "masonry", "砌体结构", "GB 50003",),
+        related=("mechanical/J-2001", "mechanical/J-2102", "mechanical/J-1304", "mechanical/J-1401", "mechanical/J-1303",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-2006",
+        name="Brick columns of a single storey hall: frame forces and all checks (GB 50003)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds the moments in the two brick columns of a one-bay hall from the roof and the wind, for the elastic, semi-rigid or rigid scheme, and checks the columns along their height for strength, eccentricity and slenderness."
+        ),
+        methods=("GB 50003-2011, 4.2, 5.1 and 6.1",),
+        keywords=("brick column single storey building", "masonry bent frame", "pilaster wall wind", "one-bay hall brick piers", "单层厂房砖柱", "壁柱", "排架计算", "弹性方案", "刚弹性方案", "砖柱验算", "GB 50003", "masonry", "砌体结构",),
+        related=("mechanical/J-1301", "mechanical/J-1302", "mechanical/J-1305", "mechanical/J-1401", "mechanical/J-1403", "mechanical/J-2001", "mechanical/J-2003",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-2105",
+        name="Smallest rigid pad under a beam on masonry (GB 50003)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds the narrowest rigid concrete pad that keeps the masonry under a beam end safe, or tells that no pad is needed."
+        ),
+        methods=("GB 50003-2011, 5.2.4 and 5.2.5",),
+        keywords=("bearing pad size", "padstone", "rigid pad", "beam bearing on masonry", "concrete pad under beam", "刚性垫块", "垫块尺寸", "梁垫设计", "局部受压", "masonry", "砌体结构", "GB 50003",),
+        related=("mechanical/J-2103", "mechanical/J-2102", "mechanical/J-2104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-2309",
+        name="Outer wall panel of reinforced aerated concrete: wind, earthquake and longest span (JGJ/T 17)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Checks a reinforced aerated concrete panel in an outer wall under wind pressure, suction and earthquake for bending, shear, cracks and deflection, and gives the longest span and the force on its fixings."
+        ),
+        methods=("JGJ/T 17-2020, 5.4 and 5.3.4",),
+        keywords=("AAC wall panel wind", "ALC panel design", "autoclaved aerated concrete cladding panel", "加气混凝土墙板", "ALC 板", "外墙板抗风", "墙板连接件", "JGJ/T 17", "蒸压加气混凝土板", "masonry", "砌体结构",),
+        related=("mechanical/J-2308", "mechanical/J-2303",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-2414",
+        name="Bearing wall of a multi-storey building, storey by storey (EN 1996)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Takes the floors down a bearing wall, finds the moments at each joint of wall and floor from the frame of Annex C, and checks the top, the middle and the foot of the wall in every storey."
+        ),
+        methods=("EN 1996-1-1:2005, 6.1.2, 5.5.1 and Annex C",),
+        keywords=("multi-storey masonry wall eurocode", "EN 1996-1-1 wall design", "load rundown masonry", "floor wall joint moment", "storey by storey wall check", "欧标砌体墙", "多层承重墙", "逐层验算", "墙与楼板节点弯矩", "EN 1996", "masonry", "砌体结构",),
+        related=("mechanical/J-1307", "mechanical/J-2401", "mechanical/J-1101", "mechanical/J-2406", "mechanical/J-2005",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-2508",
+        name="Bearing wall of a multi-storey building with choice of the mortar (IS 1905)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Takes the loads down a bearing wall by IS 1905, finds the basic stress that each storey needs, and chooses the weakest mortar of the code that gives it with your bricks."
+        ),
+        methods=("IS 1905:1987, 5.4 and 5.5",),
+        keywords=("IS 1905 load bearing wall design", "multi storey brick building", "basic compressive stress", "choose mortar grade", "SP 20 example", "印度规范", "多层砖房", "承重墙设计", "砂浆等级选择", "load bearing masonry India", "masonry", "砌体结构",),
+        related=("mechanical/J-2501", "mechanical/J-1108", "mechanical/J-1309", "mechanical/J-2505", "mechanical/J-1310",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-3003",
+        name="Reinforced concrete lintel in a masonry wall: loads, bars, stirrups and bearing (GB 50003)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Designs a concrete lintel over an opening: the part of the wall and floor that loads it, bending bars, stirrups and the masonry under its ends."
+        ),
+        methods=("GB 50003-2011, 7.2, and GB/T 50010",),
+        keywords=("reinforced concrete lintel", "lintel design", "lintel over window opening", "lintel bearing", "lintel reinforcement", "钢筋混凝土过梁", "过梁配筋", "门窗过梁", "过梁荷载", "过梁支承", "masonry", "砌体结构", "GB 50003",),
+        related=("mechanical/J-3001", "mechanical/J-3002", "mechanical/J-2101", "mechanical/J-3011",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-3008",
+        name="Wall beam: complete design of the concrete beam and the wall on it (GB 50003)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Designs a concrete beam that carries a masonry wall and the floors above, simple, continuous or on a frame: forces with composite action, bars, stirrups, and the shear and bearing of the wall."
+        ),
+        methods=("GB 50003-2011, 7.3",),
+        keywords=("wall beam design", "transfer beam masonry wall", "composite wall beam", "frame supported wall beam", "continuous wall beam", "墙梁设计", "托梁配筋", "框支墙梁", "连续墙梁", "简支墙梁", "masonry", "砌体结构", "GB 50003",),
+        related=("mechanical/J-3004", "mechanical/J-3005", "mechanical/J-3006", "mechanical/J-3007", "mechanical/J-4102",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-3308",
+        name="Reinforced block wall: axial force and moment interaction curve (GB 50003)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Traces the curve of axial force and in-plane moment that a grouted, reinforced block wall carries, gives its key points, and shows where your load lies."
+        ),
+        methods=("GB 50003-2011, 9.2",),
+        keywords=("reinforced masonry interaction diagram", "block shear wall N-M curve", "axial force moment interaction", "balanced point masonry", "grouted block wall", "配筋砌块剪力墙", "N-M相关曲线", "界限轴力", "偏心受压承载力", "灌孔砌块", "masonry", "砌体结构", "GB 50003",),
+        related=("mechanical/J-3301", "mechanical/J-3302", "mechanical/J-3303", "mechanical/J-3304", "mechanical/J-1003",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-3310",
+        name="Tank or chamber of reinforced concrete modules: walls and floating (CJJ/T 230)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Checks the walls of a rectangular tank or chamber of grouted concrete modules for water inside with no soil outside, and for soil and ground water outside with the tank empty, and the tank against floating."
+        ),
+        methods=("CJJ/T 230-2015, 5.2 and 5.4",),
+        keywords=("reinforced block masonry tank", "concrete module manhole", "masonry water tank wall", "septic tank wall design", "模块砌体水池", "检查井", "化粪池", "调蓄池", "池壁配筋", "抗浮", "CJJ/T 230", "masonry", "砌体结构",),
+        related=("mechanical/J-1010", "mechanical/J-3309", "mechanical/J-2107", "mechanical/C-5407",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-4009",
+        name="Multi-storey masonry building: seismic check of all walls in one direction (GB/T 50011)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds the seismic forces of a multi-storey masonry building by the base shear method, shares each storey shear among the walls, and checks every wall in every storey."
+        ),
+        methods=("GB/T 50011-2010 (2024 edition), 5.2 and 7.2",),
+        keywords=("masonry building seismic design", "base shear method masonry", "storey shear distribution walls", "seismic check brick building", "multi-storey brick house earthquake", "多层砌体房屋", "底部剪力法", "抗震验算", "楼层剪力分配", "墙段抗震承载力", "masonry", "砌体结构", "GB 50011",),
+        related=("mechanical/J-4001", "mechanical/J-4002", "mechanical/J-4003", "mechanical/J-4004", "mechanical/J-4005",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-4105",
+        name="Weak storey of a masonry building on a ground-floor frame in a rare earthquake (JGJ 248)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Works out the ultimate shear capacity of the frame storeys and of the first masonry storey above them, compares each with the shear of the rare earthquake, and tells which storey is the weak one."
+        ),
+        methods=("JGJ 248-2012, chapter 7 and Annex C",),
+        keywords=("soft storey masonry over frame", "weak storey check", "ultimate storey shear capacity", "yield strength coefficient", "薄弱层判别", "层间极限受剪承载力", "屈服强度系数", "底部框架抗震墙", "JGJ 248 附录 C", "罕遇地震", "masonry", "砌体结构",),
+        related=("mechanical/J-4101", "mechanical/J-4102", "mechanical/J-4103",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-4301",
+        name="Least thickness of masonry walls for fire resistance (EN 1996-1-2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Reads the least thickness of a separating masonry wall for fire resistance of 30 to 240 minutes, for clay, calcium silicate, aggregate concrete and aerated concrete units, and rates a given wall."
+        ),
+        methods=("EN 1996-1-2:2005, Annex B",),
+        keywords=("masonry wall fire resistance thickness", "REI 120 brick wall", "EI 60 block wall", "EN 1996-1-2 Annex B", "fire wall thickness Eurocode 6", "minimum wall thickness fire", "耐火极限", "砌体墙耐火", "防火墙厚度", "欧标砌体耐火", "EN 1996-1-2", "masonry", "砌体结构",),
+        related=("mechanical/J-4302", "mechanical/J-4305",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-4604",
+        name="Brick chimney section by section: weight, wind, strength and hoops (GB 50051)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Adds up the weight and the wind moment of a tapered brick chimney from the top down, checks strength, cracks and the place of the load at the foot of every section, and sizes the steel against heat."
+        ),
+        methods=("GB 50051-2013, chapter 6",),
+        keywords=("brick chimney design", "masonry stack wind check", "chimney hoops", "砖烟囱", "烟囱分节计算", "环向钢箍", "筒壁计算", "截顶圆锥", "GB 50051", "masonry", "砌体结构",),
+        related=("mechanical/J-4601", "mechanical/J-4602", "mechanical/J-4603", "mechanical/L-4409", "mechanical/C-9005",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-5006",
+        name="Design values of imported structural timber (GB 50005)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Reads the design strengths and the modulus of elasticity of sawn timbers and machine graded lumber from North America, of European classes C14 to C40 and of New Zealand classes SG6 to SG15, with their size factors."
+        ),
+        methods=("GB 50005-2017, Annex D",),
+        keywords=("imported timber design value China", "GB 50005 appendix D", "C24 design strength GB", "进口木材强度设计值", "进口结构材", "北美方木", "机械分级规格材", "欧洲结构材 C24", "新西兰结构材 SG8", "花旗松落叶松", "铁杉冷杉", "GB 50005", "timber", "木结构",),
+        related=("mechanical/J-5001", "mechanical/J-5002", "mechanical/J-5004", "mechanical/J-6106", "mechanical/J-6204",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-5202",
+        name="Permissible stresses by species (IS 883)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Reads density, modulus of elasticity and permissible stresses of 146 kinds of Indian timber by species and origin, and applies the factors for location, grade, slope of grain, durability and duration of load."
+        ),
+        methods=("IS 883:2016, Table 1",),
+        keywords=("IS 883 species table", "sal timber stress", "teak permissible stress", "deodar", "Indian timber species", "permissible stresses of timber species", "IS 883 Table 1", "印度木材", "树种容许应力", "柚木", "娑罗双", "雪松", "timber", "India",),
+        related=("mechanical/J-5201", "mechanical/J-6601", "mechanical/J-6603",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-5204",
+        name="Design values of sawn lumber by species and grade (NDS)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Reads the reference design values of 45 North American species and all their grades, for dimension lumber and for timbers, and applies the factors of the tables for size, flat use, repetitive members and wet service."
+        ),
+        methods=("NDS Supplement, Tables 4A, 4B and 4D",),
+        keywords=("NDS design values table", "lumber species and grade", "Douglas fir-larch No. 2", "southern pine design values", "spruce-pine-fir", "hem-fir", "Fb Ft Fv Fc E Emin", "Table 4A 4B 4D", "NDS Supplement", "锯材设计值", "树种等级", "花旗松", "南方松", "美国木结构", "timber",),
+        related=("mechanical/J-5203", "mechanical/J-5205", "mechanical/J-6701", "mechanical/J-6703", "mechanical/J-6709",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-5205",
+        name="Design values of glulam beams by stress class (NDS)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Reads the reference design values of the softwood glulam stress classes 16F to 30F for bending about both axes and for axial load, with the factors for volume, flat use and wet service."
+        ),
+        methods=("NDS Supplement, Table 5A",),
+        keywords=("glulam design values", "glulam stress class", "24F-1.8E", "24F-V4", "glulam volume factor", "Table 5A", "NDS Supplement", "ANSI 117", "胶合木设计值", "胶合木强度等级", "体积系数", "美国胶合木", "glulam", "timber",),
+        related=("mechanical/J-5203", "mechanical/J-5204", "mechanical/J-6701", "mechanical/J-6706",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-6106",
+        name="Timber beam: smallest depth for bending, shear and deflection (GB 50005)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds the smallest depth of a sawn timber beam on two supports that satisfies bending with lateral buckling, shear and deflection, or checks a given depth."
+        ),
+        methods=("GB 50005-2017, 5.2",),
+        keywords=("timber beam design", "sawn timber beam size", "wood beam depth", "beam section selection", "joist size", "木梁设计", "木梁截面选择", "方木梁", "选截面", "挠度控制", "timber", "木结构", "GB 50005",),
+        related=("mechanical/J-6101", "mechanical/J-6102", "mechanical/J-6104", "mechanical/J-8503", "mechanical/J-5002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-6204",
+        name="Timber column: smallest section for axial load and bending (GB 50005)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds the smallest square, round or rectangular sawn timber column for a load, with or without bending, from its length and its ends, or checks a given size."
+        ),
+        methods=("GB 50005-2017, 5.1 and 5.3",),
+        keywords=("timber column design", "wood post size", "sawn timber post", "column section selection", "timber beam column", "木柱设计", "木柱截面选择", "圆木柱", "压弯木柱", "长细比", "timber", "木结构", "GB 50005",),
+        related=("mechanical/J-6002", "mechanical/J-6003", "mechanical/J-6202", "mechanical/J-6106",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-6412",
+        name="Timber beam: choice of the depth for strength, stability and deflection (EN 1995-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds the least depth of a simple timber beam under an even load to Eurocode 5, or checks a given one: bending with lateral buckling, shear, bearing at the support and deflection with creep."
+        ),
+        methods=("EN 1995-1-1:2004+A1:2008, 6.1, 6.3.3 and 7.2",),
+        keywords=("timber beam design eurocode 5", "joist size", "beam depth EN 1995", "C24 beam", "glulam beam design", "lateral torsional buckling timber", "final deflection creep", "木梁设计", "木梁截面选择", "梁高计算", "EN 1995", "Eurocode 5", "timber", "木结构", "欧标",),
+        related=("mechanical/J-5101", "mechanical/J-6403", "mechanical/J-6404", "mechanical/J-6407", "mechanical/J-6411",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-6709",
+        name="Wood beam or beam-column: choice of the depth (NDS 2024)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds the least depth of a simple wood beam, with or without axial compression, to the NDS, or checks a given one: bending, shear, bearing, buckling, combined stress and deflection."
+        ),
+        methods=("ANSI/AWC NDS-2024, chapter 3",),
+        keywords=("wood beam design NDS", "beam-column wood design", "joist size lumber", "stud design axial and bending", "long-term deflection wood", "美标木梁", "木柱设计", "压弯木构件", "截面选择", "ASD wood design", "NDS 2024", "AWC", "timber", "木结构", "美标",),
+        related=("mechanical/J-5203", "mechanical/J-6701", "mechanical/J-6702", "mechanical/J-6703", "mechanical/J-6704",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-7010",
+        name="Bolted timber splice: number of bolts, rows and spacing (GB 50005)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Designs a bolted joint that pulls along the grain, with timber or steel side plates: the fewest bolts, their rows, spacing and end distances, and the net section of the timber."
+        ),
+        methods=("GB 50005-2017, 6.2",),
+        keywords=("bolted timber joint design", "timber splice", "number of bolts", "bolt group", "steel side plate", "螺栓连接设计", "木夹板", "钢夹板", "螺栓数量", "受拉接头", "timber", "木结构", "GB 50005",),
+        related=("mechanical/J-7004", "mechanical/J-7005", "mechanical/J-7006", "mechanical/J-7009", "mechanical/J-7014",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-7107",
+        name="Chord splice with toothed plates: choice of the plate size (GB 50005)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds the smallest pair of toothed plates for a splice in a truss chord: teeth, tension and bending of the plates, slip in service and the net section of the chord."
+        ),
+        methods=("GB 50005-2017, 6.3",),
+        keywords=("truss plate splice design", "toothed plate size", "nail plate chord splice", "light wood truss joint", "metal plate connector", "齿板设计", "弦杆对接", "齿板尺寸", "轻型木桁架节点", "板齿承载力", "timber", "木结构", "GB 50005",),
+        related=("mechanical/J-7101", "mechanical/J-7102", "mechanical/J-7104", "mechanical/J-7105", "mechanical/J-7106",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-7215",
+        name="Bolted or dowelled tension joint: number and layout of the fasteners (EN 1995-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds the fewest bolts or dowels for a timber member in tension along the grain to Eurocode 5, with timber sides, outer steel plates or a slotted-in plate, and checks the net section and block shear."
+        ),
+        methods=("EN 1995-1-1:2004+A1:2008, 8.2, 8.5, 8.6 and Annex A",),
+        keywords=("bolted timber connection eurocode 5", "dowelled joint design", "slotted-in steel plate", "number of bolts timber", "block shear timber", "effective number of bolts", "欧标螺栓连接", "木结构销连接", "内插钢板", "螺栓群设计", "EN 1995", "Eurocode 5", "timber", "木结构", "欧标",),
+        related=("mechanical/J-7201", "mechanical/J-7202", "mechanical/J-7206", "mechanical/J-7207", "mechanical/J-7211",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-7507",
+        name="Bolted wood splice in double shear: number and layout of the bolts (NDS 2024)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds the fewest bolts for a load along the grain to the NDS, with wood or steel side members: yield limits, group action, spacing for the full design value, net section and tear-out."
+        ),
+        methods=("ANSI/AWC NDS-2024, 11.3.6, 12.3, 12.5 and Appendix E",),
+        keywords=("bolted wood connection design NDS", "number of bolts wood splice", "group action factor", "row tear-out", "steel side plates wood", "double shear bolts", "美标螺栓连接", "木结构螺栓数量", "群栓系数", "撕裂验算", "NDS 2024", "AWC", "timber", "木结构", "美标",),
+        related=("mechanical/J-7501", "mechanical/J-7504", "mechanical/J-7506", "mechanical/J-5203", "mechanical/J-7010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-8011",
+        name="Light timber frame building under wind or earthquake: floors, walls, hold-downs and drift (GB 50005)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Takes the horizontal forces of up to three storeys down through floors and shear walls: shares each storey force among the walls, and checks shear, hold-downs, floor shear and drift for the whole building."
+        ),
+        methods=("GB 50005-2017, chapter 9",),
+        keywords=("light timber frame lateral design", "wood shear wall building", "hold-down force multi-storey", "shear wall drift stack", "轻型木结构抗侧力", "剪力墙成套设计", "抗拔件", "楼盖抗剪", "木结构房屋抗震", "木结构抗风", "GB 50005", "timber", "木结构", "国标",),
+        related=("mechanical/J-8002", "mechanical/J-8003", "mechanical/J-8004", "mechanical/J-8005", "mechanical/J-8006", "mechanical/J-8007", "mechanical/J-9102",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-8105",
+        name="Light timber roof truss: forces, members, bearing and deflection (JGJ/T 265)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Analyses a pitched roof truss of dimension lumber as a frame with continuous chords and hinged webs, for full load and load on one half, and checks chords, webs, bearing and deflection."
+        ),
+        methods=("JGJ/T 265-2012, chapters 5 and 6",),
+        keywords=("light wood truss design", "fink truss analysis", "howe truss timber", "king post truss", "roof truss member forces", "轻型木桁架", "齿板桁架", "屋架内力", "芬克桁架", "JGJ/T 265", "规格材桁架", "GB 50005", "timber", "木结构", "国标",),
+        related=("mechanical/J-8101", "mechanical/J-8103", "mechanical/J-8104", "mechanical/J-6201", "mechanical/J-6202", "mechanical/J-7101", "mechanical/J-7107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-8307",
+        name="Floor of cross-laminated timber: all checks and the longest span (GB 50005)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Checks a simply supported floor or roof panel of cross-laminated timber for bending, rolling shear and deflection, with the permanent load alone as a second case, and gives the longest span of the layup."
+        ),
+        methods=("GB 50005-2017, Annex G and 8.0.3",),
+        keywords=("CLT floor design", "cross-laminated timber slab span", "CLT panel longest span", "CLT 楼板", "正交胶合木楼板", "正交胶合木跨度", "滚剪", "GB 50005 附录 G", "mass timber floor", "GB 50005", "timber", "木结构", "国标",),
+        related=("mechanical/J-8301", "mechanical/J-8302", "mechanical/J-8303", "mechanical/J-5002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/J-8503",
+        name="Largest span of a timber joist or beam for a floor load (GB 50005)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest span of a joist with one span for given floor loads, spacing and section, from bending, shear and the limit of the deflection."
+        ),
+        methods=("GB 50005-2017, 5.2",),
+        keywords=("joist span", "maximum span timber joist", "floor joist span table", "allowable span", "joist spacing", "木搁栅跨度", "搁栅最大跨度", "楼盖搁栅", "搁栅间距", "允许跨度", "timber", "木结构", "GB 50005",),
+        related=("mechanical/J-6106", "mechanical/J-9201", "mechanical/J-6104", "mechanical/J-5002",),
+    ),
+    PlannedCalculation(
         id="mechanical/Y-2504",
         name="Hobbing force, torque and power from the generated chips",
         tier="cloud",
