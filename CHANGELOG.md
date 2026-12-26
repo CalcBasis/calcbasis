@@ -17,6 +17,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 ## 2026-12-26
 
 - **Engine** · A feed can be given per revolution or per tooth (mm/rev, mm/r, in/rev, mm/tooth) and means the length itself, and convert_units does the same: 1 mm/turn is 1 mm. ipr, ipt, ipm and sfm are understood. A length per turn was refused before, except mm/turn, which came out too small by the factor 2π in any length given that way. Reason: The unit library counts a turn as 2π. ([#631](https://github.com/CalcBasis/calcbasis/pull/631))
+- **Engine** · search_calculations puts a calculation higher when its name or one of its keywords says what the query says as a whole, not only when the words occur somewhere in its texts, and long queries are answered faster. describe_calculation and run_calculation accept an id without its pack and in any case (b-02-long for mechanical/B-02-long), and a choice in any case if only one choice fits. An unknown id is answered with the closest calculations instead of the first fifty ids. Results of calculations are unchanged. Reason: Among thousands of calculations, words from unrelated keywords added up to a good score.
 - `mechanical/J-1001` 1.0.0 · added · First release. ([#632](https://github.com/CalcBasis/calcbasis/pull/632))
 - `mechanical/J-1002` 1.0.0 · added · First release. ([#632](https://github.com/CalcBasis/calcbasis/pull/632))
 - `mechanical/J-1003` 1.0.0 · added · First release. ([#632](https://github.com/CalcBasis/calcbasis/pull/632))

@@ -177,6 +177,15 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "reason": "The unit library counts a turn as 2π.",
         "pr": 631,
     },
+    {
+        "date": "2026-12-26",
+        "summary": "search_calculations puts a calculation higher when its name or one of its keywords says what the "
+        "query says as a whole, not only when the words occur somewhere in its texts, and long queries are answered "
+        "faster. describe_calculation and run_calculation accept an id without its pack and in any case (b-02-long "
+        "for mechanical/B-02-long), and a choice in any case if only one choice fits. An unknown id is answered with "
+        "the closest calculations instead of the first fifty ids. Results of calculations are unchanged.",
+        "reason": "Among thousands of calculations, words from unrelated keywords added up to a good score.",
+    },
 ]
 
 

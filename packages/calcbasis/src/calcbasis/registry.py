@@ -148,7 +148,19 @@ class Registry:
     def ids(self) -> list[str]:
         return sorted(self._calcs)
 
+    def full_id(self, calc_id: str) -> str:
+        """The registered id for ``calc_id`` written without its pack or in another case ("b-02-long").
+
+        Anything that is not exactly one calculation comes back unchanged.
+        """
+        if not isinstance(calc_id, str) or calc_id in self._calcs:
+            return calc_id
+        wanted = calc_id.strip().lower()
+        found = [known for known in self._calcs if wanted in (known.lower(), known.lower().split("/", 1)[-1])]
+        return found[0] if len(found) == 1 else calc_id
+
     def get(self, calc_id: str, version: str | None = None) -> Calculation:
+        calc_id = self.full_id(calc_id)
         versions = self._calcs.get(calc_id)
         # Planned entries are catalog-only: to callers they do not exist until they can be run.
         if not versions:
@@ -158,7 +170,7 @@ class Registry:
                 f'There is no calculation with id "{calc_id}".',
                 hint="Call search_calculations to find the right id."
                 + (" Did you mean: " + ", ".join(m["id"] for m in matches) + "?" if matches else ""),
-                details={"available_ids": self.ids()[:50]},
+                details={"closest": [{"id": m["id"], "name": m["name"]} for m in matches]},
             )
         if version is None:
             return self._load(calc_id, self.versions(calc_id)[-1])

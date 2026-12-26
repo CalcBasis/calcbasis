@@ -1511,6 +1511,12 @@
   "engine_changes": [
     {
       "date": "2026-12-26",
+      "summary": "search_calculations puts a calculation higher when its name or one of its keywords says what the query says as a whole, not only when the words occur somewhere in its texts, and long queries are answered faster. describe_calculation and run_calculation accept an id without its pack and in any case (b-02-long for mechanical/B-02-long), and a choice in any case if only one choice fits. An unknown id is answered with the closest calculations instead of the first fifty ids. Results of calculations are unchanged.",
+      "reason": "Among thousands of calculations, words from unrelated keywords added up to a good score.",
+      "references": []
+    },
+    {
+      "date": "2026-12-26",
       "summary": "A feed can be given per revolution or per tooth (mm/rev, mm/r, in/rev, mm/tooth) and means the length itself, and convert_units does the same: 1 mm/turn is 1 mm. ipr, ipt, ipm and sfm are understood. A length per turn was refused before, except mm/turn, which came out too small by the factor 2π in any length given that way.",
       "reason": "The unit library counts a turn as 2π.",
       "references": [
@@ -33315,6 +33321,7 @@
         "V S / I t aluminium",
         "铝合金梁 抗剪强度",
         "铝合金腹板 剪应力",
+        "aluminium web shear stress",
         "aluminium beam web in shear",
         "铝合金腹板抗剪"
       ],
@@ -95570,6 +95577,10 @@
         "拧紧力矩",
         "预紧力",
         "摩擦系数",
+        "bolt torque",
+        "how much torque for a bolt",
+        "螺栓拧紧扭矩",
+        "螺栓拧多大扭矩",
         "preload from torque",
         "torque for a preload",
         "拧多大扭矩",
@@ -95774,6 +95785,10 @@
         "拧紧力矩",
         "预紧力",
         "扭矩系数",
+        "bolt torque",
+        "how much torque for a bolt",
+        "螺栓拧紧扭矩",
+        "螺栓拧多大扭矩",
         "preload from torque",
         "torque for a preload",
         "拧多大扭矩",
@@ -99845,7 +99860,8 @@
         "螺栓抗剪承载力",
         "螺栓抗拉承载力",
         "抗滑移",
-        "欧洲规范"
+        "欧洲规范",
+        "螺栓抗剪强度"
       ],
       "group": "bolted-joints",
       "slug": "b-19-eurocode-bolt-resistance",
@@ -100633,6 +100649,10 @@
         "8.8",
         "10.9",
         "12.9",
+        "bolt torque",
+        "how much torque for a bolt",
+        "螺栓拧紧扭矩",
+        "螺栓拧多大扭矩",
         "recommended tightening torque",
         "torque table",
         "拧多大扭矩",
@@ -101259,7 +101279,8 @@
         "combined tension and shear",
         "美标螺栓",
         "螺栓抗剪",
-        "螺栓抗拉"
+        "螺栓抗拉",
+        "螺栓抗剪强度"
       ],
       "group": "bolted-joints",
       "slug": "b-22-aisc-bolt-strength",
@@ -120882,6 +120903,8 @@
         "抵抗矩",
         "印度标准配筋",
         "香港守则受弯",
+        "concrete beam reinforcement",
+        "混凝土梁配筋",
         "rebar for a bending moment to Eurocode 2 or IS 456",
         "how much steel does a concrete beam need for a moment",
         "欧标受弯配筋 IS 456",
@@ -127568,6 +127591,7 @@
         "承载力修正",
         "ηb ηd",
         "GB 50007",
+        "基础承载力",
         "raise soil capacity for footing depth",
         "埋深修正地基承载力"
       ],
@@ -128279,6 +128303,8 @@
         "1.2fa",
         "pkmax",
         "GB 50007",
+        "基础承载力",
+        "基础承载力验算",
         "soil pressure compared with bearing capacity",
         "基底压力超没超过承载力"
       ],
@@ -151654,6 +151680,7 @@
         "冲切破坏锥体",
         "独立基础",
         "GB 50007",
+        "独立基础冲切验算",
         "column punches through a footing",
         "柱子冲穿基础"
       ],
@@ -393225,7 +393252,9 @@
         "塑性截面模量",
         "回转半径",
         "扭转常数",
-        "翘曲常数"
+        "翘曲常数",
+        "截面惯性矩",
+        "I beam moment of inertia"
       ],
       "group": "steel-sections",
       "slug": "g-1201-welded-i-section-properties",
@@ -402971,7 +403000,8 @@
         "轴心受拉",
         "受拉承载力",
         "净截面",
-        "毛截面屈服"
+        "毛截面屈服",
+        "tension member net section Eurocode 3"
       ],
       "group": "steel-columns",
       "slug": "g-2002-en-tension-resistance",
@@ -404460,7 +404490,9 @@
         "柱稳定",
         "弯曲屈曲",
         "长细比",
-        "临界应力"
+        "临界应力",
+        "steel column capacity",
+        "steel column strength"
       ],
       "group": "steel-columns",
       "slug": "g-2101-aisc-column-buckling",
@@ -407055,7 +407087,8 @@
         "弯曲屈曲",
         "屈曲曲线",
         "稳定系数",
-        "柱稳定"
+        "柱稳定",
+        "steel column capacity"
       ],
       "group": "steel-columns",
       "slug": "g-2202-en-flexural-buckling",
@@ -409216,7 +409249,10 @@
         "轴压稳定",
         "长细比",
         "受压构件",
-        "柱稳定"
+        "柱稳定",
+        "钢柱稳定性验算",
+        "钢柱稳定",
+        "steel column capacity GB"
       ],
       "group": "steel-columns",
       "slug": "g-2302-gb-axial-stability",
@@ -413581,7 +413617,8 @@
         "诺模图",
         "框架柱",
         "有侧移",
-        "无侧移"
+        "无侧移",
+        "框架柱计算长度"
       ],
       "group": "steel-columns",
       "slug": "g-2502-alignment-chart-k-factor",
@@ -413959,7 +413996,8 @@
         "计算长度",
         "框架柱",
         "分配系数",
-        "有侧移与无侧移"
+        "有侧移与无侧移",
+        "框架柱计算长度"
       ],
       "group": "steel-columns",
       "slug": "g-2504-wood-effective-length",
@@ -420581,7 +420619,9 @@
         "Lp Lr BF factor",
         "美标 受弯承载力 无支撑长度 曲线",
         "最大侧向支撑间距",
-        "钢梁 侧向支撑 间距"
+        "钢梁 侧向支撑 间距",
+        "steel beam design",
+        "steel beam bending strength"
       ],
       "group": "steel-beams",
       "slug": "g-3014-moment-length-curve",
@@ -420645,7 +420685,9 @@
         "美标 选梁 最轻 W 型钢",
         "按弯矩选钢梁",
         "按 Zx 选梁",
-        "无支撑长度 受弯承载力"
+        "无支撑长度 受弯承载力",
+        "steel beam design",
+        "steel beam size"
       ],
       "group": "steel-beams",
       "slug": "g-3015-lightest-w-beam",
@@ -420870,7 +420912,9 @@
         "截面受弯承载力",
         "受弯承载力",
         "塑性弯矩",
-        "弹性弯矩"
+        "弹性弯矩",
+        "steel beam bending capacity",
+        "钢梁受弯承载力"
       ],
       "group": "steel-beams",
       "slug": "g-3101-en-bending-resistance",
@@ -423864,7 +423908,11 @@
         "抗弯强度",
         "截面塑性发展系数",
         "梁强度",
-        "双向受弯"
+        "双向受弯",
+        "钢梁设计",
+        "钢梁验算",
+        "国标钢梁抗弯承载力",
+        "钢梁抗弯强度"
       ],
       "group": "steel-beams",
       "slug": "g-3201-gb-bending-strength",
@@ -433764,7 +433812,8 @@
         "活荷载最不利布置",
         "弯矩系数",
         "内力系数",
-        "两跨连续梁"
+        "两跨连续梁",
+        "连续梁"
       ],
       "group": "steel-beams",
       "slug": "g-3602-equal-span-continuous-beam",
@@ -443044,7 +443093,8 @@
         "弹性临界荷载系数",
         "二阶效应判别",
         "侧移框架",
-        "一阶分析"
+        "一阶分析",
+        "二阶效应"
       ],
       "group": "steel-stability",
       "slug": "g-4305-en-critical-load-factor",
@@ -448506,7 +448556,8 @@
         "弯矩调幅设计",
         "调幅幅度限值",
         "侧移增大系数",
-        "连续梁 框架梁 调幅"
+        "连续梁 框架梁 调幅",
+        "弯矩调幅"
       ],
       "group": "steel-beams",
       "slug": "g-4504-gb-moment-redistribution",
@@ -799105,6 +799156,7 @@
         "connection",
         "木结构",
         "连接",
+        "欧标木-木连接承载力",
         "Johansen yield theory timber",
         "eurocode 5 equation 8.6",
         "european yield model",
@@ -914169,7 +914221,8 @@
         "roof uplift gable",
         "美标风荷载",
         "整栋建筑风荷载",
-        "楼层风力"
+        "楼层风力",
+        "wind load on a building"
       ],
       "group": "wind-asce",
       "slug": "l-2109-asce-building-wind-set",
@@ -919047,7 +919100,8 @@
         "wind friction",
         "欧标风荷载",
         "整栋建筑风荷载",
-        "总风力"
+        "总风力",
+        "wind load on a building"
       ],
       "group": "wind-eurocode",
       "slug": "l-3112-en-building-wind-set",
@@ -924610,7 +924664,9 @@
         "风振系数",
         "风压高度变化系数",
         "主体结构风荷载",
-        "国标风荷载"
+        "国标风荷载",
+        "风荷载",
+        "风荷载计算"
       ],
       "group": "wind-gb",
       "slug": "l-4005-gb-main-wind-load",
@@ -927818,7 +927874,10 @@
         "楼层风力",
         "风荷载基底剪力",
         "风荷载倾覆力矩",
-        "风荷载成套计算"
+        "风荷载成套计算",
+        "风荷载",
+        "风荷载计算",
+        "建筑风荷载"
       ],
       "group": "wind-gb",
       "slug": "l-4211-building-wind-loads",
@@ -986522,6 +986581,9 @@
         "空心轴",
         "轴径计算",
         "扭转切应力",
+        "轴的直径",
+        "shaft diameter from torque",
+        "轴的直径计算",
         "shaft diameter for a torque",
         "按扭矩选轴径",
         "传动轴直径",
@@ -986832,6 +986894,9 @@
         "轴径计算",
         "第三强度理论",
         "第四强度理论",
+        "轴的直径",
+        "轴的直径计算",
+        "轴径设计",
         "shaft strength check",
         "同时受弯矩和扭矩",
         "轴径"
@@ -1121626,6 +1121691,8 @@
         "太阳辐射冷负荷",
         "冷负荷系数法",
         "外窗冷负荷",
+        "cooling load of a room",
+        "房间冷负荷",
         "solar cooling load of windows",
         "cooling load temperature method",
         "窗户冷负荷 遮阳"
@@ -1123723,6 +1123790,8 @@
         "估算冷量",
         "面积指标",
         "冷机容量估算",
+        "cooling load of a room",
+        "房间冷负荷估算",
         "tons per thousand square feet",
         "冷负荷估算 经验值",
         "单位面积冷指标"
@@ -1217457,7 +1217526,10 @@
         "泵轴功率",
         "泵扬程",
         "水力功率",
-        "电机功率"
+        "电机功率",
+        "水泵功率",
+        "泵的功率",
+        "水泵轴功率"
       ],
       "group": "liquid-flow",
       "slug": "p-338-pump-head-power",
@@ -1228454,6 +1228526,8 @@
         "管道热膨胀量",
         "热伸长",
         "线膨胀",
+        "thermal expansion",
+        "热膨胀",
         "how much does a pipe grow",
         "pipe elongation",
         "管道伸长量"
@@ -1228830,7 +1228904,9 @@
         "环向应力",
         "轴向应力",
         "内压推力",
-        "盲板力"
+        "盲板力",
+        "pipe stress",
+        "管道应力"
       ],
       "group": "pipe-stress",
       "slug": "p-603-pressure-stress-end-thrust",
@@ -1229673,7 +1229749,8 @@
         "primary stress piping",
         "持续应力",
         "一次应力",
-        "偶然载荷应力"
+        "偶然载荷应力",
+        "pipe stress"
       ],
       "group": "pipe-stress",
       "slug": "p-606-b313-sustained-stress",
@@ -1239242,6 +1239319,9 @@
         "允许热损失保温厚度",
         "保温层厚度计算",
         "最大允许散热损失",
+        "pipe insulation thickness",
+        "保温层厚度",
+        "管道保温厚度",
         "保温层要多厚"
       ],
       "group": "insulation",
@@ -1275174,6 +1275254,9 @@
         "动压",
         "风机效率",
         "通风机功率",
+        "fan power",
+        "风机功率",
+        "风机轴功率",
         "fan air power",
         "FTP FSP",
         "风机轴功率计算",
@@ -1318093,6 +1318176,10 @@
         "第一类T形截面",
         "正截面受弯",
         "GB 50010",
+        "concrete beam reinforcement",
+        "混凝土梁配筋",
+        "梁配筋计算",
+        "T形梁受弯配筋",
         "bars of a concrete floor beam with a slab on top",
         "T形梁底部钢筋"
       ],
@@ -1496774,6 +1496861,8 @@
         "吉利兰关联",
         "进料板位置",
         "多组分精馏",
+        "理论塔板数",
+        "distillation number of stages",
         "light key heavy key",
         "轻关键组分",
         "重关键组分",
@@ -1497064,6 +1497153,8 @@
         "二元精馏",
         "操作线",
         "进料热状态",
+        "理论塔板数",
+        "distillation number of stages",
         "benzene toluene column",
         "苯甲苯精馏",
         "图解法求理论板"
@@ -1514506,6 +1514597,8 @@
         "定设计点法",
         "储罐壁厚",
         "圈板厚度",
+        "storage tank shell thickness",
+        "储罐壁厚计算",
         "thickness of bottom course of an oil tank",
         "油罐底圈板厚"
       ],
@@ -1636629,7 +1636722,10 @@
         "换热管数量",
         "管数",
         "管长",
-        "换热器初步选型"
+        "换热器初步选型",
+        "heat exchanger area",
+        "换热器面积",
+        "换热器面积计算"
       ],
       "group": "exchanger-thermal",
       "slug": "v-9013-preliminary-exchanger-sizing",
@@ -1765324,6 +1765420,8 @@
         "折弯力",
         "折弯吨位",
         "空气弯曲",
+        "sheet metal bending force",
+        "钣金折弯力",
         "V die bending force",
         "bending tonnage chart",
         "折弯机压力计算",

@@ -209,6 +209,41 @@ def test_default_reply_is_short() -> None:
     assert counts == sorted(counts, reverse=True)
 
 
+def test_one_phrase_beats_scattered_words() -> None:
+    """A calculation whose name or keyword is the query stands above those that have its words here and there."""
+    index = default_registry.index()
+    units, _ = index.parse("aluminium column buckling")
+    parts = [(unit, 1.0) for unit in units]
+    whole = index._phrase_match(parts, "buckling of aluminium columns")
+    longer = index._phrase_match(parts, "aluminium column buckling with a weld at the foot, fire and fatigue")
+    partly = index._phrase_match(parts, "aluminium column")
+    assert whole > 0.95 and whole > longer > 0 and whole > partly > 0
+    assert index._phrase_match(parts, "bolt torque") == 0.0
+
+
+def test_first_results_are_the_same_for_every_page_size() -> None:
+    long = [c["id"] for c in api.search_calculations("bolt torque", limit=50)["calculations"]]
+    paged = [
+        c["id"]
+        for start in range(0, 50, 5)
+        for c in api.search_calculations("bolt torque", offset=start)["calculations"]
+    ]
+    assert long == paged
+
+
+@pytest.mark.parametrize("written", ["B-02-long", "b-02-long", " MECHANICAL/b-02-LONG "])
+def test_id_without_pack_or_in_another_case(written: str) -> None:
+    described = api.describe_calculation(written)
+    assert described["id"] == "mechanical/B-02-long" and described["available_versions"]
+
+
+def test_unknown_id_names_the_closest() -> None:
+    error = api.run_calculation("mechanical/bolt-torque", {})["error"]
+    assert error["code"] == "unknown_calculation"
+    closest = error["details"]["closest"]
+    assert 1 <= len(closest) <= 3 and all(c["id"] in error["hint"] for c in closest)
+
+
 @pytest.mark.parametrize(
     "query",
     [
@@ -225,7 +260,8 @@ def test_index_leaves_nothing_out(query: str, monkeypatch: pytest.MonkeyPatch) -
     """Looking only at the documents the inverted index names gives the same answer as looking at all."""
     index = default_registry.index()
     quick = index.search(query, limit=50)
-    monkeypatch.setattr(index, "_candidates", lambda unit: range(len(index.documents)))
+    monkeypatch.setattr(index, "_citing", lambda codes: range(len(index.documents)))
+    monkeypatch.setattr(index, "_holding", lambda words, cjk: range(len(index.documents)))
     assert index.search(query, limit=50) == quick
 
 
@@ -261,3 +297,21 @@ def test_correct_chinese_is_left_alone() -> None:
     queries = [case["query"] for case in QUESTIONS if any("㐀" <= ch <= "鿿" for ch in case["query"])]
     changed = [q for q in queries if any("㐀" <= ch <= "鿿" for c in index.parse(q)[1] for ch in c["to"])]
     assert len(changed) / len(queries) < 0.01, changed
+
+
+@pytest.mark.parametrize(
+    ("query", "expected"),
+    [
+        ("风荷载计算", "L-4005"),
+        ("轴的直径计算", "M-2006"),
+        ("风机功率", "Q-6001"),
+        ("水泵功率", "P-338"),
+        ("pipe stress", "P-603"),
+        ("steel beam design", "G-3015"),
+        ("钢梁设计", "G-3201"),
+        ("热膨胀", "P-601"),
+    ],
+)
+def test_common_short_queries_find_the_common_calculation(query: str, expected: str) -> None:
+    # Hundreds of calculations have these words; the one that has them as a keyword must not drown.
+    assert expected in [c["id"].split("/")[1] for c in api.search_calculations(query)["calculations"]]
