@@ -1,0 +1,29 @@
+---
+/** Part of a truss with the lengths of its members. Slots: l, l1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A truss with a compressed top chord. Buckling shapes in the plane of the truss are shown dashed. Below, the top chord from above with lateral supports.">
+  <Defs />
+  <path d="M50 50 H390 M50 150 H390 M50 50 L107 150 L163 50 L220 150 L277 50 L333 150 L390 50" fill="none" stroke="#14232b" stroke-width="3.5" />
+  <circle cx="50" cy="50" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="163" cy="50" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="277" cy="50" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="390" cy="50" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="107" cy="150" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="220" cy="150" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="333" cy="150" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M163 50 Q220 24 277 50" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  <path d="M107 150 Q120 92 163 50" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  {l.l && <><path d="M163 44 V14 M277 44 V14" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="164" y1="22" x2="276" y2="22" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M50 216 H390" fill="none" stroke="#14232b" stroke-width="3.5" />
+  <path d="M50 200 v32" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M277 200 v32" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M390 200 v32" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M50 216 Q163 180 277 216" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  {l.l1 && <><path d="M50 236 V262 M277 236 V262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="51" y1="254" x2="276" y2="254" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.l} x={290} y={28} /><Sym s={l.l1} x={163} y={248} anchor="middle" /></g>
+  <g class="note"><text x="220" y="176" text-anchor="middle">from the side</text><text x="330" y="276" text-anchor="middle">top chord from above</text></g>
+</svg>

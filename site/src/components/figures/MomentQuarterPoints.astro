@@ -1,0 +1,18 @@
+---
+/** Moment diagram between two braces with the moments at the quarter points. Slots: Mm, MA, MB, MC. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A beam between two braces with its moment diagram. Dashed lines mark the quarter points.">
+  <Defs />
+  <line x1="50" y1="50" x2="390" y2="50" stroke="#14232b" stroke-width="6" />
+  <path d="M42 32 L58 44 M42 44 L58 32" fill="none" stroke="#2f6f8f" stroke-width="2.5" />
+  <path d="M382 32 L398 44 M382 44 L398 32" fill="none" stroke="#2f6f8f" stroke-width="2.5" />
+  <path d="M50 104 V132 C140 220 260 222 390 104 Z" fill="#f3c9b8" stroke="#b93a0a" stroke-width="1.5" />
+  <path d="M135 56 V188 M220 56 V201 M305 56 V175" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <line x1="170" y1="222" x2="183" y2="201" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.MA} x={129} y={140} anchor="end" /><Sym s={l.MB} x={226} y={140} /><Sym s={l.MC} x={311} y={130} /></g>
+  <g class="sym load halo"><Sym s={l.Mm} x={164} y={222} anchor="end" /></g>
+</svg>

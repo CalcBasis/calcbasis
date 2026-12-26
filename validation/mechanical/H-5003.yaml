@@ -1,0 +1,219 @@
+calculation: mechanical/H-5003
+cases:
+- id: H-5003-V1
+  title: Pipe with a limit per area
+  kind: hand_calculation
+  source: Root by bracketing, loss from resistances per metre.
+  inputs:
+    body: pipe
+    pipe_diameter: 159 mm
+    medium_temperature: 200 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.05 W/(m*K)
+    surface_coefficient: 11.63 W/(m**2*K)
+    flux_limit: 110 W/m**2
+  expect:
+    no_warnings: true
+    results:
+      outer_diameter:
+        value: 277.816868
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness:
+        value: 59.4084342
+        unit: mm
+        rel_tol: 1.0e-06
+      rounded_thickness:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 108.772984
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 29.3527931
+        unit: degC
+        rel_tol: 1.0e-06
+      line_loss:
+        value: 95.3399938
+        unit: W/m
+        rel_tol: 1.0e-06
+- id: H-5003-V2
+  title: Pipe with a limit per metre
+  kind: hand_calculation
+  source: With the exact thickness the resistances give 60 W/m back.
+  inputs:
+    body: pipe
+    pipe_diameter: 159 mm
+    medium_temperature: 200 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.05 W/(m*K)
+    surface_coefficient: 11.63 W/(m**2*K)
+    line_limit: 60 W/m
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 120.177582
+        unit: mm
+        rel_tol: 1.0e-06
+      rounded_thickness:
+        value: 130.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5003-V3
+  title: Flat wall
+  kind: hand_calculation
+  source: δ = 0.05·(180/110 − 1/11.63).
+  inputs:
+    body: flat
+    medium_temperature: 200 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.05 W/(m*K)
+    surface_coefficient: 11.63 W/(m**2*K)
+    flux_limit: 110 W/m**2
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 77.5189557
+        unit: mm
+        rel_tol: 1.0e-06
+      rounded_thickness:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 106.762546
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-5003-V4
+  title: Cold pipe with K = 1.3
+  kind: hand_calculation
+  source: Permitted cold loss 4.5·8.141 W/m²; the correction multiplies the thickness.
+  inputs:
+    body: pipe
+    pipe_diameter: 219 mm
+    medium_temperature: -20 degC
+    ambient_temperature: 35 degC
+    conductivity: 0.036 W/(m*K)
+    surface_coefficient: 8.141 W/(m**2*K)
+    flux_limit: 36.6345 W/m**2
+    correction: 1.3
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 55.0306684
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: -25.2289009
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      line_loss:
+        value: -26.8687772
+        unit: W/m
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 31.9010071
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5003-B1
+  title: Limit that the bare pipe keeps
+  kind: boundary
+  source: '11.63·10 W/m² are less than 200: no insulation.'
+  inputs:
+    body: pipe
+    pipe_diameter: 159 mm
+    medium_temperature: 30 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.05 W/(m*K)
+    surface_coefficient: 11.63 W/(m**2*K)
+    flux_limit: 200 W/m**2
+  expect:
+    warnings:
+    - none_needed
+    results:
+      thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      heat_flux:
+        value: 116.3
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-5003-B2
+  title: Thickness on a step
+  kind: boundary
+  source: Exactly 80 mm stay 80 mm.
+  inputs:
+    body: flat
+    medium_temperature: 200 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.05 W/(m*K)
+    surface_coefficient: 10 W/(m**2*K)
+    flux_limit: 105.88235294117648 W/m**2
+  expect:
+    results:
+      thickness:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      rounded_thickness:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5003-R1
+  title: Two limits
+  kind: reject
+  source: Per area or per metre, not both.
+  inputs:
+    body: pipe
+    pipe_diameter: 159 mm
+    medium_temperature: 200 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.05 W/(m*K)
+    surface_coefficient: 11.63 W/(m**2*K)
+    flux_limit: 110 W/m**2
+    line_limit: 60 W/m
+  expect_error: missing_input
+- id: H-5003-R2
+  title: Loss per metre of a wall
+  kind: reject
+  source: A flat wall has none.
+  inputs:
+    body: flat
+    medium_temperature: 200 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.05 W/(m*K)
+    surface_coefficient: 11.63 W/(m**2*K)
+    line_limit: 60 W/m
+  expect_error: out_of_scope
+- id: H-5003-R3
+  title: K on hot insulation
+  kind: reject
+  source: It belongs to cold insulation.
+  inputs:
+    body: pipe
+    pipe_diameter: 159 mm
+    medium_temperature: 200 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.05 W/(m*K)
+    surface_coefficient: 11.63 W/(m**2*K)
+    flux_limit: 110 W/m**2
+    correction: 1.2
+  expect_error: out_of_scope
+- id: H-5003-R4
+  title: Pipe without a diameter
+  kind: reject
+  source: It is needed.
+  inputs:
+    body: pipe
+    medium_temperature: 200 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.05 W/(m*K)
+    surface_coefficient: 11.63 W/(m**2*K)
+    flux_limit: 110 W/m**2
+  expect_error: missing_input

@@ -1,0 +1,33 @@
+---
+/** Gusset plate under a bolted member with the spread of its force. Slots: P (pull), C (push), g, Lc, w, L, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A member bolted to a gusset plate. The force spreads by 30 degrees on each side over the length of the joint. Right, the plate from the side.">
+  <Defs />
+  <path d="M110 62 L310 62 L340 256 L80 256 Z" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <path d="M70 256 H350" fill="none" stroke="#14232b" stroke-width="2" /><rect x="70" y="256" width="280" height="8" fill="url(#hatch)" />
+  <rect x="176" y="34" width="68" height="140" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="190" cy="76" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="190" cy="104" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="190" cy="132" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="190" cy="160" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="230" cy="76" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="230" cy="104" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="230" cy="132" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="230" cy="160" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M190 76 L141.5 160 M230 76 L278.5 160" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="6 4" />
+  <path d="M141.5 160 H278.5" fill="none" stroke="#b93a0a" stroke-width="2.5" />
+  {l.P && <><line x1="210" y1="32" x2="210" y2="4" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.C && <><line x1="210" y1="4" x2="210" y2="33" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.g && <><line x1="191" y1="62" x2="229" y2="62" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Lc && <><path d="M184 76 H52 M136 160 H52" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="60" y1="77" x2="60" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M141.5 164 V204 M278.5 164 V204" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="143" y1="196" x2="277" y2="196" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.L && <><line x1="246" y1="162" x2="246" y2="254" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><rect x="394" y="62" width="11" height="194" fill="#a9c8d8" stroke="#14232b" stroke-width="2" /><line x1="376" y1="120" x2="393" y2="120" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="424" y1="120" x2="406" y2="120" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.g} x={210} y={56} anchor="middle" /><Sym s={l.Lc} x={52} y={123} anchor="end" /><Sym s={l.w} x={176} y={214} anchor="middle" /><Sym s={l.L} x={252} y={234} /><Sym s={l.t} x={414} y={112} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={218} y={18} /><Sym s={l.C} x={218} y={18} /></g>
+</svg>

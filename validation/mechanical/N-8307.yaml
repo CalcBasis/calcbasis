@@ -1,0 +1,190 @@
+calculation: mechanical/N-8307
+cases:
+- id: N-8307-V1
+  title: Outdoor unit of 28 kW with 90 m of pipe
+  kind: hand_calculation
+  source: 'Clause 3.4.4: 28 000·0.88 = 24 640 W, and the coefficient of performance is 24 640/8 500 = 2.8988, which keeps
+    the 2.80 of clause 3.4.2 although the pipe is past 70 m.'
+  inputs:
+    rated_capacity: 28000 W
+    rated_power: 8500 W
+    pipe_length: 90 m
+    length_factor: 0.88
+  expect:
+    no_warnings: true
+    results:
+      corrected_capacity:
+        value: 24640.0
+        unit: W
+        rel_tol: 1.0e-06
+      corrected_efficiency:
+        value: 2.89882353
+        unit: '1'
+        rel_tol: 1.0e-06
+      rated_efficiency:
+        value: 3.29411765
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06
+      meets_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      meets_length:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-8307-V2
+  title: Short pipe and a capacity ratio above one
+  kind: cross_check
+  source: The ratio factor of the maker takes both the capacity and the power.
+  inputs:
+    rated_capacity: 22400 W
+    rated_power: 6300 W
+    pipe_length: 40 m
+    length_factor: 0.97
+    ratio_factor: 0.95
+    indoor_capacity: 26000 W
+  expect:
+    no_warnings: true
+    results:
+      corrected_capacity:
+        value: 20641.6
+        unit: W
+        rel_tol: 1.0e-06
+      corrected_efficiency:
+        value: 3.44888889
+        unit: '1'
+        rel_tol: 1.0e-06
+      rated_efficiency:
+        value: 3.55555556
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 0.9215
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_ratio:
+        value: 1.16071429
+        unit: '1'
+        rel_tol: 1.0e-06
+      meets_length:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8307-V3
+  title: Heating with a defrost correction
+  kind: cross_check
+  source: Clause 3.4.4 asks for the defrost on the heating side.
+  inputs:
+    rated_capacity: 31500 W
+    rated_power: 9000 W
+    pipe_length: 60 m
+    height_difference: 30 m
+    length_factor: 0.9
+    defrost_factor: 0.88
+  expect:
+    no_warnings: true
+    results:
+      corrected_capacity:
+        value: 24948.0
+        unit: W
+        rel_tol: 1.0e-06
+      corrected_efficiency:
+        value: 3.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      rated_efficiency:
+        value: 3.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 0.792
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8307-V4
+  title: Against the load of the building
+  kind: cross_check
+  source: 24 640 W against a load of 26 000 W leaves the system short.
+  inputs:
+    rated_capacity: 28000 W
+    rated_power: 8500 W
+    pipe_length: 90 m
+    length_factor: 0.88
+    design_load: 26000 W
+  expect:
+    warnings:
+    - short_of_capacity
+    results:
+      margin:
+        value: -1360.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-8307-B1
+  title: No correction at all
+  kind: boundary
+  source: With every factor at one the machine gives what the table says.
+  inputs:
+    rated_capacity: 20000 W
+    rated_power: 6000 W
+    pipe_length: 20 m
+  expect:
+    results:
+      corrected_capacity:
+        value: 20000.0
+        unit: W
+        rel_tol: 1.0e-06
+      corrected_efficiency:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      rated_efficiency:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      meets_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      meets_length:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8307-P1
+  title: Neither of the two tests kept
+  kind: hand_calculation
+  source: A long pipe and a poor machine fail clause 3.4.2 both ways.
+  inputs:
+    rated_capacity: 28000 W
+    rated_power: 11000 W
+    pipe_length: 120 m
+    length_factor: 0.8
+  expect:
+    warnings:
+    - outside_clause_3_4_2
+    results:
+      meets_efficiency:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      meets_length:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-8307-R1
+  title: Pipe longer than the calculation covers
+  kind: reject
+  source: Past 1 000 m the correction tables of the makers stop.
+  inputs:
+    rated_capacity: 28000 W
+    rated_power: 8500 W
+    pipe_length: 1200 m
+    length_factor: 0.8
+  expect_error: out_of_scope

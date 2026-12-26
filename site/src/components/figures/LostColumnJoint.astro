@@ -1,0 +1,24 @@
+---
+/** Beams over a lost column with the forces at their joints. Slots: M, V, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="A frame in which the middle column of the ground floor is missing. The beam above it sags and its joints are bent hard.">
+  <Defs />
+  <line x1="70" y1="40" x2="70" y2="220" stroke="#14232b" stroke-width="7" />
+  <line x1="370" y1="40" x2="370" y2="220" stroke="#14232b" stroke-width="7" />
+  <line x1="220" y1="40" x2="220" y2="124" stroke="#14232b" stroke-width="7" />
+  <path d="M220 128 V220" fill="none" stroke="#3a4a52" stroke-width="2" stroke-dasharray="6 5" />
+  <line x1="70" y1="40" x2="370" y2="40" stroke="#14232b" stroke-width="6" />
+  <path d="M70 120 C120 120 170 140 220 140 C270 140 320 120 370 120" fill="none" stroke="#14232b" stroke-width="9" />
+  <path d="M48 220 H92" fill="none" stroke="#14232b" stroke-width="2" /><rect x="48" y="220" width="44" height="8" fill="url(#hatch)" />
+  <path d="M348 220 H392" fill="none" stroke="#14232b" stroke-width="2" /><rect x="348" y="220" width="44" height="8" fill="url(#hatch)" />
+  <path d="M91 90.6 A34 34 0 0 1 100 141.9" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="126" y1="136" x2="126" y2="176" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M349 90.6 A34 34 0 0 0 340 141.9" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M282 126 V126" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <g class="sym load halo"><Sym s={l.M} x={116} y={98} /><Sym s={l.V} x={134} y={166} /></g>
+  <g class="note"><text x="220" y="238" text-anchor="middle">lost column</text></g>
+</svg>

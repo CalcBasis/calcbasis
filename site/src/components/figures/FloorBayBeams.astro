@@ -1,0 +1,36 @@
+---
+/** Floor bay with secondary beams on girders. Slots: Lj (beam span), Lg (girder span), b (beam spacing), a (acceleration). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 452 250" role="img" aria-label="Left, a floor bay from above: secondary beams rest on two girders between columns. Right, the floor from the side while it swings under a walking person.">
+  <Defs />
+  <line x1="40" y1="50" x2="200" y2="50" stroke="#14232b" stroke-width="6" />
+  <line x1="40" y1="180" x2="200" y2="180" stroke="#14232b" stroke-width="6" />
+  <line x1="40" y1="50" x2="40" y2="180" stroke="#14232b" stroke-width="2.5" />
+  <line x1="80" y1="50" x2="80" y2="180" stroke="#14232b" stroke-width="2.5" />
+  <line x1="120" y1="50" x2="120" y2="180" stroke="#14232b" stroke-width="2.5" />
+  <line x1="160" y1="50" x2="160" y2="180" stroke="#14232b" stroke-width="2.5" />
+  <line x1="200" y1="50" x2="200" y2="180" stroke="#14232b" stroke-width="2.5" />
+  <rect x="34" y="44" width="12" height="12" fill="#14232b" stroke="#14232b" stroke-width="2" />
+  <rect x="34" y="174" width="12" height="12" fill="#14232b" stroke="#14232b" stroke-width="2" />
+  <rect x="194" y="44" width="12" height="12" fill="#14232b" stroke="#14232b" stroke-width="2" />
+  <rect x="194" y="174" width="12" height="12" fill="#14232b" stroke="#14232b" stroke-width="2" />
+  <path d="M40 190 V222 M200 190 V222" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="42" y1="214" x2="198" y2="214" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M208 50 H236 M208 180 H236" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="228" y1="52" x2="228" y2="178" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.b && <><path d="M80 42 V24 M120 42 V24" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="82" y1="32" x2="118" y2="32" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M280 130 H430" fill="none" stroke="#14232b" stroke-width="5" />
+  <path d="M280 130 Q355 98 430 130 M280 130 Q355 162 430 130" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <path d="M280 133 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M430 133 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="355" cy="62" r="7" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <line x1="355" y1="69" x2="355" y2="96" stroke="#14232b" stroke-width="3" />
+  <path d="M355 78 L343 88 M355 78 L367 88 M355 96 L345 122 M355 96 L365 122" fill="none" stroke="#14232b" stroke-width="2.5" />
+  {l.a && <></>}
+  <g class="sym halo"><Sym s={l.Lg} x={120} y={236} anchor="middle" /><Sym s={l.Lj} x={234} y={122} /><Sym s={l.b} x={126} y={36} /></g>
+  <g class="note"><text x="355" y="190" text-anchor="middle">from the side</text></g>
+</svg>

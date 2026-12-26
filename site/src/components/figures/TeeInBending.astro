@@ -1,0 +1,26 @@
+---
+/** Tee and double angle bent in the plane of the stem. Slots: d, bf, tf, tw, Lb, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 240" role="img" aria-label="Left, a tee section and a pair of angles. Right, the member from the side with its unbraced length.">
+  <Defs />
+  <path d="M60 50 L150 50 L150 60 L109 60 L109 150 L101 150 L101 60 L60 60 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M178 50 H216 V150 H208 V60 H178 Z M222 50 H260 V60 H230 V150 H222 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M54 50 H30 M96 150 H30" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="38" y1="51" x2="38" y2="149" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M60 44 V20 M150 44 V20" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="61" y1="28" x2="149" y2="28" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="134" y1="120" x2="109.5" y2="120" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  {l.tf && <><line x1="160" y1="86" x2="146" y2="62" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <rect x="300" y="80" width="110" height="40" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <path d="M300 88 H410" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M283 119.1 A22 22 0 0 1 283 80.9" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M427 119.1 A22 22 0 0 0 427 80.9" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M300 126 V162 M410 126 V162" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="301" y1="154" x2="409" y2="154" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.d} x={32} y={106} anchor="end" /><Sym s={l.bf} x={105} y={22} anchor="middle" /><Sym s={l.tw} x={138} y={125} /><Sym s={l.tf} x={160} y={98} anchor="middle" /><Sym s={l.Lb} x={355} y={148} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.M} x={446} y={105} /></g>
+</svg>

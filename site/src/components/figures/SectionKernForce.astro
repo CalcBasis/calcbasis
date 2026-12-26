@@ -1,0 +1,23 @@
+---
+/** Section with its kern and a force beside the centroid. Slots: h, b, kz, ky, N, ez, ey. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 250" role="img" aria-label="A rectangular section with a diamond around its centroid and a force outside this diamond.">
+  <Defs />
+  <rect x="140" y="40" width="130" height="170" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M205 97 L227 125 L205 153 L183 125 Z" fill="#a9c8d8" stroke="#14232b" stroke-width="1.5" />
+  <path d="M120 125 H296 M205 26 V224" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <circle cx="240" cy="70" r="5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <path d="M134 40 H94 M134 210 H94" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="102" y1="41" x2="102" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M140 216 V242 M270 216 V242" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="141" y1="234" x2="269" y2="234" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.kz && <><path d="M178 97 H160" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M201 97 H160" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="168" y1="98" x2="168" y2="124" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ez && <><path d="M246 70 H316 M296 125 H316" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="308" y1="71" x2="308" y2="124" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ey && <><path d="M240 64 V16" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="206" y1="22" x2="239" y2="22" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.h} x={96} y={130} anchor="end" /><Sym s={l.b} x={278} y={240} /><Sym s={l.kz} x={162} y={116} anchor="end" /><Sym s={l.ez} x={314} y={103} /><Sym s={l.ey} x={248} y={27} /></g>
+  <g class="sym load halo"><Sym s={l.N} x={250} y={66} /></g>
+</svg>

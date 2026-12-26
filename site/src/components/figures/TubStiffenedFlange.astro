@@ -1,0 +1,22 @@
+---
+/** Tub girder with stiffeners on its bottom flange. Slots: w, tf, T, Is, Ao, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="The section of a tub girder with sloping webs. Two stiffeners stand on its wide bottom flange, which is pressed along the girder.">
+  <Defs />
+  <rect x="70" y="40" width="300" height="14" fill="#d9d5cb" stroke="#14232b" stroke-width="2" />
+  <path d="M94.0 62 h32 M314.0 62 h32" fill="none" stroke="#14232b" stroke-width="7" />
+  <path d="M110.0 62 L145.0 182 H295.0 L330.0 62" fill="none" stroke="#14232b" stroke-width="6" />
+  <path d="M195 180 V156 M187 156 h16" fill="none" stroke="#2f6f8f" stroke-width="4" />
+  <path d="M245 180 V156 M237 156 h16" fill="none" stroke="#2f6f8f" stroke-width="4" />
+  <path d="M147 190 V218 M195 184 V218" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="148" y1="210" x2="194" y2="210" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="316" y1="206" x2="280" y2="184" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="228" y1="128" x2="243" y2="152" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M178.4 108 A48 48 0 0 1 261.6 108" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.w} x={171} y={232} anchor="middle" /><Sym s={l.tf} x={320} y={210} /><Sym s={l.Is} x={222} y={124} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.T} x={274} y={112} /></g>
+</svg>

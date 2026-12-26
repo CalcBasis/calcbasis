@@ -4,10 +4,15 @@ import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 import { readFileSync, readdirSync } from 'node:fs';
 
-// lastmod for calculation pages comes from the catalog (git commit time of each calculation).
+// lastmod for calculation pages comes from the catalog (date of the newest recorded change of each calculation).
 const catalog = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'));
 const updated = new Map(catalog.calculations.map((c) => [`/calculations/${c.id.split('/')[0]}/${c.slug}/`, c.updated]));
-const newest = catalog.calculations.map((c) => c.updated).sort().at(-1);
+const latest = (path, date) => { if (date && !(updated.get(path) >= date)) updated.set(path, date); };
+// A group page has the newest date of its own calculations; pages that count or list all of them have the newest of all.
+for (const c of catalog.calculations) {
+  latest(`/calculations/${c.id.split('/')[0]}/${c.group}/`, c.updated);
+  for (const page of ['/', '/calculations/', `/calculations/${c.id.split('/')[0]}/`]) latest(page, c.updated);
+}
 
 // lastmod for notes comes from their front matter (updatedDate, else pubDate).
 const notesDir = new URL('./src/content/notes/', import.meta.url);
@@ -16,11 +21,12 @@ for (const f of readdirSync(notesDir).filter((n) => n.endsWith('.mdx'))) {
   const d = /^updatedDate:\s*(\S+)/m.exec(fm)?.[1] ?? /^pubDate:\s*(\S+)/m.exec(fm)?.[1];
   if (d) updated.set(`/notes/${f.replace(/\.mdx$/, '')}/`, new Date(d).toISOString());
 }
-// lastmod for the changelog month pages: the newest change of that month.
-for (const d of catalog.calculations.flatMap((c) => (c.changes ?? []).map((ch) => ch.date)).concat((catalog.engine_changes ?? []).map((c) => c.date))) {
-  const key = `/changelog/${d.slice(0, 7)}/`;
-  if (!updated.has(key) || updated.get(key) < d) updated.set(key, d);
+// lastmod for the changelog: its newest change; for a month or a day page, the newest of that month or day.
+const changes = catalog.calculations.flatMap((c) => c.changes ?? []);
+for (const { date } of [...changes, ...(catalog.engine_changes ?? [])]) {
+  for (const page of ['/changelog/', `/changelog/${date.slice(0, 7)}/`, `/changelog/${date}/`]) latest(page, date);
 }
+for (const c of changes) if (c.kind === 'correction') latest('/errata/', c.date);
 const newestNote = [...updated].filter(([k]) => k.startsWith('/notes/')).map(([, v]) => v).sort().at(-1);
 
 // Locales live in src/i18n/. English is served at the root; add a locale
@@ -40,7 +46,7 @@ export default defineConfig({
       filter: (page) => !page.endsWith('/404/'),
       serialize(item) {
         const path = new URL(item.url).pathname;
-        const lastmod = (path === '/notes/' ? newestNote : undefined) ?? updated.get(path) ?? (path.startsWith('/calculations/') || ['/', '/changelog/', '/errata/'].includes(path) ? newest : undefined);
+        const lastmod = (path === '/notes/' ? newestNote : undefined) ?? updated.get(path);
         return lastmod ? { ...item, lastmod } : item;
       },
     }),

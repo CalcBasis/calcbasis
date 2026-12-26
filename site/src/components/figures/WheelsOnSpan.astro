@@ -1,0 +1,28 @@
+---
+/** Row of wheels on a simple beam. Slots: L, M, V, R, H, g. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 250" role="img" aria-label="Wheels on a beam at two positions. The curve below shows the largest moment that they cause at each point.">
+  <Defs />
+  <line x1="150" y1="24" x2="150" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="210" y1="24" x2="210" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="300" y1="24" x2="300" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <circle cx="150" cy="66" r="8" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="210" cy="66" r="8" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="300" cy="66" r="8" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <line x1="320" y1="40" x2="356" y2="40" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="130" y1="40" x2="94" y2="40" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="50" y1="80" x2="390" y2="80" stroke="#14232b" stroke-width="6" />
+  <path d="M50 83 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M390 83 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M50 132 C120 206 180 212 220 212 C260 212 320 206 390 132 Z" fill="#f3c9b8" stroke="#b93a0a" stroke-width="1.6" />
+  {l.V && <><line x1="50" y1="126" x2="50" y2="102" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.R && <><line x1="390" y1="126" x2="390" y2="102" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <path d="M50 134 V242 M390 134 V242" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="51" y1="234" x2="389" y2="234" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.L} x={220} y={228} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.M} x={220} y={190} anchor="middle" /><Sym s={l.V} x={40} y={120} anchor="end" /><Sym s={l.R} x={400} y={120} /></g>
+</svg>

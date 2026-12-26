@@ -1,0 +1,24 @@
+---
+/** Section of a crane runway girder with its rail. Slots: P, H, hR, b1, t1, hw, tw, b2, t2, hf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="An I-shaped girder with a rail on its top flange, a wheel load and a force across the rail.">
+  <Defs />
+  <path d="M160 80 L260 80 L260 92 L214 92 L214 196 L250 196 L250 206 L170 206 L170 196 L206 196 L206 92 L160 92 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M198 58 H222 V64 L213 67 V74 L228 80 H192 L207 74 V67 L198 64 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <line x1="210" y1="8" x2="210" y2="52" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="150" y1="61" x2="192" y2="61" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.hR && <><path d="M226 58 H292 M264 80 H292" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="284" y1="59" x2="284" y2="79" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b1 && <><path d="M160 98 V120 M260 98 V120" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="161" y1="112" x2="259" y2="112" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t1 && <><path d="M154 80 H128 M154 92 H128" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="136" y1="62" x2="136" y2="79" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="136" y1="110" x2="136" y2="93" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.hw && <><path d="M270 92 H330 M256 196 H330" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="322" y1="93" x2="322" y2="195" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hf && <><path d="M270 86 H330 M256 201 H330" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="322" y1="87" x2="322" y2="200" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.tw && <><line x1="172" y1="160" x2="205.5" y2="160" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.b2 && <><path d="M170 212 V234 M250 212 V234" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="171" y1="226" x2="249" y2="226" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t2 && <><line x1="282" y1="216" x2="252" y2="202" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.hR} x={292} y={74} /><Sym s={l.b1} x={182} y={130} anchor="middle" /><Sym s={l.t1} x={124} y={91} anchor="end" /><Sym s={l.hw} x={328} y={150} /><Sym s={l.hf} x={328} y={150} /><Sym s={l.tw} x={168} y={165} anchor="end" /><Sym s={l.b2} x={210} y={246} anchor="middle" /><Sym s={l.t2} x={286} y={224} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={218} y={22} /><Sym s={l.H} x={142} y={66} anchor="end" /></g>
+</svg>

@@ -1,0 +1,172 @@
+calculation: mechanical/H-5008
+cases:
+- id: H-5008-V1
+  title: Water pipe DN 100 for 12 hours at -20 °C
+  kind: cross_check
+  source: The cooling is integrated step by step and the thickness found by bracketing.
+  inputs:
+    pipe_diameter: 114.3 mm
+    bore: 102.3 mm
+    start_temperature: 10 degC
+    freezing_temperature: 0 degC
+    ambient_temperature: -20 degC
+    time: 12 h
+    conductivity: 0.04 W/(m*K)
+    surface_coefficient: 20 W/(m**2*K)
+    liquid_density: 1000 kg/m**3
+    liquid_heat: 4200 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      heat_capacity:
+        value: 42.2135833
+        unit: kJ/(m*K)
+        rel_tol: 1.0e-06
+      bare_time:
+        value: 0.551690951
+        unit: h
+        rel_tol: 0.001
+      thickness:
+        value: 63.1825826
+        unit: mm
+        rel_tol: 0.001
+      rounded_thickness:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      rounded_time:
+        value: 12.8547063
+        unit: h
+        rel_tol: 0.001
+- id: H-5008-V2
+  title: Wax oil that sets at 45 °C, 100 mm checked
+  kind: cross_check
+  source: Integrated step by step.
+  inputs:
+    pipe_diameter: 219.1 mm
+    bore: 206.5 mm
+    start_temperature: 75 degC
+    freezing_temperature: 45 degC
+    ambient_temperature: -10 degC
+    time: 30 h
+    conductivity: 0.045 W/(m*K)
+    surface_coefficient: 25 W/(m**2*K)
+    liquid_density: 900 kg/m**3
+    liquid_heat: 2100 J/(kg*K)
+    pipe_density: 7900 kg/m**3
+    pipe_heat: 500 J/(kg*K)
+    hanger_factor: 1.1
+    chosen_thickness: 100 mm
+  expect:
+    warnings:
+    - too_short
+    results:
+      chosen_time:
+        value: 20.42362
+        unit: h
+        rel_tol: 0.001
+      thickness:
+        value: 176.279097
+        unit: mm
+        rel_tol: 0.001
+- id: H-5008-B1
+  title: The bare pipe lasts long enough
+  kind: boundary
+  source: No insulation is needed.
+  inputs:
+    pipe_diameter: 114.3 mm
+    bore: 102.3 mm
+    start_temperature: 10 degC
+    freezing_temperature: 0 degC
+    ambient_temperature: -20 degC
+    time: 0.5 h
+    conductivity: 0.04 W/(m*K)
+    surface_coefficient: 20 W/(m**2*K)
+    liquid_density: 1000 kg/m**3
+    liquid_heat: 4200 J/(kg*K)
+  expect:
+    warnings:
+    - none_needed
+    results:
+      thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      bare_time:
+        value: 0.551690951
+        unit: h
+        rel_tol: 0.001
+      rounded_time:
+        value: 0.551690951
+        unit: h
+        rel_tol: 0.001
+- id: H-5008-B2
+  title: Thin pipe in poor insulation
+  kind: boundary
+  source: '10 mm insulated with 0.3 W/(m·K) cools faster than bare up to a diameter of 15 mm: the thickness lies beyond,
+    where it helps.'
+  inputs:
+    pipe_diameter: 10 mm
+    bore: 6.8 mm
+    start_temperature: 10 degC
+    freezing_temperature: 0 degC
+    ambient_temperature: -20 degC
+    time: 0.023740779494458072 h
+    conductivity: 0.3 W/(m*K)
+    surface_coefficient: 40 W/(m**2*K)
+    liquid_density: 1000 kg/m**3
+    liquid_heat: 4200 J/(kg*K)
+  expect:
+    results:
+      thickness:
+        value: 7.92511391
+        unit: mm
+        rel_tol: 0.002
+- id: H-5008-R1
+  title: Mild air
+  kind: reject
+  source: The air is above the freezing temperature.
+  inputs:
+    pipe_diameter: 114.3 mm
+    bore: 102.3 mm
+    start_temperature: 10 degC
+    freezing_temperature: 0 degC
+    ambient_temperature: 2 degC
+    time: 12 h
+    conductivity: 0.04 W/(m*K)
+    surface_coefficient: 20 W/(m**2*K)
+    liquid_density: 1000 kg/m**3
+    liquid_heat: 4200 J/(kg*K)
+  expect_error: out_of_scope
+- id: H-5008-R2
+  title: A month without flow
+  kind: reject
+  source: No sensible thickness is enough.
+  inputs:
+    pipe_diameter: 114.3 mm
+    bore: 102.3 mm
+    start_temperature: 10 degC
+    freezing_temperature: 0 degC
+    ambient_temperature: -20 degC
+    time: 700 h
+    conductivity: 0.04 W/(m*K)
+    surface_coefficient: 20 W/(m**2*K)
+    liquid_density: 1000 kg/m**3
+    liquid_heat: 4200 J/(kg*K)
+  expect_error: out_of_scope
+- id: H-5008-R3
+  title: Bore larger than the pipe
+  kind: reject
+  source: Check the diameters.
+  inputs:
+    pipe_diameter: 114.3 mm
+    bore: 120 mm
+    start_temperature: 10 degC
+    freezing_temperature: 0 degC
+    ambient_temperature: -20 degC
+    time: 12 h
+    conductivity: 0.04 W/(m*K)
+    surface_coefficient: 20 W/(m**2*K)
+    liquid_density: 1000 kg/m**3
+    liquid_heat: 4200 J/(kg*K)
+  expect_error: out_of_scope

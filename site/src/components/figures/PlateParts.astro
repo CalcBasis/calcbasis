@@ -1,0 +1,23 @@
+---
+/** Parts of a section whose width is compared with their thickness. Slots: r, b, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 220" role="img" aria-label="An I-section, an angle and a box. The free edges and the plates held on both sides are marked.">
+  <Defs />
+  <path d="M50 46 L150 46 L150 57 L104 57 L104 165 L150 165 L150 176 L50 176 L50 165 L96 165 L96 57 L50 57 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="104" y="46" width="46" height="11" fill="#2f6f8f" stroke="#14232b" stroke-width="1.2" />
+  {l.b && <><path d="M104 40 V18 M150 40 V18" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="105" y1="26" x2="149" y2="26" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><path d="M156 46 H184 M156 57 H184" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="176" y1="28" x2="176" y2="45" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="176" y1="75" x2="176" y2="58" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.r && <><line x1="172" y1="30" x2="152" y2="46" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <rect x="96" y="66" width="8" height="90" fill="#a9c8d8" stroke="#14232b" stroke-width="1.2" />
+  <path d="M230 46 L241 46 L241 165 L310 165 L310 176 L230 176 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="230" y="46" width="11" height="119" fill="#2f6f8f" stroke="#14232b" stroke-width="1.2" />
+  <rect x="350" y="46" width="80" height="130" fill="none" stroke="#14232b" stroke-width="11" />
+  <rect x="350" y="46" width="80" height="130" fill="none" stroke="#dfe5e7" stroke-width="8" />
+  <rect x="345.5" y="58" width="9" height="106" fill="#a9c8d8" stroke="#14232b" stroke-width="1.2" />
+  <g class="sym halo"><Sym s={l.b} x={127} y={20} anchor="middle" /><Sym s={l.t} x={182} y={72} /><Sym s={l.r} x={176} y={30} /></g>
+  <g class="note"><text x="230" y="208" text-anchor="middle">free edge: dark blue, held on both sides: light blue</text></g>
+</svg>

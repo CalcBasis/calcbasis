@@ -1,0 +1,28 @@
+---
+/** One branch tube on a chord tube, with bending and axial force. Slots: D, t, d, tb, th, P, Mi, Mo. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 448 270" role="img" aria-label="A branch tube welded to a chord tube, with an axial force and a moment. Right, the joint from the end of the chord.">
+  <Defs />
+  <path d="M150 180 L205.8 60.4" fill="none" stroke="#14232b" stroke-width="50" />
+  <path d="M150 180 L205.8 60.4" fill="none" stroke="#dfe5e7" stroke-width="46" />
+  <rect x="30" y="164" width="240" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M22 194 H278" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="10 4 2 4" />
+  <path d="M142 194 L212 44" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="10 4 2 4" />
+  <path d="M200 194 A58 58 0 0 0 166.5 141.4" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  {l.P && <><line x1="209" y1="49" x2="222" y2="21" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <path d="M239.2 62.3 A46 46 0 0 1 225.6 113.2" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.D && <><line x1="48" y1="165" x2="48" y2="223" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <circle cx="368" cy="194" r="34" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="368" cy="194" r="27" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <rect x="343" y="62" width="50" height="103" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.d && <><line x1="344" y1="100" x2="392" y2="100" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="424" y1="206" x2="402" y2="200" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tb && <><line x1="416" y1="140" x2="394" y2="140" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><path d="M387 66 V160" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.Mo && <><path d="M336.1 50.4 A34 34 0 0 1 399.9 50.4" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.th} x={206} y={158} /><Sym s={l.D} x={54} y={216} /><Sym s={l.d} x={368} y={94} anchor="middle" /><Sym s={l.t} x={428} y={212} /><Sym s={l.tb} x={420} y={144} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={228} y={34} /><Sym s={l.Mi} x={248} y={92} /><Sym s={l.Mo} x={410} y={46} /></g>
+</svg>

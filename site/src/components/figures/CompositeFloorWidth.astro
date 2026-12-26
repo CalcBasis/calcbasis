@@ -1,0 +1,24 @@
+---
+/** Slab on several steel beams with the width that counts for one beam. Slots: be, b0, b1, b2, S0, S1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 240" role="img" aria-label="Section of a floor: an edge beam on the left and two inner beams under one slab. The part of the slab that counts for the edge beam is shaded.">
+  <Defs />
+  <rect x="50" y="60" width="400" height="32" fill="#d9d5cb" stroke="#14232b" stroke-width="1.4" />
+  <rect x="66" y="60" width="130" height="32" fill="#f3c9b8" stroke="#14232b" stroke-width="0" />
+  <rect x="50" y="60" width="400" height="32" fill="none" stroke="#14232b" stroke-width="1.4" />
+  <path d="M95 92 L145 92 L145 100 L123 100 L123 164 L145 164 L145 172 L95 172 L95 164 L117 164 L117 100 L95 100 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M255 92 L305 92 L305 100 L283 100 L283 164 L305 164 L305 172 L255 172 L255 164 L277 164 L277 100 L255 100 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M395 92 L445 92 L445 100 L423 100 L423 164 L445 164 L445 172 L395 172 L395 164 L417 164 L417 100 L395 100 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M66 54 V14 M196 54 V14" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="67" y1="22" x2="195" y2="22" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.b0 && <><path d="M95 54 V38 M145 54 V38" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="96" y1="46" x2="144" y2="46" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b1 && <><line x1="67" y1="46" x2="94" y2="46" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b2 && <><line x1="146" y1="46" x2="195" y2="46" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.S0 && <><path d="M145 106 V200 M255 106 V200" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="146" y1="192" x2="254" y2="192" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.S1 && <><path d="M50 98 V200 M95 178 V200" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="51" y1="192" x2="94" y2="192" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.be} x={131} y={16} anchor="middle" /><Sym s={l.b0} x={120} y={41} anchor="middle" /><Sym s={l.b1} x={80} y={41} anchor="middle" /><Sym s={l.b2} x={170} y={41} anchor="middle" /><Sym s={l.S0} x={200} y={186} anchor="middle" /><Sym s={l.S1} x={72} y={186} anchor="middle" /></g>
+</svg>

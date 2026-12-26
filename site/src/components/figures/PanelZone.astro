@@ -1,0 +1,34 @@
+---
+/** Column web between two beams, in shear. Slots: dc, db, tw, bcf, tcf, td (doubler), M1, M2, V, P. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Left, a column with a beam on each side. The web between the beams is sheared by the beam moments. Right, the column section from above.">
+  <Defs />
+  <rect x="110" y="44" width="80" height="186" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M118 44 V230 M182 44 V230" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="52" y="90" width="58" height="70" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M52 98 H110 M52 152 H110" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="190" y="90" width="76" height="70" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M190 98 H266 M190 152 H266" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="118" y="98" width="64" height="54" fill="#f3c9b8" stroke="#b93a0a" stroke-width="1.2" />
+  <line x1="130" y1="106" x2="170" y2="106" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="170" y1="144" x2="130" y2="144" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="175" y1="140" x2="175" y2="110" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="125" y1="110" x2="125" y2="140" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <path d="M39 151 A30 30 0 0 1 39 99" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M279 99 A30 30 0 0 1 279 151" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.P && <><line x1="150" y1="12" x2="150" y2="42" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.dc && <><path d="M110 236 V260 M190 236 V260" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="112" y1="253" x2="188" y2="253" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.db && <><line x1="230" y1="91" x2="230" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M325 90 L333 90 L333 126.5 L407 126.5 L407 90 L415 90 L415 170 L407 170 L407 133.5 L333 133.5 L333 170 L325 170 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  {l.bcf && <><path d="M419 90 H436 M419 170 H436" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="430" y1="91" x2="430" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.tcf && <><line x1="308" y1="102" x2="324" y2="102" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="350" y1="102" x2="334" y2="102" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.td && <><rect x="334" y="134" width="72" height="6" fill="#2f6f8f" stroke="#14232b" stroke-width="1" /><line x1="384" y1="168" x2="384" y2="142" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tw && <><line x1="368" y1="104" x2="368" y2="125" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.dc} x={150} y={247} anchor="middle" /><Sym s={l.db} x={236} y={130} /><Sym s={l.bcf} x={426} y={82} anchor="middle" /><Sym s={l.tcf} x={312} y={92} anchor="middle" /><Sym s={l.td} x={378} y={182} anchor="middle" /><Sym s={l.tw} x={374} y={114} /></g>
+  <g class="sym load halo"><Sym s={l.V} x={150} y={130} anchor="middle" /><Sym s={l.M1} x={30} y={84} anchor="middle" /><Sym s={l.M2} x={284} y={84} anchor="middle" /><Sym s={l.P} x={158} y={28} /></g>
+  <g class="note"><text x="368" y="214" text-anchor="middle">column from above</text></g>
+</svg>

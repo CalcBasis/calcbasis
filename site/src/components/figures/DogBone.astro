@@ -1,0 +1,33 @@
+---
+/** Beam with flanges cut narrower near the column. Slots: a, b, c, R, bf, d, Sh, Mpr, Mf, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 300" role="img" aria-label="Above, a beam at a column with a plastic hinge a little away from it. Below, the beam flange from above, with a round cut on both sides.">
+  <Defs />
+  <rect x="20" y="12" width="56" height="128" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M28 12 V140 M68 12 V140" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="76" y="36" width="274" height="74" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M76 44 H350 M76 102 H350" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <circle cx="168" cy="73" r="9" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  {l.Mpr && <></>}
+  {l.Mf && <><line x1="112" y1="20" x2="80" y2="33" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Sh && <><path d="M168 112 V136 M76 140 V144" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="78" y1="128" x2="166" y2="128" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="320" y1="37" x2="320" y2="109" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.V && <><line x1="364" y1="50" x2="364" y2="96" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <path d="M76 190 H112 Q168 226 224 190 H350 V250 H224 Q168 214 112 250 H76 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="66" y="176" width="10" height="88" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M112 190 H224" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <path d="M112 254 V282 M224 254 V282 M76 268 V282" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="78" y1="276" x2="110" y2="276" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="114" y1="276" x2="222" y2="276" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="168" y1="172" x2="168" y2="189" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="168" y1="232" x2="168" y2="209" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  {l.R && <><line x1="246" y1="176" x2="212" y2="196" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.bf && <><path d="M354 190 H380 M354 250 H380" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="372" y1="191" x2="372" y2="249" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Sh} x={122} y={146} anchor="middle" /><Sym s={l.d} x={314} y={78} anchor="end" /><Sym s={l.a} x={94} y={294} anchor="middle" /><Sym s={l.b} x={168} y={294} anchor="middle" /><Sym s={l.c} x={174} y={182} /><Sym s={l.R} x={250} y={178} /><Sym s={l.bf} x={378} y={226} /></g>
+  <g class="sym load halo"><Sym s={l.Mpr} x={182} y={78} /><Sym s={l.Mf} x={116} y={22} /><Sym s={l.V} x={370} y={78} /></g>
+  <g class="note"><text x="290" y="276" text-anchor="middle">from above</text></g>
+</svg>

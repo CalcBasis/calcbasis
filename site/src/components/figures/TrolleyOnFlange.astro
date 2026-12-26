@@ -1,0 +1,22 @@
+---
+/** Trolley wheels on the bottom flange of a beam. Slots: F, b, tw, n, t1, r, m. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 250" role="img" aria-label="An I-beam in section with a wheel on each side of its bottom flange.">
+  <Defs />
+  <path d="M130 40 L270 40 L270 54 L205 54 L205 166 L270 176 L270 188 L130 188 L130 176 L195 166 L195 54 L130 54 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <g transform="rotate(0 150 140)"><rect x="141" y="116" width="18" height="47" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" /></g>
+  <g transform="rotate(0 250 140)"><rect x="241" y="116" width="18" height="47" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" /></g>
+  <line x1="150" y1="80" x2="150" y2="112" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="250" y1="80" x2="250" y2="112" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.b && <><path d="M130 194 V228 M270 194 V228" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="220" x2="269" y2="220" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.n && <><path d="M250 190 V206 M270 190 V206" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <line x1="172" y1="64" x2="194" y2="64" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  {l.n && <></>}
+  {l.t1 && <><path d="M276 173 H316 M276 188 H316" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="308" y1="155" x2="308" y2="172" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="308" y1="206" x2="308" y2="189" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={200} y={214} anchor="middle" /><Sym s={l.tw} x={168} y={69} anchor="end" /><Sym s={l.t1} x={316} y={186} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={258} y={84} /></g>
+</svg>

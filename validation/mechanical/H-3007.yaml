@@ -1,0 +1,210 @@
+calculation: mechanical/H-3007
+cases:
+- id: H-3007-V1
+  title: Insulated pipe in 3 m/s
+  kind: cross_check
+  source: Codes by hand; properties of air from CoolProp.
+  inputs:
+    diameter: 400 mm
+    wind_speed: 3 m/s
+    surface_temperature: 35 degC
+    ambient_temperature: 10 degC
+  expect:
+    no_warnings: true
+    results:
+      coefficient_gb:
+        value: 13.1153267
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      coefficient_is:
+        value: 10.2589987
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      coefficient_cb:
+        value: 13.5100021
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      reynolds:
+        value: 78202.9558
+        unit: '1'
+        rel_tol: 0.01
+      nusselt:
+        value: 207.362597
+        unit: '1'
+        rel_tol: 0.01
+      still_air:
+        value: 4.15277594
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      smallest:
+        value: 10.2589987
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      largest:
+        value: 13.5100021
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      spread:
+        value: 1.31689286
+        unit: '1'
+        rel_tol: 0.02
+- id: H-3007-V2
+  title: Bare small pipe in 5 m/s
+  kind: cross_check
+  source: W·D = 0.3 m²/s; Reynolds number below 40 000.
+  inputs:
+    diameter: 60 mm
+    wind_speed: 5 m/s
+    surface_temperature: 80 degC
+    ambient_temperature: 5 degC
+  expect:
+    no_warnings: true
+    results:
+      coefficient_gb:
+        value: 34.5961464
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      coefficient_is:
+        value: 25.0789704
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      coefficient_cb:
+        value: 33.5078514
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      reynolds:
+        value: 17401.033
+        unit: '1'
+        rel_tol: 0.01
+      nusselt:
+        value: 73.0094801
+        unit: '1'
+        rel_tol: 0.01
+      still_air:
+        value: 8.51944965
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-3007-V3
+  title: Cold pipe in summer
+  kind: cross_check
+  source: No natural convection is given for a cold surface.
+  inputs:
+    diameter: 300 mm
+    wind_speed: 2 m/s
+    surface_temperature: 20 degC
+    ambient_temperature: 30 degC
+  expect:
+    no_warnings: true
+    results:
+      coefficient_gb:
+        value: 10.4766612
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      coefficient_is:
+        value: 7.12181441
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      coefficient_cb:
+        value: 10.2227376
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      reynolds:
+        value: 38518.4261
+        unit: '1'
+        rel_tol: 0.01
+      nusselt:
+        value: 116.844946
+        unit: '1'
+        rel_tol: 0.01
+- id: H-3007-B1
+  title: At the change of the equations of GB 50264
+  kind: boundary
+  source: W·D = 0.8 m²/s takes the first equation.
+  inputs:
+    diameter: 400 mm
+    wind_speed: 2 m/s
+    surface_temperature: 40 degC
+    ambient_temperature: 15 degC
+  expect:
+    results:
+      coefficient_gb:
+        value: 9.34742613
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      coefficient_is:
+        value: 8.56640435
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      coefficient_cb:
+        value: 10.2797067
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      reynolds:
+        value: 50599.0216
+        unit: '1'
+        rel_tol: 0.01
+      nusselt:
+        value: 155.560312
+        unit: '1'
+        rel_tol: 0.01
+      still_air:
+        value: 4.12065809
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-3007-P1
+  title: Hardly any wind
+  kind: cross_check
+  source: Natural convection is stronger.
+  inputs:
+    diameter: 400 mm
+    wind_speed: 0.1 m/s
+    surface_temperature: 60 degC
+    ambient_temperature: 20 degC
+  expect:
+    warnings:
+    - light_wind
+    results:
+      coefficient_gb:
+        value: 1.63635693
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      coefficient_is:
+        value: 4.21667042
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      coefficient_cb:
+        value: 1.6917772
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      reynolds:
+        value: 2353.11433
+        unit: '1'
+        rel_tol: 0.01
+      nusselt:
+        value: 24.7387681
+        unit: '1'
+        rel_tol: 0.01
+      still_air:
+        value: 4.54767035
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-3007-R1
+  title: Equal temperatures
+  kind: reject
+  source: The Indian equation has no meaning.
+  inputs:
+    diameter: 400 mm
+    wind_speed: 3 m/s
+    surface_temperature: 20 degC
+    ambient_temperature: 20 degC
+  expect_error: out_of_scope
+- id: H-3007-R2
+  title: Beyond the codes
+  kind: reject
+  source: 750 °C is their upper end.
+  inputs:
+    diameter: 400 mm
+    wind_speed: 3 m/s
+    surface_temperature: 800 degC
+    ambient_temperature: 20 degC
+  expect_error: out_of_scope

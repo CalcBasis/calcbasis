@@ -1,0 +1,46 @@
+---
+/** Beam joined to a column by two tee sections. Slots: M, d, tst, tft, bft, gtb, S1, s, W. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 446 340" role="img" aria-label="Left, a beam with a tee section bolted to each flange and to the column. Right, the tee from the front.">
+  <Defs />
+  <rect x="16" y="14" width="50" height="262" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M24 14 V276 M58 14 V276" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="84" y="84" width="196" height="110" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M84 92 H280 M84 186 H280" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="66" y="36" width="10" height="86" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="76" y="74" width="124" height="10" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="66" y="156" width="10" height="86" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="76" y="194" width="124" height="10" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <line x1="50" y1="52" x2="86" y2="52" stroke="#14232b" stroke-width="3.5" />
+  <line x1="50" y1="106" x2="86" y2="106" stroke="#14232b" stroke-width="3.5" />
+  <line x1="50" y1="172" x2="86" y2="172" stroke="#14232b" stroke-width="3.5" />
+  <line x1="50" y1="226" x2="86" y2="226" stroke="#14232b" stroke-width="3.5" />
+  <line x1="116" y1="64" x2="116" y2="98" stroke="#14232b" stroke-width="4" />
+  <line x1="142" y1="64" x2="142" y2="98" stroke="#14232b" stroke-width="4" />
+  <line x1="168" y1="64" x2="168" y2="98" stroke="#14232b" stroke-width="4" />
+  <line x1="116" y1="180" x2="116" y2="214" stroke="#14232b" stroke-width="4" />
+  <line x1="142" y1="180" x2="142" y2="214" stroke="#14232b" stroke-width="4" />
+  <line x1="168" y1="180" x2="168" y2="214" stroke="#14232b" stroke-width="4" />
+  <path d="M296 107.8 A36 36 0 0 1 296 170.2" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="236" y1="85" x2="236" y2="193" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="210" y1="54" x2="184" y2="73" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="92" y1="26" x2="77" y2="40" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  {l.S1 && <><path d="M66 246 V270 M116 218 V270 M142 218 V270" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="67" y1="262" x2="115" y2="262" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="117" y1="262" x2="141" y2="262" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="350" y="200" width="80" height="86" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <line x1="350" y1="243" x2="430" y2="243" stroke="#14232b" stroke-width="8" />
+  <circle cx="368" cy="216" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="368" cy="270" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="412" cy="216" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="412" cy="270" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M362 216 H334 M362 270 H334" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="342" y1="217" x2="342" y2="269" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="351" y1="310" x2="429" y2="310" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M350 290 V318 M430 290 V318" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <g class="sym halo"><Sym s={l.d} x={242} y={144} /><Sym s={l.tst} x={214} y={54} /><Sym s={l.tft} x={96} y={28} /><Sym s={l.S1} x={91} y={284} anchor="middle" /><Sym s={l.s} x={129} y={284} anchor="middle" /><Sym s={l.gtb} x={336} y={248} anchor="end" /><Sym s={l.W} x={390} y={305} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.M} x={314} y={106} /></g>
+  <g class="note"><text x="360" y="334" text-anchor="middle">tee from the front</text></g>
+</svg>

@@ -3,20 +3,13 @@ import { t, GITHUB_REPO, type Locale } from '../i18n';
 import ScopeIcon from './ScopeIcon.astro';
 import HeroSheet from './HeroSheet.astro';
 import { MCP_LIVE } from '../site.config';
-import { calculations, groups, errata, groupUrl, generatedFor } from '../lib/catalog';
+import { calculations, errata, generatedFor } from '../lib/catalog';
+import { areaSections } from '../lib/areas';
 interface Props { locale: Locale }
 const s = t(Astro.props.locale);
 const letters = ['A', 'B', 'C', 'D', 'E'];
 const caseCount = calculations.reduce((n, c) => n + (generatedFor(c)?.cases?.length ?? 0), 0);
-/** Each area lists the catalog's calculations with its id prefix, by group. Areas without calculations are left out. */
-const sections = s.scope.sections.map(({ title, items }) => ({
-  title,
-  items: items.map((item) => {
-    const calcs = calculations.filter((c) => c.id.startsWith(`mechanical/${item.idPrefix}`));
-    const byGroup = [...new Set(calcs.map((c) => c.group))].map((g) => ({ href: groupUrl('mechanical', g), name: groups[g].name, n: calcs.filter((c) => c.group === g).length }));
-    return { ...item, growing: 'inProgress' in item && item.inProgress, n: calcs.length, groups: byGroup };
-  }).filter((item) => item.n > 0),
-}));
+const sections = areaSections(Astro.props.locale);
 const areaCount = sections.reduce((n, x) => n + x.items.length, 0);
 const confirmed = errata.filter((e) => e.id.startsWith('E-'));
 const reported = confirmed.filter((e) => /^AI agent/.test(e.reported_by)).length;

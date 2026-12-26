@@ -69,7 +69,7 @@ const generated = generatedJson as unknown as { calculations: Record<string, Gen
 
 const closed = Object.fromEntries((closedJson as unknown as { calculations: Calculation[] }).calculations.map((c) => [c.id, c]));
 /** Catalog entries; a closed-source calculation is completed with its exported public description where there is one. */
-export const calculations: Calculation[] = catalog.calculations.map((c) => (c.availability !== 'available' && closed[c.id] ? { ...c, ...closed[c.id] } : c));
+export const calculations: Calculation[] = catalog.calculations.map((c) => (c.availability !== 'available' && closed[c.id] ? { ...c, ...closed[c.id], updated: c.updated } : c));
 export const groups = catalog.groups;
 export const engineChanges: Change[] = catalog.engine_changes ?? [];
 export const CHANGE_KIND: Record<string, string> = {
@@ -103,15 +103,18 @@ export const errata: (Erratum & { references: NonNullable<Change['references']> 
 })();
 export const engineVersion = catalog.engine_version;
 
-export const DOMAINS: Record<string, { name: string; intro: string; scope: string[]; notCovered: string[] }> = {
+export const DOMAINS: Record<string, { name: string; title: string; intro: string; scope: string[]; notCovered: string[] }> = {
   mechanical: {
     name: 'Mechanical',
+    title: 'Mechanical, structural and process engineering calculations',
     intro:
-      'Calculations for mechanical design and manufacturing: threads, bolted joints and welded joints, each with its formulas, limits, sources and verification cases.',
+      'Calculations for machines, piping, pressure vessels, process and thermal equipment, and structures, each with its formulas, limits, sources and verification cases.',
     scope: [
-      'ISO metric and unified inch threads, tightening torque and preload, bolt stress and strength.',
-      'Fillet and butt welds, weld groups, and welding procedure quantities such as preheat and heat input.',
-      'Design resistances to EN 1993-1-8 and weld strength to AISC 360 where a calculation says so.',
+      'Machines and manufacturing: bolts, welds, gears, bearings, hydraulics, machining, cranes and conveyors.',
+      'Piping, pressure vessels, heat exchangers, storage tanks, pumps, fans and compressors.',
+      'Process and thermal: separators, distillation, reactors, drying, heat transfer and air conditioning.',
+      'Structures: loads, steel, aluminium, concrete, foundations, masonry and timber.',
+      'Rules of American, European, Chinese and other codes, where a calculation says so.',
     ],
     notCovered: [
       'Finite-element analysis, or any check that needs the full geometry of a part.',
@@ -203,7 +206,7 @@ export function firstSentence(s: string) {
   return m ? m[0] : s;
 }
 
-const GREEK: Record<string, string> = { mu: 'μ', theta: 'θ', Delta: 'Δ', delta: 'δ', alpha: 'α', beta: 'β', gamma: 'γ', sigma: 'σ', tau: 'τ', rho: 'ρ', nu: 'ν', eta: 'η', Phi: 'Φ', Theta: 'Θ', Sigma: 'Σ', xi: 'ξ', pi: 'π', zeta: 'ζ', epsilon: 'ε', varepsilon: 'ε', varphi: 'φ', phi: 'φ', psi: 'ψ', omega: 'ω', Omega: 'Ω', kappa: 'κ', chi: 'χ', lambda: 'λ', perp: '⊥', parallel: '∥' };
+const GREEK: Record<string, string> = { mu: 'μ', theta: 'θ', Delta: 'Δ', delta: 'δ', alpha: 'α', beta: 'β', gamma: 'γ', sigma: 'σ', tau: 'τ', rho: 'ρ', nu: 'ν', eta: 'η', Phi: 'Φ', Theta: 'Θ', Sigma: 'Σ', xi: 'ξ', pi: 'π', zeta: 'ζ', epsilon: 'ε', varepsilon: 'ε', varphi: 'φ', phi: 'φ', psi: 'ψ', omega: 'ω', Omega: 'Ω', kappa: 'κ', chi: 'χ', lambda: 'λ', ell: 'ℓ', perp: '⊥', parallel: '∥' };
 /** A catalog symbol in LaTeX as plain text, e.g. "\\mu_{\\mathrm{th}}" becomes "μ_th". Used to match figure labels. */
 export function plainSymbol(latex?: string): string {
   if (!latex) return '';

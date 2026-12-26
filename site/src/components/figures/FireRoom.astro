@@ -1,0 +1,22 @@
+---
+/** Room on fire with a window. Slots: H, Af, av, q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A room cut open from the side, with flames on its floor and an opening in its wall.">
+  <Defs />
+  <path d="M80 30 L360 30 L360 200 L80 200 Z" fill="#ffffff" stroke="#14232b" stroke-width="1" />
+  <path d="M80 30 H360 M80 200 H360 M80 30 V200" fill="none" stroke="#b9c3c7" stroke-width="9" />
+  <path d="M360 34 V70 M360 140 V204" fill="none" stroke="#b9c3c7" stroke-width="9" />
+  <path d="M130 194 q-18 -26 4 -56 q2 22 14 30 q12 14 -2 26 Z" fill="#f5b48a" stroke="#b93a0a" stroke-width="1.6" />
+  <path d="M190 194 q-18 -26 4 -56 q2 22 14 30 q12 14 -2 26 Z" fill="#f5b48a" stroke="#b93a0a" stroke-width="1.6" />
+  <path d="M250 194 q-18 -26 4 -56 q2 22 14 30 q12 14 -2 26 Z" fill="#f5b48a" stroke="#b93a0a" stroke-width="1.6" />
+  <path d="M300 194 q-18 -26 4 -56 q2 22 14 30 q12 14 -2 26 Z" fill="#f5b48a" stroke="#b93a0a" stroke-width="1.6" />
+  <line x1="330" y1="90" x2="396" y2="90" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="396" y1="124" x2="334" y2="124" stroke="#8fa0a8" stroke-width="2" marker-end="url(#ah)" />
+  {l.H && <><path d="M72 35 H34 M72 195 H34" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="42" y1="36" x2="42" y2="194" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.H} x={36} y={120} anchor="end" /><Sym s={l.Af} x={220} y={232} anchor="middle" /><Sym s={l.av} x={376} y={64} /></g>
+  <g class="sym load halo"><Sym s={l.q} x={220} y={120} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,22 @@
+---
+/** Thin member with web holes. Slots: A, An, P, l, d, e. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="A thin channel member from the side with holes in its web, and two cuts, one through the full web and one through a hole.">
+  <Defs />
+  <rect x="40" y="60" width="230" height="76" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M40 67 H270 M40 129 H270" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M84 84 h20 a14 14 0 0 1 0 28 h-20 a14 14 0 0 1 0 -28 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M186 84 h20 a14 14 0 0 1 0 28 h-20 a14 14 0 0 1 0 -28 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M150 44 V152 M206 44 V152" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 4" />
+  {l.P && <><line x1="4" y1="98" x2="36" y2="98" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="306" y1="98" x2="274" y2="98" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.M && <><path d="M25 124 A30 30 0 0 1 25 72" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M285 124 A30 30 0 0 0 285 72" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <path d="M378 74 V66 Q378 60 372 60 H346 Q340 60 340 66 V130 Q340 136 346 136 H372 Q378 136 378 130 V122" fill="none" stroke="#14232b" stroke-width="4.5" />
+  <path d="M440 74 V60 H402 V84 M402 112 V136 H440 V122" fill="none" stroke="#14232b" stroke-width="4.5" />
+  <g class="sym halo"><Sym s={l.A} x={358} y={184} anchor="middle" /><Sym s={l.An} x={420} y={184} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={290} y={84} anchor="middle" /><Sym s={l.M} x={312} y={84} /><Sym s={l.l} x={60} y={226} anchor="middle" /><Sym s={l.d} x={170} y={226} anchor="middle" /><Sym s={l.e} x={280} y={226} anchor="middle" /></g>
+  <g class="note"><text x="150" y="38" text-anchor="middle">1</text><text x="206" y="38" text-anchor="middle">2</text><text x="358" y="160" text-anchor="middle">1</text><text x="420" y="160" text-anchor="middle">2</text><text x="155" y="176" text-anchor="middle">from the side</text></g>
+</svg>

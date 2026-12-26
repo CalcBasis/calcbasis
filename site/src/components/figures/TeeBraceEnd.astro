@@ -1,0 +1,31 @@
+---
+/** Tee section bolted through its flange. Slots: P, L, d, tw, bf, tf, yc, ec. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 530 230" role="img" aria-label="Left, a tee member pressed at its ends, bolted to plates through its flange. Right, its section with the plate, the centroid and the line of the force.">
+  <Defs />
+  <rect x="60" y="96" width="220" height="10" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <rect x="60" y="106" width="220" height="46" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <rect x="20" y="86" width="90" height="10" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="230" y="86" width="90" height="10" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <line x1="72" y1="80" x2="72" y2="112" stroke="#14232b" stroke-width="3.5" />
+  <line x1="92" y1="80" x2="92" y2="112" stroke="#14232b" stroke-width="3.5" />
+  <line x1="248" y1="80" x2="248" y2="112" stroke="#14232b" stroke-width="3.5" />
+  <line x1="268" y1="80" x2="268" y2="112" stroke="#14232b" stroke-width="3.5" />
+  {l.L && <><path d="M82 156 V200 M258 156 V200" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="83" y1="192" x2="257" y2="192" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <line x1="20" y1="64" x2="62" y2="64" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="320" y1="64" x2="278" y2="64" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <rect x="380" y="76" width="90" height="10" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <path d="M385 86 L465 86 L465 96 L430 96 L430 176 L420 176 L420 96 L385 96 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="425" cy="112" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="425" cy="81" r="3.2" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  {l.yc && <><path d="M430 112 H500 M470 86 H500" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="492" y1="87" x2="492" y2="111" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M379 86 H350 M414 176 H350" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="358" y1="87" x2="358" y2="175" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.tw && <><line x1="456" y1="150" x2="430.5" y2="150" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.bf && <><path d="M385 70 V44 M465 70 V44" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="386" y1="52" x2="464" y2="52" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={170} y={186} anchor="middle" /><Sym s={l.yc} x={498} y={106} /><Sym s={l.d} x={352} y={136} anchor="end" /><Sym s={l.tw} x={460} y={155} /><Sym s={l.bf} x={425} y={46} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={40} y={48} anchor="middle" /></g>
+</svg>

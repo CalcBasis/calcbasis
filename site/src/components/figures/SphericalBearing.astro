@@ -1,0 +1,23 @@
+---
+/** Sliding bearing with a curved surface. Slots: P, H, R, L, th. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 270" role="img" aria-label="A cut through a bearing whose upper part has a round lower face that rests in a hollow lower part.">
+  <Defs />
+  <path d="M100 150 V212 H340 V150 H310 Q220 206 130 150 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M130 150 Q220 206 310 150 V104 H130 Z" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <path d="M130 150 Q220 206 310 150" fill="none" stroke="#b93a0a" stroke-width="4" />
+  <rect x="90" y="84" width="260" height="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M80 212 H360" fill="none" stroke="#14232b" stroke-width="2" /><rect x="80" y="212" width="280" height="8" fill="url(#hatch)" />
+  <line x1="220" y1="34" x2="220" y2="82" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="36" y1="94" x2="88" y2="94" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M130 156 V252 M310 156 V252" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="132" y1="244" x2="308" y2="244" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="220" y1="110" x2="264" y2="170" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M298.4 46.5 A122 122 0 0 1 327.7 82.7" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.L} x={220} y={238} anchor="middle" /><Sym s={l.R} x={250} y={142} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={228} y={48} /><Sym s={l.H} x={60} y={86} anchor="middle" /><Sym s={l.th} x={336} y={72} /></g>
+</svg>

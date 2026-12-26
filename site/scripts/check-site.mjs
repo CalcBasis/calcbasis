@@ -2,7 +2,7 @@
 // Content rules for a calculation page (a page must be worth reading on its own):
 // summary, guidance, at least one formula, one source, assumptions, limits and a worked example.
 import { createHash } from 'node:crypto';
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -69,6 +69,33 @@ for (const c of open) if (!sitemap.includes(`/${c.slug}/</loc><lastmod>`)) probl
   if (Number(stated) !== catalog.calculations.length) problems.push(`llms.txt: says ${stated} calculations, the catalog has ${catalog.calculations.length}`);
 }
 
+// Every calculation can be reached from the lists: /calculations/ and the domain page link its group, the group page links it.
+// These two pages list groups only, so that they stay short however many calculations there are.
+{
+  const lists = ['dist/calculations/index.html', ...new Set(catalog.calculations.map((c) => `dist/calculations/${c.id.split('/')[0]}/index.html`))].map((p) => [p, read(p)]);
+  const members = new Map();
+  for (const c of [...open, ...closed]) {
+    const domain = `/calculations/${c.id.split('/')[0]}`;
+    const group = `${domain}/${catalog.calculations.find((x) => x.id === c.id).group}/`;
+    if (!members.has(group)) members.set(group, read(`dist${group}index.html`));
+    if (!members.get(group).includes(`href="${domain}/${c.slug}/"`)) problems.push(`${c.id}: not linked from ${group}`);
+  }
+  for (const group of members.keys()) for (const [page, html] of lists) if (!html.includes(`href="${group}"`)) problems.push(`${page}: does not link ${group}`);
+}
+
+// Page size: Googlebot reads only the first 2 MB (uncompressed) of an HTML page, so links and text after that are lost.
+// https://developers.google.com/search/docs/crawling-indexing/googlebot
+{
+  const LIMIT = 1.5 * 1024 * 1024;
+  let largest = [0, ''];
+  for (const f of readdirSync(new URL('dist/', root), { recursive: true }).filter((n) => n.endsWith('.html'))) {
+    const { size } = statSync(new URL(`dist/${f}`, root));
+    if (size > largest[0]) largest = [size, f];
+    if (size > LIMIT) problems.push(`dist/${f}: ${(size / 1024 / 1024).toFixed(2)} MB of HTML, at most 1.5 MB; split the page`);
+  }
+  console.log(`check-site: largest page ${largest[1]}, ${Math.round(largest[0] / 1024)} KB`);
+}
+
 // Search titles, descriptions and structured data of every calculation page.
 {
   const unescape = (t) => t.replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -118,12 +145,14 @@ for (const c of open) if (!sitemap.includes(`/${c.slug}/</loc><lastmod>`)) probl
 }
 
 // Change history: every recorded change must be on the calculation's page and in the changelog, with its references.
-// The newest days are on /changelog/, every day is on its month page; together they must hold every reference.
+// Every day has a page with all its entries; together they must hold every reference. The month pages list the days.
 if (!existsSync(new URL('dist/changelog/index.html', root))) problems.push('no page at dist/changelog/index.html');
 const changelogMonths = readdirSync(new URL('dist/changelog/', root)).filter((d) => /^\d{4}-\d{2}$/.test(d));
-const changelog = changelogMonths.map((m) => read(`dist/changelog/${m}/index.html`)).join('\n');
+const changelogDays = readdirSync(new URL('dist/changelog/', root)).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d));
+const changelog = changelogDays.map((d) => read(`dist/changelog/${d}/index.html`)).join('\n');
 for (const c of catalog.calculations) for (const ch of c.changes ?? []) {
   if (!changelogMonths.includes(ch.date.slice(0, 7))) problems.push(`${c.id}: no changelog page for ${ch.date.slice(0, 7)}`);
+  if (!changelogDays.includes(ch.date)) problems.push(`${c.id}: no changelog page for ${ch.date}`);
 }
 for (const c of catalog.calculations) {
   const file = `dist/calculations/${c.id.split('/')[0]}/${c.slug}/index.html`;

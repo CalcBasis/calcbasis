@@ -1,0 +1,25 @@
+---
+/** Gusset plate at a truss joint. Slots: N, th, c, lf, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 270" role="img" aria-label="A gusset plate on a truss chord with two diagonals. The left one is pressed.">
+  <Defs />
+  <path d="M110 110 H310 L326 244 H94 Z" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="40" y="206" width="340" height="30" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M90 61 L154 146" fill="none" stroke="#14232b" stroke-width="26" />
+  <path d="M90 61 L154 146" fill="none" stroke="#dfe5e7" stroke-width="22" />
+  <path d="M330 61 L266 146" fill="none" stroke="#14232b" stroke-width="26" />
+  <path d="M330 61 L266 146" fill="none" stroke="#dfe5e7" stroke-width="22" />
+  <path d="M76 42.4 L210 221 L344 42.4" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="10 4 2 4" />
+  <path d="M44 221 H376" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="10 4 2 4" />
+  <line x1="66" y1="29" x2="86" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="156" y1="148" x2="197" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M150 221 A60 60 0 0 1 173.9 173.1" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  {l.lf && <><path d="M136 106 V84 M284 106 V84" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="138" y1="92" x2="282" y2="92" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <line x1="356" y1="146" x2="314" y2="152" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.c} x={182} y={168} /><Sym s={l.th} x={138} y={196} /><Sym s={l.lf} x={210} y={86} anchor="middle" /><Sym s={l.t} x={360} y={150} /></g>
+  <g class="sym load halo"><Sym s={l.N} x={60} y={40} anchor="end" /></g>
+</svg>

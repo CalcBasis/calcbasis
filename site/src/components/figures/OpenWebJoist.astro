@@ -1,0 +1,24 @@
+---
+/** Open-web steel joist on two supports. Slots: L, d, p (load), l (panel), Xm, w, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 444 220" role="img" aria-label="A light truss with parallel chords and a zigzag web, held at its top chord by two supports.">
+  <Defs />
+  <line x1="50" y1="70" x2="390" y2="70" stroke="#14232b" stroke-width="5" />
+  <line x1="80" y1="120" x2="360" y2="120" stroke="#14232b" stroke-width="4" />
+  <path d="M50 70 L80 120 L115 70 L150 120 L185 70 L220 120 L255 70 L290 120 L325 70 L360 120 L390 70" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M54 28 H386" fill="none" stroke="#b93a0a" stroke-width="1.5" /><line x1="54" y1="28" x2="54" y2="64" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="87.2" y1="28" x2="87.2" y2="64" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="120.4" y1="28" x2="120.4" y2="64" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="153.6" y1="28" x2="153.6" y2="64" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="186.8" y1="28" x2="186.8" y2="64" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="220" y1="28" x2="220" y2="64" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="253.2" y1="28" x2="253.2" y2="64" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="286.4" y1="28" x2="286.4" y2="64" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="319.6" y1="28" x2="319.6" y2="64" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="352.8" y1="28" x2="352.8" y2="64" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="386" y1="28" x2="386" y2="64" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <path d="M50 74 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M390 74 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  {l.Xm && <><path d="M50 70 Q220 128 390 70" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" /></>}
+  <path d="M364 120 H424 M400 70 H424" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="416" y1="72" x2="416" y2="118" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.l && <><path d="M150 126 V152 M220 126 V152" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="152" y1="144" x2="218" y2="144" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M50 94 V204 M390 94 V204" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="52" y1="196" x2="388" y2="196" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.d} x={424} y={102} /><Sym s={l.l} x={185} y={164} anchor="middle" /><Sym s={l.L} x={270} y={190} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.p} x={398} y={40} /><Sym s={l.Xm} x={256} y={102} /></g>
+</svg>

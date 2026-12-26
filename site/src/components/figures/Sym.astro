@@ -1,8 +1,9 @@
 ---
-/** One symbol label inside a figure: "d_w" is drawn as an italic d with an upright subscript w. */
+/** One symbol label inside a figure: "d_w" is drawn as an italic d with an upright subscript w. "M_x^*" gets a raised star. */
 interface Props { s?: string; x: number; y: number; anchor?: 'start' | 'middle' | 'end' }
 const { s, x, y, anchor = 'start' } = Astro.props;
-const [base, ...rest] = (s ?? '').split('_');
+const [plain, sup] = (s ?? '').split('^');
+const [base, ...rest] = plain.split('_');
 const sub = rest.join('_');
 ---
-{s && <text x={x} y={y} text-anchor={anchor}>{base}{sub && <tspan class="sub" dy="5">{sub}</tspan>}</text>}
+{s && <text x={x} y={y} text-anchor={anchor}>{base}{sub && <tspan class="sub" dy="5">{sub}</tspan>}{sup && <tspan class="sub" dy={sub ? -11 : -6}>{sup}</tspan>}</text>}

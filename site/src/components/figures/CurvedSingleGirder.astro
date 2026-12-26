@@ -1,0 +1,29 @@
+---
+/** One curved girder from above and at its end. Slots: R, L, q, P, eP, s, Ro, Ri, T. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 250" role="img" aria-label="Left, a curved girder from above on two bearings at each end. Right, its end from the front with the forces of the outer and the inner bearing.">
+  <Defs />
+  <path d="M40 170 A150 150 0 0 1 240 170" fill="none" stroke="#c3ccd0" stroke-width="12" />
+  <path d="M40 170 A150 150 0 0 1 240 170" fill="none" stroke="#14232b" stroke-width="1.5" stroke-dasharray="8 4 2 4" />
+  <path d="M40 170 L240 170" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  <circle cx="28" cy="158" r="5" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="52" cy="182" r="5" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="252" cy="158" r="5" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="228" cy="182" r="5" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <line x1="28" y1="158" x2="52" y2="182" stroke="#14232b" stroke-width="2" />
+  <line x1="252" y1="158" x2="228" y2="182" stroke="#14232b" stroke-width="2" />
+  <circle cx="140" cy="120" r="5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <line x1="140" y1="236" x2="212" y2="150" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <rect x="318" y="70" width="64" height="70" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <line x1="300" y1="140" x2="400" y2="140" stroke="#14232b" stroke-width="5" />
+  <line x1="312" y1="196" x2="312" y2="152" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="388" y1="196" x2="388" y2="152" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="314" y1="176" x2="386" y2="176" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M378.2 61.7 A30 30 0 0 0 321.8 61.7" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.R} x={158} y={226} anchor="end" /><Sym s={l.L} x={66} y={122} anchor="end" /><Sym s={l.s} x={350} y={170} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={150} y={110} /><Sym s={l.Ro} x={312} y={216} anchor="middle" /><Sym s={l.Ri} x={388} y={216} anchor="middle" /><Sym s={l.T} x={350} y={34} anchor="middle" /></g>
+</svg>

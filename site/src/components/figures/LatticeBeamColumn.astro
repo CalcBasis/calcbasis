@@ -1,0 +1,23 @@
+---
+/** Section of a two-limb column under axial force and moment. Slots: N, y0, y1, y2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Two limbs side by side, seen in section. The force acts at the open axis between them, and one limb is marked because the moment loads it more.">
+  <Defs />
+  <path d="M90 60 L150 60 L150 70 L124 70 L124 150 L150 150 L150 160 L90 160 L90 150 L116 150 L116 70 L90 70 Z" fill="#f3c9b8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M320 60 L350 60 L350 160 L320 160 L320 151 L341 151 L341 69 L320 69 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M150 64 H320 M150 156 H320" fill="none" stroke="#14232b" stroke-width="2" stroke-dasharray="6 4" />
+  <path d="M252 30 V236" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <circle cx="252" cy="110" r="3.2" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <path d="M120 166 V214 M337 166 V214" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="121" y1="206" x2="251" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="253" y1="206" x2="336" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M90 166 V246" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="91" y1="238" x2="251" y2="238" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.y1} x={186} y={200} anchor="middle" /><Sym s={l.y2} x={294} y={200} anchor="middle" /><Sym s={l.y0} x={170} y={256} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.N} x={260} y={104} /></g>
+  <g class="note"><text x="262" y="228">open axis</text><text x="120" y="46" text-anchor="middle">more force in this limb</text></g>
+</svg>

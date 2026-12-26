@@ -1,0 +1,117 @@
+calculation: mechanical/L-2305
+cases:
+- id: L-2305-V1
+  title: Packaged unit on a flat roof
+  kind: hand_calculation
+  source: Application guide after ASCE/SEI 7-16 30·1.9·40 and 30·1.5·60.
+  inputs:
+    velocity_pressure: 30 lbf/ft^2
+    side_area: 40 ft^2
+    plan_area: 60 ft^2
+    load_height: 2.5 ft
+  expect:
+    warnings: []
+    results:
+      lateral_force:
+        value: 2280.0
+        unit: lbf
+        rel_tol: 2.0e-06
+      uplift_force:
+        value: 2700.0
+        unit: lbf
+        rel_tol: 2.0e-06
+      overturning_moment:
+        value: 5700.0
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+- id: L-2305-V2
+  title: Metric inputs
+  kind: hand_calculation
+  source: Application guide after ASCE/SEI 7-16 1 kPa = 20.8854 lbf/ft²; 1 m² = 10.7639 ft².
+  inputs:
+    velocity_pressure: 1 kPa
+    side_area: 2 m^2
+    plan_area: 3 m^2
+  expect:
+    warnings: []
+    results:
+      lateral_force:
+        value: 854.273984
+        unit: lbf
+        rel_tol: 1.0e-05
+      uplift_force:
+        value: 1011.64024
+        unit: lbf
+        rel_tol: 1.0e-05
+- id: L-2305-V3
+  title: Large equipment with reduced coefficients
+  kind: hand_calculation
+  source: Application guide after ASCE/SEI 7-16 25·1.4·200, 25·1.2·300.
+  inputs:
+    velocity_pressure: 25 lbf/ft^2
+    side_area: 200 ft^2
+    plan_area: 300 ft^2
+    lateral_coefficient: 1.4
+    uplift_coefficient: 1.2
+  expect:
+    warnings:
+    - reduced_coefficient
+    results:
+      lateral_force:
+        value: 7000.0
+        unit: lbf
+        rel_tol: 2.0e-06
+      uplift_force:
+        value: 9000.0
+        unit: lbf
+        rel_tol: 2.0e-06
+- id: L-2305-V4
+  title: Pressures
+  kind: hand_calculation
+  source: Application guide after ASCE/SEI 7-16 40·1.9, 40·1.5.
+  inputs:
+    velocity_pressure: 40 lbf/ft^2
+    side_area: 1 ft^2
+    plan_area: 1 ft^2
+  expect:
+    warnings: []
+    results:
+      lateral_pressure:
+        value: 76.0
+        unit: lbf/ft^2
+        rel_tol: 2.0e-06
+      uplift_pressure:
+        value: 60.0
+        unit: lbf/ft^2
+        rel_tol: 2.0e-06
+- id: L-2305-B1
+  title: Smallest coefficients
+  kind: boundary
+  source: Application guide after ASCE/SEI 7-16 The lower limit is 1.0.
+  inputs:
+    velocity_pressure: 20 lbf/ft^2
+    side_area: 500 ft^2
+    plan_area: 500 ft^2
+    lateral_coefficient: 1.0
+    uplift_coefficient: 1.0
+  expect:
+    warnings:
+    - reduced_coefficient
+    results:
+      lateral_force:
+        value: 10000.0
+        unit: lbf
+        rel_tol: 2.0e-06
+      uplift_force:
+        value: 10000.0
+        unit: lbf
+        rel_tol: 2.0e-06
+- id: L-2305-R1
+  title: No area
+  kind: reject
+  source: Application guide after ASCE/SEI 7-16 The area must be above zero.
+  inputs:
+    velocity_pressure: 30 lbf/ft^2
+    side_area: 0 ft^2
+    plan_area: 60 ft^2
+  expect_error: out_of_scope

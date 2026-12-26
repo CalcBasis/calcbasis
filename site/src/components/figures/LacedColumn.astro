@@ -1,0 +1,34 @@
+---
+/** Column of two chords joined by diagonal lacing. Slots: N, h0, a, L, al, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="Left, two chords joined by diagonal bars, pressed from above. Right, the section of the column.">
+  <Defs />
+  <rect x="103" y="44" width="14" height="240" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <rect x="183" y="44" width="14" height="240" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <line x1="110" y1="64" x2="190" y2="89" stroke="#14232b" stroke-width="3.5" />
+  <line x1="190" y1="89" x2="110" y2="114" stroke="#14232b" stroke-width="3.5" />
+  <line x1="110" y1="114" x2="190" y2="139" stroke="#14232b" stroke-width="3.5" />
+  <line x1="190" y1="139" x2="110" y2="164" stroke="#14232b" stroke-width="3.5" />
+  <line x1="110" y1="164" x2="190" y2="189" stroke="#14232b" stroke-width="3.5" />
+  <line x1="190" y1="189" x2="110" y2="214" stroke="#14232b" stroke-width="3.5" />
+  <line x1="110" y1="214" x2="190" y2="239" stroke="#14232b" stroke-width="3.5" />
+  <line x1="190" y1="239" x2="110" y2="264" stroke="#14232b" stroke-width="3.5" />
+  <rect x="96" y="34" width="108" height="10" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <path d="M84 284 H216" fill="none" stroke="#14232b" stroke-width="2" /><rect x="84" y="284" width="132" height="8" fill="url(#hatch)" />
+  <line x1="150" y1="2" x2="150" y2="31" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.a && <><path d="M202 114 H238 M202 164 H238" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="230" y1="115" x2="230" y2="163" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M94 34 H42 M80 284 H42" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="50" y1="35" x2="50" y2="283" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.al && <><path d="M110 248 A34 34 0 0 0 142.1 225.1" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M300 90 L330 90 L330 98 L308 98 L308 152 L330 152 L330 160 L300 160 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M430 90 L400 90 L400 98 L422 98 L422 152 L400 152 L400 160 L430 160 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M326 92 H404 M326 158 H404" fill="none" stroke="#14232b" stroke-width="2.5" />
+  <path d="M310 166 V198 M420 166 V198" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.h0 && <><line x1="311" y1="190" x2="419" y2="190" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.V && <><line x1="365" y1="232" x2="411" y2="232" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={236} y={145} /><Sym s={l.L} x={44} y={164} anchor="end" /><Sym s={l.al} x={140} y={254} /><Sym s={l.h0} x={365} y={184} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.N} x={160} y={16} /><Sym s={l.V} x={418} y={238} /></g>
+</svg>

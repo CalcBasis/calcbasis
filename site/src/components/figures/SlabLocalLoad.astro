@@ -1,0 +1,23 @@
+---
+/** Concentrated load on a slab on sheeting. Slots: bp, bm, hc, hf, hp, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="Section of a slab on sheeting with finishes on top and a load on a small area. Dashed lines at 45 degrees show how it spreads down to the top of the ribs.">
+  <Defs />
+  <rect x="80" y="66" width="270" height="16" fill="#eceae3" stroke="#14232b" stroke-width="1.2" />
+  <path d="M80 82 L350 82 L350 128 L332 128 L323 168 L287 168 L278 128 L242 128 L233 168 L197 168 L188 128 L152 128 L143 168 L107 168 L98 128 L80 128 Z" fill="#d9d5cb" stroke="#14232b" stroke-width="1.2" /><path d="M350 128 L332 128 L323 168 L287 168 L278 128 L242 128 L233 168 L197 168 L188 128 L152 128 L143 168 L107 168 L98 128 L80 128" fill="none" stroke="#2f6f8f" stroke-width="2.6" />
+  <rect x="180" y="54" width="70" height="12" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <line x1="215" y1="10" x2="215" y2="51" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M180 66 L118 128 M250 66 L312 128" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  {l.bp && <><path d="M180 50 V34 M250 50 V34" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="162" y1="42" x2="179" y2="42" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="268" y1="42" x2="251" y2="42" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M118 132 V206 M312 132 V206" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="119" y1="198" x2="311" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.hf && <><path d="M356 66 H394 M356 82 H394" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="386" y1="48" x2="386" y2="65" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.hc && <><path d="M356 128 H394" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="386" y1="83" x2="386" y2="127" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hp && <><path d="M356 168 H394" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="386" y1="129" x2="386" y2="167" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.bp} x={272} y={47} /><Sym s={l.bm} x={215} y={192} anchor="middle" /><Sym s={l.hf} x={392} y={60} /><Sym s={l.hc} x={392} y={110} /><Sym s={l.hp} x={392} y={154} /></g>
+  <g class="sym load halo"><Sym s={l.Q} x={224} y={28} /></g>
+</svg>

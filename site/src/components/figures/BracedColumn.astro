@@ -1,0 +1,22 @@
+---
+/** Column held sideways at a point between its ends. Slots: Pr (axial force), Lb (length between brace points), Pb (force in the brace), beta (stiffness of the brace). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A compressed column with a brace at mid height. The dashed line shows it bowing to opposite sides above and below the brace point, which stays in place.">
+  <Defs />
+  <line x1="200" y1="56" x2="200" y2="236" stroke="#14232b" stroke-width="4" />
+  <path d="M200 56 Q240 101 200 146 Q160 191 200 236" fill="none" stroke="#14232b" stroke-width="1.5" stroke-dasharray="6 4" />
+  <path d="M206 146 H246 L252 136 L264 156 L276 136 L288 156 L294 146 H330" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M330 122 V170" stroke="#14232b" stroke-width="2" /><rect x="330" y="122" width="12" height="48" fill="url(#hatch)" />
+  <g stroke="#14232b" stroke-width="1.5" fill="#ffffff"><circle cx="200" cy="56" r="5" /><circle cx="200" cy="146" r="5" /><circle cx="200" cy="236" r="5" /></g>
+  <path d="M200 241 L184 266 L216 266 Z" stroke="#14232b" stroke-width="1.5" fill="url(#hatch)" /><line x1="170" y1="266" x2="230" y2="266" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#14232b" stroke-width="1.5" fill="none"><line x1="222" y1="46" x2="222" y2="66" /><line x1="205" y1="56" x2="222" y2="56" /></g>
+  <g stroke="#b93a0a" stroke-width="2.5" fill="none"><line x1="200" y1="8" x2="200" y2="48" marker-end="url(#af)" /><line x1="240" y1="172" x2="210" y2="172" marker-end="url(#af)" /></g>
+  {l.Lb && <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M192 56 H112 M192 146 H112" /><line x1="120" y1="58" x2="120" y2="144" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+  <g class="sym"><Sym s={l.Lb} x={112} y={106} anchor="end" /><Sym s={l.beta} x={270} y={124} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.Pr} x={212} y={22} /><Sym s={l.Pb} x={248} y={180} /></g>
+  <g class="note"><text x="352" y="150">brace</text></g>
+</svg>

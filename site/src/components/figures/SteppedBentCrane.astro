@@ -1,0 +1,33 @@
+---
+/** Bent with stepped columns under crane loads. Slots: H, Hu, c, F, M1, M2, T1, T2, X, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="Two columns that are wider below a step, joined at the top by a stiff member. The crane brings a couple at each step and a side force above it.">
+  <Defs />
+  <rect x="92" y="50" width="14" height="70" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="82" y="120" width="24" height="120" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="294" y="50" width="14" height="70" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="294" y="120" width="24" height="120" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <line x1="99" y1="46" x2="301" y2="46" stroke="#14232b" stroke-width="4" />
+  <circle cx="99" cy="46" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="301" cy="46" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M66 240 H122" fill="none" stroke="#14232b" stroke-width="2" /><rect x="66" y="240" width="56" height="8" fill="url(#hatch)" />
+  <path d="M278 240 H334" fill="none" stroke="#14232b" stroke-width="2" /><rect x="278" y="240" width="56" height="8" fill="url(#hatch)" />
+  <line x1="38" y1="46" x2="88" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="112" y1="84" x2="148" y2="84" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="314" y1="84" x2="350" y2="84" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M115.4 104 A28 28 0 0 1 76 143.4" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M284.6 104 A28 28 0 0 1 330.2 136" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M312 46 H424 M322 240 H424" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="416" y1="48" x2="416" y2="238" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M64 46 V46" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="70" y1="48" x2="70" y2="118" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M78 120 H62" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="186" y1="48" x2="186" y2="83" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M180 84 H194" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <g class="sym halo"><Sym s={l.H} x={410} y={190} anchor="end" /><Sym s={l.Hu} x={64} y={92} anchor="end" /><Sym s={l.c} x={192} y={72} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={46} y={36} /><Sym s={l.T1} x={152} y={90} /><Sym s={l.T2} x={354} y={90} /><Sym s={l.M1} x={130} y={140} /><Sym s={l.M2} x={342} y={136} /><Sym s={l.X} x={200} y={36} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,40 @@
+---
+/** Column splice in a storey. Slots: H, Hc, a, V, T, bf, tf, dc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 446 310" role="img" aria-label="One storey of a column between two beams. The splice sits a distance above the lower beam. Right, the section of the column.">
+  <Defs />
+  <rect x="150" y="16" width="60" height="284" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M158 16 V300 M202 16 V300" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="40" y="40" width="110" height="44" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M40 48 H150 M40 76 H150" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="210" y="40" width="90" height="44" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M210 48 H300 M210 76 H300" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="40" y="240" width="110" height="44" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M40 248 H150 M40 276 H150" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="210" y="240" width="90" height="44" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M210 248 H300 M210 276 H300" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="142" y="136" width="8" height="44" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="210" y="136" width="8" height="44" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="166" y="136" width="28" height="44" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <line x1="150" y1="158" x2="210" y2="158" stroke="#b93a0a" stroke-width="2.5" />
+  <path d="M222 158 H258" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="250" y1="160" x2="250" y2="238" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="106" y1="86" x2="106" y2="238" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M36 40 H12 M36 240 H12" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="20" y1="42" x2="20" y2="238" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="214" y1="122" x2="252" y2="122" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.T && <><line x1="156" y1="130" x2="156" y2="98" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <path d="M335 110 L405 110 L405 120 L374 120 L374 190 L405 190 L405 200 L335 200 L335 190 L366 190 L366 120 L335 120 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M335 106 V84 M405 106 V84" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="336" y1="92" x2="404" y2="92" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="346" y1="144" x2="346" y2="121" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M409 110 H436 M409 200 H436" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="428" y1="111" x2="428" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.a} x={256} y={204} /><Sym s={l.Hc} x={100} y={166} anchor="end" /><Sym s={l.H} x={28} y={140} /><Sym s={l.bf} x={370} y={86} anchor="middle" /><Sym s={l.tf} x={342} y={158} anchor="end" /><Sym s={l.dc} x={424} y={160} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.V} x={258} y={126} /><Sym s={l.T} x={162} y={112} /></g>
+  <g class="note"><text x="370" y="230" text-anchor="middle">column section</text></g>
+</svg>

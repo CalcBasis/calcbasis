@@ -1,0 +1,242 @@
+calculation: mechanical/H-5004
+cases:
+- id: H-5004-V1
+  title: Superheated steam pipe, two materials
+  kind: hand_calculation
+  source: With the exact thicknesses the resistances give 220 W/m² and 300 °C back; results for the rounded layers.
+  inputs:
+    body: pipe
+    pipe_diameter: 273 mm
+    medium_temperature: 540 degC
+    interface_temperature: 300 degC
+    ambient_temperature: 25 degC
+    inner_conductivity: 0.09 W/(m*K)
+    outer_conductivity: 0.05 W/(m*K)
+    surface_coefficient: 11.63 W/(m**2*K)
+    flux_limit: 220 W/m**2
+    outer_material_limit: 350 degC
+  expect:
+    no_warnings: true
+    results:
+      inner_thickness:
+        value: 64.6686717
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_thickness:
+        value: 51.9952833
+        unit: mm
+        rel_tol: 1.0e-06
+      total_thickness:
+        value: 116.663955
+        unit: mm
+        rel_tol: 1.0e-06
+      rounded_inner:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      rounded_outer:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 192.785959
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 41.5766086
+        unit: degC
+        rel_tol: 1.0e-06
+      actual_interface:
+        value: 303.677509
+        unit: degC
+        rel_tol: 1.0e-06
+      line_loss:
+        value: 322.814089
+        unit: W/m
+        rel_tol: 1.0e-06
+- id: H-5004-V2
+  title: Limit per metre
+  kind: hand_calculation
+  source: The resistances give 300 W/m and 300 °C back.
+  inputs:
+    body: pipe
+    pipe_diameter: 273 mm
+    medium_temperature: 540 degC
+    interface_temperature: 300 degC
+    ambient_temperature: 25 degC
+    inner_conductivity: 0.09 W/(m*K)
+    outer_conductivity: 0.05 W/(m*K)
+    surface_coefficient: 11.63 W/(m**2*K)
+    outer_material_limit: 350 degC
+    line_limit: 300 W/m
+  expect:
+    no_warnings: true
+    results:
+      inner_thickness:
+        value: 78.0867224
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_thickness:
+        value: 67.2817885
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5004-V3
+  title: Flat wall
+  kind: hand_calculation
+  source: δ_1 = λ_1·240/220, δ_2 = λ_2·(275/220 − 1/α_s).
+  inputs:
+    body: flat
+    medium_temperature: 540 degC
+    interface_temperature: 300 degC
+    ambient_temperature: 25 degC
+    inner_conductivity: 0.09 W/(m*K)
+    outer_conductivity: 0.05 W/(m*K)
+    surface_coefficient: 11.63 W/(m**2*K)
+    flux_limit: 220 W/m**2
+    outer_material_limit: 350 degC
+  expect:
+    no_warnings: true
+    results:
+      inner_thickness:
+        value: 98.1818182
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_thickness:
+        value: 58.2007739
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 214.843327
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      actual_interface:
+        value: 301.285193
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5004-V4
+  title: Liquefied gas, outer material down to -70 °C
+  kind: hand_calculation
+  source: K = 1.2 on both layers; the limit is 0.9·(−70) = −63 °C.
+  inputs:
+    body: pipe
+    pipe_diameter: 114 mm
+    medium_temperature: -160 degC
+    interface_temperature: -60 degC
+    ambient_temperature: 30 degC
+    inner_conductivity: 0.025 W/(m*K)
+    outer_conductivity: 0.034 W/(m*K)
+    surface_coefficient: 8.141 W/(m**2*K)
+    flux_limit: 30 W/m**2
+    correction: 1.2
+    outer_material_limit: -70 degC
+  expect:
+    no_warnings: true
+    results:
+      inner_thickness:
+        value: 43.9955922
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_thickness:
+        value: 88.9526773
+        unit: mm
+        rel_tol: 1.0e-06
+      actual_interface:
+        value: -50.6407176
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: -22.0364812
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-5004-P1
+  title: Outer material too hot
+  kind: hand_calculation
+  source: 0.9·320 = 288 °C is less than the interface.
+  inputs:
+    body: pipe
+    pipe_diameter: 273 mm
+    medium_temperature: 540 degC
+    interface_temperature: 300 degC
+    ambient_temperature: 25 degC
+    inner_conductivity: 0.09 W/(m*K)
+    outer_conductivity: 0.05 W/(m*K)
+    surface_coefficient: 11.63 W/(m**2*K)
+    flux_limit: 220 W/m**2
+    outer_material_limit: 320 degC
+  expect:
+    warnings:
+    - interface
+    results:
+      actual_interface:
+        value: 303.677509
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5004-B1
+  title: Same material twice
+  kind: boundary
+  source: The two layers add up to the thickness of one layer.
+  inputs:
+    body: pipe
+    pipe_diameter: 273 mm
+    medium_temperature: 540 degC
+    interface_temperature: 300 degC
+    ambient_temperature: 25 degC
+    inner_conductivity: 0.06 W/(m*K)
+    outer_conductivity: 0.06 W/(m*K)
+    surface_coefficient: 11.63 W/(m**2*K)
+    flux_limit: 220 W/m**2
+  expect:
+    results:
+      total_thickness:
+        value: 103.410519
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5004-R1
+  title: Interface above the medium
+  kind: reject
+  source: It has to lie between medium and air.
+  inputs:
+    body: pipe
+    pipe_diameter: 273 mm
+    medium_temperature: 540 degC
+    interface_temperature: 560 degC
+    ambient_temperature: 25 degC
+    inner_conductivity: 0.09 W/(m*K)
+    outer_conductivity: 0.05 W/(m*K)
+    surface_coefficient: 11.63 W/(m**2*K)
+    flux_limit: 220 W/m**2
+    outer_material_limit: 350 degC
+  expect_error: out_of_scope
+- id: H-5004-R2
+  title: No room for the outer layer
+  kind: reject
+  source: 30 °C are reached by the surface coefficient alone.
+  inputs:
+    body: pipe
+    pipe_diameter: 273 mm
+    medium_temperature: 540 degC
+    interface_temperature: 30 degC
+    ambient_temperature: 25 degC
+    inner_conductivity: 0.09 W/(m*K)
+    outer_conductivity: 0.05 W/(m*K)
+    surface_coefficient: 11.63 W/(m**2*K)
+    flux_limit: 220 W/m**2
+    outer_material_limit: 350 degC
+  expect_error: out_of_scope
+- id: H-5004-R3
+  title: Upper limit for a cold material
+  kind: reject
+  source: Cold insulation has a lower limit.
+  inputs:
+    body: pipe
+    pipe_diameter: 114 mm
+    medium_temperature: -160 degC
+    interface_temperature: -60 degC
+    ambient_temperature: 30 degC
+    inner_conductivity: 0.025 W/(m*K)
+    outer_conductivity: 0.034 W/(m*K)
+    surface_coefficient: 8.141 W/(m**2*K)
+    flux_limit: 30 W/m**2
+    correction: 1.2
+    outer_material_limit: 100 degC
+  expect_error: out_of_scope

@@ -1,0 +1,25 @@
+---
+/** Thin sheet with bolts, from above. Slots: P, e, p, W, g, e2, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 250" role="img" aria-label="A sheet with four fasteners in two rows, pulled to the right, from above.">
+  <Defs />
+  <rect x="96" y="54" width="250" height="120" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="150" cy="86" r="9" fill="#a9c8d8" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="150" cy="142" r="9" fill="#a9c8d8" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="216" cy="86" r="9" fill="#a9c8d8" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="216" cy="142" r="9" fill="#a9c8d8" stroke="#14232b" stroke-width="1.5" />
+  <line x1="350" y1="114" x2="402" y2="114" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M96 180 V214 M150 154 V214 M216 154 V214" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="97" y1="206" x2="149" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="151" y1="206" x2="215" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.W && <><path d="M90 54 H52 M90 174 H52" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="60" y1="55" x2="60" y2="173" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.g && <><path d="M226 86 H274 M226 142 H274" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="264" y1="87" x2="264" y2="141" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.e2 && <><line x1="292" y1="55" x2="292" y2="85" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M274 86 H300" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.d && <><line x1="180" y1="40" x2="156" y2="76" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.e} x={123} y={226} anchor="middle" /><Sym s={l.p} x={183} y={226} anchor="middle" /><Sym s={l.W} x={52} y={120} anchor="end" /><Sym s={l.g} x={272} y={120} /><Sym s={l.e2} x={300} y={76} /><Sym s={l.d} x={184} y={42} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={376} y={104} anchor="middle" /></g>
+</svg>

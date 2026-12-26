@@ -1053,6 +1053,265 @@ GB_50495_BENEFIT = _chinese(
 )
 
 
+GB_50019_SIMPLIFIED = Source(
+    title="GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2015,
+    license_status="method_cited",
+    section="Annex B, clauses B.0.1 to B.0.6",
+    url="https://gf.cabr-fire.com/article-35517.htm",
+    note="Read for the simplified way to work the outdoor design temperatures out of the monthly and extreme values of a weather station. The formulas were read from the pictures on that page.",
+)
+GB_50019_STATISTICS = Source(
+    title="GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2015,
+    license_status="method_cited",
+    section="Clauses 4.2.1 to 4.2.10 and 4.2.24 with their explanations, and table 4.2.10",
+    url="https://gf.cabr-fire.com/article-35408.htm",
+    note="Read for the rank each outdoor design parameter takes in the sorted record of a weather station, for the days and hours a year that are not guaranteed, for the least number of years, and for the hourly temperature of the summer design day.",
+)
+GB_50019_INFILTRATION = Source(
+    title="GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2015,
+    license_status="method_cited",
+    section="Annex F, clauses F.0.1, F.0.5 and F.0.6 with tables F.0.5 and F.0.6",
+    url="https://gf.cabr-fire.com/article-35522.htm",
+    note="Read for the heat that warms the cold air coming in through gaps, for the air changes method and for the share of the envelope loss that the percentage method gives. The formulas and the tables were read from the pictures on that page.",
+)
+GB_50019_MIN_RESISTANCE = Source(
+    title="GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2015,
+    license_status="method_cited",
+    section="Clause 5.1.6 with tables 5.1.6-1 to 5.1.6-6",
+    url="https://gf.cabr-fire.com/article-35425.htm",
+    note="Read for the smallest heat transfer resistance an envelope of a heated industrial building may have, with the correction factor, the allowed temperature drop at the inner surface and the inner film. The formulas and the tables were read from the pictures on that page.",
+)
+GB_50019_LOAD = Source(
+    title="GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2015,
+    license_status="method_cited",
+    section="Clauses 8.2.5 to 8.2.9 with table 8.2.5",
+    url="https://gf.cabr-fire.com/article-35458.htm",
+    note="Read for the sol-air temperature of an industrial building, hourly and as a daily mean, for the mean temperature of a room next door, and for the hourly cooling load of walls, roofs, windows and inner walls. The formulas and the table were read from the pictures on that page.",
+)
+GB_50019_NATURAL = Source(
+    title="GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2015,
+    license_status="method_cited",
+    section="Annex H, clauses H.0.1 to H.0.4 with tables H.0.2, H.0.3-1 and H.0.3-2 and figure H.0.3",
+    url="https://gf.cabr-fire.com/article-35524.htm",
+    note="Read for the air a hot workshop moves by stack effect alone, for the temperature at the outlet, for the effective heat coefficient as the product of three factors, and for the area of the inlets and the outlets. The formulas, the tables and the figure were read from the pictures on that page.",
+)
+GB_50019_RECEIVING_HOOD = Source(
+    title="GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2015,
+    license_status="method_cited",
+    section="Clause 6.6.7",
+    url="https://gf.cabr-fire.com/article-35444.htm",
+    note="Read for the air a receiving hood above a hot source takes: the flow of the rising stream at the face plus the air drawn in over the enlarged face at 0.5 m/s to 0.7 m/s. The formula was read from the picture on that page.",
+)
+GB_50019_SPOT_COOLING = Source(
+    title="GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2015,
+    license_status="method_cited",
+    section="Annex J, clauses J.0.1 to J.0.4 with figure J.0.2",
+    url="https://gf.cabr-fire.com/article-35525.htm",
+    note="Read for an air shower over a work place: the width of the stream where it arrives, the velocity and the temperature it has to leave the outlet with, and the flow of the outlet. The formulas and the figure were read from the pictures on that page.",
+)
+CJJ_122_HEAT = Source(
+    title="CJJ 122-2017 Technical specification for water supply and drainage of swimming pools (游泳池给水排水工程技术规程)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2017,
+    license_status="method_cited",
+    section="Clauses 7.2.1 to 7.2.4",
+    url="https://gf.cabr-fire.com/article-45317.htm",
+    note="Read for the heat a pool loses by evaporation, for the 20 % of it that stands for the pool shell, the pipes and the plant, and for the heat that warms the make-up water. The formulas were read from the pictures on that page.",
+)
+CJJ_122_MOISTURE = Source(
+    title="CJJ 122-2017 Technical specification for water supply and drainage of swimming pools (游泳池给水排水工程技术规程)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2017,
+    license_status="method_cited",
+    section="Clause 9.5.2",
+    url="https://gf.cabr-fire.com/article-45359.htm",
+    note="Read for the moisture a pool hall has to take out: the people on the deck, the wet deck itself, the open water surface and the fresh air. The formulas were read from the pictures on that page.",
+)
+GB_50073_SAMPLING = Source(
+    title="GB 50073-2013 Code for design of clean room (洁净厂房设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2013,
+    license_status="method_cited",
+    section="Annex A, clause A.3.5",
+    url="https://gf.cabr-fire.com/article-17880.htm",
+    note="Read for the least number of sampling points of a clean room, for the volume of each sample and for the 2 L and the one minute that every sample has to reach. The formulas were read from the pictures on that page.",
+)
+GB_50073_EVALUATION = Source(
+    title="GB 50073-2013 Code for design of clean room (洁净厂房设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2013,
+    license_status="method_cited",
+    section="Annex A, clauses A.5.1 and A.5.2",
+    url="https://gf.cabr-fire.com/article-17998.htm",
+    note="Read for the way the counts of a clean room test are judged: with ten points or fewer the mean, the standard deviation, the standard error and the upper 95 % confidence limit, and with more than ten points the mean alone.",
+)
+GB_50333_SUPPLY = _chinese(
+    "GB 50333-2013 Code for design of clean operating department of hospitals (医院洁净手术部建筑技术规范)",
+    2013,
+    "Clauses 8.2.1 and 8.2.3 with their explanations",
+    "jianzhu/ef80bf1a.html",
+    "Read for the supply face of an operating room, for the share of that face the clean stream really covers, "
+    "and for the unevenness of the velocity over the cross section 1.2 m above the floor. The formulas were "
+    "read from the pictures on that page.",
+)
+GB_50072_TONNAGE = Source(
+    title="GB 50072-2021 Standard for design of cold store (冷库设计标准)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the "
+    "China Academy of Building Research",
+    year=2021,
+    license_status="method_cited",
+    section="Clauses 3.0.1 to 3.0.5 with table 1 of the explanation of clause 3.0.3",
+    url="https://gf.cabr-fire.com/article-39158.htm",
+    note="Read for the capacity a cold store counts as, from the nominal volume of each room, the share of "
+    "that volume the goods take and the density of the goods. The formula and the table were read from the "
+    "pictures on that page.",
+)
+GB_50072_CAPACITY = _chinese(
+    "GB 50072-2010 Code for design of cold store (冷库设计规范)",
+    2010,
+    "Clauses 6.2.1, 6.2.2 and 6.2.4 with table 6.2.2",
+    "jianzhu/fcfcfdb4ed.html",
+    "Read for the goods a chilling room or a freezing room can work through in a day, on overhead rails or on "
+    "shelf freezers. The formulas and the table were read from the pictures on that page. The edition of 2021 "
+    "replaces it and was not read.",
+)
+GB_50072_FLOOR = Source(
+    title="GB 50072-2021 Standard for design of cold store (冷库设计标准)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the "
+    "China Academy of Building Research",
+    year=2021,
+    license_status="method_cited",
+    section="Annex A, clauses A.0.1 to A.0.7",
+    note="Read for the heat a ventilated floor of a cold store has to be given to keep the ground from "
+    "freezing and for the air that carries it. The formulas were read from the pictures on that page.",
+    url="https://gf.cabr-fire.com/article-39229.htm",
+)
+OSHA_SPRAY = Source(
+    title="29 CFR 1910.94 Ventilation (spray finishing operations)",
+    publisher="United States Occupational Safety and Health Administration; text on law.cornell.edu",
+    year=2024,
+    license_status="method_cited",
+    section="Paragraph (c)(6) with table G-10",
+    url="https://www.law.cornell.edu/cfr/text/29/1910.94",
+    note="Read for the velocity that has to be kept into the openings of a spray booth and for the air that "
+    "dilutes the solvent to a quarter of its lower explosive limit, with the worked example of toluene.",
+)
+
+
+GB_50050_BALANCE = Source(
+    title="GB/T 50050-2017 Code for design of industrial recirculating cooling water treatment (工业循环冷却水处理设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2017,
+    license_status="method_cited",
+    section="Clause 5.0.6 with table 5.0.6, and clause 3.1.11 on article-45645",
+    url="https://gf.cabr-fire.com/article-45781.htm",
+    note="Read for the water an open recirculating cooling system needs: the evaporation from the tower, the blowdown and the drift, how the make-up follows from the cycles of concentration, and the evaporation coefficient against the air temperature at the tower. The formulas and the table were read from the pictures on those pages.",
+)
+GB_50050_SIDESTREAM = Source(
+    title="GB/T 50050-2017 Code for design of industrial recirculating cooling water treatment (工业循环冷却水处理设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2017,
+    license_status="method_cited",
+    section="Clauses 4.0.3 and 4.0.4",
+    url="https://gf.cabr-fire.com/article-45780.htm",
+    note="Read for the side stream a system needs to hold a substance or the suspended solids at their limit, with the dust the tower washes out of the air and the settling coefficient of 0.2. The formulas were read from the pictures on that page.",
+)
+GB_50050_VOLUME = Source(
+    title="GB/T 50050-2017 Code for design of industrial recirculating cooling water treatment (工业循环冷却水处理设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2017,
+    license_status="method_cited",
+    section="Clauses 3.2.1 to 3.2.3",
+    url="https://gf.cabr-fire.com/article-45744.htm",
+    note="Read for the water a recirculating cooling system holds and for the time the treatment chemicals stay in it. The formulas were read from the pictures on that page.",
+)
+GB_50050_DOSING = Source(
+    title="GB/T 50050-2017 Code for design of industrial recirculating cooling water treatment (工业循环冷却水处理设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2017,
+    license_status="method_cited",
+    section="Clauses 3.3.5 to 3.3.7, and clause 3.5.6 on article-45778",
+    url="https://gf.cabr-fire.com/article-45749.htm",
+    note="Read for the first charge and the running dose of the scale and corrosion inhibitor, for the dose of the oxidising biocide and for the sulphuric acid that holds the alkalinity down. The formulas were read from the pictures on those pages.",
+)
+GB_50346_LEAK = Source(
+    title="GB 50346-2011 Architectural and technical code for biosafety laboratories (生物安全实验室建筑技术规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2011,
+    license_status="method_cited",
+    section="Clauses 10.1.7 and 10.1.8",
+    url="https://gf.cabr-fire.com/article-48225.htm",
+    note="Read for the way a high efficiency filter of a biosafety laboratory is scanned for leaks: the concentration the upstream side has to reach, the counts and the transmittance that count as a leak, and the efficiency the filter has to show when it is judged by its efficiency instead.",
+)
+GB_21455_SEER = Source(
+    title="GB 21455-2019 Minimum allowable values of the energy efficiency and energy efficiency grades for room air conditioners (房间空气调节器能效限定值及能效等级)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2019,
+    license_status="method_cited",
+    section="Annex A, clauses A.1 to A.4 with tables A.1 to A.4",
+    url="https://gf.cabr-fire.com/article-54439.htm",
+    note="Read for the seasonal energy efficiency ratio of a room air conditioner: the building load line, the capacity and the power against the outdoor temperature, the part load factor with its degradation coefficient, and the sums over the temperature bins, for a fixed speed and for a variable speed machine. The formulas were read from the pictures on that page.",
+)
+GB_50157_VENT = Source(
+    title="GB 50157-2013 Code for design of metro (地铁设计规范)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2013,
+    license_status="method_cited",
+    section="Clauses 13.2.3 to 13.2.9 and 13.2.13 to 13.2.21",
+    url="https://gf.cabr-fire.com/article-11693.htm",
+    note="Read for the fresh air a passenger of a metro station or a running tunnel has to be given, for the carbon dioxide and the dust the air may hold, for the temperatures the air has to stay within and for the share of fresh air of the supply.",
+)
+JGJ_174_SYSTEM = Source(
+    title="JGJ 174-2010 Technical specification for multi-connected split air conditioning system (多联机空调系统工程技术规程)",
+    publisher="China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+    year=2010,
+    license_status="method_cited",
+    section="Clauses 3.4.2 and 3.4.4 with their explanations",
+    url="https://gf.cabr-fire.com/article-10940.htm",
+    note="Read for what a multi-split system has to satisfy: the equivalent length of the refrigerant pipes, the coefficient of performance it still has to reach at full load, the height differences, and the corrections that carry the rated capacity of the outdoor unit to the design condition.",
+)
+AHRI_550_590 = Source(
+    title="ANSI/AHRI Standard 550/590 (I-P)-2023 Performance rating of water-chilling and heat pump "
+    "water-heating packages using the vapor compression cycle",
+    publisher="Air-Conditioning, Heating, and Refrigeration Institute; free text of the publisher",
+    year=2023,
+    license_status="method_cited",
+    section="Clause 5.4.3 with equations 22 to 31 and table 6",
+    url="https://www.ahrinet.org/system/files/2023-06/ANSI%20AHRI%20Standard%20550%20590-2023%20%28I-P%29.pdf",
+    note="Read for the part load efficiency of a chiller: the weights of the four load points, the condenser "
+    "temperatures each point is run at, the way a machine that cannot unload that far is handled, and what "
+    "separates the non-standard rating from the integrated one.",
+)
+APMV_PAPER = Source(
+    title="Zhang, Yao and Li, An improved approach for solving the adaptive coefficient in the aPMV index, "
+    "Building and Environment 256 (2024) 111481",
+    publisher="Elsevier; author copy on the mirror of the repository of the University of Reading",
+    year=2024,
+    license_status="method_cited",
+    section="Section 2.1 with table 1",
+    url="https://reading-clone.eprints-hosting.org/116593/1/aPMV%20calculation-R2%20Cent%20AUR.pdf",
+    note="Read for the adaptive predicted mean vote of GB/T 50785-2012, aPMV = PMV/(1 + lambda*PMV), and for "
+    "the adaptive coefficients that standard gives for the climate zones of China and for two kinds of "
+    "building. The standard itself was not read; the paper quotes its coefficients.",
+)
+
+
 def own(title: str, note: str) -> Source:
     return Source(title=title, publisher="CalcBasis", license_status="own_derivation", note=note)
 

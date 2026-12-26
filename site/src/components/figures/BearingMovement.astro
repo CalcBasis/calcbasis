@@ -1,0 +1,32 @@
+---
+/** Bridge deck from above with a fixed point and moving bearings. Slots: x, y, Dt, beta. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A wide bridge deck from above. One bearing is fixed, and the others move away from it in the direction of the straight line to it.">
+  <Defs />
+  <rect x="50" y="60" width="330" height="130" fill="#efe6d5" stroke="#14232b" stroke-width="2" />
+  <rect x="67" y="75" width="18" height="18" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <rect x="67" y="157" width="18" height="18" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <rect x="206" y="75" width="18" height="18" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <rect x="206" y="157" width="18" height="18" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <rect x="345" y="75" width="18" height="18" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <rect x="345" y="157" width="18" height="18" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <rect x="67" y="157" width="18" height="18" fill="#14232b" stroke="#14232b" stroke-width="2" />
+  <path d="M76 166 L354 84" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  <line x1="354" y1="84" x2="398" y2="71" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="215" y1="166" x2="246" y2="166" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="354" y1="166" x2="396" y2="166" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="215" y1="84" x2="240" y2="69.3" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="76" y1="84" x2="76" y2="56" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <path d="M76 180 V222 M354 180 V222" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="78" y1="214" x2="352" y2="214" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M66 84 H22 M62 166 H22" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="30" y1="86" x2="30" y2="164" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M160 166 A84 84 0 0 0 156.6 142.3" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.x} x={215} y={208} anchor="middle" /><Sym s={l.y} x={24} y={130} anchor="end" /><Sym s={l.beta} x={168} y={158} /></g>
+  <g class="sym load halo"><Sym s={l.Dt} x={404} y={72} /></g>
+  <g class="note"><text x="76" y="204" text-anchor="middle">fixed</text></g>
+</svg>

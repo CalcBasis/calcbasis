@@ -1,0 +1,26 @@
+---
+/** Flange pulled or loaded by a plate across it. Slots: R, bp, bf, tf, tw, tp, be, r. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 260" role="img" aria-label="A section with a plate welded across its flange. The plate pulls, and the flange bends most away from the web.">
+  <Defs />
+  <path d="M120 150 L280 150 L280 160 L204.5 160 L204.5 236 L280 236 L280 246 L120 246 L120 236 L195.5 236 L195.5 160 L120 160 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="130" y="60" width="140" height="82" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <line x1="140" y1="54" x2="140" y2="36" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="170" y1="54" x2="170" y2="28" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="200" y1="54" x2="200" y2="16" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="230" y1="54" x2="230" y2="28" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="260" y1="54" x2="260" y2="36" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <path d="M118 146 Q150 152 190 160 M282 146 Q250 152 210 160" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  {l.be && <><rect x="166" y="60" width="68" height="82" fill="#2f6f8f" opacity="0.6" /><line x1="167" y1="116" x2="233" y2="116" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.bp && <><line x1="131" y1="78" x2="269" y2="78" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.bf && <><path d="M120 164 V214 M280 164 V214" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="206" x2="279" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M284 150 H330 M284 160 H330" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="320" y1="132" x2="320" y2="149" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="320" y1="178" x2="320" y2="161" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  {l.tw && <><line x1="240" y1="228" x2="205.5" y2="228" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tp && <></>}
+  <g class="sym halo"><Sym s={l.be} x={200} y={108} anchor="middle" /><Sym s={l.bp} x={148} y={96} anchor="middle" /><Sym s={l.bf} x={150} y={200} anchor="middle" /><Sym s={l.tf} x={328} y={142} /><Sym s={l.tw} x={246} y={233} /></g>
+  <g class="sym load halo"><Sym s={l.R} x={290} y={34} /></g>
+</svg>

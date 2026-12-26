@@ -1,0 +1,19 @@
+---
+/** Beam under sheeting that holds its top flange. Slots: h, S, C. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="An I-beam under profiled sheeting. A sideways spring and a turning spring stand for the sheeting. The beam wants to swing out with its lower flange.">
+  <Defs />
+  <path d="M40 60 H90 L100 38 H130 L140 60 H190 M190 60 H260 L270 38 H300 L310 60 H400" fill="none" stroke="#2f6f8f" stroke-width="3" />
+  <path d="M175 64 L265 64 L265 74 L224 74 L224 184 L265 184 L265 194 L175 194 L175 184 L216 184 L216 74 L175 74 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M218 74 Q212 140 190 190 M148 182 L232 198" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  <line x1="200" y1="56" x2="200" y2="70" stroke="#14232b" stroke-width="3" />
+  {l.S && <><path d="M270 69 h14 l5 -9 l9 18 l9 -18 l9 18 l9 -18 l5 9 h16" fill="none" stroke="#14232b" stroke-width="1.8" /><path d="M346 52 V88" fill="none" stroke="#14232b" stroke-width="2" /><rect x="346" y="52" width="8" height="36" fill="url(#hatch)" stroke="#14232b" stroke-width="0" /></>}
+  {l.C && <><path d="M197 108.8 A46 46 0 0 1 193.6 31.3" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.h && <><path d="M171 64 H104 M171 194 H104" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="112" y1="65" x2="112" y2="193" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.S} x={308} y={104} anchor="middle" /><Sym s={l.h} x={106} y={150} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.C} x={160} y={100} anchor="end" /></g>
+</svg>

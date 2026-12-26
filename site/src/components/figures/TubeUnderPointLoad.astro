@@ -1,0 +1,27 @@
+---
+/** Rectangular tube pressed from above over a short length. Slots: F, lb, H, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 240" role="img" aria-label="A rectangular tube from the side with a short bearing plate on top, and in section with its walls bulging outwards.">
+  <Defs />
+  <rect x="40" y="80" width="210" height="100" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M40 90 H250 M40 170 H250" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="115" y="68" width="60" height="12" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <line x1="145" y1="14" x2="145" y2="64" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.lb && <><path d="M115 62 V50 M175 62 V50" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="96" y1="56" x2="114" y2="56" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="194" y1="56" x2="176" y2="56" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <rect x="30" y="180" width="230" height="8" fill="url(#hatch)" stroke="#14232b" stroke-width="0" />
+  <line x1="30" y1="180" x2="260" y2="180" stroke="#14232b" stroke-width="1.5" />
+  <rect x="320" y="80" width="70" height="100" rx="8" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="329" y="89" width="52" height="82" rx="4" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <rect x="312" y="68" width="86" height="12" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <line x1="355" y1="14" x2="355" y2="64" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="306" y1="180" x2="404" y2="180" stroke="#14232b" stroke-width="1.5" />
+  <rect x="306" y="180" width="98" height="8" fill="url(#hatch)" stroke="#14232b" stroke-width="0" />
+  <path d="M322 86 Q300 130 322 174 M388 86 Q410 130 388 174" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  {l.H && <><path d="M396 80 H444 M408 180 H444" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="436" y1="81" x2="436" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="350" y1="212" x2="325" y2="150" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.lb} x={200} y={60} /><Sym s={l.H} x={442} y={135} /><Sym s={l.t} x={354} y={220} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={155} y={34} /></g>
+</svg>

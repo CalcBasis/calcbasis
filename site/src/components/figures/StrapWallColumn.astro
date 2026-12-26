@@ -1,0 +1,36 @@
+---
+/** Column of two studs at the end of a braced panel. Slots: P, M, sw, Lw, hc, bf, ds, H. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 452 280" role="img" aria-label="Left, two studs joined by short welds at a regular spacing, under a load and a moment. Right, their section from above.">
+  <Defs />
+  <rect x="90" y="60" width="30" height="160" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="120" y="60" width="30" height="160" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <line x1="120" y1="72" x2="120" y2="90" stroke="#b93a0a" stroke-width="6" />
+  <line x1="120" y1="114" x2="120" y2="132" stroke="#b93a0a" stroke-width="6" />
+  <line x1="120" y1="156" x2="120" y2="174" stroke="#b93a0a" stroke-width="6" />
+  <line x1="120" y1="198" x2="120" y2="216" stroke="#b93a0a" stroke-width="6" />
+  <line x1="120" y1="8" x2="120" y2="54" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.M && <><path d="M85.4 246 A40 40 0 0 0 154.6 246" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <path d="M126 123 H196 M126 165 H196" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="188" y1="124" x2="188" y2="164" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M126 72 H196 M126 90 H196" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="188" y1="54" x2="188" y2="71" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="188" y1="108" x2="188" y2="91" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M330 122 V104 H282 V104 M330 122" fill="none" stroke="#14232b" stroke-width="0.1" />
+  <path d="M284 122 V104 H336 V176 H284 V158" fill="none" stroke="#14232b" stroke-width="5" />
+  <path d="M396 122 V104 H344 V176 H396 V158" fill="none" stroke="#14232b" stroke-width="5" />
+  <path d="M340 100 V108 M340 172 V180" fill="none" stroke="#b93a0a" stroke-width="6" />
+  <path d="M281 98 V62 M399 98 V62" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="282" y1="70" x2="398" y2="70" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M344 184 V214 M399 184 V214" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="345" y1="206" x2="398" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M404 101 H436 M404 179 H436" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="424" y1="102" x2="424" y2="178" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.sw} x={194} y={150} /><Sym s={l.Lw} x={194} y={86} /><Sym s={l.hc} x={340} y={64} anchor="middle" /><Sym s={l.bf} x={372} y={226} anchor="middle" /><Sym s={l.ds} x={430} y={146} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={130} y={24} /><Sym s={l.M} x={172} y={262} /></g>
+  <g class="note"><text x="340" y="250" text-anchor="middle">from above</text></g>
+</svg>

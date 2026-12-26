@@ -1,0 +1,219 @@
+calculation: mechanical/N-8302
+cases:
+- id: N-8302-V1
+  title: Water cooled chiller at the four points of table 6
+  kind: hand_calculation
+  source: 'Clause 5.4.3: 0.01·5.8 + 0.42·6.9 + 0.45·7.5 + 0.12·5.2 = 6.9550; the entering water is 85, 75, 65 and 65 °F.'
+  inputs:
+    full_load: 5.8
+    three_quarter: 6.9
+    half: 7.5
+    quarter: 5.2
+  expect:
+    no_warnings: true
+    results:
+      part_load_value:
+        value: 6.955
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_load_condition:
+        value: 29.44
+        unit: degC
+        rel_tol: 1.0e-06
+      three_quarter_condition:
+        value: 23.89
+        unit: degC
+        rel_tol: 1.0e-06
+      half_condition:
+        value: 18.33
+        unit: degC
+        rel_tol: 1.0e-06
+      quarter_condition:
+        value: 18.33
+        unit: degC
+        rel_tol: 1.0e-06
+      quarter_degradation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8302-V2
+  title: Air cooled chiller
+  kind: hand_calculation
+  source: The entering air of table 6 is 95, 80, 65 and 55 °F.
+  inputs:
+    cooling: air
+    full_load: 3.1
+    three_quarter: 4.2
+    half: 5.0
+    quarter: 3.8
+  expect:
+    no_warnings: true
+    results:
+      part_load_value:
+        value: 4.501
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_load_condition:
+        value: 35.0
+        unit: degC
+        rel_tol: 1.0e-06
+      three_quarter_condition:
+        value: 26.67
+        unit: degC
+        rel_tol: 1.0e-06
+      half_condition:
+        value: 18.33
+        unit: degC
+        rel_tol: 1.0e-06
+      quarter_condition:
+        value: 12.78
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-8302-V3
+  title: Machine that will not unload below 30 %
+  kind: cross_check
+  source: 'Equations 30 and 31: LF = 0.25/0.30, C_D = 1.13 − 0.13·LF = 1.0217, and the efficiency at the quarter point is
+    divided by it.'
+  inputs:
+    full_load: 5.8
+    three_quarter: 6.9
+    half: 7.5
+    quarter: 5.2
+    minimum_capacity: 0.3
+  expect:
+    no_warnings: true
+    results:
+      quarter_degradation:
+        value: 1.02166667
+        unit: '1'
+        rel_tol: 1.0e-06
+      quarter_corrected:
+        value: 5.08972268
+        unit: '1'
+        rel_tol: 1.0e-06
+      part_load_value:
+        value: 6.94176672
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8302-V4
+  title: Non-standard rating of a water cooled machine at 32 °C
+  kind: cross_check
+  source: 'Equation 24: the entering water stays at 65 °F to half load and runs up a straight line to the 32 °C of the selection
+    above it.'
+  inputs:
+    full_load: 5.8
+    three_quarter: 6.9
+    half: 7.5
+    quarter: 5.2
+    rating: nplv
+    design_temperature: 32 degC
+  expect:
+    no_warnings: true
+    results:
+      full_load_condition:
+        value: 32.0
+        unit: degC
+        rel_tol: 1.0e-06
+      three_quarter_condition:
+        value: 25.165
+        unit: degC
+        rel_tol: 1.0e-06
+      half_condition:
+        value: 18.33
+        unit: degC
+        rel_tol: 1.0e-06
+      quarter_condition:
+        value: 18.33
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-8302-V5
+  title: Non-standard rating of an air cooled machine at 40 °C
+  kind: cross_check
+  source: 'Equation 23: the entering air stays at 55 °F to a third of the load and runs up a straight line to 40 °C.'
+  inputs:
+    rating: nplv
+    cooling: air
+    design_temperature: 40 degC
+    full_load: 3.0
+    three_quarter: 4.0
+    half: 4.8
+    quarter: 3.6
+  expect:
+    no_warnings: true
+    results:
+      full_load_condition:
+        value: 40.0
+        unit: degC
+        rel_tol: 1.0e-06
+      three_quarter_condition:
+        value: 29.7925
+        unit: degC
+        rel_tol: 1.0e-06
+      half_condition:
+        value: 19.585
+        unit: degC
+        rel_tol: 1.0e-06
+      quarter_condition:
+        value: 12.78
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-8302-B1
+  title: The same efficiency at every point
+  kind: boundary
+  source: The weights add up to one, so the figure is that efficiency.
+  inputs:
+    full_load: 6.0
+    three_quarter: 6.0
+    half: 6.0
+    quarter: 6.0
+  expect:
+    results:
+      part_load_value:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8302-P1
+  title: Machine that cannot even hold three quarters
+  kind: hand_calculation
+  source: Three of the four points are then worked out from the cycling.
+  inputs:
+    full_load: 5.8
+    three_quarter: 6.9
+    half: 7.5
+    quarter: 5.2
+    minimum_capacity: 0.8
+  expect:
+    warnings:
+    - unloads_poorly
+    results:
+      quarter_degradation:
+        value: 1.089375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8302-P2
+  title: No gain at part load
+  kind: hand_calculation
+  source: A chiller that is no better at half load is flagged.
+  inputs:
+    full_load: 6.0
+    three_quarter: 5.5
+    half: 5.0
+    quarter: 4.0
+  expect:
+    warnings:
+    - no_part_load_gain
+    results:
+      part_load_value:
+        value: 5.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8302-R1
+  title: Efficiency of zero
+  kind: reject
+  source: A machine with no efficiency takes an endless amount of power.
+  inputs:
+    full_load: 5.8
+    three_quarter: 6.9
+    half: 0.0
+    quarter: 5.2
+  expect_error: out_of_scope

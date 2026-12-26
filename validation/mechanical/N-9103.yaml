@@ -1,0 +1,239 @@
+calculation: mechanical/N-9103
+cases:
+- id: N-9103-V1
+  title: Open tower system of 1 000 m³/h, five cycles
+  kind: hand_calculation
+  source: 'Clause 5.0.6: Q_e = 0.0015·8·1000 = 12 m³/h at 30 °C; Q_m = 12·5/4 = 15 m³/h, and the blowdown is 15 − 12 − 2
+    = 1 m³/h.'
+  inputs:
+    circulating_flow: 1000 m**3/h
+    temperature_drop: 8 K
+    drift: 2 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      evaporation:
+        value: 12.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      make_up:
+        value: 15.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      blowdown:
+        value: 1.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      make_up_share:
+        value: 0.015
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9103-V2
+  title: The same with the suspended solids and the dust of the air
+  kind: cross_check
+  source: Clause 4.0.4 with 300 mg/L in the make-up, 600 mg/L held in the circulating water, 50 mg/L after the filter and
+    0.5 mg/m³ of dust in 2 000 000 m³/h of air at K_s = 0.2.
+  inputs:
+    circulating_flow: 1000 m**3/h
+    temperature_drop: 8 K
+    drift: 2 m**3/h
+    make_up_solids: 300 mg/L
+    circulating_solids: 600 mg/L
+    filtered_solids: 50 mg/L
+    air_flow: 2000000 m**3/h
+    air_dust: 0.0005 g/m**3
+  expect:
+    warnings:
+    - side_filter_outside_usual
+    results:
+      evaporation:
+        value: 12.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      make_up:
+        value: 15.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      blowdown:
+        value: 1.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      make_up_share:
+        value: 0.015
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_filter_flow:
+        value: 5.27272727
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      side_filter_share:
+        value: 0.00527272727
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9103-V3
+  title: Cooler air, four cycles
+  kind: cross_check
+  source: At 10 °C the coefficient of table 5.0.6 is 0.0012.
+  inputs:
+    circulating_flow: 500 m**3/h
+    temperature_drop: 5 K
+    drift: 0.5 m**3/h
+    cycles: 4.0
+    air_temperature: 10 degC
+  expect:
+    warnings:
+    - cycles_below_five
+    results:
+      evaporation:
+        value: 3.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      make_up:
+        value: 4.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      blowdown:
+        value: 0.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      make_up_share:
+        value: 0.008
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9103-V4
+  title: Air at 15 °C, between two lines of the table
+  kind: cross_check
+  source: The coefficient is taken straight between 0.0012 and 0.0014.
+  inputs:
+    circulating_flow: 800 m**3/h
+    temperature_drop: 6 K
+    drift: 1 m**3/h
+    cycles: 6.0
+    air_temperature: 15 degC
+  expect:
+    no_warnings: true
+    results:
+      evaporation:
+        value: 6.24
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      make_up:
+        value: 7.488
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      blowdown:
+        value: 0.248
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      make_up_share:
+        value: 0.00936
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9103-V5
+  title: Side stream for a substance that comes in with the make-up
+  kind: cross_check
+  source: Clause 4.0.3 with 2 mg/L in the make-up, 6 mg/L held and 1 mg/L after the treatment.
+  inputs:
+    circulating_flow: 1000 m**3/h
+    temperature_drop: 8 K
+    drift: 2 m**3/h
+    make_up_substance: 2 mg/L
+    circulating_substance: 6 mg/L
+    treated_substance: 1 mg/L
+  expect:
+    no_warnings: true
+    results:
+      evaporation:
+        value: 12.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      make_up:
+        value: 15.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      blowdown:
+        value: 1.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      make_up_share:
+        value: 0.015
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_stream_flow:
+        value: 2.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-9103-B1
+  title: Drift as large as the whole bleed
+  kind: boundary
+  source: With 3 m³/h of drift nothing is left to bleed.
+  inputs:
+    circulating_flow: 1000 m**3/h
+    temperature_drop: 8 K
+    drift: 3 m**3/h
+  expect:
+    results:
+      evaporation:
+        value: 12.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      make_up:
+        value: 15.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      blowdown:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      make_up_share:
+        value: 0.015
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9103-P1
+  title: Two cycles of concentration
+  kind: hand_calculation
+  source: Clause 3.1.11 does not allow it.
+  inputs:
+    circulating_flow: 1000 m**3/h
+    temperature_drop: 8 K
+    cycles: 2.0
+  expect:
+    warnings:
+    - cycles_below_three
+    results:
+      evaporation:
+        value: 12.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      make_up:
+        value: 24.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      blowdown:
+        value: 12.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      make_up_share:
+        value: 0.024
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9103-R1
+  title: One cycle of concentration
+  kind: reject
+  source: At one cycle the make-up would be without end.
+  inputs:
+    circulating_flow: 1000 m**3/h
+    temperature_drop: 8 K
+    cycles: 1.0
+  expect_error: out_of_scope
+- id: N-9103-R2
+  title: Filtered water no cleaner than the circulating water
+  kind: reject
+  source: Nothing can be held down that way.
+  inputs:
+    circulating_flow: 1000 m**3/h
+    temperature_drop: 8 K
+    make_up_solids: 300 mg/L
+    circulating_solids: 100 mg/L
+    filtered_solids: 100 mg/L
+  expect_error: out_of_scope

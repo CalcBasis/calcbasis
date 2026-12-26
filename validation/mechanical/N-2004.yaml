@@ -1,0 +1,177 @@
+calculation: mechanical/N-2004
+cases:
+- id: N-2004-V1
+  title: Workshop of 1000 m³ with windows on one side
+  kind: hand_calculation
+  source: 0.5 air changes give 500 m³/h, and at −12 °C the air is 353/261.15 = 1.3517 kg/m³, so 0.28·1.3517·500·30 = 5677
+    W; the percentage method on 20 kW gives 5000 W.
+  inputs:
+    volume: 1000 m**3
+    outdoor_temperature: -12 degC
+    envelope_loss: 20 kW
+  expect:
+    no_warnings: true
+    results:
+      infiltration_flow:
+        value: 500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      infiltration_loss:
+        value: 5677.19701
+        unit: W
+        rel_tol: 1.0e-06
+      density_used:
+        value: 1.35171357
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      loss_per_volume:
+        value: 5.67719701
+        unit: W/m**3
+        rel_tol: 1.0e-06
+      percentage_loss:
+        value: 5000.0
+        unit: W
+        rel_tol: 1.0e-06
+      difference:
+        value: -677.197013
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2004-V2
+  title: Hall with windows on three sides
+  kind: hand_calculation
+  source: 1.2 air changes an hour at −20 °C.
+  inputs:
+    volume: 600 m**3
+    air_changes: 1.2 1/h
+    indoor_temperature: 16 degC
+    outdoor_temperature: -20 degC
+  expect:
+    no_warnings: true
+    results:
+      infiltration_flow:
+        value: 720.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      infiltration_loss:
+        value: 10120.2165
+        unit: W
+        rel_tol: 1.0e-06
+      density_used:
+        value: 1.39443018
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      loss_per_volume:
+        value: 16.8670275
+        unit: W/m**3
+        rel_tol: 1.0e-06
+- id: N-2004-V3
+  title: Entrance hall, with the density given
+  kind: hand_calculation
+  source: An entrance hall takes 2 air changes, and the density was handed in.
+  inputs:
+    volume: 2500 m**3
+    air_changes: 2 1/h
+    indoor_temperature: 14 degC
+    outdoor_temperature: -9 degC
+    outdoor_density: 1.35 kg/m**3
+    envelope_loss: 90 kW
+    percentage: 0.3
+  expect:
+    no_warnings: true
+    results:
+      infiltration_flow:
+        value: 5000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      infiltration_loss:
+        value: 43470.0
+        unit: W
+        rel_tol: 1.0e-06
+      density_used:
+        value: 1.35
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      loss_per_volume:
+        value: 17.388
+        unit: W/m**3
+        rel_tol: 1.0e-06
+      percentage_loss:
+        value: 27000.0
+        unit: W
+        rel_tol: 1.0e-06
+      difference:
+        value: -16470.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2004-B1
+  title: No air changes at all
+  kind: boundary
+  source: Without air changes nothing comes in and nothing is lost.
+  inputs:
+    volume: 800 m**3
+    air_changes: 0 1/h
+    outdoor_temperature: -12 degC
+  expect:
+    results:
+      infiltration_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      infiltration_loss:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      density_used:
+        value: 1.35171357
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      loss_per_volume:
+        value: 0.0
+        unit: W/m**3
+        abs_tol: 1.0e-09
+- id: N-2004-B2
+  title: Room as cold as the air outside
+  kind: boundary
+  source: With no difference the gaps cost nothing.
+  inputs:
+    volume: 500 m**3
+    indoor_temperature: 5 degC
+    outdoor_temperature: 5 degC
+  expect:
+    warnings:
+    - no_temperature_difference
+    results:
+      infiltration_flow:
+        value: 250.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      infiltration_loss:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      density_used:
+        value: 1.26909941
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      loss_per_volume:
+        value: 0.0
+        unit: W/m**3
+        abs_tol: 1.0e-09
+- id: N-2004-R1
+  title: Room without volume
+  kind: reject
+  source: A room has to have a volume.
+  inputs:
+    volume: 0 m**3
+    outdoor_temperature: -12 degC
+  expect_error: out_of_scope
+- id: N-2004-R2
+  title: Share above one
+  kind: reject
+  source: The infiltration cannot be more than the whole loss by this method.
+  inputs:
+    volume: 1000 m**3
+    outdoor_temperature: -12 degC
+    envelope_loss: 20 kW
+    percentage: 1.4
+  expect_error: out_of_scope

@@ -1,0 +1,26 @@
+---
+/** Closed and open thin-walled sections in torsion. Slots: Am, T, tau. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 230" role="img" aria-label="Left, a closed box whose wall carries a shear that runs around it. Right, an open channel, where the shear turns inside the wall.">
+  <Defs />
+  <rect x="70" y="50" width="140" height="110" fill="none" stroke="#14232b" stroke-width="8" />
+  <rect x="70" y="50" width="140" height="110" fill="#f3c9b8" stroke="#dfe5e7" stroke-width="5" />
+  <line x1="100" y1="62" x2="180" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="198" y1="75" x2="198" y2="135" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="180" y1="148" x2="100" y2="148" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="82" y1="135" x2="82" y2="75" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <path d="M270 46 L380 46 L380 64 L288 64 L288 146 L380 146 L380 164 L270 164 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="296" y1="51" x2="372" y2="51" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="372" y1="59" x2="296" y2="59" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="284" y1="72" x2="284" y2="138" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="274" y1="138" x2="274" y2="72" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="372" y1="159" x2="296" y2="159" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="296" y1="151" x2="372" y2="151" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.Am} x={140} y={104} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.tau} x={220} y={110} /></g>
+  <g class="note"><text x="140" y="190" text-anchor="middle">closed</text><text x="325" y="190" text-anchor="middle">open</text></g>
+</svg>

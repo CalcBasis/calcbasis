@@ -1,0 +1,28 @@
+---
+/** Column with axial force and moments, and its section. Slots: N, M, My, h, b, tf, tw, L, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 250" role="img" aria-label="Left, a column with a force and a moment at its top. Right, its I-section with the moments shown as arrows with two heads along the axes.">
+  <Defs />
+  <rect x="100" y="60" width="26" height="160" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M106 60 V220 M120 60 V220" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M70 220 H156" fill="none" stroke="#14232b" stroke-width="2" /><rect x="70" y="220" width="86" height="8" fill="url(#hatch)" />
+  <line x1="113" y1="8" x2="113" y2="57" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M139.4 24.3 A46 46 0 0 1 148.2 91.6" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M113 60 Q76 140 113 220" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  {l.L && <><path d="M94 60 H54 M66 220 H54" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="62" y1="61" x2="62" y2="219" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M265 70 L355 70 L355 81 L314 81 L314 179 L355 179 L355 190 L265 190 L265 179 L306 179 L306 81 L265 81 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M246 130 H378 M310 54 V208" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.Mx && <></>}
+  <line x1="378" y1="130" x2="415" y2="130" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="404" y1="130" x2="424" y2="130" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.My && <><line x1="310" y1="54" x2="310" y2="23" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="310" y1="34" x2="310" y2="14" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.h && <><path d="M260 70 H222 M260 190 H222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="230" y1="71" x2="230" y2="189" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M265 196 V230 M355 196 V230" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="266" y1="222" x2="354" y2="222" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.tf && <><line x1="380" y1="54" x2="357" y2="74" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tw && <><line x1="352" y1="166" x2="315" y2="166" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={56} y={146} anchor="end" /><Sym s={l.h} x={224} y={120} anchor="end" /><Sym s={l.b} x={310} y={242} anchor="middle" /><Sym s={l.tf} x={384} y={56} /><Sym s={l.tw} x={356} y={171} /></g>
+  <g class="sym load halo"><Sym s={l.N} x={104} y={24} anchor="end" /><Sym s={l.M} x={168} y={52} /><Sym s={l.My} x={320} y={24} /><Sym s={l.M} x={392} y={116} /></g>
+</svg>

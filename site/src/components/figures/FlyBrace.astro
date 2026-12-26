@@ -1,0 +1,24 @@
+---
+/** Rafter with a brace from its lower flange up to a purlin. Slots: th, N, Np, h, e, l. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 260" role="img" aria-label="A rafter seen in section with a purlin on top. A thin slanted bar joins the lower flange to the purlin.">
+  <Defs />
+  <rect x="40" y="44" width="360" height="28" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M40 50 H400 M40 66 H400" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M175 74 L265 74 L265 85 L224 85 L224 213 L265 213 L265 224 L175 224 L175 213 L216 213 L216 85 L175 85 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M232 212 L340 60" fill="none" stroke="#2f6f8f" stroke-width="4" />
+  <path d="M208 212 L100 60" fill="none" stroke="#2f6f8f" stroke-width="4" />
+  <circle cx="232" cy="212" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="340" cy="60" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="208" cy="212" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="100" cy="60" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.th && <><path d="M313.4 97.5 A46 46 0 0 1 294 60" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M168 80 H60 M168 218 H60" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="68" y1="81" x2="68" y2="217" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.e && <><path d="M346 60 H420 M240 212 H420" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="412" y1="61" x2="412" y2="211" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.th} x={286} y={92} anchor="end" /><Sym s={l.N} x={308} y={150} /><Sym s={l.h} x={62} y={154} anchor="end" /><Sym s={l.e} x={418} y={142} /></g>
+  <g class="note"><text x="380" y="38" text-anchor="middle">purlin</text><text x="220" y="248" text-anchor="middle">rafter</text></g>
+</svg>

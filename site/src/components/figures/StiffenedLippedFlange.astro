@@ -1,0 +1,22 @@
+---
+/** Wide flange with folds and a lip. Slots: bo, bp, t, c, As, D, b1, b2, h. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A wide compression flange with a web on the left, a lip on the right and two small folds between.">
+  <Defs />
+  <path d="M60 150 V70 H140 L148 86 H168 L176 70 H254 L262 86 H282 L290 70 H370 V104" fill="none" stroke="#14232b" stroke-width="9" stroke-linecap="square" stroke-linejoin="round" /><path d="M60 150 V70 H140 L148 86 H168 L176 70 H254 L262 86 H282 L290 70 H370 V104" fill="none" stroke="#dfe5e7" stroke-width="6" stroke-linecap="square" stroke-linejoin="round" />
+  <path d="M65 62 V22 M365 62 V22" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="66" y1="30" x2="364" y2="30" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M182 78 V132 M248 78 V132" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="183" y1="124" x2="247" y2="124" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.t && <><line x1="100" y1="104" x2="100" y2="77" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.As && <><line x1="306" y1="112" x2="284" y2="92" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M376 66 H410 M376 109 H410" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="400" y1="67" x2="400" y2="108" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.th && <><path d="M346 70 A24 24 0 0 0 370 94" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.c && <><path d="M158 92 V186" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="66" y1="178" x2="157" y2="178" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.bo} x={215} y={24} anchor="middle" /><Sym s={l.bp} x={215} y={144} anchor="middle" /><Sym s={l.t} x={106} y={104} /><Sym s={l.As} x={302} y={126} /><Sym s={l.D} x={408} y={92} /><Sym s={l.th} x={344} y={106} anchor="end" /><Sym s={l.c} x={112} y={172} anchor="middle" /></g>
+</svg>
