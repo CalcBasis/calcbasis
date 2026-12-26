@@ -1,0 +1,203 @@
+calculation: mechanical/X-5109
+cases:
+- id: X-5109-V1
+  title: Oxygen from water
+  kind: cross_check
+  source: Conductance of one fibre for each metre, the wall by integration over the radius, then the balance of one fibre.
+  inputs:
+    liquid_flow: 1 m**3/h
+    fibers: 10000
+    inner_diameter: 0.24 mm
+    outer_diameter: 0.3 mm
+    length: 0.25 m
+    liquid_diffusivity: 2.1e-09 m**2/s
+    gas_diffusivity: 2e-05 m**2/s
+    porosity: 0.4
+    tortuosity: 2.5
+    partition: 30
+    kinematic_viscosity: 1e-06 m**2/s
+  expect:
+    no_warnings: true
+    results:
+      liquid_coefficient:
+        value: 5.76774218e-05
+        unit: m/s
+        rel_tol: 1.0e-07
+      wall_coefficient:
+        value: 0.106666667
+        unit: m/s
+        rel_tol: 1.0e-07
+      overall_coefficient:
+        value: 5.76764939e-05
+        unit: m/s
+        rel_tol: 1.0e-07
+      inner_area:
+        value: 1.88495559
+        unit: m**2
+        rel_tol: 1.0e-07
+      transfer_units:
+        value: 0.391383467
+        unit: '1'
+        rel_tol: 1.0e-07
+      removal:
+        value: 32.3879164
+        unit: '%'
+        rel_tol: 1.0e-07
+      liquid_share:
+        value: 99.9983912
+        unit: '%'
+        rel_tol: 1.0e-07
+      reynolds:
+        value: 147.365688
+        unit: '1'
+        rel_tol: 1.0e-07
+      graetz:
+        value: 67.3671717
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-5109-V2
+  title: 'Very soluble gas: wall and gas count'
+  kind: cross_check
+  source: Conductance of one fibre for each metre, the wall by integration over the radius, then the balance of one fibre.
+  inputs:
+    liquid_flow: 5 m**3/h
+    fibers: 30000
+    inner_diameter: 0.6 mm
+    outer_diameter: 1.0 mm
+    length: 0.5 m
+    liquid_diffusivity: 1.9e-09 m**2/s
+    gas_diffusivity: 1.6e-05 m**2/s
+    porosity: 0.7
+    tortuosity: 2
+    partition: 0.0007
+    kinematic_viscosity: 9e-07 m**2/s
+    gas_coefficient: 0.01 m/s
+  expect:
+    no_warnings: true
+    results:
+      liquid_coefficient:
+        value: 2.03092999e-05
+        unit: m/s
+        rel_tol: 1.0e-07
+      wall_coefficient:
+        value: 0.028
+        unit: m/s
+        rel_tol: 1.0e-07
+      overall_coefficient:
+        value: 5.74558735e-06
+        unit: m/s
+        rel_tol: 1.0e-07
+      inner_area:
+        value: 28.2743339
+        unit: m**2
+        rel_tol: 1.0e-07
+      transfer_units:
+        value: 0.116965912
+        unit: '1'
+        rel_tol: 1.0e-07
+      removal:
+        value: 11.0384482
+        unit: '%'
+        rel_tol: 1.0e-07
+      liquid_share:
+        value: 28.2904255
+        unit: '%'
+        rel_tol: 1.0e-07
+      reynolds:
+        value: 109.159769
+        unit: '1'
+        rel_tol: 1.0e-07
+      graetz:
+        value: 62.0487108
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-5109-B1
+  title: Slow flow in long fibres
+  kind: boundary
+  source: Conductance of one fibre for each metre, the wall by integration over the radius, then the balance of one fibre.
+  inputs:
+    liquid_flow: 0.05 m**3/h
+    fibers: 10000
+    inner_diameter: 0.24 mm
+    outer_diameter: 0.3 mm
+    length: 0.5 m
+    liquid_diffusivity: 2.1e-09 m**2/s
+    gas_diffusivity: 2e-05 m**2/s
+    porosity: 0.4
+    tortuosity: 2.5
+    partition: 30
+    kinematic_viscosity: 1e-06 m**2/s
+  expect:
+    warnings:
+    - long_fiber
+    results:
+      liquid_coefficient:
+        value: 1.68649804e-05
+        unit: m/s
+        rel_tol: 1.0e-07
+      wall_coefficient:
+        value: 0.106666667
+        unit: m/s
+        rel_tol: 1.0e-07
+      overall_coefficient:
+        value: 1.68649011e-05
+        unit: m/s
+        rel_tol: 1.0e-07
+      inner_area:
+        value: 3.76991118
+        unit: m**2
+        rel_tol: 1.0e-07
+      transfer_units:
+        value: 4.57770091
+        unit: '1'
+        rel_tol: 1.0e-07
+      removal:
+        value: 98.97215
+        unit: '%'
+        rel_tol: 1.0e-07
+      liquid_share:
+        value: 99.9995296
+        unit: '%'
+        rel_tol: 1.0e-07
+      reynolds:
+        value: 7.3682844
+        unit: '1'
+        rel_tol: 1.0e-07
+      graetz:
+        value: 1.68417929
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-5109-R1
+  title: Turbulent flow
+  kind: reject
+  source: Above a Reynolds number of 2100.
+  inputs:
+    liquid_flow: 100 m**3/h
+    fibers: 10000
+    inner_diameter: 0.24 mm
+    outer_diameter: 0.3 mm
+    length: 0.25 m
+    liquid_diffusivity: 2.1e-09 m**2/s
+    gas_diffusivity: 2e-05 m**2/s
+    porosity: 0.4
+    tortuosity: 2.5
+    partition: 30
+    kinematic_viscosity: 1e-06 m**2/s
+  expect_error: out_of_scope
+- id: X-5109-R2
+  title: No wall
+  kind: reject
+  source: The outside must be larger.
+  inputs:
+    liquid_flow: 1 m**3/h
+    fibers: 10000
+    inner_diameter: 0.3 mm
+    outer_diameter: 0.3 mm
+    length: 0.25 m
+    liquid_diffusivity: 2.1e-09 m**2/s
+    gas_diffusivity: 2e-05 m**2/s
+    porosity: 0.4
+    tortuosity: 2.5
+    partition: 30
+    kinematic_viscosity: 1e-06 m**2/s
+  expect_error: invalid_value

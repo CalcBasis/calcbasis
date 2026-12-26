@@ -1,0 +1,185 @@
+calculation: mechanical/X-3307
+cases:
+- id: X-3307-V1
+  title: New trays with more free area
+  kind: cross_check
+  source: Vapour loads of both kinds of trays worked out one after the other.
+  inputs:
+    feed: 50000 kg/h
+    old_capacity_factor: 0.08 m/s
+    new_capacity_factor: 0.1 m/s
+    old_net_area: 3 m**2
+    new_net_area: 3.3 m**2
+    present_flooding: 80 %
+  expect:
+    no_warnings: true
+    results:
+      vapor_gain:
+        value: 1.409375
+        unit: '1'
+        rel_tol: 1.0e-08
+      new_feed:
+        value: 70468.75
+        unit: kg/h
+        rel_tol: 1.0e-08
+      feed_gain:
+        value: 40.9375
+        unit: '%'
+        rel_tol: 1.0e-07
+      same_trays_gain:
+        value: 2.5
+        unit: '%'
+        rel_tol: 1.0e-07
+- id: X-3307-V2
+  title: More reflux, downcomers checked
+  kind: cross_check
+  source: Vapour loads of both kinds of trays worked out one after the other.
+  inputs:
+    feed: 50000 kg/h
+    old_capacity_factor: 0.08 m/s
+    new_capacity_factor: 0.1 m/s
+    old_net_area: 3 m**2
+    new_net_area: 3.3 m**2
+    present_flooding: 80 %
+    target_flooding: 85 %
+    vapor_ratio: 1.1
+    liquid_flow: 90 m**3/h
+    downcomer_area: 0.35 m**2
+    downcomer_velocity: 0.12 m/s
+  expect:
+    no_warnings: true
+    results:
+      vapor_gain:
+        value: 1.4609375
+        unit: '1'
+        rel_tol: 1.0e-08
+      downcomer_gain:
+        value: 1.68
+        unit: '1'
+        rel_tol: 1.0e-08
+      downcomer_limit:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      new_feed:
+        value: 66406.25
+        unit: kg/h
+        rel_tol: 1.0e-08
+      feed_gain:
+        value: 32.8125
+        unit: '%'
+        rel_tol: 1.0e-07
+      same_trays_gain:
+        value: 6.25
+        unit: '%'
+        rel_tol: 1.0e-07
+- id: X-3307-V3
+  title: Downcomers set the limit
+  kind: cross_check
+  source: Vapour loads of both kinds of trays worked out one after the other.
+  inputs:
+    feed: 50000 kg/h
+    old_capacity_factor: 0.08 m/s
+    new_capacity_factor: 0.11 m/s
+    old_net_area: 3 m**2
+    new_net_area: 3.4 m**2
+    present_flooding: 75 %
+    target_flooding: 85 %
+    vapor_ratio: 1
+    liquid_flow: 150 m**3/h
+    downcomer_area: 0.35 m**2
+    downcomer_velocity: 0.15 m/s
+  expect:
+    no_warnings: true
+    results:
+      vapor_gain:
+        value: 1.76611111
+        unit: '1'
+        rel_tol: 1.0e-08
+      downcomer_gain:
+        value: 1.26
+        unit: '1'
+        rel_tol: 1.0e-08
+      downcomer_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_feed:
+        value: 63000.0
+        unit: kg/h
+        rel_tol: 1.0e-08
+      feed_gain:
+        value: 26.0
+        unit: '%'
+        rel_tol: 1.0e-07
+      same_trays_gain:
+        value: 13.3333333
+        unit: '%'
+        rel_tol: 1.0e-07
+- id: X-3307-B1
+  title: Same trays at the same load
+  kind: boundary
+  source: Nothing changes.
+  inputs:
+    feed: 50000 kg/h
+    old_capacity_factor: 0.08 m/s
+    new_capacity_factor: 0.08 m/s
+    old_net_area: 3 m**2
+    new_net_area: 3 m**2
+    present_flooding: 82 %
+  expect:
+    warnings:
+    - no_gain
+    results:
+      vapor_gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_feed:
+        value: 50000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: X-3307-B2
+  title: Factor near the system limit
+  kind: boundary
+  source: Vapour loads of both kinds of trays worked out one after the other.
+  inputs:
+    feed: 50000 kg/h
+    old_capacity_factor: 0.1 m/s
+    new_capacity_factor: 0.16 m/s
+    old_net_area: 3 m**2
+    new_net_area: 3 m**2
+    present_flooding: 80 %
+  expect:
+    warnings:
+    - high_factor
+    results:
+      vapor_gain:
+        value: 1.64
+        unit: '1'
+        rel_tol: 1.0e-08
+      new_feed:
+        value: 82000.0
+        unit: kg/h
+        rel_tol: 1.0e-08
+      feed_gain:
+        value: 64.0
+        unit: '%'
+        rel_tol: 1.0e-07
+      same_trays_gain:
+        value: 2.5
+        unit: '%'
+        rel_tol: 1.0e-07
+- id: X-3307-R1
+  title: Half of the downcomer data
+  kind: reject
+  source: The check needs all three values.
+  inputs:
+    feed: 50000 kg/h
+    old_capacity_factor: 0.08 m/s
+    new_capacity_factor: 0.1 m/s
+    old_net_area: 3 m**2
+    new_net_area: 3.3 m**2
+    present_flooding: 80 %
+    liquid_flow: 90 m**3/h
+  expect_error: invalid_value

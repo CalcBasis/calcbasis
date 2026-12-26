@@ -12,11 +12,12 @@ COLUMN_GROUPS = {
             "Vapour pressure and boiling point from Antoine constants, a few measured points, the "
             "critical point or Wagner constants, acentric factor, heat of vaporization, enthalpy of "
             "streams, density, viscosity and surface tension of liquids and their mixtures, equilibrium "
-            "curves, activity coefficients by Margules, van Laar, Wilson, NRTL and UNIQUAC, azeotropes, "
-            "bubble and dew points, flashes with and without heat, also for a given share of vapour, the "
-            "equations of state of Peng-Robinson and Soave, the second virial coefficient, Henry's law "
-            "with its many units, constants from infinite dilution, and a consistency test of measured "
-            "data."
+            "curves, activity coefficients by Margules, van Laar, Wilson, NRTL and UNIQUAC or from "
+            "solubility parameters, azeotropes, bubble and dew points, flashes with and without heat, "
+            "also for a given share of vapour, the equations of state of Peng-Robinson and Soave, the "
+            "second virial coefficient, liquids at high pressure, acids that form pairs in the vapour, "
+            "Henry's law with its many units and in mixed solvents, constants from infinite dilution, and "
+            "a consistency test of measured data."
         ),
     },
     "distillation-methods": {
@@ -45,25 +46,26 @@ COLUMN_GROUPS = {
             "flow, two towers in series, gases with several components, concentrated gases with a curved "
             "equilibrium, the warming of the liquid by the heat of absorption, intercoolers, cooled "
             "falling film absorbers, recirculation over an absorber, solvent lost with the gas, diffusion "
-            "coefficients in gases, gas mixtures and liquids, diffusion through a stagnant film, the "
-            "two-film, penetration and surface renewal theories, the analogy with heat transfer, the "
-            "forms of a mass transfer coefficient, coefficients at plates, cylinders and wetted tubes, "
-            "the height of a transfer unit from a column test, bubble columns and spray towers, and "
-            "absorption with a chemical reaction in the liquid, also as the height of a bed for carbon "
-            "dioxide in caustic soda."
+            "coefficients in gases, gas mixtures and liquids, diffusion of one or two gases through a "
+            "stagnant one, the two-film, penetration and surface renewal theories, the analogy with heat "
+            "transfer, the forms of a mass transfer coefficient, coefficients at plates, cylinders and "
+            "wetted tubes, the height of a transfer unit from a column test, bubble columns, spray towers "
+            "and hollow fibre membranes, and absorption with a chemical reaction of any order in the "
+            "liquid, also as the height of a bed for carbon dioxide in caustic soda."
         ),
     },
     "gas-treating": {
         "name": "Gas treating and water stripping",
         "name_zh": "气体净化与水的吹脱",
         "description": (
-            "Circulation, strength and loading of amine solutions for carbon dioxide and hydrogen "
-            "sulfide, the exchanger between lean and rich solution, physical solvents with flash stages, "
-            "the water in natural gas and its removal with triethylene glycol, the heat to regenerate "
-            "amine and glycol, alkali and waste water of acid gas scrubbers, scrubbers with ammonia, soda "
-            "or limestone with their salts, oxidation air, tower and slurry tank, hot gas in a wet "
-            "scrubber, absorption of organic vapours, air stripping of volatile substances and ammonia "
-            "from water with its off-gas, steam stripping, and oxygen out of water by vacuum or nitrogen."
+            "Circulation, strength, loading and losses of amine solutions for carbon dioxide and hydrogen "
+            "sulfide, hot potassium carbonate, the exchanger between lean and rich solution, physical "
+            "solvents with flash stages, the water in natural gas and its removal with triethylene "
+            "glycol, the heat to regenerate amine and glycol, alkali and waste water of acid gas "
+            "scrubbers, scrubbers with ammonia, soda or limestone with their salts, oxidation air, tower "
+            "and slurry tank, hot gas in a wet scrubber, absorption of organic vapours, air stripping of "
+            "volatile substances and ammonia from water with its off-gas, steam stripping, and oxygen out "
+            "of water by vacuum or nitrogen."
         ),
     },
     "column-energy": {
@@ -3225,6 +3227,164 @@ COLUMNS = {
             r"\lambda_{\mathrm{LV}} = \frac{1}{1 - \frac{g_{12} g_{21}}{g_{11} g_{22}}}",
             r"\lambda_{\mathrm{DV}} = \frac{1}{1 - \frac{(g_{11} + g_{12}) g_{21}}{g_{11} (g_{21} + g_{22})}}",
             r"\lambda_s = \frac{2}{N} \cdot \frac{l_F (l_F + 1)}{(1 - x_D) D/F + x_B B/F}",
+        ],
+    },
+    "mechanical/X-1215": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1215-regular-solution",
+        "featured_case": "X-1215-V1",
+        "guidance": (
+            "Use this when no equilibrium data exist for two nonpolar liquids. With data, "
+            "mechanical/X-1207 fits a model that is far more exact."
+        ),
+        "formulas_latex": [
+            r"\varphi_1 = \frac{x_1 V_1}{x_1 V_1 + x_2 V_2}, \quad \delta_m = \varphi_1 \delta_1 + \varphi_2 \delta_2",
+            r"\ln \gamma_i = \frac{V_i (\delta_i - \delta_m)^2}{R T}",
+            r"\ln \gamma_A = \frac{V_1 (\delta_1 - \delta_2)^2}{R T}, \quad \ln \gamma_B = \frac{V_2 (\delta_1 - \delta_2)^2}{R T}",
+            r"x_c = \frac{V_2}{V_1 + \sqrt{V_1^2 - V_1 V_2 + V_2^2}}",
+            r"T_c = \frac{2 x_c (1 - x_c) V_1^2 V_2^2 (\delta_1 - \delta_2)^2}{R \left[ x_c V_1 + (1 - x_c) V_2 \right]^3}",
+        ],
+    },
+    "mechanical/X-1307": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1307-poynting",
+        "featured_case": "X-1307-V1",
+        "guidance": (
+            "Use this for equilibrium constants above some 10 bar. The fugacity coefficients of the "
+            "vapour come from mechanical/X-1301."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} F_P = \exp \left[ \frac{V_1 \left( 1 - e^{-\kappa (P - p_s)} \right)}{\kappa R T} \right] \\ \kappa = 0: \quad F_P = \exp \left[ \frac{V_1 (P - p_s)}{R T} \right] \end{gathered}",
+            r"f_L = p_s \varphi_s F_P",
+            r"K = \frac{\gamma f_L}{\varphi_v P}, \quad K_R = \frac{p_s}{P}",
+            r"\delta_K = 100 \left( \frac{K}{K_R} - 1 \right)",
+        ],
+    },
+    "mechanical/X-1308": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1308-acid-dimers",
+        "featured_case": "X-1308-V1",
+        "guidance": (
+            "Use this for acetic, formic or propionic acid at low pressure. The activity coefficients "
+            "follow with mechanical/X-1203."
+        ),
+        "formulas_latex": [
+            r"p_M = \frac{2 y_1 P}{1 + \sqrt{1 + 4 K_D (2 - y_1) y_1 P}}",
+            r"p_D = K_D p_M^2",
+            r"\eta_D = 100 \frac{2 p_D}{p_M + 2 p_D}",
+            r"\varphi_1 = \frac{p_M}{y_1 P}, \quad \varphi_2 = \frac{P - p_M - p_D}{(1 - y_1) P}",
+            r"Z = \frac{P}{P + p_D}",
+            r"\varphi_s = \frac{2}{1 + \sqrt{1 + 4 K_D p_s}}, \quad K_1 = \frac{\gamma_1 p_s \varphi_s}{\varphi_1 P}",
+            r"\delta_K = 100 \left( \frac{\varphi_s}{\varphi_1} - 1 \right)",
+        ],
+    },
+    "mechanical/X-1506": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1506-henry-mixed-solvent",
+        "featured_case": "X-1506-V1",
+        "guidance": (
+            "Use this for a gas over a blend of solvents. The units of the constants are converted with "
+            "mechanical/X-1502."
+        ),
+        "formulas_latex": [
+            r"\ln H_m = \sum_j x_j \ln H_j + b x_1 x_2",
+            r"H_a = \sum_j x_j H_j",
+            r"x_g = \frac{p}{H_m}, \quad X_g = \frac{x_g}{1 - x_g}",
+        ],
+    },
+    "mechanical/X-3307": {
+        "group": "tray-columns",
+        "slug": "x-3307-tray-revamp",
+        "featured_case": "X-3307-V1",
+        "guidance": (
+            "Use this for a first look at a revamp. The capacity factors come from mechanical/S-4001 or "
+            "from the maker of the trays."
+        ),
+        "formulas_latex": [
+            r"r_T = \frac{C_2 A_2 \eta_2}{C_1 A_1 \eta_1}",
+            r"r_D = \frac{3600 u_d A_d}{Q_l}",
+            r"F_2 = F \frac{\min (r_T, r_D)}{r_V}",
+            r"\delta_F = 100 \left( \frac{F_2}{F} - 1 \right)",
+            r"\delta_1 = 100 \left( \frac{\eta_2}{\eta_1} - 1 \right)",
+        ],
+    },
+    "mechanical/X-5107": {
+        "group": "absorption-stripping",
+        "slug": "x-5107-maxwell-stefan",
+        "featured_case": "X-5107-V1",
+        "guidance": (
+            "Use this when two vapours leave a liquid together. For one gas mechanical/X-1101 gives the "
+            "coefficient and mechanical/X-5101 the transfer through both films."
+        ),
+        "formulas_latex": [
+            r"c_t = \frac{P}{R T}",
+            r"c_t \frac{dy_i}{dz} = \sum_j \frac{y_i N_j - y_j N_i}{D_{\mathrm{ij}}}, \quad N_3 = 0",
+            r"\frac{N_1}{D_2} + \frac{N_2}{D_3} = \frac{c_t}{L} \ln \frac{1 - y_A - y_B}{1 - y_1 - y_2}",
+            r"N_A = \frac{c_t D_2}{L} \ln \frac{1 - y_A}{1 - y_1}, \quad N_B = \frac{c_t D_3}{L} \ln \frac{1 - y_B}{1 - y_2}",
+        ],
+    },
+    "mechanical/X-5109": {
+        "group": "absorption-stripping",
+        "slug": "x-5109-membrane-contactor",
+        "featured_case": "X-5109-V1",
+        "guidance": (
+            "Use this to size a degassing module. Steam or vacuum towers for the same task are "
+            "mechanical/X-6301 and mechanical/X-6303."
+        ),
+        "formulas_latex": [
+            r"u = \frac{4 Q_l}{n \pi d_i^2}, \quad \mathrm{Re} = \frac{u d_i}{\nu}, \quad \mathrm{Gz} = \frac{u d_i^2}{D_l l}",
+            r"k_l = 1.62\, \mathrm{Gz}^{1/3} \frac{D_l}{d_i}",
+            r"k_m = \frac{2 D_g \varepsilon}{\tau (d_o - d_i)}",
+            r"\frac{1}{K_l} = \frac{1}{k_l} + \frac{d_i}{H_c d_m k_m} + \frac{d_i}{H_c d_o k_g}, \quad d_m = \frac{d_o - d_i}{\ln (d_o / d_i)}",
+            r"A_i = n \pi d_i l, \quad N_l = \frac{K_l A_i}{Q_l}",
+            r"\eta_R = 100 \left( 1 - e^{-N_l} \right), \quad r_L = 100 \frac{K_l}{k_l}",
+        ],
+    },
+    "mechanical/X-5204": {
+        "group": "absorption-stripping",
+        "slug": "x-5204-order-m-reaction",
+        "featured_case": "X-5204-V1",
+        "guidance": (
+            "Use this for reactions such as the oxidation of sulphite. First order with gas left in the "
+            "bulk is mechanical/X-5201; a second reactant that runs short is mechanical/X-5203."
+        ),
+        "formulas_latex": [
+            r"\mathrm{Ha} = \frac{1}{k_L} \sqrt{\frac{2}{m + 1} \cdot \frac{D_l r_i}{c_i}}",
+            r"D_l \frac{d^2 c}{dz^2} = r_i \left( \frac{c}{c_i} \right)^m, \quad c(0) = c_i, \ c(D_l / k_L) = 0",
+            r"\int_0^1 \frac{du}{\sqrt{\mathrm{Ha}^2 u^{m+1} + E^2 - \mathrm{Ha}^2}} = 1",
+            r"N_p = k_L c_i, \quad N_g = E N_p, \quad N_f = \mathrm{Ha}\, N_p",
+            r"\delta_f = 100 \left( \frac{N_f}{N_g} - 1 \right), \quad n_g = N_g A",
+        ],
+    },
+    "mechanical/X-6010": {
+        "group": "gas-treating",
+        "slug": "x-6010-hot-carbonate",
+        "featured_case": "X-6010-V1",
+        "guidance": ("Use this for a first balance of a hot carbonate unit. Amine units are mechanical/X-6001."),
+        "formulas_latex": [
+            r"\mathrm{CO_2 + K_2CO_3 + H_2O = 2\, KHCO_3}",
+            r"n_C = G \frac{y_1 - y_2}{1 - y_2}, \quad \eta_C = 100 \frac{n_C}{G y_1}",
+            r"m_l = \frac{138.205\, n_C}{w (X_2 - X_1)}, \quad Q_l = \frac{m_l}{\rho_l}",
+            r"V_C = 22.414 \frac{n_C}{Q_l}, \quad m_w = 18.015\, n_C",
+            r"w_B = \frac{2 \cdot 100.115\, w X_2}{138.205 + 44.010\, w X_2}",
+            r"Q_R = \frac{q_R \cdot 44.010\, n_C}{3.6}",
+        ],
+    },
+    "mechanical/X-6011": {
+        "group": "gas-treating",
+        "slug": "x-6011-amine-makeup",
+        "featured_case": "X-6011-V1",
+        "guidance": (
+            "Use this for the yearly budget of an amine unit and to size the cleaning of the solution. "
+            "The circulation follows with mechanical/X-6001."
+        ),
+        "formulas_latex": [
+            r"m_G = \frac{Q_g t_a}{10^6} \left( c_V + \frac{c_D c_A}{\rho_l} \right)",
+            r"Q_P = \frac{m_S}{x_S c_A}",
+            r"m_P = Q_P c_A \left[ 1 - \eta_S x_S - \eta_F (1 - x_S) \right] \frac{t_a}{24}, \quad \eta_F = 1 \text{ with cleaning, else } 0",
+            r"m_A = m_G + V_L c_A + m_B \frac{t_a}{24} + m_P",
+            r"t_S = \frac{x_S c_A V}{m_S}",
+            r"r_A = 100 \frac{m_A}{V c_A}, \quad C_a = m_A c_e",
         ],
     },
 }

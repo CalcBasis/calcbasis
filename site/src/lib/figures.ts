@@ -92,6 +92,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'hollow-fiber'
   | 'froth-tray' | 'surface-shapes' | 'controlled-column'
   | 'enthalpy-diagram' | 'residue-triangle' | 'falling-film-tubes' | 'cooled-absorber'
   | 'runaway-vent' | 'gassy-vent' | 'heated-vessel-vent' | 'package-cooling' | 'trickle-bed' | 'wetted-particles' | 'three-phase-steps' | 'axial-mixing' | 'airlift-loop' | 'foaming-column' | 'solids-over-height' | 'hot-spot-limit' | 'regenerative-oxidizer'
@@ -15546,6 +15547,51 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'controlled-column', title: 'Inputs and products',
     labels: { F: 'z_F', D: 'x_D', B: 'x_B', L: 'l_F', V: 'v_F' },
     caption: 'Reflux and boilup act on both products at once.',
+  },
+  'mechanical/X-1307': {
+    figure: 'equilibrium-drum', title: 'Equilibrium at high pressure',
+    labels: { P: 'P' },
+    caption: 'The pressure presses molecules out of the liquid: its fugacity rises above the vapour pressure.',
+  },
+  'mechanical/X-1308': {
+    figure: 'equilibrium-drum', title: 'Vapour with pairs of acid',
+    labels: { P: 'P', y: 'y_1' },
+    caption: 'A part of the acid in the vapour is bound in pairs, so there are fewer free particles than counted.',
+  },
+  'mechanical/X-1506': {
+    figure: 'equilibrium-drum', title: 'Gas over a blend of solvents',
+    labels: { P: 'p', x: 'x_g' },
+    caption: 'The liquid is the mixture of solvents; only little gas dissolves in it.',
+  },
+  'mechanical/X-3307': {
+    figure: 'tray-column', title: 'New trays in the old shell',
+    labels: { F: 'F_2', v: 'r_T' },
+    caption: 'The shell stays. Better trays take more vapour before they flood.',
+  },
+  'mechanical/X-5107': {
+    figure: 'stefan-tube', title: 'Two vapours leave a liquid',
+    labels: { N: 'N_1', z: 'L' },
+    caption: 'The gas above does not move. Both vapours pass through it and through each other.',
+  },
+  'mechanical/X-5109': {
+    figure: 'hollow-fiber', title: 'Wall of one fibre',
+    labels: { Q: 'Q_l', l: 'l', di: 'd_i', do: 'd_o', km: 'k_m', kl: 'k_l', kg: 'k_g' },
+    caption: 'The liquid cannot enter the pores. The gas crosses them and is carried away outside.',
+  },
+  'mechanical/X-5204': {
+    figure: 'two-films', title: 'Reaction in the liquid film',
+    labels: { re: 'E', ci: 'c_i', kl: 'k_L', N: 'N_g' },
+    caption: 'The faster the reaction at the interface, the steeper the fall of the concentration.',
+  },
+  'mechanical/X-6010': {
+    figure: 'absorber-stripper', title: 'Carbonate going round',
+    labels: { G: 'G', y1: 'y_1', y2: 'y_2', x1: 'X_2', x2: 'X_1', L: 'Q_l', Q: 'Q_R' },
+    caption: 'The carbonate takes up carbon dioxide as bicarbonate and gives it off again in the stripper.',
+  },
+  'mechanical/X-6011': {
+    figure: 'absorber-stripper', title: 'Where amine is lost',
+    labels: { G: 'Q_g', y2: 'm_G', L: 'c_A' },
+    caption: 'Vapour and droplets leave with the gas; heat and strong acids use up amine in the loop.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',

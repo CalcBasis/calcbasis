@@ -1,0 +1,143 @@
+calculation: mechanical/X-1307
+cases:
+- id: X-1307-V1
+  title: Water at 100 bar
+  kind: cross_check
+  source: Integral of V·dP/(R·T) by quadrature (scipy).
+  inputs:
+    temperature: 25 degC
+    pressure: 10000 kPa
+    vapor_pressure: 3.169 kPa
+    molar_volume: 18.07 cm**3/mol
+  expect:
+    no_warnings: true
+    results:
+      poynting_factor:
+        value: 1.07559119
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_fugacity:
+        value: 3.4085485
+        unit: kPa
+        rel_tol: 1.0e-07
+      k_value:
+        value: 0.00034085485
+        unit: '1'
+        rel_tol: 1.0e-07
+      ideal_k_value:
+        value: 0.0003169
+        unit: '1'
+        rel_tol: 1.0e-07
+      deviation:
+        value: 7.55911946
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-1307-V2
+  title: Hydrocarbon at 200 bar with all corrections
+  kind: cross_check
+  source: Integral of V·dP/(R·T) by quadrature (scipy).
+  inputs:
+    temperature: 100 degC
+    pressure: 20000 kPa
+    vapor_pressure: 250 kPa
+    molar_volume: 140 cm**3/mol
+    compressibility: 0.002 1/MPa
+    saturated_fugacity_coefficient: 0.95
+    vapor_fugacity_coefficient: 0.4
+    activity_coefficient: 1.2
+  expect:
+    no_warnings: true
+    results:
+      poynting_factor:
+        value: 2.39607734
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_fugacity:
+        value: 569.068369
+        unit: kPa
+        rel_tol: 1.0e-07
+      k_value:
+        value: 0.0853602554
+        unit: '1'
+        rel_tol: 1.0e-07
+      ideal_k_value:
+        value: 0.0125
+        unit: '1'
+        rel_tol: 1.0e-07
+      deviation:
+        value: 582.882043
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-1307-B1
+  title: At the vapour pressure
+  kind: boundary
+  source: 'No pressure difference: the factor is 1 and Raoult holds.'
+  inputs:
+    temperature: 80 degC
+    pressure: 101.325 kPa
+    vapor_pressure: 101.325 kPa
+    molar_volume: 96 cm**3/mol
+  expect:
+    results:
+      poynting_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_value:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1307-B2
+  title: Below the vapour pressure
+  kind: boundary
+  source: Integral of V·dP/(R·T) by quadrature (scipy).
+  inputs:
+    temperature: 80 degC
+    pressure: 50 kPa
+    vapor_pressure: 101.325 kPa
+    molar_volume: 96 cm**3/mol
+  expect:
+    warnings:
+    - below_vapor_pressure
+    results:
+      poynting_factor:
+        value: 0.99832335
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_fugacity:
+        value: 101.155113
+        unit: kPa
+        rel_tol: 1.0e-07
+      k_value:
+        value: 2.02310227
+        unit: '1'
+        rel_tol: 1.0e-07
+      ideal_k_value:
+        value: 2.0265
+        unit: '1'
+        rel_tol: 1.0e-07
+      deviation:
+        value: -0.167665018
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-1307-R1
+  title: Liquid that yields by more than half
+  kind: reject
+  source: No longer a liquid.
+  inputs:
+    temperature: 80 degC
+    pressure: 100000 kPa
+    vapor_pressure: 100 kPa
+    molar_volume: 96 cm**3/mol
+    compressibility: 0.01 1/MPa
+  expect_error: out_of_scope
+- id: X-1307-R2
+  title: Pressure far too high
+  kind: reject
+  source: The factor would leave every measured range.
+  inputs:
+    temperature: 25 degC
+    pressure: 3000000.0 kPa
+    vapor_pressure: 100 kPa
+    molar_volume: 200 cm**3/mol
+  expect_error: out_of_scope

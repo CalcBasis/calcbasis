@@ -1,0 +1,225 @@
+calculation: mechanical/X-1215
+cases:
+- id: X-1215-V1
+  title: Benzene and cyclohexane, rounded data
+  kind: cross_check
+  source: Slopes of the excess energy with the amount of each component, taken by differences; the critical point by a search
+    for the highest spinodal temperature.
+  inputs:
+    light_fraction: 0.4
+    temperature: 25 degC
+    volume_1: 89.4 cm**3/mol
+    volume_2: 108.7 cm**3/mol
+    parameter_1: 18.8 MPa**0.5
+    parameter_2: 16.8 MPa**0.5
+  expect:
+    no_warnings: true
+    results:
+      activity_1:
+        value: 1.06202287
+        unit: '1'
+        rel_tol: 1.0e-07
+      activity_2:
+        value: 1.02223975
+        unit: '1'
+        rel_tol: 1.0e-07
+      dilute_1:
+        value: 1.15517773
+        unit: '1'
+        rel_tol: 1.0e-07
+      dilute_2:
+        value: 1.19171845
+        unit: '1'
+        rel_tol: 1.0e-07
+      mixture_parameter:
+        value: 17.5082591
+        unit: MPa**0.5
+        rel_tol: 1.0e-07
+      critical_temperature:
+        value: 23.8822255
+        unit: K
+        rel_tol: 1.0e-07
+      critical_fraction:
+        value: 0.572556268
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-1215-V2
+  title: Hexane with a polar partner
+  kind: cross_check
+  source: Slopes of the excess energy with the amount of each component, taken by differences; the critical point by a search
+    for the highest spinodal temperature.
+  inputs:
+    light_fraction: 0.7
+    temperature: 60 degC
+    volume_1: 131.6 cm**3/mol
+    volume_2: 80.7 cm**3/mol
+    parameter_1: 14.9 MPa**0.5
+    parameter_2: 18.7 MPa**0.5
+  expect:
+    no_warnings: true
+    results:
+      activity_1:
+        value: 1.03015945
+        unit: '1'
+        rel_tol: 1.0e-07
+      activity_2:
+        value: 1.30188072
+        unit: '1'
+        rel_tol: 1.0e-07
+      dilute_1:
+        value: 1.98583491
+        unit: '1'
+        rel_tol: 1.0e-07
+      dilute_2:
+        value: 1.52301876
+        unit: '1'
+        rel_tol: 1.0e-07
+      mixture_parameter:
+        value: 15.6908364
+        unit: MPa**0.5
+        rel_tol: 1.0e-07
+      critical_temperature:
+        value: 93.4659331
+        unit: K
+        rel_tol: 1.0e-07
+      critical_fraction:
+        value: 0.327331826
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-1215-V3
+  title: Equal volumes, splits
+  kind: cross_check
+  source: Slopes of the excess energy with the amount of each component, taken by differences; the critical point by a search
+    for the highest spinodal temperature. With equal volumes the point lies at x = 0.5.
+  inputs:
+    light_fraction: 0.5
+    temperature: 25 degC
+    volume_1: 100 cm**3/mol
+    volume_2: 100 cm**3/mol
+    parameter_1: 14 MPa**0.5
+    parameter_2: 22 MPa**0.5
+  expect:
+    warnings:
+    - two_liquids
+    results:
+      activity_1:
+        value: 1.90681198
+        unit: '1'
+        rel_tol: 1.0e-07
+      activity_2:
+        value: 1.90681198
+        unit: '1'
+        rel_tol: 1.0e-07
+      dilute_1:
+        value: 13.2200011
+        unit: '1'
+        rel_tol: 1.0e-07
+      dilute_2:
+        value: 13.2200011
+        unit: '1'
+        rel_tol: 1.0e-07
+      mixture_parameter:
+        value: 18.0
+        unit: MPa**0.5
+        rel_tol: 1.0e-07
+      critical_temperature:
+        value: 384.871536
+        unit: K
+        rel_tol: 1.0e-07
+      critical_fraction:
+        value: 0.500000007
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-1215-B1
+  title: Dilute side of a mixture that splits
+  kind: boundary
+  source: Slopes of the excess energy with the amount of each component, taken by differences; the critical point by a search
+    for the highest spinodal temperature.
+  inputs:
+    light_fraction: 0.02
+    temperature: 20 degC
+    volume_1: 100 cm**3/mol
+    volume_2: 150 cm**3/mol
+    parameter_1: 14 MPa**0.5
+    parameter_2: 21 MPa**0.5
+  expect:
+    warnings:
+    - split_near
+    results:
+      activity_1:
+        value: 7.07625302
+        unit: '1'
+        rel_tol: 1.0e-07
+      activity_2:
+        value: 1.00054346
+        unit: '1'
+        rel_tol: 1.0e-07
+      dilute_1:
+        value: 7.4659411
+        unit: '1'
+        rel_tol: 1.0e-07
+      dilute_2:
+        value: 20.3998437
+        unit: '1'
+        rel_tol: 1.0e-07
+      mixture_parameter:
+        value: 20.9060403
+        unit: MPa**0.5
+        rel_tol: 1.0e-07
+      critical_temperature:
+        value: 371.94689
+        unit: K
+        rel_tol: 1.0e-07
+      critical_fraction:
+        value: 0.645751319
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-1215-B2
+  title: Equal parameters
+  kind: boundary
+  source: 'No heat of mixing: both coefficients are 1.'
+  inputs:
+    light_fraction: 0.3
+    temperature: 25 degC
+    volume_1: 90 cm**3/mol
+    volume_2: 110 cm**3/mol
+    parameter_1: 17 MPa**0.5
+    parameter_2: 17 MPa**0.5
+  expect:
+    results:
+      activity_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      activity_2:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dilute_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1215-R1
+  title: Pure component
+  kind: reject
+  source: One component alone is no mixture.
+  inputs:
+    light_fraction: 1
+    temperature: 25 degC
+    volume_1: 90 cm**3/mol
+    volume_2: 110 cm**3/mol
+    parameter_1: 17 MPa**0.5
+    parameter_2: 18 MPa**0.5
+  expect_error: out_of_scope
+- id: X-1215-R2
+  title: Parameters far apart
+  kind: reject
+  source: The theory cannot hold.
+  inputs:
+    light_fraction: 0.5
+    temperature: 25 degC
+    volume_1: 500 cm**3/mol
+    volume_2: 500 cm**3/mol
+    parameter_1: 10 MPa**0.5
+    parameter_2: 60 MPa**0.5
+  expect_error: out_of_scope
