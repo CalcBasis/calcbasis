@@ -1,0 +1,14 @@
+---
+/** Metal that runs into a thin wall. Slots: s (wall), l (length), v (speed), Td (mould), Tm (metal). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 256" role="img" aria-label="Hot metal flows between two cold mould faces and loses heat to both of them.">
+  <Defs />
+  <rect x="40" y="30" width="370" height="60" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><rect x="40" y="140" width="370" height="60" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M40 90 H250 C290 90 300 104 300 115 C300 126 290 140 250 140 H40 Z" fill="#f3c9b5" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="2" fill="none"><line x1="80" y1="115" x2="160" y2="115" marker-end="url(#af)" /><line x1="200" y1="98" x2="200" y2="74" marker-end="url(#af)" /><line x1="200" y1="132" x2="200" y2="156" marker-end="url(#af)" /><line x1="250" y1="98" x2="250" y2="74" marker-end="url(#af)" /><line x1="250" y1="132" x2="250" y2="156" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="350" y1="92" x2="350" y2="138" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M40 204 V236 M410 204 V236" /><line x1="42" y1="228" x2="408" y2="228" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.s} x={358} y={120} /><Sym s={l.l} x={225} y={246} anchor="middle" /><Sym s={l.v} x={120} y={108} anchor="middle" /><Sym s={l.Td} x={384} y={120} /><Sym s={l.Tm} x={58} y={132} /></g>
+  <g class="note"></g>
+</svg>

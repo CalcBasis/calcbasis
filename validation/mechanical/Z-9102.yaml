@@ -1,0 +1,189 @@
+calculation: mechanical/Z-9102
+cases:
+- id: Z-9102-V1
+  title: Braced stand
+  kind: hand_calculation
+  source: Moments about the feet, joint of the diagonal and the hinged Euler column.
+  inputs:
+    vertical_load: 14 kN
+    stand_mass: 60 kg
+    wind_force: 1.2 kN
+    wind_height: 1.6 m
+    post_height: 1.4 m
+    post_distance: 1.1 m
+    frame: braced
+    area: 11 cm**2
+    moment_of_inertia: 29.3 cm**4
+    section_modulus: 8.5 cm**3
+    yield_strength: 235 MPa
+  expect:
+    no_warnings: true
+    results:
+      post_load:
+        value: 9.03965405
+        unit: kN
+        rel_tol: 1.0e-06
+      least_post_load:
+        value: 5.54874495
+        unit: kN
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 1.4
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 85.780894
+        unit: '1'
+        rel_tol: 1.0e-06
+      euler_load:
+        value: 303.93346
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 8.21786731
+        unit: MPa
+        rel_tol: 1.0e-06
+      buckling_safety:
+        value: 33.6222447
+        unit: '1'
+        rel_tol: 1.0e-06
+      brace_force:
+        value: 1.94230842
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0524544722
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-9102-V2
+  title: Swaying stand
+  kind: cross_check
+  source: The bending agrees within 5 % with the exact cantilever under axial load, H·tan(k·h)/k.
+  inputs:
+    vertical_load: 14 kN
+    stand_mass: 60 kg
+    wind_force: 1.2 kN
+    wind_height: 1.6 m
+    post_height: 1.4 m
+    post_distance: 1.1 m
+    frame: swaying
+    area: 11 cm**2
+    moment_of_inertia: 29.3 cm**4
+    section_modulus: 8.5 cm**3
+    yield_strength: 235 MPa
+  expect:
+    no_warnings: true
+    results:
+      post_load:
+        value: 7.51238132
+        unit: kN
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 2.8
+        unit: m
+        rel_tol: 1.0e-06
+      euler_load:
+        value: 75.9833651
+        unit: kN
+        rel_tol: 1.0e-06
+      sway_factor:
+        value: 1.10619141
+        unit: '1'
+        rel_tol: 1.0e-06
+      post_moment:
+        value: 0.913272001
+        unit: kN*m
+        rel_tol: 0.05
+      stress:
+        value: 116.147177
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Z-9102-B1
+  title: No wind
+  kind: boundary
+  source: Both posts carry the same.
+  inputs:
+    vertical_load: 14 kN
+    stand_mass: 60 kg
+    wind_force: 0 kN
+    wind_height: 1.6 m
+    post_height: 1.4 m
+    post_distance: 1.1 m
+    frame: braced
+    area: 11 cm**2
+    moment_of_inertia: 29.3 cm**4
+    section_modulus: 8.5 cm**3
+    yield_strength: 235 MPa
+  expect:
+    no_warnings: true
+    results:
+      post_load:
+        value: 7.2941995
+        unit: kN
+        rel_tol: 1.0e-06
+      least_post_load:
+        value: 7.2941995
+        unit: kN
+        rel_tol: 1.0e-06
+      brace_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: Z-9102-B2
+  title: Empty belt in a storm
+  kind: boundary
+  source: The wind lifts the windward post.
+  inputs:
+    vertical_load: 2 kN
+    stand_mass: 60 kg
+    wind_force: 3 kN
+    wind_height: 1.6 m
+    post_height: 1.4 m
+    post_distance: 1.1 m
+    frame: braced
+    area: 11 cm**2
+    moment_of_inertia: 29.3 cm**4
+    section_modulus: 8.5 cm**3
+    yield_strength: 235 MPa
+  expect:
+    warnings:
+    - post_lifts
+    results:
+      least_post_load:
+        value: -3.06943686
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-9102-R1
+  title: Swaying posts that buckle
+  kind: reject
+  source: Thin posts under 40 kN.
+  inputs:
+    vertical_load: 60 kN
+    stand_mass: 60 kg
+    wind_force: 1.2 kN
+    wind_height: 1.6 m
+    post_height: 1.4 m
+    post_distance: 1.1 m
+    frame: swaying
+    area: 11 cm**2
+    moment_of_inertia: 5 cm**4
+    section_modulus: 8.5 cm**3
+    yield_strength: 235 MPa
+  expect_error: out_of_scope
+- id: Z-9102-R2
+  title: Wind below the post head
+  kind: reject
+  source: The stringers sit on top of the posts.
+  inputs:
+    vertical_load: 14 kN
+    stand_mass: 60 kg
+    wind_force: 1.2 kN
+    wind_height: 1 m
+    post_height: 1.4 m
+    post_distance: 1.1 m
+    frame: braced
+    area: 11 cm**2
+    moment_of_inertia: 29.3 cm**4
+    section_modulus: 8.5 cm**3
+    yield_strength: 235 MPa
+  expect_error: invalid_value

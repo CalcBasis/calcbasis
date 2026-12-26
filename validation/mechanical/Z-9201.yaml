@@ -1,0 +1,140 @@
+calculation: mechanical/Z-9201
+cases:
+- id: Z-9201-V1
+  title: Eyes every 3 m, 20 mm of switch travel
+  kind: cross_check
+  source: The extra length of the triangle equals the travel, by trial; the hand force is the sum of both cord ends.
+  inputs:
+    eye_spacing: 3 m
+    switch_travel: 20 mm
+    trip_tension: 130 N
+    cord_length: 40 m
+    temperature_change: 30 K
+    expansion: 6e-6 1/K
+    speed: 2.5 m/s
+    response_time: 0.5 s
+    deceleration: 0.4 m/s**2
+  expect:
+    no_warnings: true
+    results:
+      sideways_pull:
+        value: 173.493516
+        unit: mm
+        rel_tol: 1.0e-06
+      hand_force:
+        value: 29.8730557
+        unit: N
+        rel_tol: 1.0e-06
+      thermal_change:
+        value: 7.2
+        unit: mm
+        rel_tol: 1.0e-06
+      travel_used:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_cord:
+        value: 111.111111
+        unit: m
+        rel_tol: 1.0e-06
+      stopping_time:
+        value: 6.75
+        unit: s
+        rel_tol: 1.0e-06
+      stopping_distance:
+        value: 9.0625
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-9201-V2
+  title: Constant deceleration by integration
+  kind: cross_check
+  source: Speed over time after the response, at 4 m/s.
+  inputs:
+    eye_spacing: 3 m
+    switch_travel: 20 mm
+    trip_tension: 130 N
+    cord_length: 40 m
+    temperature_change: 30 K
+    expansion: 6e-6 1/K
+    speed: 4 m/s
+    response_time: 0 s
+    deceleration: 0.8 m/s**2
+  expect:
+    no_warnings: true
+    results:
+      stopping_distance:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      stopping_time:
+        value: 5.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: Z-9201-B1
+  title: Cord at its longest length
+  kind: boundary
+  source: Temperature uses up the travel exactly.
+  inputs:
+    eye_spacing: 3 m
+    switch_travel: 20 mm
+    trip_tension: 130 N
+    cord_length: 111.111111111111 m
+    temperature_change: 30 K
+    expansion: 6e-6 1/K
+    speed: 2.5 m/s
+    response_time: 0.5 s
+    deceleration: 0.4 m/s**2
+    allowed_force: 29.8730556884 N
+    allowed_pull: 173.493515729 mm
+  expect:
+    no_warnings: true
+    results:
+      travel_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-9201-B2
+  title: Cord too long and too heavy to pull
+  kind: boundary
+  source: 150 m of cord; 25 N and 200 mm are allowed.
+  inputs:
+    eye_spacing: 3 m
+    switch_travel: 20 mm
+    trip_tension: 130 N
+    cord_length: 150 m
+    temperature_change: 30 K
+    expansion: 6e-6 1/K
+    speed: 2.5 m/s
+    response_time: 0.5 s
+    deceleration: 0.4 m/s**2
+    allowed_force: 25 N
+    allowed_pull: 100 mm
+  expect:
+    warnings:
+    - cord_too_long
+    - force_too_high
+    - pull_too_long
+    results:
+      travel_used:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      hand_force:
+        value: 29.8730557
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-9201-R1
+  title: Conveyor that does not brake
+  kind: reject
+  source: The deceleration is zero.
+  inputs:
+    eye_spacing: 3 m
+    switch_travel: 20 mm
+    trip_tension: 130 N
+    cord_length: 40 m
+    temperature_change: 30 K
+    expansion: 6e-6 1/K
+    speed: 2.5 m/s
+    response_time: 0.5 s
+    deceleration: 0 m/s**2
+  expect_error: out_of_scope

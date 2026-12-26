@@ -1,0 +1,107 @@
+calculation: mechanical/Y-8007
+cases:
+- id: Y-8007-V1
+  title: 0.45 % carbon, 200 °C for 1 h
+  kind: hand_calculation
+  source: 'S = 1.85e-12 m²: 18 + lg S = 6.27.'
+  inputs:
+    carbon: 0.45 percent
+    temperature: 200 degC
+  expect:
+    no_warnings: true
+    results:
+      quenched_hardness:
+        value: 554.72562
+        unit: kgf/mm**2
+        rel_tol: 1.0e-06
+      share:
+        value: 0.795821358
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness:
+        value: 441.462496
+        unit: kgf/mm**2
+        rel_tol: 1.0e-06
+      diffusion_area:
+        value: 1.84581816e-12
+        unit: m**2
+        abs_tol: 1.0e-06
+- id: Y-8007-V2
+  title: Temperature from the hardness
+  kind: cross_check
+  source: Root of the softening curve for a nickel-chromium-molybdenum steel.
+  inputs:
+    carbon: 0.4 percent
+    steel: nickel_chromium_molybdenum
+    time: 2 h
+    wanted_hardness: 373.636323985 kgf/mm**2
+  expect:
+    no_warnings: true
+    results:
+      tempering_temperature:
+        value: 300.0
+        unit: degC
+        rel_tol: 1.0e-06
+      hardness:
+        value: 373.636324
+        unit: kgf/mm**2
+        rel_tol: 1.0e-06
+- id: Y-8007-B1
+  title: Upper end of the range
+  kind: boundary
+  source: 400 °C.
+  inputs:
+    carbon: 0.35 percent
+    steel: chromium_molybdenum
+    temperature: 400 degC
+  expect:
+    no_warnings: true
+    results:
+      hardness:
+        value: 285.35397
+        unit: kgf/mm**2
+        rel_tol: 1.0e-06
+      share:
+        value: 0.605707037
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-8007-B2
+  title: Low carbon
+  kind: boundary
+  source: 0.1 % lies below the steels of the paper.
+  inputs:
+    carbon: 0.1 percent
+    temperature: 180 degC
+  expect:
+    warnings:
+    - unusual_carbon
+    results:
+      hardness:
+        value: 215.863004
+        unit: kgf/mm**2
+        rel_tol: 1.0e-06
+- id: Y-8007-R1
+  title: 450 °C
+  kind: reject
+  source: Above the range of the equation.
+  inputs:
+    carbon: 0.45 percent
+    temperature: 450 degC
+  expect_error: out_of_scope
+- id: Y-8007-R2
+  title: Harder than the martensite
+  kind: reject
+  source: 700 HV from 0.3 % carbon.
+  inputs:
+    carbon: 0.3 percent
+    wanted_hardness: 700 kgf/mm**2
+  expect_error: out_of_scope
+- id: Y-8007-R3
+  title: Temperature and hardness
+  kind: reject
+  source: One gives the other.
+  inputs:
+    carbon: 0.45 percent
+    temperature: 200 degC
+    wanted_hardness: 450 kgf/mm**2
+  expect_error: invalid_value

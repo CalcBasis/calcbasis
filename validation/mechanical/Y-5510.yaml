@@ -1,0 +1,110 @@
+calculation: mechanical/Y-5510
+cases:
+- id: Y-5510-V1
+  title: Leg of 50 mm to 90°
+  kind: cross_check
+  source: Edge length added up over the way between two stands.
+  inputs:
+    leg_length: 50 mm
+    bend_angle: 90 deg
+    stand_distance: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      edge_rise:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      forming_length:
+        value: 2291.46756
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_stands:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      step_angle:
+        value: 15.0
+        unit: deg
+        rel_tol: 1.0e-06
+      edge_strain:
+        value: 0.0535317026
+        unit: percent
+        rel_tol: 0.0001
+      actual_angle:
+        value: 1.19348942
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-5510-V2
+  title: Closed to 150°
+  kind: hand_calculation
+  source: 'The edge climbs to 50 and falls to 25: 75 mm of way.'
+  inputs:
+    leg_length: 50 mm
+    bend_angle: 150 deg
+    stand_distance: 400 mm
+    forming_angle: 1.5 deg
+  expect:
+    no_warnings: true
+    results:
+      edge_rise:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_stands:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5510-B1
+  title: Way that fits exactly
+  kind: boundary
+  source: Four stands of 400 mm.
+  inputs:
+    leg_length: 50 mm
+    bend_angle: 90 deg
+    stand_distance: 400 mm
+    forming_angle: 1.78991060824607 deg
+  expect:
+    no_warnings: true
+    results:
+      needed_stands:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      step_angle:
+        value: 22.5
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-5510-B2
+  title: Too few stands
+  kind: boundary
+  source: Two steps of 45° stretch the edge by 0.48 %.
+  inputs:
+    leg_length: 50 mm
+    bend_angle: 90 deg
+    stand_distance: 400 mm
+    stands: 2
+    yield_strain: 0.15 percent
+  expect:
+    warnings:
+    - too_few_stands
+    - edge_yields
+    results:
+      edge_strain:
+        value: 0.480758633
+        unit: percent
+        rel_tol: 0.0001
+      step_angle:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-5510-R1
+  title: Forming angle of 30°
+  kind: reject
+  source: Far outside of roll forming.
+  inputs:
+    leg_length: 50 mm
+    bend_angle: 90 deg
+    stand_distance: 400 mm
+    forming_angle: 30 deg
+  expect_error: out_of_scope

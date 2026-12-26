@@ -1,0 +1,143 @@
+calculation: mechanical/Z-4105
+cases:
+- id: Z-4105-V1
+  title: Drive pulley with 150 kN and 12 kN·m
+  kind: cross_check
+  source: Slopes and deflections by numerical integration of the curvature.
+  inputs:
+    resultant_force: 150 kN
+    torque: 12 kN*m
+    bearing_distance: 1600 mm
+    hub_distance: 1100 mm
+    hub_diameter: 160 mm
+    bearing_diameter: 140 mm
+  expect:
+    no_warnings: true
+    results:
+      bending_moment:
+        value: 18.75
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 46.6274247
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 14.9207759
+        unit: MPa
+        rel_tol: 1.0e-06
+      equivalent_stress:
+        value: 53.3104624
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_slope:
+        value: 0.0891598942
+        unit: deg
+        rel_tol: 1.0e-06
+      bearing_slope:
+        value: 0.123728722
+        unit: deg
+        rel_tol: 1.0e-06
+      hub_deflection:
+        value: 0.489590073
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_deflection:
+        value: 0.917526844
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-4105-V2
+  title: Tail pulley, even shaft
+  kind: hand_calculation
+  source: '80 kN with 200 mm to the hubs: 8 kN·m.'
+  inputs:
+    resultant_force: 80 kN
+    bearing_distance: 1400 mm
+    hub_distance: 1000 mm
+    hub_diameter: 120 mm
+    allowed_stress: 50 MPa
+  expect:
+    no_warnings: true
+    results:
+      bending_moment:
+        value: 8.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 47.1570202
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      stress_diameter:
+        value: 117.681094
+        unit: mm
+        rel_tol: 1.0e-06
+      hub_slope:
+        value: 0.10930009
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Z-4105-B1
+  title: Exactly at both limits
+  kind: boundary
+  source: The least diameters equal the present one.
+  inputs:
+    resultant_force: 150 kN
+    torque: 12 kN*m
+    bearing_distance: 1600 mm
+    hub_distance: 1100 mm
+    hub_diameter: 160 mm
+    bearing_diameter: 140 mm
+    allowed_stress: 53.3104623786 MPa
+    allowed_slope: 0.0891598941596 deg
+  expect:
+    no_warnings: true
+    results:
+      stress_diameter:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slope_diameter:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-4105-B2
+  title: Shaft too thin
+  kind: boundary
+  source: 45 MPa and 0.05 deg need more.
+  inputs:
+    resultant_force: 150 kN
+    torque: 12 kN*m
+    bearing_distance: 1600 mm
+    hub_distance: 1100 mm
+    hub_diameter: 160 mm
+    bearing_diameter: 140 mm
+    allowed_stress: 45 MPa
+    allowed_slope: 0.05 deg
+  expect:
+    warnings:
+    - stress_too_high
+    - slope_too_high
+    results:
+      stress_diameter:
+        value: 169.298572
+        unit: mm
+        rel_tol: 1.0e-06
+      slope_diameter:
+        value: 184.892744
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-4105-R1
+  title: Hubs wider than the bearings
+  kind: reject
+  source: The shaft would not carry them.
+  inputs:
+    resultant_force: 150 kN
+    torque: 12 kN*m
+    bearing_distance: 1600 mm
+    hub_distance: 1600 mm
+    hub_diameter: 160 mm
+    bearing_diameter: 140 mm
+  expect_error: invalid_value

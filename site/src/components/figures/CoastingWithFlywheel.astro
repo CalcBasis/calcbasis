@@ -1,0 +1,13 @@
+---
+/** Speed over time while coasting with and without a flywheel. Slots: v (speed), t0 (time without), tc (time with), sc (distance). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="Two lines fall from the same speed to zero; the one with a flywheel takes longer.">
+  <Defs />
+  <path d="M80 50 L380 180 H80 Z" fill="#eef4f7" stroke="none" /><path d="M80 24 V180 H420" fill="none" stroke="#3a4a52" stroke-width="1.5" /><path d="M80 50 L380 180" stroke="#b93a0a" stroke-width="2.5" /><path d="M80 50 L240 180" stroke="#2f6f8f" stroke-width="2.5" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="80" y1="196" x2="240" y2="196" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="80" y1="222" x2="380" y2="222" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M240 184 V202 M380 184 V228" /></g>
+  <g class="sym"><Sym s={l.v} x={70} y={55} anchor="end" /><Sym s={l.t0} x={160} y={212} anchor="middle" /><Sym s={l.tc} x={230} y={240} anchor="middle" /><Sym s={l.sc} x={210} y={130} anchor="middle" /></g>
+  <g class="note"><text x="262" y="116">with flywheel</text><text x="90" y="150">without</text></g>
+</svg>

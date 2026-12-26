@@ -1,0 +1,118 @@
+calculation: mechanical/Z-7107
+cases:
+- id: Z-7107-V1
+  title: 20 t/h on 48 kg/m
+  kind: hand_calculation
+  source: 0.4 · 0.1 · 1200 = 48 kg/m; 28.8 kg on the scale.
+  inputs:
+    mass_flow: 20 t/h
+    skirt_width: 400 mm
+    layer_height: 100 mm
+    bulk_density: 1200 kg/m**3
+    least_speed: 0.02 m/s
+    greatest_speed: 0.2 m/s
+    weigh_length: 600 mm
+    zero_shift: 0.1 kg
+    drum_diameter: 250 mm
+  expect:
+    no_warnings: true
+    results:
+      line_load:
+        value: 48.0
+        unit: kg/m
+        rel_tol: 1.0e-06
+      belt_speed:
+        value: 0.115740741
+        unit: m/s
+        rel_tol: 1.0e-06
+      least_flow:
+        value: 3.456
+        unit: t/h
+        rel_tol: 1.0e-06
+      greatest_flow:
+        value: 34.56
+        unit: t/h
+        rel_tol: 1.0e-06
+      speed_share:
+        value: 0.578703704
+        unit: '1'
+        rel_tol: 1.0e-06
+      scale_load:
+        value: 28.8
+        unit: kg
+        rel_tol: 1.0e-06
+      scale_time:
+        value: 5.184
+        unit: s
+        rel_tol: 1.0e-06
+      zero_error:
+        value: 0.347222222
+        unit: '1'
+        rel_tol: 1.0e-06
+      drum_speed:
+        value: 8.84194128
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Z-7107-B1
+  title: Layer too thin
+  kind: boundary
+  source: At 40 mm the belt would need more than its highest speed.
+  inputs:
+    mass_flow: 20 t/h
+    skirt_width: 400 mm
+    layer_height: 40 mm
+    bulk_density: 1200 kg/m**3
+    least_speed: 0.02 m/s
+    greatest_speed: 0.2 m/s
+    weigh_length: 600 mm
+    zero_shift: 0.1 kg
+    drum_diameter: 250 mm
+  expect:
+    warnings:
+    - too_fast
+    results:
+      belt_speed:
+        value: 0.289351852
+        unit: m/s
+        rel_tol: 1.0e-06
+      greatest_flow:
+        value: 13.824
+        unit: t/h
+        rel_tol: 1.0e-06
+- id: Z-7107-B2
+  title: Very small flow
+  kind: boundary
+  source: 2 t/h lie below the range of the drive.
+  inputs:
+    mass_flow: 2 t/h
+    skirt_width: 400 mm
+    layer_height: 100 mm
+    bulk_density: 1200 kg/m**3
+    least_speed: 0.02 m/s
+    greatest_speed: 0.2 m/s
+    weigh_length: 600 mm
+    zero_shift: 0.1 kg
+    drum_diameter: 250 mm
+  expect:
+    warnings:
+    - too_slow
+    results:
+      belt_speed:
+        value: 0.0115740741
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-7107-R1
+  title: Speeds in the wrong order
+  kind: reject
+  source: The range is empty.
+  inputs:
+    mass_flow: 20 t/h
+    skirt_width: 400 mm
+    layer_height: 100 mm
+    bulk_density: 1200 kg/m**3
+    least_speed: 0.3 m/s
+    greatest_speed: 0.2 m/s
+    weigh_length: 600 mm
+    zero_shift: 0.1 kg
+    drum_diameter: 250 mm
+  expect_error: invalid_value

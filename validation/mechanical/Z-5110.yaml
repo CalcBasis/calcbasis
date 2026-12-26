@@ -1,0 +1,145 @@
+calculation: mechanical/Z-5110
+cases:
+- id: Z-5110-V1
+  title: One nose with half a turn
+  kind: hand_calculation
+  source: exp(0.2·π) = 1.874.
+  inputs:
+    pull_before: 200 N
+    friction: 0.2
+    wrap: 180 deg
+    belt_width: 500 mm
+    nose_radius: 5 mm
+    speed: 0.5 m/s
+    allowed_pull: 1 N/mm
+  expect:
+    no_warnings: true
+    results:
+      pull_after:
+        value: 374.891218
+        unit: N
+        rel_tol: 1.0e-06
+      added_pull:
+        value: 174.891218
+        unit: N
+        rel_tol: 1.0e-06
+      nose_load:
+        value: 574.891218
+        unit: N
+        rel_tol: 1.0e-06
+      greatest_pressure:
+        value: 0.149956487
+        unit: MPa
+        rel_tol: 1.0e-06
+      heat:
+        value: 87.4456088
+        unit: W
+        rel_tol: 1.0e-06
+      heat_density:
+        value: 1.11339207
+        unit: W/cm**2
+        rel_tol: 1.0e-06
+      pull_per_width:
+        value: 0.749782435
+        unit: N/mm
+        rel_tol: 1.0e-06
+      roller_pull:
+        value: 200.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5110-V2
+  title: Two noses with 150° each
+  kind: cross_check
+  source: The pull is summed in small steps around each nose; vectors give the load.
+  inputs:
+    pull_before: 100 N
+    friction: 0.25
+    wrap: 150 deg
+    noses: 2
+    run_between: 20 N
+    belt_width: 300 mm
+    nose_radius: 4 mm
+    speed: 0.8 m/s
+  expect:
+    no_warnings: true
+    results:
+      pull_after:
+        value: 408.729351
+        unit: N
+        rel_tol: 1.0e-06
+      added_pull:
+        value: 288.729351
+        unit: N
+        rel_tol: 1.0e-06
+      nose_load:
+        value: 602.129534
+        unit: N
+        rel_tol: 1.0e-06
+      roller_pull:
+        value: 120.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5110-B1
+  title: No friction
+  kind: boundary
+  source: The nose costs nothing.
+  inputs:
+    pull_before: 200 N
+    friction: 0
+    wrap: 180 deg
+    belt_width: 500 mm
+    nose_radius: 5 mm
+    speed: 0.5 m/s
+    allowed_pull: 1 N/mm
+  expect:
+    no_warnings: true
+    results:
+      pull_after:
+        value: 200.0
+        unit: N
+        rel_tol: 1.0e-06
+      added_pull:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      heat:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-06
+      nose_load:
+        value: 400.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5110-B2
+  title: Belt too weak
+  kind: boundary
+  source: 0.75 N/mm against 0.5 N/mm.
+  inputs:
+    pull_before: 200 N
+    friction: 0.2
+    wrap: 180 deg
+    belt_width: 500 mm
+    nose_radius: 5 mm
+    speed: 0.5 m/s
+    allowed_pull: 0.5 N/mm
+  expect:
+    warnings:
+    - pull_too_high
+    results:
+      pull_per_width:
+        value: 0.749782435
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: Z-5110-R1
+  title: No wrap
+  kind: reject
+  source: The belt does not touch the nose.
+  inputs:
+    pull_before: 200 N
+    friction: 0.2
+    wrap: 0 deg
+    belt_width: 500 mm
+    nose_radius: 5 mm
+    speed: 0.5 m/s
+    allowed_pull: 1 N/mm
+  expect_error: out_of_scope

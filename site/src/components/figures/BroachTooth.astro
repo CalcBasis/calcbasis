@@ -1,0 +1,14 @@
+---
+/** A tooth of a broach. Slots: h (height), t (root thickness), q (force on the edge), fz (rise per tooth), s (root stress). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="A tooth stands on the body of a broach; the force acts at its edge and bends it at the root.">
+  <Defs />
+  <path d="M30 210 H170 C196 210 190 96 206 60 H262 L300 210 H430 V244 H30 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><rect x="30" y="20" width="176" height="52" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M206 20 H430 V60 H206 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="2" fill="none"><line x1="140" y1="66" x2="202" y2="66" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="330" y1="62" x2="330" y2="208" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M264 60 H340" /><path d="M184 200 V268 M298 212 V268" /><line x1="186" y1="260" x2="296" y2="260" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M100 60 H206" stroke-dasharray="4 4" /><path d="M60 36 V58" marker-end="url(#ah)" /><path d="M60 98 V74" marker-end="url(#ah)" /></g><circle cx="186" cy="196" r="5" fill="#b93a0a" />
+  <g class="sym"><Sym s={l.h} x={338} y={140} /><Sym s={l.t} x={241} y={280} anchor="middle" /><Sym s={l.q} x={150} y={96} anchor="middle" /><Sym s={l.fz} x={68} y={94} /><Sym s={l.s} x={172} y={190} anchor="end" /></g>
+  <g class="note"><text x="390" y="46" text-anchor="middle">work</text><text x="390" y="232" text-anchor="middle">broach</text></g>
+</svg>

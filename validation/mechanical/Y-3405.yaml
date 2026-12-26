@@ -1,0 +1,109 @@
+calculation: mechanical/Y-3405
+cases:
+- id: Y-3405-V1
+  title: 20 mm plate, all iron to FeO
+  kind: hand_calculation
+  source: 125.6 g/min of iron, half a mole of oxygen for each mole.
+  inputs:
+    thickness: 20 mm
+    kerf: 2 mm
+    cutting_speed: 400 mm/min
+    cut_length: 10 m
+    oxygen_flow: 60 L/min
+    preheat_oxygen: 10 L/min
+    fuel_flow: 6 L/min
+  expect:
+    no_warnings: true
+    results:
+      oxygen_needed:
+        value: 25.2054651
+        unit: L/min
+        rel_tol: 2.0e-05
+      oxygen_per_metre:
+        value: 63.0136628
+        unit: L/m
+        rel_tol: 2.0e-05
+      time:
+        value: 25.0
+        unit: min
+        rel_tol: 1.0e-06
+      iron_removed:
+        value: 3.14
+        unit: kg
+        rel_tol: 1.0e-06
+      oxygen_used_share:
+        value: 42.0091085
+        unit: percent
+        rel_tol: 2.0e-05
+      oxygen_total:
+        value: 1.75
+        unit: m**3
+        rel_tol: 1.0e-06
+      fuel_total:
+        value: 0.15
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: Y-3405-V2
+  title: 70 % burnt, 40 % of it to Fe₃O₄
+  kind: cross_check
+  source: Moles of oxygen counted from both reactions, ideal gas law.
+  inputs:
+    thickness: 20 mm
+    kerf: 2 mm
+    cutting_speed: 400 mm/min
+    cut_length: 10 m
+    burnt_share: 0.7
+    magnetite_share: 0.4
+  expect:
+    no_warnings: true
+    results:
+      oxygen_needed:
+        value: 19.9963085
+        unit: L/min
+        rel_tol: 2.0e-05
+- id: Y-3405-B1
+  title: Nozzle too small
+  kind: boundary
+  source: 20 L/min against 25.2.
+  inputs:
+    thickness: 20 mm
+    kerf: 2 mm
+    cutting_speed: 400 mm/min
+    cut_length: 10 m
+    oxygen_flow: 20 L/min
+  expect:
+    warnings:
+    - too_little_oxygen
+    results:
+      oxygen_used_share:
+        value: 126.027326
+        unit: percent
+        rel_tol: 2.0e-05
+- id: Y-3405-B2
+  title: All to Fe₃O₄
+  kind: boundary
+  source: Four thirds of the oxygen of FeO.
+  inputs:
+    thickness: 20 mm
+    kerf: 2 mm
+    cutting_speed: 400 mm/min
+    cut_length: 10 m
+    magnetite_share: 1
+  expect:
+    no_warnings: true
+    results:
+      oxygen_needed:
+        value: 33.6072868
+        unit: L/min
+        rel_tol: 2.0e-05
+- id: Y-3405-R1
+  title: More than all iron burnt
+  kind: reject
+  source: A share above 1.
+  inputs:
+    thickness: 20 mm
+    kerf: 2 mm
+    cutting_speed: 400 mm/min
+    cut_length: 10 m
+    burnt_share: 1.2
+  expect_error: out_of_scope

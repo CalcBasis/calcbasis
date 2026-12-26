@@ -1,0 +1,145 @@
+calculation: mechanical/Z-6109
+cases:
+- id: Z-6109-V1
+  title: Screw of 200 mm at 300 rpm
+  kind: cross_check
+  source: The motion of a particle is integrated over time until it is steady.
+  inputs:
+    screw_diameter: 200 mm
+    pitch: 200 mm
+    shaft_diameter: 60 mm
+    wall_friction: 0.5
+    flight_friction: 0.4
+    speed: 300 rpm
+    filling: 0.3
+    bulk_density: 700 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      critical_speed:
+        value: 121.332211
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 2.47255034
+        unit: '1'
+        rel_tol: 1.0e-06
+      material_speed:
+        value: 146.334273
+        unit: rpm
+        rel_tol: 1.0e-06
+      lifting_speed:
+        value: 0.51221909
+        unit: m/s
+        rel_tol: 1.0e-06
+      lift_share:
+        value: 0.51221909
+        unit: '1'
+        rel_tol: 1.0e-06
+      helix_angle:
+        value: 17.6567872
+        unit: deg
+        rel_tol: 1.0e-06
+      path_angle:
+        value: 18.4825885
+        unit: deg
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 11.0705404
+        unit: t/h
+        rel_tol: 1.0e-06
+- id: Z-6109-V2
+  title: Screw of 300 mm with a short pitch
+  kind: cross_check
+  source: Integrated in the same way.
+  inputs:
+    screw_diameter: 300 mm
+    pitch: 240 mm
+    shaft_diameter: 0 mm
+    wall_friction: 0.6
+    flight_friction: 0.3
+    speed: 200 rpm
+  expect:
+    no_warnings: true
+    results:
+      material_speed:
+        value: 88.1933924
+        unit: rpm
+        rel_tol: 1.0e-06
+      lifting_speed:
+        value: 0.447226431
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-6109-B1
+  title: Smooth flight below the critical speed
+  kind: boundary
+  source: Without friction on the flight the critical speed follows from the pitch alone.
+  inputs:
+    screw_diameter: 200 mm
+    pitch: 200 mm
+    shaft_diameter: 60 mm
+    wall_friction: 0.5
+    flight_friction: 0
+    speed: 70 rpm
+  expect:
+    warnings:
+    - no_lift
+    results:
+      critical_speed:
+        value: 75.4521781
+        unit: rpm
+        rel_tol: 1.0e-06
+      lifting_speed:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-06
+      material_speed:
+        value: 70.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Z-6109-B2
+  title: Just above the critical speed
+  kind: boundary
+  source: 0.1 % above it the material hardly rises.
+  inputs:
+    screw_diameter: 200 mm
+    pitch: 200 mm
+    shaft_diameter: 60 mm
+    wall_friction: 0.5
+    flight_friction: 0.4
+    speed: 121.453543302 rpm
+  expect:
+    no_warnings: true
+    results:
+      speed_ratio:
+        value: 1.001
+        unit: '1'
+        rel_tol: 1.0e-06
+      lifting_speed:
+        value: 0.000357585466
+        unit: m/s
+        rel_tol: 0.0001
+- id: Z-6109-R1
+  title: Shaft as thick as the screw
+  kind: reject
+  source: No room for material.
+  inputs:
+    screw_diameter: 200 mm
+    pitch: 200 mm
+    shaft_diameter: 200 mm
+    wall_friction: 0.5
+    flight_friction: 0.4
+    speed: 300 rpm
+  expect_error: invalid_value
+- id: Z-6109-R2
+  title: Steep and rough flight
+  kind: reject
+  source: 'Pitch of 1 m and friction of 1.2: the material jams.'
+  inputs:
+    screw_diameter: 200 mm
+    pitch: 1000 mm
+    shaft_diameter: 60 mm
+    wall_friction: 0.5
+    flight_friction: 1.2
+    speed: 300 rpm
+  expect_error: out_of_scope

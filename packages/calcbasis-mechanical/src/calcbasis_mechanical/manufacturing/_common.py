@@ -1147,3 +1147,93 @@ def taper_pull(ratio: float, friction: float) -> float:
     if abs(friction) * strain < 1e-12:
         return (1.0 + friction) * strain
     return -(1.0 + friction) / friction * math.expm1(-friction * strain)
+
+
+# --- oblique cutting, rounding, pads, magnets, flanging, levelling, cans, cast iron, tempering ------------
+
+OBLIQUE = _own(
+    "Forces on an inclined edge",
+    "Friction and normal force on the rake face are split into the cutting directions; their part in the shear plane "
+    "is the shear strength times its area.",
+)
+TOOTH_BEAM = _own("Bending of a tooth", "Beam that is held at the root with the force at its edge.")
+ROUNDING = _own(
+    "Rounding by three contacts",
+    "Errors at blade and regulating wheel move the centre of the work; the real part of what comes back sets growth.",
+)
+CENTRELESS = Source(
+    title="Study on roundness generation in centreless grinding, Processes 13 (4), 1103",
+    publisher="MDPI",
+    year=2025,
+    license_status="method_cited",
+    section="Equations 1 to 8 and conclusions",
+    url="https://www.mdpi.com/2227-9717/13/4/1103",
+    note="Read for the feedback of errors at both supports and for its rule of the lobes that are hard to remove.",
+)
+BURNING = _own("Burning of iron", "Mass balance of iron and oxygen for FeO and Fe₃O₄, ideal gas at 0 °C and 1.013 bar.")
+PAD_STATICS = _own("Balance of forces and moments", "Three pads carry forces that act square to their plane.")
+MAGNET = _own("Pull of a magnetic field", "Energy of the field in the gap; the flux of a pole turns to both sides.")
+FLANGE_WORK = _own("Work of widening a hole", "Hoop tension of all rings, with a hardening curve K·εⁿ.")
+MEMBRANE = _own("Balance of a round membrane", "The top moves square to its surface; the sheet keeps its volume.")
+SPIN_WORK = _own("Work of shear spinning", "Shear strain of the cone times the volume formed per turn.")
+HILL_LOCUS = _own(
+    "Hill's yield function of 1948 in plane stress",
+    "The coefficients and the r value in any direction follow from the flow rule and the definition of r.",
+)
+TUBE_RELEASE = _own("Elastic release of a bent tube", "Moment over a ring section with an elastic core.")
+EDGE_PATH = _own("Path of the edge of a strip", "The edge turns about the bend line while the strip moves on.")
+LEVELLER = _own(
+    "Sheet between staggered rolls", "Beam with zero slope at each roll and a moment that changes sign between them."
+)
+CAN_WORK = _own("Work of backward extrusion", "Strain of the reduction times the volume that flows into the wall.")
+HECKEL = _own("Fit of the line of Heckel", "Least squares through the logarithm of the open share over the pressure.")
+POWDER_REVIEW = Source(
+    title="Review of compaction equations, Powders 3 (1), article 8",
+    publisher="MDPI",
+    year=2024,
+    license_status="method_cited",
+    section="Equations 5 and 6",
+    url="https://www.mdpi.com/2674-0516/3/1/8",
+    note="Read for the form of the equation. Its tables of constants are pictures and were not used.",
+)
+IRON_CE = Source(
+    title="Influence of elements on the primary crystal temperature and carbon equivalent of cast iron, "
+    "Materials Transactions 60 (9), 1983-1988",
+    publisher="Japan Institute of Metals and Materials, T. Kanno, Y. Iwami, I. Kang",
+    year=2019,
+    license_status="method_cited",
+    section="Abstract and introduction",
+    url="https://doi.org/10.2320/matertrans.F-M2019829",
+    note="Read for all three equations; it cites Heller and Jungbluth (1955) for the degree of saturation.",
+)
+WALL_HEAT = _own("Heat loss of a thin wall", "Even temperature over the wall and a constant heat transfer coefficient.")
+TRZASKA = Source(
+    title="Calculation of critical temperatures by empirical formulae, Archives of Metallurgy and Materials 61 (2)",
+    publisher="Polish Academy of Sciences, J. Trzaska",
+    year=2016,
+    license_status="method_cited",
+    section="Tables 1, 4 and 5",
+    url="https://journals.pan.pl/dlibra/publication/106773/edition/92470/content",
+    note="Read as extracted text for the coefficients of Ac1, its range and its standard error (15.6 °C, 500 steels). "
+    "Its equation for Ac3 is not used, because a footnote to the carbon term is damaged in the text.",
+)
+AC3_TABLE = Source(
+    title="Ac3 and Ms equations of steels, ISIJ International 57 (12), ISIJINT-2017-212",
+    publisher="Iron and Steel Institute of Japan",
+    year=2017,
+    license_status="method_cited",
+    section="Table 1, equations of Andrews (1965) and Hougardy (1984)",
+    url="https://www.jstage.jst.go.jp/article/isijinternational/57/12/57_ISIJINT-2017-212/_article",
+    note="Read for the equations as this paper prints them; the first papers were not seen.",
+)
+TEMPER_JP = Source(
+    title="Hardness of tempered martensite and the diffusion of carbon, ISIJ International 64 (10), ISIJINT-2024-140",
+    publisher="Iron and Steel Institute of Japan",
+    year=2024,
+    license_status="method_cited",
+    section="Equations 4, 9, 10 and 11 and the conclusions",
+    url="https://www.jstage.jst.go.jp/article/isijinternational/64/10/64_ISIJINT-2024-140/_article/-char/en",
+    note="Read for the hardness before tempering, the softening curve and the activation energies of three kinds of steel.",
+)
+PARABOLA = _own("Growth of a layer by diffusion", "Square root of time, with a constant that follows Arrhenius' law.")
+PROFILES = _own("Means of regular profiles", "Integrals of the distance from the mean line over one mark.")

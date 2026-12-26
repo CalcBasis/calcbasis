@@ -1,0 +1,149 @@
+calculation: mechanical/Z-3110
+cases:
+- id: Z-3110-V1
+  title: From 5 to 8 seconds
+  kind: hand_calculation
+  source: 150 t·m/s over 30 kN are 5 s; 96 t are needed for 8 s.
+  inputs:
+    moving_mass: 60 t
+    speed: 2.5 m/s
+    resistance: 30 kN
+    wheel_speed: 1480 rpm
+    wanted_time: 8 s
+    disc_diameter: 700 mm
+    starting_force: 45 kN
+  expect:
+    no_warnings: true
+    results:
+      time_without:
+        value: 5.0
+        unit: s
+        rel_tol: 1.0e-06
+      coasting_time:
+        value: 8.0
+        unit: s
+        rel_tol: 1.0e-06
+      coasting_distance:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      flywheel_inertia:
+        value: 9.36702871
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      added_mass:
+        value: 36.0
+        unit: t
+        rel_tol: 1.0e-06
+      stored_energy:
+        value: 112.5
+        unit: kJ
+        rel_tol: 1.0e-06
+      disc_mass:
+        value: 152.931081
+        unit: kg
+        rel_tol: 1.0e-06
+      disc_width:
+        value: 50.622098
+        unit: mm
+        rel_tol: 1.0e-06
+      rim_speed:
+        value: 54.2448332
+        unit: m/s
+        rel_tol: 1.0e-06
+      starting_time_without:
+        value: 10.0
+        unit: s
+        rel_tol: 1.0e-06
+      starting_time:
+        value: 16.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: Z-3110-V2
+  title: Given flywheel of 12 kg·m²
+  kind: cross_check
+  source: From the energy of all moving parts and the work of the resistance.
+  inputs:
+    moving_mass: 80 t
+    speed: 3 m/s
+    resistance: 20 kN
+    wheel_speed: 980 rpm
+    inertia: 12 kg*m**2
+  expect:
+    no_warnings: true
+    results:
+      coasting_time:
+        value: 14.1063929
+        unit: s
+        rel_tol: 1.0e-06
+      coasting_distance:
+        value: 21.1595894
+        unit: m
+        rel_tol: 1.0e-06
+      time_without:
+        value: 12.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: Z-3110-B1
+  title: Flywheel on the slow pulley shaft
+  kind: boundary
+  source: At 60 rpm the inertia must be (1480/60)² times as large.
+  inputs:
+    moving_mass: 60 t
+    speed: 2.5 m/s
+    resistance: 30 kN
+    wheel_speed: 60 rpm
+    wanted_time: 8 s
+    disc_diameter: 700 mm
+    starting_force: 45 kN
+  expect:
+    no_warnings: true
+    results:
+      flywheel_inertia:
+        value: 5699.31658
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      stored_energy:
+        value: 112.5
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: Z-3110-R1
+  title: Shorter time wanted
+  kind: reject
+  source: The belt coasts for 5 s by itself.
+  inputs:
+    moving_mass: 60 t
+    speed: 2.5 m/s
+    resistance: 30 kN
+    wheel_speed: 1480 rpm
+    wanted_time: 4 s
+    disc_diameter: 700 mm
+    starting_force: 45 kN
+  expect_error: out_of_scope
+- id: Z-3110-R2
+  title: Time and inertia both given
+  kind: reject
+  source: One fixes the other.
+  inputs:
+    moving_mass: 60 t
+    speed: 2.5 m/s
+    resistance: 30 kN
+    wheel_speed: 1480 rpm
+    wanted_time: 8 s
+    disc_diameter: 700 mm
+    starting_force: 45 kN
+    inertia: 10 kg*m**2
+  expect_error: invalid_value
+- id: Z-3110-R3
+  title: Drive weaker than the resistance
+  kind: reject
+  source: The belt never starts.
+  inputs:
+    moving_mass: 60 t
+    speed: 2.5 m/s
+    resistance: 30 kN
+    wheel_speed: 1480 rpm
+    wanted_time: 8 s
+    disc_diameter: 700 mm
+    starting_force: 30 kN
+  expect_error: out_of_scope

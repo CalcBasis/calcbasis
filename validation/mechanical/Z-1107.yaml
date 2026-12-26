@@ -1,0 +1,122 @@
+calculation: mechanical/Z-1107
+cases:
+- id: Z-1107-V1
+  title: Coal bin for 30 and 20 minutes
+  kind: hand_calculation
+  source: 250 t and 200 t, 312.5 and 250 m³; 562.5/0.8 = 703.125 m³.
+  inputs:
+    inflow: 600 t/h
+    outflow: 500 t/h
+    upstream_stop: 30 min
+    downstream_stop: 20 min
+    bulk_density: 800 kg/m**3
+    live_share: 0.8
+  expect:
+    no_warnings: true
+    results:
+      stock_volume:
+        value: 312.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      free_volume:
+        value: 250.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      gross_volume:
+        value: 703.125
+        unit: m**3
+        rel_tol: 1.0e-06
+      stock_mass:
+        value: 250.0
+        unit: t
+        rel_tol: 1.0e-06
+      target_level:
+        value: 0.555555556
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-1107-V2
+  title: With spare capacity of both lines
+  kind: hand_calculation
+  source: 250 t at 100 t/h surplus take 150 min; 200 t at 200 t/h take 60 min.
+  inputs:
+    inflow: 600 t/h
+    outflow: 500 t/h
+    upstream_stop: 30 min
+    downstream_stop: 20 min
+    bulk_density: 800 kg/m**3
+    live_share: 0.8
+    highest_inflow: 600 t/h
+    highest_outflow: 800 t/h
+  expect:
+    no_warnings: true
+    results:
+      refill_time:
+        value: 150.0
+        unit: min
+        rel_tol: 1.0e-06
+      drain_time:
+        value: 60.0
+        unit: min
+        rel_tol: 1.0e-06
+      gross_volume:
+        value: 703.125
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: Z-1107-B1
+  title: Only upstream stops
+  kind: boundary
+  source: 'No volume has to be kept free: the bin is held full.'
+  inputs:
+    inflow: 600 t/h
+    outflow: 500 t/h
+    upstream_stop: 30 min
+    downstream_stop: 0 min
+    bulk_density: 800 kg/m**3
+    live_share: 0.8
+  expect:
+    no_warnings: true
+    results:
+      free_volume:
+        value: 0.0
+        unit: m**3
+        abs_tol: 1.0e-06
+      target_level:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gross_volume:
+        value: 390.625
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: Z-1107-B2
+  title: Upstream line without spare capacity
+  kind: boundary
+  source: The stock is never rebuilt.
+  inputs:
+    inflow: 600 t/h
+    outflow: 500 t/h
+    upstream_stop: 30 min
+    downstream_stop: 20 min
+    bulk_density: 800 kg/m**3
+    live_share: 0.8
+    highest_inflow: 500 t/h
+  expect:
+    warnings:
+    - no_recovery
+    results:
+      stock_mass:
+        value: 250.0
+        unit: t
+        rel_tol: 1.0e-06
+- id: Z-1107-R1
+  title: No stop to cover
+  kind: reject
+  source: Both stops are zero.
+  inputs:
+    inflow: 600 t/h
+    outflow: 500 t/h
+    upstream_stop: 0 min
+    downstream_stop: 0 min
+    bulk_density: 800 kg/m**3
+    live_share: 0.8
+  expect_error: invalid_value

@@ -386,3 +386,37 @@ def test_fixed_plug_without_friction_on_it_equals_ironing_with_a_smooth_punch():
         "Y-5208", start_thickness="1 mm", end_thickness="0.8 mm", punch_diameter="50 mm", punch_friction=0, **common
     )
     assert tube["largest_reduction"] == pytest.approx(cup["largest_reduction"], rel=1e-9)
+
+
+def test_oblique_cutting_without_inclination_is_the_circle_of_merchant():
+    b = run(
+        "Y-1108",
+        width="3 mm",
+        uncut_thickness="0.2 mm",
+        shear_strength="500 MPa",
+        shear_angle="28 deg",
+        normal_rake="6 deg",
+        inclination="0 deg",
+        friction_coefficient=0.6,
+    )
+    assert b["side_force"] == pytest.approx(0, abs=1e-9)
+    assert b["thrust_force"] / b["cutting_force"] == pytest.approx(math.tan(math.atan(0.6) - math.radians(6)))
+
+
+def test_box_with_the_largest_corner_radius_is_a_round_cup():
+    box = run("Y-5202", length="80 mm", width="80 mm", height="30 mm", corner_radius="40 mm", bottom_radius="5 mm")
+    assert box["box_area"] == pytest.approx(math.pi * box["corner_blank_radius"] ** 2 / 100, rel=1e-9)
+
+
+def test_every_lobe_that_grows_is_counted():
+    machine = {
+        "work_diameter": "20 mm",
+        "wheel_diameter": "500 mm",
+        "regulating_diameter": "250 mm",
+        "work_height": "22 mm",
+        "blade_angle": "20 deg",
+    }
+    whole = run("Y-3012", **machine)
+    margins = [run("Y-3012", lobes=n, **machine)["margin"] for n in range(2, 31)]
+    assert whole["growing_count"] == sum(a < 0 for a in margins)
+    assert whole["worst_margin"] == pytest.approx(min(margins))

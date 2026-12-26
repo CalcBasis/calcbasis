@@ -1,0 +1,125 @@
+calculation: mechanical/Z-7008
+cases:
+- id: Z-7008-V1
+  title: Trough of 400 kg a little below resonance
+  kind: cross_check
+  source: Complex amplitude, and the torque sampled over one turn.
+  inputs:
+    mass: 400 kg
+    crank_radius: 12 mm
+    trough_stiffness: 400 N/mm
+    rod_stiffness: 200 N/mm
+    speed: 350 rpm
+    damping: 0.05
+    efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      amplitude:
+        value: 28.3835831
+        unit: mm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 369.842666
+        unit: rpm
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 0.946348358
+        unit: '1'
+        rel_tol: 1.0e-06
+      rod_force:
+        value: 4.21835387
+        unit: kN
+        rel_tol: 1.0e-06
+      rod_stretch:
+        value: 21.0917693
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_torque:
+        value: 48.1822594
+        unit: N*m
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 0.838307573
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 0.986244204
+        unit: kW
+        rel_tol: 1.0e-06
+      turnover_torque:
+        value: 9.6
+        unit: N*m
+        rel_tol: 1.0e-06
+      machine_number:
+        value: 3.88812187
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-7008-B1
+  title: Stiff rod, no carrying springs
+  kind: boundary
+  source: The rod carries the inertia alone, and no mean power is lost.
+  inputs:
+    mass: 400 kg
+    crank_radius: 12 mm
+    trough_stiffness: 0 N/mm
+    rod_stiffness: 2000 N/mm
+    speed: 300 rpm
+    damping: 0
+    efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      amplitude:
+        value: 14.9512605
+        unit: mm
+        rel_tol: 1.0e-06
+      rod_force:
+        value: 5.90252107
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-06
+      turnover_torque:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-06
+- id: Z-7008-B2
+  title: At resonance
+  kind: boundary
+  source: 'The damping alone limits the stroke: e·k_d/(k + k_d)/(2·ζ) = 40 mm.'
+  inputs:
+    mass: 400 kg
+    crank_radius: 12 mm
+    trough_stiffness: 400 N/mm
+    rod_stiffness: 200 N/mm
+    speed: 369.842666 rpm
+    damping: 0.05
+    efficiency: 0.85
+  expect:
+    warnings:
+    - near_resonance
+    results:
+      amplitude:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-05
+      mean_power:
+        value: 1.85903201
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Z-7008-R1
+  title: Resonance without damping
+  kind: reject
+  source: The stroke has no limit.
+  inputs:
+    mass: 400 kg
+    crank_radius: 12 mm
+    trough_stiffness: 0 N/mm
+    rod_stiffness: 400 N/mm
+    speed: 301.975272626922 rpm
+    damping: 0
+    efficiency: 0.85
+  expect_error: out_of_scope
