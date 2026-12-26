@@ -1,0 +1,15 @@
+---
+/** Forces between chip and tool in one circle. Slots: Fc, Ft (measured forces), F, N (friction and normal force on the rake face), Fs, Fn (forces along and square to the shear plane), R (resultant). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A circle over the resultant force: every pair of forces square to each other ends on it.">
+  <Defs />
+  <circle cx="215.0" cy="142.0" r="114.5" fill="none" stroke="#9aa7ac" stroke-width="1.5" />
+  <line x1="112.0" y1="92.0" x2="318.0" y2="92.0" stroke="#14232b" stroke-width="2" marker-end="url(#ah)" /><line x1="318.0" y1="92.0" x2="318.0" y2="192.0" stroke="#14232b" stroke-width="2" marker-end="url(#ah)" /><line x1="112.0" y1="92.0" x2="147.5" y2="234.5" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" /><line x1="147.5" y1="234.5" x2="318.0" y2="192.0" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" /><line x1="112.0" y1="92.0" x2="246.8" y2="32.0" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="246.8" y1="32.0" x2="318.0" y2="192.0" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="112" y1="92" x2="318" y2="192" stroke="#3a4a52" stroke-width="1.5" stroke-dasharray="6 4" />
+  <g class="sym"><Sym s={l.Fc} x={192} y={86} anchor="middle" /><Sym s={l.Ft} x={324} y={146} /><Sym s={l.F} x={121.52997607482507} y={154} anchor="end" /><Sym s={l.N} x={226} y={222} anchor="middle" /><Sym s={l.Fs} x={176} y={48} anchor="middle" /><Sym s={l.Fn} x={270.7632111810927} y={76} /><Sym s={l.R} x={206} y={154} anchor="middle" /></g>
+  <g class="note"><text x="226" y="28" text-anchor="end">along the shear plane</text><text x="150" y="266" text-anchor="end">along the rake face</text></g>
+</svg>

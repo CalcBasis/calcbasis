@@ -1,0 +1,15 @@
+---
+/** Torque of a spindle over its speed. Slots: Mr (torque at low speed), nb (base speed), n (speed of the cut), Ma (torque available), Mc (torque of the cut), nx (highest speed). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The torque is constant up to the base speed and falls from there, because the power stays the same.">
+  <Defs />
+  <path d="M60 24 V250 H440" fill="none" stroke="#3a4a52" stroke-width="1.5" /><path d="M60 80 H210 L215 85.5 L220 90.6 L225 95.5 L230 100.0 L235 104.3 L240 108.3 L245 112.2 L250 115.8 L255 119.2 L260 122.5 L265 125.6 L270 128.6 L275 131.4 L280 134.1 L285 136.7 L290 139.1 L295 141.5 L300 143.8 L305 145.9 L310 148.0 L315 150.0 L320 151.9 L325 153.8 L330 155.6 L335 157.3 L340 158.9 L345 160.5 L350 162.1 L355 163.6 L360 165.0 L365 166.4 L370 167.7 L375 169.0 L380 170.3 L385 171.5 L390 172.7 L395 173.9 L400 175.0 L405 176.1 L410 177.1 L415 178.2 V250" fill="none" stroke="#14232b" stroke-width="2" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M210 80 V250" /><path d="M310 250 V148.0 H60" /><path d="M310 192 H60" /></g>
+  <circle cx="310" cy="192" r="4" fill="#b93a0a" /><circle cx="310" cy="148.0" r="4" fill="#2f6f8f" />
+  <g class="sym"><Sym s={l.Mr} x={52} y={84} anchor="end" /><Sym s={l.Ma} x={52} y={152.000000000408} anchor="end" /><Sym s={l.Mc} x={52} y={197} anchor="end" /><Sym s={l.nb} x={210} y={268} anchor="middle" /><Sym s={l.n} x={310} y={268} anchor="middle" /><Sym s={l.nx} x={415} y={268} anchor="middle" /></g>
+  <g class="note"><text x="135" y="70" text-anchor="middle">constant torque</text><text x="320" y="120">constant power</text></g>
+</svg>

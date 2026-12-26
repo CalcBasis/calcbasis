@@ -1,0 +1,123 @@
+calculation: mechanical/Y-2107
+cases:
+- id: Y-2107-V1
+  title: Ball of 6 mm, ridges of 0.01 mm
+  kind: cross_check
+  source: Step over 0.489 mm; two circles at that distance cross 0.01 mm above the surface.
+  inputs:
+    corner_radius: 3 mm
+    scallop_height: 0.01 mm
+    width: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      step_over:
+        value: 0.48948953
+        unit: mm
+        rel_tol: 1.0e-06
+      paths:
+        value: 103.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2107-V2
+  title: Convex surface
+  kind: cross_check
+  source: Two circles outside a cylinder of 40 mm radius are intersected.
+  inputs:
+    corner_radius: 5 mm
+    surface: convex
+    surface_radius: 40 mm
+    step_over: 1.5 mm
+  expect:
+    no_warnings: true
+    results:
+      scallop_height:
+        value: 0.063787187
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2107-V3
+  title: Concave surface
+  kind: cross_check
+  source: Two circles inside a hollow of 12 mm radius are intersected; the ridges are lower than on a flat.
+  inputs:
+    corner_radius: 5 mm
+    surface: concave
+    surface_radius: 12 mm
+    step_over: 1.5 mm
+  expect:
+    no_warnings: true
+    results:
+      scallop_height:
+        value: 0.0328198218
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2107-V4
+  title: Concave surface, step over wanted
+  kind: cross_check
+  source: The inverse, solved from the intersection.
+  inputs:
+    corner_radius: 4 mm
+    surface: concave
+    surface_radius: 15 mm
+    scallop_height: 0.02 mm
+  expect:
+    no_warnings: true
+    results:
+      step_over:
+        value: 0.93369058
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2107-V5
+  title: Bull nose cutter on a flat
+  kind: hand_calculation
+  source: 10 mm flat plus 2·√(0.02·(2 − 0.02)) with a corner of 1 mm.
+  inputs:
+    corner_radius: 1 mm
+    flat_diameter: 10 mm
+    scallop_height: 0.02 mm
+  expect:
+    no_warnings: true
+    results:
+      step_over:
+        value: 10.397995
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2107-B1
+  title: Step over within the flat bottom
+  kind: boundary
+  source: No ridge is left.
+  inputs:
+    corner_radius: 1 mm
+    flat_diameter: 10 mm
+    step_over: 10 mm
+    width: 20 mm
+  expect:
+    warnings:
+    - no_ridge
+    results:
+      scallop_height:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      paths:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2107-R1
+  title: Paths that do not overlap
+  kind: reject
+  source: 6 mm between balls of 3 mm radius.
+  inputs:
+    corner_radius: 3 mm
+    step_over: 6 mm
+  expect_error: out_of_scope
+- id: Y-2107-R2
+  title: Ball too large for the hollow
+  kind: reject
+  source: A ball of 5 mm radius in a hollow of 4 mm.
+  inputs:
+    corner_radius: 5 mm
+    surface: concave
+    surface_radius: 4 mm
+    step_over: 0.5 mm
+  expect_error: out_of_scope

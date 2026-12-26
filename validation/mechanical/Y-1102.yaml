@@ -1,0 +1,164 @@
+calculation: mechanical/Y-1102
+cases:
+- id: Y-1102-V1
+  title: Rake 0°
+  kind: published
+  source: 'NPTEL lesson 9, question 1: 800 N and 400 N give a friction coefficient of 0.5.'
+  inputs:
+    cutting_force: 800 N
+    thrust_force: 400 N
+    rake_angle: 0 deg
+    compression: 2.5
+  expect:
+    no_warnings: true
+    results:
+      friction_coefficient:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 400.0
+        unit: N
+        rel_tol: 1.0e-06
+      rake_normal_force:
+        value: 800.0
+        unit: N
+        rel_tol: 1.0e-06
+      friction_angle:
+        value: 26.5650512
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-1102-V2
+  title: Forces in the shear plane
+  kind: published
+  source: 'NPTEL lesson 9, question 2: 659 N and 874 N; the source rounds the thrust to 445 N.'
+  inputs:
+    cutting_force: 1000 N
+    feed_force: 400 N
+    passive_force: 200 N
+    rake_angle: 15 deg
+    compression: 2
+  expect:
+    no_warnings: true
+    results:
+      shear_force:
+        value: 659.0
+        unit: N
+        rel_tol: 0.003
+      shear_normal_force:
+        value: 874.0
+        unit: N
+        rel_tol: 0.003
+      thrust_force:
+        value: 447.213595
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-1102-V3
+  title: Negative rake, forces and shear strength
+  kind: published
+  source: 'NPTEL lesson 9, question 3: P_s = 832 N, P_n = 683 N, shear strength 200 MPa (rounded) and 0.78 J/mm³.
+    Its friction force is left out: the source changes the sign of the rake angle between F and N.'
+  inputs:
+    cutting_force: 1000 N
+    thrust_force: 400 N
+    rake_angle: -12 deg
+    compression: 2.886751346
+    uncut_thickness: 0.277128129211 mm
+    cut_width: 4.61880215352 mm
+  expect:
+    no_warnings: true
+    results:
+      shear_force:
+        value: 832.0
+        unit: N
+        rel_tol: 0.005
+      shear_normal_force:
+        value: 683.0
+        unit: N
+        rel_tol: 0.005
+      shear_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 0.03
+      specific_force:
+        value: 0.78
+        unit: J/mm**3
+        rel_tol: 0.003
+      rake_normal_force:
+        value: 1060.0
+        unit: N
+        rel_tol: 0.003
+- id: Y-1102-V4
+  title: Energy balance
+  kind: cross_check
+  source: The resultant is turned into both planes; shear power plus friction power must equal the cutting power,
+    so the friction share is 1 − F_s·v_s/(F_c·v_c).
+  inputs:
+    cutting_force: 900 N
+    thrust_force: 350 N
+    rake_angle: 8 deg
+    compression: 2.4
+  expect:
+    no_warnings: true
+    results:
+      friction_force:
+        value: 471.849615
+        unit: N
+        rel_tol: 1.0e-06
+      resultant:
+        value: 965.660396
+        unit: N
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 683.962492
+        unit: N
+        rel_tol: 1.0e-06
+      shear_normal_force:
+        value: 681.685639
+        unit: N
+        rel_tol: 1.0e-06
+      friction_share:
+        value: 0.218448896
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1102-B1
+  title: Nearly no friction
+  kind: boundary
+  source: 'Thrust slightly above −F_c·tan γ at 20° rake: the rake face carries almost only a normal force.'
+  inputs:
+    cutting_force: 1000 N
+    thrust_force: -363 N
+    rake_angle: 20 deg
+    compression: 1.5
+  expect:
+    no_warnings: true
+    results:
+      friction_force:
+        value: 0.91172198
+        unit: N
+        rel_tol: 1.0e-05
+      rake_normal_force:
+        value: 1063.84593
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-1102-R1
+  title: Thrust larger than the chip allows
+  kind: reject
+  source: The shear force would be negative.
+  inputs:
+    cutting_force: 100 N
+    thrust_force: 900 N
+    rake_angle: 0 deg
+    compression: 2
+  expect_error: out_of_scope
+- id: Y-1102-R2
+  title: Width without thickness
+  kind: reject
+  source: Both are needed for a stress.
+  inputs:
+    cutting_force: 1000 N
+    thrust_force: 400 N
+    rake_angle: 0 deg
+    compression: 2
+    cut_width: 3 mm
+  expect_error: missing_input
