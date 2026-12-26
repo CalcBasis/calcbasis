@@ -1,0 +1,26 @@
+---
+/** Heat recovery wheel from the side and from the front with its purge sector. Slots: D, d, n, ph, Ls, Le. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 250" role="img" aria-label="Left, a thin wheel between two air ducts with air in opposite directions. Right, the wheel from the front; a narrow sector is marked.">
+  <Defs />
+  <path d="M20 40 H260 M20 200 H260" fill="none" stroke="#14232b" stroke-width="2.4" />
+  <path d="M20 120 H112 M158 120 H260" fill="none" stroke="#14232b" stroke-width="2.4" />
+  <rect x="114" y="42" width="42" height="156" fill="#d9e6d0" stroke="#14232b" stroke-width="2" />
+  <path d="M115 50 H155 M115 58 H155 M115 66 H155 M115 74 H155 M115 82 H155 M115 90 H155 M115 98 H155 M115 106 H155 M115 114 H155 M115 122 H155 M115 130 H155 M115 138 H155 M115 146 H155 M115 154 H155 M115 162 H155 M115 170 H155 M115 178 H155 M115 186 H155 M115 194 H155" fill="none" stroke="#8aa07c" stroke-width="0.8" />
+  {l.Ls && <><line x1="30" y1="80" x2="96" y2="80" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" /><line x1="174" y1="80" x2="240" y2="80" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" /></>}
+  {l.Le && <><line x1="240" y1="160" x2="174" y2="160" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="96" y1="160" x2="30" y2="160" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.d && <><path d="M114 202 V232 M156 202 V232" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="115" y1="224" x2="155" y2="224" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <circle cx="360" cy="120" r="76" fill="#d9e6d0" stroke="#14232b" stroke-width="2.2" />
+  <path d="M360 120 L436 120 A76 76 0 0 0 425.8 82 Z" fill="#e9d48a" stroke="#14232b" stroke-width="1.6" />
+  <path d="M284 120 H436" fill="none" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="360" cy="120" r="6" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  {l.ph && <><path d="M410 120 A50 50 0 0 0 403.3 95" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M277.3 89.9 A88 88 0 0 1 322.8 40.2" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.D && <><path d="M284 124 V222 M436 124 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="285" y1="214" x2="435" y2="214" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Ls} x={206} y={70} anchor="middle" /><Sym s={l.d} x={162} y={230} /><Sym s={l.ph} x={444} y={104} /><Sym s={l.D} x={360} y={232} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.Le} x={206} y={150} anchor="middle" /><Sym s={l.n} x={290} y={58} anchor="middle" /></g>
+</svg>

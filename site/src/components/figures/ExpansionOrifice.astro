@@ -1,0 +1,28 @@
+---
+/** Pipe with a small hole and a jet behind it. Slots: d1, d2, P1, P2, V2, m. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 180" role="img" aria-label="A pipe is closed by a plate with a small hole. Behind it the liquid sprays and partly boils.">
+  <Defs />
+  <rect x="40" y="50" width="190" height="80" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <path d="M230 82 Q300 76 400 54 V126 Q300 104 230 98 Z" fill="#eef5fa" stroke="none" stroke-width="0" />
+  <path d="M40 50 H400 M40 130 H400" fill="none" stroke="#14232b" stroke-width="3" />
+  <rect x="222" y="50" width="12" height="30" fill="#14232b" stroke="#14232b" stroke-width="0" />
+  <rect x="222" y="100" width="12" height="30" fill="#14232b" stroke="#14232b" stroke-width="0" />
+  <circle cx="260" cy="90" r="2.4" fill="#dcebf5" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="284" cy="84" r="2.4" fill="#dcebf5" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="290" cy="96" r="2.4" fill="#dcebf5" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="318" cy="82" r="2.4" fill="#dcebf5" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="326" cy="98" r="2.4" fill="#dcebf5" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="352" cy="74" r="2.4" fill="#dcebf5" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="358" cy="92" r="2.4" fill="#dcebf5" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="366" cy="108" r="2.4" fill="#dcebf5" stroke="#2f6f8f" stroke-width="1" />
+  {l.d1 && <><line x1="70" y1="52" x2="70" y2="128" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d2 && <><path d="M218 80 H190 M218 100 H190" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="196" y1="64" x2="196" y2="80" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="196" y1="116" x2="196" y2="100" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.m && <><line x1="6" y1="90" x2="38" y2="90" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" /></>}
+  {l.V2 && <><line x1="240" y1="150" x2="300" y2="150" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.P1} x={160} y={96} anchor="middle" /><Sym s={l.P2} x={384} y={96} anchor="middle" /><Sym s={l.d1} x={77} y={95} /><Sym s={l.d2} x={186} y={74} anchor="end" /><Sym s={l.m} x={20} y={80} anchor="middle" /><Sym s={l.V2} x={306} y={155} /></g>
+</svg>

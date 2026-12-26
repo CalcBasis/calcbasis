@@ -1,0 +1,36 @@
+---
+/** Ceiling plate with holes and small jets that join. Slots: L, d, s, v0, x, vx, dp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A box above a perforated ceiling plate is full of air. Small jets leave the holes and join below.">
+  <Defs />
+  <rect x="60" y="30" width="320" height="54" fill="#eef5fa" stroke="#14232b" stroke-width="2.2" />
+  <rect x="60" y="84" width="320" height="8" fill="#8fa0a8" stroke="none" stroke-width="0" />
+  <rect x="85" y="83" width="10" height="10" fill="#ffffff" stroke="none" stroke-width="0" />
+  <rect x="125" y="83" width="10" height="10" fill="#ffffff" stroke="none" stroke-width="0" />
+  <rect x="165" y="83" width="10" height="10" fill="#ffffff" stroke="none" stroke-width="0" />
+  <rect x="205" y="83" width="10" height="10" fill="#ffffff" stroke="none" stroke-width="0" />
+  <rect x="245" y="83" width="10" height="10" fill="#ffffff" stroke="none" stroke-width="0" />
+  <rect x="285" y="83" width="10" height="10" fill="#ffffff" stroke="none" stroke-width="0" />
+  <rect x="325" y="83" width="10" height="10" fill="#ffffff" stroke="none" stroke-width="0" />
+  <rect x="365" y="83" width="10" height="10" fill="#ffffff" stroke="none" stroke-width="0" />
+  <path d="M85 93 L72 166 H108 L95 93 Z" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <path d="M125 93 L112 166 H148 L135 93 Z" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <path d="M165 93 L152 166 H188 L175 93 Z" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <path d="M205 93 L192 166 H228 L215 93 Z" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <path d="M245 93 L232 166 H268 L255 93 Z" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <path d="M285 93 L272 166 H308 L295 93 Z" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <path d="M325 93 L312 166 H348 L335 93 Z" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <path d="M365 93 L352 166 H388 L375 93 Z" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <path d="M60 84 H380 M60 92 H380" fill="none" stroke="#14232b" stroke-width="1.6" />
+  {l.L && <><line x1="10" y1="56" x2="54" y2="56" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" /></>}
+  {l.v0 && <><line x1="210" y1="94" x2="210" y2="134" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" /></>}
+  {l.s && <><path d="M290 98 V196 M330 98 V196" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="291" y1="188" x2="329" y2="188" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M85 96 V120 M95 96 V120" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="68" y1="114" x2="85" y2="114" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="112" y1="114" x2="95" y2="114" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.x && <><path d="M384 92 H420 M384 166 H420" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="412" y1="93" x2="412" y2="165" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.vx && <><line x1="210" y1="140" x2="210" y2="166" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={30} y={46} anchor="middle" /><Sym s={l.v0} x={218} y={130} /><Sym s={l.s} x={310} y={208} anchor="middle" /><Sym s={l.d} x={90} y={136} anchor="middle" /><Sym s={l.x} x={418} y={134} /><Sym s={l.vx} x={218} y={168} /><Sym s={l.dp} x={200} y={62} /></g>
+</svg>

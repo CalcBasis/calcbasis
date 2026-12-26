@@ -1,0 +1,23 @@
+---
+/** Room on the ground. Heat leaves through the floor to the outside wall. Slots: l, h, tn, tw, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="A room in section on the ground. Curved arrows go from the floor through the soil to the cold air outside.">
+  <Defs />
+  <rect x="10" y="150" width="440" height="80" fill="#efe6d5" stroke="none" stroke-width="0" />
+  <path d="M10 150 H110" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M110 40 H440 V150 H122 V40" fill="#f7f8f8" stroke="#14232b" stroke-width="0" />
+  <rect x="110" y="30" width="14" height="132" fill="#c9d1d4" stroke="#14232b" stroke-width="2" />
+  <rect x="124" y="150" width="316" height="12" fill="#c9d1d4" stroke="#14232b" stroke-width="2" />
+  <rect x="110" y="20" width="330" height="12" fill="#c9d1d4" stroke="#14232b" stroke-width="2" />
+  <path d="M160 164 Q115.0 200 70 154" fill="none" stroke="#b93a0a" stroke-width="2.2" marker-end="url(#af)" />
+  <path d="M230 164 Q150.0 240 70 154" fill="none" stroke="#b93a0a" stroke-width="2.2" marker-end="url(#af)" />
+  <path d="M310 164 Q190.0 280 70 154" fill="none" stroke="#b93a0a" stroke-width="2.2" marker-end="url(#af)" />
+  {l.l && <><line x1="125" y1="132" x2="439" y2="132" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><line x1="420" y1="33" x2="420" y2="149" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.tn} x={280} y={96} anchor="middle" /><Sym s={l.tw} x={50} y={90} anchor="middle" /><Sym s={l.l} x={340} y={126} anchor="middle" /><Sym s={l.h} x={412} y={72} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.Q} x={330} y={190} /></g>
+</svg>

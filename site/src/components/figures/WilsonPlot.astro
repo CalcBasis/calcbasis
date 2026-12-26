@@ -1,0 +1,21 @@
+---
+/** Straight line through test points. Slots: y, x, c1, c4. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="A diagram with points on a rising straight line. The line cuts the upright axis above zero.">
+  <Defs />
+  <path d="M70 216 V20 M70 210 H420" fill="none" stroke="#14232b" stroke-width="1.8" /><line x1="70" y1="30" x2="70" y2="16" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><line x1="410" y1="210" x2="428" y2="210" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" />
+  <path d="M70 160 L400 50" fill="none" stroke="#b93a0a" stroke-width="3" />
+  <circle cx="130" cy="143" r="5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.4" />
+  <circle cx="180" cy="119.3" r="5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.4" />
+  <circle cx="240" cy="106.3" r="5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.4" />
+  <circle cx="300" cy="81.3" r="5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.4" />
+  <circle cx="360" cy="66.3" r="5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.4" />
+  {l.c1 && <><line x1="56" y1="161" x2="56" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.c4 && <><path d="M240 103 H330 V73" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.c1} x={48} y={192} anchor="end" /><Sym s={l.c4} x={338} y={94} /></g>
+  <g class="note"><text x="62" y="26" text-anchor="end">1 / U</text><text x="400" y="232" text-anchor="middle">1 / vⁿ</text></g>
+</svg>

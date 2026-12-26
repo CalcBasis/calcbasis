@@ -1,0 +1,32 @@
+---
+/** Weather station and building in the wind. Slots: Vm, Hm, H, VH, P. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 240" role="img" aria-label="Left, a mast with a wind meter on open ground. Right, a building; the wind gets faster with height and presses on its wall.">
+  <Defs />
+  <path d="M16 206 H460" fill="none" stroke="#14232b" stroke-width="2" /><rect x="16" y="206" width="444" height="8" fill="url(#hatch)" />
+  <path d="M80 206 V70" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M66 70 H94 M66 64 v12 M94 64 v12" fill="none" stroke="#14232b" stroke-width="2.4" />
+  {l.Vm && <><line x1="16" y1="48" x2="72" y2="48" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" /></>}
+  {l.Hm && <><path d="M84 70 H132" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="124" y1="71" x2="124" y2="205" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <line x1="204" y1="60" x2="288" y2="60" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="204" y1="95" x2="276" y2="95" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="204" y1="130" x2="262" y2="130" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="204" y1="165" x2="246" y2="165" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="204" y1="192" x2="230" y2="192" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <path d="M204 40 V206" fill="none" stroke="#14232b" stroke-width="1.2" stroke-dasharray="5 4" />
+  <rect x="330" y="60" width="90" height="146" fill="#dfe6e9" stroke="#14232b" stroke-width="2.2" />
+  <rect x="346" y="76" width="16" height="20" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  <rect x="346" y="116" width="16" height="20" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  <rect x="346" y="156" width="16" height="20" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  <rect x="388" y="76" width="16" height="20" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  <rect x="388" y="116" width="16" height="20" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  <rect x="388" y="156" width="16" height="20" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  {l.P && <><line x1="296" y1="84" x2="326" y2="84" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="296" y1="132" x2="326" y2="132" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="296" y1="176" x2="326" y2="176" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.H && <><path d="M424 60 H462" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="454" y1="61" x2="454" y2="205" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Vm} x={40} y={38} anchor="middle" /><Sym s={l.Hm} x={130} y={146} /><Sym s={l.VH} x={232} y={50} anchor="middle" /><Sym s={l.H} x={448} y={140} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={310} y={116} anchor="middle" /></g>
+</svg>

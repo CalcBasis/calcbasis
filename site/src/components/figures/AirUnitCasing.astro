@@ -1,0 +1,26 @@
+---
+/** Air handling unit from the side and its section. Slots: Va, li, Lt, B, H, sp, Bo, Ho. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 230" role="img" aria-label="Left, a box with filter, coil and fan sections. Right, its section with a thick casing.">
+  <Defs />
+  <rect x="60" y="60" width="230" height="90" fill="#eef5fa" stroke="#14232b" stroke-width="2.4" />
+  <path d="M130 60 V150 M200 60 V150" fill="none" stroke="#14232b" stroke-width="1.4" stroke-dasharray="5 4" />
+  <path d="M84 66 l12 14 -12 14 12 14 -12 14 12 14" fill="none" stroke="#6b7a80" stroke-width="2" />
+  <path d="M158 68 V142" fill="none" stroke="#d9a679" stroke-width="4" />
+  <path d="M168 68 V142" fill="none" stroke="#d9a679" stroke-width="4" />
+  <circle cx="246" cy="106" r="24" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="246" cy="106" r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  {l.Va && <><line x1="10" y1="105" x2="52" y2="105" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" /></>}
+  {l.li && <><path d="M130 154 V180 M200 154 V180" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="172" x2="199" y2="172" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Lt && <><path d="M60 154 V208 M290 154 V208" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="61" y1="200" x2="289" y2="200" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="340" y="50" width="106" height="110" fill="#c9d1d4" stroke="#14232b" stroke-width="2" />
+  <rect x="352" y="62" width="82" height="86" fill="#eef5fa" stroke="#14232b" stroke-width="2" />
+  {l.B && <><line x1="353" y1="128" x2="433" y2="128" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.H && <><line x1="368" y1="63" x2="368" y2="147" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.sp && <><path d="M434 166 V190 M446 166 V190" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="416" y1="184" x2="434" y2="184" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="464" y1="184" x2="446" y2="184" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Va} x={28} y={95} anchor="middle" /><Sym s={l.li} x={165} y={166} anchor="middle" /><Sym s={l.Lt} x={175} y={194} anchor="middle" /><Sym s={l.B} x={393} y={122} anchor="middle" /><Sym s={l.H} x={374} y={92} /><Sym s={l.sp} x={440} y={208} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,22 @@
+---
+/** Two rows of tilted collectors and the ray that just passes the first. Slots: L, be, al, h, b, S, D, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 240" role="img" aria-label="Two tilted collectors stand one behind the other. A ray over the top of the left one meets the foot of the right one.">
+  <Defs />
+  <path d="M20 170 H450" fill="none" stroke="#14232b" stroke-width="2" /><rect x="20" y="170" width="430" height="8" fill="url(#hatch)" />
+  <path d="M60 168 L140 90 M330 168 L410 90" fill="none" stroke="#2f6f8f" stroke-width="6" />
+  <path d="M140 92 V168 M410 92 V168" fill="none" stroke="#6b7a80" stroke-width="2.5" />
+  <path d="M30 34 L328 167" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="7 5" />
+  <circle cx="24" cy="28" r="13" fill="#f4c94f" stroke="#14232b" stroke-width="1.5" />
+  {l.L && <><path d="M56 164 L40 148 M136 86 L120 70" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="48" y1="155" x2="127" y2="78" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.be && <><path d="M94 168 A34 34 0 0 0 84.5 144.4" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.al && <><path d="M266 168 A62 62 0 0 1 271.4 142.8" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.h && <><line x1="150" y1="93" x2="150" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.S && <><path d="M140 182 V212 M330 182 V230" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="141" y1="204" x2="329" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M60 182 V230" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="61" y1="224" x2="329" y2="224" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={80} y={106} anchor="end" /><Sym s={l.be} x={98} y={160} /><Sym s={l.al} x={256} y={158} anchor="end" /><Sym s={l.h} x={157} y={132} /><Sym s={l.S} x={235} y={198} anchor="middle" /><Sym s={l.D} x={100} y={218} anchor="middle" /></g>
+</svg>
