@@ -52,6 +52,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'timber-step' | 'timber-two-steps' | 'timber-dowel' | 'timber-spacing' | 'timber-lag' | 'timber-tie-rod' | 'timber-splice-plate' | 'timber-web-plate'
   | 'timber-slot-plate' | 'timber-steel-side' | 'timber-nail-pull' | 'timber-staple' | 'timber-screw' | 'timber-hanger' | 'timber-block-shear'
   | 'timber-layers' | 'timber-bracing' | 'timber-diaphragm' | 'timber-wall-panels' | 'timber-wall-length' | 'timber-char' | 'timber-floor-point'
+  | 'timber-curved-beam' | 'timber-i-joist' | 'timber-ring' | 'timber-clt-wall' | 'timber-creep'
   | 'timber-shear-wall'
   | 'timber-sloped-load' | 'timber-bolt-row' | 'timber-tear-out'
   | 'timber-grain-slope' | 'timber-grain-angle' | 'timber-beam-shapes' | 'timber-top-notch' | 'timber-box-column' | 'timber-spaced-column'
@@ -7740,6 +7741,36 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'timber-fire-member', title: 'Section that is left after the fire',
     labels: { b: 'b_f', h: 'd_f', M: 'M', N: 'P' },
     caption: 'The char and the hot wood behind it carry nothing.',
+  },
+  'mechanical/J-6706': {
+    figure: 'timber-curved-beam', title: 'Double-tapered curved beam',
+    labels: { w: 'w', dc: 'd_c', de: 'd_e', R: 'R', T: 'φ_T', L: 'L' },
+    caption: 'The load tries to straighten the curve and pulls the layers apart near midspan.',
+  },
+  'mechanical/J-6707': {
+    figure: 'timber-spaced-column', title: 'Two members with blocks between them',
+    labels: { N: 'P', S: 'l_t', d: 't', b: 'd' },
+    caption: 'In a built-up column the layers touch and nails or bolts join them.',
+  },
+  'mechanical/J-6708': {
+    figure: 'timber-i-joist', title: 'I-joist and its section',
+    labels: { w: 'w', L: 'L', V: 'V', b: 'b_f', D: 'Δ' },
+    caption: 'The flanges carry the moment and the thin web the shear.',
+  },
+  'mechanical/J-7505': {
+    figure: 'timber-ring', title: 'Two ring connectors in side grain',
+    labels: { N: 'N', a: 'θ', s: 's', e: 'a_e', u: 'a_u' },
+    caption: 'The ring sits in a groove, half in each member, and the bolt holds the joint together.',
+  },
+  'mechanical/J-8208': {
+    figure: 'timber-clt-wall', title: 'Wall of two panels',
+    labels: { V: 'V', h: 'h', b: 'b_s', T: 'T', n: 'n' },
+    caption: 'Nailed angles join the panels to the floors, plates join them to each other.',
+  },
+  'mechanical/J-9204': {
+    figure: 'timber-creep', title: 'Sag at once and after years',
+    labels: { L: 'L', i: 'Δ_i', t: 'Δ_T' },
+    caption: 'The solid line is the sag at once, the dashed line the one with creep.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

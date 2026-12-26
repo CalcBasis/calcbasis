@@ -1389,7 +1389,7 @@
     }
   },
   "counts": {
-    "available": 4949,
+    "available": 4955,
     "hosted": 675,
     "planned": 0
   },
@@ -737698,6 +737698,1332 @@
       "featured_case": "J-6705-V1"
     },
     {
+      "id": "mechanical/J-6706",
+      "name": "Curved and tapered glulam beams (NDS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending with the curvature and taper factors, radial tension, shear and deflection of a simply supported curved, double-tapered curved, single-tapered or double-tapered glulam beam under an even load.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "curved: constant depth. double_tapered_curved: curved soffit and a ridge in the middle. single_tapered, double_tapered: straight, with one or two slopes.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "curved",
+            "double_tapered_curved",
+            "single_tapered",
+            "double_tapered"
+          ]
+        },
+        {
+          "name": "width",
+          "description": "Width of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of a curved beam, or the depth at the small end of the others.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{e}"
+        },
+        {
+          "name": "large_depth",
+          "description": "Depth at the ridge or at the large end. Not for a curved beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "span",
+          "description": "Span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "line_load",
+          "description": "Even load along the span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "bending_strength",
+          "description": "Adjusted bending design value without C_L, C_V, C_c and C_I.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_b"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Adjusted shear design value without C_vr = 0.72.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_v"
+        },
+        {
+          "name": "modulus",
+          "description": "Adjusted modulus of elasticity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E'"
+        },
+        {
+          "name": "volume_factor",
+          "description": "Volume factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_V",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no size effect",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{V}"
+        },
+        {
+          "name": "beam_factor",
+          "description": "Beam stability factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "braced along its length",
+            "unit": "1"
+          },
+          "symbol_latex": "C_L"
+        },
+        {
+          "name": "radius",
+          "description": "Curved shapes: radius of the inside face.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "lamination",
+          "description": "Curved shapes: thickness of the laminations.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "species",
+          "description": "Sets the smallest radius: t/R up to 1/100 for hardwoods and southern pine, 1/125 for other softwoods.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "other_softwood",
+            "southern_pine_or_hardwood"
+          ],
+          "default": {
+            "value": "other_softwood",
+            "reason": "the lower limit"
+          }
+        },
+        {
+          "name": "radial_strength",
+          "description": "Curved shapes and a taper on the tension face: adjusted radial tension design value. Southern pine: F_v·0.72/3. Other softwoods: the same in wind and earthquake, else 15 psi before the factors for moisture and heat.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_rt'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{rt}'"
+        },
+        {
+          "name": "reinforced",
+          "description": "Curved shapes: yes if steel rods or screws carry the whole radial tension.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "plain wood"
+          }
+        },
+        {
+          "name": "roof_angle",
+          "description": "double_tapered_curved: slope of the top.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_T",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi_T"
+        },
+        {
+          "name": "soffit_angle",
+          "description": "double_tapered_curved: slope of the soffit at the ends.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_B",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "level soffit at the ends",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi_{B}"
+        },
+        {
+          "name": "curved_length",
+          "description": "double_tapered_curved: length between the points where the curve begins and ends.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_c"
+        },
+        {
+          "name": "taper_face",
+          "description": "Straight tapered beams: the face that is cut.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "compression",
+            "tension"
+          ],
+          "default": {
+            "value": "compression",
+            "reason": "the upper face"
+          }
+        },
+        {
+          "name": "cross_strength",
+          "description": "Taper on the compression face: adjusted design value across the grain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_c⊥'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{c\\perp}'"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress where bending governs.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "allowed_bending",
+          "description": "Bending design value there, with all factors.",
+          "unit": "MPa",
+          "symbol": "F_b'",
+          "symbol_latex": "F_b'"
+        },
+        {
+          "name": "critical_position",
+          "description": "Distance of that section from the small end or from the support.",
+          "unit": "m",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "curvature_factor",
+          "description": "Curvature factor. 1 for a straight beam.",
+          "unit": "1",
+          "symbol": "C_c",
+          "symbol_latex": "C_{c}"
+        },
+        {
+          "name": "interaction_factor",
+          "description": "Factor for the taper. 1 without a taper.",
+          "unit": "1",
+          "symbol": "C_I",
+          "symbol_latex": "C_{I}"
+        },
+        {
+          "name": "radial_stress",
+          "description": "Radial tension at midspan. 0 for a straight beam.",
+          "unit": "MPa",
+          "symbol": "f_r",
+          "symbol_latex": "f_r"
+        },
+        {
+          "name": "allowed_radial",
+          "description": "Largest radial tension. 0 for a straight beam.",
+          "unit": "MPa",
+          "symbol": "F_r",
+          "symbol_latex": "F_r"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Shear stress at the small end.",
+          "unit": "MPa",
+          "symbol": "f_v",
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "allowed_shear",
+          "description": "Shear design value with C_vr.",
+          "unit": "MPa",
+          "symbol": "F_v'",
+          "symbol_latex": "F_v'"
+        },
+        {
+          "name": "deflection",
+          "description": "Largest deflection.",
+          "unit": "mm",
+          "symbol": "Δ_c",
+          "symbol_latex": "\\Delta_c"
+        },
+        {
+          "name": "end_movement",
+          "description": "double_tapered_curved: outward movement at either support. 0 for the others.",
+          "unit": "mm",
+          "symbol": "Δ_H",
+          "symbol_latex": "\\Delta_H"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "curved: f_r = 3·M/(2·R_m·b·d), C_c = 1 - 2000·(t/R)², R_m = R + d/2",
+          "latex": "\\begin{aligned}\\text{curved: } f_r &= \\frac{3M}{2R_m b d},\\quad R_m = R + d/2\\\\ C_c &= 1 - 2000(t/R)^2\\end{aligned}"
+        },
+        {
+          "text": "ridge: f_b = (1 + 2.7·tan φ_T)·6·M/(b·d_c²), f_r = K_rs·C_rs·6·M/(b·d_c²)",
+          "latex": "\\begin{aligned}\\text{ridge: } f_b &= (1 + 2.7\\tan\\varphi_T)\\frac{6M}{bd_c^2}\\\\ f_r &= K_{rs}C_{rs}\\frac{6M}{bd_c^2}\\end{aligned}"
+        },
+        {
+          "text": "K_rs = 0.29·d_c/R_m + 0.32·(tan φ_T)^1.2, C_rs = 0.27·ln(tan φ_T) + 0.28·ln(L/l_c) - 0.8·d_c/R_m + 1 ≤ 1",
+          "latex": "\\begin{aligned}K_{rs} &= 0.29\\frac{d_c}{R_m} + 0.32\\tan^{1.2}\\varphi_T\\\\ C_{rs} &= 0.27\\ln(\\tan\\varphi_T) + 0.28\\ln\\frac{L}{l_c} - 0.8\\frac{d_c}{R_m} + 1 \\le 1\\end{aligned}"
+        },
+        {
+          "text": "taper: C_I = 1/√(1 + (F_b·tan θ/(F_v·C_vr))² + (F_b·tan²θ/F_c⊥')²), with F_rt' for a cut tension face",
+          "latex": "C_I = \\frac{1}{\\sqrt{1 + \\left(\\dfrac{F_b\\tan\\theta}{F_vC_{vr}}\\right)^2 + \\left(\\dfrac{F_b\\tan^2\\theta}{F_{c\\perp}'}\\right)^2}}"
+        },
+        {
+          "text": "critical section of a taper: x = L·d_e/(2·d_e + L·tan θ)",
+          "latex": "x = \\frac{Ld_e}{2d_e + L\\tan\\theta}"
+        },
+        {
+          "text": "F_b' = F_b·C_c·min(C_V, C_L); compression taper: F_b·min(C_V, C_I·C_L); tension taper: F_b·min(C_L, C_I·C_V)",
+          "latex": "\\begin{aligned}F_b' &= F_bC_c\\min(C_V, C_L)\\\\ \\text{compression taper: } F_b' &= F_b\\min(C_V, C_IC_L)\\\\ \\text{tension taper: } F_b' &= F_b\\min(C_L, C_IC_V)\\end{aligned}"
+        },
+        {
+          "text": "F_r = min(F_rt', F_v'/3), F_v' = 0.72·F_v, f_v = 1.5·w·L/(2·b·d_e)",
+          "latex": "F_r = \\min(F_{rt}', F_v'/3),\\quad F_v' = 0.72F_v,\\quad f_v = \\frac{1.5\\,wL}{2bd_e}"
+        },
+        {
+          "text": "Δ_c = 5·w·L⁴/(32·E'·b·d_q³)",
+          "latex": "\\Delta_c = \\frac{5wL^4}{32E'bd_q^3}"
+        },
+        {
+          "text": "d_q = (d_e + d_c)·(0.5 + 0.735·tan φ_T) - 1.41·d_c·tan φ_B; double taper: d_e·(1 + 0.66·C_y) or 0.62 above C_y = 1; single taper: 0.46, or 0.43 above 1.1; C_y = (d_c - d_e)/d_e",
+          "latex": "\\begin{aligned}\\text{ridge: } d_q &= (d_e + d_c)(0.5 + 0.735\\tan\\varphi_T) - 1.41d_c\\tan\\varphi_B\\\\ \\text{tapers: } d_q &= d_e(1 + kC_y),\\ C_y = (d_c - d_e)/d_e\\\\ k &= 0.66\\ (C_y \\le 1),\\ 0.62 \\text{ (double)}\\\\ k &= 0.46\\ (C_y \\le 1.1),\\ 0.43 \\text{ (single)}\\end{aligned}"
+        },
+        {
+          "text": "Δ_H = 2·h·Δ_c/L, h = L/2·tan φ_T + d_e/2 - d_c/2",
+          "latex": "\\Delta_H = \\frac{2h\\Delta_c}{L},\\quad h = \\frac{L}{2}\\tan\\varphi_T + \\frac{d_e}{2} - \\frac{d_c}{2}"
+        }
+      ],
+      "assumptions": [
+        "The beam is simply supported, and the load acts down, so that the moment opens a curved beam and pulls its layers apart.",
+        "The shear force counts in full, because 3.4.2.2 may not be used for these shapes.",
+        "The straight legs of a double-tapered curved beam grow with the difference of the two slopes.",
+        "The deflection of a curved beam is that of a straight beam with the same section and span."
+      ],
+      "limitations": [
+        "Follows NDS 2024 with its errata to September 2026. Take loads and design values from one method, ASD or LRFD, and never mix them.",
+        "With a moment that closes the curve the radial stress is compression; compare it with F_c⊥' yourself.",
+        "The end movement of a beam of constant curved depth is not given, although the code asks you to allow for it.",
+        "The code does not recommend a taper on the tension face. Beams that are cut on site lose their best layers; reduce F_b and E as the maker says.",
+        "Arches and other loads are not covered. The reinforcement itself is not designed here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "5.2.8, 5.3.8 to 5.3.10, 5.4.1, 5.4.2, 5.4.4",
+          "url": "https://awc.org/resources/2024-nds/",
+          "note": "Curvature, stress interaction and shear factors, curved, double-tapered curved and tapered straight beams. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6701",
+        "mechanical/J-6702",
+        "mechanical/J-9204",
+        "mechanical/J-6405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 19,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 8,
+          "published": 1,
+          "reject": 9
+        },
+        "file": "validation/mechanical/J-6706.yaml"
+      },
+      "name_zh": "美标胶合木曲梁、变截面梁（NDS）",
+      "keywords": [
+        "glulam",
+        "curved beam",
+        "tapered beam",
+        "pitched cambered beam",
+        "radial tension",
+        "radial stress",
+        "curvature factor",
+        "stress interaction factor",
+        "CI",
+        "Cc",
+        "胶合木",
+        "曲梁",
+        "变截面梁",
+        "坡梁",
+        "径向应力",
+        "横纹受拉",
+        "曲率系数",
+        "NDS",
+        "NDS 2024",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "NDS curved glulam beam",
+        "radial tension stress glulam",
+        "pitched and tapered curved beam",
+        "double tapered glulam beam",
+        "stress interaction factor CI",
+        "tapered beam deflection glulam",
+        "美标 胶合木 曲梁 径向应力"
+      ],
+      "group": "timber-nds",
+      "slug": "j-6706-nds-curved-tapered-glulam",
+      "guidance": "Radial tension often governs a curved beam, because plain wood carries very little across the grain. A larger radius or screws across the layers help more than a higher grade. In a tapered beam the worst section lies between the small end and midspan.",
+      "updated": "2026-12-26T04:25:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-6706-V1"
+    },
+    {
+      "id": "mechanical/J-6707",
+      "name": "Built-up and spaced wood columns (NDS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design load of a nailed or bolted built-up wood column of 2 to 5 layers, or of a spaced column joined with end blocks, with the stability factors in both directions and the force in the end blocks.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "joint",
+          "description": "nailed or bolted: layers in contact, joined as 15.3.3 or 15.3.4 asks. spaced: members apart, with blocks at the ends and in the middle.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "nailed",
+            "bolted",
+            "spaced"
+          ]
+        },
+        {
+          "name": "layers",
+          "description": "Number of layers or of spaced members.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of one layer or member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "width",
+          "description": "Width of the wide face of a layer or member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length_wide",
+          "description": "Effective length for buckling parallel to the wide faces.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_w"
+        },
+        {
+          "name": "length_thin",
+          "description": "Effective length for buckling at right angles to the wide faces.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_t",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_t"
+        },
+        {
+          "name": "compressive_strength",
+          "description": "Adjusted compression design value without C_P.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_c*",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_c^*"
+        },
+        {
+          "name": "modulus_min",
+          "description": "Adjusted modulus for stability, E_min' of the reference table with its factors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_min'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{min}'"
+        },
+        {
+          "name": "material",
+          "description": "sawn, or glulam also for structural composite lumber.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "sawn",
+            "glulam"
+          ],
+          "default": {
+            "value": "sawn",
+            "reason": "sawn lumber"
+          }
+        },
+        {
+          "name": "force",
+          "description": "Compression force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "capacity only",
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "end_distance",
+          "description": "Spaced: distance from the end of the column to the centre of the connectors in the end block.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "block_distance",
+          "description": "Spaced: distance from the middle block to the centre of the connectors in the end block.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_3",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_{3}"
+        },
+        {
+          "name": "species_group",
+          "description": "Spaced: group of the wood for the connectors. A: G from 0.60, B: from 0.49, C: from 0.42, D: below.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "default": {
+            "value": "B",
+            "reason": "Douglas fir-larch, southern pine"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "design_load",
+          "description": "Design load of the column.",
+          "unit": "kN",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "stability_factor",
+          "description": "Stability factor that governs, with K_f.",
+          "unit": "1",
+          "symbol": "C_P",
+          "symbol_latex": "C_{P}"
+        },
+        {
+          "name": "factor_wide",
+          "description": "Stability factor parallel to the wide faces.",
+          "unit": "1",
+          "symbol": "C_Pw",
+          "symbol_latex": "C_{Pw}"
+        },
+        {
+          "name": "factor_thin",
+          "description": "Stability factor at right angles to the wide faces, with K_f.",
+          "unit": "1",
+          "symbol": "C_Pt",
+          "symbol_latex": "C_{Pt}"
+        },
+        {
+          "name": "slenderness_wide",
+          "description": "Slenderness parallel to the wide faces.",
+          "unit": "1",
+          "symbol": "l_w/d",
+          "symbol_latex": "l_w/d"
+        },
+        {
+          "name": "slenderness_thin",
+          "description": "Slenderness at right angles to the wide faces, of the whole section or of one spaced member.",
+          "unit": "1",
+          "symbol": "l_t/d_t",
+          "symbol_latex": "l_t/d_t"
+        },
+        {
+          "name": "single_factor",
+          "description": "Stability factor of one layer on its own. 0 if it is too slender or for a spaced column.",
+          "unit": "1",
+          "symbol": "C_P1",
+          "symbol_latex": "C_{P1}"
+        },
+        {
+          "name": "fixity",
+          "description": "Factor for the end blocks. 1 for a built-up column.",
+          "unit": "1",
+          "symbol": "K_x",
+          "symbol_latex": "K_x"
+        },
+        {
+          "name": "block_force",
+          "description": "Spaced: load that the connectors in each face of an end block must carry. 0 for a built-up column.",
+          "unit": "kN",
+          "symbol": "P_b",
+          "symbol_latex": "P_{b}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "C_P = K_f·(a - √(a² - α/c)), a = (1 + α)/(2·c), α = F_cE/F_c*",
+          "latex": "C_P = K_f\\left(a - \\sqrt{a^2 - \\alpha/c}\\right),\\quad a = \\frac{1 + \\alpha}{2c},\\quad \\alpha = \\frac{F_{cE}}{F_c^*}"
+        },
+        {
+          "text": "built-up: F_cE = 0.822·E_min'/(l/d)², d = d (wide), n·t (thin); K_f = 1 (wide), 0.6 nailed, 0.75 bolted (thin)",
+          "latex": "\\begin{aligned}\\text{built-up: } F_{cE} &= \\frac{0.822E_{min}'}{(l/d)^2},\\quad d_t = nt\\\\ K_f &= 1 \\text{ (wide)},\\ 0.6 \\text{ nailed},\\ 0.75 \\text{ bolted (thin)}\\end{aligned}"
+        },
+        {
+          "text": "spaced, thin: F_cE = 0.822·K_x·E_min'/(l_t/t)², K_x = 2.5 for e ≤ l_t/20, 3 for e ≤ l_t/10",
+          "latex": "\\text{spaced, thin: } F_{cE} = \\frac{0.822K_xE_{min}'}{(l_t/t)^2},\\quad K_x = \\begin{cases}2.5 & e \\le l_t/20\\\\ 3 & e \\le l_t/10\\end{cases}"
+        },
+        {
+          "text": "P_r = F_c*·C_P·n·t·d, built-up: at least that of the separate layers",
+          "latex": "P_r = F_c^* C_P\\,n t d"
+        },
+        {
+          "text": "end block: P_b = K_S·t·d, K_S = 9.55, 8.14, 6.73, 5.32·(l_t/t - 11) ≤ 468, 399, 330, 261 psi for A to D",
+          "latex": "\\begin{aligned}P_b &= K_S\\,t d,\\quad K_S = k(l_t/t - 11) \\le K_{max}\\\\ k &= 9.55,\\ 8.14,\\ 6.73,\\ 5.32 \\text{ (A to D)}\\\\ K_{max} &= 468,\\ 399,\\ 330,\\ 261\\ \\text{psi}\\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "All layers are alike, run over the full length and carry the force in the middle of the section.",
+        "For layers of different wood, give the values of the weakest one."
+      ],
+      "limitations": [
+        "Follows NDS 2024 with its errata to September 2026. Take loads and design values from one method, ASD or LRFD, and never mix them.",
+        "Nails or bolts must meet the lengths, spacings and edge distances of 15.3.3 or 15.3.4; this is not checked.",
+        "Built-up columns may reach l/d = 75 while they are being erected; that case is not covered.",
+        "The holes of split rings and bolts, bearing at the ends and bending are not checked.",
+        "For a spaced column the effective length may not be taken below the real one."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "15.2, 15.3",
+          "url": "https://awc.org/resources/2024-nds/",
+          "note": "Spaced and built-up columns, with the factor K_x that the errata of 2026 put back into the equation. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6703",
+        "mechanical/J-6704",
+        "mechanical/J-7505",
+        "mechanical/J-6601"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 17,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 8,
+          "published": 1,
+          "reject": 7
+        },
+        "file": "validation/mechanical/J-6707.yaml"
+      },
+      "name_zh": "美标组合木柱、分肢木柱（NDS）",
+      "keywords": [
+        "built-up column",
+        "spaced column",
+        "multi-ply studs",
+        "column stability factor",
+        "Kf",
+        "end block",
+        "split ring",
+        "king stud",
+        "jack stud",
+        "组合柱",
+        "拼合柱",
+        "分肢柱",
+        "多层墙骨柱",
+        "稳定系数",
+        "端部填块",
+        "NDS",
+        "NDS 2024",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "built-up column nailed 2x6",
+        "3-ply 2x6 post capacity",
+        "multi-ply stud column",
+        "spaced column NDS chapter 15",
+        "column stability factor Kf 0.6",
+        "美标 组合柱 钉连接"
+      ],
+      "group": "timber-nds",
+      "slug": "j-6707-nds-built-up-columns",
+      "guidance": "Sheathing that braces the thin direction makes K_f irrelevant, so a multi-ply stud in a wall is governed by its wide face. A free-standing nailed post loses 40 % of its stability factor in the thin direction; bolts, or one solid piece, do better.",
+      "updated": "2026-12-26T04:25:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-6707-V1"
+    },
+    {
+      "id": "mechanical/J-6708",
+      "name": "Prefabricated wood I-joist (NDS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending, shear, reaction and deflection with shear deformation of a simply supported prefabricated wood I-joist, from the design values of its maker, with the stability of an unbraced flange.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span between the centres of the bearings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "line_load",
+          "description": "Whole even load on the joist.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "live_load",
+          "description": "Part of it that is live load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_L",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no separate live load",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_{L}"
+        },
+        {
+          "name": "moment_resistance",
+          "description": "Reference design moment from the maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_r",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_r"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Reference design shear from the maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "reaction_resistance",
+          "description": "Design reaction for the bearing length and stiffeners, from the maker, with the factors that the maker allows.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_r'",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_r'"
+        },
+        {
+          "name": "bending_stiffness",
+          "description": "Bending stiffness from the maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "EI",
+          "unit": "kN*m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m**2"
+          },
+          "symbol_latex": "EI"
+        },
+        {
+          "name": "shear_coefficient",
+          "description": "Shear deflection coefficient K from the maker, for a deflection of w·L²/K.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "factor",
+          "description": "Product of the other factors. ASD: C_D·C_M·C_t with C_D of 1.6 at most. LRFD: 3.32·0.65·λ·C_M·C_t.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ASD, ten-year load, dry and not hot",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{a}"
+        },
+        {
+          "name": "brace_spacing",
+          "description": "Distance between the braces of the compression flange. Leave out for a flange that is held along its length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_e",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_e"
+        },
+        {
+          "name": "flange_width",
+          "description": "Unbraced flange: its width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_strength",
+          "description": "Unbraced flange: compression design value without C_P.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_c*",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_c^*"
+        },
+        {
+          "name": "flange_modulus",
+          "description": "Unbraced flange: modulus for stability.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_min'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{min}'"
+        },
+        {
+          "name": "flange",
+          "description": "Unbraced flange: sawn, or composite for structural composite lumber.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "composite",
+            "sawn"
+          ],
+          "default": {
+            "value": "composite",
+            "reason": "laminated veneer lumber"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "moment",
+          "description": "Moment at midspan.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "design_moment",
+          "description": "Design moment with all factors.",
+          "unit": "kN*m",
+          "symbol": "M_r'",
+          "symbol_latex": "M_r'"
+        },
+        {
+          "name": "shear",
+          "description": "Shear force and reaction at the bearing.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "design_shear",
+          "description": "Design shear with the factors.",
+          "unit": "kN",
+          "symbol": "V_r'",
+          "symbol_latex": "V_r'"
+        },
+        {
+          "name": "beam_factor",
+          "description": "Stability factor of the joist.",
+          "unit": "1",
+          "symbol": "C_L",
+          "symbol_latex": "C_L"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection under the whole load.",
+          "unit": "mm",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        },
+        {
+          "name": "live_deflection",
+          "description": "Deflection under the live load.",
+          "unit": "mm",
+          "symbol": "Δ_L",
+          "symbol_latex": "\\Delta_L"
+        },
+        {
+          "name": "shear_share",
+          "description": "Part of the deflection that comes from shear.",
+          "unit": "1",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "span_ratio",
+          "description": "Span over the whole deflection.",
+          "unit": "1",
+          "symbol": "L/Δ",
+          "symbol_latex": "L/\\Delta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "M = w·L²/8 ≤ M_r·k_a·C_L, V = w·L/2 ≤ V_r·k_a",
+          "latex": "M = \\frac{wL^2}{8} \\le M_r k_a C_L,\\quad V = \\frac{wL}{2} \\le V_r k_a"
+        },
+        {
+          "text": "C_L = C_P of the flange as a column: F_cE = 0.822·E_min'/(l_e/b_f)²",
+          "latex": "C_L = C_P(\\text{flange}),\\quad F_{cE} = \\frac{0.822E_{min}'}{(l_e/b_f)^2}"
+        },
+        {
+          "text": "Δ = 5·w·L⁴/(384·EI) + w·L²/K",
+          "latex": "\\Delta = \\frac{5wL^4}{384\\,EI} + \\frac{wL^2}{K}"
+        }
+      ],
+      "assumptions": [
+        "The load acts on the top flange, and the joist is held against turning at its bearings.",
+        "The repetitive member factor is 1.0, as the code sets it for I-joists."
+      ],
+      "limitations": [
+        "Follows NDS 2024 with its errata to September 2026. Take loads and design values from one method, ASD or LRFD, and never mix them.",
+        "The design values come from the maker. Some makers write the shear deflection in another form; turn it into K first.",
+        "The shear force counts in full; the reduction near a support may not be used for I-joists.",
+        "Web holes, stiffeners, loads from walls above and continuous spans are not covered. Flanges may not be notched.",
+        "For the limits on deflection and its growth with time use J-9204."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "7.3, 7.4.5, 7.4.7",
+          "url": "https://awc.org/resources/2024-nds/",
+          "note": "Adjustment, lateral stability, deflection and shear of prefabricated wood I-joists. Read from a public full-text copy."
+        },
+        {
+          "title": "ESR-1336, Joint Evaluation Report, BCI Prefabricated Wood I-Joists",
+          "license_status": "method_cited",
+          "publisher": "ICC Evaluation Service",
+          "year": 2023,
+          "section": "4.11, Table 2",
+          "url": "https://www.icc-es.org/wp-content/uploads/report-directory/ESR-1336.pdf",
+          "note": "Deflection with the shear stiffness coefficient K. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6701",
+        "mechanical/J-9204",
+        "mechanical/J-6002",
+        "mechanical/J-9202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/J-6708.yaml"
+      },
+      "name_zh": "美标木工字搁栅（NDS）",
+      "keywords": [
+        "I-joist",
+        "TJI",
+        "BCI",
+        "engineered joist",
+        "shear deflection",
+        "floor joist",
+        "web",
+        "flange bracing",
+        "木工字搁栅",
+        "工字梁",
+        "工程木",
+        "剪切变形",
+        "楼盖搁栅",
+        "受压翼缘",
+        "NDS",
+        "NDS 2024",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "wood I-joist design",
+        "TJI joist span check",
+        "I-joist deflection shear coefficient K",
+        "BCI joist",
+        "unbraced I-joist flange",
+        "engineered wood joist",
+        "美标 木工字搁栅 挠度"
+      ],
+      "group": "timber-nds",
+      "slug": "j-6708-nds-wood-i-joist",
+      "guidance": "Deflection nearly always governs a floor of I-joists. Stay well under the usual L/360 for live load if the floor should feel stiff. Brace the top flange with the subfloor before you load it; without braces the flange buckles sideways at a small part of its strength.",
+      "updated": "2026-12-26T04:25:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-6708-V1"
+    },
+    {
       "id": "mechanical/J-7001",
       "name": "Single step joint of a timber truss (GB 50005)",
       "version": "1.0.0",
@@ -746482,6 +747808,521 @@
       "featured_case": "J-7504-V1"
     },
     {
+      "id": "mechanical/J-7505",
+      "name": "Split ring and shear plate connectors (NDS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design value of split ring or shear plate connectors in wood at any angle to the grain, in side grain or a cut end, with the factors for edge, end distance and spacing, lag screws and steel side plates.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "connector",
+          "description": "Connector: split ring of 2 1/2 in or 4 in, shear plate of 2 5/8 in, or of 4 in with a bolt of 3/4 in or 7/8 in.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "split_ring_2_5",
+            "split_ring_4",
+            "shear_plate_2_625",
+            "shear_plate_4_bolt_3_4",
+            "shear_plate_4_bolt_7_8"
+          ]
+        },
+        {
+          "name": "parallel_value",
+          "description": "Reference design value along the grain for the group, thickness and faces of the member, Table 13.2A or 13.2B.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "cross_value",
+          "description": "Reference design value across the grain from the same line of the table.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "species_group",
+          "description": "Group of the wood. A: G from 0.60, B: from 0.49, C: from 0.42, D: below.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "name": "factor",
+          "description": "Product of the other factors. ASD: C_D·C_M·C_t with C_D of 1.6 at most. LRFD: 3.32·0.65·λ·C_M·C_t.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ASD, ten-year load, dry and not hot",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{a}"
+        },
+        {
+          "name": "angle",
+          "description": "Side grain: angle between the force and the grain. Cut end: angle between the force and the axis of the cut.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "force along the grain",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "cut_angle",
+          "description": "Angle between the surface and the grain. 0: side grain. 90: square end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "side grain",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "side_plate",
+          "description": "Side members of wood or steel.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "wood",
+            "steel"
+          ],
+          "default": {
+            "value": "wood",
+            "reason": "wood on wood"
+          }
+        },
+        {
+          "name": "penetration",
+          "description": "Lag screws in place of bolts: penetration into the main member in shank diameters.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p/D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "p/D"
+        },
+        {
+          "name": "unloaded_edge",
+          "description": "Side grain: distance to the edge that the force does not push on.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_u",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{u}"
+        },
+        {
+          "name": "loaded_edge",
+          "description": "Side grain: distance to the edge that the force pushes on.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_l"
+        },
+        {
+          "name": "end_distance",
+          "description": "Side grain: distance to the end of the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{e}"
+        },
+        {
+          "name": "member",
+          "description": "Member with the end distance in tension or compression.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "tension",
+            "compression"
+          ],
+          "default": {
+            "value": "tension",
+            "reason": "the stricter one"
+          }
+        },
+        {
+          "name": "spacing",
+          "description": "Side grain: distance between connectors, centre to centre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "spacing_angle",
+          "description": "Angle between the line of the connectors and the grain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "connectors in a row along the grain",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "end_grain_factor",
+          "description": "Cut end: geometry factor from 13.3.3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_Δe",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "full distances",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{\\Delta e}"
+        },
+        {
+          "name": "connectors",
+          "description": "Number of connectors.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "one connector",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "group_factor",
+          "description": "Group action factor for connectors in a row.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "one connector in a row",
+            "unit": "1"
+          },
+          "symbol_latex": "C_g"
+        },
+        {
+          "name": "force",
+          "description": "Force on the connection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "capacity only",
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "design_value",
+          "description": "Design value of all connectors.",
+          "unit": "kN",
+          "symbol": "N_r",
+          "symbol_latex": "N_r"
+        },
+        {
+          "name": "unit_value",
+          "description": "Design value of one connector at this angle.",
+          "unit": "kN",
+          "symbol": "N'",
+          "symbol_latex": "N'"
+        },
+        {
+          "name": "parallel_strength",
+          "description": "Design value along the grain.",
+          "unit": "kN",
+          "symbol": "P'",
+          "symbol_latex": "P'"
+        },
+        {
+          "name": "cross_strength",
+          "description": "Design value across the grain.",
+          "unit": "kN",
+          "symbol": "Q'",
+          "symbol_latex": "Q'"
+        },
+        {
+          "name": "parallel_geometry",
+          "description": "Geometry factor for the part along the grain.",
+          "unit": "1",
+          "symbol": "C_Δp",
+          "symbol_latex": "C_{\\Delta p}"
+        },
+        {
+          "name": "cross_geometry",
+          "description": "Geometry factor for the part across the grain.",
+          "unit": "1",
+          "symbol": "C_Δq",
+          "symbol_latex": "C_{\\Delta q}"
+        },
+        {
+          "name": "full_spacing",
+          "description": "Spacing in this direction for a geometry factor of 1. 0 for a cut end.",
+          "unit": "mm",
+          "symbol": "S_β",
+          "symbol_latex": "S_{\\beta}"
+        },
+        {
+          "name": "depth_factor",
+          "description": "Factor for the penetration of lag screws.",
+          "unit": "1",
+          "symbol": "C_d",
+          "symbol_latex": "C_{d}"
+        },
+        {
+          "name": "plate_factor",
+          "description": "Factor for steel side plates.",
+          "unit": "1",
+          "symbol": "C_st",
+          "symbol_latex": "C_{st}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P' = P·k_a·C_d·C_st·C_Δp, Q' = Q·k_a·C_d·C_Δq",
+          "latex": "P' = Pk_aC_dC_{st}C_{\\Delta p},\\quad Q' = Qk_aC_dC_{\\Delta q}"
+        },
+        {
+          "text": "N' = P'·Q'/(P'·sin²θ + Q'·cos²θ)",
+          "latex": "N' = \\frac{P'Q'}{P'\\sin^2\\theta + Q'\\cos^2\\theta}"
+        },
+        {
+          "text": "cut end: Q_90 = 0.6·Q', P_α = P'·Q_90/(P'·sin²α + Q_90·cos²α), Q_α = Q'·Q_90/(Q'·sin²α + Q_90·cos²α)",
+          "latex": "\\begin{aligned}Q_{90} &= 0.6Q',\\quad P_\\alpha = \\frac{P'Q_{90}}{P'\\sin^2\\alpha + Q_{90}\\cos^2\\alpha}\\\\ Q_\\alpha &= \\frac{Q'Q_{90}}{Q'\\sin^2\\alpha + Q_{90}\\cos^2\\alpha}\\end{aligned}"
+        },
+        {
+          "text": "cut end: N' = P_α·Q_α/(P_α·sin²θ + Q_α·cos²θ)",
+          "latex": "\\text{cut end: } N' = \\frac{P_\\alpha Q_\\alpha}{P_\\alpha\\sin^2\\theta + Q_\\alpha\\cos^2\\theta}"
+        },
+        {
+          "text": "S_β = S_A·S_B/√(S_A²·sin²β + S_B²·cos²β)",
+          "latex": "S_\\beta = \\frac{S_AS_B}{\\sqrt{S_A^2\\sin^2\\beta + S_B^2\\cos^2\\beta}}"
+        },
+        {
+          "text": "C_Δ: smallest factor for edges, end and spacing, linear between its lowest distance and the full one",
+          "latex": "C_\\Delta = \\min(\\text{edges, end, spacing}),\\ \\text{linear between the limits}"
+        },
+        {
+          "text": "shear plates: P' and N' ≤ 2900 lb (2 5/8 in), 4400 lb (3/4 in bolt), 6000 lb (7/8 in bolt)",
+          "latex": "\\text{shear plates: } P', N' \\le 2900,\\ 4400,\\ 6000\\ \\text{lb}"
+        },
+        {
+          "text": "N_r = n·C_g·N'",
+          "latex": "N_r = nC_gN'"
+        }
+      ],
+      "assumptions": [
+        "Distances that you leave out are large enough for a factor of 1.",
+        "The smallest geometry factor of any connector in the group counts for all of them."
+      ],
+      "limitations": [
+        "Follows NDS 2024 with its errata to September 2026. The specific gravity comes from Table 12.3.3A with the 2026 addenda, for example 0.55 southern pine, 0.50 Douglas fir-larch, 0.43 hem-fir, 0.42 spruce-pine-fir.",
+        "The tables of reference values are not in this calculation. Between the thicknesses of the table, interpolate P and Q.",
+        "The limits for shear plates are ASD values for the steel; for LRFD check the bolt and the plate as steel.",
+        "For a cut end the geometry factor comes from 13.3.3 by hand, and the shear in the member needs its own check.",
+        "The bolt holes, the net section and tear-out of the wood are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "13.2, 13.3, Tables 13.2.3, 13.2.4, 13.3, 13.3.2.2",
+          "url": "https://awc.org/resources/2024-nds/",
+          "note": "Adjusted design values, load at an angle to the grain, end grain and geometry factors. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-7501",
+        "mechanical/J-7504",
+        "mechanical/J-7506",
+        "mechanical/J-6707"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 24,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 16,
+          "reject": 6
+        },
+        "file": "validation/mechanical/J-7505.yaml"
+      },
+      "name_zh": "美标裂环、剪板连接件（NDS）",
+      "keywords": [
+        "split ring",
+        "shear plate",
+        "timber connector",
+        "geometry factor",
+        "end grain",
+        "load at an angle to grain",
+        "truss joint",
+        "lag screw penetration",
+        "裂环",
+        "剪板",
+        "连接件",
+        "端距",
+        "边距",
+        "端部木纹",
+        "桁架节点",
+        "NDS",
+        "NDS 2024",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "split ring connector capacity",
+        "shear plate connector wood",
+        "4 inch split ring",
+        "geometry factor split ring end distance",
+        "timber truss ring connector",
+        "connector in end grain",
+        "美标 裂环 剪板 连接"
+      ],
+      "group": "timber-joints-nds",
+      "slug": "j-7505-nds-split-ring-connectors",
+      "guidance": "End distance costs the most: at the lowest value a joint keeps 63 % of its strength, and close spacing halves it. Lengthen the member past the last ring before you add another one.",
+      "updated": "2026-12-26T04:25:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-7505-V1"
+    },
+    {
       "id": "mechanical/J-7506",
       "name": "Net section, row and group tear-out of wood (NDS)",
       "version": "1.0.0",
@@ -752456,6 +754297,432 @@
       "featured_case": "J-8207-V1"
     },
     {
+      "id": "mechanical/J-8208",
+      "name": "Cross-laminated timber shear wall (SDPWS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear strength, drift, hold-down force and number of edge connectors of a platform-framed cross-laminated timber shear wall with the prescribed nailed angle connectors, for wind or earthquake.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "What the force comes from.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "wind",
+            "seismic"
+          ]
+        },
+        {
+          "name": "method",
+          "description": "Design method of the force.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ASD",
+            "LRFD"
+          ],
+          "default": {
+            "value": "ASD",
+            "reason": "allowable stress design"
+          }
+        },
+        {
+          "name": "height",
+          "description": "Height of the panels.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "panel_length",
+          "description": "Length of one panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b_s"
+        },
+        {
+          "name": "panels",
+          "description": "Number of equal panels side by side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "one panel",
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "connectors",
+          "description": "Angle connectors along the bottom of one panel on one face. The top has the same number.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "faces",
+          "description": "Faces of the panel with connectors.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "one",
+            "both"
+          ],
+          "default": {
+            "value": "one",
+            "reason": "one face"
+          }
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the panels.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "gravity",
+          "description": "Specific gravity of the panels. Below 0.42 it lowers the strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.35,
+            "hard_min_exclusive": false,
+            "hard_max": 0.73,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.42,
+            "reason": "spruce-pine-fir, no reduction",
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "force",
+          "description": "Shear force on the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "capacity only",
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "arm",
+          "description": "Distance between the tie-down and the centre of the compression zone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "bending_stiffness",
+          "description": "Bending stiffness of one panel in its plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "EI",
+          "unit": "kN*m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m**2"
+          },
+          "symbol_latex": "EI"
+        },
+        {
+          "name": "shear_stiffness",
+          "description": "Shear stiffness of the panels in their plane, per length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "GA",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "\\mathrm{GA}"
+        },
+        {
+          "name": "anchor_slip",
+          "description": "Vertical give of the tie-down and of the compression end under the force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "stiff tie-down",
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "design_shear",
+          "description": "Shear strength of the wall.",
+          "unit": "kN",
+          "symbol": "V_r",
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "unit_strength",
+          "description": "Shear strength per length.",
+          "unit": "kN/m",
+          "symbol": "ν_r",
+          "symbol_latex": "\\nu_r"
+        },
+        {
+          "name": "nominal_shear",
+          "description": "Nominal unit shear capacity.",
+          "unit": "kN/m",
+          "symbol": "ν_s",
+          "symbol_latex": "\\nu_s"
+        },
+        {
+          "name": "gravity_factor",
+          "description": "Factor for the specific gravity.",
+          "unit": "1",
+          "symbol": "C_G",
+          "symbol_latex": "C_{G}"
+        },
+        {
+          "name": "aspect_ratio",
+          "description": "Height over length of a panel.",
+          "unit": "1",
+          "symbol": "h/b_s",
+          "symbol_latex": "h/b_s"
+        },
+        {
+          "name": "edge_connectors",
+          "description": "Plate connectors on each vertical joint and face. 0 for one panel.",
+          "unit": "1",
+          "symbol": "n_v",
+          "symbol_latex": "n_{v}"
+        },
+        {
+          "name": "hold_down",
+          "description": "Uplift for the design of the tie-down at the shear strength, before dead load.",
+          "unit": "kN",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "drift",
+          "description": "Drift under the force. Without EI and GA it holds the slip and the turning only.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "panel_part",
+          "description": "Drift from bending and shear of the panels.",
+          "unit": "mm",
+          "symbol": "δ_p",
+          "symbol_latex": "\\delta_p"
+        },
+        {
+          "name": "nail_part",
+          "description": "Drift from slip of the nails.",
+          "unit": "mm",
+          "symbol": "δ_n",
+          "symbol_latex": "\\delta_n"
+        },
+        {
+          "name": "rotation_part",
+          "description": "Drift from the give of the tie-down.",
+          "unit": "mm",
+          "symbol": "δ_a",
+          "symbol_latex": "\\delta_{a}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ν_s = n·(2605 lb/b_s)·C_G for each face, C_G = 1 for G ≥ 0.42, 0.86 at G = 0.35",
+          "latex": "\\nu_s = n\\,\\frac{2605\\ \\text{lb}}{b_s}\\,C_G\\ \\text{per face},\\quad C_G = 1 - 2\\,(0.42 - G) \\le 1"
+        },
+        {
+          "text": "ν_r = ν_s/2.8 (seismic, ASD), 0.5·ν_s (seismic, LRFD), ν_s/2 (wind, ASD), 0.8·ν_s (wind, LRFD)",
+          "latex": "\\begin{aligned}\\nu_r &= \\nu_s/2.8 \\text{ or } 0.5\\,\\nu_s \\text{ (seismic: ASD, LRFD)}\\\\ \\nu_r &= \\nu_s/2 \\text{ or } 0.8\\,\\nu_s \\text{ (wind: ASD, LRFD)}\\end{aligned}"
+        },
+        {
+          "text": "V_r = ν_r·m·b_s, T = k·V_r·h/z, k = 2 (seismic), 1.5 (wind)",
+          "latex": "V_r = \\nu_r m b_s,\\quad T = \\frac{kV_rh}{z},\\quad k = 2 \\text{ (seismic)},\\ 1.5 \\text{ (wind)}"
+        },
+        {
+          "text": "n_v = n·h/b_s, rounded up",
+          "latex": "n_v = \\lceil n\\,h/b_s\\rceil"
+        },
+        {
+          "text": "δ = ν·b_s·h³/(3·EI) + ν·h/GA + 3·Δ_n + 2·Δ_n·h/b_s + Δ_a·h/(m·b_s)",
+          "latex": "\\begin{aligned}\\delta &= \\frac{\\nu b_s h^3}{3EI} + \\frac{\\nu h}{GA} + 3\\Delta_n\\\\ &\\quad + 2\\Delta_n\\frac{h}{b_s} + \\Delta_a\\frac{h}{m b_s}\\end{aligned}"
+        },
+        {
+          "text": "Δ_n = V_nail/6700 lb/in, 8 nails in each connector; the term with h/b_s is 0 for one panel",
+          "latex": "\\Delta_n = \\frac{V_{nail}}{6700\\ \\text{lb/in}},\\quad V_{nail} = \\frac{V}{8nm}\\ \\text{per face}"
+        }
+      ],
+      "assumptions": [
+        "The connectors, their eight nails of 16d and their bolts are those that B.3.2 and B.3.3 prescribe.",
+        "Without arm the tie-down force uses the whole length of the wall; the real arm is shorter, so give it for the design.",
+        "The wall is one storey high within a platform frame and has a tie-down at each end."
+      ],
+      "limitations": [
+        "Follows SDPWS 2027. Take the force from the same load type and method, ASD or LRFD, as the strength.",
+        "The dead load is not taken off the tie-down force, and the force from the storeys above comes on top.",
+        "Walls with openings and connectors of other makes are not covered.",
+        "The higher earthquake factors for walls of narrow panels only need h/b_s of 3.5 or more in every panel.",
+        "The compression zone, the panel itself and the floor joints need their own check, and tie-downs may give 0.185 in at most in each storey."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC SDPWS-2027, Special Design Provisions for Wind and Seismic",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2027,
+          "section": "4.1.4, 4.6, Appendix B",
+          "url": "https://awc.org/resources/2027-sdpws/",
+          "note": "Shear capacities, connectors, tie-downs and deflection of cross-laminated timber shear walls. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-8204",
+        "mechanical/J-8207",
+        "mechanical/J-8302",
+        "mechanical/J-8301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 16,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "published": 3,
+          "reject": 7
+        },
+        "file": "validation/mechanical/J-8208.yaml"
+      },
+      "name_zh": "美标正交胶合木剪力墙（SDPWS）",
+      "keywords": [
+        "CLT",
+        "cross-laminated timber",
+        "mass timber",
+        "shear wall",
+        "angle connector",
+        "aspect ratio",
+        "hold-down",
+        "drift",
+        "正交胶合木",
+        "剪力墙",
+        "角件",
+        "抗拔",
+        "层间位移",
+        "重木结构",
+        "SDPWS",
+        "SDPWS 2027",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "美国木结构",
+        "CLT shear wall design",
+        "SDPWS appendix B",
+        "mass timber shear wall",
+        "CLT angle connector 2605 lb",
+        "CLT wall hold-down",
+        "CLT wall drift",
+        "美标 CLT 剪力墙"
+      ],
+      "group": "timber-systems-us",
+      "slug": "j-8208-sdpws-clt-shear-wall",
+      "guidance": "The nailed angles set the strength, so add connectors rather than thickness. The tie-down is designed for more than the strength of the angles, so that the nails yield first. Every connector you add therefore raises the tie-down force as well.",
+      "updated": "2026-12-26T04:25:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-8208-V1"
+    },
+    {
       "id": "mechanical/J-8301",
       "name": "Cross-laminated timber in bending (GB 50005)",
       "version": "1.0.0",
@@ -756056,7 +758323,7 @@
       "group": "timber-systems",
       "slug": "j-9102-timber-seismic-check",
       "guidance": "An earthquake is short and rare, so the resistance may be divided by 0.8 to 0.9. Do not also raise the strength of wood for short loads unless the table asks for it, as it does with 1.25 for nailed walls and floors.",
-      "updated": "2026-12-26T04:21:51+00:00",
+      "updated": "2026-12-26T04:23:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -756827,6 +759094,244 @@
         }
       ],
       "featured_case": "J-9202-V1"
+    },
+    {
+      "id": "mechanical/J-9204",
+      "name": "Long-term deflection of wood members (NDS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Total deflection of a wood member with creep under the long-term load, by product and moisture, compared with a limit such as L/240.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "long_deflection",
+          "description": "Immediate deflection under the long-term part of the load, such as dead load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δ_LT",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta_{LT}"
+        },
+        {
+          "name": "short_deflection",
+          "description": "Deflection under the short-term or normal part of the load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δ_ST",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta_{ST}"
+        },
+        {
+          "name": "product",
+          "description": "seasoned_lumber: lumber that was dry when it was built in. wood_panels: wood structural panels.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "seasoned_lumber",
+            "unseasoned_lumber",
+            "glulam",
+            "i_joist",
+            "composite_lumber",
+            "wood_panels",
+            "clt"
+          ]
+        },
+        {
+          "name": "moisture",
+          "description": "dry or wet service. Unseasoned lumber has one factor for both.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "dry",
+            "wet"
+          ],
+          "default": {
+            "value": "dry",
+            "reason": "inside a building"
+          }
+        },
+        {
+          "name": "span",
+          "description": "Span. Needed for the comparison with a limit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "limit_ratio",
+          "description": "Span over the largest deflection that you accept.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L/Δ_max",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 240.0,
+            "reason": "common limit for the total load",
+            "unit": "1"
+          },
+          "symbol_latex": "L/\\Delta_{max}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_deflection",
+          "description": "Deflection with creep.",
+          "unit": "mm",
+          "symbol": "Δ_T",
+          "symbol_latex": "\\Delta_{T}"
+        },
+        {
+          "name": "creep_factor",
+          "description": "Factor on the long-term part.",
+          "unit": "1",
+          "symbol": "K_cr",
+          "symbol_latex": "K_{cr}"
+        },
+        {
+          "name": "immediate_deflection",
+          "description": "Deflection without creep.",
+          "unit": "mm",
+          "symbol": "Δ_i",
+          "symbol_latex": "\\Delta_i"
+        },
+        {
+          "name": "allowed_deflection",
+          "description": "Largest deflection that you accept. 0 without a span.",
+          "unit": "mm",
+          "symbol": "Δ_max",
+          "symbol_latex": "\\Delta_{max}"
+        },
+        {
+          "name": "utilization",
+          "description": "Deflection with creep over the limit. 0 without a span.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Δ_T = K_cr·Δ_LT + Δ_ST",
+          "latex": "\\Delta_T = K_{cr}\\Delta_{LT} + \\Delta_{ST}"
+        },
+        {
+          "text": "K_cr = 1.5: seasoned lumber, glulam, I-joists and composite lumber in dry service",
+          "latex": "K_{cr} = 1.5:\\ \\text{dry service}"
+        },
+        {
+          "text": "K_cr = 2: wet glulam, dry wood panels, unseasoned lumber, wet lumber, CLT in dry service",
+          "latex": "K_{cr} = 2:\\ \\text{wet glulam and lumber, unseasoned lumber, panels, dry CLT}"
+        },
+        {
+          "text": "U = Δ_T/(L/n)",
+          "latex": "U = \\frac{\\Delta_T}{L/n}"
+        }
+      ],
+      "assumptions": [
+        "Both deflections come from an elastic calculation with the average modulus of elasticity and the shear deformation where it matters."
+      ],
+      "limitations": [
+        "Follows NDS 2024 with its errata to September 2026. Take loads and design values from one method, ASD or LRFD, and never mix them.",
+        "The NDS sets no limits on deflection; take them from the building code or from the owner. The value of 240 is only a common choice.",
+        "Slip in the connections and drying shrinkage come on top.",
+        "Camber may be taken off the deflection by hand."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "3.5.2",
+          "url": "https://awc.org/resources/2024-nds/",
+          "note": "Long-term loading and the time dependent deformation factor. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6701",
+        "mechanical/J-6708",
+        "mechanical/J-6706",
+        "mechanical/J-6410"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 10,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-9204.yaml"
+      },
+      "name_zh": "美标木构件长期挠度（NDS）",
+      "keywords": [
+        "creep",
+        "long-term deflection",
+        "Kcr",
+        "time dependent deformation",
+        "deflection limit",
+        "L/240",
+        "L/360",
+        "徐变",
+        "长期挠度",
+        "蠕变系数",
+        "挠度限值",
+        "NDS",
+        "NDS 2024",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "creep factor Kcr wood",
+        "NDS total deflection dead load 1.5",
+        "long term deflection glulam",
+        "wood beam creep",
+        "floor sag over time",
+        "美标 木梁 徐变 挠度"
+      ],
+      "group": "timber-nds",
+      "slug": "j-9204-nds-long-term-deflection",
+      "guidance": "Creep adds half of the dead load deflection in dry lumber and doubles it in green lumber. For a beam under a brittle wall or over a door, check the part that comes after the wall is built, not only the total.",
+      "updated": "2026-12-26T04:25:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-9204-V1"
     },
     {
       "id": "mechanical/K-1001",
@@ -1123250,7 +1125755,7 @@
           "description": "Flow when the weakest pump is off.",
           "unit": "m**3/h",
           "symbol": "Q'",
-          "symbol_latex": "\\mathrm{Q'}"
+          "symbol_latex": "Q'"
         },
         {
           "name": "smallest_share",

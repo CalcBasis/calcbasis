@@ -750,3 +750,11 @@ def sdpws_factor(load: str, method: str) -> float:
     if load == "seismic":
         return 1.0 / 2.8 if method == "ASD" else 0.5
     return 0.5 if method == "ASD" else 0.8
+
+
+esr1336 = _read(
+    "ESR-1336, Joint Evaluation Report, BCI Prefabricated Wood I-Joists",
+    "ICC Evaluation Service",
+    2023,
+    "https://www.icc-es.org/wp-content/uploads/report-directory/ESR-1336.pdf",
+)

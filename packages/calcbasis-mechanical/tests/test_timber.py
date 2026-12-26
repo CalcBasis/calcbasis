@@ -437,3 +437,38 @@ def test_fds_strength_falls_with_time():
         _run("J-9013", time=f"{t} min", modulus_min="4000 MPa", **beam)["moment_strength"] for t in range(10, 121, 10)
     ]
     assert strengths == sorted(strengths, reverse=True)
+
+
+def test_nds_i_joist_deflection_matches_shear_flexible_beam():
+    # With a very stiff web the joist is a plain beam, and shear adds 8M/K.
+    joist = {"span": "5 m", "line_load": "2 kN/m", "moment_resistance": "20 kN*m", "shear_resistance": "20 kN"}
+    joist |= {"bending_stiffness": "600 kN*m**2"}
+    stiff = _run("J-6708", shear_coefficient="1e12 kN", **joist)
+    soft = _run("J-6708", shear_coefficient="3e4 kN", **joist)
+    assert stiff["deflection"] == pytest.approx(1e3 * 5 * 2 * 5**4 / (384 * 600), rel=1e-6)
+    assert soft["deflection"] - stiff["deflection"] == pytest.approx(1e3 * 8 * soft["moment"] / 3e4, rel=1e-6)
+
+
+def test_nds_built_up_column_with_braced_faces_equals_solid_column():
+    column = {"compressive_strength": "9 MPa", "modulus_min": "3500 MPa"}
+    built = _run(
+        "J-6707",
+        joint="nailed",
+        layers=3,
+        thickness="38.1 mm",
+        width="140 mm",
+        length_wide="3 m",
+        length_thin="0.1 m",
+        **column,
+    )
+    solid = _run(
+        "J-6703", depth="140 mm", width="114.3 mm", length_strong="3 m", length_weak="0.1 m", force="1 kN", **column
+    )
+    assert built["design_load"] == pytest.approx(solid["design_load"], rel=1e-9)
+
+
+def test_nds_connector_strength_is_smooth_at_zero_cut_angle():
+    ring = {"connector": "split_ring_4", "parallel_value": "23 kN", "cross_value": "16 kN", "species_group": "B"}
+    side = _run("J-7505", angle="35 deg", **ring)
+    cut = _run("J-7505", angle="35 deg", cut_angle="0.001 deg", **ring)
+    assert cut["unit_value"] == pytest.approx(side["unit_value"], rel=1e-6)

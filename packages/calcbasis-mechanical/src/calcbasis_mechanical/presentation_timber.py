@@ -685,6 +685,60 @@ TIMBER_SYMBOLS = {
     "A_o/A_w": r"A_o/A_w",
     "h/b": r"h/b",
     "L/W": r"L/W",
+    "d_c": r"d_{c}",
+    "φ_T": r"\varphi_{T}",
+    "φ_B": r"\varphi_{B}",
+    "l_c": r"l_{c}",
+    "l_w": r"l_{w}",
+    "l_t": r"l_{t}",
+    "l_3": r"l_{3}",
+    "C_c": r"C_{c}",
+    "C_I": r"C_{I}",
+    "Δ_H": r"\Delta_{H}",
+    "K_x": r"K_{x}",
+    "K_cr": r"K_{cr}",
+    "P_b": r"P_{b}",
+    "C_Pw": r"C_{Pw}",
+    "C_Pt": r"C_{Pt}",
+    "C_P1": r"C_{P1}",
+    "w_L": r"w_{L}",
+    "Δ_L": r"\Delta_{L}",
+    "Δ_LT": r"\Delta_{LT}",
+    "Δ_ST": r"\Delta_{ST}",
+    "Δ_T": r"\Delta_{T}",
+    "Δ_i": r"\Delta_{i}",
+    "Δ_max": r"\Delta_{max}",
+    "C_d": r"C_{d}",
+    "C_st": r"C_{st}",
+    "S_β": r"S_{\beta}",
+    "a_u": r"a_{u}",
+    "a_l": r"a_{l}",
+    "a_e": r"a_{e}",
+    "C_Δp": r"C_{\Delta p}",
+    "C_Δq": r"C_{\Delta q}",
+    "C_Δe": r"C_{\Delta e}",
+    "ν_s": r"\nu_{s}",
+    "b_s": r"b_{s}",
+    "C_G": r"C_{G}",
+    "n_v": r"n_{v}",
+    "δ_p": r"\delta_{p}",
+    "δ_n": r"\delta_{n}",
+    "F_r": r"F_{r}",
+    "F_rt'": r"F_{rt}'",
+    "E'": r"E'",
+    "M_r'": r"M_r'",
+    "V_r'": r"V_r'",
+    "R_r'": r"R_r'",
+    "L/Δ_max": r"L/\Delta_{max}",
+    "L/Δ": r"L/\Delta",
+    "l_w/d": r"l_w/d",
+    "l_t/d_t": r"l_t/d_t",
+    "p/D": r"p/D",
+    "N'": r"N'",
+    "P'": r"P'",
+    "Q'": r"Q'",
+    "h/b_s": r"h/b_s",
+    "Δ": r"\Delta",
 }
 
 TIMBER = {
@@ -2395,6 +2449,113 @@ TIMBER = {
             r"\begin{aligned}C_L&:\ \alpha = \frac{2.03 \cdot 1.2E_{min}b_f^2}{l_e d_f \cdot 2.85F_b}\\ C_P&:\ \alpha = \frac{2.03 \cdot 0.822E_{min}}{(l/d)^2 \cdot 2.58F_c}\end{aligned}",
             r"C = \frac{1+\alpha}{2c} - \sqrt{\left(\frac{1+\alpha}{2c}\right)^2 - \frac{\alpha}{c}}",
             r"\frac{N_t}{N_f} + \frac{M}{2.85F_b C_V S_f} \le 1,\quad \frac{M/S_f - N_t/A_f}{2.85F_b C_L} \le 1",
+        ],
+    },
+    "mechanical/J-6706": {
+        "group": "timber-nds",
+        "slug": "j-6706-nds-curved-tapered-glulam",
+        "featured_case": "J-6706-V1",
+        "guidance": (
+            "Radial tension often governs a curved beam, because plain wood carries very little across "
+            "the grain. A larger radius or screws across the layers help more than a higher grade. In a "
+            "tapered beam the worst section lies between the small end and midspan."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned}\text{curved: } f_r &= \frac{3M}{2R_m b d},\quad R_m = R + d/2\\ C_c &= 1 - 2000(t/R)^2\end{aligned}",
+            r"\begin{aligned}\text{ridge: } f_b &= (1 + 2.7\tan\varphi_T)\frac{6M}{bd_c^2}\\ f_r &= K_{rs}C_{rs}\frac{6M}{bd_c^2}\end{aligned}",
+            r"\begin{aligned}K_{rs} &= 0.29\frac{d_c}{R_m} + 0.32\tan^{1.2}\varphi_T\\ C_{rs} &= 0.27\ln(\tan\varphi_T) + 0.28\ln\frac{L}{l_c} - 0.8\frac{d_c}{R_m} + 1 \le 1\end{aligned}",
+            r"C_I = \frac{1}{\sqrt{1 + \left(\dfrac{F_b\tan\theta}{F_vC_{vr}}\right)^2 + \left(\dfrac{F_b\tan^2\theta}{F_{c\perp}'}\right)^2}}",
+            r"x = \frac{Ld_e}{2d_e + L\tan\theta}",
+            r"\begin{aligned}F_b' &= F_bC_c\min(C_V, C_L)\\ \text{compression taper: } F_b' &= F_b\min(C_V, C_IC_L)\\ \text{tension taper: } F_b' &= F_b\min(C_L, C_IC_V)\end{aligned}",
+            r"F_r = \min(F_{rt}', F_v'/3),\quad F_v' = 0.72F_v,\quad f_v = \frac{1.5\,wL}{2bd_e}",
+            r"\Delta_c = \frac{5wL^4}{32E'bd_q^3}",
+            r"\begin{aligned}\text{ridge: } d_q &= (d_e + d_c)(0.5 + 0.735\tan\varphi_T) - 1.41d_c\tan\varphi_B\\ \text{tapers: } d_q &= d_e(1 + kC_y),\ C_y = (d_c - d_e)/d_e\\ k &= 0.66\ (C_y \le 1),\ 0.62 \text{ (double)}\\ k &= 0.46\ (C_y \le 1.1),\ 0.43 \text{ (single)}\end{aligned}",
+            r"\Delta_H = \frac{2h\Delta_c}{L},\quad h = \frac{L}{2}\tan\varphi_T + \frac{d_e}{2} - \frac{d_c}{2}",
+        ],
+    },
+    "mechanical/J-6707": {
+        "group": "timber-nds",
+        "slug": "j-6707-nds-built-up-columns",
+        "featured_case": "J-6707-V1",
+        "guidance": (
+            "Sheathing that braces the thin direction makes K_f irrelevant, so a multi-ply stud in a wall "
+            "is governed by its wide face. A free-standing nailed post loses 40 % of its stability factor "
+            "in the thin direction; bolts, or one solid piece, do better."
+        ),
+        "formulas_latex": [
+            r"C_P = K_f\left(a - \sqrt{a^2 - \alpha/c}\right),\quad a = \frac{1 + \alpha}{2c},\quad \alpha = \frac{F_{cE}}{F_c^*}",
+            r"\begin{aligned}\text{built-up: } F_{cE} &= \frac{0.822E_{min}'}{(l/d)^2},\quad d_t = nt\\ K_f &= 1 \text{ (wide)},\ 0.6 \text{ nailed},\ 0.75 \text{ bolted (thin)}\end{aligned}",
+            r"\text{spaced, thin: } F_{cE} = \frac{0.822K_xE_{min}'}{(l_t/t)^2},\quad K_x = \begin{cases}2.5 & e \le l_t/20\\ 3 & e \le l_t/10\end{cases}",
+            r"P_r = F_c^* C_P\,n t d",
+            r"\begin{aligned}P_b &= K_S\,t d,\quad K_S = k(l_t/t - 11) \le K_{max}\\ k &= 9.55,\ 8.14,\ 6.73,\ 5.32 \text{ (A to D)}\\ K_{max} &= 468,\ 399,\ 330,\ 261\ \text{psi}\end{aligned}",
+        ],
+    },
+    "mechanical/J-6708": {
+        "group": "timber-nds",
+        "slug": "j-6708-nds-wood-i-joist",
+        "featured_case": "J-6708-V1",
+        "guidance": (
+            "Deflection nearly always governs a floor of I-joists. Stay well under the usual L/360 for "
+            "live load if the floor should feel stiff. Brace the top flange with the subfloor before you "
+            "load it; without braces the flange buckles sideways at a small part of its strength."
+        ),
+        "formulas_latex": [
+            r"M = \frac{wL^2}{8} \le M_r k_a C_L,\quad V = \frac{wL}{2} \le V_r k_a",
+            r"C_L = C_P(\text{flange}),\quad F_{cE} = \frac{0.822E_{min}'}{(l_e/b_f)^2}",
+            r"\Delta = \frac{5wL^4}{384\,EI} + \frac{wL^2}{K}",
+        ],
+    },
+    "mechanical/J-7505": {
+        "group": "timber-joints-nds",
+        "slug": "j-7505-nds-split-ring-connectors",
+        "featured_case": "J-7505-V1",
+        "guidance": (
+            "End distance costs the most: at the lowest value a joint keeps 63 % of its strength, and "
+            "close spacing halves it. Lengthen the member past the last ring before you add another one."
+        ),
+        "formulas_latex": [
+            r"P' = Pk_aC_dC_{st}C_{\Delta p},\quad Q' = Qk_aC_dC_{\Delta q}",
+            r"N' = \frac{P'Q'}{P'\sin^2\theta + Q'\cos^2\theta}",
+            r"\begin{aligned}Q_{90} &= 0.6Q',\quad P_\alpha = \frac{P'Q_{90}}{P'\sin^2\alpha + Q_{90}\cos^2\alpha}\\ Q_\alpha &= \frac{Q'Q_{90}}{Q'\sin^2\alpha + Q_{90}\cos^2\alpha}\end{aligned}",
+            r"\text{cut end: } N' = \frac{P_\alpha Q_\alpha}{P_\alpha\sin^2\theta + Q_\alpha\cos^2\theta}",
+            r"S_\beta = \frac{S_AS_B}{\sqrt{S_A^2\sin^2\beta + S_B^2\cos^2\beta}}",
+            r"C_\Delta = \min(\text{edges, end, spacing}),\ \text{linear between the limits}",
+            r"\text{shear plates: } P', N' \le 2900,\ 4400,\ 6000\ \text{lb}",
+            r"N_r = nC_gN'",
+        ],
+    },
+    "mechanical/J-8208": {
+        "group": "timber-systems-us",
+        "slug": "j-8208-sdpws-clt-shear-wall",
+        "featured_case": "J-8208-V1",
+        "guidance": (
+            "The nailed angles set the strength, so add connectors rather than thickness. The tie-down is "
+            "designed for more than the strength of the angles, so that the nails yield first. Every "
+            "connector you add therefore raises the tie-down force as well."
+        ),
+        "formulas_latex": [
+            r"\nu_s = n\,\frac{2605\ \text{lb}}{b_s}\,C_G\ \text{per face},\quad C_G = 1 - 2\,(0.42 - G) \le 1",
+            r"\begin{aligned}\nu_r &= \nu_s/2.8 \text{ or } 0.5\,\nu_s \text{ (seismic: ASD, LRFD)}\\ \nu_r &= \nu_s/2 \text{ or } 0.8\,\nu_s \text{ (wind: ASD, LRFD)}\end{aligned}",
+            r"V_r = \nu_r m b_s,\quad T = \frac{kV_rh}{z},\quad k = 2 \text{ (seismic)},\ 1.5 \text{ (wind)}",
+            r"n_v = \lceil n\,h/b_s\rceil",
+            r"\begin{aligned}\delta &= \frac{\nu b_s h^3}{3EI} + \frac{\nu h}{GA} + 3\Delta_n\\ &\quad + 2\Delta_n\frac{h}{b_s} + \Delta_a\frac{h}{m b_s}\end{aligned}",
+            r"\Delta_n = \frac{V_{nail}}{6700\ \text{lb/in}},\quad V_{nail} = \frac{V}{8nm}\ \text{per face}",
+        ],
+    },
+    "mechanical/J-9204": {
+        "group": "timber-nds",
+        "slug": "j-9204-nds-long-term-deflection",
+        "featured_case": "J-9204-V1",
+        "guidance": (
+            "Creep adds half of the dead load deflection in dry lumber and doubles it in green lumber. "
+            "For a beam under a brittle wall or over a door, check the part that comes after the wall is "
+            "built, not only the total."
+        ),
+        "formulas_latex": [
+            r"\Delta_T = K_{cr}\Delta_{LT} + \Delta_{ST}",
+            r"K_{cr} = 1.5:\ \text{dry service}",
+            r"K_{cr} = 2:\ \text{wet glulam and lumber, unseasoned lumber, panels, dry CLT}",
+            r"U = \frac{\Delta_T}{L/n}",
         ],
     },
 }
