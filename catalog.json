@@ -1485,7 +1485,7 @@
   },
   "counts": {
     "available": 5472,
-    "hosted": 695,
+    "hosted": 718,
     "planned": 0
   },
   "engine_changes": [
@@ -1169030,12 +1169030,13 @@
         "曲线系数",
         "pump curve equation",
         "polynomial head curve",
-        "水泵曲线方程"
+        "水泵曲线方程",
+        "水泵曲线 几个点 拟合成公式"
       ],
       "group": "machine-selection",
       "slug": "q-1201-pump-curve-fit",
       "guidance": "Use this to turn points read from a data sheet or a test into an equation for a program or a spreadsheet. For the operating point straight from the points use mechanical/P-341.",
-      "updated": "2026-12-24T17:45:45+00:00",
+      "updated": "2026-12-24T19:39:31+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1466844,6 +1466845,54 @@
       "featured_case": "U-1205-V1"
     },
     {
+      "id": "mechanical/U-1206",
+      "name": "Chemical equilibrium of a gas mixture with many reactions (Gibbs energy)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Composition of an ideal gas mixture at equilibrium for all reactions between its gases at once, by the smallest Gibbs energy, at a given temperature or adiabatic, with the heat and the carbon activity.",
+      "methods": [
+        "Smallest Gibbs energy, gas data of NASA/TP-2002-211556"
+      ],
+      "related": [
+        "mechanical/U-1203",
+        "mechanical/U-1201",
+        "mechanical/U-1105",
+        "mechanical/U-1212"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "多个反应同时平衡的气体组成（自由能最小化）",
+      "keywords": [
+        "simultaneous equilibrium",
+        "Gibbs energy minimization",
+        "multiple reaction equilibrium",
+        "equilibrium composition gas",
+        "adiabatic flame temperature with dissociation",
+        "syngas composition",
+        "Gibbs reactor",
+        "多反应平衡",
+        "吉布斯自由能最小化",
+        "平衡组成",
+        "同时平衡",
+        "合成气平衡组成",
+        "绝热平衡温度",
+        "equilibrium of several gas reactions at once",
+        "几个反应同时平衡 气体组成"
+      ],
+      "group": "reaction-stoichiometry",
+      "slug": "u-1206-simultaneous-gas-equilibrium",
+      "guidance": "Use this when more than one reaction runs, such as in reformers, gasifiers and burners. List every gas that may form, also with no feed. For one reaction mechanical/U-1203 is enough. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/U-1207",
       "name": "Water-gas shift: equilibrium composition and outlet temperature",
       "version": "1.0.0",
@@ -1467171,6 +1467220,55 @@
         }
       ],
       "featured_case": "U-1207-V1"
+    },
+    {
+      "id": "mechanical/U-1208",
+      "name": "Steam reforming of methane: equilibrium composition, methane slip and heat",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Gas behind a steam reformer from the steam to carbon ratio, temperature and pressure with reforming and shift at equilibrium or with an approach to it: methane slip, hydrogen yield, carbon activity and heat.",
+      "methods": [
+        "Equilibrium of reforming and shift, gas data of NASA/TP-2002-211556"
+      ],
+      "related": [
+        "mechanical/U-1207",
+        "mechanical/U-1212",
+        "mechanical/U-1201",
+        "mechanical/U-1105"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "甲烷蒸汽重整的平衡组成与残余甲烷",
+      "keywords": [
+        "steam methane reforming",
+        "reformer equilibrium",
+        "methane slip",
+        "steam to carbon ratio",
+        "approach to equilibrium",
+        "hydrogen production",
+        "synthesis gas",
+        "甲烷蒸汽重整",
+        "水碳比",
+        "甲烷转化率",
+        "残余甲烷",
+        "平衡温距",
+        "制氢",
+        "合成气",
+        "methane slip of a steam reformer from the steam to carbon ratio",
+        "蒸汽重整 水碳比 残余甲烷"
+      ],
+      "group": "reaction-stoichiometry",
+      "slug": "u-1208-steam-methane-reforming-equilibrium",
+      "guidance": "Use this for the outlet of primary reformers and pre-reformers. Raise the steam ratio or the temperature to lower the methane slip. For other gas mixtures use mechanical/U-1206. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/U-1210",
@@ -1470591,6 +1470689,54 @@
         }
       ],
       "featured_case": "U-2105-V1"
+    },
+    {
+      "id": "mechanical/U-2106",
+      "name": "Nonlinear fit of kinetics to many tests: rate constant, activation energy and order with confidence limits",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Rate constant, activation energy and order of a power law fitted at once by least squares to tests with different start concentrations, times and temperatures, with standard errors, confidence limits, correlation and the worst test.",
+      "methods": [
+        "Nonlinear least squares (own derivation)"
+      ],
+      "related": [
+        "mechanical/U-2101",
+        "mechanical/U-2102",
+        "mechanical/U-2002",
+        "mechanical/U-2103"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "多组数据的非线性动力学拟合与置信区间",
+      "keywords": [
+        "nonlinear regression kinetics",
+        "least squares rate constant",
+        "confidence interval activation energy",
+        "kinetic parameter estimation",
+        "fit reaction order",
+        "isothermal batch data fit",
+        "parameter correlation",
+        "非线性拟合",
+        "动力学参数估计",
+        "最小二乘法",
+        "置信区间",
+        "反应级数拟合",
+        "活化能拟合",
+        "fit rate constant activation energy and order together",
+        "拟合 反应级数 活化能 置信区间"
+      ],
+      "group": "reaction-kinetics",
+      "slug": "u-2106-nonlinear-kinetic-fit",
+      "guidance": "Use this when tests at several temperatures and concentrations are at hand. It fits all of them at once, which uses the data better than a line for each temperature. A single run can be read with mechanical/U-2102. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/U-2201",
@@ -1477534,6 +1477680,52 @@
       "featured_case": "U-3207-V1"
     },
     {
+      "id": "mechanical/U-3208",
+      "name": "Membrane reactor: conversion with removal of a product",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Gas reaction A = B + C in a tube whose wall lets the product B through: conversion compared with the tube without a membrane and with the equilibrium, product collected and flows at the outlet.",
+      "methods": [
+        "Mole balances with permeation (own derivation)"
+      ],
+      "related": [
+        "mechanical/U-3202",
+        "mechanical/U-1203",
+        "mechanical/U-3201"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "膜反应器（边反应边移走产物）的转化率",
+      "keywords": [
+        "membrane reactor",
+        "product removal equilibrium shift",
+        "hydrogen permeable membrane",
+        "dehydrogenation membrane",
+        "permeate",
+        "sweep gas",
+        "膜反应器",
+        "边反应边分离",
+        "突破平衡转化率",
+        "透氢膜",
+        "脱氢反应",
+        "吹扫气",
+        "reactor whose wall lets hydrogen through",
+        "膜反应器 移走产物 转化率"
+      ],
+      "group": "ideal-reactors",
+      "slug": "u-3208-membrane-reactor-conversion",
+      "guidance": "Use this for dehydrogenations and other reactions that stop at an equilibrium. Compare the conversion with that without the membrane; the gain is small if the membrane is much slower or much faster than the reaction. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/U-3303",
       "name": "Tubular reactor with recycle: volume and best recycle ratio",
       "version": "1.0.0",
@@ -1478212,6 +1478404,56 @@
         }
       ],
       "featured_case": "U-3304-V1"
+    },
+    {
+      "id": "mechanical/U-3306",
+      "name": "Network of reactions: concentrations in a batch, tubular or stirred tank reactor",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Concentrations of up to eight species that take part in up to eight reactions of any order, after a time in a batch or tubular reactor or at steady state in a stirred tank, with yield, selectivity and the best time for a product.",
+      "methods": [
+        "Mole balances (own derivation)"
+      ],
+      "related": [
+        "mechanical/U-3304",
+        "mechanical/U-3007",
+        "mechanical/U-1004",
+        "mechanical/U-3101"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "多反应网络的浓度、收率与选择性",
+      "keywords": [
+        "reaction network",
+        "multiple reactions reactor",
+        "series parallel reactions",
+        "selectivity and yield",
+        "concentration profile",
+        "optimum time intermediate",
+        "ODE kinetics",
+        "complex reactions",
+        "反应网络",
+        "复杂反应",
+        "平行串联反应",
+        "浓度分布",
+        "选择性",
+        "收率",
+        "中间产物最佳时间",
+        "several reactions in series and parallel in a reactor",
+        "平行串联反应 浓度 选择性"
+      ],
+      "group": "ideal-reactors",
+      "slug": "u-3306-reaction-network-concentrations",
+      "guidance": "Use this when several reactions run side by side or after one another. Number the species and the reactions, then write one row for every species of every reaction. For two simple cases mechanical/U-3007 and mechanical/U-3304 give closed solutions. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/U-4001",
@@ -1480552,6 +1480794,53 @@
       "featured_case": "U-4106-V1"
     },
     {
+      "id": "mechanical/U-4107",
+      "name": "Conversion from a measured residence time distribution: maximum mixedness model",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Conversion of a real reactor whose liquid mixes as early as its measured residence time distribution allows, for any rate law, with the other bound (full segregation) and an ideal tube and tank for comparison.",
+      "methods": [
+        "Maximum mixedness (Zwietering)"
+      ],
+      "related": [
+        "mechanical/U-4106",
+        "mechanical/U-4001",
+        "mechanical/U-4101",
+        "mechanical/U-4110"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "最大混合模型的转化率",
+      "keywords": [
+        "maximum mixedness model",
+        "Zwietering",
+        "micromixing bounds",
+        "conversion bounds RTD",
+        "early mixing",
+        "life expectancy",
+        "intensity function",
+        "最大混合模型",
+        "最早混合",
+        "微观混合",
+        "转化率上下限",
+        "停留时间分布",
+        "earliest mixing for a residence time distribution",
+        "最大混合 微观混合 转化率"
+      ],
+      "group": "residence-time",
+      "slug": "u-4107-maximum-mixedness-conversion",
+      "guidance": "Use this next to mechanical/U-4106 to see how much the mixing on the small scale matters. If both bounds lie close together, a finer model is not worth the effort. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/U-4108",
       "name": "Real stirred tank with bypass and dead zone",
       "version": "1.0.0",
@@ -1480818,6 +1481107,53 @@
         }
       ],
       "featured_case": "U-4108-V1"
+    },
+    {
+      "id": "mechanical/U-4109",
+      "name": "Real stirred tank as two tanks with interchange",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Conversion of a stirred tank with a well stirred part and a quiet part that exchange liquid, for any rate law, and the size of the parts and the exchange fitted to a measured tracer curve.",
+      "methods": [
+        "Two stirred tanks with interchange"
+      ],
+      "related": [
+        "mechanical/U-4108",
+        "mechanical/U-4101",
+        "mechanical/U-3101",
+        "mechanical/U-4002"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "两釜互相交换的非理想搅拌釜模型",
+      "keywords": [
+        "two CSTRs with interchange",
+        "two parameter model",
+        "poorly mixed tank",
+        "exchange volume",
+        "tracer fit",
+        "stagnant zone exchange",
+        "两釜交换模型",
+        "双参数模型",
+        "混合不良",
+        "滞流区交换",
+        "示踪拟合",
+        "非理想搅拌釜",
+        "stirred tank with a quiet zone that exchanges liquid",
+        "两釜交换 滞流区 转化率"
+      ],
+      "group": "residence-time",
+      "slug": "u-4109-two-tanks-with-interchange",
+      "guidance": "Use this for a tank with a zone that the stirrer hardly reaches, such as above a baffle or in a viscous mixture. For a zone that never exchanges and a bypass use mechanical/U-4108. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/U-4110",
@@ -1483345,6 +1483681,101 @@
       "featured_case": "U-5006-V1"
     },
     {
+      "id": "mechanical/U-5007",
+      "name": "Batch reactor with cooling: temperature and conversion over time",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Temperature and conversion of a batch reactor whose jacket or coil removes the heat of reaction: highest temperature and when it comes, time to a conversion, cooling load and heat removed.",
+      "methods": [
+        "Heat and mole balance (own derivation)"
+      ],
+      "related": [
+        "mechanical/U-5006",
+        "mechanical/U-5001",
+        "mechanical/U-5012",
+        "mechanical/U-8104"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "带冷却的间歇釜温度与转化率曲线",
+      "keywords": [
+        "batch reactor temperature profile",
+        "jacketed batch reactor exothermic",
+        "cooled batch reactor",
+        "peak temperature",
+        "cooling load batch",
+        "non-isothermal batch",
+        "间歇釜温度曲线",
+        "夹套冷却",
+        "放热反应",
+        "最高温度",
+        "冷却负荷",
+        "非等温间歇反应",
+        "peak temperature of a jacketed batch reactor",
+        "夹套间歇釜 放热反应 最高温度"
+      ],
+      "group": "reactor-heat",
+      "slug": "u-5007-cooled-batch-temperature-profile",
+      "guidance": "Use this to see whether a jacket holds an exothermic batch. If the peak is too high, start colder, use a larger area or feed one reactant slowly (mechanical/U-5008). It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/U-5008",
+      "name": "Semi-batch reactor with cooling: temperature, accumulation and MTSR",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Temperature, conversion and unreacted feed of a cooled vessel while one reactant is fed slowly, with the cooling load and the highest temperature that a cooling failure at the worst moment would bring (MTSR).",
+      "methods": [
+        "Heat and mole balance (own derivation)"
+      ],
+      "related": [
+        "mechanical/U-3005",
+        "mechanical/U-8003",
+        "mechanical/U-8002",
+        "mechanical/U-5009"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "带冷却的半间歇釜温度与物料累积",
+      "keywords": [
+        "semi-batch reactor temperature",
+        "fed-batch exothermic reaction",
+        "MTSR",
+        "accumulation",
+        "cooling failure",
+        "dosing controlled reaction",
+        "jacketed semibatch",
+        "半间歇釜温度",
+        "滴加反应温度",
+        "合成反应最高温度",
+        "冷却失效",
+        "物料累积",
+        "夹套冷却",
+        "temperature while a reactant is fed into a cooled vessel",
+        "滴加 釜温 MTSR 冷却失效"
+      ],
+      "group": "reactor-heat",
+      "slug": "u-5008-cooled-semibatch-temperature",
+      "guidance": "Use this for a reaction that is controlled by the feed. If the MTSR is too high, feed more slowly or react hotter so that less B builds up. mechanical/U-3005 covers a constant temperature. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/U-5009",
       "name": "Shortest dosing time that the cooling allows",
       "version": "1.0.0",
@@ -1485127,6 +1485558,53 @@
       "featured_case": "U-5101-V1"
     },
     {
+      "id": "mechanical/U-5102",
+      "name": "Tubular reactor with cooling: temperature and conversion along the tube",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Conversion and temperature of a tubular reactor with a jacket at one temperature or with a coolant that flows with or against the reactants: outlet, hot spot and where it lies, coolant outlet and heat removed.",
+      "methods": [
+        "Heat and mole balance (own derivation)"
+      ],
+      "related": [
+        "mechanical/U-5101",
+        "mechanical/U-5109",
+        "mechanical/U-5108",
+        "mechanical/U-3201"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "带冷却的管式反应器温度与转化率",
+      "keywords": [
+        "cooled tubular reactor",
+        "plug flow reactor heat exchange",
+        "hot spot",
+        "countercurrent coolant reactor",
+        "co-current coolant",
+        "non-isothermal PFR",
+        "jacketed tube reactor",
+        "管式反应器冷却",
+        "热点温度",
+        "逆流冷却",
+        "并流冷却",
+        "非等温平推流",
+        "hot spot of a jacketed plug flow reactor",
+        "带冷却 管式反应器 热点"
+      ],
+      "group": "reactor-heat",
+      "slug": "u-5102-cooled-tubular-reactor",
+      "guidance": "Use this for liquids, and for gases with little change of volume, in jacketed tubes. For catalyst in tubes use mechanical/U-5108; without cooling use mechanical/U-5101. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/U-5103",
       "name": "Adiabatic beds in series with cooling or heating in between",
       "version": "1.0.0",
@@ -1485591,6 +1486069,53 @@
         }
       ],
       "featured_case": "U-5103-V1"
+    },
+    {
+      "id": "mechanical/U-5104",
+      "name": "Best inlet temperatures of adiabatic beds with cooling in between",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Inlet temperatures and conversions of up to five adiabatic beds in series that reach a wanted conversion of a reversible exothermic reaction with the least catalyst, with the share of each bed.",
+      "methods": [
+        "Conditions for the least catalyst (own derivation)"
+      ],
+      "related": [
+        "mechanical/U-5103",
+        "mechanical/U-5106",
+        "mechanical/U-5105",
+        "mechanical/U-1205"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "多段绝热床的最佳各段进口温度",
+      "keywords": [
+        "optimal interstage temperatures",
+        "multi-bed converter optimization",
+        "minimum catalyst volume",
+        "reversible exothermic reaction beds",
+        "sulphur dioxide converter optimum",
+        "optimum bed split",
+        "多段绝热床优化",
+        "最佳进口温度",
+        "催化剂最少",
+        "段间冷却优化",
+        "可逆放热反应",
+        "各段催化剂分配",
+        "least catalyst for beds with cooling in between",
+        "多段床 最佳温度 催化剂分配"
+      ],
+      "group": "reactor-heat",
+      "slug": "u-5104-optimal-bed-inlet-temperatures",
+      "guidance": "Use this to share out the catalyst of a converter with cooling between the beds. mechanical/U-5103 gives the number of beds near equilibrium, mechanical/U-5106 the best temperature at one conversion. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/U-5105",
@@ -1486126,6 +1486651,103 @@
       "featured_case": "U-5106-V1"
     },
     {
+      "id": "mechanical/U-5107",
+      "name": "Autothermal reactor: steady states with a feed-effluent heat exchanger",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Steady states of an adiabatic tubular reactor or bed whose product heats the feed in a countercurrent exchanger, the feed temperature at which it lights and that at which it goes out.",
+      "methods": [
+        "Heat balance of reactor and exchanger (own derivation)"
+      ],
+      "related": [
+        "mechanical/U-5101",
+        "mechanical/U-5004",
+        "mechanical/U-5103",
+        "mechanical/U-9211"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "自热式反应器（进出料换热）的热平衡",
+      "keywords": [
+        "autothermal reactor",
+        "feed effluent heat exchanger",
+        "ignition extinction",
+        "blow-out temperature",
+        "heat integrated reactor",
+        "multiple steady states exchanger",
+        "自热式反应器",
+        "进出料换热",
+        "着火与熄火",
+        "换热器传热单元数",
+        "自热平衡",
+        "多重稳态",
+        "reactor that heats its own feed",
+        "自热 反应器 进出料换热 熄火"
+      ],
+      "group": "reactor-heat",
+      "slug": "u-5107-autothermal-reactor-heat-exchanger",
+      "guidance": "Use this to size the exchanger of a reactor that keeps itself hot and to find the preheat needed at the start. More transfer units lower the blow-out temperature but also make the hot state hotter. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/U-5108",
+      "name": "Multitubular fixed bed reactor: hot spot, conversion and number of tubes",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Conversion and temperature along catalyst-filled tubes in a cooling bath: hot spot and where it lies, outlet, heat removed, number of tubes and mass of catalyst for the gas flow.",
+      "methods": [
+        "One-dimensional pseudo-homogeneous model (own derivation)"
+      ],
+      "related": [
+        "mechanical/U-5109",
+        "mechanical/U-5102",
+        "mechanical/U-5112",
+        "mechanical/U-3206"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "列管式固定床反应器热点与管数",
+      "keywords": [
+        "multitubular reactor",
+        "fixed bed hot spot",
+        "shell and tube reactor catalyst",
+        "molten salt cooled reactor",
+        "wall cooled packed bed",
+        "partial oxidation reactor",
+        "number of reactor tubes",
+        "列管式固定床反应器",
+        "热点温度",
+        "熔盐冷却",
+        "催化剂列管",
+        "反应管根数",
+        "飞温",
+        "catalyst tubes in a salt bath",
+        "列管 固定床 热点 管数",
+        "how many tubes for a multitubular reactor",
+        "列管式反应器 多少根管子"
+      ],
+      "group": "reactor-heat",
+      "slug": "u-5108-multitubular-reactor-hot-spot",
+      "guidance": "Use this for partial oxidations and hydrogenations in tubes with a salt bath or boiling water. If the hot spot is too high, lower the bath temperature, dilute the first metres of catalyst (mechanical/U-5112) or use thinner tubes. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/U-5109",
       "name": "Cooled tubular reactor: largest tube without runaway and with good selectivity",
       "version": "1.0.0",
@@ -1486474,6 +1487096,99 @@
         }
       ],
       "featured_case": "U-5109-V1"
+    },
+    {
+      "id": "mechanical/U-5110",
+      "name": "Runaway of a cooled fixed bed: sensitivity of the hot spot and critical bath temperature",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "How strongly the hot spot of a multitubular reactor answers to the bath temperature, the bath temperature at which it is most sensitive and the reactor is about to run away, and the distance to it.",
+      "methods": [
+        "Sensitivity of the hot spot (own derivation)"
+      ],
+      "related": [
+        "mechanical/U-5108",
+        "mechanical/U-5109",
+        "mechanical/U-5112"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "固定床失控的参数敏感性判据",
+      "keywords": [
+        "parametric sensitivity",
+        "thermal runaway fixed bed",
+        "critical coolant temperature",
+        "hot spot sensitivity",
+        "runaway criterion",
+        "safe operation multitubular reactor",
+        "参数敏感性",
+        "固定床飞温",
+        "临界冷却温度",
+        "热点敏感性",
+        "失控判据",
+        "安全裕度",
+        "bath temperature at which a catalyst tube runs away",
+        "飞温 临界 盐浴温度 敏感性"
+      ],
+      "group": "reactor-heat",
+      "slug": "u-5110-fixed-bed-parametric-sensitivity",
+      "guidance": "Use this after mechanical/U-5108 to see how close a tube is to runaway. A wider margin comes from thinner tubes, a leaner feed or diluted catalyst in the first metres. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/U-5111",
+      "name": "Cooled fixed bed with radial profiles: hot spot on the axis of the tube",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Temperature and conversion of a multitubular reactor over length and radius, with heat conduction and mixing across the bed: hot spot on the axis, where it lies, and the difference to the usual model with one temperature per cross-section.",
+      "methods": [
+        "Two-dimensional pseudo-homogeneous model (own derivation)"
+      ],
+      "related": [
+        "mechanical/U-5108",
+        "mechanical/U-5110",
+        "mechanical/U-5109",
+        "mechanical/U-6101"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "固定床二维模型的径向温度分布与轴心热点",
+      "keywords": [
+        "two-dimensional fixed bed model",
+        "radial temperature profile",
+        "effective radial conductivity",
+        "wall heat transfer coefficient",
+        "hot spot axis",
+        "orthogonal collocation",
+        "二维固定床模型",
+        "径向温度分布",
+        "径向有效导热系数",
+        "壁面传热系数",
+        "轴心热点",
+        "列管反应器",
+        "temperature over the radius of a catalyst tube",
+        "二维模型 固定床 轴心温度"
+      ],
+      "group": "reactor-heat",
+      "slug": "u-5111-radial-profile-packed-bed",
+      "guidance": "Use this after mechanical/U-5108 when the Biot number of the bed is above 1 or the tube is close to runaway. The axis is what the catalyst feels: compare it with the limit of the catalyst. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/U-5112",
@@ -1487761,6 +1488476,53 @@
         }
       ],
       "featured_case": "U-6005-V1"
+    },
+    {
+      "id": "mechanical/U-6006",
+      "name": "Effectiveness factor of a non-isothermal catalyst pellet",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Effectiveness factor of a slab, cylinder or sphere in which the heat of reaction makes the centre hotter or colder than the surface, with all steady states, the hottest centre and the sizes at which the pellet lights and goes out.",
+      "methods": [
+        "Diffusion with heat of reaction (own derivation)"
+      ],
+      "related": [
+        "mechanical/U-6003",
+        "mechanical/U-6011",
+        "mechanical/U-6008",
+        "mechanical/U-6009"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "非等温催化剂颗粒的有效因子与内部温升",
+      "keywords": [
+        "non-isothermal effectiveness factor",
+        "Prater number",
+        "Prater temperature",
+        "internal temperature rise pellet",
+        "Thiele modulus exothermic",
+        "multiple steady states pellet",
+        "非等温有效因子",
+        "普拉特数",
+        "颗粒内部温升",
+        "催化剂颗粒",
+        "西勒模数",
+        "颗粒多重稳态",
+        "pellet hotter inside than at its surface",
+        "普拉特 颗粒温升 有效因子大于1"
+      ],
+      "group": "catalyst-particles",
+      "slug": "u-6006-non-isothermal-effectiveness-factor",
+      "guidance": "Use this when the greatest rise of temperature in the pellet times the activation energy matters: β·γ above about 0.3 for a result that differs from mechanical/U-6003 by more than a little. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/U-6007",
@@ -1489722,6 +1490484,52 @@
       "featured_case": "U-6103-V1"
     },
     {
+      "id": "mechanical/U-6104",
+      "name": "Radial flow reactor: flow distribution over the height of the bed",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "How evenly the gas passes a ring-shaped catalyst bed between an outer annulus and a centre pipe, from friction and recovery of momentum in both channels, the pressure loss of the bed (Ergun) and of the screens.",
+      "methods": [
+        "Momentum balance of the channels (own derivation)"
+      ],
+      "related": [
+        "mechanical/U-6101",
+        "mechanical/U-3206",
+        "mechanical/U-6105"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "径向流反应器沿床高的流量分布",
+      "keywords": [
+        "radial flow reactor",
+        "flow maldistribution",
+        "centre pipe",
+        "Z flow U flow arrangement",
+        "axial-radial converter",
+        "momentum recovery header",
+        "径向流反应器",
+        "气体分布不均",
+        "中心管",
+        "Z型流动",
+        "U型流动",
+        "径向床压降",
+        "ring-shaped bed between annulus and centre pipe",
+        "径向流 中心管 分布不均"
+      ],
+      "group": "catalyst-particles",
+      "slug": "u-6104-radial-flow-bed-distribution",
+      "guidance": "Use this to size the channels of a radial flow converter. Raise the pressure loss of the pipe wall or widen the channels until the unevenness is small. The u arrangement is often more even than z. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/U-6105",
       "name": "Honeycomb monolith catalyst: surface, pressure loss and conversion limited by mass transfer",
       "version": "1.0.0",
@@ -1491227,6 +1492035,55 @@
         }
       ],
       "featured_case": "U-6201-V1"
+    },
+    {
+      "id": "mechanical/U-6204",
+      "name": "Bubbling fluidized bed reactor: height and catalyst for a conversion (Kunii-Levenspiel)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Height, catalyst mass and conversion of a bubbling fluidized bed for a first order reaction with the bubble size at half the height found by iteration: from the wanted conversion or from the catalyst charged.",
+      "methods": [
+        "Kunii-Levenspiel bubbling bed"
+      ],
+      "related": [
+        "mechanical/U-6201",
+        "mechanical/U-6205",
+        "mechanical/S-6302",
+        "mechanical/U-3206"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "鼓泡流化床反应器高度与催化剂装量",
+      "keywords": [
+        "fluidized bed reactor design",
+        "Kunii Levenspiel design",
+        "catalyst charge fluidized bed",
+        "bubbling bed height",
+        "fluidized bed conversion",
+        "expanded bed height",
+        "流化床反应器设计",
+        "鼓泡流化床",
+        "催化剂装量",
+        "床层高度",
+        "膨胀床高",
+        "气泡直径迭代",
+        "height and catalyst charge of a bubbling fluidized bed",
+        "流化床 反应器设计 床高",
+        "catalyst mass bubbling fluidized bed reactor conversion",
+        "流化床反应器 转化率 需要多少催化剂"
+      ],
+      "group": "multiphase-reactors",
+      "slug": "u-6204-fluidized-bed-reactor-size",
+      "guidance": "Use this to size a bubbling bed or to check a given charge. It chains mechanical/U-6201 and mechanical/U-6205 and finds the bed height. Vary the bubble size with the wake share and the distributor. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/U-6205",
@@ -1495005,6 +1495862,53 @@
       "featured_case": "U-7010-V1"
     },
     {
+      "id": "mechanical/U-7011",
+      "name": "Bubble column reactor: volume for an absorption with reaction",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Volume, diameter and height of a bubble column in which a gas dissolves and reacts in the mixed liquid, for a wanted removal from the gas, or the removal for a given volume, with the concentration left in the liquid.",
+      "methods": [
+        "Balances of gas and liquid (own derivation)"
+      ],
+      "related": [
+        "mechanical/U-7004",
+        "mechanical/U-7001",
+        "mechanical/U-7201",
+        "mechanical/S-7009"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "鼓泡塔反应器体积（吸收加反应）",
+      "keywords": [
+        "bubble column reactor design",
+        "gas liquid reactor volume",
+        "absorption with reaction",
+        "mass transfer limited reaction",
+        "bubble column height",
+        "oxidation reactor sizing",
+        "鼓泡塔反应器设计",
+        "气液反应器体积",
+        "传质控制",
+        "鼓泡塔高度",
+        "气体吸收反应",
+        "氧化反应器",
+        "size of a bubble column with a reaction in the liquid",
+        "鼓泡塔 反应器 体积 高度"
+      ],
+      "group": "multiphase-reactors",
+      "slug": "u-7011-bubble-column-reactor-volume",
+      "guidance": "Use this for oxidations, hydrogenations and carbonations in a bubble column. A transfer share near 1 means that more interface helps, near 0 that more liquid or a hotter reactor helps. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/U-7101",
       "name": "Gas, liquid and catalyst: resistances in series and catalyst mass",
       "version": "1.0.0",
@@ -1498438,6 +1499342,54 @@
         }
       ],
       "featured_case": "U-8005-V1"
+    },
+    {
+      "id": "mechanical/U-8008",
+      "name": "Semi-batch reactor: target temperature line and safe coolant temperature (Steensma and Westerterp)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Course of a cooled semi-batch reactor with a slow second-order reaction in one or two liquid phases, compared with the target temperature line: does the reaction light at once, stay cold, or store reactant and run away, and which coolant temperatures lead to that.",
+      "methods": [
+        "Target temperature line (Steensma and Westerterp)"
+      ],
+      "related": [
+        "mechanical/U-8003",
+        "mechanical/U-5008",
+        "mechanical/U-8002",
+        "mechanical/U-8005"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "半间歇反应器目标温度线与安全冷却温度",
+      "keywords": [
+        "semibatch runaway criterion",
+        "target temperature line",
+        "Steensma Westerterp",
+        "accumulation of reactant",
+        "coolant temperature limits",
+        "liquid-liquid reaction safety",
+        "QFS ignition",
+        "半间歇反应器失控",
+        "目标温度线",
+        "反应物累积",
+        "冷却介质温度范围",
+        "液液反应安全",
+        "加料期失控",
+        "is my dosing safe or does reactant collect",
+        "半间歇 冷却温度 范围 累积"
+      ],
+      "group": "reaction-safety",
+      "slug": "u-8008-semibatch-target-temperature",
+      "guidance": "Use this to choose the coolant temperature and the dosing time. Too cold a coolant is the dangerous side: the reactant collects and reacts later all at once. Raise the temperature or slow down the dosing until the overshoot is negative. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/U-8101",
@@ -1502307,6 +1503259,54 @@
       "featured_case": "U-8206-V1"
     },
     {
+      "id": "mechanical/U-8207",
+      "name": "Relief of a runaway reactor over time (tempered system)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Pressure and temperature of a boiling runaway reaction while a vent of a given size is open, for a well mixed two-phase outflow or for vapour alone, with the peak pressure, the content left and the smallest vent for an allowed pressure.",
+      "methods": [
+        "Heat and mass balance of the boiling vessel (own derivation)"
+      ],
+      "related": [
+        "mechanical/U-8201",
+        "mechanical/U-8202",
+        "mechanical/U-8203",
+        "mechanical/U-8206"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "沸腾体系失控反应泄放过程的动态模拟",
+      "keywords": [
+        "dynamic vent sizing",
+        "runaway relief simulation",
+        "tempered reaction vent",
+        "two-phase venting model",
+        "peak pressure during relief",
+        "homogeneous vessel venting",
+        "all vapour venting",
+        "泄放动态模拟",
+        "失控反应泄放",
+        "两相泄放",
+        "最高压力",
+        "泄放口面积",
+        "蒸气压体系",
+        "pressure over time while a runaway reactor vents",
+        "泄放过程 压力 随时间"
+      ],
+      "group": "reaction-safety",
+      "slug": "u-8207-dynamic-runaway-venting",
+      "guidance": "Use this to check a vent sized with mechanical/U-8201 or mechanical/U-8202, which take mean values, and to see how fast the vessel empties. Compare mixture and vapour to learn how much foaming matters. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/U-9001",
       "name": "Step-growth polymerization: chain length from conversion and stoichiometry",
       "version": "1.0.0",
@@ -1504423,6 +1505423,54 @@
         }
       ],
       "featured_case": "U-9009-V1"
+    },
+    {
+      "id": "mechanical/U-9010",
+      "name": "Chain length distribution of a polymer: batch or tube against a stirred tank",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Mean chain lengths and polydispersity of step-growth, living and free-radical polymers made in a batch (or tube) and in a continuous stirred tank at the same conversion, with the weight fraction of a chosen chain length.",
+      "methods": [
+        "Balances of chains (own derivation)"
+      ],
+      "related": [
+        "mechanical/U-9001",
+        "mechanical/U-9005",
+        "mechanical/U-9004",
+        "mechanical/U-4003"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "间歇与全混釜聚合的分子量分布",
+      "keywords": [
+        "molecular weight distribution reactor type",
+        "polydispersity batch vs CSTR",
+        "Flory distribution",
+        "Poisson distribution living polymer",
+        "weight average degree of polymerization",
+        "step growth CSTR",
+        "分子量分布",
+        "多分散系数",
+        "间歇与连续聚合",
+        "重均聚合度",
+        "活性聚合",
+        "自由基聚合",
+        "全混釜聚合",
+        "polydispersity batch against continuous stirred tank",
+        "多分散系数 全混釜 间歇"
+      ],
+      "group": "polymer-reactors",
+      "slug": "u-9010-chain-length-distribution",
+      "guidance": "Use this to see what the change from a batch to a continuous tank does to the polymer. Step growth and living polymers become much broader in a tank; radical polymers become narrower, as the monomer concentration is constant there. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/U-9101",
@@ -1509371,6 +1510419,58 @@
         }
       ],
       "featured_case": "U-9302-V1"
+    },
+    {
+      "id": "mechanical/U-9303",
+      "name": "Disinfection of drinking water: log inactivation from the CT tables of the US EPA",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Log inactivation of Giardia and viruses by free chlorine, chlorine dioxide, ozone or chloramines from the CT tables of the US EPA, with the CT value and the contact time needed, by the conservative reading or by interpolation.",
+      "methods": [
+        "CT tables of the US EPA"
+      ],
+      "related": [
+        "mechanical/U-9301",
+        "mechanical/U-9302",
+        "mechanical/U-9304"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "美国环保署 CT 值表：贾第鞭毛虫与病毒灭活",
+      "keywords": [
+        "CT tables",
+        "CT99.9",
+        "CT99.99",
+        "Giardia inactivation",
+        "virus inactivation",
+        "free chlorine",
+        "chlorine dioxide",
+        "ozone",
+        "chloramines",
+        "surface water treatment rule",
+        "CT值表",
+        "消毒",
+        "贾第鞭毛虫灭活",
+        "病毒灭活",
+        "游离氯",
+        "二氧化氯",
+        "臭氧",
+        "氯胺",
+        "CT99.9 table free chlorine temperature pH",
+        "CT值表 臭氧 二氧化氯 氯胺"
+      ],
+      "group": "treatment-reactors",
+      "slug": "u-9303-ct-value-tables",
+      "guidance": "Use this for the disinfection credit of one basin with the tables of the authority. mechanical/U-9301 gives the effective contact time and the regression for free chlorine. It is part of the hosted service.",
+      "updated": "2026-12-26T09:30:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/U-9304",
