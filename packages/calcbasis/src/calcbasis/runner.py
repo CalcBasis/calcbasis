@@ -164,9 +164,19 @@ def _close_choices(raw: str, choices: tuple[str, ...], limit: int = 20) -> list[
     return (inside + similar)[:limit]
 
 
+def _same_choice(raw: Any, choices: tuple[str, ...]) -> Any:
+    """The choice that ``raw`` is but for capitals and outer spaces, if there is exactly one; else ``raw``."""
+    if not isinstance(raw, str) or raw in choices:
+        return raw
+    wanted = raw.strip().casefold()
+    same = [choice for choice in choices if choice.casefold() == wanted]
+    return same[0] if len(same) == 1 else raw
+
+
 def _parse_one(calc: Calculation, param: Param, raw: Any, values: dict[str, Any], echo: dict[str, Any]) -> None:
     """Parse one given input into values and echo."""
     if param.kind == "choice":
+        raw = _same_choice(raw, param.choices)
         if len(param.choices) > MAX_LISTED_CHOICES and raw not in param.choices:
             close = _close_choices(raw, param.choices) if isinstance(raw, str) else []
             raise CalcError(

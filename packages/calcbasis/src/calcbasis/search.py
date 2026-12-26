@@ -18,6 +18,9 @@ How a query is matched:
   summary, each with its own weight) times how rare it is in the catalog. A result that matches every
   part of the query ranks above one that matches only some.
 
+* The best results are then compared phrase by phrase: a name or a keyword that says what the query says,
+  and little else, moves its calculation up. Words that only happen to stand in different keywords do not.
+
 How it stays fast: an inverted index lists, for every word, two-character piece and designation, the
 calculations that contain it. Only calculations that can match a part of the query are scored.
 
@@ -58,6 +61,12 @@ _WEAK_FIELDS = ("group:", "summary:")
 _PASSING_FIELDS = ("summary:", "source:")
 Q_BONUS = 0.35
 Q_SCATTERED = 0.5
+# The first results are ranked again by how well a single name or keyword matches the whole query. The number is
+# fixed, not tied to the page size, so that every page comes from the same order.
+RERANKED = 30
+W_SAME = 0.25  # on top of W_PHRASE, for a name or keyword that is the query letter for letter
+W_PHRASE = 0.25  # a phrase that is the query, word for word, raises the score by this share
+RECALL_WEIGHT = 4.0  # leaving out a part of the query counts more than saying something extra
 MAX_GROUPS = 12  # groups listed in matches_by_group, those with the most matches first
 
 # Organisation prefixes that may be left out of a designation: "EN 1993-1-8" also matches "1993-1-8".
@@ -141,6 +150,12 @@ def strip_question(text: str, hints: Sequence[tuple[re.Pattern[str], str]] = ())
     for asked, meaning in _CJK_REWRITE:
         text = text.replace(asked, f" {meaning} ")
     return _CJK_FILLER.sub(" ", text)
+
+
+def _same_words(query: str | None) -> set[str]:
+    """The query as written and without its question words, to compare with a whole name or keyword."""
+    text = " ".join((query or "").lower().split())
+    return {text, " ".join(strip_question(text).split())} - {""}
 
 
 def stem(word: str) -> str:
@@ -285,6 +300,7 @@ class Document:
     fields: list[_Field]
     codes: dict[str, float]  # designation -> field weight
     short_id: str
+    phrases: tuple[str, ...] = ()  # the names and each keyword, as written
 
 
 def _field(name: str, weight: float, texts: Iterable[str]) -> _Field:
@@ -359,6 +375,10 @@ class SearchIndex:
         for word in self.vocabulary:
             self._words_by_length.setdefault(len(word), []).append(word)
         self._by_id = {doc.id: doc for doc in self.documents}
+        self._id_of: dict[str, str] = {}  # id in lower case, with and without the pack -> id
+        for doc in self.documents:
+            self._id_of.setdefault(doc.id.lower(), doc.id)
+            self._id_of.setdefault(doc.short_id.lower(), doc.id)
         self._syn = [[(phrase, tokenize(phrase)) for phrase in group] for group in self.synonyms]
         self._latin_phrases = sorted(
             (
@@ -566,6 +586,8 @@ class SearchIndex:
             return 0.0
         if run in fld.cjk:
             return Q_EXACT
+        if len(grams) < 2:  # its only piece is the run itself
+            return 0.0
         total = sum(idf for _, idf in grams)
         hit = sum(idf for gram, idf in grams if gram in fld.cjk)
         share = hit / total if total else 0.0
@@ -589,40 +611,50 @@ class SearchIndex:
         """The two-character pieces of a Chinese term with their rarity, always in the same order."""
         return [(gram, self._gram_idf.get(gram, 1.0)) for gram in sorted(_bigrams(cjk))]
 
-    def _candidates(self, unit: _Unit) -> Collection[int]:
-        """Positions of the documents that can match a query part: all that do, and some that do not."""
+    def _citing(self, codes: Iterable[str]) -> Collection[int]:
+        """Positions of the documents with one of these designations, or a longer one that starts with it."""
         found: set[int] = set()
-        if unit.kind == "code":
-            for key in unit.codes:
-                found.update(self._code_docs.get(key, ()))
-                for longer in _starting_with(self._sorted_codes, key + "."):
-                    found.update(self._code_docs[longer])
-            return found
-        for _, words, cjk, _ in unit.alternatives:
-            if cjk:
-                grams = _bigrams(cjk)
-                if any(len(gram) == 1 for gram in grams):  # a single character can be inside any piece
-                    return range(len(self.documents))
-                for gram in grams:
-                    found.update(self._gram_docs.get(gram, ()))
-            elif len(words) == 1:
-                found.update(self._word_docs.get(words[0], ()))
-                if len(words[0]) >= 4:
-                    for longer in _starting_with(self._sorted_words, words[0]):
-                        found.update(self._word_docs[longer])
-            elif words:
-                found.update(set.intersection(*(set(self._word_docs.get(w, ())) for w in words)))
+        for key in codes:
+            found.update(self._code_docs.get(key, ()))
+            for longer in _starting_with(self._sorted_codes, key + "."):
+                found.update(self._code_docs[longer])
+        return found
+
+    def _holding(self, words: tuple[str, ...], cjk: str) -> Collection[int]:
+        """Positions of the documents that can match one wording: all that do, and some that do not."""
+        found: set[int] = set()
+        if cjk:
+            grams = _bigrams(cjk)
+            if any(len(gram) == 1 for gram in grams):  # a single character can be inside any piece
+                return range(len(self.documents))
+            for gram in grams:
+                found.update(self._gram_docs.get(gram, ()))
+        elif len(words) == 1:
+            found.update(self._word_docs.get(words[0], ()))
+            if len(words[0]) >= 4:
+                for longer in _starting_with(self._sorted_words, words[0]):
+                    found.update(self._word_docs[longer])
+        elif words:
+            found.update(set.intersection(*(set(self._word_docs.get(w, ())) for w in words)))
         return found
 
     def _unit_hits(self, unit: _Unit, allowed: Collection[int]) -> dict[int, tuple[float, str]]:
         """Best weighted hit of a query part, and a short reason, for each allowed document it matches."""
-        weighted = [(*alt, self._weighted_grams(alt[2])) for alt in unit.alternatives]
+        # For each document only the wordings it can have, in their order: a synonym group has up to a dozen.
+        possible: dict[int, list[tuple[str, tuple[str, ...], str, float, Sequence[tuple[str, float]]]]] = {}
+        if unit.kind == "code":
+            possible = {position: [] for position in self._citing(unit.codes) if position in allowed}
+        for alternative in unit.alternatives:
+            _, words, cjk, _ = alternative
+            weighted = (*alternative, self._weighted_grams(cjk))
+            for position in self._holding(words, cjk):
+                if position in allowed:
+                    possible.setdefault(position, []).append(weighted)
         hits = {}
-        for position in self._candidates(unit):
-            if position in allowed:
-                hit = self._unit_hit(unit, weighted, self.documents[position])
-                if hit[0] > 0:
-                    hits[position] = hit
+        for position, alternatives in possible.items():
+            hit = self._unit_hit(unit, alternatives, self.documents[position])
+            if hit[0] > 0:
+                hits[position] = hit
         return hits
 
     def _unit_hit(
@@ -715,17 +747,134 @@ class SearchIndex:
                 strong += 1
             scored.append((total, doc, reasons))
         scored.sort(key=lambda item: (-round(item[0], 9), item[1].id))
+        self._rerank(
+            scored, _same_words(query), units, [math.log(1.0 + n / max(1, len(hits))) for hits in hits_per_unit]
+        )
         return self._result(scored, limit, corrections, units, offset, strong)
 
+    def _rerank(
+        self,
+        scored: list[tuple[float, Document, list[str]]],
+        asked: set[str],
+        units: Sequence[_Unit],
+        rarity: Sequence[float],
+    ) -> None:
+        """Raise the first results whose name or one keyword matches the query as a whole.
+
+        A word such as "wind load" is in hundreds of calculations. One that has it as a keyword is ranked again
+        with the first results, however far down it starts.
+        """
+        same = {doc.id for _, doc, _ in scored if any(phrase.lower() in asked for phrase in doc.phrases)}
+        parts = [
+            (unit, weight * unit.weight) for unit, weight in zip(units, rarity, strict=True) if unit.kind != "bonus"
+        ]
+        traces = [(self._traces(unit), weight) for unit, weight in parts]
+        for i, (total, doc, why) in enumerate(scored):
+            share = 0.0
+            if i < RERANKED or doc.id in same:
+                share = W_PHRASE * self._best_phrase(parts, traces, doc)
+            if doc.id in same:
+                share += W_SAME
+            if share:
+                scored[i] = (total * (1.0 + share), doc, why)
+        scored.sort(key=lambda item: (-round(item[0], 9), item[1].id))
+
+    @staticmethod
+    def _traces(unit: _Unit) -> tuple[str, ...]:
+        """Strings of which a phrase has at least one, in lower case, if it has this part of the query."""
+        found: set[str] = set()
+        for key in unit.codes:
+            found.add(max(re.findall(r"\d+", key), key=len, default=key))
+        for _, words, cjk, _ in unit.alternatives:
+            if cjk:
+                found |= _bigrams(cjk)
+            elif words:
+                longest = max(words, key=len)
+                found.add(longest[:-1] if len(longest) > 3 else longest)  # "body" is in "bodies" as "bod"
+        return tuple(found)
+
+    def _best_phrase(
+        self, parts: Sequence[tuple[_Unit, float]], traces: Sequence[tuple[tuple[str, ...], float]], doc: Document
+    ) -> float:
+        """The best match among the phrases of a calculation.
+
+        Taking a phrase apart is slow, so the phrases that can match best come first, and those that cannot
+        beat the best one found are left out.
+        """
+        asked = sum(weight for _, weight in parts)
+        bounds: list[tuple[float, str]] = []
+        for phrase in doc.phrases:
+            text = phrase.lower()
+            if "-" in text:
+                text += " " + text.replace("-", "")
+            said = sum(weight for strings, weight in traces if any(s in text for s in strings))
+            if said:
+                recall = said / asked
+                bounds.append(((1.0 + RECALL_WEIGHT) * recall / (RECALL_WEIGHT + recall), phrase))
+        bounds.sort(reverse=True)
+        best = 0.0
+        for bound, phrase in bounds:
+            if bound <= best:
+                break
+            best = max(best, self._phrase_match(parts, phrase))
+        return best
+
+    def _phrase_match(self, parts: Sequence[tuple[_Unit, float]], phrase: str) -> float:
+        """0 to 1: how much of the query a phrase says, and how much of the phrase the query says."""
+        toks = tokenize(phrase)
+        words = {word for word in toks.words if word not in _STOP}
+        grams = _bigrams(toks.cjk)
+        asked = said = 0.0
+        used_words: set[str] = set()
+        used_grams: set[str] = set()
+        for unit, weight in parts:
+            asked += weight
+            share, unit_words, unit_grams = self._part_in_phrase(unit, words, toks, grams)
+            said += share * weight
+            used_words |= unit_words
+            used_grams |= unit_grams
+        if not said:
+            return 0.0
+        recall = said / asked
+        n = max(1, len(self.documents))
+        # Summed in a fixed order, so that the same query always gives the same score.
+        sizes = [(math.log(1.0 + n / max(1, len(self._word_docs.get(w, ())))), w in used_words) for w in sorted(words)]
+        sizes += [(self._gram_idf.get(g, 1.0), g in used_grams) for g in sorted(grams)]
+        whole = sum(size for size, _ in sizes)
+        precision = sum(size for size, used in sizes if used) / whole if whole else 1.0
+        if not precision:
+            return 0.0
+        return (1.0 + RECALL_WEIGHT) * precision * recall / (RECALL_WEIGHT * precision + recall)
+
+    @staticmethod
+    def _part_in_phrase(
+        unit: _Unit, words: set[str], toks: Tokens, grams: set[str]
+    ) -> tuple[float, set[str], set[str]]:
+        """How well a phrase has one part of the query, with the words and two-character pieces that match."""
+        best: tuple[float, set[str], set[str]] = (0.0, set(), set())
+        if unit.kind == "code":
+            return (1.0, set(), set()) if unit.codes & toks.codes else best
+        for _, wanted, cjk, quality in unit.alternatives:
+            if quality <= best[0]:
+                continue
+            if cjk:
+                pieces = _bigrams(cjk)
+                if cjk in toks.cjk:
+                    best = (quality, set(), pieces)
+                elif len(shared := pieces & grams) * 2 >= len(pieces):
+                    share = Q_PREFIX * quality * len(shared) / len(pieces)
+                    if share > best[0]:
+                        best = (share, set(), shared)
+            elif wanted and words.issuperset(wanted):
+                best = (quality, set(wanted), set())
+            elif len(wanted) == 1 and len(wanted[0]) >= 4 and Q_PREFIX * quality > best[0]:
+                longer = {word for word in words if word.startswith(wanted[0])}
+                if longer:
+                    best = (Q_PREFIX * quality, longer, set())
+        return best
+
     def _exact_id(self, query: str) -> str | None:
-        text = (query or "").strip()
-        if not text:
-            return None
-        lowered = text.lower()
-        for doc in self.documents:
-            if lowered in (doc.id.lower(), doc.short_id.lower()):
-                return doc.id
-        return None
+        return self._id_of.get((query or "").strip().lower())
 
     def group_key(self, value: str) -> str | None:
         lowered = value.strip().lower()
@@ -834,5 +983,7 @@ def build_index(
         parts = id_key.split(".")
         for i in range(2, len(parts) + 1):  # "b.02.long" is also found as "b.02"
             codes[".".join(parts[:i])] = W_ID
-        documents.append(Document(calc_id, entry, group, tuple(getattr(entry, "related", ())), fields, codes, short_id))
+        phrases = tuple(filter(None, (entry.name, names_zh.get(calc_id), *keywords)))
+        related = tuple(getattr(entry, "related", ()))
+        documents.append(Document(calc_id, entry, group, related, fields, codes, short_id, phrases))
     return SearchIndex(documents, groups, synonyms, tuple(hints), pinyin)

@@ -19,8 +19,12 @@ const SERVER_VERSION = "0.2.0";
 
 /** Sent to the client when it connects; most clients pass it on to the model. */
 const INSTRUCTIONS =
-	"CalcBasis runs engineering calculations (fasteners and bolted joints, welds, piping) with enforced units, " +
-	"applicability checks, cited methods and verification cases. Use it instead of working a formula out yourself. " +
+	"CalcBasis runs thousands of engineering calculations with enforced units, applicability checks, cited methods " +
+	"and verification cases. Fields: bolts, welds and machine elements; piping, pumps, compressors and fluid power; " +
+	"pressure vessels, heat exchangers and tanks; heat transfer and HVAC; distillation, reactors and other process " +
+	"equipment; steel, aluminium, concrete, timber and masonry structures, foundations and loads (wind, snow, " +
+	"earthquake); cranes, conveyors and machining. Many follow US, European, Chinese or Indian standards: name the " +
+	"standard in the search if the user has one. Use it instead of working a formula out yourself. " +
 	"Workflow: search_calculations, then describe_calculation (read the limitations), then run_calculation. " +
 	"Every dimensioned input needs a unit. If a call is refused (out_of_scope, missing_unit, rate_limited), tell " +
 	"the user what the refusal says; never substitute a number of your own. Pass warnings and the method sources " +
@@ -51,6 +55,10 @@ interface GatewayEnv extends ReportEnv, LimitsEnv, UsageEnv {
 
 type EngineResult = { status: "ok" | "error"; [key: string]: unknown };
 
+/** How long an engine that has answered is taken to be still awake. */
+const AWAKE_MS = 20_000;
+let engineSeenAt = 0;
+
 async function callEngine(
 	env: GatewayEnv,
 	method: string,
@@ -60,6 +68,7 @@ async function callEngine(
 		// Parameters and results cross the binding as JSON text so that both sides see exactly the
 		// same numbers (no implicit type conversion between JavaScript and Python).
 		const text = await env.ENGINE.call(method, JSON.stringify(params));
+		engineSeenAt = Date.now();
 		return JSON.parse(text) as EngineResult;
 	} catch (error) {
 		return {
@@ -79,6 +88,17 @@ function toolResult(result: EngineResult) {
 		content: [{ type: "text" as const, text: JSON.stringify(result) }],
 		isError: result.status !== "ok",
 	};
+}
+
+/**
+ * Wake the engine while the caller is still connecting or being checked against the limits. An idle Python
+ * Worker takes most of a second to start, and a client that connects usually calls a tool a moment later.
+ */
+function wakeEngine(env: GatewayEnv, ctx: ExecutionContext): void {
+	const now = Date.now();
+	if (now - engineSeenAt < AWAKE_MS) return;
+	engineSeenAt = now; // set at once, so that parallel requests wake it once
+	ctx.waitUntil(callEngine(env, "ping"));
 }
 
 /** Drop undefined values so optional tool arguments are simply absent for the engine. */
@@ -370,6 +390,7 @@ const app = {
 			const refused = await tooManyRequests(env, request);
 			if (refused) return refused;
 			if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+			if (request.method === "POST") wakeEngine(env, ctx);
 			// One handler for both protocol eras: revision 2026-07-28 (no handshake, every request carries
 			// its protocol version) and, for older clients, stateless serving of the 2025 revisions.
 			const handler = createMcpHandler(() => createServer(env, request, ctx), {
