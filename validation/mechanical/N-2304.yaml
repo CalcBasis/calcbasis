@@ -1,0 +1,193 @@
+calculation: mechanical/N-2304
+cases:
+- id: N-2304-V1
+  title: Indoor pool of 400 m² with 45 people on the deck
+  kind: hand_calculation
+  source: The people give 0.001·45·0.92·120 = 4.968 kg/h, the deck 0.0171·6·320·0.3 = 9.85 kg/h and the water surface 0.0075·0.021125·1510·400
+    = 95.7 kg/h.
+  inputs:
+    swimmers: 45
+    deck_area: 320 m**2
+    surface_area: 400 m**2
+    saturation_pressure: 3780 Pa
+    vapour_pressure: 2270 Pa
+    fresh_air: 1350 m**3/h
+    outdoor_moisture: 14 g/kg
+    indoor_moisture: 16.5 g/kg
+  expect:
+    no_warnings: true
+    results:
+      people_moisture:
+        value: 4.968
+        unit: kg/h
+        rel_tol: 1.0e-06
+      deck_moisture:
+        value: 9.8496
+        unit: kg/h
+        rel_tol: 1.0e-06
+      surface_moisture:
+        value: 94.79025
+        unit: kg/h
+        rel_tol: 1.0e-06
+      surface_rate:
+        value: 0.236975625
+        unit: kg/(h*m**2)
+        rel_tol: 1.0e-06
+      fresh_air_moisture:
+        value: -3.38175
+        unit: kg/h
+        rel_tol: 1.0e-06
+      total_moisture:
+        value: 106.2261
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-2304-V2
+  title: Smaller pool at 30 °C, a drier deck
+  kind: hand_calculation
+  source: A deck share of 0.2 and a velocity of 0.3 m/s over the water.
+  inputs:
+    swimmers: 20
+    deck_area: 150 m**2
+    deck_share: 0.2
+    dry_bulb: 30 degC
+    wet_bulb: 24.5 degC
+    surface_area: 200 m**2
+    saturation_pressure: 4240 Pa
+    vapour_pressure: 2600 Pa
+    air_velocity: 0.3 m/s
+  expect:
+    no_warnings: true
+    results:
+      people_moisture:
+        value: 2.208
+        unit: kg/h
+        rel_tol: 1.0e-06
+      deck_moisture:
+        value: 2.8215
+        unit: kg/h
+        rel_tol: 1.0e-06
+      surface_moisture:
+        value: 53.013
+        unit: kg/h
+        rel_tol: 1.0e-06
+      surface_rate:
+        value: 0.265065
+        unit: kg/(h*m**2)
+        rel_tol: 1.0e-06
+      total_moisture:
+        value: 58.0425
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-2304-V3
+  title: Pool a thousand metres up
+  kind: hand_calculation
+  source: The thinner air of the place raises the evaporation by the pressure ratio of 1.15.
+  inputs:
+    swimmers: 60
+    per_person: 130 g/h
+    deck_area: 400 m**2
+    surface_area: 625 m**2
+    saturation_pressure: 3780 Pa
+    vapour_pressure: 2400 Pa
+    pressure_ratio: 1.15
+  expect:
+    no_warnings: true
+    results:
+      people_moisture:
+        value: 7.176
+        unit: kg/h
+        rel_tol: 1.0e-06
+      deck_moisture:
+        value: 12.312
+        unit: kg/h
+        rel_tol: 1.0e-06
+      surface_moisture:
+        value: 155.662383
+        unit: kg/h
+        rel_tol: 1.0e-06
+      surface_rate:
+        value: 0.249059812
+        unit: kg/(h*m**2)
+        rel_tol: 1.0e-06
+      total_moisture:
+        value: 175.150383
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-2304-B1
+  title: Pool with nobody in it
+  kind: boundary
+  source: With no one on the deck only the water surface is left.
+  inputs:
+    surface_area: 300 m**2
+    saturation_pressure: 3780 Pa
+    vapour_pressure: 2270 Pa
+  expect:
+    results:
+      people_moisture:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      surface_moisture:
+        value: 71.0926875
+        unit: kg/h
+        rel_tol: 1.0e-06
+      surface_rate:
+        value: 0.236975625
+        unit: kg/(h*m**2)
+        rel_tol: 1.0e-06
+      total_moisture:
+        value: 71.0926875
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-2304-B2
+  title: Air saturated through and through
+  kind: boundary
+  source: Where the wet bulb reaches the dry bulb and the vapour pressure reaches saturation, nothing evaporates.
+  inputs:
+    swimmers: 10
+    deck_area: 100 m**2
+    dry_bulb: 28 degC
+    wet_bulb: 28 degC
+    surface_area: 120 m**2
+    saturation_pressure: 3780 Pa
+    vapour_pressure: 3780 Pa
+  expect:
+    warnings:
+    - air_saturated_hall
+    - air_saturated
+    results:
+      people_moisture:
+        value: 1.104
+        unit: kg/h
+        rel_tol: 1.0e-06
+      deck_moisture:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      surface_moisture:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      surface_rate:
+        value: 0.0
+        unit: kg/(h*m**2)
+        abs_tol: 1.0e-09
+      total_moisture:
+        value: 1.104
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-2304-R1
+  title: Crowd factor above one
+  kind: reject
+  source: A crowd factor is a share.
+  inputs:
+    swimmers: 30
+    crowd_factor: 1.4
+  expect_error: out_of_scope
+- id: N-2304-R2
+  title: Negative number of people
+  kind: reject
+  source: People are counted from zero up.
+  inputs:
+    swimmers: -5
+  expect_error: out_of_scope

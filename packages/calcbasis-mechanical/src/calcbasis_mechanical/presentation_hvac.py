@@ -403,6 +403,39 @@ HVAC_SYMBOLS = {
     "PI": r"PI",
     "Q_co2": r"Q_{co2}",
     "ΔQ_k": r"\Delta Q_k",
+    "t_lp": r"t_{lp}",
+    "t_pmin": r"t_{pmin}",
+    "t_rp": r"t_{rp}",
+    "t_srp": r"t_{srp}",
+    "t_smax": r"t_{smax}",
+    "t_wnr": r"t_{wnr}",
+    "t_wk": r"t_{wk}",
+    "t_wkr": r"t_{wkr}",
+    "t_wf": r"t_{wf}",
+    "t_wfr": r"t_{wfr}",
+    "t_wgr": r"t_{wgr}",
+    "t_ws": r"t_{ws}",
+    "t_wsr": r"t_{wsr}",
+    "t_wpr": r"t_{wpr}",
+    "ρ_wn": r"\rho_{wn}",
+    "Δt_y": r"\Delta t_y",
+    "Δt_1s": r"\Delta t_{1s}",
+    "t_zs": r"t_{zs}",
+    "t_1s": r"t_{1s}",
+    "CL": r"CL",
+    "I_sn": r"I_{sn}",
+    "ρ_np": r"\rho_{np}",
+    "ρ_wf": r"\rho_{wf}",
+    "Δt_H": r"\Delta t_H",
+    "t_pg": r"t_{pg}",
+    "t_pm": r"t_{pm}",
+    "v_lo": r"v_{lo}",
+    "v_hi": r"v_{hi}",
+    "C_nm": r"C_{nm}",
+    "t_tu": r"t_{tu}",
+    "λ_tu": r"\lambda_{tu}",
+    "Q_tu": r"Q_{tu}",
+    "K_tu": r"K_{tu}",
 }
 
 HVAC = {
@@ -419,6 +452,38 @@ HVAC = {
             r"\Delta t_r = \frac{t_{wg} - t_{wp}}{0.52}",
             r"t_{sh} = t_{wp} + \beta \, \Delta t_r",
             r"t_{\min} = t_{wp} - 0.47 \, \Delta t_r, \quad t_{\max} = t_{wp} + 0.52 \, \Delta t_r",
+        ],
+    },
+    "mechanical/N-1002": {
+        "group": "building-loads",
+        "slug": "n-1002-simplified-design-temperatures",
+        "featured_case": "N-1002-V1",
+        "guidance": (
+            "Use this where the record of the station is too short for the ranking. For the ranking "
+            "itself use mechanical/N-1003."
+        ),
+        "formulas_latex": [
+            r"t_{wn} = 0.57 t_{lp} + 0.43 t_{p,min}",
+            r"t_{wk} = 0.30 t_{lp} + 0.70 t_{p,min}",
+            r"t_{wf} = 0.71 t_{rp} + 0.29 t_{max}",
+            r"t_{wg} = 0.47 t_{rp} + 0.53 t_{max}",
+            r"t_{ws} = \kappa t_{s,rp} + (1 - \kappa) t_{s,max}, \quad \kappa = 0.72, \ 0.75, \ 0.80",
+            r"t_{wp} = 0.80 t_{rp} + 0.20 t_{max}",
+        ],
+    },
+    "mechanical/N-1003": {
+        "group": "building-loads",
+        "slug": "n-1003-design-parameter-ranks",
+        "featured_case": "N-1003-V1",
+        "guidance": (
+            "Use this for which value of the record a design parameter takes. For the simplified way use "
+            "mechanical/N-1002."
+        ),
+        "formulas_latex": [
+            r"r = 5n + 1 \ \text{(heating, summer daily mean)}",
+            r"r = n + 1 \ \text{(winter air conditioning)}",
+            r"r = 50n + 1 \ \text{(summer dry bulb, wet bulb)}",
+            r"r = 7n + 1 \ \text{(summer enthalpy)}",
         ],
     },
     "mechanical/N-1007": {
@@ -852,6 +917,21 @@ HVAC = {
             r"Q_a = 0.28 \cdot 1.01 \, \rho_w L (t_n - t_{wn})",
         ],
     },
+    "mechanical/N-2004": {
+        "group": "building-loads",
+        "slug": "n-2004-infiltration-air-changes",
+        "featured_case": "N-2004-V1",
+        "guidance": (
+            "Use this for the gaps of an ordinary heated building. For the air that comes in through open "
+            "doors use mechanical/N-2003."
+        ),
+        "formulas_latex": [
+            r"L = k V",
+            r"Q = 0.28 c_p \rho_{wn} L (t_n - t_{wn})",
+            r"Q_p = p \, Q_w",
+            r"\rho_{wn} = \frac{353}{273.15 + t_{wn}}",
+        ],
+    },
     "mechanical/N-2007": {
         "group": "building-loads",
         "slug": "n-2007-dwelling-interheat",
@@ -909,6 +989,21 @@ HVAC = {
             r"Q_{l,inf} = \frac{\rho V_i}{3600} h_{fg} (W_i - W_o) \cdot 1000",
             r"Q = Q_f + Q_{s,inf} + Q_{l,inf} + Q_{s,vent} + Q_{l,vent}",
             r"Q_d = k \, Q",
+        ],
+    },
+    "mechanical/N-2012": {
+        "group": "building-loads",
+        "slug": "n-2012-minimum-thermal-resistance",
+        "featured_case": "N-2012-V1",
+        "guidance": (
+            "Use this for the floor the standard sets against condensation. For the heat loss itself use "
+            "mechanical/N-2001."
+        ),
+        "formulas_latex": [
+            r"R_{o,min} = \frac{k \alpha (t_n - t_e)}{\Delta t_y \alpha_n}",
+            r"R_{o,min} = \frac{k \alpha (t_n - t_e) R_n}{\Delta t_y}, \quad R_n = \frac{1}{\alpha_n}",
+            r"K_{max} = \frac{1}{R_{o,min}}",
+            r"t_i = t_n - \frac{(t_n - t_e) \alpha R_n}{R_o}",
         ],
     },
     "mechanical/N-2013": {
@@ -1044,6 +1139,21 @@ HVAC = {
             r"Q_p = \frac{\rho_w c_w G \, \Delta t_p}{3600}",
             r"\beta_l = 0.10 \ (l > 20 \ \text{m}), \ 0.05 \ (10 \ \text{to} \ 20 \ \text{m}), \ 0",
             r"Q = Q_0 + Q_f + Q_p + Q_l",
+        ],
+    },
+    "mechanical/N-2113": {
+        "group": "building-loads",
+        "slug": "n-2113-industrial-sol-air-load",
+        "featured_case": "N-2113-V1",
+        "guidance": (
+            "Use this for the envelope of an industrial building hour by hour. For the solar gain of its "
+            "glass use mechanical/N-2110."
+        ),
+        "formulas_latex": [
+            r"t_{zs} = t_{sh} + \frac{\rho J}{\alpha_w}",
+            r"t_{zp} = t_{wp} + \frac{\rho J_p}{\alpha_w}",
+            r"t_{1s} = t_{wp} + \Delta t_{1s}",
+            r"CL = K F (t_o - t_n)",
         ],
     },
     "mechanical/N-2114": {
@@ -1191,6 +1301,35 @@ HVAC = {
             r"LF = \frac{h}{8760 \ \text{h}}",
         ],
     },
+    "mechanical/N-2304": {
+        "group": "building-loads",
+        "slug": "n-2304-pool-hall-moisture",
+        "featured_case": "N-2304-V1",
+        "guidance": (
+            "Use this for the moisture a pool hall gives off. For the heat its water loses use mechanical/N-2305."
+        ),
+        "formulas_latex": [
+            r"W_1 = 0.001 \, n \, n_q \, g",
+            r"W_2 = 0.0171 (t_g - t_q) F n_s",
+            r"W_3 = 0.0075 (0.0178 + 0.0125 v_w)(P_b - P_q) A_s \frac{B}{B'}",
+            r"W_4 = \frac{G_x (I_x \delta_x - I_{sn} \delta_n)}{1000}",
+        ],
+    },
+    "mechanical/N-2305": {
+        "group": "building-loads",
+        "slug": "n-2305-pool-heating-load",
+        "featured_case": "N-2305-V1",
+        "guidance": (
+            "Use this for the heat a pool needs. For the moisture its hall has to carry away use mechanical/N-2304."
+        ),
+        "formulas_latex": [
+            r"m_s = \frac{\rho (0.0174 v_w + 0.0229)(P_b - P_q) A_s \frac{B}{B'}}{133.32}",
+            r"Q_s = m_s \gamma",
+            r"Q_t = k \, Q_s",
+            r"Q_b = \frac{\rho V_b C (T_d - T_f)}{t_h}",
+            r"Q = Q_s + Q_t + Q_b",
+        ],
+    },
     "mechanical/N-2306": {
         "group": "ventilation",
         "slug": "n-2306-kitchen-ventilation",
@@ -1324,6 +1463,35 @@ HVAC = {
             r"L_w = \frac{3600 \, m_a}{\rho_w}, \quad n_a = \frac{|L_w|}{V_r}",
         ],
     },
+    "mechanical/N-3007": {
+        "group": "ventilation",
+        "slug": "n-3007-natural-ventilation-flow",
+        "featured_case": "N-3007-V1",
+        "guidance": (
+            "Use this for the air a hot workshop moves by itself. For the effective heat coefficient use "
+            "mechanical/N-3008."
+        ),
+        "formulas_latex": [
+            r"G = \frac{Q}{\alpha c_p (t_p - t_{wf})}, \quad \alpha = 0.28",
+            r"G = \frac{m Q}{\alpha c_p (t_n - t_{wf})}",
+            r"F_j = \frac{G}{3600 \sqrt{2 g \rho_{wf} h_j (\rho_{wf} - \rho_{np}) / \xi_j}}",
+            r"F_p = \frac{G}{3600 \sqrt{2 g \rho_p h_p (\rho_{wf} - \rho_{np}) / \xi_p}}",
+        ],
+    },
+    "mechanical/N-3008": {
+        "group": "ventilation",
+        "slug": "n-3008-effective-heat-coefficient",
+        "featured_case": "N-3008-V1",
+        "guidance": (
+            "Use this for the share of the heat that reaches the work place. For the air the shop moves "
+            "use mechanical/N-3007."
+        ),
+        "formulas_latex": [
+            r"m = m_1 m_2 m_3",
+            r"t_p = t_n + \Delta t_H (H - 2)",
+            r"t_p = t_{wf} + \frac{t_n - t_{wf}}{m}",
+        ],
+    },
     "mechanical/N-3010": {
         "group": "ventilation",
         "slug": "n-3010-industrial-ventilation-air",
@@ -1368,6 +1536,33 @@ HVAC = {
             r"Q_s = \frac{C (t_0 - t_e)}{3600}",
         ],
     },
+    "mechanical/N-3104": {
+        "group": "ventilation",
+        "slug": "n-3104-receiving-hood-flow",
+        "featured_case": "N-3104-V1",
+        "guidance": (
+            "Use this for a hood that receives a rising stream. For a hood that has to capture a source "
+            "use mechanical/N-3103."
+        ),
+        "formulas_latex": [
+            r"L = L_z + v F",
+            r"F = F_h - F_z",
+        ],
+    },
+    "mechanical/N-3106": {
+        "group": "ventilation",
+        "slug": "n-3106-spray-booth-exhaust",
+        "featured_case": "N-3106-V1",
+        "guidance": (
+            "Use this for a spray booth after the American rule. For a general dilution job use mechanical/N-3105."
+        ),
+        "formulas_latex": [
+            r"R = \frac{4 (100 - 100 L) V_r}{100 L}",
+            r"L_d = R V_l",
+            r"L_f = 3600 v_t A",
+            r"L_g = \max (L_d, \ L_f)",
+        ],
+    },
     "mechanical/N-3109": {
         "group": "ventilation",
         "slug": "n-3109-solvent-dilution",
@@ -1395,6 +1590,19 @@ HVAC = {
             r"L_0 = V_g \frac{1 - c_a}{c_a}",
             r"L = K L_0",
             r"\tau = \frac{c_a V}{V_g}, \quad \tau_L = \frac{LEL \cdot V}{V_g}",
+        ],
+    },
+    "mechanical/N-3111": {
+        "group": "ventilation",
+        "slug": "n-3111-air-shower-outlet",
+        "featured_case": "N-3111-V1",
+        "guidance": ("Use this for an air shower blown at a work place. For the whole shop use mechanical/N-3007."),
+        "formulas_latex": [
+            r"d_s = 6.8 (a s + 0.145 d_0)",
+            r"d_s = 6.8 (a s + 0.164 \sqrt{AB})",
+            r"v_0 = \frac{v_g}{b} \left( \frac{a s}{d_0} + 0.145 \right)",
+            r"t_0 = t_n - \frac{t_n - t_g}{c} \left( \frac{a s}{d_0} + 0.145 \right)",
+            r"L = 3600 F_0 v_0",
         ],
     },
     "mechanical/N-3112": {
@@ -1660,6 +1868,44 @@ HVAC = {
             r"V_f = Q + V_e",
             r"\Delta p_r = 5 \ \text{Pa}, \ 10 \ \text{Pa (outdoors)}",
             r"n_e = \frac{Q}{V}",
+        ],
+    },
+    "mechanical/N-3305": {
+        "group": "ventilation",
+        "slug": "n-3305-clean-room-sampling",
+        "featured_case": "N-3305-V1",
+        "guidance": ("Use this to plan the particle count of a clean room. To judge the counts use mechanical/N-3306."),
+        "formulas_latex": [
+            r"N_L = \lceil \sqrt{A} \ \rceil",
+            r"V_S = \frac{20}{C_{n,m}} \times 1000",
+            r"V_u = \max (V_S, \ 2 \ \mathrm{L})",
+            r"t_s = \frac{V_u}{q}",
+        ],
+    },
+    "mechanical/N-3306": {
+        "group": "ventilation",
+        "slug": "n-3306-clean-room-evaluation",
+        "featured_case": "N-3306-V1",
+        "guidance": ("Use this to judge the counts of a clean room test. To plan the test use mechanical/N-3305."),
+        "formulas_latex": [
+            r"\bar{x} = \frac{\sum x_i}{n}",
+            r"s = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n - 1}}",
+            r"s_e = \frac{s}{\sqrt{n}}",
+            r"U = \bar{x} + t \, s_e",
+        ],
+    },
+    "mechanical/N-3308": {
+        "group": "ventilation",
+        "slug": "n-3308-operating-room-supply",
+        "featured_case": "N-3308-V1",
+        "guidance": (
+            "Use this for the supply face of a class I operating room. For the air changes of other rooms "
+            "use mechanical/N-3301."
+        ),
+        "formulas_latex": [
+            r"r = \frac{F_c}{F_s}",
+            r"\beta = \frac{\sqrt{\sum (v_i - \bar{v})^2 / k}}{\bar{v}}",
+            r"v_f = \frac{L}{3600 F_s}",
         ],
     },
     "mechanical/N-3309": {
@@ -4584,6 +4830,35 @@ HVAC = {
             r"R = 1.07 \ \text{(direct)}, \ 1.12 \ \text{(indirect)}",
         ],
     },
+    "mechanical/N-8502": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8502-cold-store-capacity",
+        "featured_case": "N-8502-V1",
+        "guidance": (
+            "Use this for the capacity a cold store counts as. For what a freezing room works through use "
+            "mechanical/N-8503."
+        ),
+        "formulas_latex": [
+            r"G = \frac{\sum_{i=1}^{n} V_i \eta_i \rho_i}{1000}",
+            r"\eta = 0.40 \ (500 \ \text{to} \ 1000 \ \mathrm{m^3}), \ 0.50, \ 0.55",
+            r"\eta = 0.60 \ (\text{to} \ 15000 \ \mathrm{m^3}), \ 0.62 \ (\text{above})",
+            r"\eta_{veg} = 0.8 \, \eta",
+        ],
+    },
+    "mechanical/N-8503": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8503-freezing-room-capacity",
+        "featured_case": "N-8503-V1",
+        "guidance": (
+            "Use this for what a freezing room works through in a day. For the capacity of the store use "
+            "mechanical/N-8502."
+        ),
+        "formulas_latex": [
+            r"G_d = \frac{l \, g}{1000} \cdot \frac{24}{\tau}",
+            r"G_d = \frac{N \, G'_g}{1000} \cdot \frac{24}{\tau}",
+            r"n_c = \frac{24}{\tau}",
+        ],
+    },
     "mechanical/N-8504": {
         "group": "refrigeration-heat-pumps",
         "slug": "n-8504-goods-cooling",
@@ -4618,6 +4893,22 @@ HVAC = {
             r"Q_v = \frac{n_a V_r \, \Delta h}{86400 \, v_o}",
             r"Q = Q_v + Q_d",
             r"M_w = 86400 \, \frac{Q}{\Delta h} (w_o - w_r)",
+        ],
+    },
+    "mechanical/N-8506": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8506-cold-store-floor-heating",
+        "featured_case": "N-8506-V1",
+        "guidance": (
+            "Use this for a cold store floor ventilated with warm air. For the capacity of the store use "
+            "mechanical/N-8502."
+        ),
+        "formulas_latex": [
+            r"Q_r = F_d (t_r - t_n) K_d",
+            r"Q_{tu} = F_d (t_{tu} - t_r) K_{tu}",
+            r"K_{tu} = \frac{1}{\frac{\delta_{tu}}{\lambda_{tu}} + \sum \frac{\delta_{i-n}}{\lambda_{i-n}}}",
+            r"Q_f = a (Q_r - Q_{tu}) \frac{24}{T}",
+            r"V_s = 1.15 \times \frac{3.6 Q_f}{C_k \rho_k (t_s - t_p)}",
         ],
     },
     "mechanical/N-8507": {

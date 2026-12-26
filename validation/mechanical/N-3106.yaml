@@ -1,0 +1,259 @@
+calculation: mechanical/N-3106
+cases:
+- id: N-3106-V1
+  title: Toluene in a booth the painter stands in
+  kind: published
+  source: The rule works 30.4 cubic feet of vapour per gallon of toluene at an LEL of 1.4 % out to 8564 cubic feet of air
+    per gallon, which is 64066 volumes of air for each volume of liquid.
+  inputs:
+    vapour_ratio: 227.4
+    explosive_limit: 0.014
+    liquid_flow: 0.004 m**3/h
+    opening_area: 6 m**2
+  expect:
+    no_warnings: true
+    results:
+      dilution_ratio:
+        value: 64061.8286
+        unit: '1'
+        rel_tol: 1.0e-06
+      dilution_flow:
+        value: 256.247314
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      vapour_flow:
+        value: 0.9096
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      design_velocity:
+        value: 0.508
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_low:
+        value: 0.381
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_high:
+        value: 0.635
+        unit: m/s
+        rel_tol: 1.0e-06
+      face_flow:
+        value: 10972.8
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing_flow:
+        value: 10972.8
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3106-V2
+  title: Small booth, strong draught, xylene-like solvent
+  kind: hand_calculation
+  source: A small booth with a draught up to 100 feet a minute takes 200 feet a minute into its openings.
+  inputs:
+    vapour_ratio: 180.0
+    explosive_limit: 0.011
+    liquid_flow: 0.0025 m**3/h
+    opening_area: 2 m**2
+    booth_size: small
+    operation: air_operated_strong_draught
+    crossdraft: 0.4 m/s
+  expect:
+    no_warnings: true
+    results:
+      dilution_ratio:
+        value: 64734.5455
+        unit: '1'
+        rel_tol: 1.0e-06
+      dilution_flow:
+        value: 161.836364
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      vapour_flow:
+        value: 0.45
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      design_velocity:
+        value: 1.016
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_low:
+        value: 0.762
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_high:
+        value: 1.27
+        unit: m/s
+        rel_tol: 1.0e-06
+      face_flow:
+        value: 7315.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing_flow:
+        value: 7315.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3106-V3
+  title: Automatic airless guns with nobody inside
+  kind: hand_calculation
+  source: With no operator in the booth 50 feet a minute is enough, and the dilution governs.
+  inputs:
+    vapour_ratio: 227.4
+    explosive_limit: 0.014
+    liquid_flow: 0.002 m**3/h
+    opening_area: 9 m**2
+    operation: electrostatic_no_operator
+  expect:
+    no_warnings: true
+    results:
+      dilution_ratio:
+        value: 64061.8286
+        unit: '1'
+        rel_tol: 1.0e-06
+      dilution_flow:
+        value: 128.123657
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      vapour_flow:
+        value: 0.4548
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      design_velocity:
+        value: 0.254
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_low:
+        value: 0.254
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_high:
+        value: 0.381
+        unit: m/s
+        rel_tol: 1.0e-06
+      face_flow:
+        value: 8229.6
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing_flow:
+        value: 8229.6
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3106-V4
+  title: Draught the rule does not allow
+  kind: hand_calculation
+  source: Above 100 feet a minute across the booth the rule says the work should not go on at all.
+  inputs:
+    vapour_ratio: 240.0
+    explosive_limit: 0.01
+    opening_area: 4 m**2
+    crossdraft: 0.8 m/s
+  expect:
+    warnings:
+    - crossdraft_too_strong
+    results:
+      dilution_ratio:
+        value: 95040.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_velocity:
+        value: 0.508
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_low:
+        value: 0.381
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_high:
+        value: 0.635
+        unit: m/s
+        rel_tol: 1.0e-06
+      face_flow:
+        value: 7315.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing_flow:
+        value: 7315.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3106-B1
+  title: Air for each volume of liquid alone
+  kind: boundary
+  source: Without a rate of evaporation only the ratio is given.
+  inputs:
+    vapour_ratio: 227.4
+    explosive_limit: 0.014
+  expect:
+    results:
+      dilution_ratio:
+        value: 64061.8286
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_velocity:
+        value: 0.508
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_low:
+        value: 0.381
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_high:
+        value: 0.635
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-3106-B2
+  title: Solvent with a very high explosive limit
+  kind: boundary
+  source: At 40 % the four times the rule asks for leaves only 600 volumes of air.
+  inputs:
+    vapour_ratio: 100.0
+    explosive_limit: 0.4
+    liquid_flow: 0.001 m**3/h
+    opening_area: 3 m**2
+  expect:
+    results:
+      dilution_ratio:
+        value: 600.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dilution_flow:
+        value: 0.6
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      vapour_flow:
+        value: 0.1
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      design_velocity:
+        value: 0.508
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_low:
+        value: 0.381
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_high:
+        value: 0.635
+        unit: m/s
+        rel_tol: 1.0e-06
+      face_flow:
+        value: 5486.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing_flow:
+        value: 5486.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3106-R1
+  title: Explosive limit of zero
+  kind: reject
+  source: The formula divides by the limit.
+  inputs:
+    vapour_ratio: 227.4
+    explosive_limit: 0.0
+  expect_error: out_of_scope
+- id: N-3106-R2
+  title: Vapour ratio left out
+  kind: reject
+  source: The air for each volume of liquid needs it.
+  inputs:
+    explosive_limit: 0.014
+  expect_error: missing_input
