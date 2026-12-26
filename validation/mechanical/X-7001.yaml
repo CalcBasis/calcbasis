@@ -1,0 +1,160 @@
+calculation: mechanical/X-7001
+cases:
+- id: X-7001-V1
+  title: Total condenser with water and steam
+  kind: hand_calculation
+  source: V = 3.5·40 = 140 kmol/h; Q_C = 140·31/3.6, Q_R = 140·34/3.6.
+  inputs:
+    distillate: 40 kmol/h
+    reflux_ratio: 2.5
+    top_heat: 31 kJ/mol
+    bottom_heat: 34 kJ/mol
+    cooling_water_rise: 10 K
+    steam_heat: 2133 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      condenser_duty:
+        value: 1205.55556
+        unit: kW
+        rel_tol: 1.0e-06
+      reboiler_duty:
+        value: 1322.22222
+        unit: kW
+        rel_tol: 1.0e-06
+      top_vapor:
+        value: 140.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      boilup:
+        value: 140.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      internal_reflux:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      cooling_water:
+        value: 103.579952
+        unit: t/h
+        rel_tol: 1.0e-06
+      steam:
+        value: 2.23159869
+        unit: t/h
+        rel_tol: 1.0e-06
+      specific_heat_demand:
+        value: 119.0
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: X-7001-V2
+  title: Cold reflux and a feed with vapour
+  kind: hand_calculation
+  source: Reflux 20 K below the boil condenses vapour on the top tray; 30 % of the feed is vapour.
+  inputs:
+    distillate: 40 kmol/h
+    reflux_ratio: 2.5
+    top_heat: 31 kJ/mol
+    bottom_heat: 34 kJ/mol
+    feed: 100 kmol/h
+    feed_quality: 0.7
+    reflux_subcooling: 20 K
+    condensate_heat_capacity: 150 J/(mol*K)
+  expect:
+    no_warnings: true
+    results:
+      internal_reflux:
+        value: 2.74193548
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_vapor:
+        value: 149.677419
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      boilup:
+        value: 119.677419
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      condenser_duty:
+        value: 1322.22222
+        unit: kW
+        rel_tol: 1.0e-06
+      reboiler_duty:
+        value: 1130.28674
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-7001-V3
+  title: Partial condenser
+  kind: hand_calculation
+  source: Only the reflux of 100 kmol/h is condensed.
+  inputs:
+    distillate: 40 kmol/h
+    reflux_ratio: 2.5
+    top_heat: 31 kJ/mol
+    bottom_heat: 34 kJ/mol
+    condenser: partial
+  expect:
+    no_warnings: true
+    results:
+      condenser_duty:
+        value: 861.111111
+        unit: kW
+        rel_tol: 1.0e-06
+      reboiler_duty:
+        value: 1322.22222
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-7001-B1
+  title: Vapour feed
+  kind: boundary
+  source: The feed takes 100 of 140 kmol/h off the reboiler.
+  inputs:
+    distillate: 40 kmol/h
+    reflux_ratio: 2.5
+    top_heat: 31 kJ/mol
+    bottom_heat: 34 kJ/mol
+    feed: 100 kmol/h
+    feed_quality: 0
+  expect:
+    results:
+      boilup:
+        value: 40.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      reboiler_duty:
+        value: 377.777778
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-7001-R1
+  title: Vapour feed larger than the top needs
+  kind: reject
+  source: Nothing is left for the reboiler.
+  inputs:
+    distillate: 40 kmol/h
+    reflux_ratio: 2.5
+    top_heat: 31 kJ/mol
+    bottom_heat: 34 kJ/mol
+    feed: 150 kmol/h
+    feed_quality: 0
+  expect_error: out_of_scope
+- id: X-7001-R2
+  title: Feed condition without the feed
+  kind: reject
+  source: Its flow is needed.
+  inputs:
+    distillate: 40 kmol/h
+    reflux_ratio: 2.5
+    top_heat: 31 kJ/mol
+    bottom_heat: 34 kJ/mol
+    feed_quality: 0.5
+  expect_error: missing_input
+- id: X-7001-R3
+  title: Cold reflux without heat capacity
+  kind: reject
+  source: It is needed.
+  inputs:
+    distillate: 40 kmol/h
+    reflux_ratio: 2.5
+    top_heat: 31 kJ/mol
+    bottom_heat: 34 kJ/mol
+    reflux_subcooling: 20 K
+  expect_error: missing_input

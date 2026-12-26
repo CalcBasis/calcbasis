@@ -1,0 +1,160 @@
+calculation: mechanical/X-2204
+cases:
+- id: X-2204-V1
+  title: Six stages at a reflux ratio of 3
+  kind: cross_check
+  source: Stages stepped with a root finder and the balance integrated with an adaptive method.
+  inputs:
+    relative_volatility: 2.4
+    stages: 6
+    reflux_ratio: 3
+    initial_fraction: 0.5
+    final_fraction: 0.15
+    charge: 40 kmol
+    boilup: 15 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      average_distillate:
+        value: 0.924779844
+        unit: '1'
+        rel_tol: 1.0e-07
+      final_still:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      distilled:
+        value: 0.45174123
+        unit: '1'
+        rel_tol: 1.0e-07
+      first_distillate:
+        value: 0.978433571
+        unit: '1'
+        rel_tol: 1.0e-07
+      last_distillate:
+        value: 0.705059694
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.835522369
+        unit: '1'
+        rel_tol: 1.0e-07
+      distillate:
+        value: 18.0696492
+        unit: kmol
+        rel_tol: 1.0e-07
+      residue:
+        value: 21.9303508
+        unit: kmol
+        rel_tol: 1.0e-07
+      vapor:
+        value: 72.2785968
+        unit: kmol
+        rel_tol: 1.0e-07
+      time:
+        value: 4.81857312
+        unit: h
+        rel_tol: 1.0e-07
+- id: X-2204-V2
+  title: For an average of 0.90
+  kind: cross_check
+  source: The end of the run found by integrating the balance over the amount distilled.
+  inputs:
+    relative_volatility: 2.4
+    stages: 6
+    reflux_ratio: 3
+    initial_fraction: 0.5
+    average_fraction: 0.9
+  expect:
+    no_warnings: true
+    results:
+      average_distillate:
+        value: 0.9
+        unit: '1'
+        rel_tol: 2.0e-06
+      final_still:
+        value: 0.108988329
+        unit: '1'
+        rel_tol: 2.0e-06
+      distilled:
+        value: 0.49431846
+        unit: '1'
+        rel_tol: 2.0e-06
+      first_distillate:
+        value: 0.978433571
+        unit: '1'
+        rel_tol: 2.0e-06
+      last_distillate:
+        value: 0.565221987
+        unit: '1'
+        rel_tol: 2.0e-06
+      light_recovery:
+        value: 0.889773228
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: X-2204-B1
+  title: One stage
+  kind: boundary
+  source: The still alone gives the Rayleigh equation of mechanical/X-2201, whatever the reflux.
+  inputs:
+    relative_volatility: 2.4
+    stages: 1
+    reflux_ratio: 3
+    initial_fraction: 0.5
+    final_fraction: 0.3916230861796
+  expect:
+    results:
+      distilled:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      average_distillate:
+        value: 0.662565371
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2204-B2
+  title: Forty stages and much reflux
+  kind: boundary
+  source: Nearly pure distillate; the same integration.
+  inputs:
+    relative_volatility: 1.5
+    stages: 40
+    reflux_ratio: 20
+    initial_fraction: 0.5
+    final_fraction: 0.2
+  expect:
+    results:
+      average_distillate:
+        value: 0.999998649
+        unit: '1'
+        rel_tol: 1.0e-07
+      distilled:
+        value: 0.375000633
+        unit: '1'
+        rel_tol: 1.0e-07
+      light_recovery:
+        value: 0.750000253
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-2204-R1
+  title: Average purer than the first drop
+  kind: reject
+  source: More reflux or stages are needed.
+  inputs:
+    relative_volatility: 2.4
+    stages: 6
+    reflux_ratio: 3
+    initial_fraction: 0.5
+    average_fraction: 0.999
+  expect_error: out_of_scope
+- id: X-2204-R2
+  title: Residue richer than the charge
+  kind: reject
+  source: The light component leaves first.
+  inputs:
+    relative_volatility: 2.4
+    stages: 6
+    reflux_ratio: 3
+    initial_fraction: 0.5
+    final_fraction: 0.6
+  expect_error: invalid_value
