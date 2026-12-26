@@ -86,7 +86,7 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **6,611** in total: 5,834 open source, 777 closed source in the hosted service |
+| **Calculations** | **6,615** in total: 5,834 open source, 781 closed source in the hosted service |
 | **Verification cases** | **40,044**: 2,678 from published literature, 15,035 hand calculations, 3,393 cross-checks, 8,462 boundary and 10,476 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
@@ -754,7 +754,7 @@ temperature line, relief over time, chain length distributions, and the CT table
 </details>
 
 <details>
-<summary><b>🔥 Heat transfer and insulation</b> · 226 open, 14 hosted, more being added</summary>
+<summary><b>🔥 Heat transfer and insulation</b> · 226 open, 18 hosted, more being added</summary>
 
 <br>
 
@@ -767,7 +767,7 @@ temperature line, relief over time, chain length distributions, and the CT table
 | [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 24 | 3 |
 | [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 29 | – |
 | [Insulation of equipment](https://calcbasis.com/calculations/mechanical/equipment-insulation/) | 16 | – |
-| [Industrial insulation (GB 50264)](https://calcbasis.com/calculations/mechanical/insulation-gb50264/) | 15 | – |
+| [Industrial insulation (GB 50264)](https://calcbasis.com/calculations/mechanical/insulation-gb50264/) | 15 | 3 |
 | [Furnaces and linings](https://calcbasis.com/calculations/mechanical/furnaces/) | 16 | 2 |
 | [Cryogenic insulation](https://calcbasis.com/calculations/mechanical/cryogenic-insulation/) | 9 | 1 |
 | [Electronics cooling](https://calcbasis.com/calculations/mechanical/electronics-cooling/) | 9 | – |
@@ -775,7 +775,7 @@ temperature line, relief over time, chain length distributions, and the CT table
 | [Temperature measurement](https://calcbasis.com/calculations/mechanical/temperature-measurement/) | 5 | – |
 | [Windows and shading (GB)](https://calcbasis.com/calculations/mechanical/windows-shading-gb/) | 5 | – |
 | [Heating loads, networks and ground loops](https://calcbasis.com/calculations/mechanical/heating-supply/) | 10 | 1 |
-| [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 12 | 4 |
+| [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 12 | 5 |
 | [Building insulation (IS 3792)](https://calcbasis.com/calculations/mechanical/building-thermal-india/) | 2 | – |
 | [Windows and walls: general methods](https://calcbasis.com/calculations/mechanical/building-thermal/) | 3 | – |
 
@@ -826,7 +826,9 @@ Hosted: heat flow through a thermal bridge section of any rectangles, unsteady c
 of polygons in any position and with screens in between, the fired chamber as one well stirred gas, linings of
 intermittent furnaces, foam with multilayer insulation of variable density, heat pipes with control gas, and to GB
 50176 the tables of materials and air layers, planted roofs, and the highest inner surface temperature in summer; the
-length of a field of boreholes for a ground source heat pump; the solar absorptance of outer surfaces.
+length of a field of boreholes for a ground source heat pump; the solar absorptance of
+outer surfaces; the insulation materials, the climate of Chinese cities and the permitted heat losses of GB 50264, and
+the insulation of cold stores to GB 50072.
 
 </details>
 

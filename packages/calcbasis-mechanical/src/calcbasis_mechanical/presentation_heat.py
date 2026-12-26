@@ -256,6 +256,43 @@ HEAT_SYMBOLS = {
 }
 
 HEAT = {
+    "mechanical/H-5016": {
+        "group": "insulation-gb50264",
+        "slug": "h-5016-insulation-material-gb",
+        "guidance": (
+            "Use this to choose a product and to find the conductivity for the thickness calculations to GB "
+            "50264, mechanical/H-5001 to mechanical/H-5012. Start with a guess of the outer surface "
+            "temperature and repeat once with the result. If the maker gives the conductivity at the "
+            "reference temperature, enter it. It is part of the hosted service."
+        ),
+    },
+    "mechanical/H-5017": {
+        "group": "insulation-gb50264",
+        "slug": "h-5017-design-climate-gb",
+        "guidance": (
+            "Use this for the air temperature, humidity and wind that the insulation calculations to GB "
+            "50264 ask for. The description of each result says for which design it is meant. For "
+            "condensation pass the dew point on to mechanical/H-5005. It is part of the hosted service."
+        ),
+    },
+    "mechanical/H-5018": {
+        "group": "insulation-gb50264",
+        "slug": "h-5018-permitted-heat-loss-gb",
+        "guidance": (
+            "Use this for the limit that mechanical/H-5003 needs, and to judge a heat loss from "
+            "mechanical/H-5012 or from a measurement on site. The limit is per square metre of the jacket, "
+            "so convert a loss per metre with the outer diameter. It is part of the hosted service."
+        ),
+    },
+    "mechanical/H-7406": {
+        "group": "building-thermal-gb",
+        "slug": "h-7406-cold-store-insulation-gb",
+        "guidance": (
+            "Use this for the insulation of cold stores in China. Choose the heat flux first: a low one "
+            "costs more insulation and less power. For the vapour barrier use mechanical/H-5202, for a "
+            "heated ground floor mechanical/N-8506. It is part of the hosted service."
+        ),
+    },
     "mechanical/H-4009": {
         "group": "thermal-radiation",
         "slug": "h-4009-solar-absorptance-table",

@@ -9351,6 +9351,54 @@ _PLANNED = (
         keywords=("valve tray performance diagram", "F1 valve tray operating range", "float valve tray hydraulics", "valve tray turndown", "valve tray downcomer flooding", "浮阀塔板 负荷性能图", "浮阀塔 操作弹性", "F1 型浮阀 水力学计算", "浮阀塔板 压降", "雾沫夹带线 液泛线 漏液线",),
         related=("mechanical/S-4008", "mechanical/S-4009", "mechanical/X-3306", "mechanical/S-4001",),
     ),
+    PlannedCalculation(
+        id="mechanical/H-5016",
+        name="Properties and conductivity of insulation materials (GB 50264)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Thermal conductivity at the mean temperature, density, highest and recommended service temperature and least compressive strength of 49 insulation products for hot and cold equipment and pipe, from annex A of GB 50264-2013, with a check of the temperature of the pipe."
+        ),
+        methods=("GB 50264-2013, annex A and clauses 5.8.3, 5.8.5 and 6.2.4",),
+        keywords=("insulation material conductivity equation", "thermal conductivity of rock wool at temperature", "calcium silicate conductivity", "glass wool conductivity equation", "aluminium silicate blanket conductivity", "foam glass conductivity low temperature", "polyurethane foam conductivity equation", "GB 50264 annex A", "recommended service temperature of insulation", "绝热材料性能", "绝热材料导热系数方程", "岩棉导热系数", "硅酸钙导热系数", "玻璃棉导热系数", "硅酸铝棉导热系数", "泡沫玻璃导热系数", "橡塑导热系数", "推荐使用温度", "GB 50264 附录A",),
+        related=("mechanical/H-5001", "mechanical/H-5003", "mechanical/H-5106", "mechanical/H-5012",),
+    ),
+    PlannedCalculation(
+        id="mechanical/H-5017",
+        name="Air temperature, humidity, wind and dew point of Chinese cities for insulation design (GB 50264)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Design values of the air for the insulation of outdoor pipe and equipment in 79 Chinese cities from annex C of GB 50264-2013: temperatures for economic thickness, burn protection, condensation and freezing, humidity, wind, and the dew point."
+        ),
+        methods=("GB 50264-2013, annex C and clauses 5.8.2, 5.8.4 and 5.9.1",),
+        keywords=("design ambient temperature for insulation", "climate data Chinese cities insulation", "dew point table", "dew point ambient temperature humidity China", "annual mean temperature city insulation thickness", "GB 50264 annex C", "各地环境温度", "环境温度相对湿度露点", "城市年平均温度", "露点查询", "防结露环境温度", "冬季极端最低温度平均值", "保温设计气象参数", "GB 50264 附录C",),
+        related=("mechanical/H-5005", "mechanical/H-5001", "mechanical/H-5012", "mechanical/H-5013",),
+    ),
+    PlannedCalculation(
+        id="mechanical/H-5018",
+        name="Permitted heat loss of insulated pipe and equipment and check (GB 50264)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Highest permitted heat loss per square metre of the outer face of the insulation, for operation all year or seasonal operation, from annex B of GB 50264-2013, with a check of a calculated or measured heat loss."
+        ),
+        methods=("GB 50264-2013, annex B and clause 5.3.3",),
+        keywords=("permitted heat loss insulation", "maximum allowable heat loss", "insulation heat loss limit GB", "heat loss compliance check pipe", "GB 50264 annex B", "最大允许热损失量", "允许热损失", "保温限额", "散热损失达标判定", "季节运行热损失", "常年运行热损失", "GB 50264 附录B",),
+        related=("mechanical/H-5003", "mechanical/H-5012", "mechanical/H-5011",),
+    ),
+    PlannedCalculation(
+        id="mechanical/H-7406",
+        name="Insulation thickness of cold store walls, roofs and floors (GB 50072)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Total thermal resistance that GB 50072-2021 asks for in outer walls, roofs, ceilings, partitions, floors and ground floors of cold stores, and the thickness of insulation that gives it, with the corrections for the temperature difference and the conductivity."
+        ),
+        methods=("GB 50072-2021, clauses 4.3.3 to 4.3.14",),
+        keywords=("cold store insulation thickness", "cold storage wall thermal resistance", "freezer room insulation", "cold room floor insulation", "refrigerated warehouse insulation", "GB 50072 cold store", "冷库隔热层厚度", "冷库围护结构热阻", "冷库总热阻", "冷库地面热阻", "冷间外墙", "冷间隔墙", "冷库保温隔热", "冷库设计标准 GB 50072",),
+        related=("mechanical/H-7001", "mechanical/H-5202", "mechanical/N-8506", "mechanical/H-7008",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

@@ -6640,6 +6640,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "expansion loop size for a steam line",
         "expansion loop size steam",
     ),
+    "mechanical/H-5018": (
+        "允许散热损失",
+        "每平方米允许散热损失",
+        "蒸汽管允许热损失",
+        "permitted heat loss",
+    ),
     "mechanical/H-6104": (
         "shallow water main insulation",
         "foam board above pipe frost",
@@ -6761,6 +6767,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "烘缸 散热",
         "辊子 冷却",
         "电机轴散热",
+        "电机轴",
+        "高速旋转 散热",
     ),
     "mechanical/H-3404": (
         "Therminol VP-1",
