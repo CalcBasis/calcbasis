@@ -72,6 +72,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'decanter-columns' | 'chimney-tray' | 'packed-beds' | 'parallel-flow' | 'two-towers' | 'uneven-liquid'
   | 'ammonia-share' | 'stepped-column' | 'glycol-contactor' | 'tray-stripper'
   | 'murphree-steps' | 'tangent-pinch' | 'packing-loads' | 'scrubber-loop'
   | 'column-streams' | 'condenser-reflux' | 'column-orders' | 'batch-cycle' | 'pressure-profile' | 'absorber-lines' | 'bubble-shift' | 'loss-over-load' | 'stefan-tube' | 'cubic-isotherm' | 'equilibrium-curve' | 'towards-critical'
@@ -14376,6 +14377,61 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'packed-tower', title: 'Ammonia stripped with air',
     labels: { ug: 'Q_G', B: 'Q_W' },
     caption: 'Only free ammonia passes into the air, so the pH must be high all the way down.',
+  },
+  'mechanical/X-1409': {
+    figure: 'steam-still', title: 'Oil boiling with water',
+    labels: { ts: 't_3', P: 'P', po: 'p_i' },
+    caption: 'Water and hydrocarbon press together against the total pressure, so both boil below the boiling point of each.',
+  },
+  'mechanical/X-2003': {
+    figure: 'tray-column', title: 'Stages from one formula',
+    labels: { F: 'x_F', Dd: 'x_D', R: 'R', N: 'N' },
+    caption: 'Above and below the feed the stages are counted without drawing the steps.',
+  },
+  'mechanical/X-2203': {
+    figure: 'batch-still', title: 'Still without a column',
+    labels: { W0: 'z_i', xW: 'x_i', xD: 'y_i' },
+    caption: 'The light components leave first, so the still grows heavier.',
+  },
+  'mechanical/X-2302': {
+    figure: 'decanter-columns', title: 'Two columns and a decanter',
+    labels: { F: 'F', V1: 'V_1', V2: 'V_2', L1: 'L_1', L2: 'L_2', B1: 'B_1', B2: 'B_2', x1: 'x_1', x2: 'x_2' },
+    caption: 'The decanter crosses the azeotrope, and each column boils out one pure product. Drawn with the feed to the decanter.',
+  },
+  'mechanical/X-2408': {
+    figure: 'short-path', title: 'Free evaporation of two substances',
+    labels: { p: 'p_1' },
+    caption: 'Light molecules leave the film faster than heavy ones at the same pressure.',
+  },
+  'mechanical/X-4010': {
+    figure: 'packed-beds', title: 'Pressure from bed to bed',
+    labels: { P0: 'P_0', h: 'h_i', p1: 'p_1', p2: 'p_2', Pn: 'P_n', dp: 'Δ p_t' },
+    caption: 'In a vacuum column the thin gas at the top causes most of the loss.',
+  },
+  'mechanical/X-4109': {
+    figure: 'uneven-liquid', title: 'Two parts side by side',
+    labels: { a: 'a', r1: 'r_1', r2: 'r_2', f1: 'φ_1', f2: 'φ_2' },
+    caption: 'The gas from the poor part leaves with more solute, and the rich part cannot make up for it.',
+  },
+  'mechanical/X-4205': {
+    figure: 'chimney-tray', title: 'Collector with risers',
+    labels: { D: 'D', d: 'd_r', hr: 'h_r', hL: 'h_L', ug: 'u_r', QL: 'Q_L' },
+    caption: 'The liquid must stay below the top of the risers.',
+  },
+  'mechanical/X-5004': {
+    figure: 'parallel-flow', title: 'Gas and liquid run the same way',
+    labels: { G: 'G', L: 'L', y1: 'y_1', x1: 'x_1', y2: 'y_a', x2: 'x_2', N: 'N' },
+    caption: 'Both contents run towards equilibrium, so a taller bed soon brings nothing more.',
+  },
+  'mechanical/X-5006': {
+    figure: 'two-towers', title: 'Two towers in series',
+    labels: { G: 'G', N1: 'N_1', N2: 'N_2', f1: 'φ_m', f2: 'φ_s', L1: 's_1' },
+    caption: 'Fresh liquid to each tower needs no transfer pump, but leaves more solute than counterflow.',
+  },
+  'mechanical/X-5103': {
+    figure: 'two-films', title: 'Coefficient of the liquid side',
+    labels: { kl: 'k_L', d: 'δ' },
+    caption: 'Three pictures of the surface give the same coefficient with a film thickness, a contact time or a rate of renewal.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',
