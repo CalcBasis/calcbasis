@@ -13812,22 +13812,22 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/X-3004': {
     figure: 'stepped-column', title: 'Column with two diameters',
-    labels: { D: 'D', Ds: 'D_s', h1: 'h_1', h2: 'h_2' },
+    labels: { D: 'D', Ds: 'D_s', h1: 'h', h2: 'h' },
     caption: 'The section with the most vapour decides the diameter of a straight shell.',
   },
   'mechanical/X-4009': {
     figure: 'packing-loads', title: 'Where the methods differ',
-    labels: { uF: 'u_F' },
+    labels: { uF: 'u_1' },
     caption: 'Each method puts the flooding point at another velocity, and the pressure loss with it.',
   },
   'mechanical/X-4101': {
     figure: 'packed-tower', title: 'Transfer in a random packing',
-    labels: { D: 'D', H: 'Z', ug: 'm_V', B: 'm_L' },
+    labels: { D: 'D', ug: 'm_V', B: 'm_L' },
     caption: 'Only the wetted part of the surface takes part in the transfer.',
   },
   'mechanical/X-6111': {
     figure: 'packed-tower', title: 'Exhaust air washed with a liquid',
-    labels: { ug: 'G', B: 'L', Z2: 'y_2' },
+    labels: { ug: 'G', B: 'L', Z1: 'y_1' },
     caption: 'The less the vapour likes the liquid, the more liquid must be pumped.',
   },
   'mechanical/X-6203': {

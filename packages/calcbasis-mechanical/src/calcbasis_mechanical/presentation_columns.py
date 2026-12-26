@@ -101,8 +101,6 @@ COLUMN_SYMBOLS = {
     "Δt_B": r"\Delta t_B",
     "Δt_L": r"\Delta t_L",
     "Δm_a": r"\Delta m_a",
-    "pH": r"\mathrm{pH}",
-    "pH_w": r"\mathrm{pH}_w",
 }
 
 COLUMNS = {

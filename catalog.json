@@ -885,7 +885,7 @@
     "gas-treating": {
       "name": "Gas treating and water stripping",
       "name_zh": "气体净化与水的吹脱",
-      "description": "Circulation of amine solutions for carbon dioxide and hydrogen sulfide, the exchanger between lean and rich solution, the heat for the regeneration of amine and glycol, alkali and waste water of acid gas scrubbers, limestone scrubbers for flue gas with their gypsum, tower and slurry tank, hot gas in a wet scrubber, and air stripping of volatile substances from water with its off-gas."
+      "description": "Circulation, strength and loading of amine solutions for carbon dioxide and hydrogen sulfide, the exchanger between lean and rich solution, the water in natural gas and its removal with triethylene glycol, the heat to regenerate amine and glycol, alkali and waste water of acid gas scrubbers, limestone scrubbers for flue gas with their gypsum, tower and slurry tank, hot gas in a wet scrubber, absorption of organic vapours, and air stripping of volatile substances and ammonia from water in packed and tray towers with its off-gas."
     },
     "column-energy": {
       "name": "Column tests and energy",
@@ -1314,7 +1314,7 @@
     }
   },
   "counts": {
-    "available": 4821,
+    "available": 4836,
     "hosted": 675,
     "planned": 0
   },
@@ -302461,7 +302461,7 @@
           "description": "pH at equilibrium for the wanted share.",
           "unit": "1",
           "symbol": "pH_w",
-          "symbol_latex": "\\mathrm{pH}_{w}"
+          "symbol_latex": "\\mathrm{pH}_w"
         }
       ],
       "intermediates": [],
@@ -302549,7 +302549,7 @@
       "group": "extraction-leaching",
       "slug": "d-5004-extraction-ph",
       "guidance": "Use this to choose the pH for extracting an organic acid or base and for stripping it again: two units beyond the pKa turn the ratio around. More stages follow in mechanical/D-5103.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-24T19:39:31+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -302765,7 +302765,7 @@
           "description": "pH for the wanted share.",
           "unit": "1",
           "symbol": "pH_w",
-          "symbol_latex": "\\mathrm{pH}_{w}"
+          "symbol_latex": "\\mathrm{pH}_w"
         },
         {
           "name": "acid_released",
@@ -302876,7 +302876,7 @@
       "group": "extraction-leaching",
       "slug": "d-5005-metal-extraction-ph",
       "guidance": "Use this for copper, nickel, cobalt, zinc or rare earths with an acidic extractant. A test gives the pH of half extraction for your solution. Keep the pH between the curves of two metals to separate them.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-24T19:39:31+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1481779,6 +1481779,250 @@
       "featured_case": "X-1502-V1"
     },
     {
+      "id": "mechanical/X-1507",
+      "name": "Ammonia in water: free share by pH and temperature, and equilibrium with air",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Share of the ammonia in water that is free NH₃ and not ammonium at a pH and temperature, and the ammonia in air that is in equilibrium with it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "temperature",
+          "description": "Temperature of the water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "ph",
+          "description": "pH of the water at this temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "pH",
+          "unit": "1",
+          "range": {
+            "hard_min": 4.0,
+            "hard_min_exclusive": false,
+            "hard_max": 13.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{pH}"
+        },
+        {
+          "name": "ammonia_nitrogen",
+          "description": "Ammonia and ammonium together, as nitrogen.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_N",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "mg/L"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "results per mg/L",
+            "unit": "mg/L"
+          },
+          "symbol_latex": "c_{N}"
+        },
+        {
+          "name": "wanted_share",
+          "description": "Free share to be reached, for the pH it needs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.9999,
+            "unit": "1"
+          },
+          "symbol_latex": "f_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dissociation_constant",
+          "description": "Negative logarithm of the dissociation constant of ammonium.",
+          "unit": "1",
+          "symbol": "K_a",
+          "symbol_latex": "K_a"
+        },
+        {
+          "name": "free_share",
+          "description": "Free ammonia over all ammonia.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "free_ammonia",
+          "description": "Free ammonia as NH₃.",
+          "unit": "mg/L",
+          "symbol": "c_F",
+          "symbol_latex": "c_{F}"
+        },
+        {
+          "name": "ammonium",
+          "description": "Ammonium as NH₄⁺.",
+          "unit": "mg/L",
+          "symbol": "c_A",
+          "symbol_latex": "c_{A}"
+        },
+        {
+          "name": "partial_pressure",
+          "description": "Partial pressure of ammonia in equilibrium.",
+          "unit": "Pa",
+          "symbol": "p_A",
+          "symbol_latex": "p_{A}"
+        },
+        {
+          "name": "volatility",
+          "description": "Free ammonia in air over free ammonia in water, as concentrations.",
+          "unit": "1",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "apparent_volatility",
+          "description": "Ammonia in air over all ammonia in water.",
+          "unit": "1",
+          "symbol": "H_a",
+          "symbol_latex": "H_{a}"
+        },
+        {
+          "name": "needed_ph",
+          "description": "pH for the wanted free share.",
+          "unit": "1",
+          "symbol": "pH_w",
+          "symbol_latex": "\\mathrm{pH}_w"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "K_a = 0.09018 + 2729.92/(273.2 + t)",
+          "latex": "K_a = 0.09018 + \\frac{2729.92}{273.2 + t}"
+        },
+        {
+          "text": "f = 1/(1 + 10^(K_a − pH))",
+          "latex": "f = \\frac{1}{1 + 10^{K_a - \\mathrm{pH}}}"
+        },
+        {
+          "text": "c_F = f·c_N·17.031/14.007, c_A = (1 − f)·c_N·18.039/14.007",
+          "latex": "c_F = f c_N \\frac{17.031}{14.007}, \\quad c_A = (1 - f) c_N \\frac{18.039}{14.007}"
+        },
+        {
+          "text": "k_H = 0.59·exp[4200·(1/T − 1/298.15)] mol/(m³·Pa), T = t + 273.15",
+          "latex": "k_H = 0.59 \\exp \\left[ 4200 \\left( \\frac{1}{T} - \\frac{1}{298.15} \\right) \\right]"
+        },
+        {
+          "text": "H = 1/(k_H·R·T), H_a = f·H",
+          "latex": "H = \\frac{1}{k_H R T}, \\quad H_a = f H"
+        },
+        {
+          "text": "p_A = f·c_N/(14.007·k_H)",
+          "latex": "p_A = \\frac{f c_N}{14.007\\, k_H}"
+        },
+        {
+          "text": "pH_w = K_a − log₁₀(1/f_w − 1)",
+          "latex": "\\mathrm{pH}_w = K_a - \\log_{10} \\left( \\frac{1}{f_w} - 1 \\right)"
+        }
+      ],
+      "assumptions": [
+        "Dilute fresh water: activities equal concentrations.",
+        "K_a stands for the negative logarithm, often written pKa."
+      ],
+      "limitations": [
+        "In salt water the free share is somewhat lower.",
+        "The constant for the volatility holds for free ammonia at low contents.",
+        "The pH must be measured at this temperature, not at 25 °C."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Aquatic Life Ambient Water Quality Criteria for Ammonia - Freshwater",
+          "license_status": "method_cited",
+          "publisher": "U.S. Environmental Protection Agency",
+          "year": 2013,
+          "url": "https://www.epa.gov/sites/default/files/2015-08/documents/aquatic-life-ambient-water-quality-criteria-for-ammonia-freshwater-2013.pdf",
+          "note": "Dissociation constant after Emerson and others (1975)."
+        },
+        {
+          "title": "Henry's Law Constants: ammonia",
+          "license_status": "method_cited",
+          "publisher": "R. Sander, henrys-law.org",
+          "url": "https://henrys-law.org/henry/casrn/7664-41-7",
+          "note": "0.59 mol/(m³·Pa) at 298.15 K and 4200 K for the temperature, the value of the evaluated reviews."
+        }
+      ],
+      "related": [
+        "mechanical/X-1501",
+        "mechanical/X-1502",
+        "mechanical/X-6303",
+        "mechanical/X-6304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-1507.yaml"
+      },
+      "name_zh": "氨在水中的平衡：游离氨比例、pH 与气相氨",
+      "keywords": [
+        "free ammonia fraction",
+        "un-ionized ammonia",
+        "ammonia ammonium pH",
+        "ammonia Henry constant",
+        "NH3 NH4+ equilibrium",
+        "pKa ammonium",
+        "游离氨",
+        "非离子氨",
+        "氨铵平衡",
+        "氨氮 pH",
+        "氨的亨利常数",
+        "free NH3 percentage",
+        "ammonia toxicity water",
+        "ammonium dissociation",
+        "非离子氨 计算",
+        "氨水 平衡 气相"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1507-ammonia-water-equilibrium",
+      "guidance": "Use this before the design of an ammonia stripper, for the pH to set, and to judge the smell or the toxicity of water with ammonium. The tower itself is mechanical/X-6304.",
+      "updated": "2026-12-26T04:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-1507-V1"
+    },
+    {
       "id": "mechanical/X-2001",
       "name": "Column balance: products, recovery and flows inside the column, by mass or by mole",
       "version": "1.0.0",
@@ -1487589,6 +1487833,634 @@
       "featured_case": "X-2407-V1"
     },
     {
+      "id": "mechanical/X-3002",
+      "name": "Tray column diameter with downcomer area, foaming and hole area (Fair)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Diameter of a sieve tray column from the flooding velocity, with the capacity factor corrected for surface tension, foaming and small hole area, and the downcomer area that belongs to the flow parameter.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vapor_flow",
+          "description": "Vapour flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_V",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "m_{V}"
+        },
+        {
+          "name": "liquid_flow",
+          "description": "Liquid flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_L",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "m_{L}"
+        },
+        {
+          "name": "vapor_density",
+          "description": "Density of the vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_V",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{V}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_L",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{L}"
+        },
+        {
+          "name": "capacity_factor",
+          "description": "Capacity factor read from the chart of Fair for the tray spacing and the flow parameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_F",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "C_{F}"
+        },
+        {
+          "name": "surface_tension",
+          "description": "Surface tension of the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "the value the chart is drawn for",
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "foaming_factor",
+          "description": "Foaming factor: 1 for liquids that do not foam, less for those that do.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no foam",
+            "unit": "1"
+          },
+          "symbol_latex": "F_{F}"
+        },
+        {
+          "name": "hole_share",
+          "description": "Hole area over active area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.1,
+            "reason": "no correction from 0.1 on",
+            "unit": "1"
+          },
+          "symbol_latex": "r_{h}"
+        },
+        {
+          "name": "flooding_share",
+          "description": "Vapour velocity over the flooding velocity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "usual value of the source",
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "downcomer_share",
+          "description": "Downcomer area over column area; without it the value for the flow parameter is taken.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "r_{d}"
+        },
+        {
+          "name": "column_diameter",
+          "description": "Inside diameter of a column to check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flow_parameter",
+          "description": "Flow parameter, to read the chart.",
+          "unit": "1",
+          "symbol": "F_LV",
+          "symbol_latex": "F_{\\mathrm{LV}}"
+        },
+        {
+          "name": "tension_factor",
+          "description": "Factor for the surface tension.",
+          "unit": "1",
+          "symbol": "F_ST",
+          "symbol_latex": "F_{\\mathrm{ST}}"
+        },
+        {
+          "name": "hole_factor",
+          "description": "Factor for the hole area.",
+          "unit": "1",
+          "symbol": "F_HA",
+          "symbol_latex": "F_{\\mathrm{HA}}"
+        },
+        {
+          "name": "capacity",
+          "description": "Corrected capacity factor.",
+          "unit": "m/s",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "flooding_velocity",
+          "description": "Vapour velocity at flooding.",
+          "unit": "m/s",
+          "symbol": "u_F",
+          "symbol_latex": "u_{F}"
+        },
+        {
+          "name": "downcomer_share_used",
+          "description": "Downcomer area over column area.",
+          "unit": "1",
+          "symbol": "r_u",
+          "symbol_latex": "r_u"
+        },
+        {
+          "name": "diameter",
+          "description": "Least inside diameter.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "flooding_approach",
+          "description": "Velocity in the given column over the flooding velocity.",
+          "unit": "1",
+          "symbol": "f_c",
+          "symbol_latex": "f_{c}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_LV = (m_L/m_V)·√(ρ_V/ρ_L)",
+          "latex": "F_{\\mathrm{LV}} = \\frac{m_L}{m_V} \\sqrt{\\frac{\\rho_V}{\\rho_L}}"
+        },
+        {
+          "text": "r_u = 0.1 up to F_LV = 0.1, 0.1 + (F_LV − 0.1)/9 up to 1, 0.2 above",
+          "latex": "\\begin{gathered} F_{\\mathrm{LV}} \\le 0.1: \\ r_u = 0.1 \\\\ 0.1 < F_{\\mathrm{LV}} < 1: \\ r_u = 0.1 + \\frac{F_{\\mathrm{LV}} - 0.1}{9} \\\\ F_{\\mathrm{LV}} \\ge 1: \\ r_u = 0.2 \\end{gathered}"
+        },
+        {
+          "text": "F_ST = (σ/20)^0.2, σ in mN/m",
+          "latex": "F_{\\mathrm{ST}} = \\left( \\frac{\\sigma}{20} \\right)^{0.2}"
+        },
+        {
+          "text": "F_HA = 1 from r_h = 0.1 on, 5·r_h + 0.5 from 0.06 to 0.1",
+          "latex": "\\begin{gathered} r_h \\ge 0.1: \\ F_{\\mathrm{HA}} = 1 \\\\ 0.06 \\le r_h < 0.1: \\ F_{\\mathrm{HA}} = 5 r_h + 0.5 \\end{gathered}"
+        },
+        {
+          "text": "C = F_ST·F_F·F_HA·C_F",
+          "latex": "C = F_{\\mathrm{ST}} F_F F_{\\mathrm{HA}} C_F"
+        },
+        {
+          "text": "u_F = C·√[(ρ_L − ρ_V)/ρ_V]",
+          "latex": "u_F = C \\sqrt{\\frac{\\rho_L - \\rho_V}{\\rho_V}}"
+        },
+        {
+          "text": "D = √{4·m_V/[f·u_F·π·(1 − r_u)·ρ_V]}",
+          "latex": "D = \\sqrt{\\frac{4 m_V}{f u_F \\pi (1 - r_u) \\rho_V}}"
+        },
+        {
+          "text": "f_c = 4·m_V/[u_F·π·(1 − r_u)·ρ_V·D_c²]",
+          "latex": "f_c = \\frac{4 m_V}{u_F \\pi (1 - r_u) \\rho_V D_c^2}"
+        }
+      ],
+      "assumptions": [
+        "Trays with crossflow and one downcomer per tray.",
+        "The velocity refers to the column area less one downcomer."
+      ],
+      "limitations": [
+        "The capacity factor must be read from the chart for the tray spacing.",
+        "Below 0.06 of hole area the source gives no factor, and no result is returned.",
+        "Check the top and the bottom of the column; mechanical/X-3004 compares them."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Chemical Engineering Separations: A Handbook for Students, chapter 1.4 Absorption and Stripping",
+          "license_status": "method_cited",
+          "publisher": "LibreTexts (Lamm and Jarboe)",
+          "url": "https://eng.libretexts.org/Bookshelves/Chemical_Engineering/Chemical_Engineering_Separations%3A_A_Handbook_for_Students_(Lamm_and_Jarboe)/01%3A_Chapters/1.04%3A_Absorption_and_Stripping",
+          "note": "Equations and constants taken from here. It follows the work of R. Billet and M. Schultes."
+        }
+      ],
+      "related": [
+        "mechanical/S-4001",
+        "mechanical/X-3004",
+        "mechanical/X-3301",
+        "mechanical/X-3302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-3002.yaml"
+      },
+      "name_zh": "板式塔塔径：降液管面积、起泡与开孔率修正（Fair）",
+      "keywords": [
+        "tray column diameter foaming",
+        "downcomer area ratio flow parameter",
+        "hole area factor flooding",
+        "foaming factor tray",
+        "Fair flooding corrections",
+        "system factor",
+        "塔径 起泡",
+        "降液管面积比",
+        "开孔率 修正",
+        "起泡因子",
+        "液泛气速 修正",
+        "foaming system column",
+        "derating factor tray",
+        "downcomer area for high liquid load",
+        "发泡 塔径",
+        "降液管 面积 取值"
+      ],
+      "group": "tray-columns",
+      "slug": "x-3002-tray-flooding-corrections",
+      "guidance": "Use this for foaming liquids, for trays with few holes and when the liquid flow is large. For a plain first size mechanical/S-4001 is enough.",
+      "updated": "2026-12-26T04:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-3002-V1"
+    },
+    {
+      "id": "mechanical/X-3004",
+      "name": "Tray column with sections: governing diameter and one shell or two",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Diameter that each section of a tray column needs, for example above and below the feed, the section that decides, how far the others are from flooding in a shell of one diameter, and the shell area saved by a stepped column.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sections",
+          "description": "The sections of the column from top to bottom, each at its highest load.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "vapor_flow",
+              "description": "Vapour flow.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "m_V",
+              "unit": "kg/h",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kg/h"
+              },
+              "symbol_latex": "m_{V}"
+            },
+            {
+              "name": "vapor_density",
+              "description": "Density of the vapour.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "ρ_V",
+              "unit": "kg/m**3",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kg/m**3"
+              },
+              "symbol_latex": "\\rho_{V}"
+            },
+            {
+              "name": "liquid_density",
+              "description": "Density of the liquid.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "ρ_L",
+              "unit": "kg/m**3",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kg/m**3"
+              },
+              "symbol_latex": "\\rho_{L}"
+            },
+            {
+              "name": "capacity",
+              "description": "Capacity factor with all corrections, for example from mechanical/X-3002.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "C",
+              "unit": "m/s",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 1.0,
+                "unit": "m/s"
+              },
+              "symbol_latex": "C"
+            },
+            {
+              "name": "downcomer_share",
+              "description": "Downcomer area over column area.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "r_d",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 0.5,
+                "unit": "1"
+              },
+              "default": {
+                "value": 0.1,
+                "reason": "little liquid",
+                "unit": "1"
+              },
+              "symbol_latex": "r_{d}"
+            },
+            {
+              "name": "height",
+              "description": "Height of the section.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "h",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "h"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 10
+        },
+        {
+          "name": "flooding_share",
+          "description": "Vapour velocity over the flooding velocity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "usual value for liquids that do not foam",
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "diameter",
+          "description": "Diameter of the section that decides.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "governing_section",
+          "description": "Number of the section that decides, counted from the top.",
+          "unit": "1",
+          "symbol": "n_g",
+          "symbol_latex": "n_{g}"
+        },
+        {
+          "name": "smallest_diameter",
+          "description": "Smallest diameter that a section needs.",
+          "unit": "mm",
+          "symbol": "D_s",
+          "symbol_latex": "D_s"
+        },
+        {
+          "name": "smallest_section",
+          "description": "Number of the section with the smallest diameter.",
+          "unit": "1",
+          "symbol": "n_s",
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "diameter_ratio",
+          "description": "Smallest over largest diameter.",
+          "unit": "1",
+          "symbol": "r_D",
+          "symbol_latex": "r_{D}"
+        },
+        {
+          "name": "least_approach",
+          "description": "Share of flooding in that section when the shell has one diameter.",
+          "unit": "1",
+          "symbol": "f_s",
+          "symbol_latex": "f_s"
+        },
+        {
+          "name": "shell_saving",
+          "description": "Cylinder area saved when each section has its own diameter.",
+          "unit": "1",
+          "symbol": "s_A",
+          "symbol_latex": "s_{A}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "u_F = C·√[(ρ_L − ρ_V)/ρ_V]",
+          "latex": "u_F = C \\sqrt{\\frac{\\rho_L - \\rho_V}{\\rho_V}}"
+        },
+        {
+          "text": "D_i = √{4·m_V/[f·u_F·π·(1 − r_d)·ρ_V]}",
+          "latex": "D_i = \\sqrt{\\frac{4 m_V}{f u_F \\pi (1 - r_d) \\rho_V}}"
+        },
+        {
+          "text": "D = max D_i, D_s = min D_i, r_D = D_s/D",
+          "latex": "D = \\max_i D_i, \\quad D_s = \\min_i D_i, \\quad r_D = \\frac{D_s}{D}"
+        },
+        {
+          "text": "f_s = f·r_D²",
+          "latex": "f_s = f r_D^2"
+        },
+        {
+          "text": "s_A = 1 − Σ(D_i·h_i)/(D·Σh_i)",
+          "latex": "s_A = 1 - \\frac{\\sum_i D_i h_i}{D \\sum_i h_i}"
+        }
+      ],
+      "assumptions": [
+        "Each section is described by the tray with its highest load.",
+        "The saving counts the cylinder only, without the cone between two diameters."
+      ],
+      "limitations": [
+        "A section far below flooding can weep: check it with mechanical/S-4005 or give it fewer holes.",
+        "Pressure, wind and the cost of the cone decide too if a stepped shell is worth it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Flooding velocity applied to each section",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Definition of the capacity factor after Souders and Brown, solved for the diameter of each section."
+        }
+      ],
+      "related": [
+        "mechanical/S-4001",
+        "mechanical/S-4005",
+        "mechanical/X-3002",
+        "mechanical/X-7006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-3004.yaml"
+      },
+      "name_zh": "精馏塔分段塔径：控制段与变径塔",
+      "keywords": [
+        "rectifying and stripping section diameter",
+        "swaged column",
+        "stepped column diameter",
+        "governing section diameter",
+        "two diameter column",
+        "精馏段塔径",
+        "提馏段塔径",
+        "变径塔",
+        "分段塔径",
+        "控制塔径",
+        "two diameter tower",
+        "stepped tower shell",
+        "which section limits the column",
+        "上下段 塔径 不同",
+        "塔径 控制段"
+      ],
+      "group": "tray-columns",
+      "slug": "x-3004-section-diameters",
+      "guidance": "Use this after the loads of the trays are known, usually at the top, just above and below the feed and at the bottom. It shows if one diameter is good for all sections.",
+      "updated": "2026-12-26T04:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-3004-V1"
+    },
+    {
       "id": "mechanical/X-3108",
       "name": "Gap under the downcomer of a tray: velocity, head loss and seal",
       "version": "1.0.0",
@@ -1490367,6 +1491239,398 @@
       "featured_case": "X-4003-V1"
     },
     {
+      "id": "mechanical/X-4009",
+      "name": "Packed column: flooding and pressure loss by three methods side by side",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flooding velocity and pressure loss of the same packed column by the general flooding correlation, by Stichlmair and by Robbins, with the spread between them.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow at the pressure and temperature in the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_g",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{g}"
+        },
+        {
+          "name": "liquid_flow",
+          "description": "Liquid flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_l",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "column_diameter",
+          "description": "Inside diameter of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_g"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "gas_viscosity",
+          "description": "Dynamic viscosity of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_g",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_g"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Dynamic viscosity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_l",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_l"
+        },
+        {
+          "name": "packing_factor",
+          "description": "Packing factor for flooding, for the general correlation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_p",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m"
+          },
+          "symbol_latex": "F_p"
+        },
+        {
+          "name": "dry_packing_factor",
+          "description": "Dry packing factor, for the method of Robbins.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_d",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m"
+          },
+          "symbol_latex": "F_{d}"
+        },
+        {
+          "name": "void_fraction",
+          "description": "Void fraction of the packing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "packing_area",
+          "description": "Surface of the packing per volume.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "constant_1",
+          "description": "First constant of the packing after Stichlmair.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "C_1"
+        },
+        {
+          "name": "constant_2",
+          "description": "Second constant of the packing after Stichlmair.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "C_2"
+        },
+        {
+          "name": "constant_3",
+          "description": "Third constant of the packing after Stichlmair.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_3",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{3}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gas_velocity",
+          "description": "Gas velocity in the empty column.",
+          "unit": "m/s",
+          "symbol": "u_g",
+          "symbol_latex": "u_{g}"
+        },
+        {
+          "name": "flooding_velocity_general",
+          "description": "Flooding velocity by the general correlation.",
+          "unit": "m/s",
+          "symbol": "u_1",
+          "symbol_latex": "u_{1}"
+        },
+        {
+          "name": "flooding_velocity_stichlmair",
+          "description": "Flooding velocity by Stichlmair.",
+          "unit": "m/s",
+          "symbol": "u_2",
+          "symbol_latex": "u_{2}"
+        },
+        {
+          "name": "approach_general",
+          "description": "Share of flooding by the general correlation.",
+          "unit": "1",
+          "symbol": "f_1",
+          "symbol_latex": "f_{1}"
+        },
+        {
+          "name": "approach_stichlmair",
+          "description": "Share of flooding by Stichlmair.",
+          "unit": "1",
+          "symbol": "f_2",
+          "symbol_latex": "f_2"
+        },
+        {
+          "name": "gradient_stichlmair",
+          "description": "Pressure loss per metre by Stichlmair.",
+          "unit": "Pa/m",
+          "symbol": "G_2",
+          "symbol_latex": "G_2"
+        },
+        {
+          "name": "gradient_robbins",
+          "description": "Pressure loss per metre by Robbins.",
+          "unit": "Pa/m",
+          "symbol": "G_3",
+          "symbol_latex": "G_{3}"
+        },
+        {
+          "name": "flooding_spread",
+          "description": "Larger over smaller flooding velocity.",
+          "unit": "1",
+          "symbol": "r_u",
+          "symbol_latex": "r_u"
+        },
+        {
+          "name": "gradient_spread",
+          "description": "Larger over smaller pressure loss.",
+          "unit": "1",
+          "symbol": "r_G",
+          "symbol_latex": "r_{G}"
+        },
+        {
+          "name": "safe_approach",
+          "description": "Higher of the two shares of flooding.",
+          "unit": "1",
+          "symbol": "f_m",
+          "symbol_latex": "f_m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "u_1, f_1 from mechanical/S-4101",
+          "latex": "u_1,\\ f_1: \\text{S-4101}"
+        },
+        {
+          "text": "u_2, f_2, G_2 from mechanical/S-4102",
+          "latex": "u_2,\\ f_2,\\ G_2: \\text{S-4102}"
+        },
+        {
+          "text": "G_3 from mechanical/S-4103",
+          "latex": "G_3: \\text{S-4103}"
+        },
+        {
+          "text": "r_u = max(u_1, u_2)/min(u_1, u_2)",
+          "latex": "r_u = \\frac{\\max (u_1, u_2)}{\\min (u_1, u_2)}"
+        },
+        {
+          "text": "r_G = max(G_2, G_3)/min(G_2, G_3)",
+          "latex": "r_G = \\frac{\\max (G_2, G_3)}{\\min (G_2, G_3)}"
+        },
+        {
+          "text": "f_m = max(f_1, f_2)",
+          "latex": "f_m = \\max (f_1, f_2)"
+        }
+      ],
+      "assumptions": [
+        "All methods get the same flows, properties and packing."
+      ],
+      "limitations": [
+        "Agreement of the methods does not prove that they are right: data of the maker come first.",
+        "The two packing factors are different numbers in most tables."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EPA Air Pollution Control Cost Manual, Section 5.2, Chapter 1: Wet scrubbers for acid gas",
+          "license_status": "method_cited",
+          "publisher": "US Environmental Protection Agency",
+          "section": "Equations 1.17 to 1.22, Section 1.6 and Appendix C",
+          "url": "https://www.epa.gov/sites/default/files/2020-11/documents/cs5-2ch1.pdf",
+          "note": "Read for the flooding line, the share of 0.60 to 0.75 and the example with 0.207, 0.681 lb/(s ft²), 60 ft² and 8.74 ft. The table of the example confirms the coefficients of the line."
+        },
+        {
+          "title": "Stichlmair, Bravo and Fair (1989) model of packed columns, as documented in the fluids library",
+          "license_status": "open_license",
+          "publisher": "C. Bell and contributors (open source, MIT licence)",
+          "section": "fluids.packed_tower, functions Stichlmair_dry, Stichlmair_wet and Stichlmair_flood",
+          "url": "https://github.com/CalebBell/fluids",
+          "note": "Read in the library documentation, whose example matches the one of the paper. The paper was not read."
+        },
+        {
+          "title": "Robbins (1991) pressure drop of packed columns, as documented in the fluids library",
+          "license_status": "open_license",
+          "publisher": "C. Bell and contributors (open source, MIT licence)",
+          "section": "fluids.packed_tower, function Robbins",
+          "url": "https://github.com/CalebBell/fluids",
+          "note": "Read in the library documentation, whose example is used as a cross-check. The paper was not read; the documentation gives no limits of validity."
+        }
+      ],
+      "related": [
+        "mechanical/S-4101",
+        "mechanical/S-4102",
+        "mechanical/S-4103",
+        "mechanical/X-4002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-4009.yaml"
+      },
+      "name_zh": "填料塔泛点与压降：三种方法对比",
+      "keywords": [
+        "compare flooding correlations",
+        "packed column methods comparison",
+        "Eckert Stichlmair Robbins",
+        "uncertainty packed column flooding",
+        "pressure drop packing comparison",
+        "填料塔 方法对比",
+        "泛点气速 对比",
+        "填料压降 对比",
+        "液泛 不同方法",
+        "which flooding correlation",
+        "spread of packing correlations",
+        "Eckert or Stichlmair",
+        "泛点 关联式 比较",
+        "压降 关联式 差别",
+        "how far apart are flooding correlations",
+        "different flooding correlations for a packed column"
+      ],
+      "group": "packed-columns",
+      "slug": "x-4009-packing-methods-compared",
+      "guidance": "Use this for revamps and whenever the column runs close to flooding, to see how far the methods lie apart. A wide spread mostly comes from the data of the packing.",
+      "updated": "2026-12-26T04:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-4009-V1"
+    },
+    {
       "id": "mechanical/X-4011",
       "name": "Operating range of a packed column: highest and lowest load",
       "version": "1.0.0",
@@ -1490613,6 +1491877,396 @@
         }
       ],
       "featured_case": "X-4011-V1"
+    },
+    {
+      "id": "mechanical/X-4101",
+      "name": "Wetted area and mass transfer coefficients of random packing (Onda)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Wetted surface of a random packing and the mass transfer coefficients of liquid and gas after Onda, with the overall coefficient and the height of a transfer unit when a Henry constant is given.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_V",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "m_{V}"
+        },
+        {
+          "name": "liquid_flow",
+          "description": "Liquid flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_L",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "m_{L}"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_V",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{V}"
+        },
+        {
+          "name": "gas_viscosity",
+          "description": "Dynamic viscosity of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_V",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{V}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_L",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{L}"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Dynamic viscosity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_L",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_L"
+        },
+        {
+          "name": "surface_tension",
+          "description": "Surface tension of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "gas_diffusivity",
+          "description": "Diffusion coefficient in the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_V",
+          "unit": "m**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2/s"
+          },
+          "symbol_latex": "D_{V}"
+        },
+        {
+          "name": "liquid_diffusivity",
+          "description": "Diffusion coefficient in the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_L",
+          "unit": "m**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2/s"
+          },
+          "symbol_latex": "D_L"
+        },
+        {
+          "name": "column_diameter",
+          "description": "Inside diameter of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "packing_area",
+          "description": "Surface of the dry packing per volume, from the maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "1/m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "packing_material",
+          "description": "Material of the packing, for its critical surface tension.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ceramic",
+            "steel",
+            "polyethylene",
+            "pvc",
+            "carbon"
+          ]
+        },
+        {
+          "name": "critical_tension",
+          "description": "Critical surface tension of another material, instead of packing_material.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_c",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "packing_size",
+          "description": "Nominal size of the packing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{n}"
+        },
+        {
+          "name": "henry_constant",
+          "description": "Henry constant as concentration in the gas over concentration in the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "H"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reynolds",
+          "description": "Reynolds number of the liquid.",
+          "unit": "1",
+          "symbol": "Re_L",
+          "symbol_latex": "\\mathrm{Re}_{L}"
+        },
+        {
+          "name": "wetted_share",
+          "description": "Wetted over dry surface.",
+          "unit": "1",
+          "symbol": "r_w",
+          "symbol_latex": "r_{w}"
+        },
+        {
+          "name": "wetted_area",
+          "description": "Wetted surface per volume.",
+          "unit": "1/m",
+          "symbol": "a_w",
+          "symbol_latex": "a_{w}"
+        },
+        {
+          "name": "liquid_coefficient",
+          "description": "Transfer coefficient of the liquid.",
+          "unit": "m/s",
+          "symbol": "k_L",
+          "symbol_latex": "k_L"
+        },
+        {
+          "name": "gas_coefficient",
+          "description": "Transfer coefficient of the gas, on concentrations.",
+          "unit": "m/s",
+          "symbol": "k_G",
+          "symbol_latex": "k_{G}"
+        },
+        {
+          "name": "overall_coefficient",
+          "description": "Overall coefficient on the liquid, times the wetted surface.",
+          "unit": "1/s",
+          "symbol": "K_a",
+          "symbol_latex": "K_a"
+        },
+        {
+          "name": "liquid_share",
+          "description": "Share of the resistance in the liquid.",
+          "unit": "1",
+          "symbol": "s_L",
+          "symbol_latex": "s_{L}"
+        },
+        {
+          "name": "transfer_unit",
+          "description": "Height of an overall transfer unit of the liquid.",
+          "unit": "m",
+          "symbol": "H_OL",
+          "symbol_latex": "H_{\\mathrm{OL}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Re_L = u_L·ρ_L/(a·μ_L), Fr_L = u_L²·a/g, We_L = u_L²·ρ_L/(σ·a)",
+          "latex": "\\mathrm{Re}_L = \\frac{u_L \\rho_L}{a \\mu_L}, \\quad \\mathrm{Fr}_L = \\frac{u_L^2 a}{g}, \\quad \\mathrm{We}_L = \\frac{u_L^2 \\rho_L}{\\sigma a}"
+        },
+        {
+          "text": "r_w = 1 − exp[−1.45·(σ_c/σ)^0.75·Re_L^0.1·Fr_L^(−0.05)·We_L^0.2], a_w = r_w·a",
+          "latex": "r_w = 1 - \\exp \\left[ -1.45 \\left( \\frac{\\sigma_c}{\\sigma} \\right)^{0.75} \\mathrm{Re}_L^{0.1}\\, \\mathrm{Fr}_L^{-0.05}\\, \\mathrm{We}_L^{0.2} \\right], \\quad a_w = r_w a"
+        },
+        {
+          "text": "k_L = 0.0051·[u_L·ρ_L/(a_w·μ_L)]^(2/3)·Sc_L^(−1/2)·(a·d_n)^0.4·(μ_L·g/ρ_L)^(1/3)",
+          "latex": "k_L = 0.0051 \\left( \\frac{u_L \\rho_L}{a_w \\mu_L} \\right)^{2/3} \\mathrm{Sc}_L^{-1/2} (a d_n)^{0.4} \\left( \\frac{\\mu_L g}{\\rho_L} \\right)^{1/3}"
+        },
+        {
+          "text": "k_G = c·[u_V·ρ_V/(a·μ_V)]^0.7·Sc_V^(1/3)·(a·d_n)^(−2)·a·D_V, c = 5.23 above 15 mm, else 2.0",
+          "latex": "\\begin{gathered} k_G = c \\left( \\frac{u_V \\rho_V}{a \\mu_V} \\right)^{0.7} \\mathrm{Sc}_V^{1/3} (a d_n)^{-2} a D_V \\\\ d_n > 15\\ \\mathrm{mm}: \\ c = 5.23, \\quad d_n \\le 15\\ \\mathrm{mm}: \\ c = 2.0 \\end{gathered}"
+        },
+        {
+          "text": "K_a = a_w/[1/k_L + 1/(H·k_G)], H_OL = u_L/K_a",
+          "latex": "K_a = \\frac{a_w}{\\frac{1}{k_L} + \\frac{1}{H k_G}}, \\quad H_{\\mathrm{OL}} = \\frac{u_L}{K_a}"
+        }
+      ],
+      "assumptions": [
+        "Sc_L = μ_L/(ρ_L·D_L), Sc_V = μ_V/(ρ_V·D_V); u_L and u_V are velocities over the empty column.",
+        "σ_c in mN/m: ceramic 61, steel 75, polyethylene 33, PVC 40, carbon 56 (Perry, 8th edition, table 5-24-C)."
+      ],
+      "limitations": [
+        "The sources give a scatter of 20 % for the wetted area and the liquid and 30 % for the gas.",
+        "For random packing below loading. For structured packing take mechanical/X-4102.",
+        "For gas coefficients on partial pressure divide k_G by R·T."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A Review on Gas-Liquid Mass Transfer Coefficients in Packed-Bed Columns",
+          "license_status": "method_cited",
+          "publisher": "ChemEngineering 5 (2021) 43, MDPI",
+          "year": 2021,
+          "url": "https://www.mdpi.com/2305-7084/5/3/43",
+          "note": "Equations of K. Onda, H. Takeuchi and Y. Okumoto (1968), with their constants and scatter."
+        },
+        {
+          "title": "Design Guide 1110-1-3: Air Stripping",
+          "license_status": "method_cited",
+          "publisher": "U.S. Army Corps of Engineers",
+          "url": "https://apps.dtic.mil/sti/pdfs/ADA402937.pdf",
+          "note": "Same equations, with a worked example for benzene in water."
+        },
+        {
+          "title": "Perry's Chemical Engineers' Handbook, 8th edition, table 5-24-C",
+          "license_status": "method_cited",
+          "publisher": "McGraw-Hill",
+          "url": "https://www.gruppotpp.it/wp-content/uploads/2015/10/Mass-Transfer-Correlations-da-Perrys-8th-ed.pdf",
+          "note": "Critical surface tensions, and the same equations."
+        }
+      ],
+      "related": [
+        "mechanical/X-4102",
+        "mechanical/X-6301",
+        "mechanical/S-4107",
+        "mechanical/X-1105",
+        "mechanical/X-1107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-4101.yaml"
+      },
+      "name_zh": "填料有效润湿面积与传质系数（恩田 Onda）",
+      "keywords": [
+        "Onda correlation",
+        "wetted area random packing",
+        "kL kG packed column",
+        "mass transfer coefficient packing",
+        "KLa air stripper",
+        "critical surface tension packing",
+        "恩田关联式",
+        "有效润湿面积",
+        "填料传质系数",
+        "液膜传质系数",
+        "气膜传质系数",
+        "Onda Takeuchi Okumoto",
+        "effective area random packing",
+        "critical surface tension of polyethylene packing",
+        "恩田公式",
+        "润湿比表面积"
+      ],
+      "group": "packed-columns",
+      "slug": "x-4101-onda-mass-transfer",
+      "guidance": "Use this for random packing when only its size, surface and material are known. The diffusion coefficients come from mechanical/X-1105 and mechanical/X-1107. With the constants of the maker mechanical/X-4102 is better.",
+      "updated": "2026-12-26T04:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-4101-V1"
     },
     {
       "id": "mechanical/X-4102",
@@ -1496009,6 +1497663,225 @@
       "featured_case": "X-6001-V1"
     },
     {
+      "id": "mechanical/X-6002",
+      "name": "Amine solutions: usual strength and loading, and the acid gas they carry",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Usual strength and acid gas loading of solutions of MEA, DEA, DGA and MDEA, whether a given solution lies inside, the acid gas it carries per kilogram, and the solution needed for an acid gas flow.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "amine",
+          "description": "The amine.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "MEA",
+            "DEA",
+            "DGA",
+            "MDEA"
+          ]
+        },
+        {
+          "name": "strength",
+          "description": "Mass fraction of amine in the solution; without it the middle of the range.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.9,
+            "unit": "1"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "loading",
+          "description": "Acid gas picked up per mole of amine; without it the middle of the range.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "a_L"
+        },
+        {
+          "name": "acid_gas_flow",
+          "description": "Acid gas to be removed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_A",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "n_{A}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "strength_low",
+          "description": "Lower end of the usual strength.",
+          "unit": "1",
+          "symbol": "w_1",
+          "symbol_latex": "w_1"
+        },
+        {
+          "name": "strength_high",
+          "description": "Upper end of the usual strength.",
+          "unit": "1",
+          "symbol": "w_2",
+          "symbol_latex": "w_2"
+        },
+        {
+          "name": "loading_low",
+          "description": "Lower end of the usual loading.",
+          "unit": "1",
+          "symbol": "a_1",
+          "symbol_latex": "a_1"
+        },
+        {
+          "name": "loading_high",
+          "description": "Upper end of the usual loading.",
+          "unit": "1",
+          "symbol": "a_2",
+          "symbol_latex": "a_2"
+        },
+        {
+          "name": "strength_used",
+          "description": "Strength used.",
+          "unit": "1",
+          "symbol": "w_u",
+          "symbol_latex": "w_{u}"
+        },
+        {
+          "name": "loading_used",
+          "description": "Loading used.",
+          "unit": "1",
+          "symbol": "a_u",
+          "symbol_latex": "a_{u}"
+        },
+        {
+          "name": "capacity",
+          "description": "Acid gas carried per kilogram of solution.",
+          "unit": "mol/kg",
+          "symbol": "b_A",
+          "symbol_latex": "b_{A}"
+        },
+        {
+          "name": "solution_flow",
+          "description": "Solution needed.",
+          "unit": "kg/h",
+          "symbol": "m_S",
+          "symbol_latex": "m_{S}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "MEA: w = 0.15 to 0.22, a_L = 0.25 to 0.33",
+          "latex": "\\mathrm{MEA}: \\ w = 0.15 \\ldots 0.22, \\ a_L = 0.25 \\ldots 0.33"
+        },
+        {
+          "text": "DEA: w = 0.25 to 0.40, a_L = 0.35 to 0.63",
+          "latex": "\\mathrm{DEA}: \\ w = 0.25 \\ldots 0.40, \\ a_L = 0.35 \\ldots 0.63"
+        },
+        {
+          "text": "DGA: w = 0.50 to 0.70, a_L = 0.30 to 0.40",
+          "latex": "\\mathrm{DGA}: \\ w = 0.50 \\ldots 0.70, \\ a_L = 0.30 \\ldots 0.40"
+        },
+        {
+          "text": "MDEA: w = 0.30 to 0.50, a_L = 0.40 to 0.55",
+          "latex": "\\mathrm{MDEA}: \\ w = 0.30 \\ldots 0.50, \\ a_L = 0.40 \\ldots 0.55"
+        },
+        {
+          "text": "b_A = 1000·w_u·a_u/M",
+          "latex": "b_A = \\frac{1000 w_u a_u}{M}"
+        },
+        {
+          "text": "m_S = 1000·n_A/b_A",
+          "latex": "m_S = \\frac{1000 n_A}{b_A}"
+        }
+      ],
+      "assumptions": [
+        "M in g/mol: MEA 61.08, DEA and DGA 105.14, MDEA 119.16.",
+        "The loading is the pickup, moles of acid gas over moles of amine circulated."
+      ],
+      "limitations": [
+        "The ranges are habits, set by corrosion and by foaming. Inhibitors, stainless steel and other sources allow more.",
+        "If the pickup can be reached depends on the partial pressure and the temperature."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Sour gas sweetening",
+          "license_status": "method_cited",
+          "publisher": "PetroWiki, Society of Petroleum Engineers",
+          "url": "https://petrowiki.spe.org/Sour_gas_sweetening",
+          "note": "Ranges of strength and loading."
+        }
+      ],
+      "related": [
+        "mechanical/X-6001",
+        "mechanical/X-6003",
+        "mechanical/X-6004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-6002.yaml"
+      },
+      "name_zh": "胺液常用浓度与酸气负荷（MEA、DEA、DGA、MDEA）",
+      "keywords": [
+        "amine concentration range",
+        "acid gas loading range",
+        "MEA DEA MDEA DGA typical",
+        "rich loading limit amine",
+        "sweetening solution strength",
+        "胺液浓度范围",
+        "酸气负荷",
+        "MEA DEA MDEA 常用浓度",
+        "脱硫胺液",
+        "胺液负荷上限",
+        "typical amine strength",
+        "maximum amine loading",
+        "weight percent amine",
+        "胺液 常用浓度",
+        "酸气负荷 上限"
+      ],
+      "group": "gas-treating",
+      "slug": "x-6002-amine-solution-ranges",
+      "guidance": "Use this to choose strength and loading for mechanical/X-6001 or to judge the numbers of a running unit.",
+      "updated": "2026-12-26T04:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-6002-V1"
+    },
+    {
       "id": "mechanical/X-6003",
       "name": "Reboiler duty of an amine regenerator: reaction, sensible heat and stripping steam",
       "version": "1.0.0",
@@ -1498288,6 +1500161,1329 @@
       "featured_case": "X-6107-V1"
     },
     {
+      "id": "mechanical/X-6111",
+      "name": "Organic vapour in exhaust air: can water or oil absorb it?",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Quick check whether absorption suits an exhaust gas: least liquid flow for the removal, the flow with a margin, the ideal stages, the content of the rich liquid, and whether the liquid that is available is enough.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Flow of the exhaust gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "vapor_fraction",
+          "description": "Mole fraction of the vapour in the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.05,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{1}"
+        },
+        {
+          "name": "removal",
+          "description": "Share to be removed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "equilibrium_slope",
+          "description": "Mole fraction in the gas over mole fraction in the liquid in equilibrium, at the temperature and pressure of the scrubber.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "inlet_fraction",
+          "description": "Mole fraction of the vapour in the fresh liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "clean liquid",
+            "unit": "1"
+          },
+          "symbol_latex": "x_0"
+        },
+        {
+          "name": "liquid_molar_mass",
+          "description": "Molar mass of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_L",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M_L"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_L",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{L}"
+        },
+        {
+          "name": "liquid_margin",
+          "description": "Liquid flow over the least one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.01,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "usual choice between 1.2 and 2",
+            "unit": "1"
+          },
+          "symbol_latex": "r_{L}"
+        },
+        {
+          "name": "available_liquid",
+          "description": "Liquid flow that can be had and treated.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_a",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "least_liquid",
+          "description": "Least liquid flow, with endless stages.",
+          "unit": "kmol/h",
+          "symbol": "L_m",
+          "symbol_latex": "L_m"
+        },
+        {
+          "name": "liquid_flow",
+          "description": "Liquid flow with the margin.",
+          "unit": "kmol/h",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "liquid_volume",
+          "description": "The same as volume.",
+          "unit": "m**3/h",
+          "symbol": "Q_L",
+          "symbol_latex": "Q_{L}"
+        },
+        {
+          "name": "liquid_ratio",
+          "description": "Liquid over gas, the gas at 0 °C and 101.325 kPa.",
+          "unit": "L/m**3",
+          "symbol": "l",
+          "symbol_latex": "l"
+        },
+        {
+          "name": "absorption_factor",
+          "description": "Absorption factor at this flow.",
+          "unit": "1",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "ideal_stages",
+          "description": "Ideal stages needed.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "rich_fraction",
+          "description": "Mole fraction of the vapour in the liquid that leaves.",
+          "unit": "1",
+          "symbol": "x_1",
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "vapor_removed",
+          "description": "Vapour removed.",
+          "unit": "kmol/h",
+          "symbol": "n_V",
+          "symbol_latex": "n_{V}"
+        },
+        {
+          "name": "liquid_use",
+          "description": "Liquid needed over liquid available.",
+          "unit": "1",
+          "symbol": "r_a",
+          "symbol_latex": "r_a"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "y_2 = y_1·(1 − η), n_V = G·(y_1 − y_2)",
+          "latex": "y_2 = y_1 (1 - \\eta), \\quad n_V = G (y_1 - y_2)"
+        },
+        {
+          "text": "L_m = n_V/(y_1/m − x_0)",
+          "latex": "L_m = \\frac{n_V}{y_1 / m - x_0}"
+        },
+        {
+          "text": "L = r_L·L_m, Q_L = L·M_L/ρ_L, l = Q_L/(22.414·G)",
+          "latex": "L = r_L L_m, \\quad Q_L = \\frac{L M_L}{\\rho_L}, \\quad l = \\frac{Q_L}{22.414\\, G}"
+        },
+        {
+          "text": "A = L/(m·G)",
+          "latex": "A = \\frac{L}{m G}"
+        },
+        {
+          "text": "N = ln[(y_1 − m·x_0)/(y_2 − m·x_0)·(1 − 1/A) + 1/A]/ln A",
+          "latex": "N = \\frac{\\ln \\left[ \\frac{y_1 - m x_0}{y_2 - m x_0} \\left( 1 - \\frac{1}{A} \\right) + \\frac{1}{A} \\right]}{\\ln A}"
+        },
+        {
+          "text": "x_1 = x_0 + n_V/L",
+          "latex": "x_1 = x_0 + \\frac{n_V}{L}"
+        },
+        {
+          "text": "r_a = Q_L/Q_a",
+          "latex": "r_a = \\frac{Q_L}{Q_a}"
+        }
+      ],
+      "assumptions": [
+        "Dilute gas and liquid: the flows stay constant and the equilibrium line is straight.",
+        "The gas and the liquid leave at the same temperature."
+      ],
+      "limitations": [
+        "A slope far above 1 needs a great deal of liquid: then adsorption, condensation or burning is the usual way.",
+        "The rich liquid must be regenerated or treated; that often decides, not the tower.",
+        "Vapour of the liquid itself, such as light oil, leaves with the gas."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance and ideal stages of a dilute absorber",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Least liquid from the liquid in equilibrium with the raw gas; stages by the equation known by the name of Kremser."
+        }
+      ],
+      "related": [
+        "mechanical/S-4107",
+        "mechanical/S-4108",
+        "mechanical/X-1502",
+        "mechanical/X-5007",
+        "mechanical/X-5010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-6111.yaml"
+      },
+      "name_zh": "有机废气吸收可行性：最小液量与级数",
+      "keywords": [
+        "VOC absorption feasibility",
+        "solvent vapour scrubber",
+        "can water absorb the vapour",
+        "organic exhaust gas absorption",
+        "minimum liquid flow VOC",
+        "oil absorption of VOC",
+        "有机废气吸收",
+        "VOC 吸收 可行性",
+        "水吸收 有机废气",
+        "油吸收",
+        "最小液气比 废气",
+        "solvent recovery scrubber check",
+        "VOC scrubber water demand",
+        "absorb or incinerate vapour",
+        "废气 水洗 用水量",
+        "VOC 吸收塔 判断"
+      ],
+      "group": "gas-treating",
+      "slug": "x-6111-vapor-absorption-check",
+      "guidance": "Use this at the start of a project, before a scrubber is compared with adsorption, condensation or burning. The slope is the Henry constant of the vapour in the liquid over the pressure, for example from mechanical/X-1501.",
+      "updated": "2026-12-26T04:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-6111-V1"
+    },
+    {
+      "id": "mechanical/X-6201",
+      "name": "Water content and water dew point of natural gas (Bukacek)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Water that sweet natural gas holds when it is saturated at a pressure and temperature, or the dew point that belongs to a water content, after Bukacek, with the water in a gas flow.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pressure",
+          "description": "Absolute pressure of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the saturated gas, instead of water_content.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "water_content",
+          "description": "Water in the gas per volume at 60 °F and 14.7 psia, instead of temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_g",
+          "unit": "mg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mg/m**3"
+          },
+          "symbol_latex": "W_{g}"
+        },
+        {
+          "name": "gas_flow",
+          "description": "Gas flow at 60 °F and 14.7 psia.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "saturated_content",
+          "description": "Water in the saturated gas per volume at 60 °F and 14.7 psia.",
+          "unit": "mg/m**3",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "dew_point",
+          "description": "Temperature at which the gas is saturated.",
+          "unit": "degC",
+          "symbol": "t_d",
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "vapor_pressure",
+          "description": "Vapour pressure of water at this temperature.",
+          "unit": "kPa",
+          "symbol": "p_s",
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "water_fraction",
+          "description": "Mole fraction of water.",
+          "unit": "1",
+          "symbol": "y_W",
+          "symbol_latex": "y_{W}"
+        },
+        {
+          "name": "ideal_ratio",
+          "description": "Water content over that of an ideal gas.",
+          "unit": "1",
+          "symbol": "r_i",
+          "symbol_latex": "r_{i}"
+        },
+        {
+          "name": "water_flow",
+          "description": "Water in the gas flow.",
+          "unit": "kg/h",
+          "symbol": "m_W",
+          "symbol_latex": "m_{W}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "w = 47484·p_s/P + B, in lb per million cubic feet",
+          "latex": "w = 47484 \\frac{p_s}{P} + B"
+        },
+        {
+          "text": "log₁₀ B = 6.69449 − 3083.87/(459.6 + t_F), t_F in °F",
+          "latex": "\\log_{10} B = 6.69449 - \\frac{3083.87}{459.6 + t_F}"
+        },
+        {
+          "text": "ln(p_s/22064 kPa) = (647.096/T)·(a_1·x + a_2·x^1.5 + a_3·x³ + a_4·x^3.5 + a_5·x⁴ + a_6·x^7.5), x = 1 − T/647.096",
+          "latex": "\\begin{gathered} \\ln \\frac{p_s}{22064} = \\frac{647.096}{T} \\left( a_1 x + a_2 x^{1.5} + a_3 x^3 + a_4 x^{3.5} + a_5 x^4 + a_6 x^{7.5} \\right) \\\\ x = 1 - \\frac{T}{647.096} \\end{gathered}"
+        },
+        {
+          "text": "W = 16.018·w in mg/m³, y_W = w/47484",
+          "latex": "W = 16.018\\, w, \\quad y_W = \\frac{w}{47484}"
+        },
+        {
+          "text": "r_i = w·P/(47484·p_s), m_W = Q·W",
+          "latex": "r_i = \\frac{w P}{47484\\, p_s}, \\quad m_W = Q W"
+        }
+      ],
+      "assumptions": [
+        "Sweet gas, saturated over liquid water.",
+        "a_1 = −7.85951783, a_2 = 1.84408259, a_3 = −11.7866497, a_4 = 22.6807411, a_5 = −15.9618719, a_6 = 1.80122502."
+      ],
+      "limitations": [
+        "Range of the correlation: 15.6 to 237.8 °C and 103.4 to 68,948 kPa.",
+        "Not for gas with much hydrogen sulfide or carbon dioxide, which holds more water at high pressure.",
+        "Salt in the water lowers the content by some per cent.",
+        "Cold gas can form hydrates above its water dew point."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "The Water Content of Acid Gas and Sour Gas from 100° to 220°F and Pressures to 10,000 psia",
+          "license_status": "method_cited",
+          "publisher": "J. J. Carroll, Gas Liquids Engineering",
+          "year": 2002,
+          "url": "http://www.gasliquids.com/wp-content/uploads/2002_WaterContentAcidGasSourGas.pdf",
+          "note": "Correlation of Bukacek for sweet gas, with its range."
+        },
+        {
+          "title": "Lean Sweet Natural Gas Water Content Correlation",
+          "license_status": "method_cited",
+          "publisher": "PetroSkills / John M. Campbell",
+          "url": "https://www.petroskills.com/blog/lean-sweet-natural-gas-water-content-correlation~n4520",
+          "note": "Vapour pressure of water with the constants of Wagner and Pruss."
+        }
+      ],
+      "related": [
+        "mechanical/X-6204",
+        "mechanical/X-6205",
+        "mechanical/X-6203",
+        "mechanical/X-6207"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "published": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/X-6201.yaml"
+      },
+      "name_zh": "天然气饱和含水量与水露点（Bukacek）",
+      "keywords": [
+        "natural gas water content",
+        "Bukacek",
+        "McKetta water content",
+        "water dew point natural gas",
+        "saturated gas water lb/MMscf",
+        "gas dehydration water load",
+        "天然气含水量",
+        "天然气水露点",
+        "饱和含水量",
+        "天然气脱水",
+        "含水量 布卡切克",
+        "lb water per MMscf",
+        "McKetta Wehe chart",
+        "gas moisture dew point pressure",
+        "天然气 含水 mg/m3",
+        "水露点 换算 含水量"
+      ],
+      "group": "gas-treating",
+      "slug": "x-6201-natural-gas-water-content",
+      "guidance": "Use this for the load of a gas dryer and to turn a contract limit in mg/m³ into a dew point. For air take the psychrometric calculations.",
+      "updated": "2026-12-26T04:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-6201-V1"
+    },
+    {
+      "id": "mechanical/X-6203",
+      "name": "Triethylene glycol: strength and equilibrium water dew point",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Water dew point that a gas can reach over lean triethylene glycol at the temperature of the contactor, or the strength of glycol that a dew point needs, from the activity of the water in the glycol.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "temperature",
+          "description": "Temperature at the top of the contactor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_C",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{C}"
+        },
+        {
+          "name": "activity_coefficient",
+          "description": "Activity coefficient of water in the glycol. The published equilibrium at 38 °C gives 0.54 at 99 % and 0.59 at 98 % glycol.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "glycol_fraction",
+          "description": "Mass fraction of glycol in the lean solution, instead of a wanted dew point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 0.99999,
+            "unit": "1"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "wanted_dew_point",
+          "description": "Dew point that the dried gas must have, instead of a strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "approach",
+          "description": "Real dew point above the one in equilibrium.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "delta_degC"
+          },
+          "default": {
+            "value": 6.0,
+            "reason": "6 to 11 K in well-run units (source)",
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "glycol_fraction_used",
+          "description": "Mass fraction of glycol in the lean solution.",
+          "unit": "1",
+          "symbol": "w_u",
+          "symbol_latex": "w_{u}"
+        },
+        {
+          "name": "water_fraction",
+          "description": "Mole fraction of water in the solution.",
+          "unit": "1",
+          "symbol": "x_W",
+          "symbol_latex": "x_{W}"
+        },
+        {
+          "name": "equilibrium_dew_point",
+          "description": "Dew point in equilibrium with the solution.",
+          "unit": "degC",
+          "symbol": "t_e",
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "real_dew_point",
+          "description": "Dew point of the dried gas.",
+          "unit": "degC",
+          "symbol": "t_r",
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "depression",
+          "description": "Temperature of the contactor less the real dew point.",
+          "unit": "delta_degC",
+          "symbol": "Δt_d",
+          "symbol_latex": "\\Delta t_d"
+        },
+        {
+          "name": "water_pressure",
+          "description": "Partial pressure of water over the solution.",
+          "unit": "kPa",
+          "symbol": "p_W",
+          "symbol_latex": "p_{W}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "x_W = [(1 − w)/18.015]/[(1 − w)/18.015 + w/150.17]",
+          "latex": "x_W = \\frac{(1 - w) / 18.015}{(1 - w) / 18.015 + w / 150.17}"
+        },
+        {
+          "text": "p_W = γ·x_W·p_s(t_C)",
+          "latex": "p_W = \\gamma x_W p_s(t_C)"
+        },
+        {
+          "text": "p_s(t_e) = p_W",
+          "latex": "p_s(t_e) = p_W"
+        },
+        {
+          "text": "t_r = t_e + Δt, Δt_d = t_C − t_r",
+          "latex": "t_r = t_e + \\Delta t, \\quad \\Delta t_d = t_C - t_r"
+        },
+        {
+          "text": "from a dew point: x_W = p_s(t_w − Δt)/[γ·p_s(t_C)]",
+          "latex": "x_W = \\frac{p_s(t_w - \\Delta t)}{\\gamma p_s(t_C)}"
+        },
+        {
+          "text": "p_s as in mechanical/X-6201",
+          "latex": "p_s(t): \\text{X-6201}"
+        }
+      ],
+      "assumptions": [
+        "The pressure of the gas cancels: it acts on the water over glycol and over water alike.",
+        "Below 0 °C the dew point is that over supercooled water, as in the usual charts for glycol."
+      ],
+      "limitations": [
+        "The activity coefficient decides the result: 10 % of it move the dew point by about 1.3 K. Take it from measured data for your strength.",
+        "Dew points below −40 °C are not covered.",
+        "Ice or hydrate form at a higher temperature than this dew point."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Equal activity of water in glycol and at the dew point",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The partial pressure over the solution equals the vapour pressure at the dew point."
+        },
+        {
+          "title": "Correlations for the equilibrium water dew point of natural gas over triethylene glycol",
+          "license_status": "method_cited",
+          "publisher": "International Journal of Engineering Research and Applications 4 (2014) 4",
+          "year": 2014,
+          "url": "https://www.ijera.com/papers/Vol4_issue4/Version%201/Q044114119.pdf",
+          "note": "Equilibrium dew points of its example, used for the activity coefficients, and the usual approach."
+        }
+      ],
+      "related": [
+        "mechanical/X-6201",
+        "mechanical/X-6204",
+        "mechanical/X-6205",
+        "mechanical/X-6207"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-6203.yaml"
+      },
+      "name_zh": "三甘醇浓度与平衡水露点",
+      "keywords": [
+        "TEG concentration dew point",
+        "triethylene glycol equilibrium",
+        "lean glycol purity",
+        "dew point depression",
+        "gas dehydration glycol strength",
+        "三甘醇浓度",
+        "三甘醇露点",
+        "贫甘醇浓度",
+        "露点降",
+        "甘醇脱水",
+        "TEG purity",
+        "lean glycol strength",
+        "dehydration dew point depression",
+        "甘醇 贫液浓度",
+        "露点降 三甘醇",
+        "三甘醇要多浓",
+        "天然气水露点要到"
+      ],
+      "group": "gas-treating",
+      "slug": "x-6203-glycol-dew-point",
+      "guidance": "Use this to see how far the glycol must be regenerated for a dew point. The coefficient should come from data for your strength and temperature; the two values in the description are a first guide.",
+      "updated": "2026-12-26T04:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-6203-V1"
+    },
+    {
+      "id": "mechanical/X-6204",
+      "name": "Glycol dehydration: water removed, circulation and rich strength",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Water that a glycol dryer takes out of natural gas, the lean glycol to circulate for a chosen amount per kilogram of water, and the strength of the rich glycol.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow, at the conditions that the water contents refer to.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "inlet_water",
+          "description": "Water in the wet gas, for example from mechanical/X-6201.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_1",
+          "unit": "mg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mg/m**3"
+          },
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "outlet_water",
+          "description": "Water allowed in the dry gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_2",
+          "unit": "mg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mg/m**3"
+          },
+          "symbol_latex": "W_2"
+        },
+        {
+          "name": "lean_fraction",
+          "description": "Mass fraction of glycol in the lean solution.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 0.99999,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.985,
+            "reason": "reached without stripping gas",
+            "unit": "1"
+          },
+          "symbol_latex": "w_1"
+        },
+        {
+          "name": "circulation_ratio",
+          "description": "Lean glycol per kilogram of water removed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_C",
+          "unit": "L/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "L/kg"
+          },
+          "default": {
+            "value": 25.0,
+            "reason": "about 3 US gallons per pound, the usual design",
+            "unit": "L/kg"
+          },
+          "symbol_latex": "r_{C}"
+        },
+        {
+          "name": "glycol_density",
+          "description": "Density of the lean glycol.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_G",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1121.0,
+            "reason": "70 lb/ft³ (source)",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{G}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "water_removed",
+          "description": "Water removed.",
+          "unit": "kg/h",
+          "symbol": "m_W",
+          "symbol_latex": "m_{W}"
+        },
+        {
+          "name": "removed_share",
+          "description": "Share of the water removed.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "circulation",
+          "description": "Lean glycol.",
+          "unit": "m**3/h",
+          "symbol": "V_G",
+          "symbol_latex": "V_G"
+        },
+        {
+          "name": "lean_flow",
+          "description": "The same as mass.",
+          "unit": "kg/h",
+          "symbol": "m_G",
+          "symbol_latex": "m_{G}"
+        },
+        {
+          "name": "rich_fraction",
+          "description": "Mass fraction of glycol in the rich solution.",
+          "unit": "1",
+          "symbol": "w_2",
+          "symbol_latex": "w_2"
+        },
+        {
+          "name": "strength_drop",
+          "description": "Lean less rich strength.",
+          "unit": "1",
+          "symbol": "d_w",
+          "symbol_latex": "d_w"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "m_W = Q·(W_1 − W_2), η = 1 − W_2/W_1",
+          "latex": "m_W = Q (W_1 - W_2), \\quad \\eta = 1 - \\frac{W_2}{W_1}"
+        },
+        {
+          "text": "V_G = r_C·m_W, m_G = V_G·ρ_G",
+          "latex": "V_G = r_C m_W, \\quad m_G = V_G \\rho_G"
+        },
+        {
+          "text": "w_2 = w_1·m_G/(m_G + m_W)",
+          "latex": "w_2 = \\frac{w_1 m_G}{m_G + m_W}"
+        },
+        {
+          "text": "d_w = w_1 − w_2",
+          "latex": "d_w = w_1 - w_2"
+        }
+      ],
+      "assumptions": [
+        "No glycol is lost and no hydrocarbon is taken up.",
+        "Circulation outside 2 to 7 US gallons per pound (16.7 to 58.4 L/kg) gives a warning."
+      ],
+      "limitations": [
+        "If the outlet water can be reached depends on the lean strength and the stages: see mechanical/X-6203 and mechanical/X-6205.",
+        "A large depression of the dew point needs more glycol than the usual ratio."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Dehydration process (lecture slides)",
+          "license_status": "method_cited",
+          "publisher": "Seoul National University Open Courseware",
+          "url": "https://ocw.snu.ac.kr/sites/default/files/NOTE/9%20Dehydration%20process_slides.pdf",
+          "note": "Usual circulation, strength and density of the glycol."
+        }
+      ],
+      "related": [
+        "mechanical/X-6201",
+        "mechanical/X-6203",
+        "mechanical/X-6205",
+        "mechanical/X-6207"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-6204.yaml"
+      },
+      "name_zh": "三甘醇脱水：脱水量、循环量与富液浓度",
+      "keywords": [
+        "TEG circulation rate",
+        "glycol dehydration unit",
+        "gallons TEG per pound water",
+        "rich glycol concentration",
+        "gas dryer glycol flow",
+        "三甘醇循环量",
+        "甘醇脱水装置",
+        "富甘醇浓度",
+        "脱水量",
+        "甘醇循环比",
+        "glycol pump rate",
+        "glycol per kg water",
+        "rich TEG strength",
+        "甘醇泵 流量",
+        "富甘醇 浓度",
+        "how much glycol must I circulate",
+        "circulate to dry natural gas",
+        "循环多少三甘醇",
+        "天然气脱水需要循环"
+      ],
+      "group": "gas-treating",
+      "slug": "x-6204-glycol-circulation",
+      "guidance": "Use this for the pump, the flash drum and the still of a glycol unit. The heat follows with mechanical/X-6207.",
+      "updated": "2026-12-26T04:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-6204-V1"
+    },
+    {
+      "id": "mechanical/X-6205",
+      "name": "Glycol contactor: ideal stages and trays for a dry gas",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Ideal stages and real trays that a contactor with triethylene glycol needs for the water allowed in the dry gas, from the absorption factor and the water in equilibrium with the lean glycol.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "glycol_flow",
+          "description": "Lean glycol with its water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_G",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "m_{G}"
+        },
+        {
+          "name": "lean_fraction",
+          "description": "Mass fraction of glycol in the lean solution.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 0.99999,
+            "unit": "1"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature in the contactor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "activity_coefficient",
+          "description": "Activity coefficient of water in the glycol, see mechanical/X-6203.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "outlet_water",
+          "description": "Water allowed in the dry gas per volume at 60 °F and 14.7 psia.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_2",
+          "unit": "mg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mg/m**3"
+          },
+          "symbol_latex": "W_2"
+        },
+        {
+          "name": "inlet_water",
+          "description": "Water in the wet gas; without it the gas is saturated.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_1",
+          "unit": "mg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mg/m**3"
+          },
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "tray_efficiency",
+          "description": "Ideal over real trays.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.02,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.25,
+            "reason": "four real trays for an ideal one (source)",
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "saturated_water",
+          "description": "Water in the saturated gas.",
+          "unit": "mg/m**3",
+          "symbol": "W_s",
+          "symbol_latex": "W_{s}"
+        },
+        {
+          "name": "equilibrium_water",
+          "description": "Water in gas that is in equilibrium with the lean glycol.",
+          "unit": "mg/m**3",
+          "symbol": "W_e",
+          "symbol_latex": "W_e"
+        },
+        {
+          "name": "absorption_factor",
+          "description": "Absorption factor.",
+          "unit": "1",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "ideal_stages",
+          "description": "Ideal stages.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "real_trays",
+          "description": "Real trays, not rounded.",
+          "unit": "1",
+          "symbol": "N_R",
+          "symbol_latex": "N_R"
+        },
+        {
+          "name": "least_glycol",
+          "description": "Least glycol, with endless stages.",
+          "unit": "kg/h",
+          "symbol": "m_m",
+          "symbol_latex": "m_m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "K = γ·W_s/760,620, W_s after mechanical/X-6201",
+          "latex": "K = \\frac{\\gamma W_s}{760620}"
+        },
+        {
+          "text": "x_0 = [(1 − w)/18.015]/[(1 − w)/18.015 + w/150.17]",
+          "latex": "x_0 = \\frac{(1 - w) / 18.015}{(1 - w) / 18.015 + w / 150.17}"
+        },
+        {
+          "text": "W_e = γ·x_0·W_s",
+          "latex": "W_e = \\gamma x_0 W_s"
+        },
+        {
+          "text": "L = m_G·[(1 − w)/18.015 + w/150.17], A = L/(K·G)",
+          "latex": "L = m_G \\left( \\frac{1 - w}{18.015} + \\frac{w}{150.17} \\right), \\quad A = \\frac{L}{K G}"
+        },
+        {
+          "text": "N = ln[(W_1 − W_e)/(W_2 − W_e)·(1 − 1/A) + 1/A]/ln A",
+          "latex": "N = \\frac{\\ln \\left[ \\frac{W_1 - W_e}{W_2 - W_e} \\left( 1 - \\frac{1}{A} \\right) + \\frac{1}{A} \\right]}{\\ln A}"
+        },
+        {
+          "text": "N_R = N/E",
+          "latex": "N_R = \\frac{N}{E}"
+        },
+        {
+          "text": "m_m = m_G·(W_1 − W_2)/[(W_1 − W_e)·A]",
+          "latex": "m_m = \\frac{m_G (W_1 - W_2)}{(W_1 - W_e) A}"
+        }
+      ],
+      "assumptions": [
+        "Constant temperature, flow of glycol and activity coefficient along the tower.",
+        "The gas over glycol departs from an ideal gas as much as the gas over water, so that the content after Bukacek is scaled with the activity."
+      ],
+      "limitations": [
+        "Range of temperature and pressure as in mechanical/X-6201; sweet gas.",
+        "The rich end is computed with the same activity coefficient, though the glycol there holds more water."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Stages of an absorber with a straight equilibrium line",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The equation known by the name of Kremser with the water content of the gas in place of mole fractions."
+        },
+        {
+          "title": "The Water Content of Acid Gas and Sour Gas from 100° to 220°F and Pressures to 10,000 psia",
+          "license_status": "method_cited",
+          "publisher": "J. J. Carroll, Gas Liquids Engineering",
+          "year": 2002,
+          "url": "http://www.gasliquids.com/wp-content/uploads/2002_WaterContentAcidGasSourGas.pdf",
+          "note": "Correlation of Bukacek for sweet gas, with its range."
+        },
+        {
+          "title": "Dehydration process (lecture slides)",
+          "license_status": "method_cited",
+          "publisher": "Seoul National University Open Courseware",
+          "url": "https://ocw.snu.ac.kr/sites/default/files/NOTE/9%20Dehydration%20process_slides.pdf",
+          "note": "Real trays for an ideal one."
+        }
+      ],
+      "related": [
+        "mechanical/X-6201",
+        "mechanical/X-6203",
+        "mechanical/X-6204",
+        "mechanical/S-4108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-6205.yaml"
+      },
+      "name_zh": "三甘醇吸收塔的理论级数与塔板数",
+      "keywords": [
+        "glycol contactor trays",
+        "TEG absorber stages",
+        "Kremser glycol dehydration",
+        "number of trays TEG contactor",
+        "gas dryer absorption factor",
+        "甘醇吸收塔",
+        "三甘醇吸收塔 塔板数",
+        "甘醇塔理论级数",
+        "脱水吸收塔",
+        "dehydration tower trays",
+        "TEG absorber theoretical stages",
+        "glycol tower height",
+        "甘醇吸收塔 理论板",
+        "脱水塔 级数"
+      ],
+      "group": "gas-treating",
+      "slug": "x-6205-glycol-contactor-stages",
+      "guidance": "Use this after mechanical/X-6203 has shown that the lean glycol is dry enough, to trade trays against circulation.",
+      "updated": "2026-12-26T04:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-6205-V1"
+    },
+    {
       "id": "mechanical/X-6207",
       "name": "Reboiler duty of a glycol regenerator",
       "version": "1.0.0",
@@ -1498637,6 +1501833,756 @@
       "featured_case": "X-6207-V1"
     },
     {
+      "id": "mechanical/X-6301",
+      "name": "Packed air stripping tower: height from Onda and transfer units",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Height of the packing of a tower that strips a volatile substance from water with air: transfer units from the balance, height of a unit from the coefficients of Onda, with the loads of the tower.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "water_flow",
+          "description": "Water flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_W",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{W}"
+        },
+        {
+          "name": "air_flow",
+          "description": "Air flow at the state in the tower.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_G",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{G}"
+        },
+        {
+          "name": "inlet_concentration",
+          "description": "Substance in the water at the inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_1",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mg/L"
+          },
+          "symbol_latex": "c_1"
+        },
+        {
+          "name": "outlet_concentration",
+          "description": "Substance in the water wanted at the outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_2",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mg/L"
+          },
+          "symbol_latex": "c_{2}"
+        },
+        {
+          "name": "henry_constant",
+          "description": "Henry constant as concentration in air over concentration in water, at the temperature of the water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "column_diameter",
+          "description": "Inside diameter of the tower.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "packing_area",
+          "description": "Surface of the dry packing per volume, from the maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "1/m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "packing_material",
+          "description": "Material of the packing, for its critical surface tension.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ceramic",
+            "steel",
+            "polyethylene",
+            "pvc",
+            "carbon"
+          ]
+        },
+        {
+          "name": "critical_tension",
+          "description": "Critical surface tension of another material, instead of packing_material.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_c",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "packing_size",
+          "description": "Nominal size of the packing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{n}"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_V",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{V}"
+        },
+        {
+          "name": "gas_viscosity",
+          "description": "Dynamic viscosity of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_V",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{V}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_L",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{L}"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Dynamic viscosity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_L",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_L"
+        },
+        {
+          "name": "surface_tension",
+          "description": "Surface tension of the water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "gas_diffusivity",
+          "description": "Diffusion coefficient of the substance in air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_V",
+          "unit": "m**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2/s"
+          },
+          "symbol_latex": "D_{V}"
+        },
+        {
+          "name": "liquid_diffusivity",
+          "description": "Diffusion coefficient of the substance in water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_L",
+          "unit": "m**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2/s"
+          },
+          "symbol_latex": "D_L"
+        },
+        {
+          "name": "height_factor",
+          "description": "Height built over height computed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no margin",
+            "unit": "1"
+          },
+          "symbol_latex": "r_{Z}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stripping_factor",
+          "description": "Stripping factor.",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "air_ratio",
+          "description": "Air over water.",
+          "unit": "1",
+          "symbol": "r_V",
+          "symbol_latex": "r_{V}"
+        },
+        {
+          "name": "transfer_units",
+          "description": "Overall transfer units of the water.",
+          "unit": "1",
+          "symbol": "N_OL",
+          "symbol_latex": "N_{\\mathrm{OL}}"
+        },
+        {
+          "name": "wetted_share",
+          "description": "Wetted over dry surface.",
+          "unit": "1",
+          "symbol": "r_w",
+          "symbol_latex": "r_{w}"
+        },
+        {
+          "name": "overall_coefficient",
+          "description": "Overall coefficient times the wetted surface.",
+          "unit": "1/s",
+          "symbol": "K_a",
+          "symbol_latex": "K_a"
+        },
+        {
+          "name": "liquid_share",
+          "description": "Share of the resistance in the water.",
+          "unit": "1",
+          "symbol": "s_L",
+          "symbol_latex": "s_{L}"
+        },
+        {
+          "name": "transfer_unit",
+          "description": "Height of a transfer unit.",
+          "unit": "m",
+          "symbol": "H_OL",
+          "symbol_latex": "H_{\\mathrm{OL}}"
+        },
+        {
+          "name": "packing_height",
+          "description": "Height of the packing.",
+          "unit": "m",
+          "symbol": "Z",
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "water_load",
+          "description": "Water per cross-section.",
+          "unit": "m/h",
+          "symbol": "B",
+          "symbol_latex": "B"
+        },
+        {
+          "name": "air_velocity",
+          "description": "Air velocity over the empty tower.",
+          "unit": "m/s",
+          "symbol": "u_V",
+          "symbol_latex": "u_{V}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "S = H·Q_G/Q_W, r_V = Q_G/Q_W",
+          "latex": "S = \\frac{H Q_G}{Q_W}, \\quad r_V = \\frac{Q_G}{Q_W}"
+        },
+        {
+          "text": "N_OL = S/(S − 1)·ln[(c_1/c_2)·(1 − 1/S) + 1/S]",
+          "latex": "N_{\\mathrm{OL}} = \\frac{S}{S - 1} \\ln \\left[ \\frac{c_1}{c_2} \\left( 1 - \\frac{1}{S} \\right) + \\frac{1}{S} \\right]"
+        },
+        {
+          "text": "r_w, a_w, k_L, k_G as in mechanical/X-4101",
+          "latex": "r_w,\\ a_w,\\ k_L,\\ k_G: \\text{X-4101}"
+        },
+        {
+          "text": "K_a = a_w/[1/k_L + 1/(H·k_G)]",
+          "latex": "K_a = \\frac{a_w}{\\frac{1}{k_L} + \\frac{1}{H k_G}}"
+        },
+        {
+          "text": "H_OL = u_L/K_a, u_L = 4·Q_W/(π·D²)",
+          "latex": "H_{\\mathrm{OL}} = \\frac{u_L}{K_a}, \\quad u_L = \\frac{4 Q_W}{\\pi D^2}"
+        },
+        {
+          "text": "Z = r_Z·H_OL·N_OL",
+          "latex": "Z = r_Z H_{\\mathrm{OL}} N_{\\mathrm{OL}}"
+        }
+      ],
+      "assumptions": [
+        "The air enters clean; the substance is dilute and follows Henry; constant temperature.",
+        "Even distribution of water and air."
+      ],
+      "limitations": [
+        "The coefficients scatter by 20 to 30 %: add a margin or test a pilot tower.",
+        "Check flooding and pressure loss with mechanical/S-4101 or mechanical/S-4103.",
+        "With several substances the one that needs the highest packing decides.",
+        "Iron, hardness and growth foul the packing."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Design Guide 1110-1-3: Air Stripping",
+          "license_status": "method_cited",
+          "publisher": "U.S. Army Corps of Engineers",
+          "url": "https://apps.dtic.mil/sti/pdfs/ADA402937.pdf",
+          "note": "Same equations, with a worked example for benzene in water."
+        },
+        {
+          "title": "A Review on Gas-Liquid Mass Transfer Coefficients in Packed-Bed Columns",
+          "license_status": "method_cited",
+          "publisher": "ChemEngineering 5 (2021) 43, MDPI",
+          "year": 2021,
+          "url": "https://www.mdpi.com/2305-7084/5/3/43",
+          "note": "Equations of K. Onda, H. Takeuchi and Y. Okumoto (1968), with their constants and scatter."
+        }
+      ],
+      "related": [
+        "mechanical/X-6303",
+        "mechanical/X-4101",
+        "mechanical/X-6302",
+        "mechanical/X-6310",
+        "mechanical/S-4101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-6301.yaml"
+      },
+      "name_zh": "空气吹脱填料塔设计：填料高度（Onda）",
+      "keywords": [
+        "packed tower air stripper design",
+        "air stripper height",
+        "VOC stripping tower packing height",
+        "groundwater air stripping design",
+        "NTU HTU air stripper",
+        "填料吹脱塔设计",
+        "吹脱塔 填料高度",
+        "地下水 吹脱塔",
+        "挥发性有机物 吹脱塔",
+        "groundwater treatment tower",
+        "stripping tower benzene",
+        "VOC removal packed tower",
+        "吹脱塔 高度",
+        "地下水 有机物 吹脱"
+      ],
+      "group": "gas-treating",
+      "slug": "x-6301-packed-air-stripper",
+      "guidance": "Use this for solvents and fuel in groundwater. First find the air flow with mechanical/X-6303, then the diameter with mechanical/S-4101 or mechanical/S-4103, then the height here.",
+      "updated": "2026-12-26T04:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-6301-V1"
+    },
+    {
+      "id": "mechanical/X-6302",
+      "name": "Low-profile tray air stripper: trays, air and tray area",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Sieve trays of a low-profile air stripper for the outlet content of the water, with the outlet that whole trays really give, the area of a tray and the pressure of the blower.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "water_flow",
+          "description": "Water flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_W",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{W}"
+        },
+        {
+          "name": "air_flow",
+          "description": "Air flow at the state in the stripper.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_G",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{G}"
+        },
+        {
+          "name": "inlet_concentration",
+          "description": "Substance in the water at the inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_1",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mg/L"
+          },
+          "symbol_latex": "c_1"
+        },
+        {
+          "name": "outlet_concentration",
+          "description": "Substance in the water wanted at the outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_2",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mg/L"
+          },
+          "symbol_latex": "c_{2}"
+        },
+        {
+          "name": "henry_constant",
+          "description": "Henry constant as concentration in air over concentration in water, at the temperature of the water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "tray_efficiency",
+          "description": "Ideal over real trays.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.02,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "value of the example of the source",
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "air_velocity",
+          "description": "Air velocity over the active area, from the maker.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u_A",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "u_{A}"
+        },
+        {
+          "name": "downcomer_share",
+          "description": "Allowance for downcomers over the active area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.2,
+            "reason": "value of the example of the source",
+            "unit": "1"
+          },
+          "symbol_latex": "r_{d}"
+        },
+        {
+          "name": "tray_pressure_drop",
+          "description": "Pressure loss of a wet tray, from the maker.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_t",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "p_t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "air_ratio",
+          "description": "Air over water.",
+          "unit": "1",
+          "symbol": "r_V",
+          "symbol_latex": "r_{V}"
+        },
+        {
+          "name": "stripping_factor",
+          "description": "Stripping factor.",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "ideal_trays",
+          "description": "Ideal trays.",
+          "unit": "1",
+          "symbol": "N_I",
+          "symbol_latex": "N_{I}"
+        },
+        {
+          "name": "real_trays",
+          "description": "Real trays, not rounded.",
+          "unit": "1",
+          "symbol": "N_R",
+          "symbol_latex": "N_R"
+        },
+        {
+          "name": "whole_trays",
+          "description": "Real trays, rounded up.",
+          "unit": "1",
+          "symbol": "N_W",
+          "symbol_latex": "N_{W}"
+        },
+        {
+          "name": "real_outlet",
+          "description": "Outlet content with the whole trays.",
+          "unit": "mg/L",
+          "symbol": "c_r",
+          "symbol_latex": "c_{r}"
+        },
+        {
+          "name": "tray_area",
+          "description": "Area of a tray with its downcomers.",
+          "unit": "m**2",
+          "symbol": "A_t",
+          "symbol_latex": "A_t"
+        },
+        {
+          "name": "pressure_drop",
+          "description": "Pressure loss of all trays.",
+          "unit": "Pa",
+          "symbol": "p_a",
+          "symbol_latex": "p_{a}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "r_V = Q_G/Q_W, S = H·r_V",
+          "latex": "r_V = \\frac{Q_G}{Q_W}, \\quad S = H r_V"
+        },
+        {
+          "text": "N_I = ln[(c_1/c_2)·(1 − 1/S) + 1/S]/ln S",
+          "latex": "N_I = \\frac{\\ln \\left[ \\frac{c_1}{c_2} \\left( 1 - \\frac{1}{S} \\right) + \\frac{1}{S} \\right]}{\\ln S}"
+        },
+        {
+          "text": "N_R = N_I/E, N_W = N_R rounded up",
+          "latex": "N_R = \\frac{N_I}{E}, \\quad N_W = \\lceil N_R \\rceil"
+        },
+        {
+          "text": "c_r = c_1·(S − 1)/(S^(E·N_W + 1) − 1)",
+          "latex": "c_r = c_1 \\frac{S - 1}{S^{E N_W + 1} - 1}"
+        },
+        {
+          "text": "A_t = (1 + r_d)·Q_G/u_A",
+          "latex": "A_t = \\frac{(1 + r_d) Q_G}{u_A}"
+        },
+        {
+          "text": "p_a = N_W·p_t",
+          "latex": "p_a = N_W p_t"
+        }
+      ],
+      "assumptions": [
+        "The air enters clean and passes all trays against the water.",
+        "The substance is dilute and follows Henry; constant temperature."
+      ],
+      "limitations": [
+        "The efficiency of the trays depends on the substance and the depth of the water: ask the maker.",
+        "Too little air lets the water run through the holes; too much carries it along."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Design Guide 1110-1-3: Air Stripping",
+          "license_status": "method_cited",
+          "publisher": "U.S. Army Corps of Engineers",
+          "url": "https://apps.dtic.mil/sti/pdfs/ADA402937.pdf",
+          "note": "Same equations, with a worked example for benzene in water."
+        }
+      ],
+      "related": [
+        "mechanical/X-6303",
+        "mechanical/X-6301",
+        "mechanical/X-6310",
+        "mechanical/S-4108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-6302.yaml"
+      },
+      "name_zh": "低矮式筛板吹脱塔：塔板数与气量",
+      "keywords": [
+        "low profile air stripper",
+        "sieve tray air stripper",
+        "tray stripper groundwater",
+        "number of trays air stripper",
+        "shallow tray stripper",
+        "低矮式吹脱塔",
+        "筛板吹脱塔",
+        "多层托盘吹脱",
+        "吹脱 塔板数",
+        "shallow tray aeration",
+        "sieve tray stripper",
+        "compact air stripper",
+        "托盘式 吹脱",
+        "吹脱塔 筛板"
+      ],
+      "group": "gas-treating",
+      "slug": "x-6302-tray-air-stripper",
+      "guidance": "Use this where a tall packed tower does not fit or where the water fouls packing. Compare the power of the blower with that of mechanical/X-6301.",
+      "updated": "2026-12-26T04:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-6302-V1"
+    },
+    {
       "id": "mechanical/X-6303",
       "name": "Air stripping of water: least air to water ratio, stripping factor and transfer units",
       "version": "1.0.0",
@@ -1498877,12 +1502823,14 @@
         "地下水修复",
         "VOC removal from water",
         "ammonia stripping tower",
-        "stripping factor"
+        "stripping factor",
+        "air to strip trichloroethylene",
+        "how much air do I need to strip"
       ],
       "group": "gas-treating",
       "slug": "x-6303-air-stripping-water",
       "guidance": "Use this for solvents, ammonia and other volatile substances in water. Multiply the transfer units by the height of one, from a test or a maker, to get the packing. Ammonia needs a high pH first.",
-      "updated": "2026-12-26T00:55:17+00:00",
+      "updated": "2026-12-26T02:51:21+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1498899,6 +1502847,290 @@
         }
       ],
       "featured_case": "X-6303-V1"
+    },
+    {
+      "id": "mechanical/X-6304",
+      "name": "Ammonia stripping: pH, temperature and least air to water ratio",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Air that is needed to strip ammonia from water at a pH and temperature, the removal that is possible, transfer units and ideal stages, and the ammonia in the exhaust air.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "water_flow",
+          "description": "Water flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_W",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{W}"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "ph",
+          "description": "pH of the water at this temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "pH",
+          "unit": "1",
+          "range": {
+            "hard_min": 4.0,
+            "hard_min_exclusive": false,
+            "hard_max": 13.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{pH}"
+        },
+        {
+          "name": "inlet_nitrogen",
+          "description": "Ammonia and ammonium in the water at the inlet, as nitrogen.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_1",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "mg/L"
+          },
+          "symbol_latex": "c_1"
+        },
+        {
+          "name": "outlet_nitrogen",
+          "description": "The same wanted at the outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_2",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mg/L"
+          },
+          "symbol_latex": "c_{2}"
+        },
+        {
+          "name": "air_ratio",
+          "description": "Air over water, both as volumes; without it 1.5 times the least one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_V",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "r_{V}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "free_share",
+          "description": "Free ammonia over all ammonia.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "volatility",
+          "description": "Ammonia in air over all ammonia in water.",
+          "unit": "1",
+          "symbol": "H_a",
+          "symbol_latex": "H_{a}"
+        },
+        {
+          "name": "least_ratio",
+          "description": "Least air over water.",
+          "unit": "1",
+          "symbol": "r_m",
+          "symbol_latex": "r_m"
+        },
+        {
+          "name": "air_ratio_used",
+          "description": "Air over water used.",
+          "unit": "1",
+          "symbol": "r_u",
+          "symbol_latex": "r_u"
+        },
+        {
+          "name": "air_flow",
+          "description": "Air flow.",
+          "unit": "m**3/h",
+          "symbol": "Q_G",
+          "symbol_latex": "Q_{G}"
+        },
+        {
+          "name": "stripping_factor",
+          "description": "Stripping factor.",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "transfer_units",
+          "description": "Overall transfer units of the water.",
+          "unit": "1",
+          "symbol": "N_OL",
+          "symbol_latex": "N_{\\mathrm{OL}}"
+        },
+        {
+          "name": "ideal_stages",
+          "description": "Ideal stages.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "ammonia_removed",
+          "description": "Ammonia stripped, as NH₃.",
+          "unit": "kg/h",
+          "symbol": "m_A",
+          "symbol_latex": "m_{A}"
+        },
+        {
+          "name": "exhaust_ammonia",
+          "description": "Ammonia in the exhaust air.",
+          "unit": "mg/m**3",
+          "symbol": "c_G",
+          "symbol_latex": "c_{G}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f, H and H_a = f·H as in mechanical/X-1507",
+          "latex": "H_a = f H: \\text{X-1507}"
+        },
+        {
+          "text": "r_m = (1 − c_2/c_1)/H_a",
+          "latex": "r_m = \\frac{1 - c_2 / c_1}{H_a}"
+        },
+        {
+          "text": "r_u = r_V or 1.5·r_m, Q_G = r_u·Q_W",
+          "latex": "r_u = r_V \\ \\text{or}\\ 1.5\\, r_m, \\quad Q_G = r_u Q_W"
+        },
+        {
+          "text": "S = H_a·r_u",
+          "latex": "S = H_a r_u"
+        },
+        {
+          "text": "N = ln[(c_1/c_2)·(1 − 1/S) + 1/S]/ln S",
+          "latex": "N = \\frac{\\ln \\left[ \\frac{c_1}{c_2} \\left( 1 - \\frac{1}{S} \\right) + \\frac{1}{S} \\right]}{\\ln S}"
+        },
+        {
+          "text": "N_OL = S/(S − 1)·ln[(c_1/c_2)·(1 − 1/S) + 1/S]",
+          "latex": "N_{\\mathrm{OL}} = \\frac{S}{S - 1} \\ln \\left[ \\frac{c_1}{c_2} \\left( 1 - \\frac{1}{S} \\right) + \\frac{1}{S} \\right]"
+        },
+        {
+          "text": "m_A = Q_W·(c_1 − c_2)·17.031/14.007, c_G = m_A/Q_G",
+          "latex": "m_A = Q_W (c_1 - c_2) \\frac{17.031}{14.007}, \\quad c_G = \\frac{m_A}{Q_G}"
+        }
+      ],
+      "assumptions": [
+        "pH and temperature stay constant in the tower and the air enters without ammonia.",
+        "Dilute fresh water."
+      ],
+      "limitations": [
+        "Without alkali the pH falls while ammonia leaves, and dry or cold air cools the water: both make the tower worse. Check the state at the outlet.",
+        "Lime forms scale in the packing, and the tower does not work in frost.",
+        "The exhaust air often must be washed with acid."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Aquatic Life Ambient Water Quality Criteria for Ammonia - Freshwater",
+          "license_status": "method_cited",
+          "publisher": "U.S. Environmental Protection Agency",
+          "year": 2013,
+          "url": "https://www.epa.gov/sites/default/files/2015-08/documents/aquatic-life-ambient-water-quality-criteria-for-ammonia-freshwater-2013.pdf",
+          "note": "Dissociation constant after Emerson and others (1975)."
+        },
+        {
+          "title": "Henry's Law Constants: ammonia",
+          "license_status": "method_cited",
+          "publisher": "R. Sander, henrys-law.org",
+          "url": "https://henrys-law.org/henry/casrn/7664-41-7",
+          "note": "0.59 mol/(m³·Pa) at 298.15 K and 4200 K for the temperature, the value of the evaluated reviews."
+        },
+        {
+          "title": "Balance of a counterflow stripper",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "As in mechanical/X-6303, with the volatility of all ammonia."
+        }
+      ],
+      "related": [
+        "mechanical/X-1507",
+        "mechanical/X-6303",
+        "mechanical/X-4101",
+        "mechanical/X-6310"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-6304.yaml"
+      },
+      "name_zh": "氨吹脱塔：pH、温度与气水比",
+      "keywords": [
+        "ammonia stripping tower",
+        "air to water ratio ammonia",
+        "ammonia removal pH temperature",
+        "ammonia stripper design",
+        "air stripping of ammonia nitrogen",
+        "氨吹脱塔",
+        "氨氮吹脱",
+        "吹脱 pH 温度",
+        "氨吹脱 气水比",
+        "高氨氮废水",
+        "ammonia nitrogen removal by air",
+        "leachate ammonia stripping",
+        "high pH stripping tower",
+        "氨氮 吹脱 空气量",
+        "渗滤液 氨吹脱"
+      ],
+      "group": "gas-treating",
+      "slug": "x-6304-ammonia-stripper",
+      "guidance": "Use this for digester water, leachate and process water with much ammonia. It shows what alkali and warm water save in air.",
+      "updated": "2026-12-26T04:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-6304-V1"
     },
     {
       "id": "mechanical/X-6310",
@@ -1501346,6 +1505578,299 @@
         }
       ],
       "featured_case": "X-7103-V1"
+    },
+    {
+      "id": "mechanical/X-7107",
+      "name": "Least energy of a binary column for given recoveries",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Least vapour and least reflux of a column for two components when the recoveries of both are given, for any condition of the feed, with the heat for the reboiler.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "relative_volatility",
+          "description": "Relative volatility of the light over the heavy component.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.001,
+            "hard_min_exclusive": false,
+            "hard_max": 10000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "feed_fraction",
+          "description": "Mole fraction of the light component in the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "feed_quality",
+          "description": "Condition of the feed: 1 for a boiling liquid, 0 for a saturated vapour.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "1",
+          "range": {
+            "hard_min": -5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "boiling liquid",
+            "unit": "1"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "light_recovery",
+          "description": "Share of the light component that leaves at the top.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "sharp split",
+            "unit": "1"
+          },
+          "symbol_latex": "r_{L}"
+        },
+        {
+          "name": "heavy_recovery",
+          "description": "Share of the heavy component that leaves at the top.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_H",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "sharp split",
+            "unit": "1"
+          },
+          "symbol_latex": "r_{H}"
+        },
+        {
+          "name": "feed_flow",
+          "description": "Feed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "results per kmol/h",
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Heat of vaporization of the bottoms.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "kJ/kmol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kmol"
+          },
+          "symbol_latex": "\\lambda"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "underwood_root",
+          "description": "Root between 1 and α.",
+          "unit": "1",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "distillate",
+          "description": "Distillate.",
+          "unit": "kmol/h",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "top_vapor",
+          "description": "Least vapour above the feed.",
+          "unit": "kmol/h",
+          "symbol": "V_T",
+          "symbol_latex": "V_{T}"
+        },
+        {
+          "name": "bottom_vapor",
+          "description": "Least vapour from the reboiler.",
+          "unit": "kmol/h",
+          "symbol": "V_B",
+          "symbol_latex": "V_B"
+        },
+        {
+          "name": "minimum_reflux",
+          "description": "Least reflux ratio.",
+          "unit": "1",
+          "symbol": "R_m",
+          "symbol_latex": "R_m"
+        },
+        {
+          "name": "distillate_fraction",
+          "description": "Mole fraction of the light component in the distillate.",
+          "unit": "1",
+          "symbol": "x_D",
+          "symbol_latex": "x_D"
+        },
+        {
+          "name": "bottoms_fraction",
+          "description": "Mole fraction of the light component in the bottoms.",
+          "unit": "1",
+          "symbol": "x_W",
+          "symbol_latex": "x_{W}"
+        },
+        {
+          "name": "reboiler_duty",
+          "description": "Least heat for the reboiler.",
+          "unit": "kW",
+          "symbol": "Q_R",
+          "symbol_latex": "Q_{R}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "α·z/(α − θ) + (1 − z)/(1 − θ) = 1 − q",
+          "latex": "\\frac{\\alpha z}{\\alpha - \\theta} + \\frac{1 - z}{1 - \\theta} = 1 - q"
+        },
+        {
+          "text": "D = F·[r_L·z + r_H·(1 − z)]",
+          "latex": "D = F [r_L z + r_H (1 - z)]"
+        },
+        {
+          "text": "V_T = F·[α·r_L·z/(α − θ) + r_H·(1 − z)/(1 − θ)]",
+          "latex": "V_T = F \\left[ \\frac{\\alpha r_L z}{\\alpha - \\theta} + \\frac{r_H (1 - z)}{1 - \\theta} \\right]"
+        },
+        {
+          "text": "V_B = V_T − (1 − q)·F",
+          "latex": "V_B = V_T - (1 - q) F"
+        },
+        {
+          "text": "R_m = V_T/D − 1",
+          "latex": "R_m = \\frac{V_T}{D} - 1"
+        },
+        {
+          "text": "sharp split: V_T = F/(α − 1) + D for q = 1, V_B = F/(α − 1) for q = 0",
+          "latex": "q = 1: \\ V_T = \\frac{F}{\\alpha - 1} + D, \\quad q = 0: \\ V_B = \\frac{F}{\\alpha - 1}"
+        },
+        {
+          "text": "Q_R = λ·V_B",
+          "latex": "Q_R = \\lambda V_B"
+        }
+      ],
+      "assumptions": [
+        "Constant relative volatility and constant molar flows; endless trays with the pinch at the feed."
+      ],
+      "limitations": [
+        "A real column needs 5 to 30 % more vapour, depending on its trays.",
+        "Mixtures with an inflected equilibrium can pinch elsewhere: see mechanical/X-2010."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Minimum energy requirements in complex distillation arrangements (doctoral thesis), chapter 2",
+          "license_status": "method_cited",
+          "publisher": "I. J. Halvorsen, Norwegian University of Science and Technology",
+          "year": 2001,
+          "url": "https://skoge.folk.ntnu.no/publications/thesis/2001_halvorsen/ThesisHalvorsen2001-www.pdf",
+          "note": "Least vapour of a binary column for sharp and other splits."
+        }
+      ],
+      "related": [
+        "mechanical/S-4011",
+        "mechanical/S-4012",
+        "mechanical/X-2010",
+        "mechanical/X-7101",
+        "mechanical/X-7001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-7107.yaml"
+      },
+      "name_zh": "二元精馏的最小能耗与最小汽化量",
+      "keywords": [
+        "minimum energy distillation",
+        "minimum vapour flow binary",
+        "King formula minimum reflux",
+        "Underwood binary recoveries",
+        "non-sharp split minimum energy",
+        "二元精馏最小能耗",
+        "最小汽化量",
+        "最小回流 回收率",
+        "非清晰分割",
+        "最小再沸热量",
+        "minimum vapour rate",
+        "King's equation distillation",
+        "minimum boilup",
+        "最小再沸量",
+        "最小汽化量 二元"
+      ],
+      "group": "column-energy",
+      "slug": "x-7107-binary-minimum-energy",
+      "guidance": "Use this as the yardstick for a running column: real vapour over least vapour. mechanical/S-4011 gives the least reflux for compositions, mechanical/X-7101 the least work of the separation.",
+      "updated": "2026-12-26T04:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-7107-V1"
     },
     {
       "id": "mechanical/X-7205",
