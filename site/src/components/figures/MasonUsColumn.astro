@@ -1,0 +1,15 @@
+---
+/** Masonry pilaster with bars and its loads. Slots: P (load), M (moment), b (width), t (thickness), d (effective depth), As (steel). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 252" role="img" aria-label="Section of a grouted pilaster with six bars in ties, and above it the load and the moment.">
+  <Defs />
+  <rect x="150" y="70" width="130" height="130" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="164" y="84" width="102" height="102" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="176" y="96" width="78" height="78" fill="none" stroke="#14232b" stroke-width="2" /><circle cx="184" cy="104" r="6" fill="#14232b" /><circle cx="184" cy="166" r="6" fill="#14232b" /><circle cx="215" cy="104" r="6" fill="#14232b" /><circle cx="215" cy="166" r="6" fill="#14232b" /><circle cx="246" cy="104" r="6" fill="#14232b" /><circle cx="246" cy="166" r="6" fill="#14232b" /><rect x="60" y="152" width="90" height="48" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="280" y="152" width="90" height="48" fill="#f3e3d8" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="215" y1="10" x2="215" y2="60" marker-end="url(#ah)" /><path d="M250 20 A40 40 0 0 1 250 56" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="150" y1="226" x2="280" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="398" y1="70" x2="398" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="128" y1="70" x2="128" y2="166" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M150 202 V232 M280 202 V232 M282 70 H404 M372 200 H404 M122 70 H150 M122 166 H178 M252 104 L316 100" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.P} x={207} y={24} anchor="end" /><Sym s={l.M} x={266} y={44} /><Sym s={l.b} x={215} y={244} anchor="middle" /><Sym s={l.t} x={406} y={140} /><Sym s={l.d} x={120} y={122} anchor="end" /><Sym s={l.As} x={320} y={105} /></g>
+  <g class="note"></g>
+</svg>

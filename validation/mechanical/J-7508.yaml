@@ -1,0 +1,311 @@
+calculation: mechanical/J-7508
+cases:
+- id: J-7508-V1
+  title: Heel joint of a 4 in 12 truss with snow
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, Part IV and 2.2
+  inputs:
+    force: 3200 lbf
+    joint: heel
+    lateral_value: 180 psi
+    duration: snow
+    chord_angle: 18.435 deg
+    yield_strength: 33000 psi
+    shear_force: 1100 lbf
+    shear_ratio: 0.55
+    wood_strength: 1200 psi
+  expect:
+    no_warnings: true
+    results:
+      heel_factor:
+        value: 0.749999405
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_length:
+        value: 2.05627706
+        unit: inch
+        rel_tol: 1.0e-06
+      net_depth:
+        value: 1.77777778
+        unit: inch
+        rel_tol: 1.0e-06
+      contact_area:
+        value: 10.3059663
+        unit: inch**2
+        rel_tol: 1.0e-06
+      design_force:
+        value: 3200.0
+        unit: lbf
+        rel_tol: 1.0e-06
+      allowed_lateral:
+        value: 155.249877
+        unit: psi
+        rel_tol: 1.0e-06
+      design_thickness:
+        value: 0.0368421053
+        unit: inch
+        rel_tol: 1.0e-06
+- id: J-7508-splice
+  title: Splice of the bottom chord, 18 gauge plate
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, Part IV and 2.2
+  inputs:
+    force: 2900 lbf
+    joint: tension
+    lateral_value: 180 psi
+    duration: snow
+    plate_thickness: 0.047 inch
+    coating: aluminium_zinc
+    yield_strength: 33000 psi
+    tension_ratio: 0.6
+    wood_strength: 800 psi
+  expect:
+    no_warnings: true
+    results:
+      plate_width:
+        value: 2.57669285
+        unit: inch
+        rel_tol: 1.0e-06
+      net_depth:
+        value: 2.41666667
+        unit: inch
+        rel_tol: 1.0e-06
+      contact_area:
+        value: 7.00483092
+        unit: inch**2
+        rel_tol: 1.0e-06
+      design_force:
+        value: 2900.0
+        unit: lbf
+        rel_tol: 1.0e-06
+      allowed_lateral:
+        value: 207.0
+        unit: psi
+        rel_tol: 1.0e-06
+      design_thickness:
+        value: 0.0473684211
+        unit: inch
+        rel_tol: 1.0e-06
+- id: J-7508-wind
+  title: Web in tension under wind
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, Part IV and 2.2
+  inputs:
+    force: 900 lbf
+    joint: tension
+    lateral_value: 150 psi
+    duration: wind
+    yield_strength: 40000 psi
+    tension_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      plate_width:
+        value: 0.763392857
+        unit: inch
+        rel_tol: 1.0e-06
+      contact_area:
+        value: 2.2556391
+        unit: inch**2
+        rel_tol: 1.0e-06
+      design_force:
+        value: 900.0
+        unit: lbf
+        rel_tol: 1.0e-06
+      allowed_lateral:
+        value: 199.5
+        unit: psi
+        rel_tol: 1.0e-06
+      design_thickness:
+        value: 0.0368421053
+        unit: inch
+        rel_tol: 1.0e-06
+- id: J-7508-ridge
+  title: Ridge, green lumber
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, Part IV and 2.2
+  inputs:
+    force: 2600 lbf
+    joint: peak
+    lateral_value: 180 psi
+    duration: snow
+    lumber: green
+    yield_strength: 33000 psi
+  expect:
+    no_warnings: true
+    results:
+      contact_area:
+        value: 3.92512077
+        unit: inch**2
+        rel_tol: 1.0e-06
+      design_force:
+        value: 1300.0
+        unit: lbf
+        rel_tol: 1.0e-06
+      allowed_lateral:
+        value: 165.6
+        unit: psi
+        rel_tol: 1.0e-06
+      design_thickness:
+        value: 0.0368421053
+        unit: inch
+        rel_tol: 1.0e-06
+- id: J-7508-web
+  title: Web in compression
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, Part IV and 2.2
+  inputs:
+    force: 1500 lbf
+    joint: compression
+    lateral_value: 180 psi
+    duration: construction
+    yield_strength: 33000 psi
+    wood_width: 3.5 inch
+    wood_strength: 700 psi
+  expect:
+    no_warnings: true
+    results:
+      net_depth:
+        value: 0.612244898
+        unit: inch
+        rel_tol: 1.0e-06
+      contact_area:
+        value: 1.66666667
+        unit: inch**2
+        rel_tol: 1.0e-06
+      design_force:
+        value: 750.0
+        unit: lbf
+        rel_tol: 1.0e-06
+      allowed_lateral:
+        value: 225.0
+        unit: psi
+        rel_tol: 1.0e-06
+      design_thickness:
+        value: 0.0368421053
+        unit: inch
+        rel_tol: 1.0e-06
+- id: J-7508-small
+  title: Small force, plates for 375 pounds
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, Part IV and 2.2
+  inputs:
+    force: 120 lbf
+    joint: tension
+    lateral_value: 180 psi
+    duration: permanent
+    yield_strength: 33000 psi
+  expect:
+    no_warnings: true
+    results:
+      contact_area:
+        value: 1.04166667
+        unit: inch**2
+        rel_tol: 1.0e-06
+      design_force:
+        value: 120.0
+        unit: lbf
+        rel_tol: 1.0e-06
+      allowed_lateral:
+        value: 162.0
+        unit: psi
+        rel_tol: 1.0e-06
+      design_thickness:
+        value: 0.0368421053
+        unit: inch
+        rel_tol: 1.0e-06
+- id: J-7508-low
+  title: Low slope of 2 in 12, the largest heel factor
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, Part IV and 2.2
+  inputs:
+    force: 3000 lbf
+    joint: heel
+    lateral_value: 180 psi
+    chord_angle: 9.0 deg
+    yield_strength: 33000 psi
+  expect:
+    no_warnings: true
+    results:
+      heel_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_area:
+        value: 9.80392157
+        unit: inch**2
+        rel_tol: 1.0e-06
+      design_force:
+        value: 3000.0
+        unit: lbf
+        rel_tol: 1.0e-06
+      allowed_lateral:
+        value: 153.0
+        unit: psi
+        rel_tol: 1.0e-06
+      design_thickness:
+        value: 0.0368421053
+        unit: inch
+        rel_tol: 1.0e-06
+- id: J-7508-steep
+  title: Steep heel, the smallest factor
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, Part IV and 2.2
+  inputs:
+    force: 3000 lbf
+    joint: heel
+    lateral_value: 180 psi
+    chord_angle: 40 deg
+    yield_strength: 33000 psi
+  expect:
+    no_warnings: true
+    results:
+      heel_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_area:
+        value: 12.8205128
+        unit: inch**2
+        rel_tol: 1.0e-06
+      design_force:
+        value: 3000.0
+        unit: lbf
+        rel_tol: 1.0e-06
+      allowed_lateral:
+        value: 117.0
+        unit: psi
+        rel_tol: 1.0e-06
+      design_thickness:
+        value: 0.0368421053
+        unit: inch
+        rel_tol: 1.0e-06
+- id: J-7508-angle
+  title: Heel joint without its angle
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 4.1
+  inputs:
+    force: 10 kN
+    joint: heel
+    lateral_value: 1.2 MPa
+  expect_error: missing_input
+- id: J-7508-ratio
+  title: Shear without the ratio of the plate
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 4.5
+  inputs:
+    force: 10 kN
+    joint: tension
+    lateral_value: 1.2 MPa
+    shear_force: 3 kN
+  expect_error: missing_input
+- id: J-7508-above
+  title: Effectiveness above 1
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TPI 1-1985, 4.4
+  inputs:
+    force: 10 kN
+    joint: tension
+    lateral_value: 1.2 MPa
+    tension_ratio: 1.2
+  expect_error: out_of_scope

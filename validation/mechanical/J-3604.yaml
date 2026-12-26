@@ -1,0 +1,328 @@
+calculation: mechanical/J-3604
+cases:
+- id: J-3604-V1
+  title: Wall with one window
+  kind: published
+  source: TM 5-809-3 (1992), 7-9, example 1, read there from charts
+  inputs:
+    height: 12 ft
+    length: 20 ft
+    equivalent_thickness: 5.7 inch
+    masonry_strength: 1350 psi
+    shear: 1000000.0 lbf
+    strip_height: 4 ft
+    piers:
+    - length: 8 ft
+      height: 4 ft
+    - length: 8 ft
+      height: 4 ft
+  expect:
+    no_warnings: true
+    results:
+      solid_deflection:
+        value: 0.3461
+        unit: inch
+        rel_tol: 0.003
+      strip_deflection:
+        value: 0.079
+        unit: inch
+        rel_tol: 0.003
+      pier_deflection:
+        value: 0.1055
+        unit: inch
+        rel_tol: 0.005
+      deflection:
+        value: 0.3726
+        unit: inch
+        rel_tol: 0.003
+      rigidity_share:
+        value: 0.93
+        unit: '1'
+        rel_tol: 0.005
+- id: J-3604-solid
+  title: Solid wall
+  kind: published
+  source: TM 5-809-3 (1992), 7-9, example 2
+  inputs:
+    height: 12 ft
+    length: 20 ft
+    equivalent_thickness: 4.1 inch
+    masonry_strength: 1350 psi
+    shear: 1000000.0 lbf
+  expect:
+    no_warnings: true
+    results:
+      solid_deflection:
+        value: 0.4829
+        unit: inch
+        rel_tol: 0.005
+- id: J-3604-door
+  title: Door down to the foot
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 7-8
+  inputs:
+    height: 12 ft
+    length: 20 ft
+    equivalent_thickness: 4.1 inch
+    masonry_strength: 1350 psi
+    shear: 10000 lbf
+    strip_height: 7.33 ft
+    strip_place: foot
+    piers:
+    - length: 2.67 ft
+      height: 7.33 ft
+    - length: 14 ft
+      height: 7.33 ft
+  expect:
+    no_warnings: true
+    results:
+      pier_deflection:
+        value: 0.0029238207
+        unit: inch
+        rel_tol: 1.0e-06
+      strip_deflection:
+        value: 0.00234221575
+        unit: inch
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 0.94405413
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.00539461308
+        unit: inch
+        rel_tol: 1.0e-06
+      rigidity:
+        value: 1853701.06
+        unit: lbf/inch
+        rel_tol: 1.0e-06
+      solid_deflection:
+        value: 0.00481300813
+        unit: inch
+        rel_tol: 1.0e-06
+      rigidity_share:
+        value: 0.892187828
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3604-held
+  title: Storey between two floors, three piers
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 7-8
+  inputs:
+    height: 10 ft
+    length: 30 ft
+    equivalent_thickness: 5.7 inch
+    masonry_strength: 2000 psi
+    top: held
+    shear: 20000 lbf
+    strip_height: 5 ft
+    piers:
+    - length: 6 ft
+      height: 5 ft
+    - length: 4 ft
+      height: 5 ft
+    - length: 10 ft
+      height: 4 ft
+  expect:
+    no_warnings: true
+    results:
+      pier_deflection:
+        value: 0.00135862656
+        unit: inch
+        rel_tol: 1.0e-06
+      strip_deflection:
+        value: 0.00088531514
+        unit: inch
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 0.612671787
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.00229267464
+        unit: inch
+        rel_tol: 1.0e-06
+      rigidity:
+        value: 8723435.78
+        unit: lbf/inch
+        rel_tol: 1.0e-06
+      solid_deflection:
+        value: 0.00181936322
+        unit: inch
+        rel_tol: 1.0e-06
+      rigidity_share:
+        value: 0.793554912
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3604-held-foot
+  title: Door in a storey between two floors
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 7-8
+  inputs:
+    height: 10 ft
+    length: 30 ft
+    equivalent_thickness: 5.7 inch
+    masonry_strength: 1350 psi
+    top: held
+    shear: 20000 lbf
+    strip_height: 7 ft
+    strip_place: foot
+    piers:
+    - length: 12 ft
+      height: 7 ft
+    - length: 14 ft
+      height: 7 ft
+  expect:
+    no_warnings: true
+    results:
+      pier_deflection:
+        value: 0.00230293082
+        unit: inch
+        rel_tol: 1.0e-06
+      strip_deflection:
+        value: 0.0018523813
+        unit: inch
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 0.545263158
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.00314590244
+        unit: inch
+        rel_tol: 1.0e-06
+      rigidity:
+        value: 6357476.23
+        unit: lbf/inch
+        rel_tol: 1.0e-06
+      solid_deflection:
+        value: 0.00269535292
+        unit: inch
+        rel_tol: 1.0e-06
+      rigidity_share:
+        value: 0.856782107
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3604-strong
+  title: Strong masonry, the largest modulus
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 7-8
+  inputs:
+    height: 10 ft
+    length: 30 ft
+    equivalent_thickness: 7.62 inch
+    masonry_strength: 3400 psi
+    shear: 20000 lbf
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.00100450407
+        unit: inch
+        rel_tol: 1.0e-06
+      rigidity:
+        value: 19910322.6
+        unit: lbf/inch
+        rel_tol: 1.0e-06
+      solid_deflection:
+        value: 0.00100450407
+        unit: inch
+        rel_tol: 1.0e-06
+      rigidity_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3604-whole
+  title: Openings as high as the wall leave two piers
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 7-8
+  inputs:
+    height: 10 ft
+    length: 30 ft
+    equivalent_thickness: 5.7 inch
+    masonry_strength: 1350 psi
+    top: held
+    shear: 20000 lbf
+    strip_height: 10 ft
+    piers:
+    - length: 10 ft
+      height: 10 ft
+    - length: 12 ft
+      height: 10 ft
+  expect:
+    no_warnings: true
+    results:
+      pier_deflection:
+        value: 0.00452163522
+        unit: inch
+        rel_tol: 1.0e-06
+      strip_deflection:
+        value: 0.00269535292
+        unit: inch
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 0.565075213
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.00452163522
+        unit: inch
+        rel_tol: 1.0e-06
+      rigidity:
+        value: 4423178.57
+        unit: lbf/inch
+        rel_tol: 1.0e-06
+      solid_deflection:
+        value: 0.00269535292
+        unit: inch
+        rel_tol: 1.0e-06
+      rigidity_share:
+        value: 0.596101365
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3604-strip
+  title: Openings without the height of their strip
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 7-8
+  inputs:
+    height: 12 ft
+    length: 20 ft
+    equivalent_thickness: 5 inch
+    masonry_strength: 1350 psi
+    shear: 10 kN
+    piers: &id003
+    - &id001
+      length: 8 ft
+      height: 4 ft
+    - *id001
+  expect_error: missing_input
+- id: J-3604-long
+  title: Piers longer than the wall
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 7-8
+  inputs:
+    height: 12 ft
+    length: 20 ft
+    equivalent_thickness: 5 inch
+    masonry_strength: 1350 psi
+    shear: 10 kN
+    strip_height: 4 ft
+    piers:
+    - &id002
+      length: 12 ft
+      height: 4 ft
+    - *id002
+  expect_error: invalid_value
+- id: J-3604-high
+  title: Pier higher than the strip
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 7-8
+  inputs:
+    height: 12 ft
+    length: 20 ft
+    equivalent_thickness: 5 inch
+    masonry_strength: 1350 psi
+    shear: 10 kN
+    strip_height: 3 ft
+    piers: *id003
+  expect_error: invalid_value

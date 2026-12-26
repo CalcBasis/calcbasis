@@ -1,0 +1,395 @@
+calculation: mechanical/J-3601
+cases:
+- id: J-3601-V1
+  title: No. 6 bars every 24 inch, solid zone
+  kind: published
+  source: TM 5-809-3 (1992), 6-8, example 1
+  inputs:
+    moment: 4000 lbf*ft
+    width: 24 inch
+    effective_depth: 5.81 inch
+    steel_area: 0.44 inch**2
+    masonry_strength: 1350 psi
+  expect:
+    no_warnings: true
+    results:
+      neutral_axis:
+        value: 0.308
+        unit: '1'
+        rel_tol: 0.005
+      lever_arm:
+        value: 0.897
+        unit: '1'
+        rel_tol: 0.001
+      masonry_moment:
+        value: 4196.0
+        unit: lbf*ft
+        rel_tol: 0.004
+      steel_ratio:
+        value: 0.0032
+        unit: '1'
+        rel_tol: 0.02
+- id: J-3601-flange
+  title: The same with the face shell as a flange
+  kind: published
+  source: TM 5-809-3 (1992), 6-8, example 1
+  inputs:
+    moment: 4000 lbf*ft
+    width: 24 inch
+    effective_depth: 5.81 inch
+    steel_area: 0.44 inch**2
+    masonry_strength: 1350 psi
+    face_shell: 1.5 inch
+  expect:
+    no_warnings: true
+    results:
+      neutral_axis:
+        value: 0.312
+        unit: '1'
+        rel_tol: 0.006
+      lever_arm:
+        value: 0.902
+        unit: '1'
+        rel_tol: 0.002
+      masonry_moment:
+        value: 4147.0
+        unit: lbf*ft
+        rel_tol: 0.005
+      steel_moment:
+        value: 4611.0
+        unit: lbf*ft
+        rel_tol: 0.002
+- id: J-3601-deep-axis
+  title: Two bars in a cell, neutral axis below the shell
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-4
+  inputs:
+    moment: 6000 lbf*ft
+    width: 32 inch
+    effective_depth: 8.81 inch
+    steel_area: 0.88 inch**2
+    masonry_strength: 1350 psi
+    face_shell: 1.5 inch
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.544204698
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 11025.2631
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 11025.2631
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 14330.5046
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 0.343627752
+        unit: '1'
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 0.924214774
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_stress:
+        value: 244.892114
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 10048.4947
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.00312145289
+        unit: '1'
+        rel_tol: 1.0e-06
+      balanced_ratio:
+        value: 0.00269183168
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3601-little
+  title: Little steel, the steel governs
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-4
+  inputs:
+    moment: 500 lbf*ft
+    width: 48 inch
+    effective_depth: 3.81 inch
+    steel_area: 0.2 inch**2
+    masonry_strength: 1350 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.350834037
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 1425.17529
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 2376.71782
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 1425.17529
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 0.194536835
+        unit: '1'
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 0.935154388
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_stress:
+        value: 94.6683691
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 8420.01689
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.0010936133
+        unit: '1'
+        rel_tol: 1.0e-06
+      balanced_ratio:
+        value: 0.00269183168
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3601-wind
+  title: With wind, too much moment
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-4
+  inputs:
+    moment: 8000 lbf*ft
+    width: 24 inch
+    effective_depth: 5.81 inch
+    steel_area: 0.44 inch**2
+    masonry_strength: 1500 psi
+    face_shell: 1.5 inch
+    wind_or_earthquake: 'yes'
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.35514531
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 5903.42594
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 5903.42594
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 6149.13248
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 0.295547335
+        unit: '1'
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 0.904280996
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_stress:
+        value: 901.171634
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 41527.8092
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.00315547906
+        unit: '1'
+        rel_tol: 1.0e-06
+      balanced_ratio:
+        value: 0.00299092409
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3601-strong
+  title: Strong masonry
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-4
+  inputs:
+    moment: 9000 lbf*ft
+    width: 16 inch
+    effective_depth: 12 inch
+    steel_area: 0.6 inch**2
+    masonry_strength: 3300 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.673839679
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 13356.2927
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 17425.0749
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 13356.2927
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 0.217439017
+        unit: '1'
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 0.927520328
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_stress:
+        value: 464.847355
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 16172.1523
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.003125
+        unit: '1'
+        rel_tol: 1.0e-06
+      balanced_ratio:
+        value: 0.00498853211
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3601-edge
+  title: Neutral axis right at the shell
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-4
+  inputs:
+    moment: 1000 lbf*ft
+    width: 24 inch
+    effective_depth: 5 inch
+    steel_area: 0.359113300493 inch**2
+    masonry_strength: 1350 psi
+    face_shell: 1.5 inch
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.329218107
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 3037.5
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 3037.5
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 3232.0197
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_stress:
+        value: 148.148148
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 7425.6973
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.00299261084
+        unit: '1'
+        rel_tol: 1.0e-06
+      balanced_ratio:
+        value: 0.00269183168
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3601-none
+  title: No moment
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-4
+  inputs:
+    moment: 0 lbf*ft
+    width: 24 inch
+    effective_depth: 5.81 inch
+    steel_area: 0.44 inch**2
+    masonry_strength: 1350 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      resistance:
+        value: 4181.34681
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 4181.34681
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 4590.2723
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 0.306599729
+        unit: '1'
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 0.89780009
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_stress:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      steel_stress:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      steel_ratio:
+        value: 0.00315547906
+        unit: '1'
+        rel_tol: 1.0e-06
+      balanced_ratio:
+        value: 0.00269183168
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3601-strength
+  title: Strength above the upper limit
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-4
+  inputs:
+    moment: 1000 lbf*ft
+    width: 24 inch
+    effective_depth: 5 inch
+    steel_area: 0.4 inch**2
+    masonry_strength: 5000 psi
+  expect_error: out_of_scope

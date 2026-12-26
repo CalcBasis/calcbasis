@@ -1,0 +1,630 @@
+calculation: mechanical/J-3602
+cases:
+- id: J-3602-V1
+  title: 12 inch wall, 24 feet high, 25 psf of wind
+  kind: published
+  source: TM 5-809-3 (1992), 6-8, example 1
+  inputs:
+    height: 24 ft
+    thickness: 11.625 inch
+    nominal_thickness: 12 inch
+    face_shell: 1.5 inch
+    spacing: 24 inch
+    effective_depth: 5.81 inch
+    steel_area: 0.44 inch**2
+    masonry_strength: 1350 psi
+    lateral_load: 25 lbf/ft**2
+    axial_load: 1500 lbf/ft
+    eccentricity: 5.8125 inch
+    wall_weight: 102 lbf/ft**2
+    wind_or_earthquake: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      reaction:
+        value: 330.3
+        unit: lbf/ft
+        rel_tol: 0.001
+      moment_place:
+        value: 13.2
+        unit: ft
+        rel_tol: 0.002
+      moment:
+        value: 4364.0
+        unit: lbf*ft
+        rel_tol: 0.0015
+      masonry_moment:
+        value: 5516.0
+        unit: lbf*ft
+        rel_tol: 0.005
+      steel_moment:
+        value: 6133.0
+        unit: lbf*ft
+        rel_tol: 0.002
+      axial_stress:
+        value: 38.3
+        unit: psi
+        rel_tol: 0.01
+      allowed_axial_stress:
+        value: 282.0
+        unit: psi
+        rel_tol: 0.002
+      utilization:
+        value: 0.93
+        unit: '1'
+        rel_tol: 0.01
+- id: J-3602-oppose
+  title: Load on top against the wind
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 6-4 and 6-5
+  inputs:
+    height: 24 ft
+    thickness: 11.625 inch
+    nominal_thickness: 12 inch
+    face_shell: 1.5 inch
+    spacing: 24 inch
+    effective_depth: 5.81 inch
+    steel_area: 0.44 inch**2
+    masonry_strength: 1350 psi
+    lateral_load: 25 lbf/ft**2
+    axial_load: 1500 lbf/ft
+    eccentricity: 5.8125 inch
+    moments: oppose
+    wall_weight: 102 lbf/ft**2
+    wind_or_earthquake: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 2910.09674
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      moment_place:
+        value: 10.7890625
+        unit: ft
+        rel_tol: 1.0e-06
+      reaction:
+        value: 269.726562
+        unit: lbf/ft
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 5491.22629
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 6130.77859
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 41.6646091
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_axial_stress:
+        value: 281.5344
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 15.1588497
+        unit: psi
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.677945075
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3602-slender
+  title: 8 inch wall, second-order effect, not cracked
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 6-4 and 6-5
+  inputs:
+    height: 18 ft
+    thickness: 7.625 inch
+    nominal_thickness: 8 inch
+    face_shell: 1.25 inch
+    spacing: 32 inch
+    effective_depth: 3.81 inch
+    steel_area: 0.31 inch**2
+    masonry_strength: 1350 psi
+    lateral_load: 5 lbf/ft**2
+    axial_load: 400 lbf/ft
+    eccentricity: 2 inch
+    wall_weight: 65 lbf/ft**2
+    wind_or_earthquake: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.0302570902
+        unit: inch
+        rel_tol: 1.0e-06
+      moment:
+        value: 639.169809
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      moment_place:
+        value: 9.74074074
+        unit: ft
+        rel_tol: 1.0e-06
+      reaction:
+        value: 48.7037037
+        unit: lbf/ft
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 2944.30733
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 2848.10308
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 21.0935861
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_axial_stress:
+        value: 248.659917
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 4.54511087
+        unit: psi
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.301915704
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3602-cracked
+  title: 8 inch wall, second-order effect, cracked
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 6-4 and 6-5
+  inputs:
+    height: 20 ft
+    thickness: 7.625 inch
+    nominal_thickness: 8 inch
+    face_shell: 1.25 inch
+    spacing: 24 inch
+    effective_depth: 3.81 inch
+    steel_area: 0.44 inch**2
+    masonry_strength: 2000 psi
+    lateral_load: 20 lbf/ft**2
+    axial_load: 500 lbf/ft
+    eccentricity: 2 inch
+    wall_weight: 69 lbf/ft**2
+    wind_or_earthquake: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.365391913
+        unit: inch
+        rel_tol: 1.0e-06
+      moment:
+        value: 2156.67078
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      moment_place:
+        value: 10.2083333
+        unit: ft
+        rel_tol: 1.0e-06
+      reaction:
+        value: 204.166667
+        unit: lbf/ft
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 3580.19347
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 3998.07347
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 23.8857143
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_axial_stress:
+        value: 307.5625
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 14.2898804
+        unit: psi
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.680050787
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3602-no-wind
+  title: Only a load off its centre
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 6-4 and 6-5
+  inputs:
+    height: 12 ft
+    thickness: 7.625 inch
+    nominal_thickness: 8 inch
+    face_shell: 1.25 inch
+    spacing: 24 inch
+    effective_depth: 3.81 inch
+    steel_area: 0.31 inch**2
+    masonry_strength: 1350 psi
+    lateral_load: 0 lbf/ft**2
+    axial_load: 2000 lbf/ft
+    eccentricity: 2.5 inch
+    wall_weight: 69 lbf/ft**2
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 833.333333
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      moment_place:
+        value: 12.0
+        unit: ft
+        rel_tol: 1.0e-06
+      reaction:
+        value: 34.7222222
+        unit: lbf/ft
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 1845.24045
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 2113.61385
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 40.6349206
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_axial_stress:
+        value: 245.39625
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 2.43025177
+        unit: psi
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.617201331
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3602-top
+  title: Load far out, the top governs
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 6-4 and 6-5
+  inputs:
+    height: 10 ft
+    thickness: 7.625 inch
+    nominal_thickness: 8 inch
+    face_shell: 1.25 inch
+    spacing: 16 inch
+    effective_depth: 3.81 inch
+    steel_area: 0.44 inch**2
+    masonry_strength: 1350 psi
+    lateral_load: 2 lbf/ft**2
+    axial_load: 1500 lbf/ft
+    eccentricity: 6 inch
+    wall_weight: 75 lbf/ft**2
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 1000.0
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      moment_place:
+        value: 10.0
+        unit: ft
+        rel_tol: 1.0e-06
+      reaction:
+        value: 85.0
+        unit: lbf/ft
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 1541.64179
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 2914.90054
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 25.498008
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_axial_stress:
+        value: 255.761719
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 3.9661709
+        unit: psi
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.748353504
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3602-top-oppose
+  title: Little wind against a large top moment
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 6-4 and 6-5
+  inputs:
+    height: 10 ft
+    thickness: 7.625 inch
+    nominal_thickness: 8 inch
+    face_shell: 1.25 inch
+    spacing: 16 inch
+    effective_depth: 3.81 inch
+    steel_area: 0.44 inch**2
+    masonry_strength: 1350 psi
+    lateral_load: 2 lbf/ft**2
+    axial_load: 1500 lbf/ft
+    eccentricity: 6 inch
+    moments: oppose
+    wall_weight: 75 lbf/ft**2
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 1000.0
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      moment_place:
+        value: 10.0
+        unit: ft
+        rel_tol: 1.0e-06
+      reaction:
+        value: -65.0
+        unit: lbf/ft
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 1541.64179
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 2914.90054
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 25.498008
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_axial_stress:
+        value: 255.761719
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 3.9661709
+        unit: psi
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.748353504
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3602-weak
+  title: Too much wind
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 6-4 and 6-5
+  inputs:
+    height: 16 ft
+    thickness: 7.625 inch
+    nominal_thickness: 8 inch
+    face_shell: 1.25 inch
+    spacing: 48 inch
+    effective_depth: 3.81 inch
+    steel_area: 0.2 inch**2
+    masonry_strength: 1350 psi
+    lateral_load: 40 lbf/ft**2
+    axial_load: 300 lbf/ft
+    eccentricity: 0 inch
+    wall_weight: 60 lbf/ft**2
+    wind_or_earthquake: 'yes'
+  expect:
+    warnings:
+    - overloaded
+    results:
+      moment:
+        value: 5120.0
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      moment_place:
+        value: 8.0
+        unit: ft
+        rel_tol: 1.0e-06
+      reaction:
+        value: 320.0
+        unit: lbf/ft
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 3161.0347
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 1895.48313
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 19.6923077
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_axial_stress:
+        value: 281.5344
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 44.7944007
+        unit: psi
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.7011583
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3602-limit
+  title: 'Height right at 24 thicknesses: no second-order effect'
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 6-4 and 6-5
+  inputs:
+    height: 16 ft
+    thickness: 7.625 inch
+    nominal_thickness: 8 inch
+    face_shell: 1.25 inch
+    spacing: 32 inch
+    effective_depth: 3.81 inch
+    steel_area: 0.31 inch**2
+    masonry_strength: 1350 psi
+    lateral_load: 15 lbf/ft**2
+    axial_load: 400 lbf/ft
+    eccentricity: 2 inch
+    wall_weight: 65 lbf/ft**2
+    wind_or_earthquake: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 1370.4321
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      moment_place:
+        value: 8.27777778
+        unit: ft
+        rel_tol: 1.0e-06
+      reaction:
+        value: 124.166667
+        unit: lbf/ft
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 2944.30733
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 2848.10308
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 20.3076322
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_axial_stress:
+        value: 281.5344
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 11.5874405
+        unit: psi
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.537583419
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3602-central
+  title: Wind only
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 6-4 and 6-5
+  inputs:
+    height: 12 ft
+    thickness: 7.625 inch
+    nominal_thickness: 8 inch
+    face_shell: 1.25 inch
+    spacing: 32 inch
+    effective_depth: 3.81 inch
+    steel_area: 0.31 inch**2
+    masonry_strength: 1350 psi
+    lateral_load: 15 lbf/ft**2
+    axial_load: 0 lbf/ft
+    eccentricity: 0 inch
+    wall_weight: 65 lbf/ft**2
+    wind_or_earthquake: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 720.0
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      moment_place:
+        value: 6.0
+        unit: ft
+        rel_tol: 1.0e-06
+      reaction:
+        value: 90.0
+        unit: lbf/ft
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 2944.30733
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 2848.10308
+        unit: lbf*ft
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 8.78100264
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_axial_stress:
+        value: 326.377013
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 8.39895013
+        unit: psi
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.271444166
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3602-depth
+  title: Bars outside the wall
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 6-4
+  inputs:
+    height: 16 ft
+    thickness: 7.625 inch
+    nominal_thickness: 8 inch
+    face_shell: 1.25 inch
+    spacing: 32 inch
+    effective_depth: 8 inch
+    steel_area: 0.31 inch**2
+    masonry_strength: 1350 psi
+    lateral_load: 15 lbf/ft**2
+    axial_load: 400 lbf/ft
+    eccentricity: 2 inch
+    wall_weight: 65 lbf/ft**2
+  expect_error: invalid_value
+- id: J-3602-tall
+  title: Wall too slender
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), equation 5-25
+  inputs:
+    height: 27 ft
+    thickness: 7.625 inch
+    nominal_thickness: 8 inch
+    face_shell: 1.25 inch
+    spacing: 32 inch
+    effective_depth: 3.81 inch
+    steel_area: 0.31 inch**2
+    masonry_strength: 1350 psi
+    lateral_load: 15 lbf/ft**2
+    axial_load: 400 lbf/ft
+    eccentricity: 2 inch
+    wall_weight: 65 lbf/ft**2
+  expect_error: out_of_scope
+- id: J-3602-buckles
+  title: Slender cracked wall under a heavy load
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 6-5
+  inputs:
+    height: 25 ft
+    thickness: 7.625 inch
+    nominal_thickness: 8 inch
+    face_shell: 1.25 inch
+    spacing: 32 inch
+    effective_depth: 3.81 inch
+    steel_area: 0.31 inch**2
+    masonry_strength: 1350 psi
+    lateral_load: 15 lbf/ft**2
+    axial_load: 20000 lbf/ft
+    eccentricity: 2 inch
+    wall_weight: 65 lbf/ft**2
+  expect_error: out_of_scope

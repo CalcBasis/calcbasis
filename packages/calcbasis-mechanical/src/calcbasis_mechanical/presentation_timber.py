@@ -1154,6 +1154,17 @@ TIMBER_SYMBOLS = {
     "p_b": r"p_{b}",
     "τ_b": r"\tau_{b}",
     "z_r": r"z_{r}",
+    "R_s": r"R_{s}",
+    "H_R": r"H_{R}",
+    "w_p": r"w_{p}",
+    "L_s": r"L_{s}",
+    "L_a": r"L_{a}",
+    "θ_h": r"\theta_{h}",
+    "S_t": r"S_{t}",
+    "Q_m": r"Q_{m}",
+    "Q_p": r"Q_{p}",
+    "L_m": r"L_{m}",
+    "L_p": r"L_{p}",
 }
 
 TIMBER = {
@@ -4340,6 +4351,38 @@ TIMBER = {
             r"p_b = \gamma_F K (\gamma H + q), \quad V_p = \gamma_F K s \left(\frac{\gamma H^2}{2} + q H\right)",
             r"M_p = \gamma_F K s \left(\frac{\gamma H^3}{6} + \frac{q H^2}{2}\right) + V_p f",
             r"\text{plank: } \sigma_b = \frac{6 p_b s^2}{8 t^2}, \quad \tau_b = \frac{1.5 p_b s}{2 t}",
+        ],
+    },
+    "mechanical/J-7508": {
+        "group": "timber-joints-nds",
+        "slug": "j-7508-us-truss-plate-joint",
+        "featured_case": "J-7508-V1",
+        "guidance": (
+            "Size the plate for its teeth first and then check its steel at tension joints and heels. "
+            "Moving the plate a little can matter as much as a larger one, because wood outside the plate "
+            "does not count at the joint."
+        ),
+        "formulas_latex": [
+            r"A_p = \max\left(\frac{P_d}{2 V_a},\ \frac{375\ \text{lb}}{2 V_p C_M}\right)",
+            r"V_a = V_p C_D C_M H_R, \quad 0.65 \le H_R = 0.85 - 0.05(12\tan\theta - 2) \le 0.85",
+            r"w_p = \frac{P}{2 t_1 R_t \cdot 0.6 F_y}, \quad L_s = \frac{V_s}{2 t_1 R_s \cdot 0.4 F_y}",
+            r"t_1 = \frac{t_{min} - c}{0.95}, \quad h_n = \frac{P}{b F}",
+        ],
+    },
+    "mechanical/J-8112": {
+        "group": "timber-systems-us",
+        "slug": "j-8112-us-truss-chord-moment",
+        "featured_case": "J-8112-V1",
+        "guidance": (
+            "Check both places: at the panel point the wood is also weakened by the plate, and between "
+            "the points the chord can buckle. If the first panel governs, move the first web toward the "
+            "heel, since the moment grows with the square of the length."
+        ),
+        "formulas_latex": [
+            r"M = \frac{w (Q L)^2}{8}",
+            r"Q_m = 0.58 (\cot\theta)^{0.23} \text{ or } 0.53 (\cot\theta)^{0.36}, \quad Q_m \ge 0.74",
+            r"L = \max\left(0.9 L_i,\ \frac{L_i + L_a}{2},\ 0.9 L_a\right)",
+            r"L_e = \frac{Q_m L_m}{\cos\theta_h}",
         ],
     },
 }

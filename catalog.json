@@ -875,7 +875,7 @@
     "distillation-methods": {
       "name": "Distillation methods",
       "name_zh": "精馏过程计算",
-      "description": "Columns and stills beyond the standard design: a first check if distillation is the right way, balances and feed condition, several feeds and side draws, stages in closed form, with heat balances and for traces, the reflux with the least cost, columns with one section, actual trays with the Murphree efficiency, the least reflux of an inflected equilibrium, partial condensers and cold reflux, the order of columns for a mixture, live steam, the products of an existing column, also tray by tray for several components, the split of a feed with many components, the least reflux with components between the keys, stages from the Gilliland chart, solvent swap, pressure swing, two columns with a decanter, extractive distillation with its solvent and the choice of it, residue curves of three components, reactive distillation in chemical equilibrium, distillation with steam or inert gas, in vacuum and in molecular stills, and batch stills and columns with their heat, time and yearly output, also at total reflux in cycles and with liquid held in the column."
+      "description": "Columns and stills beyond the standard design: a first check if distillation is the right way, balances and feed condition, several feeds and side draws, stages in closed form, with heat balances and for traces, the reflux with the least cost, columns with one section, actual trays with the Murphree efficiency, the least reflux of an inflected equilibrium, partial condensers and cold reflux, the order of columns for a mixture, live steam, the products of an existing column, also tray by tray for several components, the split of a feed with many components, the least reflux with components between the keys, stages from the Gilliland chart, solvent swap, pressure swing, two columns with a decanter, extractive distillation with its solvent and the choice of it, residue curves of three components, reactive distillation in chemical equilibrium, distillation with steam or inert gas, in vacuum and in molecular stills, and batch stills and columns with their heat, time and yearly output, also at total reflux in cycles."
     },
     "absorption-stripping": {
       "name": "Absorption and stripping",
@@ -890,7 +890,7 @@
     "column-energy": {
       "name": "Column tests and energy",
       "name_zh": "塔的标定与节能",
-      "description": "Condenser and reboiler duties, the heat balance of a whole column with feed preheating, the pressure that a coolant allows, two columns that share their heat, intermediate reboilers and condensers, a heat pump that compresses the overhead vapour, the load of the vacuum system, product lost at the vent, reflux by gravity, the head of a thermosiphon reboiler, the least work of a separation with the thermodynamic efficiency of a column and the exergy losses of its parts, start-up time, the time constants of compositions and of the liquid on the trays, gains and the relative gain array for the control of both products, the evaluation of a test at total reflux, measured data fitted to the balances, products after a change of operation, heat spent on too much purity, the tray for temperature control, tray temperatures corrected for pressure, and fouling or flooding seen from the pressure loss."
+      "description": "Condenser and reboiler duties, the heat balance of a whole column with feed preheating, the pressure that a coolant allows, two columns that share their heat, intermediate reboilers and condensers, a heat pump that compresses the overhead vapour, the load of the vacuum system, product lost at the vent, reflux by gravity, the least work of a separation with the thermodynamic efficiency of a column and the exergy losses of its parts, start-up time, the time constants of compositions and of the liquid on the trays, gains and the relative gain array for the control of both products, the evaluation of a test at total reflux, measured data fitted to the balances, products after a change of operation, heat spent on too much purity, the tray for temperature control, tray temperatures corrected for pressure, and fouling or flooding seen from the pressure loss."
     },
     "machine-selection": {
       "name": "Selection, power and test data of pumps and fans",
@@ -1504,7 +1504,7 @@
     }
   },
   "counts": {
-    "available": 5698,
+    "available": 5704,
     "hosted": 718,
     "planned": 0
   },
@@ -716156,6 +716156,516 @@
       "featured_case": "J-1110-V1"
     },
     {
+      "id": "mechanical/J-1111",
+      "name": "American reinforced masonry: allowable stresses and modular ratio (US manual, 1992)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Allowable stresses, moduli and the balanced share of steel for reinforced masonry by working stresses, from the compressive strength of the masonry.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "masonry_strength",
+          "description": "Compressive strength f'm of the masonry. The manual assumes 1350 psi for hollow and 1500 psi for solid units in type M or S mortar and 1000 psi in type N mortar. At most 3500 psi.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 24.14,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_m"
+        },
+        {
+          "name": "wind_or_earthquake",
+          "description": "yes: the loads contain wind or an earthquake, so the allowable stresses rise by a third.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "the safe side"
+          }
+        },
+        {
+          "name": "wall_height",
+          "description": "Clear height of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Nominal thickness of the wall, for example 8 inch for a block of 7 5/8 inch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "axial_stress",
+          "description": "Allowable axial stress of the wall at mid-height.",
+          "unit": "MPa",
+          "symbol": "F_a",
+          "symbol_latex": "F_a"
+        },
+        {
+          "name": "height_factor",
+          "description": "Factor for the height of the wall.",
+          "unit": "1",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "flexural_stress",
+          "description": "Allowable compressive stress in bending.",
+          "unit": "MPa",
+          "symbol": "F_b",
+          "symbol_latex": "F_b"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Allowable shear stress of a flexural member without shear steel.",
+          "unit": "MPa",
+          "symbol": "F_v",
+          "symbol_latex": "F_v"
+        },
+        {
+          "name": "shear_stress_with_steel",
+          "description": "Allowable shear stress of a flexural member whose steel carries all the shear.",
+          "unit": "MPa",
+          "symbol": "F_vs",
+          "symbol_latex": "F_{vs}"
+        },
+        {
+          "name": "bearing_stress",
+          "description": "Allowable bearing stress on the full area.",
+          "unit": "MPa",
+          "symbol": "F_br",
+          "symbol_latex": "F_{br}"
+        },
+        {
+          "name": "local_bearing_stress",
+          "description": "Allowable bearing stress on a third of the area or less.",
+          "unit": "MPa",
+          "symbol": "F_bl",
+          "symbol_latex": "F_{bl}"
+        },
+        {
+          "name": "steel_stress",
+          "description": "Allowable stress of Grade 60 bars.",
+          "unit": "MPa",
+          "symbol": "F_s",
+          "symbol_latex": "F_s"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of the masonry.",
+          "unit": "MPa",
+          "symbol": "E_m",
+          "symbol_latex": "E_{m}"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus of the masonry.",
+          "unit": "MPa",
+          "symbol": "E_v",
+          "symbol_latex": "E_{v}"
+        },
+        {
+          "name": "modular_ratio",
+          "description": "Modular ratio.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "balanced_ratio",
+          "description": "Share of steel at which steel and masonry reach their allowable stresses together.",
+          "unit": "1",
+          "symbol": "p_e",
+          "symbol_latex": "p_e"
+        },
+        {
+          "name": "rupture_stress",
+          "description": "Modulus of rupture, for deflections.",
+          "unit": "MPa",
+          "symbol": "f_r",
+          "symbol_latex": "f_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_a = 0.20·f_m·R, R = 1 - (h/(40·t_n))³",
+          "latex": "F_a = 0.20 f'_m R, \\quad R = 1 - \\left(\\frac{h}{40 t_n}\\right)^3"
+        },
+        {
+          "text": "F_b = f_m/3, F_v = 1.0·√f_m, F_vs = 3.0·√f_m, f_r = 2.5·√f_m (psi)",
+          "latex": "F_b = \\frac{f'_m}{3}, \\quad F_v = 1.0\\sqrt{f'_m}, \\quad F_{vs} = 3.0\\sqrt{f'_m}, \\quad f_r = 2.5\\sqrt{f'_m} \\text{ (psi)}"
+        },
+        {
+          "text": "p_e = n/(2·(F_s/F_b)·(n + F_s/F_b)), n = E_s/E_m, E_m = 1000·f_m",
+          "latex": "p_e = \\frac{n}{2 \\frac{F_s}{F_b}\\left(n + \\frac{F_s}{F_b}\\right)}, \\quad n = \\frac{E_s}{E_m}, \\quad E_m = 1000 f'_m"
+        }
+      ],
+      "assumptions": [
+        "Upper limits of Table 5-7 apply: 900 psi in bending, 50 and 120 psi in shear, 900 and 1050 psi in bearing and 3,000,000 psi for the modulus.",
+        "Grade 60 bars: 24,000 psi allowed. Modulus of steel 29,000,000 psi.",
+        "Wind or an earthquake raises the stresses by the factor 1.33."
+      ],
+      "limitations": [
+        "Follows an American manual of 1992 with working stresses, based on ACI 530-88. Current American design follows TMS 402, so use the result to understand or check old work, not for a new design.",
+        "At the top and the foot of a wall buckling is no concern, and the factor R is then 1.",
+        "Shear walls have their own allowable shear stresses, see mechanical/J-3603, and so have columns, see mechanical/J-3605."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "TM 5-809-3 (October 1992), Masonry structural design for buildings",
+          "license_status": "method_cited",
+          "publisher": "Departments of the Army, the Navy and the Air Force (USA)",
+          "year": 1992,
+          "section": "5-4, 5-5, Tables 5-7 and 5-8",
+          "url": "https://www.wbdg.org/FFC/ARMYCOE/COETM/ARCHIVES/tm_5_809_3.pdf",
+          "note": "Allowable stresses with their upper limits, equations 5-7, 5-11, 5-24 and 5-25. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-3601",
+        "mechanical/J-3602",
+        "mechanical/J-1112"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-1111.yaml"
+      },
+      "name_zh": "美国配筋砌体容许应力与弹性模量比（1992 年手册）",
+      "keywords": [
+        "working stress design",
+        "allowable stress",
+        "allowable stresses",
+        "hollow block",
+        "psi",
+        "modular ratio",
+        "balanced steel ratio",
+        "容许应力",
+        "弹性模量比",
+        "工作应力法",
+        "masonry",
+        "砌体结构",
+        "TM 5-809-3",
+        "CMU",
+        "concrete block",
+        "TM 5-809-3 Table 5-7",
+        "masonry allowable stress psi"
+      ],
+      "group": "masonry-material",
+      "slug": "j-1111-us-masonry-working-stresses",
+      "guidance": "Start with the strength the manual assumes for the units, unless prism tests give more. The axial stress is the smallest of the numbers, because the manual keeps a wide margin for walls that lean or are loaded off centre.",
+      "updated": "2026-12-26T11:20:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 661,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/661"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-1111-V1"
+    },
+    {
+      "id": "mechanical/J-1112",
+      "name": "Hollow concrete block wall: net area, inertia and cracking moment (US manual, 1992)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Equivalent solid thickness, net area, moment of inertia and cracking moment of a wall of hollow blocks with grouted cells at a spacing.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "thickness",
+          "description": "Real thickness of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "face_shell",
+          "description": "Thickness of one face shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "spacing",
+          "description": "Spacing of the grouted cells.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "grouted_width",
+          "description": "Width along the wall that is solid at each grouted cell: the grout and the webs beside it. 0 without grout, the spacing for a fully grouted wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 190.5,
+            "reason": "7.5 inch, one cell with its webs",
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{w}"
+        },
+        {
+          "name": "masonry_strength",
+          "description": "Compressive strength f'm of the masonry. The manual assumes 1350 psi for hollow and 1500 psi for solid units in type M or S mortar and 1000 psi in type N mortar. At most 3500 psi.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 24.14,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_m"
+        },
+        {
+          "name": "bond",
+          "description": "Bond of the units. It limits the width that works in bending.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "running",
+            "stacked"
+          ],
+          "default": {
+            "value": "running",
+            "reason": "the usual bond"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "equivalent_thickness",
+          "description": "Thickness of a solid wall with the same area.",
+          "unit": "mm",
+          "symbol": "t_e",
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "net_area",
+          "description": "Net area for each metre of wall.",
+          "unit": "mm**2/m",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "bending_width",
+          "description": "Width that works in bending with one grouted cell.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "inertia",
+          "description": "Moment of inertia of that width, not cracked.",
+          "unit": "mm**4",
+          "symbol": "I_g",
+          "symbol_latex": "I_g"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Section modulus of that width.",
+          "unit": "mm**3",
+          "symbol": "S_g",
+          "symbol_latex": "S_{g}"
+        },
+        {
+          "name": "cracking_moment",
+          "description": "Moment at which that width cracks.",
+          "unit": "kN*m",
+          "symbol": "M_cr",
+          "symbol_latex": "M_{cr}"
+        },
+        {
+          "name": "cracking_moment_per_metre",
+          "description": "Cracking moment for each metre of wall.",
+          "unit": "kN*m/m",
+          "symbol": "m_cr",
+          "symbol_latex": "m_{cr}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_e = (2·t_s·S + b_w·(t - 2·t_s))/S, A_e = t_e per unit length",
+          "latex": "t_e = \\frac{2 t_s S + b_w (t - 2 t_s)}{S}, \\quad A_e = t_e \\text{ per unit length}"
+        },
+        {
+          "text": "I_g = (b·t³ - (b - b_w)·(t - 2·t_s)³)/12, b = min(S, 6·t_nom, 48 in), t_nom = t + 3/8 in",
+          "latex": "I_g = \\frac{b t^3 - (b - b_w)(t - 2 t_s)^3}{12}, \\quad b = \\min(S, 6 t_{nom}, 48\\ \\text{in})"
+        },
+        {
+          "text": "M_cr = 2·I_g·f_r/t, f_r = 2.5·√f_m (psi)",
+          "latex": "M_{cr} = \\frac{2 I_g f_r}{t}, \\quad f_r = 2.5 \\sqrt{f'_m} \\text{ (psi)}"
+        }
+      ],
+      "assumptions": [
+        "The two face shells and the grouted cells with their webs work. Other webs are not counted.",
+        "The limit for the width counts from the nominal thickness, which is the real one and a joint of 3/8 inch."
+      ],
+      "limitations": [
+        "Follows an American manual of 1992 with working stresses, based on ACI 530-88. Current American design follows TMS 402, so use the result to understand or check old work, not for a new design.",
+        "The geometry holds for any code. The modulus of rupture belongs to this manual.",
+        "The manual assumes shells of 1, 1.25, 1.375 and 1.5 inch for blocks of 6, 8, 10 and 12 inch. Take the real ones if you know them."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "TM 5-809-3 (October 1992), Masonry structural design for buildings",
+          "license_status": "method_cited",
+          "publisher": "Departments of the Army, the Navy and the Air Force (USA)",
+          "year": 1992,
+          "section": "5-3, equation 5-7, Figure 5-2, Tables 5-1 to 5-4",
+          "url": "https://www.wbdg.org/FFC/ARMYCOE/COETM/ARCHIVES/tm_5_809_3.pdf",
+          "note": "The method gives the printed areas and moments of inertia of the tables. Read from a public full-text copy."
+        },
+        {
+          "title": "Structural mechanics, derived here",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Section",
+          "note": "Area and moment of inertia of two shells and a rib."
+        }
+      ],
+      "related": [
+        "mechanical/J-1111",
+        "mechanical/J-3602",
+        "mechanical/J-3603"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-1112.yaml"
+      },
+      "name_zh": "空心混凝土砌块墙净面积、惯性矩与开裂弯矩（美国 1992 年手册）",
+      "keywords": [
+        "hollow block",
+        "net area",
+        "equivalent thickness",
+        "moment of inertia",
+        "cracking moment",
+        "grouted cells",
+        "空心砌块",
+        "净面积",
+        "惯性矩",
+        "开裂弯矩",
+        "灌孔",
+        "masonry",
+        "砌体结构",
+        "TM 5-809-3",
+        "CMU",
+        "concrete block",
+        "TM 5-809-3 Table 5-3",
+        "CMU wall section properties"
+      ],
+      "group": "masonry-material",
+      "slug": "j-1112-hollow-block-wall-section",
+      "guidance": "Use the net area for weight from above and for shear along the wall, and the moment of inertia for deflection before the wall cracks. More grout helps the area much more than the stiffness, because the shells already lie at the edges.",
+      "updated": "2026-12-26T11:20:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 661,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/661"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-1112-V1"
+    },
+    {
       "id": "mechanical/J-1201",
       "name": "Trial mix of cement-lime mortar (JGJ/T 98)",
       "version": "1.0.0",
@@ -723014,6 +723524,251 @@
         }
       ],
       "featured_case": "J-1408-V1"
+    },
+    {
+      "id": "mechanical/J-1409",
+      "name": "Movement joints in brick and block walls: spacing and width (US manual, 1992)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Growth of a clay brick wall from moisture and heat with the joint it needs, or the spacing of control joints in a wall of concrete blocks that shrinks.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wall_type",
+          "description": "clay_brick: the wall grows. concrete_block: the wall shrinks.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "clay_brick",
+            "concrete_block"
+          ]
+        },
+        {
+          "name": "joint_spacing",
+          "description": "Clay brick: distance between the expansion joints.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "temperature_range",
+          "description": "Clay brick: largest temperature difference in the life of the wall. Not less than 100 °F (55.6 K) counts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_d",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "T_d"
+        },
+        {
+          "name": "wall_height",
+          "description": "Concrete blocks: height between supports.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "joint_steel",
+          "description": "Concrete blocks: spacing of the steel in the bed joints, two wires of 9 gauge.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "16_inch",
+            "8_inch"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "the safe side"
+          }
+        },
+        {
+          "name": "climate",
+          "description": "Concrete blocks: humid or arid air changes the spacing by 6 feet.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "humid",
+            "intermediate",
+            "arid"
+          ],
+          "default": {
+            "value": "intermediate",
+            "reason": "the table is for this"
+          }
+        },
+        {
+          "name": "exposed",
+          "description": "Concrete blocks: no, if cracks would not be seen.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "the safe side"
+          }
+        },
+        {
+          "name": "end_held",
+          "description": "Concrete blocks: yes near a bonded corner, where one end of the panel is held.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "a panel between two joints"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "growth",
+          "description": "Clay brick: growth between two joints.",
+          "unit": "mm",
+          "symbol": "W_x",
+          "symbol_latex": "W_x"
+        },
+        {
+          "name": "joint_width",
+          "description": "Clay brick: width of the joint, twice the growth.",
+          "unit": "mm",
+          "symbol": "w_j",
+          "symbol_latex": "w_j"
+        },
+        {
+          "name": "largest_brick_spacing",
+          "description": "Clay brick: largest spacing for a joint of 1 inch, the widest.",
+          "unit": "m",
+          "symbol": "L_max",
+          "symbol_latex": "L_{max}"
+        },
+        {
+          "name": "block_spacing",
+          "description": "Concrete blocks: largest spacing of the control joints.",
+          "unit": "m",
+          "symbol": "L_c",
+          "symbol_latex": "L_c"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "brick: W_x = (0.0003 + 0.0000072·T_d)·L, w_j = 2·W_x",
+          "latex": "\\text{brick: } W_x = (0.0003 + 0.0000072\\, T_d) L, \\quad w_j = 2 W_x"
+        },
+        {
+          "text": "blocks: L_c = min(r·H, L_t), r = 2, 3 or 4",
+          "latex": "\\text{blocks: } L_c = \\min(r H, L_t), \\quad r = 2,\\ 3 \\text{ or } 4"
+        },
+        {
+          "text": "blocks out of sight: L_c = min(4·H, 100 ft)",
+          "latex": "\\text{blocks out of sight: } L_c = \\min(4H, 100\\ \\text{ft})"
+        }
+      ],
+      "assumptions": [
+        "Clay brick grows by 0.0003 of its length from moisture and by 0.000004 for each °F.",
+        "The sealant of a joint can be pressed to half its width, so the joint is twice as wide as the growth.",
+        "The blocks are of the moisture-controlled type of the time (ASTM C90, Type I).",
+        "The rule for humid and arid air changes the largest spacing, not the ratio of length to height."
+      ],
+      "limitations": [
+        "Follows an American manual of 1992 with working stresses, based on ACI 530-88. Current American design follows TMS 402, so use the result to understand or check old work, not for a new design.",
+        "Put a first expansion joint of a brick wall 6 to 10 feet from a corner. In a parapet use half the spacing.",
+        "Joints are also needed where the height or the thickness of the wall changes and at other places of high stress. Joints next to openings weaken the wall."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "TM 5-809-3 (October 1992), Masonry structural design for buildings",
+          "license_status": "method_cited",
+          "publisher": "Departments of the Army, the Navy and the Air Force (USA)",
+          "year": 1992,
+          "section": "4-2, 4-3, equation 4-1, Tables 4-1 and 4-2",
+          "url": "https://www.wbdg.org/FFC/ARMYCOE/COETM/ARCHIVES/tm_5_809_3.pdf",
+          "note": "Growth of brick, width of the joints and spacing of the control joints of block walls. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-1401",
+        "mechanical/J-3602"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-1409.yaml"
+      },
+      "name_zh": "砖墙伸缩缝与砌块墙控制缝间距（美国 1992 年手册）",
+      "keywords": [
+        "control joint",
+        "expansion joint",
+        "shrinkage",
+        "brick growth",
+        "movement joint",
+        "控制缝",
+        "伸缩缝",
+        "收缩",
+        "砖膨胀",
+        "masonry",
+        "砌体结构",
+        "TM 5-809-3",
+        "CMU",
+        "concrete block",
+        "TM 5-809-3 Table 4-1",
+        "brick expansion joint width"
+      ],
+      "group": "masonry-buildings",
+      "slug": "j-1409-masonry-movement-joint-spacing",
+      "guidance": "Clay brick grows and concrete blocks shrink, so a facing of brick on a wall of blocks needs joints of both kinds and ties that can move. Steel in the bed joints does not stop cracks in blocks but keeps them fine, and so the joints may be further apart.",
+      "updated": "2026-12-26T11:20:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 661,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/661"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-1409-V1"
     },
     {
       "id": "mechanical/J-2001",
@@ -739976,6 +740731,509 @@
       "featured_case": "J-3101-V1"
     },
     {
+      "id": "mechanical/J-3102",
+      "name": "Reinforced masonry lintel by working stresses (US manual, 1992)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Lintel of grouted masonry over an opening: load from the wall with or without an arch above, bending, shear, bearing and long-term deflection.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span between the centres of the supports: the opening and 8 inch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "width",
+          "description": "Real width of the lintel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "lintel_depth",
+          "description": "Whole depth of the lintel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "effective_depth",
+          "description": "Top of the lintel to the centre of the bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "steel_area",
+          "description": "Area of the lower bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "masonry_strength",
+          "description": "Compressive strength f'm of the masonry. The manual assumes 1350 psi for hollow and 1500 psi for solid units in type M or S mortar and 1000 psi in type N mortar. At most 3500 psi.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 24.14,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_m"
+        },
+        {
+          "name": "lintel_weight",
+          "description": "Weight of the lintel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_b",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_{b}"
+        },
+        {
+          "name": "wall_weight",
+          "description": "Weight of the wall above for each area of its face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_w",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "w_{w}"
+        },
+        {
+          "name": "wall_height",
+          "description": "Height of the wall above the lintel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "ends_held",
+          "description": "yes: the wall runs on at both ends, away from corners and joints and not in stacked bond, so an arch can form.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "the safe side"
+          }
+        },
+        {
+          "name": "dead_load",
+          "description": "Uniform dead load from a floor or a roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_d",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no floor on the wall",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_{d}"
+        },
+        {
+          "name": "live_load",
+          "description": "Uniform live load from a floor or a roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_l",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no floor on the wall",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_{l}"
+        },
+        {
+          "name": "floor_height",
+          "description": "Height of these loads above the lintel. Without it they lie on top of the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_f",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "h_f"
+        },
+        {
+          "name": "point_load",
+          "description": "Point load above the lintel, taken as a live load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no point load",
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "point_height",
+          "description": "Height of the point load above the lintel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_p",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "only used with a point load",
+            "unit": "m"
+          },
+          "symbol_latex": "h_p"
+        },
+        {
+          "name": "point_offset",
+          "description": "Point load to the middle of the lintel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_p",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "over the middle",
+            "unit": "m"
+          },
+          "symbol_latex": "x_p"
+        },
+        {
+          "name": "bearing_length",
+          "description": "Length of each support.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 203.2,
+            "reason": "8 inch, the least length",
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{b}"
+        },
+        {
+          "name": "wind_or_earthquake",
+          "description": "yes: the loads contain wind or an earthquake, so the allowable stresses rise by a third.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "the safe side"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "moment",
+          "description": "Largest moment.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "moment_resistance",
+          "description": "Allowable moment, the smaller of steel and masonry.",
+          "unit": "kN*m",
+          "symbol": "M_r",
+          "symbol_latex": "M_r"
+        },
+        {
+          "name": "masonry_moment",
+          "description": "Allowable moment of the masonry.",
+          "unit": "kN*m",
+          "symbol": "M_rm",
+          "symbol_latex": "M_{rm}"
+        },
+        {
+          "name": "steel_moment",
+          "description": "Allowable moment of the steel.",
+          "unit": "kN*m",
+          "symbol": "M_rs",
+          "symbol_latex": "M_{rs}"
+        },
+        {
+          "name": "shear",
+          "description": "Largest shear.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Shear stress.",
+          "unit": "MPa",
+          "symbol": "f_v",
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "allowed_shear",
+          "description": "Allowable shear stress without shear steel.",
+          "unit": "MPa",
+          "symbol": "F_v",
+          "symbol_latex": "F_v"
+        },
+        {
+          "name": "shear_steel",
+          "description": "Upright shear steel for each metre, where it is needed: it carries all the shear.",
+          "unit": "mm**2/m",
+          "symbol": "A_v",
+          "symbol_latex": "A_v"
+        },
+        {
+          "name": "bearing_stress",
+          "description": "Largest bearing stress, with a triangular spread.",
+          "unit": "MPa",
+          "symbol": "f_br",
+          "symbol_latex": "f_{br}"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection with three times the part from dead load.",
+          "unit": "mm",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        },
+        {
+          "name": "allowed_deflection",
+          "description": "Allowable deflection.",
+          "unit": "mm",
+          "symbol": "δ_a",
+          "symbol_latex": "\\delta_{a}"
+        },
+        {
+          "name": "arch",
+          "description": "1: only the triangle of wall below the arch rests on the lintel. 0: all of it does.",
+          "unit": "1",
+          "symbol": "a",
+          "symbol_latex": "a"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "triangle under an arch: W = w_w·L²/4, M = w_b·L²/8 + W·L/6",
+          "latex": "\\text{triangle under an arch: } W = \\frac{w_w L^2}{4}, \\quad M = \\frac{w_b L^2}{8} + \\frac{W L}{6}"
+        },
+        {
+          "text": "M_rm = F_b·k·j·b·d²/2, M_rs = F_s·A_s·j·d",
+          "latex": "M_{rm} = \\frac{F_b k j b d^2}{2}, \\quad M_{rs} = F_s A_s j d"
+        },
+        {
+          "text": "f_v = V/(b·d) ≤ F_v, f_br = 2·V/(l_b·b)",
+          "latex": "f_v = \\frac{V}{b d} \\le F_v, \\quad f_{br} = \\frac{2V}{l_b b}"
+        },
+        {
+          "text": "Δ = Δ_live + 3·Δ_dead ≤ min(L/600, 0.3 in)",
+          "latex": "\\Delta = \\Delta_{live} + 3 \\Delta_{dead} \\le \\min(L/600,\\ 0.3\\ \\text{in})"
+        }
+      ],
+      "assumptions": [
+        "Simple beam. All cells of the lintel are grouted.",
+        "An arch forms if the ends are held and the wall and the floor loads reach above the tip of the 45 degree triangle. Floor loads then pass the lintel by.",
+        "A point load spreads at 60 degrees to the level into a uniform load.",
+        "The largest moment is found along the span. The manual adds the moments at the middle, which gives almost the same.",
+        "The rise for wind or an earthquake does not apply to the deflection."
+      ],
+      "limitations": [
+        "Follows an American manual of 1992 with working stresses, based on ACI 530-88. Current American design follows TMS 402, so use the result to understand or check old work, not for a new design.",
+        "The lintel weight is part of the input, and the wall weight counts from its top edge.",
+        "Twisting is not covered.",
+        "The manual asks for at least one No. 4 bar over each opening."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "TM 5-809-3 (October 1992), Masonry structural design for buildings",
+          "license_status": "method_cited",
+          "publisher": "Departments of the Army, the Navy and the Air Force (USA)",
+          "year": 1992,
+          "section": "Chapter 8, equations 8-1 to 8-6, Figure 8-1",
+          "url": "https://www.wbdg.org/FFC/ARMYCOE/COETM/ARCHIVES/tm_5_809_3.pdf",
+          "note": "Loads, effective moment of inertia, long-term deflection and bearing. Read from a public full-text copy."
+        },
+        {
+          "title": "TM 5-809-3 (October 1992), Masonry structural design for buildings",
+          "license_status": "method_cited",
+          "publisher": "Departments of the Army, the Navy and the Air Force (USA)",
+          "year": 1992,
+          "section": "5-4, 5-5, Table 5-7",
+          "url": "https://www.wbdg.org/FFC/ARMYCOE/COETM/ARCHIVES/tm_5_809_3.pdf",
+          "note": "Bending and shear with the allowable stresses. Read from a public full-text copy."
+        },
+        {
+          "title": "Structural mechanics, derived here",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Beam",
+          "note": "Shear, moment and deflection of a simple beam with a partial uniform load and a triangular load."
+        }
+      ],
+      "related": [
+        "mechanical/J-3101",
+        "mechanical/J-3001",
+        "mechanical/J-3601"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 7,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-3102.yaml"
+      },
+      "name_zh": "配筋砌体过梁：受弯、受剪与挠度（美国 1992 年手册）",
+      "keywords": [
+        "lintel",
+        "arching",
+        "triangular load",
+        "deflection",
+        "过梁",
+        "三角形荷载",
+        "挠度",
+        "起拱作用",
+        "masonry",
+        "砌体结构",
+        "TM 5-809-3",
+        "CMU",
+        "concrete block",
+        "TM 5-809-3 Chapter 8",
+        "CMU lintel design"
+      ],
+      "group": "masonry-lintels",
+      "slug": "j-3102-us-reinforced-masonry-lintel",
+      "guidance": "First decide whether an arch can form. If the opening is near a corner or a joint in the wall, or a floor rests low above it, take the whole wall. Choose the depth so that no shear steel is needed, because stirrups in masonry are hard to place.",
+      "updated": "2026-12-26T11:20:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 661,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/661"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-3102-V1"
+    },
+    {
       "id": "mechanical/J-3103",
       "name": "Load on a lintel from the masonry triangle (IS 1905)",
       "version": "1.0.0",
@@ -749331,6 +750589,1937 @@
         }
       ],
       "featured_case": "J-3507-V1"
+    },
+    {
+      "id": "mechanical/J-3601",
+      "name": "Reinforced masonry section in bending by working stresses (US manual, 1992)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Allowable moment of a reinforced masonry section, with a full compression zone or with the face shell of hollow blocks as a flange, and the stresses under a moment.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "moment",
+          "description": "Moment on the width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "width",
+          "description": "Width in compression that goes with the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "effective_depth",
+          "description": "Compressed edge to the centre of the bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "steel_area",
+          "description": "Area of the bars in tension.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "masonry_strength",
+          "description": "Compressive strength f'm of the masonry. The manual assumes 1350 psi for hollow and 1500 psi for solid units in type M or S mortar and 1000 psi in type N mortar. At most 3500 psi.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 24.14,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_m"
+        },
+        {
+          "name": "face_shell",
+          "description": "Thickness of the face shell of hollow blocks. Without it the compression zone is solid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "wind_or_earthquake",
+          "description": "yes: the loads contain wind or an earthquake, so the allowable stresses rise by a third.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "the safe side"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "resistance",
+          "description": "Allowable moment, the smaller of the two.",
+          "unit": "kN*m",
+          "symbol": "M_r",
+          "symbol_latex": "M_r"
+        },
+        {
+          "name": "masonry_moment",
+          "description": "Allowable moment of the masonry.",
+          "unit": "kN*m",
+          "symbol": "M_rm",
+          "symbol_latex": "M_{rm}"
+        },
+        {
+          "name": "steel_moment",
+          "description": "Allowable moment of the steel.",
+          "unit": "kN*m",
+          "symbol": "M_rs",
+          "symbol_latex": "M_{rs}"
+        },
+        {
+          "name": "neutral_axis",
+          "description": "Depth of the neutral axis over d.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "lever_arm",
+          "description": "Lever arm over d.",
+          "unit": "1",
+          "symbol": "j",
+          "symbol_latex": "j"
+        },
+        {
+          "name": "masonry_stress",
+          "description": "Largest compressive stress in the masonry.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "steel_stress",
+          "description": "Stress in the steel.",
+          "unit": "MPa",
+          "symbol": "f_s",
+          "symbol_latex": "f_s"
+        },
+        {
+          "name": "steel_ratio",
+          "description": "Share of steel.",
+          "unit": "1",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "balanced_ratio",
+          "description": "Share of steel at which both reach their allowable stresses together, for a solid zone.",
+          "unit": "1",
+          "symbol": "p_e",
+          "symbol_latex": "p_e"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "k = √((n·p)² + 2·n·p) - n·p, j = 1 - k/3, p = A_s/(b·d)",
+          "latex": "k = \\sqrt{(np)^2 + 2np} - np, \\quad j = 1 - \\frac{k}{3}, \\quad p = \\frac{A_s}{b d}"
+        },
+        {
+          "text": "M_rm = F_b·k·j·b·d²/2, M_rs = F_s·A_s·j·d",
+          "latex": "M_{rm} = \\frac{F_b k j b d^2}{2}, \\quad M_{rs} = F_s A_s j d"
+        },
+        {
+          "text": "k·d > t_s: k = (n·p + r²/2)/(n·p + r), r = t_s/d, j = (6 - 6·r + 2·r² + r³/(2·n·p))/(6 - 3·r), M_rm = F_b·(1 - r/(2·k))·b·t_s·j·d",
+          "latex": "\\begin{aligned} kd > t_s: \\quad k &= \\frac{np + r^2/2}{np + r}, \\quad r = \\frac{t_s}{d} \\\\ j &= \\frac{6 - 6r + 2r^2 + r^3/(2np)}{6 - 3r} \\\\ M_{rm} &= F_b \\left(1 - \\frac{r}{2k}\\right) b t_s j d \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "Plane sections stay plane, and the masonry carries no tension.",
+        "Behind the face shell the small part of the ribs in compression is left out.",
+        "Grade 60 bars, 24,000 psi allowed."
+      ],
+      "limitations": [
+        "Follows an American manual of 1992 with working stresses, based on ACI 530-88. Current American design follows TMS 402, so use the result to understand or check old work, not for a new design.",
+        "In a wall take the width as the spacing of the bars, at most 6 thicknesses or 48 inch, and 3 thicknesses or 24 inch in stacked bond.",
+        "The printed equation 5-20 for the moment with a flange does not agree with the example of 6-8. The example agrees with statics, and its form is used here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "TM 5-809-3 (October 1992), Masonry structural design for buildings",
+          "license_status": "method_cited",
+          "publisher": "Departments of the Army, the Navy and the Air Force (USA)",
+          "year": 1992,
+          "section": "5-4, equations 5-8 to 5-20, Figures 5-3 and 5-4",
+          "url": "https://www.wbdg.org/FFC/ARMYCOE/COETM/ARCHIVES/tm_5_809_3.pdf",
+          "note": "Sections with a solid compression zone and with a flange. Read from a public full-text copy."
+        },
+        {
+          "title": "TM 5-809-3 (October 1992), Masonry structural design for buildings",
+          "license_status": "method_cited",
+          "publisher": "Departments of the Army, the Navy and the Air Force (USA)",
+          "year": 1992,
+          "section": "6-8, example 1",
+          "url": "https://www.wbdg.org/FFC/ARMYCOE/COETM/ARCHIVES/tm_5_809_3.pdf",
+          "note": "The form of the moment with a flange. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-3602",
+        "mechanical/J-3102",
+        "mechanical/J-1111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-3601.yaml"
+      },
+      "name_zh": "配筋砌体受弯截面：工作应力法（美国 1992 年手册）",
+      "keywords": [
+        "bending",
+        "allowable moment",
+        "block wall",
+        "number 6 bars",
+        "容许弯矩",
+        "配筋砌块",
+        "cracked section",
+        "neutral axis",
+        "T-section",
+        "working stress design",
+        "受弯",
+        "工作应力法",
+        "中和轴",
+        "T形截面",
+        "masonry",
+        "砌体结构",
+        "TM 5-809-3",
+        "CMU",
+        "concrete block",
+        "TM 5-809-3 5-4",
+        "masonry beam k j factors"
+      ],
+      "group": "masonry-reinforced",
+      "slug": "j-3601-reinforced-masonry-section-bending",
+      "guidance": "With more steel than the balanced share the masonry governs, and further bars help little. A deeper section or two bars in each cell, one near each face, then does more.",
+      "updated": "2026-12-26T11:20:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 661,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/661"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-3601-V1"
+    },
+    {
+      "id": "mechanical/J-3602",
+      "name": "Reinforced masonry wall under wind and an eccentric load (US manual, 1992)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Reinforced wall of hollow blocks between floor and roof with wind on its face and a load off its centre: moment, second-order effect for slender walls, axial stress and shear.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "height",
+          "description": "Height of the wall between its supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "thickness",
+          "description": "Real thickness of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Nominal thickness of the wall, for example 12 inch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "face_shell",
+          "description": "Thickness of one face shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "grouted_width",
+          "description": "Width along the wall that is solid at each bar.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 190.5,
+            "reason": "7.5 inch, one cell with its webs",
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{w}"
+        },
+        {
+          "name": "spacing",
+          "description": "Spacing of the upright bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "effective_depth",
+          "description": "Compressed face to the centre of the bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "steel_area",
+          "description": "Area of the bars in tension at one spacing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "masonry_strength",
+          "description": "Compressive strength f'm of the masonry. The manual assumes 1350 psi for hollow and 1500 psi for solid units in type M or S mortar and 1000 psi in type N mortar. At most 3500 psi.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 24.14,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_m"
+        },
+        {
+          "name": "lateral_load",
+          "description": "Wind or other load on the face of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "axial_load",
+          "description": "Load on top of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Load on top to the middle of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "moments",
+          "description": "add: the moment of the load on top adds to that of the wind. oppose: it works against it. Check both for an outer wall.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "add",
+            "oppose"
+          ],
+          "default": {
+            "value": "add",
+            "reason": "the worse case"
+          }
+        },
+        {
+          "name": "wall_weight",
+          "description": "Weight of the wall for each area of its face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "w_2"
+        },
+        {
+          "name": "wind_or_earthquake",
+          "description": "yes: the loads contain wind or an earthquake, so the allowable stresses rise by a third.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "the safe side"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "moment",
+          "description": "Largest moment at one spacing, with the second-order part.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "moment_place",
+          "description": "Height of the largest moment above the foot.",
+          "unit": "m",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "reaction",
+          "description": "Force at the foot of the wall for each metre.",
+          "unit": "kN/m",
+          "symbol": "R_a",
+          "symbol_latex": "R_a"
+        },
+        {
+          "name": "masonry_moment",
+          "description": "Allowable moment of the masonry at one spacing.",
+          "unit": "kN*m",
+          "symbol": "M_rm",
+          "symbol_latex": "M_{rm}"
+        },
+        {
+          "name": "steel_moment",
+          "description": "Allowable moment of the steel at one spacing.",
+          "unit": "kN*m",
+          "symbol": "M_rs",
+          "symbol_latex": "M_{rs}"
+        },
+        {
+          "name": "axial_stress",
+          "description": "Axial stress at that place.",
+          "unit": "MPa",
+          "symbol": "f_a",
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "allowed_axial_stress",
+          "description": "Allowable axial stress.",
+          "unit": "MPa",
+          "symbol": "F_a",
+          "symbol_latex": "F_a"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Shear stress at the foot.",
+          "unit": "MPa",
+          "symbol": "f_v",
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection at mid-height, where the second-order effect counts.",
+          "unit": "mm",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R_a = w·h/2 ± P·e/h, x = R_a/w, M = S·R_a²/(2·w)",
+          "latex": "R_a = \\frac{w h}{2} \\pm \\frac{P e}{h}, \\quad x = \\frac{R_a}{w}, \\quad M = \\frac{S R_a^2}{2w}"
+        },
+        {
+          "text": "f_a/F_a + M/M_rm ≤ 1, M/M_rs ≤ 1",
+          "latex": "\\frac{f_a}{F_a} + \\frac{M}{M_{rm}} \\le 1, \\quad \\frac{M}{M_{rs}} \\le 1"
+        },
+        {
+          "text": "f_a = (P + w_2·(h - x))/A_e, F_a = 0.2·f_m·(1 - (h/(40·t_n))³)",
+          "latex": "f_a = \\frac{P + w_2 (h - x)}{A_e}, \\quad F_a = 0.2 f'_m \\left(1 - \\left(\\frac{h}{40 t_n}\\right)^3\\right)"
+        },
+        {
+          "text": "h/t_n > 24: Δ = 5·h²/(48·E_m)·(min(M_h, M_cr)/I_g + max(0, M_h - M_cr)/I_cr)",
+          "latex": "\\frac{h}{t_n} > 24: \\quad \\Delta = \\frac{5 h^2}{48 E_m}\\left(\\frac{\\min(M_h, M_{cr})}{I_g} + \\frac{\\max(0, M_h - M_{cr})}{I_{cr}}\\right)"
+        }
+      ],
+      "assumptions": [
+        "The wall is hinged at floor and roof.",
+        "The two face shells and the grouted cells carry the axial load.",
+        "The compressed width is the spacing of the bars, at most 6 nominal thicknesses or 48 inch (running bond).",
+        "The second-order effect counts above 24 nominal thicknesses. The load on top and half the wall weight act on the deflection at mid-height, and this part is added to the largest moment.",
+        "The relief of the steel by the axial load is left out, which the manual calls safe.",
+        "The shear is checked at the end with the larger force."
+      ],
+      "limitations": [
+        "Follows an American manual of 1992 with working stresses, based on ACI 530-88. Current American design follows TMS 402, so use the result to understand or check old work, not for a new design.",
+        "Check the wall also without wind, with the full load on top, and with the least load on top together with the wind.",
+        "Bars must lie so that both directions of the wind are covered.",
+        "Strips beside openings take load from the opening too. Give them as a wall with a larger load."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "TM 5-809-3 (October 1992), Masonry structural design for buildings",
+          "license_status": "method_cited",
+          "publisher": "Departments of the Army, the Navy and the Air Force (USA)",
+          "year": 1992,
+          "section": "6-4, equations 6-1 to 6-17",
+          "url": "https://www.wbdg.org/FFC/ARMYCOE/COETM/ARCHIVES/tm_5_809_3.pdf",
+          "note": "Moments, axial stress, combined stresses and shear. Read from a public full-text copy."
+        },
+        {
+          "title": "TM 5-809-3 (October 1992), Masonry structural design for buildings",
+          "license_status": "method_cited",
+          "publisher": "Departments of the Army, the Navy and the Air Force (USA)",
+          "year": 1992,
+          "section": "6-5, equations 6-18 and 6-19",
+          "url": "https://www.wbdg.org/FFC/ARMYCOE/COETM/ARCHIVES/tm_5_809_3.pdf",
+          "note": "Deflection for the second-order effect. Read from a public full-text copy."
+        },
+        {
+          "title": "TM 5-809-3 (October 1992), Masonry structural design for buildings",
+          "license_status": "method_cited",
+          "publisher": "Departments of the Army, the Navy and the Air Force (USA)",
+          "year": 1992,
+          "section": "5-4, equations 5-16 to 5-20, 5-24 and 5-25",
+          "url": "https://www.wbdg.org/FFC/ARMYCOE/COETM/ARCHIVES/tm_5_809_3.pdf",
+          "note": "Section and allowable axial stress. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-3601",
+        "mechanical/J-1112",
+        "mechanical/J-3603"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 7,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/J-3602.yaml"
+      },
+      "name_zh": "配筋砌体墙平面外受力与 P-Δ 效应（美国 1992 年手册）",
+      "keywords": [
+        "block wall",
+        "wind",
+        "psf of wind",
+        "high wall",
+        "number 6 bars",
+        "out-of-plane",
+        "P-delta",
+        "eccentric load",
+        "slender wall",
+        "平面外",
+        "P-Δ",
+        "偏心荷载",
+        "风荷载",
+        "masonry",
+        "砌体结构",
+        "TM 5-809-3",
+        "CMU",
+        "concrete block",
+        "TM 5-809-3 Chapter 6",
+        "CMU wall wind design"
+      ],
+      "group": "masonry-reinforced",
+      "slug": "j-3602-reinforced-masonry-wall-wind",
+      "guidance": "A bar in the middle of the wall works for wind from both sides but has only half the thickness as depth. In thick walls two bars near the faces of each grouted cell are worth more. Look at the axial stress first: if it is above a quarter of the allowed one, a thicker wall is better than more steel.",
+      "updated": "2026-12-26T11:20:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 661,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/661"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-3602-V1"
+    },
+    {
+      "id": "mechanical/J-3603",
+      "name": "Reinforced masonry shear wall: allowable shear stress and steel (US manual, 1992)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear stress of a masonry wall or pier pushed along its length, the allowable stress with and without shear steel, and the level steel it needs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shear",
+          "description": "Shear force along the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "length",
+          "description": "Length of the wall or pier along the force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "height",
+          "description": "Height of the wall or pier.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "equivalent_thickness",
+          "description": "Thickness if grouted solid, otherwise the equivalent thickness, for example from mechanical/J-1112.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "ends",
+          "description": "foot_only: held at the foot, a single storey. both: held at top and foot, a pier or a storey between floors.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "foot_only",
+            "both"
+          ],
+          "default": {
+            "value": "foot_only",
+            "reason": "the safe side"
+          }
+        },
+        {
+          "name": "masonry_strength",
+          "description": "Compressive strength f'm of the masonry. The manual assumes 1350 psi for hollow and 1500 psi for solid units in type M or S mortar and 1000 psi in type N mortar. At most 3500 psi.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 24.14,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_m"
+        },
+        {
+          "name": "steel_area",
+          "description": "Area of one level of shear steel, if there is any.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_v",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_v"
+        },
+        {
+          "name": "steel_spacing",
+          "description": "Upright spacing of the shear steel, if there is any.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "wind_or_earthquake",
+          "description": "yes: the loads contain wind or an earthquake, so the allowable stresses rise by a third.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "the safe side"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Shear stress.",
+          "unit": "MPa",
+          "symbol": "f_v",
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "shape_ratio",
+          "description": "Moment over shear times length.",
+          "unit": "1",
+          "symbol": "m_v",
+          "symbol_latex": "m_{v}"
+        },
+        {
+          "name": "allowed_without_steel",
+          "description": "Allowable shear stress without shear steel.",
+          "unit": "MPa",
+          "symbol": "F_vm",
+          "symbol_latex": "F_{vm}"
+        },
+        {
+          "name": "allowed_with_steel",
+          "description": "Allowable shear stress with steel for all the shear.",
+          "unit": "MPa",
+          "symbol": "F_vs",
+          "symbol_latex": "F_{vs}"
+        },
+        {
+          "name": "steel_needed",
+          "description": "Level shear steel for each metre of height, if it carries all the shear.",
+          "unit": "mm**2/m",
+          "symbol": "A_n",
+          "symbol_latex": "A_n"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f_v = V/(t_e·d), m_v = h/d or h/(2·d)",
+          "latex": "f_v = \\frac{V}{t_e d}, \\quad m_v = \\frac{M}{V d} = \\frac{h}{d} \\text{ or } \\frac{h}{2d}"
+        },
+        {
+          "text": "m_v < 1: F_vm = (4 - m_v)·√f_m/3 ≤ 80 - 45·m_v, F_vs = (4 - m_v)·√f_m/2 ≤ 120 - 45·m_v (psi)",
+          "latex": "\\begin{aligned} m_v < 1: \\quad F_{vm} &= \\tfrac{1}{3}(4 - m_v)\\sqrt{f'_m} \\le 80 - 45 m_v \\\\ F_{vs} &= \\tfrac{1}{2}(4 - m_v)\\sqrt{f'_m} \\le 120 - 45 m_v \\text{ (psi)} \\end{aligned}"
+        },
+        {
+          "text": "m_v ≥ 1: F_vm = √f_m ≤ 35, F_vs = 1.5·√f_m ≤ 75 (psi)",
+          "latex": "m_v \\ge 1: \\quad F_{vm} = \\sqrt{f'_m} \\le 35, \\quad F_{vs} = 1.5\\sqrt{f'_m} \\le 75 \\text{ (psi)}"
+        },
+        {
+          "text": "A_n = V/(F_s·d)",
+          "latex": "A_n = \\frac{A_v}{s} = \\frac{V}{F_s d}"
+        }
+      ],
+      "assumptions": [
+        "The moment is h·V for a wall held at the foot only and h·V/2 for one held at both ends.",
+        "From a shape ratio of 1 on, the stress stays as it is there. The two sets of equations meet at 1.",
+        "Grade 60 bars, 24,000 psi allowed."
+      ],
+      "limitations": [
+        "Follows an American manual of 1992 with working stresses, based on ACI 530-88. Current American design follows TMS 402, so use the result to understand or check old work, not for a new design.",
+        "Bending and the axial stress of the wall need their own check, for example with mechanical/J-3601.",
+        "In earthquake regions other manuals gave more rules for the steel."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "TM 5-809-3 (October 1992), Masonry structural design for buildings",
+          "license_status": "method_cited",
+          "publisher": "Departments of the Army, the Navy and the Air Force (USA)",
+          "year": 1992,
+          "section": "7-3, 7-4, equations 7-1 to 7-6, Figure 7-1",
+          "url": "https://www.wbdg.org/FFC/ARMYCOE/COETM/ARCHIVES/tm_5_809_3.pdf",
+          "note": "Allowable shear stresses, shear stress and shear steel. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-3604",
+        "mechanical/J-1112",
+        "mechanical/J-3601"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-3603.yaml"
+      },
+      "name_zh": "配筋砌体剪力墙：容许剪应力与水平钢筋（美国 1992 年手册）",
+      "keywords": [
+        "shear wall",
+        "pier",
+        "in-plane shear",
+        "shear reinforcement",
+        "剪力墙",
+        "剪应力",
+        "水平钢筋",
+        "masonry",
+        "砌体结构",
+        "TM 5-809-3",
+        "CMU",
+        "concrete block",
+        "TM 5-809-3 7-3",
+        "masonry shear wall allowable shear"
+      ],
+      "group": "masonry-reinforced",
+      "slug": "j-3603-us-masonry-shear-wall",
+      "guidance": "Squat walls may take more stress than slender ones, so one long wall is worth more than several short piers of the same total length. Find the share of each pier with mechanical/J-3604 first.",
+      "updated": "2026-12-26T11:20:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 661,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/661"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-3603-V1"
+    },
+    {
+      "id": "mechanical/J-3604",
+      "name": "Masonry shear wall with openings: rigidity (US manual, 1992)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Deflection and rigidity of a masonry shear wall, whole or with a row of openings, and the share of the shear that goes to the stiffest pier.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "height",
+          "description": "Height of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "length",
+          "description": "Length of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "equivalent_thickness",
+          "description": "Thickness if grouted solid, otherwise the equivalent thickness, for example from mechanical/J-1112.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "masonry_strength",
+          "description": "Compressive strength f'm of the masonry. The manual assumes 1350 psi for hollow and 1500 psi for solid units in type M or S mortar and 1000 psi in type N mortar. At most 3500 psi.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 24.14,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_m"
+        },
+        {
+          "name": "top",
+          "description": "free: the top can turn, a single storey. held: the top cannot turn.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "free",
+            "held"
+          ],
+          "default": {
+            "value": "free",
+            "reason": "a single storey"
+          }
+        },
+        {
+          "name": "shear",
+          "description": "Shear force at the top of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "strip_height",
+          "description": "Height of the strip with the openings: from the foot to the head of the lowest opening edge or between sill and head. Only with piers.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_s"
+        },
+        {
+          "name": "strip_place",
+          "description": "middle: masonry above and below the openings, so the strip is held at both ends. foot: door openings down to the foot of a wall with a free top, taken like a wall held at the foot.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "middle",
+            "foot"
+          ],
+          "default": {
+            "value": "middle",
+            "reason": "windows"
+          }
+        },
+        {
+          "name": "piers",
+          "description": "Piers between the openings in the strip. Leave it out for a wall without openings.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "length",
+              "description": "Length of the pier.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "l_p",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "l_p"
+            },
+            {
+              "name": "height",
+              "description": "Clear height of the pier.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "h_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "h_i"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deflection",
+          "description": "Deflection at the top.",
+          "unit": "mm",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        },
+        {
+          "name": "rigidity",
+          "description": "Force for each millimetre of deflection.",
+          "unit": "kN/mm",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "solid_deflection",
+          "description": "Deflection of the wall without its openings.",
+          "unit": "mm",
+          "symbol": "δ_w",
+          "symbol_latex": "\\delta_w"
+        },
+        {
+          "name": "rigidity_share",
+          "description": "Rigidity over that of the wall without openings.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "pier_deflection",
+          "description": "Deflection of the piers together.",
+          "unit": "mm",
+          "symbol": "δ_p",
+          "symbol_latex": "\\delta_p"
+        },
+        {
+          "name": "strip_deflection",
+          "description": "Deflection of the strip without its openings.",
+          "unit": "mm",
+          "symbol": "δ_s",
+          "symbol_latex": "\\delta_s"
+        },
+        {
+          "name": "largest_share",
+          "description": "Share of the shear in the stiffest pier.",
+          "unit": "1",
+          "symbol": "s_max",
+          "symbol_latex": "s_{\\max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "held top: δ = V/(E_m·t_e)·((h/d)³ + 3·h/d)",
+          "latex": "\\text{held top: } \\delta = \\frac{V}{E_m t_e}\\left[\\left(\\frac{h}{d}\\right)^3 + 3\\frac{h}{d}\\right]"
+        },
+        {
+          "text": "free top: δ = V/(E_m·t_e)·(4·(h/d)³ + 3·h/d)",
+          "latex": "\\text{free top: } \\delta = \\frac{V}{E_m t_e}\\left[4\\left(\\frac{h}{d}\\right)^3 + 3\\frac{h}{d}\\right]"
+        },
+        {
+          "text": "Δ = δ_w - δ_s + δ_p, δ_p = 1/Σ(1/δ_i), s_max = max(1/δ_i)·δ_p",
+          "latex": "\\Delta = \\delta_w - \\delta_s + \\delta_p, \\quad \\delta_p = \\frac{1}{\\sum 1/\\delta_i}, \\quad s_{max} = \\frac{\\delta_p}{\\min \\delta_i}"
+        }
+      ],
+      "assumptions": [
+        "Bending and shear deflection of a rectangle, with a shear modulus of 0.4·E_m and the factor 1.2 for shear.",
+        "The piers are held at top and foot by the masonry above and below.",
+        "The ground does not turn."
+      ],
+      "limitations": [
+        "Follows an American manual of 1992 with working stresses, based on ACI 530-88. Current American design follows TMS 402, so use the result to understand or check old work, not for a new design.",
+        "The elastic equations hold for any code. The modulus, 1000 times the strength, belongs to this manual.",
+        "The method is a common approximation. Use the results to compare walls and to share out forces, not as real deflections.",
+        "Openings with different sill heights need the method in steps: first the piers beside the smaller opening, then the whole.",
+        "A wall that joins a cross wall at its end is stiffer than this."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "TM 5-809-3 (October 1992), Masonry structural design for buildings",
+          "license_status": "method_cited",
+          "publisher": "Departments of the Army, the Navy and the Air Force (USA)",
+          "year": 1992,
+          "section": "7-8, equations 7-8 to 7-16",
+          "url": "https://www.wbdg.org/FFC/ARMYCOE/COETM/ARCHIVES/tm_5_809_3.pdf",
+          "note": "Deflection of walls and piers. Read from a public full-text copy."
+        },
+        {
+          "title": "TM 5-809-3 (October 1992), Masonry structural design for buildings",
+          "license_status": "method_cited",
+          "publisher": "Departments of the Army, the Navy and the Air Force (USA)",
+          "year": 1992,
+          "section": "7-9, examples 1 and 2",
+          "url": "https://www.wbdg.org/FFC/ARMYCOE/COETM/ARCHIVES/tm_5_809_3.pdf",
+          "note": "The way to a wall with openings. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-3603",
+        "mechanical/J-1112",
+        "mechanical/J-4001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/J-3604.yaml"
+      },
+      "name_zh": "剪力墙刚度与开洞墙刚度（美国 1992 年手册）",
+      "keywords": [
+        "shear wall",
+        "rigidity",
+        "stiffness",
+        "openings",
+        "piers",
+        "deflection",
+        "剪力墙",
+        "刚度",
+        "开洞墙",
+        "墙肢",
+        "剪力分配",
+        "masonry",
+        "砌体结构",
+        "TM 5-809-3",
+        "CMU",
+        "concrete block",
+        "TM 5-809-3 7-8",
+        "relative rigidity shear wall openings"
+      ],
+      "group": "masonry-reinforced",
+      "slug": "j-3604-shear-wall-opening-rigidity",
+      "guidance": "Only the ratio between walls matters when a stiff floor shares out the wind, so the strength of the masonry may be the same rough value for all. Check the pier with the largest share for shear, but look at slender piers too, because bending can govern there.",
+      "updated": "2026-12-26T11:20:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 661,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/661"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-3604-V1"
+    },
+    {
+      "id": "mechanical/J-3605",
+      "name": "Reinforced masonry column or pilaster (US manual, 1992)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Reinforced masonry column or pilaster under an axial load and a moment by working stresses: axial stress, bending stress and tension in the bars.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "axial_load",
+          "description": "Axial load at the section, with the weight above it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "moment",
+          "description": "Moment at the section, from the eccentricity and from wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "width",
+          "description": "Real width of the section, across the bending.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Real thickness of the section, along the bending.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Least nominal dimension.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "effective_depth",
+          "description": "Compressed face to the centre of the bars in tension.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "steel_area",
+          "description": "Area of all upright bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "tension_steel",
+          "description": "Area of the bars in tension.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_st",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{st}"
+        },
+        {
+          "name": "effective_height",
+          "description": "Effective height K·h. For a section at the very top or foot leave it out: buckling is then no concern.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_e",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{e}"
+        },
+        {
+          "name": "masonry_strength",
+          "description": "Compressive strength f'm of the masonry. The manual assumes 1350 psi for hollow and 1500 psi for solid units in type M or S mortar and 1000 psi in type N mortar. At most 3500 psi.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 24.14,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_m"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the bars.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 413.7,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 413.685,
+            "reason": "Grade 60, 60,000 psi",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "wind_or_earthquake",
+          "description": "yes: the loads contain wind or an earthquake, so the allowable stresses rise by a third.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "the safe side"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "axial_stress",
+          "description": "Axial stress.",
+          "unit": "MPa",
+          "symbol": "f_a",
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "allowed_axial_stress",
+          "description": "Allowable axial stress.",
+          "unit": "MPa",
+          "symbol": "F_a",
+          "symbol_latex": "F_a"
+        },
+        {
+          "name": "height_factor",
+          "description": "Factor for the height.",
+          "unit": "1",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Compressive stress from bending.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "allowed_bending_stress",
+          "description": "Allowable compressive stress in bending.",
+          "unit": "MPa",
+          "symbol": "F_b",
+          "symbol_latex": "F_b"
+        },
+        {
+          "name": "steel_stress",
+          "description": "Tension in the bars from bending. 0 for a section that does not crack.",
+          "unit": "MPa",
+          "symbol": "f_s",
+          "symbol_latex": "f_s"
+        },
+        {
+          "name": "steel_share",
+          "description": "Share of the upright bars in the section.",
+          "unit": "1",
+          "symbol": "p_g",
+          "symbol_latex": "p_g"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Moment over axial load.",
+          "unit": "mm",
+          "symbol": "e_v",
+          "symbol_latex": "e_{v}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f_a/F_a + f_b/F_b ≤ 1, f_a = P/(b·t + (n - 1)·A_s)",
+          "latex": "\\frac{f_a}{F_a} + \\frac{f_b}{F_b} \\le 1, \\quad f_a = \\frac{P}{b t + (n-1) A_s}"
+        },
+        {
+          "text": "F_a = (0.18·f_m + 0.65·p_g·0.4·f_y)·R, R = 1 - (h_e/(40·t_n))³",
+          "latex": "F_a = (0.18 f'_m + 0.65 p_g \\cdot 0.4 f_y) R, \\quad R = 1 - \\left(\\frac{h_e}{40 t_n}\\right)^3"
+        },
+        {
+          "text": "e_v ≤ t/6: f_b = 6·M/(b·t²); else f_b = 2·M/(b·d²·j·k), f_s = M/(A_st·j·d)",
+          "latex": "e_v \\le \\frac{t}{6}: f_b = \\frac{6M}{b t^2}; \\quad \\text{else } f_b = \\frac{2M}{b d^2 j k}, \\quad f_s = \\frac{M}{A_{st} j d}"
+        }
+      ],
+      "assumptions": [
+        "The bars are tied, so they help in compression.",
+        "If the load leaves the middle sixth, bending works on a cracked section and the axial load does not relieve the bars, as in the example of the manual."
+      ],
+      "limitations": [
+        "Follows an American manual of 1992 with working stresses, based on ACI 530-88. Current American design follows TMS 402, so use the result to understand or check old work, not for a new design.",
+        "Check the top with the full moment of the eccentricity and mid-height with about half of it and all of the wind moment.",
+        "A separate column needs the check about both axes. A pilaster is held by the wall in one direction.",
+        "The largest bar in a column is No. 9 in this manual."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "TM 5-809-3 (October 1992), Masonry structural design for buildings",
+          "license_status": "method_cited",
+          "publisher": "Departments of the Army, the Navy and the Air Force (USA)",
+          "year": 1992,
+          "section": "9-2 to 9-5, equations 9-1 to 9-8, Table 9-1",
+          "url": "https://www.wbdg.org/FFC/ARMYCOE/COETM/ARCHIVES/tm_5_809_3.pdf",
+          "note": "Limits, axial and bending stresses and their combination. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-3601",
+        "mechanical/J-3602",
+        "mechanical/J-1111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-3605.yaml"
+      },
+      "name_zh": "配筋砌体柱与壁柱（美国 1992 年手册）",
+      "keywords": [
+        "column",
+        "pilaster",
+        "axial load",
+        "ties",
+        "combined stress",
+        "砌体柱",
+        "壁柱",
+        "配筋砌体柱",
+        "偏心受压",
+        "masonry",
+        "砌体结构",
+        "TM 5-809-3",
+        "CMU",
+        "concrete block",
+        "TM 5-809-3 Chapter 9",
+        "CMU pilaster design"
+      ],
+      "group": "masonry-reinforced",
+      "slug": "j-3605-us-masonry-column-pilaster",
+      "guidance": "Bring the load to the middle of the column with a seat plate if you can, since the eccentricity costs more than the load itself. A wall that spans between pilasters hands them all its wind, so take the wind on a full bay.",
+      "updated": "2026-12-26T11:20:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 661,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/661"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-3605-V1"
+    },
+    {
+      "id": "mechanical/J-3606",
+      "name": "Headed anchor bolt in grouted masonry: tension and shear (US manual, 1992)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Allowable tension and shear of a headed anchor bolt grouted into masonry, from its embedment, edge distance and diameter.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tension",
+          "description": "Tension on the bolt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_a",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "b_{a}"
+        },
+        {
+          "name": "shear",
+          "description": "Shear on the bolt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_v",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "b_v"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of the bolt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "embedment",
+          "description": "Embedment of the bolt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{b}"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Bolt to the edge of the masonry in the direction of the load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_be",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{be}"
+        },
+        {
+          "name": "masonry_strength",
+          "description": "Compressive strength f'm of the masonry. The manual assumes 1350 psi for hollow and 1500 psi for solid units in type M or S mortar and 1000 psi in type N mortar. At most 3500 psi.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 24.14,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_m"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the bolt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 248.2,
+            "reason": "36,000 psi, the steel of the tables",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "bolt_spacing",
+          "description": "Distance to the next bolt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "allowed_tension",
+          "description": "Allowable tension.",
+          "unit": "kN",
+          "symbol": "B_a",
+          "symbol_latex": "B_{a}"
+        },
+        {
+          "name": "masonry_tension",
+          "description": "Tension the masonry allows.",
+          "unit": "kN",
+          "symbol": "B_am",
+          "symbol_latex": "B_{am}"
+        },
+        {
+          "name": "steel_tension",
+          "description": "Tension the bolt allows.",
+          "unit": "kN",
+          "symbol": "B_as",
+          "symbol_latex": "B_{as}"
+        },
+        {
+          "name": "allowed_shear",
+          "description": "Allowable shear.",
+          "unit": "kN",
+          "symbol": "B_v",
+          "symbol_latex": "B_{v}"
+        },
+        {
+          "name": "edge_factor",
+          "description": "Factor of the shear for the edge distance.",
+          "unit": "1",
+          "symbol": "c_e",
+          "symbol_latex": "c_e"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "B_a = min(0.5·π·l²·√f_m, 0.2·A_b·f_y), l = min(l_b, l_be)",
+          "latex": "B_a = \\min\\left(0.5 \\pi l^2 \\sqrt{f'_m},\\ 0.2 A_b f_y\\right), \\quad l = \\min(l_b, l_{be})"
+        },
+        {
+          "text": "B_v = c_e·min(350·(f_m·A_b)^(1/4), 0.12·A_b·f_y)",
+          "latex": "B_v = c_e \\min\\left(350 \\sqrt[4]{f'_m A_b},\\ 0.12 A_b f_y\\right)"
+        },
+        {
+          "text": "c_e = (l_be - 1.5 in)/(12·d_b - 1.5 in) ≤ 1, u = b_a/B_a + b_v/B_v (lb, in, psi)",
+          "latex": "c_e = \\frac{l_{be} - 1.5}{12 d_b - 1.5} \\le 1, \\quad u = \\frac{b_a}{B_a} + \\frac{b_v}{B_v} \\text{ (lb, in, psi)}"
+        }
+      ],
+      "assumptions": [
+        "The manual prints only tables. The formulas here give every value of its tables, to the rounding of the print.",
+        "The bolt is grouted in solidly with at least 1 inch of grout around it.",
+        "Tension and shear are added in a straight line. This rule is ours, the manual does not give one.",
+        "No rise for wind or earthquakes."
+      ],
+      "limitations": [
+        "Follows an American manual of 1992 with working stresses, based on ACI 530-88. Current American design follows TMS 402, so use the result to understand or check old work, not for a new design.",
+        "Plate, headed and bent bar bolts only. The manual warns against expansion anchors between main parts of the structure.",
+        "A bolt near a cell without grout counts as near an edge."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "TM 5-809-3 (October 1992), Masonry structural design for buildings",
+          "license_status": "method_cited",
+          "publisher": "Departments of the Army, the Navy and the Air Force (USA)",
+          "year": 1992,
+          "section": "5-7, Tables 5-12 to 5-14, Figure 5-5",
+          "url": "https://www.wbdg.org/FFC/ARMYCOE/COETM/ARCHIVES/tm_5_809_3.pdf",
+          "note": "Allowable tension and shear of bolts and the rule for small edge distances. Read from a public full-text copy."
+        },
+        {
+          "title": "Structural mechanics, derived here",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Formulas behind the tables",
+          "note": "A cone of 45 degrees in tension and shares of the yield strength, matched to all 70 values of the three tables."
+        }
+      ],
+      "related": [
+        "mechanical/J-3602",
+        "mechanical/J-1111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-3606.yaml"
+      },
+      "name_zh": "砌体中锚栓受拉与受剪（美国 1992 年手册）",
+      "keywords": [
+        "anchor bolt",
+        "headed bolt",
+        "embedment",
+        "edge distance",
+        "pull-out",
+        "锚栓",
+        "预埋螺栓",
+        "受拉",
+        "受剪",
+        "边距",
+        "masonry",
+        "砌体结构",
+        "TM 5-809-3",
+        "CMU",
+        "concrete block",
+        "TM 5-809-3 Table 5-12",
+        "anchor bolt masonry pull-out"
+      ],
+      "group": "masonry-reinforced",
+      "slug": "j-3606-us-masonry-anchor-bolt",
+      "guidance": "The masonry mostly governs in tension, and its strength grows with the square of the embedment, so a longer bolt helps more than a thicker one. At the top of a wall the distance to the face is the edge distance that counts.",
+      "updated": "2026-12-26T11:20:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 661,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/661"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-3606-V1"
     },
     {
       "id": "mechanical/J-3701",
@@ -804344,6 +807533,398 @@
       "featured_case": "J-7506-V1"
     },
     {
+      "id": "mechanical/J-7508",
+      "name": "Truss plate joint: contact area, plate width and net wood (US, TPI 1-1985)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Toothed plates on both sides of a truss joint by the American specification of 1985: contact area at one member, width across the force, length in shear and wood that must be left.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force",
+          "description": "Axial force of the member at the joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "joint",
+          "description": "heel: chord at the support. tension: member or splice in tension. compression: member or splice in compression with tight wood. peak: top chord at the ridge.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "heel",
+            "tension",
+            "compression",
+            "peak"
+          ]
+        },
+        {
+          "name": "lateral_value",
+          "description": "Design value of the teeth from the plate maker, for each unit of contact area of one plate, in dry lumber and for normal load duration.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "V_p"
+        },
+        {
+          "name": "duration",
+          "description": "The shortest load in the combination.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "permanent",
+            "normal",
+            "snow",
+            "construction",
+            "wind"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "ten years"
+          }
+        },
+        {
+          "name": "lumber",
+          "description": "green: more than 19 % moisture when the truss is made.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "dry",
+            "green"
+          ],
+          "default": {
+            "value": "dry",
+            "reason": "the usual lumber for trusses"
+          }
+        },
+        {
+          "name": "chord_angle",
+          "description": "Angle between top and bottom chord, for a heel joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Least thickness of the plate with its coating.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_min",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.9144,
+            "reason": "20 gauge, 0.036 inch",
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{min}"
+        },
+        {
+          "name": "coating",
+          "description": "Coating of the plate.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "zinc",
+            "aluminium_zinc",
+            "none"
+          ],
+          "default": {
+            "value": "zinc",
+            "reason": "galvanized plate"
+          }
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the plate steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 227.5,
+            "reason": "33,000 psi, the least of the specification",
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "tension_ratio",
+          "description": "Effectiveness of the plate in tension from tests, in the direction of the force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_t"
+        },
+        {
+          "name": "shear_force",
+          "description": "Shear force along the joint line.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_s"
+        },
+        {
+          "name": "shear_ratio",
+          "description": "Effectiveness of the plate in shear from tests.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_s"
+        },
+        {
+          "name": "wood_width",
+          "description": "Thickness of the lumber, 1.5 inch for a 2x member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 38.1,
+            "reason": "2x lumber",
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "wood_strength",
+          "description": "Allowable stress of the member along the grain with all its factors.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "contact_area",
+          "description": "Contact area of one plate at this member. The same plate lies on the other side.",
+          "unit": "mm**2",
+          "symbol": "A_p",
+          "symbol_latex": "A_p"
+        },
+        {
+          "name": "design_force",
+          "description": "Force the teeth must carry.",
+          "unit": "kN",
+          "symbol": "P_d",
+          "symbol_latex": "P_{d}"
+        },
+        {
+          "name": "allowed_lateral",
+          "description": "Design value of the teeth with its factors.",
+          "unit": "MPa",
+          "symbol": "V_a",
+          "symbol_latex": "V_a"
+        },
+        {
+          "name": "heel_factor",
+          "description": "Factor for a heel joint.",
+          "unit": "1",
+          "symbol": "H_R",
+          "symbol_latex": "H_{R}"
+        },
+        {
+          "name": "design_thickness",
+          "description": "Thickness of the steel for tension and shear.",
+          "unit": "mm",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "plate_width",
+          "description": "Width of each plate across a tension force.",
+          "unit": "mm",
+          "symbol": "w_p",
+          "symbol_latex": "w_{p}"
+        },
+        {
+          "name": "shear_length",
+          "description": "Length of each plate along the joint line in shear.",
+          "unit": "mm",
+          "symbol": "L_s",
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "net_depth",
+          "description": "Depth of the member that must lie within the plate.",
+          "unit": "mm",
+          "symbol": "h_n",
+          "symbol_latex": "h_n"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_p = max(P_d/(2·V_a), 375 lb/(2·V_p·C_M))",
+          "latex": "A_p = \\max\\left(\\frac{P_d}{2 V_a},\\ \\frac{375\\ \\text{lb}}{2 V_p C_M}\\right)"
+        },
+        {
+          "text": "V_a = V_p·C_D·C_M·H_R, H_R = 0.85 - 0.05·(12·tan θ - 2) from 0.65 to 0.85",
+          "latex": "V_a = V_p C_D C_M H_R, \\quad 0.65 \\le H_R = 0.85 - 0.05(12\\tan\\theta - 2) \\le 0.85"
+        },
+        {
+          "text": "w_p = P/(2·t_1·R_t·0.6·F_y), L_s = V_s/(2·t_1·R_s·0.4·F_y)",
+          "latex": "w_p = \\frac{P}{2 t_1 R_t \\cdot 0.6 F_y}, \\quad L_s = \\frac{V_s}{2 t_1 R_s \\cdot 0.4 F_y}"
+        },
+        {
+          "text": "t_1 = (t_min - coating)/0.95, h_n = P/(b·F)",
+          "latex": "t_1 = \\frac{t_{min} - c}{0.95}, \\quad h_n = \\frac{P}{b F}"
+        }
+      ],
+      "assumptions": [
+        "Equal plates on both faces of the joint.",
+        "In compression and at the ridge the wood itself carries half of the force through tight contact.",
+        "Each member needs plates for at least 375 lb.",
+        "The rise of a third for the steel applies to wind and earthquakes only."
+      ],
+      "limitations": [
+        "Follows an American specification of 1985 with allowable stresses. ANSI/TPI 1-2022 is the present one, so use the result to understand or check old trusses, not for a new design.",
+        "For plates rated by net area, leave out 1/2 inch from the end of the wood along the grain and 1/4 inch from its edge across the grain. A heel plate needs no such deduction.",
+        "The design values and the effectiveness ratios are test results of the plate maker for each angle between force, grain and plate.",
+        "Plates in lumber treated against fire carry less."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "TPI 1-1985 (TPI-85), Design specification for metal plate connected wood trusses",
+          "license_status": "method_cited",
+          "publisher": "Truss Plate Institute",
+          "year": 1985,
+          "section": "4.1 to 4.9",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/006/tpi.1985.pdf",
+          "note": "Contact area, heel factor, least force, wood contact and net section. Read from a public full-text copy."
+        },
+        {
+          "title": "TPI 1-1985 (TPI-85), Design specification for metal plate connected wood trusses",
+          "license_status": "method_cited",
+          "publisher": "Truss Plate Institute",
+          "year": 1985,
+          "section": "2.1.2, 2.2.4 to 2.2.6",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/006/tpi.1985.pdf",
+          "note": "Load duration, stresses and design thickness of the steel. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-8112",
+        "mechanical/J-7101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/J-7508.yaml"
+      },
+      "name_zh": "美国齿板桁架节点：接触面积、齿板宽度与木材净截面（1985 年版）",
+      "keywords": [
+        "metal plate connected",
+        "toothed plate",
+        "heel joint",
+        "peak joint",
+        "splice",
+        "tooth holding",
+        "齿板",
+        "齿板节点",
+        "支座节点",
+        "屋脊节点",
+        "timber",
+        "木结构",
+        "TPI 1-1985",
+        "truss plate",
+        "TPI 1-1985 Part IV",
+        "truss plate contact area"
+      ],
+      "group": "timber-joints-nds",
+      "slug": "j-7508-us-truss-plate-joint",
+      "guidance": "Size the plate for its teeth first and then check its steel at tension joints and heels. Moving the plate a little can matter as much as a larger one, because wood outside the plate does not count at the joint.",
+      "updated": "2026-12-26T11:20:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 661,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/661"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-7508-V1"
+    },
+    {
       "id": "mechanical/J-7601",
       "name": "Tenon in a mortise: straight or dovetail",
       "version": "1.0.0",
@@ -811480,6 +815061,351 @@
         }
       ],
       "featured_case": "J-8111-V1"
+    },
+    {
+      "id": "mechanical/J-8112",
+      "name": "Truss chord moments and buckling length by the simplified method (US, TPI 1-1985)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Moments at and between the panel points of a continuous truss chord under a uniform load, and its buckling length in the plane of the truss, by the simplified American method of 1985.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "chord",
+          "description": "triangular: top chord of a triangular or scissor truss from the heel to the ridge. monopitch: top chord of a monopitch truss. flat: continuous top chord that does not reach a heel joint. bottom: bottom chord.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "triangular",
+            "monopitch",
+            "flat",
+            "bottom"
+          ]
+        },
+        {
+          "name": "panels",
+          "description": "Number of panels of the continuous chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 12.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_p"
+        },
+        {
+          "name": "load",
+          "description": "Uniform load on the chord for each metre of plan length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "panel_length",
+          "description": "Plan length of the panel in question.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_i",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{i}"
+        },
+        {
+          "name": "neighbour_length",
+          "description": "Plan length of the longer panel next to it. Needed from two panels on.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{a}"
+        },
+        {
+          "name": "chord_angle",
+          "description": "Angle between top and bottom chord, for a triangular or monopitch truss.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "slope",
+          "description": "Angle of the chord to the level. Without it the angle between the chords is taken, or 0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_h",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_h"
+        },
+        {
+          "name": "heel_panel",
+          "description": "Which of the two panels ends at the heel joint.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "neither",
+            "this",
+            "neighbour"
+          ],
+          "default": {
+            "value": "neither",
+            "reason": "a panel in the middle"
+          }
+        },
+        {
+          "name": "scarf",
+          "description": "Plan length of the heel joint, from the end of the cut to where the centre lines of the chords meet the first panel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_t",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no heel joint next to the panel",
+            "unit": "m"
+          },
+          "symbol_latex": "S_t"
+        },
+        {
+          "name": "bearing",
+          "description": "Width of the support.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no heel joint next to the panel",
+            "unit": "m"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the chord in the plane of the truss, for the slenderness ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mid_moment",
+          "description": "Moment between the panel points.",
+          "unit": "kN*m",
+          "symbol": "M_m",
+          "symbol_latex": "M_m"
+        },
+        {
+          "name": "point_moment",
+          "description": "Moment at the panel point.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "buckling_length",
+          "description": "Buckling length in the plane of the truss.",
+          "unit": "m",
+          "symbol": "L_e",
+          "symbol_latex": "L_e"
+        },
+        {
+          "name": "slenderness",
+          "description": "Buckling length over depth. At most 50.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "mid_factor",
+          "description": "Factor between the panel points.",
+          "unit": "1",
+          "symbol": "Q_m",
+          "symbol_latex": "Q_m"
+        },
+        {
+          "name": "point_factor",
+          "description": "Factor at the panel point.",
+          "unit": "1",
+          "symbol": "Q_p",
+          "symbol_latex": "Q_{p}"
+        },
+        {
+          "name": "mid_length",
+          "description": "Length for the moment between the panel points.",
+          "unit": "m",
+          "symbol": "L_m",
+          "symbol_latex": "L_m"
+        },
+        {
+          "name": "point_length",
+          "description": "Length for the moment at the panel point.",
+          "unit": "m",
+          "symbol": "L_p",
+          "symbol_latex": "L_p"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "M = w·(Q·L)²/8",
+          "latex": "M = \\frac{w (Q L)^2}{8}"
+        },
+        {
+          "text": "Q_m = 0.58·(cot θ)^0.23 or 0.53·(cot θ)^0.36, not less than 0.74",
+          "latex": "Q_m = 0.58 (\\cot\\theta)^{0.23} \\text{ or } 0.53 (\\cot\\theta)^{0.36}, \\quad Q_m \\ge 0.74"
+        },
+        {
+          "text": "L = max(0.9·L_i, (L_i + L_a)/2, 0.9·L_a), with the part of the heel in the end panel",
+          "latex": "L = \\max\\left(0.9 L_i,\\ \\frac{L_i + L_a}{2},\\ 0.9 L_a\\right)"
+        },
+        {
+          "text": "L_e = Q_m·L_m/cos θ_h",
+          "latex": "L_e = \\frac{Q_m L_m}{\\cos\\theta_h}"
+        }
+      ],
+      "assumptions": [
+        "The chord is straight and continuous over the webs and carries a uniform load.",
+        "For the moment at the panel point, only the part of the heel joint beyond 24 inch lengthens the end panel.",
+        "For the moment between the points, the end panel grows by 0.5 (two panels) or 0.33 (more panels) of the heel joint beyond the support.",
+        "The bottom chord takes its panel length as its buckling length."
+      ],
+      "limitations": [
+        "Follows an American specification of 1985 with allowable stresses. ANSI/TPI 1-2022 is the present one, so use the result to understand or check old trusses, not for a new design.",
+        "The method fits usual trusses only. Use a frame analysis for unusual shapes and loads.",
+        "Tables 3.1 to 3.4 give no moment at the panel points of a flat or a bottom chord.",
+        "Buckling out of the plane follows the distance of the purlins and needs its own check, unless sheathing holds the chord."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "TPI 1-1985 (TPI-85), Design specification for metal plate connected wood trusses",
+          "license_status": "method_cited",
+          "publisher": "Truss Plate Institute",
+          "year": 1985,
+          "section": "3.3, Tables 3.1 to 3.4, Figure 2",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/006/tpi.1985.pdf",
+          "note": "Factors and lengths for the moments. Read from a public full-text copy."
+        },
+        {
+          "title": "TPI 1-1985 (TPI-85), Design specification for metal plate connected wood trusses",
+          "license_status": "method_cited",
+          "publisher": "Truss Plate Institute",
+          "year": 1985,
+          "section": "3.3.6, 3.4.13, Figure 3",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/006/tpi.1985.pdf",
+          "note": "Buckling length and largest slenderness. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-7508",
+        "mechanical/J-8113",
+        "mechanical/J-6704"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 18,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 12,
+          "reject": 3
+        },
+        "file": "validation/mechanical/J-8112.yaml"
+      },
+      "name_zh": "美国齿板桁架弦杆弯矩与屈曲长度简化计算（1985 年版）",
+      "keywords": [
+        "chord",
+        "panel point moment",
+        "mid-panel moment",
+        "effective buckling length",
+        "Q factor",
+        "triangular truss",
+        "monopitch truss",
+        "弦杆弯矩",
+        "节间弯矩",
+        "屈曲长度",
+        "三角形桁架",
+        "timber",
+        "木结构",
+        "TPI 1-1985",
+        "truss plate",
+        "TPI 1-1985 3.3",
+        "truss top chord bending moment"
+      ],
+      "group": "timber-systems-us",
+      "slug": "j-8112-us-truss-chord-moment",
+      "guidance": "Check both places: at the panel point the wood is also weakened by the plate, and between the points the chord can buckle. If the first panel governs, move the first web toward the heel, since the moment grows with the square of the length.",
+      "updated": "2026-12-26T11:20:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 661,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/661"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-8112-V1"
     },
     {
       "id": "mechanical/J-8113",
@@ -1656782,327 +1660708,6 @@
       "featured_case": "X-2207-V1"
     },
     {
-      "id": "mechanical/X-2208",
-      "name": "Batch distillation with liquid held in the column: loss of distillate",
-      "version": "1.0.0",
-      "tier": "open",
-      "availability": "available",
-      "summary": "Distillate of a batch column at constant reflux when liquid stays on the trays and in the reflux drum, compared with the same column without this hold-up.",
-      "review_status": "community_verification",
-      "inputs": [
-        {
-          "name": "relative_volatility",
-          "description": "Relative volatility of the light to the heavy component.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "α",
-          "unit": "1",
-          "range": {
-            "hard_min": 1.0,
-            "hard_min_exclusive": true,
-            "hard_max": 1000.0,
-            "unit": "1"
-          },
-          "symbol_latex": "\\alpha"
-        },
-        {
-          "name": "stages",
-          "description": "Ideal stages, with the still as one of them.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "N",
-          "unit": "1",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "hard_max": 100.0,
-            "unit": "1"
-          },
-          "whole_number": true,
-          "symbol_latex": "N"
-        },
-        {
-          "name": "reflux_ratio",
-          "description": "Reflux ratio, held constant.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "R",
-          "unit": "1",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "hard_max": 1000.0,
-            "unit": "1"
-          },
-          "symbol_latex": "R"
-        },
-        {
-          "name": "charge",
-          "description": "Liquid in the still at the start, before the column is filled.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "W_0",
-          "unit": "kmol",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "kmol"
-          },
-          "symbol_latex": "W_{0}"
-        },
-        {
-          "name": "feed_fraction",
-          "description": "Mole fraction of the light component in the charge.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "x_F",
-          "unit": "1",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "hard_max": 0.999999999,
-            "unit": "1"
-          },
-          "symbol_latex": "x_{F}"
-        },
-        {
-          "name": "end_fraction",
-          "description": "Mole fraction of the light component in the still at the end.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "x_E",
-          "unit": "1",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "hard_max": 0.999999999,
-            "unit": "1"
-          },
-          "symbol_latex": "x_{E}"
-        },
-        {
-          "name": "tray_holdup",
-          "description": "Liquid held on each ideal stage of the column.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "H_S",
-          "unit": "kmol",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": false,
-            "unit": "kmol"
-          },
-          "symbol_latex": "H_{S}"
-        },
-        {
-          "name": "drum_holdup",
-          "description": "Liquid held in the condenser and the reflux drum.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "H_D",
-          "unit": "kmol",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": false,
-            "unit": "kmol"
-          },
-          "default": {
-            "value": 0.0,
-            "reason": "left out",
-            "unit": "kmol"
-          },
-          "symbol_latex": "H_{D}"
-        },
-        {
-          "name": "boilup",
-          "description": "Vapour that rises from the still.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "V_b",
-          "unit": "kmol/h",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "kmol/h"
-          },
-          "symbol_latex": "V_b"
-        }
-      ],
-      "outputs": [
-        {
-          "name": "distillate",
-          "description": "Distillate taken off.",
-          "unit": "kmol",
-          "symbol": "D",
-          "symbol_latex": "D"
-        },
-        {
-          "name": "mean_purity",
-          "description": "Mean mole fraction of the light component in it.",
-          "unit": "1",
-          "symbol": "x_M",
-          "symbol_latex": "x_{M}"
-        },
-        {
-          "name": "recovery",
-          "description": "Light component of the charge found in the distillate.",
-          "unit": "%",
-          "symbol": "η_L",
-          "symbol_latex": "\\eta_L"
-        },
-        {
-          "name": "start_purity",
-          "description": "Mole fraction in the distillate at the start.",
-          "unit": "1",
-          "symbol": "x_D",
-          "symbol_latex": "x_D"
-        },
-        {
-          "name": "start_still",
-          "description": "Mole fraction in the still once the column is filled.",
-          "unit": "1",
-          "symbol": "x_W",
-          "symbol_latex": "x_{W}"
-        },
-        {
-          "name": "held_share",
-          "description": "Liquid held in the column over the charge.",
-          "unit": "%",
-          "symbol": "r_H",
-          "symbol_latex": "r_{H}"
-        },
-        {
-          "name": "plain_distillate",
-          "description": "Distillate without any hold-up, down to the same still.",
-          "unit": "kmol",
-          "symbol": "D_0",
-          "symbol_latex": "D_{0}"
-        },
-        {
-          "name": "plain_purity",
-          "description": "Mean mole fraction in it.",
-          "unit": "1",
-          "symbol": "x_P",
-          "symbol_latex": "x_{P}"
-        },
-        {
-          "name": "plain_recovery",
-          "description": "Light component found in it.",
-          "unit": "%",
-          "symbol": "η_0",
-          "symbol_latex": "\\eta_0"
-        },
-        {
-          "name": "time",
-          "description": "Time to take off the distillate.",
-          "unit": "h",
-          "symbol": "t",
-          "symbol_latex": "t"
-        }
-      ],
-      "intermediates": [],
-      "formulas": [
-        {
-          "text": "y_(j+1) = R/(R + 1)·x_j + x_D/(R + 1), y_j = α·x_j/[1 + (α − 1)·x_j]",
-          "latex": "y_{j+1} = \\frac{R}{R + 1} x_j + \\frac{x_D}{R + 1}, \\quad y_j = \\frac{\\alpha x_j}{1 + (\\alpha - 1) x_j}"
-        },
-        {
-          "text": "W·x_W + H_S·Σx_j + H_D·x_D = W_0·x_F at the start, W = W_0 − (N − 1)·H_S − H_D",
-          "latex": "\\begin{gathered} W x_W + H_S \\sum_j x_j + H_D x_D = W_0 x_F \\text{ at the start} \\\\ W = W_0 - (N - 1) H_S - H_D \\end{gathered}"
-        },
-        {
-          "text": "d(W·x_W + H_S·Σx_j + H_D·x_D) = x_D·dW",
-          "latex": "d \\left( W x_W + H_S \\sum_j x_j + H_D x_D \\right) = x_D \\, dW"
-        },
-        {
-          "text": "D = W_start − W_end, t = (R + 1)·D/V_b",
-          "latex": "D = W_1 - W_2, \\quad t = \\frac{(R + 1) D}{V_b}"
-        },
-        {
-          "text": "η_L = 100·D·x_M/(W_0·x_F)",
-          "latex": "\\eta_L = 100 \\frac{D x_M}{W_0 x_F}"
-        }
-      ],
-      "assumptions": [
-        "The liquid held on each stage and in the drum stays constant. The stages follow the change of the still without delay.",
-        "The column starts with the profile of the chosen reflux. The liquid held at the end drains back and is not distillate."
-      ],
-      "limitations": [
-        "Large hold-ups also delay the change of the compositions, which smooths the end of a cut. For more than a tenth of the charge simulate the column in time.",
-        "Vapour hold-up is left out."
-      ],
-      "applicability_checks": [],
-      "sources": [
-        {
-          "title": "Balance of a batch column",
-          "license_status": "own_derivation",
-          "publisher": "CalcBasis",
-          "note": "Derived from the balance of the still over a small amount distilled, dW·x_D = d(W·x_W), and the operating line stepped down stage by stage. The integrals are taken numerically with Gauss points."
-        },
-        {
-          "title": "Batch column with constant hold-up",
-          "license_status": "own_derivation",
-          "publisher": "CalcBasis",
-          "note": "Balance of the light component over still, trays and drum with the profile of the running reflux, integrated in steps."
-        }
-      ],
-      "related": [
-        "mechanical/X-2201",
-        "mechanical/X-2204",
-        "mechanical/X-2205",
-        "mechanical/X-7305"
-      ],
-      "available_versions": [
-        "1.0.0"
-      ],
-      "verification": {
-        "cases": 7,
-        "by_kind": {
-          "boundary": 2,
-          "cross_check": 2,
-          "reject": 3
-        },
-        "file": "validation/mechanical/X-2208.yaml"
-      },
-      "name_zh": "塔内持液量对间歇精馏的影响",
-      "keywords": [
-        "batch distillation holdup",
-        "column holdup batch",
-        "tray holdup effect",
-        "batch still liquid on trays",
-        "间歇精馏 持液量",
-        "塔内持液",
-        "持液 影响 间歇",
-        "回流罐 持液",
-        "间歇塔 收率",
-        "batch column liquid holdup loss",
-        "small charge tall batch column",
-        "tray and drum holdup batch",
-        "间歇塔 持液 收率",
-        "塔板 持液 间歇蒸馏"
-      ],
-      "group": "distillation-methods",
-      "slug": "x-2208-batch-holdup",
-      "guidance": "Use this for small batches in a tall column. Without hold-up mechanical/X-2201 gives the plain batch column.",
-      "updated": "2026-12-26T11:22:52+00:00",
-      "changes": [
-        {
-          "version": "1.0.0",
-          "date": "2026-12-26",
-          "kind": "added",
-          "summary": "First release.",
-          "references": [
-            {
-              "type": "pull_request",
-              "number": 662,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/662"
-            }
-          ]
-        }
-      ],
-      "featured_case": "X-2208-V1"
-    },
-    {
       "id": "mechanical/X-2210",
       "name": "Batch column: product per year, batches and boil-up needed",
       "version": "1.0.0",
@@ -1662490,694 +1666095,6 @@
       "featured_case": "X-3103-V1"
     },
     {
-      "id": "mechanical/X-3105",
-      "name": "Tray efficiency with entrainment: how much liquid carried upwards costs",
-      "version": "1.0.0",
-      "tier": "open",
-      "availability": "available",
-      "summary": "Murphree efficiency that is left when the vapour carries liquid to the tray above, after Colburn and for a sloping operating line, with the extra trays this needs.",
-      "review_status": "community_verification",
-      "inputs": [
-        {
-          "name": "dry_efficiency",
-          "description": "Murphree efficiency of the tray for the vapour without this loss.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "E_M",
-          "unit": "%",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "hard_max": 150.0,
-            "unit": "%"
-          },
-          "symbol_latex": "E_{M}"
-        },
-        {
-          "name": "entrainment",
-          "description": "Liquid carried upwards over all liquid that flows down from the tray, the carried part included.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "ψ",
-          "unit": "1",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "hard_max": 0.999999999,
-            "unit": "1"
-          },
-          "symbol_latex": "\\psi"
-        },
-        {
-          "name": "stripping_factor",
-          "description": "Slope of the equilibrium line times vapour over liquid, m·V/L.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "λ",
-          "unit": "1",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "hard_max": 20.0,
-            "unit": "1"
-          },
-          "default": {
-            "value": 1.0,
-            "reason": "mean of a whole column",
-            "unit": "1"
-          },
-          "symbol_latex": "\\lambda"
-        },
-        {
-          "name": "trays",
-          "description": "Trays needed without entrainment.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "N_T",
-          "unit": "1",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "hard_max": 1000.0,
-            "unit": "1"
-          },
-          "symbol_latex": "N_{T}"
-        }
-      ],
-      "outputs": [
-        {
-          "name": "wet_efficiency",
-          "description": "Murphree efficiency with entrainment.",
-          "unit": "%",
-          "symbol": "E_W",
-          "symbol_latex": "E_{W}"
-        },
-        {
-          "name": "colburn_efficiency",
-          "description": "Value of the equation of Colburn, for λ = 1.",
-          "unit": "%",
-          "symbol": "E_C",
-          "symbol_latex": "E_{C}"
-        },
-        {
-          "name": "loss",
-          "description": "Efficiency lost.",
-          "unit": "%",
-          "symbol": "δ_E",
-          "symbol_latex": "\\delta_{E}"
-        },
-        {
-          "name": "carried_ratio",
-          "description": "Liquid carried upwards over the net liquid flow of the column.",
-          "unit": "1",
-          "symbol": "r_E",
-          "symbol_latex": "r_{E}"
-        },
-        {
-          "name": "trays_needed",
-          "description": "Trays needed with entrainment.",
-          "unit": "1",
-          "symbol": "N_W",
-          "symbol_latex": "N_{W}"
-        }
-      ],
-      "intermediates": [],
-      "formulas": [
-        {
-          "text": "r_E = ψ/(1 − ψ)",
-          "latex": "r_E = \\frac{\\psi}{1 - \\psi}"
-        },
-        {
-          "text": "E_C = E/(1 + r_E·E), E = E_M/100",
-          "latex": "E_C = \\frac{E}{1 + r_E E}, \\quad E = \\frac{E_M}{100}"
-        },
-        {
-          "text": "E·λ·g/(g − 1 + E) = (1 + r_E)·g − r_E",
-          "latex": "\\frac{E \\lambda g}{g - 1 + E} = (1 + r_E) g - r_E"
-        },
-        {
-          "text": "E_W = 100·(g − 1)/(λ − 1); for λ = 1: E_W = 100·E_C",
-          "latex": "E_W = 100 \\frac{g - 1}{\\lambda - 1}, \\quad \\lambda = 1: \\ E_W = 100 E_C"
-        },
-        {
-          "text": "δ_E = 100·(1 − E_W/E_M), N_W = N_T·ln[1 + E·(λ − 1)]/ln g; for λ = 1: N_T·E_M/E_W",
-          "latex": "\\delta_E = 100 \\left( 1 - \\frac{E_W}{E_M} \\right), \\quad N_W = N_T \\frac{\\ln \\left[ 1 + E (\\lambda - 1) \\right]}{\\ln g}"
-        }
-      ],
-      "assumptions": [
-        "Equilibrium line and operating line are straight. The liquid on a tray is mixed and droplets have its composition.",
-        "g is the factor by which the distance of the vapour from the point where both lines meet changes from tray to tray."
-      ],
-      "limitations": [
-        "The entrainment itself comes from mechanical/S-4006. Above ψ = 0.1 trays are usually called entrained: enlarge the column.",
-        "Droplets that carry colour or salts upwards spoil a product long before the efficiency suffers."
-      ],
-      "applicability_checks": [],
-      "sources": [
-        {
-          "title": "Tray balance with liquid carried to the tray above",
-          "license_status": "own_derivation",
-          "publisher": "CalcBasis",
-          "note": "Solution of the balance for straight lines; for λ = 1 it becomes the equation that A. P. Colburn gave in 1936."
-        }
-      ],
-      "related": [
-        "mechanical/S-4006",
-        "mechanical/X-3203",
-        "mechanical/X-3106",
-        "mechanical/S-4010"
-      ],
-      "available_versions": [
-        "1.0.0"
-      ],
-      "verification": {
-        "cases": 6,
-        "by_kind": {
-          "boundary": 1,
-          "cross_check": 3,
-          "reject": 2
-        },
-        "file": "validation/mechanical/X-3105.yaml"
-      },
-      "name_zh": "雾沫夹带对板效率的折减（Colburn）",
-      "keywords": [
-        "entrainment efficiency",
-        "Colburn entrainment",
-        "wet Murphree efficiency",
-        "fractional entrainment effect",
-        "雾沫夹带 板效率",
-        "夹带 效率 折减",
-        "湿板效率",
-        "液沫夹带 影响",
-        "Colburn 夹带",
-        "wet tray efficiency",
-        "Colburn 1936 entrainment correction",
-        "Murphree efficiency entrained liquid",
-        "湿板 默弗里效率",
-        "夹带 塔板数 增加"
-      ],
-      "group": "tray-columns",
-      "slug": "x-3105-entrainment-efficiency",
-      "guidance": "Use this after mechanical/S-4006 has given the entrainment. The liquid that falls the other way is mechanical/X-3106.",
-      "updated": "2026-12-26T11:22:52+00:00",
-      "changes": [
-        {
-          "version": "1.0.0",
-          "date": "2026-12-26",
-          "kind": "added",
-          "summary": "First release.",
-          "references": [
-            {
-              "type": "pull_request",
-              "number": 662,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/662"
-            }
-          ]
-        }
-      ],
-      "featured_case": "X-3105-V1"
-    },
-    {
-      "id": "mechanical/X-3106",
-      "name": "Tray efficiency with weeping: liquid that falls through the holes unused",
-      "version": "1.0.0",
-      "tier": "open",
-      "availability": "available",
-      "summary": "Murphree efficiency that is left when a part of the liquid falls through the holes near the inlet and misses the contact with the vapour, with the extra trays this needs.",
-      "review_status": "community_verification",
-      "inputs": [
-        {
-          "name": "dry_efficiency",
-          "description": "Murphree efficiency of the tray for the vapour without this loss.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "E_M",
-          "unit": "%",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "hard_max": 150.0,
-            "unit": "%"
-          },
-          "symbol_latex": "E_{M}"
-        },
-        {
-          "name": "weeping",
-          "description": "Liquid that falls through without contact over the liquid that reaches the tray.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "w",
-          "unit": "1",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "hard_max": 0.999999999,
-            "unit": "1"
-          },
-          "symbol_latex": "w"
-        },
-        {
-          "name": "stripping_factor",
-          "description": "Slope of the equilibrium line times vapour over liquid, m·V/L.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "λ",
-          "unit": "1",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "hard_max": 20.0,
-            "unit": "1"
-          },
-          "default": {
-            "value": 1.0,
-            "reason": "mean of a whole column",
-            "unit": "1"
-          },
-          "symbol_latex": "\\lambda"
-        },
-        {
-          "name": "trays",
-          "description": "Trays needed without weeping.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "N_T",
-          "unit": "1",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "hard_max": 1000.0,
-            "unit": "1"
-          },
-          "symbol_latex": "N_{T}"
-        }
-      ],
-      "outputs": [
-        {
-          "name": "wet_efficiency",
-          "description": "Murphree efficiency of the tray with weeping, for the liquid that leaves it in all.",
-          "unit": "%",
-          "symbol": "E_W",
-          "symbol_latex": "E_{W}"
-        },
-        {
-          "name": "loss",
-          "description": "Efficiency lost.",
-          "unit": "%",
-          "symbol": "δ_E",
-          "symbol_latex": "\\delta_{E}"
-        },
-        {
-          "name": "gain",
-          "description": "Factor of the distance from tray to tray.",
-          "unit": "1",
-          "symbol": "g",
-          "symbol_latex": "g"
-        },
-        {
-          "name": "trays_needed",
-          "description": "Trays needed with weeping.",
-          "unit": "1",
-          "symbol": "N_W",
-          "symbol_latex": "N_{W}"
-        }
-      ],
-      "intermediates": [],
-      "formulas": [
-        {
-          "text": "Λ = λ/(1 − w), E = E_M/100",
-          "latex": "\\Lambda = \\frac{\\lambda}{1 - w}, \\quad E = \\frac{E_M}{100}"
-        },
-        {
-          "text": "g = (1 − E + E·Λ)/(1 + w·E·Λ)",
-          "latex": "g = \\frac{1 - E + E \\Lambda}{1 + w E \\Lambda}"
-        },
-        {
-          "text": "E_W = 100·(g − 1)/(λ − 1); for λ = 1: E_W = 100·E·(1 − w)/(1 − w + w·E)",
-          "latex": "E_W = 100 \\frac{g - 1}{\\lambda - 1}, \\quad \\lambda = 1: \\ E_W = 100 \\frac{E (1 - w)}{1 - w + w E}"
-        },
-        {
-          "text": "δ_E = 100·(1 − E_W/E_M)",
-          "latex": "\\delta_E = 100 \\left( 1 - \\frac{E_W}{E_M} \\right)"
-        },
-        {
-          "text": "N_W = N_T·ln[1 + E·(λ − 1)]/ln g; for λ = 1: N_T·E_M/E_W",
-          "latex": "N_W = N_T \\frac{\\ln \\left[ 1 + E (\\lambda - 1) \\right]}{\\ln g}, \\quad \\lambda = 1: \\ N_W = N_T \\frac{E_M}{E_W}"
-        }
-      ],
-      "assumptions": [
-        "The liquid that weeps falls close to the inlet of the tray and takes no part there. It mixes with the rest before the next tray.",
-        "Equilibrium line and operating line are straight, and the liquid that stays on the tray is mixed."
-      ],
-      "limitations": [
-        "This is the worst place for weeping. Liquid that falls near the outlet weir has already met the vapour and costs little.",
-        "The vapour velocity at which weeping starts comes from mechanical/S-4005. The share that weeps must be measured or estimated."
-      ],
-      "applicability_checks": [],
-      "sources": [
-        {
-          "title": "Tray balance with liquid that bypasses the contact",
-          "license_status": "own_derivation",
-          "publisher": "CalcBasis",
-          "note": "Balance of the vapour with the share 1 − w of the liquid, then mixing of both parts, for straight lines."
-        }
-      ],
-      "related": [
-        "mechanical/S-4005",
-        "mechanical/X-3105",
-        "mechanical/X-3107",
-        "mechanical/S-4010"
-      ],
-      "available_versions": [
-        "1.0.0"
-      ],
-      "verification": {
-        "cases": 6,
-        "by_kind": {
-          "boundary": 1,
-          "cross_check": 3,
-          "reject": 2
-        },
-        "file": "validation/mechanical/X-3106.yaml"
-      },
-      "name_zh": "漏液对板效率的折减",
-      "keywords": [
-        "weeping efficiency",
-        "weeping effect tray efficiency",
-        "leaking tray",
-        "dumping tray",
-        "liquid bypass tray",
-        "漏液 板效率",
-        "漏液 效率 折减",
-        "塔板漏液 影响",
-        "筛板 漏液 损失",
-        "液体短路 塔板",
-        "weeping loss of efficiency",
-        "leaking sieve tray trays needed",
-        "liquid falls through holes efficiency",
-        "漏液率 效率",
-        "塔板 漏液 塔板数",
-        "筛板 漏液 板效率 降低"
-      ],
-      "group": "tray-columns",
-      "slug": "x-3106-weeping-efficiency",
-      "guidance": "Use this when a sieve tray runs near its weep point, which mechanical/S-4005 gives.",
-      "updated": "2026-12-26T11:22:52+00:00",
-      "changes": [
-        {
-          "version": "1.0.0",
-          "date": "2026-12-26",
-          "kind": "added",
-          "summary": "First release.",
-          "references": [
-            {
-              "type": "pull_request",
-              "number": 662,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/662"
-            }
-          ]
-        }
-      ],
-      "featured_case": "X-3106-V1"
-    },
-    {
-      "id": "mechanical/X-3107",
-      "name": "Liquid gradient on a tray and the uneven vapour flow that it causes",
-      "version": "1.0.0",
-      "tier": "open",
-      "availability": "available",
-      "summary": "Fall of the liquid level from inlet to outlet of a tray, and the vapour velocity through the holes at both ends that follows because all holes see the same pressure loss.",
-      "review_status": "community_verification",
-      "inputs": [
-        {
-          "name": "clear_liquid",
-          "description": "Clear liquid on the tray, mean value.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "h_L",
-          "unit": "mm",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "mm"
-          },
-          "symbol_latex": "h_L"
-        },
-        {
-          "name": "liquid_density",
-          "description": "Density of the liquid.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "ρ_l",
-          "unit": "kg/m**3",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "kg/m**3"
-          },
-          "symbol_latex": "\\rho_l"
-        },
-        {
-          "name": "dry_loss",
-          "description": "Pressure loss of the dry tray at the mean vapour velocity.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "Δp_d",
-          "unit": "Pa",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "Pa"
-          },
-          "symbol_latex": "\\Delta p_d"
-        },
-        {
-          "name": "gradient",
-          "description": "Fall of the level from inlet to outlet, as clear liquid, if it is known.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "Δ_G",
-          "unit": "mm",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": false,
-            "unit": "mm"
-          },
-          "symbol_latex": "\\Delta_{G}"
-        },
-        {
-          "name": "liquid_flow",
-          "description": "Liquid flow over the tray.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "Q_l",
-          "unit": "m**3/h",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "m**3/h"
-          },
-          "symbol_latex": "Q_{l}"
-        },
-        {
-          "name": "flow_path",
-          "description": "Length of the flow path between inlet and weir.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "z_L",
-          "unit": "m",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "m"
-          },
-          "symbol_latex": "z_{L}"
-        },
-        {
-          "name": "flow_width",
-          "description": "Mean width of the flow.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "b",
-          "unit": "m",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "m"
-          },
-          "symbol_latex": "b"
-        },
-        {
-          "name": "froth_height",
-          "description": "Height of the froth.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "h_F",
-          "unit": "mm",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "mm"
-          },
-          "symbol_latex": "h_{F}"
-        },
-        {
-          "name": "friction_factor",
-          "description": "Friction factor of the froth on the tray, for the equation given here.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "f",
-          "unit": "1",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "hard_max": 100.0,
-            "unit": "1"
-          },
-          "symbol_latex": "f"
-        }
-      ],
-      "outputs": [
-        {
-          "name": "level_drop",
-          "description": "Fall of the liquid level.",
-          "unit": "mm",
-          "symbol": "Δ_h",
-          "symbol_latex": "\\Delta_{h}"
-        },
-        {
-          "name": "inlet_velocity",
-          "description": "Vapour velocity through the holes at the liquid inlet over the mean.",
-          "unit": "1",
-          "symbol": "r_1",
-          "symbol_latex": "r_1"
-        },
-        {
-          "name": "outlet_velocity",
-          "description": "Vapour velocity through the holes at the weir over the mean.",
-          "unit": "1",
-          "symbol": "r_2",
-          "symbol_latex": "r_2"
-        },
-        {
-          "name": "idle_share",
-          "description": "Part of the flow path whose holes pass no vapour.",
-          "unit": "%",
-          "symbol": "s_0",
-          "symbol_latex": "s_{0}"
-        },
-        {
-          "name": "tray_loss",
-          "description": "Pressure loss of the tray with its liquid.",
-          "unit": "Pa",
-          "symbol": "Δp_T",
-          "symbol_latex": "\\Delta p_T"
-        },
-        {
-          "name": "gradient_ratio",
-          "description": "Level drop as pressure over the dry loss.",
-          "unit": "1",
-          "symbol": "r_G",
-          "symbol_latex": "r_{G}"
-        }
-      ],
-      "intermediates": [],
-      "formulas": [
-        {
-          "text": "u = Q_l/(b·h_L), R_h = b·h_F/(b + 2·h_F), Δ_h = f·u²·z_L/(g·R_h)",
-          "latex": "u = \\frac{Q_l}{b h_L}, \\quad R_h = \\frac{b h_F}{b + 2 h_F}, \\quad \\Delta_h = \\frac{f u^2 z_L}{g R_h}"
-        },
-        {
-          "text": "h(s) = h_L + Δ_h·(1/2 − s), s from 0 at the inlet to 1 at the weir",
-          "latex": "h(s) = h_L + \\Delta_h \\left( \\frac{1}{2} - s \\right)"
-        },
-        {
-          "text": "v(s) = √{[Δp_T − ρ_l·g·h(s)]/Δp_d}, 0 where the liquid weighs more",
-          "latex": "v(s) = \\sqrt{\\frac{\\Delta p_T - \\rho_l g h(s)}{\\Delta p_d}} \\text{ or } 0"
-        },
-        {
-          "text": "∫₀¹ v(s) ds = 1 gives Δp_T",
-          "latex": "\\int_0^1 v(s) \\, ds = 1"
-        },
-        {
-          "text": "r_1 = v(0), r_2 = v(1), r_G = ρ_l·g·Δ_h/Δp_d",
-          "latex": "r_1 = v(0), \\quad r_2 = v(1), \\quad r_G = \\frac{\\rho_l g \\Delta_h}{\\Delta p_d}"
-        }
-      ],
-      "assumptions": [
-        "The level falls in a straight line. The pressure is the same everywhere above and below the tray.",
-        "The dry loss grows with the square of the velocity. The pressure to form bubbles is left out."
-      ],
-      "limitations": [
-        "On sieve trays the gradient is mostly small; it matters on wide trays, with much liquid and with bubble caps.",
-        "The friction factor of a froth is far above that of clear water. Take it from tests on the same kind of tray, together with the same equation."
-      ],
-      "applicability_checks": [],
-      "sources": [
-        {
-          "title": "Level drop and share of the vapour",
-          "license_status": "own_derivation",
-          "publisher": "CalcBasis",
-          "note": "Friction of the froth against its weight, then equal pressure loss through all holes along the flow path."
-        }
-      ],
-      "related": [
-        "mechanical/S-4004",
-        "mechanical/S-4005",
-        "mechanical/X-3103",
-        "mechanical/X-3304"
-      ],
-      "available_versions": [
-        "1.0.0"
-      ],
-      "verification": {
-        "cases": 7,
-        "by_kind": {
-          "boundary": 3,
-          "cross_check": 2,
-          "reject": 2
-        },
-        "file": "validation/mechanical/X-3107.yaml"
-      },
-      "name_zh": "塔板液面落差与气体分布不均",
-      "keywords": [
-        "hydraulic gradient tray",
-        "liquid gradient sieve tray",
-        "vapour maldistribution tray",
-        "bubble cap gradient",
-        "液面落差",
-        "塔板 液面落差",
-        "气体分布不均 塔板",
-        "液面梯度",
-        "塔板 水力坡度",
-        "liquid level drop across a tray",
-        "uneven vapour through tray holes",
-        "bubble cap tray gradient",
-        "液面落差 筛孔",
-        "塔板 进口 漏液 落差"
-      ],
-      "group": "tray-columns",
-      "slug": "x-3107-hydraulic-gradient",
-      "guidance": "Use this for wide trays with much liquid. If the holes at the inlet pass no vapour, take two passes with mechanical/X-3304.",
-      "updated": "2026-12-26T11:22:52+00:00",
-      "changes": [
-        {
-          "version": "1.0.0",
-          "date": "2026-12-26",
-          "kind": "added",
-          "summary": "First release.",
-          "references": [
-            {
-              "type": "pull_request",
-              "number": 662,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/662"
-            }
-          ]
-        }
-      ],
-      "featured_case": "X-3107-V1"
-    },
-    {
       "id": "mechanical/X-3108",
       "name": "Gap under the downcomer of a tray: velocity, head loss and seal",
       "version": "1.0.0",
@@ -1663416,341 +1666333,6 @@
         }
       ],
       "featured_case": "X-3108-V1"
-    },
-    {
-      "id": "mechanical/X-3109",
-      "name": "Seal pan of the lowest downcomer: levels in service and seal at standstill",
-      "version": "1.0.0",
-      "tier": "open",
-      "availability": "available",
-      "summary": "Liquid level in the seal pan and in the lowest downcomer against the higher pressure below the bottom tray, and whether the pan still seals when the liquid stops.",
-      "review_status": "community_verification",
-      "inputs": [
-        {
-          "name": "liquid_flow",
-          "description": "Liquid flow through the downcomer.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "Q_l",
-          "unit": "m**3/h",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "m**3/h"
-          },
-          "symbol_latex": "Q_{l}"
-        },
-        {
-          "name": "liquid_density",
-          "description": "Density of the liquid.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "ρ_l",
-          "unit": "kg/m**3",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "kg/m**3"
-          },
-          "symbol_latex": "\\rho_l"
-        },
-        {
-          "name": "pressure_difference",
-          "description": "Pressure below the bottom tray over that above it (loss of this tray).",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "Δp_T",
-          "unit": "Pa",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "Pa"
-          },
-          "symbol_latex": "\\Delta p_T"
-        },
-        {
-          "name": "downcomer_area",
-          "description": "Cross-section of the downcomer.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "A_d",
-          "unit": "m**2",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "m**2"
-          },
-          "symbol_latex": "A_d"
-        },
-        {
-          "name": "pan_area",
-          "description": "Surface of the pan outside the downcomer.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "A_p",
-          "unit": "m**2",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "m**2"
-          },
-          "symbol_latex": "A_p"
-        },
-        {
-          "name": "pan_weir_height",
-          "description": "Height of the weir of the pan above its floor.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "h_w",
-          "unit": "mm",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "mm"
-          },
-          "symbol_latex": "h_w"
-        },
-        {
-          "name": "pan_weir_length",
-          "description": "Length of this weir.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "l_w",
-          "unit": "m",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "m"
-          },
-          "symbol_latex": "l_w"
-        },
-        {
-          "name": "gap",
-          "description": "Gap between the floor of the pan and the lower edge of the downcomer.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "h_a",
-          "unit": "mm",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "mm"
-          },
-          "symbol_latex": "h_a"
-        },
-        {
-          "name": "gap_length",
-          "description": "Length of the lower edge that the liquid passes.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "l_a",
-          "unit": "m",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "m"
-          },
-          "symbol_latex": "l_a"
-        },
-        {
-          "name": "downcomer_height",
-          "description": "Height from the floor of the pan to the top of the outlet weir of the bottom tray.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "H_d",
-          "unit": "mm",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "mm"
-          },
-          "symbol_latex": "H_d"
-        },
-        {
-          "name": "discharge_coefficient",
-          "description": "Discharge coefficient of the gap.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "C_a",
-          "unit": "1",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "hard_max": 0.999999999,
-            "unit": "1"
-          },
-          "default": {
-            "value": 0.6,
-            "reason": "sharp edge",
-            "unit": "1"
-          },
-          "symbol_latex": "C_a"
-        }
-      ],
-      "outputs": [
-        {
-          "name": "crest",
-          "description": "Liquid over the weir of the pan.",
-          "unit": "mm",
-          "symbol": "h_c",
-          "symbol_latex": "h_c"
-        },
-        {
-          "name": "gap_loss",
-          "description": "Head lost in the gap.",
-          "unit": "mm",
-          "symbol": "h_g",
-          "symbol_latex": "h_g"
-        },
-        {
-          "name": "pan_level",
-          "description": "Level in the pan above its floor.",
-          "unit": "mm",
-          "symbol": "h_P",
-          "symbol_latex": "h_{P}"
-        },
-        {
-          "name": "downcomer_level",
-          "description": "Clear liquid in the downcomer above the floor of the pan.",
-          "unit": "mm",
-          "symbol": "h_D",
-          "symbol_latex": "h_{D}"
-        },
-        {
-          "name": "downcomer_use",
-          "description": "This level over the height of the downcomer.",
-          "unit": "%",
-          "symbol": "η_D",
-          "symbol_latex": "η_{D}"
-        },
-        {
-          "name": "standstill_level",
-          "description": "Level in the pan without flow, pushed down by the pressure.",
-          "unit": "mm",
-          "symbol": "h_S",
-          "symbol_latex": "h_{S}"
-        },
-        {
-          "name": "seal",
-          "description": "Lower edge of the downcomer below this level; negative if the vapour breaks through.",
-          "unit": "mm",
-          "symbol": "h_E",
-          "symbol_latex": "h_{E}"
-        },
-        {
-          "name": "seal_pressure",
-          "description": "Pressure difference that the pan seals without flow.",
-          "unit": "Pa",
-          "symbol": "Δp_S",
-          "symbol_latex": "\\Delta p_S"
-        }
-      ],
-      "intermediates": [],
-      "formulas": [
-        {
-          "text": "h_c = [Q_l/(1.84·l_w)]^(2/3) in m, Q_l in m³/s",
-          "latex": "h_c = \\left( \\frac{Q_l}{1.84\\, l_w} \\right)^{2/3} \\text{ in m}, \\quad Q_l \\text{ in } \\mathrm{m^3/s}"
-        },
-        {
-          "text": "h_g = [Q_l/(C_a·l_a·h_a)]²/(2·g)",
-          "latex": "h_g = \\frac{1}{2 g} \\left( \\frac{Q_l}{C_a l_a h_a} \\right)^2"
-        },
-        {
-          "text": "h_P = h_w + h_c, h_D = h_P + h_g + Δp_T/(ρ_l·g)",
-          "latex": "h_P = h_w + h_c, \\quad h_D = h_P + h_g + \\frac{\\Delta p_T}{\\rho_l g}"
-        },
-        {
-          "text": "η_D = 100·h_D/H_d",
-          "latex": "\\eta_D = 100 \\frac{h_D}{H_d}"
-        },
-        {
-          "text": "h_S = h_w − [Δp_T/(ρ_l·g)]·A_d/(A_d + A_p), h_E = h_S − h_a",
-          "latex": "h_S = h_w - \\frac{\\Delta p_T}{\\rho_l g} \\cdot \\frac{A_d}{A_d + A_p}, \\quad h_E = h_S - h_a"
-        },
-        {
-          "text": "Δp_S = ρ_l·g·(h_w − h_a)·(A_d + A_p)/A_d",
-          "latex": "\\Delta p_S = \\rho_l g (h_w - h_a) \\frac{A_d + A_p}{A_d}"
-        }
-      ],
-      "assumptions": [
-        "The weir of the pan is straight and flows freely over its whole length.",
-        "Without flow the pan is full to its weir before the pressure pushes liquid up into the downcomer, and nothing drains away."
-      ],
-      "limitations": [
-        "Froth in the downcomer takes more height than clear liquid: keep the use well below 50 % for liquids that foam.",
-        "A drain hole empties the pan at standstill. Fill the column with liquid before vapour enters."
-      ],
-      "applicability_checks": [],
-      "sources": [
-        {
-          "title": "Levels in a seal pan",
-          "license_status": "own_derivation",
-          "publisher": "CalcBasis",
-          "note": "Heads on both sides of the lower edge of the downcomer, in service and at standstill with constant volume."
-        },
-        {
-          "title": "Rectangular weir of Francis",
-          "license_status": "own_derivation",
-          "publisher": "CalcBasis",
-          "note": "Crest from Q = 1.84·l·h^1.5 in metres and seconds."
-        }
-      ],
-      "related": [
-        "mechanical/X-3108",
-        "mechanical/S-4003",
-        "mechanical/X-3305",
-        "mechanical/X-3302"
-      ],
-      "available_versions": [
-        "1.0.0"
-      ],
-      "verification": {
-        "cases": 6,
-        "by_kind": {
-          "boundary": 3,
-          "cross_check": 2,
-          "reject": 1
-        },
-        "file": "validation/mechanical/X-3109.yaml"
-      },
-      "name_zh": "塔底受液盘（液封盘）的液位与液封",
-      "keywords": [
-        "seal pan",
-        "bottom downcomer seal",
-        "downcomer backup seal pan",
-        "inlet weir hydraulics",
-        "seal pan weir",
-        "受液盘",
-        "液封盘",
-        "塔底 液封",
-        "降液管 液封 受液盘",
-        "进口堰",
-        "seal pan design",
-        "bottom tray downcomer backup",
-        "vapour breaks through seal pan",
-        "液封盘 设计",
-        "最下层 降液管 液封"
-      ],
-      "group": "tray-columns",
-      "slug": "x-3109-seal-pan",
-      "guidance": "Use this for the pan under the lowest tray. The gap under the other downcomers is mechanical/X-3108.",
-      "updated": "2026-12-26T11:22:52+00:00",
-      "changes": [
-        {
-          "version": "1.0.0",
-          "date": "2026-12-26",
-          "kind": "added",
-          "summary": "First release.",
-          "references": [
-            {
-              "type": "pull_request",
-              "number": 662,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/662"
-            }
-          ]
-        }
-      ],
-      "featured_case": "X-3109-V1"
     },
     {
       "id": "mechanical/X-3110",
@@ -1690614,307 +1693196,6 @@
         }
       ],
       "featured_case": "X-7006-V1"
-    },
-    {
-      "id": "mechanical/X-7007",
-      "name": "Thermosiphon reboiler: circulation and vapour share from the liquid head",
-      "version": "1.0.0",
-      "tier": "open",
-      "availability": "available",
-      "summary": "Circulation of a vertical thermosiphon reboiler from the balance of the liquid head against the lighter mixture in tubes and riser and the friction, with the vapour share at the outlet.",
-      "review_status": "community_verification",
-      "inputs": [
-        {
-          "name": "vapor_flow",
-          "description": "Vapour that the reboiler makes.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "m_v",
-          "unit": "kg/h",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "kg/h"
-          },
-          "symbol_latex": "m_{v}"
-        },
-        {
-          "name": "liquid_density",
-          "description": "Density of the liquid.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "ρ_l",
-          "unit": "kg/m**3",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "kg/m**3"
-          },
-          "symbol_latex": "\\rho_l"
-        },
-        {
-          "name": "vapor_density",
-          "description": "Density of the vapour.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "ρ_v",
-          "unit": "kg/m**3",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "kg/m**3"
-          },
-          "symbol_latex": "\\rho_v"
-        },
-        {
-          "name": "liquid_head",
-          "description": "Level in the column above the lower end of the tubes.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "H_l",
-          "unit": "m",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "m"
-          },
-          "symbol_latex": "H_{l}"
-        },
-        {
-          "name": "tube_length",
-          "description": "Length of the vertical tubes.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "L_t",
-          "unit": "m",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "m"
-          },
-          "symbol_latex": "L_t"
-        },
-        {
-          "name": "riser_height",
-          "description": "Height from the upper end of the tubes to the return nozzle.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "H_r",
-          "unit": "m",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": false,
-            "unit": "m"
-          },
-          "default": {
-            "value": 0.0,
-            "reason": "nozzle at the top of the tubes",
-            "unit": "m"
-          },
-          "symbol_latex": "H_{r}"
-        },
-        {
-          "name": "reference_flow",
-          "description": "Circulation for which the friction losses below were worked out, as liquid only.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "m_r",
-          "unit": "kg/h",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "kg/h"
-          },
-          "symbol_latex": "m_r"
-        },
-        {
-          "name": "inlet_loss",
-          "description": "Friction loss of the inlet line at this flow.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "Δp_1",
-          "unit": "kPa",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": false,
-            "unit": "kPa"
-          },
-          "symbol_latex": "\\Delta p_1"
-        },
-        {
-          "name": "tube_loss",
-          "description": "Friction loss of the tubes at this flow, as liquid only.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "Δp_2",
-          "unit": "kPa",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "kPa"
-          },
-          "symbol_latex": "\\Delta p_2"
-        },
-        {
-          "name": "outlet_loss",
-          "description": "Friction loss of the outlet line at this flow, as liquid only.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "Δp_3",
-          "unit": "kPa",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": false,
-            "unit": "kPa"
-          },
-          "default": {
-            "value": 0.0,
-            "reason": "left out",
-            "unit": "kPa"
-          },
-          "symbol_latex": "\\Delta p_3"
-        }
-      ],
-      "outputs": [
-        {
-          "name": "vapor_share",
-          "description": "Mass share of vapour at the outlet.",
-          "unit": "%",
-          "symbol": "x_o",
-          "symbol_latex": "x_{o}"
-        },
-        {
-          "name": "circulation",
-          "description": "Circulation through the reboiler.",
-          "unit": "kg/h",
-          "symbol": "m_c",
-          "symbol_latex": "m_c"
-        },
-        {
-          "name": "circulation_ratio",
-          "description": "Liquid that returns for each kilogram of vapour.",
-          "unit": "1",
-          "symbol": "r_c",
-          "symbol_latex": "r_c"
-        },
-        {
-          "name": "driving_pressure",
-          "description": "Liquid head less the weight of the mixture.",
-          "unit": "kPa",
-          "symbol": "Δp_H",
-          "symbol_latex": "\\Delta p_H"
-        },
-        {
-          "name": "outlet_density",
-          "description": "Density of the mixture at the outlet.",
-          "unit": "kg/m**3",
-          "symbol": "ρ_o",
-          "symbol_latex": "\\rho_o"
-        },
-        {
-          "name": "void_share",
-          "description": "Share of the outlet volume that is vapour.",
-          "unit": "%",
-          "symbol": "ε_o",
-          "symbol_latex": "\\varepsilon_o"
-        }
-      ],
-      "intermediates": [],
-      "formulas": [
-        {
-          "text": "B = ρ_l/ρ_v − 1, m_c = m_v/x_o",
-          "latex": "B = \\frac{\\rho_l}{\\rho_v} - 1, \\quad m_c = \\frac{m_v}{x_o}"
-        },
-        {
-          "text": "ρ_o = ρ_l/(1 + x_o·B), ρ_t = ρ_l·ln(1 + x_o·B)/(x_o·B)",
-          "latex": "\\rho_o = \\frac{\\rho_l}{1 + x_o B}, \\quad \\rho_t = \\rho_l \\frac{\\ln (1 + x_o B)}{x_o B}"
-        },
-        {
-          "text": "Δp_H = g·(ρ_l·H_l − ρ_t·L_t − ρ_o·H_r)",
-          "latex": "\\Delta p_H = g \\left( \\rho_l H_l - \\rho_t L_t - \\rho_o H_r \\right)"
-        },
-        {
-          "text": "Δp_H = [Δp_1 + Δp_2·(1 + x_o·B/2) + Δp_3·(1 + x_o·B)]·(m_c/m_r)²",
-          "latex": "\\Delta p_H = \\left[ \\Delta p_1 + \\Delta p_2 \\left( 1 + \\frac{x_o B}{2} \\right) + \\Delta p_3 (1 + x_o B) \\right] \\left( \\frac{m_c}{m_r} \\right)^2"
-        },
-        {
-          "text": "r_c = 1/x_o − 1, ε_o = 100·x_o·(1 + B)/(1 + x_o·B)",
-          "latex": "r_c = \\frac{1}{x_o} - 1, \\quad \\varepsilon_o = 100 \\frac{x_o (1 + B)}{1 + x_o B}"
-        }
-      ],
-      "assumptions": [
-        "Vapour and liquid flow at the same speed (homogeneous mixture), and the vapour forms evenly along the whole tube.",
-        "Friction grows with the square of the flow and with the volume of the mixture. The change of momentum is left out."
-      ],
-      "limitations": [
-        "For a first layout. Liquid that enters below its boiling point, which it does under its own head, heats up first and shortens the boiling part.",
-        "A vapour share above some 30 % at the outlet risks dry tubes and an unsteady flow. The heat transfer needs its own design."
-      ],
-      "applicability_checks": [],
-      "sources": [
-        {
-          "title": "Natural circulation of a reboiler",
-          "license_status": "own_derivation",
-          "publisher": "CalcBasis",
-          "note": "Weight of the liquid column against that of a homogeneous mixture and its friction."
-        }
-      ],
-      "related": [
-        "mechanical/X-7001",
-        "mechanical/X-7003",
-        "mechanical/V-9306",
-        "mechanical/X-7101"
-      ],
-      "available_versions": [
-        "1.0.0"
-      ],
-      "verification": {
-        "cases": 6,
-        "by_kind": {
-          "boundary": 2,
-          "cross_check": 2,
-          "reject": 2
-        },
-        "file": "validation/mechanical/X-7007.yaml"
-      },
-      "name_zh": "热虹吸再沸器的安装高差、循环量与汽化率",
-      "keywords": [
-        "thermosiphon reboiler",
-        "thermosyphon circulation",
-        "reboiler elevation",
-        "natural circulation reboiler",
-        "vapor fraction reboiler outlet",
-        "热虹吸 再沸器",
-        "热虹吸式再沸器",
-        "再沸器 安装高度",
-        "再沸器 汽化率",
-        "循环倍率 再沸器",
-        "thermosyphon reboiler layout",
-        "reboiler circulation ratio",
-        "reboiler liquid driving head",
-        "再沸器 高差",
-        "立式热虹吸 汽化率"
-      ],
-      "group": "column-energy",
-      "slug": "x-7007-thermosiphon-head",
-      "guidance": "Use this for the first layout of a vertical thermosiphon reboiler. The duty comes from mechanical/X-7001.",
-      "updated": "2026-12-26T11:22:52+00:00",
-      "changes": [
-        {
-          "version": "1.0.0",
-          "date": "2026-12-26",
-          "kind": "added",
-          "summary": "First release.",
-          "references": [
-            {
-              "type": "pull_request",
-              "number": 662,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/662"
-            }
-          ]
-        }
-      ],
-      "featured_case": "X-7007-V1"
     },
     {
       "id": "mechanical/X-7101",

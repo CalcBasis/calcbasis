@@ -55,6 +55,8 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'mason-dry-mix' | 'mason-lean' | 'mason-core' | 'mason-chases' | 'mason-corbel' | 'mason-span-limits' | 'mason-deep-shear' | 'mason-anchorage' | 'mason-prestress' | 'mason-panel-floor' | 'mason-weak-wall' | 'mason-earth-house' | 'mason-gap' | 'mason-fire-wall' | 'mason-belts'
   | 'mason-stone-cube' | 'mason-channel-wall' | 'mason-block-pad' | 'mason-ring-beam' | 'mason-module-section' | 'mason-filled-wall' | 'mason-aac-shear' | 'mason-sway-beam' | 'mason-adobe-rooms' | 'mason-survey-plan' | 'mason-edge-beam' | 'mason-push-out' | 'mason-tube-slice' | 'mason-point-load'
   | 'mason-chimney' | 'mason-chimney-hoops' | 'mason-chimney-bars' | 'mason-built-in-wall' | 'mason-burnt-wall' | 'mason-old-wall' | 'mason-core-shear' | 'mason-dome' | 'mason-dam-block'
+  | 'mason-us-stress' | 'mason-us-block-plan' | 'mason-us-joints' | 'mason-us-lintel' | 'mason-us-bending' | 'mason-us-wall-wind' | 'mason-us-shear-wall' | 'mason-us-opening' | 'mason-us-column' | 'mason-us-bolt'
+  | 'timber-us-plate-heel' | 'timber-us-chord'
   | 'timber-test-curve' | 'timber-glulam-test' | 'timber-plate-test' | 'timber-tenon' | 'timber-glue-joints' | 'timber-stair' | 'timber-rotted-post' | 'timber-beam-channel' | 'timber-pile' | 'timber-pole' | 'timber-nailed-post' | 'timber-pole-stay' | 'timber-prop' | 'timber-post-wall'
   | 'mason-mortar-mix' | 'mason-prism' | 'mason-floor-ecc' | 'mason-cross-walls' | 'mason-parapet' | 'mason-panel-wind' | 'mason-shear-section' | 'mason-triangle' | 'mason-confined-load' | 'mason-tie-detail' | 'mason-wall-index' | 'mason-arch-ring' | 'mason-flat-arch' | 'mason-hinged-arch' | 'mason-seismic-pier' | 'mason-simple-plan' | 'mason-bands'
   | 'mason-stone' | 'mason-aac-block' | 'mason-joints' | 'mason-infill-ties' | 'mason-aac-panel' | 'mason-wall-plan' | 'mason-strong-storeys' | 'mason-cracked' | 'mason-jack-test' | 'mason-push-test' | 'mason-rebound' | 'mason-zone-scatter'
@@ -9092,6 +9094,66 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'timber-post-wall', title: 'Posts and planks that hold soil',
     labels: { H: 'H', q: 'q', pb: 'p_b', f: 'f', t: 't', d: 'd', s: 's' },
     caption: 'The lowest plank gets the largest pressure.',
+  },
+  'mechanical/J-1111': {
+    figure: 'mason-us-stress', title: 'Where the allowable stresses count',
+    labels: { h: 'h', tn: 't_n', Fa: 'F_a', Fb: 'F_b', Fs: 'F_s' },
+    caption: 'Weight from above on the left, bending on the right.',
+  },
+  'mechanical/J-1112': {
+    figure: 'mason-us-block-plan', title: 'Plan of a wall with grouted cells',
+    labels: { t: 't', ts: 't_s', S: 'S', bw: 'b_w' },
+    caption: 'The shells and the grouted cells work, the other webs do not count.',
+  },
+  'mechanical/J-1409': {
+    figure: 'mason-us-joints', title: 'Wall with movement joints',
+    labels: { L: 'L', H: 'H' },
+    caption: 'Each panel can grow or shrink on its own.',
+  },
+  'mechanical/J-3102': {
+    figure: 'mason-us-lintel', title: 'Lintel below an arch in the wall',
+    labels: { L: 'L', ww: 'w_w', P: 'P', hp: 'h_p', xp: 'x_p', d: 'd', As: 'A_s' },
+    caption: 'Only the shaded triangle of wall rests on the lintel when an arch can form.',
+  },
+  'mechanical/J-3601': {
+    figure: 'mason-us-bending', title: 'Section and stresses',
+    labels: { b: 'b', ts: 't_s', d: 'd', As: 'A_s', k: 'k', M: 'M' },
+    caption: 'The depth in compression is k times d.',
+  },
+  'mechanical/J-3602': {
+    figure: 'mason-us-wall-wind', title: 'Wall with wind and a load off its centre',
+    labels: { P: 'P', e: 'e', w: 'w', h: 'h', Ra: 'R_a', x: 'x', D: 'Δ' },
+    caption: 'The largest moment lies a little above the middle when both moments add.',
+  },
+  'mechanical/J-3603': {
+    figure: 'mason-us-shear-wall', title: 'Wall pushed along its length',
+    labels: { V: 'V', d: 'd', h: 'h', te: 't_e', Av: 'A_v' },
+    caption: 'The level bars carry all the shear when the masonry alone cannot.',
+  },
+  'mechanical/J-3604': {
+    figure: 'mason-us-opening', title: 'Shear wall with a window',
+    labels: { V: 'V', h: 'h', d: 'd', hs: 'h_s', lp: 'l_p' },
+    caption: 'The shaded strip is replaced by its two piers.',
+  },
+  'mechanical/J-3605': {
+    figure: 'mason-us-column', title: 'Pilaster with six bars',
+    labels: { P: 'P', M: 'M', b: 'b', t: 't', d: 'd', As: 'A_s' },
+    caption: 'Three bars pull, all six help to carry the load.',
+  },
+  'mechanical/J-3606': {
+    figure: 'mason-us-bolt', title: 'Bolt in the top of a wall',
+    labels: { Ba: 'B_a', Bv: 'B_v', lb: 'l_b', lbe: 'l_be', db: 'd_b' },
+    caption: 'In tension a cone of masonry can break out.',
+  },
+  'mechanical/J-7508': {
+    figure: 'timber-us-plate-heel', title: 'Heel joint with a toothed plate',
+    labels: { P: 'P', th: 'θ', Ap: 'A_p', Vs: 'V_s', hn: 'h_n' },
+    caption: 'A plate of the same size lies on the other side.',
+  },
+  'mechanical/J-8112': {
+    figure: 'timber-us-chord', title: 'Top chord over two panels',
+    labels: { w: 'w', Li: 'L_i', La: 'L_a', St: 'S_t', B: 'B', Mp: 'M_p', Mm: 'M_m', th: 'θ' },
+    caption: 'The full dot is the panel point, the open dot the place between two points.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

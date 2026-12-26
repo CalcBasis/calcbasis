@@ -1,0 +1,731 @@
+calculation: mechanical/J-3102
+cases:
+- id: J-3102-V1
+  title: 8 by 8 inch lintel with one No. 4 bar
+  kind: published
+  source: TM 5-809-3 (1992), 8-6, example 1
+  inputs:
+    span: 4 ft
+    width: 7.62 inch
+    lintel_depth: 7.62 inch
+    effective_depth: 4.62 inch
+    steel_area: 0.2 inch**2
+    masonry_strength: 1350 psi
+    lintel_weight: 62 lbf/ft
+    wall_weight: 50 lbf/ft**2
+    wall_height: 8 ft
+    ends_held: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 257.0
+        unit: lbf*ft
+        rel_tol: 0.003
+      masonry_moment:
+        value: 1028.0
+        unit: lbf*ft
+        rel_tol: 0.003
+      shear:
+        value: 224.0
+        unit: lbf
+        rel_tol: 0.001
+      shear_stress:
+        value: 6.36
+        unit: psi
+        rel_tol: 0.002
+      allowed_shear:
+        value: 36.7
+        unit: psi
+        rel_tol: 0.002
+      deflection:
+        value: 0.0057
+        unit: inch
+        rel_tol: 0.01
+      allowed_deflection:
+        value: 0.08
+        unit: inch
+        rel_tol: 2.0e-06
+      bearing_stress:
+        value: 7.3
+        unit: psi
+        rel_tol: 0.008
+      arch:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-3102-low-floor
+  title: 24 inch lintel, floor below the tip of the arch, point load to the side
+  kind: published
+  source: TM 5-809-3 (1992), 8-6, example 2. The wall weight of 148 lb/ft is given as 74 psf over 2 ft
+  inputs:
+    span: 12.67 ft
+    width: 7.62 inch
+    lintel_depth: 23.62 inch
+    effective_depth: 20.62 inch
+    steel_area: 0.4 inch**2
+    masonry_strength: 1350 psi
+    lintel_weight: 184 lbf/ft
+    wall_weight: 74 lbf/ft**2
+    wall_height: 2 ft
+    dead_load: 100 lbf/ft
+    live_load: 250 lbf/ft
+    point_load: 5000 lbf
+    point_height: 2 ft
+    point_offset: 7 ft
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 13814.0
+        unit: lbf*ft
+        rel_tol: 0.0015
+      steel_moment:
+        value: 14945.0
+        unit: lbf*ft
+        rel_tol: 0.003
+      shear:
+        value: 5361.0
+        unit: lbf
+        rel_tol: 0.002
+      arch:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-3102-whole-wall
+  title: No arch near a corner
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), Chapter 8, with
+    the beam in 40,000 slices
+  inputs:
+    span: 4 ft
+    width: 7.62 inch
+    lintel_depth: 7.62 inch
+    effective_depth: 4.62 inch
+    steel_area: 0.2 inch**2
+    masonry_strength: 1350 psi
+    lintel_weight: 62 lbf/ft
+    wall_weight: 50 lbf/ft**2
+    wall_height: 3 ft
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 424.0
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      masonry_moment:
+        value: 1027.61097
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      steel_moment:
+        value: 1609.69856
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      moment_resistance:
+        value: 1027.61097
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      shear:
+        value: 424.0
+        unit: lbf
+        rel_tol: 2.0e-06
+      shear_stress:
+        value: 12.0439491
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_shear:
+        value: 36.7423461
+        unit: psi
+        rel_tol: 2.0e-06
+      bearing_stress:
+        value: 13.9107612
+        unit: psi
+        rel_tol: 2.0e-06
+      deflection:
+        value: 0.00965844456
+        unit: inch
+        rel_tol: 2.0e-06
+      allowed_deflection:
+        value: 0.08
+        unit: inch
+        rel_tol: 2.0e-06
+      arch:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.412607507
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-3102-floor-above
+  title: Floor above the tip of the arch
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), Chapter 8, with
+    the beam in 40,000 slices
+  inputs:
+    span: 6 ft
+    width: 7.62 inch
+    lintel_depth: 15.62 inch
+    effective_depth: 12.62 inch
+    steel_area: 0.31 inch**2
+    masonry_strength: 1350 psi
+    lintel_weight: 120 lbf/ft
+    wall_weight: 60 lbf/ft**2
+    wall_height: 6 ft
+    ends_held: 'yes'
+    dead_load: 300 lbf/ft
+    live_load: 200 lbf/ft
+    floor_height: 4 ft
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 1080.0
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      masonry_moment:
+        value: 6312.31244
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      steel_moment:
+        value: 7017.72621
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      moment_resistance:
+        value: 6312.31244
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      shear:
+        value: 630.0
+        unit: lbf
+        rel_tol: 2.0e-06
+      shear_stress:
+        value: 6.55128093
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_shear:
+        value: 36.7423461
+        unit: psi
+        rel_tol: 2.0e-06
+      bearing_stress:
+        value: 20.6692913
+        unit: psi
+        rel_tol: 2.0e-06
+      deflection:
+        value: 0.00629789636
+        unit: inch
+        rel_tol: 2.0e-06
+      allowed_deflection:
+        value: 0.12
+        unit: inch
+        rel_tol: 2.0e-06
+      arch:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.178303283
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-3102-point
+  title: Point load over the middle, wide spread, cracked
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), Chapter 8, with
+    the beam in 40,000 slices
+  inputs:
+    span: 8 ft
+    width: 7.62 inch
+    lintel_depth: 15.62 inch
+    effective_depth: 12.62 inch
+    steel_area: 0.62 inch**2
+    masonry_strength: 1350 psi
+    lintel_weight: 120 lbf/ft
+    wall_weight: 60 lbf/ft**2
+    wall_height: 5 ft
+    ends_held: 'yes'
+    point_load: 2500 lbf
+    point_height: 2 ft
+    point_offset: 0 ft
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 6518.31216
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      masonry_moment:
+        value: 7983.62384
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      steel_moment:
+        value: 13532.4384
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      moment_resistance:
+        value: 7983.62384
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      shear:
+        value: 2210.0
+        unit: lbf
+        rel_tol: 2.0e-06
+      shear_stress:
+        value: 22.9814776
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_shear:
+        value: 36.7423461
+        unit: psi
+        rel_tol: 2.0e-06
+      bearing_stress:
+        value: 72.5065617
+        unit: psi
+        rel_tol: 2.0e-06
+      deflection:
+        value: 0.0769800926
+        unit: inch
+        rel_tol: 2.0e-06
+      allowed_deflection:
+        value: 0.16
+        unit: inch
+        rel_tol: 2.0e-06
+      arch:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.81646033
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-3102-stirrups
+  title: Shear steel needed
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), Chapter 8, with
+    the beam in 40,000 slices
+  inputs:
+    span: 10 ft
+    width: 7.62 inch
+    lintel_depth: 23.62 inch
+    effective_depth: 20.62 inch
+    steel_area: 1.2 inch**2
+    masonry_strength: 2500 psi
+    lintel_weight: 184 lbf/ft
+    wall_weight: 80 lbf/ft**2
+    wall_height: 4 ft
+    dead_load: 500 lbf/ft
+    live_load: 700 lbf/ft
+  expect:
+    warnings:
+    - shear_steel_needed
+    results:
+      moment:
+        value: 21300.0
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      masonry_moment:
+        value: 34049.8432
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      steel_moment:
+        value: 43853.5861
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      moment_resistance:
+        value: 34049.8432
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      shear:
+        value: 8520.0
+        unit: lbf
+        rel_tol: 2.0e-06
+      shear_stress:
+        value: 54.2245507
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_shear:
+        value: 50.0
+        unit: psi
+        rel_tol: 2.0e-06
+      bearing_stress:
+        value: 279.527559
+        unit: psi
+        rel_tol: 2.0e-06
+      deflection:
+        value: 0.0913340473
+        unit: inch
+        rel_tol: 2.0e-06
+      allowed_deflection:
+        value: 0.2
+        unit: inch
+        rel_tol: 2.0e-06
+      arch:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      shear_steel:
+        value: 0.206595538
+        unit: inch**2/ft
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.625553542
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-3102-wind
+  title: With wind, longer supports
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), Chapter 8, with
+    the beam in 40,000 slices
+  inputs:
+    span: 6 ft
+    width: 7.62 inch
+    lintel_depth: 15.62 inch
+    effective_depth: 12.62 inch
+    steel_area: 0.31 inch**2
+    masonry_strength: 1350 psi
+    lintel_weight: 120 lbf/ft
+    wall_weight: 60 lbf/ft**2
+    wall_height: 4 ft
+    dead_load: 200 lbf/ft
+    live_load: 300 lbf/ft
+    bearing_length: 12 inch
+    wind_or_earthquake: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 3870.0
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      masonry_moment:
+        value: 8395.37555
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      steel_moment:
+        value: 9333.57586
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      moment_resistance:
+        value: 8395.37555
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      shear:
+        value: 2580.0
+        unit: lbf
+        rel_tol: 2.0e-06
+      shear_stress:
+        value: 26.8290552
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_shear:
+        value: 48.8673204
+        unit: psi
+        rel_tol: 2.0e-06
+      bearing_stress:
+        value: 56.4304462
+        unit: psi
+        rel_tol: 2.0e-06
+      deflection:
+        value: 0.0402370603
+        unit: inch
+        rel_tol: 2.0e-06
+      allowed_deflection:
+        value: 0.12
+        unit: inch
+        rel_tol: 2.0e-06
+      arch:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.549018343
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-3102-weak
+  title: Too weak
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), Chapter 8, with
+    the beam in 40,000 slices
+  inputs:
+    span: 12 ft
+    width: 7.62 inch
+    lintel_depth: 7.62 inch
+    effective_depth: 4.62 inch
+    steel_area: 0.2 inch**2
+    masonry_strength: 1350 psi
+    lintel_weight: 62 lbf/ft
+    wall_weight: 50 lbf/ft**2
+    wall_height: 3 ft
+  expect:
+    warnings:
+    - overloaded
+    results:
+      moment:
+        value: 3816.0
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      masonry_moment:
+        value: 1027.61097
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      steel_moment:
+        value: 1609.69856
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      moment_resistance:
+        value: 1027.61097
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      shear:
+        value: 1272.0
+        unit: lbf
+        rel_tol: 2.0e-06
+      shear_stress:
+        value: 36.1318472
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_shear:
+        value: 36.7423461
+        unit: psi
+        rel_tol: 2.0e-06
+      bearing_stress:
+        value: 41.7322835
+        unit: psi
+        rel_tol: 2.0e-06
+      deflection:
+        value: 4.42016016
+        unit: inch
+        rel_tol: 2.0e-06
+      allowed_deflection:
+        value: 0.24
+        unit: inch
+        rel_tol: 2.0e-06
+      arch:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      utilization:
+        value: 18.417334
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-3102-short-seat
+  title: Support shorter than 8 inch
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), Chapter 8, with
+    the beam in 40,000 slices
+  inputs:
+    span: 4 ft
+    width: 7.62 inch
+    lintel_depth: 7.62 inch
+    effective_depth: 4.62 inch
+    steel_area: 0.2 inch**2
+    masonry_strength: 1350 psi
+    lintel_weight: 62 lbf/ft
+    wall_weight: 50 lbf/ft**2
+    wall_height: 8 ft
+    ends_held: 'yes'
+    bearing_length: 6 inch
+  expect:
+    warnings:
+    - short_support
+    results:
+      moment:
+        value: 257.333333
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      masonry_moment:
+        value: 1027.61097
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      steel_moment:
+        value: 1609.69856
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      moment_resistance:
+        value: 1027.61097
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      shear:
+        value: 224.0
+        unit: lbf
+        rel_tol: 2.0e-06
+      shear_stress:
+        value: 6.36284101
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_shear:
+        value: 36.7423461
+        unit: psi
+        rel_tol: 2.0e-06
+      bearing_stress:
+        value: 9.79877515
+        unit: psi
+        rel_tol: 2.0e-06
+      deflection:
+        value: 0.00574039629
+        unit: inch
+        rel_tol: 2.0e-06
+      allowed_deflection:
+        value: 0.08
+        unit: inch
+        rel_tol: 2.0e-06
+      arch:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.250419021
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-3102-tip
+  title: Wall just as high as the arch
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), Chapter 8, with
+    the beam in 40,000 slices
+  inputs:
+    span: 4 ft
+    width: 7.62 inch
+    lintel_depth: 7.62 inch
+    effective_depth: 4.62 inch
+    steel_area: 0.2 inch**2
+    masonry_strength: 1350 psi
+    lintel_weight: 62 lbf/ft
+    wall_weight: 50 lbf/ft**2
+    wall_height: 2 ft
+    ends_held: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 257.333333
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      masonry_moment:
+        value: 1027.61097
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      steel_moment:
+        value: 1609.69856
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      moment_resistance:
+        value: 1027.61097
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      shear:
+        value: 224.0
+        unit: lbf
+        rel_tol: 2.0e-06
+      shear_stress:
+        value: 6.36284101
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_shear:
+        value: 36.7423461
+        unit: psi
+        rel_tol: 2.0e-06
+      bearing_stress:
+        value: 7.34908136
+        unit: psi
+        rel_tol: 2.0e-06
+      deflection:
+        value: 0.00574039629
+        unit: inch
+        rel_tol: 2.0e-06
+      allowed_deflection:
+        value: 0.08
+        unit: inch
+        rel_tol: 2.0e-06
+      arch:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.250419021
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-3102-away
+  title: Point load whose spread misses the lintel
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), Chapter 8, with
+    the beam in 40,000 slices
+  inputs:
+    span: 4 ft
+    width: 7.62 inch
+    lintel_depth: 7.62 inch
+    effective_depth: 4.62 inch
+    steel_area: 0.2 inch**2
+    masonry_strength: 1350 psi
+    lintel_weight: 62 lbf/ft
+    wall_weight: 50 lbf/ft**2
+    wall_height: 8 ft
+    ends_held: 'yes'
+    point_load: 5000 lbf
+    point_height: 1 ft
+    point_offset: 5 ft
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 257.333333
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      masonry_moment:
+        value: 1027.61097
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      steel_moment:
+        value: 1609.69856
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      moment_resistance:
+        value: 1027.61097
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      shear:
+        value: 224.0
+        unit: lbf
+        rel_tol: 2.0e-06
+      shear_stress:
+        value: 6.36284101
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_shear:
+        value: 36.7423461
+        unit: psi
+        rel_tol: 2.0e-06
+      bearing_stress:
+        value: 7.34908136
+        unit: psi
+        rel_tol: 2.0e-06
+      deflection:
+        value: 0.00574039629
+        unit: inch
+        rel_tol: 2.0e-06
+      allowed_deflection:
+        value: 0.08
+        unit: inch
+        rel_tol: 2.0e-06
+      arch:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.250419021
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-3102-bars
+  title: Bars below the lintel
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), Chapter 8
+  inputs:
+    span: 4 ft
+    width: 7.62 inch
+    lintel_depth: 7.62 inch
+    effective_depth: 8 inch
+    steel_area: 0.2 inch**2
+    masonry_strength: 1350 psi
+    lintel_weight: 62 lbf/ft
+    wall_weight: 50 lbf/ft**2
+    wall_height: 3 ft
+  expect_error: invalid_value
