@@ -80,15 +80,15 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,992** in total: 4,317 open source, 675 closed source in the hosted service |
-| **Verification cases** | **30,245**: 2,116 from published literature, 11,832 hand calculations, 2,082 cross-checks, 6,321 boundary and 7,894 reject cases |
+| **Calculations** | **5,005** in total: 4,330 open source, 675 closed source in the hosted service |
+| **Verification cases** | **30,323**: 2,127 from published literature, 11,842 hand calculations, 2,097 cross-checks, 6,339 boundary and 7,918 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Seventeen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Eighteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -782,6 +782,25 @@ Merchant's circle, cutting force from shear strength or hardness and from the sp
 temperature, Taylor tool life from tests, the cheapest and the fastest cutting speed, tool cost per piece. Turning:
 three forces, time with several passes, facing at constant surface speed, bending of the work, the tool holder and the
 boring bar. Milling: chip thinning, power and torque, ball nose cutters and scallop height.
+
+</details>
+
+<details>
+<summary><b>⛏️ Conveyors</b> · 13 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Bulk flow and conveyor capacity planning](https://calcbasis.com/calculations/mechanical/bulk-handling-basics/) | 2 |
+| [Belt conveyor capacity, resistance and power](https://calcbasis.com/calculations/mechanical/belt-conveyor-power/) | 9 |
+| [Belt conveyor tensions](https://calcbasis.com/calculations/mechanical/belt-conveyor-tension/) | 1 |
+| [Belt conveyor parts and transfer points](https://calcbasis.com/calculations/mechanical/belt-conveyor-parts/) | 1 |
+
+Flow, load per metre and transit time of bulk material, the design flow from the yearly tonnage. Belt conveyors: cross
+section and capacity of flat and troughed belts, belt width for a flow and lump size, highest belt speed, resistance and
+drive force after the method of ISO 5048, loading point, pulleys, tilted idlers, skirts and cleaners, motor power uphill
+and downhill, belt tensions against slip and sag, belt strength, and the discharge trajectory.
 
 </details>
 

@@ -1,0 +1,145 @@
+calculation: mechanical/Z-3001
+cases:
+- id: Z-3001-V1
+  title: Lagged pulley, 210 deg, fluid coupling
+  kind: cross_check
+  source: The tension ratio comes from integrating dT = μ·T·dφ around the pulley.
+  inputs:
+    drive_force: 30 kN
+    start_factor: 1.5
+    pulley_friction: 0.35
+    wrap_angle: 210 deg
+    belt_mass: 18 kg/m
+    line_load: 90 kg/m
+    carrying_spacing: 1.2 m
+    return_spacing: 3 m
+    sag: 0.015
+    belt_width: 1000 mm
+    safety_factor: 10
+  expect:
+    no_warnings: true
+    results:
+      slack_needed:
+        value: 17.2626385
+        unit: kN
+        rel_tol: 1.0e-06
+      slack_used:
+        value: 17.2626385
+        unit: kN
+        rel_tol: 1.0e-06
+      tight_running:
+        value: 47.2626385
+        unit: kN
+        rel_tol: 1.0e-06
+      tight_starting:
+        value: 62.2626385
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_ratio:
+        value: 3.60678574
+        unit: '1'
+        rel_tol: 1.0e-06
+      slip_reserve:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sag_carrying:
+        value: 10.591182
+        unit: kN
+        rel_tol: 1.0e-06
+      sag_return:
+        value: 4.4129925
+        unit: kN
+        rel_tol: 1.0e-06
+      belt_strength:
+        value: 472.626385
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: Z-3001-V2
+  title: Bare pulley, 180 deg
+  kind: published
+  source: 'IS 11592:2000 (Bureau of Indian Standards), table 20: T1/T2 = 2.19, T2/TE = 0.85, T1/TE = 1.85 for a
+    friction of 0.25.'
+  inputs:
+    drive_force: 1 kN
+    start_factor: 1
+    pulley_friction: 0.25
+    wrap_angle: 180 deg
+  expect:
+    no_warnings: true
+    results:
+      tension_ratio:
+        value: 2.19
+        unit: '1'
+        rel_tol: 0.005
+      slack_needed:
+        value: 0.85
+        unit: kN
+        rel_tol: 0.015
+      tight_running:
+        value: 1.85
+        unit: kN
+        rel_tol: 0.01
+- id: Z-3001-V3
+  title: Lagged pulley, 210 deg
+  kind: published
+  source: 'IS 11592:2000 (Bureau of Indian Standards), table 20: T1/T2 = 3.61, T2/TE = 0.38 for a friction of 0.35.'
+  inputs:
+    drive_force: 1 kN
+    start_factor: 1
+    pulley_friction: 0.35
+    wrap_angle: 210 deg
+  expect:
+    no_warnings: true
+    results:
+      tension_ratio:
+        value: 3.61
+        unit: '1'
+        rel_tol: 0.005
+      slack_needed:
+        value: 0.38
+        unit: kN
+        rel_tol: 0.015
+- id: Z-3001-B1
+  title: Take-up just too light
+  kind: boundary
+  source: 1 % less than needed.
+  inputs:
+    drive_force: 30 kN
+    start_factor: 1.5
+    pulley_friction: 0.35
+    wrap_angle: 210 deg
+    slack_tension: 17.0900121 kN
+  expect:
+    warnings:
+    - slip
+    results:
+      slip_reserve:
+        value: 0.99
+        unit: '1'
+        rel_tol: 1.0e-06
+      slack_needed:
+        value: 17.2626385
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-3001-R1
+  title: Belt that drives the pulley
+  kind: reject
+  source: The page treats a driving pulley.
+  inputs:
+    drive_force: -30 kN
+    start_factor: 1.5
+    pulley_friction: 0.35
+    wrap_angle: 210 deg
+  expect_error: out_of_scope
+- id: Z-3001-R2
+  title: Strength without the width
+  kind: reject
+  source: The strength is per width.
+  inputs:
+    drive_force: 30 kN
+    start_factor: 1.5
+    pulley_friction: 0.35
+    wrap_angle: 210 deg
+    safety_factor: 10
+  expect_error: missing_input

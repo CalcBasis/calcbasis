@@ -1,0 +1,18 @@
+---
+/** Loading point of a belt seen from the side. Slots: V0 (speed of the material when it lands), V (belt speed), la (length until both are equal), Ra (force on the belt). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 256" role="img" aria-label="Material falls from a chute between skirt plates onto a belt and lies in a layer that gets thinner until it has the speed of the belt.">
+  <Defs />
+  <path d="M112 196 V128 C170 134 230 158 300 160 H440 V196 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1" />
+  <path d="M104 120 H372 V190 H104 Z" fill="none" stroke="#6b7a82" stroke-width="1.5" stroke-dasharray="6 3" />
+  <path d="M96 40 L112 120 M190 40 L160 120" stroke="#14232b" stroke-width="2" fill="none" /><path d="M20 198 H440" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" />
+  <circle cx="50" cy="209" r="8" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="110" cy="209" r="8" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="170" cy="209" r="8" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="230" cy="209" r="8" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="290" cy="209" r="8" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="350" cy="209" r="8" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="410" cy="209" r="8" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="140" y1="52" x2="140" y2="104" marker-end="url(#ah)" /><line x1="126" y1="176" x2="158" y2="176" marker-end="url(#ah)" /><line x1="384" y1="178" x2="436" y2="178" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="236" y1="190" x2="178" y2="190" marker-end="url(#af)" /></g>
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M112 200 V250 M300 164 V250" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="112" y1="244" x2="300" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.V0} x={130} y={166} /><Sym s={l.V} x={410} y={152} anchor="middle" /><Sym s={l.la} x={206} y={236} anchor="middle" /><Sym s={l.Ra} x={242} y={186} /></g>
+  <g class="note"><text x="146" y="34" text-anchor="middle">feed</text><text x="330" y="112" text-anchor="middle">skirt plate</text></g>
+</svg>

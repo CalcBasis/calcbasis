@@ -1,0 +1,97 @@
+calculation: mechanical/Z-2008
+cases:
+- id: Z-2008-V1
+  title: Run-of-mine coal on 1000 mm
+  kind: published
+  source: 'IS 11592:2000 (Bureau of Indian Standards), tables 4 to 6: factor 4 + 2 = 6, belts of 950 to 1050 mm,
+    2.65 m/s.'
+  inputs:
+    belt_width: 1000 mm
+    lumps: largest
+    abrasiveness: mild
+    speed: 2.5 m/s
+  expect:
+    no_warnings: true
+    results:
+      highest_speed:
+        value: 2.65
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_factor:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 0.943396226
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-2008-V2
+  title: Grain on 650 mm
+  kind: published
+  source: 'IS 11592:2000 (Bureau of Indian Standards), tables 4 to 6: factor 1 + 1 = 2, belts of 600 to 650 mm,
+    2.75 m/s.'
+  inputs:
+    belt_width: 650 mm
+    lumps: granular
+    abrasiveness: none
+  expect:
+    no_warnings: true
+    results:
+      highest_speed:
+        value: 2.75
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-2008-V3
+  title: Iron ore on 1400 mm
+  kind: published
+  source: 'IS 11592:2000 (Bureau of Indian Standards), tables 4 to 6: factor 4 + 4 = 8, belts of 1200 to 2000 mm,
+    2.62 m/s.'
+  inputs:
+    belt_width: 1400 mm
+    lumps: largest
+    abrasiveness: very_abrasive
+  expect:
+    no_warnings: true
+    results:
+      highest_speed:
+        value: 2.62
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_factor:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-2008-B1
+  title: Speed just above the limit
+  kind: boundary
+  source: 'Factor 3 + 3 = 6 on 500 mm: 1.65 m/s.'
+  inputs:
+    belt_width: 500 mm
+    lumps: many_large
+    abrasiveness: abrasive
+    speed: 1.66 m/s
+  expect:
+    warnings:
+    - fast
+    results:
+      highest_speed:
+        value: 1.65
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 1.00606061
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-2008-R1
+  title: Belt too narrow
+  kind: reject
+  source: The code starts at 300 mm.
+  inputs:
+    belt_width: 200 mm
+    lumps: granular
+    abrasiveness: none
+  expect_error: out_of_scope
