@@ -1,0 +1,147 @@
+calculation: mechanical/Y-5402
+cases:
+- id: Y-5402-V1
+  title: Between plane strain and equal stretching
+  kind: cross_check
+  source: 'At the neck both loads are at their greatest: hardening equals Σ σ_i·(dε_i/dε)², written in strains.'
+  inputs:
+    hardening_exponent: 0.22
+    strain_ratio: 0.3
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.695652174
+        unit: '1'
+        rel_tol: 1.0e-06
+      diffuse_major:
+        value: 0.250245499
+        unit: '1'
+        rel_tol: 1.0e-06
+      diffuse_effective:
+        value: 0.34067718
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_strain:
+        value: -0.325319149
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5402-V2
+  title: Between tension and plane strain
+  kind: cross_check
+  source: 'At the neck both loads are at their greatest: hardening equals Σ σ_i·(dε_i/dε)², written in strains.'
+  inputs:
+    hardening_exponent: 0.22
+    strain_ratio: -0.25
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.285714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      diffuse_major:
+        value: 0.200701754
+        unit: '1'
+        rel_tol: 1.0e-06
+      diffuse_effective:
+        value: 0.208897009
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_strain:
+        value: -0.150526316
+        unit: '1'
+        rel_tol: 1.0e-06
+      local_major:
+        value: 0.293333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5402-V3
+  title: Uniaxial tension
+  kind: hand_calculation
+  source: Diffuse neck at ε = n, local neck at 2·n.
+  inputs:
+    hardening_exponent: 0.2
+    strain_ratio: -0.5
+    major_strain: 0.3
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      diffuse_major:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      diffuse_effective:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      local_major:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      strain_use:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5402-B1
+  title: Plane strain
+  kind: boundary
+  source: Both necks at n; α = 0.5.
+  inputs:
+    hardening_exponent: 0.18
+    strain_ratio: 0
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      diffuse_major:
+        value: 0.18
+        unit: '1'
+        rel_tol: 1.0e-06
+      local_major:
+        value: 0.18
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_strain:
+        value: -0.18
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5402-B2
+  title: Equal stretching
+  kind: boundary
+  source: Diffuse neck at ε_1 = n, effective 2·n.
+  inputs:
+    hardening_exponent: 0.25
+    strain_ratio: 1
+    major_strain: 0.3
+  expect:
+    warnings:
+    - necking
+    results:
+      diffuse_major:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      diffuse_effective:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      strain_use:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5402-R1
+  title: Narrower than in tension
+  kind: reject
+  source: A ratio of −0.8 is compression across.
+  inputs:
+    hardening_exponent: 0.2
+    strain_ratio: -0.8
+  expect_error: out_of_scope

@@ -1,0 +1,212 @@
+calculation: mechanical/N-4102
+cases:
+- id: N-4102-V1
+  title: High space in a shop
+  kind: published
+  source: 'Worked example of the explanation to clause 4.6.13: 60.31 kg/s, 45.97 K, 58.1 m³/s; it is above the 145000 m³/h
+    assumed here as least value.'
+  inputs:
+    clear_height: 15 m
+    heat_release: 4 MW
+    plume_height: 11.1 m
+    floor_area: 600 m**2
+    table_flow: 145000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 60.31
+        unit: kg/s
+        rel_tol: 0.001
+      temperature_rise:
+        value: 45.97
+        unit: delta_degC
+        rel_tol: 0.001
+      plume_flow:
+        value: 209160.0
+        unit: m**3/h
+        rel_tol: 0.001
+      exhaust_flow:
+        value: 209160.0
+        unit: m**3/h
+        rel_tol: 0.001
+      minimum_flow:
+        value: 145000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4102-V2
+  title: Zone of 1000 m² up to 6 m
+  kind: published
+  source: 'Table 3 of the explanation to clause 4.6.4: 1000·60 = 60000 m³/h.'
+  inputs:
+    floor_area: 1000 m**2
+    clear_height: 6 m
+  expect:
+    no_warnings: true
+    results:
+      exhaust_flow:
+        value: 60000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4102-V3
+  title: Zone of 200 m²
+  kind: published
+  source: 'Table 3 there: 12000 is less than 15000 m³/h.'
+  inputs:
+    floor_area: 200 m**2
+    clear_height: 5 m
+    exhaust: natural
+  expect:
+    no_warnings: true
+    results:
+      exhaust_flow:
+        value: 15000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      vent_area:
+        value: 4.0
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-4102-V4
+  title: Atrium between shops
+  kind: hand_calculation
+  source: 2·60000 = 120000 m³/h; at 0.5 m/s 66.7 m² of vents.
+  inputs:
+    space: atrium
+    largest_neighbour: 60000 m**3/h
+    exhaust: natural
+  expect:
+    no_warnings: true
+    results:
+      exhaust_flow:
+        value: 120000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      vent_area:
+        value: 66.6666667
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-4102-V5
+  title: Fire in the atrium itself
+  kind: hand_calculation
+  source: 4 MW and 6 m give 102968 m³/h; the explanation to clause 4.6.5 names 107000 m³/h for this fire, 4 % more, and
+    that least value governs.
+  inputs:
+    space: atrium
+    largest_neighbour: 50000 m**3/h
+    heat_release: 4 MW
+    plume_height: 6 m
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 24.8657569
+        unit: kg/s
+        rel_tol: 1.0e-06
+      plume_flow:
+        value: 102967.838
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exhaust_flow:
+        value: 107000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum_flow:
+        value: 107000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4102-V6
+  title: Corridors
+  kind: hand_calculation
+  source: 60·150 = 9000 is less than 13000 m³/h.
+  inputs:
+    space: corridor_and_rooms
+    floor_area: 150 m**2
+  expect:
+    no_warnings: true
+    results:
+      exhaust_flow:
+        value: 13000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4102-V7
+  title: Corridor alone with windows
+  kind: hand_calculation
+  source: 2 m² at each end.
+  inputs:
+    space: corridor_only
+    exhaust: natural
+  expect:
+    no_warnings: true
+    results:
+      exhaust_flow:
+        value: 13000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      vent_area:
+        value: 4.0
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-4102-V8
+  title: Gallery of an atrium
+  kind: hand_calculation
+  source: 40000 m³/h at 0.4 m/s.
+  inputs:
+    space: atrium_gallery
+    exhaust: natural
+  expect:
+    no_warnings: true
+    results:
+      exhaust_flow:
+        value: 40000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      vent_area:
+        value: 27.7777778
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-4102-B1
+  title: Just 250 m²
+  kind: boundary
+  source: Both rules give 15000 m³/h.
+  inputs:
+    floor_area: 250 m**2
+    clear_height: 4 m
+  expect:
+    results:
+      exhaust_flow:
+        value: 15000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4102-P1
+  title: Table left out
+  kind: hand_calculation
+  source: The plume alone.
+  inputs:
+    clear_height: 15 m
+    heat_release: 4 MW
+    plume_height: 11.1 m
+    floor_area: 600 m**2
+  expect:
+    warnings:
+    - table_missing
+    results:
+      mass_flow:
+        value: 60.3133759
+        unit: kg/s
+        rel_tol: 1.0e-06
+- id: N-4102-R1
+  title: High room without a fire
+  kind: reject
+  source: The area does not decide above 6 m.
+  inputs:
+    floor_area: 600 m**2
+    clear_height: 8 m
+  expect_error: missing_input
+- id: N-4102-R2
+  title: Atrium without neighbours
+  kind: reject
+  source: Twice their flow is needed.
+  inputs:
+    space: atrium
+  expect_error: missing_input

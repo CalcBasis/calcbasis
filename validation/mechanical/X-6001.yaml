@@ -1,0 +1,157 @@
+calculation: mechanical/X-6001
+cases:
+- id: X-6001-V1
+  title: Flue gas with 30 % MEA
+  kind: cross_check
+  source: Acid gas from the balance by root finding, the rest by hand.
+  inputs:
+    gas_flow: 5000 kmol/h
+    acid_inlet: 0.12
+    acid_outlet: 0.012
+    amine_mass_fraction: 0.3
+    amine_molar_mass: 61.08 g/mol
+    lean_loading: 0.22
+    rich_loading: 0.48
+    heat_of_absorption: 85 kJ/mol
+    solution_density: 1010 kg/m**3
+    solution_heat: 3.8 kJ/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      acid_gas:
+        value: 546.558704
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      amine_flow:
+        value: 2102.14886
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      solution_mass_flow:
+        value: 427.997509
+        unit: t/h
+        rel_tol: 1.0e-06
+      solution_flow:
+        value: 423.759909
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      specific_circulation:
+        value: 0.775323686
+        unit: m**3/kmol
+        rel_tol: 1.0e-06
+      removal:
+        value: 0.910931174
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 28.5647813
+        unit: K
+        rel_tol: 1.0e-06
+- id: X-6001-V2
+  title: Natural gas with MDEA, all removed
+  kind: hand_calculation
+  source: Sum by hand.
+  inputs:
+    gas_flow: 2000 kmol/h
+    acid_inlet: 0.05
+    amine_mass_fraction: 0.45
+    amine_molar_mass: 119.16 g/mol
+    lean_loading: 0.01
+    rich_loading: 0.45
+    solution_density: 1020 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      acid_gas:
+        value: 100.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      amine_flow:
+        value: 227.272727
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      solution_mass_flow:
+        value: 60.1818182
+        unit: t/h
+        rel_tol: 1.0e-06
+      solution_flow:
+        value: 59.0017825
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      specific_circulation:
+        value: 0.590017825
+        unit: m**3/kmol
+        rel_tol: 1.0e-06
+      removal:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6001-B1
+  title: Rich gas
+  kind: boundary
+  source: The solution could warm by more than 40 K.
+  inputs:
+    gas_flow: 5000 kmol/h
+    acid_inlet: 0.12
+    acid_outlet: 0.012
+    amine_mass_fraction: 0.3
+    amine_molar_mass: 61.08 g/mol
+    lean_loading: 0.22
+    rich_loading: 0.9
+    heat_of_absorption: 100 kJ/mol
+    solution_density: 1010 kg/m**3
+    solution_heat: 3.8 kJ/(kg*K)
+  expect:
+    warnings:
+    - hot
+    results:
+      temperature_rise:
+        value: 87.8916348
+        unit: K
+        rel_tol: 1.0e-06
+- id: X-6001-R3
+  title: Heat without specific heat
+  kind: reject
+  source: The temperature rise needs both.
+  inputs:
+    gas_flow: 5000 kmol/h
+    acid_inlet: 0.12
+    acid_outlet: 0.012
+    amine_mass_fraction: 0.3
+    amine_molar_mass: 61.08 g/mol
+    lean_loading: 0.22
+    rich_loading: 0.48
+    heat_of_absorption: 85 kJ/mol
+    solution_density: 1010 kg/m**3
+  expect_error: missing_input
+- id: X-6001-R1
+  title: Loadings exchanged
+  kind: reject
+  source: Rich must be above lean.
+  inputs:
+    gas_flow: 5000 kmol/h
+    acid_inlet: 0.12
+    acid_outlet: 0.012
+    amine_mass_fraction: 0.3
+    amine_molar_mass: 61.08 g/mol
+    lean_loading: 0.5
+    rich_loading: 0.48
+    heat_of_absorption: 85 kJ/mol
+    solution_density: 1010 kg/m**3
+    solution_heat: 3.8 kJ/(kg*K)
+  expect_error: invalid_value
+- id: X-6001-R2
+  title: Outlet above the inlet
+  kind: reject
+  source: The gas must lose acid gas.
+  inputs:
+    gas_flow: 5000 kmol/h
+    acid_inlet: 0.12
+    acid_outlet: 0.2
+    amine_mass_fraction: 0.3
+    amine_molar_mass: 61.08 g/mol
+    lean_loading: 0.22
+    rich_loading: 0.48
+    heat_of_absorption: 85 kJ/mol
+    solution_density: 1010 kg/m**3
+    solution_heat: 3.8 kJ/(kg*K)
+  expect_error: invalid_value

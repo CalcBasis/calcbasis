@@ -1,0 +1,166 @@
+calculation: mechanical/X-2205
+cases:
+- id: X-2205-V1
+  title: Eight stages, distillate of 95 %
+  kind: cross_check
+  source: Reflux ratio by root finding at each content of the still, adaptive integration.
+  inputs:
+    relative_volatility: 2.4
+    stages: 8
+    distillate_fraction: 0.95
+    initial_fraction: 0.5
+    final_fraction: 0.1
+    charge: 40 kmol
+    boilup: 15 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      first_reflux:
+        value: 1.35234636
+        unit: '1'
+        rel_tol: 1.0e-07
+      last_reflux:
+        value: 8.99721665
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_reflux:
+        value: 2.65942039
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_still:
+        value: 0.0169680256
+        unit: '1'
+        rel_tol: 1.0e-06
+      distilled:
+        value: 0.470588235
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.894117647
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate:
+        value: 18.8235294
+        unit: kmol
+        rel_tol: 1.0e-06
+      residue:
+        value: 21.1764706
+        unit: kmol
+        rel_tol: 1.0e-06
+      vapor:
+        value: 68.8832073
+        unit: kmol
+        rel_tol: 1.0e-06
+      time:
+        value: 4.59221382
+        unit: h
+        rel_tol: 1.0e-06
+- id: X-2205-V2
+  title: Three stages, easy separation
+  kind: cross_check
+  source: The same solution.
+  inputs:
+    relative_volatility: 4
+    stages: 3
+    distillate_fraction: 0.9
+    initial_fraction: 0.4
+    final_fraction: 0.15
+  expect:
+    warnings:
+    - steep_end
+    results:
+      first_reflux:
+        value: 0.802234624
+        unit: '1'
+        rel_tol: 1.0e-07
+      last_reflux:
+        value: 13.0081665
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_reflux:
+        value: 2.44691118
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_still:
+        value: 0.123287671
+        unit: '1'
+        rel_tol: 1.0e-06
+      distilled:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2205-B1
+  title: Run down close to the limit
+  kind: boundary
+  source: The last reflux is far above the mean, which gives a warning.
+  inputs:
+    relative_volatility: 2.4
+    stages: 8
+    distillate_fraction: 0.95
+    initial_fraction: 0.5
+    final_fraction: 0.02
+  expect:
+    warnings:
+    - steep_end
+    results:
+      first_reflux:
+        value: 1.35234636
+        unit: '1'
+        rel_tol: 1.0e-05
+      last_reflux:
+        value: 246.744836
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_reflux:
+        value: 5.0427066
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_still:
+        value: 0.0169680256
+        unit: '1'
+        rel_tol: 1.0e-05
+      distilled:
+        value: 0.516129032
+        unit: '1'
+        rel_tol: 1.0e-05
+      light_recovery:
+        value: 0.980645161
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-2205-R1
+  title: Beyond total reflux
+  kind: reject
+  source: Eight stages cannot leave so little.
+  inputs:
+    relative_volatility: 2.4
+    stages: 8
+    distillate_fraction: 0.95
+    initial_fraction: 0.5
+    final_fraction: 0.005
+  expect_error: out_of_scope
+- id: X-2205-R2
+  title: Distillate no purer than one evaporation
+  kind: reject
+  source: No reflux is needed.
+  inputs:
+    relative_volatility: 2.4
+    stages: 8
+    distillate_fraction: 0.6
+    initial_fraction: 0.5
+    final_fraction: 0.1
+  expect_error: out_of_scope
+- id: X-2205-R3
+  title: End above the start
+  kind: reject
+  source: The still gets poorer.
+  inputs:
+    relative_volatility: 2.4
+    stages: 8
+    distillate_fraction: 0.95
+    initial_fraction: 0.5
+    final_fraction: 0.6
+  expect_error: invalid_value

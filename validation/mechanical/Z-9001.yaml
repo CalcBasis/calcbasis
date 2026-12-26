@@ -1,0 +1,109 @@
+calculation: mechanical/Z-9001
+cases:
+- id: Z-9001-V1
+  title: Pile of 10 m at 37 deg
+  kind: cross_check
+  source: Volume by integration of discs, surface by integration of rings.
+  inputs:
+    repose_angle: 37 deg
+    height: 10 m
+    bulk_density: 1600 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      pile_diameter:
+        value: 26.5408964
+        unit: m
+        rel_tol: 1.0e-06
+      pile_volume:
+        value: 1844.16511
+        unit: m**3
+        rel_tol: 1.0e-06
+      pile_mass:
+        value: 2950.66418
+        unit: t
+        rel_tol: 1.0e-06
+      footprint:
+        value: 553.249533
+        unit: m**2
+        rel_tol: 1.0e-06
+      surface:
+        value: 692.743468
+        unit: m**2
+        rel_tol: 1.0e-06
+      top_pressure:
+        value: 156.9064
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Z-9001-V2
+  title: Height for 5000 t of coal
+  kind: cross_check
+  source: The height is found by trial on the integrated volume.
+  inputs:
+    repose_angle: 35 deg
+    mass: 5000 t
+    bulk_density: 850 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      pile_height:
+        value: 14.0171162
+        unit: m
+        rel_tol: 1.0e-06
+      pile_mass:
+        value: 5000.0
+        unit: t
+        rel_tol: 1.0e-06
+- id: Z-9001-V3
+  title: 45 deg
+  kind: hand_calculation
+  source: 'Height equals radius: V = π·R³/3.'
+  inputs:
+    repose_angle: 45 deg
+    diameter: 20 m
+  expect:
+    no_warnings: true
+    results:
+      pile_height:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      pile_volume:
+        value: 1047.19755
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: Z-9001-B1
+  title: From the volume back
+  kind: boundary
+  source: The volume of the case above gives its height.
+  inputs:
+    repose_angle: 45 deg
+    volume: 1047.1975511966 m**3
+  expect:
+    no_warnings: true
+    results:
+      pile_height:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      pile_diameter:
+        value: 20.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-9001-R1
+  title: Mass without density
+  kind: reject
+  source: The volume is unknown.
+  inputs:
+    repose_angle: 45 deg
+    mass: 100 t
+  expect_error: missing_input
+- id: Z-9001-R2
+  title: Height and diameter
+  kind: reject
+  source: Only one of them is free.
+  inputs:
+    repose_angle: 45 deg
+    height: 5 m
+    diameter: 10 m
+  expect_error: invalid_value

@@ -1,0 +1,119 @@
+calculation: mechanical/N-3005
+cases:
+- id: N-3005-V1
+  title: Equation of the NPTEL lecture
+  kind: published
+  source: Q = 0.55·R·A·V with R = 1 for equal openings.
+  inputs:
+    inlet_area: 2 m**2
+    outlet_area: 2 m**2
+    wind_speed: 1.5 m/s
+    volume: 300 m**3
+  expect:
+    no_warnings: true
+    results:
+      volume_flow:
+        value: 5940.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      inlet_velocity:
+        value: 0.825
+        unit: m/s
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 19.8
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3005-V2
+  title: Oblique wind
+  kind: published
+  source: Constant 0.30.
+  inputs:
+    inlet_area: 2 m**2
+    outlet_area: 2 m**2
+    wind_speed: 1.5 m/s
+    wind_direction: oblique
+  expect:
+    no_warnings: true
+    results:
+      volume_flow:
+        value: 3240.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3005-V3
+  title: Unequal openings
+  kind: published
+  source: 'Ratio 5: the lecture gives factors up to about 1.38.'
+  inputs:
+    inlet_area: 2 m**2
+    outlet_area: 10 m**2
+    wind_speed: 1.5 m/s
+  expect:
+    no_warnings: true
+    results:
+      area_factor:
+        value: 1.38
+        unit: '1'
+        rel_tol: 0.006
+- id: N-3005-V4
+  title: Pressure coefficients
+  kind: cross_check
+  source: The flow searched until the losses of both openings use up the wind pressure.
+  inputs:
+    inlet_area: 2 m**2
+    outlet_area: 3 m**2
+    wind_speed: 1.5 m/s
+    method: pressure
+    inlet_coefficient: 0.6
+    outlet_coefficient: -0.3
+  expect:
+    no_warnings: true
+    results:
+      wind_pressure:
+        value: 1.215
+        unit: Pa
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 5541.25257
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3005-B1
+  title: Very large outlet
+  kind: boundary
+  source: The factor tends to √2.
+  inputs:
+    inlet_area: 0.01 m**2
+    outlet_area: 100 m**2
+    wind_speed: 1.5 m/s
+  expect:
+    results:
+      area_factor:
+        value: 1.41421356
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3005-R1
+  title: Coefficients exchanged
+  kind: reject
+  source: The air would flow the other way.
+  inputs:
+    inlet_area: 2 m**2
+    outlet_area: 2 m**2
+    wind_speed: 1.5 m/s
+    method: pressure
+    inlet_coefficient: -0.3
+    outlet_coefficient: 0.6
+  expect_error: out_of_scope
+- id: N-3005-R2
+  title: No coefficients
+  kind: reject
+  source: The method needs both.
+  inputs:
+    inlet_area: 2 m**2
+    outlet_area: 2 m**2
+    wind_speed: 1.5 m/s
+    method: pressure
+  expect_error: missing_input

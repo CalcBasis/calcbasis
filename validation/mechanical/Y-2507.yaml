@@ -1,0 +1,173 @@
+calculation: mechanical/Y-2507
+cases:
+- id: Y-2507-V1
+  title: 27 divisions
+  kind: hand_calculation
+  source: '40/27 = 1 + 13/27: one turn and 13 holes of 27.'
+  inputs:
+    divisions: 27
+    circles: &id001
+    - holes: 15
+    - holes: 16
+    - holes: 17
+    - holes: 18
+    - holes: 19
+    - holes: 20
+    - holes: 21
+    - holes: 23
+    - holes: 27
+    - holes: 29
+    - holes: 31
+    - holes: 33
+    - holes: 37
+    - holes: 39
+    - holes: 41
+    - holes: 43
+    - holes: 47
+    - holes: 49
+  expect:
+    no_warnings: true
+    results:
+      crank_turns:
+        value: 1.48148148
+        unit: '1'
+        rel_tol: 1.0e-06
+      whole_turns:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      circle:
+        value: 27.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      holes:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      angle_error:
+        value: 0.0
+        unit: arcsec
+        abs_tol: 1.0e-06
+- id: Y-2507-V2
+  title: Differential indexing for 57 divisions
+  kind: cross_check
+  source: 'The crank is set for 56: 40/56 = 15/21. Per turn of the spindle the plate must make up 57·40/56 − 40
+    = 5/7 turn against the crank.'
+  inputs:
+    divisions: 57
+    trial_divisions: 56
+    circles: *id001
+  expect:
+    no_warnings: true
+    results:
+      whole_turns:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      circle:
+        value: 49.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      holes:
+        value: 35.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gear_ratio:
+        value: -0.714285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      angle_error:
+        value: 0.0
+        unit: arcsec
+        abs_tol: 1.0e-06
+- id: Y-2507-V3
+  title: 57 divisions without gears
+  kind: cross_check
+  source: All circles are tried; the nearest hole leaves an error on every step.
+  inputs:
+    divisions: 57
+    circles: *id001
+  expect:
+    warnings:
+    - not_exact
+    results:
+      circle:
+        value: 47.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      holes:
+        value: 33.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      angle_error:
+        value: 12.0940649
+        unit: arcsec
+        rel_tol: 1.0e-06
+      sum_error:
+        value: 689.361702
+        unit: arcsec
+        rel_tol: 1.0e-06
+- id: Y-2507-V4
+  title: Angle of 19° 40'
+  kind: hand_calculation
+  source: '19.6667/9 = 2.18519 turns: 2 turns and 5 holes of 27.'
+  inputs:
+    angle: 19.6666666667 deg
+    circles: *id001
+  expect:
+    no_warnings: true
+    results:
+      whole_turns:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      circle:
+        value: 27.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      holes:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      angle_error:
+        value: 0.0
+        unit: arcsec
+        abs_tol: 1.0e-06
+- id: Y-2507-B1
+  title: Whole turns
+  kind: boundary
+  source: 8 divisions take 5 turns and no holes.
+  inputs:
+    divisions: 8
+    circles:
+    - holes: 20
+  expect:
+    no_warnings: true
+    results:
+      whole_turns:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      holes:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Y-2507-R1
+  title: Trial number not possible
+  kind: reject
+  source: 40/59 does not fit a circle of 20 holes.
+  inputs:
+    divisions: 57
+    trial_divisions: 59
+    circles:
+    - holes: 20
+  expect_error: out_of_scope
+- id: Y-2507-R2
+  title: Trial number with an angle
+  kind: reject
+  source: Differential indexing needs a number of divisions.
+  inputs:
+    angle: 10 deg
+    trial_divisions: 36
+    circles: *id001
+  expect_error: out_of_scope

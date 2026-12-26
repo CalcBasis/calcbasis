@@ -1,0 +1,117 @@
+calculation: mechanical/U-2104
+cases:
+- id: U-2104-V1
+  title: Four steady states of a stirred tank
+  kind: cross_check
+  source: Line through ln r over ln C with scipy.stats.linregress.
+  inputs:
+    measurements:
+    - feed: 2 mol/L
+      outlet: 1 mol/L
+      space_time: 10 min
+    - feed: 2 mol/L
+      outlet: 0.6 mol/L
+      space_time: 35 min
+    - feed: 2 mol/L
+      outlet: 1.5 mol/L
+      space_time: 2.4 min
+    - feed: 1 mol/L
+      outlet: 0.4 mol/L
+      space_time: 22 min
+  expect:
+    no_warnings: true
+    results:
+      order:
+        value: 1.57149256
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_constant:
+        value: 0.103146302
+        unit: '1'
+        rel_tol: 1.0e-06
+      r_squared:
+        value: 0.984825687
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_rate:
+        value: 0.208333333
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      lowest_rate:
+        value: 0.0272727273
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      largest_conversion:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2104-V2
+  title: Differential reactor, first order
+  kind: hand_calculation
+  source: Rates 0.1, 0.2 and 0.4 at mean concentrations 0.975, 1.95 and 3.9.
+  inputs:
+    measurements:
+    - feed: 1 mol/L
+      outlet: 0.95 mol/L
+      space_time: 0.5 min
+    - feed: 2 mol/L
+      outlet: 1.9 mol/L
+      space_time: 0.5 min
+    - feed: 4 mol/L
+      outlet: 3.8 mol/L
+      space_time: 0.5 min
+    reactor: differential
+  expect:
+    no_warnings: true
+    results:
+      order:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_constant:
+        value: 0.102564103
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_conversion:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2104-B1
+  title: Differential reactor with 20 % conversion
+  kind: boundary
+  source: The mean is no longer good enough.
+  inputs:
+    measurements:
+    - feed: 1 mol/L
+      outlet: 0.8 mol/L
+      space_time: 1 min
+    - feed: 2 mol/L
+      outlet: 1.6 mol/L
+      space_time: 1 min
+    reactor: differential
+  expect:
+    warnings:
+    - not_differential
+    - no_spare_test
+    results:
+      order:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_constant:
+        value: 0.222222222
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2104-R1
+  title: Outlet above the feed
+  kind: reject
+  source: A is not used up.
+  inputs:
+    measurements:
+    - feed: 1 mol/L
+      outlet: 1.2 mol/L
+      space_time: 1 min
+    - feed: 2 mol/L
+      outlet: 1.6 mol/L
+      space_time: 1 min
+  expect_error: out_of_scope

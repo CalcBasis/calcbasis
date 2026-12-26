@@ -1,0 +1,96 @@
+calculation: mechanical/U-5106
+cases:
+- id: U-5106-V1
+  title: Conversion 0.7
+  kind: cross_check
+  source: Rate maximized over the temperature with scipy.
+  inputs:
+    rate_constant: 0.1 1/min
+    reference_temperature: 60 degC
+    activation_energy: 60 kJ/mol
+    equilibrium_constant: 20
+    reaction_enthalpy: -80 kJ/mol
+    conversion: 0.7
+    concentration: 2 mol/L
+    temperature: 50 degC
+  expect:
+    no_warnings: true
+    results:
+      best_temperature:
+        value: 75.7168919
+        unit: degC
+        rel_tol: 1.0e-05
+      equilibrium_temperature:
+        value: 86.774244
+        unit: degC
+        rel_tol: 1.0e-06
+      rate_best:
+        value: 0.0909746766
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      rate:
+        value: 0.0292281109
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      rate_share:
+        value: 0.321277436
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-5106-V2
+  title: Conversion 0.4 with product in the feed
+  kind: cross_check
+  source: Same with 0.2 mol of product per mole of A.
+  inputs:
+    rate_constant: 0.1 1/min
+    reference_temperature: 60 degC
+    activation_energy: 60 kJ/mol
+    equilibrium_constant: 20
+    reaction_enthalpy: -80 kJ/mol
+    conversion: 0.4
+    concentration: 2 mol/L
+    product_ratio: 0.2
+  expect:
+    no_warnings: true
+    results:
+      best_temperature:
+        value: 86.774244
+        unit: degC
+        rel_tol: 1.0e-05
+      rate_best:
+        value: 0.343505033
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+- id: U-5106-B1
+  title: Beyond the equilibrium
+  kind: boundary
+  source: At 120 °C the reaction runs back.
+  inputs:
+    rate_constant: 0.1 1/min
+    reference_temperature: 60 degC
+    activation_energy: 60 kJ/mol
+    equilibrium_constant: 20
+    reaction_enthalpy: -80 kJ/mol
+    conversion: 0.7
+    concentration: 2 mol/L
+    temperature: 120 degC
+  expect:
+    warnings:
+    - runs_back
+    results:
+      rate:
+        value: -14.0311513
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+- id: U-5106-R1
+  title: Endothermic reaction
+  kind: reject
+  source: Its rate has no maximum.
+  inputs:
+    rate_constant: 0.1 1/min
+    reference_temperature: 60 degC
+    activation_energy: 60 kJ/mol
+    equilibrium_constant: 20
+    reaction_enthalpy: 20 kJ/mol
+    conversion: 0.7
+    concentration: 2 mol/L
+  expect_error: out_of_scope

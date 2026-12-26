@@ -1,0 +1,96 @@
+calculation: mechanical/U-1202
+cases:
+- id: U-1202-V1
+  title: Reaction that releases heat
+  kind: cross_check
+  source: d(ln K)/dT integrated numerically from 60 °C to 120 °C.
+  inputs:
+    equilibrium_constant: 3.03
+    reference_temperature: 60 degC
+    temperature: 120 degC
+    reaction_enthalpy: -40 kJ/mol
+  expect:
+    no_warnings: true
+    results:
+      constant_result:
+        value: 0.334448696
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.110379108
+        unit: '1'
+        rel_tol: 1.0e-06
+      reaction_heat_other:
+        value: -40.0
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: U-1202-V2
+  title: With a change of the heat capacity
+  kind: cross_check
+  source: The same integral with ΔH + ΔCp·(T − T_R).
+  inputs:
+    equilibrium_constant: 10000.0
+    reference_temperature: 25 degC
+    temperature: 400 degC
+    reaction_enthalpy: -90 kJ/mol
+    capacity_change: -45 J/(mol*K)
+  expect:
+    no_warnings: true
+    results:
+      constant_result:
+        value: 4.0883099e-06
+        unit: '1'
+        rel_tol: 1.0e-06
+      reaction_heat_other:
+        value: -106.875
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: U-1202-V3
+  title: Heat of reaction from two constants
+  kind: hand_calculation
+  source: R·ln(8)/(1/350 − 1/400).
+  inputs:
+    equilibrium_constant: 2
+    reference_temperature: 76.85 degC
+    temperature: 126.85 degC
+    second_constant: 16
+  expect:
+    no_warnings: true
+    results:
+      reaction_heat:
+        value: 48.4104291
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      ratio:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1202-B1
+  title: No heat of reaction
+  kind: boundary
+  source: The constant does not change.
+  inputs:
+    equilibrium_constant: 5
+    reference_temperature: 25 degC
+    temperature: 300 degC
+    reaction_enthalpy: 0 kJ/mol
+  expect:
+    results:
+      constant_result:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1202-R1
+  title: Two constants at the same temperature
+  kind: reject
+  source: No heat of reaction follows.
+  inputs:
+    equilibrium_constant: 5
+    reference_temperature: 25 degC
+    temperature: 25 degC
+    second_constant: 6
+  expect_error: invalid_value

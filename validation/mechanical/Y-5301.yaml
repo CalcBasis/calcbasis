@@ -1,0 +1,144 @@
+calculation: mechanical/Y-5301
+cases:
+- id: Y-5301-V1
+  title: Pilot hole for a collar of 7 mm
+  kind: cross_check
+  source: Radius of the hole = start of the arc in the sheet less the unrolled length of the middle line.
+  inputs:
+    collar_diameter: 30 mm
+    thickness: 1.5 mm
+    die_radius: 2 mm
+    height: 7 mm
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 0.662020673
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_stretch:
+        value: 51.0526846
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_strain:
+        value: 0.412458495
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_thickness:
+        value: 1.22046979
+        unit: mm
+        rel_tol: 1.0e-06
+      pilot:
+        value: 19.8606202
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5301-V2
+  title: Known hand formula
+  kind: hand_calculation
+  source: D − 2·(H − 0.43·r − 0.72·t) with its rounded constants gives 24.72 − … = 19.88 mm for the same collar.
+  inputs:
+    collar_diameter: 30 mm
+    thickness: 1.5 mm
+    die_radius: 2 mm
+    height: 7 mm
+  expect:
+    no_warnings: true
+    results:
+      pilot:
+        value: 19.88
+        unit: mm
+        rel_tol: 0.003
+- id: Y-5301-V3
+  title: Height from the hole, limit exceeded
+  kind: hand_calculation
+  source: Hole 15 mm, k = 0.5 against a limit of 0.6.
+  inputs:
+    collar_diameter: 30 mm
+    thickness: 1.5 mm
+    die_radius: 2 mm
+    pilot_diameter: 15 mm
+    limit_coefficient: 0.6
+  expect:
+    warnings:
+    - edge_cracks
+    results:
+      coefficient:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_stretch:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_strain:
+        value: 0.693147181
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_thickness:
+        value: 1.06066017
+        unit: mm
+        rel_tol: 1.0e-06
+      collar_height:
+        value: 9.4303101
+        unit: mm
+        rel_tol: 1.0e-06
+      max_height:
+        value: 7.9303101
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5301-B1
+  title: Collar that ends with its radius
+  kind: boundary
+  source: 'No straight part: H = r + t.'
+  inputs:
+    collar_diameter: 30 mm
+    thickness: 1.5 mm
+    die_radius: 2 mm
+    height: 3.5 mm
+    limit_coefficient: 0.5
+  expect:
+    no_warnings: true
+    results:
+      pilot:
+        value: 26.8606202
+        unit: mm
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 0.895354007
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5301-R1
+  title: Too high for the diameter
+  kind: reject
+  source: A collar of 25 mm would need more metal than there is.
+  inputs:
+    collar_diameter: 30 mm
+    thickness: 1.5 mm
+    die_radius: 2 mm
+    height: 25 mm
+  expect_error: out_of_scope
+- id: Y-5301-R2
+  title: Height and hole together
+  kind: reject
+  source: Only one of them can be given.
+  inputs:
+    collar_diameter: 30 mm
+    thickness: 1.5 mm
+    die_radius: 2 mm
+    height: 7 mm
+    pilot_diameter: 20 mm
+  expect_error: invalid_value
+- id: Y-5301-R3
+  title: Hole too large
+  kind: reject
+  source: 28 mm leaves less than the radius.
+  inputs:
+    collar_diameter: 30 mm
+    thickness: 1.5 mm
+    die_radius: 2 mm
+    pilot_diameter: 28 mm
+  expect_error: out_of_scope

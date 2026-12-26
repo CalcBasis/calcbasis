@@ -1,0 +1,15 @@
+---
+/** A machine room with a machine, supply air below and an exhaust fan. Slots: A, H, G (charge or release), Q, L (exhaust), Lj (supply), tj, tp, Lc (air that is burnt), n, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="The exhaust carries off heat every day and gas after a leak.">
+  <Defs />
+
+  <rect x="70" y="40" width="310" height="212" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><path d="M40 252 H440" stroke="#14232b" stroke-width="2" /><rect x="150" y="196" width="150" height="42" rx="21" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><rect x="168" y="156" width="112" height="34" rx="17" fill="#f3d9cf" stroke="#14232b" stroke-width="2" /><path d="M166 238 V252 M284 238 V252" stroke="#14232b" stroke-width="2" /><path d="M68 204 V236" stroke="#fff" stroke-width="6" /><path d="M62 206 l14 7 M62 216 l14 7 M62 226 l14 7" stroke="#14232b" stroke-width="2" />
+  <rect x="374" y="60" width="58" height="36" fill="#eef3f5" stroke="#14232b" stroke-width="2" /><circle cx="402" cy="78" r="13" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M402 68 V88 M392 78 H412" stroke="#14232b" stroke-width="2" /><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="14" y1="220" x2="56" y2="220" marker-end="url(#ah)" /><line x1="82" y1="220" x2="140" y2="220" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M200 150 q-9 -11 0 -22 t0 -22" marker-end="url(#af)" /><path d="M248 150 q-9 -11 0 -22 t0 -22" marker-end="url(#af)" /><path d="M290 84 H366" marker-end="url(#af)" /><line x1="434" y1="78" x2="456" y2="78" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.H && <g><line x1="336" y1="42" x2="336" y2="250" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.A && <g><line x1="72" y1="268" x2="378" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.A} x={225} y={284} anchor="middle" /><Sym s={l.H} x={342} y={160} /><Sym s={l.G} x={225} y={222} anchor="middle" /><Sym s={l.Q} x={225} y={98} anchor="middle" /><Sym s={l.L} x={402} y={52} anchor="middle" /><Sym s={l.Lj} x={16} y={208} /><Sym s={l.tj} x={16} y={246} /><Sym s={l.tp} x={300} y={70} /><Sym s={l.Lc} x={225} y={178} anchor="middle" /><Sym s={l.n} x={90} y={64} /><Sym s={l.F} x={84} y={198} /></g>
+</svg>

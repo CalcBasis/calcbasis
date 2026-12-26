@@ -1,0 +1,240 @@
+calculation: mechanical/X-2101
+cases:
+- id: X-2101-V1
+  title: Four components, keys in the middle
+  kind: cross_check
+  source: Straight line of ln(d/b) over ln α through the two keys, by a linear solver.
+  inputs:
+    components: &id001
+    - feed: 20 kmol/h
+      volatility: 4.2
+    - feed: 30 kmol/h
+      volatility: 2.1
+    - feed: 30 kmol/h
+      volatility: 1
+    - feed: 20 kmol/h
+      volatility: 0.45
+    light_key: 2
+    heavy_key: 3
+    light_recovery: 0.98
+    heavy_recovery: 0.97
+  expect:
+    no_warnings: true
+    results:
+      minimum_stages:
+        value: 9.93064851
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate:
+        value: 50.2998044
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottoms:
+        value: 49.7001956
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      light_key_top:
+        value: 0.584495315
+        unit: '1'
+        rel_tol: 1.0e-06
+      heavy_key_top:
+        value: 0.0178927137
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_key_bottom:
+        value: 0.0120723871
+        unit: '1'
+        rel_tol: 1.0e-06
+      heavy_key_bottom:
+        value: 0.585510774
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_1:
+        value: 19.9995818
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      distillate_2:
+        value: 29.4
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      distillate_3:
+        value: 0.9
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      distillate_4:
+        value: 0.000222612757
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottoms_1:
+        value: 0.000418217071
+        unit: kmol/h
+        rel_tol: 1.0e-05
+      bottoms_2:
+        value: 0.6
+        unit: kmol/h
+        rel_tol: 1.0e-05
+      bottoms_3:
+        value: 29.1
+        unit: kmol/h
+        rel_tol: 1.0e-05
+      bottoms_4:
+        value: 19.9997774
+        unit: kmol/h
+        rel_tol: 1.0e-05
+- id: X-2101-V2
+  title: A component between the keys
+  kind: cross_check
+  source: The same line; a warning marks the uncertain component.
+  inputs:
+    components:
+    - feed: 10 kmol/h
+      volatility: 5
+    - feed: 25 kmol/h
+      volatility: 2.4
+    - feed: 8 kmol/h
+      volatility: 1.6
+    - feed: 30 kmol/h
+      volatility: 1
+    - feed: 27 kmol/h
+      volatility: 0.6
+    light_key: 2
+    heavy_key: 4
+    light_recovery: 0.99
+    heavy_recovery: 0.95
+  expect:
+    warnings:
+    - between_keys
+    results:
+      minimum_stages:
+        value: 8.6120252
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate:
+        value: 42.2742067
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottoms:
+        value: 57.7257933
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      light_key_top:
+        value: 0.585463381
+        unit: '1'
+        rel_tol: 1.0e-06
+      heavy_key_top:
+        value: 0.0354826291
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_key_bottom:
+        value: 0.00433081965
+        unit: '1'
+        rel_tol: 1.0e-06
+      heavy_key_bottom:
+        value: 0.493713441
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_1:
+        value: 9.99981837
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      distillate_2:
+        value: 24.75
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      distillate_3:
+        value: 6.0069397
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      distillate_4:
+        value: 1.5
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      distillate_5:
+        value: 0.0174486724
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottoms_1:
+        value: 0.000181634532
+        unit: kmol/h
+        rel_tol: 1.0e-05
+      bottoms_2:
+        value: 0.25
+        unit: kmol/h
+        rel_tol: 1.0e-05
+      bottoms_3:
+        value: 1.9930603
+        unit: kmol/h
+        rel_tol: 1.0e-05
+      bottoms_4:
+        value: 28.5
+        unit: kmol/h
+        rel_tol: 1.0e-05
+      bottoms_5:
+        value: 26.9825513
+        unit: kmol/h
+        rel_tol: 1.0e-05
+- id: X-2101-B1
+  title: Two components
+  kind: boundary
+  source: 'The least stages agree with the Fenske equation: ln(99·99)/ln 2 = 13.26.'
+  inputs:
+    components:
+    - feed: 50 kmol/h
+      volatility: 2
+    - feed: 50 kmol/h
+      volatility: 1
+    light_key: 1
+    heavy_key: 2
+    light_recovery: 0.99
+    heavy_recovery: 0.99
+  expect:
+    results:
+      minimum_stages:
+        value: 13.2587132
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_1:
+        value: 49.5
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      distillate_2:
+        value: 0.5
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      light_key_top:
+        value: 0.99
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2101-R1
+  title: Keys exchanged
+  kind: reject
+  source: The light key must be more volatile.
+  inputs:
+    components: *id001
+    light_key: 3
+    heavy_key: 2
+    light_recovery: 0.98
+    heavy_recovery: 0.97
+  expect_error: invalid_value
+- id: X-2101-R2
+  title: Key outside the table
+  kind: reject
+  source: There are four rows.
+  inputs:
+    components: *id001
+    light_key: 2
+    heavy_key: 7
+    light_recovery: 0.98
+    heavy_recovery: 0.97
+  expect_error: invalid_value
+- id: X-2101-R3
+  title: Recoveries that separate nothing
+  kind: reject
+  source: 0.4 of each to its side is worse than no column.
+  inputs:
+    components: *id001
+    light_key: 2
+    heavy_key: 3
+    light_recovery: 0.4
+    heavy_recovery: 0.4
+  expect_error: invalid_value

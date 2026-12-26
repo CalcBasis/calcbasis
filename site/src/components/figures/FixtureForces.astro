@@ -1,0 +1,15 @@
+---
+/** A work pressed on a support against a stop. Slots: P (side force), F (clamping force), G (weight), R (load on the stop), h (height), lc (arm of the clamp). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A block lies on a table against a stop. The cutter pushes it towards the stop, a clamp presses it down.">
+  <Defs />
+  <rect x="30" y="200" width="400" height="40" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><rect x="64" y="150" width="36" height="50" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><rect x="100" y="90" width="220" height="110" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="400" y1="110" x2="322" y2="110" marker-end="url(#af)" /><line x1="270" y1="30" x2="270" y2="88" marker-end="url(#af)" /><line x1="180" y1="120" x2="180" y2="170" marker-end="url(#af)" /><line x1="30" y1="172" x2="63" y2="172" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M320 110 H420 M100 200 V276 M270 92 V276" stroke-dasharray="4 4" /><line x1="414" y1="112" x2="414" y2="198" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="102" y1="270" x2="268" y2="270" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.P} x={360} y={102} anchor="middle" /><Sym s={l.F} x={280} y={50} /><Sym s={l.G} x={190} y={150} /><Sym s={l.R} x={28} y={164} /><Sym s={l.h} x={422} y={160} /><Sym s={l.lc} x={185} y={261} anchor="middle" /></g>
+  <g class="note"><text x="80" y="142" text-anchor="middle">stop</text></g>
+</svg>

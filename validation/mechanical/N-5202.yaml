@@ -1,0 +1,137 @@
+calculation: mechanical/N-5202
+cases:
+- id: N-5202-V1
+  title: Wheel in winter
+  kind: cross_check
+  source: Balances with states from PsychroLib.
+  inputs:
+    outdoor_temperature: 0 degC
+    outdoor_relative_humidity: 0.7
+    exhaust_temperature: 20 degC
+    exhaust_relative_humidity: 0.4
+    fresh_flow: 1 kg/s
+    temperature_efficiency: 0.6
+    humidity_efficiency: 0.6
+  expect:
+    no_warnings: true
+    results:
+      supply_temperature:
+        value: 12.0
+        unit: degC
+        rel_tol: 1.0e-06
+      supply_humidity:
+        value: 0.00453234039
+        unit: '1'
+        rel_tol: 0.001
+      heat_recovered:
+        value: 16.9132386
+        unit: kW
+        rel_tol: 0.002
+      remaining_load:
+        value: 11.3224952
+        unit: kW
+        rel_tol: 0.002
+      exhaust_humidity_out:
+        value: 0.00390058285
+        unit: '1'
+        rel_tol: 0.001
+      exhaust_temperature_out:
+        value: 8.05566546
+        unit: degC
+        rel_tol: 0.003
+      enthalpy_efficiency:
+        value: 0.6
+        unit: '1'
+        rel_tol: 0.003
+- id: N-5202-V2
+  title: Plates in summer, more exhaust air
+  kind: cross_check
+  source: The exhaust air takes up 0.8 of the change of temperature.
+  inputs:
+    outdoor_temperature: 35 degC
+    outdoor_relative_humidity: 0.5
+    exhaust_temperature: 26 degC
+    exhaust_relative_humidity: 0.5
+    fresh_flow: 1 kg/s
+    exhaust_flow: 1.25 kg/s
+    temperature_efficiency: 0.65
+  expect:
+    no_warnings: true
+    results:
+      supply_temperature:
+        value: 29.15
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_recovered:
+        value: -6.07840622
+        unit: kW
+        rel_tol: 0.002
+      exhaust_temperature_out:
+        value: 30.7417059
+        unit: degC
+        rel_tol: 0.002
+      remaining_load:
+        value: -21.8059208
+        unit: kW
+        rel_tol: 0.003
+- id: N-5202-V3
+  title: Condensation in winter
+  kind: cross_check
+  source: 'Exhaust air with drops: root search on its enthalpy with PsychroLib.'
+  inputs:
+    outdoor_temperature: -5 degC
+    outdoor_relative_humidity: 0.8
+    exhaust_temperature: 20 degC
+    exhaust_relative_humidity: 0.5
+    fresh_flow: 1 kg/s
+    temperature_efficiency: 0.7
+  expect:
+    warnings:
+    - condensation
+    results:
+      supply_temperature:
+        value: 12.5
+        unit: degC
+        rel_tol: 1.0e-06
+      exhaust_temperature_out:
+        value: 6.12478326
+        unit: degC
+        rel_tol: 0.005
+- id: N-5202-B1
+  title: No recovery
+  kind: boundary
+  source: The fresh air stays as it is.
+  inputs:
+    outdoor_temperature: 0 degC
+    outdoor_relative_humidity: 0.7
+    exhaust_temperature: 20 degC
+    exhaust_relative_humidity: 0.4
+    fresh_flow: 1 kg/s
+    temperature_efficiency: 0
+  expect:
+    results:
+      supply_temperature:
+        value: 0.0
+        unit: degC
+        abs_tol: 1.0e-09
+      heat_recovered:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      exhaust_temperature_out:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-5202-R1
+  title: Too little exhaust air
+  kind: reject
+  source: Half the flow cannot give 60 %.
+  inputs:
+    outdoor_temperature: 0 degC
+    outdoor_relative_humidity: 0.7
+    exhaust_temperature: 20 degC
+    exhaust_relative_humidity: 0.4
+    fresh_flow: 1 kg/s
+    temperature_efficiency: 0.6
+    exhaust_flow: 0.5 kg/s
+  expect_error: out_of_scope

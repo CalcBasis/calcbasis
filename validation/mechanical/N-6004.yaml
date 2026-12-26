@@ -1,0 +1,127 @@
+calculation: mechanical/N-6004
+cases:
+- id: N-6004-V1
+  title: Grille below the ceiling
+  kind: hand_calculation
+  source: Ar = 0.004098; x_s = 0.55·7.4·0.2/√(4.8·Ar) = 5.80 m.
+  inputs:
+    supply_velocity: 4 m/s
+    outlet_area: 0.04 m**2
+    velocity_constant: 7.4
+    temperature_constant: 4.8
+    supply_temperature: 16 degC
+    room_temperature: 26 degC
+    room_length: 9 m
+  expect:
+    no_warnings: true
+    results:
+      archimedes:
+        value: 0.00409771436
+        unit: '1'
+        rel_tol: 1.0e-06
+      attached_length:
+        value: 5.80407406
+        unit: m
+        rel_tol: 1.0e-06
+      share:
+        value: 0.644897118
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_velocity:
+        value: 3.72152384
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-6004-V2
+  title: Radial diffuser
+  kind: hand_calculation
+  source: 0.45·1.5·0.2/√(1.5·Ar).
+  inputs:
+    supply_velocity: 4 m/s
+    outlet_area: 0.04 m**2
+    velocity_constant: 1.5
+    temperature_constant: 1.5
+    supply_temperature: 16 degC
+    room_temperature: 26 degC
+    room_length: 3 m
+    jet: radial
+  expect:
+    warnings:
+    - early_separation
+    results:
+      attached_length:
+        value: 1.72193716
+        unit: m
+        rel_tol: 1.0e-06
+      share:
+        value: 0.573979053
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6004-V3
+  title: Slot in the ceiling
+  kind: hand_calculation
+  source: 'b = 20 mm, 3 m/s: x_s = 0.4·K_1^(4/3)·b/(K_2·Ar)^(2/3).'
+  inputs:
+    jet: linear
+    supply_velocity: 3 m/s
+    slot_width: 20 mm
+    velocity_constant: 3
+    temperature_constant: 2.4
+    supply_temperature: 17 degC
+    room_temperature: 25 degC
+    room_length: 5 m
+  expect:
+    warnings:
+    - early_separation
+    results:
+      attached_length:
+        value: 2.76143786
+        unit: m
+        rel_tol: 1.0e-06
+      needed_velocity:
+        value: 3.19235176
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-6004-B1
+  title: Attached for just 60 %
+  kind: boundary
+  source: With the needed velocity the share is 0.6.
+  inputs:
+    supply_velocity: 3.7215238420 m/s
+    outlet_area: 0.04 m**2
+    velocity_constant: 7.4
+    temperature_constant: 4.8
+    supply_temperature: 16 degC
+    room_temperature: 26 degC
+    room_length: 9 m
+  expect:
+    results:
+      share:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6004-R1
+  title: Warm air
+  kind: reject
+  source: It does not fall from the ceiling.
+  inputs:
+    supply_velocity: 4 m/s
+    outlet_area: 0.04 m**2
+    velocity_constant: 7.4
+    temperature_constant: 4.8
+    supply_temperature: 30 degC
+    room_temperature: 26 degC
+    room_length: 9 m
+  expect_error: out_of_scope
+- id: N-6004-R2
+  title: Slot without its width
+  kind: reject
+  source: A linear jet needs slot_width.
+  inputs:
+    supply_velocity: 4 m/s
+    velocity_constant: 7.4
+    temperature_constant: 4.8
+    supply_temperature: 16 degC
+    room_temperature: 26 degC
+    room_length: 9 m
+    jet: linear
+  expect_error: missing_input

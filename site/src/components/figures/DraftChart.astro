@@ -1,0 +1,15 @@
+---
+/** Velocity over the temperature difference to the room, with the comfortable field. Slots: dt, v, th, lo. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="Points in the green field are comfortable. Fast air feels colder.">
+  <Defs />
+
+  <path d="M79 230 L225 83 H370 L225 230 Z" fill="#cfe3c8" stroke="#5f8a52" stroke-width="2" /><path d="M50 230 H424 M230 236 V40" stroke="#14232b" stroke-width="2" /><path d="M168 230 L313 83" stroke-dasharray="4 4" stroke="#14232b" fill="none" />
+  <circle cx="178" cy="188" r="5" fill="#14232b" /><circle cx="116" cy="121" r="5" fill="#2f6f8f" /><circle cx="329" cy="196" r="5" fill="#b93a0a" /><circle cx="261" cy="58" r="5" fill="#2f6f8f" /><path d="M74 230 v6" stroke="#14232b" stroke-width="2" /><path d="M126 230 v6" stroke="#14232b" stroke-width="2" /><path d="M178 230 v6" stroke="#14232b" stroke-width="2" /><path d="M282 230 v6" stroke="#14232b" stroke-width="2" /><path d="M334 230 v6" stroke="#14232b" stroke-width="2" /><path d="M386 230 v6" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="224" y1="83.0" x2="232" y2="83.0"  /></g>
+  <g class="sym"><Sym s={l.dt} x={424} y={256} anchor="end" /><Sym s={l.v} x={240} y={50} /><Sym s={l.th} x={400} y={76} anchor="end" /><Sym s={l.lo} x={222} y={88} anchor="end" /></g>
+</svg>

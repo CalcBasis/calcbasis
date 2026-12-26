@@ -1,0 +1,99 @@
+calculation: mechanical/Y-3001
+cases:
+- id: Y-3001-V1
+  title: Wheel of 400 mm at 1650 rpm
+  kind: hand_calculation
+  source: 'π·0.4·27.5 = 34.56 m/s; work of 60 mm at 100 rpm: 18.85 m/min.'
+  inputs:
+    wheel_diameter: 400 mm
+    wheel_rpm: 1650 rpm
+    work_diameter: 60 mm
+    work_rpm: 100 rpm
+    marked_speed: 35 m/s
+    worn_diameter: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      wheel_speed:
+        value: 34.5575192
+        unit: m/s
+        rel_tol: 1.0e-06
+      work_speed:
+        value: 18.8495559
+        unit: m/min
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 110.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_rpm:
+        value: 1671.1269
+        unit: rpm
+        rel_tol: 1.0e-06
+      worn_speed:
+        value: 25.9181394
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Y-3001-V2
+  title: Speed above the mark
+  kind: hand_calculation
+  source: 50 m/s on a wheel for 35 m/s.
+  inputs:
+    wheel_diameter: 200 mm
+    wheel_speed: 50 m/s
+    work_speed: 20 m/min
+    marked_speed: 35 m/s
+  expect:
+    warnings:
+    - wheel_too_fast
+    results:
+      wheel_rpm:
+        value: 4774.64829
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_rpm:
+        value: 3342.2538
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Y-3001-B1
+  title: Exactly the marked speed
+  kind: boundary
+  source: No warning at the limit itself.
+  inputs:
+    wheel_diameter: 200 mm
+    wheel_speed: 35 m/s
+    marked_speed: 35 m/s
+  expect:
+    no_warnings: true
+    results:
+      wheel_rpm:
+        value: 3342.2538
+        unit: rpm
+        rel_tol: 1.0e-06
+      highest_rpm:
+        value: 3342.2538
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Y-3001-R1
+  title: Work diameter without speed
+  kind: reject
+  source: The speed of the work is missing.
+  inputs:
+    wheel_diameter: 200 mm
+    wheel_speed: 35 m/s
+    work_diameter: 50 mm
+  expect_error: missing_input
+- id: Y-3001-R2
+  title: Two work speeds
+  kind: reject
+  source: The surface speed is already given.
+  inputs:
+    wheel_diameter: 200 mm
+    wheel_speed: 35 m/s
+    work_diameter: 50 mm
+    work_speed: 20 m/min
+  expect_error: invalid_value

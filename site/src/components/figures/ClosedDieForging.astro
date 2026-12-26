@@ -1,0 +1,15 @@
+---
+/** A part between two die halves with flash around it. Slots: F (force), A (area of the part), Af (area with the flash). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Two die halves close around a hot part. Some metal flows out at the side as flash.">
+  <Defs />
+  <path d="M60 50 H380 V130 H290 V112 Q288 88 262 88 H178 Q152 88 150 112 V130 H60 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M60 226 H380 V146 H290 V160 Q288 186 262 186 H178 Q152 186 150 160 V146 H60 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" />
+  <path d="M150 134 V112 Q152 88 178 88 H262 Q288 88 290 112 V134 H330 V142 H290 V160 Q288 186 262 186 H178 Q152 186 150 160 V142 H110 V134 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="220" y1="10" x2="220" y2="48" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="152" y1="120" x2="288" y2="120" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M150 190 V244 M290 190 V244 M110 146 V268 M330 146 V268" stroke-dasharray="4 4" /><line x1="112" y1="262" x2="152" y2="262" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="288" y1="262" x2="328" y2="262" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.F} x={230} y={28} /><Sym s={l.A} x={220} y={112} anchor="middle" /><Sym s={l.Af} x={132} y={252} anchor="middle" /></g>
+  <g class="note"><text x="96" y="80" text-anchor="middle">die</text><text x="220" y="168" text-anchor="middle">part</text></g>
+</svg>

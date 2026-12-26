@@ -1,0 +1,110 @@
+calculation: mechanical/Z-4010
+cases:
+- id: Z-4010-V1
+  title: 50 kg from 2 m onto 200 kN/m
+  kind: cross_check
+  source: The travel is found by trial from the energy balance.
+  inputs:
+    lump_mass: 50 kg
+    drop_height: 2 m
+    stiffness: 200 kN/m
+    flow: 1800 t/h
+  expect:
+    no_warnings: true
+    results:
+      impact_speed:
+        value: 6.26311424
+        unit: m/s
+        rel_tol: 1.0e-06
+      energy:
+        value: 980.665
+        unit: J
+        rel_tol: 1.0e-06
+      impact_force:
+        value: 20.3021074
+        unit: kN
+        rel_tol: 1.0e-06
+      travel:
+        value: 101.510537
+        unit: mm
+        rel_tol: 1.0e-06
+      impact_factor:
+        value: 41.4047762
+        unit: '1'
+        rel_tol: 1.0e-06
+      stream_force:
+        value: 3131.55712
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-4010-V2
+  title: Stiffness for the force of the first case
+  kind: cross_check
+  source: It must come back to 200 kN/m.
+  inputs:
+    lump_mass: 50 kg
+    drop_height: 2 m
+    force_limit: 20.3021074321 kN
+  expect:
+    no_warnings: true
+    results:
+      stiffness_limit:
+        value: 200.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      travel_at_limit:
+        value: 101.510537
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-4010-B1
+  title: Lump set down without falling
+  kind: boundary
+  source: The force is twice the weight for any stiffness.
+  inputs:
+    lump_mass: 50 kg
+    drop_height: 0 m
+    stiffness: 100 kN/m
+  expect:
+    no_warnings: true
+    results:
+      impact_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      impact_force:
+        value: 0.980665
+        unit: kN
+        rel_tol: 1.0e-06
+      travel:
+        value: 9.80665
+        unit: mm
+        rel_tol: 1.0e-06
+      energy:
+        value: 0.0
+        unit: J
+        abs_tol: 1.0e-06
+- id: Z-4010-B2
+  title: Force above the limit
+  kind: boundary
+  source: The first case with a limit of 10 kN.
+  inputs:
+    lump_mass: 50 kg
+    drop_height: 2 m
+    stiffness: 200 kN/m
+    force_limit: 10 kN
+  expect:
+    warnings:
+    - force_too_high
+    results:
+      stiffness_limit:
+        value: 45.9858106
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: Z-4010-R1
+  title: Limit below twice the weight
+  kind: reject
+  source: No spring can do this.
+  inputs:
+    lump_mass: 50 kg
+    drop_height: 2 m
+    force_limit: 0.9 kN
+  expect_error: out_of_scope

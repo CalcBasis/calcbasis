@@ -1,0 +1,151 @@
+calculation: mechanical/Z-8102
+cases:
+- id: Z-8102-V1
+  title: 20 m with a rise of 5 m and two bends
+  kind: hand_calculation
+  source: Each part by hand. Lift is the weight of the material in the riser, flow over particle speed, over the
+    pipe section.
+  inputs:
+    solids_flow: 5 t/h
+    air_mass_flow: 1000 kg/h
+    pipe_diameter: 100 mm
+    pressure: 150 kPa
+    solids_friction: 0.004
+    speed_ratio: 0.8
+    friction_factor: 0.02
+    length: 20 m
+    rise: 5 m
+    bends: 2
+  expect:
+    no_warnings: true
+    results:
+      air_speed:
+        value: 19.8410115
+        unit: m/s
+        rel_tol: 1.0e-06
+      loading_ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_friction_drop:
+        value: 1.40346447
+        unit: kPa
+        rel_tol: 1.0e-06
+      solids_friction_drop:
+        value: 1.40346447
+        unit: kPa
+        rel_tol: 1.0e-06
+      acceleration_drop:
+        value: 2.80692894
+        unit: kPa
+        rel_tol: 1.0e-06
+      lift_drop:
+        value: 0.546279001
+        unit: kPa
+        rel_tol: 1.0e-06
+      bend_drop:
+        value: 2.1051967
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 8.26533358
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Z-8102-V2
+  title: Friction factor from the roughness
+  kind: cross_check
+  source: Colebrook's equation is solved by trial with the viscosity of air by Sutherland's law.
+  inputs:
+    solids_flow: 5 t/h
+    air_mass_flow: 1000 kg/h
+    pipe_diameter: 100 mm
+    pressure: 150 kPa
+    solids_friction: 0.004
+    speed_ratio: 0.8
+    length: 20 m
+    roughness: 0.05 mm
+    starts: 0
+  expect:
+    no_warnings: true
+    results:
+      air_friction_factor:
+        value: 0.0188644032
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_friction_drop:
+        value: 1.32377598
+        unit: kPa
+        rel_tol: 1.0e-06
+      acceleration_drop:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-06
+- id: Z-8102-B1
+  title: Only acceleration
+  kind: boundary
+  source: 'No length and no bend: the material just gets its momentum, flow times speed over section.'
+  inputs:
+    solids_flow: 5 t/h
+    air_mass_flow: 1000 kg/h
+    pipe_diameter: 100 mm
+    pressure: 150 kPa
+    solids_friction: 0.004
+    speed_ratio: 0.8
+    friction_factor: 0.02
+    length: 0 m
+  expect:
+    no_warnings: true
+    results:
+      pressure_drop:
+        value: 2.80692894
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Z-8102-B2
+  title: Section that is too long
+  kind: boundary
+  source: 200 m lose more than a tenth of the pressure.
+  inputs:
+    solids_flow: 5 t/h
+    air_mass_flow: 1000 kg/h
+    pipe_diameter: 100 mm
+    pressure: 150 kPa
+    solids_friction: 0.004
+    speed_ratio: 0.8
+    friction_factor: 0.02
+    length: 200 m
+  expect:
+    warnings:
+    - split_section
+    results:
+      air_friction_drop:
+        value: 14.0346447
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Z-8102-R1
+  title: Neither roughness nor friction factor
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    solids_flow: 5 t/h
+    air_mass_flow: 1000 kg/h
+    pipe_diameter: 100 mm
+    pressure: 150 kPa
+    solids_friction: 0.004
+    speed_ratio: 0.8
+    length: 20 m
+  expect_error: missing_input
+- id: Z-8102-R2
+  title: Riser longer than the pipe
+  kind: reject
+  source: A rise of 30 m in 20 m of pipe.
+  inputs:
+    solids_flow: 5 t/h
+    air_mass_flow: 1000 kg/h
+    pipe_diameter: 100 mm
+    pressure: 150 kPa
+    solids_friction: 0.004
+    speed_ratio: 0.8
+    friction_factor: 0.02
+    length: 20 m
+    rise: 30 m
+  expect_error: invalid_value

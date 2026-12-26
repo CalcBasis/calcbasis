@@ -1,0 +1,106 @@
+calculation: mechanical/Y-5001
+cases:
+- id: Y-5001-V1
+  title: Straight cut of 4 inches
+  kind: published
+  source: 'MIT 2.810, homework 4: 0.7·0.1·4·70710 psi = 19799 lb.'
+  inputs:
+    thickness: 0.1 in
+    contours:
+    - cut_length: 4 in
+      count: 1
+    tensile_strength: 70710 psi
+    strength_ratio: 0.7
+    force_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      blanking_force:
+        value: 88.0703398
+        unit: kN
+        rel_tol: 0.0001
+- id: Y-5001-V2
+  title: Hole of 1/4 inch
+  kind: published
+  source: 'MIT 2.810, homework 4: 3887 lb.'
+  inputs:
+    thickness: 0.1 in
+    contours:
+    - cut_length: 0.785398163397448 in
+      count: 1
+    tensile_strength: 70710 psi
+    strength_ratio: 0.7
+    force_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      ideal_force:
+        value: 17.2902374
+        unit: kN
+        rel_tol: 0.0003
+- id: Y-5001-V3
+  title: 'Washer: outside and four holes'
+  kind: hand_calculation
+  source: L = 251.33 + 4·18.85 mm, 3 mm, 300 MPa, 1.3.
+  inputs:
+    thickness: 3 mm
+    contours:
+    - cut_length: 251.327412287183 mm
+      count: 1
+    - cut_length: 18.8495559215388 mm
+      count: 4
+    shear_strength: 300 MPa
+    press_capacity: 350 kN
+  expect:
+    warnings:
+    - press_too_small
+    results:
+      total_length:
+        value: 326.725636
+        unit: mm
+        rel_tol: 1.0e-06
+      ideal_force:
+        value: 294.053072
+        unit: kN
+        rel_tol: 1.0e-06
+      blanking_force:
+        value: 382.268994
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_use:
+        value: 1.09219713
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5001-B1
+  title: Press just large enough
+  kind: boundary
+  source: 100 mm of 2 mm at 250 MPa and factor 1 need 50 kN.
+  inputs:
+    thickness: 2 mm
+    contours:
+    - cut_length: 100 mm
+      count: 1
+    shear_strength: 250 MPa
+    force_factor: 1
+    press_capacity: 50 kN
+  expect:
+    no_warnings: true
+    results:
+      blanking_force:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5001-R1
+  title: No strength
+  kind: reject
+  source: Neither shear nor tensile strength.
+  inputs:
+    thickness: 2 mm
+    contours:
+    - cut_length: 100 mm
+      count: 1
+  expect_error: missing_input

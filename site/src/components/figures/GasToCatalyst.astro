@@ -1,0 +1,13 @@
+---
+/** Gas goes from a bubble through the liquid to a particle of catalyst. The concentration falls in three steps. Slots: Ce, y, k1, k2, k3. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="Each step takes a part of the concentration.">
+  <Defs />
+
+  <rect x="20" y="24" width="420" height="180" fill="#cfe3ee" /><path d="M20 24 H86 Q130 114 86 204 H20 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><circle cx="386" cy="114" r="50" fill="#d9b98a" stroke="#14232b" stroke-width="2" /><path d="M108 60 C124 60 124 100 150 100 H280 C312 100 316 140 338 140 C360 140 370 164 386 166" stroke="#b93a0a" stroke-width="2.5" fill="none" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="150" y1="34" x2="150" y2="196" stroke-dasharray="4 4" /><line x1="290" y1="34" x2="290" y2="196" stroke-dasharray="4 4" /></g>
+  <g class="sym"><Sym s={l.Ce} x={130} y={46} anchor="middle" /><Sym s={l.y} x={220} y={92} anchor="middle" /><Sym s={l.k1} x={130} y={190} anchor="middle" /><Sym s={l.k2} x={312} y={190} anchor="middle" /><Sym s={l.k3} x={392} y={112} anchor="middle" /></g><g class="note"><text x="56" y="118" text-anchor="middle">bubble</text><text x="220" y="226" text-anchor="middle">liquid</text><text x="386" y="226" text-anchor="middle">catalyst</text></g>
+</svg>

@@ -1,0 +1,151 @@
+calculation: mechanical/U-2202
+cases:
+- id: U-2202-V1
+  title: Sintering to one half and one quarter
+  kind: hand_calculation
+  source: 1/(1 + 1) = 0.5; (1/0.25 − 1)/0.001 = 3000 h; mean ln 2; temperature from ln a.
+  inputs:
+    decay: sintering
+    decay_constant: 0.001 1/h
+    time: 1000 h
+    activity: 0.25
+    temperature: 400 degC
+    activation_energy: 100 kJ/mol
+  expect:
+    no_warnings: true
+    results:
+      activity_result:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_result:
+        value: 3000.0
+        unit: h
+        rel_tol: 1.0e-06
+      mean_activity:
+        value: 0.693147181
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_needed:
+        value: 427.168593
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-2202-V2
+  title: Coking with the square root of the time
+  kind: cross_check
+  source: Mean by numerical integration.
+  inputs:
+    decay: coking
+    coking_factor: 0.05
+    coking_power: 0.5
+    time: 1000 h
+    activity: 0.5
+  expect:
+    no_warnings: true
+    results:
+      activity_result:
+        value: 0.387425887
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_result:
+        value: 400.0
+        unit: h
+        rel_tol: 1.0e-06
+      mean_activity:
+        value: 0.506326497
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2202-V3
+  title: Poisoning of order 1.5
+  kind: cross_check
+  source: Differential equation solved numerically.
+  inputs:
+    decay: poisoning
+    decay_constant: 0.02 1/h
+    poison: 0.03 mol/L
+    activity_order: 1.5
+    time: 800 h
+  expect:
+    no_warnings: true
+    results:
+      activity_result:
+        value: 0.650364204
+        unit: '1'
+        rel_tol: 1.0e-08
+- id: U-2202-V4
+  title: Poisoning of first order
+  kind: hand_calculation
+  source: exp(−0.7).
+  inputs:
+    decay: poisoning
+    decay_constant: 0.001 1/h
+    time: 700 h
+  expect:
+    no_warnings: true
+    results:
+      activity_result:
+        value: 0.496585304
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_activity:
+        value: 0.719163852
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2202-P1
+  title: Dead catalyst
+  kind: hand_calculation
+  source: 'Order 0 with 0.001/h: used up after 1000 h; mean (1000/2)/1200.'
+  inputs:
+    decay: poisoning
+    decay_constant: 0.001 1/h
+    activity_order: 0
+    time: 1200 h
+  expect:
+    warnings:
+    - dead_catalyst
+    results:
+      activity_result:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      mean_activity:
+        value: 0.416666667
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: U-2202-B1
+  title: Fresh catalyst
+  kind: boundary
+  source: Activity 1 at the start.
+  inputs:
+    decay: sintering
+    decay_constant: 0.001 1/h
+    time: 0 h
+    temperature: 400 degC
+    activation_energy: 100 kJ/mol
+  expect:
+    results:
+      activity_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_needed:
+        value: 400.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-2202-R1
+  title: Coking without its power
+  kind: reject
+  source: Two constants are needed.
+  inputs:
+    decay: coking
+    coking_factor: 0.05
+    time: 10 h
+  expect_error: missing_input
+- id: U-2202-R2
+  title: Neither time nor activity
+  kind: reject
+  source: Nothing is asked.
+  inputs:
+    decay: sintering
+    decay_constant: 0.001 1/h
+  expect_error: missing_input

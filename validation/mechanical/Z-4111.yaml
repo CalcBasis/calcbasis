@@ -1,0 +1,128 @@
+calculation: mechanical/Z-4111
+cases:
+- id: Z-4111-V1
+  title: 800 mm pulley, 100 and 40 kN, 200 deg
+  kind: cross_check
+  source: The friction shear integrated over the creep arc must give the pull of 60 kN.
+  inputs:
+    tight_tension: 100 kN
+    slack_tension: 40 kN
+    pulley_diameter: 800 mm
+    belt_width: 1000 mm
+    wrap: 200 deg
+    friction: 0.35
+    lagging_thickness: 12 mm
+    lagging_shear_modulus: 1 MPa
+  expect:
+    no_warnings: true
+    results:
+      tight_pressure:
+        value: 0.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      slack_pressure:
+        value: 0.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 0.175
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_shear:
+        value: 0.0429718346
+        unit: MPa
+        rel_tol: 1.0e-06
+      greatest_shear:
+        value: 0.0875
+        unit: MPa
+        rel_tol: 1.0e-06
+      creep_arc:
+        value: 149.998834
+        unit: deg
+        rel_tol: 1.0e-06
+      rest_arc:
+        value: 50.0011664
+        unit: deg
+        rel_tol: 1.0e-06
+      lagging_shift:
+        value: 1.05
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_pull:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-4111-V2
+  title: Bend pulley with 50 kN on both sides
+  kind: hand_calculation
+  source: No pull is passed on; p = 2·50000/(500·800) = 0.25 MPa.
+  inputs:
+    tight_tension: 50 kN
+    slack_tension: 50 kN
+    pulley_diameter: 500 mm
+    belt_width: 800 mm
+    wrap: 180 deg
+    friction: 0.3
+  expect:
+    no_warnings: true
+    results:
+      tight_pressure:
+        value: 0.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 0.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_shear:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      creep_arc:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-06
+      rest_arc:
+        value: 180.0
+        unit: deg
+        rel_tol: 1.0e-06
+      effective_pull:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: Z-4111-B1
+  title: Drive at the edge of slip
+  kind: boundary
+  source: 'Slack side 100/e^(0.35·200°): no arc in reserve.'
+  inputs:
+    tight_tension: 100 kN
+    slack_tension: 29.471971987442 kN
+    pulley_diameter: 800 mm
+    belt_width: 1000 mm
+    wrap: 200 deg
+    friction: 0.35
+    pressure_limit: 0.2 MPa
+  expect:
+    warnings:
+    - pressure_too_high
+    results:
+      creep_arc:
+        value: 200.0
+        unit: deg
+        rel_tol: 1.0e-06
+      rest_arc:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-06
+- id: Z-4111-R1
+  title: Belt that slips
+  kind: reject
+  source: The slack side is far too low.
+  inputs:
+    tight_tension: 100 kN
+    slack_tension: 10 kN
+    pulley_diameter: 800 mm
+    belt_width: 1000 mm
+    wrap: 180 deg
+    friction: 0.3
+  expect_error: out_of_scope

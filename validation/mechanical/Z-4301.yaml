@@ -1,0 +1,89 @@
+calculation: mechanical/Z-4301
+cases:
+- id: Z-4301-V1
+  title: Hanging weight for 12 kN
+  kind: hand_calculation
+  source: Both runs pull 24 kN; the pulley of 400 kg helps, friction of 0.5 kN hinders. 0.3 m and 0.5 % of 1250
+    m, 1.5 % stretch and 2 m for a splice are taken up in two runs.
+  inputs:
+    belt_tension: 12 kN
+    carriage_mass: 400 kg
+    friction_force: 0.5 kN
+    belt_length: 1250 m
+    stretch: 0.015
+    splice_length: 2 m
+  expect:
+    no_warnings: true
+    results:
+      pull:
+        value: 24.0
+        unit: kN
+        rel_tol: 1.0e-06
+      rope_force:
+        value: 20.57734
+        unit: kN
+        rel_tol: 1.0e-06
+      counterweight:
+        value: 2098.30472
+        unit: kg
+        rel_tol: 1.0e-06
+      elongation:
+        value: 18.75
+        unit: m
+        rel_tol: 1.0e-06
+      reserve:
+        value: 6.55
+        unit: m
+        rel_tol: 1.0e-06
+      travel:
+        value: 13.65
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-4301-V2
+  title: Carriage on a track with a loose sheave
+  kind: hand_calculation
+  source: The weight on a rope over one loose sheave needs half the force.
+  inputs:
+    belt_tension: 20 kN
+    carriage_mass: 800 kg
+    carriage: rolling
+    friction_force: 1 kN
+    rope_ratio: 2
+  expect:
+    no_warnings: true
+    results:
+      rope_force:
+        value: 20.5
+        unit: kN
+        rel_tol: 1.0e-06
+      counterweight:
+        value: 2090.41824
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Z-4301-B1
+  title: The pulley alone is heavy enough
+  kind: boundary
+  source: 2000 kg pull with 19.6 kN, more than the 10 kN wanted.
+  inputs:
+    belt_tension: 5 kN
+    carriage_mass: 2000 kg
+  expect:
+    warnings:
+    - heavy_carriage
+    results:
+      counterweight:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-06
+      pull:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-4301-R1
+  title: Length without stretch
+  kind: reject
+  source: The travel needs both.
+  inputs:
+    belt_tension: 5 kN
+    belt_length: 500 m
+  expect_error: missing_input

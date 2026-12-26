@@ -1,0 +1,111 @@
+calculation: mechanical/N-6002
+cases:
+- id: N-6002-V1
+  title: Velocity at the edge of the jet
+  kind: published
+  source: 'NPTEL lecture 39, question 12: at the spread angle of 19° the velocity is 0.265 of that in the middle; here 3
+    m/s from a 20 mm slot at 5 m.'
+  inputs:
+    supply_velocity: 3 m/s
+    slot_width: 20 mm
+    distance: 5 m
+    offset: 0.83671305 m
+  expect:
+    no_warnings: true
+    results:
+      velocity:
+        value: 0.120672516
+        unit: m/s
+        rel_tol: 0.005
+      axis_velocity:
+        value: 0.455367983
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-6002-V2
+  title: Flow from the profile
+  kind: hand_calculation
+  source: 'Sum of the velocities over the section at 4 m: slot 30 mm, 0.06 m²/s, so 2 m/s.'
+  inputs:
+    linear_flow: 0.06 m**2/s
+    slot_width: 30 mm
+    distance: 4 m
+  expect:
+    no_warnings: true
+    results:
+      outlet_velocity:
+        value: 2.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      jet_flow:
+        value: 0.433577256
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 7.22628759
+        unit: '1'
+        rel_tol: 1.0e-06
+      throw:
+        value: 11.0592
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-6002-V3
+  title: Long throw
+  kind: hand_calculation
+  source: 20 mm·(2.4·4/0.25)² = 29.5 m in a 30 m hall.
+  inputs:
+    supply_velocity: 4 m/s
+    slot_width: 20 mm
+    distance: 8 m
+    wall_distance: 30 m
+  expect:
+    warnings:
+    - long_throw
+    results:
+      throw:
+        value: 29.4912
+        unit: m
+        rel_tol: 1.0e-06
+      throw_share:
+        value: 0.98304
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6002-B1
+  title: End of the core
+  kind: boundary
+  source: At 5.76·b the middle still has the velocity of the slot.
+  inputs:
+    supply_velocity: 2 m/s
+    slot_width: 0.1 m
+    distance: 0.576 m
+  expect:
+    results:
+      axis_velocity:
+        value: 2.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-6002-R1
+  title: In the core
+  kind: reject
+  source: 50 mm from a 20 mm slot.
+  inputs:
+    supply_velocity: 2 m/s
+    slot_width: 20 mm
+    distance: 50 mm
+  expect_error: out_of_scope
+- id: N-6002-R2
+  title: No air given
+  kind: reject
+  source: Flow or velocity.
+  inputs:
+    slot_width: 20 mm
+    distance: 5 m
+  expect_error: missing_input
+- id: N-6002-R3
+  title: End velocity too high
+  kind: reject
+  source: The slot blows at 0.2 m/s.
+  inputs:
+    supply_velocity: 0.2 m/s
+    slot_width: 20 mm
+    distance: 5 m
+  expect_error: out_of_scope

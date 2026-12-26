@@ -1,0 +1,15 @@
+---
+/** Stepped conveying pipe with the air speed above it. Slots: vm (least speed), v12, v23, v2 (speeds before the steps and at the end), D1, D2, D3 (bores), p1, p12, p23, p2 (pressures). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 214" role="img" aria-label="Air speed rises along each pipe and drops back to the least speed at each enlargement.">
+  <Defs />
+  <path d="M40 82 Q120 74 165 36" fill="none" stroke="#1f6f8b" stroke-width="2.5" /><path d="M165 36 V82" stroke="#1f6f8b" stroke-width="1" stroke-dasharray="4 3" /><path d="M165 82 Q245 74 290 36" fill="none" stroke="#1f6f8b" stroke-width="2.5" /><path d="M290 36 V82" stroke="#1f6f8b" stroke-width="1" stroke-dasharray="4 3" /><path d="M290 82 Q370 74 415 36" fill="none" stroke="#1f6f8b" stroke-width="2.5" /><path d="M415 36 V82" stroke="#1f6f8b" stroke-width="1" stroke-dasharray="4 3" /><path d="M40 20 V100 H430" fill="none" stroke="#14232b" stroke-width="2" /><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M40 82 H430" /></g>
+  <path d="M40 136 H165 V131 H290 V125 H415 M40 156 H165 V161 H290 V167 H415" stroke="#14232b" stroke-width="2" fill="none" /><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="60" y1="146" x2="110" y2="146" marker-end="url(#ah)" /></g>
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M165 86 V190 M290 86 V190" /></g>
+  <g class="sym"><Sym s={l.vm} x={34} y={87} anchor="end" /><Sym s={l.v12} x={160} y={30} anchor="end" /><Sym s={l.v23} x={285} y={30} anchor="end" /><Sym s={l.v2} x={410} y={30} anchor="end" /><Sym s={l.D1} x={138} y={152} anchor="middle" /><Sym s={l.D2} x={228} y={151} anchor="middle" /><Sym s={l.D3} x={352} y={151} anchor="middle" /><Sym s={l.p1} x={44} y={186} /><Sym s={l.p12} x={165} y={205} anchor="middle" /><Sym s={l.p23} x={290} y={205} anchor="middle" /><Sym s={l.p2} x={415} y={186} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

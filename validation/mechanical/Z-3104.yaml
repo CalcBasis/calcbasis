@@ -1,0 +1,107 @@
+calculation: mechanical/Z-3104
+cases:
+- id: Z-3104-V1
+  title: 600 m belt runs out into a chute for 0.4 t
+  kind: cross_check
+  source: The motion is integrated numerically until the belt stands.
+  inputs:
+    moving_mass: 123115.678256 kg
+    speed: 2.5 m/s
+    retarding_force: 30 kN
+    line_load: 100 kg/m
+    bulk_density: 850 kg/m**3
+    free_mass: 400 kg
+  expect:
+    warnings:
+    - overfills
+    results:
+      coasting_time:
+        value: 10.2596399
+        unit: s
+        rel_tol: 1.0e-06
+      deceleration:
+        value: 0.243673271
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      coasting_distance:
+        value: 12.8245498
+        unit: m
+        rel_tol: 1.0e-06
+      discharged_mass:
+        value: 1282.45498
+        unit: kg
+        rel_tol: 1.0e-06
+      discharged_volume:
+        value: 1.50877057
+        unit: m**3
+        rel_tol: 1.0e-06
+      longest_time:
+        value: 3.2
+        unit: s
+        rel_tol: 1.0e-06
+      braking_force_needed:
+        value: 66.1841236
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-3104-V2
+  title: By power and time
+  kind: cross_check
+  source: 'IS 11592:2000 (Bureau of Indian Standards), equations 55 and 57: the run-out from the shaft power of
+    75 kW, and the force to stop in 60 % of that time.'
+  inputs:
+    moving_mass: 60000 kg
+    speed: 3 m/s
+    retarding_force: 25 kN
+    line_load: 120 kg/m
+    free_mass: 777.6 kg
+  expect:
+    warnings:
+    - overfills
+    results:
+      coasting_time:
+        value: 7.2
+        unit: s
+        rel_tol: 1.0e-06
+      longest_time:
+        value: 4.32
+        unit: s
+        rel_tol: 1.0e-06
+      braking_force_needed:
+        value: 16.6666667
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-3104-B1
+  title: Empty belt
+  kind: boundary
+  source: Nothing runs off.
+  inputs:
+    moving_mass: 20000 kg
+    speed: 2 m/s
+    retarding_force: 10 kN
+    line_load: 0 kg/m
+    free_mass: 100 kg
+  expect:
+    no_warnings: true
+    results:
+      coasting_time:
+        value: 4.0
+        unit: s
+        rel_tol: 1.0e-06
+      coasting_distance:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      discharged_mass:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-06
+- id: Z-3104-R1
+  title: Downhill belt
+  kind: reject
+  source: A belt that drives the motor does not stop by itself.
+  inputs:
+    moving_mass: 20000 kg
+    speed: 2 m/s
+    retarding_force: -5 kN
+    line_load: 100 kg/m
+  expect_error: out_of_scope

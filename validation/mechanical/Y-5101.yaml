@@ -1,0 +1,122 @@
+calculation: mechanical/Y-5101
+cases:
+- id: Y-5101-V1
+  title: Bend over a wide die
+  kind: published
+  source: 'MIT 2.810, homework 4: UTS·L·T²/W = 354 lb for 0.1 × 4 in at 70710 psi over 8 in.'
+  inputs:
+    thickness: 0.1 in
+    bend_length: 4 in
+    tensile_strength: 70710 psi
+    die_opening: 8 in
+    method: radii
+    die_radius: 0 mm
+    punch_radius: 0 mm
+  expect:
+    warnings:
+    - unusual_opening
+    results:
+      force:
+        value: 1.57467045
+        unit: kN
+        rel_tol: 0.002
+- id: Y-5101-V2
+  title: 6 mm plate, 2 m long, chart formula in inches
+  kind: cross_check
+  source: 575·t²/V/12 short tons per inch for 60 000 psi, scaled by the strength.
+  inputs:
+    thickness: 6 mm
+    bend_length: 2000 mm
+    tensile_strength: 450 MPa
+    die_opening: 48 mm
+    press_capacity: 1500 kN
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 1078.125
+        unit: kN
+        rel_tol: 1.0e-06
+      force_per_length:
+        value: 539.0625
+        unit: kN/m
+        rel_tol: 1.0e-06
+      recommended_capacity:
+        value: 1293.75
+        unit: kN
+        rel_tol: 1.0e-06
+      opening_ratio:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_use:
+        value: 0.71875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5101-V3
+  title: Plastic beam
+  kind: cross_check
+  source: The plastic moment is integrated over the section; F = 4·M/V.
+  inputs:
+    thickness: 6 mm
+    bend_length: 2000 mm
+    tensile_strength: 450 MPa
+    die_opening: 48 mm
+    method: beam
+    press_capacity: 600 kN
+  expect:
+    warnings:
+    - press_too_small
+    results:
+      force:
+        value: 675.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_use:
+        value: 1.125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5101-B1
+  title: Die of 6 times the thickness
+  kind: boundary
+  source: The narrowest opening of the charts.
+  inputs:
+    thickness: 6 mm
+    bend_length: 2000 mm
+    tensile_strength: 450 MPa
+    die_opening: 36 mm
+    method: radii
+    die_radius: 3 mm
+    punch_radius: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 1157.14286
+        unit: kN
+        rel_tol: 1.0e-06
+      opening_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5101-R1
+  title: Die too narrow
+  kind: reject
+  source: 3 times the thickness.
+  inputs:
+    thickness: 6 mm
+    bend_length: 2000 mm
+    tensile_strength: 450 MPa
+    die_opening: 18 mm
+  expect_error: out_of_scope
+- id: Y-5101-R2
+  title: Radii with the chart method
+  kind: reject
+  source: The chart formula has no radii.
+  inputs:
+    thickness: 6 mm
+    bend_length: 2000 mm
+    tensile_strength: 450 MPa
+    die_opening: 48 mm
+    punch_radius: 5 mm
+  expect_error: invalid_value

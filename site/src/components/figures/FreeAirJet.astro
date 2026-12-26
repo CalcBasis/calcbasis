@@ -1,0 +1,15 @@
+---
+/** A free air jet from an opening in a wall. Slots: V, v0, A, vx, vr, r, x, X, L, n. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="The jet draws in room air, grows wider and slows down.">
+  <Defs />
+
+  <path d="M60 118 L330 52 V216 L60 150 Z" fill="#dcebf2" /><path d="M50 20 V116 M50 152 V250" stroke="#14232b" stroke-width="8" /><path d="M14 118 H60 M14 150 H60" stroke="#14232b" stroke-width="2" />{l.L && <path d="M440 20 V250" stroke="#14232b" stroke-width="8" />}<path d="M60 134 H424" stroke-dasharray="4 4" fill="none" stroke="#6b7c85" />
+  <path d="M250 60 Q252 110 318 134 Q252 158 250 208 Z" fill="#fff" stroke="#2f6f8f" stroke-width="2" /><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="14" y1="134" x2="44" y2="134" marker-end="url(#ah)" /><line x1="252" y1="134" x2="314" y2="134" marker-end="url(#ah)" /><line x1="252" y1="112" x2="282" y2="112" marker-end="url(#ah)" /><line x1="252" y1="156" x2="282" y2="156" marker-end="url(#ah)" /><line x1="150" y1="40" x2="164" y2="82" marker-end="url(#ah)" /><line x1="150" y1="228" x2="164" y2="188" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="250" y1="212" x2="250" y2="262" stroke-dasharray="4 4" /><line x1="56" y1="254" x2="248" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" />{l.r && <g><line x1="240" y1="112" x2="240" y2="132" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.X && <g><line x1="360" y1="140" x2="360" y2="278" stroke-dasharray="4 4" /><line x1="56" y1="274" x2="358" y2="274" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.L && <g><line x1="56" y1="30" x2="434" y2="30" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.V} x={12} y={108} /><Sym s={l.v0} x={76} y={130} /><Sym s={l.A} x={66} y={176} /><Sym s={l.vx} x={322} y={126} /><Sym s={l.vr} x={288} y={108} /><Sym s={l.r} x={230} y={126} anchor="end" /><Sym s={l.x} x={150} y={248} anchor="middle" /><Sym s={l.X} x={300} y={268} anchor="middle" /><Sym s={l.L} x={250} y={24} anchor="middle" /><Sym s={l.n} x={130} y={214} anchor="middle" /></g>
+</svg>

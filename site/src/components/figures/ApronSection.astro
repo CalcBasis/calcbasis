@@ -1,0 +1,15 @@
+---
+/** Section of an apron conveyor. Slots: B (width), h (depth), hs (skirt height), mG (material per metre). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 232" role="img" aria-label="Material lies on a pan between two upright skirt plates; rollers of two chains carry the pan.">
+  <Defs />
+  <rect x="120" y="92" width="220" height="88" fill="#e3d3b4" stroke="#7a6844" stroke-width="1" /><path d="M118 48 V184 M342 48 V184" stroke="#14232b" stroke-width="4" /><path d="M100 176 V186 H360 V176" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" />
+  <path d="M150 188 V204 M310 188 V204" stroke="#14232b" stroke-width="2" /><circle cx="150" cy="208" r="12" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="310" cy="208" r="12" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><path d="M130 222 H170 M290 222 H330" stroke="#14232b" stroke-width="2" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none">{l.B && <path d="M118 44 V24 M342 44 V24" />}{l.hs && <path d="M346 48 H410 M346 184 H410" />}<path d="M120 92 H60 M112 184 H60" /></g><g stroke="#3a4a52" stroke-width="1" fill="none">{l.B && <line x1="120" y1="30" x2="340" y2="30" marker-start="url(#ah)" marker-end="url(#ah)" />}<line x1="66" y1="92" x2="66" y2="184" marker-start="url(#ah)" marker-end="url(#ah)" />{l.hs && <line x1="402" y1="48" x2="402" y2="184" marker-start="url(#ah)" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.B} x={230} y={24} anchor="middle" /><Sym s={l.h} x={58} y={143} anchor="end" /><Sym s={l.hs} x={409} y={121} /><Sym s={l.mG} x={230} y={142} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

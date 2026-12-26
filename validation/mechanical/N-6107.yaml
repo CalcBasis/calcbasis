@@ -1,0 +1,155 @@
+calculation: mechanical/N-6107
+cases:
+- id: N-6107-V1
+  title: Office with 20 persons and computers
+  kind: hand_calculation
+  source: '40 W: 0.006·3.42·1.1^(5/3) = 0.02405 m³/s each; 60 W: 0.006·3.915·1 = 0.02349 m³/s.'
+  inputs:
+    sources: &id001
+    - number: 20
+      convective_heat: 40 W
+      top_height: 0.7 m
+      virtual_origin: 0.6 m
+    - number: 20
+      convective_heat: 60 W
+      top_height: 0.8 m
+      virtual_origin: 0.6 m
+    clean_height: 1.2 m
+    room_height: 3.2 m
+    floor_area: 100 m**2
+    sensible_load: 4 kW
+    supply_temperature: 19 degC
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 3422.99817
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      specific_flow:
+        value: 34.2299817
+        unit: m**3/(h*m**2)
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 10.6968693
+        unit: 1/h
+        rel_tol: 1.0e-06
+      specific_load:
+        value: 40.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      exhaust_temperature:
+        value: 22.4709887
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-6107-V2
+  title: Sources above the zone do not count
+  kind: hand_calculation
+  source: The lamp at 2 m adds nothing.
+  inputs:
+    sources:
+    - number: 20
+      convective_heat: 40 W
+      top_height: 0.7 m
+      virtual_origin: 0.6 m
+    - number: 5
+      convective_heat: 300 W
+      top_height: 2 m
+      virtual_origin: 0.4 m
+    clean_height: 1.2 m
+    room_height: 3.2 m
+    floor_area: 100 m**2
+    sensible_load: 4 kW
+    supply_temperature: 19 degC
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 1731.77535
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-6107-V3
+  title: Head and feet
+  kind: hand_calculation
+  source: 100/(1 + exp(5.76 − 0.856·3)) = 3.95 %, below 5 %.
+  inputs:
+    sources: *id001
+    clean_height: 1.2 m
+    room_height: 3.2 m
+    floor_area: 100 m**2
+    sensible_load: 4 kW
+    supply_temperature: 19 degC
+    vertical_difference: 3 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      dissatisfied:
+        value: 3.94678893
+        unit: percent
+        rel_tol: 1.0e-06
+- id: N-6107-V4
+  title: Not suited
+  kind: hand_calculation
+  source: 2.6 m high, 130 W/m², 17 °C.
+  inputs:
+    sources: *id001
+    clean_height: 1.2 m
+    room_height: 2.6 m
+    floor_area: 100 m**2
+    sensible_load: 13 kW
+    supply_temperature: 17 degC
+  expect:
+    warnings:
+    - cold_supply
+    - high_load
+    - low_room
+    results:
+      specific_load:
+        value: 130.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-6107-B1
+  title: At the limits of the code
+  kind: boundary
+  source: 120 W/m² and 18 °C are still allowed.
+  inputs:
+    sources: *id001
+    clean_height: 1.2 m
+    room_height: 3.2 m
+    floor_area: 100 m**2
+    sensible_load: 12 kW
+    supply_temperature: 18 degC
+  expect:
+    results:
+      specific_load:
+        value: 120.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-6107-R1
+  title: Zone up to the ceiling
+  kind: reject
+  source: Nothing is left for the used air.
+  inputs:
+    sources: *id001
+    clean_height: 3.2 m
+    room_height: 3.2 m
+    floor_area: 100 m**2
+    sensible_load: 4 kW
+    supply_temperature: 19 degC
+  expect_error: out_of_scope
+- id: N-6107-R2
+  title: No source in the zone
+  kind: reject
+  source: All sources lie above it.
+  inputs:
+    sources:
+    - number: 5
+      convective_heat: 300 W
+      top_height: 2 m
+      virtual_origin: 0.4 m
+    clean_height: 1.2 m
+    room_height: 3.2 m
+    floor_area: 100 m**2
+    sensible_load: 4 kW
+    supply_temperature: 19 degC
+  expect_error: out_of_scope

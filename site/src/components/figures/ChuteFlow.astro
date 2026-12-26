@@ -1,0 +1,16 @@
+---
+/** Straight chute with a sliding layer. Slots: t (slope), L (length), h0, he (depth at both ends), v0, ve (speeds). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 288" role="img" aria-label="Material slides down a straight chute; the layer gets thinner as it speeds up.">
+  <Defs />
+  <path d="M70.0 52.0 L299.8 244.8 L310.7 231.8 Q168.4 105.9 98.3 18.3 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.5" /><path d="M65.4 48.1 L304.4 248.7" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="125.66674799667476" y1="22.99632493157621" x2="152.6983137301795" y2="56.12176008336268" marker-end="url(#ah)" /><line x1="254.25620067056568" y1="162.22546218750105" x2="314.2541809007108" y2="215.18055984866217" marker-end="url(#ah)" /></g>
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M67.4 55.1 L44.3 82.6 M297.2 247.9 L274.1 275.5" /><path d="M299.8 244.8 H189.8" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="48.78800888034421" y1="77.27946662292628" x2="278.60134181603763" y2="270.11574952888805" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="63.87164445504818" y1="46.85769912250768" x2="92.1542992812559" y2="13.151743625272651" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="309.0058662531211" y1="252.54973422220024" x2="319.93325561779227" y2="239.5269786891776" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M215.8 244.8 A84 84 0 0 1 235.5 190.8" /></g>
+  <g class="sym"><Sym s={l.L} x={152.76728598351974} y={190.72036360892977} anchor="middle" /><Sym s={l.h0} x={70.10601377009738} y={20.75918117141374} anchor="end" /><Sym s={l.he} x={327.19742610616044} y={253.53856333477304} /><Sym s={l.v0} x={147.41551295591972} y={28.191632694117224} /><Sym s={l.ve} x={294.1435185978012} y={180.030008476908} /><Sym s={l.t} x={207.81333293569344} y={230.83628290596178} anchor="end" /></g>
+  <g class="note"></g>
+</svg>

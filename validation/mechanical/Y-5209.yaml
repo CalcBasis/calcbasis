@@ -1,0 +1,108 @@
+calculation: mechanical/Y-5209
+cases:
+- id: Y-5209-V1
+  title: Deep drawing steel
+  kind: hand_calculation
+  source: (1.8 + 2·1.4 + 2.2)/4 = 1.7; (1.8 + 2.2 − 2.8)/2 = 0.6.
+  inputs:
+    r_0: 1.8
+    r_45: 1.4
+    r_90: 2.2
+  expect:
+    no_warnings: true
+    results:
+      mean_ratio:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      planar_anisotropy:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      ear_direction:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-06
+      relative_variation:
+        value: 0.352941176
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5209-V2
+  title: Aluminium with ears at 45°
+  kind: hand_calculation
+  source: (0.6 + 1.6 + 0.6)/4 = 0.7; (1.2 − 1.6)/2 = −0.2.
+  inputs:
+    r_0: 0.6
+    r_45: 0.8
+    r_90: 0.6
+  expect:
+    warnings:
+    - poor_drawing
+    results:
+      mean_ratio:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      planar_anisotropy:
+        value: -0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      ear_direction:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-5209-B1
+  title: Isotropic sheet
+  kind: boundary
+  source: 'All ratios 1: no ears and no remark.'
+  inputs:
+    r_0: 1
+    r_45: 1
+    r_90: 1
+  expect:
+    no_warnings: true
+    results:
+      mean_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      planar_anisotropy:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      ear_direction:
+        value: -1.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-5209-V3
+  title: Uneven but free of ears
+  kind: hand_calculation
+  source: '1.2, 1.5 and 1.8: the mean of 0° and 90° equals 45°.'
+  inputs:
+    r_0: 1.2
+    r_45: 1.5
+    r_90: 1.8
+  expect:
+    no_warnings: true
+    results:
+      mean_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      planar_anisotropy:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      ear_direction:
+        value: -1.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-5209-R1
+  title: No strain across
+  kind: reject
+  source: A ratio of zero.
+  inputs:
+    r_0: 0
+    r_45: 1
+    r_90: 1
+  expect_error: out_of_scope

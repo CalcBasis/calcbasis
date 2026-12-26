@@ -1,0 +1,129 @@
+calculation: mechanical/Z-8108
+cases:
+- id: Z-8108-V1
+  title: Three bores for 1500 kg/h from 300 kPa
+  kind: cross_check
+  source: The pressure at which each wider pipe has 14 m/s is found by trial.
+  inputs:
+    air_mass_flow: 1500 kg/h
+    start_pressure: 300 kPa
+    end_pressure: 101.325 kPa
+    least_speed: 14 m/s
+    first_bore: 100 mm
+    second_bore: 125 mm
+    third_bore: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      first_step_pressure:
+        value: 204.078975
+        unit: kPa
+        rel_tol: 1.0e-06
+      second_step_pressure:
+        value: 141.721511
+        unit: kPa
+        rel_tol: 1.0e-06
+      start_speed:
+        value: 14.8807586
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_before_first:
+        value: 21.875
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_before_second:
+        value: 20.16
+        unit: m/s
+        rel_tol: 1.0e-06
+      end_speed:
+        value: 19.5815559
+        unit: m/s
+        rel_tol: 1.0e-06
+      end_speed_one_bore:
+        value: 44.0585007
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-8108-V2
+  title: Two bores
+  kind: hand_calculation
+  source: 'The speed grows with the square of the bore ratio: 14 · 1.25² = 21.875 m/s before the step.'
+  inputs:
+    air_mass_flow: 1500 kg/h
+    start_pressure: 300 kPa
+    end_pressure: 101.325 kPa
+    least_speed: 14 m/s
+    first_bore: 100 mm
+    second_bore: 125 mm
+  expect:
+    no_warnings: true
+    results:
+      speed_before_first:
+        value: 21.875
+        unit: m/s
+        rel_tol: 1.0e-06
+      end_speed:
+        value: 28.1974405
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-8108-B1
+  title: Just enough air
+  kind: boundary
+  source: The air has 14 m/s at the start.
+  inputs:
+    air_mass_flow: 1411.21837558461 kg/h
+    start_pressure: 300 kPa
+    end_pressure: 101.325 kPa
+    least_speed: 14 m/s
+    first_bore: 100 mm
+    second_bore: 125 mm
+  expect:
+    no_warnings: true
+    results:
+      start_speed:
+        value: 14.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      least_air_flow:
+        value: 1411.21838
+        unit: kg/h
+        rel_tol: 1.0e-06
+      first_step_pressure:
+        value: 192.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Z-8108-R1
+  title: Too little air
+  kind: reject
+  source: The first pipe is too slow at the start.
+  inputs:
+    air_mass_flow: 1000 kg/h
+    start_pressure: 300 kPa
+    end_pressure: 101.325 kPa
+    least_speed: 14 m/s
+    first_bore: 100 mm
+    second_bore: 125 mm
+  expect_error: out_of_scope
+- id: Z-8108-R2
+  title: Narrower second pipe
+  kind: reject
+  source: The bores must grow.
+  inputs:
+    air_mass_flow: 1500 kg/h
+    start_pressure: 300 kPa
+    end_pressure: 101.325 kPa
+    least_speed: 14 m/s
+    first_bore: 100 mm
+    second_bore: 80 mm
+  expect_error: invalid_value
+- id: Z-8108-R3
+  title: Second pipe far too wide
+  kind: reject
+  source: 300 mm would be too slow even at the end.
+  inputs:
+    air_mass_flow: 1500 kg/h
+    start_pressure: 300 kPa
+    end_pressure: 101.325 kPa
+    least_speed: 14 m/s
+    first_bore: 100 mm
+    second_bore: 300 mm
+  expect_error: out_of_scope

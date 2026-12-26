@@ -1,0 +1,143 @@
+calculation: mechanical/Y-6005
+cases:
+- id: Y-6005-V1
+  title: Complex part with flash
+  kind: hand_calculation
+  source: 8 to 12 times 100 MPa times 250 cm².
+  inputs:
+    projected_area: 200 cm**2
+    flow_stress: 100 MPa
+    shape: complex_with_flash
+    flash_area: 50 cm**2
+    press_force: 40 MN
+  expect:
+    no_warnings: true
+    results:
+      force_low:
+        value: 20.0
+        unit: MN
+        rel_tol: 1.0e-06
+      force_high:
+        value: 30.0
+        unit: MN
+        rel_tol: 1.0e-06
+      factor_low:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_high:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_area:
+        value: 250.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      press_use:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6005-V2
+  title: Simple upsetting and coining side by side
+  kind: hand_calculation
+  source: 1.25 to 2.5 times 2 MN.
+  inputs:
+    projected_area: 200 cm**2
+    flow_stress: 100 MPa
+    shape: simple_upsetting
+  expect:
+    no_warnings: true
+    results:
+      force_low:
+        value: 2.5
+        unit: MN
+        rel_tol: 1.0e-06
+      force_high:
+        value: 5.0
+        unit: MN
+        rel_tol: 1.0e-06
+- id: Y-6005-V3
+  title: Flashless, press too small
+  kind: hand_calculation
+  source: 5 to 8 times 2 MN on a press of 12.5 MN.
+  inputs:
+    projected_area: 200 cm**2
+    flow_stress: 100 MPa
+    shape: flashless_or_coining
+    press_force: 12.5 MN
+  expect:
+    warnings:
+    - press_too_small
+    results:
+      force_low:
+        value: 10.0
+        unit: MN
+        rel_tol: 1.0e-06
+      force_high:
+        value: 16.0
+        unit: MN
+        rel_tol: 1.0e-06
+      press_use:
+        value: 1.28
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6005-B1
+  title: Own factor at full load
+  kind: boundary
+  source: 6.5·2 MN on a press of 13 MN.
+  inputs:
+    projected_area: 200 cm**2
+    flow_stress: 100 MPa
+    shape: own_factor
+    own_shape_factor: 6.5
+    press_force: 13 MN
+  expect:
+    no_warnings: true
+    results:
+      force_low:
+        value: 13.0
+        unit: MN
+        rel_tol: 1.0e-06
+      force_high:
+        value: 13.0
+        unit: MN
+        rel_tol: 1.0e-06
+      press_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6005-V4
+  title: Flash left out
+  kind: hand_calculation
+  source: The area of the flash is missing.
+  inputs:
+    projected_area: 200 cm**2
+    flow_stress: 100 MPa
+    shape: complex_with_flash
+  expect:
+    warnings:
+    - flash_missing
+    results:
+      force_high:
+        value: 24.0
+        unit: MN
+        rel_tol: 1.0e-06
+- id: Y-6005-R1
+  title: Own factor without a value
+  kind: reject
+  source: The factor is missing.
+  inputs:
+    projected_area: 200 cm**2
+    flow_stress: 100 MPa
+    shape: own_factor
+  expect_error: missing_input
+- id: Y-6005-R2
+  title: Factor for a listed kind
+  kind: reject
+  source: Both cannot hold.
+  inputs:
+    projected_area: 200 cm**2
+    flow_stress: 100 MPa
+    shape: simple_upsetting
+    own_shape_factor: 3
+  expect_error: invalid_value

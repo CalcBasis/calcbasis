@@ -1,0 +1,115 @@
+calculation: mechanical/X-2407
+cases:
+- id: X-2407-V1
+  title: Heavy oil at 150 °C and 0.05 Pa
+  kind: cross_check
+  source: Flow of molecules integrated over the Maxwell distribution of their velocities.
+  inputs:
+    molar_mass: 350 g/mol
+    temperature: 150 degC
+    vapor_pressure: 2 Pa
+    molecule_diameter: 1 nm
+    still_pressure: 0.05 Pa
+    gap: 20 mm
+    evaporation_share: 0.7
+    area: 3 m**2
+  expect:
+    no_warnings: true
+    results:
+      mean_free_path:
+        value: 26.299213
+        unit: mm
+        rel_tol: 1.0e-06
+      path_ratio:
+        value: 1.31496065
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_flux:
+        value: 28.6491881
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-07
+      flux:
+        value: 20.0544317
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-07
+      evaporation_rate:
+        value: 60.1632951
+        unit: kg/h
+        rel_tol: 1.0e-07
+      pressure_for_gap:
+        value: 0.0657480326
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: X-2407-V2
+  title: Water at 20 °C into a vacuum
+  kind: cross_check
+  source: The same integral for a light substance.
+  inputs:
+    molar_mass: 18.015 g/mol
+    temperature: 20 degC
+    vapor_pressure: 2339 Pa
+    molecule_diameter: 0.4 nm
+    still_pressure: 0.01 Pa
+    gap: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      largest_flux:
+        value: 9132.67241
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-07
+      mean_free_path:
+        value: 569.361803
+        unit: mm
+        rel_tol: 1.0e-06
+- id: X-2407-B1
+  title: Pressure too high for a free path
+  kind: boundary
+  source: At 1 Pa the path is shorter than the gap.
+  inputs:
+    molar_mass: 350 g/mol
+    temperature: 150 degC
+    vapor_pressure: 2 Pa
+    molecule_diameter: 1 nm
+    still_pressure: 1 Pa
+    gap: 20 mm
+  expect:
+    warnings:
+    - collisions
+    results:
+      path_ratio:
+        value: 0.0657480326
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2407-B2
+  title: Pressure above the vapour pressure
+  kind: boundary
+  source: Gas in the still blocks the evaporation.
+  inputs:
+    molar_mass: 350 g/mol
+    temperature: 150 degC
+    vapor_pressure: 2 Pa
+    molecule_diameter: 1 nm
+    still_pressure: 5 Pa
+    gap: 20 mm
+  expect:
+    warnings:
+    - collisions
+    - no_drive
+    results:
+      mean_free_path:
+        value: 0.26299213
+        unit: mm
+        rel_tol: 1.0e-06
+- id: X-2407-R1
+  title: Absolute zero
+  kind: reject
+  source: No gas.
+  inputs:
+    molar_mass: 350 g/mol
+    temperature: -273.15 degC
+    vapor_pressure: 2 Pa
+    molecule_diameter: 1 nm
+    still_pressure: 0.05 Pa
+    gap: 20 mm
+  expect_error: invalid_value

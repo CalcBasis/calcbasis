@@ -1,0 +1,125 @@
+calculation: mechanical/N-5110
+cases:
+- id: N-5110-V1
+  title: Coarse and fine filter
+  kind: hand_calculation
+  source: 1 − 0.7·0.2 = 0.86; 150·0.14 = 21 µg/m³; needed 1 − 35/150.
+  inputs:
+    stages:
+    - efficiency: 0.3
+    - efficiency: 0.8
+    outdoor_concentration: 150 ug/m**3
+    allowed_concentration: 35 ug/m**3
+    air_flow: 1000 m**3/h
+    service_time: 2000 h
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 0.86
+        unit: '1'
+        rel_tol: 1.0e-06
+      penetration:
+        value: 0.14
+        unit: '1'
+        rel_tol: 1.0e-06
+      clean_concentration:
+        value: 21.0
+        unit: ug/m**3
+        rel_tol: 1.0e-06
+      needed_efficiency:
+        value: 0.766666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      missing_efficiency:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      dust:
+        value: 258.0
+        unit: g
+        rel_tol: 1.0e-06
+      first_stage_dust:
+        value: 90.0
+        unit: g
+        rel_tol: 1.0e-06
+- id: N-5110-V2
+  title: One stage missing
+  kind: hand_calculation
+  source: 'Behind 50 % are 100 µg/m³: the next stage needs 75 %.'
+  inputs:
+    stages:
+    - efficiency: 0.5
+    outdoor_concentration: 200 ug/m**3
+    allowed_concentration: 25 ug/m**3
+  expect:
+    warnings:
+    - not_clean_enough
+    results:
+      missing_efficiency:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_efficiency:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5110-V3
+  title: Three stages
+  kind: hand_calculation
+  source: 1 − 0.8·0.4·0.05.
+  inputs:
+    stages:
+    - efficiency: 0.2
+    - efficiency: 0.6
+    - efficiency: 0.95
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 0.984
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5110-B1
+  title: Perfect filter
+  kind: boundary
+  source: Nothing passes.
+  inputs:
+    stages:
+    - efficiency: 0.2
+    - efficiency: 1
+    outdoor_concentration: 100 ug/m**3
+    allowed_concentration: 0 ug/m**3
+  expect:
+    results:
+      efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      clean_concentration:
+        value: 0.0
+        unit: ug/m**3
+        abs_tol: 1.0e-09
+      missing_efficiency:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-5110-R1
+  title: Dust without hours
+  kind: reject
+  source: The service time is missing.
+  inputs:
+    stages:
+    - efficiency: 0.5
+    outdoor_concentration: 100 ug/m**3
+    air_flow: 1000 m**3/h
+  expect_error: missing_input
+- id: N-5110-R2
+  title: No concentration
+  kind: reject
+  source: The limit alone says nothing.
+  inputs:
+    stages:
+    - efficiency: 0.5
+    allowed_concentration: 35 ug/m**3
+  expect_error: missing_input

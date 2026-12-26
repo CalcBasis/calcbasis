@@ -1,0 +1,13 @@
+---
+/** Particles of three sizes after the same time: small ones are done, large ones keep a core. Slots: X, Xl, t, dr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 236" role="img" aria-label="After the same time the fine particles are through and the coarse ones are not.">
+  <Defs />
+
+  <g fill="#ecd9b8" stroke="#14232b" stroke-width="2"><circle cx="60" cy="150" r="17" /><circle cx="102" cy="152" r="15" /><circle cx="78" cy="118" r="16" /><circle cx="180" cy="134" r="33" /><circle cx="330" cy="112" r="58" /></g><g fill="#b98a5a" stroke="#14232b" stroke-width="2"><circle cx="180" cy="134" r="11" /><circle cx="330" cy="112" r="36" /></g><path d="M20 172 H430" stroke="#14232b" stroke-width="3" /><g stroke="#2f6f8f" stroke-width="2" fill="none"><path d="M150 206 H300" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Xl} x={330} y={118} anchor="middle" /><Sym s={l.t} x={225} y={226} anchor="middle" /><Sym s={l.X} x={410} y={60} anchor="middle" /></g><g class="note"><text x="80" y="192" text-anchor="middle">fine</text><text x="330" y="192" text-anchor="middle">coarse</text></g>
+</svg>

@@ -1,0 +1,130 @@
+calculation: mechanical/N-4001
+cases:
+- id: N-4001-V1
+  title: Fast fire held by sprinklers after 4 minutes
+  kind: hand_calculation
+  source: 0.044·240² = 2534.4 kW; 70 % of it rises.
+  inputs:
+    growth: fast
+    time: 240 s
+  expect:
+    no_warnings: true
+    results:
+      heat_release:
+        value: 2534.4
+        unit: kW
+        rel_tol: 1.0e-06
+      growing:
+        value: 2534.4
+        unit: kW
+        rel_tol: 1.0e-06
+      convective:
+        value: 1774.08
+        unit: kW
+        rel_tol: 1.0e-06
+      time_to_design:
+        value: 240.0
+        unit: s
+        rel_tol: 1.0e-06
+      growth_time:
+        value: 154.845965
+        unit: s
+        rel_tol: 1.0e-06
+- id: N-4001-V2
+  title: Shop with sprinklers
+  kind: hand_calculation
+  source: 3 MW of table 4.6.7 against 0.044·120² = 634 kW.
+  inputs:
+    growth: fast
+    time: 120 s
+    building: shop_exhibition
+    sprinklers: 'yes'
+    clear_height: 5 m
+  expect:
+    no_warnings: true
+    results:
+      heat_release:
+        value: 3000.0
+        unit: kW
+        rel_tol: 1.0e-06
+      steady_minimum:
+        value: 3000.0
+        unit: kW
+        rel_tol: 1.0e-06
+      growing:
+        value: 633.6
+        unit: kW
+        rel_tol: 1.0e-06
+      time_to_design:
+        value: 261.116484
+        unit: s
+        rel_tol: 1.0e-06
+- id: N-4001-V3
+  title: Growth times of the US report
+  kind: published
+  source: 'Table 2 of NISTIR 5516: a fast fire reaches 1055 kW after 150 s, with 0.04689 kW/s².'
+  inputs:
+    growth: own
+    growth_factor: 0.04689
+    time: 150 s
+  expect:
+    no_warnings: true
+    results:
+      heat_release:
+        value: 1055.0
+        unit: kW
+        rel_tol: 0.001
+      growth_time:
+        value: 150.0
+        unit: s
+        rel_tol: 0.001
+- id: N-4001-B1
+  title: Clear height of 8 m
+  kind: boundary
+  source: Sprinklers still count at 8 m.
+  inputs:
+    building: warehouse
+    sprinklers: 'yes'
+    clear_height: 8 m
+  expect:
+    results:
+      heat_release:
+        value: 4000.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-4001-P1
+  title: High hall with ordinary sprinklers
+  kind: hand_calculation
+  source: Above 8 m the value without sprinklers.
+  inputs:
+    building: factory
+    sprinklers: 'yes'
+    clear_height: 9 m
+  expect:
+    warnings:
+    - sprinklers_too_high
+    results:
+      heat_release:
+        value: 8000.0
+        unit: kW
+        rel_tol: 1.0e-06
+      convective:
+        value: 5600.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-4001-R1
+  title: Neither time nor building
+  kind: reject
+  source: The size of the fire is open.
+  inputs:
+    growth: slow
+  expect_error: missing_input
+- id: N-4001-R2
+  title: Class and own factor
+  kind: reject
+  source: Only one can hold.
+  inputs:
+    growth: slow
+    growth_factor: 0.02
+    time: 100 s
+  expect_error: out_of_scope

@@ -86,15 +86,15 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,200** in total: 4,525 open source, 675 closed source in the hosted service |
-| **Verification cases** | **31,863**: 2,234 from published literature, 12,526 hand calculations, 2,159 cross-checks, 6,653 boundary and 8,291 reject cases |
+| **Calculations** | **5,453** in total: 4,778 open source, 675 closed source in the hosted service |
+| **Verification cases** | **32,967**: 2,338 from published literature, 12,570 hand calculations, 2,551 cross-checks, 6,880 boundary and 8,628 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Twenty-one areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Twenty-two areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -582,7 +582,7 @@ complete circuits follow.
 </details>
 
 <details>
-<summary><b>🧪 Process vessel sizing</b> · 96 open, 9 hosted, more being added</summary>
+<summary><b>🧪 Process vessel sizing</b> · 102 open, 9 hosted, more being added</summary>
 
 <br>
 
@@ -595,8 +595,8 @@ complete circuits follow.
 | [Cyclones](https://calcbasis.com/calculations/mechanical/cyclones/) | 4 | – |
 | [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 6 | – |
 | [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 8 | – |
-| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 8 | 1 |
-| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 7 | 1 |
+| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 12 | 1 |
+| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 9 | 1 |
 | [Distillation and absorption stages](https://calcbasis.com/calculations/mechanical/distillation-absorption/) | 4 | – |
 | [Settling, centrifuges and filters](https://calcbasis.com/calculations/mechanical/settling-filtration/) | 6 | – |
 
@@ -650,22 +650,68 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>⚗️ Chemical reactors</b> · 29 open, more being added</summary>
+<summary><b>🗼 Distillation and absorption</b> · 37 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 9 |
+| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 12 |
+| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 6 |
+| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 5 |
+| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 5 |
+
+Vapour-liquid equilibrium: Antoine constants, vapour pressure from two or three boiling points, activity coefficients
+by Margules, van Laar and Wilson, binary azeotropes, bubble and dew points, flashes with and without heat, Henry's
+law. Distillation: balances and feed condition, batch columns with constant or rising reflux, simple and molecular
+distillation, live steam, the products of an existing column, the split of a feed with many components, solvent swaps,
+pressure swing, steam distillation. Absorption: the loop of absorber and stripper, recirculated liquid, solvent
+losses, forms of the mass transfer coefficient, transfer units from a column test, the Hatta number and the
+enhancement factor. Amine circulation, lean and rich exchanger and reboiler duty, saturation of flue gas, air
+stripping of water, condenser and reboiler duties, column pressure from the coolant, vapour recompression, the least
+work of a separation and tests at total reflux. Tray and packing hydraulics are listed under process vessel sizing.
+
+</details>
+
+<details>
+<summary><b>⚗️ Chemical reactors</b> · 116 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Stoichiometry of reactors](https://calcbasis.com/calculations/mechanical/reaction-stoichiometry/) | 6 |
-| [Reaction rates and space velocity](https://calcbasis.com/calculations/mechanical/reaction-kinetics/) | 5 |
-| [Ideal reactors](https://calcbasis.com/calculations/mechanical/ideal-reactors/) | 11 |
-| [Residence time and real reactors](https://calcbasis.com/calculations/mechanical/residence-time/) | 7 |
+| [Reaction rates and space velocity](https://calcbasis.com/calculations/mechanical/reaction-kinetics/) | 12 |
+| [Reaction heat and equilibrium](https://calcbasis.com/calculations/mechanical/reaction-heat/) | 11 |
+| [Ideal reactors](https://calcbasis.com/calculations/mechanical/ideal-reactors/) | 17 |
+| [Heat and temperature of reactors](https://calcbasis.com/calculations/mechanical/reactor-heat/) | 14 |
+| [Residence time and real reactors](https://calcbasis.com/calculations/mechanical/residence-time/) | 8 |
+| [Catalyst particles and beds](https://calcbasis.com/calculations/mechanical/catalyst-particles/) | 11 |
+| [Reaction safety](https://calcbasis.com/calculations/mechanical/reaction-safety/) | 11 |
+| [Reactors for waste gas and water](https://calcbasis.com/calculations/mechanical/treatment-reactors/) | 8 |
+| [Gas-solid and slurry reactors](https://calcbasis.com/calculations/mechanical/multiphase-reactors/) | 6 |
+| [Polymerization](https://calcbasis.com/calculations/mechanical/polymer-reactors/) | 7 |
+| [Electrochemical reactors](https://calcbasis.com/calculations/mechanical/electrochemical-reactors/) | 5 |
 
 Stoichiometry: conversion, yield and selectivity, limiting reactant, composition with change of volume, several
-reactions at once, recycle with purge, raw material for a yearly output. Rates: Arrhenius equation, half-life,
-approach to equilibrium, space velocity. Reactors: batch, semi-batch, stirred tanks alone and in series, plug flow
-also for gases that swell, sizes from measured rates, tubes, packed beds with pressure drop, series reactions. Real
-reactors: tracer tests with a pulse or a step, residence time distribution, tanks in series, axial dispersion.
+reactions at once, recycle with purge, raw material for a yearly output. Heat and equilibrium: heat of reaction and
+equilibrium constants from the NASA gas data, adiabatic temperature rise, equilibrium conversion, water-gas shift.
+Rates: Arrhenius equation, order from tests with one or several reactants, units of rate constants, half-life,
+adsorption on a catalyst, loss of activity, approach to equilibrium, space velocity. Reactors: batch and its best time,
+semi-batch, stirred tanks alone and in series with their best sizes, start-up, plug flow also for gases that swell,
+laminar flow, recycle, sizes from measured rates, tubes, packed beds with pressure drop, series and parallel reactions.
+Temperature: cooling duty, adiabatic and cooled reactors, several steady states and their stability, beds with cooling
+or cold gas in between, best temperature, dosing limited by the cooling, reflux and loop cooling, scale-up. Real
+reactors: tracer tests with a pulse or a step, residence time distribution, tanks in series, axial dispersion, bypass
+and dead zones. Catalyst particles: effective diffusivity, Thiele modulus and effectiveness factor, apparent activation
+energy, Weisz-Prater and Mears criteria, mass transfer, proportions of a bed, coke burn-off. Solids and slurries:
+shrinking core and shrinking particle, mixed sizes, bubbles in fluidized beds, slurry reactors, hydrogenation. Safety:
+highest temperature after loss of cooling, time to maximum rate, severity grades and hazard classes, critical
+temperature and size by Semenov and Frank-Kamenetskii, phi factor, time left to act, quench and quench tank. Waste gas
+and water: SCR and SNCR against NOx, thermal and catalytic incinerators, explosive limit of waste gas, disinfection
+contact time. Polymers: Carothers equation, gel point, radical polymerization, initiator half-life, copolymer
+composition, heat. Electrolysis: law of Faraday, limiting current, recirculated tank, cell voltage, size of a plant.
 
 </details>
 
@@ -742,21 +788,41 @@ length of a field of boreholes for a ground source heat pump; the solar absorpta
 </details>
 
 <details>
-<summary><b>💨 Heating, ventilation and air conditioning</b> · 18 open, more being added</summary>
+<summary><b>💨 Heating, ventilation and air conditioning</b> · 107 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Thermal comfort and heat stress](https://calcbasis.com/calculations/mechanical/thermal-comfort/) | 8 |
-| [Air conditioning processes](https://calcbasis.com/calculations/mechanical/air-conditioning-processes/) | 3 |
+| [Heating and cooling loads of buildings](https://calcbasis.com/calculations/mechanical/building-loads/) | 11 |
+| [Ventilation and indoor air](https://calcbasis.com/calculations/mechanical/ventilation/) | 15 |
+| [Room air distribution and ducts](https://calcbasis.com/calculations/mechanical/room-air-distribution/) | 18 |
+| [Smoke control in buildings](https://calcbasis.com/calculations/mechanical/smoke-control/) | 30 |
+| [Air conditioning processes](https://calcbasis.com/calculations/mechanical/air-conditioning-processes/) | 11 |
+| [Radiators and radiant surfaces](https://calcbasis.com/calculations/mechanical/heating-cooling-terminals/) | 7 |
 | [Cooling towers](https://calcbasis.com/calculations/mechanical/cooling-towers/) | 7 |
 
 Comfort: PMV and PPD, draughts, floors, layers of air and radiant asymmetry after ISO 7730, mean radiant and operative
-temperature, adaptive comfort of buildings without cooling, wet bulb globe temperature, heat index. Air conditioning:
-supply air for the loads of a room, dew point and bypass factor of cooling coils, systems with return air, fresh air
-and reheat. Cooling towers: range and approach, Merkel number, least air flow, fill height, cold water at other weather,
-load or fan speed, evaporation, cycles of concentration, blowdown and make-up water.
+temperature, adaptive comfort of buildings without cooling, wet bulb globe temperature, heat index. Loads after
+GB 50736: hours of the summer design day, degree days, heating load of a room, cold air through gaps, cooling load of
+walls, windows, people, lights and machines, sum of the rooms hour by hour, fresh air, leaking air and coil load with
+bypass. Ventilation: fresh
+air, carbon dioxide and pollutants in rooms, general ventilation, air and heat balance of workshops, warm air rising,
+wind and both together, emergency air change, refrigeration plant rooms, equipment rooms, garages, kitchens, clean rooms
+and air leakage tests. Smoke control after GB 51251: design fire, smoke plumes in rooms, under balconies and from
+windows, clear height, exhaust of zones, corridors and atria, inlets, natural vents, make-up air, shared systems, supply
+air of escape stairs and lobbies, and the push at their doors. After reports of NBS and NIST: flames and virtual origin,
+temperature of the plume, filling time and exhaust of atria, hot air under the roof, air against smoke, leakage of gaps and
+walls, stack effect, pressure of a fire room, stairs, smoke zones, purging and moving lifts; garages after GB 50067. Air
+distribution: round, slot, cold and attached jets, side wall outlets, diffusers, draught temperature and ADPI,
+ventilation effectiveness, displacement and underfloor supply, return grilles, cold downdraught, thermal plumes, and the
+velocity and leakage of ducts. Air conditioning: supply air for the loads of a room, dew point and bypass factor of cooling
+coils, systems with return air, fresh air and reheat, winter heating and humidifying, evaporative cooling, filters in
+series, condensate traps, heat recovery from exhaust air, dedicated outdoor air and specific fan power. Radiators and
+radiant surfaces: heat output, size and flow of radiators, surface temperature, heat, pipe loops and dew point of floor
+heating and radiant cooling. Cooling towers: range and approach, Merkel number, least air flow, fill height, cold water
+at other weather, load or fan speed, evaporation, cycles of concentration, blowdown and make-up water.
 
 </details>
 
@@ -848,15 +914,16 @@ compression from test data or in small steps with an equation of state, and the 
 
 Masonry to the Chinese code GB 50003, Eurocode 6 and the Indian code IS 1905: design strengths with their factors, the
 scheme of a building, slenderness, members under central, eccentric and local load, shear and bending, lintels,
-cantilevers and canopies, reinforced blockwork, walls under wind and basement walls. Timber to the Chinese code GB 50005,
-Eurocode 5, the Indian code IS 883 and the American standards NDS, SDPWS and FDS: design strengths with load duration, moisture and size, beams, ties, columns, purlins, box and spaced
-columns, notches and deflection, joints with steps, nails, screws, bolts, dowels, staples and truss plates, light timber floors, roofs and
-shear walls, cross-laminated timber, vibration, fire and earthquake.
+cantilevers and canopies, reinforced blockwork, walls under wind and basement walls. Timber to the Chinese code GB
+50005, Eurocode 5, the Indian code IS 883 and the American standards NDS, SDPWS and FDS: design strengths with load
+duration, moisture and size, beams, ties, columns, purlins, box and spaced columns, notches and deflection, joints
+with steps, nails, screws, bolts, dowels, staples and truss plates, light timber floors, roofs and shear walls,
+cross-laminated timber, vibration, fire and earthquake.
 
 </details>
 
 <details>
-<summary><b>🛠️ Machining and manufacturing</b> · 25 open, more being added</summary>
+<summary><b>🛠️ Machining and manufacturing</b> · 114 open, more being added</summary>
 
 <br>
 
@@ -864,33 +931,71 @@ shear walls, cross-laminated timber, vibration, fire and earthquake.
 | --- | ---: |
 | [Cutting speed, force and power](https://calcbasis.com/calculations/mechanical/cutting-basics/) | 10 |
 | [Tool life and cutting economics](https://calcbasis.com/calculations/mechanical/tool-life/) | 5 |
-| [Turning and boring](https://calcbasis.com/calculations/mechanical/turning-boring/) | 6 |
-| [Milling](https://calcbasis.com/calculations/mechanical/milling/) | 4 |
+| [Turning and boring](https://calcbasis.com/calculations/mechanical/turning-boring/) | 7 |
+| [Milling](https://calcbasis.com/calculations/mechanical/milling/) | 7 |
+| [Drilling, tapping and threading](https://calcbasis.com/calculations/mechanical/drilling-threading/) | 9 |
+| [Gear cutting, broaching and sawing](https://calcbasis.com/calculations/mechanical/gear-cutting-sawing/) | 4 |
+| [Grinding](https://calcbasis.com/calculations/mechanical/grinding/) | 6 |
+| [Spark, electrochemical, jet and laser cutting](https://calcbasis.com/calculations/mechanical/nontraditional-machining/) | 6 |
+| [Machine tools, locating and clamping](https://calcbasis.com/calculations/mechanical/machine-tools-fixtures/) | 12 |
+| [Blanking, punching and shearing](https://calcbasis.com/calculations/mechanical/blanking-punching/) | 9 |
+| [Sheet metal bending](https://calcbasis.com/calculations/mechanical/sheet-bending/) | 6 |
+| [Deep drawing and hole flanging](https://calcbasis.com/calculations/mechanical/deep-drawing/) | 7 |
+| [Sheet metal strain and forming limits](https://calcbasis.com/calculations/mechanical/sheet-strain-limits/) | 4 |
+| [Plate rolling and tube bending](https://calcbasis.com/calculations/mechanical/plate-rolling-tube-bending/) | 5 |
+| [Forging and upsetting](https://calcbasis.com/calculations/mechanical/forging/) | 7 |
+| [Rolling, extrusion and wire drawing](https://calcbasis.com/calculations/mechanical/rolling-extrusion-drawing/) | 6 |
+| [Powder metallurgy](https://calcbasis.com/calculations/mechanical/powder-metallurgy/) | 4 |
 
 Spindle speed, feed and removal rate, torque and power against the limits of a spindle. Chip ratio and shear angle,
 Merchant's circle, cutting force from shear strength or hardness and from the specific cutting force. Cutting
 temperature, Taylor tool life from tests, the cheapest and the fastest cutting speed, tool cost per piece. Turning:
 three forces, time with several passes, facing at constant surface speed, bending of the work, the tool holder and the
-boring bar. Milling: chip thinning, power and torque, ball nose cutters and scallop height.
+boring bar, tapers. Milling: chip thinning, power and torque, time, ball nose cutters, scallop height, deflection of end
+mills. Drilling torque, thrust and time, tap drills, thread infeed, measurement over wires. Broaching, sawing, hobbing
+and dividing heads. Grinding: chip thickness, time, power, bursting speed. Spark erosion, electrochemical machining,
+water jets, laser cutting and profile cutting. Tool tip stiffness, chatter limit, feed axis torque, locating errors,
+clamping force of chucks and fixtures. Blanking and shearing force, clearance, strip layout, punch strength. Press brake
+force, K-factor, flat length, springback, minimum bend radius. Blank size, force and number of draws in deep drawing,
+hole flanging, forming limits, three-roll plate bending, tube bending. Upsetting and die forging force, hammer blows, flat
+rolling, extrusion, wire drawing. Powder compaction, sintering shrinkage, porosity.
 
 </details>
 
 <details>
-<summary><b>⛏️ Conveyors</b> · 13 open, more being added</summary>
+<summary><b>⛏️ Conveyors</b> · 86 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Bulk flow and conveyor capacity planning](https://calcbasis.com/calculations/mechanical/bulk-handling-basics/) | 2 |
+| [Bulk flow and conveyor capacity planning](https://calcbasis.com/calculations/mechanical/bulk-handling-basics/) | 3 |
 | [Belt conveyor capacity, resistance and power](https://calcbasis.com/calculations/mechanical/belt-conveyor-power/) | 9 |
 | [Belt conveyor tensions](https://calcbasis.com/calculations/mechanical/belt-conveyor-tension/) | 1 |
-| [Belt conveyor parts and transfer points](https://calcbasis.com/calculations/mechanical/belt-conveyor-parts/) | 1 |
+| [Belt conveyor starting, stopping and vertical curves](https://calcbasis.com/calculations/mechanical/belt-conveyor-motion/) | 9 |
+| [Belt conveyor parts and transfer points](https://calcbasis.com/calculations/mechanical/belt-conveyor-parts/) | 10 |
+| [Screw conveyors](https://calcbasis.com/calculations/mechanical/screw-conveyors/) | 5 |
+| [Flight conveyors, apron conveyors and bucket elevators](https://calcbasis.com/calculations/mechanical/chain-conveyors-elevators/) | 8 |
+| [Roller conveyors](https://calcbasis.com/calculations/mechanical/roller-conveyors/) | 7 |
+| [Modular belts and flat top chains](https://calcbasis.com/calculations/mechanical/modular-belts-chains/) | 5 |
+| [Flow and handling of unit loads](https://calcbasis.com/calculations/mechanical/unit-load-flow/) | 9 |
+| [Chutes and stockpiles](https://calcbasis.com/calculations/mechanical/chutes-stockpiles/) | 6 |
+| [Vibrating conveyors and feeders](https://calcbasis.com/calculations/mechanical/vibrating-conveyors-feeders/) | 8 |
+| [Pneumatic conveying](https://calcbasis.com/calculations/mechanical/pneumatic-conveying/) | 6 |
 
 Flow, load per metre and transit time of bulk material, the design flow from the yearly tonnage. Belt conveyors: cross
 section and capacity of flat and troughed belts, belt width for a flow and lump size, highest belt speed, resistance and
 drive force after the method of ISO 5048, loading point, pulleys, tilted idlers, skirts and cleaners, motor power uphill
-and downhill, belt tensions against slip and sag, belt strength, and the discharge trajectory.
+and downhill, belt tensions against slip and sag, belt strength, and the discharge trajectory. Moving masses, starting and
+coasting times, brakes and holdbacks, grip of the material, vertical curves, transitions, idler loads and take-up weights.
+Screw conveyors: capacity, flight blanks, sag and thermal growth. Flight and apron conveyors: capacity, lump size, chain
+pull. Bucket elevators: capacity, tension, power, holdback and discharge.
+Roller conveyors and unit loads: roller spacing and bending, gravity slopes, bends, throughput, gaps, merging, sorting,
+accumulation, transfers and stops.
+Chutes, stockpiles and feeders: sliding speed in a chute, corner lines, blocking, size and live capacity of piles, vibrating
+conveyors, rotary valves, belt feeders and the load of a hopper on them. Pneumatic conveying: air flow, saltation speed,
+pressure drop, stepped pipes and blow tanks. Modular plastic belts and flat top chains: pull, strength, shafts, sag and
+curves. Belt parts: idler speed, impact of lumps, pulley face and pressure, splices, belt rolls and belt length.
 
 </details>
 
@@ -1026,7 +1131,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,525 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,778 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

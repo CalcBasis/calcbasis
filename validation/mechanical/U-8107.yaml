@@ -1,0 +1,185 @@
+calculation: mechanical/U-8107
+cases:
+- id: U-8107-V1
+  title: Constant release by dosing
+  kind: hand_calculation
+  source: '100 kW over 10000 kJ/K: 0.6 K/min, 40 K in 66.67 min.'
+  inputs:
+    heat_rate: 20 W/kg
+    reference_temperature: 80 degC
+    mass: 5000 kg
+    specific_heat: 2 kJ/(kg*K)
+    limit_temperature: 120 degC
+  expect:
+    no_warnings: true
+    results:
+      start_heat:
+        value: 100.0
+        unit: kW
+        rel_tol: 1.0e-06
+      start_rise:
+        value: 0.6
+        unit: delta_degC/min
+        rel_tol: 1.0e-06
+      limit_rise:
+        value: 0.6
+        unit: delta_degC/min
+        rel_tol: 1.0e-06
+      time:
+        value: 66.6666667
+        unit: min
+        rel_tol: 1.0e-06
+      time_linear:
+        value: 66.6666667
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-8107-V2
+  title: Release that grows with the temperature
+  kind: cross_check
+  source: Differential equation solved step by step (scipy).
+  inputs:
+    heat_rate: 20 W/kg
+    reference_temperature: 80 degC
+    mass: 5000 kg
+    specific_heat: 2 kJ/(kg*K)
+    limit_temperature: 120 degC
+    activation_energy: 90 kJ/mol
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 19.458729
+        unit: min
+        rel_tol: 1.0e-06
+      start_rise:
+        value: 0.6
+        unit: delta_degC/min
+        rel_tol: 1.0e-06
+      limit_rise:
+        value: 13.5679559
+        unit: delta_degC/min
+        rel_tol: 1.0e-06
+      time_linear:
+        value: 66.6666667
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-8107-V3
+  title: With vessel, stirrer and a remaining cooling
+  kind: cross_check
+  source: Same method; 800 W/K to 20 °C.
+  inputs:
+    heat_rate: 20 W/kg
+    reference_temperature: 80 degC
+    mass: 5000 kg
+    specific_heat: 2 kJ/(kg*K)
+    limit_temperature: 120 degC
+    activation_energy: 90 kJ/mol
+    remaining_cooling: 800 W/K
+    coolant_temperature: 20 degC
+    extra_power: 5 kW
+    vessel_heat: 1500 kJ/K
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 30.2643971
+        unit: min
+        rel_tol: 1.0e-06
+      start_heat:
+        value: 57.0
+        unit: kW
+        rel_tol: 1.0e-06
+      start_rise:
+        value: 0.297391304
+        unit: delta_degC/min
+        rel_tol: 1.0e-06
+      limit_rise:
+        value: 11.4069182
+        unit: delta_degC/min
+        rel_tol: 1.0e-06
+- id: U-8107-B1
+  title: Held by the remaining cooling
+  kind: boundary
+  source: '100 kW = 1250 W/K·(t − 20): 100 °C.'
+  inputs:
+    heat_rate: 20 W/kg
+    reference_temperature: 80 degC
+    mass: 5000 kg
+    specific_heat: 2 kJ/(kg*K)
+    limit_temperature: 120 degC
+    remaining_cooling: 1250 W/K
+    coolant_temperature: 20 degC
+  expect:
+    warnings:
+    - holds
+    results:
+      steady_temperature:
+        value: 100.0
+        unit: degC
+        rel_tol: 1.0e-06
+      start_heat:
+        value: 25.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-8107-B2
+  title: No warming at all
+  kind: boundary
+  source: The cooling still takes away 120 kW.
+  inputs:
+    heat_rate: 20 W/kg
+    reference_temperature: 80 degC
+    mass: 5000 kg
+    specific_heat: 2 kJ/(kg*K)
+    limit_temperature: 120 degC
+    remaining_cooling: 2000 W/K
+    coolant_temperature: 20 degC
+  expect:
+    warnings:
+    - holds
+    results:
+      start_heat:
+        value: -20.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-8107-B3
+  title: Few minutes left
+  kind: boundary
+  source: Ten times the release.
+  inputs:
+    heat_rate: 200 W/kg
+    reference_temperature: 80 degC
+    mass: 5000 kg
+    specific_heat: 2 kJ/(kg*K)
+    limit_temperature: 120 degC
+    activation_energy: 90 kJ/mol
+  expect:
+    warnings:
+    - short
+    results:
+      time:
+        value: 1.9458729
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-8107-R1
+  title: Limit below the start
+  kind: reject
+  source: 70 °C after 80 °C.
+  inputs:
+    heat_rate: 20 W/kg
+    reference_temperature: 80 degC
+    mass: 5000 kg
+    specific_heat: 2 kJ/(kg*K)
+    limit_temperature: 70 degC
+  expect_error: out_of_scope
+- id: U-8107-R2
+  title: Cooling without its temperature
+  kind: reject
+  source: It is needed.
+  inputs:
+    heat_rate: 20 W/kg
+    reference_temperature: 80 degC
+    mass: 5000 kg
+    specific_heat: 2 kJ/(kg*K)
+    limit_temperature: 120 degC
+    remaining_cooling: 500 W/K
+  expect_error: missing_input

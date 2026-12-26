@@ -1,0 +1,13 @@
+---
+/** Equilibrium conversion against temperature, and the straight line of an insulated reactor. They meet at the end point. Slots: t0, te, X, Xi, dt. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="The reaction heats the mixture until its line meets the equilibrium curve.">
+  <Defs />
+
+  <path d="M80 30 V204 H440" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M80.0 45.1 L85.8 45.3 L91.7 45.5 L97.5 45.8 L103.3 46.0 L109.2 46.4 L115.0 46.7 L120.8 47.2 L126.7 47.7 L132.5 48.3 L138.3 48.9 L144.2 49.7 L150.0 50.6 L155.8 51.6 L161.7 52.7 L167.5 54.1 L173.3 55.6 L179.2 57.3 L185.0 59.3 L190.8 61.5 L196.7 63.9 L202.5 66.7 L208.3 69.8 L214.2 73.2 L220.0 76.9 L225.8 81.0 L231.7 85.5 L237.5 90.2 L243.3 95.3 L249.2 100.7 L255.0 106.3 L260.8 112.1 L266.7 118.0 L272.5 124.0 L278.3 130.0 L284.2 135.9 L290.0 141.7 L295.8 147.3 L301.7 152.7 L307.5 157.8 L313.3 162.5 L319.2 167.0 L325.0 171.1 L330.8 174.8 L336.7 178.2 L342.5 181.3 L348.3 184.1 L354.2 186.5 L360.0 188.7 L365.8 190.7 L371.7 192.4 L377.5 193.9 L383.3 195.3 L389.2 196.4 L395.0 197.4 L400.8 198.3 L406.7 199.1 L412.5 199.7 L418.3 200.3 L424.2 200.8 L430.0 201.3" stroke="#2f6f8f" stroke-width="2.5" fill="none" /><path d="M122.0 204 L254.8 106.1" stroke="#b93a0a" stroke-width="2.5" fill="none" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="254.78877539970304" y1="204" x2="254.78877539970304" y2="106.0912255117397" stroke-dasharray="4 4" /><line x1="80" y1="106.0912255117397" x2="254.78877539970304" y2="106.0912255117397" stroke-dasharray="4 4" /><line x1="122" y1="204" x2="122" y2="47.26914997024846" stroke-dasharray="4 4" /></g><circle cx="254.8" cy="106.1" r="5" fill="#14232b" />
+  <g class="sym"><Sym s={l.t0} x={122} y={224} anchor="middle" /><Sym s={l.te} x={254.78877539970304} y={224} anchor="middle" /><Sym s={l.X} x={72} y={111.0912255117397} anchor="end" /><Sym s={l.Xi} x={130} y={82} /><Sym s={l.dt} x={230} y={186} anchor="middle" /></g><g class="note"><text x="88" y="24" text-anchor="start">conversion</text><text x="372" y="150" text-anchor="start">equilibrium</text><text x="440" y="242" text-anchor="end">temperature</text></g>
+</svg>

@@ -1,0 +1,16 @@
+---
+/** An abrasive water jet cutting a plate. Slots: p (pressure), do (orifice), ma (abrasive flow), vj (jet speed), vf (traverse speed), h (depth of cut), w (kerf width). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Water passes a small orifice, picks up abrasive in a mixing tube and cuts into the plate below.">
+  <Defs />
+  <path d="M176 20 V66 H194 M224 20 V66 H206" fill="none" stroke="#14232b" stroke-width="2" /><path d="M177 20 H223 V65 H177 Z" fill="#cfe3ee" />
+  <path d="M176 66 H194 V74 H176 Z M206 66 H224 V74 H206 Z" fill="#14232b" /><path d="M176 74 V104 L190 118 V160 H210 V118 L224 104 V74" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M176 92 L120 62 M176 80 L132 56" stroke="#14232b" stroke-width="2" fill="none" />
+  <path d="M196 66 H204 V160 L206 242 H194 L196 160 Z" fill="#2f6f8f" /><path d="M40 178 H188 V244 H212 V178 H420 V262 H40 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="250" y1="140" x2="320" y2="140" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="90" y1="40" x2="140" y2="68" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M212 244 H380" stroke-dasharray="4 4" /><line x1="360" y1="180" x2="360" y2="242" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M206 70 H262 M170 214 V214" /><line x1="160" y1="214" x2="187" y2="214" marker-end="url(#ah)" /><line x1="240" y1="214" x2="213" y2="214" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.p} x={236} y={40} /><Sym s={l.do} x={266} y={75} /><Sym s={l.ma} x={84} y={44} anchor="end" /><Sym s={l.vj} x={182} y={142} anchor="end" /><Sym s={l.vf} x={285} y={130} anchor="middle" /><Sym s={l.h} x={352} y={216} anchor="end" /><Sym s={l.w} x={154} y={219} anchor="end" /></g>
+  <g class="note"><text x="74" y="246">plate</text></g>
+</svg>

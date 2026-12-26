@@ -1,0 +1,102 @@
+calculation: mechanical/Z-6507
+cases:
+- id: Z-6507-V1
+  title: 600 mm pulley at 2 m/s
+  kind: cross_check
+  source: The line of the resultant force on a grain at 20 deg is followed to the vertical through the shaft.
+  inputs:
+    head_diameter: 600 mm
+    projection: 150 mm
+    speed: 2 m/s
+  expect:
+    no_warnings: true
+    results:
+      pole_distance:
+        value: 220.649625
+        unit: mm
+        rel_tol: 1.0e-06
+      discharge_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_speed:
+        value: 63.6619772
+        unit: rpm
+        rel_tol: 1.0e-06
+      belt_speed:
+        value: 2.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      critical_speed:
+        value: 48.8333014
+        unit: rpm
+        rel_tol: 1.0e-06
+      critical_belt_speed:
+        value: 1.53414341
+        unit: m/s
+        rel_tol: 1.0e-06
+      force_ratio:
+        value: 1.69952702
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_speed:
+        value: 3.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-6507-V2
+  title: 600 mm sprocket at 30 rpm
+  kind: cross_check
+  source: The pole lies almost 1 m above the shaft, far outside the wheel.
+  inputs:
+    head_diameter: 600 mm
+    projection: 150 mm
+    head_speed: 30 rpm
+  expect:
+    no_warnings: true
+    results:
+      pole_distance:
+        value: 993.621386
+        unit: mm
+        rel_tol: 1.0e-06
+      discharge_mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      belt_speed:
+        value: 0.942477796
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-6507-B1
+  title: Pole on the circle of the buckets
+  kind: boundary
+  source: At the speed where weight and centrifugal force balance in the middle of the bucket, the discharge is
+    mixed.
+  inputs:
+    head_diameter: 600 mm
+    projection: 150 mm
+    speed: 1.53414340920267 m/s
+  expect:
+    no_warnings: true
+    results:
+      pole_distance:
+        value: 375.0
+        unit: mm
+        rel_tol: 1.0e-06
+      discharge_mode:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-6507-R1
+  title: Two speeds
+  kind: reject
+  source: Only one of them can be given.
+  inputs:
+    head_diameter: 600 mm
+    projection: 150 mm
+    speed: 2 m/s
+    head_speed: 60 rpm
+  expect_error: invalid_value

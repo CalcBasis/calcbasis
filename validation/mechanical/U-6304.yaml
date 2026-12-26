@@ -1,0 +1,111 @@
+calculation: mechanical/U-6304
+cases:
+- id: U-6304-V1
+  title: Time for conversion 0.9
+  kind: cross_check
+  source: Both resistances integrated over the diameter with scipy.
+  inputs:
+    diameter: 50 um
+    solid_concentration: 20000 mol/m**3
+    fluid_concentration: 100 mol/m**3
+    diffusivity: 1e-5 cm**2/s
+    reaction_constant: 5e-5 m/s
+    conversion: 0.9
+  expect:
+    no_warnings: true
+    results:
+      time_result:
+        value: 1.71031491
+        unit: min
+        rel_tol: 1.0e-06
+      complete_time:
+        value: 2.70833333
+        unit: min
+        rel_tol: 1.0e-06
+      diffusion_time:
+        value: 1.04166667
+        unit: min
+        rel_tol: 1.0e-06
+      reaction_time:
+        value: 1.66666667
+        unit: min
+        rel_tol: 1.0e-06
+      diameter_left:
+        value: 23.2079442
+        unit: um
+        rel_tol: 1.0e-06
+- id: U-6304-V2
+  title: Conversion after a time, two moles of solid
+  kind: cross_check
+  source: The time was worked out by the integral for conversion 0.6.
+  inputs:
+    diameter: 50 um
+    solid_concentration: 20000 mol/m**3
+    fluid_concentration: 100 mol/m**3
+    diffusivity: 1e-5 cm**2/s
+    reaction_constant: 5e-5 m/s
+    solid_moles: 2
+    time: 0.4574095818312995 min
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_left:
+        value: 36.840315
+        unit: um
+        rel_tol: 1.0e-06
+- id: U-6304-B1
+  title: Longer than needed
+  kind: boundary
+  source: Nothing is left.
+  inputs:
+    diameter: 50 um
+    solid_concentration: 20000 mol/m**3
+    fluid_concentration: 100 mol/m**3
+    diffusivity: 1e-5 cm**2/s
+    reaction_constant: 5e-5 m/s
+    time: 10 h
+  expect:
+    warnings:
+    - gone
+    results:
+      conversion_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_left:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-09
+- id: U-6304-B2
+  title: Coarse particle
+  kind: boundary
+  source: The film at rest is no longer right.
+  inputs:
+    solid_concentration: 20000 mol/m**3
+    fluid_concentration: 100 mol/m**3
+    diffusivity: 1e-5 cm**2/s
+    reaction_constant: 5e-5 m/s
+    diameter: 500 um
+    conversion: 1
+  expect:
+    warnings:
+    - coarse
+    results:
+      time_result:
+        value: 120.833333
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-6304-R1
+  title: No resistance
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    diameter: 50 um
+    solid_concentration: 20000 mol/m**3
+    fluid_concentration: 100 mol/m**3
+    conversion: 0.5
+  expect_error: missing_input

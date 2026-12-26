@@ -1,0 +1,84 @@
+calculation: mechanical/Y-4101
+cases:
+- id: Y-4101-V1
+  title: 90° block, depth from the axis
+  kind: hand_calculation
+  source: 0.05/(2·sin 45°) = 0.035355 mm.
+  inputs:
+    diameter: 50 mm
+    diameter_tolerance: 0.05 mm
+    dimension_from: axis
+    allowed_error: 0.05 mm
+  expect:
+    no_warnings: true
+    results:
+      locating_error:
+        value: 0.0353553391
+        unit: mm
+        rel_tol: 1.0e-06
+      top_shift:
+        value: 0.0603553391
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_shift:
+        value: 0.0103553391
+        unit: mm
+        rel_tol: 1.0e-06
+      axis_height:
+        value: 35.3553391
+        unit: mm
+        rel_tol: 1.0e-06
+      error_use:
+        value: 0.707106781
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4101-V2
+  title: 120° block, depth from the top line
+  kind: cross_check
+  source: The top line of the largest and the smallest shaft is found from their contact with the faces.
+  inputs:
+    diameter: 40 mm
+    diameter_tolerance: 0.1 mm
+    included_angle: 120 deg
+    dimension_from: top
+    allowed_error: 0.1 mm
+  expect:
+    warnings:
+    - error_too_large
+    results:
+      locating_error:
+        value: 0.107735027
+        unit: mm
+        rel_tol: 1.0e-08
+      error_use:
+        value: 1.07735027
+        unit: '1'
+        rel_tol: 1.0e-08
+- id: Y-4101-B1
+  title: No tolerance
+  kind: boundary
+  source: A single size has no locating error.
+  inputs:
+    diameter: 50 mm
+    diameter_tolerance: 0 mm
+    dimension_from: bottom
+  expect:
+    no_warnings: true
+    results:
+      locating_error:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      axis_shift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-4101-R1
+  title: Tolerance as large as the shaft
+  kind: reject
+  source: Wrong unit.
+  inputs:
+    diameter: 5 mm
+    diameter_tolerance: 5 mm
+    dimension_from: axis
+  expect_error: out_of_scope

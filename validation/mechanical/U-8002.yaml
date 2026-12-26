@@ -1,0 +1,126 @@
+calculation: mechanical/U-8002
+cases:
+- id: U-8002-V1
+  title: Dosed reactor with 20 % accumulated
+  kind: hand_calculation
+  source: 80 + 0.2·120/0.9 = 106.67 °C.
+  inputs:
+    process_temperature: 80 degC
+    adiabatic_rise: 120 delta_degC
+    accumulation: 0.2
+    mass_ratio: 0.9
+    decomposition_rise: 250 delta_degC
+    technical_limit: 110 degC
+    decomposition_limit: 130 degC
+  expect:
+    no_warnings: true
+    results:
+      highest_temperature:
+        value: 106.666667
+        unit: degC
+        rel_tol: 1.0e-06
+      rise:
+        value: 26.6666667
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      final_temperature:
+        value: 356.666667
+        unit: degC
+        rel_tol: 1.0e-06
+      technical_margin:
+        value: 3.33333333
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      decomposition_margin:
+        value: 23.3333333
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      allowed_accumulation:
+        value: 0.225
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8002-V2
+  title: Batch at its start from the heat of reaction
+  kind: hand_calculation
+  source: 250/2 = 125 K; 60 + 125 = 185 °C.
+  inputs:
+    process_temperature: 60 degC
+    reaction_heat: 250 kJ/kg
+    specific_heat: 2 kJ/(kg*K)
+    decomposition_limit: 140 degC
+  expect:
+    warnings:
+    - decomposition_margin
+    results:
+      highest_temperature:
+        value: 185.0
+        unit: degC
+        rel_tol: 1.0e-06
+      rise_used:
+        value: 125.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      decomposition_margin:
+        value: -45.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      allowed_accumulation:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8002-V3
+  title: Stirred tank at 95 % conversion
+  kind: hand_calculation
+  source: 150 + 0.05·200 = 160 °C.
+  inputs:
+    process_temperature: 150 degC
+    adiabatic_rise: 200 delta_degC
+    accumulation: 0.05
+  expect:
+    no_warnings: true
+    results:
+      highest_temperature:
+        value: 160.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-8002-B1
+  title: Nothing left to react
+  kind: boundary
+  source: No rise.
+  inputs:
+    process_temperature: 80 degC
+    adiabatic_rise: 120 delta_degC
+    accumulation: 0
+    technical_limit: 80 degC
+  expect:
+    results:
+      highest_temperature:
+        value: 80.0
+        unit: degC
+        rel_tol: 1.0e-06
+      technical_margin:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      allowed_accumulation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-8002-R1
+  title: Heat without heat capacity
+  kind: reject
+  source: The rise cannot be found.
+  inputs:
+    process_temperature: 60 degC
+    reaction_heat: 250 kJ/kg
+  expect_error: missing_input
+- id: U-8002-R2
+  title: Rise given twice
+  kind: reject
+  source: Exactly one is wanted.
+  inputs:
+    process_temperature: 60 degC
+    reaction_heat: 250 kJ/kg
+    specific_heat: 2 kJ/(kg*K)
+    adiabatic_rise: 125 delta_degC
+  expect_error: invalid_value

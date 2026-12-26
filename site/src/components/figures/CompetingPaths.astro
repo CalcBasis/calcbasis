@@ -1,0 +1,13 @@
+---
+/** One reactant can turn into the wanted product or into a by-product. Slots: ca, cb, kd, ku, s, y. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 230" role="img" aria-label="Concentration and temperature decide which way is the faster one.">
+  <Defs />
+
+  <circle cx="90" cy="90" r="24" fill="#8fb9cf" stroke="#14232b" stroke-width="2" /><circle cx="90" cy="150" r="24" fill="#e8c48f" stroke="#14232b" stroke-width="2" /><circle cx="370" cy="66" r="28" fill="#a9c98f" stroke="#14232b" stroke-width="2" /><circle cx="370" cy="176" r="20" fill="#eaa58c" stroke="#14232b" stroke-width="2" /><path d="M126 108 C200 90 240 70 326 67" stroke="#5b8c3e" stroke-width="7" fill="none" /><path d="M324 56 L342 67 L324 78 Z" fill="#5b8c3e" /><path d="M126 132 C200 150 250 172 332 175" stroke="#b93a0a" stroke-width="3" fill="none" marker-end="url(#af)" />
+  <g class="sym"><Sym s={l.ca} x={90} y={95} anchor="middle" /><Sym s={l.cb} x={90} y={155} anchor="middle" /><Sym s={l.kd} x={222} y={66} anchor="middle" /><Sym s={l.ku} x={222} y={188} anchor="middle" /><Sym s={l.s} x={250} y={124} anchor="middle" /><Sym s={l.y} x={370} y={30} anchor="middle" /></g><g class="note"><text x="410" y="70" text-anchor="start">wanted</text><text x="370" y="214" text-anchor="middle">by-product</text></g>
+</svg>

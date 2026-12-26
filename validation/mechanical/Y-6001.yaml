@@ -1,0 +1,166 @@
+calculation: mechanical/Y-6001
+cases:
+- id: Y-6001-V1
+  title: Billet of the NPTEL example
+  kind: cross_check
+  source: Data of the example; its diameter of 51.97 mm is wrong, constant volume gives 36.74 mm. The work is the
+    force integrated over the stroke.
+  inputs:
+    diameter: 30 mm
+    height: 60 mm
+    final_height: 40 mm
+    strength_coefficient: 300 MPa
+    hardening_exponent: 0.2
+    friction: 0.1
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 275.300145
+        unit: kN
+        rel_tol: 1.0e-06
+      work:
+        value: 3.69039723
+        unit: kJ
+        rel_tol: 1.0e-06
+      final_diameter:
+        value: 36.7423461
+        unit: mm
+        rel_tol: 1.0e-06
+      strain:
+        value: 0.405465108
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_stress:
+        value: 250.444762
+        unit: MPa
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.03674235
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6001-V2
+  title: Hot upsetting to a flat disc
+  kind: cross_check
+  source: 100 MPa without hardening, 100 mm to 20 mm.
+  inputs:
+    diameter: 80 mm
+    height: 100 mm
+    final_height: 20 mm
+    strength_coefficient: 100 MPa
+    friction: 0.3
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 5210.80298
+        unit: kN
+        rel_tol: 1.0e-06
+      work:
+        value: 113.649234
+        unit: kJ
+        rel_tol: 1.0e-06
+      final_diameter:
+        value: 178.885438
+        unit: mm
+        rel_tol: 1.0e-06
+      strain:
+        value: 1.60943791
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 2.07331263
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6001-B1
+  title: No friction, no hardening
+  kind: boundary
+  source: The work is volume times stress times strain.
+  inputs:
+    diameter: 50 mm
+    height: 50 mm
+    final_height: 25 mm
+    strength_coefficient: 200 MPa
+    friction: 0
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 785.398163
+        unit: kN
+        rel_tol: 1.0e-06
+      work:
+        value: 13.6099131
+        unit: kJ
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6001-V3
+  title: Slender bar
+  kind: cross_check
+  source: 3.5 diameters high.
+  inputs:
+    diameter: 30 mm
+    height: 105 mm
+    final_height: 90 mm
+    strength_coefficient: 300 MPa
+    hardening_exponent: 0.2
+    friction: 0.1
+  expect:
+    warnings:
+    - buckling
+    results:
+      force:
+        value: 172.663074
+        unit: kN
+        rel_tol: 1.0e-06
+      work:
+        value: 1.99343499
+        unit: kJ
+        rel_tol: 1.0e-06
+      final_diameter:
+        value: 32.4037035
+        unit: mm
+        rel_tol: 1.0e-06
+      strain:
+        value: 0.15415068
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_stress:
+        value: 206.400309
+        unit: MPa
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.01440165
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 3.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6001-R1
+  title: Growing height
+  kind: reject
+  source: 40 mm to 60 mm.
+  inputs:
+    diameter: 30 mm
+    height: 40 mm
+    final_height: 60 mm
+    strength_coefficient: 300 MPa
+    hardening_exponent: 0.2
+    friction: 0.1
+  expect_error: out_of_scope

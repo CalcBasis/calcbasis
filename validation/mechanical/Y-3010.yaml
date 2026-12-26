@@ -1,0 +1,99 @@
+calculation: mechanical/Y-3010
+cases:
+- id: Y-3010-V1
+  title: Wheel of 400 mm at 35 m/s
+  kind: cross_check
+  source: The equation of the rotating disc is solved numerically with free edges.
+  inputs:
+    wheel_diameter: 400 mm
+    bore_diameter: 127 mm
+    density: 2300 kg/m**3
+    wheel_speed: 35 m/s
+    tensile_strength: 12 MPa
+    marked_speed: 35 m/s
+  expect:
+    no_warnings: true
+    results:
+      bore_stress:
+        value: 2.31080432
+        unit: MPa
+        rel_tol: 1.0e-05
+      radial_stress:
+        value: 0.524963644
+        unit: MPa
+        rel_tol: 1.0e-05
+      rim_stress:
+        value: 0.790717288
+        unit: MPa
+        rel_tol: 1.0e-05
+      spindle_speed:
+        value: 1671.1269
+        unit: rpm
+        rel_tol: 1.0e-06
+      stress_reserve:
+        value: 5.19299704
+        unit: '1'
+        rel_tol: 1.0e-05
+      speed_reserve:
+        value: 2.27881483
+        unit: '1'
+        rel_tol: 1.0e-05
+      burst_speed:
+        value: 79.7585191
+        unit: m/s
+        rel_tol: 1.0e-05
+- id: Y-3010-V2
+  title: Far too fast
+  kind: hand_calculation
+  source: 80 m/s on a wheel for 50 m/s with 10 MPa.
+  inputs:
+    wheel_diameter: 250 mm
+    bore_diameter: 50 mm
+    density: 2000 kg/m**3
+    wheel_speed: 80 m/s
+    tensile_strength: 10 MPa
+    marked_speed: 50 m/s
+  expect:
+    warnings:
+    - wheel_too_fast
+    - wheel_bursts
+    results:
+      bore_stress:
+        value: 10.3424
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_reserve:
+        value: 0.966893564
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-3010-B1
+  title: Thin ring
+  kind: boundary
+  source: With the bore close to the rim the stress is ρ·v² everywhere, here for a ratio of 0.9999.
+  inputs:
+    wheel_diameter: 100 mm
+    bore_diameter: 99.99 mm
+    density: 2500 kg/m**3
+    wheel_speed: 40 m/s
+    poisson_ratio: 0.25
+  expect:
+    no_warnings: true
+    results:
+      bore_stress:
+        value: 4.0
+        unit: MPa
+        rel_tol: 0.0003
+      rim_stress:
+        value: 4.0
+        unit: MPa
+        rel_tol: 0.0003
+- id: Y-3010-R1
+  title: Bore as wide as the wheel
+  kind: reject
+  source: Nothing is left.
+  inputs:
+    wheel_diameter: 100 mm
+    bore_diameter: 100 mm
+    density: 2500 kg/m**3
+    wheel_speed: 40 m/s
+  expect_error: out_of_scope

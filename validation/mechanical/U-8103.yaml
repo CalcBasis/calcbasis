@@ -1,0 +1,96 @@
+calculation: mechanical/U-8103
+cases:
+- id: U-8103-V1
+  title: Titanium bomb with 5 g
+  kind: hand_calculation
+  source: φ = 1 + 15·0.42/(5·2) = 1.63; rise 80·1.63 = 130.4 K.
+  inputs:
+    sample_mass: 5 g
+    sample_heat: 2 kJ/(kg*K)
+    container_mass: 15 g
+    container_heat: 0.42 kJ/(kg*K)
+    measured_rise: 80 delta_degC
+    onset: 120 degC
+    measured_rate: 0.02 delta_degC/min
+    measured_time: 20 h
+    activation_energy: 120 kJ/mol
+  expect:
+    no_warnings: true
+    results:
+      phi:
+        value: 1.63
+        unit: '1'
+        rel_tol: 1.0e-06
+      rise:
+        value: 130.4
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      reaction_heat:
+        value: 260.8
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      final_temperature:
+        value: 250.4
+        unit: degC
+        rel_tol: 1.0e-06
+      rate:
+        value: 0.0326
+        unit: delta_degC/min
+        rel_tol: 1.0e-06
+      heat_rate:
+        value: 1.08666667
+        unit: W/kg
+        rel_tol: 1.0e-06
+      time:
+        value: 12.2699387
+        unit: h
+        rel_tol: 1.0e-06
+      onset_corrected:
+        value: 114.836273
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-8103-V2
+  title: Onset at the same self-heat rate
+  kind: cross_check
+  source: Temperature at which φ times the rate constant equals that at 120 °C, found with scipy.
+  inputs:
+    sample_mass: 5 g
+    sample_heat: 2 kJ/(kg*K)
+    container_mass: 15 g
+    container_heat: 0.42 kJ/(kg*K)
+    onset: 120 degC
+    activation_energy: 120 kJ/mol
+  expect:
+    no_warnings: true
+    results:
+      onset_corrected:
+        value: 114.836273
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-8103-B1
+  title: Heavy container
+  kind: boundary
+  source: φ = 1 + 40·0.5/10 = 3.
+  inputs:
+    sample_mass: 5 g
+    sample_heat: 2 kJ/(kg*K)
+    container_mass: 40 g
+  expect:
+    warnings:
+    - high_inertia
+    results:
+      phi:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8103-R1
+  title: Onset missing
+  kind: reject
+  source: The corrected onset needs the measured one.
+  inputs:
+    sample_mass: 5 g
+    sample_heat: 2 kJ/(kg*K)
+    container_mass: 15 g
+    container_heat: 0.42 kJ/(kg*K)
+    activation_energy: 120 kJ/mol
+  expect_error: missing_input

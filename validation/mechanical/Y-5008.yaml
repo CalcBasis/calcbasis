@@ -1,0 +1,117 @@
+calculation: mechanical/Y-5008
+cases:
+- id: Y-5008-V1
+  title: Bridge by the rule, small pitch
+  kind: hand_calculation
+  source: 1.25·2 = 2.5 mm, pitch 52.5 mm, width 85 mm; a 2 m strip gives floor(1997.5/52.5) = 38 parts.
+  inputs:
+    feed_size: 50 mm
+    cross_size: 80 mm
+    thickness: 2 mm
+    part_area: 3200 mm**2
+    strip_length: 2000 mm
+  expect:
+    no_warnings: true
+    results:
+      used_bridge:
+        value: 2.5
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch:
+        value: 52.5
+        unit: mm
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 85.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_use:
+        value: 0.717086835
+        unit: '1'
+        rel_tol: 1.0e-06
+      parts:
+        value: 38.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strip_use:
+        value: 0.715294118
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_scrap:
+        value: 2.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5008-V2
+  title: Part turned, own edge bridge
+  kind: cross_check
+  source: The parts are laid on the strip one by one.
+  inputs:
+    feed_size: 80 mm
+    cross_size: 50 mm
+    thickness: 2 mm
+    part_area: 3200 mm**2
+    edge_bridge: 4 mm
+    strip_length: 1000 mm
+  expect:
+    no_warnings: true
+    results:
+      used_bridge:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch:
+        value: 83.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 58.0
+        unit: mm
+        rel_tol: 1.0e-06
+      parts:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_scrap:
+        value: 82.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5008-B1
+  title: Pitch of 64 mm
+  kind: boundary
+  source: 'The larger bridge starts here: 61.5 mm and 2.5 mm would give just 64 mm.'
+  inputs:
+    feed_size: 61.5 mm
+    cross_size: 80 mm
+    thickness: 2 mm
+    part_area: 3200 mm**2
+  expect:
+    no_warnings: true
+    results:
+      used_bridge:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch:
+        value: 64.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5008-R1
+  title: Thin sheet without a bridge
+  kind: reject
+  source: The rule holds above 0.8 mm.
+  inputs:
+    feed_size: 50 mm
+    cross_size: 80 mm
+    thickness: 0.5 mm
+    part_area: 3200 mm**2
+  expect_error: out_of_scope
+- id: Y-5008-R2
+  title: Part larger than its rectangle
+  kind: reject
+  source: 5000 mm² in 50 × 80 mm.
+  inputs:
+    feed_size: 50 mm
+    cross_size: 80 mm
+    thickness: 2 mm
+    part_area: 5000 mm**2
+  expect_error: out_of_scope

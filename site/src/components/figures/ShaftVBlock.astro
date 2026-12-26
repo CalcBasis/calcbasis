@@ -1,0 +1,16 @@
+---
+/** A shaft in a V-block. Slots: d (diameter), al (angle of the V), H (height of the axis over the point of the V). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A round shaft lies in a V-shaped block. A smaller shaft sinks deeper, so its axis moves down.">
+  <Defs />
+  <path d="M60 99.7 H100 L200 199.7 L300 99.7 H340 V262 H60 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><circle cx="200" cy="112" r="62" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  <circle cx="200" cy="129.0" r="50" fill="none" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="6 4" />
+  <path d="M200 24 V256 M116 112 H284" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M284 112 H410 M200 199.7 H410" /><line x1="398" y1="114" x2="398" y2="197.68124086713192" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="155.98000000000002" y1="156.01999999999998" x2="244.01999999999998" y2="67.98" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M176.0 175.6 L177.2 174.4 L178.6 173.3 L180.0 172.2 L181.5 171.2 L183.0 170.2 L184.6 169.4 L186.2 168.6 L187.8 167.9 L189.5 167.3 L191.2 166.8 L192.9 166.4 L194.7 166.1 L196.4 165.9 L198.2 165.7 L200.0 165.7 L201.8 165.7 L203.6 165.9 L205.3 166.1 L207.1 166.4 L208.8 166.8 L210.5 167.3 L212.2 167.9 L213.8 168.6 L215.4 169.4 L217.0 170.2 L218.5 171.2 L220.0 172.2 L221.4 173.3 L222.8 174.4 L224.0 175.6" /></g>
+  <g class="sym"><Sym s={l.d} x={252.01999999999998} y={63.980000000000004} /><Sym s={l.al} x={212} y={159.68124086713192} /><Sym s={l.H} x={406} y={161.84062043356596} /></g>
+  <g class="note"><text x="96" y="30" text-anchor="middle">smallest shaft dashed</text></g>
+</svg>

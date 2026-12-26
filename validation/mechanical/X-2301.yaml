@@ -1,0 +1,139 @@
+calculation: mechanical/X-2301
+cases:
+- id: X-2301-V1
+  title: Azeotrope moves from 0.80 to 0.65
+  kind: cross_check
+  source: Four balances solved as linear equations for both places of the feed; the smaller recycle is kept.
+  inputs:
+    feed_flow: 100 kmol/h
+    feed: 0.5
+    azeotrope_1: 0.8
+    azeotrope_2: 0.65
+    product_a: 0.995
+    product_b: 0.005
+    approach: 0.01
+  expect:
+    no_warnings: true
+    results:
+      flow_a:
+        value: 50.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      flow_b:
+        value: 50.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      from_upper:
+        value: 128.846154
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      from_lower:
+        value: 78.8461538
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      upper_composition:
+        value: 0.79
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_composition:
+        value: 0.66
+        unit: '1'
+        rel_tol: 1.0e-06
+      recycle_ratio:
+        value: 2.07692308
+        unit: '1'
+        rel_tol: 1.0e-06
+      feed_pressure:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2301-V2
+  title: Feed rich in A
+  kind: cross_check
+  source: The feed now goes to the other column.
+  inputs:
+    feed_flow: 100 kmol/h
+    feed: 0.9
+    azeotrope_1: 0.8
+    azeotrope_2: 0.65
+    product_a: 0.995
+    product_b: 0.005
+    approach: 0.01
+  expect:
+    no_warnings: true
+    results:
+      flow_a:
+        value: 90.4040404
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      from_upper:
+        value: 48.3488733
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      from_lower:
+        value: 57.9448329
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      feed_pressure:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2301-B1
+  title: Hardly any shift
+  kind: boundary
+  source: The recycle is many times the feed.
+  inputs:
+    feed_flow: 100 kmol/h
+    feed: 0.5
+    azeotrope_1: 0.71
+    azeotrope_2: 0.68
+    product_a: 0.995
+    product_b: 0.005
+    approach: 0.01
+  expect:
+    warnings:
+    - large_recycle
+    results:
+      recycle_ratio:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2301-R1
+  title: No shift
+  kind: reject
+  source: Both columns stop at the same composition.
+  inputs:
+    feed_flow: 100 kmol/h
+    feed: 0.5
+    azeotrope_1: 0.8
+    azeotrope_2: 0.79
+    product_a: 0.995
+    product_b: 0.005
+    approach: 0.01
+  expect_error: out_of_scope
+- id: X-2301-R2
+  title: Product inside the azeotrope
+  kind: reject
+  source: The upper column cannot pass 0.79.
+  inputs:
+    feed_flow: 100 kmol/h
+    feed: 0.5
+    azeotrope_1: 0.8
+    azeotrope_2: 0.65
+    product_a: 0.75
+    product_b: 0.005
+    approach: 0.01
+  expect_error: invalid_value
+- id: X-2301-R3
+  title: Feed purer than the product
+  kind: reject
+  source: Nothing is to be done.
+  inputs:
+    feed_flow: 100 kmol/h
+    feed: 0.999
+    azeotrope_1: 0.8
+    azeotrope_2: 0.65
+    product_a: 0.995
+    product_b: 0.005
+    approach: 0.01
+  expect_error: invalid_value

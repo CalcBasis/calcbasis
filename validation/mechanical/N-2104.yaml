@@ -1,0 +1,138 @@
+calculation: mechanical/N-2104
+cases:
+- id: N-2104-V1
+  title: Internal gains of a published room
+  kind: published
+  source: 'Question 10 of NPTEL lecture 35: 4 persons with 90 W and 40 W, 33 W/m² of light on 18 m², appliances of 600 W
+    and 300 W: 360, 594 and 600 W, latent 460 W.'
+  inputs:
+    persons: 4
+    person_sensible: 90 W
+    person_latent: 40 W
+    lighting: 594 W
+    machines:
+    - power: 600 W
+      correction: 1
+      load_factor: 1
+      latent: 300 W
+    floor_area: 18 m**2
+  expect:
+    no_warnings: true
+    results:
+      person_load:
+        value: 360.0
+        unit: W
+        rel_tol: 1.0e-06
+      lighting_load:
+        value: 594.0
+        unit: W
+        rel_tol: 1.0e-06
+      machine_load:
+        value: 600.0
+        unit: W
+        rel_tol: 1.0e-06
+      sensible:
+        value: 1554.0
+        unit: W
+        rel_tol: 1.0e-06
+      latent:
+        value: 460.0
+        unit: W
+        rel_tol: 1.0e-06
+      total:
+        value: 2014.0
+        unit: W
+        rel_tol: 1.0e-06
+      moisture:
+        value: 0.662135146
+        unit: kg/h
+        rel_tol: 1.0e-06
+      sensible_factor:
+        value: 0.771598808
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: 111.888889
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2104-V2
+  title: Shop with factors
+  kind: hand_calculation
+  source: 40·0.89·63·0.8; 3000·0.9·0.85; 2000·0.5·0.9.
+  inputs:
+    persons: 40
+    group_factor: 0.89
+    person_factor: 0.8
+    person_sensible: 63 W
+    person_latent: 118 W
+    lighting: 3 kW
+    lighting_correction: 0.9
+    lighting_factor: 0.85
+    machines:
+    - power: 2000 W
+      correction: 0.5
+      load_factor: 0.9
+      latent: 0 W
+  expect:
+    no_warnings: true
+    results:
+      person_load:
+        value: 1794.24
+        unit: W
+        rel_tol: 1.0e-06
+      lighting_load:
+        value: 2295.0
+        unit: W
+        rel_tol: 1.0e-06
+      machine_load:
+        value: 900.0
+        unit: W
+        rel_tol: 1.0e-06
+      latent:
+        value: 4200.8
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2104-V3
+  title: Wet floor
+  kind: hand_calculation
+  source: 3.6 kg/h take 2501 W.
+  inputs:
+    other_moisture: 3.6 kg/h
+  expect:
+    no_warnings: true
+    results:
+      latent:
+        value: 2501.0
+        unit: W
+        rel_tol: 1.0e-06
+      moisture:
+        value: 3.6
+        unit: kg/h
+        rel_tol: 1.0e-06
+      sensible_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-2104-B1
+  title: Empty room at night
+  kind: boundary
+  source: Nothing gives off heat.
+  inputs:
+    floor_area: 20 m**2
+  expect:
+    results:
+      total:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      load_per_area:
+        value: 0.0
+        unit: W/m**2
+        abs_tol: 1.0e-09
+- id: N-2104-R1
+  title: Persons without heat
+  kind: reject
+  source: It depends on the work.
+  inputs:
+    persons: 4
+  expect_error: missing_input

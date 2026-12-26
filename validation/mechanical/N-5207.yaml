@@ -1,0 +1,126 @@
+calculation: mechanical/N-5207
+cases:
+- id: N-5207-V1
+  title: Office with chilled ceiling
+  kind: cross_check
+  source: Balance of the moisture, dew point from PsychroLib.
+  inputs:
+    room_temperature: 26 degC
+    room_relative_humidity: 0.55
+    outdoor_temperature: 34 degC
+    outdoor_relative_humidity: 0.6
+    moisture_load: 5 kg/h
+    air_flow: 1000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 0.321794197
+        unit: kg/s
+        rel_tol: 0.001
+      supply_humidity:
+        value: 0.00724886434
+        unit: '1'
+        rel_tol: 0.002
+      supply_dew_point:
+        value: 9.24636974
+        unit: degC
+        rel_tol: 0.003
+      coil_temperature:
+        value: 9.24636974
+        unit: degC
+        rel_tol: 0.003
+      coil_load:
+        value: 18.8450824
+        unit: kW
+        rel_tol: 0.003
+      condensate:
+        value: 15.0561318
+        unit: kg/h
+        rel_tol: 0.002
+      sensible_cooling:
+        value: 5.49625756
+        unit: kW
+        rel_tol: 0.003
+- id: N-5207-V2
+  title: Coil outlet at 95 %
+  kind: cross_check
+  source: The air is a little warmer.
+  inputs:
+    room_temperature: 26 degC
+    room_relative_humidity: 0.55
+    outdoor_temperature: 34 degC
+    outdoor_relative_humidity: 0.6
+    moisture_load: 5 kg/h
+    air_flow: 1000 m**3/h
+    outlet_relative_humidity: 0.95
+  expect:
+    no_warnings: true
+    results:
+      coil_temperature:
+        value: 10.0096853
+        unit: degC
+        rel_tol: 0.003
+      supply_dew_point:
+        value: 9.24636974
+        unit: degC
+        rel_tol: 0.003
+- id: N-5207-V3
+  title: Twice the air
+  kind: cross_check
+  source: Half the difference of humidity.
+  inputs:
+    room_temperature: 26 degC
+    room_relative_humidity: 0.55
+    outdoor_temperature: 34 degC
+    outdoor_relative_humidity: 0.6
+    moisture_load: 5 kg/h
+    air_flow: 2000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      supply_humidity:
+        value: 0.0094069034
+        unit: '1'
+        rel_tol: 0.002
+- id: N-5207-B1
+  title: Hardly any moisture
+  kind: boundary
+  source: The supply air has the dew point of the room.
+  inputs:
+    room_temperature: 26 degC
+    room_relative_humidity: 0.55
+    outdoor_temperature: 34 degC
+    outdoor_relative_humidity: 0.6
+    moisture_load: 0.000001 kg/h
+    air_flow: 1000 m**3/h
+  expect:
+    results:
+      supply_dew_point:
+        value: 16.2672112
+        unit: degC
+        rel_tol: 0.002
+- id: N-5207-R1
+  title: Too much moisture
+  kind: reject
+  source: Even dry air is not enough.
+  inputs:
+    room_temperature: 26 degC
+    room_relative_humidity: 0.55
+    outdoor_temperature: 34 degC
+    outdoor_relative_humidity: 0.6
+    moisture_load: 50 kg/h
+    air_flow: 1000 m**3/h
+  expect_error: out_of_scope
+- id: N-5207-R2
+  title: Dry weather
+  kind: reject
+  source: The outdoor air is dry enough.
+  inputs:
+    room_temperature: 26 degC
+    room_relative_humidity: 0.55
+    outdoor_temperature: 20 degC
+    outdoor_relative_humidity: 0.2
+    moisture_load: 5 kg/h
+    air_flow: 1000 m**3/h
+  expect_error: out_of_scope

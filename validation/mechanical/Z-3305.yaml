@@ -1,0 +1,124 @@
+calculation: mechanical/Z-3305
+cases:
+- id: Z-3305-V1
+  title: Head pulley of a 1000 mm belt
+  kind: hand_calculation
+  source: At 90 % of the rated tension the code allows 0.35 times this tension; 0.707 is written as the root of
+    one half.
+  inputs:
+    belt_width: 1000 mm
+    trough_angle: 35 deg
+    rated_tension: 100 kN/m
+    belt_material: polyester
+    belt_tension: 90 kN/m
+    distance: 1.5 m
+  expect:
+    no_warnings: true
+    results:
+      transition_length:
+        value: 0.914073288
+        unit: m
+        rel_tol: 1.0e-06
+      trough_depth:
+        value: 191.192145
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_rise:
+        value: 191.192145
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_edge_tension:
+        value: 35.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      tension_ratio:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_tension:
+        value: 12.9447683
+        unit: kN/m
+        rel_tol: 0.005
+- id: Z-3305-V2
+  title: Row for 80 % of the rated tension
+  kind: published
+  source: 'IS 11592:2000 (Bureau of Indian Standards), table 18: 0.45 of the rated tension; equation 37 for a raised
+    pulley: B·sin λ/4.5.'
+  inputs:
+    belt_width: 1200 mm
+    trough_angle: 30 deg
+    rated_tension: 200 kN/m
+    belt_modulus: 10000 kN/m
+    belt_tension: 160 kN/m
+    pulley_height: raised_third
+  expect:
+    no_warnings: true
+    results:
+      allowed_edge_tension:
+        value: 90.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      edge_rise:
+        value: 133.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      transition_length:
+        value: 0.993657914
+        unit: m
+        rel_tol: 0.0005
+- id: Z-3305-V3
+  title: Row for 10 % at the tail
+  kind: published
+  source: 'IS 11592:2000 (Bureau of Indian Standards), table 18: 0.20 of the rated tension, set by the buckling
+    of the middle.'
+  inputs:
+    belt_width: 1000 mm
+    trough_angle: 35 deg
+    rated_tension: 100 kN/m
+    belt_modulus: 1600 kN/m
+    belt_tension: 10 kN/m
+  expect:
+    no_warnings: true
+    results:
+      allowed_edge_tension:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      transition_length:
+        value: 1.2092053
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-3305-B1
+  title: Full rated tension
+  kind: boundary
+  source: 'The last row of the table: 0.30.'
+  inputs:
+    belt_width: 1000 mm
+    trough_angle: 35 deg
+    rated_tension: 100 kN/m
+    belt_modulus: 1600 kN/m
+    belt_tension: 100 kN/m
+    distance: 0.9 m
+  expect:
+    warnings:
+    - short_transition
+    results:
+      allowed_edge_tension:
+        value: 30.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      transition_length:
+        value: 0.987311994
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-3305-R1
+  title: Above the rated tension
+  kind: reject
+  source: The table ends at the rated tension.
+  inputs:
+    belt_width: 1000 mm
+    trough_angle: 35 deg
+    rated_tension: 100 kN/m
+    belt_modulus: 1600 kN/m
+    belt_tension: 110 kN/m
+  expect_error: out_of_scope

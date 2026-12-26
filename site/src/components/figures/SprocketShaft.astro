@@ -1,0 +1,15 @@
+---
+/** Shaft of a modular belt between two bearings, bent by the pull. Slots: FW (load), l (span), y (deflection), az (engagement angle). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 166" role="img" aria-label="Arrows press evenly on a shaft that bends between its two bearings; the angle at the bearing is marked.">
+  <Defs />
+  <path d="M60 70 L60 70.0 L68 72.7 L76 75.3 L84 77.9 L92 80.5 L100 83.0 L108 85.4 L116 87.8 L124 90.0 L132 92.1 L140 94.0 L148 95.9 L156 97.5 L164 99.0 L172 100.3 L180 101.4 L188 102.3 L196 103.1 L204 103.6 L212 103.9 L220 104.0 L228 103.9 L236 103.6 L244 103.1 L252 102.3 L260 101.4 L268 100.3 L276 99.0 L284 97.5 L292 95.9 L300 94.0 L308 92.1 L316 90.0 L324 87.8 L332 85.4 L340 83.0 L348 80.5 L356 77.9 L364 75.3 L372 72.7 L380 70.0" stroke="#14232b" stroke-width="7" fill="none" /><path d="M46 88 L60 74 L74 88 Z M366 88 L380 74 L394 88 Z" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M60 70 H380" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="100" y1="24" x2="100" y2="71.01122628112383" marker-end="url(#ah)" /><line x1="140" y1="24" x2="140" y2="82.04161461118096" marker-end="url(#ah)" /><line x1="180" y1="24" x2="180" y2="89.41189115793635" marker-end="url(#ah)" /><line x1="220" y1="24" x2="220" y2="91.99999999997007" marker-end="url(#ah)" /><line x1="260" y1="24" x2="260" y2="89.41192568439361" marker-end="url(#ah)" /><line x1="300" y1="24" x2="300" y2="82.04167840776411" marker-end="url(#ah)" /><line x1="340" y1="24" x2="340" y2="71.0113096353976" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="136" x2="380" y2="136" marker-start="url(#ah)" marker-end="url(#ah)" />{l.y && <line x1="230" y1="70" x2="230" y2="104" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.az && <path d="M150 70 A90 90 0 0 1 143 98" />}</g>
+  <g class="sym"><Sym s={l.FW} x={220} y={18} anchor="middle" /><Sym s={l.l} x={220} y={153} anchor="middle" /><Sym s={l.y} x={238} y={124} /><Sym s={l.az} x={158} y={88} /></g>
+  <g class="note"></g>
+</svg>

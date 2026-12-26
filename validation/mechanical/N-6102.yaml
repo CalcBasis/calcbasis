@@ -1,0 +1,219 @@
+calculation: mechanical/N-6102
+cases:
+- id: N-6102-V1
+  title: Ten points in an office
+  kind: hand_calculation
+  source: Mean 24.13 °C.
+  inputs:
+    points:
+    - temperature: 24.4 degC
+      velocity: 0.15 m/s
+    - temperature: 23.8 degC
+      velocity: 0.2 m/s
+    - temperature: 23.2 degC
+      velocity: 0.25 m/s
+    - temperature: 24.9 degC
+      velocity: 0.1 m/s
+    - temperature: 25.6 degC
+      velocity: 0.12 m/s
+    - temperature: 22.6 degC
+      velocity: 0.3 m/s
+    - temperature: 24.0 degC
+      velocity: 0.36 m/s
+    - temperature: 24.3 degC
+      velocity: 0.18 m/s
+    - temperature: 23.9 degC
+      velocity: 0.14 m/s
+    - temperature: 24.6 degC
+      velocity: 0.22 m/s
+  expect:
+    warnings:
+    - low_index
+    results:
+      index:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      comfortable_points:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 24.13
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_velocity:
+        value: 0.202
+        unit: m/s
+        rel_tol: 1.0e-06
+      cool_points:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      warm_points:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fast_points:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6102-V2
+  title: Room of the lecture with the right factor
+  kind: hand_calculation
+  source: 'NPTEL lecture 39, question 10: nine points around 24.4 °C. The lecture uses 0.1276 per m/s, a slip of units,
+    and gets 55.6 %; with 8.0 fewer points pass.'
+  inputs:
+    points:
+    - temperature: 21.1 degC
+      velocity: 0.3 m/s
+    - temperature: 21.7 degC
+      velocity: 0.25 m/s
+    - temperature: 22.5 degC
+      velocity: 0.2 m/s
+    - temperature: 23.5 degC
+      velocity: 0.21 m/s
+    - temperature: 24.1 degC
+      velocity: 0.1 m/s
+    - temperature: 24.7 degC
+      velocity: 0.08 m/s
+    - temperature: 23.7 degC
+      velocity: 0.11 m/s
+    - temperature: 22.8 degC
+      velocity: 0.19 m/s
+    - temperature: 22.0 degC
+      velocity: 0.24 m/s
+    room_temperature: 24.4 degC
+  expect:
+    warnings:
+    - low_index
+    results:
+      index:
+        value: 44.4444444
+        unit: percent
+        rel_tol: 1.0e-06
+      comfortable_points:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 22.9
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_velocity:
+        value: 0.186666667
+        unit: m/s
+        rel_tol: 1.0e-06
+      cool_points:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      warm_points:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      fast_points:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-6102-V3
+  title: Good outlets
+  kind: hand_calculation
+  source: All ten points pass.
+  inputs:
+    points:
+    - temperature: 24 degC
+      velocity: 0.12 m/s
+    - temperature: 24 degC
+      velocity: 0.13 m/s
+    - temperature: 24 degC
+      velocity: 0.13999999999999999 m/s
+    - temperature: 24 degC
+      velocity: 0.15 m/s
+    - temperature: 24 degC
+      velocity: 0.16 m/s
+    - temperature: 24 degC
+      velocity: 0.16999999999999998 m/s
+    - temperature: 24 degC
+      velocity: 0.18 m/s
+    - temperature: 24 degC
+      velocity: 0.19 m/s
+    - temperature: 24 degC
+      velocity: 0.2 m/s
+    - temperature: 24 degC
+      velocity: 0.21 m/s
+  expect:
+    no_warnings: true
+    results:
+      index:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      comfortable_points:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 24.0
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_velocity:
+        value: 0.165
+        unit: m/s
+        rel_tol: 1.0e-06
+      cool_points:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      warm_points:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      fast_points:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-6102-B1
+  title: Exactly 80 %
+  kind: boundary
+  source: Eight of ten points.
+  inputs:
+    points:
+    - temperature: 24 degC
+      velocity: 0.12 m/s
+    - temperature: 24 degC
+      velocity: 0.13 m/s
+    - temperature: 24 degC
+      velocity: 0.13999999999999999 m/s
+    - temperature: 24 degC
+      velocity: 0.15 m/s
+    - temperature: 24 degC
+      velocity: 0.16 m/s
+    - temperature: 24 degC
+      velocity: 0.16999999999999998 m/s
+    - temperature: 24 degC
+      velocity: 0.18 m/s
+    - temperature: 24 degC
+      velocity: 0.19 m/s
+    - temperature: 21 degC
+      velocity: 0.15 m/s
+    - temperature: 21 degC
+      velocity: 0.15 m/s
+    room_temperature: 24 degC
+  expect:
+    results:
+      index:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+      cool_points:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6102-R1
+  title: No points
+  kind: reject
+  source: The table is needed.
+  inputs:
+    room_temperature: 24 degC
+  expect_error: missing_input

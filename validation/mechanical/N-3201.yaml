@@ -1,0 +1,155 @@
+calculation: mechanical/N-3201
+cases:
+- id: N-3201-V1
+  title: Chillers with 900 kg
+  kind: hand_calculation
+  source: '247.8·30 = 7434, 12·750 = 9000 m³/h; heat 30 kW: 3600·30/(1.01·1.2·10).'
+  inputs:
+    floor_area: 150 m**2
+    room_height: 5 m
+    charge: 900 kg
+    heat: 30 kW
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 8910.89109
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      daily_flow:
+        value: 8910.89109
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      charge_flow:
+        value: 7434.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum_flow:
+        value: 9000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      emergency_flow:
+        value: 9000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      free_area:
+        value: 4.14
+        unit: m**2
+        rel_tol: 1.0e-06
+      emergency_changes:
+        value: 12.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3201-V2
+  title: Large charge in a small room
+  kind: hand_calculation
+  source: 247.8·50 = 12 390 m³/h.
+  inputs:
+    floor_area: 100 m**2
+    room_height: 4 m
+    charge: 2500 kg
+  expect:
+    no_warnings: true
+    results:
+      emergency_flow:
+        value: 12390.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      daily_flow:
+        value: 2400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      free_area:
+        value: 6.9
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-3201-V3
+  title: Ammonia
+  kind: hand_calculation
+  source: 183·150 = 27 450, so 34 000 m³/h; daily 3·750.
+  inputs:
+    plant: ammonia
+    floor_area: 150 m**2
+    room_height: 5 m
+  expect:
+    no_warnings: true
+    results:
+      emergency_flow:
+        value: 34000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      daily_flow:
+        value: 2250.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3201-V4
+  title: Direct-fired with gas
+  kind: hand_calculation
+  source: 6 and 12 air changes, 2000 m³/h for the burners.
+  inputs:
+    plant: gas_absorption
+    floor_area: 150 m**2
+    room_height: 5 m
+    combustion_air: 2000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      daily_flow:
+        value: 4500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 6500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      emergency_flow:
+        value: 9000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3201-V5
+  title: Direct-fired with oil
+  kind: hand_calculation
+  source: 3 and 6 air changes.
+  inputs:
+    plant: oil_absorption
+    floor_area: 150 m**2
+    room_height: 5 m
+  expect:
+    no_warnings: true
+    results:
+      daily_flow:
+        value: 2250.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      emergency_flow:
+        value: 4500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3201-B1
+  title: Little heat
+  kind: boundary
+  source: The least daily flow is 9 m³/h per m².
+  inputs:
+    floor_area: 150 m**2
+    room_height: 5 m
+    charge: 900 kg
+    heat: 0 kW
+  expect:
+    results:
+      daily_flow:
+        value: 1350.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+- id: N-3201-R1
+  title: No room
+  kind: reject
+  source: A height of 0 is refused.
+  inputs:
+    floor_area: 150 m**2
+    room_height: 0 m
+    charge: 900 kg
+  expect_error: out_of_scope

@@ -1,0 +1,122 @@
+calculation: mechanical/U-1103
+cases:
+- id: U-1103-V1
+  title: Ammonia synthesis at 450 °C with mean heat capacities
+  kind: hand_calculation
+  source: ΔCp = 2·40 − 30 − 3·29 = −37 J/(mol·K), times 425 K.
+  inputs:
+    reaction_enthalpy: -91.88 kJ/mol
+    temperature: 450 degC
+    species:
+    - coefficient: -1
+      capacity_a: 30 J/(mol*K)
+    - coefficient: -3
+      capacity_a: 29 J/(mol*K)
+    - coefficient: 2
+      capacity_a: 40 J/(mol*K)
+  expect:
+    no_warnings: true
+    results:
+      capacity_change:
+        value: -37.0
+        unit: J/(mol*K)
+        rel_tol: 1.0e-06
+      change:
+        value: -15.725
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      reaction_heat:
+        value: -107.605
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: U-1103-V2
+  title: Polynomials of the temperature
+  kind: cross_check
+  source: Difference of the polynomials integrated numerically.
+  inputs:
+    reaction_enthalpy: -91.88 kJ/mol
+    temperature: 500 degC
+    species:
+    - coefficient: -1
+      capacity_a: 28 J/(mol*K)
+      capacity_b: 0.004 J/(mol*K**2)
+    - coefficient: -3
+      capacity_a: 29 J/(mol*K)
+      capacity_b: 0.001 J/(mol*K**2)
+    - coefficient: 2
+      capacity_a: 26 J/(mol*K)
+      capacity_b: 0.03 J/(mol*K**2)
+      capacity_c: -9e-06 J/(mol*K**3)
+  expect:
+    no_warnings: true
+    results:
+      change:
+        value: -19.0539429
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      reaction_heat:
+        value: -110.933943
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      capacity_change:
+        value: -40.1135641
+        unit: J/(mol*K)
+        rel_tol: 1.0e-06
+- id: U-1103-V3
+  title: From 150 °C down to 25 °C
+  kind: hand_calculation
+  source: 'ΔCp = 20: −20·125 J.'
+  inputs:
+    reaction_enthalpy: 50 kJ/mol
+    reference_temperature: 150 degC
+    temperature: 25 degC
+    species:
+    - coefficient: -1
+      capacity_a: 80 J/(mol*K)
+    - coefficient: 1
+      capacity_a: 100 J/(mol*K)
+  expect:
+    no_warnings: true
+    results:
+      reaction_heat:
+        value: 47.5
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: U-1103-B1
+  title: Same temperature
+  kind: boundary
+  source: No change.
+  inputs:
+    reaction_enthalpy: -50 kJ/mol
+    temperature: 25 degC
+    species:
+    - coefficient: -1
+      capacity_a: 80 J/(mol*K)
+    - coefficient: 1
+      capacity_a: 100 J/(mol*K)
+  expect:
+    results:
+      reaction_heat:
+        value: -50.0
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      change:
+        value: 0.0
+        unit: kJ/mol
+        abs_tol: 1.0e-09
+      capacity_change:
+        value: 20.0
+        unit: J/(mol*K)
+        rel_tol: 1.0e-06
+- id: U-1103-R1
+  title: Negative heat capacity
+  kind: reject
+  source: Polynomial used outside its range.
+  inputs:
+    reaction_enthalpy: -50 kJ/mol
+    temperature: 800 degC
+    species:
+    - coefficient: -1
+      capacity_a: 30 J/(mol*K)
+      capacity_b: -0.05 J/(mol*K**2)
+  expect_error: invalid_value

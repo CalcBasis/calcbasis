@@ -1,0 +1,164 @@
+calculation: mechanical/N-3204
+cases:
+- id: N-3204-V1
+  title: Hood at a wall
+  kind: hand_calculation
+  source: 'Edge 5.4 m: 5400 m³/h; face 0.5·3.6·3600 = 6480 m³/h.'
+  inputs:
+    hood_length: 3 m
+    hood_width: 1.2 m
+    height: 1 m
+    opening_area: 2 m**2
+  expect:
+    no_warnings: true
+    results:
+      edge_flow:
+        value: 5400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      face_flow:
+        value: 6480.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hood_flow:
+        value: 6480.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exhaust_flow:
+        value: 6480.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      makeup_flow:
+        value: 5508.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      inflow:
+        value: 972.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      opening_velocity:
+        value: 0.135
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-3204-V2
+  title: Free hood
+  kind: hand_calculation
+  source: 'Edge 8.4 m: 8400 m³/h.'
+  inputs:
+    hood_length: 3 m
+    hood_width: 1.2 m
+    height: 1 m
+    position: free
+  expect:
+    no_warnings: true
+    results:
+      edge_flow:
+        value: 8400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hood_flow:
+        value: 8400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3204-V3
+  title: Heat decides
+  kind: hand_calculation
+  source: '40 kW over 10 K: 144 000/12.12 m³/h.'
+  inputs:
+    hood_length: 3 m
+    hood_width: 1.2 m
+    height: 1 m
+    heat: 40 kW
+    supply_temperature: 25 degC
+  expect:
+    warnings:
+    - heat_decides
+    results:
+      heat_flow:
+        value: 11881.1881
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exhaust_flow:
+        value: 11881.1881
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3204-V4
+  title: Two hoods in corners
+  kind: hand_calculation
+  source: 'Edge 4.2 m; the face decides: 2·6480.'
+  inputs:
+    hood_length: 3 m
+    hood_width: 1.2 m
+    height: 1 m
+    position: corner
+    hoods: 2
+  expect:
+    no_warnings: true
+    results:
+      edge_flow:
+        value: 4200.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exhaust_flow:
+        value: 12960.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3204-P1
+  title: Draught at the hatch
+  kind: hand_calculation
+  source: '972 m³/h through 0.2 m²: 1.35 m/s.'
+  inputs:
+    hood_length: 3 m
+    hood_width: 1.2 m
+    height: 1 m
+    opening_area: 0.2 m**2
+  expect:
+    warnings:
+    - draught
+    results:
+      opening_velocity:
+        value: 1.35
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-3204-B1
+  title: All exhaust made up
+  kind: boundary
+  source: Nothing is drawn from the rooms around.
+  inputs:
+    hood_length: 3 m
+    hood_width: 1.2 m
+    height: 1 m
+    makeup_share: 1
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      inflow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      makeup_flow:
+        value: 6480.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3204-R1
+  title: Warm make-up air
+  kind: reject
+  source: It cannot carry off heat.
+  inputs:
+    hood_length: 3 m
+    hood_width: 1.2 m
+    height: 1 m
+    heat: 40 kW
+    supply_temperature: 35 degC
+  expect_error: out_of_scope
+- id: N-3204-R2
+  title: No temperature
+  kind: reject
+  source: The heat balance needs it.
+  inputs:
+    hood_length: 3 m
+    hood_width: 1.2 m
+    height: 1 m
+    heat: 40 kW
+  expect_error: missing_input

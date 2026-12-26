@@ -1,0 +1,158 @@
+calculation: mechanical/N-3003
+cases:
+- id: N-3003-V1
+  title: Workshop with hoods in winter
+  kind: hand_calculation
+  source: 0.8 kg/s come in cold; the supply air has to bring 110 kW and warm the inflow.
+  inputs: &id001
+    exhaust: 4 kg/s
+    supply: 3.2 kg/s
+    room_temperature: 16 degC
+    outdoor_temperature: -10 degC
+    heat_loss: 150 kW
+    heat_gain: 40 kW
+  expect:
+    no_warnings: true
+    results:
+      natural_inflow:
+        value: 0.8
+        unit: kg/s
+        rel_tol: 1.0e-06
+      natural_outflow:
+        value: 0.0
+        unit: kg/s
+        abs_tol: 1.0e-09
+      supply_temperature:
+        value: 56.5346535
+        unit: degC
+        rel_tol: 1.0e-06
+      supply_heat:
+        value: 215.04
+        unit: kW
+        rel_tol: 1.0e-06
+      ventilation_loss:
+        value: 105.04
+        unit: kW
+        rel_tol: 1.0e-06
+      mechanical_share:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3003-V2
+  title: Heat balance as a whole
+  kind: hand_calculation
+  source: Heat of the supply air = loss − gains + ventilation loss = 110 + 105.04 kW.
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      supply_heat:
+        value: 215.04
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-3003-V3
+  title: With recirculated warm air
+  kind: hand_calculation
+  source: 3 kg/s at 40 °C bring 72.72 kW.
+  inputs:
+    exhaust: 4 kg/s
+    supply: 3.2 kg/s
+    room_temperature: 16 degC
+    outdoor_temperature: -10 degC
+    heat_loss: 150 kW
+    heat_gain: 40 kW
+    recirculated: 3 kg/s
+    recirculated_temperature: 40 degC
+  expect:
+    no_warnings: true
+    results:
+      supply_heat:
+        value: 142.32
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-3003-V4
+  title: Overpressure
+  kind: hand_calculation
+  source: '5 kg/s in, 4 out: 1 kg/s leaves through gaps.'
+  inputs:
+    exhaust: 4 kg/s
+    supply: 5 kg/s
+    room_temperature: 16 degC
+    outdoor_temperature: -10 degC
+    heat_loss: 150 kW
+    heat_gain: 40 kW
+  expect:
+    no_warnings: true
+    results:
+      natural_outflow:
+        value: 1.0
+        unit: kg/s
+        rel_tol: 1.0e-06
+      supply_heat:
+        value: 241.3
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-3003-B1
+  title: No loss and no gain
+  kind: boundary
+  source: The supply air has the temperature of the room.
+  inputs:
+    exhaust: 2 kg/s
+    supply: 2 kg/s
+    room_temperature: 18 degC
+    outdoor_temperature: 0 degC
+    heat_loss: 0 kW
+  expect:
+    results:
+      supply_temperature:
+        value: 18.0
+        unit: degC
+        rel_tol: 1.0e-06
+      natural_inflow:
+        value: 0.0
+        unit: kg/s
+        abs_tol: 1.0e-09
+- id: N-3003-P1
+  title: Hot workshop
+  kind: hand_calculation
+  source: 'Gains of 300 kW: the supply air would have to be colder than outdoors.'
+  inputs:
+    exhaust: 4 kg/s
+    supply: 3.2 kg/s
+    room_temperature: 16 degC
+    outdoor_temperature: -10 degC
+    heat_loss: 150 kW
+    heat_gain: 300 kW
+  expect:
+    warnings:
+    - cooling
+    results:
+      supply_heat:
+        value: -44.96
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-3003-R1
+  title: Too little supply air
+  kind: reject
+  source: It would have to be far too hot.
+  inputs:
+    exhaust: 4 kg/s
+    supply: 0.5 kg/s
+    room_temperature: 16 degC
+    outdoor_temperature: -10 degC
+    heat_loss: 150 kW
+    heat_gain: 40 kW
+  expect_error: out_of_scope
+- id: N-3003-R2
+  title: Recirculation without temperature
+  kind: reject
+  source: Its heat is unknown.
+  inputs:
+    exhaust: 4 kg/s
+    supply: 3.2 kg/s
+    room_temperature: 16 degC
+    outdoor_temperature: -10 degC
+    heat_loss: 150 kW
+    heat_gain: 40 kW
+    recirculated: 3 kg/s
+  expect_error: missing_input

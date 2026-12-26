@@ -1,0 +1,123 @@
+calculation: mechanical/U-6008
+cases:
+- id: U-6008-V1
+  title: Rate measured on pellets of 3 mm
+  kind: cross_check
+  source: Thiele modulus from the number with scipy.
+  inputs:
+    observed_rate: 0.0001 mol/(kg*s)
+    particle_density: 1200 kg/m**3
+    radius: 1.5 mm
+    diffusivity: 0.005 cm**2/s
+    surface_concentration: 10 mol/m**3
+  expect:
+    no_warnings: true
+    results:
+      number:
+        value: 0.054
+        unit: '1'
+        rel_tol: 1.0e-06
+      modulus:
+        value: 0.232797766
+        unit: '1'
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 0.996405561
+        unit: '1'
+        rel_tol: 1.0e-06
+      true_rate:
+        value: 0.000100360741
+        unit: mol/(kg*s)
+        rel_tol: 1.0e-06
+      radius_95:
+        value: 5.78991947
+        unit: mm
+        rel_tol: 1.0e-06
+- id: U-6008-V2
+  title: Fast reaction ruled by diffusion
+  kind: cross_check
+  source: Number 5.4.
+  inputs:
+    observed_rate: 0.01 mol/(kg*s)
+    particle_density: 1200 kg/m**3
+    radius: 1.5 mm
+    diffusivity: 0.005 cm**2/s
+    surface_concentration: 10 mol/m**3
+  expect:
+    warnings:
+    - diffusion
+    results:
+      number:
+        value: 5.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      modulus:
+        value: 2.77846367
+        unit: '1'
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 0.699494518
+        unit: '1'
+        rel_tol: 1.0e-06
+      radius_95:
+        value: 0.485117129
+        unit: mm
+        rel_tol: 1.0e-06
+- id: U-6008-V3
+  title: Modulus 1.65 of the source
+  kind: published
+  source: 'Elements of Chemical Reaction Engineering, example 12-3: modulus 1.65 and effectiveness factor 0.86; the number
+    is their product 0.86·1.65².'
+  inputs:
+    observed_rate: 2.3290987499999998e-06 mol/(kg*s)
+    particle_density: 1000 kg/m**3
+    radius: 1 mm
+    diffusivity: 0.000001 cm**2/s
+    surface_concentration: 10 mol/m**3
+  expect:
+    warnings:
+    - diffusion
+    results:
+      modulus:
+        value: 1.65
+        unit: '1'
+        rel_tol: 0.002
+      effectiveness:
+        value: 0.86
+        unit: '1'
+        rel_tol: 0.006
+- id: U-6008-B1
+  title: Nearly no resistance
+  kind: boundary
+  source: 'Number 1e-6: the effectiveness factor is 1.'
+  inputs:
+    observed_rate: 0.00000001 mol/(kg*s)
+    particle_density: 1000 kg/m**3
+    radius: 1 mm
+    diffusivity: 0.01 cm**2/s
+    surface_concentration: 10 mol/m**3
+  expect:
+    results:
+      number:
+        value: 1.0e-06
+        unit: '1'
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      modulus:
+        value: 0.001
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6008-R1
+  title: Units mixed up
+  kind: reject
+  source: A number of a million.
+  inputs:
+    observed_rate: 100 mol/(kg*s)
+    particle_density: 1000 kg/m**3
+    radius: 10 mm
+    diffusivity: 0.0001 cm**2/s
+    surface_concentration: 1 mol/m**3
+  expect_error: out_of_scope
