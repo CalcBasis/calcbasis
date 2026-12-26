@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import en1996, en1996_3, missing, scope_error
+from ._common import EC_SCOPE, en1996, en1996_3, missing, scope_error
 
 CALC_ID = "mechanical/J-2411"
 
@@ -130,7 +130,7 @@ register(
             "A free edge has no other support, such as a post or a bond beam.",
         ),
         limitations=(
-            "EC_SCOPE",
+            EC_SCOPE,
             "The strength needs its own check (mechanical/J-2404); this one only limits movement and cracks.",
             "inner_wall holds only for people and small furniture in rooms with few people, without wind, wall cabinets or heavy sanitary ware.",
             "A door divides the wall: treat its edge as free unless a post holds it.",

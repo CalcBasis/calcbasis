@@ -7,7 +7,7 @@ from math import sqrt
 from calcbasis import Calculation, Output, register
 
 from ._en1999 import CLASS, EPS, LIMITS, PART, PROOF, WELDS, choice, en1999, outside, positive
-from ._en1999_fire import ALLOY, EN_FIRE_NOTE, HOTTEST, MODULUS, en1999_fire, interpolate, proof_ratio
+from ._en1999_fire import ALLOY, EN_FIRE_NOTE, HOTTEST, MODULUS, TWO_HOURS, en1999_fire, interpolate, proof_ratio
 
 CALC_ID = "mechanical/A-8201"
 
@@ -100,7 +100,7 @@ register(
         limitations=(
             EN_FIRE_NOTE,
             "The code gives this gain only as a note. A national annex must allow it.",
-            "TWO_HOURS",
+            TWO_HOURS,
         ),
         sources=(
             en1999_fire("4.2.2.1, tables 1 and 2", "Classification in fire and the note on the real modulus."),

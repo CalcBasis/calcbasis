@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import EC_DESIGN_STRENGTH, en1996, scope_error
+from ._common import EC_DESIGN_STRENGTH, EC_SCOPE, en1996, scope_error
 
 CALC_ID = "mechanical/J-2306"
 
@@ -102,7 +102,7 @@ register(
             "With a deflection the load goes down in step with the rise.",
         ),
         limitations=(
-            "EC_SCOPE",
+            EC_SCOPE,
             "The supports must carry the thrust; check them on their own.",
             "Shrinkage or a gap under the beam above can take the arch away.",
             "Chases near the line of thrust are not covered.",

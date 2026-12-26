@@ -6,7 +6,7 @@ import math
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import EC_DESIGN_STRENGTH, en1996, missing, wrong
+from ._common import EC_DESIGN_STRENGTH, EC_SCOPE, en1996, missing, wrong
 
 CALC_ID = "mechanical/J-3403"
 
@@ -223,7 +223,7 @@ register(
             "Annex J holds for main bars in pockets, cores or cavities that are filled with concrete.",
         ),
         limitations=(
-            "EC_SCOPE",
+            EC_SCOPE,
             "Links in a beam stand no farther apart than 0.75·d and 300 mm.",
             "If the concrete infill carries much more than the masonry, use EN 1992-1-1.",
             "Annex J is informative; your National Annex may replace it.",

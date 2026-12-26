@@ -1,10 +1,11 @@
 """Masonry calculations checked against each other and against the formulas behind the tables."""
 
 import math
+import re
 
 import calcbasis_mechanical  # noqa: F401
 import pytest
-from calcbasis import api
+from calcbasis import api, default_registry
 from calcbasis_mechanical.masonry import _common as rules
 
 
@@ -619,3 +620,10 @@ def test_wall_building_category_follows_is_4326():
     wall = dict(storey=1, wall_length="5 m", wall_thickness="230 mm")
     for zone, storeys, category in (("II", 1, 2), ("III", 1, 3), ("IV", 2, 4), ("V", 1, 5)):
         assert _run("J-4203", zone=zone, storeys=storeys, **wall)["category"] == category
+
+
+def test_no_public_text_shows_a_name_from_the_code():
+    """A constant that was meant to be replaced by its text must not reach the pages."""
+    for calc in default_registry.latest():
+        texts = (*calc.limitations, *calc.assumptions, *calc.formulas)
+        assert not [t for t in texts if re.fullmatch(r"[A-Z][A-Z0-9]*(_[A-Z0-9]+)+", t)], calc.id

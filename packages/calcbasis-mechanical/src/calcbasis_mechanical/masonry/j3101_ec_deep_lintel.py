@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import EC_DESIGN_STRENGTH, en1996, scope_error
+from ._common import EC_DESIGN_STRENGTH, EC_SCOPE, en1996, scope_error
 
 CALC_ID = "mechanical/J-3101"
 
@@ -153,7 +153,7 @@ register(
             "The bars run through and are anchored at the supports.",
         ),
         limitations=(
-            "EC_SCOPE",
+            EC_SCOPE,
             "The load on the bearings needs its own check (mechanical/J-2402).",
             "While it is being built the lintel carries wet masonry alone; prop it or check it for that.",
             "No opening or movement joint may cut the masonry above.",

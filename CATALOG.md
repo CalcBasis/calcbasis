@@ -23478,7 +23478,7 @@ When to use: Use this before you check a beam or column in fire. The stiffness o
 
 - Based on EN 1999-1-2:2007. A newer edition (EN 1999-1-2:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.
 - The code gives this gain only as a note. A national annex must allow it.
-- TWO_HOURS
+- The strength values hold for up to two hours at the temperature. Longer heating lowers them further.
 
 **Methods and sources**
 
@@ -163721,7 +163721,7 @@ When to use: Low, wide units look strong in a test because the plates of the pre
 
 **Limitations**
 
-- EC_SCOPE
+- Follows the first generation of Eurocode 6 with the values that it recommends. The National Annex of your country can set others, and a second generation of the code is on its way.
 - The tables of shape and conditioning factors are in EN 772-1 and are not part of this calculation; the two factors are inputs.
 - If the maker already declares a normalised mean strength, use it as it is.
 
@@ -163910,7 +163910,7 @@ When to use: Use it to choose the distance between movement joints or to compare
 
 **Limitations**
 
-- EC_SCOPE
+- Follows the first generation of Eurocode 6 with the values that it recommends. The National Annex of your country can set others, and a second generation of the code is on its way.
 - Test results or national values are better than the ranges of the code, which are wide.
 - Natural stone creeps very little; the code gives no figure for it.
 - A wall that is held cannot move and gets stresses instead; they are not in the result.
@@ -164820,7 +164820,7 @@ When to use: Check the top and the bottom of a wall one after the other: at the 
 
 **Limitations**
 
-- EC_SCOPE
+- Follows the first generation of Eurocode 6 with the values that it recommends. The National Annex of your country can set others, and a second generation of the code is on its way.
 - Not for timber floors on joists.
 - A floor on part of the thickness has its own equations in Annex C, (6); they are not used here.
 - Annex C is informative; your National Annex may replace it.
@@ -166682,7 +166682,7 @@ When to use: For infill walls in a stiff frame, where bending alone gives too li
 
 **Limitations**
 
-- EC_SCOPE
+- Follows the first generation of Eurocode 6 with the values that it recommends. The National Annex of your country can set others, and a second generation of the code is on its way.
 - The supports must carry the thrust; check them on their own.
 - Shrinkage or a gap under the beam above can take the arch away.
 - Chases near the line of thrust are not covered.
@@ -167244,7 +167244,7 @@ When to use: A light load is often worse than a heavy one, because the wind then
 
 **Limitations**
 
-- EC_SCOPE
+- Follows the first generation of Eurocode 6 with the values that it recommends. The National Annex of your country can set others, and a second generation of the code is on its way.
 - Check the ends of the wall with mechanical/J-2401.
 - The load above an opening goes to the walls beside it; add it there.
 - Annexes G and I are informative; your National Annex may replace them.
@@ -167400,7 +167400,7 @@ When to use: For houses: one factor replaces the check of eccentricity. The refu
 
 **Limitations**
 
-- EC_SCOPE
+- Follows the first generation of Eurocode 6 with the values that it recommends. The National Annex of your country can set others, and a second generation of the code is on its way.
 - For the shear wall rule the walls must carry load, and their vertical check is done with 0.8 of the characteristic strength: enter 0.8·f_d for that run.
 - Check both directions of the building.
 - Annex A is informative; your National Annex may replace it.
@@ -167469,7 +167469,7 @@ When to use: It gives the same result as mechanical/J-2403 with less input about
 
 **Limitations**
 
-- EC_SCOPE
+- Follows the first generation of Eurocode 6 with the values that it recommends. The National Annex of your country can set others, and a second generation of the code is on its way.
 - Not for shell bedded masonry.
 - Check the vertical load in the same section as well (mechanical/J-2407).
 
@@ -167532,7 +167532,7 @@ When to use: The least number governs in most low buildings. If the inner leaf i
 
 **Limitations**
 
-- EC_SCOPE
+- Follows the first generation of Eurocode 6 with the values that it recommends. The National Annex of your country can set others, and a second generation of the code is on its way.
 - Edges, openings and movement joints need more ties; the number there is not in the result.
 - The movement of the two leaves against each other also bends the ties and is not checked.
 
@@ -167593,7 +167593,7 @@ When to use: A quick first check for infill walls and partitions. If the wall is
 
 **Limitations**
 
-- EC_SCOPE
+- Follows the first generation of Eurocode 6 with the values that it recommends. The National Annex of your country can set others, and a second generation of the code is on its way.
 - The strength needs its own check (mechanical/J-2404); this one only limits movement and cracks.
 - inner_wall holds only for people and small furniture in rooms with few people, without wind, wall cabinets or heavy sanitary ware.
 - A door divides the wall: treat its edge as free unless a post holds it.
@@ -168599,7 +168599,7 @@ When to use: The masonry above works as the compressed part, so it needs full jo
 
 **Limitations**
 
-- EC_SCOPE
+- Follows the first generation of Eurocode 6 with the values that it recommends. The National Annex of your country can set others, and a second generation of the code is on its way.
 - The load on the bearings needs its own check (mechanical/J-2402).
 - While it is being built the lintel carries wet masonry alone; prop it or check it for that.
 - No opening or movement joint may cut the masonry above.
@@ -169744,7 +169744,7 @@ When to use: Start with a guess for the bars and read the area that is needed. I
 
 **Limitations**
 
-- EC_SCOPE
+- Follows the first generation of Eurocode 6 with the values that it recommends. The National Annex of your country can set others, and a second generation of the code is on its way.
 - Bars in pockets that are too far apart to count as a flanged section: use a width of at most three thicknesses.
 - With an axial stress up to 0.3·f_d the force is left out of the resistance, on the safe side.
 - Anchorage, cover against corrosion and the span to depth ratio need their own checks.
@@ -169821,7 +169821,7 @@ When to use: For a pocket wall that holds earth choose beam, with the distance o
 
 **Limitations**
 
-- EC_SCOPE
+- Follows the first generation of Eurocode 6 with the values that it recommends. The National Annex of your country can set others, and a second generation of the code is on its way.
 - Links in a beam stand no farther apart than 0.75·d and 300 mm.
 - If the concrete infill carries much more than the masonry, use EN 1992-1-1.
 - Annex J is informative; your National Annex may replace it.
@@ -169899,7 +169899,7 @@ When to use: For walls with tie columns in earthquake or wind regions. A larger 
 
 **Limitations**
 
-- EC_SCOPE
+- Follows the first generation of Eurocode 6 with the values that it recommends. The National Annex of your country can set others, and a second generation of the code is on its way.
 - The tie columns are cast after the masonry and tied to it, with columns and beams at most 4 m apart and at both sides of openings above 1.5 m².
 - The horizontal bars of the wall are not counted.
 - Buckling under the vertical load needs its own check (mechanical/J-2401).
