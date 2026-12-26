@@ -1,0 +1,101 @@
+calculation: mechanical/Y-5007
+cases:
+- id: Y-5007-V1
+  title: Rectangle with an off-centre hole
+  kind: hand_calculation
+  source: 'Outline 80 × 40 mm with its centre at (40, 20) and a 20 mm hole at (60, 10): moments of the lengths.'
+  inputs:
+    lines:
+    - x_1: 0 mm
+      y_1: 0 mm
+      x_2: 80 mm
+      y_2: 0 mm
+    - x_1: 80 mm
+      y_1: 0 mm
+      x_2: 80 mm
+      y_2: 40 mm
+    - x_1: 80 mm
+      y_1: 40 mm
+      x_2: 0 mm
+      y_2: 40 mm
+    - x_1: 0 mm
+      y_1: 40 mm
+      x_2: 0 mm
+      y_2: 0 mm
+    circles:
+    - x: 60 mm
+      y: 10 mm
+      diameter: 20 mm
+    force_per_length: 900 N/mm
+  expect:
+    no_warnings: true
+    results:
+      x:
+        value: 44.1496198
+        unit: mm
+        rel_tol: 1.0e-06
+      y:
+        value: 17.9251901
+        unit: mm
+        rel_tol: 1.0e-06
+      total_length:
+        value: 302.831853
+        unit: mm
+        rel_tol: 1.0e-06
+      force:
+        value: 272.548668
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5007-V2
+  title: Half disc
+  kind: cross_check
+  source: 'The arc of 30 mm radius is summed numerically: its centre lies 2·r/π above the straight side; then combined
+    with the side of 60 mm.'
+  inputs:
+    lines:
+    - x_1: -30 mm
+      y_1: 0 mm
+      x_2: 30 mm
+      y_2: 0 mm
+    shapes:
+    - x: 0 mm
+      y: 19.0985931710274 mm
+      cut_length: 94.2477796076938 mm
+  expect:
+    no_warnings: true
+    results:
+      x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      y:
+        value: 11.6695359
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5007-B1
+  title: A single hole
+  kind: boundary
+  source: The centre of pressure is the centre of the hole.
+  inputs:
+    circles:
+    - x: -5 mm
+      y: 7 mm
+      diameter: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      x:
+        value: -5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      y:
+        value: 7.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5007-R1
+  title: Nothing to cut
+  kind: reject
+  source: No table is given.
+  inputs:
+    force_per_length: 900 N/mm
+  expect_error: out_of_scope

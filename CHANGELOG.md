@@ -71,6 +71,33 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Y-3306` 1.0.0 · added · First release. ([#636](https://github.com/CalcBasis/calcbasis/pull/636))
 - `mechanical/Y-3401` 1.0.0 · added · First release. ([#636](https://github.com/CalcBasis/calcbasis/pull/636))
 - `mechanical/Y-3406` 1.0.0 · added · First release. ([#636](https://github.com/CalcBasis/calcbasis/pull/636))
+- `mechanical/Y-4001` 1.0.0 · added · First release.
+- `mechanical/Y-4004` 1.0.0 · added · First release.
+- `mechanical/Y-4009` 1.0.0 · added · First release.
+- `mechanical/Y-4101` 1.0.0 · added · First release.
+- `mechanical/Y-4102` 1.0.0 · added · First release.
+- `mechanical/Y-4103` 1.0.0 · added · First release.
+- `mechanical/Y-4106` 1.0.0 · added · First release.
+- `mechanical/Y-4201` 1.0.0 · added · First release.
+- `mechanical/Y-4202` 1.0.0 · added · First release.
+- `mechanical/Y-4203` 1.0.0 · added · First release.
+- `mechanical/Y-4204` 1.0.0 · added · First release.
+- `mechanical/Y-4208` 1.0.0 · added · First release.
+- `mechanical/Y-5001` 1.0.0 · added · First release.
+- `mechanical/Y-5002` 1.0.0 · added · First release.
+- `mechanical/Y-5005` 1.0.0 · added · First release.
+- `mechanical/Y-5006` 1.0.0 · added · First release.
+- `mechanical/Y-5007` 1.0.0 · added · First release.
+- `mechanical/Y-5008` 1.0.0 · added · First release.
+- `mechanical/Y-5009` 1.0.0 · added · First release.
+- `mechanical/Y-5012` 1.0.0 · added · First release.
+- `mechanical/Y-5016` 1.0.0 · added · First release.
+- `mechanical/Y-5101` 1.0.0 · added · First release.
+- `mechanical/Y-5104` 1.0.0 · added · First release.
+- `mechanical/Y-5105` 1.0.0 · added · First release.
+- `mechanical/Y-5107` 1.0.0 · added · First release.
+- `mechanical/Y-5108` 1.0.0 · added · First release.
+- `mechanical/Y-5110` 1.0.0 · added · First release.
 - `mechanical/Z-1101` 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 - `mechanical/Z-1102` 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 - `mechanical/Z-2001` 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))

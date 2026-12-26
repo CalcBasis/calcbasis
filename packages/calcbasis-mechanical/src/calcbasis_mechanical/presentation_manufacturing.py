@@ -73,6 +73,31 @@ MANUFACTURING_GROUPS = {
             "from a heat balance, and the time to cut out plate parts."
         ),
     },
+    "machine-tools-fixtures": {
+        "name": "Machine tools, locating and clamping",
+        "name_zh": "机床刚度、定位与夹紧",
+        "description": (
+            "Stiffness at the tool tip, chatter limits, feed axis torque, locating errors in V-blocks, on "
+            "pins and mandrels, process dimensions, and the clamping force of chucks, fixtures and strap "
+            "clamps."
+        ),
+    },
+    "blanking-punching": {
+        "name": "Blanking, punching and shearing",
+        "name_zh": "冲裁、冲孔与剪切",
+        "description": (
+            "Blanking, stripping and shearing forces, work and flywheel, punch and die sizes with "
+            "clearance, centre of pressure, strip layout and yield, and the strength of punches."
+        ),
+    },
+    "sheet-bending": {
+        "name": "Sheet metal bending",
+        "name_zh": "钣金折弯",
+        "description": (
+            "Press brake force, K-factor, flat length with bend allowance and deduction, minimum radius, "
+            "springback, and the die opening with the shortest flange."
+        ),
+    },
 }
 
 MANUFACTURING_SYMBOLS = {
@@ -940,6 +965,428 @@ MANUFACTURING = {
             r"t_c = \frac{L}{k v}",
             r"t_1 = t_c + \frac{n t_p}{k} + \frac{L_r}{v_r}",
             r"t = N (t_1 + t_w), \quad K = \frac{K_h t}{60}",
+        ],
+    },
+    "mechanical/Y-4001": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4001-tool-point-stiffness",
+        "featured_case": "Y-4001-V1",
+        "guidance": (
+            "Use this to see where the give at the tool tip comes from before buying a stiffer tool or a "
+            "better holder. Stiffnesses of holder and spindle come from the maker or from pushing against "
+            "the tip with a force gauge and a dial indicator."
+        ),
+        "formulas_latex": [
+            r"\delta_t = \frac{64 F L^3}{3 \pi E D^4}",
+            r"\delta_\varphi = \frac{F L^2}{k_\varphi}",
+            r"\delta_b = \frac{F}{k_h} + \frac{F}{k_s}",
+            r"\delta = \delta_t + \delta_\varphi + \delta_b, \quad k = \frac{F}{\delta}",
+        ],
+    },
+    "mechanical/Y-4004": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4004-chatter-limit-turning",
+        "featured_case": "Y-4004-V1",
+        "guidance": (
+            "Use this to judge how wide a cut a boring bar or a slender workpiece stands without chatter. "
+            "The chip width is the depth of cut over the sine of the edge angle. If the planned cut is "
+            "too wide, a speed near 60 times the natural frequency over a whole number gives the widest "
+            "stable cut."
+        ),
+        "formulas_latex": [
+            r"b_0 = \frac{2 k \zeta (1 + \zeta)}{\mu K_s}, \quad f_0 = f_n \sqrt{1 + 2 \zeta}",
+            r"G = \frac{1}{k (1 - r^2 + 2 i \zeta r)}, \quad r = \frac{f_c}{f_n}",
+            r"b_n = \frac{-1}{2 \mu K_s \operatorname{Re} G}",
+            r"\frac{60 f_c}{n} = j + \frac{\varepsilon}{2 \pi}, \quad \varepsilon = 3 \pi + 2 \arg G",
+        ],
+    },
+    "mechanical/Y-4009": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4009-feed-axis-screw-torque",
+        "featured_case": "Y-4009-V1",
+        "guidance": (
+            "Use this to size the motor of a feed axis with a screw. Feed and cutting force belong to the "
+            "steady case, rapid traverse to the acceleration. Choose the ratio of the inertias by the "
+            "advice of the drive maker."
+        ),
+        "formulas_latex": [
+            r"F_1 = F_f + m g (\sin \beta + \mu \cos \beta) - F_g, \quad F_2 = F_1 + m a",
+            r"M_1 = \frac{1}{i} \left( \frac{F_1 l}{2 \pi \eta} + M_0 \right)",
+            r"M_2 = \frac{1}{i} \left( \frac{F_2 l}{2 \pi \eta} + M_0 \right) + \left( \frac{J_s}{i^2} + J_m \right) \frac{2 \pi a i}{l}",
+            r"J_L = \frac{1}{i^2} \left( m \left( \frac{l}{2 \pi} \right)^2 + J_s \right), \quad \lambda = \frac{J_L}{J_m}",
+            r"n_m = \frac{v i}{l}",
+        ],
+    },
+    "mechanical/Y-4101": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4101-v-block-locating-error",
+        "featured_case": "Y-4101-V1",
+        "guidance": (
+            "Use this to check whether a slot, flat or hole in a shaft can hold its depth when the shaft "
+            "lies in a V-block. Measuring from the bottom line gives the smallest error, from the top "
+            "line the largest."
+        ),
+        "formulas_latex": [
+            r"H = \frac{d}{2 \sin(\alpha/2)}",
+            r"e_1 = \frac{T_d}{2 \sin(\alpha/2)}",
+            r"e_2 = \frac{T_d}{2} \left( \frac{1}{\sin(\alpha/2)} + 1 \right)",
+            r"e_3 = \frac{T_d}{2} \left( \frac{1}{\sin(\alpha/2)} - 1 \right)",
+        ],
+    },
+    "mechanical/Y-4102": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4102-plane-two-pins-locating",
+        "featured_case": "Y-4102-V1",
+        "guidance": (
+            "Use this for housings and plates that sit on a plane with two dowel holes. The shift matters "
+            "for dimensions from the first hole, the rotation for features far from it. The land follows "
+            "from the condition that the worst part still goes on both pins."
+        ),
+        "formulas_latex": [
+            r"e_1 = D_1 + T_{D1} - (d_1 - T_{d1}), \quad e_2 = D_2 + T_{D2} - (d_2 - T_{d2})",
+            r"\varphi = \arctan \frac{e_1 + e_2}{2 L}",
+            r"a = \delta_h + \delta_p - \frac{D_1 - d_1}{2}",
+            r"b = \frac{D_2^2 - d_2^2}{4 a} - a",
+        ],
+    },
+    "mechanical/Y-4103": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4103-mandrel-pin-clearance-error",
+        "featured_case": "Y-4103-V1",
+        "guidance": (
+            "Use one_side for a horizontal mandrel or pin on which gravity or the clamp always pushes the "
+            "work to the same side, any_side for a vertical one. For the outside of a work turned on a "
+            "mandrel read the runout."
+        ),
+        "formulas_latex": [
+            r"X_1 = D - d, \quad X_2 = X_1 + T_D + T_d",
+            r"e_1 = \frac{T_D + T_d}{2} \text{ (one side)}, \quad e_1 = X_2 \text{ (any side)}",
+            r"e = e_1 + \frac{T_o}{2}, \quad t_r = X_2",
+        ],
+    },
+    "mechanical/Y-4106": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4106-process-dimension-chain",
+        "featured_case": "Y-4106-V1",
+        "guidance": (
+            "Use this when a dimension of the drawing cannot be measured or set directly and another one "
+            "is held in its place. The closing dimension is the one that results by itself: the design "
+            "dimension, or the allowance left for grinding. For the closing dimension of a known chain "
+            "use mechanical/M-1010."
+        ),
+        "formulas_latex": [
+            r"A_0 = \sum s_i A_i + s_x A_x",
+            r"\mathrm{ES}_0 = \sum\nolimits_{+} \mathrm{ES} - \sum\nolimits_{-} \mathrm{EI}, \quad \mathrm{EI}_0 = \sum\nolimits_{+} \mathrm{EI} - \sum\nolimits_{-} \mathrm{ES}",
+            r"T_x = T_0 - \sum T_i",
+        ],
+    },
+    "mechanical/Y-4201": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4201-chuck-clamping-force",
+        "featured_case": "Y-4201-V1",
+        "guidance": (
+            "Use this before turning at high speed or with heavy cuts. The jaw moment is in the data of "
+            "the chuck for the base jaws; for top jaws multiply their mass by the radius of their centre "
+            "of mass and add both. Then compare the standstill force with what the chuck gives at its "
+            "actuating pressure."
+        ),
+        "formulas_latex": [
+            r"F_z = \frac{1}{\mu} \sqrt{\left( \frac{F_c d_z}{d_s} \right)^2 + F_a^2}",
+            r"F_s = S_z F_z",
+            r"F_f = j M_j \left( \frac{\pi n}{30} \right)^2",
+            r"F_0 = S_s (F_s + F_f) \text{ (outside)}, \quad F_0 = S_s (F_s - F_f) \text{ (inside)}",
+        ],
+    },
+    "mechanical/Y-4202": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4202-chuck-permissible-speed",
+        "featured_case": "Y-4202-V1",
+        "guidance": (
+            "Use this when heavy top jaws are fitted or when the actuating pressure was lowered for thin "
+            "work: both cut the permissible speed. The force needed while turning comes from "
+            "mechanical/Y-4201."
+        ),
+        "formulas_latex": [
+            r"n_1 = \frac{30}{\pi} \sqrt{\frac{F_0/S_s - F_s}{j M_j}}",
+            r"n_2 = \frac{30}{\pi} \sqrt{\frac{0.67 F_0}{j M_j}}",
+            r"F_f = j M_j \left( \frac{\pi n}{30} \right)^2, \quad F_r = F_0 - F_f",
+        ],
+    },
+    "mechanical/Y-4203": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4203-fixture-clamping-force",
+        "featured_case": "Y-4203-V1",
+        "guidance": (
+            "Use this to choose number and size of clamps for milling and drilling fixtures. Let the "
+            "cutting force push against solid stops whenever possible; then clamps only have to stop "
+            "lifting and tipping."
+        ),
+        "formulas_latex": [
+            r"F_1 = \frac{S P - \mu_1 (G - S P_z)}{\mu_1 + \mu_2} \text{ (no stop)}",
+            r"F_2 = S P_z - G",
+            r"F_3 = \frac{S P h - G l_g}{l_c}",
+            r"R = P - \mu_1 (F + G - P_z) - \mu_2 F \ge 0",
+        ],
+    },
+    "mechanical/Y-4204": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4204-strap-clamp-stud-torque",
+        "featured_case": "Y-4204-V1",
+        "guidance": (
+            "Use this to set the torque of clamps on a machine table or to see how far the stud should "
+            "stand from the work. Place the stud close to the work and the heel level with it."
+        ),
+        "formulas_latex": [
+            r"F = F_s \frac{a}{a + b}, \quad F_h = F_s - F",
+            r"T = K F_s d",
+            r"\sigma = \frac{F_s}{A_s}",
+        ],
+    },
+    "mechanical/Y-4208": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4208-thin-ring-chuck-distortion",
+        "featured_case": "Y-4208-V1",
+        "guidance": (
+            "Use this to decide whether a thin sleeve can be bored in hard jaws. Twice as many points cut "
+            "the error far more than half the force does, which is why segmented soft jaws or collets "
+            "help."
+        ),
+        "formulas_latex": [
+            r"\theta = \frac{\pi}{j}, \quad W = \frac{F}{j}, \quad R = \frac{D_m}{2}, \quad I = \frac{b s^3}{12}",
+            r"\delta_1 = \frac{W R^3}{4 E I} \left( \frac{\theta + \sin \theta \cos \theta}{\sin^2 \theta} - \frac{2}{\theta} \right)",
+            r"\delta_2 = \frac{W R^3}{4 E I} \left( \frac{2}{\theta} - \frac{1}{\sin \theta} - \frac{\theta \cos \theta}{\sin^2 \theta} \right)",
+            r"e = \delta_1 + \delta_2",
+            r"\sigma_1 = \frac{3 W R}{b s^2} \left( \frac{1}{\theta} - \cot \theta \right), \quad \sigma_2 = \frac{3 W R}{b s^2} \left( \frac{1}{\sin \theta} - \frac{1}{\theta} \right)",
+        ],
+    },
+    "mechanical/Y-5001": {
+        "group": "blanking-punching",
+        "slug": "y-5001-blanking-punching-force",
+        "featured_case": "Y-5001-V1",
+        "guidance": (
+            "Use this first when choosing a press for blanking or punching. Enter an outline and its "
+            "holes as separate rows if one stroke cuts them all. For edges ground at an angle use "
+            "mechanical/Y-5006."
+        ),
+        "formulas_latex": [
+            r"L = \sum n_i L_i",
+            r"\tau = r \sigma_b",
+            r"F_0 = L t \tau, \quad F = K F_0",
+        ],
+    },
+    "mechanical/Y-5002": {
+        "group": "blanking-punching",
+        "slug": "y-5002-stripping-pushing-forces",
+        "featured_case": "Y-5002-V1",
+        "guidance": (
+            "Use this after mechanical/Y-5001 to choose the press and the springs of the stripper. The "
+            "stripping force is also what the screws of a fixed stripper must hold."
+        ),
+        "formulas_latex": [
+            r"F_s = k_s F, \quad F_e = k_e F",
+            r"F_p = n k_p F, \quad n = \frac{h}{t}",
+            r"F_t = F + F_p \text{ (fixed stripper)}",
+            r"F_t = F + F_s + F_p, \quad F_t = F + F_s + F_e \text{ (spring stripper)}",
+        ],
+    },
+    "mechanical/Y-5005": {
+        "group": "blanking-punching",
+        "slug": "y-5005-punch-die-clearance-size",
+        "featured_case": "Y-5005-V1",
+        "guidance": (
+            "Use this to dimension the cutting edges of a blanking or piercing die. The lecture notes "
+            "give 6 to 10 % of the thickness as clearance for low-carbon steel, copper alloys and "
+            "aluminium up to 3 mm and 8 to 12 % for high-carbon steel. A wear share of 0.5 to 0.75 leaves "
+            "room for scatter of a new tool."
+        ),
+        "formulas_latex": [
+            r"c = c_1 t, \quad Z = 2 c",
+            r"d_d = A + \mathrm{ES} - x (\mathrm{ES} - \mathrm{EI}), \quad d_p = d_d - Z \text{ (blank)}",
+            r"d_p = A + \mathrm{EI} + x (\mathrm{ES} - \mathrm{EI}), \quad d_d = d_p + Z \text{ (hole)}",
+            r"T_p + T_d \le 2 (c_2 - c_1) t",
+        ],
+    },
+    "mechanical/Y-5006": {
+        "group": "blanking-punching",
+        "slug": "y-5006-blanking-work-sheared-punch",
+        "featured_case": "Y-5006-V1",
+        "guidance": (
+            "Use this when the force is too high for the press or when a slow press cuts thick plate. The "
+            "penetration is about 0.3 to 0.6 of the thickness, small for hard sheet and large for soft "
+            "sheet. An inclined edge lowers the force but not the work."
+        ),
+        "formulas_latex": [
+            r"W = F p t",
+            r"F_h = F \min \left( 1, \frac{p t}{H} \right)",
+            r"s = p t + H",
+            r"P = \frac{W n}{60 \eta}",
+            r"\Delta = 1 - \sqrt{1 - \frac{2 W}{\eta J \omega^2}}, \quad \omega = \frac{\pi n_f}{30}",
+        ],
+    },
+    "mechanical/Y-5007": {
+        "group": "blanking-punching",
+        "slug": "y-5007-die-centre-of-pressure",
+        "featured_case": "Y-5007-V1",
+        "guidance": (
+            "Use this to place the shank or the middle of the die set. An outline is entered line by "
+            "line, holes as circles. Arcs go under shapes, with the centre of the arc line, not of the "
+            "circle."
+        ),
+        "formulas_latex": [
+            r"x_0 = \frac{\sum L_i x_i}{\sum L_i}, \quad y_0 = \frac{\sum L_i y_i}{\sum L_i}",
+            r"L_i = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}, \quad L_i = \pi d_c",
+            r"F = q \sum L_i",
+        ],
+    },
+    "mechanical/Y-5008": {
+        "group": "blanking-punching",
+        "slug": "y-5008-strip-bridge-width-pitch",
+        "featured_case": "Y-5008-V1",
+        "guidance": (
+            "Use this to order strip and to work out the material for each part. Try the part both ways "
+            "round: the better use often comes with the long side across the strip."
+        ),
+        "formulas_latex": [
+            r"B = 1.25 t \; (C < 64\,\mathrm{mm}), \quad B = 1.5 t \; (C \ge 64\,\mathrm{mm})",
+            r"C = l + B, \quad W = w + 2 B_e",
+            r"\eta = \frac{A}{C W}",
+            r"N = \left\lfloor \frac{L - 2 B_e + B}{C} \right\rfloor, \quad \eta_L = \frac{N A}{L W}",
+        ],
+    },
+    "mechanical/Y-5009": {
+        "group": "blanking-punching",
+        "slug": "y-5009-round-blank-nesting",
+        "featured_case": "Y-5009-V1",
+        "guidance": (
+            "Use this to see whether a second or third row of round blanks pays. The gain shrinks with "
+            "each further row and never passes the limit for endless rows."
+        ),
+        "formulas_latex": [
+            r"C = D + a, \quad r = \frac{\sqrt{3}}{2} C",
+            r"W = D + (k - 1) r + 2 e",
+            r"\eta = \frac{k \pi D^2}{4 C W}",
+            r"s = 1 - \frac{\eta_1}{\eta}, \quad \eta_i = \frac{\pi D^2}{2 \sqrt{3} C^2}",
+        ],
+    },
+    "mechanical/Y-5012": {
+        "group": "blanking-punching",
+        "slug": "y-5012-punch-strength-buckling",
+        "featured_case": "Y-5012-V1",
+        "guidance": (
+            "Use this for holes that are small against the thickness of the sheet. If the punch is "
+            "crushed, only a stronger tool material or a softer sheet helps; if it buckles, guide it in "
+            "the stripper plate."
+        ),
+        "formulas_latex": [
+            r"F = K \pi d t \tau, \quad \sigma = \frac{4 K t \tau}{d}",
+            r"d_1 = \frac{4 K t \tau}{\sigma_c}",
+            r"F_k = \frac{\pi^3 E d^4}{64 (\mu l)^2}",
+            r"l_1 = \frac{\pi}{\mu} \sqrt{\frac{\pi E d^4}{64 S_k F}}",
+        ],
+    },
+    "mechanical/Y-5016": {
+        "group": "blanking-punching",
+        "slug": "y-5016-guillotine-shearing-force",
+        "featured_case": "Y-5016-V1",
+        "guidance": (
+            "Use this to see whether a plate shear can cut a stronger or thicker plate. Only a short part "
+            "of the plate is cut at one time, so the length of the cut does not change the force."
+        ),
+        "formulas_latex": [
+            r"F_0 = K b t \tau",
+            r"b_a = \min \left( b, \frac{p t}{\tan \varphi} \right)",
+            r"F = K b_a t \tau",
+            r"s = p t + b \tan \varphi, \quad W = F_0 p t",
+        ],
+    },
+    "mechanical/Y-5101": {
+        "group": "sheet-bending",
+        "slug": "y-5101-press-brake-bending-force",
+        "featured_case": "Y-5101-V1",
+        "guidance": (
+            "Use this to check a press brake before bending thick or strong sheet. Keep the method chart "
+            "for the choice of the machine. A wider die lowers the force in proportion but makes the "
+            "inside radius larger."
+        ),
+        "formulas_latex": [
+            r"F = 1.597 \frac{\sigma_b b t^2}{V} \text{ (chart)}",
+            r"F = \frac{\sigma_b b t^2}{V - R_d - R_p} \text{ (radii)}",
+            r"F = \frac{4 M}{V}, \quad M = \frac{\sigma_b b t^2}{4} \text{ (beam)}",
+            r"F_r = 1.2 F",
+        ],
+    },
+    "mechanical/Y-5104": {
+        "group": "sheet-bending",
+        "slug": "y-5104-bend-k-factor",
+        "featured_case": "Y-5104-V1",
+        "guidance": (
+            "Use the rule for a first flat pattern and a test bend for production. Cut a strip of known "
+            "length, bend it once, measure both outer flanges and the real inside radius, and enter them "
+            "here. Use the K-factor found in mechanical/Y-5105."
+        ),
+        "formulas_latex": [
+            r"K_r = \min \left( 0.5, \; \frac{4 - \pi}{\pi} + \frac{0.5 - (4 - \pi)/\pi}{3} \cdot \frac{R}{t} \right)",
+            r"\mathrm{BA} = \theta (R + K t)",
+            r"\mathrm{BD} = 2 (R + t) \tan \frac{\theta}{2} - \mathrm{BA}",
+            r"K = \frac{1}{t} \left( \frac{L_0 - A - B + 2 (R + t) \tan(\theta/2)}{\theta} - R \right) \text{ (test)}",
+        ],
+    },
+    "mechanical/Y-5105": {
+        "group": "sheet-bending",
+        "slug": "y-5105-sheet-metal-flat-length",
+        "featured_case": "Y-5105-V1",
+        "guidance": (
+            "Use this for the blank size of brackets, channels and boxes. Take the K-factor from a test "
+            "bend with mechanical/Y-5104 when the size must be right to a tenth of a millimetre."
+        ),
+        "formulas_latex": [
+            r"L = \sum A_i - \sum \mathrm{BD}_i",
+            r"\mathrm{BD}_i = 2 (R_i + t) \tan \frac{\theta_i}{2} - \mathrm{BA}_i",
+            r"\mathrm{BA}_i = \theta_i (R_i + K t)",
+        ],
+    },
+    "mechanical/Y-5107": {
+        "group": "sheet-bending",
+        "slug": "y-5107-minimum-bend-radius",
+        "featured_case": "Y-5107-V1",
+        "guidance": (
+            "Use this to judge a tight radius when no table of the sheet maker is at hand. With 50 % "
+            "reduction of area or more a sheet can be folded flat."
+        ),
+        "formulas_latex": [
+            r"e = \frac{1}{2 R/t + 1}",
+            r"R_{min} = \frac{t}{2} \left( \frac{1}{e_f} - 1 \right)",
+            r"e_f = \frac{q}{1 - q}",
+        ],
+    },
+    "mechanical/Y-5108": {
+        "group": "sheet-bending",
+        "slug": "y-5108-sheet-bending-springback",
+        "featured_case": "Y-5108-V1",
+        "guidance": (
+            "Use this to choose the punch radius and the overbend of a die. Springback grows with yield "
+            "strength over modulus and with radius over thickness, so strong aluminium and large radii "
+            "are the worst cases."
+        ),
+        "formulas_latex": [
+            r"x = \frac{R_1 Y}{E t}",
+            r"K_s = \frac{R_1}{R_2} = 4 x^3 - 3 x + 1",
+            r"\theta_2 = K_s \theta_1",
+        ],
+    },
+    "mechanical/Y-5110": {
+        "group": "sheet-bending",
+        "slug": "y-5110-v-die-minimum-flange",
+        "featured_case": "Y-5110-V1",
+        "guidance": (
+            "Use this to pick the die before computing force and flat length. In air bending the die "
+            "opening sets the inside radius, not the punch, so the same part made on another die has "
+            "another flat length."
+        ),
+        "formulas_latex": [
+            r"V = 8 t \text{ (nothing given)}, \quad V = \frac{R_w}{s}",
+            r"R = s V",
+            r"A_{min} = 0.7 V \text{ (standard)}, \quad A_{min} = 1.1 V \text{ (acute)}",
         ],
     },
 }

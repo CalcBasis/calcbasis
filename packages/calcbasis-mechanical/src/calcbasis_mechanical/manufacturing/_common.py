@@ -322,3 +322,124 @@ def many(calc_id: str, x: float, what: str) -> int:
     if x > 1.0e9:
         raise scope_error(calc_id, f"this needs more than a thousand million {what}.", "Check the inputs.")
     return whole_up(x)
+
+
+SCHUNK = Source(
+    title="ROTA-G power chuck, operating manual: clamping force and speed",
+    publisher="SCHUNK",
+    license_status="method_cited",
+    section="Pages 14 and 15, with the worked example",
+    url="https://www.manualslib.de/manual/838898/Schunk-Rota-G.html?page=14",
+    note="Read as extracted text. The manual cites VDI 3106 for the safety factors (at least 1.5) and DIN EN 1550 for "
+    "the limit of 67 % on the centrifugal force. Its worked example is used as a verification case.",
+)
+CARR_LANE = Source(
+    title="Fixture design principles: clamping force",
+    publisher="Carr Lane Manufacturing",
+    license_status="method_cited",
+    section="Example with stops and friction, and the table of strap clamps",
+    url="https://www.carrlane.com/engineering-resources/fixture-design-priciples/clamping-force",
+    note="Read for the numbers of the example and of the table. Its formulas are pictures; the balances were derived "
+    "here and give the printed numbers.",
+)
+SJTU = Source(
+    title="Lecture notes on sheet metal working",
+    publisher="Shanghai Jiao Tong University",
+    license_status="method_cited",
+    section="Blanking force, clearance, sizes of punch and die",
+    url="https://cc.sjtu.edu.cn/Upload/20160219141416650.pdf",
+    note="Read as extracted text: force with a factor of 1.3, shear strength as 0.8 of the tensile strength, and which "
+    "of the two tools carries the size.",
+)
+STAMPING = Source(
+    title="Calculation of blanking, stripping, pushing and ejecting forces",
+    publisher="China Custom Stamping",
+    license_status="method_cited",
+    url="https://www.chinacustomstamping.com/?p=3804",
+    note="Read for the form of the equations. Its table of coefficients is not repeated here.",
+)
+SATHYABAMA = Source(
+    title="Press tools, unit 4, course material",
+    publisher="Sathyabama Institute of Science and Technology",
+    year=2020,
+    license_status="method_cited",
+    section="Scrap strip layout",
+    url="https://www.sathyabama.ac.in/sites/default/files/course-material/2020-10/UNIT%204_20.pdf",
+    note="Read for the bridge between the blanks: 1.25 times the thickness up to a pitch of 64 mm and 1.5 times above.",
+)
+MIT_SHEET = Source(
+    title="2.810 Manufacturing Processes and Systems, homework 4 solutions: sheet metal forming",
+    publisher="Massachusetts Institute of Technology",
+    year=2015,
+    license_status="method_cited",
+    section="Problem 2, parts b, e and f",
+    url="https://web.mit.edu/2.810/www/files/homeworks/2015_homeworks/sol/hw4-sheet-forming-solutions-2015.pdf",
+    note="Read on the page itself. The worked numbers are used as verification cases.",
+)
+
+
+def _fabricator(title: str, path: str, note: str) -> Source:
+    return Source(
+        title=title,
+        publisher="The Fabricator",
+        license_status="method_cited",
+        url="https://www.thefabricator.com/" + path,
+        note=note,
+    )
+
+
+FAB_FORCE = _fabricator(
+    "Taking a deep dive into press brake tonnage, part I",
+    "thefabricator/article/bending/taking-a-deep-dive-into-press-brake-tonnage-part-i-improving-formulas",
+    "Read for the chart formula 575·t²/V in tons per foot, the metric formula with the tool radii and the advice to "
+    "keep 20 % in reserve. Its beam formula uses b·t²/2 as plastic section modulus; the right value is b·t²/4, so that "
+    "formula is derived again here.",
+)
+FAB_K = _fabricator(
+    "Calculating K-factors for the press brake",
+    "thefabricator/article/bending/calculating-k-factors-for-the-press-brake",
+    "Read for the straight line between the smallest K-factor and 0.5 and for the example, which is used as a "
+    "verification case.",
+)
+FAB_DIE = _fabricator(
+    "Predicting the inside radius when bending with the press brake",
+    "thefabricator/article/bending/predicting-the-inside-radius-when-bending-with-the-press-brake",
+    "Read for the radius as a share of the die opening: about 16 % for steel of 60 ksi, 20 to 22 % for stainless steel.",
+)
+FAB_FLANGE = _fabricator(
+    "Press brake bending tips for tapered bends and minimum flange lengths",
+    "article/bending/press-brake-bending-tips-for-forming-tapered-bends-and-determining-minimum-flange-lengths",
+    "Read for the shortest flange: 70 % of the opening of a standard V die and about 110 % of an acute one.",
+)
+SPRINGS = _own("Springs in series", "The deflections of tool, holder and spindle under the same force add up.")
+CHATTER = _own(
+    "Regenerative chatter with one degree of freedom",
+    "The characteristic equation of the delayed vibration is solved at its limit; the damping is viscous.",
+)
+DRIVE = _own("Forces and torques of a feed screw", "Work of the screw equals the work at the slide plus the losses.")
+LOCATING = _own("Geometry of locating elements", "Worst case of the positions that tolerances and clearances allow.")
+CHAIN = _own("Chain of dimensions", "Worst case: every link at the limit that acts against the closing dimension.")
+STATICS = _own("Balance of forces with friction", "The friction is at most the normal force times the coefficient.")
+RING = _own(
+    "Thin ring under equally spaced radial loads",
+    "Bending of a curved beam with zero rotation at the loads and halfway between them.",
+)
+FORCE_SUM = _own("Sum of the forces on the press", "Which forces act together follows from the build of the die.")
+SHEARING = _own(
+    "Shearing with inclined edges",
+    "Each point of the cut resists until the edge has passed a share of the thickness; only the points between "
+    "contact and separation carry force at the same time.",
+)
+CENTROID = _own("Centre of parallel forces", "Each cutting line carries a force in proportion to its length.")
+NESTING = _own("Geometry of a strip layout", "Areas and distances of equal blanks with a constant bridge.")
+COLUMN = _own("Compression and buckling of a punch", "Euler's load of a round column with the length factor given.")
+FOLD = _own("Geometry of a bend", "The neutral line keeps its length; flanges are measured to the outer corner.")
+PLASTIC_BEND = _own(
+    "Plastic bending of a sheet", "Three-point bending with the full plastic moment, stress times b·t²/4."
+)
+
+
+def k_factor(ratio: float) -> float:
+    """K-factor for air forming from inside radius over thickness."""
+    least = (4.0 - math.pi) / math.pi
+    return min(0.5, least + (0.5 - least) / 3.0 * ratio)

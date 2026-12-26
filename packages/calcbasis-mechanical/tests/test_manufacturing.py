@@ -133,3 +133,55 @@ def test_contact_length_is_the_same_in_both_grinding_calculations():
         shape_ratio=10,
     )
     assert chip["contact_length"] == pytest.approx(wheel["contact_length"], rel=1e-9)
+
+
+def test_chuck_speed_is_the_inverse_of_the_chuck_force():
+    chuck = {"jaw_moment": "0.6 kg*m", "clamping_safety": 1.6}
+    force = run("Y-4201", **chuck, machining_grip="5 kN", speed="1400 rpm", gripping="outside")
+    speed = run(
+        "Y-4202",
+        **chuck,
+        standstill_force=f"{force['standstill_force']!r} N",
+        working_force=f"{force['working_force']!r} N",
+    )
+    assert speed["grip_speed"] == pytest.approx(1400, rel=1e-9)
+
+
+def test_chatter_limit_is_never_below_the_safe_width():
+    data = {
+        "natural_frequency": "200 Hz",
+        "stiffness": "30 N/um",
+        "damping_ratio": 0.04,
+        "specific_force": "2000 MPa",
+    }
+    for rpm in range(1300, 9000, 370):
+        out = run("Y-4004", **data, spindle_speed=f"{rpm} rpm")
+        assert out["limit_width"] >= out["safe_width"] * (1 - 1e-9)
+
+
+def test_k_factor_of_a_test_bend_gives_back_the_flat_length():
+    bend = {"thickness": "2 mm", "inside_radius": "2.5 mm"}
+    value = run("Y-5104", **bend, flat_length="96.6 mm", flange_a="60 mm", flange_b="40 mm")["k_factor"]
+    flat = run(
+        "Y-5105",
+        thickness="2 mm",
+        flanges=[{"outer_length": "60 mm"}, {"outer_length": "40 mm"}],
+        bends=[{"bend_angle": "90 deg", "inside_radius": "2.5 mm"}],
+        k_factor=value,
+    )
+    assert flat["flat_length"] == pytest.approx(96.6, rel=1e-9)
+
+
+def test_springback_is_undone_by_the_tool_for_the_finished_part():
+    sheet = {"thickness": "1.5 mm", "yield_strength": "350 MPa", "elastic_modulus": "205 GPa"}
+    for radius in (3, 20, 90):
+        tool = run("Y-5108", **sheet, radius_is="finished", bend_radius=f"{radius} mm", bend_angle="75 deg")
+        part = run(
+            "Y-5108",
+            **sheet,
+            radius_is="under_load",
+            bend_radius=f"{tool['loaded_radius']!r} mm",
+            bend_angle=f"{tool['loaded_angle']!r} deg",
+        )
+        assert part["final_radius"] == pytest.approx(radius, rel=1e-9)
+        assert part["final_angle"] == pytest.approx(75, rel=1e-9)

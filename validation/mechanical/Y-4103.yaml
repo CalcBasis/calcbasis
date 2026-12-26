@@ -1,0 +1,95 @@
+calculation: mechanical/Y-4103
+cases:
+- id: Y-4103-V1
+  title: Horizontal mandrel
+  kind: hand_calculation
+  source: 'The work always hangs on the top line: (0.021 + 0.013)/2 = 0.017 mm.'
+  inputs:
+    hole: 30 mm
+    hole_tolerance: 0.021 mm
+    pin: 29.98 mm
+    pin_tolerance: 0.013 mm
+    contact: one_side
+  expect:
+    no_warnings: true
+    results:
+      least_clearance:
+        value: 0.02
+        unit: mm
+        rel_tol: 1.0e-06
+      greatest_clearance:
+        value: 0.054
+        unit: mm
+        rel_tol: 1.0e-06
+      axis_shift:
+        value: 0.017
+        unit: mm
+        rel_tol: 1.0e-06
+      locating_error:
+        value: 0.017
+        unit: mm
+        rel_tol: 1.0e-06
+      runout:
+        value: 0.054
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-4103-V2
+  title: Vertical pin, measured from the outside
+  kind: hand_calculation
+  source: 0.054 mm plus half of the tolerance of the outside.
+  inputs:
+    hole: 30 mm
+    hole_tolerance: 0.021 mm
+    pin: 29.98 mm
+    pin_tolerance: 0.013 mm
+    contact: any_side
+    outer_tolerance: 0.1 mm
+    allowed_error: 0.1 mm
+  expect:
+    warnings:
+    - error_too_large
+    results:
+      axis_shift:
+        value: 0.054
+        unit: mm
+        rel_tol: 1.0e-06
+      locating_error:
+        value: 0.104
+        unit: mm
+        rel_tol: 1.0e-06
+      error_use:
+        value: 1.04
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4103-B1
+  title: Line to line and no tolerance
+  kind: boundary
+  source: Nothing can move.
+  inputs:
+    hole: 30 mm
+    hole_tolerance: 0 mm
+    pin: 30 mm
+    pin_tolerance: 0 mm
+    contact: any_side
+  expect:
+    no_warnings: true
+    results:
+      axis_shift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      runout:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-4103-R1
+  title: Press fit
+  kind: reject
+  source: The mandrel is larger than the bore.
+  inputs:
+    hole: 30 mm
+    hole_tolerance: 0.021 mm
+    pin: 30.02 mm
+    pin_tolerance: 0.013 mm
+    contact: any_side
+  expect_error: out_of_scope

@@ -1,0 +1,109 @@
+calculation: mechanical/Y-4208
+cases:
+- id: Y-4208-V1
+  title: Steel sleeve in three jaws
+  kind: cross_check
+  source: Half a segment is solved as a chain of 400 straight beams that cannot stretch.
+  inputs:
+    mean_diameter: 100 mm
+    wall: 5 mm
+    length: 40 mm
+    elastic_modulus: 210 GPa
+    clamping_force: 6 kN
+    allowed_error: 10 um
+  expect:
+    warnings:
+    - distortion_too_large
+    results:
+      inward:
+        value: 45.5399317
+        unit: um
+        rel_tol: 0.001
+      outward:
+        value: 40.7324638
+        unit: um
+        rel_tol: 0.001
+      roundness_error:
+        value: 86.2723955
+        unit: um
+        rel_tol: 0.001
+      jaw_stress:
+        value: 113.27365
+        unit: MPa
+        rel_tol: 0.006
+      middle_stress:
+        value: 59.9314237
+        unit: MPa
+        rel_tol: 0.006
+      error_use:
+        value: 8.62723955
+        unit: '1'
+        rel_tol: 0.001
+      largest_force:
+        value: 695.471589
+        unit: N
+        rel_tol: 0.001
+- id: Y-4208-V2
+  title: Six points
+  kind: cross_check
+  source: The same check with six jaws.
+  inputs:
+    mean_diameter: 100 mm
+    wall: 5 mm
+    length: 40 mm
+    elastic_modulus: 210 GPa
+    clamping_force: 6 kN
+    jaws: 6
+  expect:
+    no_warnings: true
+    results:
+      inward:
+        value: 2.40373648
+        unit: um
+        rel_tol: 0.002
+      outward:
+        value: 2.1128892
+        unit: um
+        rel_tol: 0.002
+      jaw_stress:
+        value: 26.6712358
+        unit: MPa
+        rel_tol: 0.012
+- id: Y-4208-B1
+  title: Two opposite loads
+  kind: boundary
+  source: 'The textbook ring: W·R³/(E·I)·(π/4 − 2/π) shorter and W·R³/(E·I)·(2/π − 1/2) wider across the diameter,
+    half of it on each side; moment W·R/π at the load.'
+  inputs:
+    mean_diameter: 100 mm
+    wall: 5 mm
+    length: 40 mm
+    elastic_modulus: 210 GPa
+    clamping_force: 6 kN
+    jaws: 2
+  expect:
+    no_warnings: true
+    results:
+      inward:
+        value: 318.810838
+        unit: um
+        rel_tol: 1.0e-06
+      outward:
+        value: 292.756655
+        unit: um
+        rel_tol: 1.0e-06
+      jaw_stress:
+        value: 286.478898
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-4208-R1
+  title: Thick ring
+  kind: reject
+  source: 15 mm of wall on 100 mm.
+  inputs:
+    mean_diameter: 100 mm
+    wall: 15 mm
+    length: 40 mm
+    elastic_modulus: 210 GPa
+    clamping_force: 6 kN
+  expect_error: out_of_scope

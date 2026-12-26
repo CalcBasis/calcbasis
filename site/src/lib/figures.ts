@@ -28,6 +28,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'humidity-chart' | 'air-mixing' | 'air-coil' | 'evaporator-body' | 'evaporator-train' | 'mixed-crystallizer' | 'drying-curve' | 'wet-surface' | 'slab-diffusion' | 'dryer-balance' | 'crosscurrent-stages' | 'ternary-diagram' | 'leaching-tank'
   | 'chip-shear-plane' | 'merchant-circle' | 'edge-angle-cut' | 'turned-shaft' | 'tool-overhang' | 'boring-bar-cut' | 'milling-arc' | 'ball-nose-cut' | 'scallop-ridges' | 'speed-cost-curves' | 'spindle-torque'
   | 'taper-work' | 'end-mill-beam' | 'drill-point' | 'countersink-cut' | 'tap-hole-thread' | 'thread-infeed' | 'three-wires' | 'broach-teeth' | 'hob-travel' | 'wheel-contact' | 'spark-pulses' | 'ecm-gap' | 'abrasive-jet'
+  | 'tool-in-holder' | 'shaft-v-block' | 'two-pins-plate' | 'bore-on-mandrel' | 'chuck-jaws' | 'fixture-forces' | 'strap-clamp' | 'ring-in-jaws' | 'punch-and-die' | 'inclined-blade' | 'strip-of-parts' | 'staggered-discs' | 'air-bend-v-die' | 'bend-neutral-line' | 'springback-bend'
   | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
@@ -12669,5 +12670,95 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'abrasive-jet', title: 'Cutting head and plate',
     labels: { p: 'p', do: 'd_o', ma: 'm_a', vj: 'v_j', vf: 'v_f', h: 'h_t', w: 'w' },
     caption: 'The power of the abrasive divided by kerf width and traverse speed gives the depth.',
+  },
+  'mechanical/Y-4001': {
+    figure: 'tool-in-holder', title: 'Tool, holder and spindle',
+    labels: { F: 'F', D: 'D', L: 'L', d: 'δ' },
+    caption: 'The bending of the tool grows with the third power of its free length, the tilt of the clamping with the second.',
+  },
+  'mechanical/Y-4101': {
+    figure: 'shaft-v-block', title: 'Shaft in a V-block',
+    labels: { d: 'd', al: 'α', H: 'H' },
+    caption: 'A smaller shaft lies lower. Across the bisector the block centres every shaft without error.',
+  },
+  'mechanical/Y-4102': {
+    figure: 'two-pins-plate', title: 'Plate on two pins',
+    labels: { D1: 'D_1', D2: 'D_2', d1: 'd_1', b: 'b', L: 'L' },
+    caption: 'The relieved pin guides only across the line of the pins. Along it the plate has room for the tolerance of the distance.',
+  },
+  'mechanical/Y-4103': {
+    figure: 'bore-on-mandrel', title: 'Work on a mandrel',
+    labels: { D: 'D', d: 'd', X: 'X_2' },
+    caption: 'On a horizontal mandrel the work always hangs on the same side.',
+  },
+  'mechanical/Y-4201': {
+    figure: 'chuck-jaws', title: 'Forces on the jaws',
+    labels: { Fj: 'F_j', Ff: 'F_f', n: 'n' },
+    caption: 'Gripped from outside, the pull of the turning jaws takes away grip. Gripped from inside, it adds grip.',
+  },
+  'mechanical/Y-4202': {
+    figure: 'chuck-jaws', title: 'Forces on the jaws',
+    labels: { Ff: 'F_f', n: 'n' },
+    caption: 'The pull of the jaws grows with the square of the speed.',
+  },
+  'mechanical/Y-4203': {
+    figure: 'fixture-forces', title: 'Forces on the work',
+    labels: { P: 'P', F: 'F', G: 'G', R: 'R', h: 'h', lc: 'l_c' },
+    caption: 'Friction under the work takes part of the side force and the stop takes the rest.',
+  },
+  'mechanical/Y-4204': {
+    figure: 'strap-clamp', title: 'Strap clamp',
+    labels: { F: 'F', Fs: 'F_s', Fh: 'F_h', a: 'a', b: 'b' },
+    caption: 'The nearer the stud is to the work, the more of its tension reaches the work.',
+  },
+  'mechanical/Y-4208': {
+    figure: 'ring-in-jaws', title: 'Ring pressed by three jaws',
+    labels: { d1: 'δ_1', d2: 'δ_2' },
+    caption: 'The shape is drawn far too large. Bored round in this state, the ring keeps the same error when it is let go.',
+  },
+  'mechanical/Y-5001': {
+    figure: 'punch-and-die', title: 'Punch, sheet and die',
+    labels: { F: 'F', t: 't' },
+    caption: 'The force is the area of the cut edge times the shear strength.',
+  },
+  'mechanical/Y-5005': {
+    figure: 'punch-and-die', title: 'Punch, sheet and die',
+    labels: { dp: 'd_p', dd: 'd_d', c: 'c', t: 't' },
+    caption: 'The blank takes the size of the die, the hole that of the punch.',
+  },
+  'mechanical/Y-5008': {
+    figure: 'strip-of-parts', title: 'Strip with one row of parts',
+    labels: { l: 'l', B: 'B', Be: 'B_e', C: 'C', W: 'W' },
+    caption: 'Each stroke uses one pitch of the strip.',
+  },
+  'mechanical/Y-5009': {
+    figure: 'staggered-discs', title: 'Three staggered rows',
+    labels: { D: 'D', C: 'C', r: 'r', W: 'W' },
+    caption: 'Three neighbours form a triangle with equal sides, so the rows are closer than one pitch.',
+  },
+  'mechanical/Y-5016': {
+    figure: 'inclined-blade', title: 'Plate shear from the front',
+    labels: { F: 'F', ph: 'φ', t: 't', ba: 'b_a', b: 'b' },
+    caption: 'A steeper blade cuts a shorter part at a time and needs less force but more travel.',
+  },
+  'mechanical/Y-5101': {
+    figure: 'air-bend-v-die', title: 'Sheet over a V die',
+    labels: { F: 'F', V: 'V', t: 't' },
+    caption: 'The sheet works like a beam on the two shoulders with the punch in the middle.',
+  },
+  'mechanical/Y-5104': {
+    figure: 'bend-neutral-line', title: 'Neutral line of a bend',
+    labels: { R: 'R', t: 't', rho: 'ρ', A: 'A', B: 'B' },
+    caption: 'The inside is pressed together and the outside is stretched. Between them lies the line that keeps its length.',
+  },
+  'mechanical/Y-5108': {
+    figure: 'springback-bend', title: 'Bend under load and after',
+    labels: { R1: 'R_1', R2: 'R_2' },
+    caption: 'The length of the arc stays the same, so a larger radius means a smaller bend angle.',
+  },
+  'mechanical/Y-5110': {
+    figure: 'air-bend-v-die', title: 'Sheet over a V die',
+    labels: { V: 'V', t: 't', R: 'R' },
+    caption: 'In air bending the opening of the die sets the inside radius.',
   },
 };
