@@ -3481,4 +3481,213 @@ COLUMNS = {
             r"r_c = \frac{1}{x_o} - 1, \quad \varepsilon_o = 100 \frac{x_o (1 + B)}{1 + x_o B}",
         ],
     },
+    "mechanical/X-1009": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1009-vapor-pressure-data",
+        "guidance": (
+            "Use this for the vapour pressure or the boiling point of a common substance when you have no "
+            "constants. The Antoine constants fit the inputs of mechanical/X-1001 and the bubble point and "
+            "flash calculations: choose kPa and log10 there and temperatures in °C. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/X-1010": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1010-critical-data",
+        "guidance": (
+            "Use this for the critical constants and the acentric factor that mechanical/X-1301 and "
+            "mechanical/X-1003 ask for. The names are plain English with underscores; when a name is not in "
+            "the table, the reply gives the closest ones. It is part of the hosted service."
+        ),
+    },
+    "mechanical/X-1209": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1209-binary-regression",
+        "guidance": (
+            "Use this when you have measured boiling points or pressures of two substances. Check the data "
+            "first with mechanical/X-1210; then use the constants in mechanical/X-1204 or in the flash "
+            "calculations. It is part of the hosted service."
+        ),
+    },
+    "mechanical/X-1211": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1211-binary-parameters",
+        "guidance": (
+            "Use this before mechanical/X-1204: constant_12, constant_21 and the nonrandomness are its "
+            "constants for the pair at this temperature. Try NRTL first; if the table has no pair, the reply "
+            "names the models that have it. It is part of the hosted service."
+        ),
+    },
+    "mechanical/X-1212": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1212-unifac-activity",
+        "guidance": (
+            "Use this only when there are no measured constants: try mechanical/X-1211 first. The result is "
+            "an estimate, good for a first look at a new mixture. It is part of the hosted service."
+        ),
+    },
+    "mechanical/X-1214": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1214-liquid-liquid-split",
+        "guidance": (
+            "Use this to see whether a pair forms two layers and what they hold, for example for the "
+            "decanter of mechanical/X-2302. Take constants that were fitted to solubilities where you can. "
+            "It is part of the hosted service."
+        ),
+    },
+    "mechanical/X-1304": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1304-interaction-parameters",
+        "guidance": (
+            "Use this for the interaction parameters that mechanical/X-1301 asks for with gases and "
+            "hydrocarbons under pressure. Give a temperature and a liquid as well to see the bubble point "
+            "with and without the parameter. It is part of the hosted service."
+        ),
+    },
+    "mechanical/X-1407": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1407-three-phase-flash",
+        "guidance": (
+            "Use this when water and organic liquids are together, or when mechanical/X-1212 warns of two "
+            "liquids. For a mixture that surely forms one liquid mechanical/X-1403 is enough. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/X-1408": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1408-high-pressure-flash",
+        "guidance": (
+            "Use this for hydrocarbons and gases above about 5 bar, where Raoult no longer holds. Below "
+            "that, and for polar substances, take mechanical/X-1403 or mechanical/X-1407. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/X-1503": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1503-henry-data",
+        "guidance": (
+            "Use this for common gases in clean water between 0 °C and 60 °C. For other units or other "
+            "solvents convert with mechanical/X-1501; for salt water continue with mechanical/X-1502. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/X-2104": {
+        "group": "distillation-methods",
+        "slug": "x-2104-shortcut-with-properties",
+        "guidance": (
+            "Use this for the first size of a column with hydrocarbons or other substances that behave "
+            "alike: names, flows, two keys and a pressure are enough. If you have your own volatilities take "
+            "mechanical/S-4011. Check the result with mechanical/X-2106. It is part of the hosted service."
+        ),
+    },
+    "mechanical/X-2106": {
+        "group": "distillation-methods",
+        "slug": "x-2106-bubble-point-column",
+        "guidance": (
+            "Use this after mechanical/X-2104: enter its stages, feed stage, reflux and distillate, then "
+            "change them until the products fit. The largest flow of vapour sizes the diameter, for example "
+            "with mechanical/S-4001. It is part of the hosted service."
+        ),
+    },
+    "mechanical/X-2107": {
+        "group": "distillation-methods",
+        "slug": "x-2107-nonideal-column",
+        "guidance": (
+            "Use this for alcohols, ketones, esters and water, where relative volatilities change along the "
+            "column. For hydrocarbons mechanical/X-2106 is enough. Start with a generous reflux and few "
+            "stages. It is part of the hosted service."
+        ),
+    },
+    "mechanical/X-2108": {
+        "group": "distillation-methods",
+        "slug": "x-2108-side-draw-column",
+        "guidance": (
+            "Use this when a column has more than one feed, a side draw or a heat exchanger between the "
+            "ends. First run it without draws and exchangers, then add them one by one. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/X-2209": {
+        "group": "distillation-methods",
+        "slug": "x-2209-batch-cuts",
+        "guidance": (
+            "Use this to plan the fractions of a batch column: change amounts and reflux of the cuts until "
+            "the products are pure enough and the slop cuts small. For two substances with rising reflux see "
+            "mechanical/X-2205. It is part of the hosted service."
+        ),
+    },
+    "mechanical/X-2405": {
+        "group": "distillation-methods",
+        "slug": "x-2405-reactive-distillation",
+        "guidance": (
+            "Use this when a reversible liquid reaction and distillation share one column. Run the column "
+            "without a reaction in mechanical/X-2108 first, then compare several places of the catalyst and "
+            "several reflux ratios: more reflux does not always give more conversion. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/X-3306": {
+        "group": "tray-columns",
+        "slug": "x-3306-sieve-tray-design",
+        "guidance": (
+            "Use this for the first complete design of a sieve tray column. Read the three chart values for "
+            "a guessed diameter, run it, and read them again for the diameter it returns. For a single check "
+            "use mechanical/S-4003 to mechanical/S-4006. It is part of the hosted service."
+        ),
+    },
+    "mechanical/X-4110": {
+        "group": "packed-columns",
+        "slug": "x-4110-rate-based-packing",
+        "guidance": (
+            "Use this when film heights are known and no plate height is at hand, or to see which film holds "
+            "the resistance. For absorbers and strippers with dilute gases use mechanical/X-4102. It is part "
+            "of the hosted service."
+        ),
+    },
+    "mechanical/X-4209": {
+        "group": "packed-columns",
+        "slug": "x-4209-packed-column-design",
+        "guidance": (
+            "Use this for the first complete design of an absorber, stripper, scrubber or packed "
+            "distillation column. Find the transfer units or ideal stages first, for example with "
+            "mechanical/X-5001 or mechanical/S-4011. It is part of the hosted service."
+        ),
+    },
+    "mechanical/X-5208": {
+        "group": "absorption-stripping",
+        "slug": "x-5208-reactive-absorber",
+        "guidance": (
+            "Use this when the solvent holds a reactant, such as caustic soda or an amine far from "
+            "saturation, and the reaction and the heat change along the packing. For one place in the column "
+            "use mechanical/X-5203; without a reaction use mechanical/X-5302. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/X-5302": {
+        "group": "absorption-stripping",
+        "slug": "x-5302-absorber-temperature",
+        "guidance": (
+            "Use this when a gas sets much heat free in water, or when hot dry gas meets a cold solvent. "
+            "Start with mechanical/X-5301 for the least liquid; come here for the height of the packing and "
+            "the place of the bulge. It is part of the hosted service."
+        ),
+    },
+    "mechanical/X-6013": {
+        "group": "gas-treating",
+        "slug": "x-6013-amine-unit",
+        "guidance": (
+            "Use this for the first heat and mass balance of a whole amine unit, and to see how approach, "
+            "loadings and reflux trade against each other. For one piece of equipment use mechanical/X-6001, "
+            "mechanical/X-6003 or mechanical/X-6004. It is part of the hosted service."
+        ),
+    },
+    "mechanical/X-7108": {
+        "group": "column-energy",
+        "slug": "x-7108-column-heat-integration",
+        "guidance": (
+            "Use this to see whether a column can live on the spare heat of a process or feed its condenser "
+            "heat into it. A column fits above or below the pinch, never across it; the search over a shift "
+            "tells how far its pressure has to move. It is part of the hosted service."
+        ),
+    },
 }
