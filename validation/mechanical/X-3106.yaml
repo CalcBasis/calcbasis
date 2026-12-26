@@ -1,0 +1,124 @@
+calculation: mechanical/X-3106
+cases:
+- id: X-3106-V1
+  title: Stripping side
+  kind: cross_check
+  source: A stack of 24 trays with a bypass of liquid on each, solved as a linear system; the change from tray to tray in
+    the middle gives g.
+  inputs:
+    dry_efficiency: 70 %
+    weeping: 0.1
+    stripping_factor: 1.3
+  expect:
+    no_warnings: true
+    results:
+      wet_efficiency:
+        value: 63.5721493
+        unit: '%'
+        rel_tol: 1.0e-05
+      loss:
+        value: 9.18264379
+        unit: '%'
+        rel_tol: 0.0001
+      gain:
+        value: 1.19071645
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3106-V2
+  title: Enriching side
+  kind: cross_check
+  source: A stack of 24 trays with a bypass of liquid on each, solved as a linear system; the change from tray to tray in
+    the middle gives g.
+  inputs:
+    dry_efficiency: 60 %
+    weeping: 0.15
+    stripping_factor: 0.7
+    trays: 25
+  expect:
+    no_warnings: true
+    results:
+      wet_efficiency:
+        value: 55.8598028
+        unit: '%'
+        rel_tol: 1.0e-05
+      loss:
+        value: 6.90032859
+        unit: '%'
+        rel_tol: 0.0001
+      gain:
+        value: 0.832420591
+        unit: '1'
+        rel_tol: 1.0e-06
+      trays_needed:
+        value: 27.0490814
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-3106-V3
+  title: Mean of a column
+  kind: cross_check
+  source: For λ = 1 the vapour takes up E·(1 − w)/(1 − w + w·E) of the way to equilibrium.
+  inputs:
+    dry_efficiency: 80 %
+    weeping: 0.1
+    trays: 20
+  expect:
+    no_warnings: true
+    results:
+      wet_efficiency:
+        value: 73.4693878
+        unit: '%'
+        rel_tol: 1.0e-07
+      loss:
+        value: 8.16326531
+        unit: '%'
+        rel_tol: 0.0001
+      gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      trays_needed:
+        value: 21.7777778
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-3106-B1
+  title: Heavy weeping
+  kind: boundary
+  source: A stack of 24 trays with a bypass of liquid on each, solved as a linear system; the change from tray to tray in
+    the middle gives g.
+  inputs:
+    dry_efficiency: 70 %
+    weeping: 0.3
+    stripping_factor: 1.2
+  expect:
+    warnings:
+    - heavy_weeping
+    results:
+      wet_efficiency:
+        value: 51.4705882
+        unit: '%'
+        rel_tol: 1.0e-05
+      loss:
+        value: 26.4705882
+        unit: '%'
+        rel_tol: 0.0001
+      gain:
+        value: 1.10294118
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3106-R1
+  title: All liquid weeps
+  kind: reject
+  source: No liquid would touch the vapour.
+  inputs:
+    dry_efficiency: 70 %
+    weeping: 1
+  expect_error: out_of_scope
+- id: X-3106-R2
+  title: Efficiency beyond the limit
+  kind: reject
+  source: No such tray.
+  inputs:
+    dry_efficiency: 140 %
+    weeping: 0.05
+    stripping_factor: 0.2
+  expect_error: out_of_scope

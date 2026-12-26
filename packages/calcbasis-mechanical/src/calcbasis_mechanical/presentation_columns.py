@@ -35,7 +35,7 @@ COLUMN_GROUPS = {
             "distillation with its solvent and the choice of it, residue curves of three components, "
             "reactive distillation in chemical equilibrium, distillation with steam or inert gas, in "
             "vacuum and in molecular stills, and batch stills and columns with their heat, time and "
-            "yearly output, also at total reflux in cycles."
+            "yearly output, also at total reflux in cycles and with liquid held in the column."
         ),
     },
     "absorption-stripping": {
@@ -75,13 +75,13 @@ COLUMN_GROUPS = {
             "Condenser and reboiler duties, the heat balance of a whole column with feed preheating, the "
             "pressure that a coolant allows, two columns that share their heat, intermediate reboilers "
             "and condensers, a heat pump that compresses the overhead vapour, the load of the vacuum "
-            "system, product lost at the vent, reflux by gravity, the least work of a separation with the "
-            "thermodynamic efficiency of a column and the exergy losses of its parts, start-up time, the "
-            "time constants of compositions and of the liquid on the trays, gains and the relative gain "
-            "array for the control of both products, the evaluation of a test at total reflux, measured "
-            "data fitted to the balances, products after a change of operation, heat spent on too much "
-            "purity, the tray for temperature control, tray temperatures corrected for pressure, and "
-            "fouling or flooding seen from the pressure loss."
+            "system, product lost at the vent, reflux by gravity, the head of a thermosiphon reboiler, "
+            "the least work of a separation with the thermodynamic efficiency of a column and the exergy "
+            "losses of its parts, start-up time, the time constants of compositions and of the liquid on "
+            "the trays, gains and the relative gain array for the control of both products, the "
+            "evaluation of a test at total reflux, measured data fitted to the balances, products after a "
+            "change of operation, heat spent on too much purity, the tray for temperature control, tray "
+            "temperatures corrected for pressure, and fouling or flooding seen from the pressure loss."
         ),
     },
 }
@@ -3385,6 +3385,98 @@ COLUMNS = {
             r"m_A = m_G + V_L c_A + m_B \frac{t_a}{24} + m_P",
             r"t_S = \frac{x_S c_A V}{m_S}",
             r"r_A = 100 \frac{m_A}{V c_A}, \quad C_a = m_A c_e",
+        ],
+    },
+    "mechanical/X-2208": {
+        "group": "distillation-methods",
+        "slug": "x-2208-batch-holdup",
+        "featured_case": "X-2208-V1",
+        "guidance": (
+            "Use this for small batches in a tall column. Without hold-up mechanical/X-2201 gives the "
+            "plain batch column."
+        ),
+        "formulas_latex": [
+            r"y_{j+1} = \frac{R}{R + 1} x_j + \frac{x_D}{R + 1}, \quad y_j = \frac{\alpha x_j}{1 + (\alpha - 1) x_j}",
+            r"\begin{gathered} W x_W + H_S \sum_j x_j + H_D x_D = W_0 x_F \text{ at the start} \\ W = W_0 - (N - 1) H_S - H_D \end{gathered}",
+            r"d \left( W x_W + H_S \sum_j x_j + H_D x_D \right) = x_D \, dW",
+            r"D = W_1 - W_2, \quad t = \frac{(R + 1) D}{V_b}",
+            r"\eta_L = 100 \frac{D x_M}{W_0 x_F}",
+        ],
+    },
+    "mechanical/X-3105": {
+        "group": "tray-columns",
+        "slug": "x-3105-entrainment-efficiency",
+        "featured_case": "X-3105-V1",
+        "guidance": (
+            "Use this after mechanical/S-4006 has given the entrainment. The liquid that falls the other "
+            "way is mechanical/X-3106."
+        ),
+        "formulas_latex": [
+            r"r_E = \frac{\psi}{1 - \psi}",
+            r"E_C = \frac{E}{1 + r_E E}, \quad E = \frac{E_M}{100}",
+            r"\frac{E \lambda g}{g - 1 + E} = (1 + r_E) g - r_E",
+            r"E_W = 100 \frac{g - 1}{\lambda - 1}, \quad \lambda = 1: \ E_W = 100 E_C",
+            r"\delta_E = 100 \left( 1 - \frac{E_W}{E_M} \right), \quad N_W = N_T \frac{\ln \left[ 1 + E (\lambda - 1) \right]}{\ln g}",
+        ],
+    },
+    "mechanical/X-3106": {
+        "group": "tray-columns",
+        "slug": "x-3106-weeping-efficiency",
+        "featured_case": "X-3106-V1",
+        "guidance": ("Use this when a sieve tray runs near its weep point, which mechanical/S-4005 gives."),
+        "formulas_latex": [
+            r"\Lambda = \frac{\lambda}{1 - w}, \quad E = \frac{E_M}{100}",
+            r"g = \frac{1 - E + E \Lambda}{1 + w E \Lambda}",
+            r"E_W = 100 \frac{g - 1}{\lambda - 1}, \quad \lambda = 1: \ E_W = 100 \frac{E (1 - w)}{1 - w + w E}",
+            r"\delta_E = 100 \left( 1 - \frac{E_W}{E_M} \right)",
+            r"N_W = N_T \frac{\ln \left[ 1 + E (\lambda - 1) \right]}{\ln g}, \quad \lambda = 1: \ N_W = N_T \frac{E_M}{E_W}",
+        ],
+    },
+    "mechanical/X-3107": {
+        "group": "tray-columns",
+        "slug": "x-3107-hydraulic-gradient",
+        "featured_case": "X-3107-V1",
+        "guidance": (
+            "Use this for wide trays with much liquid. If the holes at the inlet pass no vapour, take two "
+            "passes with mechanical/X-3304."
+        ),
+        "formulas_latex": [
+            r"u = \frac{Q_l}{b h_L}, \quad R_h = \frac{b h_F}{b + 2 h_F}, \quad \Delta_h = \frac{f u^2 z_L}{g R_h}",
+            r"h(s) = h_L + \Delta_h \left( \frac{1}{2} - s \right)",
+            r"v(s) = \sqrt{\frac{\Delta p_T - \rho_l g h(s)}{\Delta p_d}} \text{ or } 0",
+            r"\int_0^1 v(s) \, ds = 1",
+            r"r_1 = v(0), \quad r_2 = v(1), \quad r_G = \frac{\rho_l g \Delta_h}{\Delta p_d}",
+        ],
+    },
+    "mechanical/X-3109": {
+        "group": "tray-columns",
+        "slug": "x-3109-seal-pan",
+        "featured_case": "X-3109-V1",
+        "guidance": (
+            "Use this for the pan under the lowest tray. The gap under the other downcomers is mechanical/X-3108."
+        ),
+        "formulas_latex": [
+            r"h_c = \left( \frac{Q_l}{1.84\, l_w} \right)^{2/3} \text{ in m}, \quad Q_l \text{ in } \mathrm{m^3/s}",
+            r"h_g = \frac{1}{2 g} \left( \frac{Q_l}{C_a l_a h_a} \right)^2",
+            r"h_P = h_w + h_c, \quad h_D = h_P + h_g + \frac{\Delta p_T}{\rho_l g}",
+            r"\eta_D = 100 \frac{h_D}{H_d}",
+            r"h_S = h_w - \frac{\Delta p_T}{\rho_l g} \cdot \frac{A_d}{A_d + A_p}, \quad h_E = h_S - h_a",
+            r"\Delta p_S = \rho_l g (h_w - h_a) \frac{A_d + A_p}{A_d}",
+        ],
+    },
+    "mechanical/X-7007": {
+        "group": "column-energy",
+        "slug": "x-7007-thermosiphon-head",
+        "featured_case": "X-7007-V1",
+        "guidance": (
+            "Use this for the first layout of a vertical thermosiphon reboiler. The duty comes from mechanical/X-7001."
+        ),
+        "formulas_latex": [
+            r"B = \frac{\rho_l}{\rho_v} - 1, \quad m_c = \frac{m_v}{x_o}",
+            r"\rho_o = \frac{\rho_l}{1 + x_o B}, \quad \rho_t = \rho_l \frac{\ln (1 + x_o B)}{x_o B}",
+            r"\Delta p_H = g \left( \rho_l H_l - \rho_t L_t - \rho_o H_r \right)",
+            r"\Delta p_H = \left[ \Delta p_1 + \Delta p_2 \left( 1 + \frac{x_o B}{2} \right) + \Delta p_3 (1 + x_o B) \right] \left( \frac{m_c}{m_r} \right)^2",
+            r"r_c = \frac{1}{x_o} - 1, \quad \varepsilon_o = 100 \frac{x_o (1 + B)}{1 + x_o B}",
         ],
     },
 }
