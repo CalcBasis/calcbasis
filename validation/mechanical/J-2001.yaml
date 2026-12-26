@@ -1,0 +1,169 @@
+calculation: mechanical/J-2001
+cases:
+- id: J-2001-V1
+  title: Strip of a wall of 240 mm
+  kind: hand_calculation
+  source: β = 13.75, φ_0 = 1/(1 + 0.0015·13.75²) = 0.7790, e/h = 0.0833.
+  inputs:
+    force: 200 kN
+    eccentricity: 20 mm
+    height: 240 mm
+    width: 1000 mm
+    effective_height: 3.3 m
+    strength: 2.07 MPa
+    masonry: fired_brick
+  expect:
+    warnings:
+    - small_section
+    results:
+      slenderness:
+        value: 13.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.77906269
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.597233698
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 296.705701
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.674068611
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2001-V2
+  title: Column of 490 by 370 mm
+  kind: hand_calculation
+  source: With e = 60 mm along 490 mm; across it the column is a central one with β = 12.16.
+  inputs:
+    force: 150 kN
+    eccentricity: 60 mm
+    height: 490 mm
+    width: 370 mm
+    effective_height: 4.5 m
+    other_effective_height: 4.5 m
+    strength: 1.48939700 MPa
+    masonry: fired_brick
+  expect:
+    warnings:
+    - small_section
+    results:
+      factor:
+        value: 0.62182161
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_factor:
+        value: 0.818412793
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 167.909044
+        unit: kN
+        rel_tol: 1.0e-06
+      other_capacity:
+        value: 220.994105
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.893340801
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2001-V3
+  title: 'Central load: φ equals φ_0'
+  kind: cross_check
+  source: Without eccentricity the long formula falls back to 1/(1 + α·β²), β = 1.2·12.5 = 15, α = 0.002.
+  inputs:
+    force: 400 kN
+    height: 240 mm
+    width: 1500 mm
+    effective_height: 3 m
+    strength: 1.84 MPa
+    masonry: autoclaved_brick
+    mortar: M2.5
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.689655172
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 456.827586
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.875603865
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2001-B1
+  title: Slenderness of exactly 3 at the largest eccentricity
+  kind: boundary
+  source: φ = 1/(1 + 12·0.3²) = 0.4808.
+  inputs:
+    force: 100 kN
+    eccentricity: 150 mm
+    height: 500 mm
+    width: 1000 mm
+    effective_height: 1.5 m
+    strength: 2 MPa
+    masonry: grouted_block
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.480769231
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 480.769231
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2001-V4
+  title: Block wall with fresh mortar
+  kind: hand_calculation
+  source: β = 1.1·2800/190, α = 0.009, f = 1.31 MPa.
+  inputs:
+    force: 90 kN
+    height: 190 mm
+    width: 1600 mm
+    effective_height: 2.8 m
+    strength: 1.31 MPa
+    masonry: concrete_brick_or_block
+    mortar: fresh
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.297174129
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 118.346625
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.760477959
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2001-R1
+  title: Too much eccentricity
+  kind: reject
+  source: 80 mm is above 0.3·240 = 72 mm.
+  inputs:
+    force: 50 kN
+    eccentricity: 80 mm
+    height: 240 mm
+    width: 1000 mm
+    effective_height: 3 m
+    strength: 2.07 MPa
+    masonry: fired_brick
+  expect_error: out_of_scope

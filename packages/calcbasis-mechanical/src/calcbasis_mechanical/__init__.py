@@ -14,6 +14,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     loads,
     machine,
     manufacturing,
+    masonry,
     piping,
     planned,
     process,

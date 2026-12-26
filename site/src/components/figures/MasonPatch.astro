@@ -1,0 +1,15 @@
+---
+/** Plan of a load on a small part of a wall. Slots: a, b (sides of the load), h (wall), Al (loaded area), A0 (area that helps). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 226" role="img" aria-label="Plan of a wall with a small loaded area in the middle. The masonry beside it, one wall thickness on each side, helps to carry the load.">
+  <Defs />
+  <rect x="40" y="80" width="380" height="90" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="110" y="80" width="240" height="90" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="6 4" />
+  <rect x="200" y="98" width="60" height="54" fill="#e9b8a8" stroke="#b3402a" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="200" y1="64" x2="260" y2="64" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="280" y1="98" x2="280" y2="152" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="26" y1="80" x2="26" y2="170" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="110" y1="192" x2="200" y2="192" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="260" y1="192" x2="350" y2="192" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.b} x={230} y={56} anchor="middle" /><Sym s={l.a} x={288} y={130} /><Sym s={l.h} x={20} y={130} anchor="end" /><Sym s={l.Al} x={230} y={130} anchor="middle" /><Sym s={l.A0} x={140} y={130} anchor="middle" /><Sym s={l.h} x={155} y={212} anchor="middle" /><Sym s={l.h} x={305} y={212} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>
