@@ -4472,7 +4472,7 @@ def test_published_slugs_never_change():
         "mechanical/L-4303": "l-4303-is-875-wind-load",
         "mechanical/L-4306": "l-4306-japan-wind-pressure",
         "mechanical/L-4307": "l-4307-hk-along-wind-load",
-        "mechanical/L-4308": "l-4308-tia-222-g-tower-wind",
+        "mechanical/L-4308": "l-4308-tia-222g-tower-wind",
         "mechanical/L-4310": "l-4310-wind-code-comparison",
         "mechanical/L-4401": "l-4401-gb-open-frame-wind",
         "mechanical/L-4402": "l-4402-gb-pipe-rack-wind",

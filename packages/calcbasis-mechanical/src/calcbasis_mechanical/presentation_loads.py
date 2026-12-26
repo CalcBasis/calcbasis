@@ -3177,7 +3177,7 @@ LOADS = {
     },
     "mechanical/L-4308": {
         "group": "load-india",
-        "slug": "l-4308-tia-222-g-tower-wind",
+        "slug": "l-4308-tia-222g-tower-wind",
         "featured_case": "L-4308-V1",
         "guidance": (
             "Use this for one section of an antenna tower, guyed mast or pole. Split the structure into "
