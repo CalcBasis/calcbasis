@@ -870,27 +870,27 @@
     "vapor-liquid-equilibrium": {
       "name": "Vapour-liquid equilibrium",
       "name_zh": "汽液平衡与物性",
-      "description": "Vapour pressure and boiling point from Antoine constants or a few measured points, activity coefficients of binary mixtures by Margules, van Laar and Wilson, their constants from an azeotrope, the azeotrope itself, bubble and dew points of mixtures, and the solubility of gases in water by Henry's law."
+      "description": "Vapour pressure and boiling point from Antoine constants or a few measured points, activity coefficients of binary mixtures by Margules, van Laar and Wilson, their constants from an azeotrope, the azeotrope itself, bubble and dew points of mixtures, flashes with and without heat, and the solubility of gases in water by Henry's law."
     },
     "distillation-methods": {
       "name": "Distillation methods",
       "name_zh": "精馏过程计算",
-      "description": "Columns heated with live steam, the products of an existing column from its stages and reflux, the split of a feed with many components from two keys, solvent swaps in a batch vessel, pressure swing distillation of azeotropes, and steam distillation of high boilers."
+      "description": "Balance and feed condition of a column, columns heated with live steam, the products of an existing column from its stages and reflux, the split of a feed with many components from two keys, batch distillation with and without a column, solvent swaps, pressure swing distillation of azeotropes, steam distillation and molecular distillation of high boilers."
     },
     "absorption-stripping": {
       "name": "Absorption and stripping",
       "name_zh": "吸收与解吸",
-      "description": "The loop of absorber and stripper with its solvent and stages, the forms of a mass transfer coefficient, the height of a transfer unit from a column test, and absorption with a chemical reaction in the liquid."
+      "description": "The loop of absorber and stripper with its solvent and stages, recirculation over an absorber, solvent lost with the gas, the forms of a mass transfer coefficient, the height of a transfer unit from a column test, and absorption with a chemical reaction in the liquid."
     },
     "gas-treating": {
       "name": "Gas treating and water stripping",
       "name_zh": "气体净化与水的吹脱",
-      "description": "Circulation of amine solutions for carbon dioxide and hydrogen sulfide, the heat for their regeneration, and air stripping of volatile substances from water."
+      "description": "Circulation of amine solutions for carbon dioxide and hydrogen sulfide, the exchanger between lean and rich solution, the heat for the regeneration, hot gas in a wet scrubber, and air stripping of volatile substances from water."
     },
     "column-energy": {
       "name": "Column tests and energy",
       "name_zh": "塔的标定与节能",
-      "description": "The least work of a separation with the thermodynamic efficiency of a column, and the evaluation of a test at total reflux for stages, HETP and tray efficiency."
+      "description": "Condenser and reboiler duties, the pressure that a coolant allows, a heat pump that compresses the overhead vapour, the least work of a separation with the thermodynamic efficiency of a column, and the evaluation of a test at total reflux for stages, HETP and tray efficiency."
     },
     "machine-selection": {
       "name": "Selection, power and test data of pumps and fans",
@@ -1139,7 +1139,7 @@
     }
   },
   "counts": {
-    "available": 4423,
+    "available": 4440,
     "hosted": 675,
     "planned": 0
   },
@@ -269109,12 +269109,13 @@
         "除湿冷量",
         "air conditioning coil load",
         "冷凝除湿",
-        "空调冷负荷"
+        "空调冷负荷",
+        "water condenses when humid air is cooled"
       ],
       "group": "humid-air",
       "slug": "d-1009-air-cooling-dehumidification",
       "guidance": "Use this for cooling coils, condensers in closed drying loops and air dryers by cooling. Leave the outlet humidity out for saturated air; a real coil leaves somewhat drier air for the same temperature.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-24T19:39:31+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1300047,12 +1300048,14 @@
         "降液管液层高度",
         "downcomer sizing",
         "降液管尺寸",
-        "降液管够不够"
+        "降液管够不够",
+        "downcomer large enough for the liquid",
+        "is my downcomer large enough"
       ],
       "group": "tray-columns",
       "slug": "s-4003-downcomer-backup",
       "guidance": "Use this after the pressure loss of the tray is known from mechanical/S-4004. If the backup is too high, widen the gap under the apron, lower the pressure loss of the tray or space the trays further apart.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-24T19:39:31+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1424049,6 +1424052,1155 @@
       "featured_case": "X-1401-V1"
     },
     {
+      "id": "mechanical/X-1403",
+      "name": "Flash of a mixture at a given temperature and pressure: vapour share and both phases",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Share of a mixture of up to eight components that is vapour at a temperature and pressure, with the composition of vapour and liquid in equilibrium and the two flows.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "components",
+          "description": "The components of the mixture.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "fraction",
+              "description": "Mole fraction in the feed.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "z_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "z_{i}"
+            },
+            {
+              "name": "antoine_a",
+              "description": "Antoine constant A.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A",
+              "unit": "1",
+              "range": {
+                "hard_min": -100.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100.0,
+                "unit": "1"
+              },
+              "symbol_latex": "A"
+            },
+            {
+              "name": "antoine_b",
+              "description": "Antoine constant B, written with a plus sign.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "B",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 100000.0,
+                "unit": "1"
+              },
+              "symbol_latex": "B"
+            },
+            {
+              "name": "antoine_c",
+              "description": "Antoine constant C, with its sign.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "C",
+              "unit": "1",
+              "range": {
+                "hard_min": -1000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1000.0,
+                "unit": "1"
+              },
+              "symbol_latex": "C"
+            },
+            {
+              "name": "activity_coefficient",
+              "description": "Activity coefficient in the liquid.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "γ_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              },
+              "default": {
+                "value": 1.0,
+                "reason": "ideal liquid (Raoult)",
+                "unit": "1"
+              },
+              "symbol_latex": "\\gamma_i"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 8
+        },
+        {
+          "name": "pressure_basis",
+          "description": "Unit of the pressure for which the constants hold.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "mmHg",
+            "kPa",
+            "bar",
+            "Pa"
+          ]
+        },
+        {
+          "name": "logarithm",
+          "description": "Logarithm of the constants.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "log10",
+            "ln"
+          ]
+        },
+        {
+          "name": "temperature_basis",
+          "description": "Unit of the temperature for which the constants hold.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "degC",
+            "K"
+          ]
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of both phases.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure of both phases.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "feed",
+          "description": "Flow of the mixture.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "F"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vapor_share",
+          "description": "Share of the moles that is vapour.",
+          "unit": "1",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "bubble_temperature",
+          "description": "Bubble point of the mixture at this pressure.",
+          "unit": "degC",
+          "symbol": "t_b",
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "dew_temperature",
+          "description": "Dew point of the mixture at this pressure.",
+          "unit": "degC",
+          "symbol": "t_d",
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "vapor_flow",
+          "description": "Flow of vapour.",
+          "unit": "kmol/h",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "liquid_flow",
+          "description": "Flow of liquid.",
+          "unit": "kmol/h",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "vapor_1",
+          "description": "Mole fraction of component 1 in the vapour.",
+          "unit": "1",
+          "symbol": "y_1",
+          "symbol_latex": "y_{1}"
+        },
+        {
+          "name": "vapor_2",
+          "description": "Mole fraction of component 2 in the vapour.",
+          "unit": "1",
+          "symbol": "y_2",
+          "symbol_latex": "y_{2}"
+        },
+        {
+          "name": "vapor_3",
+          "description": "Mole fraction of component 3 in the vapour.",
+          "unit": "1",
+          "symbol": "y_3",
+          "symbol_latex": "y_{3}"
+        },
+        {
+          "name": "vapor_4",
+          "description": "Mole fraction of component 4 in the vapour.",
+          "unit": "1",
+          "symbol": "y_4",
+          "symbol_latex": "y_{4}"
+        },
+        {
+          "name": "vapor_5",
+          "description": "Mole fraction of component 5 in the vapour.",
+          "unit": "1",
+          "symbol": "y_5",
+          "symbol_latex": "y_{5}"
+        },
+        {
+          "name": "vapor_6",
+          "description": "Mole fraction of component 6 in the vapour.",
+          "unit": "1",
+          "symbol": "y_6",
+          "symbol_latex": "y_{6}"
+        },
+        {
+          "name": "vapor_7",
+          "description": "Mole fraction of component 7 in the vapour.",
+          "unit": "1",
+          "symbol": "y_7",
+          "symbol_latex": "y_{7}"
+        },
+        {
+          "name": "vapor_8",
+          "description": "Mole fraction of component 8 in the vapour.",
+          "unit": "1",
+          "symbol": "y_8",
+          "symbol_latex": "y_{8}"
+        },
+        {
+          "name": "liquid_1",
+          "description": "Mole fraction of component 1 in the liquid.",
+          "unit": "1",
+          "symbol": "x_1",
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "liquid_2",
+          "description": "Mole fraction of component 2 in the liquid.",
+          "unit": "1",
+          "symbol": "x_2",
+          "symbol_latex": "x_2"
+        },
+        {
+          "name": "liquid_3",
+          "description": "Mole fraction of component 3 in the liquid.",
+          "unit": "1",
+          "symbol": "x_3",
+          "symbol_latex": "x_{3}"
+        },
+        {
+          "name": "liquid_4",
+          "description": "Mole fraction of component 4 in the liquid.",
+          "unit": "1",
+          "symbol": "x_4",
+          "symbol_latex": "x_{4}"
+        },
+        {
+          "name": "liquid_5",
+          "description": "Mole fraction of component 5 in the liquid.",
+          "unit": "1",
+          "symbol": "x_5",
+          "symbol_latex": "x_{5}"
+        },
+        {
+          "name": "liquid_6",
+          "description": "Mole fraction of component 6 in the liquid.",
+          "unit": "1",
+          "symbol": "x_6",
+          "symbol_latex": "x_{6}"
+        },
+        {
+          "name": "liquid_7",
+          "description": "Mole fraction of component 7 in the liquid.",
+          "unit": "1",
+          "symbol": "x_7",
+          "symbol_latex": "x_{7}"
+        },
+        {
+          "name": "liquid_8",
+          "description": "Mole fraction of component 8 in the liquid.",
+          "unit": "1",
+          "symbol": "x_8",
+          "symbol_latex": "x_{8}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "log p_i = A_i − B_i/(T + C_i), K_i = γ_i·p_i/P",
+          "latex": "\\log p_i = A_i - \\frac{B_i}{T + C_i}, \\quad K_i = \\frac{\\gamma_i p_i}{P}"
+        },
+        {
+          "text": "Σ z_i·(K_i − 1)/[1 + ψ·(K_i − 1)] = 0",
+          "latex": "\\sum \\frac{z_i (K_i - 1)}{1 + \\psi (K_i - 1)} = 0"
+        },
+        {
+          "text": "x_i = z_i/[1 + ψ·(K_i − 1)], y_i = K_i·x_i",
+          "latex": "x_i = \\frac{z_i}{1 + \\psi (K_i - 1)}, \\quad y_i = K_i x_i"
+        },
+        {
+          "text": "V = ψ·F, L = F − V",
+          "latex": "V = \\psi F, \\quad L = F - V"
+        },
+        {
+          "text": "bubble point: Σ z_i·K_i(t_b) = 1; dew point: Σ z_i/K_i(t_d) = 1",
+          "latex": "\\text{bubble point: } \\sum z_i K_i(t_b) = 1, \\quad \\text{dew point: } \\sum \\frac{z_i}{K_i(t_d)} = 1"
+        }
+      ],
+      "assumptions": [
+        "Vapour and liquid leave in equilibrium: enough time and mixing, no droplets carried over.",
+        "The vapour is an ideal gas: pressures up to a few bar.",
+        "The activity coefficients are constants that you give; without them the liquid is ideal."
+      ],
+      "limitations": [
+        "A gas above its critical temperature has no vapour pressure; the equation then only extrapolates.",
+        "Two liquid phases, such as water and oil, are not covered.",
+        "The heat to reach this temperature is not calculated; for a pressure let down without heat take mechanical/X-1404."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Equilibrium flash",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of each component and equal partial pressures over both phases (the equation is known as that of Rachford and Rice)."
+        },
+        {
+          "title": "Antoine equation with its derivative",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The equation is a definition of the constants A, B and C; boiling point, slope and heat of vaporization are derived from it. The constants belong to the user, with their source."
+        }
+      ],
+      "related": [
+        "mechanical/X-1401",
+        "mechanical/X-1404",
+        "mechanical/X-1410",
+        "mechanical/S-2303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-1403.yaml"
+      },
+      "name_zh": "等温闪蒸：气化率与两相组成",
+      "keywords": [
+        "Rachford-Rice equation",
+        "isothermal flash calculation",
+        "vapour fraction of a mixture",
+        "two phase equilibrium separator",
+        "partial condensation of a vapour mixture",
+        "flash drum composition",
+        "partial vaporization",
+        "等温闪蒸",
+        "闪蒸计算",
+        "气化率",
+        "平衡闪蒸",
+        "部分冷凝",
+        "汽液两相组成",
+        "vapor fraction of a mixture",
+        "partial condenser vapor and liquid",
+        "闪蒸罐",
+        "汽化率",
+        "how much of the mixture is vapour at a temperature and pressure",
+        "benzene toluene xylene mixture is vapour",
+        "给定温度和压力下有多少变成蒸气",
+        "多少变成蒸气"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1403-isothermal-flash",
+      "guidance": "Use this for a drum behind a heater or a partial condenser, when temperature and pressure are known. Bubble and dew point in the result show how far the state lies inside the two phases. The drum itself is sized with mechanical/S-2303.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-1403-V1"
+    },
+    {
+      "id": "mechanical/X-1404",
+      "name": "Flash of a hot liquid mixture into a lower pressure without heat",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Temperature behind a valve and the share that turns to vapour when a hot liquid mixture is let down to a lower pressure, with the composition of vapour and liquid.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "components",
+          "description": "The components of the mixture.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "fraction",
+              "description": "Mole fraction in the feed.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "z_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "z_{i}"
+            },
+            {
+              "name": "antoine_a",
+              "description": "Antoine constant A.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A",
+              "unit": "1",
+              "range": {
+                "hard_min": -100.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100.0,
+                "unit": "1"
+              },
+              "symbol_latex": "A"
+            },
+            {
+              "name": "antoine_b",
+              "description": "Antoine constant B, written with a plus sign.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "B",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 100000.0,
+                "unit": "1"
+              },
+              "symbol_latex": "B"
+            },
+            {
+              "name": "antoine_c",
+              "description": "Antoine constant C, with its sign.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "C",
+              "unit": "1",
+              "range": {
+                "hard_min": -1000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1000.0,
+                "unit": "1"
+              },
+              "symbol_latex": "C"
+            },
+            {
+              "name": "activity_coefficient",
+              "description": "Activity coefficient in the liquid.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "γ_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              },
+              "default": {
+                "value": 1.0,
+                "reason": "ideal liquid (Raoult)",
+                "unit": "1"
+              },
+              "symbol_latex": "\\gamma_i"
+            },
+            {
+              "name": "heat_of_vaporization",
+              "description": "Molar heat of vaporization near the final temperature.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "H_i",
+              "unit": "kJ/mol",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kJ/mol"
+              },
+              "symbol_latex": "H_i"
+            },
+            {
+              "name": "heat_capacity",
+              "description": "Molar heat capacity of the liquid.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "c_i",
+              "unit": "J/(mol*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "J/(mol*K)"
+              },
+              "symbol_latex": "c_i"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 8
+        },
+        {
+          "name": "pressure_basis",
+          "description": "Unit of the pressure for which the constants hold.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "mmHg",
+            "kPa",
+            "bar",
+            "Pa"
+          ]
+        },
+        {
+          "name": "logarithm",
+          "description": "Logarithm of the constants.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "log10",
+            "ln"
+          ]
+        },
+        {
+          "name": "temperature_basis",
+          "description": "Unit of the temperature for which the constants hold.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "degC",
+            "K"
+          ]
+        },
+        {
+          "name": "feed_temperature",
+          "description": "Temperature of the liquid ahead of the valve.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_F",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{F}"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure behind the valve.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "feed",
+          "description": "Flow of the mixture.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "F"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "temperature",
+          "description": "Temperature of both phases behind the valve.",
+          "unit": "degC",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "vapor_share",
+          "description": "Share of the moles that turns to vapour.",
+          "unit": "1",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "cooling",
+          "description": "Fall of the temperature.",
+          "unit": "K",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "feed_pressure",
+          "description": "Pressure above which the feed stays liquid ahead of the valve.",
+          "unit": "kPa",
+          "symbol": "P_F",
+          "symbol_latex": "P_{F}"
+        },
+        {
+          "name": "vapor_flow",
+          "description": "Flow of vapour.",
+          "unit": "kmol/h",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "liquid_flow",
+          "description": "Flow of liquid.",
+          "unit": "kmol/h",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "vapor_1",
+          "description": "Mole fraction of component 1 in the vapour.",
+          "unit": "1",
+          "symbol": "y_1",
+          "symbol_latex": "y_{1}"
+        },
+        {
+          "name": "vapor_2",
+          "description": "Mole fraction of component 2 in the vapour.",
+          "unit": "1",
+          "symbol": "y_2",
+          "symbol_latex": "y_{2}"
+        },
+        {
+          "name": "vapor_3",
+          "description": "Mole fraction of component 3 in the vapour.",
+          "unit": "1",
+          "symbol": "y_3",
+          "symbol_latex": "y_{3}"
+        },
+        {
+          "name": "vapor_4",
+          "description": "Mole fraction of component 4 in the vapour.",
+          "unit": "1",
+          "symbol": "y_4",
+          "symbol_latex": "y_{4}"
+        },
+        {
+          "name": "vapor_5",
+          "description": "Mole fraction of component 5 in the vapour.",
+          "unit": "1",
+          "symbol": "y_5",
+          "symbol_latex": "y_{5}"
+        },
+        {
+          "name": "vapor_6",
+          "description": "Mole fraction of component 6 in the vapour.",
+          "unit": "1",
+          "symbol": "y_6",
+          "symbol_latex": "y_{6}"
+        },
+        {
+          "name": "vapor_7",
+          "description": "Mole fraction of component 7 in the vapour.",
+          "unit": "1",
+          "symbol": "y_7",
+          "symbol_latex": "y_{7}"
+        },
+        {
+          "name": "vapor_8",
+          "description": "Mole fraction of component 8 in the vapour.",
+          "unit": "1",
+          "symbol": "y_8",
+          "symbol_latex": "y_{8}"
+        },
+        {
+          "name": "liquid_1",
+          "description": "Mole fraction of component 1 in the liquid.",
+          "unit": "1",
+          "symbol": "x_1",
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "liquid_2",
+          "description": "Mole fraction of component 2 in the liquid.",
+          "unit": "1",
+          "symbol": "x_2",
+          "symbol_latex": "x_2"
+        },
+        {
+          "name": "liquid_3",
+          "description": "Mole fraction of component 3 in the liquid.",
+          "unit": "1",
+          "symbol": "x_3",
+          "symbol_latex": "x_{3}"
+        },
+        {
+          "name": "liquid_4",
+          "description": "Mole fraction of component 4 in the liquid.",
+          "unit": "1",
+          "symbol": "x_4",
+          "symbol_latex": "x_{4}"
+        },
+        {
+          "name": "liquid_5",
+          "description": "Mole fraction of component 5 in the liquid.",
+          "unit": "1",
+          "symbol": "x_5",
+          "symbol_latex": "x_{5}"
+        },
+        {
+          "name": "liquid_6",
+          "description": "Mole fraction of component 6 in the liquid.",
+          "unit": "1",
+          "symbol": "x_6",
+          "symbol_latex": "x_{6}"
+        },
+        {
+          "name": "liquid_7",
+          "description": "Mole fraction of component 7 in the liquid.",
+          "unit": "1",
+          "symbol": "x_7",
+          "symbol_latex": "x_{7}"
+        },
+        {
+          "name": "liquid_8",
+          "description": "Mole fraction of component 8 in the liquid.",
+          "unit": "1",
+          "symbol": "x_8",
+          "symbol_latex": "x_{8}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "log p_i = A_i − B_i/(T + C_i), K_i = γ_i·p_i/P",
+          "latex": "\\log p_i = A_i - \\frac{B_i}{T + C_i}, \\quad K_i = \\frac{\\gamma_i p_i}{P}"
+        },
+        {
+          "text": "Σ z_i·(K_i − 1)/[1 + ψ·(K_i − 1)] = 0",
+          "latex": "\\sum \\frac{z_i (K_i - 1)}{1 + \\psi (K_i - 1)} = 0"
+        },
+        {
+          "text": "x_i = z_i/[1 + ψ·(K_i − 1)], y_i = K_i·x_i",
+          "latex": "x_i = \\frac{z_i}{1 + \\psi (K_i - 1)}, \\quad y_i = K_i x_i"
+        },
+        {
+          "text": "Σ z_i·c_i·(t_F − t) = ψ·Σ y_i·H_i, solved for t",
+          "latex": "\\sum z_i c_i (t_F - t) = \\psi \\sum y_i H_i"
+        },
+        {
+          "text": "Δt = t_F − t, P_F = Σ z_i·γ_i·p_i(t_F)",
+          "latex": "\\Delta t = t_F - t, \\quad P_F = \\sum z_i \\gamma_i p_i(t_F)"
+        },
+        {
+          "text": "V = ψ·F, L = F − V",
+          "latex": "V = \\psi F, \\quad L = F - V"
+        }
+      ],
+      "assumptions": [
+        "No heat is lost and no work done; the liquid cools to t first and part of it then evaporates at t.",
+        "Heats of vaporization and heat capacities are constants, and mixing gives no heat.",
+        "The vapour is an ideal gas, both phases leave in equilibrium."
+      ],
+      "limitations": [
+        "The feed has to be liquid ahead of the valve: compare its pressure with P_F.",
+        "For water alone take mechanical/P-415.",
+        "A gas above its critical temperature has no vapour pressure; the equation then only extrapolates."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Equilibrium flash",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of each component and equal partial pressures over both phases (the equation is known as that of Rachford and Rice) and from the balance of enthalpy over the valve."
+        },
+        {
+          "title": "Antoine equation with its derivative",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The equation is a definition of the constants A, B and C; boiling point, slope and heat of vaporization are derived from it. The constants belong to the user, with their source."
+        }
+      ],
+      "related": [
+        "mechanical/X-1403",
+        "mechanical/X-1401",
+        "mechanical/S-2303",
+        "mechanical/P-415"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-1404.yaml"
+      },
+      "name_zh": "绝热闪蒸：减压后的温度与气化率",
+      "keywords": [
+        "adiabatic flash calculation",
+        "flash across a valve mixture",
+        "pressure let-down of a hot liquid",
+        "temperature after flashing",
+        "flash evaporation of solvent mixture",
+        "isenthalpic flash",
+        "绝热闪蒸",
+        "减压闪蒸",
+        "节流闪蒸",
+        "闪蒸温度",
+        "闪蒸后气化率",
+        "等焓闪蒸",
+        "flash across a valve",
+        "flash evaporation solvent"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1404-adiabatic-flash",
+      "guidance": "Use this for a hot liquid behind a control valve or on its way into a vacuum column. The feed pressure in the result tells how high the pressure ahead of the valve must be to keep the line free of vapour.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-1404-V1"
+    },
+    {
+      "id": "mechanical/X-1410",
+      "name": "Thermal condition of a column feed: q value, slope of the q line and flows below the feed",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thermal condition q of the feed of a distillation column from its temperature, for cold liquid, boiling liquid, two phases, saturated and superheated vapour, with the slope of the q line and the change of the flows at the feed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat_of_vaporization",
+          "description": "Molar heat of vaporization of the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_v",
+          "unit": "kJ/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/mol"
+          },
+          "symbol_latex": "H_{v}"
+        },
+        {
+          "name": "feed_temperature",
+          "description": "Temperature of the feed at column pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_F",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{F}"
+        },
+        {
+          "name": "bubble_temperature",
+          "description": "Bubble point of the feed at column pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_b",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "dew_temperature",
+          "description": "Dew point of the feed at column pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_d",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "liquid_heat_capacity",
+          "description": "Molar heat capacity of the liquid, for a feed below its bubble point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_L",
+          "unit": "J/(mol*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(mol*K)"
+          },
+          "symbol_latex": "c_{L}"
+        },
+        {
+          "name": "vapor_heat_capacity",
+          "description": "Molar heat capacity of the vapour, for a feed above its dew point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_V",
+          "unit": "J/(mol*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(mol*K)"
+          },
+          "symbol_latex": "c_V"
+        },
+        {
+          "name": "vapor_share",
+          "description": "Share of vapour in a feed of two phases; replaces the temperatures.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "feed",
+          "description": "Flow of the feed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "F"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "feed_quality",
+          "description": "Thermal condition of the feed: heat that turns it into saturated vapour over the heat of vaporization.",
+          "unit": "1",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "q_line_slope",
+          "description": "Slope of the q line in the x-y diagram; left out for q = 1, where the line is vertical.",
+          "unit": "1",
+          "symbol": "s_q",
+          "symbol_latex": "s_{q}"
+        },
+        {
+          "name": "liquid_change",
+          "description": "Liquid that the feed adds below the feed stage.",
+          "unit": "kmol/h",
+          "symbol": "ΔL",
+          "symbol_latex": "\\Delta L"
+        },
+        {
+          "name": "vapor_change",
+          "description": "Vapour that the feed adds above the feed stage; negative when it condenses vapour.",
+          "unit": "kmol/h",
+          "symbol": "ΔV",
+          "symbol_latex": "\\Delta V"
+        },
+        {
+          "name": "heat_to_boiling",
+          "description": "Heat that brings the feed to its bubble point; negative above it.",
+          "unit": "kW",
+          "symbol": "Q_b",
+          "symbol_latex": "Q_b"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "cold liquid, t_F ≤ t_b: q = 1 + c_L·(t_b − t_F)/H_v",
+          "latex": "t_F \\le t_b: \\ q = 1 + \\frac{c_L (t_b - t_F)}{H_v}"
+        },
+        {
+          "text": "two phases: q = 1 − ψ",
+          "latex": "\\text{two phases: } q = 1 - \\psi"
+        },
+        {
+          "text": "vapour, t_F ≥ t_d: q = −c_V·(t_F − t_d)/H_v",
+          "latex": "t_F \\ge t_d: \\ q = -\\frac{c_V (t_F - t_d)}{H_v}"
+        },
+        {
+          "text": "s_q = q/(q − 1)",
+          "latex": "s_q = \\frac{q}{q - 1}"
+        },
+        {
+          "text": "ΔL = q·F, ΔV = (1 − q)·F",
+          "latex": "\\Delta L = q F, \\quad \\Delta V = (1 - q) F"
+        },
+        {
+          "text": "Q_b = F·(q − 1)·H_v",
+          "latex": "Q_b = F (q - 1) H_v"
+        }
+      ],
+      "assumptions": [
+        "The heat of vaporization is the same for feed and column, as in the method of McCabe and Thiele.",
+        "Heat capacities are constant over the range."
+      ],
+      "limitations": [
+        "Between bubble and dew point the temperature alone is not enough: give the share of vapour, for example from mechanical/X-1403.",
+        "Take bubble and dew point at the pressure of the feed stage, not at the pressure ahead of the valve."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of the feed stage",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "q is by definition the heat that turns one mole of feed into saturated vapour, over the molar heat of vaporization."
+        }
+      ],
+      "related": [
+        "mechanical/X-1401",
+        "mechanical/X-1403",
+        "mechanical/S-4012",
+        "mechanical/X-2005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-1410.yaml"
+      },
+      "name_zh": "进料热状况参数 q 值",
+      "keywords": [
+        "q value of feed",
+        "feed thermal condition",
+        "q line slope",
+        "subcooled feed distillation",
+        "superheated vapour feed",
+        "feed quality McCabe-Thiele",
+        "liquid fraction of feed",
+        "进料热状况",
+        "q值计算",
+        "q线斜率",
+        "过冷液体进料",
+        "进料热状态参数",
+        "过热蒸汽进料",
+        "subcooled feed",
+        "thermal condition of the feed",
+        "过冷进料",
+        "进料热状态"
+      ],
+      "group": "distillation-methods",
+      "slug": "x-1410-feed-q-value",
+      "guidance": "Use this before mechanical/S-4012 or mechanical/X-7001, which both ask for q. Cold feed gives more than 1 and condenses vapour on the feed stage; that costs heat in the reboiler.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-1410-V1"
+    },
+    {
       "id": "mechanical/X-1502",
       "name": "Solubility of a gas in water from its Henry constant and temperature",
       "version": "1.0.0",
@@ -1424351,6 +1425503,380 @@
         }
       ],
       "featured_case": "X-1502-V1"
+    },
+    {
+      "id": "mechanical/X-2001",
+      "name": "Column balance: products, recovery and flows inside the column, by mass or by mole",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Top and bottom product of a column for two components from the feed and the purities or the recovery, in kilograms and in moles, and with a reflux ratio the flows of vapour and liquid above and below the feed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "basis",
+          "description": "Whether the fractions are shares of the mass or of the moles.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "mass",
+            "mole"
+          ]
+        },
+        {
+          "name": "light_molar_mass",
+          "description": "Molar mass of the light component.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_1",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M_1"
+        },
+        {
+          "name": "heavy_molar_mass",
+          "description": "Molar mass of the heavy component.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_2",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M_2"
+        },
+        {
+          "name": "feed_mass",
+          "description": "Mass flow of the feed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_F",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "m_{F}"
+        },
+        {
+          "name": "feed_moles",
+          "description": "Molar flow of the feed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "feed_fraction",
+          "description": "Light component in the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "w_{F}"
+        },
+        {
+          "name": "top_fraction",
+          "description": "Light component in the distillate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "w_{D}"
+        },
+        {
+          "name": "bottom_fraction",
+          "description": "Light component in the bottoms.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "w_{B}"
+        },
+        {
+          "name": "recovery",
+          "description": "Share of the light component that reaches the distillate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "reflux_ratio",
+          "description": "Reflux over distillate, in moles.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "feed_quality",
+          "description": "Thermal condition of the feed: 1 boiling liquid, 0 saturated vapour.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "1",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "feed at its boiling point",
+            "unit": "1"
+          },
+          "symbol_latex": "q"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "distillate_mass",
+          "description": "Mass flow of the distillate.",
+          "unit": "kg/h",
+          "symbol": "m_D",
+          "symbol_latex": "m_{D}"
+        },
+        {
+          "name": "bottoms_mass",
+          "description": "Mass flow of the bottoms.",
+          "unit": "kg/h",
+          "symbol": "m_B",
+          "symbol_latex": "m_{B}"
+        },
+        {
+          "name": "distillate",
+          "description": "Molar flow of the distillate.",
+          "unit": "kmol/h",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "bottoms",
+          "description": "Molar flow of the bottoms.",
+          "unit": "kmol/h",
+          "symbol": "B",
+          "symbol_latex": "B"
+        },
+        {
+          "name": "light_recovery",
+          "description": "Share of the light component in the distillate.",
+          "unit": "1",
+          "symbol": "φ_1",
+          "symbol_latex": "\\varphi_1"
+        },
+        {
+          "name": "heavy_recovery",
+          "description": "Share of the heavy component in the bottoms.",
+          "unit": "1",
+          "symbol": "φ_2",
+          "symbol_latex": "\\varphi_2"
+        },
+        {
+          "name": "bottom_purity",
+          "description": "Light component in the bottoms, on the basis of the inputs.",
+          "unit": "1",
+          "symbol": "w_b",
+          "symbol_latex": "w_{b}"
+        },
+        {
+          "name": "feed_mole_fraction",
+          "description": "Mole fraction of the light component in the feed.",
+          "unit": "1",
+          "symbol": "x_F",
+          "symbol_latex": "x_{F}"
+        },
+        {
+          "name": "top_mole_fraction",
+          "description": "Mole fraction of the light component in the distillate.",
+          "unit": "1",
+          "symbol": "x_D",
+          "symbol_latex": "x_D"
+        },
+        {
+          "name": "bottom_mole_fraction",
+          "description": "Mole fraction of the light component in the bottoms.",
+          "unit": "1",
+          "symbol": "x_B",
+          "symbol_latex": "x_B"
+        },
+        {
+          "name": "top_vapor",
+          "description": "Vapour above the feed.",
+          "unit": "kmol/h",
+          "symbol": "V_1",
+          "symbol_latex": "V_{1}"
+        },
+        {
+          "name": "top_liquid",
+          "description": "Liquid above the feed.",
+          "unit": "kmol/h",
+          "symbol": "L_1",
+          "symbol_latex": "L_1"
+        },
+        {
+          "name": "bottom_vapor",
+          "description": "Vapour below the feed, the boil-up.",
+          "unit": "kmol/h",
+          "symbol": "V_2",
+          "symbol_latex": "V_{2}"
+        },
+        {
+          "name": "bottom_liquid",
+          "description": "Liquid below the feed.",
+          "unit": "kmol/h",
+          "symbol": "L_2",
+          "symbol_latex": "L_2"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "x = (w/M_1)/[w/M_1 + (1 − w)/M_2] for shares of the mass",
+          "latex": "x = \\frac{w / M_1}{w / M_1 + (1 - w) / M_2} \\ \\text{for shares of the mass}"
+        },
+        {
+          "text": "D/F = (x_F − x_B)/(x_D − x_B), or D/F = φ·x_F/x_D",
+          "latex": "\\frac{D}{F} = \\frac{x_F - x_B}{x_D - x_B} \\ \\text{or} \\ \\frac{D}{F} = \\frac{\\varphi x_F}{x_D}"
+        },
+        {
+          "text": "B = F − D, x_B = (F·x_F − D·x_D)/B",
+          "latex": "B = F - D, \\quad x_B = \\frac{F x_F - D x_D}{B}"
+        },
+        {
+          "text": "m = n·[x·M_1 + (1 − x)·M_2] for each flow",
+          "latex": "m = n [x M_1 + (1 - x) M_2]"
+        },
+        {
+          "text": "φ_1 = D·x_D/(F·x_F), φ_2 = B·(1 − x_B)/[F·(1 − x_F)]",
+          "latex": "\\varphi_1 = \\frac{D x_D}{F x_F}, \\quad \\varphi_2 = \\frac{B (1 - x_B)}{F (1 - x_F)}"
+        },
+        {
+          "text": "L_1 = R·D, V_1 = (R + 1)·D",
+          "latex": "L_1 = R D, \\quad V_1 = (R + 1) D"
+        },
+        {
+          "text": "L_2 = L_1 + q·F, V_2 = V_1 − (1 − q)·F",
+          "latex": "L_2 = L_1 + q F, \\quad V_2 = V_1 - (1 - q) F"
+        }
+      ],
+      "assumptions": [
+        "Two components, or two groups of components taken as two.",
+        "Steady state, no side stream, no live steam.",
+        "The flows inside the column are constant in moles (equal molar heats of vaporization)."
+      ],
+      "limitations": [
+        "Purities that a balance allows may still be out of reach, for example beyond an azeotrope.",
+        "The reflux ratio is a ratio of moles; it equals that of the masses, since reflux and distillate have the same composition.",
+        "With live steam take mechanical/X-2005, for more components mechanical/X-2101."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of a column",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balances of both components over the column and over the feed stage."
+        }
+      ],
+      "related": [
+        "mechanical/S-4012",
+        "mechanical/X-1410",
+        "mechanical/X-2101",
+        "mechanical/X-7001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/X-2001.yaml"
+      },
+      "name_zh": "精馏塔物料衡算（质量与摩尔）",
+      "keywords": [
+        "distillation column mass balance",
+        "distillate and bottoms flow",
+        "recovery of light component",
+        "mass fraction to mole fraction distillation",
+        "internal flows of a column",
+        "boil-up from reflux ratio",
+        "精馏塔物料衡算",
+        "塔顶塔底产品流量",
+        "回收率",
+        "质量分数换算摩尔分数",
+        "精馏段提馏段流量",
+        "塔内汽液流量",
+        "mass fraction to mole fraction column",
+        "internal vapor and liquid flow",
+        "塔顶产量",
+        "how much distillate and bottoms do I get",
+        "distillate and bottoms from the feed"
+      ],
+      "group": "distillation-methods",
+      "slug": "x-2001-column-balance",
+      "guidance": "Use this at the start of every column: it turns data in kilograms and mass fractions into the moles that all stage methods need. Go on with mechanical/S-4012 for the stages and mechanical/X-7001 for the heat.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-2001-V1"
     },
     {
       "id": "mechanical/X-2005",
@@ -1425344,6 +1426870,868 @@
       "featured_case": "X-2101-V1"
     },
     {
+      "id": "mechanical/X-2201",
+      "name": "Simple batch distillation: composition and amount from the Rayleigh equation",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Distillate and residue of a still without a column for two components: how the content of the still falls as liquid is boiled off, and how pure the collected distillate is.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "relative_volatility",
+          "description": "Relative volatility of the light to the heavy component.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "initial_fraction",
+          "description": "Mole fraction of the light component in the still at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "x_0"
+        },
+        {
+          "name": "final_fraction",
+          "description": "Mole fraction of the light component in the still at the end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "distilled_share",
+          "description": "Share of the moles that is boiled off.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "average_fraction",
+          "description": "Mole fraction of the light component in the whole distillate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "x_m"
+        },
+        {
+          "name": "charge",
+          "description": "Liquid in the still at the start.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_0",
+          "unit": "kmol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol"
+          },
+          "symbol_latex": "W_{0}"
+        },
+        {
+          "name": "boilup",
+          "description": "Vapour that rises from the still.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_b",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "V_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "final_still",
+          "description": "Mole fraction of the light component in the still at the end.",
+          "unit": "1",
+          "symbol": "x_W",
+          "symbol_latex": "x_{W}"
+        },
+        {
+          "name": "distilled",
+          "description": "Share of the moles that is boiled off.",
+          "unit": "1",
+          "symbol": "δ_D",
+          "symbol_latex": "\\delta_{D}"
+        },
+        {
+          "name": "average_distillate",
+          "description": "Mole fraction of the light component in the whole distillate.",
+          "unit": "1",
+          "symbol": "x_D",
+          "symbol_latex": "x_D"
+        },
+        {
+          "name": "first_vapor",
+          "description": "Mole fraction of the light component in the first distillate.",
+          "unit": "1",
+          "symbol": "y_0",
+          "symbol_latex": "y_0"
+        },
+        {
+          "name": "last_vapor",
+          "description": "Mole fraction of the light component in the last distillate.",
+          "unit": "1",
+          "symbol": "y_1",
+          "symbol_latex": "y_{1}"
+        },
+        {
+          "name": "light_recovery",
+          "description": "Share of the light component that is boiled off.",
+          "unit": "1",
+          "symbol": "φ_1",
+          "symbol_latex": "\\varphi_1"
+        },
+        {
+          "name": "distillate",
+          "description": "Distillate collected.",
+          "unit": "kmol",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "residue",
+          "description": "Liquid left in the still.",
+          "unit": "kmol",
+          "symbol": "W_1",
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "time",
+          "description": "Time of boiling.",
+          "unit": "h",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ln(W_1/W_0) = {ln(x_W/x_0) + α·ln[(1 − x_0)/(1 − x_W)]}/(α − 1)",
+          "latex": "\\ln \\frac{W_1}{W_0} = \\frac{1}{\\alpha - 1} \\left[ \\ln \\frac{x_W}{x_0} + \\alpha \\ln \\frac{1 - x_0}{1 - x_W} \\right]"
+        },
+        {
+          "text": "δ_D = 1 − W_1/W_0",
+          "latex": "\\delta_D = 1 - \\frac{W_1}{W_0}"
+        },
+        {
+          "text": "x_D = [x_0 − (1 − δ_D)·x_W]/δ_D",
+          "latex": "x_D = \\frac{x_0 - (1 - \\delta_D) x_W}{\\delta_D}"
+        },
+        {
+          "text": "y = α·x/[1 + (α − 1)·x] for y_0 at x_0 and y_1 at x_W",
+          "latex": "y = \\frac{\\alpha x}{1 + (\\alpha - 1) x}"
+        },
+        {
+          "text": "φ_1 = δ_D·x_D/x_0",
+          "latex": "\\varphi_1 = \\frac{\\delta_D x_D}{x_0}"
+        },
+        {
+          "text": "D = δ_D·W_0, τ = D/V_b",
+          "latex": "D = \\delta_D W_0, \\quad \\tau = \\frac{D}{V_b}"
+        }
+      ],
+      "assumptions": [
+        "The vapour leaves in equilibrium with the well mixed liquid and is condensed completely.",
+        "No reflux, also none from condensation on the wall of the still.",
+        "The relative volatility is constant over the range."
+      ],
+      "limitations": [
+        "For a mixture far from ideal divide the range into steps, each with its own volatility.",
+        "With a column above the still take mechanical/X-2204."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of a simple still",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from d(W·x) = y·dW with a constant relative volatility; the result is known as the Rayleigh equation."
+        }
+      ],
+      "related": [
+        "mechanical/X-2204",
+        "mechanical/X-2205",
+        "mechanical/X-2211",
+        "mechanical/X-1203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-2201.yaml"
+      },
+      "name_zh": "简单蒸馏（瑞利方程）",
+      "keywords": [
+        "Rayleigh equation distillation",
+        "simple distillation calculation",
+        "differential distillation",
+        "batch still without column",
+        "average distillate composition",
+        "boil off light component from a tank",
+        "瑞利方程",
+        "简单蒸馏",
+        "微分蒸馏",
+        "间歇蒸馏釜残液组成",
+        "馏出液平均组成",
+        "蒸出多少",
+        "batch still composition",
+        "average distillate",
+        "蒸馏釜残液"
+      ],
+      "group": "distillation-methods",
+      "slug": "x-2201-rayleigh-distillation",
+      "guidance": "Use this for a still pot without a column, or for the light component that is lost when a tank is boiled down. When the distillate is not pure enough, put a column on top: mechanical/X-2204.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-2201-V1"
+    },
+    {
+      "id": "mechanical/X-2204",
+      "name": "Batch distillation with a column at a constant reflux ratio",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Distillate, residue and vapour of a batch column that runs at one reflux ratio, for two components: the distillate starts pure and gets poorer, and the average is what counts.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "relative_volatility",
+          "description": "Relative volatility of the light to the heavy component.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "stages",
+          "description": "Ideal stages, with the still as one of them.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "reflux_ratio",
+          "description": "Reflux ratio, held constant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "initial_fraction",
+          "description": "Mole fraction of the light component in the still at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "x_0"
+        },
+        {
+          "name": "final_fraction",
+          "description": "Mole fraction of the light component in the still at the end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "average_fraction",
+          "description": "Mole fraction of the light component wanted in the whole distillate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "x_m"
+        },
+        {
+          "name": "charge",
+          "description": "Liquid in the still at the start.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_0",
+          "unit": "kmol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol"
+          },
+          "symbol_latex": "W_{0}"
+        },
+        {
+          "name": "boilup",
+          "description": "Vapour that rises from the still.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_b",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "V_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "average_distillate",
+          "description": "Mole fraction of the light component in the whole distillate.",
+          "unit": "1",
+          "symbol": "x_A",
+          "symbol_latex": "x_A"
+        },
+        {
+          "name": "final_still",
+          "description": "Mole fraction of the light component in the still at the end.",
+          "unit": "1",
+          "symbol": "x_W",
+          "symbol_latex": "x_{W}"
+        },
+        {
+          "name": "distilled",
+          "description": "Share of the charge that is distilled.",
+          "unit": "1",
+          "symbol": "δ_D",
+          "symbol_latex": "\\delta_{D}"
+        },
+        {
+          "name": "first_distillate",
+          "description": "Mole fraction of the light component in the first distillate.",
+          "unit": "1",
+          "symbol": "x_D0",
+          "symbol_latex": "x_{D0}"
+        },
+        {
+          "name": "last_distillate",
+          "description": "Mole fraction of the light component in the last distillate.",
+          "unit": "1",
+          "symbol": "x_D1",
+          "symbol_latex": "x_{D1}"
+        },
+        {
+          "name": "light_recovery",
+          "description": "Share of the light component in the distillate.",
+          "unit": "1",
+          "symbol": "φ_1",
+          "symbol_latex": "\\varphi_1"
+        },
+        {
+          "name": "distillate",
+          "description": "Distillate collected.",
+          "unit": "kmol",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "residue",
+          "description": "Liquid left in the still.",
+          "unit": "kmol",
+          "symbol": "W_1",
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "vapor",
+          "description": "Vapour that the still has to raise.",
+          "unit": "kmol",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "time",
+          "description": "Time of boiling.",
+          "unit": "h",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "y_1 = x_D, x_n = y_n/[α − (α − 1)·y_n]",
+          "latex": "y_1 = x_D, \\quad x_n = \\frac{y_n}{\\alpha - (\\alpha - 1) y_n}"
+        },
+        {
+          "text": "y_(n+1) = (R·x_n + x_D)/(R + 1), x_W = x_N",
+          "latex": "y_{n+1} = \\frac{R x_n + x_D}{R + 1}"
+        },
+        {
+          "text": "ln(W_0/W_1) = ∫ dx_W/(x_D − x_W) from x_W to x_0",
+          "latex": "\\ln \\frac{W_0}{W_1} = \\int_{x_W}^{x_0} \\frac{dx}{x_D(x) - x}"
+        },
+        {
+          "text": "δ_D = 1 − W_1/W_0",
+          "latex": "\\delta_D = 1 - \\frac{W_1}{W_0}"
+        },
+        {
+          "text": "x_A = [x_0 − (1 − δ_D)·x_W]/δ_D, φ_1 = δ_D·x_A/x_0",
+          "latex": "x_A = \\frac{x_0 - (1 - \\delta_D) x_W}{\\delta_D}, \\quad \\varphi_1 = \\frac{\\delta_D x_A}{x_0}"
+        },
+        {
+          "text": "V = (R + 1)·D, D = δ_D·W_0, τ = V/V_b",
+          "latex": "V = (R + 1) D, \\quad D = \\delta_D W_0, \\quad \\tau = \\frac{V}{V_b}"
+        }
+      ],
+      "assumptions": [
+        "The liquid held on the trays and in the condenser is small against the charge.",
+        "The column has reached its steady profile before the first distillate is drawn.",
+        "The relative volatility and the flows in moles are constant over the column; the still is an ideal stage."
+      ],
+      "limitations": [
+        "With a large hold-up the first cut is less pure, and the real separation is worse.",
+        "The time to heat up and to run at total reflux at the start has to be added.",
+        "For a distillate of constant purity take mechanical/X-2205."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of a batch column",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of the still over a small amount distilled, dW·x_D = d(W·x_W), and the operating line stepped down stage by stage. The integrals are taken numerically with Gauss points."
+        }
+      ],
+      "related": [
+        "mechanical/X-2201",
+        "mechanical/X-2205",
+        "mechanical/X-2012",
+        "mechanical/S-4010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-2204.yaml"
+      },
+      "name_zh": "恒回流比间歇精馏",
+      "keywords": [
+        "batch rectification constant reflux",
+        "batch distillation column calculation",
+        "average distillate composition batch column",
+        "batch distillation time",
+        "heat demand of batch distillation",
+        "Rayleigh equation with column",
+        "间歇精馏",
+        "恒回流比间歇精馏",
+        "间歇精馏时间",
+        "间歇精馏馏出液平均组成",
+        "间歇精馏塔计算",
+        "批次精馏",
+        "batch rectification",
+        "batch column average distillate",
+        "batch still with column",
+        "间歇精馏塔",
+        "间歇蒸馏时间",
+        "回流比固定",
+        "回流比固定时馏出液平均纯度"
+      ],
+      "group": "distillation-methods",
+      "slug": "x-2204-batch-constant-reflux",
+      "guidance": "Use this for a batch column with a fixed setting of the reflux. Try several reflux ratios: a high one gives more pure distillate but takes more vapour and time for each mole.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-2204-V1"
+    },
+    {
+      "id": "mechanical/X-2205",
+      "name": "Batch distillation with a rising reflux ratio for a distillate of constant purity",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Reflux ratio at the start and at the end of a batch distillation that keeps the distillate at one purity, with the amounts, the vapour to be raised and the time, for two components.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "relative_volatility",
+          "description": "Relative volatility of the light to the heavy component.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "stages",
+          "description": "Ideal stages, with the still as one of them.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "distillate_fraction",
+          "description": "Mole fraction of the light component in the distillate, held constant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "x_D"
+        },
+        {
+          "name": "initial_fraction",
+          "description": "Mole fraction of the light component in the still at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "x_0"
+        },
+        {
+          "name": "final_fraction",
+          "description": "Mole fraction of the light component in the still at the end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "charge",
+          "description": "Liquid in the still at the start.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_0",
+          "unit": "kmol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol"
+          },
+          "symbol_latex": "W_{0}"
+        },
+        {
+          "name": "boilup",
+          "description": "Vapour that rises from the still.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_b",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "V_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "first_reflux",
+          "description": "Reflux ratio at the start.",
+          "unit": "1",
+          "symbol": "R_0",
+          "symbol_latex": "R_{0}"
+        },
+        {
+          "name": "last_reflux",
+          "description": "Reflux ratio at the end.",
+          "unit": "1",
+          "symbol": "R_1",
+          "symbol_latex": "R_1"
+        },
+        {
+          "name": "mean_reflux",
+          "description": "Constant reflux ratio that would need the same vapour.",
+          "unit": "1",
+          "symbol": "R_m",
+          "symbol_latex": "R_m"
+        },
+        {
+          "name": "least_still",
+          "description": "Content of the still that total reflux could reach.",
+          "unit": "1",
+          "symbol": "x_t",
+          "symbol_latex": "x_t"
+        },
+        {
+          "name": "distilled",
+          "description": "Share of the charge that is distilled.",
+          "unit": "1",
+          "symbol": "δ_D",
+          "symbol_latex": "\\delta_{D}"
+        },
+        {
+          "name": "light_recovery",
+          "description": "Share of the light component in the distillate.",
+          "unit": "1",
+          "symbol": "φ_1",
+          "symbol_latex": "\\varphi_1"
+        },
+        {
+          "name": "distillate",
+          "description": "Distillate collected.",
+          "unit": "kmol",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "residue",
+          "description": "Liquid left in the still.",
+          "unit": "kmol",
+          "symbol": "W_1",
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "vapor",
+          "description": "Vapour that the still has to raise.",
+          "unit": "kmol",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "time",
+          "description": "Time of boiling.",
+          "unit": "h",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "y_1 = x_D, x_n = y_n/[α − (α − 1)·y_n]",
+          "latex": "y_1 = x_D, \\quad x_n = \\frac{y_n}{\\alpha - (\\alpha - 1) y_n}"
+        },
+        {
+          "text": "y_(n+1) = (R·x_n + x_D)/(R + 1), R so that x_N = x_W",
+          "latex": "y_{n+1} = \\frac{R x_n + x_D}{R + 1}"
+        },
+        {
+          "text": "R_0 for x_W = x_0, R_1 for x_W = x_1, x_t for R → ∞",
+          "latex": "R_0 \\ \\text{for } x_W = x_0, \\quad R_1 \\ \\text{for } x_W = x_1, \\quad x_t \\ \\text{for } R \\to \\infty"
+        },
+        {
+          "text": "D/W_0 = (x_0 − x_1)/(x_D − x_1), φ_1 = D·x_D/(W_0·x_0)",
+          "latex": "\\frac{D}{W_0} = \\frac{x_0 - x_1}{x_D - x_1}, \\quad \\varphi_1 = \\frac{D x_D}{W_0 x_0}"
+        },
+        {
+          "text": "V = W_0·(x_D − x_0)·∫ (R + 1)/(x_D − x_W)² dx_W from x_1 to x_0",
+          "latex": "V = W_0 (x_D - x_0) \\int_{x_1}^{x_0} \\frac{R(x) + 1}{(x_D - x)^2}\\, dx"
+        },
+        {
+          "text": "R_m = V/D − 1, τ = V/V_b",
+          "latex": "R_m = \\frac{V}{D} - 1, \\quad \\tau = \\frac{V}{V_b}"
+        }
+      ],
+      "assumptions": [
+        "The reflux is raised all the time so that the distillate keeps its purity.",
+        "The liquid held on the trays and in the condenser is small against the charge.",
+        "The relative volatility and the flows in moles are constant over the column; the still is an ideal stage."
+      ],
+      "limitations": [
+        "Near the end the reflux climbs steeply: stop earlier and take an intermediate cut that goes into the next batch.",
+        "Check that the column does not flood: the boil-up is the same from start to end.",
+        "The time to heat up and to run at total reflux at the start has to be added."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of a batch column",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of the still over a small amount distilled, dW·x_D = d(W·x_W), and the operating line stepped down stage by stage. The integrals are taken numerically with Gauss points."
+        }
+      ],
+      "related": [
+        "mechanical/X-2201",
+        "mechanical/X-2204",
+        "mechanical/X-2012",
+        "mechanical/S-4010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/X-2205.yaml"
+      },
+      "name_zh": "恒馏出液组成间歇精馏（变回流比）",
+      "keywords": [
+        "variable reflux batch distillation",
+        "constant overhead composition batch",
+        "reflux ratio increase during batch",
+        "batch distillation vapour demand",
+        "batch rectification constant purity",
+        "end of batch distillation reflux",
+        "恒馏出液组成间歇精馏",
+        "变回流比间歇精馏",
+        "间歇精馏回流比",
+        "间歇精馏蒸气量",
+        "塔顶组成恒定",
+        "间歇精馏操作时间",
+        "increasing reflux batch column",
+        "constant overhead composition",
+        "vapor demand batch distillation",
+        "变回流比操作",
+        "恒塔顶组成",
+        "间歇精馏蒸汽量"
+      ],
+      "group": "distillation-methods",
+      "slug": "x-2205-batch-constant-purity",
+      "guidance": "Use this when each drop of distillate has to meet the purity, so that the reflux is raised step by step. Compare the vapour with mechanical/X-2204; near the end the reflux climbs steeply and an intermediate cut pays.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-2205-V1"
+    },
+    {
       "id": "mechanical/X-2211",
       "name": "Solvent swap by distillation at constant level: new solvent needed",
       "version": "1.0.0",
@@ -1426207,6 +1428595,763 @@
         }
       ],
       "featured_case": "X-2307-V1"
+    },
+    {
+      "id": "mechanical/X-2407",
+      "name": "Short path distillation: mean free path, gap and the largest evaporation rate",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mean free path of the molecules at the pressure of the still, its ratio to the distance between evaporator and condenser, and the largest rate at which a liquid can evaporate into a vacuum.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the substance that evaporates.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the evaporating film.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "vapor_pressure",
+          "description": "Vapour pressure of the substance at this temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_s",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "molecule_diameter",
+          "description": "Diameter of the molecule for collisions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ",
+          "unit": "nm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "nm"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "still_pressure",
+          "description": "Absolute pressure between evaporator and condenser.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "gap",
+          "description": "Distance between evaporator and condenser.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "evaporation_share",
+          "description": "Share of the largest rate that is reached.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal evaporation without return of molecules",
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "area",
+          "description": "Area of the evaporator.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mean_free_path",
+          "description": "Mean way of a molecule between two collisions.",
+          "unit": "mm",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "path_ratio",
+          "description": "Mean free path over the gap.",
+          "unit": "1",
+          "symbol": "r_λ",
+          "symbol_latex": "r_{\\lambda}"
+        },
+        {
+          "name": "largest_flux",
+          "description": "Largest mass that can evaporate per area and time.",
+          "unit": "kg/(m**2*h)",
+          "symbol": "j_m",
+          "symbol_latex": "j_{m}"
+        },
+        {
+          "name": "flux",
+          "description": "Mass that evaporates per area and time with the given share.",
+          "unit": "kg/(m**2*h)",
+          "symbol": "j",
+          "symbol_latex": "j"
+        },
+        {
+          "name": "evaporation_rate",
+          "description": "Mass that evaporates from the area.",
+          "unit": "kg/h",
+          "symbol": "m_E",
+          "symbol_latex": "m_{E}"
+        },
+        {
+          "name": "pressure_for_gap",
+          "description": "Pressure at which the mean free path equals the gap.",
+          "unit": "Pa",
+          "symbol": "P_s",
+          "symbol_latex": "P_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T = t + 273.15 K",
+          "latex": "T = t + 273.15\\ \\text{K}"
+        },
+        {
+          "text": "λ = k_B·T/(√2·π·σ²·P), k_B = 1.380649·10⁻²³ J/K",
+          "latex": "\\lambda = \\frac{k_B T}{\\sqrt{2} \\pi \\sigma^2 P}, \\quad k_B = 1.380649 \\cdot 10^{-23}\\ \\text{J/K}"
+        },
+        {
+          "text": "r_λ = λ/s, P_s = P·λ/s",
+          "latex": "r_\\lambda = \\frac{\\lambda}{s}, \\quad P_s = \\frac{P \\lambda}{s}"
+        },
+        {
+          "text": "j_m = p_s·√[M/(2π·R·T)]",
+          "latex": "j_m = p_s \\sqrt{\\frac{M}{2 \\pi R T}}"
+        },
+        {
+          "text": "j = E·j_m, m_E = j·A",
+          "latex": "j = E j_m, \\quad m_E = j A"
+        }
+      ],
+      "assumptions": [
+        "The vapour is an ideal gas of hard spheres at the temperature of the film.",
+        "The largest rate holds when no molecule returns to the liquid: the condenser is much colder and close by.",
+        "The surface of the film has the given temperature and composition."
+      ],
+      "limitations": [
+        "In a real film the surface is cooler and poorer than the bulk, so the rate stays below the largest one.",
+        "For a component of a mixture take its partial pressure over the liquid as vapour pressure.",
+        "The diameter for collisions is of the order of the size of the molecule; take it from data on viscosity or diffusion."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Kinetic theory of gases",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Mean free path of hard spheres and the flow of molecules from an ideal gas through an area, both known results of the kinetic theory. The constants k and R are exact by definition."
+        }
+      ],
+      "related": [
+        "mechanical/X-1001",
+        "mechanical/X-1004",
+        "mechanical/X-2201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-2407.yaml"
+      },
+      "name_zh": "分子蒸馏：平均自由程与蒸发速率",
+      "keywords": [
+        "molecular distillation evaporation rate",
+        "mean free path of molecules",
+        "Langmuir evaporation rate",
+        "short path evaporator",
+        "Knudsen number vacuum distillation",
+        "Hertz-Knudsen equation",
+        "分子蒸馏",
+        "短程蒸馏",
+        "平均自由程",
+        "朗格缪尔蒸发速率",
+        "克努森数",
+        "分子蒸发速率",
+        "short path distillation",
+        "Langmuir evaporation",
+        "high vacuum distillation",
+        "高真空蒸馏",
+        "朗格缪尔方程"
+      ],
+      "group": "distillation-methods",
+      "slug": "x-2407-molecular-distillation",
+      "guidance": "Use this for substances that would decompose in any column, such as vitamins and heavy oils. It tells whether the gap is short enough for the pressure and gives the upper limit of the evaporation.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-2407-V1"
+    },
+    {
+      "id": "mechanical/X-3108",
+      "name": "Gap under the downcomer of a tray: velocity, head loss and seal",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Velocity of the liquid in the gap under a downcomer, the head that it costs and whether the gap stays sealed, or the gap for a given velocity or head.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "liquid_flow",
+          "description": "Liquid that passes this downcomer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "exit_length",
+          "description": "Length of the gap, for a segment the length of its chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_a"
+        },
+        {
+          "name": "clearance",
+          "description": "Height of the gap between downcomer and tray.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_a"
+        },
+        {
+          "name": "exit_velocity",
+          "description": "Velocity wanted in the gap.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u_a",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "u_{a}"
+        },
+        {
+          "name": "head_limit",
+          "description": "Head of liquid that the gap may cost.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_m"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Discharge coefficient of the gap: velocity in the gap over the velocity without loss.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{d}"
+        },
+        {
+          "name": "weir_height",
+          "description": "Height of the outlet weir of the tray, or of the inlet weir if there is one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gap",
+          "description": "Height of the gap.",
+          "unit": "mm",
+          "symbol": "h_g",
+          "symbol_latex": "h_g"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity of the liquid in the gap.",
+          "unit": "m/s",
+          "symbol": "u_g",
+          "symbol_latex": "u_{g}"
+        },
+        {
+          "name": "head_loss",
+          "description": "Head of clear liquid that the gap costs.",
+          "unit": "mm",
+          "symbol": "h_d",
+          "symbol_latex": "h_d"
+        },
+        {
+          "name": "gap_area",
+          "description": "Area of the gap.",
+          "unit": "m**2",
+          "symbol": "A_g",
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "seal",
+          "description": "Height of the weir above the lower edge of the downcomer.",
+          "unit": "mm",
+          "symbol": "h_s",
+          "symbol_latex": "h_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_g = l_a·h_g, u_g = L/A_g",
+          "latex": "A_g = l_a h_g, \\quad u_g = \\frac{L}{A_g}"
+        },
+        {
+          "text": "h_g = h_a, or L/(l_a·u_a), or L/[l_a·C_d·√(2·g·h_m)]",
+          "latex": "h_g = h_a \\ \\text{or} \\ \\frac{L}{l_a u_a} \\ \\text{or} \\ \\frac{L}{l_a C_d \\sqrt{2 g h_m}}"
+        },
+        {
+          "text": "h_d = u_g²/(2·g·C_d²)",
+          "latex": "h_d = \\frac{u_g^2}{2 g C_d^2}"
+        },
+        {
+          "text": "h_s = h_w − h_g",
+          "latex": "h_s = h_w - h_g"
+        }
+      ],
+      "assumptions": [
+        "The liquid leaves over the full length of the gap with an even velocity.",
+        "The velocity in the downcomer itself is small against that in the gap."
+      ],
+      "limitations": [
+        "The discharge coefficient decides on the head: take it from the maker or from a test. A rounded edge has a higher one.",
+        "A gap above the weir height lets vapour rise through the downcomer at low load; a very small one blocks with dirt.",
+        "The backup in the downcomer needs the pressure drop of the tray as well: mechanical/S-4003."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Flow through a gap",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from continuity and the energy equation, with a discharge coefficient for contraction and friction."
+        }
+      ],
+      "related": [
+        "mechanical/X-3302",
+        "mechanical/S-4003",
+        "mechanical/S-4004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-3108.yaml"
+      },
+      "name_zh": "降液管底隙高度与流速",
+      "keywords": [
+        "downcomer clearance",
+        "clearance under downcomer velocity",
+        "head loss under downcomer apron",
+        "downcomer seal",
+        "liquid seal of a tray",
+        "downcomer apron gap height",
+        "降液管底隙高度",
+        "底隙流速",
+        "降液管底隙",
+        "降液管液封",
+        "底隙阻力",
+        "塔板降液管出口",
+        "clearance under downcomer",
+        "downcomer apron",
+        "底隙高度"
+      ],
+      "group": "tray-columns",
+      "slug": "x-3108-downcomer-clearance",
+      "guidance": "Use this after mechanical/X-3302 has given the chord of the downcomer. Keep the gap below the weir, so that liquid seals it, and take its head to the downcomer backup in mechanical/S-4003.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-3108-V1"
+    },
+    {
+      "id": "mechanical/X-3208",
+      "name": "Murphree efficiency of a tray from measured compositions",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Murphree efficiency of a tray, for the vapour and for the liquid, from samples above and below it and the equilibrium, with the section efficiency that belongs to it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vapor_in",
+          "description": "Mole fraction in the vapour that enters from below.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{i}"
+        },
+        {
+          "name": "vapor_out",
+          "description": "Mole fraction in the vapour that leaves the tray.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_o"
+        },
+        {
+          "name": "liquid_out",
+          "description": "Mole fraction in the liquid that leaves the tray.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{o}"
+        },
+        {
+          "name": "liquid_in",
+          "description": "Mole fraction in the liquid that comes from above, for the liquid efficiency.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{i}"
+        },
+        {
+          "name": "relative_volatility",
+          "description": "Relative volatility of the component against the other one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "equilibrium_slope",
+          "description": "Slope m of a straight equilibrium line y = m·x.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "vapor_liquid_ratio",
+          "description": "Moles of vapour per mole of liquid, for the section efficiency.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_V",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "r_{V}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vapor_efficiency",
+          "description": "Murphree efficiency of the vapour.",
+          "unit": "1",
+          "symbol": "E_V",
+          "symbol_latex": "E_{V}"
+        },
+        {
+          "name": "liquid_efficiency",
+          "description": "Murphree efficiency of the liquid.",
+          "unit": "1",
+          "symbol": "E_L",
+          "symbol_latex": "E_{L}"
+        },
+        {
+          "name": "equilibrium_vapor",
+          "description": "Mole fraction in vapour that is in equilibrium with the liquid that leaves.",
+          "unit": "1",
+          "symbol": "y_e",
+          "symbol_latex": "y_{e}"
+        },
+        {
+          "name": "equilibrium_liquid",
+          "description": "Mole fraction in liquid that is in equilibrium with the vapour that leaves.",
+          "unit": "1",
+          "symbol": "x_e",
+          "symbol_latex": "x_e"
+        },
+        {
+          "name": "stripping_factor",
+          "description": "Slope of the equilibrium line at the tray times vapour over liquid.",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "section_efficiency",
+          "description": "Ideal stages over real trays for a section of such trays.",
+          "unit": "1",
+          "symbol": "E_o",
+          "symbol_latex": "E_{o}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "y_e = α·x_o/[1 + (α − 1)·x_o] or m·x_o",
+          "latex": "y_e = \\frac{\\alpha x_o}{1 + (\\alpha - 1) x_o} \\ \\text{or} \\ m x_o"
+        },
+        {
+          "text": "x_e = y_o/[α − (α − 1)·y_o] or y_o/m",
+          "latex": "x_e = \\frac{y_o}{\\alpha - (\\alpha - 1) y_o} \\ \\text{or} \\ \\frac{y_o}{m}"
+        },
+        {
+          "text": "E_V = (y_o − y_i)/(y_e − y_i)",
+          "latex": "E_V = \\frac{y_o - y_i}{y_e - y_i}"
+        },
+        {
+          "text": "E_L = (x_i − x_o)/(x_i − x_e)",
+          "latex": "E_L = \\frac{x_i - x_o}{x_i - x_e}"
+        },
+        {
+          "text": "S = r_V·dy_e/dx_o",
+          "latex": "S = r_V \\frac{dy_e}{dx_o}"
+        },
+        {
+          "text": "E_o = ln[1 + E_V·(S − 1)]/ln S, E_o = E_V for S = 1",
+          "latex": "E_o = \\frac{\\ln [1 + E_V (S - 1)]}{\\ln S}, \\quad E_o = E_V \\ \\text{for } S = 1"
+        }
+      ],
+      "assumptions": [
+        "Two components, or one component that is thin in both phases.",
+        "The samples are mean values over the tray at a steady state.",
+        "The section efficiency takes the equilibrium line and the operating line as straight."
+      ],
+      "limitations": [
+        "Small differences of composition are the result: errors of analysis weigh heavily when the steps are short.",
+        "On a large tray the liquid is not mixed, and the Murphree efficiency can be above 1.",
+        "Vapour samples with droplets give a wrong value."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Definition of the Murphree efficiency",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The efficiency is a definition; that of a section is derived from it for straight lines (known after Lewis)."
+        }
+      ],
+      "related": [
+        "mechanical/S-4010",
+        "mechanical/X-7301",
+        "mechanical/X-2012",
+        "mechanical/S-4012"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-3208.yaml"
+      },
+      "name_zh": "由实测组成求默弗里板效率",
+      "keywords": [
+        "Murphree efficiency from measured data",
+        "tray efficiency test",
+        "vapour phase efficiency of a tray",
+        "liquid phase Murphree efficiency",
+        "overall efficiency from Murphree efficiency",
+        "evaluate tray samples",
+        "默弗里效率",
+        "单板效率测定",
+        "气相单板效率",
+        "液相单板效率",
+        "塔板效率实验",
+        "由组成求板效率",
+        "measured tray efficiency",
+        "section efficiency from Murphree",
+        "vapor phase tray efficiency",
+        "单板效率",
+        "气相板效率",
+        "液相板效率"
+      ],
+      "group": "tray-columns",
+      "slug": "x-3208-murphree-from-samples",
+      "guidance": "Use this when samples were taken around one tray. For a whole column at total reflux mechanical/X-7301 needs only top and bottom, and mechanical/S-4010 predicts the efficiency without a test.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-3208-V1"
     },
     {
       "id": "mechanical/X-3301",
@@ -1427300,6 +1430445,280 @@
       "featured_case": "X-4208-V1"
     },
     {
+      "id": "mechanical/X-5005",
+      "name": "Absorber with recirculated liquid: transfer units with and without it",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effect of pumping part of the liquid round an absorber: liquid load, content at the top, transfer units needed with and without recirculation, and the largest recirculation that still reaches the outlet value.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Flow of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "gas_in",
+          "description": "Mole fraction in the gas at the inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{1}"
+        },
+        {
+          "name": "gas_out",
+          "description": "Mole fraction in the gas at the outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{2}"
+        },
+        {
+          "name": "slope",
+          "description": "Slope m of the equilibrium line y = m·x.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "fresh_liquid",
+          "description": "Flow of fresh liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_0",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "L_0"
+        },
+        {
+          "name": "fresh_content",
+          "description": "Mole fraction in the fresh liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "clean liquid",
+            "unit": "1"
+          },
+          "symbol_latex": "x_0"
+        },
+        {
+          "name": "recirculation",
+          "description": "Liquid pumped round over the fresh liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tower_liquid",
+          "description": "Liquid that runs over the packing.",
+          "unit": "kmol/h",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "liquid_out",
+          "description": "Mole fraction in the liquid at the bottom, which is the purge.",
+          "unit": "1",
+          "symbol": "x_1",
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "liquid_in",
+          "description": "Mole fraction in the mixed liquid at the top.",
+          "unit": "1",
+          "symbol": "x_2",
+          "symbol_latex": "x_2"
+        },
+        {
+          "name": "transfer_units",
+          "description": "Transfer units (gas side) with recirculation.",
+          "unit": "1",
+          "symbol": "N_r",
+          "symbol_latex": "N_r"
+        },
+        {
+          "name": "once_through",
+          "description": "Transfer units (gas side) without recirculation.",
+          "unit": "1",
+          "symbol": "N_0",
+          "symbol_latex": "N_0"
+        },
+        {
+          "name": "height_ratio",
+          "description": "Transfer units with over those without recirculation.",
+          "unit": "1",
+          "symbol": "r_N",
+          "symbol_latex": "r_{N}"
+        },
+        {
+          "name": "absorption_factor",
+          "description": "Absorption factor of the liquid over the packing.",
+          "unit": "1",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "largest_recirculation",
+          "description": "Recirculation at which the height would become infinite; left out when there is none.",
+          "unit": "1",
+          "symbol": "r_m",
+          "symbol_latex": "r_m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "x_1 = x_0 + G·(y_1 − y_2)/L_0",
+          "latex": "x_1 = x_0 + \\frac{G (y_1 - y_2)}{L_0}"
+        },
+        {
+          "text": "L = L_0·(1 + r), x_2 = (x_0 + r·x_1)/(1 + r)",
+          "latex": "L = L_0 (1 + r), \\quad x_2 = \\frac{x_0 + r x_1}{1 + r}"
+        },
+        {
+          "text": "A = L/(m·G)",
+          "latex": "A = \\frac{L}{m G}"
+        },
+        {
+          "text": "N_r = ln[(y_1 − m·x_2)/(y_2 − m·x_2)·(1 − 1/A) + 1/A]/(1 − 1/A)",
+          "latex": "N_r = \\frac{1}{1 - 1/A} \\ln \\left[ \\frac{y_1 - m x_2}{y_2 - m x_2} \\left( 1 - \\frac{1}{A} \\right) + \\frac{1}{A} \\right]"
+        },
+        {
+          "text": "N_0 = N_r for r = 0, r_N = N_r/N_0",
+          "latex": "N_0 = N_r \\ \\text{for } r = 0, \\quad r_N = \\frac{N_r}{N_0}"
+        },
+        {
+          "text": "r_m = (y_2/m − x_0)/(x_1 − y_2/m) for x_1 > y_2/m",
+          "latex": "r_m = \\frac{y_2 / m - x_0}{x_1 - y_2 / m} \\ \\text{for } x_1 > \\frac{y_2}{m}"
+        }
+      ],
+      "assumptions": [
+        "The gas is thin, the flows and the slope are constant over the column.",
+        "The fresh liquid mixes completely with the recirculated liquid ahead of the distributor.",
+        "The purge has the content of the liquid at the bottom."
+      ],
+      "limitations": [
+        "More liquid wets the packing better and shortens a transfer unit; that gain is not in the ratio.",
+        "If the substance reacts at once in the liquid the slope is close to 0 and recirculation costs nothing.",
+        "The pressure drop and the flooding limit go with the liquid over the packing: mechanical/S-4101."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of an absorber with recirculation",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balances of the column and of the mixing point and the transfer units for straight lines."
+        }
+      ],
+      "related": [
+        "mechanical/S-4107",
+        "mechanical/S-4108",
+        "mechanical/S-4106",
+        "mechanical/X-5007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/X-5005.yaml"
+      },
+      "name_zh": "吸收塔液体再循环的影响",
+      "keywords": [
+        "scrubber liquid recirculation",
+        "recirculation ratio absorber",
+        "transfer units with recycle",
+        "blowdown scrubber concentration",
+        "wetting rate by recirculation",
+        "packed scrubber pump-around",
+        "吸收塔液体循环",
+        "循环喷淋",
+        "部分循环吸收",
+        "循环比",
+        "喷淋密度不足循环",
+        "洗涤塔循环液",
+        "scrubber recycle ratio",
+        "recirculated scrubbing liquid",
+        "blowdown concentration scrubber",
+        "循环液比",
+        "吸收剂循环"
+      ],
+      "group": "absorption-stripping",
+      "slug": "x-5005-absorber-recirculation",
+      "guidance": "Use this for scrubbers whose fresh liquid is too little to wet the packing. For a gas that dissolves easily or reacts, recirculation costs little height; for others it soon makes the outlet value impossible.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-5005-V1"
+    },
+    {
       "id": "mechanical/X-5007",
       "name": "Solvent loop of absorber and stripper: circulation, stripping gas and stages",
       "version": "1.0.0",
@@ -1427606,6 +1431025,342 @@
         }
       ],
       "featured_case": "X-5007-V1"
+    },
+    {
+      "id": "mechanical/X-5010",
+      "name": "Solvent lost with an off-gas by evaporation and as droplets",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Solvent that a gas carries away when it leaves a column or vessel saturated with vapour, with droplets if they are known, the content of the gas, the loss per year and what a cooler behind it wins back.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Flow of the gas without the solvent.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "vapor_pressure",
+          "description": "Vapour pressure of the pure solvent at this temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_s",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the solvent.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "solvent_fraction",
+          "description": "Mole fraction of the solvent in the liquid, times its activity coefficient if known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "pure solvent",
+            "unit": "1"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "saturation",
+          "description": "Share of saturation that the gas reaches.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "gas leaves saturated",
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "inlet_fraction",
+          "description": "Mole fraction of the solvent in the gas that enters.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "gas enters without solvent",
+            "unit": "1"
+          },
+          "symbol_latex": "y_0"
+        },
+        {
+          "name": "droplets",
+          "description": "Mass of solvent carried as droplets.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_e",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no droplets",
+            "unit": "kg/h"
+          },
+          "symbol_latex": "m_e"
+        },
+        {
+          "name": "hours",
+          "description": "Hours of operation per year.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "cooler_vapor_pressure",
+          "description": "Vapour pressure of the pure solvent at the temperature behind a cooler.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_c",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vapor_fraction",
+          "description": "Mole fraction of solvent in the gas that leaves.",
+          "unit": "1",
+          "symbol": "y",
+          "symbol_latex": "y"
+        },
+        {
+          "name": "vapor_loss",
+          "description": "Solvent lost as vapour, less that which enters.",
+          "unit": "kg/h",
+          "symbol": "m_v",
+          "symbol_latex": "m_{v}"
+        },
+        {
+          "name": "total_loss",
+          "description": "Solvent lost as vapour and as droplets.",
+          "unit": "kg/h",
+          "symbol": "m_L",
+          "symbol_latex": "m_{L}"
+        },
+        {
+          "name": "gas_content",
+          "description": "Mass of solvent vapour per volume of the gas.",
+          "unit": "g/m**3",
+          "symbol": "ρ_v",
+          "symbol_latex": "\\rho_v"
+        },
+        {
+          "name": "yearly_loss",
+          "description": "Solvent lost per year.",
+          "unit": "t",
+          "symbol": "m_a",
+          "symbol_latex": "m_{a}"
+        },
+        {
+          "name": "cooled_fraction",
+          "description": "Mole fraction of solvent behind the cooler.",
+          "unit": "1",
+          "symbol": "y_c",
+          "symbol_latex": "y_c"
+        },
+        {
+          "name": "recovered",
+          "description": "Solvent vapour that the cooler condenses.",
+          "unit": "kg/h",
+          "symbol": "m_c",
+          "symbol_latex": "m_c"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "y = E·x·p_s/P",
+          "latex": "y = \\frac{E x p_s}{P}"
+        },
+        {
+          "text": "m_v = G·M·[y/(1 − y) − y_0/(1 − y_0)]",
+          "latex": "m_v = G M \\left( \\frac{y}{1 - y} - \\frac{y_0}{1 - y_0} \\right)"
+        },
+        {
+          "text": "m_L = m_v + m_e, m_a = m_L·τ/1000",
+          "latex": "m_L = m_v + m_e, \\quad m_a = \\frac{m_L \\tau}{1000}"
+        },
+        {
+          "text": "ρ_v = y·P·M/(R·T)",
+          "latex": "\\rho_v = \\frac{y P M}{R T}"
+        },
+        {
+          "text": "y_c = min(y, p_c/P), m_c = G·M·[y/(1 − y) − y_c/(1 − y_c)]",
+          "latex": "y_c = \\min \\left( y, \\frac{p_c}{P} \\right), \\quad m_c = G M \\left( \\frac{y}{1 - y} - \\frac{y_c}{1 - y_c} \\right)"
+        }
+      ],
+      "assumptions": [
+        "The vapour is an ideal gas and the pressure stays the same through the cooler.",
+        "The solvent does not react with the gas and is not dissolved in it more than its vapour pressure says.",
+        "The liquid that the cooler condenses is pure solvent."
+      ],
+      "limitations": [
+        "At high pressure a gas takes up more solvent than its vapour pressure says.",
+        "Losses by breakdown and with the purge come on top.",
+        "A salt of the solvent, such as an amine that has bound acid gas, evaporates less: include it in solvent_fraction."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of a gas that is saturated with vapour",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from Dalton's and Raoult's laws and the balance of the solvent over the gas."
+        }
+      ],
+      "related": [
+        "mechanical/X-1001",
+        "mechanical/X-5007",
+        "mechanical/X-7001",
+        "mechanical/D-5110"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-5010.yaml"
+      },
+      "name_zh": "尾气带走的溶剂损失",
+      "keywords": [
+        "solvent loss in off-gas",
+        "absorbent evaporation loss",
+        "solvent vapour in vent gas",
+        "entrainment loss of solvent",
+        "solvent make-up",
+        "amine loss with treated gas",
+        "vent condenser recovery",
+        "溶剂挥发损失",
+        "吸收剂损失",
+        "尾气夹带溶剂",
+        "溶剂补充量",
+        "放空气溶剂含量",
+        "尾气冷凝回收溶剂",
+        "solvent make-up absorber",
+        "vent gas solvent content",
+        "entrainment of solvent",
+        "溶剂补充",
+        "放空气带走溶剂",
+        "溶剂损耗"
+      ],
+      "group": "absorption-stripping",
+      "slug": "x-5010-solvent-loss",
+      "guidance": "Use this for the make-up of an absorber and for the emission from a vent. If the loss is high, compare a colder top, a cooler behind the column and a short section washed with water.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-5010-V1"
     },
     {
       "id": "mechanical/X-5102",
@@ -1429191,6 +1432946,595 @@
       "featured_case": "X-6003-V1"
     },
     {
+      "id": "mechanical/X-6004",
+      "name": "Lean and rich solution exchanger: heat recovered, temperatures and size",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat that the exchanger between hot lean and cold rich solution recovers for a temperature approach at either end, the outlet temperatures, the size and the duty of the cooler behind it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "lean_flow",
+          "description": "Mass flow of the lean solution.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_L",
+          "unit": "t/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t/h"
+          },
+          "symbol_latex": "m_{L}"
+        },
+        {
+          "name": "lean_heat",
+          "description": "Specific heat of the lean solution.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_L",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_{L}"
+        },
+        {
+          "name": "rich_flow",
+          "description": "Mass flow of the rich solution.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_R",
+          "unit": "t/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t/h"
+          },
+          "symbol_latex": "m_{R}"
+        },
+        {
+          "name": "rich_heat",
+          "description": "Specific heat of the rich solution.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_R",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_{R}"
+        },
+        {
+          "name": "lean_inlet",
+          "description": "Temperature of the lean solution from the regenerator.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_L1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{L1}"
+        },
+        {
+          "name": "rich_inlet",
+          "description": "Temperature of the rich solution from the absorber.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_R1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{R1}"
+        },
+        {
+          "name": "cold_approach",
+          "description": "Lean outlet less rich inlet temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_c",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta t_c"
+        },
+        {
+          "name": "hot_approach",
+          "description": "Lean inlet less rich outlet temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_h",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta t_h"
+        },
+        {
+          "name": "coefficient",
+          "description": "Overall heat transfer coefficient, for the area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "absorber_temperature",
+          "description": "Temperature at which the lean solution enters the absorber, for the cooler.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_A",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{A}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "duty",
+          "description": "Heat that goes from the lean to the rich solution.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "lean_outlet",
+          "description": "Temperature of the lean solution behind the exchanger.",
+          "unit": "degC",
+          "symbol": "t_L2",
+          "symbol_latex": "t_{L2}"
+        },
+        {
+          "name": "rich_outlet",
+          "description": "Temperature of the rich solution behind the exchanger.",
+          "unit": "degC",
+          "symbol": "t_R2",
+          "symbol_latex": "t_{R2}"
+        },
+        {
+          "name": "other_approach",
+          "description": "Temperature difference at the end that was not given.",
+          "unit": "K",
+          "symbol": "Δt_o",
+          "symbol_latex": "\\Delta t_o"
+        },
+        {
+          "name": "mean_difference",
+          "description": "Logarithmic mean temperature difference for counterflow.",
+          "unit": "K",
+          "symbol": "Δt_m",
+          "symbol_latex": "\\Delta t_m"
+        },
+        {
+          "name": "conductance",
+          "description": "Heat transfer coefficient times area.",
+          "unit": "kW/K",
+          "symbol": "UA",
+          "symbol_latex": "UA"
+        },
+        {
+          "name": "area",
+          "description": "Area for the given coefficient.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "recovery",
+          "description": "Heat recovered over the most that is possible.",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "cooler_duty",
+          "description": "Heat that the cooler behind the exchanger takes out.",
+          "unit": "kW",
+          "symbol": "Q_C",
+          "symbol_latex": "Q_{C}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "C_L = m_L·c_L, C_R = m_R·c_R",
+          "latex": "C_L = m_L c_L, \\quad C_R = m_R c_R"
+        },
+        {
+          "text": "cold end given: Q = C_L·(t_L1 − t_R1 − Δt_c); hot end given: Q = C_R·(t_L1 − t_R1 − Δt_h)",
+          "latex": "Q = C_L (t_{\\mathrm{L1}} - t_{\\mathrm{R1}} - \\Delta t_c) \\ \\text{or} \\ C_R (t_{\\mathrm{L1}} - t_{\\mathrm{R1}} - \\Delta t_h)"
+        },
+        {
+          "text": "t_L2 = t_L1 − Q/C_L, t_R2 = t_R1 + Q/C_R",
+          "latex": "t_{\\mathrm{L2}} = t_{\\mathrm{L1}} - \\frac{Q}{C_L}, \\quad t_{\\mathrm{R2}} = t_{\\mathrm{R1}} + \\frac{Q}{C_R}"
+        },
+        {
+          "text": "Δt_m = (Δt_1 − Δt_2)/ln(Δt_1/Δt_2), Δt_1 = t_L1 − t_R2, Δt_2 = t_L2 − t_R1",
+          "latex": "\\begin{gathered} \\Delta t_m = \\frac{\\Delta t_1 - \\Delta t_2}{\\ln (\\Delta t_1 / \\Delta t_2)} \\\\ \\Delta t_1 = t_{\\mathrm{L1}} - t_{\\mathrm{R2}}, \\quad \\Delta t_2 = t_{\\mathrm{L2}} - t_{\\mathrm{R1}} \\end{gathered}"
+        },
+        {
+          "text": "UA = Q/Δt_m, A = UA/U",
+          "latex": "U\\!A = \\frac{Q}{\\Delta t_m}, \\quad A = \\frac{U\\!A}{U}"
+        },
+        {
+          "text": "ε = Q/[min(C_L, C_R)·(t_L1 − t_R1)], Q_C = C_L·(t_L2 − t_A)",
+          "latex": "\\varepsilon = \\frac{Q}{\\min (C_L, C_R) (t_{\\mathrm{L1}} - t_{\\mathrm{R1}})}, \\quad Q_C = C_L (t_{\\mathrm{L2}} - t_A)"
+        }
+      ],
+      "assumptions": [
+        "Counterflow without loss of heat; the specific heats are constant.",
+        "No gas is set free in the rich solution on its way."
+      ],
+      "limitations": [
+        "Hot rich solution sets gas free: that takes up heat and makes two phases in the exchanger and the line. Hold the pressure up.",
+        "A plate exchanger comes close to counterflow; for shells with several passes correct the mean difference."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of a counterflow exchanger",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the heat balances of both solutions."
+        }
+      ],
+      "related": [
+        "mechanical/X-6001",
+        "mechanical/X-6003",
+        "mechanical/X-5007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-6004.yaml"
+      },
+      "name_zh": "贫富液换热器的热回收与端差",
+      "keywords": [
+        "lean rich heat exchanger",
+        "lean/rich exchanger approach temperature",
+        "amine cross exchanger duty",
+        "heat recovery solvent loop",
+        "lean amine cooler duty",
+        "UA of cross exchanger",
+        "贫富液换热器",
+        "贫富液换热端差",
+        "热回收",
+        "贫液冷却器负荷",
+        "胺液换热器",
+        "贫富液热交换",
+        "amine cross exchanger",
+        "lean solution cooler duty",
+        "heat recovery absorber stripper",
+        "贫液冷却器",
+        "胺液换热",
+        "贫富液热回收"
+      ],
+      "group": "gas-treating",
+      "slug": "x-6004-lean-rich-exchanger",
+      "guidance": "Use this between mechanical/X-6001 and mechanical/X-6003: the temperature of the rich solution behind the exchanger is the feed temperature of the regenerator. A smaller approach saves steam and costs area.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-6004-V1"
+    },
+    {
+      "id": "mechanical/X-6107",
+      "name": "Hot gas in a wet scrubber: saturation temperature and water evaporated",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Temperature to which a hot flue gas cools when it is saturated with water in a quench or wet scrubber, the water that evaporates, and the volume and water content of the gas behind it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "dry_gas",
+          "description": "Flow of the gas without its water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "water_fraction",
+          "description": "Mole fraction of water in the hot gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{1}"
+        },
+        {
+          "name": "gas_temperature",
+          "description": "Temperature of the hot gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "gas_heat_capacity",
+          "description": "Mean molar heat capacity of the dry gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_G",
+          "unit": "J/(mol*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(mol*K)"
+          },
+          "symbol_latex": "c_{G}"
+        },
+        {
+          "name": "steam_heat_capacity",
+          "description": "Mean molar heat capacity of water vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_W",
+          "unit": "J/(mol*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(mol*K)"
+          },
+          "symbol_latex": "c_{W}"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure in the scrubber.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "normal atmosphere",
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "water_temperature",
+          "description": "Temperature of the water that is added.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_W",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{W}"
+        },
+        {
+          "name": "other_heat",
+          "description": "Heat set free in the scrubber, for example by a reaction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_x",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_x"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "saturation_temperature",
+          "description": "Temperature of the gas when it leaves saturated.",
+          "unit": "degC",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "evaporated_water",
+          "description": "Water that evaporates.",
+          "unit": "kg/h",
+          "symbol": "m_E",
+          "symbol_latex": "m_{E}"
+        },
+        {
+          "name": "outlet_water_fraction",
+          "description": "Mole fraction of water in the saturated gas.",
+          "unit": "1",
+          "symbol": "y_2",
+          "symbol_latex": "y_{2}"
+        },
+        {
+          "name": "inlet_volume",
+          "description": "Volume flow of the hot gas.",
+          "unit": "m**3/h",
+          "symbol": "V_1",
+          "symbol_latex": "V_{1}"
+        },
+        {
+          "name": "outlet_volume",
+          "description": "Volume flow of the saturated gas.",
+          "unit": "m**3/h",
+          "symbol": "V_2",
+          "symbol_latex": "V_{2}"
+        },
+        {
+          "name": "heat_taken",
+          "description": "Heat that the gas gives off.",
+          "unit": "kW",
+          "symbol": "Q_G",
+          "symbol_latex": "Q_{G}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "n_1 = G·y_1/(1 − y_1), y_2 = p_w(t_s)/P, n_2 = G·y_2/(1 − y_2)",
+          "latex": "n_1 = \\frac{G y_1}{1 - y_1}, \\quad y_2 = \\frac{p_w(t_s)}{P}, \\quad n_2 = \\frac{G y_2}{1 - y_2}"
+        },
+        {
+          "text": "Q_G = (G·c_G + n_1·c_W)·(t_1 − t_s)",
+          "latex": "Q_G = (G c_G + n_1 c_W)(t_1 - t_s)"
+        },
+        {
+          "text": "Q_G + Q_x = (n_2 − n_1)·18.015·[h_v(t_s) + 4.19·(t_s − t_W)], solved for t_s",
+          "latex": "Q_G + Q_x = 18.015 (n_2 - n_1) [h_v(t_s) + 4.19 (t_s - t_W)]"
+        },
+        {
+          "text": "m_E = 18.015·(n_2 − n_1)",
+          "latex": "m_E = 18.015 (n_2 - n_1)"
+        },
+        {
+          "text": "V = (G + n)·R·T/P at t_1 with n_1 and at t_s with n_2",
+          "latex": "V_1 = \\frac{(G + n_1) R T_1}{P}, \\quad V_2 = \\frac{(G + n_2) R T_s}{P}"
+        }
+      ],
+      "assumptions": [
+        "The gas leaves saturated and the scrubber loses no heat.",
+        "The water that circulates has reached the saturation temperature; only the water added is colder.",
+        "The gas is ideal; heat capacities are mean values that you give."
+      ],
+      "limitations": [
+        "Salts in the liquid lower its vapour pressure and raise the temperature a little.",
+        "Droplets carried over and the purge need water as well.",
+        "A very hot gas from an incinerator changes its heat capacity much: take the mean between both temperatures."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of a wet scrubber",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balances of heat and water; vapour pressure and heat of vaporization of water are those of mechanical/D-1002."
+        }
+      ],
+      "related": [
+        "mechanical/D-1004",
+        "mechanical/D-1002",
+        "mechanical/X-6303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-6107.yaml"
+      },
+      "name_zh": "湿法洗涤后烟气的饱和温度与蒸发水量",
+      "keywords": [
+        "adiabatic saturation temperature flue gas",
+        "quench water evaporation",
+        "wet scrubber outlet temperature",
+        "flue gas desulfurization water evaporation",
+        "gas volume after quench",
+        "saturated flue gas",
+        "绝热饱和温度",
+        "烟气饱和温度",
+        "脱硫塔蒸发水量",
+        "烟气急冷",
+        "湿法脱硫出口烟温",
+        "洗涤塔蒸发水量",
+        "adiabatic saturation of flue gas",
+        "quench tower water",
+        "gas volume after a scrubber",
+        "急冷塔",
+        "脱硫塔出口烟温",
+        "绝热饱和"
+      ],
+      "group": "gas-treating",
+      "slug": "x-6107-flue-gas-saturation",
+      "guidance": "Use this for the make-up water and the diameter of a quench or wet scrubber: the gas behind it is colder and smaller, but wetter. Take the composition and the heat capacity from the combustion calculation.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-6107-V1"
+    },
+    {
       "id": "mechanical/X-6303",
       "name": "Air stripping of water: least air to water ratio, stripping factor and transfer units",
       "version": "1.0.0",
@@ -1429455,6 +1433799,687 @@
       "featured_case": "X-6303-V1"
     },
     {
+      "id": "mechanical/X-7001",
+      "name": "Condenser and reboiler duty of a column with cooling water and steam",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat that the condenser of a distillation column takes out and the reboiler puts in, from distillate, reflux and feed condition, with the cooling water and the heating steam.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "distillate",
+          "description": "Flow of the distillate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "reflux_ratio",
+          "description": "Reflux over distillate, as pumped.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "condenser",
+          "description": "Total: all vapour is condensed. Partial: only the reflux, the distillate leaves as vapour.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "total",
+            "partial"
+          ],
+          "default": {
+            "value": "total",
+            "reason": "liquid distillate"
+          }
+        },
+        {
+          "name": "top_heat",
+          "description": "Molar heat of vaporization at the top.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_D",
+          "unit": "kJ/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/mol"
+          },
+          "symbol_latex": "H_{D}"
+        },
+        {
+          "name": "bottom_heat",
+          "description": "Molar heat of vaporization at the bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_B",
+          "unit": "kJ/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/mol"
+          },
+          "symbol_latex": "H_{B}"
+        },
+        {
+          "name": "feed",
+          "description": "Flow of the feed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "feed_quality",
+          "description": "Thermal condition of the feed: 1 boiling liquid, 0 saturated vapour.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "1",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "feed at its boiling point",
+            "unit": "1"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "reflux_subcooling",
+          "description": "Bubble point less temperature of the condensate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_u",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "K"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "condensate at its boiling point",
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta t_u"
+        },
+        {
+          "name": "condensate_heat_capacity",
+          "description": "Molar heat capacity of the condensate, for cold reflux.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_D",
+          "unit": "J/(mol*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(mol*K)"
+          },
+          "symbol_latex": "c_{D}"
+        },
+        {
+          "name": "cooling_water_rise",
+          "description": "Rise of the temperature of the cooling water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_W",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta t_W"
+        },
+        {
+          "name": "steam_heat",
+          "description": "Heat of condensation of the heating steam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_S",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "h_{S}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "condenser_duty",
+          "description": "Heat that the condenser takes out.",
+          "unit": "kW",
+          "symbol": "Q_C",
+          "symbol_latex": "Q_{C}"
+        },
+        {
+          "name": "reboiler_duty",
+          "description": "Heat that the reboiler puts in.",
+          "unit": "kW",
+          "symbol": "Q_R",
+          "symbol_latex": "Q_{R}"
+        },
+        {
+          "name": "top_vapor",
+          "description": "Vapour from the top of the column.",
+          "unit": "kmol/h",
+          "symbol": "V_1",
+          "symbol_latex": "V_{1}"
+        },
+        {
+          "name": "boilup",
+          "description": "Vapour from the reboiler.",
+          "unit": "kmol/h",
+          "symbol": "V_2",
+          "symbol_latex": "V_{2}"
+        },
+        {
+          "name": "internal_reflux",
+          "description": "Reflux ratio inside the column, raised by cold reflux.",
+          "unit": "1",
+          "symbol": "R_i",
+          "symbol_latex": "R_i"
+        },
+        {
+          "name": "cooling_water",
+          "description": "Cooling water.",
+          "unit": "t/h",
+          "symbol": "m_W",
+          "symbol_latex": "m_{W}"
+        },
+        {
+          "name": "steam",
+          "description": "Heating steam.",
+          "unit": "t/h",
+          "symbol": "m_S",
+          "symbol_latex": "m_{S}"
+        },
+        {
+          "name": "specific_heat_demand",
+          "description": "Reboiler duty per mole of distillate.",
+          "unit": "kJ/mol",
+          "symbol": "q_D",
+          "symbol_latex": "q_{D}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R_i = R·(1 + c_D·Δt_u/H_D)",
+          "latex": "R_i = R \\left( 1 + \\frac{c_D \\Delta t_u}{H_D} \\right)"
+        },
+        {
+          "text": "V_1 = (R_i + 1)·D, V_2 = V_1 − (1 − q)·F",
+          "latex": "V_1 = (R_i + 1) D, \\quad V_2 = V_1 - (1 - q) F"
+        },
+        {
+          "text": "total: Q_C = V_1·H_D + D·c_D·Δt_u; partial: Q_C = V_1·H_D − D·H_D",
+          "latex": "\\begin{gathered} \\text{total: } Q_C = V_1 H_D + D c_D \\Delta t_u \\\\ \\text{partial: } Q_C = (V_1 - D) H_D \\end{gathered}"
+        },
+        {
+          "text": "Q_R = V_2·H_B",
+          "latex": "Q_R = V_2 H_B"
+        },
+        {
+          "text": "m_W = Q_C/(4.19·Δt_W), m_S = Q_R/h_S",
+          "latex": "m_W = \\frac{Q_C}{4.19\\, \\Delta t_W}, \\quad m_S = \\frac{Q_R}{h_S}"
+        },
+        {
+          "text": "q_D = Q_R/D",
+          "latex": "q_D = \\frac{Q_R}{D}"
+        }
+      ],
+      "assumptions": [
+        "The flows inside the column are constant in moles.",
+        "Cold reflux condenses vapour on the top tray and so adds to the liquid inside.",
+        "The specific heat of the cooling water is 4.19 kJ/(kg·K); no heat is lost."
+      ],
+      "limitations": [
+        "The heat of vaporization of the bottom product is often higher than that of the top; with one value for both the duty of the reboiler comes out too small.",
+        "The heat to bring a cold feed to the boil is in the feed condition q: mechanical/X-1410.",
+        "For a feed that is not a boiling liquid the flow of the feed is needed."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of a column",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balances of matter and heat over condenser, top tray and reboiler."
+        }
+      ],
+      "related": [
+        "mechanical/X-1410",
+        "mechanical/X-2001",
+        "mechanical/X-7002",
+        "mechanical/X-7101",
+        "mechanical/S-2308"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/X-7001.yaml"
+      },
+      "name_zh": "精馏塔冷凝器与再沸器热负荷",
+      "keywords": [
+        "condenser duty distillation",
+        "reboiler duty distillation",
+        "cooling water demand condenser column",
+        "steam consumption distillation column",
+        "heat demand of a column from reflux ratio",
+        "subcooled reflux",
+        "精馏塔热负荷",
+        "冷凝器热负荷",
+        "再沸器热负荷",
+        "冷却水用量",
+        "加热蒸汽用量",
+        "回流比与能耗",
+        "steam consumption distillation",
+        "cooling water for a condenser column",
+        "heat duty from reflux ratio",
+        "精馏能耗",
+        "再沸器蒸汽量"
+      ],
+      "group": "column-energy",
+      "slug": "x-7001-column-heat-duties",
+      "guidance": "Use this once reflux and products are fixed, for example with mechanical/X-2001 and mechanical/S-4012. The reboiler duty goes up in proportion to R + 1: compare several reflux ratios before you size exchangers.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-7001-V1"
+    },
+    {
+      "id": "mechanical/X-7002",
+      "name": "Column pressure that a coolant allows, from the bubble or dew point of the top product",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure at the top condenser at which the overhead product condenses with the coolant at hand, with the temperatures in the condenser and how much the pressure follows the coolant from winter to summer.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "components",
+          "description": "The components of the mixture.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "fraction",
+              "description": "Mole fraction in the overhead product.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "z_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "z_{i}"
+            },
+            {
+              "name": "antoine_a",
+              "description": "Antoine constant A.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A",
+              "unit": "1",
+              "range": {
+                "hard_min": -100.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100.0,
+                "unit": "1"
+              },
+              "symbol_latex": "A"
+            },
+            {
+              "name": "antoine_b",
+              "description": "Antoine constant B, written with a plus sign.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "B",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 100000.0,
+                "unit": "1"
+              },
+              "symbol_latex": "B"
+            },
+            {
+              "name": "antoine_c",
+              "description": "Antoine constant C, with its sign.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "C",
+              "unit": "1",
+              "range": {
+                "hard_min": -1000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1000.0,
+                "unit": "1"
+              },
+              "symbol_latex": "C"
+            },
+            {
+              "name": "activity_coefficient",
+              "description": "Activity coefficient in the liquid.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "γ_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              },
+              "default": {
+                "value": 1.0,
+                "reason": "ideal liquid (Raoult)",
+                "unit": "1"
+              },
+              "symbol_latex": "\\gamma_i"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 8
+        },
+        {
+          "name": "pressure_basis",
+          "description": "Unit of the pressure for which the constants hold.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "mmHg",
+            "kPa",
+            "bar",
+            "Pa"
+          ]
+        },
+        {
+          "name": "logarithm",
+          "description": "Logarithm of the constants.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "log10",
+            "ln"
+          ]
+        },
+        {
+          "name": "temperature_basis",
+          "description": "Unit of the temperature for which the constants hold.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "degC",
+            "K"
+          ]
+        },
+        {
+          "name": "condenser",
+          "description": "Total: the product leaves as liquid at its bubble point. Partial: it leaves as vapour at its dew point.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "total",
+            "partial"
+          ],
+          "default": {
+            "value": "total",
+            "reason": "liquid distillate"
+          }
+        },
+        {
+          "name": "coolant_inlet",
+          "description": "Temperature of the coolant at the inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_C",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{C}"
+        },
+        {
+          "name": "coolant_rise",
+          "description": "Rise of the temperature of the coolant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δt_W",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta t_W"
+        },
+        {
+          "name": "approach",
+          "description": "Product at the outlet of the condenser less coolant at its outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δt_a",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta t_a"
+        },
+        {
+          "name": "condenser_loss",
+          "description": "Pressure drop from the column top through the condenser.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no pressure drop",
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "product_temperature",
+          "description": "Temperature of the product at the outlet of the condenser.",
+          "unit": "degC",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "condenser_pressure",
+          "description": "Absolute pressure in the condenser.",
+          "unit": "kPa",
+          "symbol": "P_c",
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "column_pressure",
+          "description": "Absolute pressure at the top of the column.",
+          "unit": "kPa",
+          "symbol": "P_t",
+          "symbol_latex": "P_t"
+        },
+        {
+          "name": "vapor_temperature",
+          "description": "Dew point of the overhead product at the pressure of the condenser.",
+          "unit": "degC",
+          "symbol": "t_d",
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "pressure_rise",
+          "description": "Rise of the pressure in the condenser per kelvin of warmer coolant.",
+          "unit": "kPa/K",
+          "symbol": "P_K",
+          "symbol_latex": "P_{K}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_p = t_C + Δt_W + Δt_a",
+          "latex": "t_p = t_C + \\Delta t_W + \\Delta t_a"
+        },
+        {
+          "text": "log p_i = A_i − B_i/(T + C_i)",
+          "latex": "\\log p_i = A_i - \\frac{B_i}{T + C_i}"
+        },
+        {
+          "text": "total: P_c = Σ x_i·γ_i·p_i(t_p); partial: P_c = 1/Σ [y_i/(γ_i·p_i(t_p))]",
+          "latex": "\\begin{gathered} \\text{total: } P_c = \\sum x_i \\gamma_i p_i(t_p) \\\\ \\text{partial: } P_c = \\frac{1}{\\sum y_i / [\\gamma_i p_i(t_p)]} \\end{gathered}"
+        },
+        {
+          "text": "P_t = P_c + Δp",
+          "latex": "P_t = P_c + \\Delta p"
+        },
+        {
+          "text": "P_K = P_c(t_p + 0.5 K) − P_c(t_p − 0.5 K)",
+          "latex": "P_K = P_c(t_p + 0.5\\ \\text{K}) - P_c(t_p - 0.5\\ \\text{K})"
+        },
+        {
+          "text": "Σ z_i·P_c/[γ_i·p_i(t_d)] = 1",
+          "latex": "\\sum \\frac{z_i P_c}{\\gamma_i p_i(t_d)} = 1"
+        }
+      ],
+      "assumptions": [
+        "The approach is counted between the outlets of both streams, which is on the safe side in counterflow.",
+        "No gas that does not condense is present; the vapour is an ideal gas.",
+        "The activity coefficients are constants that you give; without them the liquid is ideal."
+      ],
+      "limitations": [
+        "Take the hottest coolant of the year for the design, and check the flooding of the column for the lowest pressure in winter.",
+        "A higher pressure also raises the temperature of the bottoms: check the steam at hand and the stability of the product.",
+        "Traces of light components raise the pressure of a total condenser much: include them in the table."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Condensing pressure of a mixture",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from Raoult's law with activity coefficients at the temperature that the coolant allows."
+        },
+        {
+          "title": "Antoine equation with its derivative",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The equation is a definition of the constants A, B and C; boiling point, slope and heat of vaporization are derived from it. The constants belong to the user, with their source."
+        }
+      ],
+      "related": [
+        "mechanical/X-1401",
+        "mechanical/X-7001",
+        "mechanical/X-1403",
+        "mechanical/S-2308"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-7002.yaml"
+      },
+      "name_zh": "由冷却介质温度定塔压",
+      "keywords": [
+        "choose distillation column pressure",
+        "condenser pressure from cooling water temperature",
+        "column pressure cooling water",
+        "overhead condensing pressure",
+        "air cooled condenser pressure",
+        "summer winter column pressure",
+        "精馏塔操作压力选择",
+        "塔压确定",
+        "冷凝器压力",
+        "由冷却水温度定塔压",
+        "塔顶冷凝压力",
+        "空冷器塔压",
+        "condenser pressure",
+        "choose column pressure",
+        "操作压力选择",
+        "精馏塔压力"
+      ],
+      "group": "column-energy",
+      "slug": "x-7002-pressure-from-coolant",
+      "guidance": "Use this first when a column is laid out: the coolant fixes the lowest pressure that needs no refrigeration. Repeat it with the temperature of the bottoms to see which steam the reboiler needs.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-7002-V1"
+    },
+    {
       "id": "mechanical/X-7101",
       "name": "Least work of separation and thermodynamic efficiency of a column",
       "version": "1.0.0",
@@ -1429712,6 +1434737,433 @@
         }
       ],
       "featured_case": "X-7101-V1"
+    },
+    {
+      "id": "mechanical/X-7103",
+      "name": "Distillation with a vapour recompression heat pump: pressure ratio, power and COP",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure to which the overhead vapour of a column has to be compressed to heat its own reboiler, the power of the compressor, the discharge temperature, the heat delivered and the coefficient of performance.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "antoine_a",
+          "description": "Antoine constant A of the overhead product.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "1",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "antoine_b",
+          "description": "Antoine constant B of the overhead product, written with a plus sign.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "antoine_c",
+          "description": "Antoine constant C of the overhead product, with its sign.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": -1000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "pressure_basis",
+          "description": "Unit of the pressure for which the constants hold.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "mmHg",
+            "kPa",
+            "bar",
+            "Pa"
+          ]
+        },
+        {
+          "name": "logarithm",
+          "description": "Logarithm of the constants.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "log10",
+            "ln"
+          ]
+        },
+        {
+          "name": "temperature_basis",
+          "description": "Unit of the temperature for which the constants hold.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "degC",
+            "K"
+          ]
+        },
+        {
+          "name": "vapor_flow",
+          "description": "Overhead vapour that is compressed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "top_temperature",
+          "description": "Temperature of the overhead vapour, saturated.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "reboiler_temperature",
+          "description": "Temperature of the boiling liquid in the reboiler.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_R",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{R}"
+        },
+        {
+          "name": "reboiler_difference",
+          "description": "Condensing vapour less boiling liquid in the reboiler.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δt_R",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta t_R"
+        },
+        {
+          "name": "heat_of_vaporization",
+          "description": "Molar heat of vaporization of the overhead product at the top.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_v",
+          "unit": "kJ/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/mol"
+          },
+          "symbol_latex": "H_{v}"
+        },
+        {
+          "name": "liquid_heat_capacity",
+          "description": "Molar heat capacity of the condensate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_L",
+          "unit": "J/(mol*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(mol*K)"
+          },
+          "symbol_latex": "c_{L}"
+        },
+        {
+          "name": "isentropic_exponent",
+          "description": "Isentropic exponent of the vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "κ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.7,
+            "unit": "1"
+          },
+          "symbol_latex": "\\kappa"
+        },
+        {
+          "name": "isentropic_efficiency",
+          "description": "Isentropic efficiency of the compressor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_s"
+        },
+        {
+          "name": "drive_efficiency",
+          "description": "Efficiency of motor and gear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "power at the shaft",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_m"
+        },
+        {
+          "name": "reboiler_duty",
+          "description": "Heat that the reboiler needs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_R",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_{R}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_ratio",
+          "description": "Pressure behind over pressure ahead of the compressor.",
+          "unit": "1",
+          "symbol": "π",
+          "symbol_latex": "\\pi"
+        },
+        {
+          "name": "suction_pressure",
+          "description": "Vapour pressure at the top temperature.",
+          "unit": "kPa",
+          "symbol": "p_1",
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "discharge_pressure",
+          "description": "Pressure at which the vapour condenses in the reboiler.",
+          "unit": "kPa",
+          "symbol": "p_2",
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "condensing_temperature",
+          "description": "Temperature at which the vapour condenses.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "discharge_temperature",
+          "description": "Temperature behind the compressor.",
+          "unit": "degC",
+          "symbol": "t_K",
+          "symbol_latex": "t_{K}"
+        },
+        {
+          "name": "power",
+          "description": "Power of the drive.",
+          "unit": "kW",
+          "symbol": "P_m",
+          "symbol_latex": "P_m"
+        },
+        {
+          "name": "heat_delivered",
+          "description": "Heat that the vapour gives off in the reboiler.",
+          "unit": "kW",
+          "symbol": "Q_H",
+          "symbol_latex": "Q_{H}"
+        },
+        {
+          "name": "performance",
+          "description": "Heat delivered over power of the drive.",
+          "unit": "1",
+          "symbol": "COP",
+          "symbol_latex": "\\mathrm{COP}"
+        },
+        {
+          "name": "carnot_performance",
+          "description": "Heat over power of an ideal heat pump between the same temperatures.",
+          "unit": "1",
+          "symbol": "COP_C",
+          "symbol_latex": "\\mathrm{COP}_C"
+        },
+        {
+          "name": "flash_share",
+          "description": "Share of the condensate that evaporates when it is let down to the column pressure.",
+          "unit": "1",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "heat_missing",
+          "description": "Heat still to be supplied by steam; negative for a surplus.",
+          "unit": "kW",
+          "symbol": "Q_Z",
+          "symbol_latex": "Q_{Z}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_2 = t_R + Δt_R, p_1 = p_s(t_1), p_2 = p_s(t_2), π = p_2/p_1",
+          "latex": "t_2 = t_R + \\Delta t_R, \\quad p_1 = p_s(t_1), \\quad p_2 = p_s(t_2), \\quad \\pi = \\frac{p_2}{p_1}"
+        },
+        {
+          "text": "w = R·T_1·κ/(κ − 1)·[π^((κ − 1)/κ) − 1]/η_s",
+          "latex": "w = \\frac{R T_1}{\\eta_s} \\frac{\\kappa}{\\kappa - 1} \\left[ \\pi^{(\\kappa - 1) / \\kappa} - 1 \\right]"
+        },
+        {
+          "text": "t_K = t_1 + w·(κ − 1)/(κ·R)",
+          "latex": "t_K = t_1 + \\frac{w (\\kappa - 1)}{\\kappa R}"
+        },
+        {
+          "text": "P_m = n·w/η_m",
+          "latex": "P_m = \\frac{n w}{\\eta_m}"
+        },
+        {
+          "text": "Q_H = n·[H_v + w − c_L·(t_2 − t_1)]",
+          "latex": "Q_H = n [H_v + w - c_L (t_2 - t_1)]"
+        },
+        {
+          "text": "COP = Q_H/P_m, COP_C = T_2/(T_2 − T_1)",
+          "latex": "COP = \\frac{Q_H}{P_m}, \\quad COP_C = \\frac{T_2}{T_2 - T_1}"
+        },
+        {
+          "text": "ψ = c_L·(t_2 − t_1)/H_v, Q_Z = Q_R − Q_H",
+          "latex": "\\psi = \\frac{c_L (t_2 - t_1)}{H_v}, \\quad Q_Z = Q_R - Q_H"
+        }
+      ],
+      "assumptions": [
+        "The overhead product boils like the pure substance of the given constants; the vapour is an ideal gas.",
+        "The compressor works without cooling, and its heat goes into the vapour.",
+        "The vapour condenses completely and leaves the reboiler boiling; pressure losses are left out."
+      ],
+      "limitations": [
+        "It pays when top and bottom boil close together: with a large difference the pressure ratio climbs.",
+        "Some vapours get wet when they are compressed: compare discharge and condensing temperature.",
+        "Pressure losses in the lines add to the ratio: raise the difference in the reboiler to cover them.",
+        "The condensate beyond the reflux and the flash vapour have to be fitted into the balance of the column."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Vapour recompression on a column",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the vapour pressure curve, the work of compression of an ideal gas and the balance of heat."
+        },
+        {
+          "title": "Antoine equation with its derivative",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The equation is a definition of the constants A, B and C; boiling point, slope and heat of vaporization are derived from it. The constants belong to the user, with their source."
+        }
+      ],
+      "related": [
+        "mechanical/X-7001",
+        "mechanical/X-7101",
+        "mechanical/D-2301",
+        "mechanical/D-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-7103.yaml"
+      },
+      "name_zh": "热泵精馏：塔顶蒸汽再压缩",
+      "keywords": [
+        "mechanical vapour recompression distillation",
+        "heat pump assisted distillation",
+        "MVR column",
+        "overhead vapour compression reboiler",
+        "coefficient of performance heat pump column",
+        "compressor power vapour recompression",
+        "热泵精馏",
+        "塔顶蒸汽再压缩",
+        "机械蒸汽再压缩精馏",
+        "热泵精馏压缩机功率",
+        "性能系数",
+        "MVR精馏",
+        "heat pump distillation",
+        "MVR distillation column",
+        "compressor on overhead vapor",
+        "塔顶蒸汽压缩",
+        "塔顶蒸汽压缩后加热再沸器",
+        "塔顶蒸汽压缩功率"
+      ],
+      "group": "column-energy",
+      "slug": "x-7103-vapor-recompression-column",
+      "guidance": "Use this to see whether a heat pump is worth a closer look: compare the COP with the ratio of the prices of power and steam. Top and bottom that boil within some 20 K are the usual field.",
+      "updated": "2026-12-26T01:44:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-7103-V1"
     },
     {
       "id": "mechanical/X-7301",
