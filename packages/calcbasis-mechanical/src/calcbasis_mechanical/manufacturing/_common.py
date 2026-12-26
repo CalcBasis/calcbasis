@@ -1354,3 +1354,65 @@ POLGAR = Source(
 PRESS_CYCLE = _own(
     "Time of a bent part", "Handling once, one stroke for each bend, turns between the bends, shared set-up."
 )
+
+
+# --- drill geometry, flash land, pouring time, heat treating times ---
+
+AUDY_DRILL = Source(
+    title="A study of coatings on experimental thrust and torque in drilling, Annals of the Faculty of Engineering "
+    "Hunedoara, tome VII, fascicule 1",
+    publisher="Faculty of Engineering Hunedoara, J. Audy, Edith Cowan University",
+    year=2009,
+    license_status="method_cited",
+    section="Equations 4, 6 and 7, the ranges above them, and figure 2",
+    url="https://annals.fih.upt.ro/pdf-full/2009/ANNALS-2009-1-04.pdf",
+    note="Read on the page itself. The equations were fitted to 729 computed cases per drill, not to tests. The paper "
+    "gives forces without units; newton and newton millimetre are the only units that give sensible values. Over all 729 cases equations 4 and 6 "
+    "give the mean change of the thrust that the paper states (16 %); equations 5 and 7 give +6 % for the torque where "
+    "the paper states -17.3 %, so one of the two is misprinted. Equation 5 is the one that gives too little torque for "
+    "the cutting forces in the paper's own table 5, and it is left out.",
+)
+FLASH_LAND = Source(
+    title="Application of regression method for determining the die land dimensions based on data from industry, "
+    "FME Transactions 45 (4), 590-596",
+    publisher="University of Belgrade, V. Marinković and P. Janković",
+    year=2017,
+    license_status="method_cited",
+    section="Equations 5, 6 and 10, figure 3 and the case study",
+    url="https://simlab.mas.bg.ac.rs/_media/istrazivanje/fme/vol45/4/20_vmarinkovic_et_al.pdf",
+    note="Read on the page itself. The case study of the paper is used as a verification case. Figure 3 shows about "
+    "forty parts with their degree of shape complexity.",
+)
+FLASH_RING = _own(
+    "Flash as a ring around the part", "Section of the land and of the gutter times the circumference at each of them."
+)
+POURING_TIME = Source(
+    title="Lecture notes on casting: gating system design",
+    publisher="Veer Surendra Sai University of Technology, Burla",
+    year=2015,
+    license_status="method_cited",
+    section="Pouring time and choke area, pages 18 and 19",
+    url="https://www.vssut.ac.in/lecture_notes/lecture1429093331.pdf",
+    note="Read on the page itself. The choke area is printed with 1 over the root, where the mass over the root is "
+    "meant. The notes carry no date; the year is that of the file.",
+)
+MIL_STEEL = Source(
+    title="MIL-H-6875H, Heat treatment of steel, process for, 1 March 1989",
+    publisher="US Department of Defense",
+    year=1989,
+    license_status="public_domain",
+    section="Tables IA, IC, IIA, IIB and III; 3.2.4.4",
+    url="https://everyspec.com/MIL-SPECS/MIL-SPECS-MIL-H/MIL-H-6875H_21377/",
+    note="Tables read on the page images, with amendments 1 (1993) and 2 (1998), which leave them as they are. "
+    "Notice 1 of 2 February 1999 cancels the specification.",
+)
+MIL_ALUMINIUM = Source(
+    title="MIL-H-6088G, Heat treatment of aluminum alloys, 1 April 1991",
+    publisher="US Department of Defense",
+    year=1991,
+    license_status="public_domain",
+    section="Tables II and IV to VII",
+    url="https://everyspec.com/MIL-SPECS/MIL-SPECS-MIL-H/MIL-H-6088G_17472/",
+    note="Tables read on the page images. Amendment 1 of 1992 changes only the quench of forgings, which are left out "
+    "here. Notice 1 of 26 September 1997 cancels the specification.",
+)

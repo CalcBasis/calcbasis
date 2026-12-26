@@ -1134,6 +1134,21 @@
       "name": "Timber joints to the American standard NDS",
       "name_zh": "木结构连接（美国标准 NDS）",
       "description": "Bolts, lag screws, wood screws and nails in shear and withdrawal, group action and geometry factors, and wood failure around the fasteners to NDS 2024."
+    },
+    "gear-cutting-sawing": {
+      "name": "Gear cutting, broaching and sawing",
+      "name_zh": "齿轮加工、拉削与锯切",
+      "description": "Hobbing time with approach and overrun, dividing heads with simple and differential indexing, pulling force and strength of broaches, and the time to saw off stock."
+    },
+    "nontraditional-machining": {
+      "name": "Spark, electrochemical, jet and laser cutting",
+      "name_zh": "特种加工与热切割",
+      "description": "Pulse energy and removal rate of spark erosion, current, feed and gap of electrochemical machining, speed and power of water jets, cutting depth with abrasive, laser cutting speed from a heat balance, and the time to cut out plate parts."
+    },
+    "process-control-sampling": {
+      "name": "Process control and sampling",
+      "name_zh": "过程控制与抽样",
+      "description": "Control limits of X-bar, R, s, p, np, c and u charts, EWMA and CUSUM charts, and the operating characteristic of an acceptance sampling plan."
     }
   },
   "calculations": [
@@ -423278,6 +423293,1110 @@
                 "value": 3.62926035,
                 "unit": "kN",
                 "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/Y-2504",
+      "name": "Hobbing force, torque and power from the generated chips",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Cutting force, torque and power when a spur gear is hobbed in one cut: every chip of the generating motion is worked out from the profile of the hob, with the peak and the mean over one turn of the hob.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "module",
+          "description": "Module.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "teeth",
+          "description": "Number of teeth of the gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 12.0,
+            "hard_min_exclusive": false,
+            "hard_max": 400.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "z"
+        },
+        {
+          "name": "pressure_angle",
+          "description": "Pressure angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 14.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "usual profile",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "addendum_factor",
+          "description": "Height of the hob tooth above its pitch line over the module.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "usual hob",
+            "unit": "1"
+          },
+          "symbol_latex": "h_0"
+        },
+        {
+          "name": "hob_diameter",
+          "description": "Outside diameter of the hob.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_0"
+        },
+        {
+          "name": "threads",
+          "description": "Number of threads of the hob.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 7.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "single thread hob",
+            "unit": "1"
+          },
+          "symbol_latex": "z_0"
+        },
+        {
+          "name": "gashes",
+          "description": "Number of gashes of the hob.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 4.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_{i}"
+        },
+        {
+          "name": "axial_feed",
+          "description": "Axial feed per turn of the gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "specific_force",
+          "description": "Specific cutting force at a chip thickness of 1 mm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_c1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "k_{\\mathrm{c1}}"
+        },
+        {
+          "name": "force_exponent",
+          "description": "Exponent of the chip thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.6,
+            "unit": "1"
+          },
+          "symbol_latex": "m_c"
+        },
+        {
+          "name": "wear_factor",
+          "description": "Factor for wear of the hob.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "sharp hob",
+            "unit": "1"
+          },
+          "symbol_latex": "K_w"
+        },
+        {
+          "name": "cutting_speed",
+          "description": "Cutting speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/min"
+          },
+          "symbol_latex": "v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "chip_thickness",
+          "description": "Largest mean chip thickness of one hob tooth.",
+          "unit": "mm",
+          "symbol": "h_m",
+          "symbol_latex": "h_m"
+        },
+        {
+          "name": "tooth_force",
+          "description": "Largest tangential force on one hob tooth.",
+          "unit": "N",
+          "symbol": "F_t",
+          "symbol_latex": "F_t"
+        },
+        {
+          "name": "peak_torque",
+          "description": "Largest torque on the hob.",
+          "unit": "N*m",
+          "symbol": "M_x",
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "mean_torque",
+          "description": "Mean torque on the hob.",
+          "unit": "N*m",
+          "symbol": "M_m",
+          "symbol_latex": "M_{m}"
+        },
+        {
+          "name": "peak_force",
+          "description": "Peak torque over the outer radius of the hob.",
+          "unit": "N",
+          "symbol": "F_x",
+          "symbol_latex": "F_x"
+        },
+        {
+          "name": "mean_specific_force",
+          "description": "Work over removed volume.",
+          "unit": "MPa",
+          "symbol": "k_m",
+          "symbol_latex": "k_{m}"
+        },
+        {
+          "name": "removed_per_turn",
+          "description": "Volume removed per turn of the hob.",
+          "unit": "mm**3",
+          "symbol": "V_u",
+          "symbol_latex": "V_u"
+        },
+        {
+          "name": "hob_speed",
+          "description": "Speed of the hob.",
+          "unit": "rpm",
+          "symbol": "n_0",
+          "symbol_latex": "n_{0}"
+        },
+        {
+          "name": "mean_power",
+          "description": "Mean cutting power.",
+          "unit": "kW",
+          "symbol": "P_m",
+          "symbol_latex": "P_{m}"
+        },
+        {
+          "name": "peak_power",
+          "description": "Largest cutting power.",
+          "unit": "kW",
+          "symbol": "P_x",
+          "symbol_latex": "P_{x}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "cuts_per_gap",
+          "description": "Hob teeth that cut a chip in one gap per turn of the gear.",
+          "unit": "1",
+          "symbol": "n_g",
+          "symbol_latex": "n_{g}"
+        },
+        {
+          "name": "engagement_length",
+          "description": "Length of the way of a hob tooth through the blank, along the gear axis.",
+          "unit": "mm",
+          "symbol": "l_e",
+          "symbol_latex": "l_{e}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "s_i = i·π·m·z_0/n_i",
+          "latex": "s_i = \\frac{i \\pi m z_0}{n_i}"
+        },
+        {
+          "text": "x_t(ζ) = r − h_0·m + r_0 − √(r_0² − ζ²)",
+          "latex": "x_t(\\zeta) = r - h_0 m + r_0 - \\sqrt{r_0^2 - \\zeta^2}"
+        },
+        {
+          "text": "ρ_i = largest root of tip and flank lines on the ray, chip = (ρ_before − ρ_i)·|u·n|",
+          "latex": "h = \\left(\\rho_{before} - \\rho_i\\right) \\left|u \\cdot n\\right| \\cos\\varphi"
+        },
+        {
+          "text": "F = K_w·Σ k_c1·h^(1 − m_c)·Δb",
+          "latex": "F = K_w \\sum k_{c1} h^{1 - m_c} \\Delta b"
+        },
+        {
+          "text": "M(φ) = r_0·Σ F_i(φ − 2·π·i/n_i)",
+          "latex": "M(\\varphi) = r_0 \\sum_i F_i\\left(\\varphi - \\frac{2 \\pi i}{n_i}\\right)"
+        }
+      ],
+      "assumptions": [
+        "Spur gear without profile shift, cut from the full blank to full depth in one pass.",
+        "The gear is wider than the way of a hob tooth, so the cut is steady.",
+        "The lead angle of the hob is left out."
+      ],
+      "limitations": [
+        "The gap is resolved with 48 rays and 48 sections: means are good to about 1 %, peaks to a few percent.",
+        "Tip rounding, protuberance and helical gears are not covered; for a helical gear use the calculation as a first estimate only.",
+        "Flanks and tip press their chips into each other, which raises the real force; put that into the wear factor or the specific force."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Chips of the generating motion cut out of the gap of a spur gear",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The rack profile of the hob rolls through the gap in steps of one gash. For sections along the gear axis the gap is held as radii on rays from the gear centre, and each hob tooth takes what stands above its tip and flanks. The force follows from the thickness normal to the edge. The removed volume is the area of the gap times the feed."
+        }
+      ],
+      "related": [
+        "mechanical/Y-2501",
+        "mechanical/Y-2503",
+        "mechanical/Y-1201",
+        "mechanical/Y-1203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "hobbing force",
+        "hobbing power",
+        "hob torque",
+        "gear hobbing",
+        "generating motion",
+        "chip thickness hobbing",
+        "滚齿切削力",
+        "滚齿功率",
+        "滚刀扭矩",
+        "展成法",
+        "滚齿切屑"
+      ],
+      "group": "gear-cutting-sawing",
+      "slug": "y-2504-hobbing-force-power",
+      "guidance": "The mean torque follows the specific force and the feed; the peak depends on how many hob teeth cut at the same time. More gashes give thinner chips and a smoother torque, but a higher specific force. It is part of the hosted service.",
+      "updated": "2026-12-26T07:31:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "6c72fce31cfce732",
+      "featured_case": "Y-2504-4",
+      "featured_cases": [
+        {
+          "id": "Y-2504-4",
+          "title": "Constant specific force with a worn hob",
+          "kind": "hand_calculation",
+          "source": "Without a thickness effect the work per volume is K_w·k_c1 = 1.1·1700 = 1870 MPa; n = 100·1000/(π·90) = 353.68 rpm",
+          "inputs": {
+            "module": "3 mm",
+            "teeth": 40,
+            "hob_diameter": "90 mm",
+            "gashes": 12,
+            "axial_feed": "2.5 mm",
+            "specific_force": "1700 MPa",
+            "force_exponent": 0,
+            "cutting_speed": "100 m/min",
+            "wear_factor": 1.1
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "mean_specific_force": {
+                "value": 1870.0,
+                "unit": "MPa",
+                "rel_tol": 1e-08
+              },
+              "hob_speed": {
+                "value": 353.677651,
+                "unit": "rpm",
+                "rel_tol": 1e-08
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/Y-3404",
+      "name": "Plasma cutting parameters from a cut chart (45 to 105 A)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Cutting speed, arc voltage, kerf width, pierce height and pierce delay for air plasma cutting of mild steel, stainless steel and aluminium at 45 to 105 A, from the cut charts of a maker, with the cutting time of a contour.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "current",
+          "description": "Cutting current; 45A_powermax45 is the 45 A chart of the smallest machine.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "105A",
+            "85A",
+            "65A",
+            "45A",
+            "45A_powermax45"
+          ]
+        },
+        {
+          "name": "material",
+          "description": "Material to be cut.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "mild_steel",
+            "stainless_steel",
+            "aluminium"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "cut_length",
+          "description": "Length of all cuts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "pierces",
+          "description": "Number of pierces.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0.0,
+            "reason": "no pierce counted",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "best_speed",
+          "description": "Cutting speed for the best quality.",
+          "unit": "mm/min",
+          "symbol": "v_1",
+          "symbol_latex": "v_{1}"
+        },
+        {
+          "name": "best_voltage",
+          "description": "Arc voltage at that speed.",
+          "unit": "V",
+          "symbol": "U_1",
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "production_speed",
+          "description": "Cutting speed for the highest production.",
+          "unit": "mm/min",
+          "symbol": "v_2",
+          "symbol_latex": "v_{2}"
+        },
+        {
+          "name": "production_voltage",
+          "description": "Arc voltage at that speed.",
+          "unit": "V",
+          "symbol": "U_2",
+          "symbol_latex": "U_2"
+        },
+        {
+          "name": "kerf_width",
+          "description": "Kerf width at the best quality.",
+          "unit": "mm",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "cut_height",
+          "description": "Height of the torch while cutting.",
+          "unit": "mm",
+          "symbol": "h_c",
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "pierce_height",
+          "description": "Height of the torch while piercing.",
+          "unit": "mm",
+          "symbol": "h_p",
+          "symbol_latex": "h_p"
+        },
+        {
+          "name": "pierce_delay",
+          "description": "Delay for piercing.",
+          "unit": "s",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "gas_flow",
+          "description": "Flow of air while cutting.",
+          "unit": "L/min",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "best_time",
+          "description": "Cutting and piercing time at the best quality.",
+          "unit": "min",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "production_time",
+          "description": "Cutting and piercing time at the highest production.",
+          "unit": "min",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "row_share",
+          "description": "Place between the two rows of the chart, 0 to 1.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "x = (t − t_a)/(t_b − t_a), v = v_a + (v_b − v_a)·x",
+          "latex": "x = \\frac{t - t_a}{t_b - t_a}, \\quad v = v_a + (v_b - v_a) x"
+        },
+        {
+          "text": "t_1 = L/v_1 + n·t_p",
+          "latex": "t_1 = \\frac{L}{v_1} + n t_p"
+        }
+      ],
+      "assumptions": [
+        "Air as plasma and shield gas, a mechanized torch with new shielded consumables for this current, clean dry air at the rated pressure.",
+        "Between two rows speed, voltage and kerf are interpolated; pierce height and delay are those of the next thicker row."
+      ],
+      "limitations": [
+        "The values are the maker's starting points for its own torch; other makes differ. Worn parts, height and slope of the cut change speed and kerf.",
+        "The times leave out acceleration, travel between the cuts and lead-ins."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Powermax45/65/85/105 SYNC cut charts guide, 810500MU revision 4",
+          "license_status": "method_cited",
+          "publisher": "Hypertherm",
+          "year": 2024,
+          "section": "Metric cut charts for air at 105, 85, 65 and 45 A, pages 41 to 56",
+          "url": "https://xnet.hypertherm.com/Xnet/library/download/?file=HYP254756",
+          "note": "All rows of the 15 charts were taken from the text of the guide and each was checked for order and for the metric rows against the page. FineCut, F5 gas, marking and HyAccess charts are left out."
+        }
+      ],
+      "related": [
+        "mechanical/Y-3401",
+        "mechanical/Y-3402"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "published": 5,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "plasma cut chart",
+        "plasma cutting speed",
+        "kerf width",
+        "pierce delay",
+        "arc voltage",
+        "Powermax",
+        "等离子切割参数表",
+        "等离子切割速度",
+        "割缝宽度",
+        "穿孔时间",
+        "弧压"
+      ],
+      "group": "nontraditional-machining",
+      "slug": "y-3404-plasma-cutting-chart",
+      "guidance": "The slower speed leaves the least dross; the faster one makes more parts but the edge may be worse. Set half of the kerf width as tool offset. The charts come from a Hypertherm guide of 2024. It is part of the hosted service.",
+      "updated": "2026-12-26T14:16:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "858aae801069a2d7",
+      "featured_case": "Y-3404-1",
+      "featured_cases": [
+        {
+          "id": "Y-3404-1",
+          "title": "12 mm mild steel at 105 A",
+          "kind": "published",
+          "source": "Hypertherm cut charts guide 810500MU rev. 4, page 41, row 12 mm",
+          "inputs": {
+            "current": "105A",
+            "material": "mild_steel",
+            "thickness": "12 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "best_speed": {
+                "value": 1700.0,
+                "unit": "mm/min",
+                "rel_tol": 1e-06
+              },
+              "best_voltage": {
+                "value": 146.0,
+                "unit": "V",
+                "rel_tol": 1e-06
+              },
+              "production_speed": {
+                "value": 2080.0,
+                "unit": "mm/min",
+                "rel_tol": 1e-06
+              },
+              "production_voltage": {
+                "value": 146.0,
+                "unit": "V",
+                "rel_tol": 1e-06
+              },
+              "kerf_width": {
+                "value": 2.5,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "cut_height": {
+                "value": 3.2,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "gas_flow": {
+                "value": 236.0,
+                "unit": "L/min",
+                "rel_tol": 1e-06
+              },
+              "pierce_height": {
+                "value": 6.4,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "pierce_delay": {
+                "value": 0.8,
+                "unit": "s",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "Y-3404-7",
+          "title": "14 mm mild steel at 85 A, 20 m and 12 pierces",
+          "kind": "hand_calculation",
+          "source": "Half way between the rows 12 and 16 mm: 1040 and 1245 mm/min; the delay of the 16 mm row, 1 s, for each pierce",
+          "inputs": {
+            "current": "85A",
+            "material": "mild_steel",
+            "thickness": "14 mm",
+            "cut_length": "20 m",
+            "pierces": 12
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "best_speed": {
+                "value": 1040.0,
+                "unit": "mm/min",
+                "rel_tol": 1e-06
+              },
+              "best_voltage": {
+                "value": 140.0,
+                "unit": "V",
+                "rel_tol": 1e-06
+              },
+              "production_speed": {
+                "value": 1245.0,
+                "unit": "mm/min",
+                "rel_tol": 1e-06
+              },
+              "production_voltage": {
+                "value": 140.0,
+                "unit": "V",
+                "rel_tol": 1e-06
+              },
+              "kerf_width": {
+                "value": 2.5,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "cut_height": {
+                "value": 3.2,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "gas_flow": {
+                "value": 212.0,
+                "unit": "L/min",
+                "rel_tol": 1e-06
+              },
+              "pierce_height": {
+                "value": 4.8,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "pierce_delay": {
+                "value": 1.0,
+                "unit": "s",
+                "rel_tol": 1e-06
+              },
+              "best_time": {
+                "value": 19.4307692,
+                "unit": "min",
+                "rel_tol": 1e-06
+              },
+              "production_time": {
+                "value": 16.264257,
+                "unit": "min",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/Y-9306",
+      "name": "Single sampling plan for a lot by AQL (MIL-STD-105E)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Sample size, acceptance and rejection number for a lot from the inspection level, the AQL and normal, tightened or reduced inspection after MIL-STD-105E, whose tables GB/T 2828.1 and ISO 2859-1 grew out of, with the chance of acceptance and the limiting quality of the plan.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "lot_size",
+          "description": "Number of units in the lot.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "level",
+          "description": "Inspection level: I, II, III or the special levels S-1 to S-4.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "S-1",
+            "S-2",
+            "S-3",
+            "S-4",
+            "I",
+            "II",
+            "III"
+          ],
+          "default": {
+            "value": "II",
+            "reason": "normal level of the standard"
+          }
+        },
+        {
+          "name": "aql",
+          "description": "Acceptable quality level in percent defective or in defects per 100 units.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "0.010",
+            "0.015",
+            "0.025",
+            "0.040",
+            "0.065",
+            "0.10",
+            "0.15",
+            "0.25",
+            "0.40",
+            "0.65",
+            "1.0",
+            "1.5",
+            "2.5",
+            "4.0",
+            "6.5",
+            "10",
+            "15",
+            "25",
+            "40",
+            "65",
+            "100",
+            "150",
+            "250",
+            "400",
+            "650",
+            "1000"
+          ]
+        },
+        {
+          "name": "severity",
+          "description": "Normal, tightened or reduced inspection.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "normal",
+            "tightened",
+            "reduced"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "start of a series of lots"
+          }
+        },
+        {
+          "name": "count",
+          "description": "Whether defective units or defects are counted.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "defective_units",
+            "defects"
+          ],
+          "default": {
+            "value": "defective_units",
+            "reason": "most common"
+          }
+        },
+        {
+          "name": "true_quality",
+          "description": "Quality of the process for the chance of acceptance: percent defective, or defects per 100 units.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "plan_letter",
+          "description": "Place of the code letter of the plan used after following the arrows.",
+          "unit": "1",
+          "symbol": "c_1",
+          "symbol_latex": "c_{1}"
+        },
+        {
+          "name": "sample_size",
+          "description": "Units to inspect.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "acceptance_number",
+          "description": "Largest count that still accepts the lot.",
+          "unit": "1",
+          "symbol": "A_c",
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "rejection_number",
+          "description": "Least count that rejects the lot.",
+          "unit": "1",
+          "symbol": "R_e",
+          "symbol_latex": "R_e"
+        },
+        {
+          "name": "acceptance_at_aql",
+          "description": "Chance of accepting a lot from a process at the AQL.",
+          "unit": "percent",
+          "symbol": "P_a",
+          "symbol_latex": "P_{a}"
+        },
+        {
+          "name": "limiting_quality",
+          "description": "Quality that is accepted only one time in ten, in the unit of the AQL.",
+          "unit": "1",
+          "symbol": "p_10",
+          "symbol_latex": "p_{\\mathrm{10}}"
+        },
+        {
+          "name": "acceptance_at_quality",
+          "description": "Chance of accepting at the quality given.",
+          "unit": "percent",
+          "symbol": "P_p",
+          "symbol_latex": "P_{p}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "start_letter",
+          "description": "Place of the code letter for the lot in the row A B C D E F G H J K L M N P Q R S, counted from 1.",
+          "unit": "1",
+          "symbol": "c_0",
+          "symbol_latex": "c_{0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Defective units: P(p) = Σ_{k≤A_c} C(n,k)·p^k·(1−p)^(n−k)",
+          "latex": "P(p) = \\sum_{k=0}^{A_c} \\binom{n}{k} p^k (1-p)^{n-k}"
+        },
+        {
+          "text": "Defects: P(p) = Σ_{k≤A_c} e^(−n·p)·(n·p)^k/k!",
+          "latex": "P(p) = \\sum_{k=0}^{A_c} e^{-n p} \\frac{(n p)^k}{k!}"
+        },
+        {
+          "text": "P(p_10) = 0.10",
+          "latex": "P(p_{10}) = 0.10"
+        }
+      ],
+      "assumptions": [
+        "The sample is drawn at random from the whole lot, and the lots come one after another from one process.",
+        "The lot is large against the sample: the chances follow the binomial or the Poisson law, not the hypergeometric one."
+      ],
+      "limitations": [
+        "MIL-STD-105E was cancelled in 1995. ANSI/ASQ Z1.4, ISO 2859-1 and GB/T 2828.1 replace it. Their single plans are close to these, but reduced inspection, switching rules and some details differ: for reference only.",
+        "Only single sampling is given, not double or multiple sampling, and the switching between normal, tightened and reduced inspection is left to you.",
+        "The text of GB/T 2828.1 was not read."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "MIL-STD-105E, Sampling procedures and tables for inspection by attributes, 10 May 1989",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "year": 1989,
+          "section": "Tables I, II-A, II-B and II-C; 4.9 to 4.11",
+          "url": "https://everyspec.com/MIL-STD/MIL-STD-0100-0299/MIL-STD-105E_11675/",
+          "note": "Read on the page images. The plans follow the diagonals of the master tables; the normal plans were checked against all printed values of tables VI-A and VI-B. Notices of 1995, 2001 and 2008 cancel the standard; the last one names ANSI/ASQ Z1.4 and MIL-STD-1916."
+        }
+      ],
+      "related": [
+        "mechanical/Y-9301",
+        "mechanical/Y-9305"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "published": 4,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "AQL",
+        "sampling plan",
+        "acceptance sampling",
+        "MIL-STD-105E",
+        "ISO 2859-1",
+        "GB/T 2828.1",
+        "sample size code letter",
+        "抽样方案",
+        "抽样检验",
+        "接收质量限",
+        "样本量字码",
+        "验收抽样"
+      ],
+      "group": "process-control-sampling",
+      "slug": "y-9306-aql-sampling-plan",
+      "guidance": "An AQL does not mean that lots at this level are always taken: look at the chance of acceptance and at the limiting quality before you agree on a plan. The method follows a cancelled military standard; use the edition that your contract names. It is part of the hosted service.",
+      "updated": "2026-12-26T14:16:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "45aea3b394bb3532",
+      "featured_case": "Y-9306-1",
+      "featured_cases": [
+        {
+          "id": "Y-9306-1",
+          "title": "Lot of 1000, level II, AQL 1.0",
+          "kind": "published",
+          "source": "MIL-STD-105E, tables I, II-A and VI-A: letter J, 80 units, accept 2, reject 3, limiting quality 6.5 %",
+          "inputs": {
+            "lot_size": 1000,
+            "aql": "1.0"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "plan_letter": {
+                "value": 9.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "sample_size": {
+                "value": 80.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "acceptance_number": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "rejection_number": {
+                "value": 3.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "limiting_quality": {
+                "value": 6.5,
+                "unit": "1",
+                "rel_tol": 0.01
               }
             }
           }
