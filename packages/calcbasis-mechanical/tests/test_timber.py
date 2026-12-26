@@ -212,3 +212,57 @@ def test_dowel_joint_agrees_with_the_general_steel_to_timber_joint():
         effective_number=2 * bolt["effective_number"],
     )
     assert group["design_capacity"] == pytest.approx(general["design_capacity"], rel=1e-9)
+
+
+def test_built_up_beam_upside_down_is_the_same_beam():
+    top = {"width": 300, "depth": 40, "modulus": 9000, "spacing": 80, "slip": 1200}
+    foot = {"width": 120, "depth": 60, "modulus": 11000, "spacing": 50, "slip": 2500}
+    units = {"width": " mm", "depth": " mm", "modulus": " MPa", "spacing": " mm", "slip": " N/mm"}
+    web = {"width_2": "90 mm", "depth_2": "220 mm", "modulus_2": "12600 MPa"}
+    load = {"span": "5 m", "moment": "12 kN*m", "shear": "10 kN"}
+
+    def beam(first, third):
+        parts = {f"{key}_1": f"{value}{units[key]}" for key, value in first.items()}
+        parts |= {f"{key}_3": f"{value}{units[key]}" for key, value in third.items()}
+        return _run("J-6503", **parts, **web, **load)
+
+    one, two = beam(top, foot), beam(foot, top)
+    for name in ("effective_stiffness", "shear_stress", "axial_stress_2"):
+        assert one[name] == pytest.approx(two[name], rel=1e-9)
+    assert one["fastener_force_1"] == pytest.approx(two["fastener_force_3"], rel=1e-9)
+    assert one["axis_shift"] == pytest.approx(-two["axis_shift"], rel=1e-9)
+
+
+def test_char_behind_a_board_never_passes_that_of_bare_timber_and_never_shrinks():
+    wood = {"wood": "glulam", "density": "385 kg/m**3"}
+    boards = (
+        {"protection": "gypsum_a", "board_thickness": "12.5 mm"},
+        {"protection": "gypsum_f", "board_thickness": "15 mm", "failure_time": "45 min"},
+        {"protection": "wood_panel", "board_thickness": "22 mm"},
+        {
+            "protection": "rock_wool",
+            "board_thickness": "40 mm",
+            "protection_density": "30 kg/m**3",
+            "failure_time": "50 min",
+        },
+    )
+    for board in boards:
+        last = 0.0
+        for minutes in range(5, 125, 5):
+            bare = _run("J-9005", time=f"{minutes} min", **wood)["char_depth"]
+            depth = _run("J-9005", time=f"{minutes} min", **wood, **board)["char_depth"]
+            assert last <= depth <= bare + 1e-9
+            last = depth
+
+
+def test_wall_of_method_b_gains_from_load_and_closer_nails():
+    wall = {"length": "2.4 m", "height": "2.4 m", "fastener_capacity": "0.6 kN", "diameter": "3.1 mm"}
+    wall |= {"density": "350 kg/m**3"}
+
+    def strength(load, spacing):
+        return _run("J-8203", vertical_load=f"{load} kN/m", spacing=f"{spacing} mm", **wall)["design_capacity"]
+
+    loads = [strength(load, 100) for load in (0, 5, 20, 50, 80)]
+    assert loads == sorted(loads)
+    nails = [strength(5, spacing) for spacing in (150, 100, 75, 50)]
+    assert nails == sorted(nails)

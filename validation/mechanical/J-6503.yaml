@@ -1,0 +1,386 @@
+calculation: mechanical/J-6503
+cases:
+- id: J-6503-V1
+  title: Plank screwed to a joist, span 4.8 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 Annex B
+  inputs:
+    width_1: 400 mm
+    depth_1: 60 mm
+    modulus_1: 9000 MPa
+    width_2: 50 mm
+    depth_2: 200 mm
+    modulus_2: 11000 MPa
+    spacing_1: 80 mm
+    slip_1: 1800 N/mm
+    span: 4.8 m
+    moment: 10 kN*m
+    shear: 8 kN
+  expect:
+    no_warnings: true
+    results:
+      effective_stiffness:
+        value: 947.353423
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      gamma_1:
+        value: 0.195605329
+        unit: '1'
+        rel_tol: 1.0e-06
+      axis_shift:
+        value: 36.0759969
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_stress_1:
+        value: 1.745371
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress_1:
+        value: 2.85004512
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress_2:
+        value: 4.1888904
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress_2:
+        value: 11.6112949
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.860010389
+        unit: MPa
+        rel_tol: 1.0e-06
+      fastener_force_1:
+        value: 2.68088986
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6503-t-beam
+  title: T beam of a deck on a joist
+  kind: cross_check
+  source: Forces and slip of the parts under a sine load solved from equilibrium, without the factors of EN 1995-1-1
+    Annex B, shear stress from a cut through the web on a fine grid.
+  inputs:
+    width_1: 600 mm
+    depth_1: 45 mm
+    modulus_1: 9000 MPa
+    width_2: 60 mm
+    depth_2: 195 mm
+    modulus_2: 11000 MPa
+    spacing_1: 100 mm
+    slip_1: 1500 N/mm
+    span: 4.5 m
+    moment: 8 kN*m
+    shear: 7 kN
+  expect:
+    no_warnings: true
+    results:
+      effective_stiffness:
+        value: 773.311243
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      axial_stress_1:
+        value: 1.03606685
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress_1:
+        value: 2.09488743
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress_2:
+        value: 2.3909235
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress_2:
+        value: 11.0951445
+        unit: MPa
+        rel_tol: 1.0e-06
+      fastener_force_1:
+        value: 2.44770793
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.69923056
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6503-i-beam
+  title: Beam with equal flanges
+  kind: cross_check
+  source: Forces and slip of the parts under a sine load solved from equilibrium, without the factors of EN 1995-1-1
+    Annex B, shear stress from a cut through the web on a fine grid.
+  inputs:
+    width_1: 200 mm
+    depth_1: 45 mm
+    modulus_1: 11000 MPa
+    width_2: 200 mm
+    depth_2: 250 mm
+    modulus_2: 11000 MPa
+    spacing_1: 60 mm
+    slip_1: 2000 N/mm
+    span: 6 m
+    moment: 20 kN*m
+    shear: 14 kN
+    width_3: 200 mm
+    depth_3: 45 mm
+    modulus_3: 11000 MPa
+    spacing_3: 60 mm
+    slip_3: 2000 N/mm
+  expect:
+    no_warnings: true
+    results:
+      effective_stiffness:
+        value: 5272.39607
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      axial_stress_1:
+        value: 3.39243371
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress_1:
+        value: 0.938852076
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress_2:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      bending_stress_2:
+        value: 5.21584487
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress_3:
+        value: 3.39243371
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress_3:
+        value: 0.938852076
+        unit: MPa
+        rel_tol: 1.0e-06
+      fastener_force_1:
+        value: 1.28233994
+        unit: kN
+        rel_tol: 1.0e-06
+      fastener_force_3:
+        value: 1.28233994
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.335054875
+        unit: MPa
+        rel_tol: 1.0e-06
+      axis_shift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-6503-unequal
+  title: Unequal flanges, continuous beam
+  kind: cross_check
+  source: Forces and slip of the parts under a sine load solved from equilibrium, without the factors of EN 1995-1-1
+    Annex B, shear stress from a cut through the web on a fine grid.
+  inputs:
+    width_1: 300 mm
+    depth_1: 40 mm
+    modulus_1: 9000 MPa
+    width_2: 90 mm
+    depth_2: 220 mm
+    modulus_2: 12600 MPa
+    spacing_1: 80 mm
+    slip_1: 1200 N/mm
+    span: 5 m
+    moment: 12 kN*m
+    shear: 10 kN
+    support: continuous
+    width_3: 120 mm
+    depth_3: 60 mm
+    modulus_3: 11000 MPa
+    spacing_3: 50 mm
+    slip_3: 2500 N/mm
+  expect:
+    no_warnings: true
+    results:
+      effective_stiffness:
+        value: 2135.34777
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      axial_stress_1:
+        value: 1.29932455
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress_1:
+        value: 1.01154483
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress_2:
+        value: 0.693002543
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress_2:
+        value: 7.7888952
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress_3:
+        value: 4.07129791
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress_3:
+        value: 1.85449886
+        unit: MPa
+        rel_tol: 1.0e-06
+      fastener_force_1:
+        value: 1.03945964
+        unit: kN
+        rel_tol: 1.0e-06
+      fastener_force_3:
+        value: 1.22138937
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.567711677
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6503-cantilever
+  title: Cantilever
+  kind: cross_check
+  source: Forces and slip of the parts under a sine load solved from equilibrium, without the factors of EN 1995-1-1
+    Annex B, shear stress from a cut through the web on a fine grid.
+  inputs:
+    width_1: 300 mm
+    depth_1: 40 mm
+    modulus_1: 9000 MPa
+    width_2: 90 mm
+    depth_2: 220 mm
+    modulus_2: 12600 MPa
+    spacing_1: 80 mm
+    slip_1: 1200 N/mm
+    span: 5 m
+    moment: 12 kN*m
+    shear: 10 kN
+    support: cantilever
+    width_3: 120 mm
+    depth_3: 60 mm
+    modulus_3: 11000 MPa
+    spacing_3: 50 mm
+    slip_3: 2500 N/mm
+  expect:
+    no_warnings: true
+    results:
+      effective_stiffness:
+        value: 3448.82509
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      axial_stress_1:
+        value: 2.44617391
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress_1:
+        value: 0.626300246
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress_2:
+        value: 0.158902327
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress_2:
+        value: 4.82251189
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress_3:
+        value: 4.51393791
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress_3:
+        value: 1.14821712
+        unit: MPa
+        rel_tol: 1.0e-06
+      fastener_force_1:
+        value: 1.95693913
+        unit: kN
+        rel_tol: 1.0e-06
+      fastener_force_3:
+        value: 1.35418137
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.507634919
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6503-glued
+  title: 'Joint without slip: a solid beam of twice the depth'
+  kind: boundary
+  source: EI = 11000 · 100 · 200³/12 N·mm² = 733.333 kN·m². The stress at the edge is M/W and the shear stress 1.5·V/A.
+  inputs:
+    width_1: 100 mm
+    depth_1: 100 mm
+    modulus_1: 11000 MPa
+    width_2: 100 mm
+    depth_2: 100 mm
+    modulus_2: 11000 MPa
+    spacing_1: 1 mm
+    slip_1: 1000000000000.0 N/mm
+    span: 5 m
+    moment: 10 kN*m
+    shear: 8 kN
+  expect:
+    no_warnings: true
+    results:
+      effective_stiffness:
+        value: 733.333333
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      gamma_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_stress_1:
+        value: 7.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.6
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6503-loose
+  title: 'Joint without grip: two planks side by side'
+  kind: boundary
+  source: EI = 2 · 11000 · 100 · 100³/12 N·mm² = 183.333 kN·m²; each plank carries 1.5·(V/2)/A.
+  inputs:
+    width_1: 100 mm
+    depth_1: 100 mm
+    modulus_1: 11000 MPa
+    width_2: 100 mm
+    depth_2: 100 mm
+    modulus_2: 11000 MPa
+    spacing_1: 100 mm
+    slip_1: 1e-06 N/mm
+    span: 5 m
+    moment: 10 kN*m
+    shear: 8 kN
+  expect:
+    no_warnings: true
+    results:
+      effective_stiffness:
+        value: 183.333333
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.6
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6503-half-bottom
+  title: Bottom part without its joint
+  kind: reject
+  source: A bottom part needs five values.
+  inputs:
+    width_1: 600 mm
+    depth_1: 45 mm
+    modulus_1: 9000 MPa
+    width_2: 60 mm
+    depth_2: 195 mm
+    modulus_2: 11000 MPa
+    spacing_1: 100 mm
+    slip_1: 1500 N/mm
+    span: 4.5 m
+    moment: 0 kN*m
+    shear: 0 kN
+    width_3: 100 mm
+  expect_error: missing_input

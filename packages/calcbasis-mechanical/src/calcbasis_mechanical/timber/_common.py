@@ -481,3 +481,32 @@ GRAIN_ANGLE = Param(
     default_reason="force along the grain",
 )
 TENSILE_K = positive("tensile_strength", "Characteristic tensile strength of the fastener steel.", "MPa", "f_u")
+
+
+en1995_fire = _read(
+    "EN 1995-1-2:2004, Design of timber structures, Part 1-2: General, structural fire design",
+    _CEN,
+    2004,
+    "https://www.phd.eng.br/wp-content/uploads/2015/12/en.1995.1.2.2004.pdf",
+)
+EC5_FIRE_SCOPE = (
+    "Follows the first generation of EN 1995-1-2 for the standard fire curve and the values that it recommends. The "
+    "National Annex of your country can set others, and a second generation exists."
+)
+WALL_HEIGHT = positive("height", "Height of the wall.", "m", "h")
+FASTENER_CAPACITY = positive(
+    "fastener_capacity",
+    "Design shear capacity of one nail or screw at the sheet, from mechanical/J-7201, without the increase for edges.",
+    "kN",
+    "F_f",
+)
+FASTENER_SPACING = positive("spacing", "Spacing of the fasteners along the edges of the sheets.", "mm", "s")
+RACKING_FORCE = not_negative(
+    "force",
+    "Design horizontal force at the top of the wall. Brings the utilization and the uplift.",
+    "kN",
+    "F_v,E",
+    required=False,
+    default=0.0,
+    default_reason="only the capacity is wanted",
+)

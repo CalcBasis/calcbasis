@@ -48,6 +48,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'timber-purlin' | 'timber-angle' | 'timber-end-notch' | 'timber-span' | 'timber-tie'
   | 'timber-step' | 'timber-two-steps' | 'timber-dowel' | 'timber-spacing' | 'timber-lag' | 'timber-tie-rod' | 'timber-splice-plate' | 'timber-web-plate'
   | 'timber-slot-plate' | 'timber-steel-side' | 'timber-nail-pull' | 'timber-staple' | 'timber-screw' | 'timber-hanger' | 'timber-block-shear'
+  | 'timber-layers' | 'timber-bracing' | 'timber-diaphragm' | 'timber-wall-panels' | 'timber-wall-length' | 'timber-char' | 'timber-floor-point'
   | 'mason-flexure' | 'mason-ec-height' | 'mason-ec-wall' | 'mason-ec-point' | 'mason-ec-shear' | 'mason-panel' | 'mason-basement' | 'mason-ec-house'
   | 'mason-lintel' | 'mason-brick-lintel' | 'mason-cantilever' | 'mason-cant-bearing' | 'mason-canopy' | 'mason-tie-columns' | 'mason-block-wall' | 'mason-block-shear' | 'mason-block-column'
   | 'intake-model' | 'fan-part-load'
@@ -7033,6 +7034,41 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'timber-spacing', title: 'Distances of fasteners, force along the grain',
     labels: { e1: 'a_3c', s: 'a_1', r: 'a_2', e2: 'a_4c' },
     caption: 'The force pulls to the right, so the end on the left is not loaded. A loaded end or edge needs a_3t or a_4t.',
+  },
+  'mechanical/J-6503': {
+    figure: 'timber-layers', title: 'Beam of three parts with fasteners in the joints',
+    labels: { b1: 'b_1', b2: 'b_2', b3: 'b_3', h1: 'h_1', h2: 'h_2', h3: 'h_3', s1: 's_1' },
+    caption: 'The dashed line is the neutral axis. It lies a above the middle of the web. Leave out the bottom part for a T section.',
+  },
+  'mechanical/J-8111': {
+    figure: 'timber-bracing', title: 'Compressed member between supports',
+    labels: { N: 'N', a: 'a', C: 'C', F: 'F_d' },
+    caption: 'Each support must be strong and stiff enough to hold the member straight.',
+  },
+  'mechanical/J-8201': {
+    figure: 'timber-diaphragm', title: 'Floor or roof seen from above',
+    labels: { q: 'q', l: 'l', b: 'b', F: 'F_d', v: 'v' },
+    caption: 'The edge beams carry tension and compression, the panels carry the shear to the walls.',
+  },
+  'mechanical/J-8202': {
+    figure: 'timber-wall-panels', title: 'Wall with sheathed panels',
+    labels: { H: 'F_v,E', h: 'h', b: 'b', s: 's', T: 'F_t' },
+    caption: 'The end of the wall on the side of the force is tied down.',
+  },
+  'mechanical/J-8203': {
+    figure: 'timber-wall-length', title: 'Wall under vertical load',
+    labels: { H: 'F_v,E', h: 'h', b: 'b', s: 's', q: 'q' },
+    caption: 'The vertical load helps to hold the wall down.',
+  },
+  'mechanical/J-9006': {
+    figure: 'timber-char', title: 'Beam before and after the fire',
+    labels: { b: 'b', h: 'h', dc: 'd_ch', de: 'd_ef' },
+    caption: 'The timber just below the char is hot and counts as if it had no strength.',
+  },
+  'mechanical/J-9202': {
+    figure: 'timber-floor-point', title: 'Floor under a point load',
+    labels: { w: 'w_1', l: 'l', m: 'm' },
+    caption: '',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

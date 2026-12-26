@@ -1,0 +1,193 @@
+calculation: mechanical/J-9012
+cases:
+- id: J-9012-V1
+  title: C24 in bending
+  kind: hand_calculation
+  source: 1.25 · 24 = 30 MPa, 1.25 · 7400 = 9250 MPa.
+  inputs:
+    material: solid
+    characteristic_value: 24 MPa
+    modulus: 7400 MPa
+    fire_factor: 1
+    conversion_factor: 1
+    safety_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      fractile_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_modulus:
+        value: 9250.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-9012-glulam
+  title: GL30c with the reduced properties method
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2 2.3 and Table 2.1
+  inputs:
+    material: glulam
+    characteristic_value: 30 MPa
+    modulus: 10800 MPa
+    fire_factor: 0.87
+    conversion_factor: 1
+    safety_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      fractile_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 30.015
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_modulus:
+        value: 10805.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-9012-lvl
+  title: LVL with a partial factor of its own
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2 2.3 and Table 2.1
+  inputs:
+    material: lvl
+    characteristic_value: 44 MPa
+    fire_factor: 1
+    conversion_factor: 1
+    safety_factor: 1.1
+  expect:
+    no_warnings: true
+    results:
+      fractile_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 44.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_modulus:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      design_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-9012-nails
+  title: Nailed joint with wood on both sides
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2 2.3 and Table 2.1
+  inputs:
+    material: joint_wood
+    resistance: 20 kN
+    fire_factor: 1
+    conversion_factor: 0.45
+    safety_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      fractile_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      design_modulus:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      design_resistance:
+        value: 10.35
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-9012-steel
+  title: Joint with steel sides
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2 2.3 and Table 2.1
+  inputs:
+    material: joint_steel
+    resistance: 20 kN
+    fire_factor: 1
+    conversion_factor: 0.3
+    safety_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      fractile_factor:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      design_modulus:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      design_resistance:
+        value: 6.3
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-9012-axial
+  title: Screws in pull at the start of the fire
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2 2.3 and Table 2.1
+  inputs:
+    material: joint_axial
+    resistance: 12 kN
+    fire_factor: 1
+    conversion_factor: 1
+    safety_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      fractile_factor:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      design_modulus:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      design_resistance:
+        value: 12.6
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-9012-no-value
+  title: Timber without a strength
+  kind: reject
+  source: A characteristic value is needed.
+  inputs:
+    material: solid
+  expect_error: missing_input
+- id: J-9012-joint-no-value
+  title: Joint without a capacity
+  kind: reject
+  source: A characteristic value is needed.
+  inputs:
+    material: joint_wood
+    characteristic_value: 24 MPa
+  expect_error: missing_input

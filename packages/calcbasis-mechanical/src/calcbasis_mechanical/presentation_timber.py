@@ -37,6 +37,19 @@ TIMBER_GROUPS = {
             "withdrawal, rows, spacing, splitting, block shear and slip."
         ),
     },
+    "timber-systems-en": {
+        "name": "Timber floors, walls and bracing to Eurocode 5",
+        "name_zh": "木结构体系与支撑（欧标）",
+        "description": (
+            "Built-up beams with slip in their joints, bracing forces, roof, floor and wall diaphragms "
+            "and the vibration of timber floors to EN 1995-1-1."
+        ),
+    },
+    "timber-fire": {
+        "name": "Timber in fire",
+        "name_zh": "木结构抗火",
+        "description": ("Charring of bare and protected timber, the section that is left, and strengths in fire."),
+    },
 }
 
 TIMBER_SYMBOLS = {
@@ -285,6 +298,81 @@ TIMBER_SYMBOLS = {
     "b_1": r"b_{1}",
     "b_2": r"b_{2}",
     "F_t": r"F_{t}",
+    "b_3": r"b_{3}",
+    "h_1": r"h_{1}",
+    "h_2": r"h_{2}",
+    "h_3": r"h_{3}",
+    "E_1": r"E_{1}",
+    "E_2": r"E_{2}",
+    "E_3": r"E_{3}",
+    "K_1": r"K_{1}",
+    "K_3": r"K_{3}",
+    "s_1": r"s_{1}",
+    "s_3": r"s_{3}",
+    "EI_ef": r"EI_{ef}",
+    "γ_1": r"\gamma_{1}",
+    "γ_3": r"\gamma_{3}",
+    "σ_1": r"\sigma_{1}",
+    "σ_2": r"\sigma_{2}",
+    "σ_3": r"\sigma_{3}",
+    "σ_m1": r"\sigma_{m1}",
+    "σ_m2": r"\sigma_{m2}",
+    "σ_m3": r"\sigma_{m3}",
+    "τ_2": r"\tau_{2}",
+    "F_1": r"F_{1}",
+    "F_3": r"F_{3}",
+    "k_s": r"k_{s}",
+    "k_f1": r"k_{f1}",
+    "k_f2": r"k_{f2}",
+    "k_f3": r"k_{f3}",
+    "N_d": r"N_{d}",
+    "M_d": r"M_{d}",
+    "F_d": r"F_{d}",
+    "q_d": r"q_{d}",
+    "F_f": r"F_{f}",
+    "s_0": r"s_{0}",
+    "k_d": r"k_{d}",
+    "k_iq": r"k_{iq}",
+    "k_n": r"k_{n}",
+    "F_v2": r"F_{v2}",
+    "EI_l": r"EI_{l}",
+    "EI_b": r"EI_{b}",
+    "f_1": r"f_{1}",
+    "n_40": r"n_{40}",
+    "v_u": r"v_{u}",
+    "w_1": r"w_{1}",
+    "β_0": r"\beta_{0}",
+    "β_n": r"\beta_{n}",
+    "t_ch": r"t_{ch}",
+    "t_f": r"t_{f}",
+    "t_a": r"t_{a}",
+    "d_ch": r"d_{ch}",
+    "b_min": r"b_{min}",
+    "k_0": r"k_{0}",
+    "h_p": r"h_{p}",
+    "h_i": r"h_{i}",
+    "ρ_p": r"\rho_{p}",
+    "ρ_i": r"\rho_{i}",
+    "b_ef": r"b_{ef}",
+    "W_ef": r"W_{ef}",
+    "A_r": r"A_{r}",
+    "p_r": r"p_{r}",
+    "k_fm": r"k_{fm}",
+    "k_fc": r"k_{fc}",
+    "k_ft": r"k_{ft}",
+    "k_fi": r"k_{fi}",
+    "f_20": r"f_{20}",
+    "f_d,fi": r"f_{d,fi}",
+    "E_05": r"E_{05}",
+    "E_d,fi": r"E_{d,fi}",
+    "R_k": r"R_{k}",
+    "R_d,fi": r"R_{d,fi}",
+    "γ_M,fi": r"\gamma_{M,fi}",
+    "b_n": r"b_{n}",
+    "u_lim": r"u_{lim}",
+    "e_lim": r"e_{lim}",
+    "F_2": r"F_{2}",
+    "s_2": r"s_{2}",
 }
 
 TIMBER = {
@@ -1109,6 +1197,163 @@ TIMBER = {
             r"\text{rings, shear plates, C10, C11: } \frac{\rho_m d}{2}, \quad \text{C1 to C9: } \frac{1.5\rho_m d}{4}",
             r"\rho_m = \sqrt{\rho_{m1}\rho_{m2}}, \quad \text{steel or concrete: } 2K_{ser}",
             r"K_u = \tfrac{2}{3}K_{ser}, \quad u_{inst} = c + \frac{F_J}{n K_{ser}}, \quad u_{fin} = c + \frac{F_J(1 + k_{def})}{n K_{ser}}",
+        ],
+    },
+    "mechanical/J-6503": {
+        "group": "timber-systems-en",
+        "slug": "j-6503-mechanically-jointed-beam",
+        "featured_case": "J-6503-V1",
+        "guidance": (
+            "Half of the full composite action is common for nailed joints. More fasteners near the "
+            "supports, where the shear is large, raise the stiffness most; doubling the depth of the web "
+            "helps more than either. The same method serves timber and concrete floors."
+        ),
+        "formulas_latex": [
+            r"EI_{ef} = \sum\left(E_i I_i + \gamma_i E_i A_i a_i^2\right), \quad \gamma_2 = 1",
+            r"\gamma_i = \frac{1}{1 + \frac{\pi^2 E_i A_i s_i}{K_i l^2}}, \quad i = 1,\; 3",
+            r"a = \frac{\gamma_1 E_1 A_1 (h_1 + h_2) - \gamma_3 E_3 A_3 (h_2 + h_3)}{2\sum \gamma_i E_i A_i}",
+            r"\sigma_i = \frac{\gamma_i E_i a_i M}{EI_{ef}}, \quad \sigma_{mi} = \frac{0.5 E_i h_i M}{EI_{ef}}",
+            r"\tau_2 = \frac{\gamma_3 E_3 A_3 a_3 + 0.5 E_2 b_2 h^2}{b_2\, EI_{ef}}V, \quad h = \frac{h_2}{2} + a",
+            r"F_i = \frac{\gamma_i E_i A_i a_i s_i V}{EI_{ef}}",
+        ],
+    },
+    "mechanical/J-8111": {
+        "group": "timber-systems-en",
+        "slug": "j-8111-timber-bracing-force-stiffness",
+        "featured_case": "J-8111-V1",
+        "guidance": (
+            "The force is small, about 2 % of the compression, but the stiffness often governs: include "
+            "the slip of the nails that tie purlins to chords. Many roof failures come from bracing that "
+            "was left out or that ends without an anchor."
+        ),
+        "formulas_latex": [
+            r"F_d = \frac{N_d}{k_{f1}}, \quad k_{f1} = 50 \text{ (solid)}, \; 80 \text{ (glulam, LVL)}",
+            r"C = \frac{k_s N_d}{a}",
+            r"\text{beam: } N_d = (1 - k_{crit})\frac{M_d}{h}",
+            r"q_d = k_l\frac{n N_d}{k_{f3}\, l}, \quad k_l = \min\left(1,\; \sqrt{\frac{15 \text{ m}}{l}}\right)",
+            r"u_{lim} = \frac{l}{500}, \quad e_{lim} = \frac{a}{300} \text{ (solid)}, \; \frac{a}{500} \text{ (glulam, LVL)}",
+        ],
+    },
+    "mechanical/J-8201": {
+        "group": "timber-systems-en",
+        "slug": "j-8201-timber-floor-roof-diaphragm",
+        "featured_case": "J-8201-V1",
+        "guidance": (
+            "Check the edge beam where its boards are spliced: that joint is the usual weak point. "
+            "Stagger the panels, since then the nails along the short edges may stand 1.5 times as far "
+            "apart."
+        ),
+        "formulas_latex": [
+            r"F_d = \frac{q l^2}{8b}",
+            r"v = \frac{q l}{2b}",
+            r"v_d = \frac{1.2 F_f}{s}",
+            r"s_0 = \min\left(\frac{1.2F_f}{v},\; 150 \text{ mm}\right), \quad s_2 = \min(1.5s,\; 150 \text{ mm})",
+        ],
+    },
+    "mechanical/J-8202": {
+        "group": "timber-systems-en",
+        "slug": "j-8202-timber-wall-method-a",
+        "featured_case": "J-8202-V1",
+        "guidance": (
+            "Method A is the recommended one, but it needs a tie-down at the end of the wall. Panels with "
+            "openings do not count at all, so plan full-height panels. Closer nails raise the strength in "
+            "direct proportion; a second layer of sheets doubles it."
+        ),
+        "formulas_latex": [
+            r"F_{v,d} = \sum \frac{1.2 F_f b_i c_i}{s}",
+            r"c_i = \min\left(1,\; \frac{2b_i}{h}\right), \quad 0 \text{ for } b_i < \frac{h}{4}",
+            r"\text{same sheets on both sides: } 2F_{v,d}",
+            r"\text{other sheets: stronger side } + 0.75 \text{ or } 0.5 \text{ of the weaker}",
+            r"F_t = \frac{F_i h}{b_i}",
+        ],
+    },
+    "mechanical/J-8203": {
+        "group": "timber-systems-en",
+        "slug": "j-8203-timber-wall-method-b",
+        "featured_case": "J-8203-V1",
+        "guidance": (
+            "Method B counts the vertical load and so suits walls without tie-downs at every end. Take "
+            "only permanent loads and subtract the uplift of the wind. Closing up the nails helps less "
+            "than in method A."
+        ),
+        "formulas_latex": [
+            r"F_{v,d} = \frac{F_f b}{s_0}k_d k_{iq} k_s k_n",
+            r"s_0 = \frac{9.7 d}{\rho_k} \quad (s_0 \text{ in m}, d \text{ in mm}, \rho_k \text{ in kg/m}^3)",
+            r"k_d = \frac{b}{h} \text{ for } b \le h, \text{ else } \left(\frac{\min(b,\; 4.8 \text{ m})}{h}\right)^{0.4}",
+            r"k_{iq} = 1 + (0.083q_d - 0.0008q_d^2)\left(\frac{2.4}{b}\right)^{0.4}, \quad q_d = q + \frac{2aF}{b^2}",
+            r"k_s = \frac{1}{0.86\frac{s}{s_0} + 0.57}",
+            r"k_n = 1, \quad \text{two sides: } \frac{F_{max} + 0.5F_{min}}{F_{max}}",
+        ],
+    },
+    "mechanical/J-9005": {
+        "group": "timber-fire",
+        "slug": "j-9005-timber-charring-depth",
+        "featured_case": "J-9005-V1",
+        "guidance": (
+            "Bare glulam loses about 42 mm on each side in an hour. Behind a board the timber chars "
+            "later, then twice as fast until it has built its own layer of char, so a thin board buys "
+            "less time than it seems. Take the depth into mechanical/J-9006."
+        ),
+        "formulas_latex": [
+            r"\text{bare: } d_{ch} = \beta_n t",
+            r"\text{notional } \beta_n: 0.8,\; 0.7,\; 0.7 \text{ to } 0.55; \text{ one-dimensional: } 0.65 \text{ to } 0.5",
+            r"t_{ch}: \text{ gypsum } 2.8h_p - 14, \text{ open joints } 2.8h_p - 23",
+            r"\text{panels } \frac{h_p}{\beta_p}, \quad \text{rock wool } 0.07(h_p - 20)\sqrt{\rho_p}",
+            r"t_{ch} < t < t_f: \text{ rate } k_2\beta_n",
+            r"k_2 = 1 - 0.018h_p \text{ (gypsum F)}, \; 1 \text{ to } 0.6 \text{ (rock wool)}",
+            r"t_f < t < t_a: \text{ rate } 2\beta_n, \text{ then } \beta_n",
+            r"t_{ch} = t_f: \; t_a = \min\left(2t_f,\; \frac{25}{2\beta_n} + t_f\right)",
+            r"t_{ch} < t_f: \; t_a = \frac{25 - (t_f - t_{ch})k_2\beta_n}{2\beta_n} + t_f",
+        ],
+    },
+    "mechanical/J-9006": {
+        "group": "timber-fire",
+        "slug": "j-9006-timber-section-after-fire",
+        "featured_case": "J-9006-V1",
+        "guidance": (
+            "The reduced section method is the recommended one: put the effective section and the "
+            "strength from mechanical/J-9012 into the normal checks. Wide sections survive far better "
+            "than narrow ones, since each side loses the same depth."
+        ),
+        "formulas_latex": [
+            r"\text{reduced section: } d_{ef} = d_{ch} + k_0 \cdot 7 \text{ mm}",
+            r"k_0 = \min\left(\frac{t}{20 \text{ min}},\; 1\right), \text{ for } t_{ch} > 20 \text{ min: } \min\left(\frac{t}{t_{ch}},\; 1\right)",
+            r"\text{reduced properties: } k = 1 - \frac{p}{A_r c}, \quad c = 200,\; 125,\; 330 \text{ m}^{-1}",
+            r"\text{bare timber, } t < 20 \text{ min: } k \text{ on a straight line from 1 at } t = 0",
+        ],
+    },
+    "mechanical/J-9012": {
+        "group": "timber-fire",
+        "slug": "j-9012-timber-strength-in-fire",
+        "featured_case": "J-9012-V1",
+        "guidance": (
+            "The strength in fire is well above the cold design value, about 1.25 f_k for solid timber "
+            "against 0.6 f_k, because a fire is rare and the partial factor drops to 1. That is why "
+            "charred beams still stand."
+        ),
+        "formulas_latex": [
+            r"f_{d,fi} = k_{mod}\frac{k_{fi}f_k}{\gamma_{M,fi}}",
+            r"E_{d,fi} = k_{mod}\frac{k_{fi}E_{05}}{\gamma_{M,fi}}",
+            r"R_{d,fi} = \eta\frac{k_{fi}R_k}{\gamma_{M,fi}}",
+            r"k_{fi} = 1.25 \text{ (solid)}, \; 1.15 \text{ (glulam, panels)}, \; 1.1 \text{ (LVL)}",
+            r"k_{fi} = 1.15 \text{ (joints with wood sides)}, \; 1.05 \text{ (steel sides, pull)}",
+        ],
+    },
+    "mechanical/J-9202": {
+        "group": "timber-systems-en",
+        "slug": "j-9202-timber-floor-vibration",
+        "featured_case": "J-9202-V1",
+        "guidance": (
+            "Long, light floors fail here before they fail in strength. More depth raises the frequency; "
+            "a stiffer deck, blocking or a screed spreads a footstep over more joists. A stiffness of 11 "
+            "GPa times the inertia of the joists over their spacing gives the value along the joists."
+        ),
+        "formulas_latex": [
+            r"f_1 = \frac{\pi}{2l^2}\sqrt{\frac{EI_l}{m}}",
+            r"v_u = \frac{4(0.4 + 0.6n_{40})}{m b l + 200}",
+            r"n_{40} = \left[\left(\left(\frac{40}{f_1}\right)^2 - 1\right)\left(\frac{b}{l}\right)^4\frac{EI_l}{EI_b}\right]^{0.25}",
+            r"v_u \le v_d = b_0^{f_1\zeta - 1}, \quad w_1 \le a",
+            r"b_0 = 150,\; 120,\; 80,\; 50 \text{ for } a = 0.5,\; 1,\; 2,\; 4 \text{ mm/kN}",
         ],
     },
 }
