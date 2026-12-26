@@ -1,0 +1,136 @@
+calculation: mechanical/Y-1403
+cases:
+- id: Y-1403-V1
+  title: Carbide in steel
+  kind: cross_check
+  source: n = 0.25, C = 400; both best speeds confirmed by a numerical minimum, the band by root finding.
+  inputs:
+    taylor_exponent: '0.25'
+    taylor_constant: 400 m/min
+    change_time: 1 min
+    edge_cost: '3'
+    machine_rate: '1'
+    cutting_speed: 250 m/min
+  expect:
+    no_warnings: true
+    results:
+      speed_lowest_cost:
+        value: 214.913986
+        unit: m/min
+        rel_tol: 1.0e-06
+      speed_shortest_time:
+        value: 303.934274
+        unit: m/min
+        rel_tol: 1.0e-06
+      band_low:
+        value: 177.111957
+        unit: m/min
+        rel_tol: 1.0e-06
+      band_high:
+        value: 255.120709
+        unit: m/min
+        rel_tol: 1.0e-06
+      cost_at_shortest_time:
+        value: 23.7436867
+        unit: percent
+        rel_tol: 1.0e-06
+      time_at_lowest_cost:
+        value: 14.9048519
+        unit: percent
+        rel_tol: 1.0e-06
+      cost_at_speed:
+        value: 3.82612212
+        unit: percent
+        rel_tol: 1.0e-06
+      time_at_speed:
+        value: 5.09328922
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-1403-V2
+  title: High-speed steel, 2 % allowed
+  kind: cross_check
+  source: n = 0.125, C = 70; 30 m/min is too slow.
+  inputs:
+    taylor_exponent: '0.125'
+    taylor_constant: 70 m/min
+    change_time: 4 min
+    edge_cost: '1.5'
+    machine_rate: '0.8'
+    extra_cost: 2 percent
+    cutting_speed: 30 m/min
+  expect:
+    warnings:
+    - outside_range
+    results:
+      speed_lowest_cost:
+        value: 43.9880592
+        unit: m/min
+        rel_tol: 1.0e-06
+      speed_shortest_time:
+        value: 46.153356
+        unit: m/min
+        rel_tol: 1.0e-06
+      band_low:
+        value: 40.54117
+        unit: m/min
+        rel_tol: 1.0e-06
+      band_high:
+        value: 47.186466
+        unit: m/min
+        rel_tol: 1.0e-06
+      cost_at_shortest_time:
+        value: 0.892954668
+        unit: percent
+        rel_tol: 1.0e-06
+      time_at_lowest_cost:
+        value: 0.736728318
+        unit: percent
+        rel_tol: 1.0e-06
+      cost_at_speed:
+        value: 29.1563637
+        unit: percent
+        rel_tol: 1.0e-06
+      time_at_speed:
+        value: 35.2267791
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-1403-B1
+  title: Edges for nothing
+  kind: boundary
+  source: Both best speeds are the same.
+  inputs:
+    taylor_exponent: '0.2'
+    taylor_constant: 300 m/min
+    change_time: 2 min
+    edge_cost: '0'
+    machine_rate: '1'
+  expect:
+    no_warnings: true
+    results:
+      speed_lowest_cost:
+        value: 197.926187
+        unit: m/min
+        rel_tol: 1.0e-06
+      speed_shortest_time:
+        value: 197.926187
+        unit: m/min
+        rel_tol: 1.0e-06
+      cost_at_shortest_time:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-06
+      time_at_lowest_cost:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-06
+- id: Y-1403-R1
+  title: Exponent of one
+  kind: reject
+  source: The cost has no lowest point.
+  inputs:
+    taylor_exponent: '1'
+    taylor_constant: 300 m/min
+    change_time: 2 min
+    edge_cost: '0'
+    machine_rate: '1'
+  expect_error: out_of_scope

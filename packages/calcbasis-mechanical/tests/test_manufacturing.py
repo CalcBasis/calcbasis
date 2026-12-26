@@ -288,3 +288,49 @@ def test_dovetail_reading_gives_back_its_width(shape):
     data = {"shape": shape, "pin_diameter": "8 mm", "dovetail_angle": "55 deg"}
     reading = run("Y-9405", corner_width="70 mm", **data)["reading"]
     assert run("Y-9405", pin_reading=f"{reading!r} mm", **data)["width"] == pytest.approx(70, rel=1e-9)
+
+
+def test_wheel_use_of_a_trial_gives_back_the_same_ratio():
+    data = {
+        "part_volume": "800 mm**3",
+        "wheel_diameter": "350 mm",
+        "worn_diameter": "250 mm",
+        "wheel_width": "30 mm",
+        "wear_limit": "15 um",
+        "dressing_depth": "20 um",
+    }
+    trial = run("Y-3009", trial_parts=25, trial_wear="4 um", **data)
+    again = run("Y-3009", grinding_ratio=trial["ratio"], **data)
+    assert again["parts_per_wheel"] == trial["parts_per_wheel"]
+
+
+def test_one_tool_alone_has_the_economic_speed_of_the_single_tool():
+    tool = {
+        "diameter": "80 mm",
+        "taylor_exponent": 0.22,
+        "taylor_constant": "320 m/min",
+        "change_time": "1.5 min",
+        "edge_cost": 2,
+    }
+    many = run("Y-1405", tools=[tool], machine_rate=0.9)
+    one = run(
+        "Y-1403",
+        taylor_exponent=0.22,
+        taylor_constant="320 m/min",
+        change_time="1.5 min",
+        edge_cost=2,
+        machine_rate=0.9,
+    )
+    assert many["limiting_cut_speed"] == pytest.approx(one["speed_lowest_cost"], rel=1e-9)
+
+
+def test_feed_for_a_depth_of_marks_gives_back_that_depth():
+    data = {"hob_diameter": "90 mm", "module": "4 mm", "gear_teeth": 30, "helix_angle": "20 deg", "gashes": 12}
+    feed = run("Y-2505", allowed_depth="8 um", **data)["feed_result"]
+    assert run("Y-2505", feed=f"{feed!r} mm", **data)["flank_marks"] == pytest.approx(8, rel=1e-9)
+
+
+def test_change_gears_never_use_one_gear_twice():
+    gears = [{"teeth": z} for z in (20, 40, 80)]
+    out = run("Y-2311", wanted_pitch="1 mm", screw_pitch="4 mm", gears=gears)
+    assert (out["driver_1"], out["driven_1"]) == (20, 80)

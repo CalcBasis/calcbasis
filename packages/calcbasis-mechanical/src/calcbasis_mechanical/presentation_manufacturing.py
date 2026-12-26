@@ -258,6 +258,9 @@ MANUFACTURING_SYMBOLS = {
     "v_co": r"v_{co}",
     "K_ch": r"K_{ch}",
     "ΔU": r"\Delta U",
+    "Δr_v": r"\Delta r_v",
+    "Δr_1": r"\Delta r_1",
+    "Δr_a": r"\Delta r_a",
     "Δh_r": r"\Delta h_{r}",
 }
 
@@ -322,6 +325,35 @@ MANUFACTURING = {
             r"M_c = \frac{F_c D}{2000}, \quad P_c = \frac{F_c v_c}{60000}",
             r"M_a = M_r \min \left( 1;\ \frac{n_b}{n} \right)",
             r"u = \frac{M_c}{M_a}, \quad F_{max} = \frac{2000\, M_a}{D}",
+        ],
+    },
+    "mechanical/Y-1006": {
+        "group": "cutting-basics",
+        "slug": "y-1006-arc-helix-feed-correction",
+        "featured_case": "Y-1006-V1",
+        "guidance": (
+            "Use this when the program gives the feed of the tool centre. Inside an arc the edge moves "
+            "faster than the centre, so the programmed feed has to go down; outside it may go up."
+        ),
+        "formulas_latex": [
+            r"R_c = R \mp \frac{D}{2}",
+            r"v_c = v_f \frac{R_c}{R}",
+            r"L_c = \frac{\varphi}{360} \sqrt{(2 \pi R_c)^2 + p^2}",
+            r"\tan \beta = \frac{p}{2 \pi R_c}",
+        ],
+    },
+    "mechanical/Y-1007": {
+        "group": "cutting-basics",
+        "slug": "y-1007-short-path-mean-feed",
+        "featured_case": "Y-1007-V1",
+        "guidance": (
+            "Use this when a program with many short moves takes much longer than path length over feed. "
+            "Give the feeds at the corners when the control looks ahead and does not stop."
+        ),
+        "formulas_latex": [
+            r"L_0 = \frac{2 v_f^2 - v_1^2 - v_2^2}{2 a}",
+            r"v_p = \sqrt{a L + \frac{v_1^2 + v_2^2}{2}}",
+            r"t = \frac{2 v_p - v_1 - v_2}{a} + \frac{L - L_0}{v_f}",
         ],
     },
     "mechanical/Y-1101": {
@@ -390,6 +422,21 @@ MANUFACTURING = {
             r"f_w = \frac{h_w}{\sin \kappa}",
         ],
     },
+    "mechanical/Y-1109": {
+        "group": "cutting-basics",
+        "slug": "y-1109-nose-radius-chip-thickness",
+        "featured_case": "Y-1109-V1",
+        "guidance": (
+            "Use this in finishing, where the depth is close to the nose radius and the chip is much "
+            "thinner than the feed. Put the mean thickness into mechanical/Y-1201 for the cutting force."
+        ),
+        "formulas_latex": [
+            r"a_r = r (1 - \cos \kappa)",
+            r"l_e = r \kappa + \frac{a_p - a_r}{\sin \kappa}",
+            r"h_m = \frac{a_p f}{l_e}",
+            r"\sin \kappa_e = \frac{h_m}{f}",
+        ],
+    },
     "mechanical/Y-1201": {
         "group": "cutting-basics",
         "slug": "y-1201-specific-cutting-force-kienzle",
@@ -418,6 +465,21 @@ MANUFACTURING = {
             r"P_m = \frac{P_c}{\eta} + P_0",
             r"e = \frac{60\, P_m}{Q}",
             r"u = \frac{P_m}{P_r}, \quad Q_{max} = \frac{60000\, \eta (P_r - P_0)}{k_c}",
+        ],
+    },
+    "mechanical/Y-1207": {
+        "group": "cutting-basics",
+        "slug": "y-1207-machining-energy-per-part",
+        "featured_case": "Y-1207-V1",
+        "guidance": (
+            "Use this to see where the electricity goes. On many machines the base load needs more than "
+            "the cut, so a shorter cycle saves more than a lower cutting force."
+        ),
+        "formulas_latex": [
+            r"E_1 = P_0 (t_c + t_i) + \frac{P_c t_c}{\eta}",
+            r"q = \frac{P_c t_c}{E_1}",
+            r"e_V = \frac{E_1}{V}",
+            r"K = k_e N E_1",
         ],
     },
     "mechanical/Y-1302": {
@@ -465,6 +527,36 @@ MANUFACTURING = {
             r"v_s = v_1 \left[ \left( \frac{f_1}{f_2} \right)^y \left( \frac{a_1}{a_2} \right)^z \right]^{1/x}",
         ],
     },
+    "mechanical/Y-1308": {
+        "group": "tool-life",
+        "slug": "y-1308-cumulative-tool-wear",
+        "featured_case": "Y-1308-V1",
+        "guidance": (
+            "Use this for profiles, facing at constant spindle speed, or one tool that roughs and "
+            "finishes. A few seconds at a high speed can use more of the edge than minutes at a low one."
+        ),
+        "formulas_latex": [
+            r"T_i = \left(\frac{C}{v_i}\right)^{1/n}",
+            r"D = \sum \frac{t_i}{T_i}",
+            r"N_e = \frac{u}{D}",
+            r"v_e = C \left(\frac{D}{\sum t_i}\right)^n",
+        ],
+    },
+    "mechanical/Y-1309": {
+        "group": "tool-life",
+        "slug": "y-1309-coolant-flow-temperature",
+        "featured_case": "Y-1309-V1",
+        "guidance": (
+            "Use this to size a coolant pump or chiller. With all the heat in the coolant the result is "
+            "on the safe side."
+        ),
+        "formulas_latex": [
+            r"\rho c Q \Delta T = q P_c",
+            r"P_e = q P_c + P_p - P_l",
+            r"w = \frac{P_e}{\rho c V}",
+            r"t_u = \frac{V}{Q}",
+        ],
+    },
     "mechanical/Y-1401": {
         "group": "tool-life",
         "slug": "y-1401-economic-cutting-speed",
@@ -482,6 +574,21 @@ MANUFACTURING = {
             r"K = \frac{R t}{60} + \frac{C_e t_{cut}}{T}",
         ],
     },
+    "mechanical/Y-1403": {
+        "group": "tool-life",
+        "slug": "y-1403-high-efficiency-speed-range",
+        "featured_case": "Y-1403-V1",
+        "guidance": (
+            "Use this to choose a speed between the two best points of mechanical/Y-1401. The curve is "
+            "flat near its lowest point, so a speed somewhat above it costs little and saves time."
+        ),
+        "formulas_latex": [
+            r"T = \left(\frac{C}{v}\right)^{1/n}",
+            r"k(v) = \frac{1 + W/T}{v}, \quad W = t_c + \frac{K_e}{K_m}",
+            r"v_K = C \left(\frac{n}{(1-n) W}\right)^n",
+            r"k(v_1) = k(v_2) = (1 + x) k(v_K)",
+        ],
+    },
     "mechanical/Y-1404": {
         "group": "tool-life",
         "slug": "y-1404-tool-cost-per-piece",
@@ -494,6 +601,20 @@ MANUFACTURING = {
             r"C_e = \frac{P_t + (n_e - 1) C_g}{n_e} + \frac{P_h}{n_h}",
             r"N = \frac{T}{t_c}, \quad N_f = \lfloor N \rfloor",
             r"K_t = \frac{C_e}{N_u}, \quad K_{ch} = \frac{R\, t_{ch}}{60\, N_u}, \quad N_u = N_f \text{ or } N \text{ if } N < 1",
+        ],
+    },
+    "mechanical/Y-1405": {
+        "group": "tool-life",
+        "slug": "y-1405-multi-tool-optimum-speed",
+        "featured_case": "Y-1405-V1",
+        "guidance": (
+            "Use this for gang tooling, multi-spindle machines and drill heads. The best speed is lower "
+            "than that of the most critical tool alone."
+        ),
+        "formulas_latex": [
+            r"v_i = \pi d_i N, \quad T_i = \left(\frac{C_i}{v_i}\right)^{1/n_i}",
+            r"k(N) = \frac{1 + \sum \lambda_i W_i/T_i}{N}",
+            r"\sum \frac{\lambda_i W_i}{T_i} \left(\frac{1}{n_i} - 1\right) = 1",
         ],
     },
     "mechanical/Y-2001": {
@@ -610,6 +731,21 @@ MANUFACTURING = {
             r"s = \frac{l}{\cos \alpha}",
         ],
     },
+    "mechanical/Y-2010": {
+        "group": "turning-boring",
+        "slug": "y-2010-eccentric-workpiece-force",
+        "featured_case": "Y-2010-V1",
+        "guidance": (
+            "Use this before turning an eccentric, a crank or a part on a faceplate or angle plate. The "
+            "same force acts on the clamps, on top of the cutting force."
+        ),
+        "formulas_latex": [
+            r"F = m e \omega^2, \quad \omega = \frac{2 \pi n}{60}",
+            r"m_w = \frac{m e}{r_w}",
+            r"n_a = n \sqrt{\frac{F_a}{F}}",
+            r"G = e \omega",
+        ],
+    },
     "mechanical/Y-2101": {
         "group": "milling",
         "slug": "y-2101-milling-chip-thickness",
@@ -706,6 +842,21 @@ MANUFACTURING = {
             r"t_1 = \frac{L_t}{v_f}, \quad t = N (t_1 + t_r)",
         ],
     },
+    "mechanical/Y-2109": {
+        "group": "milling",
+        "slug": "y-2109-ramp-helical-entry",
+        "featured_case": "Y-2109-V1",
+        "guidance": (
+            "Use this to open a pocket without a drilled hole. The feed is that of the tool centre; "
+            "mechanical/Y-1006 converts it from the feed at the edge."
+        ),
+        "formulas_latex": [
+            r"l = L - D \;\text{or}\; \pi (L - D)",
+            r"i = \left\lceil \frac{a}{\min(l \tan \beta_m, a_m)} \right\rceil",
+            r"\tan \beta = \frac{a}{i l}",
+            r"l_t = i \sqrt{l^2 + a_1^2} + l",
+        ],
+    },
     "mechanical/Y-2110": {
         "group": "milling",
         "slug": "y-2110-end-mill-deflection",
@@ -720,6 +871,21 @@ MANUFACTURING = {
             r"C = 7.93,\ 8.30,\ 9.05; \quad N = 0.974,\ 0.965,\ 0.950 \quad (z = 2, 3, 4)",
             r"k = \frac{F}{\delta}, \quad F_{lim} = k\, \delta_{lim}",
             r"r = \frac{3 \pi E \delta}{64 F \left( \frac{L_1^3}{D_1^4} + \frac{L_2^3 - L_1^3}{D_2^4} \right)}",
+        ],
+    },
+    "mechanical/Y-2111": {
+        "group": "milling",
+        "slug": "y-2111-plunge-milling-power-time",
+        "featured_case": "Y-2111-V1",
+        "guidance": (
+            "Use this for deep walls and corners with a long tool, where the force along the axis bends "
+            "the tool less than side milling. The ridges must fit into the stock for finishing."
+        ),
+        "formulas_latex": [
+            r"h_r = R - \sqrt{R^2 - \frac{s^2}{4}}",
+            r"A = a_e s - \left(R s - \frac{s}{2} \sqrt{R^2 - \frac{s^2}{4}} - R^2 \arcsin \frac{s}{2 R}\right)",
+            r"Q = A v_f, \quad P_c = k_c Q",
+            r"i = \left\lceil \frac{L}{s} \right\rceil",
         ],
     },
     "mechanical/Y-2201": {
@@ -783,6 +949,36 @@ MANUFACTURING = {
             r"t = N (t_1 + t_r)",
         ],
     },
+    "mechanical/Y-2206": {
+        "group": "drilling-threading",
+        "slug": "y-2206-peck-drilling-time",
+        "featured_case": "Y-2206-V1",
+        "guidance": (
+            "Use this to compare a cycle with full retract, one with chip breaking, and a drill with "
+            "inside coolant that goes through in one go."
+        ),
+        "formulas_latex": [
+            r"i = \left\lceil \frac{l}{q} \right\rceil",
+            r"s_f = R + l + (i - 1) d, \quad s_r = R + l + \sum_{k=1}^{i-1} (2 (R + k q) - d)",
+            r"s_f = s_r = R + l + (i - 1) d",
+            r"t = \frac{s_f}{v_f} + \frac{s_r}{v_r} + i t_d",
+        ],
+    },
+    "mechanical/Y-2207": {
+        "group": "drilling-threading",
+        "slug": "y-2207-drill-buckling-torsion",
+        "featured_case": "Y-2207-V1",
+        "guidance": (
+            "Use this for long thin drills. Take thrust and torque from mechanical/Y-2202. If the safety "
+            "is low, start with a short pilot drill or use a guide bush."
+        ),
+        "formulas_latex": [
+            r"d_e = k_s D, \quad I = \frac{\pi d_e^4}{64}",
+            r"F_k = \frac{\pi^2 E I}{(\beta L)^2}",
+            r"L_x = L \sqrt{\frac{F_k}{S_w F}}",
+            r"\tau = \frac{16 M}{\pi d_e^3}, \quad \sigma_v = \sqrt{\sigma^2 + 3 \tau^2}",
+        ],
+    },
     "mechanical/Y-2210": {
         "group": "drilling-threading",
         "slug": "y-2210-countersink-depth-diameter",
@@ -796,6 +992,22 @@ MANUFACTURING = {
             r"h = \frac{D - d}{2 \tan(\theta/2)}",
             r"z_t = \frac{D - d_t}{2 \tan(\theta/2)}",
             r"b = \frac{D - d}{2}, \quad a = \frac{b}{\sin(\theta/2)}",
+        ],
+    },
+    "mechanical/Y-2211": {
+        "group": "drilling-threading",
+        "slug": "y-2211-centre-hole-depth-pressure",
+        "featured_case": "Y-2211-V1",
+        "guidance": (
+            "Use this to program the depth of a centre drill and to check whether the centre hole is "
+            "large enough for a heavy shaft."
+        ),
+        "formulas_latex": [
+            r"t_k = \frac{D - d}{2 \tan(\theta/2)}, \quad t_r = l + t_k",
+            r"A_k = \frac{\pi (D^2 - d^2)}{4 \sin(\theta/2)}",
+            r"p_a = \frac{4 F_a}{\pi (D^2 - d^2)}",
+            r"p_r = \frac{2 F_r}{(D + d) t_k}",
+            r"F_b = F_r \tan(\theta/2)",
         ],
     },
     "mechanical/Y-2301": {
@@ -829,6 +1041,22 @@ MANUFACTURING = {
             r"d_h^2 = D_f^2 + \frac{8}{P} \int_{D_f/2}^{D/2} r\, w(r)\, dr",
         ],
     },
+    "mechanical/Y-2303": {
+        "group": "drilling-threading",
+        "slug": "y-2303-tapping-torque-power",
+        "featured_case": "Y-2303-V1",
+        "guidance": (
+            "Use this to choose a machine or the setting of a torque limiter, and to see how much a "
+            "slightly larger tap drill helps."
+        ),
+        "formulas_latex": [
+            r"t = \frac{D - D_h}{2}",
+            r"A = t \left(\frac{P}{8} + t \tan 30^\circ\right)",
+            r"h = \frac{P}{z} \sin \kappa",
+            r"k_c = K k_{c1} h^{-m_c}",
+            r"M = k_c A \frac{D + D_h}{4}",
+        ],
+    },
     "mechanical/Y-2305": {
         "group": "drilling-threading",
         "slug": "y-2305-threading-infeed-passes",
@@ -845,6 +1073,53 @@ MANUFACTURING = {
             r"t = (N + N_s) \left( \frac{L}{P_h n} + t_r \right)",
         ],
     },
+    "mechanical/Y-2306": {
+        "group": "drilling-threading",
+        "slug": "y-2306-thread-turning-helix-speed",
+        "featured_case": "Y-2306-V1",
+        "guidance": (
+            "Use this for coarse and multi-start threads, where the tool must be tilted by the helix "
+            "angle, and to see whether the axis is fast enough for the spindle speed."
+        ),
+        "formulas_latex": [
+            r"P_h = z P",
+            r"\tan \psi = \frac{P_h}{\pi d_2}",
+            r"d_2 = d - \frac{3 \sqrt{3}}{8} P",
+            r"n = \frac{1000 v_c}{\pi d}",
+            r"\alpha_1 = \alpha + \lambda - \psi, \quad \alpha_2 = \alpha - \lambda + \psi",
+            r"l_a = \frac{v_f^2}{2 a}",
+        ],
+    },
+    "mechanical/Y-2307": {
+        "group": "drilling-threading",
+        "slug": "y-2307-thread-milling-path-time",
+        "featured_case": "Y-2307-V1",
+        "guidance": (
+            "Use this for large threads, hard materials and blind holes where a tap is a risk. For an "
+            "inside thread the centre moves much slower than the edge."
+        ),
+        "formulas_latex": [
+            r"D_p = D \mp D_c",
+            r"v_m = f_z z n \frac{D_p}{D}",
+            r"N = \left\lceil \frac{l}{k P} \right\rceil",
+            r"t = i (N + x) \frac{\sqrt{(\pi D_p)^2 + P^2}}{v_m}",
+        ],
+    },
+    "mechanical/Y-2308": {
+        "group": "drilling-threading",
+        "slug": "y-2308-thread-rolling-blank-diameter",
+        "featured_case": "Y-2308-V1",
+        "guidance": (
+            "Use this for the first blank of a rolled thread. The gain shows why the blank needs a tight "
+            "tolerance: the crest is narrow, so the major diameter moves several times as much as the "
+            "blank."
+        ),
+        "formulas_latex": [
+            r"r_f = P - c - (d - d_1) \tan 30^\circ",
+            r"d_0^2 = \frac{c d^2 + r_f d_1^2 + (P - c - r_f)(d^2 + d d_1 + d_1^2)/3}{P}",
+            r"g = \frac{P d_0}{c d}",
+        ],
+    },
     "mechanical/Y-2310": {
         "group": "drilling-threading",
         "slug": "y-2310-three-wire-measurement",
@@ -859,6 +1134,20 @@ MANUFACTURING = {
             r"M = d_2 + w \left( 1 + \frac{1}{\sin(\alpha/2)} \right) - \frac{P}{2 \tan(\alpha/2)}",
             r"e = \frac{w \cos^2(\alpha/2)}{2 \sin(\alpha/2)} - \frac{P}{4 \tan(\alpha/2)}",
             r"\tan \psi = \frac{z_s P}{\pi d_2}",
+        ],
+    },
+    "mechanical/Y-2311": {
+        "group": "drilling-threading",
+        "slug": "y-2311-lathe-change-gears",
+        "featured_case": "Y-2311-V1",
+        "guidance": (
+            "Use this for a lathe without the wanted pitch in its gear box, for example a metric thread "
+            "on an inch lead screw. A gear with 127 teeth makes that exact."
+        ),
+        "formulas_latex": [
+            r"i = \frac{P_w}{P_s i_0}",
+            r"i \approx \frac{z_1 z_3}{z_2 z_4}",
+            r"P_r = P_s i_0 \frac{z_1 z_3}{z_2 z_4}",
         ],
     },
     "mechanical/Y-2401": {
@@ -895,6 +1184,22 @@ MANUFACTURING = {
             r"t = N (t_1 + t_r), \quad t_p = \frac{t}{N k}",
         ],
     },
+    "mechanical/Y-2406": {
+        "group": "gear-cutting-sawing",
+        "slug": "y-2406-band-saw-power",
+        "featured_case": "Y-2406-V1",
+        "guidance": (
+            "Use this to check blade pitch, motor and gullet for a cutting rate from the blade maker. "
+            "Sawing time is in mechanical/Y-2405."
+        ),
+        "formulas_latex": [
+            r"v_f = \frac{A_r}{b}",
+            r"h = \frac{v_f p}{v_c}",
+            r"z_e = \frac{b}{p}",
+            r"F_c = K k_{c1} h^{-m_c} s h z_e, \quad P_c = F_c v_c",
+            r"q_g = \frac{A_g}{h b}",
+        ],
+    },
     "mechanical/Y-2501": {
         "group": "gear-cutting-sawing",
         "slug": "y-2501-gear-hobbing-time",
@@ -912,6 +1217,36 @@ MANUFACTURING = {
             r"t = \sum \frac{z L}{n k f_a}, \quad t_g = \frac{t}{N}",
         ],
     },
+    "mechanical/Y-2505": {
+        "group": "gear-cutting-sawing",
+        "slug": "y-2505-hobbing-feed-marks",
+        "featured_case": "Y-2505-V1",
+        "guidance": (
+            "Use this to set the feed of the finishing cut or of the cut before shaving or grinding, "
+            "where the marks must stay within the allowance."
+        ),
+        "formulas_latex": [
+            r"s_x = \frac{f_a}{\cos \beta}",
+            r"\delta_r = R - \sqrt{R^2 - \frac{s_x^2}{4}}",
+            r"\delta_x = \delta_r \sin \alpha",
+            r"\delta_y = \frac{\pi^2 z_0^2 m \sin \alpha}{4 z i^2}",
+        ],
+    },
+    "mechanical/Y-2506": {
+        "group": "gear-cutting-sawing",
+        "slug": "y-2506-gear-shaping-time",
+        "featured_case": "Y-2506-V1",
+        "guidance": (
+            "Use this for inside gears and gears against a shoulder, where a hob cannot run out. Compare "
+            "with mechanical/Y-2501 for a gear that can be hobbed."
+        ),
+        "formulas_latex": [
+            r"n = \frac{1000 v_c}{2 (b + l_u)}",
+            r"t_r = \frac{h}{f_r n}",
+            r"t_u = \frac{\pi m z}{f_c n}",
+            r"t = t_r + i t_u",
+        ],
+    },
     "mechanical/Y-2507": {
         "group": "gear-cutting-sawing",
         "slug": "y-2507-dividing-head-indexing",
@@ -926,6 +1261,21 @@ MANUFACTURING = {
             r"T \approx T_w + \frac{h}{n_h}",
             r"\Delta \varphi = \frac{360^\circ}{R} \left( T_w + \frac{h}{n_h} - T \right)",
             r"i = \frac{R (N_t - N)}{N_t} \quad \text{(differential, crank set for } N_t \text{)}",
+        ],
+    },
+    "mechanical/Y-2508": {
+        "group": "gear-cutting-sawing",
+        "slug": "y-2508-helix-milling-lead-gears",
+        "featured_case": "Y-2508-V1",
+        "guidance": (
+            "Use this for spiral flutes and helical gears on a knee mill with a dividing head. For a gear "
+            "take the pitch diameter with its helix angle."
+        ),
+        "formulas_latex": [
+            r"P_r = \frac{\pi d}{\tan \beta}",
+            r"P_m = i_0 P_s",
+            r"i = \frac{P_m}{P_r}",
+            r"\tan \beta_x = \frac{\pi d_x}{P_r}",
         ],
     },
     "mechanical/Y-3001": {
@@ -1005,6 +1355,22 @@ MANUFACTURING = {
             r"F_t = \frac{P}{v_s}, \quad F_n = \frac{F_t}{\mu}",
         ],
     },
+    "mechanical/Y-3009": {
+        "group": "grinding",
+        "slug": "y-3009-grinding-ratio-wheel-use",
+        "featured_case": "Y-3009-V1",
+        "guidance": (
+            "Use this to plan dressing and wheel cost. With conventional wheels most of the wheel is lost "
+            "by dressing, not by grinding; the share shows how much."
+        ),
+        "formulas_latex": [
+            r"G = \frac{N_v V_w}{\pi d_s b_s \Delta r_v}",
+            r"\Delta r_1 = \frac{V_w}{G \pi d_m b_s}",
+            r"N_d = \left\lfloor \frac{\Delta r_a}{\Delta r_1} \right\rfloor",
+            r"i_d = \left\lfloor \frac{(d_s - d_e)/2}{N_d \Delta r_1 + a_d} \right\rfloor",
+            r"N_s = i_d N_d",
+        ],
+    },
     "mechanical/Y-3010": {
         "group": "grinding",
         "slug": "y-3010-grinding-wheel-stress",
@@ -1020,6 +1386,68 @@ MANUFACTURING = {
             r"\sigma_o = \frac{\rho v_s^2}{4} \left( (1 - \nu) + (3 + \nu) \left( \frac{d_b}{d_s} \right)^2 \right)",
             r"v_b = v_s \sqrt{\frac{R_m}{\sigma_t}}",
             r"S_v = \frac{v_b}{v_s}, \quad S_\sigma = \frac{R_m}{\sigma_t}",
+        ],
+    },
+    "mechanical/Y-3011": {
+        "group": "grinding",
+        "slug": "y-3011-centreless-through-feed",
+        "featured_case": "Y-3011-V1",
+        "guidance": (
+            "Use this to set the regulating wheel for a wanted output. A few turns inside the finishing "
+            "zone are needed for a good surface."
+        ),
+        "formulas_latex": [
+            r"v_f = \eta \pi D_r n_r \sin \theta",
+            r"v_u = \pi D_r n_r \cos \theta, \quad n_w = \frac{v_u}{\pi d_w}",
+            r"t_1 = \frac{l_w}{v_f}, \quad t_s = \frac{l_w + b_s}{v_f}",
+            r"z_u = \frac{n_w b_s}{v_f}",
+        ],
+    },
+    "mechanical/Y-3013": {
+        "group": "grinding",
+        "slug": "y-3013-dressing-overlap-roughness",
+        "featured_case": "Y-3013-V1",
+        "guidance": (
+            "Use this to change between an open wheel for roughing, with a low overlap, and a closed one "
+            "for finishing, with a high overlap."
+        ),
+        "formulas_latex": [
+            r"f_d = \frac{v_d}{n_s}",
+            r"b_d = 2 \sqrt{2 r_d a_d - a_d^2}",
+            r"U_d = \frac{b_d}{f_d}",
+            r"R_d = r_d - \sqrt{r_d^2 - \frac{f_d^2}{4}}",
+            r"t_d = \frac{i b_s}{v_d}",
+        ],
+    },
+    "mechanical/Y-3101": {
+        "group": "grinding",
+        "slug": "y-3101-honing-cross-hatch-time",
+        "featured_case": "Y-3101-V1",
+        "guidance": (
+            "Use this to set spindle speed and stroke rate for a cross-hatch on the drawing, for example "
+            "of an engine cylinder or a hydraulic tube."
+        ),
+        "formulas_latex": [
+            r"l_h = L + 2 l_u - l_s",
+            r"v_a = 2 l_h n_h, \quad v_u = \pi D n",
+            r"\tan \frac{\alpha}{2} = \frac{v_a}{v_u}",
+            r"v_r = \sqrt{v_a^2 + v_u^2}",
+            r"t = \frac{z}{w}",
+        ],
+    },
+    "mechanical/Y-3102": {
+        "group": "grinding",
+        "slug": "y-3102-lapping-polishing-preston",
+        "featured_case": "Y-3102-V1",
+        "guidance": (
+            "Use this to plan a lapping or polishing job after one trial: weigh or measure the part, then "
+            "scale to another pressure or speed."
+        ),
+        "formulas_latex": [
+            r"w = k_p p v, \quad p = \frac{F}{A}",
+            r"k_p = \frac{h_v}{p_v v_v t_v}",
+            r"t = \frac{h}{w}, \quad s = v t",
+            r"m = \rho A h",
         ],
     },
     "mechanical/Y-3201": {
@@ -1038,6 +1466,36 @@ MANUFACTURING = {
             r"Q = g P",
         ],
     },
+    "mechanical/Y-3203": {
+        "group": "nontraditional-machining",
+        "slug": "y-3203-wire-edm-time",
+        "featured_case": "Y-3203-V1",
+        "guidance": (
+            "Use this for quoting wire cuts and for the first offset in the program. The slope of the "
+            "time with height is why stacked parts save little."
+        ),
+        "formulas_latex": [
+            r"v_f = \frac{S}{H}",
+            r"t = L H \left(\frac{1}{S} + \frac{i}{S_t}\right) + N t_e",
+            r"l_o = \frac{d}{2} + g + z, \quad b = d + 2 g",
+            r"L_w = v_w L H \left(\frac{1}{S} + \frac{i}{S_t}\right)",
+        ],
+    },
+    "mechanical/Y-3204": {
+        "group": "nontraditional-machining",
+        "slug": "y-3204-edm-electrode-wear-number",
+        "featured_case": "Y-3204-V1",
+        "guidance": (
+            "Use this to plan roughing and finishing electrodes for a cavity with detail on its floor, "
+            "where feeding deeper does not make up for the wear."
+        ),
+        "formulas_latex": [
+            r"\delta_k = \vartheta^k h",
+            r"i = \left\lceil \frac{\ln(\delta/h)}{\ln \vartheta} \right\rceil",
+            r"l_v = \vartheta h \frac{1 - \vartheta^i}{1 - \vartheta}",
+            r"t = \frac{A h (1 - \vartheta^i)}{Q}",
+        ],
+    },
     "mechanical/Y-3205": {
         "group": "nontraditional-machining",
         "slug": "y-3205-electrochemical-removal-rate",
@@ -1052,6 +1510,20 @@ MANUFACTURING = {
             r"Q = \frac{\eta I E}{F \rho}, \quad F = 96485\ \text{C/mol}",
             r"v_f = \frac{Q}{A}, \quad J = \frac{I}{A}",
             r"s = \frac{U - \Delta U}{\rho_e J}",
+        ],
+    },
+    "mechanical/Y-3207": {
+        "group": "nontraditional-machining",
+        "slug": "y-3207-electrolyte-flow-temperature",
+        "featured_case": "Y-3207-V1",
+        "guidance": (
+            "Use this to size the pump for electrochemical machining. Take the current from mechanical/Y-3205."
+        ),
+        "formulas_latex": [
+            r"P = (U - U_v) I",
+            r"\rho c Q \Delta T = P",
+            r"Q_b = \frac{P}{\rho c (T_b - T_1)}",
+            r"w = \frac{Q}{s b}",
         ],
     },
     "mechanical/Y-3303": {
@@ -1117,6 +1589,22 @@ MANUFACTURING = {
             r"t = N (t_1 + t_w), \quad K = \frac{K_h t}{60}",
         ],
     },
+    "mechanical/Y-3407": {
+        "group": "nontraditional-machining",
+        "slug": "y-3407-kerf-common-cut-saving",
+        "featured_case": "Y-3407-V1",
+        "guidance": (
+            "Use this to see whether common cuts are worth the effort for a batch of rectangular parts on "
+            "a laser, plasma or waterjet machine."
+        ),
+        "formulas_latex": [
+            r"l_o = \frac{k}{2}",
+            r"L_s = 2 m n (a + b + 2 k)",
+            r"L_c = (n + 1) m (a + k) + (m + 1) n (b + k)",
+            r"i_c = \max(1, m + n - 2)",
+            r"A = (m a + (m - 1) e)(n b + (n - 1) e)",
+        ],
+    },
     "mechanical/Y-4001": {
         "group": "machine-tools-fixtures",
         "slug": "y-4001-tool-point-stiffness",
@@ -1131,6 +1619,19 @@ MANUFACTURING = {
             r"\delta_\varphi = \frac{F L^2}{k_\varphi}",
             r"\delta_b = \frac{F}{k_h} + \frac{F}{k_s}",
             r"\delta = \delta_t + \delta_\varphi + \delta_b, \quad k = \frac{F}{\delta}",
+        ],
+    },
+    "mechanical/Y-4002": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4002-runout-chip-thickness",
+        "featured_case": "Y-4002-V1",
+        "guidance": (
+            "Use this for small end mills, where the feed per tooth is close to the runout of the holder. "
+            "Halving the runout can do more for tool life than a better coating."
+        ),
+        "formulas_latex": [
+            r"r_i = \frac{e_r}{2} \cos\left(\varphi + \frac{2 \pi i}{z}\right)",
+            r"h_i = \max\left(0, \min_{j=1 \ldots z}(j f_z + r_i - r_{i-j})\right)",
         ],
     },
     "mechanical/Y-4004": {
@@ -1150,6 +1651,21 @@ MANUFACTURING = {
             r"\frac{60 f_c}{n} = j + \frac{\varepsilon}{2 \pi}, \quad \varepsilon = 3 \pi + 2 \arg G",
         ],
     },
+    "mechanical/Y-4005": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4005-chatter-free-spindle-speeds",
+        "featured_case": "Y-4005-V1",
+        "guidance": (
+            "Use this when a cut chatters: record the sound, read its frequency and move to the next "
+            "stable speed. The first few speeds from the top allow the deepest cuts."
+        ),
+        "formulas_latex": [
+            r"n_k = \frac{60 f_n}{k z}, \quad k = 1, 2, 3 \ldots",
+            r"k_b = \left\lceil \frac{60 f_n}{z n_x} \right\rceil",
+            r"f_t = \frac{z n}{60}, \quad k = \frac{f_n}{f_t}",
+            r"\varepsilon = 360^\circ (k - \lfloor k \rfloor)",
+        ],
+    },
     "mechanical/Y-4009": {
         "group": "machine-tools-fixtures",
         "slug": "y-4009-feed-axis-screw-torque",
@@ -1165,6 +1681,19 @@ MANUFACTURING = {
             r"M_2 = \frac{1}{i} \left( \frac{F_2 l}{2 \pi \eta} + M_0 \right) + \left( \frac{J_s}{i^2} + J_m \right) \frac{2 \pi a i}{l}",
             r"J_L = \frac{1}{i^2} \left( m \left( \frac{l}{2 \pi} \right)^2 + J_s \right), \quad \lambda = \frac{J_L}{J_m}",
             r"n_m = \frac{v i}{l}",
+        ],
+    },
+    "mechanical/Y-4010": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4010-machine-thermal-growth",
+        "featured_case": "Y-4010-V1",
+        "guidance": (
+            "Use this to find which part of a machine causes the drift in the first hours. A glass scale "
+            "takes the ball screw out of the chain; use the expansion of the scale instead."
+        ),
+        "formulas_latex": [
+            r"\delta = q \sum s_i \alpha_i L_i \Delta T_i",
+            r"u = \frac{\delta_a}{|\delta|}",
         ],
     },
     "mechanical/Y-4101": {
@@ -1214,6 +1743,21 @@ MANUFACTURING = {
             r"e = e_1 + \frac{T_o}{2}, \quad t_r = X_2",
         ],
     },
+    "mechanical/Y-4105": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4105-drill-bushing-position-error",
+        "featured_case": "Y-4105-V1",
+        "guidance": (
+            "Use this to choose the length of a drill bushing and its distance to the part. A larger "
+            "distance lets the chips out but adds to the error."
+        ),
+        "formulas_latex": [
+            r"\tan \theta = \frac{X_1}{H}",
+            r"\delta_B = \frac{X_1}{2} + \frac{X_1 (h + B)}{H}",
+            r"\delta_2 = \delta_L + \frac{X_2}{2} + e + \delta_B",
+            r"H_a = \frac{X_1 (h + B)}{\delta_a - \delta_L - X_2/2 - e - X_1/2}",
+        ],
+    },
     "mechanical/Y-4106": {
         "group": "machine-tools-fixtures",
         "slug": "y-4106-process-dimension-chain",
@@ -1228,6 +1772,20 @@ MANUFACTURING = {
             r"A_0 = \sum s_i A_i + s_x A_x",
             r"\mathrm{ES}_0 = \sum\nolimits_{+} \mathrm{ES} - \sum\nolimits_{-} \mathrm{EI}, \quad \mathrm{EI}_0 = \sum\nolimits_{+} \mathrm{EI} - \sum\nolimits_{-} \mathrm{ES}",
             r"T_x = T_0 - \sum T_i",
+        ],
+    },
+    "mechanical/Y-4107": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4107-total-allowance-blank-size",
+        "featured_case": "Y-4107-V1",
+        "guidance": (
+            "Use this to fix the drawing of a blank and the sizes between operations, and to see whether "
+            "the finishing cut always finds enough stock."
+        ),
+        "formulas_latex": [
+            r"L_b = L_0 \pm \sum Z_i",
+            r"Z_{i,\min} = Z_i - T_{i-1}, \quad Z_{1,\min} = Z_1 - e_1",
+            r"Z_{i,\max} = Z_i + T_i, \quad Z_{1,\max} = Z_1 + e_2 + T_1",
         ],
     },
     "mechanical/Y-4201": {
@@ -1292,6 +1850,37 @@ MANUFACTURING = {
             r"\sigma = \frac{F_s}{A_s}",
         ],
     },
+    "mechanical/Y-4205": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4205-vise-clamping-force",
+        "featured_case": "Y-4205-V1",
+        "guidance": (
+            "Use this before a heavy cut in a vise. Oil on the part can halve the friction; serrated jaws "
+            "raise it. Check the pressure for soft or thin parts."
+        ),
+        "formulas_latex": [
+            r"F_r = \sqrt{F_x^2 + F_z^2}",
+            r"F_n = \frac{S_w F_r}{2 \mu}",
+            r"F_h = \frac{2 \pi \eta M}{p}",
+            r"S = \frac{2 \mu F_h}{F_r}",
+        ],
+    },
+    "mechanical/Y-4206": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4206-vacuum-table-holding",
+        "featured_case": "Y-4206-V1",
+        "guidance": (
+            "Use this for thin plates and panels. The force is at most about 10 N per square centimetre, "
+            "so small parts can only be cut lightly."
+        ),
+        "formulas_latex": [
+            r"F_v = \Delta p A",
+            r"S_1 = \frac{\mu (F_v + m g - F_z)}{F_x}",
+            r"S_2 = \frac{F_v + m g}{F_z}",
+            r"S_3 = \frac{(F_v + m g - F_z) a}{F_x h}",
+            r"A_n = \frac{\max(S_w F_x/\mu + F_z,\; S_w F_z) - m g}{\Delta p}",
+        ],
+    },
     "mechanical/Y-4208": {
         "group": "machine-tools-fixtures",
         "slug": "y-4208-thin-ring-chuck-distortion",
@@ -1307,6 +1896,66 @@ MANUFACTURING = {
             r"\delta_2 = \frac{W R^3}{4 E I} \left( \frac{2}{\theta} - \frac{1}{\sin \theta} - \frac{\theta \cos \theta}{\sin^2 \theta} \right)",
             r"e = \delta_1 + \delta_2",
             r"\sigma_1 = \frac{3 W R}{b s^2} \left( \frac{1}{\theta} - \cot \theta \right), \quad \sigma_2 = \frac{3 W R}{b s^2} \left( \frac{1}{\sin \theta} - \frac{1}{\theta} \right)",
+        ],
+    },
+    "mechanical/Y-4209": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4209-hydraulic-expansion-clamping",
+        "featured_case": "Y-4209-V1",
+        "guidance": (
+            "Use this for hydraulic arbors and chucks. The fit decides: a part with twice the clearance "
+            "needs twice the pressure before it is held at all."
+        ),
+        "formulas_latex": [
+            r"p_0 = \frac{2 E s X}{d^2}",
+            r"p_k = p - p_0",
+            r"M = \frac{\mu p_k \pi d^2 l}{2}, \quad F_a = \mu p_k \pi d l",
+            r"\sigma_t = \frac{E X}{d}",
+        ],
+    },
+    "mechanical/Y-4210": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4210-clamp-cylinder-sizing",
+        "featured_case": "Y-4210-V1",
+        "guidance": (
+            "Use this to choose the cylinder of a fixture. Round the bore up to a standard size and enter "
+            "it to see the reserve and the use of fluid."
+        ),
+        "formulas_latex": [
+            r"F_c = \frac{F_s l_2}{l_1 \eta}",
+            r"D_n = \sqrt{\frac{4 F_c}{\pi p} + d_r^2 \;(\text{pull})}",
+            r"s_1 = s_2 \frac{l_1}{l_2}",
+            r"V = N s_1 \frac{\pi (2 D^2 - d_r^2)}{4}",
+        ],
+    },
+    "mechanical/Y-4301": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4301-chip-volume-conveyor",
+        "featured_case": "Y-4301-V1",
+        "guidance": (
+            "Use this to plan bins and conveyors for heavy roughing. Weigh a bucket of known volume: the "
+            "density of the metal over the bulk density is the bulk ratio."
+        ),
+        "formulas_latex": [
+            r"m = Q u \rho",
+            r"V_h = R Q u, \quad \rho_b = \frac{\rho}{R}",
+            r"t_b = \frac{V_b}{V_h}",
+            r"v_n = \frac{R Q}{b h}, \quad V_c = b h v",
+        ],
+    },
+    "mechanical/Y-4302": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4302-coolant-nozzle-jet",
+        "featured_case": "Y-4302-V1",
+        "guidance": (
+            "Use this to match the jet to the speed of a grinding wheel, so that it gets through the air "
+            "carried around by the wheel, or to size the holes of a high-pressure tool."
+        ),
+        "formulas_latex": [
+            r"v = \varphi \sqrt{\frac{2 p}{\rho}}",
+            r"Q = N \varepsilon \frac{\pi d^2}{4} v",
+            r"F_j = \rho Q v",
+            r"P = \frac{p Q}{\eta}",
         ],
     },
     "mechanical/Y-5001": {

@@ -961,3 +961,40 @@ def diffusion_time(energy: float, start: float, end: float, reference: float) ->
 NPTEL_UNIT = _nptel(
     25, "estimation of machining time", "Equation 4.9.1", "Read for the time per piece with idle time and tool changes."
 )
+
+
+TOOL_PATH = _own(
+    "Path of the tool centre", "Offset arcs, helices and constant acceleration; no empirical constant is used."
+)
+NOSE = _own("Chip under a round nose", "Area of the cut over the length of the edge in contact.")
+WEAR_SUM = _own(
+    "Linear sum of tool wear", "Each stage uses the share of the life that Taylor's equation gives at its speed."
+)
+CENTRIFUGAL = _own("Centrifugal force of an eccentric mass", "Mass times radius times the square of the angular speed.")
+HELIX = _own("Geometry of a helix", "Lead over circumference; the lead is the pitch times the number of starts.")
+GEAR_TRAIN = _own(
+    "Ratio of a gear train", "Product of driving over product of driven teeth; all sets of the gears given are tried."
+)
+THREAD_CUT = _own("Cut of a tap", "Area of the thread profile times the specific cutting force at the mean radius.")
+FEED_MARKS = _own(
+    "Marks of a hob", "Height of arcs left by the feed and by the cuts that envelop the involute; small angles."
+)
+WHEEL_USE = _own(
+    "Volumes of wheel and work", "The volume worn off the wheel is the volume ground over the grinding ratio."
+)
+ROLL_FEED = _own("Motion of a tilted regulating wheel", "Its surface speed is split along and around the work.")
+PRESTON = _own(
+    "Preston's relation", "Removal in proportion to pressure and speed; the factor is an input or comes from a trial."
+)
+ELECTRODES = _own(
+    "Wear of a die-sinking electrode", "Each fresh electrode removes what the wear of the one before left."
+)
+CUT_LINES = _own("Lengths of cut in a rectangular nest", "Every edge once in common cuts, twice in separate ones.")
+RUNOUT = _own("Tooth paths of an eccentric cutter", "Each tooth cuts down to the lowest path of the teeth before it.")
+TOOTH_PASS = _own("Tooth passing frequency", "Speeds at which whole numbers of waves fit between two teeth.")
+WARM_UP = _own("Expansion of machine members", "Each member grows with its own temperature rise; the errors add up.")
+SLEEVE = _own(
+    "Thin elastic sleeve under pressure", "Hoop stress of a thin ring; the clamped part and the core are rigid."
+)
+CLAMP_LEVER = _own("Lever and piston", "Moments about the pivot and pressure times area, with a given efficiency.")
+NOZZLE = _own("Free jet from a nozzle", "Bernoulli's equation with a given discharge factor.")

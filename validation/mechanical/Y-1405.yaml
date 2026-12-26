@@ -1,0 +1,133 @@
+calculation: mechanical/Y-1405
+cases:
+- id: Y-1405-V1
+  title: Three turning tools
+  kind: cross_check
+  source: Minimum of the cost found from its slope by finite differences.
+  inputs:
+    tools:
+    - diameter: 100 mm
+      taylor_exponent: 0.25
+      taylor_constant: 350 m/min
+      cut_share: 1
+      change_time: 1 min
+      edge_cost: 2
+    - diameter: 60 mm
+      taylor_exponent: 0.25
+      taylor_constant: 300 m/min
+      cut_share: 0.6
+      change_time: 1 min
+      edge_cost: 2
+    - diameter: 80 mm
+      taylor_exponent: 0.2
+      taylor_constant: 250 m/min
+      cut_share: 0.3
+      change_time: 3 min
+      edge_cost: 4
+    machine_rate: '1'
+    spindle_speed: 600 rpm
+  expect:
+    no_warnings: true
+    results:
+      best_speed:
+        value: 544.459292
+        unit: rpm
+        rel_tol: 1.0e-05
+      lost_share:
+        value: 29.8943952
+        unit: percent
+        rel_tol: 0.0001
+      limiting_tool:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limiting_life:
+        value: 17.5311753
+        unit: min
+        rel_tol: 0.0001
+      limiting_cut_speed:
+        value: 171.046931
+        unit: m/min
+        rel_tol: 1.0e-05
+      extra:
+        value: 1.74398252
+        unit: percent
+        rel_tol: 0.0001
+- id: Y-1405-V2
+  title: Drill head, shortest time
+  kind: cross_check
+  source: High-speed steel, two sizes.
+  inputs:
+    tools:
+    - diameter: 20 mm
+      taylor_exponent: 0.125
+      taylor_constant: 60 m/min
+      change_time: 2 min
+    - diameter: 10 mm
+      taylor_exponent: 0.125
+      taylor_constant: 60 m/min
+      change_time: 1 min
+  expect:
+    no_warnings: true
+    results:
+      best_speed:
+        value: 686.435052
+        unit: rpm
+        rel_tol: 1.0e-05
+      lost_share:
+        value: 14.2857143
+        unit: percent
+        rel_tol: 0.0001
+      limiting_tool:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limiting_life:
+        value: 14.0273438
+        unit: min
+        rel_tol: 0.0001
+      limiting_cut_speed:
+        value: 43.1299863
+        unit: m/min
+        rel_tol: 1.0e-05
+- id: Y-1405-B1
+  title: One tool
+  kind: boundary
+  source: C·(n/((1 − n)·W))ⁿ of the single tool.
+  inputs:
+    tools:
+    - diameter: 50 mm
+      taylor_exponent: 0.25
+      taylor_constant: 400 m/min
+      cut_share: 1
+      change_time: 1 min
+      edge_cost: 2
+    machine_rate: '1'
+  expect:
+    no_warnings: true
+    results:
+      best_speed:
+        value: 1470.21039
+        unit: rpm
+        rel_tol: 1.0e-06
+      limiting_life:
+        value: 9.0
+        unit: min
+        rel_tol: 1.0e-06
+      lost_share:
+        value: 33.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-1405-R1
+  title: No diameter
+  kind: reject
+  source: Zero.
+  inputs:
+    tools:
+    - diameter: 0 mm
+      taylor_exponent: 0.25
+      taylor_constant: 400 m/min
+      cut_share: 1
+      change_time: 1 min
+      edge_cost: 2
+  expect_error: out_of_scope

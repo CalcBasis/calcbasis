@@ -32,6 +32,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'drawn-cup-section' | 'deep-draw-tool' | 'cup-redraws' | 'cup-ears' | 'hole-flange' | 'grid-circles' | 'three-roll-bender' | 'tube-bend-section' | 'tube-corner-lengths' | 'upset-cylinder' | 'friction-hill' | 'headed-bar' | 'closed-die-forging' | 'forging-hammer' | 'roll-bite' | 'extrusion-container' | 'wire-draw-die' | 'powder-press' | 'compact-wall-friction' | 'sintered-part-shrinkage'
   | 'riser-on-plate' | 'sprue-gating' | 'cope-lift' | 'core-in-mould' | 'pattern-allowance' | 'centrifugal-mould' | 'mold-clamp' | 'shot-sleeve' | 'mould-cooling' | 'injection-unit' | 'melt-channel' | 'runner-branches' | 'sleeve-on-core' | 'support-plate' | 'sheet-heater' | 'thermoformed-part' | 'extruder-screw' | 'parison-blow' | 'squeeze-disc' | 'laminate-section' | 'resin-front' | 'laser-hatch' | 'printed-bead' | 'powder-bed'
   | 'jominy-bar' | 'quenched-bar' | 'quench-tank' | 'transformation-curve' | 'carbon-profile' | 'boost-diffuse' | 'furnace-cycle' | 'scan-hardening' | 'electrolyte-bath' | 'oxide-layer' | 'coated-sheet' | 'wet-dry-film' | 'spray-tracks' | 'piece-time-bar' | 'line-balance' | 'equipment-time-bars' | 'learning-curve' | 'break-even-lines' | 'stock-sawtooth' | 'stations-in-line' | 'machine-queue' | 'control-chart' | 'ewma-chart' | 'sampling-curve' | 'gauge-spread' | 'warm-part-length' | 'sine-bar' | 'taper-over-pins' | 'arc-chord-height'
+  | 'arc-tool-path' | 'move-speed-profile' | 'nose-in-cut' | 'eccentric-work' | 'ramp-moves' | 'plunge-steps' | 'thread-mill-orbit' | 'peck-cycle' | 'centre-hole' | 'rolled-profile' | 'saw-teeth' | 'long-drill' | 'wheel-life' | 'centreless-wheels' | 'dresser-lead' | 'honing-cross' | 'lap-plate' | 'wire-offset' | 'electrode-wear' | 'common-cut-grid' | 'runout-teeth' | 'stability-pockets' | 'bushing-tilt' | 'allowance-layers' | 'vise-jaws' | 'vacuum-plate' | 'pressed-sleeve' | 'lever-clamp' | 'coolant-jet'
   | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
@@ -15060,5 +15061,150 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'arc-chord-height', title: 'Arc, chord and height',
     labels: { c: 'c', h: 'h_a', R: 'R_a' },
     caption: 'A flat arc needs a very exact height, because its radius grows with one over the height.',
+  },
+  'mechanical/Y-1006': {
+    figure: 'arc-tool-path', title: 'Tool inside an arc',
+    labels: { R: 'R', Rc: 'R_c', D: 'D', vf: 'v_f', vc: 'v_c' },
+    caption: 'Inside an arc the centre has the shorter way, so its feed must be lower than that at the wall.',
+  },
+  'mechanical/Y-1007': {
+    figure: 'move-speed-profile', title: 'Feed rate during one move',
+    labels: { vf: 'v_f', v1: 'v_1', v2: 'v_2', vm: 'v_m', L: 'L', t: 't' },
+    caption: 'The area under the line is the length of the move; a short move never reaches the programmed feed.',
+  },
+  'mechanical/Y-1109': {
+    figure: 'nose-in-cut', title: 'Round nose in the cut',
+    labels: { r: 'r', ap: 'a_p', f: 'f' },
+    caption: 'Along the rounded nose the chip gets thinner and thinner, down to nothing at the tip.',
+  },
+  'mechanical/Y-2010': {
+    figure: 'eccentric-work', title: 'Mass beside the axis',
+    labels: { m: 'm', e: 'e', F: 'F', mw: 'm_w', rw: 'r_w', n: 'n' },
+    caption: 'The force turns with the spindle and grows with the square of the speed.',
+  },
+  'mechanical/Y-2109': {
+    figure: 'ramp-moves', title: 'Ramping into a slot',
+    labels: { D: 'D', l: 'l', a: 'a', a1: 'a_1', be: 'β' },
+    caption: 'Each pass goes down by the same depth; the last one cleans the bottom.',
+  },
+  'mechanical/Y-2111': {
+    figure: 'plunge-steps', title: 'Plunging along a wall',
+    labels: { D: 'D', s: 's', ae: 'a_e', hr: 'h_r' },
+    caption: 'A wide step saves plunges but leaves high ridges on the wall.',
+  },
+  'mechanical/Y-2206': {
+    figure: 'peck-cycle', title: 'Peck cycle with full retract',
+    labels: { q: 'q', l: 'l', R: 'R' },
+    caption: 'Each return trip gets longer, so the time lost grows with the square of the number of pecks.',
+  },
+  'mechanical/Y-2207': {
+    figure: 'long-drill', title: 'Long drill under thrust',
+    labels: { L: 'L', D: 'D', F: 'F', M: 'M' },
+    caption: 'The free length counts twice: half the length carries four times the thrust.',
+  },
+  'mechanical/Y-2211': {
+    figure: 'centre-hole', title: 'Centre hole',
+    labels: { D: 'D_r', d: 'd', l: 'l', t: 't_r', th: 'θ', Fa: 'F_a' },
+    caption: 'Only the cone carries the shaft; the pilot keeps the tip of the centre free.',
+  },
+  'mechanical/Y-2307': {
+    figure: 'thread-mill-orbit', title: 'Thread mill in a hole',
+    labels: { D: 'D', Dc: 'D_c', Dp: 'D_p', vm: 'v_m', vf: 'v_f' },
+    caption: 'The centre moves on a small circle while the edge covers the whole thread.',
+  },
+  'mechanical/Y-2308': {
+    figure: 'rolled-profile', title: 'Rolled thread and its blank',
+    labels: { P: 'P', d: 'd', d1: 'd_1', d0: 'd_0' },
+    caption: 'The metal pressed out of the roots fills the crests; the volume stays the same.',
+  },
+  'mechanical/Y-2406': {
+    figure: 'saw-teeth', title: 'Band saw in the stock',
+    labels: { vc: 'v_c', vf: 'v_f', p: 'p', b: 'b' },
+    caption: 'The chip of a tooth has to fit into the gap before it over the whole width.',
+  },
+  'mechanical/Y-3009': {
+    figure: 'wheel-life', title: 'Wheel, new and worn',
+    labels: { ds: 'd_s', de: 'd_e', bs: 'b_s' },
+    caption: 'Grinding wear and dressing together use up the ring between both diameters.',
+  },
+  'mechanical/Y-3011': {
+    figure: 'centreless-wheels', title: 'Tilted regulating wheel',
+    labels: { th: 'θ_r', vf: 'v_f', dw: 'd_w', bs: 'b_s', nr: 'n_r' },
+    caption: 'The tilt splits the speed of the regulating wheel into turning and feeding.',
+  },
+  'mechanical/Y-3013': {
+    figure: 'dresser-lead', title: 'Diamond on the wheel',
+    labels: { rd: 'r_d', ad: 'a_d', fd: 'f_d', vd: 'v_r' },
+    caption: 'A small lead closes the wheel, a large one leaves it rough and sharp.',
+  },
+  'mechanical/Y-3101': {
+    figure: 'honing-cross', title: 'Honing marks in a bore',
+    labels: { L: 'L', ls: 'l_s', lu: 'l_u', al: 'α_r' },
+    caption: 'A faster stroke makes the marks cross at a wider angle.',
+  },
+  'mechanical/Y-3102': {
+    figure: 'lap-plate', title: 'Part on a lapping plate',
+    labels: { F: 'F', A: 'A', v: 'v', h: 'h' },
+    caption: 'Twice the pressure or twice the speed removes twice as much, within limits.',
+  },
+  'mechanical/Y-3203': {
+    figure: 'wire-offset', title: 'Wire in its kerf',
+    labels: { b: 'b', d: 'd', g: 'g', lo: 'l_o', vf: 'v_f' },
+    caption: 'The offset covers half of the wire, the spark gap and the stock for the trim cuts.',
+  },
+  'mechanical/Y-3204': {
+    figure: 'electrode-wear', title: 'Metal left by a worn electrode',
+    labels: { h: 'h', de1: 'δ_1', A: 'A' },
+    caption: 'The next electrode only has to remove what the wear of this one left.',
+  },
+  'mechanical/Y-3407': {
+    figure: 'common-cut-grid', title: 'Cut apart and with common cuts',
+    labels: { a: 'a', b: 'b', s: 's', k: 'k' },
+    caption: 'With common cuts neighbours share an edge and only the kerf lies between them.',
+  },
+  'mechanical/Y-4002': {
+    figure: 'runout-teeth', title: 'Paths of the teeth',
+    labels: { hn: 'h_n', hx: 'h_x', fz: 'f_z' },
+    caption: 'The high tooth takes metal that the next one should have cut.',
+  },
+  'mechanical/Y-4005': {
+    figure: 'stability-pockets', title: 'Stable speeds',
+    labels: { nb: 'n_b', n2: 'n_2', n: 'n' },
+    caption: 'The deep pockets lie where whole numbers of waves fit between two teeth.',
+  },
+  'mechanical/Y-4105': {
+    figure: 'bushing-tilt', title: 'Drill leaning in a bushing',
+    labels: { H: 'H', h: 'h', B: 'B', de2: 'δ_2' },
+    caption: 'A long bushing close to the part keeps the drill in place.',
+  },
+  'mechanical/Y-4107': {
+    figure: 'allowance-layers', title: 'Stock from blank to part',
+    labels: { L0: 'L_0', L1: 'L_1', Lb: 'L_b' },
+    caption: 'Every layer must stay thick enough even when the size before it is at its worst limit.',
+  },
+  'mechanical/Y-4205': {
+    figure: 'vise-jaws', title: 'Part in a vise',
+    labels: { Fs: 'F_s', Fx: 'F_x', Fz: 'F_z', M: 'M' },
+    caption: 'Friction acts at both jaws, so the part is held by twice the clamping force times the coefficient.',
+  },
+  'mechanical/Y-4206': {
+    figure: 'vacuum-plate', title: 'Plate on a vacuum table',
+    labels: { dp: 'Δ p', Fx: 'F_x', Fz: 'F_z', h: 'h', a: 'a', A: 'A' },
+    caption: 'The air presses on the sealed area only; the seal should be as wide as the part allows.',
+  },
+  'mechanical/Y-4209': {
+    figure: 'pressed-sleeve', title: 'Sleeve pressed out by oil',
+    labels: { p: 'p', l: 'l', d: 'd', X: 'X' },
+    caption: 'Part of the pressure is used up to close the clearance; the rest clamps.',
+  },
+  'mechanical/Y-4210': {
+    figure: 'lever-clamp', title: 'Cylinder with a lever',
+    labels: { l1: 'l_1', l2: 'l_2', Fc: 'F_c', Fs: 'F_s', D: 'D' },
+    caption: 'A longer arm on the side of the cylinder saves force but costs stroke.',
+  },
+  'mechanical/Y-4302': {
+    figure: 'coolant-jet', title: 'Coolant jet',
+    labels: { p: 'p', d: 'd', v: 'v' },
+    caption: 'The jet should be about as fast as the wheel, or the air around the wheel throws it off.',
   },
 };
