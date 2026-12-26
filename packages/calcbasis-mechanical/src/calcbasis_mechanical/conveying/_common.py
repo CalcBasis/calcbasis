@@ -872,3 +872,53 @@ RUN_BACK = _own(
     "Work of slope and friction while the load runs off at the tail, with the mass that is left.",
 )
 WETTING = _own("Balance of dry solids and water", "The dry mass stays the same; moisture is water over wet mass.")
+
+
+# --- spiral chutes, noses, carriers, screw shafts and feeders, tube chains, pans, elevator heads, vibrators ---
+
+
+SPIRAL_CHUTE = _own(
+    "Load that slides on a helix",
+    "Weight along the slope against friction on the bed and on the outer guard, which presses the load into the curve.",
+)
+NOSE = _own(
+    "Belt over a fixed nose", "The pull grows by exp(friction times wrap); the added pull times speed turns to heat."
+)
+CARRIERS = _own(
+    "Loads that hang one behind the other",
+    "Upright boxes on a slope and boxes along the tangent of a bend may not touch.",
+)
+SCREW_SHAFT = _own(
+    "Pipe, coupling shaft and cross bolts under torque",
+    "Torsion of ring and circle; bolts in double shear; pressure even in the pipe wall and linear over the shaft.",
+)
+DRAW = _own(
+    "Material taken in along a screw", "Each turn moves on what fits between the flights; growth of it is taken in."
+)
+TUBE_CHAIN = _own(
+    "Chain through a tube", "Friction and lift are added from section to section, and bends multiply the pull."
+)
+CHAIN_SECTION = (
+    Param("length", "Length of the section along the tube.", unit="m", symbol="L_j", hard_min=0.0),
+    Param("rise", "Height gained over the section, negative downwards.", unit="m", symbol="H_j"),
+    Param("bend", "Bend at the end of the section.", unit="deg", symbol="β_j", hard_min=0.0, hard_max=180.0),
+    Param("load_share", "Share of the flow that is in this section.", symbol="k_j", hard_min=0.0, hard_max=1.0),
+)
+PAN = _own(
+    "Pan between two chains", "Simply supported beam; the falling lump gives its energy to the bending of the pan."
+)
+THROW_OFF = _own(
+    "Free flight from a bucket", "Speed of the head shaft at the moment of release, then a throw without air."
+)
+CRANK_DRIVE = _own(
+    "Mass on springs driven through a spring by a crank",
+    "Steady answer of one mass with viscous damping to a harmonic drive.",
+)
+TWO_MASS = _own("Two masses on one spring", "Steady vibration of two free masses, with viscous damping in the spring.")
+MAGNET = _own(
+    "Pull of an electromagnet", "Force of a gap: flux density squared times area over twice the field constant."
+)
+SHAKEN_BEAM = _own(
+    "Beam whose supports vibrate", "Exact solution of the beam equation with moving, hinged supports and an even mass."
+)
+WEIGH_FEEDER = _own("Load per length times speed", "Flow of a belt feeder with a measured load per length.")

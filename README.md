@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,312** in total: 4,637 open source, 675 closed source in the hosted service |
-| **Verification cases** | **32,053**: 2,234 from published literature, 12,231 hand calculations, 2,451 cross-checks, 6,752 boundary and 8,385 reject cases |
+| **Calculations** | **5,325** in total: 4,650 open source, 675 closed source in the hosted service |
+| **Verification cases** | **32,118**: 2,234 from published literature, 12,236 hand calculations, 2,467 cross-checks, 6,779 boundary and 8,402 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -906,7 +906,7 @@ rolling, extrusion, wire drawing. Powder compaction, sintering shrinkage, porosi
 </details>
 
 <details>
-<summary><b>⛏️ Conveyors</b> · 121 open, more being added</summary>
+<summary><b>⛏️ Conveyors</b> · 134 open, more being added</summary>
 
 <br>
 
@@ -917,16 +917,16 @@ rolling, extrusion, wire drawing. Powder compaction, sintering shrinkage, porosi
 | [Belt conveyor tensions](https://calcbasis.com/calculations/mechanical/belt-conveyor-tension/) | 3 |
 | [Belt conveyor starting, stopping and vertical curves](https://calcbasis.com/calculations/mechanical/belt-conveyor-motion/) | 12 |
 | [Belt conveyor parts and transfer points](https://calcbasis.com/calculations/mechanical/belt-conveyor-parts/) | 19 |
-| [Screw conveyors](https://calcbasis.com/calculations/mechanical/screw-conveyors/) | 6 |
-| [Flight conveyors, apron conveyors and bucket elevators](https://calcbasis.com/calculations/mechanical/chain-conveyors-elevators/) | 8 |
+| [Screw conveyors](https://calcbasis.com/calculations/mechanical/screw-conveyors/) | 8 |
+| [Flight conveyors, apron conveyors and bucket elevators](https://calcbasis.com/calculations/mechanical/chain-conveyors-elevators/) | 11 |
 | [Roller conveyors](https://calcbasis.com/calculations/mechanical/roller-conveyors/) | 7 |
 | [Modular belts and flat top chains](https://calcbasis.com/calculations/mechanical/modular-belts-chains/) | 5 |
 | [Conveyor supports, galleries and safety](https://calcbasis.com/calculations/mechanical/conveyor-structures/) | 7 |
-| [Light belts for unit goods and bulk goods](https://calcbasis.com/calculations/mechanical/light-belt-conveyors/) | 5 |
+| [Light belts for unit goods and bulk goods](https://calcbasis.com/calculations/mechanical/light-belt-conveyors/) | 6 |
 | [Stackers and reclaimers](https://calcbasis.com/calculations/mechanical/stockyard-machines/) | 3 |
-| [Flow and handling of unit loads](https://calcbasis.com/calculations/mechanical/unit-load-flow/) | 9 |
-| [Chutes and stockpiles](https://calcbasis.com/calculations/mechanical/chutes-stockpiles/) | 6 |
-| [Vibrating conveyors and feeders](https://calcbasis.com/calculations/mechanical/vibrating-conveyors-feeders/) | 8 |
+| [Flow and handling of unit loads](https://calcbasis.com/calculations/mechanical/unit-load-flow/) | 10 |
+| [Chutes and stockpiles](https://calcbasis.com/calculations/mechanical/chutes-stockpiles/) | 7 |
+| [Vibrating conveyors and feeders](https://calcbasis.com/calculations/mechanical/vibrating-conveyors-feeders/) | 13 |
 | [Pneumatic conveying](https://calcbasis.com/calculations/mechanical/pneumatic-conveying/) | 6 |
 
 Flow, load per metre and transit time of bulk material, the design flow from the yearly tonnage. Belt conveyors: cross
@@ -944,6 +944,7 @@ pressure drop, stepped pipes and blow tanks. Modular plastic belts and flat top 
 curves. Belt parts: idler speed, impact of lumps, pulley face and pressure, splices, belt rolls and belt length. Two drive
 pulleys, start ramps, belt waves, pipe and side wall belts. Stringers, head frames, gallery loads, wind and pull cords.
 Pulley shafts, take-up screws and winches, belt scales, metal detectors and belts that run back.
+Spiral chutes, knife edges, overhead carriers, screw shafts, tube chains, apron pans and drives of vibrating conveyors.
 
 </details>
 
@@ -1079,7 +1080,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,637 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,650 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

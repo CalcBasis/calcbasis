@@ -52,6 +52,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'roller-pitch' | 'bend-guard' | 'taper-roller' | 'load-incline' | 'gap-pull' | 'roller-section'
   | 'pile-section' | 'windrow' | 'chute-flow' | 'shaker-trough' | 'rotary-feeder' | 'belt-feeder'
   | 'conveying-line' | 'stepped-pipe' | 'blow-tank' | 'hopper-feeder'
+  | 'spiral-chute-load' | 'knife-edge-belt' | 'carrier-spacing' | 'screw-coupling' | 'feeder-screw-pitch' | 'pan-impact' | 'elevator-throw' | 'crank-trough' | 'magnet-feeder-gap' | 'shaken-trough-beam'
   | 'pulley-shaft-hubs' | 'winch-take-up' | 'tramp-metal-detector' | 'weigh-span-alignment' | 'belt-run-back' | 'stopping-pair' | 'coasting-with-flywheel'
   | 'slider-bed-belt' | 'fitted-belt-loop' | 'drum-shaft-load' | 'belt-sag-rollers' | 'belt-layers' | 'vertical-screw' | 'chevron-pile' | 'bucket-wheel' | 'yard-machine-tipping'
   | 'stringer-beam' | 'pulley-foot-frame' | 'tandem-drive' | 'tube-belt' | 'cleat-pockets' | 'pull-cord' | 'ramp-shapes' | 'belt-wind'
@@ -13815,5 +13816,55 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'coasting-with-flywheel', title: 'Speed while coasting',
     labels: { v: 'v', t0: 't_0', tc: 't_c', sc: 's_c' },
     caption: 'The area below the line is the distance.',
+  },
+  'mechanical/Z-4411': {
+    figure: 'spiral-chute-load', title: 'Load on a spiral chute',
+    labels: { R: 'R', v: 'v_1', H: 'H', al: 'α' },
+    caption: 'The faster the load, the harder it presses on the outer guard, and this friction limits its speed.',
+  },
+  'mechanical/Z-5110': {
+    figure: 'knife-edge-belt', title: 'Belt around a fixed nose',
+    labels: { F1: 'F_1', F2: 'F_2', FN: 'F_N', v: 'v', r: 'r', be: 'β' },
+    caption: 'The radius of the nose is drawn much too large.',
+  },
+  'mechanical/Z-5502': {
+    figure: 'carrier-spacing', title: 'Hanging loads on a slope and in a bend',
+    labels: { p2: 'p_2', l: 'l', al: 'α', p3: 'p_3', Rb: 'R' },
+    caption: 'Spacings count along the track. In the bend the inner corners come closest.',
+  },
+  'mechanical/Z-6104': {
+    figure: 'screw-coupling', title: 'End of a screw pipe with its coupling shaft',
+    labels: { Do: 'D_o', Di: 'D_i', d: 'd', db: 'd_b', T: 'T', Fa: 'F_a' },
+    caption: 'Each bolt is sheared in two planes, one at each side of the shaft.',
+  },
+  'mechanical/Z-6202': {
+    figure: 'feeder-screw-pitch', title: 'Screw below a bin outlet',
+    labels: { q: 'q', S0: 'S_0', SL: 'S_L', L: 'L', D: 'D', Q: 'Q' },
+    caption: 'The growing pitch makes room for more material at every turn.',
+  },
+  'mechanical/Z-6405': {
+    figure: 'pan-impact', title: 'Pan with its layer and a falling lump',
+    labels: { L: 'L', hm: 'h_m', hf: 'h_f', mS: 'm_S', y: 'y' },
+    caption: 'The dashed line is the bent pan, drawn much too deep.',
+  },
+  'mechanical/Z-6509': {
+    figure: 'elevator-throw', title: 'Material leaves the buckets at the head',
+    labels: { th: 'θ', n: 'n', H: 'H', XL: 'X_L' },
+    caption: 'The inner path must clear the falling buckets and the lip of the chute.',
+  },
+  'mechanical/Z-7008': {
+    figure: 'crank-trough', title: 'Trough driven by a crank through a spring',
+    labels: { a: 'a', m: 'm', kd: 'k_d', k: 'k', e: 'e', n: 'n', Fd: 'F_d' },
+    caption: 'Near resonance the carrying springs supply most of the inertia force.',
+  },
+  'mechanical/Z-7010': {
+    figure: 'magnet-feeder-gap', title: 'Electromagnetic feeder',
+    labels: { m1: 'm_1', m2: 'm_2', k: 'k', de: 'δ', Fp: 'F_p', a1: 'a_1' },
+    caption: 'The magnet only pulls; the springs push the trough back.',
+  },
+  'mechanical/Z-7013': {
+    figure: 'shaken-trough-beam', title: 'Trough between two vibrating supports',
+    labels: { L: 'L', a: 'a', am: 'a_m', q: 'q' },
+    caption: 'The middle moves farther than the supports, more so the closer the speed is to the bending frequency.',
   },
 };

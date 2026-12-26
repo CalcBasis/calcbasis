@@ -1,0 +1,226 @@
+calculation: mechanical/Z-6309
+cases:
+- id: Z-6309-V1
+  title: Loop with 12 m of lift and six sections
+  kind: cross_check
+  source: Pull summed over small pieces of tube and bend.
+  inputs:
+    route: &id001
+    - length: 10 m
+      rise: 0 m
+      bend: 90 deg
+      load_share: 1
+    - length: 12 m
+      rise: 12 m
+      bend: 90 deg
+      load_share: 1
+    - length: 5 m
+      rise: 0 m
+      bend: 0 deg
+      load_share: 1
+    - length: 5 m
+      rise: 0 m
+      bend: 90 deg
+      load_share: 0
+    - length: 12 m
+      rise: -12 m
+      bend: 90 deg
+      load_share: 0
+    - length: 10 m
+      rise: 0 m
+      bend: 180 deg
+      load_share: 0
+    mass_flow: 8 t/h
+    bulk_density: 600 kg/m**3
+    tube_diameter: 150 mm
+    speed: 0.3 m/s
+    solid_share: 0.1
+    chain_mass: 6 kg/m
+    chain_friction: 0.25
+    material_friction: 0.5
+    pretension: 1500 N
+    efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      filling:
+        value: 0.776247246
+        unit: '1'
+        rel_tol: 1.0e-06
+      material_mass:
+        value: 7.40740741
+        unit: kg/m
+        rel_tol: 1.0e-06
+      end_pull:
+        value: 32060.9999
+        unit: N
+        rel_tol: 1.0e-06
+      greatest_pull:
+        value: 32060.9999
+        unit: N
+        rel_tol: 1.0e-06
+      least_pull:
+        value: 1500.0
+        unit: N
+        rel_tol: 1.0e-06
+      drive_force:
+        value: 30560.9999
+        unit: N
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 9.16829997
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 10.7862353
+        unit: kW
+        rel_tol: 1.0e-06
+      lift_share:
+        value: 0.0285233541
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-6309-V2
+  title: One level loop without bends
+  kind: hand_calculation
+  source: g·(0.25·6·40 + 0.5·7.407·20) over the pretension.
+  inputs:
+    route:
+    - length: 20 m
+      rise: 0 m
+      bend: 0 deg
+      load_share: 1
+    - length: 20 m
+      rise: 0 m
+      bend: 0 deg
+      load_share: 0
+    mass_flow: 8 t/h
+    bulk_density: 600 kg/m**3
+    tube_diameter: 150 mm
+    speed: 0.3 m/s
+    solid_share: 0.1
+    chain_mass: 6 kg/m
+    chain_friction: 0.25
+    material_friction: 0.5
+    pretension: 1500 N
+    efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      end_pull:
+        value: 2814.81752
+        unit: N
+        rel_tol: 1.0e-06
+      drive_force:
+        value: 1314.81752
+        unit: N
+        rel_tol: 1.0e-06
+      lift_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Z-6309-B1
+  title: No pretension on a falling section
+  kind: boundary
+  source: The chain hangs down without tension behind the drive.
+  inputs:
+    route:
+    - length: 5 m
+      rise: -5 m
+      bend: 0 deg
+      load_share: 0
+    - length: 20 m
+      rise: 0 m
+      bend: 0 deg
+      load_share: 1
+    - length: 5 m
+      rise: 5 m
+      bend: 0 deg
+      load_share: 1
+    mass_flow: 8 t/h
+    bulk_density: 600 kg/m**3
+    tube_diameter: 150 mm
+    speed: 0.3 m/s
+    solid_share: 0.1
+    chain_mass: 6 kg/m
+    chain_friction: 0.25
+    material_friction: 0.5
+    pretension: 0 N
+    efficiency: 0.85
+  expect:
+    warnings:
+    - chain_slack
+    results:
+      least_pull:
+        value: -294.1995
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-6309-B2
+  title: Load runs down by itself
+  kind: boundary
+  source: Full on a steep way down.
+  inputs:
+    route:
+    - length: 20 m
+      rise: -20 m
+      bend: 0 deg
+      load_share: 1
+    - length: 20 m
+      rise: 20 m
+      bend: 0 deg
+      load_share: 0
+    mass_flow: 8 t/h
+    bulk_density: 600 kg/m**3
+    tube_diameter: 150 mm
+    speed: 0.3 m/s
+    solid_share: 0.1
+    chain_mass: 6 kg/m
+    chain_friction: 0.25
+    material_friction: 0.5
+    pretension: 1500 N
+    efficiency: 0.85
+  expect:
+    warnings:
+    - runs_down
+    results:
+      drive_force:
+        value: -1452.83704
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-6309-R1
+  title: Tube overfull
+  kind: reject
+  source: 30 t/h do not fit.
+  inputs:
+    route: *id001
+    mass_flow: 80 t/h
+    bulk_density: 600 kg/m**3
+    tube_diameter: 150 mm
+    speed: 0.3 m/s
+    solid_share: 0.1
+    chain_mass: 6 kg/m
+    chain_friction: 0.25
+    material_friction: 0.5
+    pretension: 1500 N
+    efficiency: 0.85
+  expect_error: out_of_scope
+- id: Z-6309-R2
+  title: Rise above the length
+  kind: reject
+  source: A tube of 5 m cannot rise by 6 m.
+  inputs:
+    route:
+    - length: 5 m
+      rise: 6 m
+      bend: 0 deg
+      load_share: 1
+    mass_flow: 8 t/h
+    bulk_density: 600 kg/m**3
+    tube_diameter: 150 mm
+    speed: 0.3 m/s
+    solid_share: 0.1
+    chain_mass: 6 kg/m
+    chain_friction: 0.25
+    material_friction: 0.5
+    pretension: 1500 N
+    efficiency: 0.85
+  expect_error: invalid_value

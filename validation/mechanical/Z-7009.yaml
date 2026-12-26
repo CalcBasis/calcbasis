@@ -1,0 +1,165 @@
+calculation: mechanical/Z-7009
+cases:
+- id: Z-7009-V1
+  title: 800 and 500 kg at 0.85 of resonance
+  kind: cross_check
+  source: Both equations of motion solved as a matrix.
+  inputs:
+    trough_mass: 800 kg
+    exciter_mass: 500 kg
+    wanted_ratio: 0.85
+    damping: 0.04
+    unbalance: 3 kg*m
+    speed: 980 rpm
+    added_mass: 100 kg
+  expect:
+    no_warnings: true
+    results:
+      trough_amplitude:
+        value: 8.09569455
+        unit: mm
+        rel_tol: 1.0e-06
+      exciter_amplitude:
+        value: 7.11690644
+        unit: mm
+        rel_tol: 1.0e-06
+      spring_amplitude:
+        value: 15.1727233
+        unit: mm
+        rel_tol: 1.0e-06
+      used_stiffness:
+        value: 4485.2657
+        unit: N/mm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 1152.94118
+        unit: rpm
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      loaded_amplitude:
+        value: 8.43937233
+        unit: mm
+        rel_tol: 1.0e-06
+      amplitude_change:
+        value: 0.0424519215
+        unit: '1'
+        rel_tol: 1.0e-06
+      losses:
+        value: 3.60287225
+        unit: kW
+        rel_tol: 1.0e-06
+      machine_number:
+        value: 8.69446424
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-7009-V2
+  title: Soft springs far above resonance
+  kind: cross_check
+  source: Given stiffness, no damping.
+  inputs:
+    trough_mass: 800 kg
+    exciter_mass: 500 kg
+    stiffness: 2000 N/mm
+    damping: 0
+    unbalance: 3 kg*m
+    speed: 980 rpm
+  expect:
+    no_warnings: true
+    results:
+      trough_amplitude:
+        value: 3.72027083
+        unit: mm
+        rel_tol: 1.0e-06
+      exciter_amplitude:
+        value: 11.9524333
+        unit: mm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 769.888904
+        unit: rpm
+        rel_tol: 1.0e-06
+      amplitude_change:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      losses:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-06
+- id: Z-7009-B1
+  title: At resonance
+  kind: boundary
+  source: Damping of 0.04 limits the stroke.
+  inputs:
+    trough_mass: 800 kg
+    exciter_mass: 500 kg
+    wanted_ratio: 1
+    damping: 0.04
+    unbalance: 3 kg*m
+    speed: 980 rpm
+    added_mass: 100 kg
+  expect:
+    warnings:
+    - at_resonance
+    results:
+      trough_amplitude:
+        value: 28.9383143
+        unit: mm
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-7009-B2
+  title: Very stiff springs
+  kind: boundary
+  source: Both masses move together with U/(m_1 + m_2).
+  inputs:
+    trough_mass: 800 kg
+    exciter_mass: 500 kg
+    wanted_ratio: 0.001
+    damping: 0
+    unbalance: 3 kg*m
+    speed: 980 rpm
+    added_mass: 0 kg
+  expect:
+    no_warnings: true
+    results:
+      trough_amplitude:
+        value: 2.30769231
+        unit: mm
+        rel_tol: 1.0e-05
+      exciter_amplitude:
+        value: 2.30769231
+        unit: mm
+        rel_tol: 1.0e-05
+- id: Z-7009-R1
+  title: Stiffness and ratio both given
+  kind: reject
+  source: One fixes the other.
+  inputs:
+    trough_mass: 800 kg
+    exciter_mass: 500 kg
+    wanted_ratio: 0.85
+    damping: 0.04
+    unbalance: 3 kg*m
+    speed: 980 rpm
+    added_mass: 100 kg
+    stiffness: 2000 N/mm
+  expect_error: invalid_value
+- id: Z-7009-R2
+  title: Resonance without damping
+  kind: reject
+  source: The stroke has no limit.
+  inputs:
+    trough_mass: 800 kg
+    exciter_mass: 500 kg
+    wanted_ratio: 1
+    damping: 0
+    unbalance: 3 kg*m
+    speed: 980 rpm
+    added_mass: 100 kg
+  expect_error: out_of_scope

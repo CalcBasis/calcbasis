@@ -1,0 +1,169 @@
+calculation: mechanical/Z-6104
+cases:
+- id: Z-6104-V1
+  title: Shaft of 50 mm with two bolts M16
+  kind: cross_check
+  source: Polar moments, force couples and integrated pressures.
+  inputs:
+    torque: 2000 N*m
+    pipe_outer: 88.9 mm
+    pipe_inner: 51 mm
+    shaft_diameter: 50 mm
+    bolts: 2
+    bolt_diameter: 16 mm
+    pipe_shear: 45 MPa
+    shaft_shear: 60 MPa
+    bolt_shear: 60 MPa
+    pipe_pressure: 45 MPa
+    effective_diameter: 280 mm
+    pitch: 300 mm
+    flight_friction: 0.4
+  expect:
+    warnings:
+    - overloaded
+    results:
+      pipe_stress:
+        value: 16.2585401
+        unit: MPa
+        rel_tol: 1.0e-06
+      shaft_stress:
+        value: 81.4873309
+        unit: MPa
+        rel_tol: 1.0e-06
+      bolt_stress:
+        value: 99.4718394
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_pressure:
+        value: 47.1501506
+        unit: MPa
+        rel_tol: 1.0e-06
+      shaft_pressure:
+        value: 150.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      pipe_torque:
+        value: 5535.55236
+        unit: N*m
+        rel_tol: 1.0e-06
+      shaft_torque:
+        value: 1472.62156
+        unit: N*m
+        rel_tol: 1.0e-06
+      bolt_torque:
+        value: 1206.37158
+        unit: N*m
+        rel_tol: 1.0e-06
+      wall_torque:
+        value: 1908.7956
+        unit: N*m
+        rel_tol: 1.0e-06
+      torque_limit:
+        value: 1206.37158
+        unit: N*m
+        rel_tol: 1.0e-06
+      weakest_part:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.65786399
+        unit: '1'
+        rel_tol: 1.0e-06
+      thrust:
+        value: 16.6479181
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-6104-B1
+  title: Thin pipe
+  kind: boundary
+  source: A wall of 2 mm around the shaft fails first at the bolts.
+  inputs:
+    torque: 100 N*m
+    pipe_outer: 55 mm
+    pipe_inner: 51 mm
+    shaft_diameter: 50 mm
+    bolts: 2
+    bolt_diameter: 16 mm
+    pipe_shear: 45 MPa
+    shaft_shear: 60 MPa
+    bolt_shear: 60 MPa
+    pipe_pressure: 45 MPa
+    effective_diameter: 280 mm
+    pitch: 300 mm
+    flight_friction: 0.4
+  expect:
+    no_warnings: true
+    results:
+      weakest_part:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_torque:
+        value: 152.64
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Z-6104-B2
+  title: Torque above the limit
+  kind: boundary
+  source: Twice the torque that the weakest part takes.
+  inputs:
+    torque: 2412.743158 N*m
+    pipe_outer: 88.9 mm
+    pipe_inner: 51 mm
+    shaft_diameter: 50 mm
+    bolts: 2
+    bolt_diameter: 16 mm
+    pipe_shear: 45 MPa
+    shaft_shear: 60 MPa
+    bolt_shear: 60 MPa
+    pipe_pressure: 45 MPa
+    effective_diameter: 280 mm
+    pitch: 300 mm
+    flight_friction: 0.4
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-6104-R1
+  title: Shaft thicker than the bore
+  kind: reject
+  source: 60 mm do not fit into 51 mm.
+  inputs:
+    torque: 2000 N*m
+    pipe_outer: 88.9 mm
+    pipe_inner: 51 mm
+    shaft_diameter: 60 mm
+    bolts: 2
+    bolt_diameter: 16 mm
+    pipe_shear: 45 MPa
+    shaft_shear: 60 MPa
+    bolt_shear: 60 MPa
+    pipe_pressure: 45 MPa
+    effective_diameter: 280 mm
+    pitch: 300 mm
+    flight_friction: 0.4
+  expect_error: invalid_value
+- id: Z-6104-R2
+  title: Bolt as thick as the shaft
+  kind: reject
+  source: Nothing of the shaft is left.
+  inputs:
+    torque: 2000 N*m
+    pipe_outer: 88.9 mm
+    pipe_inner: 51 mm
+    shaft_diameter: 50 mm
+    bolts: 2
+    bolt_diameter: 50 mm
+    pipe_shear: 45 MPa
+    shaft_shear: 60 MPa
+    bolt_shear: 60 MPa
+    pipe_pressure: 45 MPa
+    effective_diameter: 280 mm
+    pitch: 300 mm
+    flight_friction: 0.4
+  expect_error: invalid_value

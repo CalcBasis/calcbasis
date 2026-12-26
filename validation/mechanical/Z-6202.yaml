@@ -1,0 +1,140 @@
+calculation: mechanical/Z-6202
+cases:
+- id: Z-6202-V1
+  title: Pitch from 100 to 250 mm
+  kind: cross_check
+  source: Turns are integrated over the length; equal volumes give the shaft.
+  inputs:
+    screw_diameter: 300 mm
+    shaft_diameter: 89 mm
+    outlet_length: 1800 mm
+    first_pitch: 100 mm
+    last_pitch: 250 mm
+    speed: 20 rpm
+    filling: 0.8
+    bulk_density: 900 kg/m**3
+    place: 900 mm
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 13.9243743
+        unit: t/h
+        rel_tol: 1.0e-06
+      rear_share:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      draw:
+        value: 4.6414581
+        unit: t/(h*m)
+        rel_tol: 1.0e-06
+      turns:
+        value: 10.9954888
+        unit: '1'
+        rel_tol: 1.0e-06
+      place_pitch:
+        value: 175.0
+        unit: mm
+        rel_tol: 1.0e-06
+      rear_shaft:
+        value: 239.099143
+        unit: mm
+        rel_tol: 1.0e-06
+      place_shaft:
+        value: 180.401497
+        unit: mm
+        rel_tol: 1.0e-06
+      even_length:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-6202-B1
+  title: Constant pitch
+  kind: boundary
+  source: 'Only the rear end takes in material: 1800/250 = 7.2 turns.'
+  inputs:
+    screw_diameter: 300 mm
+    shaft_diameter: 89 mm
+    outlet_length: 1800 mm
+    first_pitch: 250 mm
+    last_pitch: 250 mm
+    speed: 20 rpm
+    filling: 0.8
+    bulk_density: 900 kg/m**3
+    place: 900 mm
+  expect:
+    warnings:
+    - rear_only
+    results:
+      rear_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      draw:
+        value: 0.0
+        unit: t/(h*m)
+        abs_tol: 1.0e-06
+      turns:
+        value: 7.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      rear_shaft:
+        value: 89.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-6202-B2
+  title: Place at the front end
+  kind: boundary
+  source: Pitch and shaft of the front.
+  inputs:
+    screw_diameter: 300 mm
+    shaft_diameter: 89 mm
+    outlet_length: 1800 mm
+    first_pitch: 100 mm
+    last_pitch: 250 mm
+    speed: 20 rpm
+    filling: 0.8
+    bulk_density: 900 kg/m**3
+    place: 1800 mm
+  expect:
+    no_warnings: true
+    results:
+      place_pitch:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      place_shaft:
+        value: 89.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-6202-R1
+  title: Pitch that shrinks
+  kind: reject
+  source: The screw would jam.
+  inputs:
+    screw_diameter: 300 mm
+    shaft_diameter: 89 mm
+    outlet_length: 1800 mm
+    first_pitch: 300 mm
+    last_pitch: 250 mm
+    speed: 20 rpm
+    filling: 0.8
+    bulk_density: 900 kg/m**3
+    place: 900 mm
+  expect_error: out_of_scope
+- id: Z-6202-R2
+  title: Place in front of the outlet
+  kind: reject
+  source: 2 m on an outlet of 1.8 m.
+  inputs:
+    screw_diameter: 300 mm
+    shaft_diameter: 89 mm
+    outlet_length: 1800 mm
+    first_pitch: 100 mm
+    last_pitch: 250 mm
+    speed: 20 rpm
+    filling: 0.8
+    bulk_density: 900 kg/m**3
+    place: 2000 mm
+  expect_error: invalid_value

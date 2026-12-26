@@ -1,0 +1,14 @@
+---
+/** Belt around a fixed nose. Slots: F1 (pull before), F2 (pull after), r (nose radius), b (wrap), FN (load), v (speed). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 190" role="img" aria-label="A belt slides around the rounded front of a fixed plate; its pull is larger behind the nose.">
+  <Defs />
+  <path d="M90 72 H300 A38 38 0 0 1 300 148 H90 Z" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><path d="M50 69 H300 A41 41 0 0 1 300 151 H50" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="48" y1="69" x2="16" y2="69" marker-end="url(#af)" /><line x1="48" y1="151" x2="4" y2="151" marker-end="url(#af)" /><line x1="400" y1="110" x2="346" y2="110" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="150" y1="52" x2="210" y2="52" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M300 110 L326.9 83.1" marker-end="url(#ah)" /><path d="M300 92 A18 18 0 0 1 300 128" /></g><circle cx="300.0" cy="110.0" r="3" fill="#14232b" />
+  <g class="sym"><Sym s={l.F1} x={30} y={58} anchor="middle" /><Sym s={l.F2} x={28} y={172} anchor="middle" /><Sym s={l.FN} x={384} y={100} /><Sym s={l.v} x={180} y={44} anchor="middle" /><Sym s={l.r} x={298} y={88} anchor="end" /><Sym s={l.be} x={322} y={126} /></g>
+  <g class="note"><text x="170" y="114" text-anchor="middle">fixed nose</text></g>
+</svg>
