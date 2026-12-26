@@ -46,6 +46,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
   | 'impeller-disc-stress' | 'reference-fan'
   | 'mason-grout' | 'mason-plan' | 'mason-wind' | 'mason-beam-end' | 'mason-pilaster' | 'mason-slender' | 'mason-stiffened' | 'mason-stepped' | 'mason-eccentric' | 'mason-patch' | 'mason-beam-bearing' | 'mason-pad' | 'mason-spreader' | 'mason-bending' | 'mason-shear'
+  | 'mason-storeys' | 'mason-pier' | 'mason-pier-share' | 'mason-step-crack' | 'mason-seismic-wall' | 'mason-block-cores' | 'mason-bricks'
   | 'mason-is-height' | 'mason-is-load' | 'mason-free-wall'
   | 'timber-bearing' | 'timber-section' | 'timber-column' | 'timber-tipping' | 'timber-notch' | 'timber-sag'
   | 'timber-purlin' | 'timber-angle' | 'timber-end-notch' | 'timber-span' | 'timber-tie'
@@ -7807,6 +7808,41 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'timber-floor-joists', title: 'Boards on joists',
     labels: { s: 's', b: 'b', D: 'D', t: 't' },
     caption: 'Crossed struts keep long joists upright and share the load among them.',
+  },
+  'mechanical/J-1205': {
+    figure: 'mason-bricks', title: 'Bricks and joints in a wall',
+    labels: { l: 'l', h: 'h', j: 'j', t: 't' },
+    caption: 'Each brick takes the space of its length and height with one joint each.',
+  },
+  'mechanical/J-4001': {
+    figure: 'mason-storeys', title: 'Size of a masonry building',
+    labels: { H: 'H', B: 'B', s: 's' },
+    caption: 'The cross walls carry the earthquake force across the building.',
+  },
+  'mechanical/J-4002': {
+    figure: 'mason-pier', title: 'Wall of one storey under a sideways push',
+    labels: { h: 'h', b: 'b' },
+    caption: 'A small opening makes the wall a little softer.',
+  },
+  'mechanical/J-4003': {
+    figure: 'mason-pier-share', title: 'Walls that share the force of a storey',
+    labels: { V: 'V', Vj: 'V_j', h: 'h_i', b: 'b_i' },
+    caption: 'Under a stiff floor all walls move alike, so long walls take more.',
+  },
+  'mechanical/J-4004': {
+    figure: 'mason-step-crack', title: 'Stepped crack along the joints',
+    labels: { s: 'σ_0', f: 'f_vE' },
+    caption: 'Vertical load presses the joints together and raises the strength.',
+  },
+  'mechanical/J-4005': {
+    figure: 'mason-seismic-wall', title: 'Brick wall with tie columns and bars in the joints',
+    labels: { V: 'V', L: 'L', h: 'h', bc: 'b_c', As: 'A_sh' },
+    caption: 'Only the columns in the middle part count in the resistance.',
+  },
+  'mechanical/J-4006': {
+    figure: 'mason-block-cores', title: 'Block wall from above',
+    labels: { L: 'L', t: 't', Ac1: 'A_c1', Ac2: 'A_c2' },
+    caption: 'The dark cores are filled with grout and hold a bar.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

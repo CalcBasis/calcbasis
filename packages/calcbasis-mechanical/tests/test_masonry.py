@@ -311,3 +311,28 @@ def test_indian_free_standing_wall_uses_the_permissible_tension():
         )
         allowed = _run("J-1109", mortar=mortar, unit_strength="10 MPa", dead_load_stress="0 MPa")
         assert wall["permissible_tension"] == allowed["tension_across"]
+
+
+def test_storey_shear_is_shared_completely():
+    rows = [
+        {"height": "3 m", "length": "6 m", "thickness": "240 mm", "count": 3, "gravity": 300},
+        {"height": "3 m", "length": "2 m", "thickness": "370 mm", "count": 2, "gravity": 100},
+        {"height": "3 m", "length": "0.7 m", "thickness": "240 mm", "gravity": 50},
+    ]
+    for floor in ("rigid", "semi_rigid", "flexible"):
+        shares = [_run("J-4003", storey_shear="900 kN", floor=floor, walls=rows, wall=i)["share"] for i in (1, 2, 3)]
+        assert 3 * shares[0] + 2 * shares[1] + shares[2] == pytest.approx(1.0, rel=1e-12)
+
+
+@pytest.mark.parametrize("masonry", ("brick", "block"))
+def test_seismic_table_follows_the_commentary(masonry):
+    for ratio in (1.0, 3.0, 5.0, 7.0, 10.0, 12.0):
+        got = _run("J-4004", masonry=masonry, shear_strength="0.1 MPa", stress=f"{0.1 * ratio} MPa")
+        assert got["stress_factor"] == pytest.approx(got["theory_factor"], rel=0.03), ratio
+
+
+def test_pier_stiffness_agrees_with_the_shares():
+    pier = {"height": "3 m", "thickness": "240 mm"}
+    stiff = [_run("J-4002", length=f"{b} m", modulus="2000 MPa", **pier)["stiffness"] for b in (5, 2)]
+    share = _run("J-4003", storey_shear="1 kN", floor="rigid", walls=[{**pier, "length": f"{b} m"} for b in (5, 2)])
+    assert share["share"] == pytest.approx(stiff[0] / sum(stiff), rel=1e-12)

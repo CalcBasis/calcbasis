@@ -60,6 +60,15 @@ MASONRY_GROUPS = {
             "Unreinforced masonry walls to the Indian code IS 1905: vertical load, and free-standing walls in the wind."
         ),
     },
+    "masonry-seismic": {
+        "name": "Masonry buildings in earthquakes (GB/T 50011)",
+        "name_zh": "砌体房屋抗震（国标）",
+        "description": (
+            "Masonry buildings in earthquakes to the Chinese codes GB/T 50011 and GB 55002: limits of "
+            "storeys and height, stiffness of the walls, sharing of the storey shear, and shear "
+            "resistance of brick and block walls."
+        ),
+    },
 }
 
 MASONRY_SYMBOLS = {
@@ -132,6 +141,59 @@ MASONRY_SYMBOLS = {
     "W_max": r"W_{max}",
     "t_min": r"t_{min}",
     "t_pl": r"t_{pl}",
+    "n_max": r"n_{max}",
+    "H_max": r"H_{max}",
+    "H_a": r"H_a",
+    "r_max": r"r_{max}",
+    "s_max": r"s_{max}",
+    "ρ_o": r"\rho_o",
+    "h_o": r"h_o",
+    "η_o": r"\eta_o",
+    "δ_b": r"\delta_b",
+    "V_j": r"V_j",
+    "s_j": r"s_j",
+    "τ_j": r"\tau_j",
+    "j_m": r"j_m",
+    "τ_m": r"\tau_m",
+    "V_m": r"V_m",
+    "s_K": r"s_K",
+    "s_G": r"s_G",
+    "h_i": r"h_i",
+    "b_i": r"b_i",
+    "t_i": r"t_i",
+    "m_i": r"m_i",
+    "η_i": r"\eta_i",
+    "G_i": r"G_i",
+    "f_vE": r"f_{vE}",
+    "f_v": r"f_v",
+    "σ_0": r"\sigma_0",
+    "ζ_N": r"\zeta_N",
+    "ζ_t": r"\zeta_t",
+    "n_c": r"n_c",
+    "b_c": r"b_c",
+    "s_c": r"s_c",
+    "f_t": r"f_t",
+    "A_s1": r"A_{s1}",
+    "f_yc": r"f_{yc}",
+    "V_R": r"V_R",
+    "V_h": r"V_h",
+    "V_c": r"V_c",
+    "γ_RE": r"\gamma_{RE}",
+    "ρ_h": r"\rho_h",
+    "ζ_s": r"\zeta_s",
+    "A_c": r"A_c",
+    "A_sc": r"A_{sc}",
+    "A_c1": r"A_{c1}",
+    "f_y1": r"f_{y1}",
+    "A_c2": r"A_{c2}",
+    "A_s2": r"A_{s2}",
+    "f_y2": r"f_{y2}",
+    "V_k": r"V_k",
+    "ζ_c": r"\zeta_c",
+    "n_A": r"n_A",
+    "n_V": r"n_V",
+    "v_m": r"v_m",
+    "V_w": r"V_w",
 }
 
 MASONRY = {
@@ -898,6 +960,122 @@ MASONRY = {
             r"U = \max\left(\min\left(\frac{f_t}{f_{ta}}, \frac{1.5}{F_1}\right), \; \frac{1.5}{F_2} \text{ with a damp-proof course}\right)",
             r"t_{min} = \max\left(\frac{H}{r}, \frac{H_d}{0.75 r}\right)",
             r"r = 10, \; 7, \; 5, \; 4 \text{ at } p = 0.285, \; 0.575, \; 0.86, \; 1.15\,\mathrm{kN/m^2}",
+        ],
+    },
+    "mechanical/J-1205": {
+        "group": "masonry-material",
+        "slug": "j-1205-brick-mortar-quantity",
+        "featured_case": "J-1205-V1",
+        "guidance": (
+            "Take off doors and windows before you enter the area. A wall of standard bricks needs about "
+            "128 bricks per square metre when it is 240 mm thick, or 529 per cubic metre. Allow 2 to 5 % "
+            "for waste; a wall with many corners and openings needs more."
+        ),
+        "formulas_latex": [
+            r"t = m b + (m - 1) j, \quad m = 1, 2, 3, 4 \text{ unit widths}",
+            r"n_A = \frac{m}{(l + j)(h + j)}, \quad n_V = \frac{n_A}{t}",
+            r"v_m = 1 - n_V\, l b h",
+            r"N = n_A A (1 + w), \quad V_m = v_m V_w (1 + w)",
+        ],
+    },
+    "mechanical/J-4001": {
+        "group": "masonry-seismic",
+        "slug": "j-4001-masonry-building-seismic-limits",
+        "featured_case": "J-4001-V1",
+        "guidance": (
+            "Start here before any strength check: these limits often decide whether masonry is possible "
+            "at all. The reductions add up, so a school with few cross walls loses two storeys and 6 m. A "
+            "height of 18.4 m still counts as 18 m."
+        ),
+        "formulas_latex": [
+            r"n_{max} = n_t - k, \quad H_{max} = H_t - 3\,\mathrm{m} \cdot k",
+            r"k: \; 1 \text{ (important)} + 1 \text{ (few) or } 2 \text{ (very few cross walls)} + 1 \text{ (weak brick)}",
+            r"H_a = H_{max} + 0.4\,\mathrm{m}, \text{ or } +1.0\,\mathrm{m} \text{ with a ground step over } 0.6\,\mathrm{m}",
+            r"r = \frac{H}{B} \le r_{max}",
+            r"U = \max\left(\frac{n}{n_{max}}, \frac{H}{H_a}, \frac{r}{r_{max}}, \frac{s}{s_{max}}\right)",
+        ],
+    },
+    "mechanical/J-4002": {
+        "group": "masonry-seismic",
+        "slug": "j-4002-masonry-pier-stiffness",
+        "featured_case": "J-4002-V1",
+        "guidance": (
+            "For sharing a storey force only the relative stiffness matters, since E is the same for all "
+            "walls of a storey. For a pier beside a window take the height of the window, not that of the "
+            "storey. Go on with mechanical/J-4003."
+        ),
+        "formulas_latex": [
+            r"\rho = \frac{h}{b}",
+            r"\rho < 1: \; K = \eta_o \frac{E t}{3\rho}",
+            r"1 \le \rho \le 4: \; K = \eta_o \frac{E t}{\rho^3 + 3\rho}",
+            r"\rho > 4: \; K = 0",
+            r"\eta_o = 0.98,\; 0.94,\; 0.88 \text{ for } \rho_o = 0.10,\; 0.20,\; 0.30; \quad \times\, 0.9 \text{ off centre}",
+        ],
+    },
+    "mechanical/J-4003": {
+        "group": "masonry-seismic",
+        "slug": "j-4003-storey-shear-masonry-walls",
+        "featured_case": "J-4003-V1",
+        "guidance": (
+            "Check the wall with the highest stress and also the wall with the least vertical load, "
+            "because its shear strength is lower. For precast slabs without a topping fill in the gravity "
+            "loads, since half of the force follows them. Then take the force to mechanical/J-4005 or "
+            "J-4006."
+        ),
+        "formulas_latex": [
+            r"K_i = \frac{\eta_i t_i}{3\rho_i} \;(\rho_i < 1), \quad \frac{\eta_i t_i}{\rho_i^3 + 3\rho_i} \;(1 \le \rho_i \le 4), \quad 0 \;(\rho_i > 4); \quad \rho_i = \frac{h_i}{b_i}",
+            r"\text{rigid: } s_j = s_K = \frac{K_j}{\sum m_i K_i}",
+            r"\text{flexible: } s_j = s_G = \frac{G_j}{\sum m_i G_i}",
+            r"\text{semi-rigid: } s_j = \frac{s_K + s_G}{2}",
+            r"V_j = s_j V, \quad \tau_j = \frac{V_j}{b_j t_j}",
+        ],
+    },
+    "mechanical/J-4004": {
+        "group": "masonry-seismic",
+        "slug": "j-4004-masonry-seismic-shear-strength",
+        "featured_case": "J-4004-V1",
+        "guidance": (
+            "Take the dead load and half of the live load without load factors, because vertical load "
+            "helps here. The top storey and walls that carry no floor have little stress, so they can be "
+            "the critical ones even though their shear is small."
+        ),
+        "formulas_latex": [
+            r"f_{vE} = \zeta_N f_v",
+            r"r_\sigma = \frac{\sigma_0}{f_v}",
+            r"\text{brick: } \zeta_t = \frac{\sqrt{1 + 0.45\, r_\sigma}}{1.2}",
+            r"\text{block: } \zeta_t = 1 + 0.23\, r_\sigma \;(r_\sigma \le 6.5), \quad 1.52 + 0.15\, r_\sigma \;(r_\sigma \le 16)",
+        ],
+    },
+    "mechanical/J-4005": {
+        "group": "masonry-seismic",
+        "slug": "j-4005-brick-wall-seismic-shear",
+        "featured_case": "J-4005-V1",
+        "guidance": (
+            "Tie columns at both ends of the wall bring the factor of 0.90. When the wall still fails, "
+            "first try a stronger mortar, then bars in the joints (0.07 to 0.17 % of the section), then "
+            "tie columns in the middle no more than 3 m apart."
+        ),
+        "formulas_latex": [
+            r"V_m = \frac{f_{vE} A}{\gamma_{RE}}, \quad A = L t",
+            r"V_h = \frac{1}{\gamma_{RE}} \left(f_{vE} A + \zeta_s f_{yh} A_{sh}\right)",
+            r"V_c = \frac{1}{\gamma_{RE}} \left[\eta_c f_{vE} (A - A_c) + \zeta_c f_t A_c + 0.08 f_{yc} A_{sc} + \zeta_s f_{yh} A_{sh}\right]",
+            r"\zeta_c = 0.5 \text{ (one column)},\; 0.4 \text{ (more)}; \quad \eta_c = 1.1 \;(s_c \le 3\,\mathrm{m}),\; 1.0 \text{ else}",
+            r"V_R = \max(V_h,\, V_c), \quad U = \frac{V}{V_R}",
+        ],
+    },
+    "mechanical/J-4006": {
+        "group": "masonry-seismic",
+        "slug": "j-4006-block-wall-seismic-shear",
+        "featured_case": "J-4006-V1",
+        "guidance": (
+            "The filled share decides in steps: with 24 % the cores count fully, with 25 % they count 10 "
+            "% more. The masonry gives most of the resistance, so vertical load and mortar matter more "
+            "than bars in the cores."
+        ),
+        "formulas_latex": [
+            r"V_R = \frac{1}{\gamma_{RE}} \left[f_{vE} A + \left(0.3 f_{t1} A_{c1} + 0.3 f_{t2} A_{c2} + 0.05 f_{y1} A_{s1} + 0.05 f_{y2} A_{s2}\right)\zeta_c\right]",
+            r"\zeta_c = 0 \;(\rho < 0.15), \quad 1.0 \;(\rho < 0.25), \quad 1.10 \;(\rho < 0.5), \quad 1.15 \;(\rho \ge 0.5)",
+            r"U = \frac{V}{V_R}",
         ],
     },
 }

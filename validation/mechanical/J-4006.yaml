@@ -1,0 +1,292 @@
+calculation: mechanical/J-4006
+cases:
+- id: J-4006-V1
+  title: Wall with a fifth of its cores filled
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.8;
+    GB 50003-2011, 10.3.2
+  inputs:
+    force: 210 kN
+    seismic_strength: 0.16 MPa
+    length: 5990 mm
+    duty: tied
+    filled_share: 0.2
+    core_area: 86400 mm**2
+    core_tensile_strength: 1.1 MPa
+    core_bars: 679 mm**2
+    core_bar_strength: 270 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.859972381
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 244.193889
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_resistance:
+        value: 202.328889
+        unit: kN
+        rel_tol: 1.0e-06
+      core_resistance:
+        value: 41.865
+        unit: kN
+        rel_tol: 1.0e-06
+      core_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4006-exam
+  title: 'Grouted block wall 3190 mm long with 7 of 16 cores: 630 kN'
+  kind: published
+  source: Class 1 structural engineer examination of China, collected papers, question 36, read 2026-12-26 (m.chuangshi.qq.com/read/27049092/2)
+  inputs:
+    force: 500 kN
+    seismic_strength: 0.86 MPa
+    length: 3190 mm
+    duty: tied
+    filled_share: 0.4375
+    core_area: 100800 mm**2
+    core_tensile_strength: 1.1 MPa
+    core_bars: 565.5 mm**2
+    core_bar_strength: 270 MPa
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 630.0
+        unit: kN
+        rel_tol: 0.003
+      core_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4006-both
+  title: Core columns and a tie column, half of the cores
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.8;
+    GB 50003-2011, 10.3.2
+  inputs:
+    force: 320 kN
+    seismic_strength: 0.2 MPa
+    length: 5990 mm
+    duty: tied
+    filled_share: 0.5
+    core_area: 172800 mm**2
+    core_tensile_strength: 1.27 MPa
+    core_bars: 1357 mm**2
+    core_bar_strength: 270 MPa
+    column_area: 45600 mm**2
+    column_tensile_strength: 1.1 MPa
+    column_bars: 452 mm**2
+    column_bar_strength: 360 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.820369443
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 390.068161
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_resistance:
+        value: 252.911111
+        unit: kN
+        rel_tol: 1.0e-06
+      core_resistance:
+        value: 137.15705
+        unit: kN
+        rel_tol: 1.0e-06
+      core_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4006-plain
+  title: Without core columns
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.8;
+    GB 50003-2011, 10.3.2
+  inputs:
+    force: 120 kN
+    seismic_strength: 0.16 MPa
+    length: 4790 mm
+    duty: bearing
+    filled_share: 0
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.824085265
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 145.616
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_resistance:
+        value: 145.616
+        unit: kN
+        rel_tol: 1.0e-06
+      core_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      core_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      seismic_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4006-step
+  title: Exactly a quarter of the cores
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.8;
+    GB 50003-2011, 10.3.2
+  inputs:
+    force: 210 kN
+    seismic_strength: 0.16 MPa
+    length: 5990 mm
+    duty: tied
+    filled_share: 0.25
+    core_area: 100800 mm**2
+    core_tensile_strength: 1.1 MPa
+    core_bars: 679 mm**2
+    core_bar_strength: 270 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.826158901
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 254.188389
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_resistance:
+        value: 202.328889
+        unit: kN
+        rel_tol: 1.0e-06
+      core_resistance:
+        value: 51.8595
+        unit: kN
+        rel_tol: 1.0e-06
+      core_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4006-few
+  title: Less than 15 % of the cores
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.8;
+    GB 50003-2011, 10.3.2
+  inputs:
+    force: 150 kN
+    seismic_strength: 0.16 MPa
+    length: 5990 mm
+    duty: tied
+    filled_share: 0.1
+    core_area: 43200 mm**2
+    core_tensile_strength: 1.1 MPa
+    core_bars: 339 mm**2
+    core_bar_strength: 270 MPa
+  expect:
+    warnings:
+    - few_cores
+    results:
+      utilization:
+        value: 0.741367191
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 202.328889
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_resistance:
+        value: 202.328889
+        unit: kN
+        rel_tol: 1.0e-06
+      core_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      core_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      seismic_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4006-over
+  title: Shear beyond the resistance
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.8;
+    GB 50003-2011, 10.3.2
+  inputs:
+    force: 400 kN
+    seismic_strength: 0.16 MPa
+    length: 5990 mm
+    duty: tied
+    filled_share: 0.2
+    core_area: 86400 mm**2
+    core_tensile_strength: 1.1 MPa
+    core_bars: 679 mm**2
+    core_bar_strength: 270 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.63804263
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 244.193889
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_resistance:
+        value: 202.328889
+        unit: kN
+        rel_tol: 1.0e-06
+      core_resistance:
+        value: 41.865
+        unit: kN
+        rel_tol: 1.0e-06
+      core_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4006-share
+  title: Share above 1
+  kind: reject
+  source: ''
+  inputs:
+    force: 100 kN
+    seismic_strength: 0.16 MPa
+    length: 5990 mm
+    duty: tied
+    filled_share: 1.2
+  expect_error: out_of_scope

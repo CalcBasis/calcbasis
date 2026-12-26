@@ -11,6 +11,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     j1104_ec_flexural_strength,
     j1108_is_compressive_stress,
     j1109_is_tension_shear,
+    j1205_brick_quantity,
     j1301_static_scheme,
     j1303_outer_wall_wind,
     j1304_beam_on_wall_moment,
@@ -45,4 +46,10 @@ from . import (  # noqa: F401  (import registers the calculations)
     j3301_reinforced_block_axial,
     j3302_reinforced_block_bending,
     j3304_reinforced_block_shear,
+    j4001_gb_building_limits,
+    j4002_gb_pier_stiffness,
+    j4003_gb_storey_shear,
+    j4004_gb_seismic_strength,
+    j4005_gb_brick_wall_shear,
+    j4006_gb_block_wall_shear,
 )

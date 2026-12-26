@@ -561,3 +561,43 @@ def is_tension(mortar: str, boundary_wall: bool) -> float:
     if mortar == "M2":
         return 0.07 if boundary_wall else 0.05
     return 0.0
+
+
+gb50011 = _read(
+    "GB/T 50011-2010 (2024 edition), Standard for seismic design of buildings (建筑抗震设计标准)",
+    _MOHURD,
+    2024,
+    _LIBRARY + "2d595270e2.html",
+)
+gb55002 = _read(
+    "GB 55002-2021, General code for seismic precaution of buildings and municipal engineering",
+    _MOHURD,
+    2021,
+    _LIBRARY + "fd720f0fa5.html",
+)
+gb50924 = _read(
+    "GB 50924-2014, Code for construction of masonry structures", _MOHURD, 2014, _LIBRARY + "272112861e.html"
+)
+SEISMIC_SCOPE = (
+    "Follows GB/T 50011-2010 with its revision of 2024. GB 55002-2021 has replaced its mandatory clauses since 2022 "
+    "and goes first where the two differ."
+)
+SEISMIC_SHEAR = positive(
+    "seismic_strength",
+    "Seismic shear strength f_vE of the masonry, from mechanical/J-4004.",
+    unit="MPa",
+    symbol="f_vE",
+)
+WALL_DUTY = Param(
+    "duty",
+    "tied: load-bearing wall with tie columns or core columns at both ends. bearing: other load-bearing wall. "
+    "self_bearing: wall that carries only its own weight.",
+    kind="choice",
+    choices=("tied", "bearing", "self_bearing"),
+)
+SEISMIC_FACTOR = {"tied": 0.90, "bearing": 1.00, "self_bearing": 0.75}  # GB 55002, Table 4.3.1
+
+
+def pier_flexibility(ratio: float) -> float:
+    """E·t/K of a pier of one storey: shear only below a ratio of 1, shear and bending up to 4."""
+    return 3.0 * ratio if ratio < 1.0 else ratio**3 + 3.0 * ratio
