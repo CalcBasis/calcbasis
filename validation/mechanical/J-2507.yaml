@@ -1,0 +1,194 @@
+calculation: mechanical/J-2507
+cases:
+- id: J-2507-V1
+  title: Two courses carry a floor
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 1905:1987, 6.6.1 and 6.6.2
+  inputs:
+    projection: 70 mm
+    courses: 2
+    unit_height: 75 mm
+    built_in: 180 mm
+    thickness: 230 mm
+    wall_load: 45 kN/m
+    corbel_load: 12 kN/m
+    permissible: 0.6 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.933333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      projection_limit:
+        value: 76.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      course_limit:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-06
+      course_projection:
+        value: 35.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_courses:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_limit:
+        value: 22.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.404347826
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-2507-steep
+  title: One course steps out too far
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 1905:1987, 6.6.1 and 6.6.2
+  inputs:
+    projection: 60 mm
+    courses: 1
+    unit_height: 75 mm
+    built_in: 170 mm
+    thickness: 230 mm
+    wall_load: 50 kN/m
+    corbel_load: 10 kN/m
+    permissible: 0.6 MPa
+  expect:
+    warnings:
+    - projects_too_far
+    results:
+      utilization:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      projection_limit:
+        value: 76.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      course_limit:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-06
+      course_projection:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_courses:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_limit:
+        value: 22.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.391304348
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-2507-heavy
+  title: Load beside a light wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 1905:1987, 6.6.1 and 6.6.2
+  inputs:
+    projection: 60 mm
+    courses: 2
+    unit_height: 75 mm
+    built_in: 200 mm
+    thickness: 230 mm
+    wall_load: 20 kN/m
+    corbel_load: 14 kN/m
+    permissible: 0.5 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      projection_limit:
+        value: 76.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      course_limit:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-06
+      course_projection:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_courses:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_limit:
+        value: 10.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.330434783
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-2507-limits
+  title: Everything at its limit
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of IS 1905:1987, 6.6.1 and 6.6.2
+  inputs:
+    projection: 115 mm
+    courses: 3
+    unit_height: 76.66666666666667 mm
+    built_in: 200 mm
+    thickness: 345 mm
+    wall_load: 60 kN/m
+    corbel_load: 30 kN/m
+    permissible: 0.5217391304347826 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      projection_limit:
+        value: 115.0
+        unit: mm
+        rel_tol: 1.0e-06
+      course_limit:
+        value: 38.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      course_projection:
+        value: 38.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      least_courses:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_limit:
+        value: 30.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.52173913
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-2507-zero
+  title: Corbel without a course
+  kind: reject
+  source: ''
+  inputs:
+    projection: 50 mm
+    courses: 0
+    unit_height: 75 mm
+    built_in: 180 mm
+    thickness: 230 mm
+    wall_load: 40 kN/m
+    corbel_load: 5 kN/m
+    permissible: 0.6 MPa
+  expect_error: out_of_scope

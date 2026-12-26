@@ -52,6 +52,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
   | 'impeller-disc-stress' | 'reference-fan'
   | 'mason-grout' | 'mason-plan' | 'mason-wind' | 'mason-beam-end' | 'mason-pilaster' | 'mason-slender' | 'mason-stiffened' | 'mason-stepped' | 'mason-eccentric' | 'mason-patch' | 'mason-beam-bearing' | 'mason-pad' | 'mason-spreader' | 'mason-bending' | 'mason-shear'
+  | 'mason-dry-mix' | 'mason-lean' | 'mason-core' | 'mason-chases' | 'mason-corbel' | 'mason-span-limits' | 'mason-deep-shear' | 'mason-anchorage' | 'mason-prestress' | 'mason-panel-floor' | 'mason-weak-wall' | 'mason-earth-house' | 'mason-gap' | 'mason-fire-wall' | 'mason-belts'
   | 'mason-mortar-mix' | 'mason-prism' | 'mason-floor-ecc' | 'mason-cross-walls' | 'mason-parapet' | 'mason-panel-wind' | 'mason-shear-section' | 'mason-triangle' | 'mason-confined-load' | 'mason-tie-detail' | 'mason-wall-index' | 'mason-arch-ring' | 'mason-flat-arch' | 'mason-hinged-arch' | 'mason-seismic-pier' | 'mason-simple-plan' | 'mason-bands'
   | 'mason-stone' | 'mason-aac-block' | 'mason-joints' | 'mason-infill-ties' | 'mason-aac-panel' | 'mason-wall-plan' | 'mason-strong-storeys' | 'mason-cracked' | 'mason-jack-test' | 'mason-push-test' | 'mason-rebound' | 'mason-zone-scatter'
   | 'mason-portal' | 'mason-tipping' | 'mason-held-panel' | 'mason-flanged' | 'mason-link-beam' | 'mason-bar-lap' | 'mason-seismic-base' | 'mason-wall-bars' | 'mason-frame-base' | 'mason-frame-shear'
@@ -8797,6 +8798,91 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'timber-camber', title: 'Beam made with a camber',
     labels: { c: 'f_0', l: 'l' },
     caption: 'The dead load brings the beam back to about level.',
+  },
+  'mechanical/J-1204': {
+    figure: 'mason-dry-mix', title: 'Materials by loose volume',
+    labels: { a: 'V_c', b: 'V_l', c: 'V_p', d: 'V_s', s: 'f_28' },
+    caption: 'The table counts loose volumes of dry material.',
+  },
+  'mechanical/J-1311': {
+    figure: 'mason-lean', title: 'Building with its lean',
+    labels: { h: 'h_tot', N: 'N_Ed', nu: 'ν', H: 'H_ν', EI: 'EI_s' },
+    caption: 'The lean is drawn far too large.',
+  },
+  'mechanical/J-2412': {
+    figure: 'mason-chases', title: 'Chases in a wall',
+    labels: { t: 't', tch: 't_ch', bch: 'b_ch', tr: 't_r', a: 'a' },
+    caption: 'What is left behind the chase carries the load.',
+  },
+  'mechanical/J-2413': {
+    figure: 'mason-core', title: 'Core that holds a building upright',
+    labels: { h: 'h_tot', dc: 'd_c', Q: 'Q_d', N: 'N_Ed', M: 'M_d', kr: 'k_r', e: 'e_t' },
+    caption: 'The building leans on the core, so its whole load counts.',
+  },
+  'mechanical/J-2502': {
+    figure: 'mason-cavity-wall', title: 'Cavity wall in section',
+    labels: { h1: 't_1', h2: 't_2', c: 'c', H0: 'h_ef' },
+    caption: 'The outer leaf stiffens the inner one through the ties.',
+  },
+  'mechanical/J-2506': {
+    figure: 'mason-basement', title: 'Basement wall and ground',
+    labels: { h: 'h_c', he: 'h_g', t: 't', N: 'w_d', re: 'q' },
+    caption: 'The weight of the house keeps the wall upright.',
+  },
+  'mechanical/J-2507': {
+    figure: 'mason-corbel', title: 'Corbel under a floor',
+    labels: { a: 'a', a1: 'a_1', hu: 'h_u', lb: 'l_b', t: 't', W: 'w', Wc: 'w_c' },
+    caption: 'The wall above holds the projecting bricks down.',
+  },
+  'mechanical/J-3402': {
+    figure: 'mason-span-limits', title: 'Beam with sideways supports, and a T section',
+    labels: { l: 'l_ef', d: 'd', lr: 'l_r', bc: 'b_c', bef: 'b_ef', tf: 't_f', tr: 't_r' },
+    caption: 'Only the shaded part of the flange acts with the rib.',
+  },
+  'mechanical/J-3404': {
+    figure: 'mason-deep-shear', title: 'Deep beam over an opening',
+    labels: { q: 'q_Ed', lcl: 'l_cl', h: 'h', Asw: 'A_sw', s: 's', V: 'V_Ed', z: 'z' },
+    caption: 'The shear is checked at the edge of the support.',
+  },
+  'mechanical/J-3405': {
+    figure: 'mason-anchorage', title: 'Anchorage and lap in infill',
+    labels: { lb: 'l_b', phi: 'φ', ll: 'l_lap', c: 'c_min', F: 'f_yd' },
+    caption: 'The bond along the bar passes the force on.',
+  },
+  'mechanical/J-3406': {
+    figure: 'mason-prestress', title: 'Wall with a tendon',
+    labels: { h: 'h', d: 'd', x: 'x', Ap: 'A_p', M: 'M_Ed', fd: 'f_d', P: 'P' },
+    caption: 'Pressure and pull form the couple that carries the moment.',
+  },
+  'mechanical/J-3707': {
+    figure: 'mason-panel-floor', title: 'Panels, joists and props',
+    labels: { s: 's', lp: 'l_p', gp: 'g_p', gc: 'g_c', q: 'q', gj: 'g_j', L: 'L' },
+    caption: 'The props stand at the thirds of the joist until the concrete is hard.',
+  },
+  'mechanical/J-4204': {
+    figure: 'mason-weak-wall', title: 'Wall with openings and a band',
+    labels: { l: 'l', t: 't', bo: 'b_o', b4: 'b_4', b5: 'b_5', h: 'h', dv: 'd_v' },
+    caption: 'The band above the openings runs round the whole house.',
+  },
+  'mechanical/J-4205': {
+    figure: 'mason-earth-house', title: 'Plan of an earthen house and its wall',
+    labels: { L: 'L', t: 't', a: 'a_c', bo: 'b_1', h: 'h', bf: 'b_f' },
+    caption: 'Cross walls and buttresses divide the long wall.',
+  },
+  'mechanical/J-4206': {
+    figure: 'mason-gap', title: 'Two buildings that swing towards each other',
+    labels: { s: 's_min', n: 'n', H: 'H', d1: 'D_1', d2: 'D_2' },
+    caption: 'The gap must hold at the top of the lower building.',
+  },
+  'mechanical/J-4302': {
+    figure: 'mason-fire-wall', title: 'Wall in fire and its bowing',
+    labels: { t: 't', a2: 'a_2', a1: 'a_1', tFr: 't_Fr', N: 'N_Ed', h: 'h_ef', e: 'e_θ' },
+    caption: 'The grey layer has lost its strength.',
+  },
+  'mechanical/J-4413': {
+    figure: 'mason-belts', title: 'Belts and corner bars',
+    labels: { L: 'L', hb: 'h_b', bv: 'b_v', dv: 'd_v', dw: 'd_w' },
+    caption: 'The belts tie the walls together like the band of a new house.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

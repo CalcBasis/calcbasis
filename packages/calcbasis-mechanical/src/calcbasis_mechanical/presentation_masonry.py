@@ -689,6 +689,97 @@ MASONRY_SYMBOLS = {
     "σ_p": r"\sigma_{p}",
     "τ_max": r"\tau_{max}",
     "ω_k": r"\omega_{k}",
+    "f_28": r"f_{28}",
+    "n_p": r"n_{p}",
+    "n_m": r"n_{m}",
+    "V_l": r"V_{l}",
+    "V_p": r"V_{p}",
+    "N_Ed": r"N_{Ed}",
+    "EI_s": r"EI_{s}",
+    "α_n": r"\alpha_{n}",
+    "α_lim": r"\alpha_{lim}",
+    "EI_min": r"EI_{min}",
+    "H_ν": r"H_{ν}",
+    "e_top": r"e_{top}",
+    "t_ch": r"t_{ch}",
+    "b_ch": r"b_{ch}",
+    "l_ch": r"l_{ch}",
+    "b_tot": r"b_{tot}",
+    "k_ok": r"k_{ok}",
+    "t_max": r"t_{max}",
+    "b_max": r"b_{max}",
+    "Q_d": r"Q_{d}",
+    "d_c": r"d_{c}",
+    "k_r": r"k_{r}",
+    "e_t": r"e_{t}",
+    "M_t": r"M_{t}",
+    "e_rel": r"e_{rel}",
+    "e_c": r"e_{c}",
+    "k_crit": r"k_{crit}",
+    "t_1": r"t_{1}",
+    "w_a": r"w_{a}",
+    "h_g": r"h_{g}",
+    "w_d": r"w_{d}",
+    "h_c": r"h_{c}",
+    "h_u": r"h_{u}",
+    "l_b": r"l_{b}",
+    "w_c": r"w_{c}",
+    "a_max": r"a_{max}",
+    "a_1max": r"a_{1max}",
+    "a_1": r"a_{1}",
+    "n_min": r"n_{min}",
+    "w_cmax": r"w_{cmax}",
+    "l_r1": r"l_{r1}",
+    "l_max": r"l_{max}",
+    "d_min": r"d_{min}",
+    "l_rmax": r"l_{rmax}",
+    "f_ywd": r"f_{ywd}",
+    "V_Rd": r"V_{Rd}",
+    "V_Ed": r"V_{Ed}",
+    "γ_M": r"\gamma_{M}",
+    "l_bd": r"l_{bd}",
+    "l_lap": r"l_{lap}",
+    "f_bod": r"f_{bod}",
+    "f_bok": r"f_{bok}",
+    "c_min": r"c_{min}",
+    "t_j": r"t_{j}",
+    "M_Ed": r"M_{Ed}",
+    "f_pd": r"f_{pd}",
+    "E_p": r"E_{p}",
+    "M_Rd": r"M_{Rd}",
+    "M_0": r"M_{0}",
+    "σ_u": r"\sigma_{u}",
+    "g_p": r"g_{p}",
+    "g_c": r"g_{c}",
+    "g_f": r"g_{f}",
+    "q_a": r"q_{a}",
+    "l_p": r"l_{p}",
+    "g_j": r"g_{j}",
+    "m_1": r"m_{1}",
+    "m_2": r"m_{2}",
+    "m_3": r"m_{3}",
+    "M_3": r"M_{3}",
+    "g_fd": r"g_{fd}",
+    "l_u": r"l_{u}",
+    "a_c": r"a_{c}",
+    "D_1": r"D_{1}",
+    "D_2": r"D_{2}",
+    "s_min": r"s_{min}",
+    "s_1": r"s_{1}",
+    "a_2": r"a_{2}",
+    "f_d1": r"f_{d1}",
+    "α_t": r"\alpha_{t}",
+    "e_l": r"e_{l}",
+    "K_E": r"K_{E}",
+    "N_Rd": r"N_{Rd}",
+    "t_Fr": r"t_{Fr}",
+    "e_θ": r"e_{\theta}",
+    "θ_1": r"\theta_{1}",
+    "θ_2": r"\theta_{2}",
+    "n_w": r"n_{w}",
+    "d_w": r"d_{w}",
+    "n_v": r"n_{v}",
+    "b_v": r"b_{v}",
 }
 
 MASONRY = {
@@ -2976,6 +3067,264 @@ MASONRY = {
             r"r_o = \frac{b_o}{l_w} \le r_{max}",
             r"u = \max\left(\frac{r_o}{r_{max}}, \frac{b_{4min}}{b_4}, \frac{b_{5min}}{b_5}\right)",
             r"A_v = \frac{\pi d_v^2}{4} \max\left(1, \frac{t}{340}\right)",
+        ],
+    },
+    "mechanical/J-1204": {
+        "group": "masonry-india",
+        "slug": "j-1204-mortar-mix-grades-india",
+        "featured_case": "J-1204-V1",
+        "guidance": (
+            "A mortar should not be stronger than the bricks need: more cement brings cracks and little "
+            "extra strength of the wall. Mixes with lime hold water better and seal the joints against "
+            "rain."
+        ),
+        "formulas_latex": [
+            r"V_s = V \frac{n_s}{n_c + n_l + n_p + n_m + n_s}",
+        ],
+    },
+    "mechanical/J-1311": {
+        "group": "masonry-eurocode",
+        "slug": "j-1311-sway-second-order-eurocode",
+        "featured_case": "J-1311-V1",
+        "guidance": (
+            "Add the force from the lean to the wind before you check the shear walls. When the check "
+            "fails, one longer wall helps far more than several short ones, because the stiffness grows "
+            "with the cube of the length."
+        ),
+        "formulas_latex": [
+            r"\nu = \frac{1}{100 \sqrt{h_{tot}}}, \quad h_{tot} \text{ in m}",
+            r"\alpha_n = h_{tot} \sqrt{\frac{N_{Ed}}{EI_s}}",
+            r"\alpha_{lim} = 0.2 + 0.1 n \le 0.6",
+            r"H_\nu = \nu N_{Ed}",
+        ],
+    },
+    "mechanical/J-2412": {
+        "group": "masonry-eurocode",
+        "slug": "j-2412-chases-recesses-eurocode",
+        "featured_case": "J-2412-V1",
+        "guidance": (
+            "Upright chases are far better than level ones: a level cut takes away part of the section "
+            "over its full length and moves the load off centre. In walls up to 115 mm a level chase "
+            "always needs a calculation."
+        ),
+        "formulas_latex": [
+            r"t_r = t - t_{ch}",
+            r"t_{ch} \le t_{max}, \quad b_{ch} \le b_{max}",
+            r"b_{max} = \frac{t - t_{ch}}{2} \text{ (horizontal)}",
+            r"b_{tot} \le 0.13 L",
+        ],
+    },
+    "mechanical/J-2413": {
+        "group": "masonry-eurocode",
+        "slug": "j-2413-stability-core-eccentricity-eurocode",
+        "featured_case": "J-2413-V1",
+        "guidance": (
+            "Check the core at its foot with the total eccentricity in the direction of the bending. When "
+            "the factor is above about 1.2, a wider footing helps more than a stronger wall."
+        ),
+        "formulas_latex": [
+            r"e_t = \xi \left(\frac{M_d}{N_{Ed}} + e_c\right)",
+            r"\xi = \frac{k_r}{k_r - 0.5\, h_{tot} Q_d}",
+            r"e_c = \frac{Q_d}{N_{Ed}} \cdot 4.5\, d_c \left(\frac{h_{tot}}{100\, d_c}\right)^2",
+        ],
+    },
+    "mechanical/J-2502": {
+        "group": "masonry-india",
+        "slug": "j-2502-cavity-faced-wall-india",
+        "featured_case": "J-2502-V1",
+        "guidance": (
+            "The outer leaf stiffens the inner one, but it does not share its load. For a floor that "
+            "rests on the inner leaf the method with the leaf alone nearly always gives the higher load, "
+            "unless the wall is very slender."
+        ),
+        "formulas_latex": [
+            r"w_a = F_c A, \quad A = t_1 + t_2 \text{ or } t_1 \text{ alone}",
+            r"t_{ef} = \tfrac{2}{3}(t_1 + t_2) \text{ (cavity)}, \quad t_{ef} = t_1 + t_2 \text{ (faced)}",
+            r"F_c = f_b k_s k_a k_p \text{ for } e \le \frac{t_{ef}}{24}",
+            r"F_c = \frac{1.25 f_b k_s k_a k_p}{1 + 6 e/t_{ef}} \text{ above}",
+        ],
+    },
+    "mechanical/J-2506": {
+        "group": "masonry-india",
+        "slug": "j-2506-basement-wall-thickness-india",
+        "featured_case": "J-2506-V1",
+        "guidance": (
+            "The weight of the house holds a basement wall upright. Do not fill the ground against it "
+            "before the floor above and the walls on it are built."
+        ),
+        "formulas_latex": [
+            r"400\ \text{mm}: \; h_{max} = 2.50\ \text{m for } w_d > 50\ \text{kN/m, else } 2.00\ \text{m}",
+            r"300\ \text{mm}: \; h_{max} = 1.75\ \text{m for } w_d > 50\ \text{kN/m, else } 1.40\ \text{m}",
+        ],
+    },
+    "mechanical/J-2507": {
+        "group": "masonry-india",
+        "slug": "j-2507-brick-corbel-india",
+        "featured_case": "J-2507-V1",
+        "guidance": (
+            "Four times the corbel load stands for the bending that the load beside the wall brings. "
+            "Header courses hold a corbel better than stretchers, since more of each brick stays in the "
+            "wall."
+        ),
+        "formulas_latex": [
+            r"a_1 = \frac{a}{n} \le \min\left(\frac{h_u}{2}, \frac{l_b}{2}\right)",
+            r"a \le \frac{t}{3}",
+            r"f = \frac{w + 4 w_c}{t} \le F_c",
+            r"w_c \le \frac{w}{2}",
+        ],
+    },
+    "mechanical/J-3402": {
+        "group": "masonry-reinforced",
+        "slug": "j-3402-reinforced-span-limits-eurocode",
+        "featured_case": "J-3402-V1",
+        "guidance": (
+            "Start a design here: the depth from these limits is often larger than the one that the "
+            "strength needs. The flange width goes into mechanical/J-3401."
+        ),
+        "formulas_latex": [
+            r"\frac{l_{ef}}{d} \le r_{max}",
+            r"l_r \le \min\left(60 b_c, \frac{250 b_c^2}{d}\right)",
+            r"l_r \le \min\left(25 b_c, \frac{100 b_c^2}{d}\right) \text{ (cantilever)}",
+            r"b_{ef} = \min\left(t_r + 12 t_f, l_{r1}, \frac{h}{3}\right) \text{ (T)}",
+            r"b_{ef} = \min\left(t_r + 6 t_f, \frac{l_{r1}}{2}, \frac{h}{6}\right) \text{ (L)}",
+        ],
+    },
+    "mechanical/J-3404": {
+        "group": "masonry-reinforced",
+        "slug": "j-3404-deep-beam-shear-eurocode",
+        "featured_case": "J-3404-V1",
+        "guidance": (
+            "Bending governs most deep beams over openings. Shear matters for short, heavily loaded "
+            "openings, and links in the joints beside the supports are the usual answer."
+        ),
+        "formulas_latex": [
+            r"l_{ef} = 1.15\, l_{cl}",
+            r"z = \min(0.7 l_{ef}, 0.4 h + 0.2 l_{ef}), \quad d = 1.3 z",
+            r"V_{Rd1} = f_{vd} b d",
+            r"V_{Rd2} = 0.9 d \frac{A_{sw}}{s} f_{ywd} (1 + \cot\alpha) \sin\alpha",
+            r"V_{Rd} = V_{Rd1} + V_{Rd2} \le 0.25 f_d b d",
+        ],
+    },
+    "mechanical/J-3405": {
+        "group": "masonry-reinforced",
+        "slug": "j-3405-bar-anchorage-lap-eurocode",
+        "featured_case": "J-3405-V1",
+        "guidance": (
+            "Ribbed bars in infill that the units enclose have up to three times the bond of the same "
+            "bars in an open joint. Stagger the laps, so that fewer than 30 % of the bars are lapped at "
+            "one place."
+        ),
+        "formulas_latex": [
+            r"f_{bod} = \frac{f_{bok}}{\gamma_M}",
+            r"l_b = \frac{\varphi}{4} \frac{f_{yd}}{f_{bod}}",
+            r"0.7\, l_b \text{ for a bend or hook in tension}",
+            r"l_{bd} = r_A l_b \ge \max(0.3 l_b, 10 \varphi, 100\ \text{mm})",
+            r"l_{lap} = l_b, \; 1.4\, l_b \text{ or } 2\, l_b",
+        ],
+    },
+    "mechanical/J-3406": {
+        "group": "masonry-reinforced",
+        "slug": "j-3406-prestressed-masonry-bending-eurocode",
+        "featured_case": "J-3406-V1",
+        "guidance": (
+            "Keep the moment in use below the decompression moment, so that the wall stays closed. The "
+            "moment at failure is then rarely the problem."
+        ),
+        "formulas_latex": [
+            r"f_d b x = A_p \sigma_u + N_{Ed}",
+            r"M_{Rd} = A_p \sigma_u \left(d - \frac{h}{2}\right) + f_d b x \frac{h - x}{2}",
+            r"\sigma_u = \sigma_p + E_p \varepsilon_{mu} \frac{d - x}{x} \le f_{pd} \text{ (bonded)}",
+            r"\sigma_u = \sigma_p \text{ (unbonded)}",
+            r"M_0 = (P + N_{Ed}) \frac{h}{6} + P \left(d - \frac{h}{2}\right)",
+        ],
+    },
+    "mechanical/J-3707": {
+        "group": "masonry-india",
+        "slug": "j-3707-brick-panel-floor-india",
+        "featured_case": "J-3707-V1",
+        "guidance": (
+            "Stage II often governs the panel, because the wet concrete adds weight but no strength. Do "
+            "not take the props away before the concrete has reached its strength."
+        ),
+        "formulas_latex": [
+            r"m_1 = 1.5 g_p \frac{l_p^2}{8}",
+            r"m_2 = (g_p + g_c + q_a) \frac{l_p^2}{8}, \quad q_a = \frac{q}{2}",
+            r"m_3 = (g_p + g_c + g_f + q) \frac{l_p^2}{8}",
+            r"M_1 = 1.5 g_j \frac{L^2}{8}",
+            r"M_2 = \left(g_j + s (g_p + g_c + q_a)\right) \frac{(L/3)^2}{8}",
+            r"M_3 = \left(g_j + s (g_p + g_c + g_f + q)\right) \frac{L^2}{8}",
+        ],
+    },
+    "mechanical/J-4204": {
+        "group": "masonry-india",
+        "slug": "j-4204-low-strength-masonry-india",
+        "featured_case": "J-4204-V1",
+        "guidance": (
+            "Bands at lintel and roof level help such a building more than anything else, because they "
+            "tie the walls together. Cement mortar 1:6 instead of mud often allows one more storey in "
+            "stone."
+        ),
+        "formulas_latex": [
+            r"\frac{b_o}{l} \le r_{max}",
+            r"t \ge \max\left(\frac{l}{16}, l_u \text{ or } 1.5\, l_u\right) \text{ (brick)}",
+            r"t \le 450\ \text{mm}, \; l \le 5\ \text{m (stone)}",
+            r"A_v = \frac{\pi d_v^2}{4} \max\left(1, \frac{t}{350\ \text{mm}}\right)",
+        ],
+    },
+    "mechanical/J-4205": {
+        "group": "masonry-india",
+        "slug": "j-4205-earthen-house-limits-india",
+        "featured_case": "J-4205-V1",
+        "guidance": (
+            "A small, square plan with short walls and few openings is the best protection. Buttresses at "
+            "the corners and at mid-length let a wall be longer."
+        ),
+        "formulas_latex": [
+            r"L \le \min\left(10 t, \frac{64 t^2}{h}\right)",
+            r"h \le 8 t",
+            r"\frac{b_o}{L} \le r_{max}",
+            r"b_f = t, \; 1.5 t \text{ or } 2 t",
+        ],
+    },
+    "mechanical/J-4206": {
+        "group": "masonry-india",
+        "slug": "j-4206-seismic-separation-gap-india",
+        "featured_case": "J-4206-V1",
+        "guidance": (
+            "Keep the gap clean while you build: mortar and boards left in it carry the blow from one "
+            "house to the other. A gap also splits an L-shaped house into simple parts."
+        ),
+        "formulas_latex": [
+            r"s_1 = k \frac{A_h}{0.12}, \quad k = 15, 20 \text{ or } 30\ \text{mm}",
+            r"s_{min} = \max(n s_1, 25\ \text{mm}, D_1 + D_2)",
+        ],
+    },
+    "mechanical/J-4302": {
+        "group": "masonry-eurocode",
+        "slug": "j-4302-masonry-fire-residual-section",
+        "featured_case": "J-4302-V1",
+        "guidance": (
+            "Bowing towards the fire governs tall thin walls, because it grows with the square of the "
+            "height. A thicker wall helps twice: more section stays cold, and it bows less."
+        ),
+        "formulas_latex": [
+            r"N_{Rd} = \Phi f_{d1} (A_1 + c A_2)",
+            r"e_\theta = \frac{h_{ef}^2 \alpha_t (\theta_2 - 20)}{8 t_{Fr}} \le \frac{h_{ef}}{20} \text{ (one side)}",
+            r"e_{mk} = e_l + \frac{h_{ef}}{450} + e_\theta \ge 0.05 t_{Fr}",
+            r"\Phi = \left(1 - \frac{2 e_{mk}}{t_{Fr}}\right) e^{-u^2/2}",
+            r"u = \frac{h_{ef}/(t_{Fr} \sqrt{K_E}) - 0.063}{0.73 - 1.17 e_{mk}/t_{Fr}}",
+        ],
+    },
+    "mechanical/J-4413": {
+        "group": "masonry-india",
+        "slug": "j-4413-seismic-belts-retrofit-india",
+        "featured_case": "J-4413-V1",
+        "guidance": (
+            "Fix the mesh to the raked wall with nails or through ties and cover it with cement mortar "
+            "1:3. Start with the belt above the lintels: it does most of the work."
+        ),
+        "formulas_latex": [
+            r"A_b = n_w \frac{\pi d_w^2}{4}",
         ],
     },
 }

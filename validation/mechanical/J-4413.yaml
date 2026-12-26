@@ -1,0 +1,189 @@
+calculation: mechanical/J-4413
+cases:
+- id: J-4413-V1
+  title: Two storeys in zone IV, wall of 6 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 13935:2009, Tables 6 and 7
+  inputs:
+    zone: IV
+    wall_length: 6 m
+    storeys: 2
+    storey: 1
+  expect:
+    no_warnings: true
+    results:
+      wires:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wire_diameter:
+        value: 3.25
+        unit: mm
+        rel_tol: 1.0e-06
+      belt_height:
+        value: 280.0
+        unit: mm
+        rel_tol: 1.0e-06
+      belt_steel:
+        value: 82.957681
+        unit: mm**2
+        rel_tol: 1.0e-06
+      faces:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_bar:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      corner_wires:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_width:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4413-c4
+  title: One storey in zone III, short wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 13935:2009, Tables 6 and 7
+  inputs:
+    zone: III
+    wall_length: 4 m
+    storeys: 1
+    storey: 1
+  expect:
+    no_warnings: true
+    results:
+      wires:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wire_diameter:
+        value: 2.34
+        unit: mm
+        rel_tol: 1.0e-06
+      belt_height:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      belt_steel:
+        value: 38.7047357
+        unit: mm**2
+        rel_tol: 1.0e-06
+      faces:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_bar:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      corner_wires:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      corner_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-4413-e3
+  title: School of three storeys in zone IV, middle storey
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 13935:2009, Tables 6 and 7
+  inputs:
+    zone: IV
+    importance: '1.5'
+    wall_length: 7.5 m
+    storeys: 3
+    storey: 2
+  expect:
+    no_warnings: true
+    results:
+      wires:
+        value: 23.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wire_diameter:
+        value: 3.25
+        unit: mm
+        rel_tol: 1.0e-06
+      belt_height:
+        value: 580.0
+        unit: mm
+        rel_tol: 1.0e-06
+      belt_steel:
+        value: 190.802666
+        unit: mm**2
+        rel_tol: 1.0e-06
+      faces:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_bar:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+      corner_wires:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_width:
+        value: 650.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4413-b
+  title: House in zone II, wall of just 5 m
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of IS 13935:2009, Tables 6 and 7
+  inputs:
+    zone: II
+    wall_length: 5 m
+    storeys: 3
+    storey: 1
+  expect:
+    no_warnings: true
+    results:
+      wires:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wire_diameter:
+        value: 2.03
+        unit: mm
+        rel_tol: 1.0e-06
+      belt_height:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      belt_steel:
+        value: 29.1289256
+        unit: mm**2
+        rel_tol: 1.0e-06
+      faces:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_bar:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      corner_wires:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      corner_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-4413-long
+  title: Wall of 9 m
+  kind: reject
+  source: ''
+  inputs:
+    zone: III
+    wall_length: 9 m
+    storeys: 1
+    storey: 1
+  expect_error: out_of_scope

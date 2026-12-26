@@ -619,3 +619,63 @@ def test_wall_building_category_follows_is_4326():
     wall = dict(storey=1, wall_length="5 m", wall_thickness="230 mm")
     for zone, storeys, category in (("II", 1, 2), ("III", 1, 3), ("IV", 2, 4), ("V", 1, 5)):
         assert _run("J-4203", zone=zone, storeys=storeys, **wall)["category"] == category
+
+
+def test_chase_depth_limits_grow_with_the_wall():
+    depths = []
+    for wall in (150, 200, 250, 350):
+        out = _run("J-2412", chase="horizontal", wall_thickness=f"{wall} mm", depth="5 mm", width="30 mm")
+        depths.append(out["max_depth"])
+    assert depths == [0.0, 10.0, 15.0, 20.0]
+
+
+def test_stiff_foundation_leaves_only_the_bending_of_the_core():
+    out = _run(
+        "J-2413",
+        moment="1000 kN*m",
+        core_load="2000 kN",
+        building_load="8000 kN",
+        total_height="12 m",
+        core_depth="5 m",
+        rotation_stiffness="1e12 kN*m/rad",
+    )
+    assert out["magnification"] == pytest.approx(1.0, abs=1e-6)
+    assert out["eccentricity"] == pytest.approx(out["first_order"] + out["additional"], rel=1e-6)
+
+
+def test_bonded_tendon_gives_no_less_than_an_unbonded_one():
+    section = dict(
+        moment="10 kN*m",
+        width="1000 mm",
+        height="300 mm",
+        tendon_depth="200 mm",
+        tendon_area="300 mm**2",
+        prestress="600 MPa",
+        tendon_strength="1300 MPa",
+        strength="6 MPa",
+        unit_group="group_1",
+    )
+    loose = _run("J-3406", **section)
+    grouted = _run("J-3406", bonded="yes", tendon_modulus="195 GPa", **section)
+    assert grouted["tendon_stress"] > loose["tendon_stress"]
+    assert grouted["moment_resistance"] > loose["moment_resistance"]
+
+
+def test_fire_section_with_no_heat_is_the_cold_wall():
+    out = _run(
+        "J-4302",
+        exposure="all_round",
+        load="100 kN",
+        thickness="300 mm",
+        width="400 mm",
+        depth_dead="0 mm",
+        depth_warm="0 mm",
+        strength="5 MPa",
+        warm_factor=0.5,
+        material="clay",
+        effective_height="2.7 m",
+        expansion="6e-6 1/K",
+    )
+    assert out["warm_area"] == pytest.approx(0.0, abs=1e-9)
+    assert out["cold_area"] == pytest.approx(120000.0)
+    assert out["bowing"] == 0.0

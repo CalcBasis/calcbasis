@@ -1037,3 +1037,52 @@ BED_STRENGTH = positive(
 TOOTHED_STRENGTH = positive(
     "toothed_strength", "Design bending tensile strength along the toothed joints, from J-1005.", "MPa", "f_tm2"
 )
+
+
+# ---- fire, and Indian rules for low strength, earthen and existing masonry ----
+en1996_fire = _read(
+    "EN 1996-1-2:2005, Design of masonry structures, Part 1-2: Structural fire design",
+    _CEN,
+    2005,
+    _EC_COPY + "1.2.2005.pdf",
+)
+is13828 = _read(
+    "IS 13828:1993, Improving earthquake resistance of low strength masonry buildings, Guidelines, with Amendments 1 to 3",
+    _BIS,
+    1993,
+    _IS_COPY + "is.13828.1993.pdf",
+)
+is13827 = _read(
+    "IS 13827:1993, Improving earthquake resistance of earthen buildings, Guidelines, with Amendments 1 and 2",
+    _BIS,
+    1993,
+    "https://archive.org/details/gov.in.is.13827.1993",
+)
+is13935 = _read(
+    "IS 13935:2009, Seismic evaluation, repair and strengthening of masonry buildings, Guidelines",
+    _BIS,
+    2009,
+    _IS_COPY + "is.13935.2009.pdf",
+)
+is14142 = _read(
+    "IS 14142:1994, Design and construction of floors and roofs with prefabricated brick panel, Code of practice",
+    _BIS,
+    1994,
+    "https://archive.org/details/gov.in.is.14142.1994",
+)
+IS_ZONE = Param(
+    "zone",
+    "Seismic zone in the map of IS 1893 (Part 1).",
+    kind="choice",
+    choices=("II", "III", "IV", "V"),
+)
+IS_IMPORTANCE = Param(
+    "importance",
+    "Importance factor of the building: 1.5 for schools, hospitals, halls and other vital buildings.",
+    kind="choice",
+    choices=("1.0", "1.5"),
+    required=False,
+    default="1.0",
+    default_reason="ordinary building",
+)
+IS_CATEGORY = {"1.0": {"II": "B", "III": "C", "IV": "D", "V": "E"}, "1.5": {"II": "C", "III": "D", "IV": "E", "V": "E"}}
