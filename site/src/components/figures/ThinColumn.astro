@@ -1,0 +1,22 @@
+---
+/** Thin column in compression. Slots: P, M, L, x0. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 280" role="img" aria-label="Left, a column with hinged ends that bows sideways under a load. Right, its section, a lipped channel, with its centroid and its shear centre.">
+  <Defs />
+  <rect x="92" y="56" width="20" height="164" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M97 56 V220" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M102 56 Q144 138 102 220" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="7 4" />
+  <line x1="102" y1="8" x2="102" y2="52" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="102" y1="268" x2="102" y2="224" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.M && <><path d="M124.5 43 A26 26 0 0 0 79.5 43" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M124.5 233 A26 26 0 0 1 79.5 233" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.L && <><path d="M84 56 H50 M84 220 H50" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="60" y1="57" x2="60" y2="219" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M376 104 V84 Q376 76 368 76 H308 Q300 76 300 84 V192 Q300 200 308 200 H368 Q376 200 376 192 V172" fill="none" stroke="#14232b" stroke-width="8" stroke-linecap="square" stroke-linejoin="round" /><path d="M376 104 V84 Q376 76 368 76 H308 Q300 76 300 84 V192 Q300 200 308 200 H368 Q376 200 376 192 V172" fill="none" stroke="#dfe5e7" stroke-width="5" stroke-linecap="square" stroke-linejoin="round" />
+  {l.x0 && <><path d="M240 138 H404 M326 60 V222" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="10 4 2 4" /><circle cx="326" cy="138" r="4" fill="#14232b" stroke="#14232b" stroke-width="1" /><circle cx="262" cy="138" r="4" fill="#ffffff" stroke="#14232b" stroke-width="1.8" /><path d="M262 146 V244 M326 222 V244" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="263" y1="236" x2="325" y2="236" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><g class="note"><text x="412" y="142" text-anchor="middle">x</text></g><g class="note"><text x="326" y="54" text-anchor="middle">y</text></g></>}
+  <g class="sym halo"><Sym s={l.L} x={52} y={142} anchor="end" /><Sym s={l.x0} x={294} y={230} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={112} y={20} /><Sym s={l.M} x={134} y={46} /></g>
+  <g class="note"><text x="400" y="244" text-anchor="middle">section</text></g>
+</svg>

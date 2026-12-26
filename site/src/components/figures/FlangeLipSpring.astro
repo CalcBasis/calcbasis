@@ -1,0 +1,22 @@
+---
+/** Flange with a lip that is held like a spring. Slots: bp, t, K, As, tr, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Left, a channel section whose upper flange is held by the web. Right, the lip with the outer part of the flange works as a strut on a spring.">
+  <Defs />
+  <path d="M190 86 V58 Q190 50 182 50 H68 Q60 50 60 58 V182 Q60 190 68 190 H182 Q190 190 190 182 V154" fill="none" stroke="#14232b" stroke-width="9" stroke-linecap="square" stroke-linejoin="round" /><path d="M190 86 V58 Q190 50 182 50 H68 Q60 50 60 58 V182 Q60 190 68 190 H182 Q190 190 190 182 V154" fill="none" stroke="#dfe5e7" stroke-width="6" stroke-linecap="square" stroke-linejoin="round" />
+  <path d="M136 50 H190 V86" fill="none" stroke="#2f6f8f" stroke-width="8" />
+  <path d="M64 44 V16 M190 44 V16" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="66" y1="24" x2="188" y2="24" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.d && <><path d="M196 46 H224 M196 88 H224" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="214" y1="48" x2="214" y2="86" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="100" y1="84" x2="100" y2="57" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.hw && <><line x1="80" y1="56" x2="80" y2="184" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M320 80 H388 V120" fill="none" stroke="#2f6f8f" stroke-width="9" />
+  <path d="M354 90 v10 l-9 5 l18 8 l-18 8 l18 8 l-18 8 l9 5 v12" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M330 160 H378" fill="none" stroke="#14232b" stroke-width="2" /><rect x="330" y="160" width="48" height="8" fill="url(#hatch)" />
+  <g class="sym halo"><Sym s={l.bp} x={127} y={18} anchor="middle" /><Sym s={l.d} x={220} y={72} /><Sym s={l.t} x={106} y={84} /><Sym s={l.hw} x={86} y={126} /><Sym s={l.K} x={374} y={144} /><Sym s={l.As} x={330} y={64} /></g>
+  <g class="note"><text x="354" y="192" text-anchor="middle">strut on a spring</text></g>
+</svg>

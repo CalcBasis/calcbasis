@@ -1,0 +1,18 @@
+---
+/** Lipped channel of thin steel. Slots: h (web), b (flange), c (lip), t, r (bend), A. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 250" role="img" aria-label="The cross-section of a lipped channel bent from thin sheet, with its depth, flange width and lip length.">
+  <Defs />
+  <path d="M250 80 V54 Q250 40 236 40 H164 Q150 40 150 54 V186 Q150 200 164 200 H236 Q250 200 250 186 V160" fill="none" stroke="#14232b" stroke-width="11" stroke-linecap="square" stroke-linejoin="round" /><path d="M250 80 V54 Q250 40 236 40 H164 Q150 40 150 54 V186 Q150 200 164 200 H236 Q250 200 250 186 V160" fill="none" stroke="#dfe5e7" stroke-width="8" stroke-linecap="square" stroke-linejoin="round" />
+  {l.h && <><path d="M144 34 H106 M144 206 H106" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="114" y1="36" x2="114" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M144 212 V240 M256 212 V240" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="146" y1="232" x2="254" y2="232" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.c && <><path d="M262 34 H300 M262 80 H300" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="290" y1="36" x2="290" y2="78" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="200" y1="72" x2="200" y2="47" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="200" y1="14" x2="200" y2="33" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.r && <><line x1="196" y1="96" x2="161" y2="52" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.h} x={106} y={126} anchor="end" /><Sym s={l.b} x={200} y={226} anchor="middle" /><Sym s={l.c} x={298} y={62} /><Sym s={l.t} x={207} y={68} /><Sym s={l.r} x={200} y={108} /><Sym s={l.A} x={176} y={150} /></g>
+</svg>

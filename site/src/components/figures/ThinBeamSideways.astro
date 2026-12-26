@@ -1,0 +1,24 @@
+---
+/** Thin beam that turns sideways. Slots: M, L, d, V, ea. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Left, a beam from the side with moments at its ends, held sideways at two points. Right, its section before and after it has moved sideways and twisted.">
+  <Defs />
+  <rect x="60" y="70" width="190" height="62" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M60 76 H250 M60 126 H250" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M43 130.4 A34 34 0 0 1 43 71.6" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M267 130.4 A34 34 0 0 0 267 71.6" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M68 76 l12 12 M80 76 l-12 12" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <path d="M230 76 l12 12 M242 76 l-12 12" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <path d="M74 138 V184 M236 138 V184" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="75" y1="176" x2="235" y2="176" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M384 88 V76 Q384 70 378 70 H342 Q336 70 336 76 V154 Q336 160 342 160 H378 Q384 160 384 154 V142" fill="none" stroke="#9aa7ad" stroke-width="4" />
+  <g transform="translate(20 -4) rotate(12 336 160)"><path d="M384 88 V76 Q384 70 378 70 H342 Q336 70 336 76 V154 Q336 160 342 160 H378 Q384 160 384 154 V142" fill="none" stroke="#b93a0a" stroke-width="4" /></g>
+  {l.d && <><path d="M330 70 H302 M330 160 H302" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="310" y1="71" x2="310" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={155} y={170} anchor="middle" /><Sym s={l.d} x={304} y={120} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.M} x={14} y={72} anchor="middle" /></g>
+  <g class="note"><text x="155" y="212" text-anchor="middle">from the side</text><text x="368" y="212" text-anchor="middle">at midspan</text></g>
+</svg>

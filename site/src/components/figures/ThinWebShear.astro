@@ -1,0 +1,26 @@
+---
+/** Thin web in shear. Slots: V, h, a, t, dh, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Left, a beam from the side with shear forces that push one end up and the other down. The web ripples along a diagonal. Right, the section.">
+  <Defs />
+  <rect x="60" y="60" width="220" height="110" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M60 68 H280 M60 162 H280" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.a && <><rect x="92" y="68" width="7" height="94" fill="#2f6f8f" stroke="#14232b" stroke-width="1" /><rect x="241" y="68" width="7" height="94" fill="#2f6f8f" stroke="#14232b" stroke-width="1" /><path d="M99 164 V212 M241 164 V212" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="100" y1="204" x2="240" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M116 154 Q128 112 168 76" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="7 4" />
+  <path d="M146 154 Q158 112 198 76" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="7 4" />
+  <path d="M176 154 Q188 112 228 76" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="7 4" />
+  {l.dh && <><circle cx="170" cy="115" r="16" fill="#ffffff" stroke="#14232b" stroke-width="1.8" /><line x1="206" y1="115" x2="188" y2="115" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <line x1="44" y1="164" x2="44" y2="72" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="296" y1="72" x2="296" y2="164" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M412 84 V72 Q412 64 404 64 H368 Q360 64 360 72 V158 Q360 166 368 166 H404 Q412 166 412 158 V146" fill="none" stroke="#14232b" stroke-width="8" stroke-linecap="square" stroke-linejoin="round" /><path d="M412 84 V72 Q412 64 404 64 H368 Q360 64 360 72 V158 Q360 166 368 166 H404 Q412 166 412 158 V146" fill="none" stroke="#dfe5e7" stroke-width="5" stroke-linecap="square" stroke-linejoin="round" />
+  <path d="M354 72 H326 M354 158 H326" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="3 2" />
+  <line x1="334" y1="73" x2="334" y2="157" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="394" y1="115" x2="366" y2="115" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.a} x={170} y={198} anchor="middle" /><Sym s={l.dh} x={210} y={120} /><Sym s={l.h} x={326} y={120} anchor="end" /><Sym s={l.t} x={398} y={120} /></g>
+  <g class="sym load halo"><Sym s={l.V} x={44} y={50} anchor="middle" /></g>
+  <g class="note"><text x="388" y="204" text-anchor="middle">section</text></g>
+</svg>

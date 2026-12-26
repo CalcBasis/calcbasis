@@ -1,0 +1,19 @@
+---
+/** Three ways in which a thin section buckles. Slots: l (local), d (distortional), e (global), P, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 250" role="img" aria-label="The same thin channel three times. First the walls ripple between the corners, then the flange turns with its lip, then the whole section moves and twists.">
+  <Defs />
+  <path d="M100 82 V66 Q100 60 94 60 H52 Q46 60 46 66 V164 Q46 170 52 170 H94 Q100 170 100 164 V148" fill="none" stroke="#9aa7ad" stroke-width="3" />
+  <path d="M100 82 V60 Q73 74 46 60 Q31 78 46 97 Q61 115 46 134 Q34 152 46 170 H100 V148" fill="none" stroke="#b93a0a" stroke-width="2.8" />
+  <path d="M240 82 V66 Q240 60 234 60 H192 Q186 60 186 66 V164 Q186 170 192 170 H234 Q240 170 240 164 V148" fill="none" stroke="#9aa7ad" stroke-width="3" />
+  <path d="M250 66 L238 43 Q212 54 186 60 Q176 100 186 170 H240 V148" fill="none" stroke="#b93a0a" stroke-width="2.8" />
+  <path d="M370 82 V66 Q370 60 364 60 H322 Q316 60 316 66 V164 Q316 170 322 170 H364 Q370 170 370 164 V148" fill="none" stroke="#9aa7ad" stroke-width="3" />
+  <g transform="translate(18 -6) rotate(14 336 115)"><path d="M370 82 V66 Q370 60 364 60 H322 Q316 60 316 66 V164 Q316 170 322 170 H364 Q370 170 370 164 V148" fill="none" stroke="#b93a0a" stroke-width="2.8" /></g>
+  <g class="sym halo"><Sym s={l.Py} x={214} y={24} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.l} x={74} y={226} anchor="middle" /><Sym s={l.d} x={214} y={226} anchor="middle" /><Sym s={l.e} x={356} y={226} anchor="middle" /></g>
+  <g class="note"><text x="74" y="200" text-anchor="middle">local</text><text x="214" y="200" text-anchor="middle">distortional</text><text x="356" y="200" text-anchor="middle">global</text></g>
+</svg>

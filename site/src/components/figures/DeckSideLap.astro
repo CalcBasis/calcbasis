@@ -1,0 +1,26 @@
+---
+/** Side lap of two deck panels. Slots: s, P, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 462 230" role="img" aria-label="Left, a cut through the edges of two deck panels that lap over each other. Right, the lap from above with a row of connections.">
+  <Defs />
+  <path d="M20 146 H40 L62 90 H100 L122 146 H176" fill="none" stroke="#14232b" stroke-width="8" stroke-linecap="square" stroke-linejoin="round" /><path d="M20 146 H40 L62 90 H100 L122 146 H176" fill="none" stroke="#dfe5e7" stroke-width="5" stroke-linecap="square" stroke-linejoin="round" />
+  <path d="M150 136 H182 L204 80 H242 L264 136 H280" fill="none" stroke="#14232b" stroke-width="8" stroke-linecap="square" stroke-linejoin="round" /><path d="M150 136 H182 L204 80 H242 L264 136 H280" fill="none" stroke="#dfe5e7" stroke-width="5" stroke-linecap="square" stroke-linejoin="round" />
+  <path d="M163 126 V158" fill="none" stroke="#b93a0a" stroke-width="5" />
+  <line x1="82" y1="62" x2="82" y2="85" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <rect x="320" y="40" width="54" height="150" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="374" y="40" width="54" height="150" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="374" cy="62" r="4.5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="374" cy="98" r="4.5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="374" cy="134" r="4.5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="374" cy="170" r="4.5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <path d="M382 98 H440 M382 134 H440" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="434" y1="99" x2="434" y2="133" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.P && <><line x1="334" y1="150" x2="334" y2="80" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="398" y1="150" x2="398" y2="184" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.t} x={88} y={68} /><Sym s={l.s} x={442} y={122} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={340} y={28} anchor="middle" /></g>
+  <g class="note"><text x="150" y="190" text-anchor="middle">cut across</text><text x="374" y="214" text-anchor="middle">from above</text></g>
+</svg>

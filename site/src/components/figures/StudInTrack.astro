@@ -1,0 +1,29 @@
+---
+/** Head of a wall stud in a track. Slots: e, bt, tt, R, D, S, w. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 444 270" role="img" aria-label="Left, a cut through the head of a wall. A track under the floor holds the top of the stud between its flanges, with a gap above the stud. Right, the wall from the front.">
+  <Defs />
+  <rect x="30" y="24" width="170" height="18" fill="#d9d5cb" stroke="#14232b" stroke-width="2" />
+  <path d="M62 120 V50 H168 V120" fill="none" stroke="#14232b" stroke-width="7" stroke-linecap="square" stroke-linejoin="round" /><path d="M62 120 V50 H168 V120" fill="none" stroke="#dfe5e7" stroke-width="4" stroke-linecap="square" stroke-linejoin="round" />
+  <rect x="68" y="72" width="94" height="150" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M75 72 V222 M155 72 V222" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="222" y1="96" x2="176" y2="96" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M66 72 H20 M56 50 H20" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.e && <><line x1="30" y1="51" x2="30" y2="71" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.tt && <><line x1="196" y1="132" x2="174" y2="112" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M174 72 H238 M174 123 H238" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="230" y1="73" x2="230" y2="122" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="268" y="24" width="170" height="18" fill="#d9d5cb" stroke="#14232b" stroke-width="2" />
+  <rect x="268" y="44" width="170" height="38" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="289" y="54" width="22" height="168" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="393" y="54" width="22" height="168" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M268 44 H438 V82 H268 Z" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M300 60 V250 M404 60 V250" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 4" />
+  <line x1="301" y1="242" x2="403" y2="242" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.e} x={22} y={66} anchor="end" /><Sym s={l.tt} x={200} y={142} /><Sym s={l.D} x={238} y={104} /><Sym s={l.S} x={352} y={236} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.R} x={206} y={86} anchor="middle" /></g>
+  <g class="note"><text x="116" y="248" text-anchor="middle">cut</text></g>
+</svg>

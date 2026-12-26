@@ -1,0 +1,17 @@
+---
+/** Corner bent from flat sheet. Slots: r, t, th. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 240" role="img" aria-label="A flat sheet that is bent around a round tool. The corner is shaded because the steel there has been stretched and pressed.">
+  <Defs />
+  <path d="M70 190 H200 Q240 190 240 150 V40" fill="none" stroke="#14232b" stroke-width="22" stroke-linecap="square" stroke-linejoin="round" /><path d="M70 190 H200 Q240 190 240 150 V40" fill="none" stroke="#dfe5e7" stroke-width="19" stroke-linecap="square" stroke-linejoin="round" />
+  <path d="M200 190 Q240 190 240 150" fill="none" stroke="#f3c9b8" stroke-width="19" />
+  {l.r && <><circle cx="200" cy="150" r="2.5" fill="#14232b" stroke="#14232b" stroke-width="1" /><line x1="200" y1="150" x2="220" y2="170" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <line x1="110" y1="150" x2="110" y2="178" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="110" y1="230" x2="110" y2="202" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  {l.th && <><path d="M250 190 H330" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" /><path d="M200 190 H250" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" /><path d="M302 187.8 A62 62 0 0 0 242.2 128" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.r} x={190} y={146} anchor="end" /><Sym s={l.t} x={118} y={224} /><Sym s={l.th} x={292} y={150} /></g>
+</svg>
