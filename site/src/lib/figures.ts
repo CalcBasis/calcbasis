@@ -10,7 +10,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
-  | 'i-section' | 'box-section' | 'column-buckling' | 'braced-column' | 'rounded-stress-strain' | 'tube-in-torsion' | 'bolt-holes-along-force' | 'tube-under-point-load' | 'fire-curves' | 'fire-protected-section' | 'hot-bar-elongation' | 'hot-member' | 'hot-composite-beam' | 'hot-steel-factors' | 'fire-room' | 'bowed-beam-column' | 'moment-line-shapes' | 'beam-column-forces' | 'stress-at-a-point' | 'tube-end-moments' | 'thin-web-beam-column' | 'truss-joint-moment' | 'tee-brace-end' | 'notional-loads-frame' | 'pitched-portal-sway' | 'plane-frame-nodes' | 'torsional-brace' | 'bracing-truss-from-above' | 'splice-kink-force' | 'hinge-side-support' | 'sheeting-holds-beam' | 'bracing-panel-forces' | 'girder-pair-buckling' | 'deck-overhang-bracket' | 'girder-pressed-web' | 'flange-size-change' | 'fly-brace' | 'tapered-pressed-member' | 'filled-tube-column' | 'encased-column' | 'column-load-entry' | 'girder-over-pier' | 'girder-stages' | 'curved-stud-girder' | 'deck-cast-stages' | 'deck-bars-over-pier' | 'plate-filled-wall' | 'coupling-beam-walls' | 'coupled-walls' | 'wall-element-forces' | 'missile-on-wall' | 'composite-beam-plates' | 'composite-beam-hogging' | 'composite-floor-width' | 'slab-shear-planes' | 'stud-in-rib' | 'studs-along-beam' | 'stud-row-pitch' | 'composite-force-pair' | 'composite-deck-beam' | 'wet-concrete-beam' | 'deck-slab-section' | 'deck-slab-test' | 'slab-local-load' | 'composite-beam-opening' | 'crane-stepped-column' | 'tie-with-holes' | 'tie-length' | 'part-joined-section' | 'threaded-rod' | 'sagging-rod' | 'tie-plates-member' | 'one-leg-angle-strut' | 'slender-round-column' | 'double-angle-strut' | 'short-pressed-column' | 'twisting-column' | 'effective-h-column' | 'truss-member-lengths' | 'crossed-diagonals' | 'laced-column' | 'laced-column-section' | 'battened-column' | 'lattice-beam-column' | 'leaning-columns' | 'self-loaded-column' | 'mid-braced-column' | 'driven-h-pile' | 'blast-side-column' | 'cable-strand' | 'hanging-cable' | 'stay-cable' | 'channel-section-dims' | 'i-and-channel-dims' | 'angle-section-dims' | 'tee-section-dims' | 'plate-built-section' | 'principal-axes' | 'thin-wall-torsion' | 'warping-shapes' | 'shear-centre-axes' | 'unequal-i-section' | 'cover-plated-i' | 'tapered-i-member' | 'section-kern-force' | 'bar-grating-parts' | 'painted-outline' | 'plate-parts' | 'long-beam-on-soil' | 'simple-beam-results' | 'continuous-beam-results' | 'wheels-on-span' | 'influence-line' | 'stepped-beam' | 'shear-deflection' | 'semi-rigid-beam' | 'arc-beam' | 'beam-collapse' | 'portal-collapse' | 'hinge-segment' | 'beam-seat-plate' | 'sloped-purlin' | 'box-with-overhangs' | 'tub-shear-flow' | 'flange-net-holes' | 'king-post' | 'blast-beam' | 'inclined-blast' | 'beam-chord-rotation' | 'brick-lintel' | 'runway-wheel-forces' | 'runway-girder-section' | 'surge-girder' | 'trolley-on-flange' | 'rail-clips' | 'beam-between-braces' | 'strength-over-length' | 'flange-ripple' | 'weak-axis-bending' | 'tee-in-bending' | 'bar-in-bending' | 'unsymmetrical-bending' | 'moment-quarter-points' | 'section-stress-blocks' | 'moment-with-shear' | 'two-way-bending' | 'web-shear-flow' | 'bottom-flange-support' | 'beam-brace-plan' | 'cantilever-sideways' | 'fork-beam' | 'fork-beam-tapered' | 'haunch-restraint' | 'leg-in-shear' | 'tube-in-shear' | 'i-section-shear-torsion' | 'twisted-beam' | 'flange-into-web' | 'open-stiffener-twist' | 'girder-proportions' | 'girder-cover-plate' | 'tub-stiffened-flange' | 'beam-web-opening' | 'cellular-beam' | 'corrugated-web-girder' | 'tub-pier-diaphragm' | 'tub-distortion' | 'orthotropic-deck-ribs' | 'curved-flange-cutting' | 'growing-crack' | 'blast-door-plate' | 'door-plate-stiffener' | 'fragment-on-plate' | 'gate-skin-plate' | 'wall-panel-pressure' | 'girder-local-load' | 'rail-wheel-local-load' | 'beam-opposed-forces' | 'web-sidesway' | 'beam-end-bearing' | 'flange-pulled' | 'bearing-stiffeners' | 'rigid-end-post' | 'compressed-plate-panel' | 'girder-web-panel' | 'girder-web-tension' | 'girder-web-stiffened' | 'tapered-web-panel' | 'effective-i-section' | 'hybrid-girder' | 'shear-lag-flange' | 'deck-diaphragm' | 'deck-diaphragm-perforated' | 'deck-diaphragm-cellular' | 'deck-diaphragm-fill' | 'deck-cover-plate' | 'double-skin-panel' | 'deck-edge-load' | 'stressed-skin-roof' | 'floor-diaphragm' | 'sheeting-spans' | 'purlin-overlaps' | 'sag-rods' | 'roof-purlin' | 'wall-girt' | 'purlin-under-sheet' | 'purlin-roof-anchor' | 'stud-wall-wind' | 'veneer-stud-wall' | 'box-header' | 'l-header' | 'sheathed-shear-wall' | 'shear-wall-openings' | 'strap-braced-wall' | 'strap-wall-column' | 'strap-end-connection' | 'strap-wall-anchor' | 'joist-floor-comfort' | 'sway-frame-load' | 'bolted-moment-frame' | 'truss-web-eccentric' | 'thin-gusset-plate' | 'coped-heel' | 'effective-lipped-channel' | 'thin-column' | 'thin-beam-sideways' | 'web-crippling' | 'web-crippling-hole' | 'thin-web-shear' | 'sheet-screw' | 'sheet-to-wood' | 'sheet-over-insulation' | 'sheet-bolt-pattern' | 'staggered-tear' | 'arc-spot-weld' | 'deck-side-lap' | 'thin-sheet-welds' | 'bent-corner' | 'flange-curling' | 'thin-tube' | 'stud-in-track' | 'joist-bearing-stiffener' | 'built-up-i' | 'brace-forces' | 'lipped-channel-section' | 'distortional-buckling' | 'thin-section-modes' | 'holed-member-modes' | 'effective-width-inner' | 'effective-width-gradient' | 'effective-width-outer' | 'effective-width-hole' | 'flange-lip-spring' | 'intermediate-stiffener' | 'stiffened-flange' | 'stiffened-lipped-flange' | 'trapezoidal-flange' | 'eyebar' | 'chord-gusset-splice' | 'gusset-shear-plane' | 'elastomeric-bearing' | 'pot-bearing' | 'spherical-bearing' | 'disc-bearing' | 'bearing-anchor-rods' | 'bridge-bolted-joint' | 'flange-web-weld' | 'crack-splice-plates' | 'connection-angle-bend' | 'double-nut-base' | 'lost-column-joint' | 'double-tee-joint' | 'slotted-web-joint' | 'cast-bracket-joint' | 'flange-holes-hinge' | 'semi-rigid-joint' | 'flange-angle-joint' | 'hole-fatigue' | 'gusset-fold' | 'strut-splice' | 'beam-splice' | 'column-splice-storey' | 'partial-weld-splice' | 'seated-beam' | 'base-shear' | 'shear-lug' | 'base-rotation' | 'embedded-base' | 'roller-bearing' | 'cube-stresses' | 'plate-net-bending' | 'ribbed-tube-flange' | 'tube-end-plate' | 'plate-on-hss' | 'tube-k-joint' | 'tube-t-joint' | 'moment-rotation' | 'joint-springs' | 'panel-zone' | 'column-flange-force' | 'flange-couple' | 'bolted-flange-plates' | 'welded-moment-joint' | 'extended-end-plate' | 'dog-bone' | 'frame-end-plate' | 'haunched-joint' | 'uniform-force' | 'whitmore-section' | 'truss-gusset' | 'shear-lag' | 'floor-frame-steel' | 'floor-bay-beams' | 'beam-lateral-braces' | 'truss-sag' | 'masonry-triangle' | 'silo-wall-pressure' | 'pipe-rack-loads' | 'stepped-bent-crane' | 'tapered-frame' | 'tapered-member' | 'frame-member-tolerances' | 'tower-sway-accel' | 'falsework-overturning' | 'joint-restrainers' | 'column-steel-jacket' | 'ductile-end-frame' | 'crack-stop-hole' | 'buried-steel-pipe' | 'high-mast' | 'tunnel-rib' | 'blast-frame' | 'open-web-joist' | 'building-ties' | 'guide-rail' | 'utility-pole' | 'miter-gate' | 'cantilever-column' | 'bridge-wind-section' | 'girder-bridge-section' | 'truck-on-span' | 'bridge-wind' | 'curved-girders-plan' | 'truck-in-curve' | 'curved-single-girder' | 'tub-girder-lateral' | 'cross-frame' | 'curved-girder-lift' | 'bearing-movement' | 'deck-joint' | 'skewed-support' | 'damaged-member' | 'vee-heat' | 'jacked-column' | 'flange-jacking' | 'falsework-beam' | 'steel-post-section' | 'chevron-beam' | 'ebf-link' | 'steel-plate-wall' | 'truss-moment-frame' | 'buckling-restrained-brace' | 'beam-end-hinges' | 'strong-column-joint' | 'lead-rubber-bearing' | 'friction-pendulum' | 'temperature-block' | 'beam-deflection-parts' | 'gable-drift' | 'ponding-roof' | 'truss-panels' | 'brace-eccentricity' | 'vierendeel-girder' | 'space-grid' | 'portal-moments' | 'substitute-frame' | 'portal-method' | 'linked-columns' | 'storey-racking' | 'floor-plate-panel' | 'industrial-stairs' | 'fixed-ladder' | 'steel-platform' | 'lifting-spreader' | 'pinned-plate' | 'two-leg-sling' | 'lift-points-plan' | 'beam-two-slings' | 'steel-stack' | 'lattice-tower-panel' | 'vortex-shedding' | 'equipment-legs' | 'sign-on-post' | 'solar-table' | 'scaffold-upright' | 'pallet-rack-sway' | 'suspension-cable' | 'section-tolerances' | 'bent-member' | 'guyed-column' | 'transport-size' | 'frame-end-column' | 'holed-flange' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
+  | 'i-section' | 'box-section' | 'column-buckling' | 'braced-column' | 'miter-bend-cut' | 'branch-with-pad' | 'branch-pressure-area' | 'closed-pipe-heated' | 'corroded-wall-profile' | 'wall-loss-over-years' | 'column-starts-to-flow' | 'surge-tank' | 'relief-outlet-pipe' | 'flare-heat' | 'bellows-pushes-anchors' | 'machine-nozzle-loads' | 'wind-on-pipe' | 'letdown-noise' | 'pipe-support-share' | 'pipe-shoe-slides' | 'guides-beside-bellows' | 'riser-on-supports' | 'pipe-on-saddle-angle' | 'bend-thrust-block' | 'restrained-bend-length' | 'pipe-in-soil' | 'buried-pipe-moves' | 'pipe-lifts-out' | 'pipe-pulled-underground' | 'control-valve-reducers' | 'orifice-plate-flow' | 'venturi-meter-flow' | 'gas-pipeline-pack' | 'two-phase-pipe' | 'two-phase-slope' | 'slug-hits-bend' | 'buried-warm-pipe' | 'bare-parts-of-line' | 'pipe-tee-flows' | 'system-and-pump' | 'system-curve-only' | 'equal-pumps-together' | 'duct-and-annulus' | 'tank-drains-by-pipe' | 'coiled-pipe' | 'leak-through-hole' | 'affinity-of-pump' | 'impeller-kinds' | 'pump-intake-depth' | 'bolt-head-punching' | 'long-bolted-joint' | 'bolts-pulled-and-bent' | 'clevis-pin' | 'lug-with-pin' | 'hub-flange-section' | 'column-base-moment' | 'double-fillet-tee' | 'fillets-along-and-across' | 'butt-weld-shrinks' | 'nozzle-weld-areas' | 'rounded-stress-strain' | 'tube-in-torsion' | 'bolt-holes-along-force' | 'tube-under-point-load' | 'fire-curves' | 'fire-protected-section' | 'hot-bar-elongation' | 'hot-member' | 'hot-composite-beam' | 'hot-steel-factors' | 'fire-room' | 'bowed-beam-column' | 'moment-line-shapes' | 'beam-column-forces' | 'stress-at-a-point' | 'tube-end-moments' | 'thin-web-beam-column' | 'truss-joint-moment' | 'tee-brace-end' | 'notional-loads-frame' | 'pitched-portal-sway' | 'plane-frame-nodes' | 'torsional-brace' | 'bracing-truss-from-above' | 'splice-kink-force' | 'hinge-side-support' | 'sheeting-holds-beam' | 'bracing-panel-forces' | 'girder-pair-buckling' | 'deck-overhang-bracket' | 'girder-pressed-web' | 'flange-size-change' | 'fly-brace' | 'tapered-pressed-member' | 'filled-tube-column' | 'encased-column' | 'column-load-entry' | 'girder-over-pier' | 'girder-stages' | 'curved-stud-girder' | 'deck-cast-stages' | 'deck-bars-over-pier' | 'plate-filled-wall' | 'coupling-beam-walls' | 'coupled-walls' | 'wall-element-forces' | 'missile-on-wall' | 'composite-beam-plates' | 'composite-beam-hogging' | 'composite-floor-width' | 'slab-shear-planes' | 'stud-in-rib' | 'studs-along-beam' | 'stud-row-pitch' | 'composite-force-pair' | 'composite-deck-beam' | 'wet-concrete-beam' | 'deck-slab-section' | 'deck-slab-test' | 'slab-local-load' | 'composite-beam-opening' | 'crane-stepped-column' | 'tie-with-holes' | 'tie-length' | 'part-joined-section' | 'threaded-rod' | 'sagging-rod' | 'tie-plates-member' | 'one-leg-angle-strut' | 'slender-round-column' | 'double-angle-strut' | 'short-pressed-column' | 'twisting-column' | 'effective-h-column' | 'truss-member-lengths' | 'crossed-diagonals' | 'laced-column' | 'laced-column-section' | 'battened-column' | 'lattice-beam-column' | 'leaning-columns' | 'self-loaded-column' | 'mid-braced-column' | 'driven-h-pile' | 'blast-side-column' | 'cable-strand' | 'hanging-cable' | 'stay-cable' | 'channel-section-dims' | 'i-and-channel-dims' | 'angle-section-dims' | 'tee-section-dims' | 'plate-built-section' | 'principal-axes' | 'thin-wall-torsion' | 'warping-shapes' | 'shear-centre-axes' | 'unequal-i-section' | 'cover-plated-i' | 'tapered-i-member' | 'section-kern-force' | 'bar-grating-parts' | 'painted-outline' | 'plate-parts' | 'long-beam-on-soil' | 'simple-beam-results' | 'continuous-beam-results' | 'wheels-on-span' | 'influence-line' | 'stepped-beam' | 'shear-deflection' | 'semi-rigid-beam' | 'arc-beam' | 'beam-collapse' | 'portal-collapse' | 'hinge-segment' | 'beam-seat-plate' | 'sloped-purlin' | 'box-with-overhangs' | 'tub-shear-flow' | 'flange-net-holes' | 'king-post' | 'blast-beam' | 'inclined-blast' | 'beam-chord-rotation' | 'brick-lintel' | 'runway-wheel-forces' | 'runway-girder-section' | 'surge-girder' | 'trolley-on-flange' | 'rail-clips' | 'beam-between-braces' | 'strength-over-length' | 'flange-ripple' | 'weak-axis-bending' | 'tee-in-bending' | 'bar-in-bending' | 'unsymmetrical-bending' | 'moment-quarter-points' | 'section-stress-blocks' | 'moment-with-shear' | 'two-way-bending' | 'web-shear-flow' | 'bottom-flange-support' | 'beam-brace-plan' | 'cantilever-sideways' | 'fork-beam' | 'fork-beam-tapered' | 'haunch-restraint' | 'leg-in-shear' | 'tube-in-shear' | 'i-section-shear-torsion' | 'twisted-beam' | 'flange-into-web' | 'open-stiffener-twist' | 'girder-proportions' | 'girder-cover-plate' | 'tub-stiffened-flange' | 'beam-web-opening' | 'cellular-beam' | 'corrugated-web-girder' | 'tub-pier-diaphragm' | 'tub-distortion' | 'orthotropic-deck-ribs' | 'curved-flange-cutting' | 'growing-crack' | 'blast-door-plate' | 'door-plate-stiffener' | 'fragment-on-plate' | 'gate-skin-plate' | 'wall-panel-pressure' | 'girder-local-load' | 'rail-wheel-local-load' | 'beam-opposed-forces' | 'web-sidesway' | 'beam-end-bearing' | 'flange-pulled' | 'bearing-stiffeners' | 'rigid-end-post' | 'compressed-plate-panel' | 'girder-web-panel' | 'girder-web-tension' | 'girder-web-stiffened' | 'tapered-web-panel' | 'effective-i-section' | 'hybrid-girder' | 'shear-lag-flange' | 'deck-diaphragm' | 'deck-diaphragm-perforated' | 'deck-diaphragm-cellular' | 'deck-diaphragm-fill' | 'deck-cover-plate' | 'double-skin-panel' | 'deck-edge-load' | 'stressed-skin-roof' | 'floor-diaphragm' | 'sheeting-spans' | 'purlin-overlaps' | 'sag-rods' | 'roof-purlin' | 'wall-girt' | 'purlin-under-sheet' | 'purlin-roof-anchor' | 'stud-wall-wind' | 'veneer-stud-wall' | 'box-header' | 'l-header' | 'sheathed-shear-wall' | 'shear-wall-openings' | 'strap-braced-wall' | 'strap-wall-column' | 'strap-end-connection' | 'strap-wall-anchor' | 'joist-floor-comfort' | 'sway-frame-load' | 'bolted-moment-frame' | 'truss-web-eccentric' | 'thin-gusset-plate' | 'coped-heel' | 'effective-lipped-channel' | 'thin-column' | 'thin-beam-sideways' | 'web-crippling' | 'web-crippling-hole' | 'thin-web-shear' | 'sheet-screw' | 'sheet-to-wood' | 'sheet-over-insulation' | 'sheet-bolt-pattern' | 'staggered-tear' | 'arc-spot-weld' | 'deck-side-lap' | 'thin-sheet-welds' | 'bent-corner' | 'flange-curling' | 'thin-tube' | 'stud-in-track' | 'joist-bearing-stiffener' | 'built-up-i' | 'brace-forces' | 'lipped-channel-section' | 'distortional-buckling' | 'thin-section-modes' | 'holed-member-modes' | 'effective-width-inner' | 'effective-width-gradient' | 'effective-width-outer' | 'effective-width-hole' | 'flange-lip-spring' | 'intermediate-stiffener' | 'stiffened-flange' | 'stiffened-lipped-flange' | 'trapezoidal-flange' | 'eyebar' | 'chord-gusset-splice' | 'gusset-shear-plane' | 'elastomeric-bearing' | 'pot-bearing' | 'spherical-bearing' | 'disc-bearing' | 'bearing-anchor-rods' | 'bridge-bolted-joint' | 'flange-web-weld' | 'crack-splice-plates' | 'connection-angle-bend' | 'double-nut-base' | 'lost-column-joint' | 'double-tee-joint' | 'slotted-web-joint' | 'cast-bracket-joint' | 'flange-holes-hinge' | 'semi-rigid-joint' | 'flange-angle-joint' | 'hole-fatigue' | 'gusset-fold' | 'strut-splice' | 'beam-splice' | 'column-splice-storey' | 'partial-weld-splice' | 'seated-beam' | 'base-shear' | 'shear-lug' | 'base-rotation' | 'embedded-base' | 'roller-bearing' | 'cube-stresses' | 'plate-net-bending' | 'ribbed-tube-flange' | 'tube-end-plate' | 'plate-on-hss' | 'tube-k-joint' | 'tube-t-joint' | 'moment-rotation' | 'joint-springs' | 'panel-zone' | 'column-flange-force' | 'flange-couple' | 'bolted-flange-plates' | 'welded-moment-joint' | 'extended-end-plate' | 'dog-bone' | 'frame-end-plate' | 'haunched-joint' | 'uniform-force' | 'whitmore-section' | 'truss-gusset' | 'shear-lag' | 'floor-frame-steel' | 'floor-bay-beams' | 'beam-lateral-braces' | 'truss-sag' | 'masonry-triangle' | 'silo-wall-pressure' | 'pipe-rack-loads' | 'stepped-bent-crane' | 'tapered-frame' | 'tapered-member' | 'frame-member-tolerances' | 'tower-sway-accel' | 'falsework-overturning' | 'joint-restrainers' | 'column-steel-jacket' | 'ductile-end-frame' | 'crack-stop-hole' | 'buried-steel-pipe' | 'high-mast' | 'tunnel-rib' | 'blast-frame' | 'open-web-joist' | 'building-ties' | 'guide-rail' | 'utility-pole' | 'miter-gate' | 'cantilever-column' | 'bridge-wind-section' | 'girder-bridge-section' | 'truck-on-span' | 'bridge-wind' | 'curved-girders-plan' | 'truck-in-curve' | 'curved-single-girder' | 'tub-girder-lateral' | 'cross-frame' | 'curved-girder-lift' | 'bearing-movement' | 'deck-joint' | 'skewed-support' | 'damaged-member' | 'vee-heat' | 'jacked-column' | 'flange-jacking' | 'falsework-beam' | 'steel-post-section' | 'chevron-beam' | 'ebf-link' | 'steel-plate-wall' | 'truss-moment-frame' | 'buckling-restrained-brace' | 'beam-end-hinges' | 'strong-column-joint' | 'lead-rubber-bearing' | 'friction-pendulum' | 'temperature-block' | 'beam-deflection-parts' | 'gable-drift' | 'ponding-roof' | 'truss-panels' | 'brace-eccentricity' | 'vierendeel-girder' | 'space-grid' | 'portal-moments' | 'substitute-frame' | 'portal-method' | 'linked-columns' | 'storey-racking' | 'floor-plate-panel' | 'industrial-stairs' | 'fixed-ladder' | 'steel-platform' | 'lifting-spreader' | 'pinned-plate' | 'two-leg-sling' | 'lift-points-plan' | 'beam-two-slings' | 'steel-stack' | 'lattice-tower-panel' | 'vortex-shedding' | 'equipment-legs' | 'sign-on-post' | 'solar-table' | 'scaffold-upright' | 'pallet-rack-sway' | 'suspension-cable' | 'section-tolerances' | 'bent-member' | 'guyed-column' | 'transport-size' | 'frame-end-column' | 'holed-flange' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
   | 'con-storey-shortening' | 'con-span-bars' | 'con-equivalent-column' | 'con-chord-floor' | 'con-boundary-wall' | 'con-joint-pull' | 'con-standard-hooks' | 'con-tension-area' | 'con-weak-floor' | 'con-fibre-crack' | 'con-fibre-cube' | 'con-load-test' | 'con-old-storey' | 'con-shear-keys' | 'con-sleeve-row' | 'con-tendon-column' | 'con-tendon-joint' | 'con-rocking-joint' | 'con-tower-section' | 'con-warm-wall' | 'con-pipe-rack' | 'con-dome-load' | 'con-external-tee' | 'con-mesh-lap' | 'con-flat-moments' | 'con-flat-frame' | 'con-load-width' | 'con-stud-rings' | 'con-twist-strip' | 'con-long-building' | 'con-prestress-end' | 'con-cut-bars' | 'con-headed-bar' | 'con-age-steps' | 'con-facade-panel' | 'con-box-frame' | 'con-core-batch' | 'con-void-slab' | 'con-tube-panel' | 'con-tube-bending' | 'con-void-panel' | 'con-shaped-column' | 'con-shaped-shear' | 'con-shaped-kinds' | 'con-shaped-joint' | 'con-silo-wall' | 'con-cone-hopper' | 'con-silo' | 'con-dome' | 'con-ribbed-shell' | 'con-ring-columns' | 'con-lost-column' | 'con-removed-column' | 'con-wall-brace' | 'con-jacketed-beam' | 'con-angle-column' | 'con-glued-bar' | 'con-external-tendon' | 'con-wrapped-column' | 'con-top-sway' | 'con-performance' | 'con-tower-tips' | 'con-shored-floors' | 'con-storey-frame' | 'con-frame-drift' | 'con-yield-fan' | 'con-hillerborg-strips' | 'con-stepped-bent' | 'con-hollow-core' | 'con-ribbed-slab' | 'con-fire-zones' | 'con-fire-moments' | 'con-near-load' | 'con-beam-cross' | 'con-crack-points' | 'con-bar-ends' | 'con-fatigue-curve' | 'con-head-punching' | 'con-braced-building' | 'con-half-joint' | 'con-strut-tie-beam' | 'con-staggered-laps' | 'con-bar-bend' | 'con-bearing-length' | 'con-tee-fatigue' | 'con-stair-beams' | 'con-folded-stair' | 'con-slab-opening' | 'con-floor-shares' | 'con-i-column' | 'con-lap-bundle' | 'con-bent-anchors' | 'con-batch-tension' | 'con-curved-tendon' | 'con-least-steel' | 'con-web-stress' | 'con-transfer-floor' | 'con-floor-beam' | 'con-transfer-column' | 'con-short-legs' | 'con-coupled-walls' | 'con-flat-slab-walls' | 'con-core-frame' | 'con-transfer-beam' | 'con-transfer-ratio' | 'con-flat-beam-joint' | 'con-hidden-beam' | 'con-cantilever-bars' | 'con-bar-cut-off' | 'con-deep-mesh' | 'con-deep-hangers' | 'con-flat-beam' | 'con-canopy-beam' | 'con-edge-top-bars' | 'con-web-bars' | 'con-two-way-shear' | 'con-wall-bending' | 'con-lowered-moments' | 'con-diagonal-bars' | 'con-wall-hole' | 'con-falling-curve' | 'con-confined-core' | 'con-strain-parts' | 'con-held-shrinkage' | 'con-outer-cover' | 'con-chloride-depth' | 'con-floor-shortens' | 'con-ring-section' | 'con-bent-up-bars' | 'con-kinked-beam' | 'con-box-torsion' | 'con-workshop-bent' | 'con-prestress-tee' | 'con-prestress-tee-height' | 'con-fire-column' | 'con-hot-factors' | 'con-hot-heat' | 'con-isotherm' | 'con-tank-crack' | 'con-restrained-wall' | 'con-mix-parts' | 'con-mix-aggregate' | 'con-cube-results' | 'con-enlarged-beam' | 'con-jacketed-column' | 'con-glued-plate' | 'con-fibre-beam' | 'con-fibre-strips' | 'con-round-tank' | 'con-flat-tank-wall' | 'con-formwork-ties' | 'con-shoring-post' | 'con-drift-limit' | 'con-tall-weight' | 'con-soft-storey' | 'con-weak-storey' | 'con-tower-twist' | 'con-tower-base' | 'con-topped-beam' | 'con-topping-joint' | 'con-mould-lift' | 'con-lift-points' | 'con-handling-stress' | 'con-slab-bar-spacing' | 'con-two-way-slab' | 'con-flat-slab-strips' | 'con-punching-perimeter-en' | 'con-punching-links' | 'con-integrity-bars' | 'con-grid-beams' | 'con-stair-slab' | 'con-cantilever-slab' | 'con-prestress-bending' | 'con-unbonded-beam' | 'con-prestress-shear' | 'con-anchor-spiral' | 'con-end-splitting' | 'con-net-stress' | 'con-prestress-crack' | 'con-camber' | 'con-tendon-count' | 'con-tendon-jack' | 'con-slip-line' | 'con-duct-friction' | 'con-loss-time' | 'con-shortening' | 'con-loss-stack' | 'con-tendon-stretch' | 'con-tendon-profile' | 'con-transfer' | 'con-secondary-moment' | 'con-prestress-section' | 'con-lifting' | 'con-span-moments' | 'con-flat-strips' | 'con-mean-curve' | 'con-design-curves' | 'con-strength-age' | 'con-creep' | 'con-shrinkage' | 'con-floor-ties' | 'con-lean-column' | 'con-biaxial' | 'con-flange-shear' | 'con-tension-shift' | 'con-cracked-section' | 'con-span-depth' | 'con-corbel-strut' | 'con-node-kinds' | 'con-bottle-strut' | 'con-bond-length' | 'con-interface' | 'con-joint' | 'con-joint-plan' | 'con-joint-ties' | 'con-joint-bars' | 'con-corbel' | 'con-lap-zone' | 'con-bar-row' | 'con-bar-swap' | 'con-wall-section' | 'con-wall-shear' | 'con-wall-joint' | 'con-wall-buckle' | 'con-wall-zone' | 'con-wall-ends' | 'con-wall-bars' | 'con-coupling-beam' | 'con-wall-openings' | 'con-dual-system' | 'con-wall-plan' | 'con-tied-column' | 'con-spiral-column' | 'con-column-length' | 'con-column-area' | 'con-column-bow' | 'con-storey-sway' | 'con-eccentric' | 'con-force-moment' | 'con-tension-member' | 'con-column-shear' | 'con-frame-joint' | 'con-quake-column' | 'con-dense-ties' | 'con-stress-curve' | 'con-redistribution' | 'con-deep-beam' | 'con-floor-swing' | 'con-quake-beam' | 'con-dense-stirrups' | 'con-slab-ways' | 'con-slab-bars' | 'con-yield-lines' | 'con-slab-share' | 'con-column-head' | 'con-punching' | 'con-punch-moment'
   | 'con-tee-slab' | 'con-tee-stress' | 'con-strains' | 'con-bar-gaps' | 'con-side-bars' | 'con-web-crush' | 'con-stirrups' | 'con-hanger' | 'con-torsion-parts' | 'con-torsion-cage' | 'con-torsion-bars' | 'con-crack-width' | 'con-stiffness' | 'con-deflection'
   | 'alu-screw-chase' | 'alu-angle-beam' | 'alu-beam-brace'
@@ -5345,6 +5345,476 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'fire-room', title: 'Room on fire',
     labels: { H: 'H', Af: 'A_f', av: 'α_v', q: 'q_f,d' },
     caption: 'How hot a real fire gets depends on its fuel, on the openings that let air in and on the walls. The result is the time in a standard fire that heats a member just as much.',
+  },
+  'mechanical/B-300': {
+    figure: 'bolted-joint', title: 'Bolt and the clamped parts',
+    labels: { d: 'd', d_w: 'd_W', d_h: 'd_h' },
+    caption: 'The bolt is a soft spring and the clamped parts are a stiff one. The softer the bolt is next to the parts, the less of a working load it feels.',
+  },
+  'mechanical/B-400': {
+    figure: 't-stub', title: 'T-stub pulled away from its support',
+    labels: { T: 'F_T,Ed', a: 'e_min', b: 'm', t: 't_f', q: 'Q' },
+    caption: 'A thin flange bends and its edges press on the support, which adds the prying force Q to the bolts. A thick flange stays flat, and then the bolts fail first.',
+  },
+  'mechanical/B-401': {
+    figure: 'bolt-head-punching', title: 'Bolt head that punches through the plate',
+    labels: { F: 'F_t,Ed', t: 't_p', dm: 'd_m' },
+    caption: 'Under a strong pull the head can cut a ring out of a thin plate (dashed). The cut has the mean head width d_m and runs through the thickness t_p.',
+  },
+  'mechanical/B-402': {
+    figure: 'long-bolted-joint', title: 'Long row of bolts',
+    labels: { Lj: 'L_j' },
+    caption: 'The plates stretch, so the bolts at the ends carry more than those in the middle. In a long joint the strength of each bolt is therefore lowered.',
+  },
+  'mechanical/B-600': {
+    figure: 'long-bolted-joint', title: 'Long row of bolts',
+    labels: { Lj: 'l_1' },
+    caption: 'The plates stretch, so the bolts at the ends carry more than those in the middle. In a long joint the strength of each bolt is therefore lowered.',
+  },
+  'mechanical/B-403': {
+    figure: 'hole-pattern', title: 'Distances of bolt holes',
+    labels: { e1: 'e_1,min', e2: 'e_2,min', p1: 'p_1,min', p2: 'p_2,min', d0: 'd_0' },
+    caption: 'Holes too close to the edge or to each other tear out or cannot be tightened. Holes too far apart let the plates gape or buckle between the bolts.',
+  },
+  'mechanical/B-601': {
+    figure: 'hole-pattern', title: 'Distances of bolt holes',
+    labels: { e1: 'e_1,min', e2: 'e_2,min', p1: 's_min', d0: 'd_0' },
+    caption: 'Holes too close to the edge or to each other tear out or cannot be tightened. Holes too far apart let the plates gape or buckle between the bolts.',
+  },
+  'mechanical/B-404': {
+    figure: 'staggered-tear', title: 'Plate with holes in a zigzag',
+    labels: { W: 'b', s: 's', g: 'p', d: 'd_0' },
+    caption: 'The plate tears along the line with the least metal. A zigzag line goes through more holes but is longer, so both the straight and the zigzag line are checked.',
+  },
+  'mechanical/B-701': {
+    figure: 'bolt-group', title: 'Bolt group with a force beside its centre',
+    labels: { Fx: 'F_x', Fy: 'F_y', Mz: 'M_z' },
+    caption: 'Each bolt takes an equal share of the force. The moment adds a force across the line to the centre, larger the farther out the bolt is.',
+  },
+  'mechanical/B-702': {
+    figure: 'bolts-pulled-and-bent', title: 'Bolts under pull and bending',
+    labels: { F: 'F_z', M: 'M_x', Fmax: 'F_max', Fmin: 'F_min' },
+    caption: 'The plate is taken as stiff, so the bolt forces lie on a straight line. The pull is shared evenly, and the moment adds force on one side and takes it away on the other.',
+  },
+  'mechanical/B-704': {
+    figure: 'clevis-pin', title: 'Pin in a clevis',
+    labels: { F: 'F', d: 'd', a: 'a', b: 'b', g: 'g' },
+    caption: 'The pin is cut in two planes, bent like a short beam and pressed against the holes. A gap g between lug and clevis makes the bending larger.',
+  },
+  'mechanical/B-705': {
+    figure: 'lug-with-pin', title: 'Lug with a pin',
+    labels: { P: 'P', w: 'w', D: 'D', d: 'd', t: 't', e: 'e' },
+    caption: 'The lug can tear beside the hole, the pin can shear out the metal in front of it, or it can crush the edge of the hole. Dashed lines show the first two.',
+  },
+  'mechanical/B-706': {
+    figure: 'bolt-circle', title: 'Bolts of a flange coupling',
+    labels: { D: 'D_b', T: 'T' },
+    caption: 'The bolts press the flanges together, and friction carries the torque. When the flanges slip, fitted bolts carry it by shear, each with the force F_t along the bolt circle.',
+  },
+  'mechanical/B-800': {
+    figure: 'hub-flange-section', title: 'Flange with a hub',
+    labels: { A: 'A', B: 'B', C: 'C', G: 'G', t: 't', g0: 'g_0', g1: 'g_1', P: 'P', W: 'W' },
+    caption: 'The bolts pull outside and the gasket pushes back further in, so the flange ring tilts and bends the hub. A thick ring keeps the gasket tight. Diameters are drawn from the centre line.',
+  },
+  'mechanical/B-801': {
+    figure: 'gasket-flange', title: 'Flange joint with a gasket',
+    labels: { Go: 'G_OD', Gi: 'G_ID', P: 'P', W: 'F' },
+    caption: 'The bolts must press the gasket enough to seal, also after it has settled and when pressure pushes the flanges apart. Too much bolt force crushes the gasket or bends the flanges.',
+  },
+  'mechanical/B-950': {
+    figure: 'column-base-moment', title: 'Column base with a moment',
+    labels: { P: 'P', M: 'M', N: 'N', f: 'f', T: 'T', Y: 'Y', fp: 'f_p' },
+    caption: 'The moment presses one side of the plate into the concrete over the length Y. When this pressure is not enough to balance it, the anchor rods on the other side are pulled.',
+  },
+  'mechanical/W-101': {
+    figure: 'groove-prep', title: 'Prepared edges of a butt weld',
+    labels: { t: 't', g: 'g', c: 'f' },
+    caption: 'The weld metal has to fill the space between the edges (shaded) and a small cap on top. A larger angle or gap needs much more metal.',
+  },
+  'mechanical/W-200': {
+    figure: 'double-fillet-tee', title: 'T-joint with two fillet welds',
+    labels: { t: 't', z: 'z_req', a: 'a_req' },
+    caption: 'Two fillets must be as strong as the plate that they join. The weld breaks through its throat a, so both throats together need about the thickness of the plate.',
+  },
+  'mechanical/W-603': {
+    figure: 'double-fillet-tee', title: 'T-joint with two fillet welds',
+    labels: { t: 't', a: 'a', F: 'Δ σ_w' },
+    caption: 'Between the two welds the plates only touch. A crack can start at this root inside, where nobody sees it, or at the weld toe on the plate. The smaller the throat a, the earlier the root cracks.',
+  },
+  'mechanical/W-400': {
+    figure: 'fillets-along-and-across', title: 'Welds along and across the force',
+    labels: { Rl: 'R_nwl', Rt: 'R_nwt' },
+    caption: 'A weld across the force (blue) is stronger but breaks after less movement than one along it (red). So they cannot simply be added, and two rules are compared.',
+  },
+  'mechanical/W-600': {
+    figure: 'sn-curve', title: 'Fatigue line of a welded joint',
+    labels: { n: 'N', m: 'm', threshold: 'S_0' },
+    caption: 'The line shows how many load cycles a welded detail survives. Each stress range of the load uses up a part of the life, and these parts are added to the damage sum D.',
+  },
+  'mechanical/W-601': {
+    figure: 'sn-curve', title: 'Fatigue line of a welded detail',
+    labels: { n: 'N', m: 'm₁', threshold: 'Δ σ_knee' },
+    caption: 'The line shows how many load cycles a welded detail survives. Each stress range of the load uses up a part of the life, and these parts are added to the damage sum D.',
+  },
+  'mechanical/W-800': {
+    figure: 'butt-weld-shrinks', title: 'Butt weld that shrinks',
+    labels: { t: 't', d: 'd', A: 'A_w', S: 'S_t' },
+    caption: 'The weld metal shrinks as it cools and pulls the plates together by S_t. The more weld metal there is for the thickness, the larger the shrinkage.',
+  },
+  'mechanical/W-900': {
+    figure: 'nozzle-weld-areas', title: 'Nozzle welded into a vessel wall',
+    labels: { do: 'd_o', tn: 't_n', t: 't', A1: 'A_1', A2: 'A_2', A3: 'A_3', A5: 'A_5' },
+    caption: 'Metal around the opening replaces what was cut out. Its force has to pass through the welds (dark), so every way along which nozzle and pad could tear off is checked.',
+  },
+  'mechanical/P-410': {
+    figure: 'pipe-run', title: 'Gas flowing through a pipe',
+    labels: { d: 'd', L: 'L', Q: 'Q_n', dp: 'Δ p' },
+    caption: 'Friction along the pipe uses up pressure. At low pressure the gas hardly expands on the way, so simple formulas are enough.',
+  },
+  'mechanical/P-411': {
+    figure: 'pipe-run', title: 'Compressed air pipe',
+    labels: { d: 'd', L: 'l', v: 'v', dp: 'Δ p' },
+    caption: 'Friction along the pipe uses up pressure. A pipe that is too narrow wastes compressor power. The drop falls with about the fifth power of the bore.',
+  },
+  'mechanical/P-414': {
+    figure: 'pipe-run', title: 'Steam pipe',
+    labels: { d: 'D', L: 'L', v: 'v', dp: 'Δ p' },
+    caption: 'Friction along the pipe uses up pressure. The pipe is sized so that the steam is not too fast, which would cause noise and wear, and the pressure drop stays small.',
+  },
+  'mechanical/P-412': {
+    figure: 'control-valve-reducers', title: 'Control valve for gas',
+    labels: { D1: 'D_1', D2: 'D_2', d: 'd', p1: 'p_1', p2: 'p_2' },
+    caption: 'The gas speeds up in the narrow valve. When the pressure behind it is low enough, it reaches the speed of sound there and the flow no longer grows.',
+  },
+  'mechanical/P-315': {
+    figure: 'control-valve-reducers', title: 'Control valve for liquid',
+    labels: { D1: 'D_1', D2: 'D_2', d: 'd', p1: 'p_1', p2: 'p_2', Q: 'Q' },
+    caption: 'The pressure is lowest inside the valve. When it falls below the vapour pressure, bubbles form there and the flow no longer grows.',
+  },
+  'mechanical/P-413': {
+    figure: 'orifice-plate-flow', title: 'Gas through an orifice plate',
+    labels: { d: 'd', do: 'd_o', dp: 'Δ p' },
+    caption: 'The gas speeds up in the hole and its pressure falls. The difference Δ p tells the flow. Behind the plate only a part of the pressure comes back.',
+  },
+  'mechanical/P-316': {
+    figure: 'orifice-plate-flow', title: 'Plate with a hole that uses up pressure',
+    labels: { d: 'd', do: 'd_o', dp: 'Δ p', Q: 'Q' },
+    caption: 'The liquid speeds up in the hole and then swirls, which uses up pressure for good. The hole is sized for the drop that is wanted.',
+  },
+  'mechanical/P-317': {
+    figure: 'orifice-plate-flow', title: 'Flow meter with an orifice plate',
+    labels: { d: 'd', do: 'd_o', dp: 'Δ p', Q: 'Q' },
+    caption: 'The liquid speeds up in the hole and its pressure falls. The difference Δ p tells the flow. Behind the plate only a part of the pressure comes back.',
+  },
+  'mechanical/P-318': {
+    figure: 'venturi-meter-flow', title: 'Venturi tube',
+    labels: { dp: 'Δ p', Q: 'Q' },
+    caption: 'The liquid speeds up in the throat and its pressure falls. The difference Δ p tells the flow. Because the tube widens slowly, most of the pressure comes back.',
+  },
+  'mechanical/P-420': {
+    figure: 'gas-pipeline-pack', title: 'Gas stored in a pipeline',
+    labels: { p1: 'p_1', p2: 'p_2', pa: 'p_avg', L: 'L', d: 'd' },
+    caption: 'The gas is packed more tightly near the inlet. The average pressure p_avg gives the amount of gas in the pipe, which works as a store for some hours.',
+  },
+  'mechanical/P-424': {
+    figure: 'two-phase-pipe', title: 'Gas and liquid in one pipe',
+    labels: { d: 'd', L: 'L', dp: 'Δ p_f', g: 'ρ_g', l: 'ρ_l' },
+    caption: 'Gas and liquid rub on the wall and on each other. The pressure drop is much larger than for one of them alone, and it is found from tests.',
+  },
+  'mechanical/P-425': {
+    figure: 'two-phase-pipe', title: 'Gas and liquid in one pipe',
+    labels: { d: 'd', L: 'L', dp: 'Δ p_f', g: 'ρ_g', l: 'ρ_l' },
+    caption: 'Gas and liquid rub on the wall and on each other. The pressure drop is much larger than for one of them alone, and it is found from tests.',
+  },
+  'mechanical/P-426': {
+    figure: 'two-phase-slope', title: 'Gas and liquid in a sloping pipe',
+    labels: { L: 'L', th: 'θ', HL: 'H_L' },
+    caption: 'The liquid is slower than the gas, so it fills a larger part H_L of the pipe. On the way up its weight adds to the friction.',
+  },
+  'mechanical/P-431': {
+    figure: 'slug-hits-bend', title: 'Slug of liquid at a bend',
+    labels: { v: 'v', d: 'd', Ls: 'L_s', F: 'F_d', Fl: 'F_leg' },
+    caption: 'Gas drives a plug of liquid through the pipe. When the heavy plug turns in the bend, it pushes on it with a sudden force, and the supports must hold it.',
+  },
+  'mechanical/P-809': {
+    figure: 'insulated-pipe', title: 'Liquid that stands still in a pipe',
+    labels: { D: 'D', s: 's', Tp: 'T_i', Ta: 'T_a' },
+    caption: 'When the flow stops, the liquid cools down and may freeze. Insulation only slows this down. A large pipe holds more heat and lasts longer.',
+  },
+  'mechanical/P-812': {
+    figure: 'buried-warm-pipe', title: 'Warm pipe in the ground',
+    labels: { H: 'H', D: 'D', s: 's', Tp: 'T_p', Tg: 'T_g', q: 'q' },
+    caption: 'The heat flows through the soil up to the surface. The soil itself insulates: the deeper the pipe and the drier the soil, the less heat is lost.',
+  },
+  'mechanical/P-814': {
+    figure: 'bare-parts-of-line', title: 'Pipeline with bare valves and flanges',
+    labels: { q: 'q_l', L: 'L', v: 'Δ L_v', f: 'Δ L_f' },
+    caption: 'A bare valve loses as much heat as several metres of insulated pipe. The calculation adds this as an extra length Δ L for each valve and flange pair.',
+  },
+  'mechanical/P-313': {
+    figure: 'pipe-tee-flows', title: 'Pipe with a branch',
+    labels: { dr: 'd_run', db: 'd_br', Qr: 'Q_run', Qb: 'Q_br' },
+    caption: 'The flow divides or comes together in the tee, and swirls there use up pressure. A branch that leaves at a small angle loses less than one at a right angle.',
+  },
+  'mechanical/P-322': {
+    figure: 'system-curve-only', title: 'Head that the system needs',
+    labels: { Hs: 'H_s', H: 'H', Q: 'Q', hf: 'h_f' },
+    caption: 'The static head H_s is needed even without flow. The friction part h_f grows about with the square of the flow.',
+  },
+  'mechanical/P-341': {
+    figure: 'system-and-pump', title: 'Pump and pipe system together',
+    labels: { Hs: 'H_s', H: 'H', Q: 'Q', hf: 'h_f' },
+    caption: 'The pump settles where its curve crosses the curve of the pipe system. A slower pump or a throttled valve moves this point.',
+  },
+  'mechanical/P-342': {
+    figure: 'equal-pumps-together', title: 'Several equal pumps',
+    labels: { Hs: 'H_s' },
+    caption: 'Pumps side by side add their flows, pumps in a row add their heads. The working point lies where the system curve (blue) crosses the new curve, so two pumps never give twice the flow.',
+  },
+  'mechanical/P-324': {
+    figure: 'duct-and-annulus', title: 'Ducts that are not round',
+    labels: { a: 'a', b: 'b', Do: 'D_o', Di: 'D_i' },
+    caption: 'The hydraulic diameter compares the open area (shaded) with the wall that the flow rubs on. With it, the formulas for round pipes can be used.',
+  },
+  'mechanical/P-331': {
+    figure: 'tank-drains-by-pipe', title: 'Tank that empties by itself',
+    labels: { D: 'D_t', d: 'd', h1: 'h_1', h2: 'h_2', z: 'z', Q: 'Q_1' },
+    caption: 'The liquid column drives the flow. As the level falls from h_1 to h_2 the flow gets slower. The drop z of the pipe helps to the end.',
+  },
+  'mechanical/P-332': {
+    figure: 'coiled-pipe', title: 'Pipe wound to a coil',
+    labels: { d: 'd', Dc: 'D_c', Q: 'Q' },
+    caption: 'In the curve the liquid is pushed outwards and swirls. This costs more pressure than a straight pipe of the same length, but it also keeps the flow smooth up to higher speeds.',
+  },
+  'mechanical/P-335': {
+    figure: 'leak-through-hole', title: 'Liquid that leaks through a hole',
+    labels: { p: 'Δ p', h: 'h', d: 'd', v: 'v', Q: 'Q' },
+    caption: 'The pressure and the liquid above the hole drive the jet. The jet is narrower than the hole, which the coefficient C_d covers.',
+  },
+  'mechanical/P-339': {
+    figure: 'affinity-of-pump', title: 'Pump at two speeds',
+    labels: { Q1: 'Q_1', H1: 'H_1', Q2: 'Q_2', H2: 'H_2', N1: 'N_1', N2: 'N_2' },
+    caption: 'At a lower speed the whole curve shrinks. The flow falls with the speed, the head with its square and the power with its cube.',
+  },
+  'mechanical/P-340': {
+    figure: 'impeller-kinds', title: 'Impellers for different duties',
+    labels: {  },
+    caption: 'The specific speed joins speed, flow and head to one number. A low number calls for a flat impeller that throws the liquid outwards, a high one for a propeller.',
+  },
+  'mechanical/P-346': {
+    figure: 'pump-intake-depth', title: 'Suction bell of a pump',
+    labels: { D: 'D', S: 'S_a', Q: 'Q' },
+    caption: 'When the bell hangs too close to the surface, a funnel forms and the pump sucks in air. The needed depth S grows with the speed of the water at the bell.',
+  },
+  'mechanical/P-617': {
+    figure: 'bellows-pushes-anchors', title: 'Expansion joint and its anchors',
+    labels: { dm: 'd_m', p: 'p', x: 'x', F: 'F' },
+    caption: 'A pipe with a bellows cannot hold its own pressure force. The pressure pushes the two pipe ends apart, and the anchors must hold this thrust together with the spring force of the bellows.',
+  },
+  'mechanical/P-622': {
+    figure: 'machine-nozzle-loads', title: 'Pipe loads on a machine',
+    labels: { D: 'D', FR: 'F_R', MR: 'M_R', Mc: 'M_c' },
+    caption: 'When a hot pipe pushes on the nozzle, it moves the casing and the shaft runs out of line. So the force and the moment on each nozzle, and those of all nozzles together, are limited.',
+  },
+  'mechanical/P-626': {
+    figure: 'wind-on-pipe', title: 'Wind on a pipe',
+    labels: { V: 'V', D: 'D', w: 'w', wg: 'w_g', L: 'L' },
+    caption: 'The wind pushes the pipe sideways with an even load. The supports must hold it sideways, not only carry its weight.',
+  },
+  'mechanical/P-630': {
+    figure: 'letdown-noise', title: 'Noise behind a valve',
+    labels: { p1: 'p_1', p2: 'p_2', D: 'D', L: 'L' },
+    caption: 'When gas loses much pressure at once, the sound in the pipe can be so strong that thin walls crack at welded branches. The level fades slowly along the pipe.',
+  },
+  'mechanical/P-704': {
+    figure: 'pipe-support-share', title: 'Load on a pipe support',
+    labels: { w: 'w', L1: 'L_1', L2: 'L_2', P1: 'P_1', a1: 'a_1', P2: 'P_2', a2: 'a_2', R: 'R' },
+    caption: 'The support carries about half of the pipe on each side. A valve or flange (dark) adds its weight, more when it is close to the support.',
+  },
+  'mechanical/P-707': {
+    figure: 'pipe-shoe-slides', title: 'Pipe that slides on its support',
+    labels: { N: 'N', h: 'h', Da: 'Δ_a', F: 'F_a' },
+    caption: 'When the pipe expands, its shoe slides and friction holds against it. The force acts below the pipe, at the height h, so it also turns the shoe.',
+  },
+  'mechanical/P-708': {
+    figure: 'guides-beside-bellows', title: 'Guides beside an expansion joint',
+    labels: { L1: 'L_1', L2: 'L_2', Lm: 'L_max', D: 'D' },
+    caption: 'The pressure thrust of the bellows presses the pipe like a long column. Guides (dark) keep it from buckling sideways. The first two must be close to the bellows.',
+  },
+  'mechanical/P-709': {
+    figure: 'riser-on-supports', title: 'Upright pipe on supports',
+    labels: { H: 'H', F: 'F_s', W: 'W', D: 'D' },
+    caption: 'The whole weight of the upright run hangs on its supports. When one of several supports lifts off, the others must take its share.',
+  },
+  'mechanical/P-710': {
+    figure: 'pipe-on-saddle-angle', title: 'Pipe on saddles',
+    labels: { D: 'D', t: 't', be: 'β', L: 'L' },
+    caption: 'At the upper tips of the saddle (dark) the pipe wall bends locally. A wider angle β spreads the load and lowers this stress.',
+  },
+  'mechanical/P-711': {
+    figure: 'bend-thrust-block', title: 'Thrust block at a bend',
+    labels: { T: 'T', th: 'θ', p: 'p', b: 'b', D: 'D' },
+    caption: 'The pressure pushes the bend outwards with the force T. Joints that only plug together would come apart, so a concrete block passes the force to the soil over its face b.',
+  },
+  'mechanical/P-712': {
+    figure: 'restrained-bend-length', title: 'Bend with locked joints',
+    labels: { L: 'L', th: 'Δ', F: 'F', f: 'f' },
+    caption: 'The joints near the bend are locked, so a longer piece of pipe (blue) has to move with it. The friction of the soil along the length L then holds the thrust.',
+  },
+  'mechanical/P-713': {
+    figure: 'pipe-in-soil', title: 'Soil on a buried pipe',
+    labels: { H: 'H', D: 'D', Bd: 'B_d', W: 'W_d' },
+    caption: 'The deeper the pipe, the more soil rests on it. In a narrow trench the filling hangs a little on the trench walls, so the load on the pipe is smaller than the full weight of the soil.',
+  },
+  'mechanical/P-714': {
+    figure: 'pipe-in-soil', title: 'Wheel above a buried pipe',
+    labels: { H: 'H', D: 'D', P: 'P', r: 'r', pL: 'p_L' },
+    caption: 'The load of a wheel spreads in the soil. At the pipe the pressure falls quickly with the depth H and with the distance r to the side.',
+  },
+  'mechanical/P-715': {
+    figure: 'pipe-in-soil', title: 'Buried pipe that gets oval',
+    labels: { W: 'p_s', D: 'D', dx: 'Δ x' },
+    caption: 'A thin pipe is pressed flat by the soil above (dashed). It gets wider by Δ x and leans on the soil at its sides, which holds it more than its own wall does.',
+  },
+  'mechanical/P-716': {
+    figure: 'pipe-in-soil', title: 'Buried pipe pressed from outside',
+    labels: { H: 'H', D: 'D', hw: 'h_w', q: 'q' },
+    caption: 'Soil, ground water and a vacuum inside press on the pipe from all sides. A thin wall can buckle inwards. The soil around it helps to hold its shape.',
+  },
+  'mechanical/P-719': {
+    figure: 'pipe-in-soil', title: 'Buried pipe in ground water',
+    labels: { H: 'H', D: 'D', Fb: 'F_b', wp: 'w_p' },
+    caption: 'Below the ground water the pipe wants to float. Its weight and the soil above it must hold it down, above all while it is empty.',
+  },
+  'mechanical/P-717': {
+    figure: 'buried-pipe-moves', title: 'Buried pipe that expands',
+    labels: { H: 'H', L: 'L_a', F: 'F', f: 'f', de: 'δ' },
+    caption: 'The soil rubs on the pipe when it gets warm. Far from the end the pipe cannot move at all and is pressed by the full force F. Only the last length L_a slides.',
+  },
+  'mechanical/P-720': {
+    figure: 'pipe-lifts-out', title: 'Buried pipeline that can lift out',
+    labels: { H: 'H', de: 'δ', L: 'L_t', R: 'R' },
+    caption: 'A warm pipeline cannot get longer, so it is pressed along its axis. At a hump this force pushes it upwards, and the soil above must hold it down.',
+  },
+  'mechanical/P-721': {
+    figure: 'pipe-pulled-underground', title: 'Pipe pulled under a river',
+    labels: { t1: 'θ_1', t2: 'θ_2', L: 'L', T: 'T_exit' },
+    caption: 'The pull grows along the way: the pipe rubs on the wall of the hole, the mud drags on it, and in the curves it is pressed against the wall. The pull must stay below what the pipe can bear.',
+  },
+  'mechanical/P-210': {
+    figure: 'pipe-section', title: 'Thick pipe in section',
+    labels: { D: 'D', t: 'T' },
+    caption: 'In a pipe for very high pressure the wall is thick, and the stress is much higher at its inside than at its outside.',
+  },
+  'mechanical/P-234': {
+    figure: 'pipe-section', title: 'Plastic pipe in section',
+    labels: { D: 'D', t: 't' },
+    caption: 'The ratio of the outside diameter to the thinnest wall decides the pressure rating. A warm plastic pipe creeps, so its rating falls with the temperature.',
+  },
+  'mechanical/P-235': {
+    figure: 'pipe-section', title: 'Copper tube in section',
+    labels: { D: 'D', t: 't' },
+    caption: 'The pressure stretches the wall of the tube around its circumference.',
+  },
+  'mechanical/P-242': {
+    figure: 'pipe-section', title: 'Steel cylinder in section',
+    labels: { d: 'D', t: 't' },
+    caption: 'A wide pipe with a thin wall loses its round shape under its own weight when it is lifted or laid down. So the wall needs a least thickness for handling.',
+  },
+  'mechanical/P-212': {
+    figure: 'tube-bend-section', title: 'Pipe bend cut along its plane',
+    labels: { D: 'D', t: 'T', to: 't_ext', ti: 't_int', R: 'R' },
+    caption: 'Bending stretches the outer side of the pipe and makes it thinner. The inner side is pressed together and gets thicker.',
+  },
+  'mechanical/P-213': {
+    figure: 'miter-bend-cut', title: 'Pipe bend made of cut pieces',
+    labels: { D: 'D', T: 'T', th: 'θ' },
+    caption: 'At each slanted weld (red) the pull in the wall must turn a corner, which bends the wall there. A larger cut angle θ allows less pressure.',
+  },
+  'mechanical/P-214': {
+    figure: 'branch-with-pad', title: 'Branch with a reinforcing pad',
+    labels: { Dh: 'D_h', Th: 'T_h', Db: 'D_b', Tb: 'T_b', Tr: 'T_r', Dr: 'D_r', P: 'P' },
+    caption: 'The hole for the branch takes metal out of the header wall. Spare thickness in both pipes, the welds and the pad (light red) must replace this area.',
+  },
+  'mechanical/P-216': {
+    figure: 'branch-pressure-area', title: 'Pressure area at a branch',
+    labels: { es: 'e_s', eb: 'e_b', lp: 'l_pl', epl: 'e_pl', ls: 'l_s,av', lb: 'l_b,av', p: 'p' },
+    caption: 'The pressure on the shaded area must be carried by the metal of the pipe, the branch and the pad near the corner. Only the lengths marked here may be counted.',
+  },
+  'mechanical/P-218': {
+    figure: 'flat-cover', title: 'Bolted flat cover',
+    labels: { d: 'd', t: 't_m', P: 'P', W: 'W', hG: 'h_G' },
+    caption: 'The pressure bends the flat cover like a plate. The bolts outside the gasket pull at the edge and bend it more.',
+  },
+  'mechanical/P-219': {
+    figure: 'vessel-head', title: 'Formed head on a pipe',
+    labels: { D: 'D', L: 'L', r: 'r', t: 't_m', P: 'P' },
+    caption: 'A curved head carries the pressure mainly by tension. At the small knuckle radius the wall is bent, so a small radius needs more thickness.',
+  },
+  'mechanical/P-225': {
+    figure: 'gasket-flange', title: 'Flange joint with a gasket',
+    labels: { W: 'F' },
+    caption: 'Tightening the nuts stretches the bolts. Their force presses the gasket, and it must stay high enough after the gasket has settled.',
+  },
+  'mechanical/P-226': {
+    figure: 'gasket-flange', title: 'Flange joint with a gasket',
+    labels: { Go: 'G_o', Gi: 'G_i', P: 'P', W: 'W_m1' },
+    caption: 'The bolts must first press the gasket into its faces. In service they must hold the pressure and still keep the gasket tight.',
+  },
+  'mechanical/P-230': {
+    figure: 'closed-pipe-heated', title: 'Closed pipe that gets warm',
+    labels: { d: 'd', e: 'e', dT: 'Δ T' },
+    caption: 'The liquid in a closed pipe expands more than the steel. When the sun warms the pipe during a test, the pressure rises, and at night it falls, without any leak.',
+  },
+  'mechanical/P-232': {
+    figure: 'closed-pipe-heated', title: 'Trapped liquid that gets warm',
+    labels: { d: 'd', e: 'e', dT: 'Δ T' },
+    caption: 'Between two closed valves the liquid has no room to expand. A few degrees raise the pressure so much that a small relief valve is needed.',
+  },
+  'mechanical/P-237': {
+    figure: 'corroded-wall-profile', title: 'Corroded pipe wall',
+    labels: { t: 't', d: 'd', x: 'x', Le: 'L_e' },
+    caption: 'The depth d is measured at many points x along the pipe. The check looks for the stretch that is weakest; a short deep pit can be safer than a long shallow one.',
+  },
+  'mechanical/P-239': {
+    figure: 'wall-loss-over-years', title: 'Pipe wall that gets thinner',
+    labels: { ti: 't_init', ta: 't_act', tr: 't_req', RL: 'RL' },
+    caption: 'The measured loss gives a rate. Going on with this rate, the wall reaches its least thickness after the remaining life.',
+  },
+  'mechanical/P-503': {
+    figure: 'surge-line', title: 'Valve that closes slowly',
+    labels: { L: 'L', a: 'a', dv: 'v_0', dp: 'Δ p' },
+    caption: 'The pressure wave runs to the reservoir and back. If the valve needs longer than this to close, the returning wave takes a part of the pressure away.',
+  },
+  'mechanical/P-504': {
+    figure: 'surge-line', title: 'Valve that must close slowly enough',
+    labels: { L: 'L', a: 'a', dv: 'v_0', dp: 'Δ p_allow' },
+    caption: 'The longer the pipe and the faster the flow, the more time the valve needs to keep the pressure rise within the limit.',
+  },
+  'mechanical/P-508': {
+    figure: 'surge-line', title: 'Wave in a pipe with a closing valve',
+    labels: { L: 'L', a: 'a', dv: 'v_0', dp: 'Δ H' },
+    caption: 'The calculation follows the pressure wave step by step as it runs between the reservoir and the closing valve.',
+  },
+  'mechanical/P-506': {
+    figure: 'column-starts-to-flow', title: 'Liquid that starts to flow',
+    labels: { H: 'H', L: 'L', v: 'v_f' },
+    caption: 'After the valve opens, the head H first has to speed up all the liquid in the pipe. The velocity rises quickly and then comes close to its final value v_f.',
+  },
+  'mechanical/P-509': {
+    figure: 'surge-tank', title: 'Surge tank before a valve',
+    labels: { L: 'L', d: 'd', A: 'A_s', zu: 'z_max', zd: 'z_min', v: 'v_0' },
+    caption: 'When the valve closes, the moving liquid runs into the tank instead of being stopped at once. The level swings up and down around the level of the reservoir.',
+  },
+  'mechanical/P-914': {
+    figure: 'relief-outlet-pipe', title: 'Outlet pipe of a relief valve',
+    labels: { p1: 'p_1', p2: 'p_2', pa: 'p_a', L: 'L', D: 'D' },
+    caption: 'Friction in the outlet pipe holds a back pressure at the valve. If the gas reaches the speed of sound at the open end, the pressure there stays above the air pressure.',
+  },
+  'mechanical/P-919': {
+    figure: 'flare-heat', title: 'Heat from a flare',
+    labels: { H: 'H', R: 'R', xc: 'x_c', yc: 'y_c', D: 'D', hr: 'h_r' },
+    caption: 'The heat spreads from the middle of the flame in all directions. A taller stack and a larger distance on the ground both make the way D longer.',
   },
   'mechanical/G-4401': {
     figure: 'braced-column', title: 'Column held by a brace',

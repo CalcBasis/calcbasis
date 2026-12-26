@@ -1,0 +1,26 @@
+---
+/** Turbine with pipes that load its nozzles. Slots: D, FR, MR, Fc, Mc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A machine with two flanged nozzles. The pipe on one of them pushes and turns it.">
+  <Defs />
+  <path d="M110 200 V120 Q110 90 140 90 H320 Q350 90 350 120 V200 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <line x1="60" y1="150" x2="110" y2="150" stroke="#14232b" stroke-width="6" />
+  <line x1="350" y1="150" x2="400" y2="150" stroke="#14232b" stroke-width="6" />
+  <rect x="150" y="46" width="60" height="44" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <rect x="142" y="36" width="76" height="10" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <rect x="260" y="60" width="50" height="30" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <rect x="252" y="50" width="66" height="10" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <rect x="96" y="200" width="268" height="12" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <line x1="268" y1="41" x2="222" y2="41" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M147.2 37.2 A34 34 0 0 1 209.4 29" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.D && <><line x1="151" y1="70" x2="209" y2="70" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <circle cx="230" cy="140" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M230 140 H230" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M204 125 A30 30 0 1 1 245 166" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.D} x={180} y={86} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.FR} x={252} y={30} anchor="middle" /><Sym s={l.MR} x={142} y={24} anchor="end" /><Sym s={l.Mc} x={266} y={150} /></g>
+</svg>

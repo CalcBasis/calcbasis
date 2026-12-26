@@ -1,0 +1,26 @@
+---
+/** Sloping pipe with gas and liquid. Slots: d, L, th, HL, dp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 270" role="img" aria-label="A pipe that rises to the right with liquid at its bottom and gas above.">
+  <Defs />
+  <g transform="rotate(-24 70 220)">
+  <rect x="70" y="176" width="340" height="44" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <rect x="70" y="198" width="340" height="22" fill="#d8e8ee" stroke="#14232b" stroke-width="1.2" />
+  <circle cx="120" cy="205" r="3" fill="#ffffff" stroke="#14232b" stroke-width="1" />
+  <circle cx="170" cy="205" r="4" fill="#ffffff" stroke="#14232b" stroke-width="1" />
+  <circle cx="230" cy="205" r="3" fill="#ffffff" stroke="#14232b" stroke-width="1" />
+  <circle cx="300" cy="205" r="4" fill="#ffffff" stroke="#14232b" stroke-width="1" />
+  <circle cx="360" cy="205" r="3" fill="#ffffff" stroke="#14232b" stroke-width="1" />
+  <line x1="24" y1="198" x2="64" y2="198" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M70 170 V146 M410 170 V146" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="71" y1="154" x2="409" y2="154" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <path d="M70 220 H230" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.th && <><path d="M190 220 A120 120 0 0 0 180.5 173.1" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.HL && <><path d="M314 142 L284 122" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.th} x={200} y={196} /><Sym s={l.L} x={210} y={102} anchor="end" /><Sym s={l.HL} x={318} y={150} /></g>
+</svg>

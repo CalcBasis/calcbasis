@@ -1,0 +1,35 @@
+---
+/** Long gas pipeline with falling pressure. Slots: p1, p2, pa, L, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 230" role="img" aria-label="A long pipe with gas. Above it, a line shows that the pressure falls faster and faster towards the outlet.">
+  <Defs />
+  <path d="M50 24 V120 H410" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M60 40 C200 52 320 76 400 104" fill="none" stroke="#b93a0a" stroke-width="2.6" />
+  {l.pa && <><path d="M60 70 H400" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" /></>}
+  <rect x="50" y="140" width="350" height="30" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="64" cy="150" r="2" fill="#8fa0a8" stroke="#8fa0a8" stroke-width="1" />
+  <circle cx="76" cy="160" r="2" fill="#8fa0a8" stroke="#8fa0a8" stroke-width="1" />
+  <circle cx="88" cy="148" r="2" fill="#8fa0a8" stroke="#8fa0a8" stroke-width="1" />
+  <circle cx="98" cy="162" r="2" fill="#8fa0a8" stroke="#8fa0a8" stroke-width="1" />
+  <circle cx="112" cy="152" r="2" fill="#8fa0a8" stroke="#8fa0a8" stroke-width="1" />
+  <circle cx="126" cy="162" r="2" fill="#8fa0a8" stroke="#8fa0a8" stroke-width="1" />
+  <circle cx="140" cy="149" r="2" fill="#8fa0a8" stroke="#8fa0a8" stroke-width="1" />
+  <circle cx="158" cy="160" r="2" fill="#8fa0a8" stroke="#8fa0a8" stroke-width="1" />
+  <circle cx="176" cy="150" r="2" fill="#8fa0a8" stroke="#8fa0a8" stroke-width="1" />
+  <circle cx="196" cy="162" r="2" fill="#8fa0a8" stroke="#8fa0a8" stroke-width="1" />
+  <circle cx="218" cy="151" r="2" fill="#8fa0a8" stroke="#8fa0a8" stroke-width="1" />
+  <circle cx="242" cy="161" r="2" fill="#8fa0a8" stroke="#8fa0a8" stroke-width="1" />
+  <circle cx="268" cy="150" r="2" fill="#8fa0a8" stroke="#8fa0a8" stroke-width="1" />
+  <circle cx="298" cy="160" r="2" fill="#8fa0a8" stroke="#8fa0a8" stroke-width="1" />
+  <circle cx="332" cy="151" r="2" fill="#8fa0a8" stroke="#8fa0a8" stroke-width="1" />
+  <circle cx="370" cy="160" r="2" fill="#8fa0a8" stroke="#8fa0a8" stroke-width="1" />
+  <path d="M50 176 V212 M400 176 V212" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="51" y1="204" x2="399" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.d && <><path d="M404 140 H432 M404 170 H432" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="424" y1="141" x2="424" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={225} y={198} anchor="middle" /><Sym s={l.d} x={430} y={160} /></g>
+  <g class="sym load halo"><Sym s={l.p1} x={70} y={32} /><Sym s={l.p2} x={404} y={96} /><Sym s={l.pa} x={100} y={88} /></g>
+</svg>

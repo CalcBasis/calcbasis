@@ -1,0 +1,21 @@
+---
+/** Wall thickness of a pipe over the years. Slots: ti, ta, tr, RL, tp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="The thickness falls from the first value to the last measured one. The line goes on until it meets the least thickness needed.">
+  <Defs />
+  <path d="M70 20 V210 H430" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M70 50 L240 104" fill="none" stroke="#14232b" stroke-width="2.8" />
+  <path d="M240 104 L377 147.5" fill="none" stroke="#b93a0a" stroke-width="2.2" stroke-dasharray="7 5" />
+  <path d="M70 147.5 H420" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <circle cx="70" cy="50" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="240" cy="104" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="377" cy="147.5" r="4.5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <path d="M70 104 H236" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 4" />
+  {l.RL && <><path d="M240 110 V196 M377 153 V196" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="241" y1="188" x2="376" y2="188" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.ti} x={62} y={55} anchor="end" /><Sym s={l.ta} x={62} y={109} anchor="end" /><Sym s={l.tr} x={62} y={152} anchor="end" /><Sym s={l.RL} x={308} y={182} anchor="middle" /></g>
+  <g class="note"><text x="430" y="228" text-anchor="end">time</text></g>
+</svg>

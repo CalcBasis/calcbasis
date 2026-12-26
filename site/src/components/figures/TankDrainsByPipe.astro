@@ -1,0 +1,23 @@
+---
+/** Tank that empties through a pipe. Slots: D, d, h1, h2, z, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="An upright tank whose level falls from an upper to a lower mark while liquid runs out through a pipe below.">
+  <Defs />
+  <rect x="120" y="70" width="150" height="110" fill="#d8e8ee" stroke="none" stroke-width="0" />
+  <path d="M120 30 V180 H186 V250 M270 30 V180 H204 V250" fill="none" stroke="#14232b" stroke-width="2.4" />
+  <path d="M120 70 H270" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M120 124 H270" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <line x1="195" y1="254" x2="195" y2="284" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.h1 && <><path d="M114 70 H70 M114 180 H40" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="78" y1="71" x2="78" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h2 && <><path d="M276 124 H318 M276 180 H340" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="310" y1="125" x2="310" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.z && <><path d="M210 250 H340" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="332" y1="181" x2="332" y2="249" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M120 26 V8 M270 26 V8" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="121" y1="16" x2="269" y2="16" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.d && <><line x1="160" y1="224" x2="185" y2="224" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="230" y1="224" x2="205" y2="224" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.h1} x={72} y={116} anchor="end" /><Sym s={l.h2} x={316} y={158} /><Sym s={l.z} x={338} y={222} /><Sym s={l.D} x={195} y={32} anchor="middle" /><Sym s={l.d} x={154} y={229} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.Q} x={206} y={280} /></g>
+</svg>

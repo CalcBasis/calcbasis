@@ -1,0 +1,24 @@
+---
+/** Orifice plate in a pipe with the pressure along it. Slots: d, do, dp, dw, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A plate with a hole in a pipe. The flow narrows behind it. Above, the pressure line drops at the plate and recovers only in part.">
+  <Defs />
+  <path d="M40 30 V130 H420" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M50 52 H196 L206 46 L212 100 Q232 116 262 100 Q300 80 400 80" fill="none" stroke="#b93a0a" stroke-width="2.6" />
+  {l.dp && <><path d="M214 46 H300 M236 109 H300" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="292" y1="47" x2="292" y2="108" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dw && <><path d="M206 52 H400" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="384" y1="53" x2="384" y2="79" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="40" y="170" width="380" height="70" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <rect x="206" y="170" width="8" height="20" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="206" y="220" width="8" height="20" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M50 182 H160 Q200 188 212 194 Q250 198 290 186 Q330 176 400 176 M50 228 H160 Q200 222 212 216 Q250 212 290 224 Q330 234 400 234" fill="none" stroke="#8fa0a8" stroke-width="1.3" />
+  <line x1="56" y1="205" x2="110" y2="205" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.d && <><line x1="140" y1="171" x2="140" y2="239" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.do && <><path d="M218 190 H254 M218 220 H254" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="246" y1="191" x2="246" y2="219" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={146} y={210} /><Sym s={l.do} x={252} y={211} /></g>
+  <g class="sym load halo"><Sym s={l.dp} x={286} y={70} anchor="end" /><Sym s={l.dw} x={392} y={71} /><Sym s={l.Q} x={84} y={198} anchor="middle" /></g>
+  <g class="note"><text x="46" y="26">pressure</text></g>
+</svg>

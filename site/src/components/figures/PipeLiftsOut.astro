@@ -1,0 +1,24 @@
+---
+/** Buried pipeline that bends upwards over a hump. Slots: H, D, de, L, N, w, R. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A pipeline that lies over a hump in the ground. Its axial force pushes it upwards against the soil above.">
+  <Defs />
+  <rect x="40" y="50" width="360" height="170" fill="#efe6d5" stroke="none" stroke-width="0" />
+  <path d="M40 50 H400" fill="none" stroke="#14232b" stroke-width="2" /><path d="M52 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M70 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M88 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M106 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M124 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M142 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M160 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M178 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M196 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M214 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M232 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M250 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M268 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M286 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M304 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M322 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M340 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M358 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M376 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M394 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" />
+  <path d="M40 176 H80 C150 176 170 136 220 136 S290 176 360 176 H400" fill="none" stroke="#14232b" stroke-width="16" />
+  <path d="M40 176 H80 C150 176 170 136 220 136 S290 176 360 176 H400" fill="none" stroke="#ffffff" stroke-width="12.5" />
+  <line x1="6" y1="176" x2="36" y2="176" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="434" y1="176" x2="404" y2="176" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="190" y1="82" x2="190" y2="116" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="220" y1="82" x2="220" y2="116" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="250" y1="82" x2="250" y2="116" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  {l.H && <><path d="M150 60 V60" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="140" y1="51" x2="140" y2="146" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.de && <><path d="M232 136 H352 M364 176 H370" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="344" y1="137" x2="344" y2="175" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M80 188 V226 M360 188 V226" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="81" y1="218" x2="359" y2="218" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.H} x={134} y={104} anchor="end" /><Sym s={l.de} x={350} y={160} /><Sym s={l.L} x={220} y={212} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.N} x={20} y={164} anchor="middle" /><Sym s={l.R} x={262} y={104} /></g>
+</svg>

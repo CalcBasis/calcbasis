@@ -1,0 +1,24 @@
+---
+/** Warm pipe in the ground with heat flowing to the surface. Slots: H, D, s, Tp, Tg, q, k. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="A pipe with insulation below the ground surface. Curved arrows show the heat that flows through the soil to the surface.">
+  <Defs />
+  <rect x="40" y="60" width="360" height="190" fill="#efe6d5" stroke="none" stroke-width="0" />
+  <path d="M40 60 H400" fill="none" stroke="#14232b" stroke-width="2" /><path d="M52 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M70 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M88 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M106 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M124 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M142 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M160 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M178 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M196 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M214 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M232 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M250 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M268 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M286 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M304 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M322 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M340 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M358 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M376 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M394 60 l-7 8" fill="none" stroke="#14232b" stroke-width="1" />
+  <circle cx="220" cy="170" r="52" fill="#f6dfd5" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="220" cy="170" r="34" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <path d="M220 114 V70" fill="none" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <path d="M190 122 Q168 104 162 70" fill="none" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <path d="M250 122 Q272 104 278 70" fill="none" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <path d="M172 146 Q118 124 104 70" fill="none" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <path d="M268 146 Q322 124 336 70" fill="none" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  {l.H && <><path d="M60 170 H164" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="74" y1="61" x2="74" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M186 176 V244 M254 176 V244" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="187" y1="236" x2="253" y2="236" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.s && <><path d="M312 206 L262 186" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.Tp} x={220} y={176} anchor="middle" /><Sym s={l.Tg} x={390} y={50} anchor="end" /><Sym s={l.H} x={80} y={130} /><Sym s={l.D} x={262} y={241} /><Sym s={l.s} x={316} y={214} /></g>
+  <g class="sym load halo"><Sym s={l.q} x={230} y={96} /></g>
+</svg>

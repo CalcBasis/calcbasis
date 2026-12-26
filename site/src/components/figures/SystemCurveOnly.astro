@@ -1,0 +1,17 @@
+---
+/** Head that a pipe system needs over its flow. Slots: Hs, H, Q, hf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Head over flow. The curve starts at the static head and rises with the square of the flow.">
+  <Defs />
+  <path d="M60 20 V210 H420" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M60 160 L70 159.9 L80 159.5 L90 158.8 L100 157.9 L110 156.7 L120 155.2 L130 153.5 L140 151.5 L150 149.2 L160 146.7 L170 143.9 L180 140.8 L190 137.5 L200 133.9 L210 130 L220 125.9 L230 121.5 L240 116.8 L250 111.9 L260 106.7 L270 101.2 L280 95.5 L290 89.5 L300 83.2 L310 76.7 L320 69.9 L330 62.8 L340 55.5 L350 47.9 L360 40" fill="none" stroke="#2f6f8f" stroke-width="2.8" />
+  <path d="M60 76.6 H310 V210 M60 160 H380" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <circle cx="310" cy="76.7" r="4.5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  {l.hf && <><path d="M314 76.6 H366" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="358" y1="78" x2="358" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Hs} x={52} y={166} anchor="end" /><Sym s={l.H} x={52} y={82} anchor="end" /><Sym s={l.Q} x={310} y={230} anchor="middle" /><Sym s={l.hf} x={364} y={124} /></g>
+  <g class="note"><text x="52" y="28" text-anchor="end">head</text></g>
+</svg>

@@ -1,0 +1,19 @@
+---
+/** Upright pipe carried by supports. Slots: H, F, D, t, W. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 290" role="img" aria-label="A tall upright pipe with two lugs that rest on beams.">
+  <Defs />
+  <path d="M190 14 V250 Q190 276 216 276 H300 M230 14 V236 H300" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="168" y="80" width="22" height="12" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" /><rect x="230" y="80" width="22" height="12" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" /><rect x="140" y="92" width="46" height="14" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" /><rect x="234" y="92" width="46" height="14" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <line x1="160" y1="150" x2="160" y2="110" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="260" y1="150" x2="260" y2="110" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.H && <><path d="M184 14 H92 M184 256 H92" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="100" y1="15" x2="100" y2="255" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <line x1="210" y1="130" x2="210" y2="190" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.D && <><line x1="191" y1="40" x2="229" y2="40" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.H} x={94} y={140} anchor="end" /><Sym s={l.D} x={236} y={45} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={270} y={140} /><Sym s={l.W} x={238} y={180} /></g>
+</svg>

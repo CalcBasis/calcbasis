@@ -1,0 +1,23 @@
+---
+/** Reservoir with a long pipe whose valve has just opened. Slots: H, L, v. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 240" role="img" aria-label="A reservoir feeds a long pipe. The liquid in it starts to move after the valve opens. Right, the velocity over time.">
+  <Defs />
+  <rect x="24" y="40" width="60" height="130" fill="#d8e8ee" stroke="none" stroke-width="0" />
+  <rect x="84" y="140" width="176" height="24" fill="#d8e8ee" stroke="none" stroke-width="0" />
+  <path d="M24 20 V170 H84 V164 H260 M84 20 V140 H260" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M24 40 H84" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="150" y1="152" x2="226" y2="152" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.v && <></>}
+  {l.H && <><path d="M88 40 H132" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="116" y1="41" x2="116" y2="138" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M84 174 V206 M260 168 V206" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="85" y1="198" x2="259" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M306 50 V180 H436" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M306 72 H436" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <path d="M306 180 L312 165.7 L318 151.9 L324 139 L330 127.3 L336 117.1 L342 108.3 L348 100.9 L354 94.9 L360 90 L366 86 L372 82.9 L378 80.5 L384 78.5 L390 77 L396 75.9 L402 75 L408 74.3 L414 73.8 L420 73.4 L426 73 L432 72.8" fill="none" stroke="#b93a0a" stroke-width="2.4" />
+  <g class="sym halo"><Sym s={l.H} x={122} y={92} /><Sym s={l.L} x={172} y={192} anchor="middle" /><Sym s={l.v} x={312} y={66} /></g>
+  <g class="note"><text x="436" y="196" text-anchor="end">time</text><text x="306" y="40">velocity</text></g>
+</svg>
