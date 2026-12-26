@@ -86,7 +86,7 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **6,446** in total: 5,728 open source, 718 closed source in the hosted service |
+| **Calculations** | **6,476** in total: 5,728 open source, 748 closed source in the hosted service |
 | **Verification cases** | **39,204**: 2,616 from published literature, 14,771 hand calculations, 3,266 cross-checks, 8,290 boundary and 10,261 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
@@ -920,36 +920,36 @@ compression from test data or in small steps with an equation of state, and the 
 </details>
 
 <details>
-<summary><b>🧱 Masonry and timber structures</b> · 387 open, more being added</summary>
+<summary><b>🧱 Masonry and timber structures</b> · 387 open, 30 hosted, more being added</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Strength and stiffness of masonry](https://calcbasis.com/calculations/mechanical/masonry-material/) | 23 |
-| [Masonry buildings: scheme and slenderness](https://calcbasis.com/calculations/mechanical/masonry-buildings/) | 19 |
-| [Strength checks of plain masonry](https://calcbasis.com/calculations/mechanical/masonry-strength-checks/) | 19 |
-| [Lintels, cantilevers and canopies in masonry](https://calcbasis.com/calculations/mechanical/masonry-lintels/) | 12 |
-| [Composite and reinforced masonry](https://calcbasis.com/calculations/mechanical/masonry-reinforced/) | 31 |
-| [Masonry walls to Eurocode 6](https://calcbasis.com/calculations/mechanical/masonry-eurocode/) | 19 |
-| [Masonry walls to IS 1905](https://calcbasis.com/calculations/mechanical/masonry-india/) | 21 |
-| [Masonry buildings in earthquakes (GB/T 50011)](https://calcbasis.com/calculations/mechanical/masonry-seismic/) | 17 |
-| [Strengthening of masonry (GB 50702)](https://calcbasis.com/calculations/mechanical/masonry-strengthening/) | 12 |
-| [Testing and appraisal of old masonry](https://calcbasis.com/calculations/mechanical/masonry-appraisal/) | 13 |
-| [Masonry arches](https://calcbasis.com/calculations/mechanical/masonry-arches/) | 4 |
-| [Timber strengths and factors](https://calcbasis.com/calculations/mechanical/timber-material/) | 13 |
-| [Timber members](https://calcbasis.com/calculations/mechanical/timber-members/) | 33 |
-| [Timber joints to the Chinese code](https://calcbasis.com/calculations/mechanical/timber-joints/) | 21 |
-| [Timber joints to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-joints-en/) | 18 |
-| [Timber floors, walls and bracing to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-systems-en/) | 17 |
-| [Timber in fire](https://calcbasis.com/calculations/mechanical/timber-fire/) | 12 |
-| [Light timber frames and cross-laminated timber](https://calcbasis.com/calculations/mechanical/timber-systems/) | 33 |
-| [Timber to the Indian code IS 883](https://calcbasis.com/calculations/mechanical/timber-india/) | 15 |
-| [Timber to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-nds/) | 11 |
-| [Timber joints to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-joints-nds/) | 7 |
-| [Timber walls and diaphragms to the American SDPWS](https://calcbasis.com/calculations/mechanical/timber-systems-us/) | 6 |
-| [Old and historic timber](https://calcbasis.com/calculations/mechanical/timber-heritage/) | 6 |
-| [Timber bridges](https://calcbasis.com/calculations/mechanical/timber-bridges/) | 5 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Strength and stiffness of masonry](https://calcbasis.com/calculations/mechanical/masonry-material/) | 23 | – |
+| [Masonry buildings: scheme and slenderness](https://calcbasis.com/calculations/mechanical/masonry-buildings/) | 19 | 2 |
+| [Strength checks of plain masonry](https://calcbasis.com/calculations/mechanical/masonry-strength-checks/) | 19 | 2 |
+| [Lintels, cantilevers and canopies in masonry](https://calcbasis.com/calculations/mechanical/masonry-lintels/) | 12 | 2 |
+| [Composite and reinforced masonry](https://calcbasis.com/calculations/mechanical/masonry-reinforced/) | 31 | 3 |
+| [Masonry walls to Eurocode 6](https://calcbasis.com/calculations/mechanical/masonry-eurocode/) | 19 | 2 |
+| [Masonry walls to IS 1905](https://calcbasis.com/calculations/mechanical/masonry-india/) | 21 | 1 |
+| [Masonry buildings in earthquakes (GB/T 50011)](https://calcbasis.com/calculations/mechanical/masonry-seismic/) | 17 | 2 |
+| [Strengthening of masonry (GB 50702)](https://calcbasis.com/calculations/mechanical/masonry-strengthening/) | 12 | – |
+| [Testing and appraisal of old masonry](https://calcbasis.com/calculations/mechanical/masonry-appraisal/) | 13 | – |
+| [Masonry arches](https://calcbasis.com/calculations/mechanical/masonry-arches/) | 4 | – |
+| [Timber strengths and factors](https://calcbasis.com/calculations/mechanical/timber-material/) | 13 | 1 |
+| [Timber members](https://calcbasis.com/calculations/mechanical/timber-members/) | 33 | 3 |
+| [Timber joints to the Chinese code](https://calcbasis.com/calculations/mechanical/timber-joints/) | 21 | 2 |
+| [Timber joints to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-joints-en/) | 18 | 1 |
+| [Timber floors, walls and bracing to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-systems-en/) | 17 | – |
+| [Timber in fire](https://calcbasis.com/calculations/mechanical/timber-fire/) | 12 | – |
+| [Light timber frames and cross-laminated timber](https://calcbasis.com/calculations/mechanical/timber-systems/) | 33 | 4 |
+| [Timber to the Indian code IS 883](https://calcbasis.com/calculations/mechanical/timber-india/) | 15 | 1 |
+| [Timber to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-nds/) | 11 | 3 |
+| [Timber joints to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-joints-nds/) | 7 | 1 |
+| [Timber walls and diaphragms to the American SDPWS](https://calcbasis.com/calculations/mechanical/timber-systems-us/) | 6 | – |
+| [Old and historic timber](https://calcbasis.com/calculations/mechanical/timber-heritage/) | 6 | – |
+| [Timber bridges](https://calcbasis.com/calculations/mechanical/timber-bridges/) | 5 | – |
 
 Masonry to the Chinese code GB 50003, Eurocode 6 and the Indian code IS 1905: design strengths with their factors, the
 scheme of a building, slenderness, members under central, eccentric and local load, shear and bending, lintels,
