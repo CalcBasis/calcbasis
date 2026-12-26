@@ -1,0 +1,134 @@
+calculation: mechanical/U-9202
+cases:
+- id: U-9202-V1
+  title: Design example 1 of the cost manual
+  kind: published
+  source: 'EPA cost manual, 7th edition, Selective Catalytic Reduction, design example 1 (1200 MMBtu/h, 0.35 lb/MMBtu, sulphur
+    1 %, 650 °F, slip 2 ppm, outlet 0.05 lb/MMBtu): 579 ft² of catalyst, 666 ft² of reactor, side 25.8 ft, three layers
+    and an empty one, layer height 4.0 ft, total height 53 ft (rounded up).'
+  inputs:
+    gas_flow: 944252.4337829684 m**3/h
+    volume: 150.07928693760002 m**3
+  expect:
+    no_warnings: true
+    results:
+      catalyst_area:
+        value: 53.7908602
+        unit: m**2
+        rel_tol: 0.001
+      reactor_area:
+        value: 61.8734246
+        unit: m**2
+        rel_tol: 0.001
+      side:
+        value: 7.86384
+        unit: m
+        rel_tol: 0.002
+      layers:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      layer_height:
+        value: 1.2192
+        unit: m
+        rel_tol: 0.02
+      layers_total:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height:
+        value: 16.1544
+        unit: m
+        rel_tol: 0.005
+- id: U-9202-V2
+  title: Own velocity and spaces
+  kind: hand_calculation
+  source: A = 600000/3600/5 = 33.33 m²; 80/(1·33.33) = 2.4, two layers of 1.2 m plus 0.3048 m.
+  inputs:
+    gas_flow: 600000 m**3/h
+    volume: 80 m**3
+    face_velocity: 5 m/s
+    nominal_height: 1 m
+    spare_layers: 2
+    layer_space: 2 m
+    end_space: 3 m
+  expect:
+    no_warnings: true
+    results:
+      catalyst_area:
+        value: 33.3333333
+        unit: m**2
+        rel_tol: 1.0e-06
+      reactor_area:
+        value: 38.3333333
+        unit: m**2
+        rel_tol: 1.0e-06
+      layers:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      layer_height:
+        value: 1.5048
+        unit: m
+        rel_tol: 1.0e-06
+      layers_total:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height:
+        value: 17.0192
+        unit: m
+        rel_tol: 1.0e-06
+- id: U-9202-B1
+  title: At least two layers
+  kind: boundary
+  source: 0.9 of a layer is raised to two.
+  inputs:
+    gas_flow: 600000 m**3/h
+    volume: 40 m**3
+    face_velocity: 5 m/s
+    spare_layers: 0
+  expect:
+    results:
+      layers:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      layer_height:
+        value: 0.9048
+        unit: m
+        rel_tol: 1.0e-06
+      layers_total:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9202-B2
+  title: Layers too high
+  kind: boundary
+  source: 2.4 m per layer; the warning asks for another nominal height.
+  inputs:
+    gas_flow: 600000 m**3/h
+    volume: 160 m**3
+    face_velocity: 5 m/s
+    nominal_height: 2.4 m
+  expect:
+    warnings:
+    - layer_height
+    results:
+      layers:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      layer_height:
+        value: 2.7048
+        unit: m
+        rel_tol: 1.0e-06
+- id: U-9202-R1
+  title: Half an empty layer
+  kind: reject
+  source: Whole numbers only.
+  inputs:
+    gas_flow: 944252.4337829684 m**3/h
+    volume: 150.07928693760002 m**3
+    spare_layers: 0.5
+  expect_error: out_of_scope

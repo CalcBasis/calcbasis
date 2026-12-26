@@ -1,0 +1,116 @@
+calculation: mechanical/U-8206
+cases:
+- id: U-8206-V1
+  title: Cooling to 60 °C with vapour and rest reaction
+  kind: hand_calculation
+  source: 5000·(250 + 80 + 50) kJ over 4.18·40 kJ/kg.
+  inputs:
+    discharged_mass: 5000 kg
+    discharge_temperature: 160 degC
+    density: 900 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    quench_temperature: 20 degC
+    end_temperature: 60 degC
+    vapour_share: 0.2
+    latent_heat: 400 kJ/kg
+    reaction_heat: 50 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      quench_result:
+        value: 11363.6364
+        unit: kg
+        rel_tol: 1.0e-06
+      heat:
+        value: 1900.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      quench_volume:
+        value: 11.3636364
+        unit: m**3
+        rel_tol: 1.0e-06
+      liquid_volume:
+        value: 16.9191919
+        unit: m**3
+        rel_tol: 1.0e-06
+      tank_volume:
+        value: 21.1489899
+        unit: m**3
+        rel_tol: 1.0e-06
+      mass_ratio:
+        value: 2.27272727
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8206-V2
+  title: End temperature and gas pressure
+  kind: hand_calculation
+  source: Mixing of 10 t of water with 5 t; gas law for the space left.
+  inputs:
+    discharged_mass: 5000 kg
+    discharge_temperature: 160 degC
+    density: 900 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    quench_temperature: 20 degC
+    quench_mass: 10000 kg
+    filling: 0.7
+    gas_pressure: 1.013 bar
+  expect:
+    no_warnings: true
+    results:
+      temperature_mixed:
+        value: 52.228361
+        unit: degC
+        rel_tol: 1.0e-06
+      gas_end:
+        value: 2.06134009
+        unit: bar
+        rel_tol: 1.0e-06
+      tank_volume:
+        value: 22.2222222
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: U-8206-B1
+  title: Rest reaction makes it hotter
+  kind: boundary
+  source: 1500 kJ/kg with little water.
+  inputs:
+    discharged_mass: 5000 kg
+    discharge_temperature: 160 degC
+    density: 900 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    quench_temperature: 20 degC
+    quench_mass: 500 kg
+    reaction_heat: 1500 kJ/kg
+  expect:
+    warnings:
+    - hotter
+    results:
+      temperature_mixed:
+        value: 653.995888
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-8206-R1
+  title: End temperature below the cold liquid
+  kind: reject
+  source: This cannot be reached.
+  inputs:
+    discharged_mass: 5000 kg
+    discharge_temperature: 160 degC
+    density: 900 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    quench_temperature: 20 degC
+    end_temperature: 15 degC
+  expect_error: out_of_scope
+- id: U-8206-R2
+  title: Vapour without heat of condensation
+  kind: reject
+  source: It decides the size.
+  inputs:
+    discharged_mass: 5000 kg
+    discharge_temperature: 160 degC
+    density: 900 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    quench_temperature: 20 degC
+    end_temperature: 60 degC
+    vapour_share: 0.2
+  expect_error: missing_input

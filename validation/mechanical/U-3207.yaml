@@ -1,0 +1,107 @@
+calculation: mechanical/U-3207
+cases:
+- id: U-3207-V1
+  title: First order, k·τ = 2
+  kind: cross_check
+  source: Mean over the spread of times with scipy; the same as 1 − 2·E3(1).
+  inputs:
+    order: 1
+    rate_constant: 0.1 1/min
+    concentration: 1 mol/L
+    space_time: 20 min
+    flow: 3 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.780616066
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_plug:
+        value: 0.864664717
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_stirred:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_centre:
+        value: 0.632120559
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume:
+        value: 1.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      volume_ratio:
+        value: 1.3184507
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3207-V2
+  title: Second order
+  kind: hand_calculation
+  source: Closed form X = z·[1 − (z/2)·ln(1 + 2/z)] with z = k·C·τ = 2.5.
+  inputs:
+    order: 2
+    rate_constant_second: 0.05 L/(mol*min)
+    concentration: 2 mol/L
+    space_time: 25 min
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.663166672
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_plug:
+        value: 0.714285714
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3207-V3
+  title: Order 0.5, time for 90 %
+  kind: cross_check
+  source: Root of the scipy integral.
+  inputs:
+    order: 0.5
+    initial_rate: 0.1 mol/(L*min)
+    concentration: 1 mol/L
+    conversion: 0.9
+  expect:
+    no_warnings: true
+    results:
+      space_time_result:
+        value: 19.779436
+        unit: min
+        rel_tol: 1.0e-05
+- id: U-3207-B1
+  title: Order 0, everything used up in the slow layers
+  kind: boundary
+  source: X = x·(1 − x/4) with x = k·τ/C = 1.
+  inputs:
+    order: 0
+    initial_rate: 0.1 mol/(L*min)
+    concentration: 1 mol/L
+    space_time: 10 min
+  expect:
+    results:
+      conversion_result:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_plug:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_centre:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3207-R1
+  title: Neither time nor conversion
+  kind: reject
+  source: One must be given.
+  inputs:
+    order: 1
+    rate_constant: 0.1 1/min
+    concentration: 1 mol/L
+  expect_error: missing_input

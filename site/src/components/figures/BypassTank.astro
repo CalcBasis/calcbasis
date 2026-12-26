@@ -1,0 +1,13 @@
+---
+/** Stirred tank in which a part of the flow passes by and a corner stands still. Slots: b, a, Xm, X, tau. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 256" role="img" aria-label="A part of the feed never meets the mixed content, a part of the volume stands still.">
+  <Defs />
+
+  <path d="M150 90 H300 V196 Q225.0 224 150 196 Z" fill="#cfe3ee" /><path d="M150 74 Q225.0 46 300 74 V196 Q225.0 224 150 196 Z" fill="none" stroke="#14232b" stroke-width="2" /><path d="M150 90 H300" stroke="#2f6f8f" stroke-width="1.5" /><path d="M150 150 V196 Q187.5 210 225 210 Q170 200 150 150 Z" fill="#8a979d" /><path d="M225 46 V160 M191 155 V165 M259 155 V165 M191 160 H259" stroke="#14232b" stroke-width="2.5" fill="none" /><rect x="216" y="30" width="18" height="16" fill="#6b7c85" stroke="#14232b" stroke-width="2" /><g stroke="#2f6f8f" stroke-width="2.5" fill="none"><path d="M20 78 H180 V88" marker-end="url(#ah)" /><path d="M300 170 H444" marker-end="url(#ah)" /></g><g stroke="#2f6f8f" stroke-width="2" fill="none"><path d="M80 78 V26 H380 V164" stroke-dasharray="7 4" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.b} x={330} y={20} anchor="middle" /><Sym s={l.a} x={262} y={118} anchor="middle" /><Sym s={l.Xm} x={262} y={186} anchor="middle" /><Sym s={l.X} x={418} y={160} anchor="middle" /></g><g class="note"><text x="140" y="206" text-anchor="end">still</text></g>
+</svg>

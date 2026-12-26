@@ -1,0 +1,126 @@
+calculation: mechanical/U-6306
+cases:
+- id: U-6306-V1
+  title: Plug flow, reaction control, 30 min
+  kind: hand_calculation
+  source: Complete times 20, 40 and 60 min; 1 − (1 − θ/θ_i)³ weighted with the mass.
+  inputs:
+    sizes: &id001
+    - size: 1 mm
+      share: 30
+    - size: 2 mm
+      share: 50
+    - size: 3 mm
+      share: 20
+    reference_size: 2 mm
+    reference_time: 40 min
+    control: reaction
+    time: 30 min
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.9671875
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_time:
+        value: 60.0
+        unit: min
+        rel_tol: 1.0e-06
+      least_conversion:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-06
+      bed_ratio:
+        value: 0.5
+        unit: h
+        rel_tol: 1.0e-06
+- id: U-6306-V2
+  title: Stirred bed, layer control, mean time 60 min
+  kind: cross_check
+  source: Conversion over the exponential spread of times integrated with scipy.
+  inputs:
+    sizes: *id001
+    reference_size: 2 mm
+    reference_time: 40 min
+    control: layer
+    flow: stirred
+    time: 60 min
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.888170807
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: U-6306-V3
+  title: Stirred bed, time for 95 %, reaction control
+  kind: cross_check
+  source: Root of the integral over the radius of the core with scipy.
+  inputs:
+    sizes: *id001
+    reference_size: 2 mm
+    reference_time: 40 min
+    control: reaction
+    flow: stirred
+    conversion: 0.95
+  expect:
+    no_warnings: true
+    results:
+      time_result:
+        value: 181.334148
+        unit: min
+        rel_tol: 1.0e-05
+- id: U-6306-V4
+  title: Film control, plug flow
+  kind: hand_calculation
+  source: Complete times 10, 40 and 90 min; conversions 1, 0.5 and 2/9 after 20 min.
+  inputs:
+    sizes: *id001
+    reference_size: 2 mm
+    reference_time: 40 min
+    control: film
+    time: 20 min
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.594444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_time:
+        value: 90.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-6306-B1
+  title: Longer than the complete time
+  kind: boundary
+  source: All classes are done.
+  inputs:
+    sizes: *id001
+    reference_size: 2 mm
+    reference_time: 40 min
+    control: layer
+    time: 10 h
+  expect:
+    results:
+      conversion_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_conversion:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6306-R1
+  title: Time and conversion
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    sizes: *id001
+    reference_size: 2 mm
+    reference_time: 40 min
+    control: layer
+    time: 1 h
+    conversion: 0.5
+  expect_error: invalid_value

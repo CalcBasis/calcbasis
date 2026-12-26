@@ -1,0 +1,141 @@
+calculation: mechanical/U-6001
+cases:
+- id: U-6001-V1
+  title: Carbon monoxide in pores of 5 nm at 400 °C
+  kind: hand_calculation
+  source: 'Kinetic theory: mean speed 713 m/s; both resistances added.'
+  inputs:
+    molecular_diffusivity: 0.6 cm**2/s
+    porosity: 0.5
+    temperature: 400 degC
+    molar_mass: 28 g/mol
+    pore_radius: 5 nm
+  expect:
+    no_warnings: true
+    results:
+      knudsen:
+        value: 0.023781695
+        unit: cm**2/s
+        rel_tol: 1.0e-06
+      in_pore:
+        value: 0.0228750172
+        unit: cm**2/s
+        rel_tol: 1.0e-06
+      effective:
+        value: 0.00305000229
+        unit: cm**2/s
+        rel_tol: 1.0e-06
+      molecular_share:
+        value: 0.0381250286
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6001-V2
+  title: Pore radius from volume and surface
+  kind: hand_calculation
+  source: 2·0.4 cm³/g over 200 m²/g = 4 nm.
+  inputs:
+    molecular_diffusivity: 0.3 cm**2/s
+    porosity: 0.6
+    temperature: 250 degC
+    molar_mass: 32 g/mol
+    pore_volume: 0.4 cm**3/g
+    inner_surface: 200 m**2/g
+    tortuosity: 4
+    constriction: 1
+  expect:
+    no_warnings: true
+    results:
+      radius_used:
+        value: 4.0
+        unit: nm
+        rel_tol: 1.0e-06
+      knudsen:
+        value: 0.0156889546
+        unit: cm**2/s
+        rel_tol: 1.0e-06
+      effective:
+        value: 0.0022363879
+        unit: cm**2/s
+        rel_tol: 1.0e-06
+- id: U-6001-V3
+  title: Liquid in the pores
+  kind: hand_calculation
+  source: 2e-5·0.5·0.8/3.
+  inputs:
+    fluid: liquid
+    molecular_diffusivity: 0.00002 cm**2/s
+    porosity: 0.5
+  expect:
+    no_warnings: true
+    results:
+      effective:
+        value: 2.66666667e-06
+        unit: cm**2/s
+        rel_tol: 1.0e-06
+      in_pore:
+        value: 2.0e-05
+        unit: cm**2/s
+        rel_tol: 1.0e-06
+- id: U-6001-B1
+  title: Very wide pores
+  kind: boundary
+  source: 'Pores of 0.1 mm: hardly any Knudsen resistance.'
+  inputs:
+    molecular_diffusivity: 0.2 cm**2/s
+    porosity: 1
+    temperature: 26.85 degC
+    molar_mass: 28 g/mol
+    pore_radius: 100000 nm
+    tortuosity: 1
+    constriction: 1
+  expect:
+    results:
+      effective:
+        value: 0.199874105
+        unit: cm**2/s
+        rel_tol: 1.0e-06
+      molecular_share:
+        value: 0.999370524
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6001-B2
+  title: Pores below 1 nm
+  kind: boundary
+  source: The warning points at the size of the molecules.
+  inputs:
+    molecular_diffusivity: 0.2 cm**2/s
+    porosity: 0.3
+    temperature: 26.85 degC
+    molar_mass: 28 g/mol
+    pore_radius: 0.5 nm
+  expect:
+    warnings:
+    - narrow_pores
+    results:
+      knudsen:
+        value: 0.00158762346
+        unit: cm**2/s
+        rel_tol: 1.0e-06
+- id: U-6001-R1
+  title: Gas without molar mass
+  kind: reject
+  source: Knudsen diffusion needs it.
+  inputs:
+    molecular_diffusivity: 0.2 cm**2/s
+    porosity: 0.3
+    temperature: 20 degC
+    pore_radius: 5 nm
+  expect_error: missing_input
+- id: U-6001-R2
+  title: Pore size given twice
+  kind: reject
+  source: Radius and volume with surface.
+  inputs:
+    molecular_diffusivity: 0.2 cm**2/s
+    porosity: 0.3
+    temperature: 20 degC
+    molar_mass: 28 g/mol
+    pore_radius: 5 nm
+    pore_volume: 0.4 cm**3/g
+    inner_surface: 200 m**2/g
+  expect_error: invalid_value

@@ -1,0 +1,13 @@
+---
+/** Two electrodes in a liquid with a current from a source; the product grows on one of them. Slots: I, U, m, eta. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="The mass follows the charge, the energy also the voltage.">
+  <Defs />
+
+  <rect x="140" y="118" width="180" height="108" fill="#cfe3ee" /><path d="M140 96 V226 H320 V96" fill="none" stroke="#14232b" stroke-width="2" /><rect x="180" y="74" width="14" height="124" fill="#6b7c85" stroke="#14232b" stroke-width="2" /><rect x="266" y="74" width="14" height="124" fill="#d9822b" stroke="#14232b" stroke-width="2" /><path d="M280 100 q12 10 4 22 q12 12 2 26 q10 14 0 28 q4 14 -6 20 z" fill="#d9822b" stroke="#14232b" stroke-width="1" /><path d="M187 74 V36 H212 M248 36 H273 V74" fill="none" stroke="#14232b" stroke-width="2" /><circle cx="230" cy="36" r="18" fill="#fff" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="120" y1="30" x2="176" y2="30" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="204" y1="150" x2="256" y2="150" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.I} x={112} y={34} anchor="end" /><Sym s={l.U} x={230} y={41} anchor="middle" /><Sym s={l.m} x={300} y={176} /><Sym s={l.eta} x={230} y={140} anchor="middle" /></g>
+</svg>

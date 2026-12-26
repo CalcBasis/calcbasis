@@ -1,0 +1,174 @@
+calculation: mechanical/U-8005
+cases:
+- id: U-8005-V1
+  title: Order of class 1
+  kind: published
+  source: Order of the four temperatures in the table of the source.
+  inputs:
+    process_temperature: 60 degC
+    highest_reaction: 80 degC
+    technical_limit: 100 degC
+    temperature_24h: 140 degC
+  expect:
+    no_warnings: true
+    results:
+      hazard_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin_limit:
+        value: 20.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      margin_decomposition:
+        value: 60.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: U-8005-V2
+  title: Order of class 2
+  kind: published
+  source: Order of the four temperatures in the table of the source.
+  inputs:
+    process_temperature: 60 degC
+    highest_reaction: 80 degC
+    technical_limit: 140 degC
+    temperature_24h: 100 degC
+  expect:
+    no_warnings: true
+    results:
+      hazard_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin_limit:
+        value: 60.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      margin_decomposition:
+        value: 20.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: U-8005-V3
+  title: Order of class 3
+  kind: published
+  source: Order of the four temperatures in the table of the source.
+  inputs:
+    process_temperature: 60 degC
+    highest_reaction: 120 degC
+    technical_limit: 100 degC
+    temperature_24h: 140 degC
+  expect:
+    warnings:
+    - high_class
+    results:
+      hazard_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin_limit:
+        value: -20.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      margin_decomposition:
+        value: 20.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: U-8005-V4
+  title: Order of class 4
+  kind: published
+  source: Order of the four temperatures in the table of the source.
+  inputs:
+    process_temperature: 60 degC
+    highest_reaction: 140 degC
+    technical_limit: 100 degC
+    temperature_24h: 120 degC
+  expect:
+    warnings:
+    - high_class
+    results:
+      hazard_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin_limit:
+        value: -40.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      margin_decomposition:
+        value: -20.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: U-8005-V5
+  title: Order of class 5
+  kind: published
+  source: Order of the four temperatures in the table of the source.
+  inputs:
+    process_temperature: 60 degC
+    highest_reaction: 120 degC
+    technical_limit: 140 degC
+    temperature_24h: 100 degC
+  expect:
+    warnings:
+    - high_class
+    results:
+      hazard_class:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin_limit:
+        value: 20.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      margin_decomposition:
+        value: -20.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: U-8005-B1
+  title: Highest reaction temperature equal to the limit
+  kind: boundary
+  source: 'Equal temperatures go into the higher class: 3.'
+  inputs:
+    process_temperature: 60 degC
+    highest_reaction: 100 degC
+    technical_limit: 100 degC
+    temperature_24h: 140 degC
+  expect:
+    warnings:
+    - high_class
+    results:
+      hazard_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin_limit:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+- id: U-8005-B2
+  title: Order that the table does not list
+  kind: boundary
+  source: TD24 below the limit, both below the highest temperature.
+  inputs:
+    process_temperature: 60 degC
+    highest_reaction: 140 degC
+    technical_limit: 120 degC
+    temperature_24h: 100 degC
+  expect:
+    warnings:
+    - high_class
+    - order_not_listed
+    results:
+      hazard_class:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8005-R1
+  title: Process above TD24
+  kind: reject
+  source: No class exists.
+  inputs:
+    process_temperature: 110 degC
+    highest_reaction: 120 degC
+    technical_limit: 140 degC
+    temperature_24h: 100 degC
+  expect_error: out_of_scope

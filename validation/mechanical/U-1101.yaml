@@ -1,0 +1,121 @@
+calculation: mechanical/U-1101
+cases:
+- id: U-1101-V1
+  title: Methane at 25 °C, printed values
+  kind: published
+  source: NASA/TP-2002-211556, table B1 (gases at 298.15 K), and appendix D for the species. Cp 35.691, S 186.371 J/(mol·K),
+    Hf −74.600 kJ/mol, M 16.04246.
+  inputs:
+    species: CH4
+    temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_capacity:
+        value: 35.691
+        unit: J/(mol*K)
+        rel_tol: 2.0e-05
+      entropy_molar:
+        value: 186.371
+        unit: J/(mol*K)
+        rel_tol: 4.0e-06
+      enthalpy_molar:
+        value: -74.6
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      molar_mass:
+        value: 16.04246
+        unit: g/mol
+        rel_tol: 1.0e-06
+      specific_heat:
+        value: 2.22478348
+        unit: kJ/(kg*K)
+        rel_tol: 2.0e-05
+- id: U-1101-V2
+  title: Carbon dioxide at 25 °C, printed values
+  kind: published
+  source: NASA/TP-2002-211556, table B1 (gases at 298.15 K), and appendix D for the species. Cp 37.135, S 213.787 J/(mol·K),
+    Hf −393.510 kJ/mol.
+  inputs:
+    species: CO2
+    temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_capacity:
+        value: 37.135
+        unit: J/(mol*K)
+        rel_tol: 2.0e-05
+      entropy_molar:
+        value: 213.787
+        unit: J/(mol*K)
+        rel_tol: 4.0e-06
+      enthalpy_molar:
+        value: -393.51
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      isentropic_exponent:
+        value: 1.28849301
+        unit: '1'
+        rel_tol: 2.0e-05
+- id: U-1101-V3
+  title: Carbon dioxide at 800 °C and 10 bar
+  kind: cross_check
+  source: Heat capacity integrated numerically from 298.15 K, started from the enthalpy of formation and the entropy of
+    table B1. Above 1000 K with the second set.
+  inputs:
+    species: CO2
+    temperature: 800 degC
+    pressure: 10 bar
+  expect:
+    no_warnings: true
+    results:
+      enthalpy_molar:
+        value: -356.106333
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      enthalpy_rise:
+        value: 37.4036675
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      entropy_molar:
+        value: 254.015505
+        unit: J/(mol*K)
+        rel_tol: 5.0e-06
+      gibbs_molar:
+        value: -628.703071
+        unit: kJ/mol
+        rel_tol: 5.0e-06
+- id: U-1101-B1
+  title: Hydrogen at the reference state
+  kind: boundary
+  source: 'Element: enthalpy 0; Cp 28.836, S 130.681 of table B1.'
+  inputs:
+    species: H2
+    temperature: 25 degC
+  expect:
+    results:
+      enthalpy_molar:
+        value: 0.0
+        unit: kJ/mol
+        abs_tol: 1.0e-06
+      enthalpy_rise:
+        value: 0.0
+        unit: kJ/mol
+        abs_tol: 1.0e-06
+      heat_capacity:
+        value: 28.836
+        unit: J/(mol*K)
+        rel_tol: 2.0e-05
+      entropy_molar:
+        value: 130.681
+        unit: J/(mol*K)
+        rel_tol: 4.0e-06
+- id: U-1101-R1
+  title: Below 200 K
+  kind: reject
+  source: The data start at 200 K.
+  inputs:
+    species: N2
+    temperature: -100 degC
+  expect_error: out_of_scope

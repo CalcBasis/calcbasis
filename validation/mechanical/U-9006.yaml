@@ -1,0 +1,100 @@
+calculation: mechanical/U-9006
+cases:
+- id: U-9006-V1
+  title: 10 h at 65 °C and 128 kJ/mol, used at 75 °C
+  kind: hand_calculation
+  source: Arrhenius equation by hand.
+  inputs:
+    reference_temperature: 65 degC
+    reference_half_life: 10 h
+    activation_energy: 128 kJ/mol
+    temperature: 75 degC
+    time: 6 h
+    wanted_half_life: 1 h
+    concentration: 0.01 mol/L
+    volume: 2 m**3
+  expect:
+    no_warnings: true
+    results:
+      half_life:
+        value: 2.70447978
+        unit: h
+        rel_tol: 1.0e-06
+      decomposition_constant:
+        value: 7.11933161e-05
+        unit: 1/s
+        rel_tol: 1.0e-06
+      share_left:
+        value: 0.214858496
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_wanted:
+        value: 83.0135263
+        unit: degC
+        rel_tol: 1.0e-06
+      dosing_start:
+        value: 20.0
+        unit: mol
+        rel_tol: 1.0e-06
+      dosing:
+        value: 5.12591876
+        unit: mol/h
+        rel_tol: 1.0e-06
+- id: U-9006-V2
+  title: From two half-lives
+  kind: hand_calculation
+  source: 10 h at 72 °C and 1 h at 91 °C; at 91 °C it must be 1 h again.
+  inputs:
+    reference_temperature: 72 degC
+    reference_half_life: 10 h
+    second_temperature: 91 degC
+    second_half_life: 1 h
+    temperature: 91 degC
+  expect:
+    no_warnings: true
+    results:
+      energy_used:
+        value: 126.643955
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      half_life:
+        value: 1.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: U-9006-B1
+  title: Far from the data
+  kind: boundary
+  source: 60 K above the known half-life.
+  inputs:
+    reference_temperature: 65 degC
+    reference_half_life: 10 h
+    activation_energy: 128 kJ/mol
+    temperature: 125 degC
+  expect:
+    warnings:
+    - far_from_data
+    results:
+      half_life:
+        value: 0.0104813865
+        unit: h
+        rel_tol: 1.0e-06
+- id: U-9006-R1
+  title: Half-life that rises
+  kind: reject
+  source: It must fall with the temperature.
+  inputs:
+    reference_temperature: 72 degC
+    reference_half_life: 1 h
+    second_temperature: 91 degC
+    second_half_life: 10 h
+    temperature: 80 degC
+  expect_error: out_of_scope
+- id: U-9006-R2
+  title: One half-life only
+  kind: reject
+  source: The change with temperature is missing.
+  inputs:
+    reference_temperature: 72 degC
+    reference_half_life: 1 h
+    temperature: 80 degC
+  expect_error: missing_input

@@ -1,0 +1,164 @@
+calculation: mechanical/U-9301
+cases:
+- id: U-9301-V1
+  title: Clearwell of the manual with chlorine at 6 °C
+  kind: published
+  source: EPA 815-R-20-003, examples for a clearwell of 282,000 gal at 347 gpm (813 min, 81.3 min, CT 65.0 with 0.8 mg/L).
+  inputs:
+    segments: &id001
+    - volume: 1067.486123088 m**3
+      baffling: 0.1
+    flow: 78.81227334288 m**3/h
+    residual: 0.8 mg/L
+  expect:
+    no_warnings: true
+    results:
+      detention:
+        value: 813.0
+        unit: min
+        rel_tol: 0.001
+      contact_time:
+        value: 81.3
+        unit: min
+        rel_tol: 0.001
+      ct:
+        value: 65.0
+        unit: min*mg/L
+        rel_tol: 0.002
+- id: U-9301-V2
+  title: Regression of the manual
+  kind: published
+  source: 'EPA 815-R-20-003, example H-3: 6 °C, pH 6.7, 0.9 mg/L give 134 min·mg/L.'
+  inputs:
+    segments: *id001
+    flow: 78.81227334288 m**3/h
+    residual: 0.9 mg/L
+    temperature: 6 degC
+    ph: 6.7
+  expect:
+    warnings:
+    - too_little
+    results:
+      ct_required:
+        value: 134.0
+        unit: min*mg/L
+        rel_tol: 0.005
+- id: U-9301-V3
+  title: Two basins and a pipe at 20 °C
+  kind: hand_calculation
+  source: t10 = 0.3·100 + 0.7·50 + 10 = 75 min at 60 m³/h. The tables of the manual give 67 min·mg/L; the regression lies
+    above.
+  inputs:
+    segments:
+    - volume: 100.0 m**3
+      baffling: 0.3
+    - volume: 50.0 m**3
+      baffling: 0.7
+    - volume: 10.0 m**3
+      baffling: 1.0
+    flow: 60 m**3/h
+    residual: 1 mg/L
+    temperature: 20 degC
+    ph: 7.5
+  expect:
+    no_warnings: true
+    results:
+      contact_time:
+        value: 75.0
+        unit: min
+        rel_tol: 1.0e-06
+      ct:
+        value: 75.0
+        unit: min*mg/L
+        rel_tol: 1.0e-06
+      ct_required:
+        value: 70.3891309
+        unit: min*mg/L
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.06550541
+        unit: '1'
+        rel_tol: 1.0e-06
+      logs:
+        value: 3.19651624
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9301-V4
+  title: Required value from a table
+  kind: hand_calculation
+  source: 4 logs of viruses with 8 min·mg/L (5 °C, pH 6 to 9, table B-2).
+  inputs:
+    segments:
+    - volume: 20.0 m**3
+      baffling: 0.5
+    flow: 60 m**3/h
+    residual: 0.5 mg/L
+    required_ct: 8 min*mg/L
+    required_logs: 4
+  expect:
+    warnings:
+    - too_little
+    results:
+      ct:
+        value: 5.0
+        unit: min*mg/L
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      logs:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9301-B1
+  title: Change of the equation at 12.5 °C
+  kind: boundary
+  source: From 12.5 °C the second equation counts.
+  inputs:
+    segments: *id001
+    flow: 78.81227334288 m**3/h
+    residual: 1 mg/L
+    temperature: 12.5 degC
+    ph: 7
+  expect:
+    warnings:
+    - too_little
+    results:
+      ct_required:
+        value: 96.5627343
+        unit: min*mg/L
+        rel_tol: 1.0e-06
+- id: U-9301-R1
+  title: Residual of 5 mg/L
+  kind: reject
+  source: The tables end at 3 mg/L.
+  inputs:
+    segments: *id001
+    flow: 78.81227334288 m**3/h
+    residual: 5 mg/L
+    temperature: 10 degC
+    ph: 7
+  expect_error: out_of_scope
+- id: U-9301-R2
+  title: pH without temperature
+  kind: reject
+  source: The regression needs both.
+  inputs:
+    segments: *id001
+    flow: 78.81227334288 m**3/h
+    residual: 1 mg/L
+    ph: 7
+  expect_error: missing_input
+- id: U-9301-R3
+  title: Two requirements
+  kind: reject
+  source: Regression and table value exclude each other.
+  inputs:
+    segments: *id001
+    flow: 78.81227334288 m**3/h
+    residual: 1 mg/L
+    ph: 7
+    temperature: 10 degC
+    required_ct: 50 min*mg/L
+  expect_error: invalid_value

@@ -1,0 +1,107 @@
+calculation: mechanical/U-2003
+cases:
+- id: U-2003-V1
+  title: Rate per gram and bar to per litre and mol/L
+  kind: hand_calculation
+  source: 0.5 mol/(g·s·bar) = 500 mol/(kg·s·bar); times 800 kg/m³ = 400 mol/(L·s·bar) = 24 000 per min; 1 mol/L is R·T/100
+    bar.
+  inputs:
+    rate_constant: 0.5
+    order: 1
+    from_concentration: bar
+    from_basis: g_catalyst
+    to_concentration: mol/L
+    to_time: min
+    temperature: 400 degC
+    bulk_density: 800 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      rate_constant_result:
+        value: 1343251.32
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_ratio:
+        value: 48000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      concentration_ratio:
+        value: 0.0178670958
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2003-V2
+  title: Second order from cm³ to L
+  kind: hand_calculation
+  source: 1e12 cm³/(mol·s) = 1e9 L/(mol·s).
+  inputs:
+    rate_constant: 1000000000000.0
+    order: 2
+    from_concentration: mol/cm3
+    from_basis: cm3
+    to_concentration: mol/L
+  expect:
+    no_warnings: true
+    results:
+      rate_constant_result:
+        value: 1000000000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2003-V3
+  title: atm to kPa without a temperature
+  kind: hand_calculation
+  source: 'Order 1.5: 1/101.325^1.5.'
+  inputs:
+    rate_constant: 2
+    order: 1.5
+    from_concentration: atm
+    from_basis: kg_catalyst
+    to_basis: kg_catalyst
+    to_concentration: kPa
+  expect:
+    no_warnings: true
+    results:
+      rate_constant_result:
+        value: 0.00196089833
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2003-B1
+  title: Order 0
+  kind: boundary
+  source: 'The unit of the concentration does not matter: only s to h.'
+  inputs:
+    rate_constant: 3
+    order: 0
+    from_concentration: mol/L
+    to_concentration: mol/m3
+    to_time: h
+  expect:
+    results:
+      rate_constant_result:
+        value: 10800.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      concentration_ratio:
+        value: 1000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2003-R1
+  title: Pressure to concentration without the temperature
+  kind: reject
+  source: R·T is missing.
+  inputs:
+    rate_constant: 3
+    order: 1
+    from_concentration: bar
+    to_concentration: mol/L
+  expect_error: missing_input
+- id: U-2003-R2
+  title: Catalyst mass to volume without the density
+  kind: reject
+  source: The bulk density is missing.
+  inputs:
+    rate_constant: 3
+    order: 1
+    from_concentration: bar
+    to_concentration: bar
+    from_basis: kg_catalyst
+  expect_error: missing_input

@@ -1,0 +1,101 @@
+calculation: mechanical/U-9208
+cases:
+- id: U-9208-V1
+  title: Example of the cost manual
+  kind: published
+  source: 'EPA cost manual, 6th edition, section 3.2 chapter 2, example (20000 scfm, 100 °F, benzene and methyl chloride
+    1000 ppmv each, heat recovery 0.70) at 900 °F: preheat 660 °F, methane 40 scfm, 693 °F before the catalyst, rise 207
+    °F, flue gas 20,040 scfm.'
+  inputs:
+    gas_flow: 33980.2159104 m**3/h
+    gas_heat: 131.6516 kJ/kg
+    gas_temperature: 37.77777777777778 degC
+    recovery: 0.7
+    outlet_temperature: 482.22222222222223 degC
+    space_velocity: 20000 1/h
+  expect:
+    no_warnings: true
+    results:
+      preheat:
+        value: 348.888889
+        unit: degC
+        rel_tol: 1.0e-06
+      fuel_flow:
+        value: 67.9604318
+        unit: m**3/h
+        rel_tol: 0.015
+      bed_inlet:
+        value: 367.222222
+        unit: degC
+        rel_tol: 0.003
+      bed_rise:
+        value: 115.0
+        unit: delta_degC
+        rel_tol: 0.01
+      flue_flow:
+        value: 34048.1763
+        unit: m**3/h
+        rel_tol: 0.0001
+- id: U-9208-V2
+  title: Outlet at 400 °C
+  kind: cross_check
+  source: Both balances solved with another root finder; the gas volume is taken at 15.6 °C for the space velocity.
+  inputs:
+    gas_flow: 8000 m**3/h
+    gas_heat: 60 kJ/kg
+    gas_temperature: 50 degC
+    recovery: 0.5
+    outlet_temperature: 400 degC
+    space_velocity: 30000 1/h
+    ignition_temperature: 250 degC
+  expect:
+    no_warnings: true
+    results:
+      fuel_flow:
+        value: 46.9443955
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      bed_inlet:
+        value: 347.637229
+        unit: degC
+        rel_tol: 1.0e-06
+      bed_rise:
+        value: 52.3627712
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      catalyst_volume:
+        value: 0.259734759
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: U-9208-B1
+  title: Below the ignition temperature
+  kind: boundary
+  source: The warning asks for a higher outlet temperature.
+  inputs:
+    gas_flow: 8000 m**3/h
+    gas_heat: 60 kJ/kg
+    gas_temperature: 50 degC
+    recovery: 0.5
+    outlet_temperature: 400 degC
+    space_velocity: 30000 1/h
+    ignition_temperature: 390 degC
+  expect:
+    warnings:
+    - below_ignition
+    results:
+      bed_inlet:
+        value: 347.637229
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-9208-R1
+  title: Catalyst at 700 °C
+  kind: reject
+  source: The manual allows 1200 °F (649 °C).
+  inputs:
+    gas_flow: 33980.2159104 m**3/h
+    gas_heat: 131.6516 kJ/kg
+    gas_temperature: 37.77777777777778 degC
+    recovery: 0.7
+    outlet_temperature: 700 degC
+    space_velocity: 20000 1/h
+  expect_error: out_of_scope

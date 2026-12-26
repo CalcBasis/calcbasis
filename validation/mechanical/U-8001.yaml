@@ -1,0 +1,139 @@
+calculation: mechanical/U-8001
+cases:
+- id: U-8001-V1
+  title: Rise 250 K, 12 h, 900 J/g
+  kind: published
+  source: 'Tables of the source: grades 3, 2 and 2.'
+  inputs:
+    adiabatic_rise: 250 delta_degC
+    time_to_maximum: 12 h
+    decomposition_heat: 900 J/g
+  expect:
+    warnings:
+    - high_grade
+    results:
+      severity:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      likelihood:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8001-V2
+  title: Harmless reaction
+  kind: published
+  source: 'Tables of the source: all grades 1.'
+  inputs:
+    adiabatic_rise: 40 delta_degC
+    time_to_maximum: 30 h
+    decomposition_heat: 100 J/g
+  expect:
+    no_warnings: true
+    results:
+      severity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      likelihood:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8001-V3
+  title: Small rise, but pressure builds up
+  kind: hand_calculation
+  source: Grade 1 asks for no pressure effect, so grade 2.
+  inputs:
+    adiabatic_rise: 40 delta_degC
+    pressure_effect: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      severity:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8001-B1
+  title: On the limits of the highest grades
+  kind: boundary
+  source: 400 K, 1 h and 3000 J/g belong to grade 4.
+  inputs:
+    adiabatic_rise: 400 delta_degC
+    time_to_maximum: 1 h
+    decomposition_heat: 3000 J/g
+  expect:
+    warnings:
+    - high_grade
+    results:
+      severity:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      likelihood:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_grade:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8001-B2
+  title: On the limits of the lower grades
+  kind: boundary
+  source: 50 K is grade 1, 24 h grade 1, 1200 J/g grade 2.
+  inputs:
+    adiabatic_rise: 50 delta_degC
+    time_to_maximum: 24 h
+    decomposition_heat: 1200 J/g
+  expect:
+    results:
+      severity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      likelihood:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8001-B3
+  title: 200 K and 8 h
+  kind: boundary
+  source: 200 K and 8 h belong to grade 3.
+  inputs:
+    adiabatic_rise: 200 delta_degC
+    time_to_maximum: 8 h
+    decomposition_heat: 400 J/g
+  expect:
+    warnings:
+    - high_grade
+    results:
+      severity:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      likelihood:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8001-R1
+  title: Nothing given
+  kind: reject
+  source: One value is needed.
+  inputs: {}
+  expect_error: missing_input

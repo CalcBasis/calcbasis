@@ -1,0 +1,139 @@
+calculation: mechanical/U-1201
+cases:
+- id: U-1201-V1
+  title: Ammonia synthesis at 25 °C from the printed table
+  kind: hand_calculation
+  source: 'Table B1 of the NASA report: ΔH = −91.88 kJ/mol, ΔS = 2·192.770 − 191.610 − 3·130.681 J/(mol·K); ln K = −(ΔH
+    − T·ΔS)/(R·T).'
+  inputs:
+    species_1: N2
+    coefficient_1: -1
+    species_2: H2
+    coefficient_2: -3
+    species_3: NH3
+    coefficient_3: 2
+    temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      reaction_heat:
+        value: -91.88
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      reaction_entropy:
+        value: -198.113
+        unit: J/(mol*K)
+        rel_tol: 2.0e-05
+      log_constant:
+        value: 13.2363819
+        unit: '1'
+        rel_tol: 0.0001
+      mole_change:
+        value: -2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1201-V2
+  title: Ammonia synthesis at 450 °C
+  kind: cross_check
+  source: Heat capacity integrated numerically from 298.15 K, started from the enthalpy of formation and the entropy of
+    table B1. The printed entropies have three decimals, so the constant agrees to 2e-4.
+  inputs:
+    species_1: N2
+    coefficient_1: -1
+    species_2: H2
+    coefficient_2: -3
+    species_3: NH3
+    coefficient_3: 2
+    temperature: 450 degC
+  expect:
+    no_warnings: true
+    results:
+      equilibrium_constant:
+        value: 4.94474998e-05
+        unit: '1'
+        rel_tol: 0.0002
+      reaction_heat:
+        value: -105.86968
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      unity_temperature:
+        value: 182.965463
+        unit: degC
+        rel_tol: 2.0e-05
+- id: U-1201-V3
+  title: Steam reforming at 850 °C
+  kind: cross_check
+  source: Heat capacity integrated numerically from 298.15 K, started from the enthalpy of formation and the entropy of
+    table B1. The printed entropies have three decimals, so the constant agrees to 2e-4.
+  inputs:
+    species_1: CH4
+    coefficient_1: -1
+    species_2: H2O
+    coefficient_2: -1
+    species_3: CO
+    coefficient_3: 1
+    species_4: H2
+    coefficient_4: 3
+    temperature: 850 degC
+  expect:
+    no_warnings: true
+    results:
+      equilibrium_constant:
+        value: 514.303804
+        unit: '1'
+        rel_tol: 0.0002
+      reaction_gibbs_energy:
+        value: -58.2981573
+        unit: kJ/mol
+        rel_tol: 2.0e-05
+- id: U-1201-B1
+  title: Combustion so complete that the constant is not a usable number
+  kind: boundary
+  source: 'Methane with oxygen at 200 K: ln K is about 481, still a number; hydrogen chloride from its elements stays small.'
+  inputs:
+    species_1: H2
+    coefficient_1: -1
+    species_2: Cl2
+    coefficient_2: -1
+    species_3: HCl
+    coefficient_3: 2
+    temperature: 25 degC
+  expect:
+    results:
+      reaction_heat:
+        value: -184.62
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      mole_change:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      log_constant:
+        value: 76.8850497
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: U-1201-R1
+  title: Equation not balanced
+  kind: reject
+  source: Hydrogen atoms do not add up.
+  inputs:
+    species_1: N2
+    coefficient_1: -1
+    species_2: H2
+    coefficient_2: -2
+    species_3: NH3
+    coefficient_3: 2
+    temperature: 450 degC
+  expect_error: invalid_value
+- id: U-1201-R2
+  title: Gas without a coefficient
+  kind: reject
+  source: Coefficient 3 is missing.
+  inputs:
+    species_1: N2
+    coefficient_1: -1
+    species_2: H2
+    coefficient_2: -3
+    species_3: NH3
+    temperature: 450 degC
+  expect_error: missing_input

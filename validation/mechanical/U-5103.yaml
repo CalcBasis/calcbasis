@@ -1,0 +1,143 @@
+calculation: mechanical/U-5103
+cases:
+- id: U-5103-V1
+  title: Sulphur dioxide to 97 %
+  kind: cross_check
+  source: Bed after bed with another solver for the adiabatic equilibrium.
+  inputs:
+    species: &id001
+    - coefficient: -2
+      feed: 10 kmol/h
+      heat_capacity: 48 J/(mol*K)
+    - coefficient: -1
+      feed: 11 kmol/h
+      heat_capacity: 32 J/(mol*K)
+    - coefficient: 2
+      feed: 0 kmol/h
+      heat_capacity: 70 J/(mol*K)
+    - coefficient: 0
+      feed: 79 kmol/h
+      heat_capacity: 30.5 J/(mol*K)
+    equilibrium_constant: 2400.0
+    reference_temperature: 500 degC
+    reaction_enthalpy: -196 kJ/mol
+    pressure: 1 bar
+    inlet_temperature: 420 degC
+    approach: 0.97
+    conversion: 0.97
+  expect:
+    no_warnings: true
+    results:
+      beds_result:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_1:
+        value: 0.6348822
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_1:
+        value: 610.643169
+        unit: degC
+        rel_tol: 1.0e-06
+      conversion_2:
+        value: 0.911303892
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_2:
+        value: 502.586578
+        unit: degC
+        rel_tol: 1.0e-06
+      conversion_result:
+        value: 0.97
+        unit: '1'
+        rel_tol: 1.0e-06
+      exchanger_first:
+        value: 173.675553
+        unit: kW
+        rel_tol: 1.0e-06
+      exchanger_total:
+        value: 249.292242
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-5103-V2
+  title: Four beds to equilibrium, later beds at 430 °C
+  kind: cross_check
+  source: Same method.
+  inputs:
+    species: *id001
+    equilibrium_constant: 2400.0
+    reference_temperature: 500 degC
+    reaction_enthalpy: -196 kJ/mol
+    pressure: 1 bar
+    inlet_temperature: 420 degC
+    later_inlet_temperature: 430 degC
+    beds: 4
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.981754047
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_4:
+        value: 432.231331
+        unit: degC
+        rel_tol: 1.0e-06
+      exchanger_total:
+        value: 257.350844
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-5103-B1
+  title: One bed
+  kind: boundary
+  source: The adiabatic equilibrium, no exchanger.
+  inputs:
+    species: *id001
+    equilibrium_constant: 2400.0
+    reference_temperature: 500 degC
+    reaction_enthalpy: -196 kJ/mol
+    pressure: 1 bar
+    inlet_temperature: 420 degC
+    beds: 1
+  expect:
+    results:
+      conversion_result:
+        value: 0.654517732
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_1:
+        value: 616.468772
+        unit: degC
+        rel_tol: 1.0e-06
+      exchanger_total:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+- id: U-5103-R1
+  title: Conversion out of reach
+  kind: reject
+  source: Eight beds at 600 °C stay below 99.9 %.
+  inputs:
+    species: *id001
+    equilibrium_constant: 2400.0
+    reference_temperature: 500 degC
+    reaction_enthalpy: -196 kJ/mol
+    pressure: 1 bar
+    inlet_temperature: 600 degC
+    conversion: 0.999
+  expect_error: out_of_scope
+- id: U-5103-R2
+  title: Later beds too hot
+  kind: reject
+  source: At 650 °C the gas of bed 1 is beyond equilibrium.
+  inputs:
+    species: *id001
+    equilibrium_constant: 2400.0
+    reference_temperature: 500 degC
+    reaction_enthalpy: -196 kJ/mol
+    pressure: 1 bar
+    inlet_temperature: 420 degC
+    later_inlet_temperature: 650 degC
+    beds: 3
+  expect_error: out_of_scope
