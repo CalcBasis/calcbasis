@@ -1,0 +1,92 @@
+calculation: mechanical/Z-6401
+cases:
+- id: Z-6401-V1
+  title: 1200 mm apron with 600 mm skirts
+  kind: hand_calculation
+  source: 0.4 m deep; 0.48 m² of 1600 kg/m³ at 6 m/min.
+  inputs:
+    width: 1200 mm
+    skirt_height: 600 mm
+    bulk_density: 1600 kg/m**3
+    speed: 6 m/min
+    lump_size: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      depth:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      line_load:
+        value: 768.0
+        unit: kg/m
+        rel_tol: 1.0e-06
+      capacity:
+        value: 276.48
+        unit: t/h
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 172.8
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      largest_lump:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_width:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-6401-V2
+  title: Lumps for 750 mm
+  kind: published
+  source: 'IS 8599:1977 (Bureau of Indian Standards), table 1: 300 mm between skirts of 750 mm.'
+  inputs:
+    width: 750 mm
+    layer_depth: 200 mm
+    bulk_density: 1000 kg/m**3
+    flow: 90 t/h
+  expect:
+    no_warnings: true
+    results:
+      largest_lump:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      apron_speed:
+        value: 10.0
+        unit: m/min
+        rel_tol: 1.0e-06
+- id: Z-6401-B1
+  title: Widest row
+  kind: boundary
+  source: Lumps of 900 mm need 1800 mm.
+  inputs:
+    width: 1600 mm
+    layer_depth: 600 mm
+    bulk_density: 1600 kg/m**3
+    speed: 5 m/min
+    lump_size: 900 mm
+  expect:
+    warnings:
+    - too_narrow
+    results:
+      largest_lump:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_width:
+        value: 1800.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-6401-R1
+  title: Lumps beyond the table
+  kind: reject
+  source: The table ends at 900 mm.
+  inputs:
+    width: 1800 mm
+    layer_depth: 600 mm
+    bulk_density: 1600 kg/m**3
+    speed: 5 m/min
+    lump_size: 1000 mm
+  expect_error: out_of_scope

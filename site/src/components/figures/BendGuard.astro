@@ -1,0 +1,16 @@
+---
+/** Load in a bend between two guard rails, to scale. Slots: r (inner radius), w and l (width and length of the load), K (distance of the rails). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 292" role="img" aria-label="A rectangular load touches the inner rail with the middle of its side; its outer corners come close to the outer rail.">
+  <Defs />
+  <path d="M164.0 250.0 A136.0 136.0 0 0 1 300.0 114.0 M79.0 250.0 A221.0 221.0 0 0 1 300.0 29.0" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" />
+  <path d="M161.8 195.9 L245.9 111.8 L197.8 63.7 L113.7 147.8 Z" fill="#e3d3b4" stroke="#14232b" stroke-width="2" /><circle cx="300.0" cy="250.0" r="4" fill="#14232b" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M300 250 H71.0 M300 250 V21.0" /><path d="M161.8 195.9 L174.4 208.5 M245.9 111.8 L258.5 124.4" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="172.6" y1="206.7" x2="256.7" y2="122.6" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="300" y1="266" x2="164.0" y2="266" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="164.0" y1="266" x2="78.99999999999997" y2="266" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="211.0" y1="146.6" x2="163.0" y2="98.5" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.r} x={232.0} y={284} anchor="middle" /><Sym s={l.K} x={121.5} y={284} anchor="middle" /><Sym s={l.l} x={226.7} y={182.7} anchor="middle" /><Sym s={l.w} x={172.6} y={143.0} anchor="middle" /></g>
+  <g class="note"><text x="310" y="254" text-anchor="start">centre of the bend</text></g>
+</svg>

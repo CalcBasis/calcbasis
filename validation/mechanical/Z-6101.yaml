@@ -1,0 +1,181 @@
+calculation: mechanical/Z-6101
+cases:
+- id: Z-6101-V1
+  title: Starch in a level screw of 400 mm
+  kind: published
+  source: Table 14 of the study prints these rounded values. Its motor power holds an efficiency of 0.9, found by
+    comparing torque and power.
+  inputs:
+    length: 3 m
+    material: starch
+    bulk_density: 670 kg/m**3
+    screw_diameter: 400 mm
+    pitch: 400 mm
+    filling: 0.45
+    speed: 130 rpm
+    incline: 0 deg
+    efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      volume_flow:
+        value: 176.43
+        unit: m**3/h
+        rel_tol: 3.400782179901377e-05
+      mass_flow:
+        value: 118.21
+        unit: t/h
+        rel_tol: 5.07571271466035e-05
+      motor_power:
+        value: 3.01
+        unit: kW
+        rel_tol: 0.00398671096345515
+      shaft_torque:
+        value: 198.75
+        unit: N*m
+        rel_tol: 0.0015
+- id: Z-6101-V2
+  title: Sand in a level screw of 200 mm
+  kind: published
+  source: Table 11 of the study prints these rounded values. Its motor power holds an efficiency of 0.9, found by
+    comparing torque and power.
+  inputs:
+    length: 3 m
+    material: sand
+    bulk_density: 1600 kg/m**3
+    screw_diameter: 200 mm
+    pitch: 200 mm
+    filling: 0.15
+    speed: 65 rpm
+    incline: 0 deg
+    efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      volume_flow:
+        value: 3.68
+        unit: m**3/h
+        rel_tol: 0.0016304347826086956
+      mass_flow:
+        value: 5.88
+        unit: t/h
+        rel_tol: 0.0010204081632653062
+      motor_power:
+        value: 0.27
+        unit: kW
+        rel_tol: 0.04444444444444444
+      shaft_torque:
+        value: 35.31
+        unit: N*m
+        rel_tol: 0.0015
+- id: Z-6101-V3
+  title: Rye in a screw of 320 mm at 10 deg
+  kind: published
+  source: Table 17 of the study prints these rounded values. Its motor power holds an efficiency of 0.9, found by
+    comparing torque and power.
+  inputs:
+    length: 3 m
+    material: rye
+    bulk_density: 700 kg/m**3
+    screw_diameter: 320 mm
+    pitch: 320 mm
+    filling: 0.45
+    speed: 140 rpm
+    incline: 10 deg
+    efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      volume_flow:
+        value: 77.83
+        unit: m**3/h
+        rel_tol: 7.709109597841449e-05
+      mass_flow:
+        value: 54.48
+        unit: t/h
+        rel_tol: 0.00011013215859030837
+      motor_power:
+        value: 1.08
+        unit: kW
+        rel_tol: 0.01111111111111111
+      shaft_torque:
+        value: 66.03
+        unit: N*m
+        rel_tol: 0.0015
+- id: Z-6101-V4
+  title: Ribbon screw at 15 deg for 10 t/h
+  kind: hand_calculation
+  source: P = Q·g·(f·L + H)/(3600·c_z).
+  inputs:
+    length: 8 m
+    material_factor: 4
+    bulk_density: 800 kg/m**3
+    flow: 10 t/h
+    incline: 15 deg
+    flight: ribbon
+    speed: 50 rpm
+  expect:
+    no_warnings: true
+    results:
+      shaft_power:
+        value: 1.16013188
+        unit: kW
+        rel_tol: 1.0e-06
+      shaft_torque:
+        value: 221.568869
+        unit: N*m
+        rel_tol: 1.0e-06
+      incline_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 12.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Z-6101-B1
+  title: Steepest incline of the study
+  kind: boundary
+  source: Half of the level capacity is left at 25 deg.
+  inputs:
+    length: 3 m
+    material: wheat
+    bulk_density: 750 kg/m**3
+    screw_diameter: 200 mm
+    pitch: 200 mm
+    filling: 0.45
+    speed: 100 rpm
+    incline: 25 deg
+  expect:
+    no_warnings: true
+    results:
+      incline_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 8.48230016
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Z-6101-R1
+  title: No factor
+  kind: reject
+  source: Neither a material nor a factor.
+  inputs:
+    length: 3 m
+    bulk_density: 750 kg/m**3
+    flow: 5 t/h
+    speed: 100 rpm
+  expect_error: missing_input
+- id: Z-6101-R2
+  title: Steep screw
+  kind: reject
+  source: 30 deg lies outside the study.
+  inputs:
+    length: 3 m
+    material: wheat
+    bulk_density: 750 kg/m**3
+    flow: 5 t/h
+    speed: 100 rpm
+    incline: 30 deg
+  expect_error: out_of_scope

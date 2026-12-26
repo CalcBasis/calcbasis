@@ -1,0 +1,106 @@
+calculation: mechanical/Z-6301
+cases:
+- id: Z-6301-V1
+  title: 600 mm trough at 0.4 m/s
+  kind: hand_calculation
+  source: 0.6 x 0.2 x 0.8 = 0.096 m²; 38.4 L/s of 850 kg/m³.
+  inputs:
+    trough_width: 600 mm
+    layer_depth: 200 mm
+    filling: 0.8
+    bulk_density: 850 kg/m**3
+    speed: 0.4 m/s
+    flight_size: 600x200
+    strands: two
+    lump_size: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      section:
+        value: 0.096
+        unit: m**2
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 138.24
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      capacity:
+        value: 117.504
+        unit: t/h
+        rel_tol: 1.0e-06
+      line_load:
+        value: 81.6
+        unit: kg/m
+        rel_tol: 1.0e-06
+      largest_lump:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-6301-V2
+  title: Speed for 60 t/h
+  kind: hand_calculation
+  source: 16.667 kg/s over 81.6 kg/m.
+  inputs:
+    trough_width: 600 mm
+    layer_depth: 200 mm
+    filling: 0.8
+    bulk_density: 850 kg/m**3
+    flow: 60 t/h
+  expect:
+    no_warnings: true
+    results:
+      chain_speed:
+        value: 0.204248366
+        unit: m/s
+        rel_tol: 1.0e-06
+      capacity:
+        value: 60.0
+        unit: t/h
+        rel_tol: 1.0e-06
+- id: Z-6301-V3
+  title: Flights of 375 x 200 mm on one strand
+  kind: published
+  source: 'IS 8646:1994 (Bureau of Indian Standards), table 1: lumps up to 115 mm.'
+  inputs:
+    trough_width: 400 mm
+    layer_depth: 100 mm
+    bulk_density: 800 kg/m**3
+    speed: 0.3 m/s
+    flight_size: 375x200
+  expect:
+    no_warnings: true
+    results:
+      largest_lump:
+        value: 115.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-6301-B1
+  title: Lumps just too large
+  kind: boundary
+  source: 125 mm is allowed for flights of 450 x 150 mm on one strand.
+  inputs:
+    trough_width: 500 mm
+    layer_depth: 100 mm
+    bulk_density: 800 kg/m**3
+    speed: 0.3 m/s
+    flight_size: 450x150
+    lump_size: 126 mm
+  expect:
+    warnings:
+    - lumps_too_large
+    results:
+      largest_lump:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-6301-R1
+  title: Large flights on one strand
+  kind: reject
+  source: The table has them on two strands only.
+  inputs:
+    trough_width: 600 mm
+    layer_depth: 200 mm
+    bulk_density: 850 kg/m**3
+    speed: 0.4 m/s
+    flight_size: 600x250
+  expect_error: out_of_scope

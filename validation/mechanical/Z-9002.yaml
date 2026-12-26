@@ -1,0 +1,145 @@
+calculation: mechanical/Z-9002
+cases:
+- id: Z-9002-V1
+  title: Windrow of 12 m with a ridge of 100 m
+  kind: cross_check
+  source: Section and end cones integrated.
+  inputs:
+    repose_angle: 36 deg
+    ridge_length: 100 m
+    height: 12 m
+    bulk_density: 1700 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      base_width:
+        value: 33.0331661
+        unit: m
+        rel_tol: 1.0e-06
+      pile_volume:
+        value: 23247.9743
+        unit: m**3
+        rel_tol: 1.0e-06
+      pile_mass:
+        value: 39521.5564
+        unit: t
+        rel_tol: 1.0e-06
+      mass_per_metre:
+        value: 336.938294
+        unit: t/m
+        rel_tol: 1.0e-06
+      footprint:
+        value: 4160.33528
+        unit: m**2
+        rel_tol: 1.0e-06
+      end_share:
+        value: 0.14745692
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-9002-V2
+  title: Radial stacker of 30 m, 90 deg
+  kind: cross_check
+  source: The curved part is integrated in polar coordinates.
+  inputs:
+    repose_angle: 37 deg
+    ridge_radius: 30 m
+    swing_angle: 90 deg
+    height: 10 m
+    bulk_density: 1600 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      pile_volume:
+        value: 8097.7165
+        unit: m**3
+        rel_tol: 1.0e-06
+      ridge:
+        value: 47.1238898
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-9002-V3
+  title: Height for 20000 t
+  kind: cross_check
+  source: Found by trial on the integrated volume.
+  inputs:
+    repose_angle: 37 deg
+    ridge_length: 50 m
+    mass: 20000 t
+    bulk_density: 1600 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      pile_height:
+        value: 11.8983693
+        unit: m
+        rel_tol: 1.0e-06
+      pile_mass:
+        value: 20000.0
+        unit: t
+        rel_tol: 1.0e-06
+- id: Z-9002-B1
+  title: Ridge without length
+  kind: boundary
+  source: A cone remains.
+  inputs:
+    repose_angle: 45 deg
+    ridge_length: 0 m
+    height: 10 m
+    bulk_density: 1000 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      pile_volume:
+        value: 1047.19755
+        unit: m**3
+        rel_tol: 1.0e-06
+      end_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-9002-B2
+  title: Full ring
+  kind: boundary
+  source: 'A ring has no ends: section times 2·π·r.'
+  inputs:
+    repose_angle: 45 deg
+    ridge_radius: 40 m
+    swing_angle: 360 deg
+    height: 10 m
+    bulk_density: 1000 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      pile_volume:
+        value: 25132.7412
+        unit: m**3
+        rel_tol: 1.0e-06
+      end_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      footprint:
+        value: 5026.54825
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: Z-9002-R1
+  title: Pile over the centre
+  kind: reject
+  source: 15 m high at 37 deg reaches 19.9 m.
+  inputs:
+    repose_angle: 37 deg
+    ridge_radius: 15 m
+    swing_angle: 90 deg
+    height: 15 m
+    bulk_density: 1600 kg/m**3
+  expect_error: out_of_scope
+- id: Z-9002-R2
+  title: Radius without a swing
+  kind: reject
+  source: Both are needed.
+  inputs:
+    repose_angle: 37 deg
+    ridge_radius: 15 m
+    height: 5 m
+    bulk_density: 1600 kg/m**3
+  expect_error: missing_input

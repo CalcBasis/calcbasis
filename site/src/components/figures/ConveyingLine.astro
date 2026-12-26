@@ -1,0 +1,16 @@
+---
+/** Pneumatic conveying line from feeder to filter. Slots: p1, v1 (inlet), p2, v2 (end), D (bore), H (rise), Qs (material), Qg (air). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 216" role="img" aria-label="Air enters on the left, a rotary valve feeds material into it, and the pipe rises to a bin on the right.">
+  <Defs />
+  <path d="M40 170 H318 V80 H372 M40 186 H334 V96 H372" stroke="#14232b" stroke-width="2" fill="none" /><path d="M130 84 H186 L170 118 H146 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.5" /><circle cx="158" cy="136" r="17" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><path d="M146 124 L170 148 M170 124 L146 148 M158 119 V153 M141 136 H175" stroke="#14232b" stroke-width="2" /><path d="M150 152 V170 M166 152 V170" stroke="#14232b" stroke-width="2" fill="none" /><path d="M152 170 H164" stroke="#fff" stroke-width="3" />
+  <path d="M372 58 H432 V118 L408 146 H396 L372 118 Z" fill="none" stroke="#14232b" stroke-width="2" /><path d="M378 124 H426 L408 146 H396 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.5" /><circle cx="172" cy="181" r="2.6" fill="#b99a5f" /><circle cx="196" cy="176" r="2.6" fill="#b99a5f" /><circle cx="214" cy="182" r="2.6" fill="#b99a5f" /><circle cx="238" cy="177" r="2.6" fill="#b99a5f" /><circle cx="262" cy="181" r="2.6" fill="#b99a5f" /><circle cx="290" cy="176" r="2.6" fill="#b99a5f" /><circle cx="312" cy="180" r="2.6" fill="#b99a5f" /><circle cx="325" cy="160" r="2.6" fill="#b99a5f" /><circle cx="329" cy="140" r="2.6" fill="#b99a5f" /><circle cx="323" cy="120" r="2.6" fill="#b99a5f" /><circle cx="328" cy="100" r="2.6" fill="#b99a5f" /><circle cx="344" cy="88" r="2.6" fill="#b99a5f" /><circle cx="362" cy="90" r="2.6" fill="#b99a5f" /><circle cx="384" cy="100" r="2.6" fill="#b99a5f" /><circle cx="398" cy="112" r="2.6" fill="#b99a5f" /><circle cx="410" cy="104" r="2.6" fill="#b99a5f" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="48" y1="178" x2="92" y2="178" marker-end="url(#ah)" /><line x1="200" y1="204" x2="250" y2="204" marker-end="url(#ah)" /><line x1="340" y1="66" x2="364" y2="66" marker-end="url(#ah)" /></g>
+  {l.H && <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M338 178 H362 M352 100 V104" /></g>}<g stroke="#3a4a52" stroke-width="1" fill="none">{l.D && <line x1="108" y1="170" x2="108" y2="186" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.H && <line x1="354" y1="102" x2="354" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.Qg} x={44} y={164} /><Sym s={l.Qs} x={158} y={76} anchor="middle" /><Sym s={l.p1} x={214} y={162} anchor="middle" /><Sym s={l.v1} x={256} y={209} /><Sym s={l.D} x={100} y={204} anchor="middle" /><Sym s={l.H} x={360} y={146} /><Sym s={l.p2} x={402} y={50} anchor="middle" /><Sym s={l.v2} x={352} y={56} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

@@ -9,7 +9,7 @@ import math
 
 from calcbasis import CalcError, Param, Source
 
-from ..unitops._common import G, one_of, scope_error  # noqa: F401
+from ..unitops._common import G, bisect, one_of, scope_error  # noqa: F401
 
 BIS = "https://law.resource.org/pub/in/bis/S08/"
 
@@ -223,3 +223,456 @@ def density(description: str = "Bulk density of the material as it lies on the c
 TROUGH_NEEDED = Param(
     "trough_angle", "Angle of the side rollers to the level.", unit="deg", symbol="λ", hard_min=0.0, hard_max=60.0
 )
+
+
+# --- starting, stopping, curves and parts ----------------------------------------------------------------
+
+MOTION = _own(
+    "Newton's law for a belt conveyor",
+    "All moving masses are reduced to the belt; force is mass times acceleration, and the energy follows from it.",
+)
+GRIP = _own(
+    "Grip of the material on the belt",
+    "Balance along the slope: friction of the weight across the belt, less the weight along it.",
+)
+TROUGH_STRAIN = _own(
+    "Strain of a troughed belt",
+    "Three equal rollers: the edge lies 2/9 of B·sin λ from the mean height of the belt, the middle 1/9.",
+)
+LIFT_WORK = _own("Work against gravity and friction", "Weight times height plus friction force times distance.")
+# Typical specific modulus of the belt: modulus over the rated tension
+SPECIFIC_MODULUS = {"cotton": 9.0, "polyamide": 7.0, "polyester": 16.0, "nylon": 6.5, "rayon": 12.0, "steel_cord": 50.0}
+LOWEST_TENSION = 4.5
+
+RATED_TENSION = Param(
+    "rated_tension",
+    "Highest steady tension the belt is rated for, per width (strength over the safety factor).",
+    unit="kN/m",
+    symbol="T_m",
+    hard_min=0.0,
+    hard_min_exclusive=True,
+)
+BELT_KIND = Param(
+    "belt_material",
+    "Material of the carcass, for the typical modulus of the code. Leave out when belt_modulus is given.",
+    kind="choice",
+    choices=tuple(SPECIFIC_MODULUS),
+    required=False,
+)
+MODULUS = Param(
+    "belt_modulus",
+    "Elastic modulus of the belt per width, from its maker.",
+    unit="kN/m",
+    symbol="E",
+    required=False,
+    hard_min=0.0,
+    hard_min_exclusive=True,
+)
+TROUGH_ANGLE = Param(
+    "trough_angle",
+    "Trough angle of three equal rollers.",
+    unit="deg",
+    symbol="λ",
+    hard_min=0.0,
+    hard_min_exclusive=True,
+    hard_max=60.0,
+)
+
+
+def modulus_of(calc_id: str, v, ctx) -> float:
+    """Modulus of the belt in kN/m, given or typical for its material."""
+    given, kind = v["belt_modulus"], v["belt_material"]
+    if (given is None) == (kind is None):
+        raise CalcError(
+            "missing_input" if given is None else "invalid_value",
+            f"{calc_id}: give either belt_modulus or belt_material.",
+            hint="The value of the belt maker is better than the typical one.",
+        )
+    if given is not None:
+        return given
+    ctx.default_used("belt_modulus", SPECIFIC_MODULUS[kind] * v["rated_tension"], "kN/m", "typical value of the code")
+    return SPECIFIC_MODULUS[kind] * v["rated_tension"]
+
+
+# --- screws, chain conveyors and bucket elevators -----------------------------------------------------------
+
+
+def elevator_code(section: str, note: str) -> Source:
+    return Source(
+        title="IS 7167:1974, Code for selection and use of bucket elevators",
+        publisher="Bureau of Indian Standards",
+        license_status="method_cited",
+        year=1974,
+        section=section,
+        url=f"{BIS}is.7167.1974.pdf",
+        note=f"{note} Whether the code has been revised since was not found out.",
+    )
+
+
+FLIGHT_CODE = Source(
+    title="IS 8646:1994, Flight conveyors (scraper conveyors)",
+    publisher="Bureau of Indian Standards",
+    license_status="method_cited",
+    year=1994,
+    section="Clause 7.1 and table 1",
+    url=f"{BIS}is.8646.1994.pdf",
+    note="Read for the capacity and the largest lump of each flight size.",
+)
+APRON_CODE = Source(
+    title="IS 8599:1977, Recommendations for selection of apron conveyors",
+    publisher="Bureau of Indian Standards",
+    license_status="method_cited",
+    year=1977,
+    section="Clauses 4, 5 and 8, table 1",
+    url=f"{BIS}is.8599.1977.pdf",
+    note="Read for the lump size by width, the depth of two thirds of the skirt height and the usual speeds. "
+    "It was reaffirmed in 2005.",
+)
+HELIX = _own(
+    "Geometry of a screw flight",
+    "One turn sweeps the ring between shaft and flight over one pitch. A flat ring keeps the lengths of both edges.",
+)
+SIDE_PRESSURE = _own(
+    "Friction of a load along side walls",
+    "Side pressure is the pressure ratio times the vertical pressure, summed over the depth.",
+)
+CENTRIFUGAL = _own(
+    "Gravity and centrifugal force on a rotating wheel",
+    "Their resultant always points away from one fixed point above the shaft, the pole, at the height g/ω².",
+)
+BEAM = _own("Simply supported beam", "Bending of a uniform beam under its own weight.")
+EXPANSION = _own("Thermal expansion", "Free growth in proportion to length and temperature rise.")
+# Height added for the pick-up force in the boot, in m
+PICK_UP = {"centrifugal": 10.0, "positive": 10.0, "continuous": 3.0}
+ELEVATOR_LIFT = Param(
+    "lift", "Height between boot and head shaft.", unit="m", symbol="H", hard_min=0.0, hard_min_exclusive=True
+)
+DISCHARGE = Param(
+    "discharge",
+    "How the buckets empty: thrown off at the head, tipped over a snub wheel, or over the back of the bucket ahead.",
+    kind="choice",
+    choices=("centrifugal", "positive", "continuous"),
+)
+BUCKET_MASS = Param("bucket_mass", "Mass of one empty bucket with its bolts.", unit="kg", symbol="m_b", hard_min=0.0)
+BUCKET_LOAD = Param(
+    "bucket_load", "Material in one bucket.", unit="kg", symbol="W", hard_min=0.0, hard_min_exclusive=True
+)
+BUCKET_SPACING = Param(
+    "spacing", "Spacing of the buckets.", unit="m", symbol="S", hard_min=0.0, hard_min_exclusive=True
+)
+
+
+# --- roller conveyors and unit loads -------------------------------------------------------------------------
+
+
+ROLLER_CODE = Source(
+    title="IS 5895:1985, Specification for steel roller conveyors (non-powered)",
+    publisher="Bureau of Indian Standards",
+    license_status="method_cited",
+    year=1985,
+    section="Clause 3.2.4, table 2, appendix A and explanatory note",
+    url=f"{BIS}is.5895.1985.pdf",
+    note="Read for the least contact of three rollers, the recommended pitches, the rating of the rollers, the clearance "
+    "at bends and the usual slopes. Whether the code has been revised since was not found out.",
+)
+LOAD_BALANCE = _own(
+    "Balance of a load that rests on a belt or on rollers",
+    "Weight, friction and inertia, and their moments about the edge over which the load would tip.",
+)
+ROLLER_BEAM = _own(
+    "Bending of a roller", "The tube is a simply supported beam, the fixed axle a beam with two equal point loads."
+)
+ROLLER_RUN = _own(
+    "Load that starts resting rollers",
+    "Bringing a roller from rest to the speed of the load by friction takes twice its energy of rotation.",
+)
+TAPER = _own(
+    "Cone that rolls about the centre of the bend", "Its tip lies in the centre, so every point runs without slip."
+)
+SPACING = _own("Spacing of moving loads", "Speed is the number of loads per time times the distance between them.")
+MOVE_TIME = _own(
+    "Move from rest to rest", "Even acceleration, a stretch at full speed if the way is long enough, and an equal stop."
+)
+IMPACT = _own("Energy of a stopped load", "Energy of motion and work of the drive are taken up by the stop.")
+# Roller size: rating in kg per roller, outer diameter and greatest length in mm, pitches in mm
+ROLLERS = {
+    "25": (10.0, 25.0, 500.0, (50, 100)),
+    "38": (16.0, 38.0, 630.0, (50, 100, 150)),
+    "50": (20.0, 50.0, 800.0, (100, 150)),
+    "57_light": (32.0, 57.0, 800.0, (100, 150)),
+    "57": (40.0, 57.0, 800.0, (100, 150)),
+    "63.5": (80.0, 63.5, 800.0, (100, 150, 200)),
+    "76_light": (100.0, 76.0, 1000.0, (150, 200, 250)),
+    "76": (160.0, 76.0, 1000.0, (200, 250)),
+}
+
+
+# --- chutes, stockpiles, vibrating conveyors and feeders ------------------------------------------------------
+
+
+REPOSE = _own("Geometry of a pile", "All free surfaces lie at one angle, the angle of repose of the material.")
+CHUTE = _own(
+    "Sliding of a layer on a chute",
+    "Weight along the slope against friction on the bottom and, by the side pressure, on both side walls.",
+)
+VALLEY = _own("Line in which two planes meet", "Squares of the cotangents add up if the planes face at right angles.")
+SHAKER = _own(
+    "Point on a shaken plane",
+    "The plane moves harmonically on a straight line. The point leaves it when its normal acceleration exceeds that of "
+    "gravity, flies freely, lands without rebound and is carried along until it leaves again.",
+)
+LEAF_SPRING = _own("Leaf fixed at both ends", "Bending of a leaf whose ends stay parallel.")
+UNBALANCE = _own("Forced vibration of one mass", "Rotating unbalance on springs with viscous damping.")
+CELLS = _own("Volume swept by the cells of a rotor", "Ring between hub and housing less the vanes, once per turn.")
+
+
+def least_throw() -> float:
+    """Throw number at which the flight lasts exactly one cycle."""
+    return math.sqrt(1.0 + math.pi**2)
+
+
+def flight(calc_id: str, throw: float) -> tuple[float, float]:
+    """Phase of take-off and length of the flight in radians, for a throw number between 1 and one cycle of flight."""
+    if throw <= 1.0:
+        return math.pi / 2.0, 0.0
+    if throw > least_throw() * (1.0 + 1e-12):
+        raise scope_error(
+            calc_id, "above a throw number of 3.297 the material skips whole cycles.", "Reduce stroke or speed."
+        )
+    start = math.asin(1.0 / throw)
+    lift = math.sqrt(throw**2 - 1.0)
+
+    def height(d: float) -> float:
+        # height over the plane, divided by the amplitude normal to it, times the throw number over d²
+        half = math.sin(d / 2.0) / d
+        rest = (d - math.sin(d)) / d**2 if d > 1e-2 else d / 6.0 - d**3 / 120.0
+        return lift * rest - 0.5 + 2.0 * half**2
+
+    low, high = 1e-9, 2.0 * math.pi
+    if height(high) >= 0.0:
+        return start, high
+    for _ in range(200):
+        middle = 0.5 * (low + high)
+        if middle in (low, high):
+            break
+        low, high = (middle, high) if height(middle) > 0.0 else (low, middle)
+    return start, 0.5 * (low + high)
+
+
+# --- pneumatic conveying, hopper loads on feeders, screw power ----------------------------------------------
+
+
+def dilute_lecture(section: str, note: str) -> Source:
+    return Source(
+        title="Jacob, K., Introduction to Pneumatic Conveying of Solids (AIChE webinar)",
+        publisher="American Institute of Chemical Engineers",
+        license_status="method_cited",
+        section=section,
+        url="https://www.aiche.org/sites/default/files/docs/webinars/JacobK-PneumaticConveyingPDFmin.pdf",
+        note=note,
+    )
+
+
+DILUTE = dilute_lecture(
+    "Dilute phase pressure drop",
+    "Read for the five parts of the pressure drop and the bend factor of 0.5 for a long radius elbow. The slide on bends "
+    "prints a division by the pipe diameter that would not give a pressure; it is left out here.",
+)
+SALTATION = dilute_lecture(
+    "Saltation Equation - Rizk",
+    "Read for the equation and its two exponents, with the particle size in mm. The lecture says that it works well for "
+    "plastic pellets and that no single relation holds for all materials.",
+)
+LINE_GAS = _own("Gas in a pipe", "Ideal gas at constant temperature: speed is mass flow over density and section.")
+BLOW_TANK = _own(
+    "Mass balance of a blow tank", "Each cycle moves one batch; filling, pressurising and venting move nothing."
+)
+TANK_AIR = _own(
+    "Air balance of a blow tank",
+    "Ideal gas at constant temperature. The air that takes the place of the material is lost with the vent.",
+)
+FEEDER_LOADS = Source(
+    title="Roberts, A. W., Concepts of feeder design and performance in relation to loading bulk solids onto conveyor "
+    "belts",
+    publisher="University of Newcastle, Australia",
+    license_status="method_cited",
+    section="Sections 3, 4, 6 and 7",
+    url="https://www.bulk-online.com/sites/default/files/public/old_images/forum/48195.pdf",
+    note="Read for the pressure in the hopper, the load after filling and in flow, and the resistances of the belt. "
+    "Equations 62, 65 and 66 are misprinted (their units do not fit); the balance of forces is used instead.",
+)
+WALL_STRESS = _own(
+    "Direction of the main stress at a sliding wall",
+    "From the Mohr circle of a material that yields and slides along the wall at the same time.",
+)
+SCREW_STUDY = Source(
+    title="Marković, S. et al., Design of horizontal and slightly inclined screw conveyors: a case study, "
+    "Transport and Logistics TIL 2025",
+    publisher="University of Niš, Faculty of Mechanical Engineering",
+    license_status="method_cited",
+    year=2025,
+    section="Equations 5 to 8, tables 4, 6 and 7",
+    url="https://doi.org/10.46793/TIL2025.198M",
+    note="Read for the power and torque of the screw, the material factors, and the factors for incline and flight type.",
+)
+GAS_CONSTANT = 287.05  # dry air, J/(kg·K)
+SCREW_MATERIALS = {
+    "almonds": 2.0,
+    "asbestos_ore": 4.5,
+    "barley": 2.3,
+    "buckwheat": 2.3,
+    "cement": 3.0,
+    "anthracite": 3.5,
+    "lignite": 3.0,
+    "coffee_beans": 2.3,
+    "ground_coffee": 2.0,
+    "corn_meal": 2.0,
+    "corn_seed": 1.9,
+    "cotton_seed": 2.0,
+    "fertilizer": 2.8,
+    "flaxseed": 1.8,
+    "gravel": 5.0,
+    "hops": 2.3,
+    "iron_ore": 5.0,
+    "malt": 2.0,
+    "oat_flakes": 2.3,
+    "potassium_salt": 3.6,
+    "rye_flakes": 2.4,
+    "rye": 2.0,
+    "salt": 3.0,
+    "sand": 5.0,
+    "semolina": 2.3,
+    "sodium_acetate": 3.2,
+    "soil": 3.3,
+    "soybean_flakes": 2.4,
+    "soybeans": 2.2,
+    "starch": 2.8,
+    "refined_sugar": 3.2,
+    "powdered_sugar": 2.5,
+    "sulfur": 3.5,
+    "sunflower_seed": 2.3,
+    "tobacco": 2.8,
+    "wheat_flakes": 2.4,
+    "wheat": 2.0,
+}
+
+
+def gas_density(pressure: float, temperature: float) -> float:
+    """Density of dry air in kg/m³ from the absolute pressure in kPa and °C."""
+    return 1000.0 * pressure / (GAS_CONSTANT * (temperature + 273.15))
+
+
+def hopper_pressure(j: float, width: float, top: float, slope: float, surcharge: float) -> float:
+    """Mean vertical pressure over the specific weight at a hopper outlet, in m; surcharge as height in m."""
+    ratio = math.log(width / top)
+    # (1 - (B/D)^(j-1))/(j-1), which tends to ln(D/B) at j = 1
+    rest = -ratio if abs(j - 1.0) < 1e-9 else -math.expm1((j - 1.0) * ratio) / (j - 1.0)
+    return width * rest / (2.0 * math.tan(slope)) + surcharge * math.exp(j * ratio)
+
+
+# --- modular belts and chains, chain driven rollers, belt and pulley parts -----------------------------------
+
+
+def modular_guide(section: str, note: str) -> Source:
+    return Source(
+        title="Siegling Prolink modular belts: recommendations for machine design (ref. no. 206-2, 02/16)",
+        publisher="Forbo Siegling GmbH",
+        license_status="method_cited",
+        section=section,
+        url="https://www.forbo.com/media/document/8d828b24-c03a-498c-ab3b-713371a7a5d5",
+        note=note,
+    )
+
+
+MODULAR_PULL = modular_guide(
+    "Calculation, pages 16 to 19",
+    "Read for the effective pull, the operational factor, the temperature factor, the spacing of the sprockets, the "
+    "shaft load and the power. The friction and strength tables of the maker are not copied.",
+)
+MODULAR_SHAFT = modular_guide(
+    "Shafts, page 4", "Read for the tooth engagement angle, its limit of 1.2 deg, and the deflection of the shaft."
+)
+MODULAR_HEAT = modular_guide(
+    "Effect of temperature, page 15",
+    "Read for the change in length and width, the coefficients and the worked example.",
+)
+MODULAR_CURVE = modular_guide(
+    "Curve conveyors, page 12", "Read for the least inner radius as a multiple of the belt width."
+)
+CHAIN_GUIDE = Source(
+    title="CHAIN-SeleCalc: help to the selection of plastic conveyor chains",
+    publisher="Habasit",
+    license_status="method_cited",
+    section="Accumulation length, maximum speeds, service factor, admissible tensile force",
+    url="https://selecalc.habasit.com/help/help_chain.pdf",
+    note="Read for the speed limit by length, the additions to the service factor, the limit of the slope with "
+    "accumulation and the advice to look closely above 70 % of the strength.",
+)
+ROLLER_CHAIN = Source(
+    title="Rollers: planning basics (01/2026)",
+    publisher="Interroll",
+    license_status="method_cited",
+    section="Drive elements, chains, page 189",
+    url="https://www.interroll.com/fileadmin/products/product_data/Rollers_Technical_Information_Planning/"
+    "Foerderrollen_Planungsgrundlagen_EN.pdf",
+    note="Read for the longest drive length, the drive power, the safety factor of 7, the breaking loads of three "
+    "chain sizes, the usual roller resistance of 0.1 and the advice on speed and length.",
+)
+PULLEY_CODE = Source(
+    title="IS 8531:1986, Pulleys for belt conveyors (first revision)",
+    publisher="Bureau of Indian Standards",
+    license_status="method_cited",
+    section="Clauses 3.3, 3.4 and 5.1",
+    url=BIS + "is.8531.1986.pdf",
+    note="Read for the edge clearance by belt width, the face width and the crown of 1 to 2 mm per 300 mm.",
+)
+HANGING = _own("Hanging belt", "A belt that hangs between two supports of equal height takes the shape of a catenary.")
+CURVE_PULL = _own(
+    "Pull through a guided curve",
+    "On a short piece of the curve the pull grows by the friction under the load and by the friction of the inner edge, "
+    "which carries pull over radius.",
+)
+RAIL_FRICTION = _own(
+    "Pull of a chain on slider rails",
+    "Friction under chain and load, friction of the chain under stopped products, and the lift of the products.",
+)
+STRING = _own(
+    "Vibration of a stretched belt", "Lowest sideways vibration of a stretched string that moves along its length."
+)
+TUBE_WHIRL = _own("Whirling of a tube", "Lowest bending vibration of a uniform tube held at both ends.")
+DROP = _own(
+    "Fall onto a spring", "The work of the weight over fall and spring travel is stored in the spring; nothing is lost."
+)
+WRAP_PRESSURE = _own(
+    "Belt around a pulley", "Pressure is tension over radius and width; shear follows from the friction where it slips."
+)
+SPLICE = _own(
+    "Forces in a stepped splice",
+    "At each step one ply is cut, and its force passes through the rubber of one step length.",
+)
+COIL = _own("Belt wound on a core", "The side face of the roll equals length times thickness.")
+LOOP = _own("Length of a closed belt", "Straight parts between the tangent points and arcs on the pulleys.")
+
+MODULAR_TEMPERATURE = {  # share of the strength at 20 degC that is left, by belt temperature
+    "PE": ((20.0, 1.0), (40.0, 0.90), (60.0, 0.62)),
+    "PP": ((20.0, 1.0), (40.0, 1.0), (60.0, 0.85), (80.0, 0.65), (100.0, 0.45)),
+    "POM": ((20.0, 1.0), (40.0, 1.0), (60.0, 0.96), (80.0, 0.75)),
+    "PA": ((20.0, 1.0), (40.0, 1.0), (60.0, 0.95), (80.0, 0.72), (100.0, 0.50), (120.0, 0.40)),
+    "PA_HT": ((20.0, 1.0), (155.0, 1.0)),
+}
+MODULAR_COLDEST = {"PE": -60.0, "PP": 0.0, "POM": -40.0, "PA": -20.0, "PA_HT": -20.0}
+MODULAR_EXPANSION = {"PE": 0.21, "PP": 0.15, "POM": 0.12, "PA": 0.12, "PA_HT": 0.10, "PBT": 0.16}  # mm/(m·K)
+CONVEYOR_CHAINS = {"06B": 9100.0, "08B": 18200.0, "10B": 22700.0}  # breaking load, N
+
+
+def catenary(span: float, extra: float) -> tuple[float, float]:
+    """Parameter and sag of a belt that is `extra` longer than the span it hangs across."""
+
+    def longer(u: float) -> float:
+        return math.sinh(u) / u - 1.0 if u > 0.01 else u * u / 6.0 * (1.0 + u * u / 20.0)
+
+    high = 0.001
+    while longer(high) < extra / span:
+        high *= 2.0
+    x = bisect(lambda u: longer(u) - extra / span, high / 2.0 if high > 0.001 else 0.0, high)
+    return span / (2.0 * x), span / x * math.sinh(x / 2.0) ** 2

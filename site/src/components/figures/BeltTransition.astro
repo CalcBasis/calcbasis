@@ -1,0 +1,19 @@
+---
+/** Belt that goes from flat on a pulley to troughed. Slots: x (transition length), y (rise of the edge), Tt (tension), lam (trough angle), ht (trough depth). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 222" role="img" aria-label="Side view: the belt leaves a pulley flat and its edge rises until the first troughed idler. End view: the trough over three rollers.">
+  <Defs />
+  <circle cx="60" cy="150" r="34" fill="#eef2f3" stroke="#14232b" stroke-width="2" /><circle cx="60" cy="150" r="4" fill="#14232b" />
+  <path d="M60 114 L230 80 H292 V114 Z" fill="#e3d3b4" fill-opacity="0.55" stroke="none" />
+  <path d="M292 114 H60 A36 36 0 0 0 60 186 H292" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" /><path d="M60 114 L230 80 H292" stroke="#14232b" stroke-width="2" fill="none" />
+  <circle cx="230.0" cy="124.0" r="8" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><path d="M230 132 V166" stroke="#14232b" stroke-width="2" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M60 114 V44 M230 80 V44 M230 80 H196 M230 114 V80" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="52" x2="230" y2="52" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="204" y1="82" x2="204" y2="112" marker-start="url(#ah)" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="292" y1="97" x2="330" y2="97" marker-end="url(#af)" /></g>
+  <path d="M352 129.4 L381.5 150 H417.5 L447.0 129.4" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M417.5 150 H456" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M447.5 150 A30 30 0 0 0 442.1 132.8" /></g>
+  <g class="sym"><Sym s={l.x} x={145} y={44} anchor="middle" /><Sym s={l.y} x={197} y={102} anchor="end" /><Sym s={l.Tt} x={314} y={88} anchor="middle" /><Sym s={l.lam} x={447} y={166} anchor="middle" /></g>
+  <g class="note"><text x="140" y="212" text-anchor="middle">side view</text><text x="400" y="212" text-anchor="middle">across the belt</text></g>
+</svg>

@@ -1,0 +1,79 @@
+calculation: mechanical/Z-6105
+cases:
+- id: Z-6105-V1
+  title: Pipe of 114.3 x 6 mm over 5 m
+  kind: cross_check
+  source: Deflection from the work of the bending moments, integrated numerically.
+  inputs:
+    span: 5 m
+    pipe_diameter: 114.3 mm
+    wall: 6 mm
+    flight_line_mass: 20 kg/m
+    allowed_sag: 6 mm
+  expect:
+    no_warnings: true
+    results:
+      sag:
+        value: 4.64889044
+        unit: mm
+        rel_tol: 1.0e-06
+      line_mass:
+        value: 36.0250442
+        unit: kg/m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 21.0166742
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_slope:
+        value: 0.170471553
+        unit: deg
+        rel_tol: 1.0e-06
+      longest_span:
+        value: 5.32930393
+        unit: m
+        rel_tol: 1.0e-06
+      sag_ratio:
+        value: 0.774815073
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-6105-V2
+  title: Solid shaft of 50 mm over 3 m
+  kind: hand_calculation
+  source: Five times w·L⁴ over 384·E·I.
+  inputs:
+    span: 3 m
+    pipe_diameter: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      sag:
+        value: 2.52247508
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-6105-B1
+  title: Wall equal to the radius
+  kind: boundary
+  source: A pipe without a hole is the solid shaft; it sags more than 1 mm.
+  inputs:
+    span: 3 m
+    pipe_diameter: 50 mm
+    wall: 25 mm
+    allowed_sag: 1 mm
+  expect:
+    warnings:
+    - sags_too_much
+    results:
+      sag:
+        value: 2.52247508
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-6105-R1
+  title: Wall thicker than the radius
+  kind: reject
+  source: Such a pipe does not exist.
+  inputs:
+    span: 3 m
+    pipe_diameter: 50 mm
+    wall: 30 mm
+  expect_error: invalid_value

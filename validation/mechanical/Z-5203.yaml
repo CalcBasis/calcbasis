@@ -1,0 +1,132 @@
+calculation: mechanical/Z-5203
+cases:
+- id: Z-5203-V1
+  title: Square shaft of 60 mm, 3 kN over 1 m
+  kind: cross_check
+  source: Deflection by the unit load method; the printed factor of the guide, 0.156, gives the same within 0.2
+    %.
+  inputs:
+    section: square
+    size: 60 mm
+    span: 1000 mm
+    shaft_load: 3 kN
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.172233245
+        unit: mm
+        rel_tol: 1.0e-06
+      engagement_angle:
+        value: 0.0197364753
+        unit: deg
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0164470627
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 10.4166667
+        unit: MPa
+        rel_tol: 1.0e-06
+      inertia:
+        value: 1080000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: Z-5203-P1
+  title: Formula of the guide for a square shaft
+  kind: published
+  source: 'Forbo Siegling, Prolink recommendations for machine design, ref. no. 206-2, page 4: y = 0.156·F·l³/(E·d⁴)'
+  inputs:
+    section: square
+    size: 60 mm
+    span: 1000 mm
+    shaft_load: 3 kN
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.171957672
+        unit: mm
+        rel_tol: 0.002
+- id: Z-5203-P2
+  title: Formula of the guide for a tube
+  kind: published
+  source: 'Forbo Siegling, Prolink recommendations for machine design, ref. no. 206-2, page 4: y = 80·F·l³/(96·E·(d_a⁴
+    − d_i⁴)·π)'
+  inputs:
+    section: tube
+    size: 80 mm
+    bore: 60 mm
+    span: 1200 mm
+    shaft_load: 5 kN
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.389767208
+        unit: mm
+        rel_tol: 1.0e-06
+      engagement_angle:
+        value: 0.0372200214
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Z-5203-B1
+  title: Round shaft at its longest span
+  kind: boundary
+  source: The span is found by trial; the angle is then 1.2 deg.
+  inputs:
+    section: round
+    size: 50 mm
+    span: 3599.40969806 mm
+    shaft_load: 4 kN
+  expect:
+    no_warnings: true
+    results:
+      engagement_angle:
+        value: 1.2
+        unit: deg
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_span:
+        value: 3599.4097
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 4000.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5203-B2
+  title: Twice the longest load
+  kind: boundary
+  source: The teeth no longer engage.
+  inputs:
+    section: round
+    size: 50 mm
+    span: 3599.40969806 mm
+    shaft_load: 8 kN
+  expect:
+    warnings:
+    - teeth_skip
+    results:
+      engagement_angle:
+        value: 2.39894816
+        unit: deg
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 4000.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5203-R1
+  title: Tube without a bore
+  kind: reject
+  source: The inner diameter is missing.
+  inputs:
+    section: tube
+    size: 50 mm
+    span: 1000 mm
+    shaft_load: 1 kN
+  expect_error: invalid_value

@@ -1,0 +1,143 @@
+calculation: mechanical/Z-4103
+cases:
+- id: Z-4103-P1
+  title: Face width for a belt of 500 mm
+  kind: published
+  source: 'IS 8531:1986, table in clause 3.4.1: 600 mm'
+  inputs:
+    belt_width: 500 mm
+    pulley_diameter: 630 mm
+  expect:
+    no_warnings: true
+    results:
+      face_width:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-4103-P2
+  title: Face width for a belt of 800 mm
+  kind: published
+  source: 'IS 8531:1986, table in clause 3.4.1: 950 mm'
+  inputs:
+    belt_width: 800 mm
+    pulley_diameter: 630 mm
+  expect:
+    no_warnings: true
+    results:
+      face_width:
+        value: 950.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-4103-P3
+  title: Face width for a belt of 1200 mm
+  kind: published
+  source: 'IS 8531:1986, table in clause 3.4.1: 1400 mm'
+  inputs:
+    belt_width: 1200 mm
+    pulley_diameter: 630 mm
+  expect:
+    no_warnings: true
+    results:
+      face_width:
+        value: 1400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-4103-P4
+  title: Face width for a belt of 2000 mm
+  kind: published
+  source: 'IS 8531:1986, table in clause 3.4.1: 2200 mm'
+  inputs:
+    belt_width: 2000 mm
+    pulley_diameter: 630 mm
+  expect:
+    no_warnings: true
+    results:
+      face_width:
+        value: 2200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-4103-V1
+  title: Crown of a pulley with a face of 950 mm
+  kind: hand_calculation
+  source: '1.5 mm per 300 mm over half the face: 2.375 mm; the ends measure 495.25 mm.'
+  inputs:
+    belt_width: 800 mm
+    pulley_diameter: 500 mm
+    crown_rate: 1.5 mm
+  expect:
+    no_warnings: true
+    results:
+      crown:
+        value: 2.375
+        unit: mm
+        rel_tol: 1.0e-06
+      end_diameter:
+        value: 495.25
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_part:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      extra_strain:
+        value: 0.95911156
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: Z-4103-B1
+  title: Face of exactly 1150 mm
+  kind: boundary
+  source: 'Still crowned from the middle: 1150/2/300·2.'
+  inputs:
+    belt_width: 1000 mm
+    pulley_diameter: 630 mm
+    crown_rate: 2 mm
+    belt_speed: 3 m/s
+  expect:
+    no_warnings: true
+    results:
+      face_width:
+        value: 1150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      crown:
+        value: 3.83333333
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_part:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Z-4103-B2
+  title: Fast wide belt
+  kind: boundary
+  source: Above 3 m/s the clearance is a matter of agreement; crown on the outer thirds only.
+  inputs:
+    belt_width: 1600 mm
+    pulley_diameter: 800 mm
+    crown_rate: 1 mm
+    belt_speed: 4 m/s
+  expect:
+    warnings:
+    - fast_belt
+    results:
+      face_width:
+        value: 1800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      crown:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_part:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-4103-R1
+  title: Crown larger than the pulley
+  kind: reject
+  source: Wrong unit for the crown.
+  inputs:
+    belt_width: 800 mm
+    pulley_diameter: 500 mm
+    crown_rate: 300 mm
+  expect_error: invalid_value
