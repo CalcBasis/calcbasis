@@ -1022,6 +1022,16 @@
       "name_zh": "输送机机架、栈桥与安全",
       "description": "Stringers, head frames, gallery loads, wind on the belt, and pull cords and stopping distance."
     },
+    "light-belt-conveyors": {
+      "name": "Light belts for unit goods and bulk goods",
+      "name_zh": "轻型输送带（件货与散料）",
+      "description": "Effective pull, belt choice, tensioning, shaft loads and power of thin fabric belts on slider beds and rollers."
+    },
+    "stockyard-machines": {
+      "name": "Stackers and reclaimers",
+      "name_zh": "堆料机与取料机",
+      "description": "Travel speed and layers of a stacker, capacity and digging force of a bucket wheel, and stability of yard machines."
+    },
     "cutting-basics": {
       "name": "Cutting speed, force and power",
       "name_zh": "切削参数、切削力与功率",
@@ -1254,7 +1264,7 @@
     }
   },
   "counts": {
-    "available": 4616,
+    "available": 4625,
     "hosted": 675,
     "planned": 0
   },
@@ -1467253,7 +1467263,7 @@
       "group": "bulk-handling-basics",
       "slug": "z-1106-conveying-line-availability",
       "guidance": "Use this to compare a spare line, a stronger machine or a surge bin. Ten machines of 98 % in series run together only 82 % of the time. The gap between the two mean flows is what buffers can win at most.",
-      "updated": "2026-12-26T03:21:36+00:00",
+      "updated": "2026-12-26T03:24:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1467506,7 +1467516,7 @@
       "group": "bulk-handling-basics",
       "slug": "z-1107-surge-bin-volume",
       "guidance": "Take stops that occur often, not the longest one ever. Give the greatest flows of both lines: without spare capacity a bin helps only once.",
-      "updated": "2026-12-26T03:21:36+00:00",
+      "updated": "2026-12-26T03:24:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1470624,7 +1470634,7 @@
       "group": "belt-conveyor-power",
       "slug": "z-2209-belt-friction-from-power",
       "guidance": "Measure once empty and once loaded. The friction of a healthy conveyor stays the same over the years; a slow rise points to rollers and alignment. Use the value for the next design instead of a book value.",
-      "updated": "2026-12-26T03:21:36+00:00",
+      "updated": "2026-12-26T03:24:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1471258,7 +1471268,7 @@
       "group": "belt-conveyor-tension",
       "slug": "z-3006-two-drive-pulley-tensions",
       "guidance": "Use this when one drive pulley would need too much take-up tension. Real drives come in steps such as 1:1 or 2:1. Compare the needed tension at that share with the one at the best share.",
-      "updated": "2026-12-26T03:21:36+00:00",
+      "updated": "2026-12-26T03:24:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1471546,7 +1471556,7 @@
       "group": "belt-conveyor-tension",
       "slug": "z-3009-two-motor-load-sharing",
       "guidance": "Use this to judge worn lagging on one of two pulleys. Motors with little slip react strongly: with 1 % slip, 0.5 % of diameter shifts about half the rated load. More slip evens the loads out.",
-      "updated": "2026-12-26T03:21:36+00:00",
+      "updated": "2026-12-26T03:24:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1473353,7 +1473363,7 @@
       "group": "belt-conveyor-motion",
       "slug": "z-3111-soft-start-ramp",
       "guidance": "Use this to set a converter or controlled coupling. Smooth ramps have a higher peak than a straight one of the same time, so they must be longer. A trapezoid with a rounding share of 0.2 is a fair middle.",
-      "updated": "2026-12-26T03:21:36+00:00",
+      "updated": "2026-12-26T03:24:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1473628,7 +1473638,7 @@
       "group": "belt-conveyor-motion",
       "slug": "z-3201-belt-stress-wave",
       "guidance": "Use this to see if a long conveyor starts as a rigid body or as a spring. Make the ramp several times longer than the time once around. The jump in tension shows what a sudden stop or a slipping brake can do.",
-      "updated": "2026-12-26T03:21:36+00:00",
+      "updated": "2026-12-26T03:24:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1476191,6 +1476201,245 @@
       "featured_case": "Z-4203-V1"
     },
     {
+      "id": "mechanical/Z-4207",
+      "name": "Mass per metre and thickness of a rubber conveyor belt",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mass per metre and thickness of a conveyor belt from its carcass and covers, the share of the covers, the mass of the whole belt, and the back cover against the usual range of IS 11592.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "carcass",
+          "description": "Kind of carcass.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "textile",
+            "pvc",
+            "steel_cord"
+          ]
+        },
+        {
+          "name": "belt_width",
+          "description": "Width of the belt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "carcass_mass",
+          "description": "Mass of the carcass per area, with the rubber between plies or around cords.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_k",
+          "unit": "kg/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**2"
+          },
+          "symbol_latex": "m_{k}"
+        },
+        {
+          "name": "carcass_thickness",
+          "description": "Thickness of the carcass.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_k",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{k}"
+        },
+        {
+          "name": "top_cover",
+          "description": "Thickness of the top cover.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "back_cover",
+          "description": "Thickness of the back cover.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "cover_density",
+          "description": "Density of the covers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_c",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_c"
+        },
+        {
+          "name": "belt_length",
+          "description": "Length of the whole belt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "line_mass",
+          "description": "Mass per length.",
+          "unit": "kg/m",
+          "symbol": "q_B",
+          "symbol_latex": "q_{B}"
+        },
+        {
+          "name": "area_mass",
+          "description": "Mass per area.",
+          "unit": "kg/m**2",
+          "symbol": "m_a",
+          "symbol_latex": "m_{a}"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the belt.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "cover_share",
+          "description": "Covers over the whole mass.",
+          "unit": "1",
+          "symbol": "k_c",
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "belt_mass",
+          "description": "Mass of the whole belt.",
+          "unit": "t",
+          "symbol": "m_B",
+          "symbol_latex": "m_{B}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "m_a = m_k + ρ_c·(t_1 + t_2)/1000",
+          "latex": "m_a = m_k + \\frac{\\rho_c (t_1 + t_2)}{1000}"
+        },
+        {
+          "text": "q_B = m_a·B/1000, t = t_k + t_1 + t_2",
+          "latex": "q_B = \\frac{m_a B}{1000}, \\quad t = t_k + t_1 + t_2"
+        }
+      ],
+      "assumptions": [
+        "Covers reach over the whole width, and edges have the mass of the rest."
+      ],
+      "limitations": [
+        "Data sheets are more exact than this sum.",
+        "The range of the code is a usual one, not a limit: tandem drives that wear the back may need more than 3 mm."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 11592:2000, Selection and design of belt conveyors: Code of practice (first revision)",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2000,
+          "section": "Clause 8.6.3.3",
+          "url": "https://law.resource.org/pub/in/bis/S08/is.11592.2000.pdf",
+          "note": "Read for the usual thickness of the back cover. The method follows ISO 5048:1989, which was not read itself. Whether the Indian code has been revised since was not found out."
+        },
+        {
+          "title": "Mass of a layered belt",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Carcass mass per area plus the covers at their density."
+        }
+      ],
+      "related": [
+        "mechanical/Z-2101",
+        "mechanical/Z-4209",
+        "mechanical/Z-3101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Z-4207.yaml"
+      },
+      "name_zh": "输送带每米质量与厚度（带芯加覆盖胶）",
+      "keywords": [
+        "belt mass per metre",
+        "belt weight",
+        "cover thickness",
+        "carcass mass",
+        "belt thickness",
+        "输送带质量",
+        "每米重量",
+        "覆盖胶厚度",
+        "带芯",
+        "带厚",
+        "heavy one metre rubber conveyor belt",
+        "一米 橡胶 输送带 多重"
+      ],
+      "group": "belt-conveyor-parts",
+      "slug": "z-4207-conveyor-belt-mass-thickness",
+      "guidance": "Use this when only the build of a belt is known. The mass per metre goes into resistance, sag and starting. Worn covers make a belt lighter, but design with the new one.",
+      "updated": "2026-12-26T03:39:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-4207-V1"
+    },
+    {
       "id": "mechanical/Z-4209",
       "name": "Diameter, length and mass of a belt roll",
       "version": "1.0.0",
@@ -1478240,7 +1478489,7 @@
       "group": "belt-conveyor-parts",
       "slug": "z-5002-pipe-conveyor-capacity",
       "guidance": "Use this for a first size of an enclosed belt. Too much filling presses the lap open. Compare the width with a normal trough conveyor of the same flow: the tube needs a much wider belt.",
-      "updated": "2026-12-26T03:21:36+00:00",
+      "updated": "2026-12-26T03:24:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1478518,7 +1478767,7 @@
       "group": "belt-conveyor-parts",
       "slug": "z-5006-cleated-sidewall-belt-capacity",
       "guidance": "Use this to compare cleat height and spacing for steep lifts. At steep slopes the material lies only near the cleat, so closer cleats carry more. Take the surcharge angle of the moving material, which is below the angle of repose.",
-      "updated": "2026-12-26T03:21:36+00:00",
+      "updated": "2026-12-26T03:24:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1478529,6 +1478778,1369 @@
         }
       ],
       "featured_case": "Z-5006-V1"
+    },
+    {
+      "id": "mechanical/Z-5101",
+      "name": "Effective pull, belt check and power of a light conveyor belt",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective pull of a thin fabric belt that slides on a bed or runs on rollers, level, sloping or with stopped goods, with the greatest belt pull against the strength of the belt, the least drive drum and the motor power.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "support",
+          "description": "What carries the belt: rollers, a slider bed under the upper strand, or beds under both strands that both carry goods.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rollers",
+            "slider_bed",
+            "two_beds"
+          ]
+        },
+        {
+          "name": "goods_mass",
+          "description": "Mass of the goods on the belt; for two beds on both strands together.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "belt_mass",
+          "description": "Mass of the whole belt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_B",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{B}"
+        },
+        {
+          "name": "roller_mass",
+          "description": "Mass of all rotating rollers and drums without the drive drum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_R",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{R}"
+        },
+        {
+          "name": "slope",
+          "description": "Slope, positive uphill.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "level conveyor",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "bed_friction",
+          "description": "Friction factor between belt and bed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_T",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{T}"
+        },
+        {
+          "name": "roller_friction",
+          "description": "Friction factor of the belt on rollers.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_R",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{R}"
+        },
+        {
+          "name": "goods_friction",
+          "description": "Friction factor between belt and stopped goods.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_ST",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "goods are not stopped",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{\\mathrm{ST}}"
+        },
+        {
+          "name": "belt_width",
+          "description": "Width of the belt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_0"
+        },
+        {
+          "name": "speed",
+          "description": "Belt speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "pull_factor",
+          "description": "Factor C1 of the maker for coating, drum surface and wrap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C_1"
+        },
+        {
+          "name": "relaxed_modulus",
+          "description": "Relaxed belt pull per width at 1 % elongation, from the data sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_1",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "k_1"
+        },
+        {
+          "name": "allowed_elongation",
+          "description": "Greatest elongation in service from the data sheet, in percent.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε_max",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_{max}"
+        },
+        {
+          "name": "drum_factor",
+          "description": "Factor C3 of the maker for the drive drum, in mm·mm/N.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_3",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{3}"
+        },
+        {
+          "name": "wrap",
+          "description": "Wrap at the drive drum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 300.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 180.0,
+            "reason": "half turn",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "efficiency",
+          "description": "Efficiency of the drive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_pull",
+          "description": "Effective pull; negative if the goods drive the belt.",
+          "unit": "N",
+          "symbol": "F_U",
+          "symbol_latex": "F_{U}"
+        },
+        {
+          "name": "greatest_pull",
+          "description": "Greatest belt pull at the drive drum.",
+          "unit": "N",
+          "symbol": "F_1",
+          "symbol_latex": "F_1"
+        },
+        {
+          "name": "least_pull",
+          "description": "Least belt pull at the drive drum.",
+          "unit": "N",
+          "symbol": "F_2",
+          "symbol_latex": "F_2"
+        },
+        {
+          "name": "pull_per_width",
+          "description": "Greatest pull per width.",
+          "unit": "N/mm",
+          "symbol": "p_1",
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "strength",
+          "description": "Pull per width that the belt may take.",
+          "unit": "N/mm",
+          "symbol": "C_2",
+          "symbol_latex": "C_2"
+        },
+        {
+          "name": "utilization",
+          "description": "Pull per width over this value.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "drum_diameter",
+          "description": "Least diameter of the drive drum.",
+          "unit": "mm",
+          "symbol": "d_A",
+          "symbol_latex": "d_{A}"
+        },
+        {
+          "name": "drum_power",
+          "description": "Power at the drive drum.",
+          "unit": "kW",
+          "symbol": "P_A",
+          "symbol_latex": "P_{A}"
+        },
+        {
+          "name": "motor_power",
+          "description": "Power that the motor must give.",
+          "unit": "kW",
+          "symbol": "P_M",
+          "symbol_latex": "P_M"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_U = μ_R·g·(m + m_B + m_R) + g·m·sin α on rollers",
+          "latex": "F_U = \\mu_R\\, g\\, (m + m_B + m_R) + g\\, m \\sin\\alpha"
+        },
+        {
+          "text": "F_U = μ_T·g·(m + m_B/2) + μ_R·g·(m_B/2 + m_R) + μ_ST·g·m + g·m·sin α on a bed",
+          "latex": "F_U = \\mu_T\\, g \\left( m + \\frac{m_B}{2} \\right) + \\mu_R\\, g \\left( \\frac{m_B}{2} + m_R \\right) + \\mu_{ST}\\, g\\, m + g\\, m \\sin\\alpha"
+        },
+        {
+          "text": "F_U = μ_T·g·(m + m_B) on two beds",
+          "latex": "F_U = \\mu_T\\, g\\, (m + m_B)"
+        },
+        {
+          "text": "F_1 = C_1·F_U, F_1/b_0 ≤ C_2 = ε_max·k_1",
+          "latex": "F_1 = C_1\\, F_U, \\quad \\frac{F_1}{b_0} \\le C_2 = \\varepsilon_{max}\\, k_1"
+        },
+        {
+          "text": "d_A = 180·F_U·C_3/(b_0·β), P_A = F_U·v/1000, P_M = P_A/η",
+          "latex": "d_A = \\frac{180\\, F_U\\, C_3}{b_0\\, \\beta}, \\quad P_A = \\frac{F_U\\, v}{1000}, \\quad P_M = \\frac{P_A}{\\eta}"
+        }
+      ],
+      "assumptions": [
+        "The goods lie evenly on the belt.",
+        "Friction holds for used, slightly dirty surfaces if the values of the guide are taken."
+      ],
+      "limitations": [
+        "Friction, C1, C3 and strength belong to one belt type: take them from the maker of your belt.",
+        "Knife edges, turns with many rollers and carrying rollers under a sliding belt are not covered by the guide.",
+        "A perforated belt has less width that carries: reduce it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Siegling Transilon conveyor and processing belts: calculation methods (ref. no. 304-2, 07/21)",
+          "license_status": "method_cited",
+          "publisher": "Forbo Siegling GmbH",
+          "year": 2021,
+          "section": "Unit goods conveying systems, pages 5 to 7, and example, pages 15 and 16",
+          "url": "https://www.forbo.com/media/document/4ebaace0-008f-466a-b319-6313530e12d8",
+          "note": "Read for the effective pull, the factors C1 to C3 and the power. The tables of friction and factors belong to the belts of the maker and are not copied."
+        }
+      ],
+      "related": [
+        "mechanical/Z-5105",
+        "mechanical/Z-5106",
+        "mechanical/Z-5108",
+        "mechanical/Z-5201",
+        "mechanical/Z-5303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Z-5101.yaml"
+      },
+      "name_zh": "轻型输送带的有效拉力、带型校核、滚筒直径与功率",
+      "keywords": [
+        "light conveyor belt",
+        "slider bed",
+        "effective pull",
+        "fabric belt",
+        "k1% value",
+        "drive drum diameter",
+        "accumulated goods",
+        "轻型输送带",
+        "滑板",
+        "有效拉力",
+        "带型选择",
+        "工业皮带",
+        "传动滚筒直径",
+        "fabric belt slides over steel bed parcels",
+        "滑板式 皮带 输送机 拉力 电机"
+      ],
+      "group": "light-belt-conveyors",
+      "slug": "z-5101-light-belt-effective-pull",
+      "guidance": "Use this for thin fabric belts in logistics, food and packaging. For rubber belts on idlers use the ISO 5048 method instead. If the belt is too weak, look first at the friction of the bed: a low friction fabric often halves the pull.",
+      "updated": "2026-12-26T03:39:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-5101-V1"
+    },
+    {
+      "id": "mechanical/Z-5105",
+      "name": "Elongation at fitting, take-up range and tension weight of a light belt",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How far a light belt must be stretched when fitted so that the drive does not slip, for drives at the head, tail or return side, the travel a screw take-up needs, and the weight for a gravity take-up.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "drive_position",
+          "description": "Place of the drive.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "head",
+            "return_side",
+            "tail"
+          ]
+        },
+        {
+          "name": "effective_pull",
+          "description": "Effective pull, for example from mechanical/Z-5101.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_U",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "F_{U}"
+        },
+        {
+          "name": "pull_factor",
+          "description": "Factor C1 of the maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C_1"
+        },
+        {
+          "name": "belt_width",
+          "description": "Width of the belt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_0"
+        },
+        {
+          "name": "relaxed_modulus",
+          "description": "Relaxed belt pull per width at 1 % elongation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_1",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "k_1"
+        },
+        {
+          "name": "belt_length",
+          "description": "Geometrical length of the belt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_g"
+        },
+        {
+          "name": "length_tolerance",
+          "description": "Tolerance of the belt length, plus and minus, in percent.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Tol",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{Tol}"
+        },
+        {
+          "name": "margin",
+          "description": "Extra travel for fitting and heat.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "least_elongation",
+          "description": "Least elongation at fitting for this belt, in percent.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_lo",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "ε_{\\mathrm{lo}}"
+        },
+        {
+          "name": "greatest_elongation",
+          "description": "Greatest elongation at fitting for this belt, in percent.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_hi",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "ε_{\\mathrm{hi}}"
+        },
+        {
+          "name": "drum_weight",
+          "description": "Weight of the tensioning drum, for a gravity take-up.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_TR",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "F_{\\mathrm{TR}}"
+        },
+        {
+          "name": "opening_angle",
+          "description": "Angle between the strands at the tensioning drum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 170.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "parallel strands",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\gamma"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "elongation",
+          "description": "Least elongation at fitting, in percent.",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "belt_stretch",
+          "description": "This elongation over the belt length.",
+          "unit": "mm",
+          "symbol": "ΔL",
+          "symbol_latex": "\\Delta L"
+        },
+        {
+          "name": "fitting_pull",
+          "description": "Pull in the belt at rest.",
+          "unit": "N",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "take_up_range",
+          "description": "Travel of the take-up drum.",
+          "unit": "mm",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "least_pull",
+          "description": "Least belt pull at the drive drum.",
+          "unit": "N",
+          "symbol": "F_2",
+          "symbol_latex": "F_2"
+        },
+        {
+          "name": "tension_weight",
+          "description": "Weight to hang on the tensioning drum.",
+          "unit": "N",
+          "symbol": "F_R",
+          "symbol_latex": "F_{R}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ε = F_U·(C_1 − K)/(k_1·b_0), K = 0.75, 0.62, 0.25",
+          "latex": "\\varepsilon = \\frac{F_U (C_1 - K)}{k_1\\, b_0}, \\quad K = 0.75,\\ 0.62,\\ 0.25"
+        },
+        {
+          "text": "X = (2·Tol + ε)·L_g/200 + Z",
+          "latex": "X = \\frac{(2\\, Tol + \\varepsilon)\\, L_g}{200} + Z"
+        },
+        {
+          "text": "F = ε·k_1·b_0, F_2 = F_U·(C_1 − 1)",
+          "latex": "F = \\varepsilon\\, k_1\\, b_0, \\quad F_2 = F_U (C_1 - 1)"
+        },
+        {
+          "text": "F_R = 2·F_2·cos(γ/2) − F_TR",
+          "latex": "F_R = 2\\, F_2 \\cos \\frac{\\gamma}{2} - F_{TR}"
+        }
+      ],
+      "assumptions": [
+        "The belt is stretched by moving one drum round which it wraps half a turn.",
+        "The relaxed modulus holds: fresh belts pull harder, see the shaft load when tensioning in mechanical/Z-5106."
+      ],
+      "limitations": [
+        "A gravity take-up works only behind the drive and only for one direction.",
+        "Reversing conveyors need the larger of the two values for both directions."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Siegling Transilon conveyor and processing belts: calculation methods (ref. no. 304-2, 07/21)",
+          "license_status": "method_cited",
+          "publisher": "Forbo Siegling GmbH",
+          "year": 2021,
+          "section": "Take-up and elongation at fitting, pages 8, 9, 11 and 18",
+          "url": "https://www.forbo.com/media/document/4ebaace0-008f-466a-b319-6313530e12d8",
+          "note": "Read for the elongation at fitting, its constants of 0.75, 0.62 and 0.25, the take-up range and the tension weight."
+        }
+      ],
+      "related": [
+        "mechanical/Z-5101",
+        "mechanical/Z-5106",
+        "mechanical/Z-4301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Z-5105.yaml"
+      },
+      "name_zh": "轻型输送带的安装伸长率、张紧行程与张紧重锤",
+      "keywords": [
+        "elongation at fitting",
+        "belt tensioning",
+        "take-up range",
+        "tension weight",
+        "pre-tension",
+        "安装伸长率",
+        "张紧行程",
+        "预张紧",
+        "张紧力",
+        "重锤张紧",
+        "stretch new conveyor belt when fitting",
+        "新换 皮带 拉长 多少"
+      ],
+      "group": "light-belt-conveyors",
+      "slug": "z-5105-belt-elongation-take-up",
+      "guidance": "Mark two lines one metre apart on the slack belt and tension it until they have moved by this percentage. A drive at the tail needs much more tension than one at the head.",
+      "updated": "2026-12-26T03:39:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-5105-V1"
+    },
+    {
+      "id": "mechanical/Z-5106",
+      "name": "Shaft loads of a light belt conveyor at rest and running",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Load on drive drum, end drums and snub rollers of a light belt conveyor from belt pull and wrap, running and at rest, and the higher load just after the belt has been tensioned.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "effective_pull",
+          "description": "Effective pull, for example from mechanical/Z-5101.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_U",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "F_{U}"
+        },
+        {
+          "name": "pull_factor",
+          "description": "Factor C1 of the maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C_1"
+        },
+        {
+          "name": "fitting_elongation",
+          "description": "Elongation at fitting in percent, for example from mechanical/Z-5105.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "relaxed_modulus",
+          "description": "Relaxed belt pull per width at 1 % elongation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_1",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "k_1"
+        },
+        {
+          "name": "belt_width",
+          "description": "Width of the belt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_0"
+        },
+        {
+          "name": "drive_wrap",
+          "description": "Wrap at the drive drum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 300.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 180.0,
+            "reason": "half turn",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "other_wrap",
+          "description": "Wrap at the other drum or roller looked at.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_o",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 300.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 180.0,
+            "reason": "end drum",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta_{o}"
+        },
+        {
+          "name": "tensioning_factor",
+          "description": "Load when tensioning over the relaxed load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_T",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "reference value of the guide",
+            "unit": "1"
+          },
+          "symbol_latex": "k_T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "greatest_pull",
+          "description": "Greatest belt pull when running.",
+          "unit": "N",
+          "symbol": "F_1",
+          "symbol_latex": "F_1"
+        },
+        {
+          "name": "least_pull",
+          "description": "Least belt pull when running.",
+          "unit": "N",
+          "symbol": "F_2",
+          "symbol_latex": "F_2"
+        },
+        {
+          "name": "drive_shaft_load",
+          "description": "Load on the drive drum, running.",
+          "unit": "N",
+          "symbol": "F_WA",
+          "symbol_latex": "F_{\\mathrm{WA}}"
+        },
+        {
+          "name": "slack_shaft_load",
+          "description": "Load on the other drum if it stands at the slack side, running.",
+          "unit": "N",
+          "symbol": "F_W2",
+          "symbol_latex": "F_{\\mathrm{W2}}"
+        },
+        {
+          "name": "tight_shaft_load",
+          "description": "The same if it stands at the tight side.",
+          "unit": "N",
+          "symbol": "F_W1",
+          "symbol_latex": "F_{\\mathrm{W1}}"
+        },
+        {
+          "name": "rest_drive_load",
+          "description": "Load on the drive drum at rest.",
+          "unit": "N",
+          "symbol": "F_WA0",
+          "symbol_latex": "F_{\\mathrm{WA0}}"
+        },
+        {
+          "name": "rest_other_load",
+          "description": "Load on the other drum at rest.",
+          "unit": "N",
+          "symbol": "F_W0",
+          "symbol_latex": "F_{\\mathrm{W0}}"
+        },
+        {
+          "name": "initial_drive_load",
+          "description": "Load on the drive drum just after tensioning.",
+          "unit": "N",
+          "symbol": "F_WAi",
+          "symbol_latex": "F_{\\mathrm{WAi}}"
+        },
+        {
+          "name": "initial_other_load",
+          "description": "Load on the other drum just after tensioning.",
+          "unit": "N",
+          "symbol": "F_Wi",
+          "symbol_latex": "F_{\\mathrm{Wi}}"
+        },
+        {
+          "name": "design_load",
+          "description": "Greatest of all these loads.",
+          "unit": "N",
+          "symbol": "F_Wmax",
+          "symbol_latex": "F_{\\mathrm{Wmax}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_1 = C_1·F_U, F_2 = F_1 − F_U",
+          "latex": "F_1 = C_1\\, F_U, \\quad F_2 = F_1 - F_U"
+        },
+        {
+          "text": "F_WA = √(F_1² + F_2² − 2·F_1·F_2·cos β)",
+          "latex": "F_{WA} = \\sqrt{F_1^2 + F_2^2 - 2\\, F_1 F_2 \\cos\\beta}"
+        },
+        {
+          "text": "F_W = 2·F·sin(β_o/2), F = ε·k_1·b_0 at rest",
+          "latex": "F_W = 2\\, F \\sin \\frac{\\beta_o}{2}, \\quad F = \\varepsilon\\, k_1\\, b_0"
+        },
+        {
+          "text": "F_Wi = k_T·F_W0",
+          "latex": "F_{Wi} = k_T\\, F_{W0}"
+        }
+      ],
+      "assumptions": [
+        "The weight of the drum and the goods over it are left out.",
+        "The pull is even over the width."
+      ],
+      "limitations": [
+        "The factor for tensioning is a reference value for synthetic fabrics. Ask the maker for aramid and other stiff belts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Siegling Transilon conveyor and processing belts: calculation methods (ref. no. 304-2, 07/21)",
+          "license_status": "method_cited",
+          "publisher": "Forbo Siegling GmbH",
+          "year": 2021,
+          "section": "Shaft loads, pages 8, 10 and 17",
+          "url": "https://www.forbo.com/media/document/4ebaace0-008f-466a-b319-6313530e12d8",
+          "note": "Read for the shaft loads at rest and running, and the factor 1.5 when tensioning."
+        }
+      ],
+      "related": [
+        "mechanical/Z-5101",
+        "mechanical/Z-5105",
+        "mechanical/Z-5303",
+        "mechanical/M-2101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Z-5106.yaml"
+      },
+      "name_zh": "轻型输送带滚筒的轴载荷（静止、张紧时、运行）",
+      "keywords": [
+        "shaft load",
+        "drum load",
+        "end drum",
+        "snub roller",
+        "tensioning load",
+        "轴载荷",
+        "滚筒载荷",
+        "改向滚筒",
+        "压带辊",
+        "轴压力",
+        "drum bearings load after conveyor belt tensioned",
+        "皮带 张紧 滚筒 轴承 受力"
+      ],
+      "group": "light-belt-conveyors",
+      "slug": "z-5106-light-belt-shaft-load",
+      "guidance": "Size bearings with the running load and check shafts and frame with the load just after tensioning, which is often the greatest. Use the result as even load on the drum in the bending check.",
+      "updated": "2026-12-26T03:39:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-5106-V1"
+    },
+    {
+      "id": "mechanical/Z-5108",
+      "name": "Light belt for bulk goods: load, pull, power and roller spacing",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mass on the belt, effective pull and power of a light belt on support rollers that carries bulk goods up or down, and the roller spacing for an allowed sag.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volume_flow",
+          "description": "Volume of goods per hour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_V",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{V}"
+        },
+        {
+          "name": "bulk_density",
+          "description": "Bulk density of the goods.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "length",
+          "description": "Length of the conveyor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_T",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_T"
+        },
+        {
+          "name": "speed",
+          "description": "Belt speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "slope",
+          "description": "Slope, positive uphill.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": -30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "level conveyor",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "belt_line_mass",
+          "description": "Mass of the belt per length of one strand.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_b",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "m_b"
+        },
+        {
+          "name": "roller_mass",
+          "description": "Mass of all rotating rollers and drums without the drive drum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_R",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{R}"
+        },
+        {
+          "name": "bearing",
+          "description": "Bearings of the support rollers.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rolling",
+            "plain"
+          ],
+          "default": {
+            "value": "rolling",
+            "reason": "the usual rollers"
+          }
+        },
+        {
+          "name": "length_factor",
+          "description": "Factor C4 for scrapers and other extras; left out, the value of the guide for the length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_4",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{4}"
+        },
+        {
+          "name": "sag_pull",
+          "description": "Belt pull at the place where the roller spacing is wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "sag_share",
+          "description": "Allowed sag over the roller spacing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.1,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.01,
+            "reason": "1 %, as in the guide",
+            "unit": "1"
+          },
+          "symbol_latex": "y_r"
+        },
+        {
+          "name": "belt_width",
+          "description": "Width of the belt, to limit the spacing to twice this value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "goods_mass",
+          "description": "Mass of goods on the belt.",
+          "unit": "kg",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "line_load",
+          "description": "Goods per length.",
+          "unit": "kg/m",
+          "symbol": "m_0",
+          "symbol_latex": "m_{0}"
+        },
+        {
+          "name": "factor_used",
+          "description": "Factor C4 used.",
+          "unit": "1",
+          "symbol": "C_4u",
+          "symbol_latex": "C_{\\mathrm{4u}}"
+        },
+        {
+          "name": "effective_pull",
+          "description": "Effective pull; negative if the goods drive the belt.",
+          "unit": "N",
+          "symbol": "F_U",
+          "symbol_latex": "F_{U}"
+        },
+        {
+          "name": "drum_power",
+          "description": "Power at the drive drum.",
+          "unit": "kW",
+          "symbol": "P_A",
+          "symbol_latex": "P_{A}"
+        },
+        {
+          "name": "sag_spacing",
+          "description": "Roller spacing at which the sag is reached.",
+          "unit": "mm",
+          "symbol": "l_s",
+          "symbol_latex": "l_{s}"
+        },
+        {
+          "name": "roller_spacing",
+          "description": "Spacing to use, not above twice the belt width.",
+          "unit": "mm",
+          "symbol": "l_0",
+          "symbol_latex": "l_0"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "m = Q_V·ρ·l_T/(3600·v)",
+          "latex": "m = \\frac{Q_V\\, \\rho\\, l_T}{3600\\, v}"
+        },
+        {
+          "text": "F_U = g·C_4·f·(m + m_B + m_R) + g·m·sin α",
+          "latex": "F_U = g\\, C_4\\, f\\, (m + m_B + m_R) + g\\, m \\sin\\alpha"
+        },
+        {
+          "text": "m_B = 2·m_b·l_T, f = 0.025 or 0.050",
+          "latex": "m_B = 2\\, m_b\\, l_T, \\quad f = 0.025,\\ 0.050"
+        },
+        {
+          "text": "l_s = 8000·y_r·F/(g·(m_0 + m_b)), l_0 ≤ 2·b_0",
+          "latex": "l_s = \\frac{8000\\, y_r\\, F}{g\\, (m_0 + m_b)}, \\quad l_0 \\le 2\\, b_0"
+        }
+      ],
+      "assumptions": [
+        "The feed is even and the belt runs on rollers in both strands.",
+        "Between the lengths of the table C4 changes evenly."
+      ],
+      "limitations": [
+        "For rubber belts with idler sets use the ISO 5048 method of mechanical/Z-2101.",
+        "Slopes must stay below the angle at which the goods slide or roll back."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Siegling Transilon conveyor and processing belts: calculation methods (ref. no. 304-2, 07/21)",
+          "license_status": "method_cited",
+          "publisher": "Forbo Siegling GmbH",
+          "year": 2021,
+          "section": "Bulk goods conveying systems, pages 13 and 14",
+          "url": "https://www.forbo.com/media/document/4ebaace0-008f-466a-b319-6313530e12d8",
+          "note": "Read for the factor C4 by length, the friction of the support rollers and the roller spacing. The printed equation for the mass on the belt multiplies by 3.6 where the units need a division; the mass balance is used."
+        }
+      ],
+      "related": [
+        "mechanical/Z-5101",
+        "mechanical/Z-2001",
+        "mechanical/Z-2101",
+        "mechanical/Z-5105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Z-5108.yaml"
+      },
+      "name_zh": "轻型输送带送散料：载荷、有效拉力、功率与托辊间距",
+      "keywords": [
+        "bulk goods light belt",
+        "support roller spacing",
+        "belt sag",
+        "factor C4",
+        "agricultural conveyor",
+        "散料轻型带",
+        "托辊间距",
+        "垂度",
+        "粮食输送带",
+        "有效拉力",
+        "thin belt carries grain on rollers pull",
+        "粮食 薄皮带 输送机 拉力"
+      ],
+      "group": "light-belt-conveyors",
+      "slug": "z-5108-light-belt-bulk-goods",
+      "guidance": "Use this for thin belts with grain, chips or fertiliser. With pull, factor and belt data go on to the belt check for unit goods. Short belts are dominated by the extras in C4, long ones by the rollers.",
+      "updated": "2026-12-26T03:39:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-5108-V1"
     },
     {
       "id": "mechanical/Z-5111",
@@ -1485771,6 +1487383,275 @@
       "featured_case": "Z-6107-V1"
     },
     {
+      "id": "mechanical/Z-6109",
+      "name": "Critical speed and lifting speed of a vertical screw conveyor",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Speed below which a vertical screw only turns its material round, and the speed at which the material rises above it, from the balance of a particle at the casing, with the flow for a given filling.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "screw_diameter",
+          "description": "Diameter of the screw.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "pitch",
+          "description": "Pitch of the screw.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "shaft_diameter",
+          "description": "Diameter of the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "wall_friction",
+          "description": "Friction of the material on the casing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_w"
+        },
+        {
+          "name": "flight_friction",
+          "description": "Friction of the material on the flight.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_s"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the screw.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "filling",
+          "description": "Share of the free cross section that is filled.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "bulk_density",
+          "description": "Bulk density of the material.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_speed",
+          "description": "Speed below which nothing rises.",
+          "unit": "rpm",
+          "symbol": "n_c",
+          "symbol_latex": "n_c"
+        },
+        {
+          "name": "speed_ratio",
+          "description": "Speed over critical speed.",
+          "unit": "1",
+          "symbol": "n_r",
+          "symbol_latex": "n_r"
+        },
+        {
+          "name": "material_speed",
+          "description": "Speed at which the material turns with the screw.",
+          "unit": "rpm",
+          "symbol": "n_m",
+          "symbol_latex": "n_{m}"
+        },
+        {
+          "name": "lifting_speed",
+          "description": "Rising speed of the material.",
+          "unit": "m/s",
+          "symbol": "v_z",
+          "symbol_latex": "v_{z}"
+        },
+        {
+          "name": "lift_share",
+          "description": "Rising speed over that of a nut that cannot turn.",
+          "unit": "1",
+          "symbol": "η_v",
+          "symbol_latex": "\\eta_v"
+        },
+        {
+          "name": "helix_angle",
+          "description": "Slope of the flight at its outer edge.",
+          "unit": "deg",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "path_angle",
+          "description": "Slope of the path of the material.",
+          "unit": "deg",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Flow of material.",
+          "unit": "t/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "tan α = S/(π·D), tan ρ_s = μ_s",
+          "latex": "\\tan\\alpha = \\frac{S}{\\pi D}, \\quad \\tan\\rho_s = \\mu_s"
+        },
+        {
+          "text": "n_c = (30/π)·√(2·g·tan(α + ρ_s)/(μ_w·D))",
+          "latex": "n_c = \\frac{30}{\\pi} \\sqrt{\\frac{2\\, g \\tan(\\alpha + \\rho_s)}{\\mu_w D}}"
+        },
+        {
+          "text": "μ_w·ω_m²·D/(2·g) = sin(α + ρ_s)/cos(θ + α + ρ_s)",
+          "latex": "\\frac{\\mu_w\\, \\omega_m^2 D}{2\\, g} = \\frac{\\sin(\\alpha + \\rho_s)}{\\cos(\\theta + \\alpha + \\rho_s)}"
+        },
+        {
+          "text": "v_z = (ω − ω_m)·S/(2·π), tan θ = 2·v_z/(ω_m·D)",
+          "latex": "v_z = \\frac{(\\omega - \\omega_m)\\, S}{2 \\pi}, \\quad \\tan\\theta = \\frac{2\\, v_z}{\\omega_m D}"
+        },
+        {
+          "text": "Q = 3.6·φ·ρ·v_z·π·(D² − d²)/4",
+          "latex": "Q = 3.6\\, \\varphi\\, \\rho\\, v_z \\frac{\\pi (D^2 - d^2)}{4}"
+        }
+      ],
+      "assumptions": [
+        "All material moves like a particle at the outer edge of the flight, pressed to the casing by its rotation.",
+        "The motion is steady, and the material is free flowing."
+      ],
+      "limitations": [
+        "Material nearer to the shaft rises more slowly, and the material leans on itself: the real flow is lower at high filling.",
+        "Feeding needs its own force: many vertical screws are limited by the inlet, not by this speed."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Particle at the wall of a vertical screw",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Weight, centrifugal force and friction at casing and flight balance while the particle rises at a steady speed."
+        }
+      ],
+      "related": [
+        "mechanical/Z-6001",
+        "mechanical/Z-6101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Z-6109.yaml"
+      },
+      "name_zh": "垂直螺旋输送机的临界转速与提升速度",
+      "keywords": [
+        "vertical screw conveyor",
+        "critical speed",
+        "lifting speed",
+        "screw elevator",
+        "casing friction",
+        "垂直螺旋",
+        "临界转速",
+        "提升速度",
+        "立式螺旋",
+        "螺旋提升机",
+        "material spins in vertical auger does not rise",
+        "垂直 螺旋 提升 转速 料 上升"
+      ],
+      "group": "screw-conveyors",
+      "slug": "z-6109-vertical-screw-critical-speed",
+      "guidance": "Use this to choose the speed of a vertical screw. Run well above the critical speed. Smooth casings, which help a horizontal screw, make a vertical one worse, because friction at the casing is what lifts.",
+      "updated": "2026-12-26T03:39:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-6109-V1"
+    },
+    {
       "id": "mechanical/Z-6301",
       "name": "Capacity and lump size of a flight conveyor",
       "version": "1.0.0",
@@ -1492861,6 +1494742,920 @@
       "featured_case": "Z-9003-V1"
     },
     {
+      "id": "mechanical/Z-9005",
+      "name": "Travel speed and layers of a stacker",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mass of one layer and number of layers that a travelling stacker puts into a long pile, the travel speed for a wanted number of layers, and how much independent layers even out the quality.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Flow of material to the stacker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "t/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "travel_speed",
+          "description": "Travel speed of the stacker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_s",
+          "unit": "m/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/min"
+          },
+          "symbol_latex": "v_{s}"
+        },
+        {
+          "name": "pile_section",
+          "description": "Cross section of the finished pile.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "bulk_density",
+          "description": "Bulk density in the pile.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "pile_length",
+          "description": "Length over which the stacker travels.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "wanted_layers",
+          "description": "Number of layers wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N_w"
+        },
+        {
+          "name": "input_deviation",
+          "description": "Standard deviation of the quality in the incoming material between one layer and the next, in any unit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_in",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\sigma_{\\mathrm{in}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "layer_mass",
+          "description": "Mass per length of one layer.",
+          "unit": "kg/m",
+          "symbol": "m_1",
+          "symbol_latex": "m_1"
+        },
+        {
+          "name": "layer_section",
+          "description": "Mean cross section of one layer.",
+          "unit": "m**2",
+          "symbol": "A_1",
+          "symbol_latex": "A_1"
+        },
+        {
+          "name": "layers",
+          "description": "Number of layers in the pile.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "pile_mass",
+          "description": "Mass of the pile over this length.",
+          "unit": "t",
+          "symbol": "m_p",
+          "symbol_latex": "m_p"
+        },
+        {
+          "name": "fill_time",
+          "description": "Time to build the pile.",
+          "unit": "h",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "pass_time",
+          "description": "Time of one pass.",
+          "unit": "min",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "needed_speed",
+          "description": "Travel speed for the wanted layers.",
+          "unit": "m/min",
+          "symbol": "v_w",
+          "symbol_latex": "v_w"
+        },
+        {
+          "name": "output_deviation",
+          "description": "Standard deviation in the slices of the pile, if the layers are independent.",
+          "unit": "1",
+          "symbol": "σ_out",
+          "symbol_latex": "\\sigma_{\\mathrm{out}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "m_1 = Q/(0.06·v_s), N = A·ρ/m_1",
+          "latex": "m_1 = \\frac{Q}{0.06\\, v_s}, \\quad N = \\frac{A\\, \\rho}{m_1}"
+        },
+        {
+          "text": "v_w = N_w·Q/(0.06·A·ρ)",
+          "latex": "v_w = \\frac{N_w\\, Q}{0.06\\, A\\, \\rho}"
+        },
+        {
+          "text": "σ_out = σ_in/√N",
+          "latex": "\\sigma_{out} = \\frac{\\sigma_{in}}{\\sqrt{N}}"
+        }
+      ],
+      "assumptions": [
+        "The stacker travels at the same speed in both directions, and the material keeps its flow.",
+        "The conical ends of the pile are left out."
+      ],
+      "limitations": [
+        "Real layers are not independent: slow swings in quality even out less than this. The value is the best that can be reached.",
+        "The reclaimer must cut across all layers at once. The turning points at the ends get double layers."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Layers of a stockpile",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Each pass leaves the material that flows out while the stacker covers the length; independent layers even out."
+        }
+      ],
+      "related": [
+        "mechanical/Z-9002",
+        "mechanical/Z-9007",
+        "mechanical/Z-1102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Z-9005.yaml"
+      },
+      "name_zh": "堆料机移动速度、布料层数与均化效果",
+      "keywords": [
+        "stacker travel speed",
+        "chevron layers",
+        "blending bed",
+        "homogenisation",
+        "layer count",
+        "堆料机",
+        "走行速度",
+        "布料层数",
+        "均化",
+        "预均化堆场",
+        "人字形堆料",
+        "stacker travel to build 400 layers",
+        "预均化 堆场 堆料机 走多快"
+      ],
+      "group": "stockyard-machines",
+      "slug": "z-9005-stacker-speed-layers",
+      "guidance": "Use this to set the travel speed of a blending yard. Twice the speed gives twice the layers, but only about 30 % less scatter. Look at the drive and wear of the stacker before you ask for many hundred layers.",
+      "updated": "2026-12-26T03:39:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-9005-V1"
+    },
+    {
+      "id": "mechanical/Z-9007",
+      "name": "Bucket wheel: capacity, digging force and loads",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Nominal and design capacity of a bucket wheel, its cutting speed, the digging and lateral force that its motor can give after lifting the material, and the mass in the buckets, after ISO 5049-1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bucket_volume",
+          "description": "Nominal volume of one bucket.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_b",
+          "unit": "L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L"
+          },
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "buckets",
+          "description": "Number of buckets on the wheel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "z"
+        },
+        {
+          "name": "wheel_speed",
+          "description": "Speed of the wheel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "wheel_diameter",
+          "description": "Diameter of the cutting circle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "bulk_density",
+          "description": "Bulk density of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "fill_factor",
+          "description": "Design filling over the nominal one, with the material heaped and in the ring space.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "ISO 5049-1, clause 3.1.2.1.2",
+            "unit": "1"
+          },
+          "symbol_latex": "k_f"
+        },
+        {
+          "name": "motor_power",
+          "description": "Rated power of the wheel motor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "efficiency",
+          "description": "Efficiency of the wheel gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "lift_height",
+          "description": "Height by which the wheel lifts the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "discharges",
+          "description": "Bucket discharges per minute.",
+          "unit": "1",
+          "symbol": "z_s",
+          "symbol_latex": "z_s"
+        },
+        {
+          "name": "nominal_flow",
+          "description": "Volume flow with nominal filling.",
+          "unit": "m**3/h",
+          "symbol": "Q_n",
+          "symbol_latex": "Q_n"
+        },
+        {
+          "name": "design_flow",
+          "description": "Volume flow for the design of the machine.",
+          "unit": "m**3/h",
+          "symbol": "Q_d",
+          "symbol_latex": "Q_{d}"
+        },
+        {
+          "name": "design_mass_flow",
+          "description": "The same as mass.",
+          "unit": "t/h",
+          "symbol": "Q_m",
+          "symbol_latex": "Q_m"
+        },
+        {
+          "name": "cutting_speed",
+          "description": "Speed on the cutting circle.",
+          "unit": "m/s",
+          "symbol": "v_c",
+          "symbol_latex": "v_{c}"
+        },
+        {
+          "name": "lifting_power",
+          "description": "Power that lifts the design flow.",
+          "unit": "kW",
+          "symbol": "P_h",
+          "symbol_latex": "P_{h}"
+        },
+        {
+          "name": "digging_force",
+          "description": "Normal digging force on the cutting circle.",
+          "unit": "kN",
+          "symbol": "F_u",
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "lateral_force",
+          "description": "Normal lateral force.",
+          "unit": "kN",
+          "symbol": "F_s",
+          "symbol_latex": "F_s"
+        },
+        {
+          "name": "specific_cut",
+          "description": "Digging energy per volume.",
+          "unit": "kWh/m**3",
+          "symbol": "w_c",
+          "symbol_latex": "w_c"
+        },
+        {
+          "name": "wheel_load",
+          "description": "Mass in the buckets for the design: a quarter of them full.",
+          "unit": "kg",
+          "symbol": "m_w",
+          "symbol_latex": "m_w"
+        },
+        {
+          "name": "dirt_mass",
+          "description": "Mass of 5 cm of material stuck on the wheel disc.",
+          "unit": "kg",
+          "symbol": "m_i",
+          "symbol_latex": "m_i"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "z_s = z·n, Q_n = 0.06·V_b·z_s, Q_d = k_f·Q_n",
+          "latex": "z_s = z\\, n, \\quad Q_n = 0.06\\, V_b\\, z_s, \\quad Q_d = k_f\\, Q_n"
+        },
+        {
+          "text": "F_u = (P·η − P_h)/v_c, P_h = Q_d·ρ·g·h/(3.6·10⁶)",
+          "latex": "F_u = \\frac{P\\, \\eta - P_h}{v_c}, \\quad P_h = \\frac{Q_d\\, \\rho\\, g\\, h}{3.6 \\cdot 10^6}"
+        },
+        {
+          "text": "F_s = 0.3·F_u, v_c = π·D·n/60",
+          "latex": "F_s = 0.3\\, F_u, \\quad v_c = \\frac{\\pi D n}{60}"
+        },
+        {
+          "text": "m_w = z·V_b·ρ/4000, m_i = 0.05·ρ·π·D²/4",
+          "latex": "m_w = \\frac{z\\, V_b\\, \\rho}{4000}, \\quad m_i = 0.05\\, \\rho \\frac{\\pi D^2}{4}"
+        }
+      ],
+      "assumptions": [
+        "The rated power of the motor is fully used for lifting and digging, as the standard asks for the design of the structure.",
+        "Every bucket cuts and empties once per turn."
+      ],
+      "limitations": [
+        "The digging force is what the motor can give, not what the material needs: the latter comes from cutting tests.",
+        "The abnormal digging force follows from the starting torque or the safety coupling and needs its own check.",
+        "The mean capacity over a slice is well below the design flow."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 13148 (Part 1):1999 / ISO 5049-1:1994, Mobile equipment for continuous handling of bulk materials: rules for the design of steel structures",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 1999,
+          "section": "Clauses 3.1.2, 3.1.4, 9 and 10",
+          "url": "https://law.resource.org/pub/in/bis/S08/is.13148.1.1999.pdf",
+          "note": "Read for the filling factor of 1.5, the share of full buckets, the digging and lateral forces, the safety against overturning in table 31 and the safety against drifting with its friction values."
+        }
+      ],
+      "related": [
+        "mechanical/Z-9005",
+        "mechanical/Z-9012",
+        "mechanical/Z-1102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Z-9007.yaml"
+      },
+      "name_zh": "斗轮取料机的取料能力、挖掘力与物料载荷",
+      "keywords": [
+        "bucket wheel",
+        "reclaimer",
+        "digging force",
+        "cutting speed",
+        "bucket discharges",
+        "斗轮",
+        "取料机",
+        "斗轮挖掘机",
+        "挖掘力",
+        "切削速度",
+        "卸斗次数",
+        "digging force motor bucket wheel",
+        "斗轮机 挖掘力 取料量"
+      ],
+      "group": "stockyard-machines",
+      "slug": "z-9007-bucket-wheel-capacity-digging",
+      "guidance": "Use this for a first look at a reclaimer or for the loads on its boom. If the flow is limited by a controller, take that limit for the loads instead. The cutting speed must leave the buckets time to empty at the top.",
+      "updated": "2026-12-26T03:39:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-9007-V1"
+    },
+    {
+      "id": "mechanical/Z-9012",
+      "name": "Stability of stackers and reclaimers: overturning and drifting",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Safety of a rail mounted stacker, reclaimer or ship loader against overturning about a tipping axis for load cases I to III, and against being pushed along its rails by wind and slope, after ISO 5049-1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "dead_load",
+          "description": "Dead load of the machine with its ballast.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_m",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "G_{m}"
+        },
+        {
+          "name": "dead_arm",
+          "description": "Horizontal distance of its centre of gravity from the tipping axis, towards the inside.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "vertical_load",
+          "description": "Sum of the variable vertical forces that act outside the tipping axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{V}"
+        },
+        {
+          "name": "vertical_arm",
+          "description": "Their horizontal distance from the tipping axis, towards the outside.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "horizontal_load",
+          "description": "Sum of the variable horizontal forces towards the tipping axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_H",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{H}"
+        },
+        {
+          "name": "horizontal_arm",
+          "description": "Their height above the tipping axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "load_case",
+          "description": "Load case: I main loads, II with additional loads, III with special loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "I",
+            "II",
+            "III"
+          ]
+        },
+        {
+          "name": "rail_wind",
+          "description": "Wind force along the rails.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "rail_slope",
+          "description": "Slope of the rails.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "level rails",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "braked_share",
+          "description": "Share of the vertical load on wheels that are braked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "k_b"
+        },
+        {
+          "name": "clamp_force",
+          "description": "Clamping force of all rail clamps together, counted once per jaw that rubs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no rail clamps",
+            "unit": "kN"
+          },
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "bearings",
+          "description": "Bearings of the wheels that are not braked.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rolling",
+            "plain"
+          ],
+          "default": {
+            "value": "rolling",
+            "reason": "the usual wheels"
+          }
+        },
+        {
+          "name": "state",
+          "description": "State for the drifting check.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "in_operation",
+            "out_of_operation"
+          ],
+          "default": {
+            "value": "in_operation",
+            "reason": "working machine"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stabilizing_moment",
+          "description": "Stabilizing moment.",
+          "unit": "kN*m",
+          "symbol": "M_s",
+          "symbol_latex": "M_s"
+        },
+        {
+          "name": "overturning_moment",
+          "description": "Overturning moment.",
+          "unit": "kN*m",
+          "symbol": "M_k",
+          "symbol_latex": "M_{k}"
+        },
+        {
+          "name": "overturning_safety",
+          "description": "Safety against overturning.",
+          "unit": "1",
+          "symbol": "ν_k",
+          "symbol_latex": "\\nu_{k}"
+        },
+        {
+          "name": "needed_overturning_safety",
+          "description": "Safety that the standard asks for.",
+          "unit": "1",
+          "symbol": "ν_n",
+          "symbol_latex": "\\nu_n"
+        },
+        {
+          "name": "moment_reserve",
+          "description": "Moment that may be added until this safety is just kept.",
+          "unit": "kN*m",
+          "symbol": "M_r",
+          "symbol_latex": "M_r"
+        },
+        {
+          "name": "drift_force",
+          "description": "Force that pushes the machine along.",
+          "unit": "kN",
+          "symbol": "F_d",
+          "symbol_latex": "F_{d}"
+        },
+        {
+          "name": "holding_force",
+          "description": "Force that holds it.",
+          "unit": "kN",
+          "symbol": "F_h",
+          "symbol_latex": "F_h"
+        },
+        {
+          "name": "drift_safety",
+          "description": "Safety against drifting.",
+          "unit": "1",
+          "symbol": "ν_d",
+          "symbol_latex": "\\nu_d"
+        },
+        {
+          "name": "needed_drift_safety",
+          "description": "Safety that the standard asks for.",
+          "unit": "1",
+          "symbol": "ν_dn",
+          "symbol_latex": "\\nu_{\\mathrm{dn}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "M_s = G_m·f, M_k = P_V·a + P_H·h",
+          "latex": "M_s = G_m\\, f, \\quad M_k = P_V\\, a + P_H\\, h"
+        },
+        {
+          "text": "ν_k = M_s/M_k ≥ 1.5, 1.3, 1.2",
+          "latex": "\\nu_k = \\frac{M_s}{M_k} \\ge 1.5,\\ 1.3,\\ 1.2"
+        },
+        {
+          "text": "F_h = (0.14·k_b + μ·(1 − k_b))·G_m·cos α + 0.25·F_c, μ = 0.01 or 0.015",
+          "latex": "F_h = [0.14\\, k_b + \\mu (1 - k_b)]\\, G_m \\cos\\alpha + 0.25\\, F_c, \\quad \\mu = 0.01,\\ 0.015"
+        },
+        {
+          "text": "ν_d = F_h/(W + G_m·sin α) ≥ 1.3, 1.2",
+          "latex": "\\nu_d = \\frac{F_h}{W + G_m \\sin\\alpha} \\ge 1.3,\\ 1.2"
+        }
+      ],
+      "assumptions": [
+        "Movable parts of the dead load stand in their worst position, and the tipping axis with the least safety is chosen.",
+        "Only variable loads that raise the overturning moment are entered.",
+        "Drifting is checked with the dead load alone on the wheels."
+      ],
+      "limitations": [
+        "This is the 1994 edition of ISO 5049-1 as adopted in India. Strength, fatigue and load combinations are not part of this check.",
+        "Resting of the wheel on the slope, buffer impact and blocked travel are special loads that you must work out first."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 13148 (Part 1):1999 / ISO 5049-1:1994, Mobile equipment for continuous handling of bulk materials: rules for the design of steel structures",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 1999,
+          "section": "Clauses 3.1.2, 3.1.4, 9 and 10",
+          "url": "https://law.resource.org/pub/in/bis/S08/is.13148.1.1999.pdf",
+          "note": "Read for the filling factor of 1.5, the share of full buckets, the digging and lateral forces, the safety against overturning in table 31 and the safety against drifting with its friction values."
+        }
+      ],
+      "related": [
+        "mechanical/Z-9007",
+        "mechanical/K-7002",
+        "mechanical/K-7101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Z-9012.yaml"
+      },
+      "name_zh": "堆取料机的抗倾覆与抗风滑行稳定（ISO 5049-1）",
+      "keywords": [
+        "stacker stability",
+        "reclaimer overturning",
+        "tipping axis",
+        "rail clamp",
+        "drifting",
+        "抗倾覆",
+        "堆取料机稳定",
+        "倾覆轴",
+        "夹轨器",
+        "风载滑行",
+        "装船机",
+        "safety against overturning reclaimer need",
+        "堆取料机 大风 轨道 夹轨器"
+      ],
+      "group": "stockyard-machines",
+      "slug": "z-9012-stacker-reclaimer-stability",
+      "guidance": "Check every tipping axis and boom position. Long booms tip forward when the boom belt is full and dirty, and backward when it is empty with the ballast behind. Out of operation, the storm along the rails usually decides on the clamps.",
+      "updated": "2026-12-26T03:39:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-9012-V1"
+    },
+    {
       "id": "mechanical/Z-9101",
       "name": "Bending and deflection of a conveyor stringer",
       "version": "1.0.0",
@@ -1493240,7 +1496035,7 @@
       "group": "conveyor-structures",
       "slug": "z-9101-conveyor-stringer-bending",
       "guidance": "Use this for the stand spacing of a floor mounted conveyor. The stress is mostly low and the deflection decides, because a bent stringer lets the belt wander. For a bridge between trestles use the gallery loads instead.",
-      "updated": "2026-12-26T03:21:36+00:00",
+      "updated": "2026-12-26T03:24:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1493539,7 +1496334,7 @@
       "group": "conveyor-structures",
       "slug": "z-9103-conveyor-head-frame-forces",
       "guidance": "Use this for foundations and anchor bolts. The long rear leg of a common head frame slopes towards the tail so that the resultant falls between the feet. Uplift at the front feet shows that it does not.",
-      "updated": "2026-12-26T03:21:36+00:00",
+      "updated": "2026-12-26T03:24:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1493947,7 +1496742,7 @@
       "group": "conveyor-structures",
       "slug": "z-9104-conveyor-gallery-loads",
       "guidance": "Use this for a first size of a conveyor bridge. For a truss, the moment over its depth gives the chord force. National load codes may ask for other walkway and roof loads: put them in place of the defaults.",
-      "updated": "2026-12-26T03:21:36+00:00",
+      "updated": "2026-12-26T03:24:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1494258,7 +1497053,7 @@
       "group": "conveyor-structures",
       "slug": "z-9106-belt-wind-lift",
       "guidance": "Use this for open conveyors on bridges and in ports. Light textile belts lift at winds that occur every year. A belt left loaded in a storm is much safer than an empty one.",
-      "updated": "2026-12-26T03:21:36+00:00",
+      "updated": "2026-12-26T03:24:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1494561,7 +1497356,7 @@
       "group": "conveyor-structures",
       "slug": "z-9201-emergency-pull-cord",
       "guidance": "Use this to plan the spacing of switches and eyes along a belt. A wide eye spacing needs a long pull but a small force. The stopping distance shows whether a person near a nip point is safe after the trip.",
-      "updated": "2026-12-26T03:21:36+00:00",
+      "updated": "2026-12-26T03:24:33+00:00",
       "changes": [
         {
           "version": "1.0.0",

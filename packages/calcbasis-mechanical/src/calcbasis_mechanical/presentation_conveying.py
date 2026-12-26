@@ -111,6 +111,22 @@ CONVEYING_GROUPS = {
             "Stringers, head frames, gallery loads, wind on the belt, and pull cords and stopping distance."
         ),
     },
+    "light-belt-conveyors": {
+        "name": "Light belts for unit goods and bulk goods",
+        "name_zh": "轻型输送带（件货与散料）",
+        "description": (
+            "Effective pull, belt choice, tensioning, shaft loads and power of thin fabric belts on "
+            "slider beds and rollers."
+        ),
+    },
+    "stockyard-machines": {
+        "name": "Stackers and reclaimers",
+        "name_zh": "堆料机与取料机",
+        "description": (
+            "Travel speed and layers of a stacker, capacity and digging force of a bucket wheel, and "
+            "stability of yard machines."
+        ),
+    },
 }
 
 CONVEYING_SYMBOLS = {
@@ -643,6 +659,19 @@ CONVEYING = {
             r"S = \frac{F_s}{T}, \quad \tau = \frac{T}{n\, B\, l_s}",
         ],
     },
+    "mechanical/Z-4207": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4207-conveyor-belt-mass-thickness",
+        "featured_case": "Z-4207-V1",
+        "guidance": (
+            "Use this when only the build of a belt is known. The mass per metre goes into resistance, "
+            "sag and starting. Worn covers make a belt lighter, but design with the new one."
+        ),
+        "formulas_latex": [
+            r"m_a = m_k + \frac{\rho_c (t_1 + t_2)}{1000}",
+            r"q_B = \frac{m_a B}{1000}, \quad t = t_k + t_1 + t_2",
+        ],
+    },
     "mechanical/Z-4209": {
         "group": "belt-conveyor-parts",
         "slug": "z-4209-belt-roll-diameter-length",
@@ -777,6 +806,70 @@ CONVEYING = {
             r"V_p = \frac{b_u\, h_c^2}{2 \tan\varepsilon} \quad (h_c / \tan\varepsilon \le a_c)",
             r"V_p = b_u\, a_c \left( h_c - \frac{a_c \tan\varepsilon}{2} \right)",
             r"Q = 3.6\, \varphi\, V_p\, \rho\, \frac{v}{a_c}",
+        ],
+    },
+    "mechanical/Z-5101": {
+        "group": "light-belt-conveyors",
+        "slug": "z-5101-light-belt-effective-pull",
+        "featured_case": "Z-5101-V1",
+        "guidance": (
+            "Use this for thin fabric belts in logistics, food and packaging. For rubber belts on idlers "
+            "use the ISO 5048 method instead. If the belt is too weak, look first at the friction of the "
+            "bed: a low friction fabric often halves the pull."
+        ),
+        "formulas_latex": [
+            r"F_U = \mu_R\, g\, (m + m_B + m_R) + g\, m \sin\alpha",
+            r"F_U = \mu_T\, g \left( m + \frac{m_B}{2} \right) + \mu_R\, g \left( \frac{m_B}{2} + m_R \right) + \mu_{ST}\, g\, m + g\, m \sin\alpha",
+            r"F_U = \mu_T\, g\, (m + m_B)",
+            r"F_1 = C_1\, F_U, \quad \frac{F_1}{b_0} \le C_2 = \varepsilon_{max}\, k_1",
+            r"d_A = \frac{180\, F_U\, C_3}{b_0\, \beta}, \quad P_A = \frac{F_U\, v}{1000}, \quad P_M = \frac{P_A}{\eta}",
+        ],
+    },
+    "mechanical/Z-5105": {
+        "group": "light-belt-conveyors",
+        "slug": "z-5105-belt-elongation-take-up",
+        "featured_case": "Z-5105-V1",
+        "guidance": (
+            "Mark two lines one metre apart on the slack belt and tension it until they have moved by "
+            "this percentage. A drive at the tail needs much more tension than one at the head."
+        ),
+        "formulas_latex": [
+            r"\varepsilon = \frac{F_U (C_1 - K)}{k_1\, b_0}, \quad K = 0.75,\ 0.62,\ 0.25",
+            r"X = \frac{(2\, Tol + \varepsilon)\, L_g}{200} + Z",
+            r"F = \varepsilon\, k_1\, b_0, \quad F_2 = F_U (C_1 - 1)",
+            r"F_R = 2\, F_2 \cos \frac{\gamma}{2} - F_{TR}",
+        ],
+    },
+    "mechanical/Z-5106": {
+        "group": "light-belt-conveyors",
+        "slug": "z-5106-light-belt-shaft-load",
+        "featured_case": "Z-5106-V1",
+        "guidance": (
+            "Size bearings with the running load and check shafts and frame with the load just after "
+            "tensioning, which is often the greatest. Use the result as even load on the drum in the "
+            "bending check."
+        ),
+        "formulas_latex": [
+            r"F_1 = C_1\, F_U, \quad F_2 = F_1 - F_U",
+            r"F_{WA} = \sqrt{F_1^2 + F_2^2 - 2\, F_1 F_2 \cos\beta}",
+            r"F_W = 2\, F \sin \frac{\beta_o}{2}, \quad F = \varepsilon\, k_1\, b_0",
+            r"F_{Wi} = k_T\, F_{W0}",
+        ],
+    },
+    "mechanical/Z-5108": {
+        "group": "light-belt-conveyors",
+        "slug": "z-5108-light-belt-bulk-goods",
+        "featured_case": "Z-5108-V1",
+        "guidance": (
+            "Use this for thin belts with grain, chips or fertiliser. With pull, factor and belt data go "
+            "on to the belt check for unit goods. Short belts are dominated by the extras in C4, long "
+            "ones by the rollers."
+        ),
+        "formulas_latex": [
+            r"m = \frac{Q_V\, \rho\, l_T}{3600\, v}",
+            r"F_U = g\, C_4\, f\, (m + m_B + m_R) + g\, m \sin\alpha",
+            r"m_B = 2\, m_b\, l_T, \quad f = 0.025,\ 0.050",
+            r"l_s = \frac{8000\, y_r\, F}{g\, (m_0 + m_b)}, \quad l_0 \le 2\, b_0",
         ],
     },
     "mechanical/Z-5111": {
@@ -1166,6 +1259,23 @@ CONVEYING = {
             r"f = \frac{\alpha_t\, \Delta T\, L^2}{8 h}, \quad \theta = \frac{\alpha_t\, \Delta T\, L}{2 h}",
         ],
     },
+    "mechanical/Z-6109": {
+        "group": "screw-conveyors",
+        "slug": "z-6109-vertical-screw-critical-speed",
+        "featured_case": "Z-6109-V1",
+        "guidance": (
+            "Use this to choose the speed of a vertical screw. Run well above the critical speed. Smooth "
+            "casings, which help a horizontal screw, make a vertical one worse, because friction at the "
+            "casing is what lifts."
+        ),
+        "formulas_latex": [
+            r"\tan\alpha = \frac{S}{\pi D}, \quad \tan\rho_s = \mu_s",
+            r"n_c = \frac{30}{\pi} \sqrt{\frac{2\, g \tan(\alpha + \rho_s)}{\mu_w D}}",
+            r"\frac{\mu_w\, \omega_m^2 D}{2\, g} = \frac{\sin(\alpha + \rho_s)}{\cos(\theta + \alpha + \rho_s)}",
+            r"v_z = \frac{(\omega - \omega_m)\, S}{2 \pi}, \quad \tan\theta = \frac{2\, v_z}{\omega_m D}",
+            r"Q = 3.6\, \varphi\, \rho\, v_z \frac{\pi (D^2 - d^2)}{4}",
+        ],
+    },
     "mechanical/Z-6301": {
         "group": "chain-conveyors-elevators",
         "slug": "z-6301-flight-conveyor-capacity",
@@ -1538,6 +1648,53 @@ CONVEYING = {
             r"V_l = \int \max\left( 0,\; H - \rho_0 \tan\alpha - \tan\beta\, \min_i \rho_i \right) dA",
             r"n = 1: \quad \lambda = \left( \frac{\tan\alpha}{\tan\alpha + \tan\beta} \right)^2",
             r"D_c = \frac{2 H}{\tan\alpha + \tan\beta}, \quad M = \rho\, \frac{\pi H^3}{3 \tan^2\alpha}",
+        ],
+    },
+    "mechanical/Z-9005": {
+        "group": "stockyard-machines",
+        "slug": "z-9005-stacker-speed-layers",
+        "featured_case": "Z-9005-V1",
+        "guidance": (
+            "Use this to set the travel speed of a blending yard. Twice the speed gives twice the layers, "
+            "but only about 30 % less scatter. Look at the drive and wear of the stacker before you ask "
+            "for many hundred layers."
+        ),
+        "formulas_latex": [
+            r"m_1 = \frac{Q}{0.06\, v_s}, \quad N = \frac{A\, \rho}{m_1}",
+            r"v_w = \frac{N_w\, Q}{0.06\, A\, \rho}",
+            r"\sigma_{out} = \frac{\sigma_{in}}{\sqrt{N}}",
+        ],
+    },
+    "mechanical/Z-9007": {
+        "group": "stockyard-machines",
+        "slug": "z-9007-bucket-wheel-capacity-digging",
+        "featured_case": "Z-9007-V1",
+        "guidance": (
+            "Use this for a first look at a reclaimer or for the loads on its boom. If the flow is "
+            "limited by a controller, take that limit for the loads instead. The cutting speed must leave "
+            "the buckets time to empty at the top."
+        ),
+        "formulas_latex": [
+            r"z_s = z\, n, \quad Q_n = 0.06\, V_b\, z_s, \quad Q_d = k_f\, Q_n",
+            r"F_u = \frac{P\, \eta - P_h}{v_c}, \quad P_h = \frac{Q_d\, \rho\, g\, h}{3.6 \cdot 10^6}",
+            r"F_s = 0.3\, F_u, \quad v_c = \frac{\pi D n}{60}",
+            r"m_w = \frac{z\, V_b\, \rho}{4000}, \quad m_i = 0.05\, \rho \frac{\pi D^2}{4}",
+        ],
+    },
+    "mechanical/Z-9012": {
+        "group": "stockyard-machines",
+        "slug": "z-9012-stacker-reclaimer-stability",
+        "featured_case": "Z-9012-V1",
+        "guidance": (
+            "Check every tipping axis and boom position. Long booms tip forward when the boom belt is "
+            "full and dirty, and backward when it is empty with the ballast behind. Out of operation, the "
+            "storm along the rails usually decides on the clamps."
+        ),
+        "formulas_latex": [
+            r"M_s = G_m\, f, \quad M_k = P_V\, a + P_H\, h",
+            r"\nu_k = \frac{M_s}{M_k} \ge 1.5,\ 1.3,\ 1.2",
+            r"F_h = [0.14\, k_b + \mu (1 - k_b)]\, G_m \cos\alpha + 0.25\, F_c, \quad \mu = 0.01,\ 0.015",
+            r"\nu_d = \frac{F_h}{W + G_m \sin\alpha} \ge 1.3,\ 1.2",
         ],
     },
     "mechanical/Z-9101": {

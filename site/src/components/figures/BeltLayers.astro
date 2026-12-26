@@ -1,0 +1,14 @@
+---
+/** Section of a rubber belt. Slots: t1 (top cover), tk (carcass), t2 (back cover), t (thickness), B (width). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 184" role="img" aria-label="Three layers: a thick top cover, the carcass, and a thin back cover.">
+  <Defs />
+  <path d="M80 40 H360 V80 H80 Z" fill="#9aa7ac" stroke="#14232b" stroke-width="2" /><path d="M80 80 H360 V112 H80 Z" fill="#e3d3b4" stroke="#14232b" stroke-width="2" /><path d="M80 112 H360 V130 H80 Z" fill="#9aa7ac" stroke="#14232b" stroke-width="2" /><path d="M80 90 H360 M80 101 H360" stroke="#7a6844" stroke-width="2" stroke-dasharray="8 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="376" y1="40" x2="376" y2="80" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="376" y1="80" x2="376" y2="112" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="376" y1="112" x2="376" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="62" y1="40" x2="62" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="80" y1="152" x2="360" y2="152" marker-start="url(#ah)" marker-end="url(#ah)" /></g><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M360 40 H384 M360 80 H384 M360 112 H384 M360 130 H384 M56 40 H80 M56 130 H80" /></g>
+  <g class="sym"><Sym s={l.t1} x={386} y={65} /><Sym s={l.tk} x={386} y={101} /><Sym s={l.t2} x={386} y={126} /><Sym s={l.t} x={52} y={90} anchor="end" /><Sym s={l.B} x={220} y={172} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

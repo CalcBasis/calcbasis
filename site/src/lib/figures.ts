@@ -52,6 +52,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'roller-pitch' | 'bend-guard' | 'taper-roller' | 'load-incline' | 'gap-pull' | 'roller-section'
   | 'pile-section' | 'windrow' | 'chute-flow' | 'shaker-trough' | 'rotary-feeder' | 'belt-feeder'
   | 'conveying-line' | 'stepped-pipe' | 'blow-tank' | 'hopper-feeder'
+  | 'slider-bed-belt' | 'fitted-belt-loop' | 'drum-shaft-load' | 'belt-sag-rollers' | 'belt-layers' | 'vertical-screw' | 'chevron-pile' | 'bucket-wheel' | 'yard-machine-tipping'
   | 'stringer-beam' | 'pulley-foot-frame' | 'tandem-drive' | 'tube-belt' | 'cleat-pockets' | 'pull-cord' | 'ramp-shapes' | 'belt-wind'
   | 'sprocket-shaft' | 'belt-sag' | 'curved-belt' | 'belt-flap' | 'lump-impact' | 'pulley-face' | 'wrap-pressure' | 'belt-splice' | 'belt-roll' | 'conveyor-loop'
   | 'belt-concave' | 'belt-convex' | 'belt-transition' | 'belt-take-up' | 'idler-load' | 'belt-grip'
@@ -13733,5 +13734,50 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'belt-wind', title: 'Empty belt in the wind',
     labels: { v: 'v_w', fL: 'f_L', fG: 'f_G', B: 'B' },
     caption: 'The lift may act nearer to the windward edge and then turns the belt over about the other one.',
+  },
+  'mechanical/Z-5101': {
+    figure: 'slider-bed-belt', title: 'Belt on a slider bed',
+    labels: { m: 'm', F1: 'F_1', F2: 'F_2', dA: 'd_A', v: 'v', muT: 'μ_T' },
+    caption: 'Only the upper strand slides on the bed; the lower one runs on rollers.',
+  },
+  'mechanical/Z-5105': {
+    figure: 'fitted-belt-loop', title: 'Belt at rest and its take-up',
+    labels: { X: 'X', F: 'F' },
+    caption: 'At rest the pull is the same all round the belt.',
+  },
+  'mechanical/Z-5106': {
+    figure: 'drum-shaft-load', title: 'Drive drum with its shaft load',
+    labels: { F1: 'F_1', F2: 'F_2', FW: 'F_WA', b: 'β' },
+    caption: 'The shaft load is the vector sum of the two belt pulls.',
+  },
+  'mechanical/Z-5108': {
+    figure: 'belt-sag-rollers', title: 'Belt between two support rollers',
+    labels: { ls: 'l_s', m0: 'm_0', F: 'F' },
+    caption: 'A higher pull or a shorter spacing gives less sag.',
+  },
+  'mechanical/Z-4207': {
+    figure: 'belt-layers', title: 'Layers of a belt',
+    labels: { t1: 't_1', tk: 't_k', t2: 't_2', t: 't', B: 'B' },
+    caption: 'The thickness is drawn much larger than the width.',
+  },
+  'mechanical/Z-6109': {
+    figure: 'vertical-screw', title: 'Screw in its casing',
+    labels: { D: 'D', S: 'S', n: 'n', vz: 'v_z' },
+    caption: 'Friction at the casing keeps the material from turning as fast as the screw.',
+  },
+  'mechanical/Z-9005': {
+    figure: 'chevron-pile', title: 'Pile built in layers',
+    labels: { A: 'A', A1: 'A_1', Q: 'Q' },
+    caption: 'The stacker travels along the pile, at right angles to the picture, and adds one layer in each pass.',
+  },
+  'mechanical/Z-9007': {
+    figure: 'bucket-wheel', title: 'Wheel in front of the pile',
+    labels: { D: 'D', n: 'n', Fu: 'F_u' },
+    caption: 'The digging force of the pile acts on the cutting circle against the rotation.',
+  },
+  'mechanical/Z-9012': {
+    figure: 'yard-machine-tipping', title: 'Loads about the tipping axis',
+    labels: { Gm: 'G_m', f: 'f', PV: 'P_V', a: 'a', PH: 'P_H', h: 'h' },
+    caption: 'The red triangle marks the tipping axis at the outer rail.',
   },
 };

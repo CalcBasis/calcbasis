@@ -764,3 +764,61 @@ STATION = (
     Param("machines", "Equal machines side by side.", symbol="n_i", hard_min=1.0, hard_max=20.0, whole=True),
     Param("availability", "Share of the time in which one machine runs.", symbol="A_i", hard_min=0.0, hard_max=1.0),
 )
+
+
+# --- light belts, belt mass, vertical screws and yard machines -------------------------------------------------
+
+
+def light_belt_guide(section: str, note: str) -> Source:
+    return Source(
+        title="Siegling Transilon conveyor and processing belts: calculation methods (ref. no. 304-2, 07/21)",
+        publisher="Forbo Siegling GmbH",
+        license_status="method_cited",
+        year=2021,
+        section=section,
+        url="https://www.forbo.com/media/document/4ebaace0-008f-466a-b319-6313530e12d8",
+        note=note,
+    )
+
+
+LIGHT_BELT_PULL = light_belt_guide(
+    "Unit goods conveying systems, pages 5 to 7, and example, pages 15 and 16",
+    "Read for the effective pull, the factors C1 to C3 and the power. The tables of friction and factors belong to the "
+    "belts of the maker and are not copied.",
+)
+LIGHT_BELT_TENSION = light_belt_guide(
+    "Take-up and elongation at fitting, pages 8, 9, 11 and 18",
+    "Read for the elongation at fitting, its constants of 0.75, 0.62 and 0.25, the take-up range and the tension weight.",
+)
+LIGHT_BELT_SHAFT = light_belt_guide(
+    "Shaft loads, pages 8, 10 and 17",
+    "Read for the shaft loads at rest and running, and the factor 1.5 when tensioning.",
+)
+LIGHT_BELT_BULK = light_belt_guide(
+    "Bulk goods conveying systems, pages 13 and 14",
+    "Read for the factor C4 by length, the friction of the support rollers and the roller spacing. The printed equation "
+    "for the mass on the belt multiplies by 3.6 where the units need a division; the mass balance is used.",
+)
+BELT_COVER = belt_code("Clause 8.6.3.3", "Read for the usual thickness of the back cover.")
+BELT_LAYERS = _own("Mass of a layered belt", "Carcass mass per area plus the covers at their density.")
+VERTICAL_SCREW = _own(
+    "Particle at the wall of a vertical screw",
+    "Weight, centrifugal force and friction at casing and flight balance while the particle rises at a steady speed.",
+)
+LAYERS = _own(
+    "Layers of a stockpile",
+    "Each pass leaves the material that flows out while the stacker covers the length; independent layers even out.",
+)
+YARD_LOADS = Source(
+    title="IS 13148 (Part 1):1999 / ISO 5049-1:1994, Mobile equipment for continuous handling of bulk materials: rules "
+    "for the design of steel structures",
+    publisher="Bureau of Indian Standards",
+    license_status="method_cited",
+    year=1999,
+    section="Clauses 3.1.2, 3.1.4, 9 and 10",
+    url=BIS + "is.13148.1.1999.pdf",
+    note="Read for the filling factor of 1.5, the share of full buckets, the digging and lateral forces, the safety "
+    "against overturning in table 31 and the safety against drifting with its friction values.",
+)
+
+LENGTH_FACTORS = ((25.0, 2.0), (50.0, 1.9), (75.0, 1.8), (100.0, 1.7), (150.0, 1.5), (200.0, 1.3))
