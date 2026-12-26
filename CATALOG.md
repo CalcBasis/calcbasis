@@ -242145,7 +242145,8 @@ When to use: Use this for two coils joined by a loop of brine. For a wheel or a 
 **Formulas**
 
 - `C_f = 1.006·m_f, C_e = 1.006·m_e, C_l = c_l·m_lu`
-- `ε = [1 − exp(−N·(1 − r))]/[1 − r·exp(−N·(1 − r))], N = U/C_min, r = C_min/C_max for each coil`
+- `ε = [1 − exp(−N·(1 − r))]/[1 − r·exp(−N·(1 − r))] for each coil`
+- `N = U/C_min, r = C_min/C_max`
 - `X = 1/(ε_f·min(C_f, C_l)) + 1/(ε_e·min(C_e, C_l)) − 1/C_l`
 - `Q = |t_3 − t_1|/X`
 - `η_t = Q/(C_f·|t_3 − t_1|)`
@@ -242221,9 +242222,11 @@ When to use: Use this for the hours of a weather file sorted into bins. The stat
 
 **Formulas**
 
-- `x_j = (t_r − t_c)/(t_r − t_j) within x_l and x_h (t_j ≤ t_c), x_h (t_j > t_c, control open), x_l (closed)`
+- `control open: x_j = (t_r − t_c)/(t_r − t_j) within x_l and x_h, or x_h (t_j > t_c)`
+- `control closed: x_j = x_l`
 - `h_m = x_j·h_o + (1 − x_j)·h_r, W_m = x_j·W_o + (1 − x_j)·W_r`
-- `q_j = m_s·(h_m − h_c) if W_m > W_c = W(t_c, φ_c), else m_s·(1.006 + 1.86·W_m)·(t_m − t_c), not below 0`
+- `wet: q_j = m_s·(h_m − h_c) if W_m > W_c = W(t_c, φ_c), not below 0`
+- `dry: q_j = m_s·(1.006 + 1.86·W_m)·(t_m − t_c), not below 0`
 - `Q_b = Σ q_j·h_j; Q_a the same with x_j = x_l`
 - `Q_v = Q_a − Q_b, s_v = Q_v/Q_a`
 - `E_v = Q_v/COP_c`

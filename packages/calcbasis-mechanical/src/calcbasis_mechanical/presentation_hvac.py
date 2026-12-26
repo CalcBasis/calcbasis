@@ -232,12 +232,12 @@ HVAC_SYMBOLS = {
     "q_ice": r"q_{ice}",
     "Q_day": r"Q_{day}",
     "Q_Sm": r"Q_{Sm}",
-    "ΔP_si": r"\Delta P_{si}",
-    "ΔP_bi": r"\Delta P_{bi}",
-    "ΔP_ri": r"\Delta P_{ri}",
-    "Δt_j": r"\Delta t_j",
-    "ΔP_i": r"\Delta P_i",
     "Δt_ra": r"\Delta t_{ra}",
+    "ΔP_i": r"\Delta P_i",
+    "ΔP_si": r"\Delta P_{si}",
+    "ΔP_ri": r"\Delta P_{ri}",
+    "ΔP_bi": r"\Delta P_{bi}",
+    "Δt_j": r"\Delta t_j",
     "Δρ": r"\Delta \rho",
 }
 
@@ -1839,7 +1839,8 @@ HVAC = {
         ),
         "formulas_latex": [
             r"C_f = 1.006 \, m_f, \quad C_e = 1.006 \, m_e, \quad C_l = c_l m_l",
-            r"\varepsilon = \frac{1 - \exp [-N (1 - r)]}{1 - r \exp [-N (1 - r)]}, \quad N = \frac{U}{C_{min}}, \quad r = \frac{C_{min}}{C_{max}}",
+            r"\varepsilon = \frac{1 - \exp [-N (1 - r)]}{1 - r \exp [-N (1 - r)]} \ \text{for each coil}",
+            r"N = \frac{U}{C_{min}}, \quad r = \frac{C_{min}}{C_{max}}",
             r"X = \frac{1}{\varepsilon_f \min (C_f, C_l)} + \frac{1}{\varepsilon_e \min (C_e, C_l)} - \frac{1}{C_l}",
             r"Q = \frac{|t_3 - t_1|}{X}",
             r"\eta_t = \frac{Q}{C_f |t_3 - t_1|}",
@@ -1857,9 +1858,11 @@ HVAC = {
             "from mechanical/N-5003."
         ),
         "formulas_latex": [
-            r"x_j = \frac{t_r - t_c}{t_r - t_j} \ \text{within} \ x_l \ \text{and} \ x_h",
+            r"\text{open:} \ x_j = \frac{t_r - t_c}{t_r - t_j} \ \text{within} \ x_l \ \text{and} \ x_h, \ \text{or} \ x_h \ (t_j > t_c)",
+            r"\text{closed:} \ x_j = x_l",
             r"h_m = x_j h_o + (1 - x_j) h_r, \quad W_m = x_j W_o + (1 - x_j) W_r",
-            r"q_j = m_s (h_m - h_c) \ (W_m > W_c), \ \text{else} \ m_s (1.006 + 1.86 W_m)(t_m - t_c)",
+            r"\text{wet:} \ q_j = m_s (h_m - h_c) \ (W_m > W_c)",
+            r"\text{dry:} \ q_j = m_s (1.006 + 1.86 W_m)(t_m - t_c)",
             r"Q_b = \sum q_j h_j, \quad Q_a \ \text{the same with} \ x_j = x_l",
             r"Q_v = Q_a - Q_b, \quad s_v = \frac{Q_v}{Q_a}",
             r"E_v = \frac{Q_v}{COP_c}",

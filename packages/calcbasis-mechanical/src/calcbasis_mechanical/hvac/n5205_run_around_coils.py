@@ -179,7 +179,8 @@ register(
         ),
         formulas=(
             "C_f = 1.006·m_f, C_e = 1.006·m_e, C_l = c_l·m_lu",
-            "ε = [1 − exp(−N·(1 − r))]/[1 − r·exp(−N·(1 − r))], N = U/C_min, r = C_min/C_max for each coil",
+            "ε = [1 − exp(−N·(1 − r))]/[1 − r·exp(−N·(1 − r))] for each coil",
+            "N = U/C_min, r = C_min/C_max",
             "X = 1/(ε_f·min(C_f, C_l)) + 1/(ε_e·min(C_e, C_l)) − 1/C_l",
             "Q = |t_3 − t_1|/X",
             "η_t = Q/(C_f·|t_3 − t_1|)",

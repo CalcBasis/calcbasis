@@ -182,12 +182,11 @@ register(
             Output("electricity_saved", "Electricity saved.", "kW*h", "E_v"),
         ),
         formulas=(
-            (
-                "x_j = (t_r − t_c)/(t_r − t_j) within x_l and x_h (t_j ≤ t_c), x_h (t_j > t_c, control open), x_l "
-                "(closed)"
-            ),
+            "control open: x_j = (t_r − t_c)/(t_r − t_j) within x_l and x_h, or x_h (t_j > t_c)",
+            "control closed: x_j = x_l",
             "h_m = x_j·h_o + (1 − x_j)·h_r, W_m = x_j·W_o + (1 − x_j)·W_r",
-            ("q_j = m_s·(h_m − h_c) if W_m > W_c = W(t_c, φ_c), else m_s·(1.006 + 1.86·W_m)·(t_m − t_c), not below 0"),
+            "wet: q_j = m_s·(h_m − h_c) if W_m > W_c = W(t_c, φ_c), not below 0",
+            "dry: q_j = m_s·(1.006 + 1.86·W_m)·(t_m − t_c), not below 0",
             "Q_b = Σ q_j·h_j; Q_a the same with x_j = x_l",
             "Q_v = Q_a − Q_b, s_v = Q_v/Q_a",
             "E_v = Q_v/COP_c",

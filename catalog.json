@@ -1061453,8 +1061453,12 @@
           "latex": "C_f = 1.006 \\, m_f, \\quad C_e = 1.006 \\, m_e, \\quad C_l = c_l m_l"
         },
         {
-          "text": "ε = [1 − exp(−N·(1 − r))]/[1 − r·exp(−N·(1 − r))], N = U/C_min, r = C_min/C_max for each coil",
-          "latex": "\\varepsilon = \\frac{1 - \\exp [-N (1 - r)]}{1 - r \\exp [-N (1 - r)]}, \\quad N = \\frac{U}{C_{min}}, \\quad r = \\frac{C_{min}}{C_{max}}"
+          "text": "ε = [1 − exp(−N·(1 − r))]/[1 − r·exp(−N·(1 − r))] for each coil",
+          "latex": "\\varepsilon = \\frac{1 - \\exp [-N (1 - r)]}{1 - r \\exp [-N (1 - r)]} \\ \\text{for each coil}"
+        },
+        {
+          "text": "N = U/C_min, r = C_min/C_max",
+          "latex": "N = \\frac{U}{C_{min}}, \\quad r = \\frac{C_{min}}{C_{max}}"
         },
         {
           "text": "X = 1/(ε_f·min(C_f, C_l)) + 1/(ε_e·min(C_e, C_l)) − 1/C_l",
@@ -1061539,7 +1061543,7 @@
       "group": "air-conditioning-processes",
       "slug": "n-5205-run-around-coils",
       "guidance": "Use this for two coils joined by a loop of brine. For a wheel or a plate exchanger use mechanical/N-5202.",
-      "updated": "2026-12-26T04:42:30+00:00",
+      "updated": "2026-12-26T04:57:21+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1061882,16 +1061886,24 @@
       "intermediates": [],
       "formulas": [
         {
-          "text": "x_j = (t_r − t_c)/(t_r − t_j) within x_l and x_h (t_j ≤ t_c), x_h (t_j > t_c, control open), x_l (closed)",
-          "latex": "x_j = \\frac{t_r - t_c}{t_r - t_j} \\ \\text{within} \\ x_l \\ \\text{and} \\ x_h"
+          "text": "control open: x_j = (t_r − t_c)/(t_r − t_j) within x_l and x_h, or x_h (t_j > t_c)",
+          "latex": "\\text{open:} \\ x_j = \\frac{t_r - t_c}{t_r - t_j} \\ \\text{within} \\ x_l \\ \\text{and} \\ x_h, \\ \\text{or} \\ x_h \\ (t_j > t_c)"
+        },
+        {
+          "text": "control closed: x_j = x_l",
+          "latex": "\\text{closed:} \\ x_j = x_l"
         },
         {
           "text": "h_m = x_j·h_o + (1 − x_j)·h_r, W_m = x_j·W_o + (1 − x_j)·W_r",
           "latex": "h_m = x_j h_o + (1 - x_j) h_r, \\quad W_m = x_j W_o + (1 - x_j) W_r"
         },
         {
-          "text": "q_j = m_s·(h_m − h_c) if W_m > W_c = W(t_c, φ_c), else m_s·(1.006 + 1.86·W_m)·(t_m − t_c), not below 0",
-          "latex": "q_j = m_s (h_m - h_c) \\ (W_m > W_c), \\ \\text{else} \\ m_s (1.006 + 1.86 W_m)(t_m - t_c)"
+          "text": "wet: q_j = m_s·(h_m − h_c) if W_m > W_c = W(t_c, φ_c), not below 0",
+          "latex": "\\text{wet:} \\ q_j = m_s (h_m - h_c) \\ (W_m > W_c)"
+        },
+        {
+          "text": "dry: q_j = m_s·(1.006 + 1.86·W_m)·(t_m − t_c), not below 0",
+          "latex": "\\text{dry:} \\ q_j = m_s (1.006 + 1.86 W_m)(t_m - t_c)"
         },
         {
           "text": "Q_b = Σ q_j·h_j; Q_a the same with x_j = x_l",
@@ -1061973,7 +1061985,7 @@
       "group": "air-conditioning-processes",
       "slug": "n-5206-air-economizer",
       "guidance": "Use this for the hours of a weather file sorted into bins. The state behind the coil comes from mechanical/N-5003.",
-      "updated": "2026-12-26T04:42:30+00:00",
+      "updated": "2026-12-26T04:57:21+00:00",
       "changes": [
         {
           "version": "1.0.0",
