@@ -11263,7 +11263,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/H-7403': {
     figure: 'garage-wall', title: 'Wall between a house and its garage',
-    labels: { U0: 'U_0', Ru: 'R_u', Ai: 'A_i', He: 'H_e', V: 'V', na: 'n', dU: 'ΔU_b' },
+    labels: { U0: 'U_0', Ru: 'R_u', Ai: 'A_i', He: 'H_e', V: 'V', dU: 'Δ U_b' },
     caption: 'Corrections for gaps, posts and fixings are added after the garage is counted.',
   },
   'mechanical/H-7001': {

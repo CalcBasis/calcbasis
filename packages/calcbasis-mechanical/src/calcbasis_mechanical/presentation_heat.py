@@ -255,6 +255,23 @@ HEAT_SYMBOLS = {
     "Δt_i": r"\Delta t_i",
     "R_w/R_d": r"R_w / R_d",
     "Ψ": r"\Psi",
+    "ΔU_x": r"\Delta U_x",
+    "ΔU_g": r"\Delta U_g",
+    "ΔU_f": r"\Delta U_f",
+    "ΔU_b": r"\Delta U_b",
+    "ΔU_c": r"\Delta U_c",
+    "ΔU_h": r"\Delta U_h",
+    "ΔU_l": r"\Delta U_l",
+    "ΔU/U_s": r"\Delta U / U_s",
+    "χ": r"\chi",
+    "Δt_1": r"\Delta t_1",
+    "Δt_2": r"\Delta t_2",
+    "Δq": r"\Delta q",
+    "Δt": r"\Delta t",
+    "h_c1": r"h_{c1}",
+    "h_c2": r"h_{c2}",
+    "h_r1": r"h_{r1}",
+    "h_r2": r"h_{r2}",
 }
 
 HEAT = {

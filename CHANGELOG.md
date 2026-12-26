@@ -1990,8 +1990,10 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-5105` 1.0.0 · added · First release.
 - `mechanical/H-5106` 1.0.0 · added · First release.
 - `mechanical/H-5107` 1.0.0 · added · First release.
+- `mechanical/H-5108` 1.0.0 · added · First release.
 - `mechanical/H-5109` 1.0.0 · added · First release.
 - `mechanical/H-5111` 1.0.0 · added · First release.
+- `mechanical/H-5112` 1.0.0 · added · First release.
 - `mechanical/H-5113` 1.0.0 · added · First release.
 - `mechanical/H-5201` 1.0.0 · added · First release.
 - `mechanical/H-5202` 1.0.0 · added · First release.
@@ -2031,6 +2033,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-7304` 1.0.0 · added · First release.
 - `mechanical/H-7401` 1.0.0 · added · First release.
 - `mechanical/H-7402` 1.0.0 · added · First release.
+- `mechanical/H-7403` 1.0.0 · added · First release.
 - `mechanical/H-7405` 1.0.0 · added · First release.
 - `mechanical/H-7408` 1.0.0 · added · First release.
 - `mechanical/H-8001` 1.0.0 · added · First release.

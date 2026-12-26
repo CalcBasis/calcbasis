@@ -1509,7 +1509,7 @@
     }
   },
   "counts": {
-    "available": 5834,
+    "available": 5837,
     "hosted": 781,
     "planned": 0
   },
@@ -686053,7 +686053,7 @@
       "group": "insulation-gb50264",
       "slug": "h-5016-insulation-material-gb",
       "guidance": "Use this to choose a product and to find the conductivity for the thickness calculations to GB 50264, mechanical/H-5001 to mechanical/H-5012. Start with a guess of the outer surface temperature and repeat once with the result. If the maker gives the conductivity at the reference temperature, enter it. It is part of the hosted service.",
-      "updated": "2026-12-26T20:23:16+00:00",
+      "updated": "2026-12-26T20:41:57+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -686100,7 +686100,7 @@
       "group": "insulation-gb50264",
       "slug": "h-5017-design-climate-gb",
       "guidance": "Use this for the air temperature, humidity and wind that the insulation calculations to GB 50264 ask for. The description of each result says for which design it is meant. For condensation pass the dew point on to mechanical/H-5005. It is part of the hosted service.",
-      "updated": "2026-12-26T20:23:16+00:00",
+      "updated": "2026-12-26T20:41:57+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -686148,7 +686148,7 @@
       "group": "insulation-gb50264",
       "slug": "h-5018-permitted-heat-loss-gb",
       "guidance": "Use this for the limit that mechanical/H-5003 needs, and to judge a heat loss from mechanical/H-5012 or from a measurement on site. The limit is per square metre of the jacket, so convert a loss per metre with the outer diameter. It is part of the hosted service.",
-      "updated": "2026-12-26T20:23:16+00:00",
+      "updated": "2026-12-26T20:41:57+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -688028,6 +688028,308 @@
       "featured_case": "H-5107-V1"
     },
     {
+      "id": "mechanical/H-5108",
+      "name": "Wet insulation boards: loss of thermal resistance with the water content",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How much the conductance of a roof insulation board grows when it takes up water: glass fibre, perlite, wood fibre, polystyrene and polyurethane boards of 25 and 50 mm, from measured curves, with the resistance that is left and the extra heat flux.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "insulation",
+          "description": "Kind of board; polystyrene is expanded, fiberboard is of wood fibre.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "glass_fiber",
+            "perlite",
+            "fiberboard",
+            "polystyrene",
+            "polyurethane"
+          ]
+        },
+        {
+          "name": "board",
+          "description": "Nominal thickness of the board: 25 mm (1 in) or 50 mm (2 in).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "25_mm",
+            "50_mm"
+          ]
+        },
+        {
+          "name": "water_content",
+          "description": "Volume of the water as a percentage of the volume of the board.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "%",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "%"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "water_mass",
+          "description": "Instead of water_content: mass of the water per area of the board.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_w",
+          "unit": "kg/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m**2"
+          },
+          "symbol_latex": "m_w"
+        },
+        {
+          "name": "thickness",
+          "description": "Real thickness of the board, with water_mass.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "dry_conductance",
+          "description": "Conductance of your dry board, k/s; without it the tested roof specimen counts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_d",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "C_{d}"
+        },
+        {
+          "name": "temperature_difference",
+          "description": "Difference between inside and outside, for the heat flux.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "other_resistance",
+          "description": "Resistance of the deck and the two surface films together, for the heat flux.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_o",
+          "unit": "m**2*K/W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**2*K/W"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "the board alone",
+            "unit": "m**2*K/W"
+          },
+          "symbol_latex": "R_o"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "water_content",
+          "description": "Water as a percentage of the volume of the board.",
+          "unit": "%",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "conductance_ratio",
+          "description": "Wet conductance over dry conductance, from the curve.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "ratio_scatter",
+          "description": "Standard deviation of the tests about that curve.",
+          "unit": "1",
+          "symbol": "s_r",
+          "symbol_latex": "s_r"
+        },
+        {
+          "name": "dry_conductance",
+          "description": "Conductance of the dry board.",
+          "unit": "W/(m**2*K)",
+          "symbol": "C_d",
+          "symbol_latex": "C_{d}"
+        },
+        {
+          "name": "wet_conductance",
+          "description": "Conductance with the water.",
+          "unit": "W/(m**2*K)",
+          "symbol": "C_w",
+          "symbol_latex": "C_{w}"
+        },
+        {
+          "name": "dry_resistance",
+          "description": "Resistance of the dry board.",
+          "unit": "m**2*K/W",
+          "symbol": "R_d",
+          "symbol_latex": "R_d"
+        },
+        {
+          "name": "wet_resistance",
+          "description": "Resistance with the water.",
+          "unit": "m**2*K/W",
+          "symbol": "R_w",
+          "symbol_latex": "R_{w}"
+        },
+        {
+          "name": "resistance_left",
+          "description": "Part of the dry resistance that is left.",
+          "unit": "1",
+          "symbol": "R_w/R_d",
+          "symbol_latex": "R_w / R_d"
+        },
+        {
+          "name": "dry_flux",
+          "description": "Heat flux through the dry roof.",
+          "unit": "W/m**2",
+          "symbol": "q_d",
+          "symbol_latex": "q_{d}"
+        },
+        {
+          "name": "wet_flux",
+          "description": "Heat flux through the wet roof.",
+          "unit": "W/m**2",
+          "symbol": "q_w",
+          "symbol_latex": "q_{w}"
+        },
+        {
+          "name": "extra_flux",
+          "description": "Heat flux that the water adds.",
+          "unit": "W/m**2",
+          "symbol": "Δq",
+          "symbol_latex": "\\Delta q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "w = 100·m_w/(ρ_w·s), ρ_w = 1000 kg/m³",
+          "latex": "w = \\frac{100\\, m_w}{\\rho_w s}, \\quad \\rho_w = 1000\\ \\mathrm{kg/m^3}"
+        },
+        {
+          "text": "r = b_0 + b_1·w + b_2·w²",
+          "latex": "r = b_0 + b_1 w + b_2 w^2"
+        },
+        {
+          "text": "C_w = r·C_d with your own C_d; else C_w = a_0 + a_1·w + a_2·w² of the tested roof",
+          "latex": "\\begin{gathered} C_w = r\\, C_d \\quad \\text{(own dry value)} \\\\ C_w = a_0 + a_1 w + a_2 w^2 \\quad \\text{(tested roof)} \\end{gathered}"
+        },
+        {
+          "text": "R_d = 1/C_d, R_w = 1/C_w",
+          "latex": "R_d = \\frac{1}{C_d}, \\quad R_w = \\frac{1}{C_w}"
+        },
+        {
+          "text": "q = Δt/(1/C + R_o) for C = C_d and C = C_w, Δq = q_w − q_d",
+          "latex": "\\begin{gathered} q = \\frac{\\Delta t}{1 / C + R_o}, \\quad C = C_d,\\ C_w \\\\ \\Delta q = q_w - q_d \\end{gathered}"
+        }
+      ],
+      "assumptions": [
+        "The water is spread as it was in the tests, where vapour drove it into boards under a bitumen membrane.",
+        "The mean temperature is about 24 °C, as in the tests.",
+        "The tested roof is the board with its bitumen membrane; surface films are not in it."
+      ],
+      "limitations": [
+        "The scatter of the tests is wide for glass fibre: see ratio_scatter.",
+        "Frozen boards, and water that moves to and fro with the sun, carry more or less heat than this.",
+        "The boards are those of about 1980. For others of the same kind use the ratio with your own dry value.",
+        "Pipe insulation and loose fill were not tested."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "The effect of moisture on the thermal conductance of roofing systems, NBS Building Science Series 123",
+          "license_status": "method_cited",
+          "publisher": "National Bureau of Standards",
+          "year": 1980,
+          "section": "Section 5, tables 3 and 5, figures 5 and 8 to 16",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/BSS/nbsbuildingscience123.pdf",
+          "note": "Read for the curves of conductance and of its ratio against the water content, for the dry conductances and for the range of the tests."
+        }
+      ],
+      "related": [
+        "mechanical/H-1001",
+        "mechanical/H-7301",
+        "mechanical/H-7304",
+        "mechanical/H-5105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 15,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "published": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/H-5108.yaml"
+      },
+      "name_zh": "受潮保温板的热阻损失",
+      "keywords": [
+        "wet insulation heat loss",
+        "moisture effect on thermal conductivity",
+        "wet roof insulation R-value",
+        "water in insulation",
+        "thermal resistance ratio wet dry",
+        "roof moisture survey",
+        "保温材料受潮",
+        "湿保温层热阻",
+        "含水率 导热系数",
+        "屋面保温层进水",
+        "受潮后热损失",
+        "保温板含水",
+        "moisture in insulation board",
+        "wet polyurethane board",
+        "damp insulation",
+        "湿保温板",
+        "保温层进水 热损失"
+      ],
+      "group": "equipment-insulation",
+      "slug": "h-5108-wet-insulation-boards",
+      "guidance": "Use this after a moisture survey of a flat roof, to decide which wet boards to replace. If you know the conductivity of your own dry board, enter dry_conductance; the ratio of the tests is then applied to it. Where water condenses in a wall see mechanical/H-7304.",
+      "updated": "2026-12-26T20:41:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-5108-V1"
+    },
+    {
       "id": "mechanical/H-5109",
       "name": "Bare or damaged insulation: loss, saving and payback",
       "version": "1.0.0",
@@ -688758,6 +689060,392 @@
         }
       ],
       "featured_case": "H-5111-V1"
+    },
+    {
+      "id": "mechanical/H-5112",
+      "name": "Reflective insulation: air spaces with foil in walls, floors and roofs",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thermal resistance of one or two air spaces with aluminium foil or other reflective surfaces in a wall, floor or roof, with or without insulation between them, for heat flow up, down, sideways and at 45°, from curves measured in a hot box.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat_flow",
+          "description": "Direction of the heat flow: horizontal through walls, up through a ceiling in winter, down through a floor or a roof in summer, or at 45°.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "up",
+            "up_45",
+            "horizontal",
+            "down_45",
+            "down"
+          ]
+        },
+        {
+          "name": "warm_temperature",
+          "description": "Temperature of the surface on the warm side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "cold_temperature",
+          "description": "Temperature of the surface on the cold side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "warm_gap",
+          "description": "Depth of the air space on the warm side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{1}"
+        },
+        {
+          "name": "cold_gap",
+          "description": "Depth of the air space on the cold side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{2}"
+        },
+        {
+          "name": "insulation_resistance",
+          "description": "Resistance of what separates or adjoins the spaces; 0 for a mere foil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_i",
+          "unit": "m**2*K/W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**2*K/W"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "a foil alone",
+            "unit": "m**2*K/W"
+          },
+          "symbol_latex": "R_i"
+        },
+        {
+          "name": "warm_foil_emissivity",
+          "description": "Emissivity of the foil or insulation facing the warm space.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.05,
+            "reason": "clean aluminium foil",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_1"
+        },
+        {
+          "name": "warm_surface_emissivity",
+          "description": "Emissivity of the surface on the warm side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "ordinary building materials",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_a"
+        },
+        {
+          "name": "cold_foil_emissivity",
+          "description": "Emissivity of the foil or insulation facing the cold space.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.05,
+            "reason": "clean aluminium foil",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_2"
+        },
+        {
+          "name": "cold_surface_emissivity",
+          "description": "Emissivity of the surface on the cold side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "ordinary building materials",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resistance",
+          "description": "Resistance from surface to surface.",
+          "unit": "m**2*K/W",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "conductance",
+          "description": "Its reciprocal.",
+          "unit": "W/(m**2*K)",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "heat_flux",
+          "description": "Heat flux.",
+          "unit": "W/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "warm_space_resistance",
+          "description": "Resistance of the warm space.",
+          "unit": "m**2*K/W",
+          "symbol": "R_1",
+          "symbol_latex": "R_1"
+        },
+        {
+          "name": "cold_space_resistance",
+          "description": "Resistance of the cold space.",
+          "unit": "m**2*K/W",
+          "symbol": "R_2",
+          "symbol_latex": "R_2"
+        },
+        {
+          "name": "warm_difference",
+          "description": "Temperature difference across the warm space.",
+          "unit": "delta_degC",
+          "symbol": "Δt_1",
+          "symbol_latex": "\\Delta t_1"
+        },
+        {
+          "name": "cold_difference",
+          "description": "Temperature difference across the cold space.",
+          "unit": "delta_degC",
+          "symbol": "Δt_2",
+          "symbol_latex": "\\Delta t_2"
+        },
+        {
+          "name": "warm_convection",
+          "description": "Convection and conduction in the warm space.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_c1",
+          "symbol_latex": "h_{c1}"
+        },
+        {
+          "name": "cold_convection",
+          "description": "Convection and conduction in the cold space.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_c2",
+          "symbol_latex": "h_{c2}"
+        },
+        {
+          "name": "warm_radiation",
+          "description": "Radiation in the warm space.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_r1",
+          "symbol_latex": "h_{r1}"
+        },
+        {
+          "name": "cold_radiation",
+          "description": "Radiation in the cold space.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_r2",
+          "symbol_latex": "h_{r2}"
+        },
+        {
+          "name": "warm_emittance",
+          "description": "Effective emittance of the warm space.",
+          "unit": "1",
+          "symbol": "E_1",
+          "symbol_latex": "E_{1}"
+        },
+        {
+          "name": "cold_emittance",
+          "description": "Effective emittance of the cold space.",
+          "unit": "1",
+          "symbol": "E_2",
+          "symbol_latex": "E_2"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "E = 1/(1/ε_a + 1/ε_1 − 1) for the warm space, in the same way for the cold one",
+          "latex": "E = \\frac{1}{\\frac{1}{\\varepsilon_a} + \\frac{1}{\\varepsilon_1} - 1}"
+        },
+        {
+          "text": "h_r = 4·σ·E·T_m³, T_m = mean absolute temperature of the space",
+          "latex": "h_r = 4 \\sigma E T_m^3"
+        },
+        {
+          "text": "(h_c·s)₅₀ = curve of the direction of heat flow at Δt·s³ (figure 6 of the report)",
+          "latex": "(h_c s)_{50} = f(\\Delta t\\, s^3)"
+        },
+        {
+          "text": "h_c = (h_c)₅₀·[1 + a·(t_m − 10 °C)]; a = −0.0018/K where (h_c·s)₅₀ > 0.0433 W/(m·K), a = +0.0031/K where it is below 0.0288 W/(m·K), and a = 0 between",
+          "latex": "\\begin{gathered} h_c = (h_c)_{50} \\left[ 1 + a (t_m - 10) \\right] \\\\ a = -0.0018 \\quad ((h_c s)_{50} > 0.0433) \\\\ a = +0.0031 \\quad ((h_c s)_{50} < 0.0288) \\end{gathered}"
+        },
+        {
+          "text": "R_1 = 1/(h_c1 + h_r1), R_2 = 1/(h_c2 + h_r2)",
+          "latex": "R_1 = \\frac{1}{h_{c1} + h_{r1}}, \\quad R_2 = \\frac{1}{h_{c2} + h_{r2}}"
+        },
+        {
+          "text": "R = R_1 + R_i + R_2, q = (t_1 − t_2)/R, Δt_1 = q·R_1, Δt_2 = q·R_2",
+          "latex": "\\begin{gathered} R = R_1 + R_i + R_2, \\quad q = \\frac{t_1 - t_2}{R} \\\\ \\Delta t_1 = q R_1, \\quad \\Delta t_2 = q R_2 \\end{gathered}"
+        }
+      ],
+      "assumptions": [
+        "Each space has an even depth, smooth surfaces and no leaks to the outside or to the other space.",
+        "The temperature differences of the spaces and their resistances are found together.",
+        "Where the report gives no temperature factor, none is used, and the factor fades in over a few percent."
+      ],
+      "limitations": [
+        "The curves come from spaces of 16 to 86 mm depth and 1.5 m length at mean temperatures of -8 to 44 °C.",
+        "Dew or dust on the foil destroys the effect: a wet film has an emissivity of 0.9 or more. In the tests 4 to 14 % of wet area explained losses of up to 31 % of the resistance of a space.",
+        "Studs, joists and gaps at the edges are not counted; see mechanical/H-1005 for them.",
+        "For two products of several foils this way of calculating gave 16 to 68 % more than was measured (Yarbrough and Kim): sagging foils and leaks between the spaces count."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Thermal resistance of airspaces and fibrous insulations bounded by reflective surfaces, Building Materials and Structures Report 151",
+          "license_status": "method_cited",
+          "publisher": "H. E. Robinson, L. A. Cosgrove and F. J. Powell, National Bureau of Standards",
+          "year": 1957,
+          "section": "Section 4.2, table 2 and appendix, equations 1 to 4, figure 6",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/BMS/nbsbuildingmaterialsstructures151.pdf",
+          "note": "Read for the method and for the five curves of figure 6, which were measured off the page; the worked example and the calculated resistances of table 2 are used as verification cases."
+        },
+        {
+          "title": "Thermal resistance of reflective insulations installed in a simulated wall cavity",
+          "license_status": "method_cited",
+          "publisher": "D. W. Yarbrough and S. G. Kim, Tennessee Technological University",
+          "year": 1982,
+          "section": "Conference on thermal performance of the exterior envelopes of buildings II, session II, paper 7",
+          "url": "https://web.ornl.gov/sci/buildings/conf-archive/1982%20B2%20papers/011.pdf",
+          "note": "Read for the comparison of calculated and measured resistances of foil products."
+        }
+      ],
+      "related": [
+        "mechanical/H-3204",
+        "mechanical/H-7001",
+        "mechanical/H-7206",
+        "mechanical/H-5108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 23,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 5,
+          "published": 12,
+          "reject": 4
+        },
+        "file": "validation/mechanical/H-5112.yaml"
+      },
+      "name_zh": "反射型绝热：带铝箔的空气层",
+      "keywords": [
+        "reflective insulation R-value",
+        "aluminium foil air space resistance",
+        "radiant barrier",
+        "low emissivity air cavity",
+        "foil faced insulation air gap",
+        "reflective foil wall cavity",
+        "反射型绝热",
+        "铝箔空气层热阻",
+        "反射隔热膜",
+        "低辐射空气间层",
+        "铝箔保温",
+        "辐射屏障",
+        "bubble foil insulation",
+        "foil membrane in a stud wall",
+        "reflective airspace",
+        "铝箔气泡膜",
+        "反射保温 热阻"
+      ],
+      "group": "equipment-insulation",
+      "slug": "h-5112-reflective-air-spaces",
+      "guidance": "Give the depth of the air space on each side of the foil and the two surface temperatures. For one space only, leave the other gap out. A single gap with another gas, or at other temperatures, is in mechanical/H-3204.",
+      "updated": "2026-12-26T20:41:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-5112-V1"
     },
     {
       "id": "mechanical/H-5113",
@@ -703707,6 +704395,481 @@
       "featured_case": "H-7402-V1"
     },
     {
+      "id": "mechanical/H-7403",
+      "name": "U-value to the UK conventions (BR 443): corrections, unheated space, rounding",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Turns the U-value of the plain layers of a wall, roof or floor into the one to report in the United Kingdom: corrections for air gaps, fixings, windposts, cladding brackets, loft hatches and recessed lights, the resistance of a garage or stairwell next to it, and the rounding.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "element",
+          "description": "Building element.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "wall",
+            "roof",
+            "floor"
+          ]
+        },
+        {
+          "name": "base_transmittance",
+          "description": "U-value of the layers with their bridges by the combined method and both surface films, before any correction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U_0",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_0"
+        },
+        {
+          "name": "air_gaps",
+          "description": "Air gaps in the insulation: level_0 none over 5 mm, level_1 some that bridge the insulation, level_2 with air moving round it. Not used for floors.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "level_0",
+            "level_1",
+            "level_2"
+          ],
+          "default": {
+            "value": "level_1",
+            "reason": "the convention unless level 0 is proved"
+          }
+        },
+        {
+          "name": "fixing_number",
+          "description": "Fixings or brackets per area with a known point loss.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/m**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none unless given",
+            "unit": "1/m**2"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "fixing_transmittance",
+          "description": "Point thermal transmittance of one of them.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "χ",
+          "unit": "W/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W/K"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none unless given",
+            "unit": "W/K"
+          },
+          "symbol_latex": "\\chi"
+        },
+        {
+          "name": "other_correction",
+          "description": "Correction worked out elsewhere, such as for wall ties or rain on an inverted roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔU_x",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none unless given",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "\\Delta U_x"
+        },
+        {
+          "name": "bridge_length",
+          "description": "Length of windposts, support angles or rails in the element.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none unless given",
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "bridge_transmittance",
+          "description": "Linear thermal transmittance of them.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Ψ",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W/(m*K)"
+          },
+          "default": {
+            "value": 0.18,
+            "reason": "the convention without a calculation",
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "\\Psi"
+        },
+        {
+          "name": "element_area",
+          "description": "Area of the element, with bridge_length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "cladding_brackets",
+          "description": "Brackets and rails of rainscreen cladding: default_allowance adds 0.30 W/(m²·K).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "default_allowance"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "no cladding, or its bridges are given"
+          }
+        },
+        {
+          "name": "loft_hatch",
+          "description": "Loft hatch in the roof and its insulation.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "uninsulated",
+            "insulated_25_mm",
+            "insulated_50_mm"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "no hatch"
+          }
+        },
+        {
+          "name": "lights_fraction",
+          "description": "Part of the ceiling where insulation is removed around recessed lights.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no recessed lights",
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "inner_area",
+          "description": "Unheated space: area of all elements between it and the heated rooms.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_i",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_i"
+        },
+        {
+          "name": "outer_loss",
+          "description": "Unheated space: sum of area times U-value of its elements to the outside.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_e",
+          "unit": "W/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/K"
+          },
+          "symbol_latex": "H_{e}"
+        },
+        {
+          "name": "space_volume",
+          "description": "Unheated space: its volume.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "airtightness",
+          "description": "Unheated space: air changes of 0.1, 0.5, 1, 3 or 10 per hour, in the order of the choices.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "sealed_no_openings",
+            "joints_sealed",
+            "small_openings",
+            "open_joints_or_vents",
+            "many_openings"
+          ],
+          "default": {
+            "value": "open_joints_or_vents",
+            "reason": "the convention when it is not known"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reported_transmittance",
+          "description": "U-value to report, rounded.",
+          "unit": "W/(m**2*K)",
+          "symbol": "U_r",
+          "symbol_latex": "U_{r}"
+        },
+        {
+          "name": "transmittance",
+          "description": "U-value with all corrections.",
+          "unit": "W/(m**2*K)",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "starting_transmittance",
+          "description": "U-value before the corrections.",
+          "unit": "W/(m**2*K)",
+          "symbol": "U_s",
+          "symbol_latex": "U_s"
+        },
+        {
+          "name": "total_correction",
+          "description": "Sum of the corrections.",
+          "unit": "W/(m**2*K)",
+          "symbol": "ΔU",
+          "symbol_latex": "\\Delta U"
+        },
+        {
+          "name": "correction_share",
+          "description": "That sum over the U-value before it.",
+          "unit": "1",
+          "symbol": "ΔU/U_s",
+          "symbol_latex": "\\Delta U / U_s"
+        },
+        {
+          "name": "air_gap_correction",
+          "description": "For air gaps.",
+          "unit": "W/(m**2*K)",
+          "symbol": "ΔU_g",
+          "symbol_latex": "\\Delta U_g"
+        },
+        {
+          "name": "fixing_correction",
+          "description": "For fixings and other corrections given.",
+          "unit": "W/(m**2*K)",
+          "symbol": "ΔU_f",
+          "symbol_latex": "\\Delta U_f"
+        },
+        {
+          "name": "bridge_correction",
+          "description": "For windposts, angles and rails.",
+          "unit": "W/(m**2*K)",
+          "symbol": "ΔU_b",
+          "symbol_latex": "\\Delta U_b"
+        },
+        {
+          "name": "cladding_correction",
+          "description": "For cladding brackets.",
+          "unit": "W/(m**2*K)",
+          "symbol": "ΔU_c",
+          "symbol_latex": "\\Delta U_c"
+        },
+        {
+          "name": "hatch_correction",
+          "description": "For the loft hatch.",
+          "unit": "W/(m**2*K)",
+          "symbol": "ΔU_h",
+          "symbol_latex": "\\Delta U_h"
+        },
+        {
+          "name": "lights_correction",
+          "description": "For recessed lights.",
+          "unit": "W/(m**2*K)",
+          "symbol": "ΔU_l",
+          "symbol_latex": "\\Delta U_l"
+        },
+        {
+          "name": "space_resistance",
+          "description": "Resistance of the unheated space.",
+          "unit": "m**2*K/W",
+          "symbol": "R_u",
+          "symbol_latex": "R_u"
+        },
+        {
+          "name": "resistance",
+          "description": "Reciprocal of the corrected U-value.",
+          "unit": "m**2*K/W",
+          "symbol": "R",
+          "symbol_latex": "R"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R_u = A_i/(H_e + 0.33·n_a·V), H_e = Σ(A_e·U_e), n_a = air changes per hour",
+          "latex": "R_u = \\frac{A_i}{H_e + 0.33\\, n_a V}, \\quad H_e = \\sum A_e U_e"
+        },
+        {
+          "text": "U_s = 1/(1/U_0 + R_u); U_s = U_0 without an unheated space",
+          "latex": "U_s = \\frac{1}{1 / U_0 + R_u}"
+        },
+        {
+          "text": "ΔU_g = 0, 0.01 or 0.04 for level 0, 1 or 2; 0 for floors",
+          "latex": "\\Delta U_g = 0,\\ 0.01 \\text{ or } 0.04"
+        },
+        {
+          "text": "ΔU_f = n·χ + ΔU_x, ΔU_b = L·Ψ/A, ΔU_c = 0.30",
+          "latex": "\\begin{gathered} \\Delta U_f = n \\chi + \\Delta U_x, \\quad \\Delta U_b = \\frac{L \\Psi}{A} \\\\ \\Delta U_c = 0.30 \\end{gathered}"
+        },
+        {
+          "text": "ΔU_h = 0.015, 0.006 or 0.003 for 0, 25 or 50 mm of insulation, ΔU_l = f·(2.0 − U_s)",
+          "latex": "\\begin{gathered} \\Delta U_h = 0.015,\\ 0.006 \\text{ or } 0.003 \\\\ \\Delta U_l = f (2.0 - U_s) \\end{gathered}"
+        },
+        {
+          "text": "U = U_s + ΔU, ΔU = ΔU_g + ΔU_f + ΔU_b + ΔU_c + ΔU_h + ΔU_l, R = 1/U",
+          "latex": "\\begin{gathered} \\Delta U = \\Delta U_g + \\Delta U_f + \\Delta U_b + \\Delta U_c + \\Delta U_h + \\Delta U_l \\\\ U = U_s + \\Delta U, \\quad R = \\frac{1}{U} \\end{gathered}"
+        }
+      ],
+      "assumptions": [
+        "The unheated space acts as one more layer on the element, and the corrections are added after it.",
+        "The insulation of the loft hatch has a conductivity of 0.040 W/(m·K).",
+        "The rounding keeps two decimals below 1 W/(m²·K) and one above it; a 5 is rounded up."
+      ],
+      "limitations": [
+        "The U-value of the layers themselves is an input: work it out with mechanical/H-1005.",
+        "The corrections for wall ties, screws and inverted roofs follow Annex F of BS EN ISO 6946, which BR 443 only names. Work them out there and enter them.",
+        "Floors on the ground, metal-faced cladding and light steel frames have rules of their own in BR 443.",
+        "The simple rule for the unheated space suits one whose outer envelope is not insulated; BS EN ISO 13789 gives the full balance."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "BR 443 Conventions for U-value calculations, 2019 edition",
+          "license_status": "method_cited",
+          "publisher": "BRE",
+          "year": 2019,
+          "section": "Sections 4.8, 5 and 6, equations 2 to 7, table 1",
+          "url": "https://www.cibse.org/media/wzrjrf3l/conventions-for-u-value-calculations.pdf",
+          "note": "Read for the corrections, the unheated space and the rounding. Equation 4 divides the point bridges by the area although their number is given per square metre; here the number is per square metre and is not divided."
+        },
+        {
+          "title": "CONSP:09 Treatment of U-values and Ψ-values of elements adjacent to unheated spaces, issue 1.0",
+          "license_status": "method_cited",
+          "publisher": "BRE",
+          "year": 2016,
+          "section": "Sections 2.1 and 2.2",
+          "url": "https://bregroup.com/documents/d/bre-group/consp-09-u-value-and-psi-value-corrections-v1_0-pdf",
+          "note": "Read for the U-value behind an unheated space; the resistances of garages are used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/H-1005",
+        "mechanical/H-7001",
+        "mechanical/H-7003",
+        "mechanical/H-5112"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 18,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 5,
+          "published": 7,
+          "reject": 3
+        },
+        "file": "validation/mechanical/H-7403.yaml"
+      },
+      "name_zh": "英国传热系数约定（BR 443）：修正、不采暖空间与取整",
+      "keywords": [
+        "BR 443 U-value",
+        "U-value correction air gaps",
+        "UK U-value conventions",
+        "U-value next to unheated garage",
+        "windpost thermal bridge",
+        "loft hatch U-value",
+        "rainscreen cladding brackets U-value",
+        "SAP U-value unheated space",
+        "英国 传热系数 约定",
+        "传热系数修正 空气缝隙",
+        "不采暖空间 传热系数",
+        "传热系数取整",
+        "U value of wall to garage",
+        "delta U correction",
+        "windposts U-value",
+        "recessed downlights roof U-value",
+        "英国 U 值"
+      ],
+      "group": "building-thermal",
+      "slug": "h-7403-uk-u-value-conventions",
+      "guidance": "Work out the U-value of the layers first and enter it as base_transmittance. Ask the maker for the point loss of the fixings. For China see mechanical/H-7001.",
+      "updated": "2026-12-26T20:41:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-7403-V1"
+    },
+    {
       "id": "mechanical/H-7405",
       "name": "Layered wall with a daily swing: periodic transmittance, admittance and heat storage",
       "version": "1.0.0",
@@ -704074,7 +705237,7 @@
     },
     {
       "id": "mechanical/H-7406",
-      "name": "Insulation thickness of cold store walls, roofs and floors (GB 50072)",
+      "name": "Cold store walls, roofs and floors: thermal resistance and insulation (GB 50072)",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Total thermal resistance that GB 50072-2021 asks for in outer walls, roofs, ceilings, partitions, floors and ground floors of cold stores, and the thickness of insulation that gives it, with the corrections for the temperature difference and the conductivity.",
@@ -704108,7 +705271,7 @@
       "group": "building-thermal-gb",
       "slug": "h-7406-cold-store-insulation-gb",
       "guidance": "Use this for the insulation of cold stores in China. Choose the heat flux first: a low one costs more insulation and less power. For the vapour barrier use mechanical/H-5202, for a heated ground floor mechanical/N-8506. It is part of the hosted service.",
-      "updated": "2026-12-26T20:23:16+00:00",
+      "updated": "2026-12-26T20:41:57+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -851993,7 +853156,7 @@
           "description": "Impact factor on the hoisted load.",
           "unit": "1",
           "symbol": "Ψ",
-          "symbol_latex": "Ψ"
+          "symbol_latex": "\\Psi"
         },
         {
           "name": "duty_factor",
@@ -1673459,7 +1674622,7 @@
             "unit": "deg",
             "reason": "Welding codes treat welds between 60° and 135° as fillet welds; sharper angles need a Z loss and special procedure qualification, flatter ones are not effective fillets."
           },
-          "symbol_latex": "Ψ"
+          "symbol_latex": "\\Psi"
         },
         {
           "name": "leg",
@@ -1673622,7 +1674785,7 @@
       "group": "welds",
       "slug": "w-19-skewed-fillet-throat",
       "guidance": "Use this when the two plates of a T-joint do not meet at 90°: it gives the effective throat of the fillet weld on the obtuse or the acute side from its leg size, or the leg needed for a required throat. Put the throat into a strength check such as mechanical/W-04 or W-11. For a square joint use mechanical/W-01.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-15T05:19:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
