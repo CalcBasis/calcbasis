@@ -1,0 +1,127 @@
+calculation: mechanical/Z-2201
+cases:
+- id: Z-2201-V1
+  title: 28.6 kN at 2.5 m/s, three gear stages
+  kind: hand_calculation
+  source: (28.6 + 0.35)·2.5 = 72.375 kW; over 0.94 = 76.99 kW.
+  inputs:
+    drive_force: 28.6 kN
+    speed: 2.5 m/s
+    pulley_losses: 350 N
+    drive_efficiency: 0.94
+    reserve: 1.15
+    motor_efficiency: 0.95
+    running_hours: 5000 hour
+    flow: 800 t/h
+    length: 300 m
+  expect:
+    no_warnings: true
+    results:
+      absorbed_power:
+        value: 72.375
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 76.9946809
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_rating:
+        value: 88.543883
+        unit: kW
+        rel_tol: 1.0e-06
+      force_with_trippers:
+        value: 28.6
+        unit: kN
+        rel_tol: 1.0e-06
+      yearly_energy:
+        value: 405235.162
+        unit: kWh
+        rel_tol: 1.0e-06
+      specific_energy:
+        value: 0.337695969
+        unit: kWh/(t*km)
+        rel_tol: 1.0e-06
+- id: Z-2201-V2
+  title: Two trippers
+  kind: hand_calculation
+  source: 20 kN·(1 + 2·0.1) = 24 kN at 2 m/s are 48 kW; over 0.96 = 50 kW.
+  inputs:
+    drive_force: 20 kN
+    speed: 2 m/s
+    drive_efficiency: 0.96
+    trippers: 2
+    tripper_factor: 0.1
+  expect:
+    no_warnings: true
+    results:
+      force_with_trippers:
+        value: 24.0
+        unit: kN
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 50.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Z-2201-B1
+  title: Downhill belt that feeds back
+  kind: boundary
+  source: '−30 kN at 3 m/s with 0.95: −85.5 kW.'
+  inputs:
+    drive_force: -30 kN
+    speed: 3 m/s
+    drive_efficiency: 0.94
+    feedback_efficiency: 0.95
+    motor_efficiency: 0.95
+    running_hours: 5000 hour
+  expect:
+    warnings:
+    - regenerative
+    results:
+      motor_power:
+        value: -85.5
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_rating:
+        value: 85.5
+        unit: kW
+        rel_tol: 1.0e-06
+      absorbed_power:
+        value: -90.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Z-2201-B2
+  title: Belt in balance
+  kind: boundary
+  source: No force, no power.
+  inputs:
+    drive_force: 0 kN
+    speed: 3 m/s
+    drive_efficiency: 0.94
+  expect:
+    no_warnings: true
+    results:
+      motor_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-06
+- id: Z-2201-R1
+  title: Tripper without its factor
+  kind: reject
+  source: The extra force is not known.
+  inputs:
+    drive_force: 20 kN
+    speed: 2 m/s
+    drive_efficiency: 0.96
+    trippers: 1
+  expect_error: missing_input
+- id: Z-2201-R2
+  title: Tripper on a braking belt
+  kind: reject
+  source: The factor holds for a driven belt.
+  inputs:
+    drive_force: -20 kN
+    speed: 2 m/s
+    drive_efficiency: 0.96
+    trippers: 1
+    tripper_factor: 0.1
+  expect_error: out_of_scope

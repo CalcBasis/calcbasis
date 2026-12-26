@@ -14,6 +14,22 @@ Every change to a calculation is recorded here and in the `changes` list of its 
 
 A calculation's version changes whenever a result or the accepted input range can change. CI compares a fingerprint of each calculation's inputs, outputs, formulas and code with `catalog.lock.json` and fails if it changed without a new version and an entry here.
 
+## 2026-12-26
+
+- `mechanical/Z-1101` 1.0.0 · added · First release.
+- `mechanical/Z-1102` 1.0.0 · added · First release.
+- `mechanical/Z-2001` 1.0.0 · added · First release.
+- `mechanical/Z-2006` 1.0.0 · added · First release.
+- `mechanical/Z-2007` 1.0.0 · added · First release.
+- `mechanical/Z-2008` 1.0.0 · added · First release.
+- `mechanical/Z-2101` 1.0.0 · added · First release.
+- `mechanical/Z-2104` 1.0.0 · added · First release.
+- `mechanical/Z-2106` 1.0.0 · added · First release.
+- `mechanical/Z-2108` 1.0.0 · added · First release.
+- `mechanical/Z-2201` 1.0.0 · added · First release.
+- `mechanical/Z-3001` 1.0.0 · added · First release.
+- `mechanical/Z-4401` 1.0.0 · added · First release.
+
 ## 2026-12-25
 
 - **Engine** · search_calculations understands Chinese typed with wrong characters that sound right (焊逢 for 焊缝) and pinyin (luoshuan for 螺栓), and reports what it read in spelling_corrections. The search box on the website does the same and knows the synonyms of the engine. Reason: Most Chinese is typed by sound: such slips led to unrelated calculations, and pinyin found nothing.

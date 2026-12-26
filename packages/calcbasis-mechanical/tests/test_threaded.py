@@ -4311,6 +4311,19 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/W-606",
         "mechanical/W-700",
         "mechanical/W-800",
+        "mechanical/Z-1101",
+        "mechanical/Z-1102",
+        "mechanical/Z-2001",
+        "mechanical/Z-2006",
+        "mechanical/Z-2007",
+        "mechanical/Z-2008",
+        "mechanical/Z-2101",
+        "mechanical/Z-2104",
+        "mechanical/Z-2106",
+        "mechanical/Z-2108",
+        "mechanical/Z-2201",
+        "mechanical/Z-3001",
+        "mechanical/Z-4401",
     ]
     for calc_id in ids:
         info = api.describe_calculation(calc_id)

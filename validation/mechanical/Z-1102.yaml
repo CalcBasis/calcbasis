@@ -1,0 +1,98 @@
+calculation: mechanical/Z-1102
+cases:
+- id: Z-1102-V1
+  title: Two million tonnes a year
+  kind: hand_calculation
+  source: 300·16·0.85 = 4080 h; 2 000 000/4080 = 490.2 t/h; times 1.25 = 612.7 t/h.
+  inputs:
+    yearly_mass: 2000000 t
+    days: 300
+    hours: 16 hour
+    availability: 0.85
+    unevenness: 1.25
+  expect:
+    no_warnings: true
+    results:
+      running_hours:
+        value: 4080.0
+        unit: hour
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 490.196078
+        unit: t/h
+        rel_tol: 1.0e-06
+      needed_flow:
+        value: 612.745098
+        unit: t/h
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-1102-V2
+  title: Back from the design flow
+  kind: cross_check
+  source: The design flow of the first case must give two million tonnes.
+  inputs:
+    design_flow: 612.745098039 t/h
+    days: 300
+    hours: 16 hour
+    availability: 0.85
+    unevenness: 1.25
+  expect:
+    no_warnings: true
+    results:
+      mass_per_year:
+        value: 2000000.0
+        unit: t
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 490.196078
+        unit: t/h
+        rel_tol: 1.0e-06
+- id: Z-1102-B1
+  title: Even feed all year round
+  kind: boundary
+  source: With 8760 h and no peak the mean flow is the design flow.
+  inputs:
+    yearly_mass: 876000 t
+    days: 365
+    hours: 24 hour
+    availability: 1
+    unevenness: 1
+  expect:
+    no_warnings: true
+    results:
+      needed_flow:
+        value: 100.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 100.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-1102-R1
+  title: No quantity
+  kind: reject
+  source: The mass per year or the flow is needed.
+  inputs:
+    days: 300
+    hours: 16 hour
+    availability: 0.85
+    unevenness: 1.25
+  expect_error: missing_input
+- id: Z-1102-R2
+  title: Peak below the mean
+  kind: reject
+  source: A factor below 1 is impossible.
+  inputs:
+    yearly_mass: 1000 t
+    days: 300
+    hours: 16 hour
+    availability: 0.85
+    unevenness: 0.9
+  expect_error: out_of_scope
