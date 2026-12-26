@@ -83,14 +83,7 @@ MANUFACTURING_SYMBOLS = {
     "t_ch": r"t_{ch}",
     "v_co": r"v_{co}",
     "K_ch": r"K_{ch}",
-    "h_eq": r"h_{eq}",
-    "t_on": r"t_{on}",
-    "t_off": r"t_{off}",
-    "e_iso": r"e_{iso}",
-    "e_am": r"e_{am}",
     "ΔU": r"\Delta U",
-    "Δφ": r"\Delta\varphi",
-    "Δφ_N": r"\Delta\varphi_N",
 }
 
 MANUFACTURING = {
