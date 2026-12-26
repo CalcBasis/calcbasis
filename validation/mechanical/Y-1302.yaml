@@ -1,0 +1,116 @@
+calculation: mechanical/Y-1302
+cases:
+- id: Y-1302-V1
+  title: Steel at 150 m/min
+  kind: hand_calculation
+  source: 'In SI units: ρ·c = 3.8465 MJ/(m³·K), a = 11.70 mm²/s, rise without loss 572 K, Pe = 42.7.'
+  inputs:
+    specific_energy: 2.2 J/mm**3
+    cutting_speed: 150 m/min
+    chip_thickness: 0.2 mm
+    density: 7850 kg/m**3
+    specific_heat: 490 J/(kg*K)
+    conductivity: 45 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      adiabatic_rise:
+        value: 571.948525
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      diffusivity:
+        value: 11.6989471
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      thermal_number:
+        value: 42.7388889
+        unit: '1'
+        rel_tol: 1.0e-06
+      interface_rise:
+        value: 798.87912
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      interface_temperature:
+        value: 818.87912
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-1302-V2
+  title: Aluminium at 600 m/min
+  kind: hand_calculation
+  source: Same relations with the properties of aluminium.
+  inputs:
+    specific_energy: 800 MPa
+    cutting_speed: 600 m/min
+    chip_thickness: 0.3 mm
+    density: 2700 kg/m**3
+    specific_heat: 900 J/(kg*K)
+    conductivity: 170 W/(m*K)
+    start_temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      interface_temperature:
+        value: 485.354593
+        unit: degC
+        rel_tol: 1.0e-06
+      thermal_number:
+        value: 42.8823529
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1302-B1
+  title: Thermal number of 1
+  kind: boundary
+  source: The interface rise is 0.4 of the rise without loss.
+  inputs:
+    specific_energy: 1 J/mm**3
+    cutting_speed: 60 m/min
+    chip_thickness: 0.1 mm
+    density: 1000 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    conductivity: 100 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      thermal_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      adiabatic_rise:
+        value: 1000.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      interface_rise:
+        value: 400.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: Y-1302-B2
+  title: Beyond the melting point
+  kind: boundary
+  source: A hard steel at 300 m/min gives a temperature that cannot occur.
+  inputs:
+    specific_energy: 4 J/mm**3
+    cutting_speed: 300 m/min
+    chip_thickness: 0.3 mm
+    density: 7850 kg/m**3
+    specific_heat: 490 J/(kg*K)
+    conductivity: 20 W/(m*K)
+  expect:
+    warnings:
+    - very_hot
+    results:
+      interface_temperature:
+        value: 2763.32042
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-1302-R1
+  title: No conductivity
+  kind: reject
+  source: It must be positive.
+  inputs:
+    specific_energy: 1 J/mm**3
+    cutting_speed: 60 m/min
+    chip_thickness: 0.1 mm
+    density: 1000 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    conductivity: 0 W/(m*K)
+  expect_error: out_of_scope

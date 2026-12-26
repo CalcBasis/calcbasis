@@ -1,0 +1,208 @@
+calculation: mechanical/Z-2101
+cases:
+- id: Z-2101-V1
+  title: 300 m with a lift of 20 m
+  kind: hand_calculation
+  source: m_G = 88.889 kg/m; R = 0.02·300·9.80665·143.889 = 8.466 kN; lift 17.434 kN.
+  inputs:
+    flow: 800 t/h
+    speed: 2.5 m/s
+    length: 300 m
+    lift: 20 m
+    belt_mass: 18 kg/m
+    carrying_idler_mass: 14 kg/m
+    return_idler_mass: 5 kg/m
+    friction: 0.02
+    secondary_factor: 1.32
+  expect:
+    no_warnings: true
+    results:
+      drive_force:
+        value: 28.6097028
+        unit: kN
+        rel_tol: 1.0e-06
+      empty_force:
+        value: 4.27177674
+        unit: kN
+        rel_tol: 1.0e-06
+      main_resistance:
+        value: 8.46640783
+        unit: kN
+        rel_tol: 1.0e-06
+      secondary_part:
+        value: 2.70925051
+        unit: kN
+        rel_tol: 1.0e-06
+      slope_resistance:
+        value: 17.4340444
+        unit: kN
+        rel_tol: 1.0e-06
+      pulley_power:
+        value: 71.524257
+        unit: kW
+        rel_tol: 1.0e-06
+      empty_power:
+        value: 10.6794418
+        unit: kW
+        rel_tol: 1.0e-06
+      line_load:
+        value: 88.8888889
+        unit: kg/m
+        rel_tol: 1.0e-06
+      slope_angle:
+        value: 3.82255373
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Z-2101-V2
+  title: Factor from the curve
+  kind: hand_calculation
+  source: The curve of the code was read as 1.32 at 300 m.
+  inputs:
+    flow: 800 t/h
+    speed: 2.5 m/s
+    length: 300 m
+    lift: 20 m
+    belt_mass: 18 kg/m
+    carrying_idler_mass: 14 kg/m
+    return_idler_mass: 5 kg/m
+    friction: 0.02
+  expect:
+    no_warnings: true
+    results:
+      factor_used:
+        value: 1.32
+        unit: '1'
+        rel_tol: 0.02
+      drive_force:
+        value: 28.6097028
+        unit: kN
+        rel_tol: 0.01
+- id: Z-2101-V3
+  title: Steep belt with cos δ
+  kind: hand_calculation
+  source: sin δ = 30/80, so δ = 22.02 deg and the cosine counts.
+  inputs:
+    flow: 200 t/h
+    speed: 1.6 m/s
+    length: 80 m
+    lift: 30 m
+    belt_mass: 12 kg/m
+    carrying_idler_mass: 12 kg/m
+    return_idler_mass: 4 kg/m
+    friction: 0.025
+    secondary_resistance: 1.5 kN
+    special_resistance: 0.4 kN
+  expect:
+    no_warnings: true
+    results:
+      drive_force:
+        value: 13.4967616
+        unit: kN
+        rel_tol: 1.0e-06
+      main_resistance:
+        value: 1.38150117
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_used:
+        value: 2.08577541
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-2101-B1
+  title: Downhill belt that brakes
+  kind: boundary
+  source: The load of 60 m drop gives more than the friction takes.
+  inputs:
+    flow: 1000 t/h
+    speed: 3 m/s
+    length: 1000 m
+    lift: -60 m
+    belt_mass: 20 kg/m
+    carrying_idler_mass: 14 kg/m
+    return_idler_mass: 5 kg/m
+    friction: 0.012
+    secondary_factor: 1.09
+  expect:
+    warnings:
+    - regenerative
+    results:
+      drive_force:
+        value: -35.0364582
+        unit: kN
+        rel_tol: 1.0e-06
+      pulley_power:
+        value: -105.109375
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Z-2101-B2
+  title: Empty belt
+  kind: boundary
+  source: Without material both forces are equal.
+  inputs:
+    flow: 0 t/h
+    speed: 2.5 m/s
+    length: 300 m
+    lift: 20 m
+    belt_mass: 18 kg/m
+    carrying_idler_mass: 14 kg/m
+    return_idler_mass: 5 kg/m
+    friction: 0.02
+    secondary_factor: 1.32
+  expect:
+    no_warnings: true
+    results:
+      drive_force:
+        value: 4.27177674
+        unit: kN
+        rel_tol: 1.0e-06
+      empty_force:
+        value: 4.27177674
+        unit: kN
+        rel_tol: 1.0e-06
+      slope_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: Z-2101-R1
+  title: Short belt without a secondary resistance
+  kind: reject
+  source: Below 80 m the curve is not certain.
+  inputs:
+    flow: 800 t/h
+    speed: 2.5 m/s
+    length: 50 m
+    lift: 5 m
+    belt_mass: 18 kg/m
+    carrying_idler_mass: 14 kg/m
+    return_idler_mass: 5 kg/m
+    friction: 0.02
+  expect_error: missing_input
+- id: Z-2101-R2
+  title: Lift larger than the length
+  kind: reject
+  source: Impossible geometry.
+  inputs:
+    flow: 800 t/h
+    speed: 2.5 m/s
+    length: 300 m
+    lift: 300 m
+    belt_mass: 18 kg/m
+    carrying_idler_mass: 14 kg/m
+    return_idler_mass: 5 kg/m
+    friction: 0.02
+  expect_error: invalid_value
+- id: Z-2101-R3
+  title: Factor and force together
+  kind: reject
+  source: Each replaces the other.
+  inputs:
+    flow: 800 t/h
+    speed: 2.5 m/s
+    length: 300 m
+    lift: 20 m
+    belt_mass: 18 kg/m
+    carrying_idler_mass: 14 kg/m
+    return_idler_mass: 5 kg/m
+    friction: 0.02
+    secondary_factor: 1.3
+    secondary_resistance: 1 kN
+  expect_error: invalid_value

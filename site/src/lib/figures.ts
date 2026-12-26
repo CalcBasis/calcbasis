@@ -26,6 +26,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'bell-limits' | 'bell-overlap' | 'curved-beam' | 'strain-life' | 'drop-mass' | 'keyway-section' | 'bar-torsion' | 'cross-pin' | 'load-zone' | 'shoulder-fillet' | 'groove-shaft' | 'starved-inlet' | 'fit-window' | 'hot-hardness-curve' | 'ceramic-contact' | 'grease-clock' | 'rail-carriage' | 'spline-nut-balls' | 'worm-mesh' | 'hook-weak-spots' | 'torsion-swing' | 'shore-needle' | 'round-belt-pair' | 'belt-press' | 'timing-belt-width' | 'jaw-coupling' | 'hole-stress' | 'notch-layer' | 'langer-line' | 'bearing-inside' | 'raceway-dent' | 'taper-pair' | 'life-factor-map' | 'nu-one-chart' | 'dirt-particle' | 'load-on-balls' | 'bearing-cooling' | 'stribeck-point' | 'tip-clearance' | 'linear-carriages' | 'load-steps' | 'life-curve' | 'woodruff-key' | 'spline-section' | 'taper-hub' | 'rope-reeving' | 'capstan' | 'hanging-rope' | 'rope-drum' | 'braking-vehicle' | 'friction-wheels' | 'bonded-lap' | 'bond-stress' | 'elastic-cube' | 'wear-slider' | 'oil-cooling' | 'ball-groove' | 'ball-race' | 'preload-curves' | 'tooth-root' | 'stepped-planets' | 'spiral-spring' | 'ring-spring' | 'oring-groove' | 'face-seal' | 'stuffing-box' | 'hole-position' | 'cone-taper' | 'flash-contact' | 'flat-shaft' | 'face-teeth' | 'swing-bearing' | 'ring-fit' | 'crossed-gears' | 'power-split' | 'wire-yield' | 'double-torsion' | 'rubber-block' | 'rubber-bush' | 'cone-discs' | 'rope-sheave' | 'fluid-coupling' | 'labyrinth' | 'material-condition' | 'notch-hyperbola' | 'two-plane-rotor' | 'shaft-alignment' | 'taper-rings' | 'bearing-clearance' | 'taper-seat' | 'sliding-guide' | 'two-stage-train' | 'gas-spring-flap' | 'belt-axis' | 'chain-climb' | 'spider-coupling' | 'bonded-shaft' | 'snap-hook' | 'annular-snap' | 'film-hinge' | 'thrust-ball-slip' | 'track-roller-stud' | 'bearing-heat-out' | 'bearing-heat-balance' | 'speed-over-load' | 'bevel-tolerance-diameter' | 'case-depth' | 'open-mill-gear' | 'circular-arc-teeth' | 'spline-teeth-inch' | 'flank-bands' | 'double-flank-test' | 'gear-blank-datum' | 'plastic-bush' | 'silent-chain' | 'plastic-growth' | 'track-roller' | 'sliding-spline' | 'interference-friction' | 'gearbox-housing' | 'friction-lining' | 'bond-strength-steps' | 'grease-grade' | 'gear-oil-viscosity' | 'spring-temperature' | 'spherical-plain-bearing' | 'planetary-roller-screw' | 'ribbed-belt-drive' | 'oring-extrusion-gap' | 'oring-sliding-contact' | 'corrosion-fatigue-chart' | 'shaft-code-loads' | 'shaft-slope-limits' | 'spline-shaft-torsion' | 'gear-in-oil' | 'tooth-single-contact' | 'scuffing-bell' | 'chain-two-wheels' | 'chain-rating-tent' | 'chain-oil-supply' | 'hardened-depth' | 'shaft-cross-hole' | 'gradient-at-notch' | 'rough-profile' | 'two-notches' | 'key-flanks' | 'helical-pair-forces' | 'tooth-root-bending' | 'rotor-two-planes' | 'journal-tolerance' | 'tooth-crowning' | 'gearbox-overhung' | 'strip-clip' | 'pulley-heavy-side' | 'gauge-zones' | 'rail-wheel' | 'shaft-end-cone' | 'vibration-zones' | 'tangential-key-pairs' | 'spline-teeth-30' | 'oil-pore-bush' | 'backlash-gap' | 'worm-error-marks' | 'disc-stack-mandrel' | 'crowned-rim' | 'belt-slide-range' | 'chain-sling-legs' | 'feed-marks' | 'hardness-dent' | 'viscosity-lines' | 'bearing-drag-parts' | 'grease-housing' | 'pitch-point-circles' | 'gear-quality-curves' | 'tilted-mesh-load' | 'thin-rim-gear' | 'gear-life-curves' | 'gear-two-failures' | 'oil-jet-mesh' | 'wire-grade-lines' | 'wire-in-coil' | 'hoist-rope-pull' | 'drum-and-sheaves' | 'spring-preload' | 'disc-stack-loop' | 'disc-flats' | 'finger-spring' | 'wavy-ring' | 'leaf-pack' | 'wire-hook' | 'belt-stress-tour' | 'chain-conveyor' | 'gear-coupling' | 'coupling-offset' | 'cross-forces' | 'magnet-clutch' | 'clutch-pedal' | 'duty-cycle-heat' | 'lip-seal' | 'seal-film' | 'plastic-boss' | 'rainflow-history' | 'stribeck-curve' | 'sliding-key' | 'spline-pins' | 'trilobe-shaft' | 'square-profile' | 'oil-taper' | 'ring-groove' | 'ring-lift' | 'ring-pliers' | 'root-fillet' | 'gear-size' | 'tooth-film' | 'back-cones' | 'planet-share' | 'wave-gear' | 'rack-axis' | 'taper-key' | 'yield-ring' | 'layered-fit' | 'shrink-disc' | 'shaft-shoulder' | 'internal-gears' | 'tip-fouling' | 'sliding-path' | 'cycloid-disc' | 'pitch-spring' | 'strip-spring' | 'disc-spring' | 'lining-wear' | 'synchro-ring' | 'wet-discs' | 'hoist-drum' | 'dwell-vibration' | 'plastic-insert' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section'
   | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank'
   | 'humidity-chart' | 'air-mixing' | 'air-coil' | 'evaporator-body' | 'evaporator-train' | 'mixed-crystallizer' | 'drying-curve' | 'wet-surface' | 'slab-diffusion' | 'dryer-balance' | 'crosscurrent-stages' | 'ternary-diagram' | 'leaching-tank'
+  | 'chip-shear-plane' | 'merchant-circle' | 'edge-angle-cut' | 'turned-shaft' | 'tool-overhang' | 'boring-bar-cut' | 'milling-arc' | 'ball-nose-cut' | 'scallop-ridges' | 'speed-cost-curves' | 'spindle-torque'
   | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
@@ -42,6 +43,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
   | 'impeller-disc-stress' | 'reference-fan'
   | 'intake-model' | 'fan-part-load'
+  | 'conveyor-section' | 'conveyor-line' | 'belt-loading' | 'conveyor-pulley' | 'drive-tensions' | 'conveyor-discharge'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -12647,5 +12649,100 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'seal-drum', title: 'Dip leg in a seal drum',
     labels: { hs: 'h_s', ps: 'p_s', d: 'd', D: 'D' },
     caption: 'Gas passes only when its pressure has pushed the liquid out of the leg. Under vacuum the liquid rises in the leg and must still cover its end.',
+  },
+  'mechanical/Y-1005': {
+    figure: 'spindle-torque', title: 'Torque over speed',
+    labels: { Mr: 'M_r', nb: 'n_b', n: 'n', Ma: 'M_a', Mc: 'M_c', nx: 'n_max' },
+    caption: 'Below the base speed the torque is the limit, above it the power. The cut must stay below the line at its own speed.',
+  },
+  'mechanical/Y-1101': {
+    figure: 'chip-shear-plane', title: 'From the uncut layer to the chip',
+    labels: { h: 'h', hc: 'h_c', phi: 'φ', g: 'γ', vc: 'v_c', vch: 'v_ch' },
+    caption: 'The chip is thicker than the layer that was cut and slower by the same ratio. A small shear angle gives a thick chip.',
+  },
+  'mechanical/Y-1102': {
+    figure: 'merchant-circle', title: 'Merchant’s circle',
+    labels: { Fc: 'F_c', Ft: 'F_t', F: 'F', N: 'N', Fs: 'F_s', Fn: 'F_n', R: 'R' },
+    caption: 'The same resultant is split in three ways: as measured, on the rake face and on the shear plane.',
+  },
+  'mechanical/Y-1107': {
+    figure: 'edge-angle-cut', title: 'Plan view of the cut',
+    labels: { ap: 'a_p', f: 'f', k: 'κ', h: 'h', Ff: 'F_f', Fp: 'F_p' },
+    caption: 'A flatter edge makes the chip thinner and wider and turns more of the thrust against the work.',
+  },
+  'mechanical/Y-1401': {
+    figure: 'speed-cost-curves', title: 'Cost and time over speed',
+    labels: { vco: 'v_co', vt: 'v_t', K: 'K_min', t: 't_min' },
+    caption: 'Faster cutting saves time until tool changes eat it up. The cost of the edges moves the cheapest speed further down.',
+  },
+  'mechanical/Y-2001': {
+    figure: 'edge-angle-cut', title: 'Plan view of the cut',
+    labels: { ap: 'a_p', f: 'f', k: 'κ', h: 'h', Ff: 'F_f', Fp: 'F_p' },
+    caption: 'Feed force and passive force lie in this plane. The main cutting force is square to it and makes nearly all of the power.',
+  },
+  'mechanical/Y-2004': {
+    figure: 'turned-shaft', title: 'Bar between chuck and centre',
+    labels: { L: 'L', x: 'x', Fp: 'F_p', D: 'D', d: 'δ' },
+    caption: 'The bar gives way to the tool, so it stays too thick by twice the deflection.',
+  },
+  'mechanical/Y-2006': {
+    figure: 'tool-overhang', title: 'Holder in its clamp',
+    labels: { l: 'l', h: 'h', b: 'b', F: 'F_c', d: 'δ' },
+    caption: 'The deflection grows with the third power of the overhang and falls with the third power of the height.',
+  },
+  'mechanical/Y-2007': {
+    figure: 'boring-bar-cut', title: 'Bar in the bore',
+    labels: { L: 'L', D: 'D', Fp: 'F_p', d: 'δ_p' },
+    caption: 'The passive force bends the bar away from the wall. Half the overhang makes it eight times stiffer.',
+  },
+  'mechanical/Y-2101': {
+    figure: 'milling-arc', title: 'Arc of contact',
+    labels: { D: 'D', ae: 'a_e', phi: 'φ_s' },
+    caption: 'The coloured comma is the chip of one tooth. With a small width of cut it stays thinner than the feed per tooth.',
+  },
+  'mechanical/Y-2106': {
+    figure: 'ball-nose-cut', title: 'Ball at a small depth',
+    labels: { D: 'D', ap: 'a_p', De: 'D_e', th: 'θ' },
+    caption: 'The cutting speed must be set for the diameter at the surface of the work, not for the diameter of the tool.',
+  },
+  'mechanical/Y-2107': {
+    figure: 'scallop-ridges', title: 'Ridges between two paths',
+    labels: { r: 'r', s: 's', h: 'h' },
+    caption: 'Half the step over leaves a quarter of the ridge height.',
+  },
+  'mechanical/Z-2001': {
+    figure: 'conveyor-section', title: 'Load on a troughed belt',
+    labels: { c: 'c', S1: 'S_1', S2: 'S_2', l3: 'l_3', lam: 'λ', psi: 'ψ', h: 'h' },
+    caption: 'A belt of 1000 mm at 35° with a surcharge angle of 20°, drawn to scale. The edges of the belt stay free.',
+  },
+  'mechanical/Z-2006': {
+    figure: 'conveyor-section', title: 'Section that carries the flow',
+    labels: { A: 'A', l3: 'l_3', lam: 'λ', psi: 'ψ' },
+    caption: 'The flow is this section times the speed, less a few percent on a slope.',
+  },
+  'mechanical/Z-2101': {
+    figure: 'conveyor-line', title: 'Belt conveyor with one slope',
+    labels: { L: 'L', H: 'H', mG: 'm_G', V: 'V', TE: 'T_E', d: 'δ' },
+    caption: 'Friction acts along the whole length of both runs. The lift counts only for the material, since the belt goes up and comes down again.',
+  },
+  'mechanical/Z-2104': {
+    figure: 'belt-loading', title: 'Material comes up to belt speed',
+    labels: { V0: 'V_0', V: 'V', la: 'l_a', Ra: 'R_a' },
+    caption: 'Until the material is as fast as the belt it slides, rubs on the skirts and pulls the belt back.',
+  },
+  'mechanical/Z-2106': {
+    figure: 'conveyor-pulley', title: 'Forces on a pulley',
+    labels: { T1: 'T_1', T2: 'T_2', FT: 'F_T', D: 'D', wrap: 'φ', t: 't', d: 'd' },
+    caption: 'Shown for a belt that turns back. The weight of the pulley is added to the pull of the belt.',
+  },
+  'mechanical/Z-3001': {
+    figure: 'drive-tensions', title: 'Slip at the pulley and sag between the idlers',
+    labels: { T1: 'T_1', T2: 'T_2', phi: 'φ', TE: 'T_E', Pc: 'P_c', m: 'm_G' },
+    caption: 'The slack side must hold the belt on the pulley, and the belt must be tight enough to carry its load between the idlers.',
+  },
+  'mechanical/Z-4401': {
+    figure: 'conveyor-discharge', title: 'Stream behind the head pulley',
+    labels: { V: 'V', D: 'D', H1: 'H_1', h: 'h', x: 'x', xu: 'x_u', Vh: 'V_h' },
+    caption: 'Drawn to scale for 2.5 m/s and a pulley of 800 mm. The upper edge moves faster than the belt and lands farther out.',
   },
 };

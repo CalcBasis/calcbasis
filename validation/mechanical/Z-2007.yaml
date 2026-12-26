@@ -1,0 +1,125 @@
+calculation: mechanical/Z-2007
+cases:
+- id: Z-2007-V1
+  title: Coal, 800 t/h with lumps of 300 mm
+  kind: cross_check
+  source: Capacity of every standard width by numerical integration.
+  inputs:
+    flow: 800 t/h
+    bulk_density: 850 kg/m**3
+    speed: 2.5 m/s
+    trough_angle: 35 deg
+    surcharge_angle: 20 deg
+    lump_size: 300 mm
+    grading: unsized
+  expect:
+    no_warnings: true
+    results:
+      belt_width:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      width_for_flow:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      width_for_lumps:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      practical_capacity:
+        value: 1121.52981
+        unit: t/h
+        rel_tol: 1.0e-06
+      filling:
+        value: 0.641980262
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_speed:
+        value: 1.78327851
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_lump:
+        value: 530.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-2007-V2
+  title: Sized ore of 350 mm sets the width
+  kind: published
+  source: 'IS 11592:2000 (Bureau of Indian Standards), table 3: sized lumps up to 260 mm on 1000 mm and 360 mm on
+    1200 mm.'
+  inputs:
+    flow: 200 t/h
+    bulk_density: 1600 kg/m**3
+    speed: 1.6 m/s
+    trough_angle: 30 deg
+    surcharge_angle: 20 deg
+    lump_size: 350 mm
+    grading: sized
+  expect:
+    no_warnings: true
+    results:
+      belt_width:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      width_for_flow:
+        value: 650.0
+        unit: mm
+        rel_tol: 1.0e-06
+      width_for_lumps:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_lump:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      filling:
+        value: 0.141598104
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-2007-B1
+  title: Smallest belt just full
+  kind: boundary
+  source: 75 % of the capacity of 400 mm less a trace.
+  inputs:
+    flow: 37.5858255834 t/h
+    bulk_density: 1000 kg/m**3
+    speed: 1 m/s
+    trough_angle: 35 deg
+    surcharge_angle: 20 deg
+  expect:
+    no_warnings: true
+    results:
+      belt_width:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      lowest_speed:
+        value: 1.0
+        unit: m/s
+        rel_tol: 1.0e-05
+- id: Z-2007-R1
+  title: More than the widest belt
+  kind: reject
+  source: No belt of the series carries 20 000 t/h at 2 m/s.
+  inputs:
+    flow: 20000 t/h
+    bulk_density: 1000 kg/m**3
+    speed: 2 m/s
+    trough_angle: 35 deg
+    surcharge_angle: 20 deg
+  expect_error: out_of_scope
+- id: Z-2007-R2
+  title: Lumps too large
+  kind: reject
+  source: 1.5 m is beyond the table.
+  inputs:
+    flow: 200 t/h
+    bulk_density: 1000 kg/m**3
+    speed: 2 m/s
+    trough_angle: 35 deg
+    surcharge_angle: 20 deg
+    lump_size: 1500 mm
+  expect_error: out_of_scope

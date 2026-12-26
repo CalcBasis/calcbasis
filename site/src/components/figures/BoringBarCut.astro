@@ -1,0 +1,17 @@
+---
+/** A boring bar in a bore. Slots: L (overhang), D (diameter of the bar), Fp (passive force), d (deflection). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A round bar reaches into a bore. The force on the edge pushes it away from the wall, so the bore gets too small.">
+  <Defs />
+  <rect x="24" y="96" width="66" height="28" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><rect x="24" y="164" width="66" height="28" fill="url(#hatch)" stroke="#14232b" stroke-width="2" />
+  <rect x="226" y="40" width="200" height="38" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><rect x="226" y="214" width="200" height="38" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M226 78 V214 M426 78 V214" stroke="#9aa7ac" />
+  <path d="M24 124 H90 C200 124 280 128 356 133 L354 173 C280 168 200 164 90 164 H24 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M328 131 L338 80 L352 133 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M90 144 H380" /></g><path d="M90 144 C200 144 280 148 380 154" fill="none" stroke="#b93a0a" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="338" y1="84" x2="338" y2="126" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M90 196 V268 M338 184 V268" /><line x1="92" y1="262" x2="336" y2="262" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="150" y1="127" x2="150" y2="164" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="396" y1="122" x2="396" y2="143" marker-end="url(#ah)" /><line x1="396" y1="176" x2="396" y2="155" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.L} x={180} y={254} anchor="middle" /><Sym s={l.D} x={158} y={140} /><Sym s={l.Fp} x={324} y={108} anchor="end" /><Sym s={l.d} x={406} y={154} /></g>
+  <g class="note"><text x="57" y="212" text-anchor="middle">clamp</text><text x="418" y="204" text-anchor="end">work</text></g>
+</svg>

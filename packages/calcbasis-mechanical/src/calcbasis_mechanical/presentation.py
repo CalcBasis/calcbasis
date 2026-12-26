@@ -14,12 +14,14 @@ from __future__ import annotations
 
 from .presentation_aluminium import ALUMINIUM, ALUMINIUM_GROUPS, ALUMINIUM_SYMBOLS
 from .presentation_concrete import CONCRETE_GROUPS, CONCRETE_SYMBOLS, CONCRETES
+from .presentation_conveying import CONVEYING, CONVEYING_GROUPS, CONVEYING_SYMBOLS
 from .presentation_cranes import CRANE_GROUPS, CRANE_SYMBOLS, CRANES
 from .presentation_fluidpower import FLUID_POWER, FLUID_POWER_GROUPS, FLUID_POWER_SYMBOLS
 from .presentation_foundations import FOUNDATION_GROUPS, FOUNDATION_SYMBOLS, FOUNDATIONS
 from .presentation_heat import HEAT, HEAT_GROUPS, HEAT_SYMBOLS
 from .presentation_loads import LOAD_GROUPS, LOAD_SYMBOLS, LOADS
 from .presentation_machine import MACHINE, MACHINE_GROUPS, MACHINE_SYMBOLS
+from .presentation_manufacturing import MANUFACTURING, MANUFACTURING_GROUPS, MANUFACTURING_SYMBOLS
 from .presentation_process import PROCESS, PROCESS_GROUPS, PROCESS_SYMBOLS
 from .presentation_reactors import REACTOR_GROUPS, REACTOR_SYMBOLS, REACTORS
 from .presentation_rotating import ROTATING, ROTATING_GROUPS, ROTATING_SYMBOLS
@@ -6408,6 +6410,12 @@ CALCULATIONS.update(ROTATING)
 GROUPS.update(ROTATING_GROUPS)
 SYMBOLS.update({k: v for k, v in ROTATING_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in CONCRETE_SYMBOLS.items() if k not in SYMBOLS})
+CALCULATIONS.update(CONVEYING)
+GROUPS.update(CONVEYING_GROUPS)
+SYMBOLS.update({k: v for k, v in CONVEYING_SYMBOLS.items() if k not in SYMBOLS})
+CALCULATIONS.update(MANUFACTURING)
+GROUPS.update(MANUFACTURING_GROUPS)
+SYMBOLS.update({k: v for k, v in MANUFACTURING_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(UNITOPS)
 GROUPS.update(UNITOPS_GROUPS)
 SYMBOLS.update({k: v for k, v in UNITOPS_SYMBOLS.items() if k not in SYMBOLS})

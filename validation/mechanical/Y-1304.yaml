@@ -1,0 +1,165 @@
+calculation: mechanical/Y-1304
+cases:
+- id: Y-1304-V1
+  title: Two tests
+  kind: published
+  source: 'NPTEL lesson 14, example: n = 0.5 and 84.84 m/min for 40 min.'
+  inputs:
+    tests:
+    - cutting_speed: 60 m/min
+      tool_life: 80 min
+    - cutting_speed: 120 m/min
+      tool_life: 20 min
+    wanted_life: 40 min
+  expect:
+    no_warnings: true
+    results:
+      exponent:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_for_life:
+        value: 84.84
+        unit: m/min
+        rel_tol: 0.0002
+      speed_for_one_minute:
+        value: 536.656315
+        unit: m/min
+        rel_tol: 1.0e-06
+- id: Y-1304-V2
+  title: Life at another speed
+  kind: published
+  source: 'NPTEL lesson 14, problem 1: 34.6 min at 90 m/min.'
+  inputs:
+    tests:
+    - cutting_speed: 100 m/min
+      tool_life: 25 min
+    - cutting_speed: 80 m/min
+      tool_life: 50 min
+    cutting_speed: 90 m/min
+  expect:
+    no_warnings: true
+    results:
+      tool_life:
+        value: 34.6
+        unit: min
+        rel_tol: 0.003
+      exponent:
+        value: 0.321928095
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1304-V3
+  title: Speeds of a spindle
+  kind: published
+  source: 'NPTEL lesson 14, problem 2: 287 rpm for 30 min from 250 and 320 rpm; the diameter cancels, here one that
+    makes 1 rpm = 1 m/min.'
+  inputs:
+    tests:
+    - cutting_speed: 250 m/min
+      tool_life: 40 min
+    - cutting_speed: 320 m/min
+      tool_life: 24 min
+    wanted_life: 30 min
+  expect:
+    no_warnings: true
+    results:
+      speed_for_life:
+        value: 287.0
+        unit: m/min
+        rel_tol: 0.003
+- id: Y-1304-V4
+  title: Four tests
+  kind: cross_check
+  source: Line fitted with numpy.polyfit to ln v over ln T.
+  inputs:
+    tests:
+    - cutting_speed: 100 m/min
+      tool_life: 60 min
+    - cutting_speed: 140 m/min
+      tool_life: 22 min
+    - cutting_speed: 180 m/min
+      tool_life: 9 min
+    - cutting_speed: 220 m/min
+      tool_life: 5 min
+    cutting_speed: 160 m/min
+  expect:
+    no_warnings: true
+    results:
+      exponent:
+        value: 0.31332673
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_for_one_minute:
+        value: 362.98989
+        unit: m/min
+        rel_tol: 1.0e-06
+      tool_life:
+        value: 13.6607521
+        unit: min
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 0.0516312605
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1304-B1
+  title: Very steep line
+  kind: boundary
+  source: 'Speeds of 100 and 101 m/min with lives of 20 and 10 min: n = ln 1.01/ln 2.'
+  inputs:
+    tests:
+    - cutting_speed: 100 m/min
+      tool_life: 20 min
+    - cutting_speed: 101 m/min
+      tool_life: 10 min
+  expect:
+    no_warnings: true
+    results:
+      exponent:
+        value: 0.014355293
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Y-1304-B2
+  title: Far from the tests
+  kind: boundary
+  source: A speed of four times the fastest test.
+  inputs:
+    tests:
+    - cutting_speed: 60 m/min
+      tool_life: 80 min
+    - cutting_speed: 120 m/min
+      tool_life: 20 min
+    cutting_speed: 480 m/min
+  expect:
+    warnings:
+    - far_from_tests
+    results:
+      tool_life:
+        value: 1.25
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-1304-R1
+  title: Life grows with speed
+  kind: reject
+  source: No Taylor line has this slope.
+  inputs:
+    tests:
+    - cutting_speed: 60 m/min
+      tool_life: 20 min
+    - cutting_speed: 120 m/min
+      tool_life: 80 min
+  expect_error: out_of_scope
+- id: Y-1304-R2
+  title: Two tests at one life
+  kind: reject
+  source: The slope is not defined.
+  inputs:
+    tests:
+    - cutting_speed: 60 m/min
+      tool_life: 20 min
+    - cutting_speed: 120 m/min
+      tool_life: 20 min
+  expect_error: out_of_scope

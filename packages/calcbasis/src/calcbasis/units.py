@@ -60,6 +60,14 @@ _ALIASES = {
     "LPM": "L/min",
     "cfm": "ft**3/min",  # pint reads cfm as a length (centi-femtometre)
     "CFM": "ft**3/min",
+    "sfm": "ft/min",
+    "SFM": "ft/min",
+    "ipm": "in/min",
+    "IPM": "in/min",
+    "ipr": "in",
+    "IPR": "in",
+    "ipt": "in",
+    "IPT": "in",
     "-": DIMENSIONLESS,
     "": DIMENSIONLESS,
     "1": DIMENSIONLESS,
@@ -71,7 +79,8 @@ _MAX_UNIT_LENGTH = 40
 
 # Displacement of pumps and motors: "28 cm3/rev", "28 cc/rev", "1.71 in3/rev". A volume per revolution is that
 # volume. Pint would count a revolution as 2*pi (or not know "rev"), and the result would be wrong by 6.28.
-_PER_REVOLUTION = re.compile(r"^(?P<volume>.+?)\s*/\s*(?:revolutions?|rev|turn|r|U)$")
+# The feed of a machine tool is read the same way: "0.2 mm/rev" and "0.1 mm/tooth" are lengths.
+_PER_REVOLUTION = re.compile(r"^(?P<amount>.+?)\s*/\s*(?:revolutions?|rev|turn|r|U|tooth|teeth|flute|z)$")
 _VOLUME_ALIASES = {"cc": "cm**3", "ccm": "cm**3", "cm3": "cm**3", "cm³": "cm**3", "in3": "in**3", "in³": "in**3",
                    "cu in": "in**3", "cu.in.": "in**3", "ft3": "ft**3", "l": "L", "ml": "mL"}  # fmt: skip
 
@@ -110,12 +119,13 @@ def _unit(unit: str, *, param: str | None = None):
         return get_ureg().Unit("dimensionless")
     per_revolution = _PER_REVOLUTION.match(text)
     if per_revolution:
-        volume = per_revolution["volume"].strip()
+        amount = per_revolution["amount"].strip()
         try:
-            base = get_ureg().Unit(_VOLUME_ALIASES.get(volume, volume))
+            base = get_ureg().Unit(_VOLUME_ALIASES.get(amount, amount))
         except Exception:
             base = None
-        if base is not None and base.dimensionality == get_ureg().Unit("m**3").dimensionality:
+        volume_or_length = (get_ureg().Unit("m**3").dimensionality, get_ureg().Unit("m").dimensionality)
+        if base is not None and base.dimensionality in volume_or_length:
             return base
     try:
         return get_ureg().Unit(text)
