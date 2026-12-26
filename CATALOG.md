@@ -168122,7 +168122,7 @@ Related: `mechanical/J-6601`, `mechanical/J-6602`, `mechanical/J-5201`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 
 ## mechanical/J-6701
 
@@ -168565,7 +168565,7 @@ Related: `mechanical/J-6701`, `mechanical/J-6702`, `mechanical/J-9204`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 
 ## mechanical/J-6707
 
@@ -168641,7 +168641,7 @@ Related: `mechanical/J-6703`, `mechanical/J-6704`, `mechanical/J-7505`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 
 ## mechanical/J-6708
 
@@ -168717,7 +168717,7 @@ Related: `mechanical/J-6701`, `mechanical/J-9204`, `mechanical/J-6002`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 
 ## mechanical/J-7001
 
@@ -170423,7 +170423,7 @@ Related: `mechanical/J-7402`, `mechanical/J-7403`, `mechanical/J-5201`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 
 ## mechanical/J-7402
 
@@ -170490,7 +170490,7 @@ Related: `mechanical/J-7401`, `mechanical/J-7403`, `mechanical/J-7008`
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 
 ## mechanical/J-7403
 
@@ -170572,7 +170572,7 @@ Related: `mechanical/J-7401`, `mechanical/J-5201`, `mechanical/J-5303`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 
 ## mechanical/J-7404
 
@@ -170641,7 +170641,7 @@ Related: `mechanical/J-7403`, `mechanical/J-7505`, `mechanical/J-5201`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 
 ## mechanical/J-7501
 
@@ -171007,7 +171007,7 @@ Related: `mechanical/J-7501`, `mechanical/J-7504`, `mechanical/J-7506`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 
 ## mechanical/J-7506
 
@@ -171815,7 +171815,7 @@ Related: `mechanical/J-6604`, `mechanical/J-6606`, `mechanical/J-7401`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 
 ## mechanical/J-8201
 
@@ -172403,7 +172403,7 @@ Related: `mechanical/J-8204`, `mechanical/J-8207`, `mechanical/J-8302`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 
 ## mechanical/J-8301
 
@@ -172724,7 +172724,7 @@ Related: `mechanical/J-6601`, `mechanical/J-6602`, `mechanical/J-6603`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 
 ## mechanical/J-9001
 
@@ -173474,7 +173474,7 @@ Related: `mechanical/J-6701`, `mechanical/J-6708`, `mechanical/J-6706`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 
 ## mechanical/K-1001
 

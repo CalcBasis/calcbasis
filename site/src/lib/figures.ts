@@ -7775,7 +7775,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/J-7401': {
     figure: 'timber-nail-node', title: 'Web member on a chord',
-    labels: { F: 'F', b: 'b', D: 'D', e: 'a_l' },
+    labels: { F: 'F', n: 'n' },
     caption: 'The nails pass through all members, driven in turn from both faces.',
   },
   'mechanical/J-7402': {
