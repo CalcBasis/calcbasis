@@ -1,0 +1,100 @@
+calculation: mechanical/X-6204
+cases:
+- id: X-6204-V1
+  title: Gas dryer with 99 kg/h of water
+  kind: hand_calculation
+  source: 99 kg/h · 25 L/kg = 2.475 m³/h or 2774.5 kg/h; rich strength 0.985·2774.475/2873.475.
+  inputs:
+    gas_flow: 100000 m**3/h
+    inlet_water: 1100 mg/m**3
+    outlet_water: 110 mg/m**3
+  expect:
+    no_warnings: true
+    results:
+      water_removed:
+        value: 99.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      removed_share:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      circulation:
+        value: 2.475
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      lean_flow:
+        value: 2774.475
+        unit: kg/h
+        rel_tol: 1.0e-06
+      rich_fraction:
+        value: 0.951063738
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_drop:
+        value: 0.0339362618
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6204-V2
+  title: Balance of the glycol
+  kind: cross_check
+  source: Glycol that enters equals glycol that leaves.
+  inputs:
+    gas_flow: 100000 m**3/h
+    inlet_water: 1090 mg/m**3
+    outlet_water: 100 mg/m**3
+    lean_fraction: 0.99
+    circulation_ratio: 40 L/kg
+    glycol_density: 1110 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      rich_fraction:
+        value: 0.968193833
+        unit: '1'
+        rel_tol: 1.0e-06
+      lean_flow:
+        value: 4395.6
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: X-6204-B1
+  title: Two gallons per pound
+  kind: boundary
+  source: The lower end of the usual range, 16.69 L/kg, gives no warning.
+  inputs:
+    gas_flow: 100000 m**3/h
+    inlet_water: 1100 mg/m**3
+    outlet_water: 110 mg/m**3
+    circulation_ratio: 16.69080890403866 L/kg
+  expect:
+    results:
+      circulation:
+        value: 1.65239008
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: X-6204-B2
+  title: Ten gallons per pound
+  kind: boundary
+  source: Above the usual range.
+  inputs:
+    gas_flow: 100000 m**3/h
+    inlet_water: 1100 mg/m**3
+    outlet_water: 110 mg/m**3
+    circulation_ratio: 83.5 L/kg
+  expect:
+    warnings:
+    - unusual_circulation
+    results:
+      circulation:
+        value: 8.2665
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: X-6204-R1
+  title: Dry gas wetter than the wet one
+  kind: reject
+  source: The contents are exchanged.
+  inputs:
+    gas_flow: 100000 m**3/h
+    inlet_water: 1100 mg/m**3
+    outlet_water: 1200 mg/m**3
+  expect_error: invalid_value

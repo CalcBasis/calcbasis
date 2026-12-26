@@ -1,0 +1,95 @@
+calculation: mechanical/X-1507
+cases:
+- id: X-1507-V1
+  title: River water with 25 mg/L of nitrogen at pH 8
+  kind: cross_check
+  source: The mass action law [NH3][H+]/[NH4+] = K solved for the share with scipy's brentq; molar masses from atomic weights.
+  inputs:
+    temperature: 20 degC
+    ph: 8
+    ammonia_nitrogen: 25 mg/L
+  expect:
+    no_warnings: true
+    results:
+      dissociation_constant:
+        value: 9.40095763
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_share:
+        value: 0.0382053964
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_ammonia:
+        value: 1.16134095
+        unit: mg/L
+        rel_tol: 0.0001
+      ammonium:
+        value: 30.9663255
+        unit: mg/L
+        rel_tol: 0.0001
+      partial_pressure:
+        value: 0.0908909905
+        unit: Pa
+        rel_tol: 1.0e-06
+      volatility:
+        value: 0.000546861265
+        unit: '1'
+        rel_tol: 1.0e-06
+      apparent_volatility:
+        value: 2.08930514e-05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1507-V2
+  title: Alkaline waste water, pH for 99 %
+  kind: hand_calculation
+  source: At 25 °C the constant is 9.2448; 99 % need 1.9956 more.
+  inputs:
+    temperature: 25 degC
+    ph: 11
+    ammonia_nitrogen: 1000 mg/L
+    wanted_share: 0.99
+  expect:
+    no_warnings: true
+    results:
+      dissociation_constant:
+        value: 9.2448413
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_ph:
+        value: 11.2404765
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_share:
+        value: 0.982730657
+        unit: '1'
+        rel_tol: 1.0e-06
+      partial_pressure:
+        value: 118.915198
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: X-1507-B1
+  title: pH equal to the constant
+  kind: boundary
+  source: Half of the ammonia is free.
+  inputs:
+    temperature: 0 degC
+    ph: 10.082566530014642
+    wanted_share: 0.5
+  expect:
+    results:
+      free_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_ph:
+        value: 10.0825665
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1507-R1
+  title: Hot water
+  kind: reject
+  source: The relations end at 50 °C.
+  inputs:
+    temperature: 80 degC
+    ph: 9
+  expect_error: out_of_scope

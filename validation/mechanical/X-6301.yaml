@@ -1,0 +1,178 @@
+calculation: mechanical/X-6301
+cases:
+- id: X-6301-P1
+  title: Benzene in the design guide of the U.S. Army Corps of Engineers
+  kind: published
+  source: 'Design Guide 1110-1-3, appendix D: K_L·a = 0.02679 1/s, transfer unit 1.136 m, wetted share 0.6367. The guide
+    goes on with a unit of 3.07 m, which does not follow from its own numbers, so its height of 17.13 m is not compared.'
+  inputs:
+    water_flow: 49.97432915047818 m**3/h
+    air_flow: 743.8688744442071 m**3/h
+    inlet_concentration: 0.75 mg/L
+    outlet_concentration: 0.01 mg/L
+    henry_constant: 0.232
+    column_diameter: 762 mm
+    packing_area: 157 1/m
+    packing_material: polyethylene
+    packing_size: 50.8 mm
+    gas_density: 1.2046 kg/m**3
+    gas_viscosity: 0.01773 mPa*s
+    liquid_density: 998.2 kg/m**3
+    liquid_viscosity: 1.0042 mPa*s
+    surface_tension: 72.764 mN/m
+    gas_diffusivity: 9.37e-6 m**2/s
+    liquid_diffusivity: 8.91e-10 m**2/s
+  expect:
+    no_warnings: true
+    results:
+      wetted_share:
+        value: 0.6367
+        unit: '1'
+        rel_tol: 0.001
+      overall_coefficient:
+        value: 0.02679
+        unit: 1/s
+        rel_tol: 0.003
+      transfer_unit:
+        value: 1.136
+        unit: m
+        rel_tol: 0.003
+- id: X-6301-V1
+  title: Height of the same tower
+  kind: cross_check
+  source: Transfer units integrated along the tower with scipy's quad, coefficients written a second time.
+  inputs:
+    water_flow: 49.97432915047818 m**3/h
+    air_flow: 743.8688744442071 m**3/h
+    inlet_concentration: 0.75 mg/L
+    outlet_concentration: 0.01 mg/L
+    henry_constant: 0.232
+    column_diameter: 762 mm
+    packing_area: 157 1/m
+    packing_material: polyethylene
+    packing_size: 50.8 mm
+    gas_density: 1.2046 kg/m**3
+    gas_viscosity: 0.01773 mPa*s
+    liquid_density: 998.2 kg/m**3
+    liquid_viscosity: 1.0042 mPa*s
+    surface_tension: 72.764 mN/m
+    gas_diffusivity: 9.37e-6 m**2/s
+    liquid_diffusivity: 8.91e-10 m**2/s
+    height_factor: 1.25
+  expect:
+    no_warnings: true
+    results:
+      stripping_factor:
+        value: 3.45332457
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_ratio:
+        value: 14.8850197
+        unit: '1'
+        rel_tol: 1.0e-06
+      transfer_units:
+        value: 5.60371693
+        unit: '1'
+        rel_tol: 1.0e-06
+      overall_coefficient:
+        value: 0.0267891239
+        unit: 1/s
+        rel_tol: 1.0e-06
+      liquid_share:
+        value: 0.795851028
+        unit: '1'
+        rel_tol: 1.0e-06
+      packing_height:
+        value: 7.95925353
+        unit: m
+        rel_tol: 1.0e-06
+      water_load:
+        value: 109.584
+        unit: m/h
+        rel_tol: 1.0e-06
+      air_velocity:
+        value: 0.4531
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: X-6301-B1
+  title: Stripping factor of one
+  kind: boundary
+  source: The transfer units are the ratio of the contents less one.
+  inputs:
+    water_flow: 49.97432915047818 m**3/h
+    air_flow: 215.4065911658542 m**3/h
+    inlet_concentration: 0.75 mg/L
+    outlet_concentration: 0.01 mg/L
+    henry_constant: 0.232
+    column_diameter: 762 mm
+    packing_area: 157 1/m
+    packing_material: polyethylene
+    packing_size: 50.8 mm
+    gas_density: 1.2046 kg/m**3
+    gas_viscosity: 0.01773 mPa*s
+    liquid_density: 998.2 kg/m**3
+    liquid_viscosity: 1.0042 mPa*s
+    surface_tension: 72.764 mN/m
+    gas_diffusivity: 9.37e-6 m**2/s
+    liquid_diffusivity: 8.91e-10 m**2/s
+  expect:
+    results:
+      stripping_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      transfer_units:
+        value: 74.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6301-B2
+  title: Little more than the least air
+  kind: boundary
+  source: The factor is just above the removed share of 0.98667.
+  inputs:
+    water_flow: 49.97432915047818 m**3/h
+    air_flow: 214.24605631200401 m**3/h
+    inlet_concentration: 0.75 mg/L
+    outlet_concentration: 0.01 mg/L
+    henry_constant: 0.232
+    column_diameter: 762 mm
+    packing_area: 157 1/m
+    packing_material: polyethylene
+    packing_size: 50.8 mm
+    gas_density: 1.2046 kg/m**3
+    gas_viscosity: 0.01773 mPa*s
+    liquid_density: 998.2 kg/m**3
+    liquid_viscosity: 1.0042 mPa*s
+    surface_tension: 72.764 mN/m
+    gas_diffusivity: 9.37e-6 m**2/s
+    liquid_diffusivity: 8.91e-10 m**2/s
+  expect:
+    warnings:
+    - weak
+    results:
+      transfer_units:
+        value: 94.5637399
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6301-R1
+  title: Too little air
+  kind: reject
+  source: The outlet cannot be reached with any height.
+  inputs:
+    water_flow: 49.97432915047818 m**3/h
+    air_flow: 100 m**3/h
+    inlet_concentration: 0.75 mg/L
+    outlet_concentration: 0.01 mg/L
+    henry_constant: 0.232
+    column_diameter: 762 mm
+    packing_area: 157 1/m
+    packing_material: polyethylene
+    packing_size: 50.8 mm
+    gas_density: 1.2046 kg/m**3
+    gas_viscosity: 0.01773 mPa*s
+    liquid_density: 998.2 kg/m**3
+    liquid_viscosity: 1.0042 mPa*s
+    surface_tension: 72.764 mN/m
+    gas_diffusivity: 9.37e-6 m**2/s
+    liquid_diffusivity: 8.91e-10 m**2/s
+  expect_error: out_of_scope

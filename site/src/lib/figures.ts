@@ -89,6 +89,10 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'two-pass-tray' | 'draining-tray' | 'extractive-column' | 'consistency-areas' | 'profile-shift'
+  | 'valve-rows' | 'holed-inlet-pipe' | 'vacuum-tower' | 'gravity-reflux' | 'paired-columns' | 'side-reboiler'
+  | 'decanter-columns' | 'chimney-tray' | 'packed-beds' | 'parallel-flow' | 'two-towers' | 'uneven-liquid'
+  | 'ammonia-share' | 'stepped-column' | 'glycol-contactor' | 'tray-stripper'
   | 'element-grid' | 'mixed-feed' | 'hess-triangle' | 'heater-reactor-cooler' | 'falling-equilibrium' | 'carbon-deposit' | 'saturation-curve' | 'rate-hump' | 'peak-shift' | 'rising-temperature' | 'run-length' | 'temperature-history' | 'parallel-tanks' | 'slurry-overflow' | 'tracer-dose-peak' | 'segregated-portions' | 'feed-plume' | 'diluted-bed' | 'reversible-pellet' | 'honeycomb-channels' | 'moving-bed' | 'riser-pipe' | 'bubble-phases' | 'three-limits' | 'lime-pressure' | 'aerated-column' | 'two-regimes' | 'bubble-swarm' | 'bubble-film-profile' | 'three-phase-bed' | 'reacting-drop' | 'layer-renewal' | 'disinfection-steps' | 'credited-dose' | 'lamp-pipe' | 'light-through-layer'
   | 'refrigeration-cycle' | 'heat-levels' | 'refrigerant-piston' | 'condenser-heat' | 'refrigerant-line' | 'air-source-heat-pump' | 'balance-point' | 'source-water-pump' | 'part-load-bars' | 'chiller-plant' | 'efficiency-scale' | 'ice-storage-day' | 'storage-tank-layers' | 'cold-room-heat' | 'freezing-curve' | 'cold-room-door' | 'clean-room-particles' | 'room-pressure' | 'open-cooling-system'
   | 'zone-fresh-air' | 'air-unit-pressure' | 'condensate-drain' | 'vav-box' | 'water-pipe' | 'water-loop' | 'gravity-heating' | 'parallel-loops' | 'valve-circuit' | 'make-up-water' | 'buffer-tank'
@@ -15145,6 +15149,211 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'packed-tower', title: 'Water stripped with air',
     labels: { ug: 'Q_G', B: 'Q_W', Z2: 'c_1' },
     caption: 'What the water loses leaves with the air at the top.',
+  },
+  'mechanical/X-1507': {
+    figure: 'ammonia-share', title: 'Free ammonia over the pH',
+    labels: { f: 'f' },
+    caption: 'Below pH 7 almost all of it is ammonium, above pH 11 almost all is free. Warm water shifts the curve to a lower pH.',
+  },
+  'mechanical/X-3004': {
+    figure: 'stepped-column', title: 'Column with two diameters',
+    labels: { D: 'D', Ds: 'D_s', h1: 'h', h2: 'h' },
+    caption: 'The section with the most vapour decides the diameter of a straight shell.',
+  },
+  'mechanical/X-4009': {
+    figure: 'packing-loads', title: 'Where the methods differ',
+    labels: { uF: 'u_1' },
+    caption: 'Each method puts the flooding point at another velocity, and the pressure loss with it.',
+  },
+  'mechanical/X-4101': {
+    figure: 'packed-tower', title: 'Transfer in a random packing',
+    labels: { D: 'D', ug: 'm_V', B: 'm_L' },
+    caption: 'Only the wetted part of the surface takes part in the transfer.',
+  },
+  'mechanical/X-6111': {
+    figure: 'packed-tower', title: 'Exhaust air washed with a liquid',
+    labels: { ug: 'G', B: 'L', Z1: 'y_1' },
+    caption: 'The less the vapour likes the liquid, the more liquid must be pumped.',
+  },
+  'mechanical/X-6203': {
+    figure: 'glycol-contactor', title: 'Glycol against dew point',
+    labels: { w1: 'w', W2: 't_r' },
+    caption: 'The gas leaves in contact with the lean glycol, so its strength sets the dew point.',
+  },
+  'mechanical/X-6204': {
+    figure: 'glycol-contactor', title: 'Dryer with triethylene glycol',
+    labels: { W1: 'W_1', W2: 'W_2', w1: 'w_1', w2: 'w_2' },
+    caption: 'The water that the gas loses thins the glycol.',
+  },
+  'mechanical/X-6205': {
+    figure: 'glycol-contactor', title: 'Trays of a glycol contactor',
+    labels: { W1: 'W_1', W2: 'W_2', w1: 'w' },
+    caption: 'More trays save glycol, but the lean strength limits the dryness.',
+  },
+  'mechanical/X-6301': {
+    figure: 'packed-tower', title: 'Water stripped with air',
+    labels: { D: 'D', H: 'Z', ug: 'Q_G', B: 'Q_W' },
+    caption: 'Water and air flow against each other; the height is that of a transfer unit times their number.',
+  },
+  'mechanical/X-6302': {
+    figure: 'tray-stripper', title: 'Low stripper with sieve trays',
+    labels: { c1: 'c_1', c2: 'c_2', QG: 'Q_G', pt: 'p_t' },
+    caption: 'The blower must overcome the water on all trays.',
+  },
+  'mechanical/X-6304': {
+    figure: 'packed-tower', title: 'Ammonia stripped with air',
+    labels: { ug: 'Q_G', B: 'Q_W' },
+    caption: 'Only free ammonia passes into the air, so the pH must be high all the way down.',
+  },
+  'mechanical/X-1409': {
+    figure: 'steam-still', title: 'Oil boiling with water',
+    labels: { ts: 't_3', P: 'P' },
+    caption: 'Water and hydrocarbon press together against the total pressure, so both boil below the boiling point of each.',
+  },
+  'mechanical/X-2003': {
+    figure: 'tray-column', title: 'Stages from one formula',
+    labels: { F: 'x_F', Dd: 'x_D', R: 'R', N: 'N' },
+    caption: 'Above and below the feed the stages are counted without drawing the steps.',
+  },
+  'mechanical/X-2203': {
+    figure: 'batch-still', title: 'Still without a column',
+    labels: { W0: 'z_i', xW: 'x_1', xD: 'y_1' },
+    caption: 'The light components leave first, so the still grows heavier.',
+  },
+  'mechanical/X-2302': {
+    figure: 'decanter-columns', title: 'Two columns and a decanter',
+    labels: { F: 'F', V1: 'V_1', V2: 'V_2', L1: 'L_1', L2: 'L_2', B1: 'B_1', B2: 'B_2', x1: 'x_1', x2: 'x_2' },
+    caption: 'The decanter crosses the azeotrope, and each column boils out one pure product. Drawn with the feed to the decanter.',
+  },
+  'mechanical/X-2408': {
+    figure: 'short-path', title: 'Free evaporation of two substances',
+    labels: { p: 'p_1' },
+    caption: 'Light molecules leave the film faster than heavy ones at the same pressure.',
+  },
+  'mechanical/X-4010': {
+    figure: 'packed-beds', title: 'Pressure from bed to bed',
+    labels: { P0: 'P_0', h: 'h_i', p1: 'p_1', p2: 'p_2', Pn: 'P_n', dp: 'Δ p_t' },
+    caption: 'In a vacuum column the thin gas at the top causes most of the loss.',
+  },
+  'mechanical/X-4109': {
+    figure: 'uneven-liquid', title: 'Two parts side by side',
+    labels: { a: 'a', r1: 'r_1', r2: 'r_2', f1: 'φ_1', f2: 'φ_2' },
+    caption: 'The gas from the poor part leaves with more solute, and the rich part cannot make up for it.',
+  },
+  'mechanical/X-4205': {
+    figure: 'chimney-tray', title: 'Collector with risers',
+    labels: { D: 'D', d: 'd_r', hr: 'h_r', hL: 'h_L', ug: 'u_r', QL: 'Q_L' },
+    caption: 'The liquid must stay below the top of the risers.',
+  },
+  'mechanical/X-5004': {
+    figure: 'parallel-flow', title: 'Gas and liquid run the same way',
+    labels: { G: 'G', L: 'L', y1: 'y_1', x1: 'x_1', y2: 'y_a', x2: 'x_2', N: 'N' },
+    caption: 'Both contents run towards equilibrium, so a taller bed soon brings nothing more.',
+  },
+  'mechanical/X-5006': {
+    figure: 'two-towers', title: 'Two towers in series',
+    labels: { G: 'G', N1: 'N_1', N2: 'N_2', f1: 'φ_m', f2: 'φ_s', L1: 's_1' },
+    caption: 'Fresh liquid to each tower needs no transfer pump, but leaves more solute than counterflow.',
+  },
+  'mechanical/X-5103': {
+    figure: 'two-films', title: 'Coefficient of the liquid side',
+    labels: { kl: 'k_L', d: 'δ' },
+    caption: 'Three pictures of the surface give the same coefficient with a film thickness, a contact time or a rate of renewal.',
+  },
+  'mechanical/X-2013': {
+    figure: 'tray-column', title: 'Trays against heat',
+    labels: { F: 'x_F', Dd: 'x_D', R: 'R_b', N: 'N' },
+    caption: 'More reflux saves trays but costs heat; the sum has a flat lowest point a little above the least reflux.',
+  },
+  'mechanical/X-2210': {
+    figure: 'batch-still', title: 'One batch after the other',
+    labels: { W0: 'W_0', R: 'R', V: 'V', tau: 't_D' },
+    caption: 'The time of distillation follows from the vapour that the product and its reflux need.',
+  },
+  'mechanical/X-3303': {
+    figure: 'valve-rows', title: 'Valves in shifted rows',
+    labels: { t: 't', tr: 't_r', tn: 't_n', d0: 'd_0', Aa: 'A_a' },
+    caption: 'Each valve takes an area of pitch times distance between the rows.',
+  },
+  'mechanical/X-4203': {
+    figure: 'holed-inlet-pipe', title: 'Closed pipe with holes',
+    labels: { up: 'u_p', uh: 'u_h', Dp: 'D_p', dpb: 'Δ p_b' },
+    caption: 'The velocity turns into pressure towards the closed end, so the last holes give the most gas.',
+  },
+  'mechanical/X-6009': {
+    figure: 'flash-chain', title: 'Rich solvent in flash stages',
+    labels: { m0: 'L', V1: 'G_1', V2: 'G_2', V3: 'G_3', me: 'x_L' },
+    caption: 'At each lower pressure more gas leaves the solvent; the last pressure decides how lean it gets.',
+  },
+  'mechanical/X-6109': {
+    figure: 'scrubber-loop', title: 'Scrubber with a soluble alkali',
+    labels: { G: 'm_1', A: 'm_R', W: 'm_B' },
+    caption: 'The salts leave with the bleed, which sets the strength of the solution.',
+  },
+  'mechanical/X-6306': {
+    figure: 'vacuum-tower', title: 'Two stages under vacuum',
+    labels: { QW: 'Q_W', p1: 'c_1', p2: 'c_2', Q1: 'Q_1', Q2: 'Q_2', cE: 'c_E' },
+    caption: 'The first pump takes most of the gas at a higher pressure, so the second one stays small.',
+  },
+  'mechanical/X-7005': {
+    figure: 'gravity-reflux', title: 'Reflux without a pump',
+    labels: { mR: 'm_R', h: 'h', d: 'd', dpc: 'Δ p_C' },
+    caption: 'The height makes up for the pressure loss of condenser, pipe and valve.',
+  },
+  'mechanical/X-7104': {
+    figure: 'paired-columns', title: 'Vapour of one column heats the other',
+    labels: { P1: 'P_1', P2: 'P_2', tC1: 't_C1', tR1: 't_R1', tC2: 't_C2', tR2: 't_R2', Q: 'Q' },
+    caption: 'The heat is used twice: steam goes only to the column at high pressure.',
+  },
+  'mechanical/X-7106': {
+    figure: 'side-reboiler', title: 'Heat at two levels',
+    labels: { F: 'x_F', xI: 'x_I', sQ: 's_Q', tI: 't_I', tE: 't_E' },
+    caption: 'The side reboiler takes cheaper heat; the section below it runs with less vapour. Drawn for a reboiler.',
+  },
+  'mechanical/X-7206': {
+    figure: 'tray-column', title: 'Products of a running column',
+    labels: { F: 'z_F', Dd: 'x_1' },
+    caption: 'Drawing more distillate moves both contents, and the separation factor ties them together.',
+  },
+  'mechanical/X-7302': {
+    figure: 'tray-column', title: 'Streams of a column test',
+    labels: { F: 'F', Dd: 'D' },
+    caption: 'Feed and products must fit both balances; the measured values are moved as little as possible.',
+  },
+  'mechanical/X-1210': {
+    figure: 'consistency-areas', title: 'Areas that must cancel out',
+    labels: { ap: 'A_p', an: 'A_n', g0: 'g_0', g1: 'g_1', xi: 'x_i' },
+    caption: 'The area above the axis and the one below it are equal when the data obey the equation of Gibbs and Duhem.',
+  },
+  'mechanical/X-2207': {
+    figure: 'batch-still', title: 'Total reflux with a full drum',
+    labels: { W0: 'W_0', V: 'V', D: 'H', xD: 'x_1', R: 'V' },
+    caption: 'The drum is emptied only when the column has become steady.',
+  },
+  'mechanical/X-2306': {
+    figure: 'extractive-column', title: 'Solvent enters above the feed',
+    labels: { S: 'S', F: 'F', D: 'D', R: 'R', B: 'B', NU: 'N_U', NL: 'N_L' },
+    caption: 'The solvent runs down the whole column and leaves with the heavy component.',
+  },
+  'mechanical/X-3304': {
+    figure: 'two-pass-tray', title: 'Tray with two passes, from above',
+    labels: { D: 'D', bs: 'b_s', bc: 'b_c', ls: 'l_s', lc: 'l_c', lF: 'l_F' },
+    caption: 'The liquid runs from the centre to both sides, and on the next tray back to the centre.',
+  },
+  'mechanical/X-3305': {
+    figure: 'draining-tray', title: 'Liquid runs out after a shutdown',
+    labels: { h0: 'h_0', h1: 'h_1', dh: 'd_h', A: 'A' },
+    caption: 'The speed falls with the root of the depth, so the last millimetres take long.',
+  },
+  'mechanical/X-5206': {
+    figure: 'packed-tower', title: 'Bed with caustic soda',
+    labels: { H: 'Z', B: 'u_L', ug: 'G', Z1: 'y_1', Z2: 'y_2' },
+    caption: 'The caustic soda enters at the top and is weakest where the gas is richest.',
+  },
+  'mechanical/X-7204': {
+    figure: 'profile-shift', title: 'Profiles at three draws',
+    labels: { nC: 'n_C', a: 't_M', b: 't_L', tC: 't_C' },
+    caption: 'Where the profile is steep, a small change of the draw moves the temperature most.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',

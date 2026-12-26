@@ -1,0 +1,123 @@
+calculation: mechanical/X-4205
+cases:
+- id: X-4205-V1
+  title: Column of 1.5 m with risers of 200 mm
+  kind: hand_calculation
+  source: 0.25·(1500/200)² = 14.06, so 15 risers; areas and velocity head from there.
+  inputs:
+    column_diameter: 1500 mm
+    riser_diameter: 200 mm
+    gas_flow: 8000 m**3/h
+    gas_density: 1.2 kg/m**3
+    liquid_flow: 10 m**3/h
+    riser_height: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      risers:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      riser_velocity:
+        value: 4.71570202
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 33.3567683
+        unit: Pa
+        rel_tol: 1.0e-06
+      hat_gap:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      liquid_level:
+        value: 128.610055
+        unit: mm
+        rel_tol: 1.0e-06
+      level_share:
+        value: 0.428700183
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_time:
+        value: 139.957953
+        unit: s
+        rel_tol: 1.0e-06
+- id: X-4205-V2
+  title: Larger column, much liquid
+  kind: hand_calculation
+  source: The same steps with a loss coefficient of 1.8.
+  inputs:
+    column_diameter: 2400 mm
+    riser_diameter: 150 mm
+    riser_share: 0.18
+    gas_flow: 20000 m**3/h
+    gas_density: 2 kg/m**3
+    loss_coefficient: 1.8
+    liquid_flow: 60 m**3/h
+    residence_time: 45 s
+    riser_height: 250 mm
+  expect:
+    warnings:
+    - level
+    results:
+      risers:
+        value: 47.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      riser_velocity:
+        value: 6.68893903
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 80.5354297
+        unit: Pa
+        rel_tol: 1.0e-06
+      hat_gap:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-06
+      liquid_level:
+        value: 203.068508
+        unit: mm
+        rel_tol: 1.0e-06
+      level_share:
+        value: 0.812274032
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_time:
+        value: 55.400023
+        unit: s
+        rel_tol: 1.0e-06
+- id: X-4205-B1
+  title: Whole number of risers
+  kind: boundary
+  source: 0.25·(1000/100)² is 25 exactly.
+  inputs:
+    column_diameter: 1000 mm
+    riser_diameter: 100 mm
+    gas_flow: 1000 m**3/h
+    gas_density: 1 kg/m**3
+    liquid_flow: 1 m**3/h
+    riser_height: 200 mm
+  expect:
+    results:
+      risers:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hat_gap:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: X-4205-R1
+  title: One riser nearly as wide as the column
+  kind: reject
+  source: It would cover more than 70 % of the tray.
+  inputs:
+    column_diameter: 1000 mm
+    riser_diameter: 900 mm
+    gas_flow: 1000 m**3/h
+    gas_density: 1 kg/m**3
+    liquid_flow: 1 m**3/h
+    riser_height: 200 mm
+  expect_error: out_of_scope

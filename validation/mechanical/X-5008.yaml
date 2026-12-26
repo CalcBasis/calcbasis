@@ -1,0 +1,200 @@
+calculation: mechanical/X-5008
+cases:
+- id: X-5008-V1
+  title: Natural gas and lean oil, five stages
+  kind: cross_check
+  source: Fixed point iteration of the equations written independently in numpy. A stage by stage count with the same ratios
+    (numpy) absorbs 0.0378, 0.3009, 0.9108 of the three components, so the short method is close to it.
+  inputs:
+    gas_flow: 100 kmol/h
+    solvent_flow: 60 kmol/h
+    stages: 5
+    components:
+    - fraction: 0.8
+      equilibrium_ratio: 20
+    - fraction: 0.12
+      equilibrium_ratio: 2.5
+    - fraction: 0.08
+      equilibrium_ratio: 0.6
+  expect:
+    no_warnings: true
+    results:
+      absorbed:
+        value: 13.9525109
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      outlet_gas:
+        value: 86.0474891
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      outlet_liquid:
+        value: 73.9525109
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      top_ratio:
+        value: 0.72779973
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom_ratio:
+        value: 0.762088282
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_1:
+        value: 0.0380437065
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_fraction_1:
+        value: 0.894349205
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_2:
+        value: 0.301701487
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_fraction_2:
+        value: 0.0973832268
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_3:
+        value: 0.911074566
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_fraction_3:
+        value: 0.00826756803
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5008-V2
+  title: Four components, twelve stages
+  kind: cross_check
+  source: Fixed point iteration of the equations written independently in numpy.
+  inputs:
+    gas_flow: 500 kmol/h
+    solvent_flow: 400 kmol/h
+    stages: 12
+    components:
+    - fraction: 0.7
+      equilibrium_ratio: 30
+    - fraction: 0.15
+      equilibrium_ratio: 5
+    - fraction: 0.1
+      equilibrium_ratio: 1.8
+    - fraction: 0.05
+      equilibrium_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      absorbed:
+        value: 77.6643513
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      outlet_gas:
+        value: 422.335649
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      outlet_liquid:
+        value: 477.664351
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      top_ratio:
+        value: 0.961280707
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom_ratio:
+        value: 0.968862577
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_1:
+        value: 0.0322877524
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_fraction_1:
+        value: 0.801967079
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_2:
+        value: 0.193560719
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_fraction_2:
+        value: 0.14321061
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_3:
+        value: 0.537021039
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_fraction_3:
+        value: 0.0548117312
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_4:
+        value: 0.999821283
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_fraction_4:
+        value: 1.05790851e-05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5008-B1
+  title: One stage
+  kind: boundary
+  source: One stage is a flash of gas and solvent, which has an exact solution.
+  inputs:
+    gas_flow: 100 kmol/h
+    solvent_flow: 50 kmol/h
+    stages: 1
+    components:
+    - fraction: 0.6
+      equilibrium_ratio: 8
+    - fraction: 0.4
+      equilibrium_ratio: 1.0
+  expect:
+    results:
+      absorbed:
+        value: 27.9220779
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      outlet_gas:
+        value: 72.0779221
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      outlet_liquid:
+        value: 77.9220779
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      top_ratio:
+        value: 1.08108108
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom_ratio:
+        value: 1.08108108
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_1:
+        value: 0.119047619
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_fraction_1:
+        value: 0.733333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_2:
+        value: 0.519480519
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_fraction_2:
+        value: 0.266666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5008-R1
+  title: Everything dissolves
+  kind: reject
+  source: More than 95 % would be absorbed.
+  inputs:
+    gas_flow: 100 kmol/h
+    solvent_flow: 5000 kmol/h
+    stages: 10
+    components:
+    - fraction: 1
+      equilibrium_ratio: 0.5
+  expect_error: out_of_scope

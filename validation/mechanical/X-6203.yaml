@@ -1,0 +1,129 @@
+calculation: mechanical/X-6203
+cases:
+- id: X-6203-P1
+  title: 98.97 % glycol at 38 °C
+  kind: published
+  source: 'Correlation of the paper as computed in its example: a + b·T with 23.9550366 + 0.76887996·311.15 K = 263.19 K,
+    and 269.19 K with 6 K of approach. The activity coefficient was fitted to this paper, so the case checks the way from
+    it to the dew point, not the coefficient.'
+  inputs:
+    temperature: 38 degC
+    activity_coefficient: 0.544
+    glycol_fraction: 0.9897
+  expect:
+    warnings:
+    - deep_regeneration
+    results:
+      equilibrium_dew_point:
+        value: -9.96
+        unit: degC
+        rel_tol: 0.01
+      real_dew_point:
+        value: -3.96
+        unit: degC
+        rel_tol: 0.02
+- id: X-6203-P2
+  title: 98 % glycol at 38 °C
+  kind: published
+  source: 'Correlation of the paper as computed in its example: a + b·T with 15.9124886 + 0.82334051·311.15 K = 272.09 K.
+    The activity coefficient was fitted to this paper.'
+  inputs:
+    temperature: 38 degC
+    activity_coefficient: 0.587
+    glycol_fraction: 0.98
+  expect:
+    no_warnings: true
+    results:
+      equilibrium_dew_point:
+        value: -1.06
+        unit: degC
+        rel_tol: 0.03
+- id: X-6203-V1
+  title: 95 % glycol at 45 °C
+  kind: cross_check
+  source: Vapour pressure from IAPWS-95 (iapws library).
+  inputs:
+    temperature: 45 degC
+    activity_coefficient: 0.6
+    glycol_fraction: 0.95
+    approach: 8 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      water_fraction:
+        value: 0.304941568
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_pressure:
+        value: 1.7555484
+        unit: kPa
+        rel_tol: 0.0003
+      equilibrium_dew_point:
+        value: 15.4471772
+        unit: degC
+        rel_tol: 0.001
+      real_dew_point:
+        value: 23.4471772
+        unit: degC
+        rel_tol: 0.001
+      depression:
+        value: 21.5528228
+        unit: delta_degC
+        rel_tol: 0.001
+- id: X-6203-V2
+  title: Strength for a dew point of 10 °C
+  kind: cross_check
+  source: Vapour pressure from IAPWS-95 (iapws library).
+  inputs:
+    temperature: 40 degC
+    activity_coefficient: 0.58
+    wanted_dew_point: 10 degC
+  expect:
+    no_warnings: true
+    results:
+      glycol_fraction_used:
+        value: 0.972641434
+        unit: '1'
+        rel_tol: 1.0e-05
+      equilibrium_dew_point:
+        value: 4.0
+        unit: degC
+        rel_tol: 1.0e-06
+      depression:
+        value: 30.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: X-6203-B1
+  title: No approach
+  kind: boundary
+  source: The real dew point is the one in equilibrium.
+  inputs:
+    temperature: 45 degC
+    activity_coefficient: 0.6
+    glycol_fraction: 0.95
+    approach: 0 delta_degC
+  expect:
+    results:
+      real_dew_point:
+        value: 15.4471772
+        unit: degC
+        rel_tol: 0.001
+- id: X-6203-R1
+  title: Dew point far below the range
+  kind: reject
+  source: Molecular sieves do this.
+  inputs:
+    temperature: 40 degC
+    activity_coefficient: 0.5
+    wanted_dew_point: -50 degC
+  expect_error: out_of_scope
+- id: X-6203-R2
+  title: Strength and dew point together
+  kind: reject
+  source: Only one of them may be given.
+  inputs:
+    temperature: 40 degC
+    activity_coefficient: 0.5
+    wanted_dew_point: 0 degC
+    glycol_fraction: 0.98
+  expect_error: invalid_value

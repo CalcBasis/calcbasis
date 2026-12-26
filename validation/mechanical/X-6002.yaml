@@ -1,0 +1,112 @@
+calculation: mechanical/X-6002
+cases:
+- id: X-6002-V1
+  title: MDEA with 45 % and 0.45
+  kind: hand_calculation
+  source: 1000·0.45·0.45/119.16 = 1.6994 mol/kg; 100 kmol/h need 58,844 kg/h.
+  inputs:
+    amine: MDEA
+    strength: 0.45
+    loading: 0.45
+    acid_gas_flow: 100 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      strength_low:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_high:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      loading_low:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      loading_high:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1.69933873
+        unit: mol/kg
+        rel_tol: 0.0001
+      solution_flow:
+        value: 58846.4198
+        unit: kg/h
+        rel_tol: 0.0001
+- id: X-6002-V2
+  title: DEA in the middle of its range
+  kind: hand_calculation
+  source: 0.325 and 0.49 without inputs.
+  inputs:
+    amine: DEA
+  expect:
+    no_warnings: true
+    results:
+      strength_used:
+        value: 0.325
+        unit: '1'
+        rel_tol: 1.0e-06
+      loading_used:
+        value: 0.49
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1.51469036
+        unit: mol/kg
+        rel_tol: 0.0001
+- id: X-6002-V3
+  title: Strong MEA
+  kind: hand_calculation
+  source: 30 % is above the 22 % of the source.
+  inputs:
+    amine: MEA
+    strength: 0.3
+    loading: 0.3
+  expect:
+    warnings:
+    - above_range
+    results:
+      capacity:
+        value: 1.47338092
+        unit: mol/kg
+        rel_tol: 0.0001
+- id: X-6002-B1
+  title: Upper end of DGA
+  kind: boundary
+  source: The ends belong to the range.
+  inputs:
+    amine: DGA
+    strength: 0.7
+    loading: 0.4
+  expect:
+    results:
+      capacity:
+        value: 2.66319184
+        unit: mol/kg
+        rel_tol: 0.0001
+- id: X-6002-B2
+  title: Weak solution
+  kind: boundary
+  source: Below the range the pumps and the reboiler do more than needed.
+  inputs:
+    amine: DGA
+    strength: 0.3
+    loading: 0.35
+  expect:
+    warnings:
+    - below_range
+    results:
+      capacity:
+        value: 0.998696938
+        unit: mol/kg
+        rel_tol: 0.0001
+- id: X-6002-R1
+  title: Unknown amine
+  kind: reject
+  source: The source gives no range for it.
+  inputs:
+    amine: TEA
+  expect_error: invalid_value
