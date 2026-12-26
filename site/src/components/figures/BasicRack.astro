@@ -1,0 +1,18 @@
+---
+/** Tooth profile of the basic rack. Slots: p, s, ha, hf, rf, h, c. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 270" role="img" aria-label="A straight row of teeth with the tooth depth above and below the datum line.">
+  <Defs />
+  <path d="M50 172 L58.6 172 L92.1 80 H117.9 L151.4 172 L168.6 172 L202.1 80 H227.9 L261.4 172 L278.6 172 L312.1 80 H337.9 L371.4 172 H380 V230 H50 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M30 120 H400" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  {l.p && <><path d="M105 76 V34 M215 76 V34" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="106" y1="42" x2="214" y2="42" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.s && <><line x1="188" y1="120" x2="242" y2="120" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ha && <><path d="M344 80 H416" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="408" y1="81" x2="408" y2="119" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hf && <><path d="M384 172 H416" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="408" y1="121" x2="408" y2="171" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M92 80 H12 M46 172 H12" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="20" y1="81" x2="20" y2="171" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.p} x={160} y={36} anchor="middle" /><Sym s={l.s} x={215} y={138} anchor="middle" /><Sym s={l.ha} x={414} y={106} /><Sym s={l.hf} x={414} y={152} /><Sym s={l.h} x={28} y={108} /><Sym s={l.rf} x={160} y={194} anchor="middle" /></g>
+</svg>

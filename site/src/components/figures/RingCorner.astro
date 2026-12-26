@@ -1,0 +1,19 @@
+---
+/** Corner of a bearing ring against a shaft shoulder. Slots: ra, rs, h, B, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Section of the corner between a shaft and its shoulder with the ring of a bearing.">
+  <Defs />
+  <path d="M40 236 V170 H262 A22 22 0 0 0 284 148 V96 H410 V236 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <path d="M90 60 H280 V136 L252 166 H90 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M284 96 H284" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.h && <><line x1="330" y1="97" x2="330" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M284 170 H342" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.ra && <><path d="M278 164 L306 200" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.rs && <><path d="M264 152 L232 122" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.B && <><path d="M90 56 V32 M280 56 V32" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="91" y1="40" x2="279" y2="40" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="70" y1="236" x2="70" y2="171" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.h} x={338} y={142} /><Sym s={l.ra} x={308} y={214} /><Sym s={l.rs} x={228} y={122} anchor="end" /><Sym s={l.B} x={186} y={34} anchor="middle" /><Sym s={l.d} x={78} y={214} /></g>
+</svg>

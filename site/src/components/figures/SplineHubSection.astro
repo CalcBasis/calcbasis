@@ -1,0 +1,20 @@
+---
+/** Hollow splined shaft in its hub. Slots: Dh, Dre, Dri, Doi, T, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="Section across a hollow shaft with outer teeth inside a hub with inner teeth.">
+  <Defs />
+  <circle cx="180" cy="144" r="124" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M264 144 L263.6 152.2 L275.1 162.9 L272.8 172.2 L257.6 176.1 L254.1 183.6 L260.7 197.9 L255 205.5 L239.4 203.4 L233.3 208.9 L233.9 224.7 L225.7 229.5 L212.1 221.6 L204.4 224.4 L198.9 239.1 L189.5 240.5 L180 228 L171.8 227.6 L161.1 239.1 L151.8 236.8 L147.9 221.6 L140.4 218.1 L126.1 224.7 L118.5 219 L120.6 203.4 L115.1 197.3 L99.3 197.9 L94.5 189.7 L102.4 176.1 L99.6 168.4 L84.9 162.9 L83.5 153.5 L96 144 L96.4 135.8 L84.9 125.1 L87.2 115.8 L102.4 111.9 L105.9 104.4 L99.3 90.1 L105 82.5 L120.6 84.6 L126.7 79.1 L126.1 63.3 L134.3 58.5 L147.9 66.4 L155.6 63.6 L161.1 48.9 L170.5 47.5 L180 60 L188.2 60.4 L198.9 48.9 L208.2 51.2 L212.1 66.4 L219.6 69.9 L233.9 63.3 L241.5 69 L239.4 84.6 L244.9 90.7 L260.7 90.1 L265.5 98.3 L257.6 111.9 L260.4 119.6 L275.1 125.1 L276.5 134.5 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M260 144 L259.6 151.8 L271.2 162.1 L269 171 L253.9 174.6 L250.6 181.7 L257.3 195.7 L251.9 203 L236.6 200.6 L230.8 205.8 L231.7 221.3 L223.8 226 L210.6 217.9 L203.2 220.6 L198.1 235.2 L189.1 236.6 L180 224 L172.2 223.6 L161.9 235.2 L153 233 L149.4 217.9 L142.3 214.6 L128.3 221.3 L121 215.9 L123.4 200.6 L118.2 194.8 L102.7 195.7 L98 187.8 L106.1 174.6 L103.4 167.2 L88.8 162.1 L87.4 153.1 L100 144 L100.4 136.2 L88.8 125.9 L91 117 L106.1 113.4 L109.4 106.3 L102.7 92.3 L108.1 85 L123.4 87.4 L129.2 82.2 L128.3 66.7 L136.2 62 L149.4 70.1 L156.8 67.4 L161.9 52.8 L170.9 51.4 L180 64 L187.8 64.4 L198.1 52.8 L207 55 L210.6 70.1 L217.7 73.4 L231.7 66.7 L239 72.1 L236.6 87.4 L241.8 93.2 L257.3 92.3 L262 100.2 L253.9 113.4 L256.6 120.8 L271.2 125.9 L272.6 134.9 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="180" cy="144" r="42" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  {l.T && <><path d="M140.1 96.5 A62 62 0 0 1 219.9 96.5" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Dh && <><line x1="139" y1="144" x2="221" y2="144" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Dri && <><path d="M180 47 H372 M180 241 H372" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="364" y1="48" x2="364" y2="240" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Doi && <><path d="M180 20 H420 M180 268 H420" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="412" y1="21" x2="412" y2="267" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Dh} x={180} y={162} anchor="middle" /><Sym s={l.Dri} x={370} y={150} /><Sym s={l.Doi} x={418} y={130} /></g>
+  <g class="sym load halo"><Sym s={l.T} x={180} y={122} anchor="middle" /></g>
+</svg>

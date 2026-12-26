@@ -1,0 +1,22 @@
+---
+/** Groove for a rod seal, upper half. Slots: ds, Dg, L1, s, h, p, d2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="Section of a groove above a rod. It holds an O-ring and a slide ring under it.">
+  <Defs />
+  <path d="M60 30 H400 V152 H276 V74 H164 V152 H60 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <rect x="172" y="126" width="96" height="32" fill="#4d5b61" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="224" cy="100" r="26" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="40" y="160" width="380" height="56" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M30 216 H430" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  {l.p && <><line x1="14" y1="156" x2="56" y2="156" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.L1 && <><path d="M164 70 V14 M276 70 V14" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="165" y1="22" x2="275" y2="22" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ds && <><line x1="100" y1="216" x2="100" y2="161" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Dg && <><line x1="340" y1="216" x2="340" y2="75" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><path d="M276 74 H348" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.s && <><path d="M404 152 H432 M424 160 H432" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="428" y1="132" x2="428" y2="151" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="428" y1="180" x2="428" y2="161" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.L1} x={220} y={17} anchor="middle" /><Sym s={l.ds} x={108} y={200} /><Sym s={l.Dg} x={346} y={118} /><Sym s={l.s} x={436} y={150} /></g>
+  <g class="sym load halo"><Sym s={l.p} x={28} y={146} anchor="middle" /></g>
+</svg>

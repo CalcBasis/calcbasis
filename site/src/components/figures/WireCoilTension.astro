@@ -1,0 +1,19 @@
+---
+/** Coil of spring wire and a piece of it in a pull test. Slots: d, Dr, Rm. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 230" role="img" aria-label="Left, a coil of wire. Right, a piece of the wire is pulled until it breaks.">
+  <Defs />
+  <circle cx="120" cy="115" r="62" fill="none" stroke="#14232b" stroke-width="2.4" /><circle cx="120" cy="115" r="67" fill="none" stroke="#14232b" stroke-width="2.4" /><circle cx="120" cy="115" r="72" fill="none" stroke="#14232b" stroke-width="2.4" />
+  {l.Dr && <><line x1="59" y1="115" x2="181" y2="115" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M330 60 V170" fill="none" stroke="#8fa1a9" stroke-width="10" />
+  <path d="M325 60 V170 M335 60 V170" fill="none" stroke="#14232b" stroke-width="1.6" />
+  <line x1="330" y1="56" x2="330" y2="16" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="330" y1="174" x2="330" y2="214" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.d && <><path d="M325 116 H325" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="296" y1="115" x2="324" y2="115" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="364" y1="115" x2="336" y2="115" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Dr} x={120} y={108} anchor="middle" /><Sym s={l.d} x={370} y={120} /></g>
+  <g class="sym load halo"><Sym s={l.Rm} x={342} y={38} /></g>
+</svg>

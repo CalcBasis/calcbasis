@@ -1,0 +1,25 @@
+---
+/** Bush with an oil hole and a groove, in section. Slots: d1, s, b, d2, t2, e1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Section of a bush with an oil hole at the top that leads into a groove in the bore.">
+  <Defs />
+  <rect x="80" y="50" width="240" height="34" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <rect x="80" y="176" width="240" height="34" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <rect x="192" y="48" width="16" height="30" fill="#ffffff" stroke="#14232b" stroke-width="0.1" />
+  <path d="M192 50 V72 M208 50 V72" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <path d="M130 84 V72 H270 V84" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M193 50 H207" fill="none" stroke="#ffffff" stroke-width="3" />
+  <path d="M60 130 H350" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <line x1="200" y1="20" x2="200" y2="62" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  {l.d2 && <><line x1="166" y1="40" x2="191" y2="40" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="234" y1="40" x2="209" y2="40" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><path d="M192 46 V34 M208 46 V34" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.e1 && <><path d="M130 88 V112 M270 88 V112" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="106" x2="269" y2="106" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d1 && <><line x1="100" y1="85" x2="100" y2="175" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.s && <><path d="M324 176 H368 M324 210 H368" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="360" y1="177" x2="360" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M80 214 V246 M320 214 V246" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="81" y1="238" x2="319" y2="238" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t2 && <><path d="M324 84 H400 M274 72 H400" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="392" y1="54" x2="392" y2="71" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="392" y1="102" x2="392" y2="85" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d2} x={240} y={38} /><Sym s={l.e1} x={200} y={124} anchor="middle" /><Sym s={l.d1} x={108} y={150} /><Sym s={l.s} x={366} y={198} /><Sym s={l.b} x={200} y={232} anchor="middle" /><Sym s={l.t2} x={398} y={68} /></g>
+</svg>

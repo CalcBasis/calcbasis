@@ -1,0 +1,17 @@
+---
+/** Marking on the flank of a tooth. Slots: be, hw, bc, lc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A tooth flank with a dark patch in the middle, where the mating tooth has rubbed off the paint.">
+  <Defs />
+  <path d="M70 70 H370 L360 190 H80 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M120 130 C122 100 180 92 226 92 C280 92 316 104 314 130 C314 158 270 164 222 164 C170 164 120 158 120 130 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" />
+  {l.be && <><path d="M70 66 V32 M370 66 V32" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="71" y1="40" x2="369" y2="40" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hw && <><path d="M374 70 H410 M364 190 H410" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="402" y1="71" x2="402" y2="189" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.bc && <><path d="M120 134 V216 M314 134 V216" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="210" x2="313" y2="210" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.lc && <><path d="M116 92 H46 M116 164 H46" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="54" y1="93" x2="54" y2="163" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.be} x={220} y={34} anchor="middle" /><Sym s={l.hw} x={408} y={136} /><Sym s={l.bc} x={217} y={204} anchor="middle" /><Sym s={l.lc} x={46} y={134} anchor="end" /></g>
+</svg>

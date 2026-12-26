@@ -1,0 +1,23 @@
+---
+/** Stresses on a small square and on a plane through it. Slots: sx, sy, t, th, sn, tn. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 270" role="img" aria-label="A small square with normal and shear stresses, and a plane through it at an angle.">
+  <Defs />
+  <rect x="150" y="80" width="110" height="110" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <line x1="264" y1="135" x2="320" y2="135" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="146" y1="135" x2="90" y2="135" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="205" y1="76" x2="205" y2="26" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="205" y1="194" x2="205" y2="244" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="272" y1="176" x2="272" y2="96" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="138" y1="94" x2="138" y2="174" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="164" y1="68" x2="246" y2="68" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="246" y1="202" x2="164" y2="202" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <path d="M174 190 L236 80" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  {l.th && <><path d="M205 135 L245 157.6" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M205 135 H250" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M243 135 A38 38 0 0 1 238.1 153.7" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.th} x={240} y={180} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.sx} x={326} y={141} /><Sym s={l.sy} x={213} y={32} /><Sym s={l.t} x={280} y={104} /></g>
+</svg>

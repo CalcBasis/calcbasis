@@ -10,7 +10,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
-  | 'i-section' | 'box-section' | 'column-buckling' | 'braced-column' | 'truck-hits-column' | 'floor-ties' | 'blast-on-building' | 'casting-loads' | 'formwork-pressure' | 'flood-on-wall' | 'breaking-wave' | 'river-pier-flow' | 'layered-floor' | 'slab-load-to-beams' | 'machine-on-slab' | 'earth-behind-wall' | 'strip-load-behind-wall' | 'rain-on-blocked-roof' | 'water-shakes-dam' | 'bar-held-when-heated' | 'unbalanced-machines' | 'storey-with-gravity' | 'quake-storey-forces' | 'quake-off-centre' | 'element-from-centre' | 'plan-irregular' | 'gap-between-buildings' | 'equipment-in-building' | 'equipment-anchors-quake' | 'equipment-on-foot-quake' | 'component-over-two-floors' | 'wall-anchored-to-floor' | 'building-on-isolators' | 'building-rocks-on-soil' | 'building-on-hill-quake' | 'tower-in-quake' | 'open-canopy' | 'wind-friction' | 'sharp-section-in-wind' | 'sphere-in-wind' | 'lattice-in-wind' | 'parallel-trusses-wind' | 'flag-in-wind' | 'tall-building-across-wind' | 'tower-plan-pressures' | 'mode-shape' | 'scaffold-wind' | 'pipe-rack-end-wind' | 'vertical-vessel-wind' | 'horizontal-vessel-wind' | 'air-cooler-wind' | 'pipe-rack-thermal' | 'low-building-zones' | 'cladding-zones' | 'cladding-tributary-area' | 'board-in-wind' | 'free-wall-zones' | 'round-stack-wind' | 'cylinders-in-a-row' | 'two-stacks-in-line' | 'round-bar-in-wind' | 'box-bar-in-wind' | 'plate-in-wind-twists' | 'polygon-bar-in-wind' | 'wind-on-flat-building' | 'wind-on-gable-building' | 'tall-building-in-wind' | 'wind-over-hill' | 'ground-upwind' | 'building-behind-lower-ones' | 'wall-in-strips' | 'wall-zones-plan' | 'roof-zones-plan' | 'duopitch-zones-plan' | 'hipped-zones-plan' | 'wind-on-arched-roof' | 'wind-on-dome' | 'wind-on-parapets' | 'parapet-cladding' | 'wind-off-centre' | 'wind-storey-forces' | 'snow-on-gable' | 'snow-on-gable-uneven' | 'snow-on-arch' | 'snow-arch-one-side' | 'snow-drift-at-step' | 'snow-slides-on-lower-roof' | 'snow-drift-at-projection' | 'snow-in-valley' | 'snow-part-of-beam' | 'snow-half-of-truss' | 'snow-over-eave' | 'snow-guard' | 'snow-in-deep-valley' | 'ice-on-round-member' | 'ice-on-mast' | 'snow-with-solar-panels' | 'air-line-fittings' | 'air-tube-straight' | 'vacuum-line-to-cup' | 'air-ring-main' | 'air-pressure-regulator' | 'pilot-line' | 'booster-and-tank' | 'suction-cup-pattern' | 'bernoulli-gripper' | 'air-cylinder' | 'spring-return-cylinder' | 'rodless-cylinder-load' | 'air-with-oil-brake' | 'air-muscle' | 'heater-in-oil' | 'pipe-flow-profile' | 'pump-suction-line' | 'bent-hydraulic-tube' | 'tube-between-clamps' | 'hose-with-bend' | 'hose-bows-out' | 'hose-end-fittings' | 'burst-hose' | 'oil-tank-level' | 'oil-tank-wall' | 'oil-line-wave' | 'axis-stops-beside' | 'closed-circuit-cylinder' | 'load-pulls-ahead' | 'ramp-and-swing' | 'press-prefill' | 'pump-to-cylinder' | 'load-cycle' | 'two-pistons-pascal' | 'pipe-that-stretches' | 'line-with-accumulator' | 'gas-suspension' | 'accumulator-outflow' | 'swash-plate-pump' | 'piston-on-swash-plate' | 'slipper-oil-film' | 'bent-axis-pump' | 'radial-piston-pump' | 'eccentric-screw-pump' | 'winch-drum' | 'hand-pump-lifts' | 'case-drain' | 'shaft-side-load' | 'sound-of-several-pumps' | 'gear-pump' | 'vane-pump' | 'servo-valve-cylinder' | 'three-way-valve-cylinder' | 'open-centre-valve' | 'nozzle-flapper' | 'cartridge-valve' | 'manifold-passages' | 'crossing-bores' | 'direct-relief-valve' | 'pilot-relief-valve' | 'flow-control-valve' | 'cylinders-run-apart' | 'jet-at-spool-edge' | 'spool-with-solenoid' | 'narrow-bore-flow' | 'short-hole-flow' | 'flat-gap-flow' | 'gap-around-spool' | 'oil-between-round-plates' | 'tapered-spool' | 'spool-opening' | 'spool-notches' | 'poppet-openings' | 'cylinder-pin-loads' | 'cushion-with-orifice' | 'cushion-with-gap' | 'cylinder-on-arm' | 'scissor-lift' | 'lifting-arm-pivots' | 'cylinders-in-series' | 'rod-with-thread' | 'piston-on-rod' | 'trunnion-mount' | 'rod-side-load' | 'cylinder-ports' | 'cylinder-buckles' | 'rod-pushed-off-centre' | 'stop-tube' | 'barrel-wall-stress' | 'barrel-grows' | 'head-with-flange' | 'tie-rod-cylinder' | 'head-screwed-in' | 'head-held-by-ring' | 'head-held-by-wire' | 'plunger-and-double-rod' | 'tandem-cylinder' | 'pressure-booster' | 'cylinder-friction' | 'cylinder-sinks' | 'cylinder-volumes' | 'liquid-sloshes' | 'vessel-raised' | 'vessel-lifted-level' | 'weld-offset-and-peak' | 'stress-in-shells' | 'clad-plate' | 'vessel-on-two-saddles' | 'saddle-pushed-sideways' | 'skirt-below-vessel' | 'base-ring-and-bolts' | 'cone-skirt' | 'vessel-on-legs' | 'column-in-wind' | 'vortices-behind-column' | 'strakes-on-column' | 'tray-on-beam' | 'jacket-closed-at-end' | 'jacket-around-nozzle' | 'half-pipe-on-shell' | 'jacketed-pipe-moves' | 'ribbon-wound-shell' | 'double-cone-ring' | 'threaded-end-cover' | 'split-ring-closure' | 'neighbour-openings' | 'holes-in-slanted-rows' | 'nozzle-with-reinforcement' | 'box-vessel-ribs' | 'head-and-shell-joint' | 'shell-grows' | 'cap-welded-to-shell' | 'dome-bolted-cover' | 'slanted-cone' | 'cone-cut-from-plate' | 'forged-neck-closure' | 'flange-turned-inward' | 'flat-cover-with-nozzle' | 'oval-cover' | 'plate-held-at-edges' | 'cover-with-ribs' | 'box-vessel-section' | 'stays-in-plate' | 'cylinder-wall-pressure' | 'vessel-side-view' | 'thickness-made-up' | 'head-pressed-from-plate' | 'dished-head-heights' | 'vessel-centre-of-gravity' | 'shell-joint-errors' | 'plate-is-rolled' | 'sphere-pressed-from-outside' | 'head-pressed-from-outside' | 'cylinder-pressed' | 'cone-pressed-from-outside' | 'ring-on-shell' | 'taper-between-plates' | 'floating-head-cover' | 'split-backing-ring' | 'tube-pulled-from-sheet' | 'fouled-tube-wall' | 'tube-that-vibrates' | 'sound-in-tube-bank' | 'finned-tube-bank' | 'flow-across-tubes' | 'segmental-baffle-face' | 'shell-side-streams' | 'exchanger-nozzle-losses' | 'film-on-cold-surface' | 'boiling-tube-bundle' | 'air-cooled-bundle' | 'chevron-plate' | 'offset-strip-fins' | 'plate-fin-passage' | 'annulus-of-double-pipe' | 'stirred-heated-vessel' | 'warm-tank-losses' | 'immersion-heater-legs' | 'tube-in-baffles' | 'shell-with-fixed-tubes' | 'tubesheet-under-pressure' | 'tubesheet-allowances' | 'tube-bundle-circle' | 'tube-hole-ligament' | 'baffle-gaps' | 'tie-rod-with-spacers' | 'partition-in-channel' | 'nozzle-with-impingement' | 'channel-cover-bends' | 'miter-bend-cut' | 'branch-with-pad' | 'branch-pressure-area' | 'closed-pipe-heated' | 'corroded-wall-profile' | 'wall-loss-over-years' | 'column-starts-to-flow' | 'surge-tank' | 'relief-outlet-pipe' | 'flare-heat' | 'bellows-pushes-anchors' | 'machine-nozzle-loads' | 'wind-on-pipe' | 'letdown-noise' | 'pipe-support-share' | 'pipe-shoe-slides' | 'guides-beside-bellows' | 'riser-on-supports' | 'pipe-on-saddle-angle' | 'bend-thrust-block' | 'restrained-bend-length' | 'pipe-in-soil' | 'buried-pipe-moves' | 'pipe-lifts-out' | 'pipe-pulled-underground' | 'control-valve-reducers' | 'orifice-plate-flow' | 'venturi-meter-flow' | 'gas-pipeline-pack' | 'two-phase-pipe' | 'two-phase-slope' | 'slug-hits-bend' | 'buried-warm-pipe' | 'bare-parts-of-line' | 'pipe-tee-flows' | 'system-and-pump' | 'system-curve-only' | 'equal-pumps-together' | 'duct-and-annulus' | 'tank-drains-by-pipe' | 'coiled-pipe' | 'leak-through-hole' | 'affinity-of-pump' | 'impeller-kinds' | 'pump-intake-depth' | 'bolt-head-punching' | 'long-bolted-joint' | 'bolts-pulled-and-bent' | 'clevis-pin' | 'lug-with-pin' | 'hub-flange-section' | 'column-base-moment' | 'double-fillet-tee' | 'fillets-along-and-across' | 'butt-weld-shrinks' | 'nozzle-weld-areas' | 'rounded-stress-strain' | 'tube-in-torsion' | 'bolt-holes-along-force' | 'tube-under-point-load' | 'fire-curves' | 'fire-protected-section' | 'hot-bar-elongation' | 'hot-member' | 'hot-composite-beam' | 'hot-steel-factors' | 'fire-room' | 'bowed-beam-column' | 'moment-line-shapes' | 'beam-column-forces' | 'stress-at-a-point' | 'tube-end-moments' | 'thin-web-beam-column' | 'truss-joint-moment' | 'tee-brace-end' | 'notional-loads-frame' | 'pitched-portal-sway' | 'plane-frame-nodes' | 'torsional-brace' | 'bracing-truss-from-above' | 'splice-kink-force' | 'hinge-side-support' | 'sheeting-holds-beam' | 'bracing-panel-forces' | 'girder-pair-buckling' | 'deck-overhang-bracket' | 'girder-pressed-web' | 'flange-size-change' | 'fly-brace' | 'tapered-pressed-member' | 'filled-tube-column' | 'encased-column' | 'column-load-entry' | 'girder-over-pier' | 'girder-stages' | 'curved-stud-girder' | 'deck-cast-stages' | 'deck-bars-over-pier' | 'plate-filled-wall' | 'coupling-beam-walls' | 'coupled-walls' | 'wall-element-forces' | 'missile-on-wall' | 'composite-beam-plates' | 'composite-beam-hogging' | 'composite-floor-width' | 'slab-shear-planes' | 'stud-in-rib' | 'studs-along-beam' | 'stud-row-pitch' | 'composite-force-pair' | 'composite-deck-beam' | 'wet-concrete-beam' | 'deck-slab-section' | 'deck-slab-test' | 'slab-local-load' | 'composite-beam-opening' | 'crane-stepped-column' | 'tie-with-holes' | 'tie-length' | 'part-joined-section' | 'threaded-rod' | 'sagging-rod' | 'tie-plates-member' | 'one-leg-angle-strut' | 'slender-round-column' | 'double-angle-strut' | 'short-pressed-column' | 'twisting-column' | 'effective-h-column' | 'truss-member-lengths' | 'crossed-diagonals' | 'laced-column' | 'laced-column-section' | 'battened-column' | 'lattice-beam-column' | 'leaning-columns' | 'self-loaded-column' | 'mid-braced-column' | 'driven-h-pile' | 'blast-side-column' | 'cable-strand' | 'hanging-cable' | 'stay-cable' | 'channel-section-dims' | 'i-and-channel-dims' | 'angle-section-dims' | 'tee-section-dims' | 'plate-built-section' | 'principal-axes' | 'thin-wall-torsion' | 'warping-shapes' | 'shear-centre-axes' | 'unequal-i-section' | 'cover-plated-i' | 'tapered-i-member' | 'section-kern-force' | 'bar-grating-parts' | 'painted-outline' | 'plate-parts' | 'long-beam-on-soil' | 'simple-beam-results' | 'continuous-beam-results' | 'wheels-on-span' | 'influence-line' | 'stepped-beam' | 'shear-deflection' | 'semi-rigid-beam' | 'arc-beam' | 'beam-collapse' | 'portal-collapse' | 'hinge-segment' | 'beam-seat-plate' | 'sloped-purlin' | 'box-with-overhangs' | 'tub-shear-flow' | 'flange-net-holes' | 'king-post' | 'blast-beam' | 'inclined-blast' | 'beam-chord-rotation' | 'brick-lintel' | 'runway-wheel-forces' | 'runway-girder-section' | 'surge-girder' | 'trolley-on-flange' | 'rail-clips' | 'beam-between-braces' | 'strength-over-length' | 'flange-ripple' | 'weak-axis-bending' | 'tee-in-bending' | 'bar-in-bending' | 'unsymmetrical-bending' | 'moment-quarter-points' | 'section-stress-blocks' | 'moment-with-shear' | 'two-way-bending' | 'web-shear-flow' | 'bottom-flange-support' | 'beam-brace-plan' | 'cantilever-sideways' | 'fork-beam' | 'fork-beam-tapered' | 'haunch-restraint' | 'leg-in-shear' | 'tube-in-shear' | 'i-section-shear-torsion' | 'twisted-beam' | 'flange-into-web' | 'open-stiffener-twist' | 'girder-proportions' | 'girder-cover-plate' | 'tub-stiffened-flange' | 'beam-web-opening' | 'cellular-beam' | 'corrugated-web-girder' | 'tub-pier-diaphragm' | 'tub-distortion' | 'orthotropic-deck-ribs' | 'curved-flange-cutting' | 'growing-crack' | 'blast-door-plate' | 'door-plate-stiffener' | 'fragment-on-plate' | 'gate-skin-plate' | 'wall-panel-pressure' | 'girder-local-load' | 'rail-wheel-local-load' | 'beam-opposed-forces' | 'web-sidesway' | 'beam-end-bearing' | 'flange-pulled' | 'bearing-stiffeners' | 'rigid-end-post' | 'compressed-plate-panel' | 'girder-web-panel' | 'girder-web-tension' | 'girder-web-stiffened' | 'tapered-web-panel' | 'effective-i-section' | 'hybrid-girder' | 'shear-lag-flange' | 'deck-diaphragm' | 'deck-diaphragm-perforated' | 'deck-diaphragm-cellular' | 'deck-diaphragm-fill' | 'deck-cover-plate' | 'double-skin-panel' | 'deck-edge-load' | 'stressed-skin-roof' | 'floor-diaphragm' | 'sheeting-spans' | 'purlin-overlaps' | 'sag-rods' | 'roof-purlin' | 'wall-girt' | 'purlin-under-sheet' | 'purlin-roof-anchor' | 'stud-wall-wind' | 'veneer-stud-wall' | 'box-header' | 'l-header' | 'sheathed-shear-wall' | 'shear-wall-openings' | 'strap-braced-wall' | 'strap-wall-column' | 'strap-end-connection' | 'strap-wall-anchor' | 'joist-floor-comfort' | 'sway-frame-load' | 'bolted-moment-frame' | 'truss-web-eccentric' | 'thin-gusset-plate' | 'coped-heel' | 'effective-lipped-channel' | 'thin-column' | 'thin-beam-sideways' | 'web-crippling' | 'web-crippling-hole' | 'thin-web-shear' | 'sheet-screw' | 'sheet-to-wood' | 'sheet-over-insulation' | 'sheet-bolt-pattern' | 'staggered-tear' | 'arc-spot-weld' | 'deck-side-lap' | 'thin-sheet-welds' | 'bent-corner' | 'flange-curling' | 'thin-tube' | 'stud-in-track' | 'joist-bearing-stiffener' | 'built-up-i' | 'brace-forces' | 'lipped-channel-section' | 'distortional-buckling' | 'thin-section-modes' | 'holed-member-modes' | 'effective-width-inner' | 'effective-width-gradient' | 'effective-width-outer' | 'effective-width-hole' | 'flange-lip-spring' | 'intermediate-stiffener' | 'stiffened-flange' | 'stiffened-lipped-flange' | 'trapezoidal-flange' | 'eyebar' | 'chord-gusset-splice' | 'gusset-shear-plane' | 'elastomeric-bearing' | 'pot-bearing' | 'spherical-bearing' | 'disc-bearing' | 'bearing-anchor-rods' | 'bridge-bolted-joint' | 'flange-web-weld' | 'crack-splice-plates' | 'connection-angle-bend' | 'double-nut-base' | 'lost-column-joint' | 'double-tee-joint' | 'slotted-web-joint' | 'cast-bracket-joint' | 'flange-holes-hinge' | 'semi-rigid-joint' | 'flange-angle-joint' | 'hole-fatigue' | 'gusset-fold' | 'strut-splice' | 'beam-splice' | 'column-splice-storey' | 'partial-weld-splice' | 'seated-beam' | 'base-shear' | 'shear-lug' | 'base-rotation' | 'embedded-base' | 'roller-bearing' | 'cube-stresses' | 'plate-net-bending' | 'ribbed-tube-flange' | 'tube-end-plate' | 'plate-on-hss' | 'tube-k-joint' | 'tube-t-joint' | 'moment-rotation' | 'joint-springs' | 'panel-zone' | 'column-flange-force' | 'flange-couple' | 'bolted-flange-plates' | 'welded-moment-joint' | 'extended-end-plate' | 'dog-bone' | 'frame-end-plate' | 'haunched-joint' | 'uniform-force' | 'whitmore-section' | 'truss-gusset' | 'shear-lag' | 'floor-frame-steel' | 'floor-bay-beams' | 'beam-lateral-braces' | 'truss-sag' | 'masonry-triangle' | 'silo-wall-pressure' | 'pipe-rack-loads' | 'stepped-bent-crane' | 'tapered-frame' | 'tapered-member' | 'frame-member-tolerances' | 'tower-sway-accel' | 'falsework-overturning' | 'joint-restrainers' | 'column-steel-jacket' | 'ductile-end-frame' | 'crack-stop-hole' | 'buried-steel-pipe' | 'high-mast' | 'tunnel-rib' | 'blast-frame' | 'open-web-joist' | 'building-ties' | 'guide-rail' | 'utility-pole' | 'miter-gate' | 'cantilever-column' | 'bridge-wind-section' | 'girder-bridge-section' | 'truck-on-span' | 'bridge-wind' | 'curved-girders-plan' | 'truck-in-curve' | 'curved-single-girder' | 'tub-girder-lateral' | 'cross-frame' | 'curved-girder-lift' | 'bearing-movement' | 'deck-joint' | 'skewed-support' | 'damaged-member' | 'vee-heat' | 'jacked-column' | 'flange-jacking' | 'falsework-beam' | 'steel-post-section' | 'chevron-beam' | 'ebf-link' | 'steel-plate-wall' | 'truss-moment-frame' | 'buckling-restrained-brace' | 'beam-end-hinges' | 'strong-column-joint' | 'lead-rubber-bearing' | 'friction-pendulum' | 'temperature-block' | 'beam-deflection-parts' | 'gable-drift' | 'ponding-roof' | 'truss-panels' | 'brace-eccentricity' | 'vierendeel-girder' | 'space-grid' | 'portal-moments' | 'substitute-frame' | 'portal-method' | 'linked-columns' | 'storey-racking' | 'floor-plate-panel' | 'industrial-stairs' | 'fixed-ladder' | 'steel-platform' | 'lifting-spreader' | 'pinned-plate' | 'two-leg-sling' | 'lift-points-plan' | 'beam-two-slings' | 'steel-stack' | 'lattice-tower-panel' | 'vortex-shedding' | 'equipment-legs' | 'sign-on-post' | 'solar-table' | 'scaffold-upright' | 'pallet-rack-sway' | 'suspension-cable' | 'section-tolerances' | 'bent-member' | 'guyed-column' | 'transport-size' | 'frame-end-column' | 'holed-flange' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
+  | 'i-section' | 'box-section' | 'column-buckling' | 'braced-column' | 'bearing-boundary' | 'internal-clearance' | 'taper-bearing-boundary' | 'adapter-sleeve' | 'plummer-block' | 'ring-corner' | 'bearing-tilt-loads' | 'slewing-ring' | 'rope-over-sheave' | 'rope-section' | 'rope-sling' | 'rope-thimble' | 'lip-seal-seat' | 'rod-seal-groove' | 'relief-groove' | 'stepped-shaft-notch' | 'crank-throw' | 'gear-shaft-check' | 'propeller-shaft' | 'key-seat' | 'spline-hub-section' | 'spiral-pin' | 'e-clip' | 'wire-coil-tension' | 'spring-lean' | 'plain-part-tolerances' | 'shape-tolerances' | 'casting-allowances' | 'vector-loop' | 'forging-allowances' | 'cone-dimensions' | 'thread-ends' | 'press-fit-bending' | 'screw-travel' | 'trapezoidal-thread' | 'buttress-thread' | 'stress-element-plane' | 'notched-bar' | 'notch-stress-depth' | 'tilting-pad-bearing' | 'sector-pads' | 'tilting-sector-pads' | 'bush-oil-groove' | 'hydrostatic-journal' | 'wrapped-bush' | 'flanged-bush' | 'half-shell' | 'bevel-gear-width' | 'accessory-belt' | 'ribbed-pulley-grooves' | 'conveyor-chain' | 'diaphragm-coupling' | 'globoid-cam' | 'face-gear' | 'globoid-worm' | 'basic-rack' | 'gear-axes-parallel' | 'elliptical-gears' | 'contact-marking' | 'gear-pair-load' | 'pinion-off-centre' | 'shared-tooth-force' | 'hardness-below-flank' | 'truck-hits-column' | 'floor-ties' | 'blast-on-building' | 'casting-loads' | 'formwork-pressure' | 'flood-on-wall' | 'breaking-wave' | 'river-pier-flow' | 'layered-floor' | 'slab-load-to-beams' | 'machine-on-slab' | 'earth-behind-wall' | 'strip-load-behind-wall' | 'rain-on-blocked-roof' | 'water-shakes-dam' | 'bar-held-when-heated' | 'unbalanced-machines' | 'storey-with-gravity' | 'quake-storey-forces' | 'quake-off-centre' | 'element-from-centre' | 'plan-irregular' | 'gap-between-buildings' | 'equipment-in-building' | 'equipment-anchors-quake' | 'equipment-on-foot-quake' | 'component-over-two-floors' | 'wall-anchored-to-floor' | 'building-on-isolators' | 'building-rocks-on-soil' | 'building-on-hill-quake' | 'tower-in-quake' | 'open-canopy' | 'wind-friction' | 'sharp-section-in-wind' | 'sphere-in-wind' | 'lattice-in-wind' | 'parallel-trusses-wind' | 'flag-in-wind' | 'tall-building-across-wind' | 'tower-plan-pressures' | 'mode-shape' | 'scaffold-wind' | 'pipe-rack-end-wind' | 'vertical-vessel-wind' | 'horizontal-vessel-wind' | 'air-cooler-wind' | 'pipe-rack-thermal' | 'low-building-zones' | 'cladding-zones' | 'cladding-tributary-area' | 'board-in-wind' | 'free-wall-zones' | 'round-stack-wind' | 'cylinders-in-a-row' | 'two-stacks-in-line' | 'round-bar-in-wind' | 'box-bar-in-wind' | 'plate-in-wind-twists' | 'polygon-bar-in-wind' | 'wind-on-flat-building' | 'wind-on-gable-building' | 'tall-building-in-wind' | 'wind-over-hill' | 'ground-upwind' | 'building-behind-lower-ones' | 'wall-in-strips' | 'wall-zones-plan' | 'roof-zones-plan' | 'duopitch-zones-plan' | 'hipped-zones-plan' | 'wind-on-arched-roof' | 'wind-on-dome' | 'wind-on-parapets' | 'parapet-cladding' | 'wind-off-centre' | 'wind-storey-forces' | 'snow-on-gable' | 'snow-on-gable-uneven' | 'snow-on-arch' | 'snow-arch-one-side' | 'snow-drift-at-step' | 'snow-slides-on-lower-roof' | 'snow-drift-at-projection' | 'snow-in-valley' | 'snow-part-of-beam' | 'snow-half-of-truss' | 'snow-over-eave' | 'snow-guard' | 'snow-in-deep-valley' | 'ice-on-round-member' | 'ice-on-mast' | 'snow-with-solar-panels' | 'air-line-fittings' | 'air-tube-straight' | 'vacuum-line-to-cup' | 'air-ring-main' | 'air-pressure-regulator' | 'pilot-line' | 'booster-and-tank' | 'suction-cup-pattern' | 'bernoulli-gripper' | 'air-cylinder' | 'spring-return-cylinder' | 'rodless-cylinder-load' | 'air-with-oil-brake' | 'air-muscle' | 'heater-in-oil' | 'pipe-flow-profile' | 'pump-suction-line' | 'bent-hydraulic-tube' | 'tube-between-clamps' | 'hose-with-bend' | 'hose-bows-out' | 'hose-end-fittings' | 'burst-hose' | 'oil-tank-level' | 'oil-tank-wall' | 'oil-line-wave' | 'axis-stops-beside' | 'closed-circuit-cylinder' | 'load-pulls-ahead' | 'ramp-and-swing' | 'press-prefill' | 'pump-to-cylinder' | 'load-cycle' | 'two-pistons-pascal' | 'pipe-that-stretches' | 'line-with-accumulator' | 'gas-suspension' | 'accumulator-outflow' | 'swash-plate-pump' | 'piston-on-swash-plate' | 'slipper-oil-film' | 'bent-axis-pump' | 'radial-piston-pump' | 'eccentric-screw-pump' | 'winch-drum' | 'hand-pump-lifts' | 'case-drain' | 'shaft-side-load' | 'sound-of-several-pumps' | 'gear-pump' | 'vane-pump' | 'servo-valve-cylinder' | 'three-way-valve-cylinder' | 'open-centre-valve' | 'nozzle-flapper' | 'cartridge-valve' | 'manifold-passages' | 'crossing-bores' | 'direct-relief-valve' | 'pilot-relief-valve' | 'flow-control-valve' | 'cylinders-run-apart' | 'jet-at-spool-edge' | 'spool-with-solenoid' | 'narrow-bore-flow' | 'short-hole-flow' | 'flat-gap-flow' | 'gap-around-spool' | 'oil-between-round-plates' | 'tapered-spool' | 'spool-opening' | 'spool-notches' | 'poppet-openings' | 'cylinder-pin-loads' | 'cushion-with-orifice' | 'cushion-with-gap' | 'cylinder-on-arm' | 'scissor-lift' | 'lifting-arm-pivots' | 'cylinders-in-series' | 'rod-with-thread' | 'piston-on-rod' | 'trunnion-mount' | 'rod-side-load' | 'cylinder-ports' | 'cylinder-buckles' | 'rod-pushed-off-centre' | 'stop-tube' | 'barrel-wall-stress' | 'barrel-grows' | 'head-with-flange' | 'tie-rod-cylinder' | 'head-screwed-in' | 'head-held-by-ring' | 'head-held-by-wire' | 'plunger-and-double-rod' | 'tandem-cylinder' | 'pressure-booster' | 'cylinder-friction' | 'cylinder-sinks' | 'cylinder-volumes' | 'liquid-sloshes' | 'vessel-raised' | 'vessel-lifted-level' | 'weld-offset-and-peak' | 'stress-in-shells' | 'clad-plate' | 'vessel-on-two-saddles' | 'saddle-pushed-sideways' | 'skirt-below-vessel' | 'base-ring-and-bolts' | 'cone-skirt' | 'vessel-on-legs' | 'column-in-wind' | 'vortices-behind-column' | 'strakes-on-column' | 'tray-on-beam' | 'jacket-closed-at-end' | 'jacket-around-nozzle' | 'half-pipe-on-shell' | 'jacketed-pipe-moves' | 'ribbon-wound-shell' | 'double-cone-ring' | 'threaded-end-cover' | 'split-ring-closure' | 'neighbour-openings' | 'holes-in-slanted-rows' | 'nozzle-with-reinforcement' | 'box-vessel-ribs' | 'head-and-shell-joint' | 'shell-grows' | 'cap-welded-to-shell' | 'dome-bolted-cover' | 'slanted-cone' | 'cone-cut-from-plate' | 'forged-neck-closure' | 'flange-turned-inward' | 'flat-cover-with-nozzle' | 'oval-cover' | 'plate-held-at-edges' | 'cover-with-ribs' | 'box-vessel-section' | 'stays-in-plate' | 'cylinder-wall-pressure' | 'vessel-side-view' | 'thickness-made-up' | 'head-pressed-from-plate' | 'dished-head-heights' | 'vessel-centre-of-gravity' | 'shell-joint-errors' | 'plate-is-rolled' | 'sphere-pressed-from-outside' | 'head-pressed-from-outside' | 'cylinder-pressed' | 'cone-pressed-from-outside' | 'ring-on-shell' | 'taper-between-plates' | 'floating-head-cover' | 'split-backing-ring' | 'tube-pulled-from-sheet' | 'fouled-tube-wall' | 'tube-that-vibrates' | 'sound-in-tube-bank' | 'finned-tube-bank' | 'flow-across-tubes' | 'segmental-baffle-face' | 'shell-side-streams' | 'exchanger-nozzle-losses' | 'film-on-cold-surface' | 'boiling-tube-bundle' | 'air-cooled-bundle' | 'chevron-plate' | 'offset-strip-fins' | 'plate-fin-passage' | 'annulus-of-double-pipe' | 'stirred-heated-vessel' | 'warm-tank-losses' | 'immersion-heater-legs' | 'tube-in-baffles' | 'shell-with-fixed-tubes' | 'tubesheet-under-pressure' | 'tubesheet-allowances' | 'tube-bundle-circle' | 'tube-hole-ligament' | 'baffle-gaps' | 'tie-rod-with-spacers' | 'partition-in-channel' | 'nozzle-with-impingement' | 'channel-cover-bends' | 'miter-bend-cut' | 'branch-with-pad' | 'branch-pressure-area' | 'closed-pipe-heated' | 'corroded-wall-profile' | 'wall-loss-over-years' | 'column-starts-to-flow' | 'surge-tank' | 'relief-outlet-pipe' | 'flare-heat' | 'bellows-pushes-anchors' | 'machine-nozzle-loads' | 'wind-on-pipe' | 'letdown-noise' | 'pipe-support-share' | 'pipe-shoe-slides' | 'guides-beside-bellows' | 'riser-on-supports' | 'pipe-on-saddle-angle' | 'bend-thrust-block' | 'restrained-bend-length' | 'pipe-in-soil' | 'buried-pipe-moves' | 'pipe-lifts-out' | 'pipe-pulled-underground' | 'control-valve-reducers' | 'orifice-plate-flow' | 'venturi-meter-flow' | 'gas-pipeline-pack' | 'two-phase-pipe' | 'two-phase-slope' | 'slug-hits-bend' | 'buried-warm-pipe' | 'bare-parts-of-line' | 'pipe-tee-flows' | 'system-and-pump' | 'system-curve-only' | 'equal-pumps-together' | 'duct-and-annulus' | 'tank-drains-by-pipe' | 'coiled-pipe' | 'leak-through-hole' | 'affinity-of-pump' | 'impeller-kinds' | 'pump-intake-depth' | 'bolt-head-punching' | 'long-bolted-joint' | 'bolts-pulled-and-bent' | 'clevis-pin' | 'lug-with-pin' | 'hub-flange-section' | 'column-base-moment' | 'double-fillet-tee' | 'fillets-along-and-across' | 'butt-weld-shrinks' | 'nozzle-weld-areas' | 'rounded-stress-strain' | 'tube-in-torsion' | 'bolt-holes-along-force' | 'tube-under-point-load' | 'fire-curves' | 'fire-protected-section' | 'hot-bar-elongation' | 'hot-member' | 'hot-composite-beam' | 'hot-steel-factors' | 'fire-room' | 'bowed-beam-column' | 'moment-line-shapes' | 'beam-column-forces' | 'stress-at-a-point' | 'tube-end-moments' | 'thin-web-beam-column' | 'truss-joint-moment' | 'tee-brace-end' | 'notional-loads-frame' | 'pitched-portal-sway' | 'plane-frame-nodes' | 'torsional-brace' | 'bracing-truss-from-above' | 'splice-kink-force' | 'hinge-side-support' | 'sheeting-holds-beam' | 'bracing-panel-forces' | 'girder-pair-buckling' | 'deck-overhang-bracket' | 'girder-pressed-web' | 'flange-size-change' | 'fly-brace' | 'tapered-pressed-member' | 'filled-tube-column' | 'encased-column' | 'column-load-entry' | 'girder-over-pier' | 'girder-stages' | 'curved-stud-girder' | 'deck-cast-stages' | 'deck-bars-over-pier' | 'plate-filled-wall' | 'coupling-beam-walls' | 'coupled-walls' | 'wall-element-forces' | 'missile-on-wall' | 'composite-beam-plates' | 'composite-beam-hogging' | 'composite-floor-width' | 'slab-shear-planes' | 'stud-in-rib' | 'studs-along-beam' | 'stud-row-pitch' | 'composite-force-pair' | 'composite-deck-beam' | 'wet-concrete-beam' | 'deck-slab-section' | 'deck-slab-test' | 'slab-local-load' | 'composite-beam-opening' | 'crane-stepped-column' | 'tie-with-holes' | 'tie-length' | 'part-joined-section' | 'threaded-rod' | 'sagging-rod' | 'tie-plates-member' | 'one-leg-angle-strut' | 'slender-round-column' | 'double-angle-strut' | 'short-pressed-column' | 'twisting-column' | 'effective-h-column' | 'truss-member-lengths' | 'crossed-diagonals' | 'laced-column' | 'laced-column-section' | 'battened-column' | 'lattice-beam-column' | 'leaning-columns' | 'self-loaded-column' | 'mid-braced-column' | 'driven-h-pile' | 'blast-side-column' | 'cable-strand' | 'hanging-cable' | 'stay-cable' | 'channel-section-dims' | 'i-and-channel-dims' | 'angle-section-dims' | 'tee-section-dims' | 'plate-built-section' | 'principal-axes' | 'thin-wall-torsion' | 'warping-shapes' | 'shear-centre-axes' | 'unequal-i-section' | 'cover-plated-i' | 'tapered-i-member' | 'section-kern-force' | 'bar-grating-parts' | 'painted-outline' | 'plate-parts' | 'long-beam-on-soil' | 'simple-beam-results' | 'continuous-beam-results' | 'wheels-on-span' | 'influence-line' | 'stepped-beam' | 'shear-deflection' | 'semi-rigid-beam' | 'arc-beam' | 'beam-collapse' | 'portal-collapse' | 'hinge-segment' | 'beam-seat-plate' | 'sloped-purlin' | 'box-with-overhangs' | 'tub-shear-flow' | 'flange-net-holes' | 'king-post' | 'blast-beam' | 'inclined-blast' | 'beam-chord-rotation' | 'brick-lintel' | 'runway-wheel-forces' | 'runway-girder-section' | 'surge-girder' | 'trolley-on-flange' | 'rail-clips' | 'beam-between-braces' | 'strength-over-length' | 'flange-ripple' | 'weak-axis-bending' | 'tee-in-bending' | 'bar-in-bending' | 'unsymmetrical-bending' | 'moment-quarter-points' | 'section-stress-blocks' | 'moment-with-shear' | 'two-way-bending' | 'web-shear-flow' | 'bottom-flange-support' | 'beam-brace-plan' | 'cantilever-sideways' | 'fork-beam' | 'fork-beam-tapered' | 'haunch-restraint' | 'leg-in-shear' | 'tube-in-shear' | 'i-section-shear-torsion' | 'twisted-beam' | 'flange-into-web' | 'open-stiffener-twist' | 'girder-proportions' | 'girder-cover-plate' | 'tub-stiffened-flange' | 'beam-web-opening' | 'cellular-beam' | 'corrugated-web-girder' | 'tub-pier-diaphragm' | 'tub-distortion' | 'orthotropic-deck-ribs' | 'curved-flange-cutting' | 'growing-crack' | 'blast-door-plate' | 'door-plate-stiffener' | 'fragment-on-plate' | 'gate-skin-plate' | 'wall-panel-pressure' | 'girder-local-load' | 'rail-wheel-local-load' | 'beam-opposed-forces' | 'web-sidesway' | 'beam-end-bearing' | 'flange-pulled' | 'bearing-stiffeners' | 'rigid-end-post' | 'compressed-plate-panel' | 'girder-web-panel' | 'girder-web-tension' | 'girder-web-stiffened' | 'tapered-web-panel' | 'effective-i-section' | 'hybrid-girder' | 'shear-lag-flange' | 'deck-diaphragm' | 'deck-diaphragm-perforated' | 'deck-diaphragm-cellular' | 'deck-diaphragm-fill' | 'deck-cover-plate' | 'double-skin-panel' | 'deck-edge-load' | 'stressed-skin-roof' | 'floor-diaphragm' | 'sheeting-spans' | 'purlin-overlaps' | 'sag-rods' | 'roof-purlin' | 'wall-girt' | 'purlin-under-sheet' | 'purlin-roof-anchor' | 'stud-wall-wind' | 'veneer-stud-wall' | 'box-header' | 'l-header' | 'sheathed-shear-wall' | 'shear-wall-openings' | 'strap-braced-wall' | 'strap-wall-column' | 'strap-end-connection' | 'strap-wall-anchor' | 'joist-floor-comfort' | 'sway-frame-load' | 'bolted-moment-frame' | 'truss-web-eccentric' | 'thin-gusset-plate' | 'coped-heel' | 'effective-lipped-channel' | 'thin-column' | 'thin-beam-sideways' | 'web-crippling' | 'web-crippling-hole' | 'thin-web-shear' | 'sheet-screw' | 'sheet-to-wood' | 'sheet-over-insulation' | 'sheet-bolt-pattern' | 'staggered-tear' | 'arc-spot-weld' | 'deck-side-lap' | 'thin-sheet-welds' | 'bent-corner' | 'flange-curling' | 'thin-tube' | 'stud-in-track' | 'joist-bearing-stiffener' | 'built-up-i' | 'brace-forces' | 'lipped-channel-section' | 'distortional-buckling' | 'thin-section-modes' | 'holed-member-modes' | 'effective-width-inner' | 'effective-width-gradient' | 'effective-width-outer' | 'effective-width-hole' | 'flange-lip-spring' | 'intermediate-stiffener' | 'stiffened-flange' | 'stiffened-lipped-flange' | 'trapezoidal-flange' | 'eyebar' | 'chord-gusset-splice' | 'gusset-shear-plane' | 'elastomeric-bearing' | 'pot-bearing' | 'spherical-bearing' | 'disc-bearing' | 'bearing-anchor-rods' | 'bridge-bolted-joint' | 'flange-web-weld' | 'crack-splice-plates' | 'connection-angle-bend' | 'double-nut-base' | 'lost-column-joint' | 'double-tee-joint' | 'slotted-web-joint' | 'cast-bracket-joint' | 'flange-holes-hinge' | 'semi-rigid-joint' | 'flange-angle-joint' | 'hole-fatigue' | 'gusset-fold' | 'strut-splice' | 'beam-splice' | 'column-splice-storey' | 'partial-weld-splice' | 'seated-beam' | 'base-shear' | 'shear-lug' | 'base-rotation' | 'embedded-base' | 'roller-bearing' | 'cube-stresses' | 'plate-net-bending' | 'ribbed-tube-flange' | 'tube-end-plate' | 'plate-on-hss' | 'tube-k-joint' | 'tube-t-joint' | 'moment-rotation' | 'joint-springs' | 'panel-zone' | 'column-flange-force' | 'flange-couple' | 'bolted-flange-plates' | 'welded-moment-joint' | 'extended-end-plate' | 'dog-bone' | 'frame-end-plate' | 'haunched-joint' | 'uniform-force' | 'whitmore-section' | 'truss-gusset' | 'shear-lag' | 'floor-frame-steel' | 'floor-bay-beams' | 'beam-lateral-braces' | 'truss-sag' | 'masonry-triangle' | 'silo-wall-pressure' | 'pipe-rack-loads' | 'stepped-bent-crane' | 'tapered-frame' | 'tapered-member' | 'frame-member-tolerances' | 'tower-sway-accel' | 'falsework-overturning' | 'joint-restrainers' | 'column-steel-jacket' | 'ductile-end-frame' | 'crack-stop-hole' | 'buried-steel-pipe' | 'high-mast' | 'tunnel-rib' | 'blast-frame' | 'open-web-joist' | 'building-ties' | 'guide-rail' | 'utility-pole' | 'miter-gate' | 'cantilever-column' | 'bridge-wind-section' | 'girder-bridge-section' | 'truck-on-span' | 'bridge-wind' | 'curved-girders-plan' | 'truck-in-curve' | 'curved-single-girder' | 'tub-girder-lateral' | 'cross-frame' | 'curved-girder-lift' | 'bearing-movement' | 'deck-joint' | 'skewed-support' | 'damaged-member' | 'vee-heat' | 'jacked-column' | 'flange-jacking' | 'falsework-beam' | 'steel-post-section' | 'chevron-beam' | 'ebf-link' | 'steel-plate-wall' | 'truss-moment-frame' | 'buckling-restrained-brace' | 'beam-end-hinges' | 'strong-column-joint' | 'lead-rubber-bearing' | 'friction-pendulum' | 'temperature-block' | 'beam-deflection-parts' | 'gable-drift' | 'ponding-roof' | 'truss-panels' | 'brace-eccentricity' | 'vierendeel-girder' | 'space-grid' | 'portal-moments' | 'substitute-frame' | 'portal-method' | 'linked-columns' | 'storey-racking' | 'floor-plate-panel' | 'industrial-stairs' | 'fixed-ladder' | 'steel-platform' | 'lifting-spreader' | 'pinned-plate' | 'two-leg-sling' | 'lift-points-plan' | 'beam-two-slings' | 'steel-stack' | 'lattice-tower-panel' | 'vortex-shedding' | 'equipment-legs' | 'sign-on-post' | 'solar-table' | 'scaffold-upright' | 'pallet-rack-sway' | 'suspension-cable' | 'section-tolerances' | 'bent-member' | 'guyed-column' | 'transport-size' | 'frame-end-column' | 'holed-flange' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
   | 'con-storey-shortening' | 'con-span-bars' | 'con-equivalent-column' | 'con-chord-floor' | 'con-boundary-wall' | 'con-joint-pull' | 'con-standard-hooks' | 'con-tension-area' | 'con-weak-floor' | 'con-fibre-crack' | 'con-fibre-cube' | 'con-load-test' | 'con-old-storey' | 'con-shear-keys' | 'con-sleeve-row' | 'con-tendon-column' | 'con-tendon-joint' | 'con-rocking-joint' | 'con-tower-section' | 'con-warm-wall' | 'con-pipe-rack' | 'con-dome-load' | 'con-external-tee' | 'con-mesh-lap' | 'con-flat-moments' | 'con-flat-frame' | 'con-load-width' | 'con-stud-rings' | 'con-twist-strip' | 'con-long-building' | 'con-prestress-end' | 'con-cut-bars' | 'con-headed-bar' | 'con-age-steps' | 'con-facade-panel' | 'con-box-frame' | 'con-core-batch' | 'con-void-slab' | 'con-tube-panel' | 'con-tube-bending' | 'con-void-panel' | 'con-shaped-column' | 'con-shaped-shear' | 'con-shaped-kinds' | 'con-shaped-joint' | 'con-silo-wall' | 'con-cone-hopper' | 'con-silo' | 'con-dome' | 'con-ribbed-shell' | 'con-ring-columns' | 'con-lost-column' | 'con-removed-column' | 'con-wall-brace' | 'con-jacketed-beam' | 'con-angle-column' | 'con-glued-bar' | 'con-external-tendon' | 'con-wrapped-column' | 'con-top-sway' | 'con-performance' | 'con-tower-tips' | 'con-shored-floors' | 'con-storey-frame' | 'con-frame-drift' | 'con-yield-fan' | 'con-hillerborg-strips' | 'con-stepped-bent' | 'con-hollow-core' | 'con-ribbed-slab' | 'con-fire-zones' | 'con-fire-moments' | 'con-near-load' | 'con-beam-cross' | 'con-crack-points' | 'con-bar-ends' | 'con-fatigue-curve' | 'con-head-punching' | 'con-braced-building' | 'con-half-joint' | 'con-strut-tie-beam' | 'con-staggered-laps' | 'con-bar-bend' | 'con-bearing-length' | 'con-tee-fatigue' | 'con-stair-beams' | 'con-folded-stair' | 'con-slab-opening' | 'con-floor-shares' | 'con-i-column' | 'con-lap-bundle' | 'con-bent-anchors' | 'con-batch-tension' | 'con-curved-tendon' | 'con-least-steel' | 'con-web-stress' | 'con-transfer-floor' | 'con-floor-beam' | 'con-transfer-column' | 'con-short-legs' | 'con-coupled-walls' | 'con-flat-slab-walls' | 'con-core-frame' | 'con-transfer-beam' | 'con-transfer-ratio' | 'con-flat-beam-joint' | 'con-hidden-beam' | 'con-cantilever-bars' | 'con-bar-cut-off' | 'con-deep-mesh' | 'con-deep-hangers' | 'con-flat-beam' | 'con-canopy-beam' | 'con-edge-top-bars' | 'con-web-bars' | 'con-two-way-shear' | 'con-wall-bending' | 'con-lowered-moments' | 'con-diagonal-bars' | 'con-wall-hole' | 'con-falling-curve' | 'con-confined-core' | 'con-strain-parts' | 'con-held-shrinkage' | 'con-outer-cover' | 'con-chloride-depth' | 'con-floor-shortens' | 'con-ring-section' | 'con-bent-up-bars' | 'con-kinked-beam' | 'con-box-torsion' | 'con-workshop-bent' | 'con-prestress-tee' | 'con-prestress-tee-height' | 'con-fire-column' | 'con-hot-factors' | 'con-hot-heat' | 'con-isotherm' | 'con-tank-crack' | 'con-restrained-wall' | 'con-mix-parts' | 'con-mix-aggregate' | 'con-cube-results' | 'con-enlarged-beam' | 'con-jacketed-column' | 'con-glued-plate' | 'con-fibre-beam' | 'con-fibre-strips' | 'con-round-tank' | 'con-flat-tank-wall' | 'con-formwork-ties' | 'con-shoring-post' | 'con-drift-limit' | 'con-tall-weight' | 'con-soft-storey' | 'con-weak-storey' | 'con-tower-twist' | 'con-tower-base' | 'con-topped-beam' | 'con-topping-joint' | 'con-mould-lift' | 'con-lift-points' | 'con-handling-stress' | 'con-slab-bar-spacing' | 'con-two-way-slab' | 'con-flat-slab-strips' | 'con-punching-perimeter-en' | 'con-punching-links' | 'con-integrity-bars' | 'con-grid-beams' | 'con-stair-slab' | 'con-cantilever-slab' | 'con-prestress-bending' | 'con-unbonded-beam' | 'con-prestress-shear' | 'con-anchor-spiral' | 'con-end-splitting' | 'con-net-stress' | 'con-prestress-crack' | 'con-camber' | 'con-tendon-count' | 'con-tendon-jack' | 'con-slip-line' | 'con-duct-friction' | 'con-loss-time' | 'con-shortening' | 'con-loss-stack' | 'con-tendon-stretch' | 'con-tendon-profile' | 'con-transfer' | 'con-secondary-moment' | 'con-prestress-section' | 'con-lifting' | 'con-span-moments' | 'con-flat-strips' | 'con-mean-curve' | 'con-design-curves' | 'con-strength-age' | 'con-creep' | 'con-shrinkage' | 'con-floor-ties' | 'con-lean-column' | 'con-biaxial' | 'con-flange-shear' | 'con-tension-shift' | 'con-cracked-section' | 'con-span-depth' | 'con-corbel-strut' | 'con-node-kinds' | 'con-bottle-strut' | 'con-bond-length' | 'con-interface' | 'con-joint' | 'con-joint-plan' | 'con-joint-ties' | 'con-joint-bars' | 'con-corbel' | 'con-lap-zone' | 'con-bar-row' | 'con-bar-swap' | 'con-wall-section' | 'con-wall-shear' | 'con-wall-joint' | 'con-wall-buckle' | 'con-wall-zone' | 'con-wall-ends' | 'con-wall-bars' | 'con-coupling-beam' | 'con-wall-openings' | 'con-dual-system' | 'con-wall-plan' | 'con-tied-column' | 'con-spiral-column' | 'con-column-length' | 'con-column-area' | 'con-column-bow' | 'con-storey-sway' | 'con-eccentric' | 'con-force-moment' | 'con-tension-member' | 'con-column-shear' | 'con-frame-joint' | 'con-quake-column' | 'con-dense-ties' | 'con-stress-curve' | 'con-redistribution' | 'con-deep-beam' | 'con-floor-swing' | 'con-quake-beam' | 'con-dense-stirrups' | 'con-slab-ways' | 'con-slab-bars' | 'con-yield-lines' | 'con-slab-share' | 'con-column-head' | 'con-punching' | 'con-punch-moment'
   | 'con-tee-slab' | 'con-tee-stress' | 'con-strains' | 'con-bar-gaps' | 'con-side-bars' | 'con-web-crush' | 'con-stirrups' | 'con-hanger' | 'con-torsion-parts' | 'con-torsion-cage' | 'con-torsion-bars' | 'con-crack-width' | 'con-stiffness' | 'con-deflection'
   | 'alu-screw-chase' | 'alu-angle-beam' | 'alu-beam-brace'
@@ -7995,6 +7995,576 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'unbalanced-machines', title: 'Unbalanced rotor and piston machine',
     labels: { e: 'e', m: 'm_r', n: 'n', r: 'r', l: 'l', mr: 'm_rec', F: 'F_dyn' },
     caption: 'A mass off the axis pulls outwards and turns with the shaft. A piston pushes back and forth, once and twice in each turn.',
+  },
+  'mechanical/M-6008': {
+    figure: 'belt-drive', title: 'Open belt drive',
+    labels: { d: 'd', D: 'D', C: 'C_u', beta: 'θ' },
+    caption: 'A flat belt pulls by friction only. The plies share the pull, and a small pulley bends them hard, so it sets the smallest diameter.',
+  },
+  'mechanical/M-6102': {
+    figure: 'belt-drive', title: 'Open belt drive',
+    labels: { d: 'd', D: 'D', C: 'C', beta: 'β' },
+    caption: 'One belt carries more on a large pulley and at a good speed. Too fast, and the belt lifts off by its own weight.',
+  },
+  'mechanical/M-6106': {
+    figure: 'belt-drive', title: 'Open belt drive',
+    labels: { d: 'd', D: 'D', C: 'C', beta: 'β' },
+    caption: 'The belt wraps the small pulley less than the large one. A longer centre distance gives it more grip.',
+  },
+  'mechanical/M-6110': {
+    figure: 'accessory-belt', title: 'Belt drive of the accessories',
+    labels: { D: 'D_1', n: 'n_1', T1: 'T_1', T2: 'T_2' },
+    caption: 'The crankshaft pulls the belt around the alternator and the pumps. The pull drops from pulley to pulley. The span that runs back to the crankshaft carries the most.',
+  },
+  'mechanical/M-6111': {
+    figure: 'ribbed-pulley-grooves', title: 'Ribbed belt and pulley',
+    labels: { e: 'e', b: 'b', h: 'h', B: 'B_min' },
+    caption: 'The ribs wedge into the grooves, while the flat back holds the cords. One pitch for belt and pulley makes all ribs carry.',
+  },
+  'mechanical/M-6112': {
+    figure: 'cone-discs', title: 'Driver pulley at both ends of the range',
+    labels: { Da: 'd_s', Db: 'd_l', phi: 'α', x: 'x' },
+    caption: 'One disc moves along the shaft. The belt climbs or sinks in the groove, and the speed ratio changes without steps.',
+  },
+  'mechanical/M-6315': {
+    figure: 'conveyor-chain', title: 'Conveyor chain',
+    labels: { p: 'p', h: 'h_2', dr: 'd_r', b1: 'b_1', d2: 'd_2', F: 'F', b4: 'b_4' },
+    caption: 'The rollers run on a track and carry the goods. The plates pull, and the pins join them.',
+  },
+  'mechanical/M-6318': {
+    figure: 'conveyor-chain', title: 'Agricultural roller chain',
+    labels: { p: 'p', h: 'h_2', dr: 'd_1', b1: 'b_1', d2: 'd_2', F: 'F', b4: 'b_4' },
+    caption: 'The plates carry the pull and the pins join them. The rollers sit in the gaps of the sprocket.',
+  },
+  'mechanical/M-7007': {
+    figure: 'diaphragm-coupling', title: 'Diaphragm of a coupling',
+    labels: { di: 'd_i', do: 'd_o', ti: 't_i', to: 't_o', T: 'T', de: 'δ' },
+    caption: 'The thin disc carries the torque in shear and bends to take up small offsets. It gets thinner outwards, so the shear stress stays about even.',
+  },
+  'mechanical/M-8012': {
+    figure: 'globoid-cam', title: 'Indexing cam with its turret',
+    labels: { C: 'C', Rt: 'R_t', rr: 'r_r', n: 'n' },
+    caption: 'The rib of the turning cam pushes one roller after the other. The turret steps on by one place and then stands still.',
+  },
+  'mechanical/M-4023': {
+    figure: 'face-gear', title: 'Face gear and pinion',
+    labels: { R1: 'R_1', R2: 'R_2', bu: 'b_u', z1: 'z_s', z2: 'z_2', S: 'Σ' },
+    caption: 'Too far inside, the pinion cuts into the foot of the teeth. Too far outside, the teeth run to a point. The usable width lies between.',
+  },
+  'mechanical/M-4502': {
+    figure: 'bevel-pair', title: 'Pitch cones of a spiral bevel pair',
+    labels: { d1: 'γ_1', d2: 'γ_2', de2: 'D_2', dae1: 'd_a1' },
+    caption: 'The two pitch cones roll on each other. Their teeth are cut as circular arcs by the face of a round cutter.',
+  },
+  'mechanical/M-4506': {
+    figure: 'bevel-gear-width', title: 'Bevel pinion and wheel, in section',
+    labels: { b: 'b', de2: 'd_e2', z1: 'z_1', z2: 'z_2', T: 'T_1' },
+    caption: 'The teeth press against each other on a narrow band. A load that lies unevenly over the width raises the pressure.',
+  },
+  'mechanical/M-4507': {
+    figure: 'bevel-gear-width', title: 'Bevel pinion and wheel, in section',
+    labels: { b: 'b', de2: 'd_e2', z1: 'z_1', z2: 'z_2', T: 'T_1' },
+    caption: 'The tooth force bends the teeth at their foot. The check compares the stress there with the strength of the steel.',
+  },
+  'mechanical/M-4509': {
+    figure: 'bevel-gear-width', title: 'Bevel pinion and wheel, in section',
+    labels: { b: 'b', de2: 'd_e2', z1: 'z_1', z2: 'z_2', T: 'T_1' },
+    caption: 'The flanks slide as they roll. The heat of the sliding can break the oil film and weld the flanks for a moment.',
+  },
+  'mechanical/M-4607': {
+    figure: 'worm-mesh', title: 'Worm and wheel',
+    labels: { n: 'n_W', T: 'T', b: 'F' },
+    caption: 'The worm slides along the bronze teeth of the wheel. The slow wear and the heat of this sliding limit the torque.',
+  },
+  'mechanical/M-4612': {
+    figure: 'worm-mesh', title: 'Worm and plastic wheel',
+    labels: { n: 'n_1', T: 'T_2', b: 'b_2' },
+    caption: 'The plastic teeth of the wheel are the weak part. They can shear off at the foot or wear at the flank.',
+  },
+  'mechanical/M-4609': {
+    figure: 'globoid-worm', title: 'Worm that wraps around its wheel',
+    labels: { a: 'a', d1: 'd_1', de: 'd_e1', d2: 'd_2' },
+    caption: 'The waist of the worm follows the wheel. More teeth share the load than with a straight worm, but both parts must sit exactly in place.',
+  },
+  'mechanical/M-4611': {
+    figure: 'crossed-gears', title: 'Crossed helical gears seen from above',
+    labels: { z1: 'z_1', z2: 'z_2', S: 'Σ_g', n1: 'n_1', d1: 'd_1', d2: 'd_2' },
+    caption: 'The teeth touch only at a small spot and slide along each other. So the pressure is high even at a small torque.',
+  },
+  'mechanical/M-4001': {
+    figure: 'basic-rack', title: 'Basic rack of the gear teeth',
+    labels: { p: 'p_P', s: 's_P', ha: 'h_aP', hf: 'h_fP', h: 'h_P', rf: 'ρ_fP' },
+    caption: 'All gears of one module fit this straight rack. The tooth and the gap are equally wide on the datum line.',
+  },
+  'mechanical/M-4015': {
+    figure: 'gear-axes-parallel', title: 'Two gears and their axes',
+    labels: { a: 'a', b: 'b', L: 'L', fx: 'f_x', fy: 'f_y' },
+    caption: 'The two axes must lie at the right distance and parallel. If one leans, the teeth carry only at one end.',
+  },
+  'mechanical/M-4022': {
+    figure: 'elliptical-gears', title: 'Two elliptical gears',
+    labels: { a: 'a', r1: 'r_1', r2: 'r_2', n: 'n_1' },
+    caption: 'The touching point moves to and fro between the axes. So the driven gear runs fast and slow within each turn, while the driver runs evenly.',
+  },
+  'mechanical/M-4106': {
+    figure: 'flank-bands', title: 'Limits of the measured tooth flank',
+    labels: { d: 'd', FaT: 'F_f', FbT: 'F_β', b: 'b' },
+    caption: 'A finer quality leaves narrower bands for the measured flank. Pitch and run-out have limits of their own.',
+  },
+  'mechanical/M-4107': {
+    figure: 'contact-marking', title: 'Contact pattern on a tooth',
+    labels: { be: 'b_e', hw: 'h_w', bc: 'b_c', lc: 'l_c' },
+    caption: 'Paint on the teeth shows where they really touch. A patch that is long and lies in the middle is good.',
+  },
+  'mechanical/M-4109': {
+    figure: 'backlash-gap', title: 'Two gears with play between their teeth',
+    labels: { j: 'j_t,min', a: 'A_a' },
+    caption: 'The teeth are made a little thinner than the gap. This leaves room for oil, heat and small errors.',
+  },
+  'mechanical/M-4208': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1', n: 'n_1' },
+    caption: 'Small errors of the teeth shake the gears as they run. Near a resonance speed this adds a lot to the tooth force.',
+  },
+  'mechanical/M-4211': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2' },
+    caption: 'The teeth bend a little under load, like stiff springs. The more teeth mesh at once, the stiffer the pair.',
+  },
+  'mechanical/M-4212': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1', n: 'n_1' },
+    caption: 'The curved flanks press on each other in a narrow band. If the pressure is too high for too long, small pits break out.',
+  },
+  'mechanical/M-4213': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1' },
+    caption: 'The tooth force bends each tooth at its foot. The check compares the stress there with the strength of the steel.',
+  },
+  'mechanical/M-4401': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1', n: 'n_1' },
+    caption: 'The flanks slide on each other and flash hot for a moment. If the oil film breaks, the flanks weld and tear.',
+  },
+  'mechanical/M-4402': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1', n: 'n_1' },
+    caption: 'The mean heat over the path of contact tells if the oil film holds. If it breaks, the flanks weld and tear.',
+  },
+  'mechanical/M-4403': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1', n: 'n_1' },
+    caption: 'When the oil film is thinner than the roughness, the tips of the surface touch. Tiny pits then make the flank look grey.',
+  },
+  'mechanical/M-4406': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1', n: 'n_1' },
+    caption: 'At slow speed the oil film is thin and the flanks rub. They lose a little thickness with every contact.',
+  },
+  'mechanical/M-4801': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1', n: 'n_1' },
+    caption: 'Plastic teeth heat up as they slide, and the heat leaves slowly. A hot tooth is a weak tooth.',
+  },
+  'mechanical/M-4802': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1' },
+    caption: 'Plastic teeth can break at the foot, pit, wear thin or bend too far. All four are checked here.',
+  },
+  'mechanical/M-4312': {
+    figure: 'gear-pair-load', title: 'High-speed gear pair',
+    labels: { b: 'F', n: 'n_P', z1: 'z_P', z2: 'z_G' },
+    caption: 'Fast gear units get larger service factors than slow ones. The weaker of pinion and wheel sets the power.',
+  },
+  'mechanical/M-4209': {
+    figure: 'pinion-off-centre', title: 'Pinion on its shaft',
+    labels: { l: 'l', s: 's', dsh: 'd_sh', b: 'b', F: 'F_t', d: 'd_1' },
+    caption: 'The shaft bends and twists, so the teeth do not touch evenly. The load gathers at one end of the tooth width.',
+  },
+  'mechanical/M-4210': {
+    figure: 'shared-tooth-force', title: 'Force on one tooth in the mesh',
+    labels: { F: 'F_t', e: 'ε_α' },
+    caption: 'Two pairs of teeth should share the load evenly. If one pair sits a little ahead, it carries more than its share (dashed).',
+  },
+  'mechanical/M-4214': {
+    figure: 'tooth-root', title: 'Tooth as a cantilever',
+    labels: { s: 's_F1', h: 'h_F1' },
+    caption: 'The force acts at the tip and bends the tooth like a short beam. A thick foot with a large fillet is stronger.',
+  },
+  'mechanical/M-4215': {
+    figure: 'thin-rim-gear', title: 'Gear with a thin rim',
+    labels: { t: 's_R', F: 'b_R' },
+    caption: 'If the rim below the teeth is thin, it bends as well. A crack can then run through the rim instead of through the tooth.',
+  },
+  'mechanical/M-4218': {
+    figure: 'hardness-below-flank', title: 'Hardness and stress below the flank',
+    labels: { H: 'HV_s', Hc: 'HV_c', C: 'CHD', y: 'y' },
+    caption: 'The highest stress lies below the surface. Where the hard layer ends, the steel may be too soft for it, and a crack starts inside.',
+  },
+  'mechanical/M-4409': {
+    figure: 'gearbox-heat', title: 'Heat balance of a gearbox',
+    labels: { P1: 'P', A: 'A_ca', T0: 'θ_amb' },
+    caption: 'The losses heat the oil until the housing gives off as much heat as comes in. A fan or an oil cooler raises the limit.',
+  },
+  'mechanical/M-4708': {
+    figure: 'planetary-set', title: 'Planetary gear set',
+    labels: { zs: 'z_s', zr: 'z_r', zp: 'z_p' },
+    caption: 'Each planet meshes with the sun and the ring at the same time. Its teeth are bent both ways in each turn.',
+  },
+  'mechanical/M-1004': {
+    figure: 'fit-zones', title: 'Tolerance zones of hole and shaft',
+    labels: { D: 'D', ES: 'ES', EI: 'EI', es: 'es', ei: 'ei', Smax: 'c_max', Smin: 'c_min' },
+    caption: 'The gap between the zones decides how the parts fit. A preferred fit uses tools and gauges that most shops already have.',
+  },
+  'mechanical/M-1005': {
+    figure: 'fit-zones', title: 'Tolerance zones of hole and shaft',
+    labels: { D: 'D', Smax: 'c_max', Smin: 'c_min' },
+    caption: 'The hole and the shaft may each lie anywhere in their zone. The far edges give the loosest fit, the near edges the tightest.',
+  },
+  'mechanical/M-1006': {
+    figure: 'fit-zones', title: 'Tolerance zones of hole and shaft',
+    labels: { D: 'D', Smax: 'c_max', Smin: 'c_min' },
+    caption: 'The hole and the shaft may each lie anywhere in their zone. The far edges give the loosest fit, the near edges the tightest.',
+  },
+  'mechanical/M-1019': {
+    figure: 'fit-zones', title: 'Tolerance zones of hole and shaft',
+    labels: { D: 'D', ES: 'ES', EI: 'EI', es: 'es', ei: 'ei', Smax: 'C_max', Smin: 'C_min' },
+    caption: 'On very large parts the temperature matters as much as the tolerance. A few degrees can close the whole gap.',
+  },
+  'mechanical/M-1007': {
+    figure: 'plain-part-tolerances', title: 'Part without tolerances on the drawing',
+    labels: { L: 'L', e: 'e', l: 'l', da: 'δ' },
+    caption: 'Sizes without a tolerance on the drawing are not free. The class in the title block gives the permitted deviation of each length, edge and angle.',
+  },
+  'mechanical/M-1008': {
+    figure: 'shape-tolerances', title: 'Zones for the shape of a part',
+    labels: { tf: 't_f', ts: 't_s', tr: 't_r' },
+    caption: 'The real surface may wave and lean, but only inside a narrow band. The gauge shows the run-out while the shaft turns once.',
+  },
+  'mechanical/M-1009': {
+    figure: 'casting-allowances', title: 'Raw casting and the finished part',
+    labels: { F: 'F', H: 'H', am: 'a_m', be: 'β' },
+    caption: 'The casting is a little larger, so there is metal to machine off. Its sides lean so that the pattern comes out of the sand.',
+  },
+  'mechanical/M-1012': {
+    figure: 'vector-loop', title: 'Loop of dimensions around a gap',
+    labels: { L: 'L_i', th: 'θ_i', G: 'G' },
+    caption: 'Each dimension is an arrow with a length and a direction. What is missing to close the loop is the gap.',
+  },
+  'mechanical/M-1020': {
+    figure: 'forging-allowances', title: 'Finished part inside the forging',
+    labels: { d: 'd', D: 'D', l: 'l', L: 'L' },
+    caption: 'A hammered part is rough and never exact. The allowance leaves enough steel all around to turn it clean.',
+  },
+  'mechanical/M-1021': {
+    figure: 'cone-dimensions', title: 'Cone of a shaft end',
+    labels: { D: 'D_u', d: 'd_u', L: 'L', al: 'α', T: 'T_D' },
+    caption: 'A cone holds by itself when its angle is small. Both cones must have the same angle, or they touch only at one end.',
+  },
+  'mechanical/M-2512': {
+    figure: 'thread-ends', title: 'Ends of outside and inside threads',
+    labels: { d: 'd', dg: 'd_g', g: 'g_1', b: 'b_u', t: 't' },
+    caption: 'A die or a tap cannot cut full threads right up to a shoulder or a bottom. The groove or the extra depth gives it room to run out.',
+  },
+  'mechanical/M-2410': {
+    figure: 'press-fit-bending', title: 'Press fit with a bending moment',
+    labels: { D: 'D', Dh: 'D_h', l: 'l', M: 'M_h', p: 'p_max' },
+    caption: 'The moment presses one edge harder and lifts the other. If the pressure at an edge drops to zero, the joint opens and starts to fret.',
+  },
+  'mechanical/M-3508': {
+    figure: 'screw-travel', title: 'Travel error of a ball screw',
+    labels: { lu: 'l_u', e: 'e_p', v: 'v_up' },
+    caption: 'The nut never moves by exactly one lead per turn. The class limits both the drift of the mean line and the waves around it.',
+  },
+  'mechanical/M-3509': {
+    figure: 'trapezoidal-thread', title: 'Trapezoidal thread, one side of the screw',
+    labels: { P: 'P_u', d: 'd', d2: 'd_2', d3: 'd_3' },
+    caption: 'The flanks carry the load and slide on each other. There is play at the tips, so only the flanks touch.',
+  },
+  'mechanical/M-3510': {
+    figure: 'buttress-thread', title: 'Buttress thread, one side of the screw',
+    labels: { P: 'P_u', d: 'd', d2: 'd_2', d3: 'd_3', F: 'F' },
+    caption: 'The steep flank carries a force in one direction only. It hardly pushes the nut apart, which suits presses and jacks.',
+  },
+  'mechanical/M-1310': {
+    figure: 'stress-element-plane', title: 'Stresses on a small square of the surface',
+    labels: { sx: 'σ_xa', sy: 'σ_ya', t: 'τ_a', th: 'θ' },
+    caption: 'The three stresses peak at different times. The method turns a plane through the point until it finds the worst one.',
+  },
+  'mechanical/M-1312': {
+    figure: 'notched-bar', title: 'Bar with a notch',
+    labels: { S: 'S_a', r: 'r', t: 't', d: 'd' },
+    caption: 'The stress crowds at the notch and cracks start there. A sharp notch is worse, but a very small one hurts less than its peak stress suggests.',
+  },
+  'mechanical/M-1313': {
+    figure: 'notch-stress-depth', title: 'Stress below the root of a notch',
+    labels: { so: 'σ_o', si: 'σ_i', s: 'Δ s' },
+    caption: 'The elastic stress at the notch is compared with the strength of the material. A steep fall below the surface helps, because little material is highly stressed.',
+  },
+  'mechanical/M-3304': {
+    figure: 'journal-bearing', title: 'Shaft in a plain bearing',
+    labels: { D: 'D', F: 'F', n: 'n' },
+    caption: 'The turning shaft drags oil into the narrow gap and floats on it. Friction heats the oil and makes it thinner.',
+  },
+  'mechanical/M-3305': {
+    figure: 'journal-bearing', title: 'Shaft in a plain bearing',
+    labels: { D: 'D_J', h: 'h_min' },
+    caption: 'The film must be thicker than all that disturbs it: roughness, waves, tilt and the bending of the shaft.',
+  },
+  'mechanical/M-3309': {
+    figure: 'journal-bearing', title: 'Shaft in a plain bearing',
+    labels: { D: 'D', h: 'h_min', phi: 'φ', F: 'W', n: 'n' },
+    caption: 'The film acts as a spring and a damper that also pushes sideways. At high speed this push can make the shaft whirl.',
+  },
+  'mechanical/M-3310': {
+    figure: 'tilting-pad-bearing', title: 'Shaft on tilting pads',
+    labels: { D: 'D', be: 'β', h: 'h_min', W: 'W', n: 'n' },
+    caption: 'Each pad tilts by itself until its oil wedge carries its share. This keeps the shaft from whirling at high speed.',
+  },
+  'mechanical/M-3311': {
+    figure: 'sector-pads', title: 'Thrust bearing with fixed pads',
+    labels: { Do: 'D_o', Di: 'D_i', be: 'β', F: 'F', h: 'h_min', n: 'n' },
+    caption: 'The runner drags oil into the gap, which narrows along each pad. The pressure of the wedge lifts the shaft.',
+  },
+  'mechanical/M-3312': {
+    figure: 'tilting-sector-pads', title: 'Thrust bearing with tilting pads',
+    labels: { Do: 'D_o', Di: 'D_i', be: 'β', F: 'F', h: 'h_min', n: 'n' },
+    caption: 'Each pad rocks on its pivot and finds the best slope by itself. So it carries well at many loads and speeds.',
+  },
+  'mechanical/M-3315': {
+    figure: 'bush-oil-groove', title: 'Bush with an oil hole and a pocket',
+    labels: { d1: 'd_1', s: 's', b: 'b', d2: 'd_2' },
+    caption: 'The hole lets the oil in and the groove spreads it. The groove must not reach the ends, or the oil runs out at the side.',
+  },
+  'mechanical/M-3402': {
+    figure: 'hydrostatic-journal', title: 'Shaft that floats on pumped oil',
+    labels: { D: 'D', B: 'B', lax: 'l_ax', W: 'W', h: 'h_min', ps: 'p_s' },
+    caption: 'A pump presses oil into the pockets. When the shaft sinks, the gap below closes, the pressure there rises and pushes it back.',
+  },
+  'mechanical/M-3408': {
+    figure: 'wrapped-bush', title: 'Wrapped bush in its housing',
+    labels: { DH: 'D_H', d: 'd', s: 's', B: 'B', g: 'g_s' },
+    caption: 'The bush is rolled from strip and closes only when it is pressed into the hole. So the housing sets its final bore.',
+  },
+  'mechanical/M-3411': {
+    figure: 'flanged-bush', title: 'Bush with a flange',
+    labels: { d: 'd', D: 'D_u', L: 'L', D1: 'D_1', e: 'e' },
+    caption: 'The bush is pressed into the housing and its bore shrinks a little. The flange takes a small push along the shaft.',
+  },
+  'mechanical/M-3412': {
+    figure: 'half-shell', title: 'Half shell in its housing',
+    labels: { DL: 'D_L', e: 'e_u', a: 'a' },
+    caption: 'The shell stands a little proud of the joint. When the cap is bolted down, this excess presses the shell firmly into its seat.',
+  },
+  'mechanical/M-3009': {
+    figure: 'bearing-boundary', title: 'Ball bearing in section',
+    labels: { d: 'd', D: 'D', B: 'B' },
+    caption: 'Bore, outside diameter and width each have a tolerance. A finer class also limits the run-out while the bearing turns.',
+  },
+  'mechanical/M-3211': {
+    figure: 'bearing-boundary', title: 'Bearing between shaft and housing',
+    labels: { d: 'd', D: 'D' },
+    caption: 'The ring that turns against the load needs a tight fit, or it creeps on its seat. A tight fit takes away some of the clearance.',
+  },
+  'mechanical/M-3008': {
+    figure: 'internal-clearance', title: 'Gap inside a bearing',
+    labels: { G: 'G_m', d: 'd' },
+    caption: 'One ring can move a little against the other before the balls touch. Tight fits and heat make this gap smaller.',
+  },
+  'mechanical/M-3012': {
+    figure: 'taper-bearing-boundary', title: 'Tapered roller bearing, upper half',
+    labels: { d: 'd', D: 'D', T: 'T', B: 'B', C: 'C', al: 'α' },
+    caption: 'The cup lifts off the cone, and their widths overlap only in part. The steeper the contact angle, the larger the axial load it can take.',
+  },
+  'mechanical/M-3014': {
+    figure: 'adapter-sleeve', title: 'Bearing on a tapered sleeve, upper half',
+    labels: { d1: 'd_1', l: 'l', D: 'D', C: 'C', s: 's' },
+    caption: 'The nut pushes the bearing up the taper. The inner ring grows and grips the plain shaft without a shoulder.',
+  },
+  'mechanical/M-3015': {
+    figure: 'plummer-block', title: 'Plummer block housing',
+    labels: { H: 'H', J: 'J', H1: 'H_1', F: 'F', be: 'β' },
+    caption: 'A force down goes straight into the base. A force to the side or upwards must be held by the bolts.',
+  },
+  'mechanical/M-3016': {
+    figure: 'ring-corner', title: 'Corner of the ring at the shoulder',
+    labels: { ra: 'r_a', rs: 'r_s', h: 'h', B: 'B', d: 'd' },
+    caption: 'The fillet of the shaft must be smaller than the chamfer of the ring. Otherwise the ring rides on the fillet and does not reach the shoulder.',
+  },
+  'mechanical/M-3213': {
+    figure: 'ring-corner', title: 'Corner of the ring at the shoulder',
+    labels: { ra: 'r_a', rs: 'r_s', h: 'h', B: 'B', d: 'd' },
+    caption: 'The fillet of the shaft must be smaller than the chamfer of the ring. The shoulder must still reach high enough to hold the ring.',
+  },
+  'mechanical/M-3112': {
+    figure: 'bearing-tilt-loads', title: 'Loads and tilt of a bearing',
+    labels: { Fr: 'F_r', Fa: 'F_a', th: 'θ', dm: 'd_m', D: 'D' },
+    caption: 'Clearance and tilt press the load onto fewer balls. The method finds the load of each ball and from it the real life.',
+  },
+  'mechanical/M-3115': {
+    figure: 'bearing-tilt-loads', title: 'Loads and tilt of a bearing',
+    labels: { Fr: 'F_x', Fa: 'F_z', M: 'M_y', th: 'θ_y', dm: 'd_m', D: 'D' },
+    caption: 'The inner ring can move in three directions and tilt about two axes. Each movement answers to all loads, so the stiffness is a table.',
+  },
+  'mechanical/M-3120': {
+    figure: 'slewing-ring', title: 'Slewing ring under a crane platform',
+    labels: { dm: 'd_m', D: 'D', Fa: 'F_a', Fr: 'F_r', M: 'M' },
+    caption: 'The tilting moment lifts one side of the ring and presses the other. The most loaded ball, the bolts and the depth of the hard layer are checked.',
+  },
+  'mechanical/M-6408': {
+    figure: 'rope-over-sheave', title: 'Rope over a sheave',
+    labels: { D: 'D', d: 'd', S: 'S' },
+    caption: 'The rope is bent and straightened each time it runs over the sheave. A small sheave and a high pull break its wires sooner.',
+  },
+  'mechanical/M-6409': {
+    figure: 'rope-section', title: 'Wire rope and its section',
+    labels: { d: 'd', F: 'F', L: 'L' },
+    caption: 'Strands of thin wires lie around a core. The steel area and the grade of the wire set the breaking force.',
+  },
+  'mechanical/M-6413': {
+    figure: 'rope-sling', title: 'Rope sling with two legs',
+    labels: { al: 'α', Q: 'Q', L: 'L', FL: 'F_L' },
+    caption: 'The wider the angle between the legs, the harder each leg pulls. So a flat sling lifts much less.',
+  },
+  'mechanical/M-6415': {
+    figure: 'rope-thimble', title: 'Thimble in a rope eye',
+    labels: { A: 'A', D: 'D', dp: 'd_p', F: 'F' },
+    caption: 'The thimble keeps the rope from being bent too sharply and from wearing on the pin. Its groove holds the rope in place.',
+  },
+  'mechanical/M-8206': {
+    figure: 'lip-seal-seat', title: 'Lip seal between housing and shaft, upper half',
+    labels: { d1: 'd_1', D: 'D', b: 'b', t: 't', d2: 'd_2' },
+    caption: 'The seal is pressed into the housing and its lip rubs on the shaft. Chamfers on both parts keep the lip from being cut.',
+  },
+  'mechanical/M-8213': {
+    figure: 'rod-seal-groove', title: 'Groove of a hydraulic rod seal, upper half',
+    labels: { ds: 'd_s', Dg: 'D_g', L1: 'L_1', s: 's', p: 'p' },
+    caption: 'The O-ring presses the slide ring onto the rod. The oil pressure pushes both against the far side, and a wide gap there would let the seal creep out.',
+  },
+  'mechanical/M-1207': {
+    figure: 'relief-groove', title: 'Relief groove at a shoulder',
+    labels: { d1: 'd_1', r: 'r', t1: 't_1', f: 'f', t2: 't_2', g: 'g' },
+    caption: 'The grinding wheel can run out in the groove, so both faces are clean right into the corner. The groove takes a little strength away.',
+  },
+  'mechanical/M-2012': {
+    figure: 'stepped-shaft-notch', title: 'Shaft with a step',
+    labels: { D: 'D', d: 'd', r: 'r', di: 'd_i', M: 'M_ba' },
+    caption: 'The stress crowds in the fillet where the shaft steps down. The shaft turns under the load, so every point is pulled and pressed in turn.',
+  },
+  'mechanical/M-2013': {
+    figure: 'stepped-shaft-notch', title: 'Shaft with a step',
+    labels: { D: 'D', d: 'd', r: 'r', di: 'd_i', M: 'M_b,max' },
+    caption: 'The largest load may come only once, but it must not bend the shaft for good. A hard surface layer must not crack either.',
+  },
+  'mechanical/M-2020': {
+    figure: 'crank-throw', title: 'One throw of a crankshaft',
+    labels: { D: 'D', DG: 'D_G', E: 'E', W: 'W', RH: 'R_H', RG: 'R_G' },
+    caption: 'The gas force bends the pin while the torque twists it. Cracks start in the fillets between pin and web or at the oil hole.',
+  },
+  'mechanical/M-2021': {
+    figure: 'gear-shaft-check', title: 'Shaft with a gear and a coupling',
+    labels: { l: 'l', xg: 'x_g', xc: 'x_c', T: 'T', Fc: 'F_c', dw: 'd_w' },
+    caption: 'The tooth force and the torque load the shaft, both bearings and the key at the same time. One set of loads checks them all.',
+  },
+  'mechanical/M-2022': {
+    figure: 'propeller-shaft', title: 'End of a propeller shaft',
+    labels: { D: 'D_u', l: 'l', L1: 'L_1', D2: 'D_2' },
+    caption: 'The hub is pulled up the taper and grips by friction, with a key as a safeguard. The nut holds it in place.',
+  },
+  'mechanical/M-2201': {
+    figure: 'key-seat', title: 'Parallel key in shaft and hub',
+    labels: { d: 'd', b: 'b', h: 'h', t1: 't_1', t2: 't_2' },
+    caption: 'The key sits partly in the shaft and partly in the hub. Its sides carry the torque, and there is a little room above it.',
+  },
+  'mechanical/M-2202': {
+    figure: 'key-seat', title: 'Key and its seats',
+    labels: { d: 'D', b: 'W', S: 'S', Th: 'T_h' },
+    caption: 'The seats are measured from the far side of the shaft and of the bore. This is easier to check than the depth itself.',
+  },
+  'mechanical/M-2207': {
+    figure: 'keyed-joint', title: 'Parallel key between shaft and hub',
+    labels: { T: 'M_n', d: 'd', b: 'b', h: 'h', l: 'l' },
+    caption: 'The sides of the key press on the shaft and on the hub. The load is uneven along the key, highest where the torque enters.',
+  },
+  'mechanical/M-2302': {
+    figure: 'spline-teeth-30', title: 'Teeth of a splined shaft and its hub',
+    labels: { d3: 'd_3', s: 's_0' },
+    caption: 'The teeth touch at their curved flanks and center the hub by themselves. Shaft and hub leave room at the tips.',
+  },
+  'mechanical/M-2310': {
+    figure: 'spline-hub-section', title: 'Splined shaft in its hub',
+    labels: { Dh: 'D_h', Dri: 'D_ri', Doi: 'D_oi', T: 'T' },
+    caption: 'All teeth share the torque. They press on their sides and shear at the foot, while the shaft twists and the hub is stretched.',
+  },
+  'mechanical/M-2313': {
+    figure: 'gear-coupling', title: 'Crowned hub tilted in its sleeve',
+    labels: { th: 'γ', d: 'd', Rc: 'ρ_c' },
+    caption: 'When the axes tilt, only a few teeth carry at a time. The crowned flanks keep the contact away from the sharp ends.',
+  },
+  'mechanical/M-2502': {
+    figure: 'spiral-pin', title: 'Spiral spring pin',
+    labels: { d1: 'd_1', s: 's', d: 'd', F: 'F' },
+    caption: 'The rolled pin is a little thicker than its hole. It springs together when driven in, holds itself and takes shocks well.',
+  },
+  'mechanical/M-2505': {
+    figure: 'ring-groove', title: 'Ring in its groove, upper half',
+    labels: { F: 'F', g: 'g_a', n: 'n_a', s: 's', d1: 'd_1', d2: 'd_2' },
+    caption: 'The ring takes the push of the part beside it and leans on the wall of the groove. The collar next to the groove must not shear off.',
+  },
+  'mechanical/M-2509': {
+    figure: 'e-clip', title: 'E-shaped ring on a shaft',
+    labels: { d2: 'd_2', d3: 'd_3', a: 'a', d1: 'd_1', n: 'n_a', F: 'F' },
+    caption: 'The ring is pushed on from the side and snaps into the groove. Three tabs hold it, so it carries less than a full ring.',
+  },
+  'mechanical/M-5003': {
+    figure: 'wire-coil-tension', title: 'Spring wire and its strength',
+    labels: { d: 'd', Dr: 'D_r', Rm: 'R_m,min' },
+    caption: 'Wire gets stronger each time it is drawn thinner. So the strength in the standard falls as the diameter grows.',
+  },
+  'mechanical/M-5006': {
+    figure: 'coil-spring', title: 'Compression spring',
+    labels: { d: 'd', D: 'D', F: 'F' },
+    caption: 'The force twists the wire. The permissible stress is a share of the strength of the wire and depends on the type of spring.',
+  },
+  'mechanical/M-5008': {
+    figure: 'coil-spring', title: 'Compression spring',
+    labels: { d: 'd', D: 'D', F: 'F' },
+    caption: 'A hot spring slowly loses force although its length stays the same. High stress and high temperature make the loss larger.',
+  },
+  'mechanical/M-5106': {
+    figure: 'coil-spring', title: 'Compression spring',
+    labels: { d: 'd', D: 'D', F: 'F_2' },
+    caption: 'The force swings between a low and a high value. The wire cracks at the inside of the coil, where the stress is highest.',
+  },
+  'mechanical/M-5117': {
+    figure: 'coil-spring', title: 'Compression spring',
+    labels: { d: 'd', D: 'D', F: 'F_2', s: 's_2', L0: 'L_0', L: 'L_2' },
+    caption: 'One set of inputs checks everything: stress, solid length, buckling, life and vibration.',
+  },
+  'mechanical/M-5111': {
+    figure: 'spring-lean', title: 'Free spring on a plate',
+    labels: { e1: 'e_1', L0: 'L_0', D: 'D', d: 'd' },
+    caption: 'No spring is wound exactly. The grade limits how far its diameter, its load, its length and its lean may differ.',
+  },
+  'mechanical/M-5205': {
+    figure: 'extension-spring', title: 'Extension spring',
+    labels: { F: 'F', d: 'd', D: 'D', L0: 'L_0' },
+    caption: 'No spring is wound exactly. The grade limits the diameter, the load, the free length and the angle between the hooks.',
+  },
+  'mechanical/M-5304': {
+    figure: 'torsion-spring', title: 'Torsion spring seen along its axis',
+    labels: { phi: 'φ', M: 'M', d: 'd', D: 'D', l1: 'L' },
+    caption: 'The arms close by an angle and the spring answers with a torque. The grade limits the spread of the torque and of the sizes.',
+  },
+  'mechanical/M-5402': {
+    figure: 'disc-spring', title: 'Section of one disc',
+    labels: { De: 'D_e', Di: 'D_i', h0: 'h_0', F: 'F' },
+    caption: 'A flat cone gives a large force on a short travel. The standard series give sizes, loads and stresses that fit together.',
+  },
+  'mechanical/M-5406': {
+    figure: 'disc-spring', title: 'Section of one disc',
+    labels: { De: 'D_e', Di: 'D_i', h0: 'h_0', F: 'F_2' },
+    caption: 'The disc moves between two positions. Cracks start on its lower side, where the pull swings the most.',
   },
   'mechanical/G-4401': {
     figure: 'braced-column', title: 'Column held by a brace',

@@ -1,0 +1,28 @@
+---
+/** Shaft in a bearing with four pressure pockets. Slots: D, B, lax, W, h, ps. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 465 278" role="img" aria-label="A shaft floats in a bearing with four pockets. Oil under pressure enters each pocket through a narrow bore.">
+  <Defs />
+  <circle cx="140" cy="130" r="112" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="140" cy="130" r="82" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M217.5 156.7 L206.3 178.2 L188.2 196.3 L166.7 207.5 L170.6 218.9 L208.6 198.6 L228.9 160.6 Z" fill="#cfe3ec" stroke="#14232b" stroke-width="1.4" /><path d="M113.3 207.5 L91.8 196.3 L73.7 178.2 L62.5 156.7 L51.1 160.6 L71.4 198.6 L109.4 218.9 Z" fill="#cfe3ec" stroke="#14232b" stroke-width="1.4" /><path d="M62.5 103.3 L73.7 81.8 L91.8 63.7 L113.3 52.5 L109.4 41.1 L71.4 61.4 L51.1 99.4 Z" fill="#cfe3ec" stroke="#14232b" stroke-width="1.4" /><path d="M166.7 52.5 L188.2 63.7 L206.3 81.8 L217.5 103.3 L228.9 99.4 L208.6 61.4 L170.6 41.1 Z" fill="#cfe3ec" stroke="#14232b" stroke-width="1.4" />
+  <circle cx="140" cy="134" r="76" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M208.6 198.6 L219.2 209.2" fill="none" stroke="#2f6f8f" stroke-width="3" /><line x1="234.8" y1="224.8" x2="220.6" y2="210.6" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" /><path d="M71.4 198.6 L60.8 209.2" fill="none" stroke="#2f6f8f" stroke-width="3" /><line x1="45.2" y1="224.8" x2="59.4" y2="210.6" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" /><path d="M71.4 61.4 L60.8 50.8" fill="none" stroke="#2f6f8f" stroke-width="3" /><line x1="45.2" y1="35.2" x2="59.4" y2="49.4" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" /><path d="M208.6 61.4 L219.2 50.8" fill="none" stroke="#2f6f8f" stroke-width="3" /><line x1="234.8" y1="35.2" x2="220.6" y2="49.4" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  {l.W && <><line x1="140" y1="134" x2="140" y2="190" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.D && <><line x1="65" y1="122" x2="215" y2="122" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M140 208 V262" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <rect x="300" y="46" width="130" height="30" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="300" y="184" width="130" height="30" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="322" y="66" width="86" height="10" fill="#cfe3ec" stroke="#14232b" stroke-width="1.4" />
+  <rect x="322" y="184" width="86" height="10" fill="#cfe3ec" stroke="#14232b" stroke-width="1.4" />
+  <rect x="286" y="80" width="158" height="100" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M276 130 H454" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="10 3 2 3" />
+  {l.B && <><path d="M300 218 V246 M430 218 V246" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="301" y1="238" x2="429" y2="238" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.lax && <><path d="M300 42 V22 M322 62 V22" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="280" y1="30" x2="299" y2="30" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="342" y1="30" x2="323" y2="30" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.ps} x={246} y={34} /><Sym s={l.D} x={140} y={116} anchor="middle" /><Sym s={l.h} x={148} y={262} /><Sym s={l.B} x={365} y={232} anchor="middle" /><Sym s={l.lax} x={348} y={36} /></g>
+  <g class="sym load halo"><Sym s={l.W} x={148} y={180} /></g>
+</svg>

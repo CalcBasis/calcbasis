@@ -1,0 +1,17 @@
+---
+/** Stress that falls from the surface into the part. Slots: so, si, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 240" role="img" aria-label="The stress is highest at the root of the notch and falls quickly with the depth.">
+  <Defs />
+  <path d="M80 40 V80 A40 40 0 0 1 80 160 V210 H370 V40 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M120 120 V40 C130 84 160 96 230 98 L340 100 V120 Z" fill="#fbe3d8" stroke="#b93a0a" stroke-width="1.6" />
+  <path d="M120 120 H350" fill="none" stroke="#14232b" stroke-width="1.4" />
+  {l.si && <><line x1="180" y1="120" x2="180" y2="96" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /></>}
+  {l.s && <><path d="M120 124 V160 M180 124 V160" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="152" x2="179" y2="152" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.s} x={150} y={172} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.so} x={134} y={56} /><Sym s={l.si} x={188} y={88} /></g>
+</svg>

@@ -1,0 +1,18 @@
+---
+/** Load on a sling with two legs. Slots: al, Q, L, FL, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A load hangs on two rope legs that meet at a ring.">
+  <Defs />
+  <path d="M220 50 V16" fill="none" stroke="#14232b" stroke-width="3" />
+  <circle cx="220" cy="56" r="12" fill="#ffffff" stroke="#14232b" stroke-width="3" />
+  <path d="M214 67 L110 200 M226 67 L330 200" fill="none" stroke="#4d5b61" stroke-width="5" />
+  <rect x="90" y="204" width="260" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  {l.al && <><path d="M183.1 103.3 A60 60 0 0 0 256.9 103.3" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" marker-start="url(#ah)" /></>}
+  {l.L && <><line x1="199" y1="56" x2="96" y2="188" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={220} y={242} anchor="middle" /><Sym s={l.al} x={220} y={136} anchor="middle" /><Sym s={l.L} x={132} y={112} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.FL} x={290} y={120} /></g>
+</svg>

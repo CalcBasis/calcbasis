@@ -1,0 +1,23 @@
+---
+/** Bevel pinion and wheel in section with the tooth width. Slots: b, de2, z1, z2, T. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 270" role="img" aria-label="A small bevel pinion meshes with a larger bevel wheel. Their teeth point to the crossing of the two axes.">
+  <Defs />
+  <path d="M190 20 V262" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <path d="M176 80 H430" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <path d="M190 80 L70 158 M190 80 L310 158" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  <path d="M70 158 L128 120 H252 L310 158 L300 178 H214 V214 H166 V178 H80 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M70 158 L128 120 M310 158 L252 120" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M256 116 L314 154 L326 134 V26 L314 6 L256 44 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <rect x="326" y="66" width="56" height="28" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M256 116 L314 154 M256 44 L314 6" fill="none" stroke="#14232b" stroke-width="4" />
+  {l.b && <><path d="M124 116 L110 94 M66 154 L52 132" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="112" y1="98" x2="55" y2="135" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.de2 && <><path d="M70 162 V258 M310 162 V258" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="71" y1="250" x2="309" y2="250" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.T && <><path d="M399 50.6 A34 34 0 0 1 399 109.4" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.z1} x={292} y={86} anchor="middle" /><Sym s={l.z2} x={190} y={160} anchor="middle" /><Sym s={l.b} x={74} y={110} anchor="end" /><Sym s={l.de2} x={150} y={244} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.T} x={418} y={60} /></g>
+</svg>

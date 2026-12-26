@@ -1,0 +1,19 @@
+---
+/** Closed loop of lengths and directions with a gap. Slots: L, th, G. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 240" role="img" aria-label="Several lengths form a loop from one side of a gap to the other.">
+  <Defs />
+  <line x1="80" y1="180" x2="246" y2="180" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" />
+  <line x1="250" y1="180" x2="316" y2="92" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" />
+  <line x1="318" y1="88" x2="220" y2="52" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" />
+  <line x1="216" y1="51" x2="92" y2="110" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" />
+  <path d="M66 180 H94 M66 114 H104" fill="none" stroke="#14232b" stroke-width="2.6" />
+  {l.G && <><line x1="80" y1="115" x2="80" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.th && <><path d="M250 180 H320" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M294 180 A44 44 0 0 0 277.1 145.3" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={296} y={146} /><Sym s={l.th} x={298} y={168} /></g>
+  <g class="sym load halo"><Sym s={l.G} x={72} y={152} anchor="end" /></g>
+</svg>

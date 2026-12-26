@@ -1,0 +1,28 @@
+---
+/** Pinion on a shaft that bends. Slots: l, s, dsh, b, F, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="A pinion sits off the middle between two bearings. The shaft bends, so the load gathers at one end of the teeth.">
+  <Defs />
+  <path d="M40 130 H420" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <rect x="60" y="118" width="330" height="24" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <rect x="230" y="94" width="90" height="72" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M80 144 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M370 144 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M230 90 L230 52 L320 74 V90 Z" fill="#fbe3d8" stroke="#b93a0a" stroke-width="1.4" />
+  <line x1="232" y1="52.5" x2="232" y2="90" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="254" y1="57.9" x2="254" y2="90" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="276" y1="63.2" x2="276" y2="90" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="298" y1="68.6" x2="298" y2="90" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="318" y1="73.5" x2="318" y2="90" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  {l.b && <><line x1="231" y1="180" x2="319" y2="180" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M80 164 V262 M370 164 V262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="81" y1="254" x2="369" y2="254" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.s && <><path d="M225 146 V226 M275 204 V226" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="226" y1="218" x2="274" y2="218" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dsh && <><line x1="140" y1="119" x2="140" y2="141" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="304" y1="95" x2="304" y2="165" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={275} y={196} anchor="middle" /><Sym s={l.l} x={225} y={248} anchor="middle" /><Sym s={l.s} x={218} y={222} anchor="end" /><Sym s={l.dsh} x={148} y={110} /><Sym s={l.d} x={296} y={126} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={330} y={72} /></g>
+</svg>

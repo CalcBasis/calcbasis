@@ -1,0 +1,20 @@
+---
+/** Thick-walled bush with a flange, in section. Slots: d, D, L, D1, e, C. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 455 270" role="img" aria-label="Section of a bush with a flange at one end.">
+  <Defs />
+  <path d="M80 40 H108 V72 H300 L310 82 V104 H80 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M80 230 H108 V198 H300 L310 188 V166 H80 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M80 104 V166 M310 104 V166" fill="none" stroke="#14232b" stroke-width="1.4" />
+  <path d="M60 135 H340" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  {l.d && <><line x1="140" y1="105" x2="140" y2="165" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M314 72 H368 M314 198 H368" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M300 72 H314 M300 198 H314" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="360" y1="73" x2="360" y2="197" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D1 && <><path d="M112 40 H418 M112 230 H418" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="410" y1="41" x2="410" y2="229" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M80 234 V262 M310 192 V262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="81" y1="256" x2="309" y2="256" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.e && <><path d="M80 36 V14 M108 36 V14" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="81" y1="22" x2="107" y2="22" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={148} y={154} /><Sym s={l.D} x={366} y={128} /><Sym s={l.D1} x={416} y={128} /><Sym s={l.L} x={200} y={250} anchor="middle" /><Sym s={l.e} x={116} y={28} /></g>
+</svg>

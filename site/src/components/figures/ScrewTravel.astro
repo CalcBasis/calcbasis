@@ -1,0 +1,19 @@
+---
+/** Error of the travel over the length of a ball screw. Slots: lu, e, v, v3. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Graph of the travel error over the length. The measured line waves around its mean line, inside limits.">
+  <Defs />
+  <path d="M60 130 H410 M60 220 V30" fill="none" stroke="#14232b" stroke-width="1.6" />
+  <path d="M80 130 L380 74 M80 130 L380 186" fill="none" stroke="#3a4a52" stroke-width="1.4" stroke-dasharray="6 4" />
+  <path d="M80 126 C100 104 116 140 140 118 C160 100 176 128 200 104 C226 88 240 122 266 100 C290 80 306 112 330 90 C350 78 366 96 380 92" fill="none" stroke="#b93a0a" stroke-width="2.2" />
+  <path d="M80 128 L380 88" fill="none" stroke="#2f6f8f" stroke-width="1.6" />
+  {l.e && <><path d="M384 74 H414" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="406" y1="130" x2="406" y2="75" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.lu && <><path d="M80 190 V236 M380 190 V236" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="81" y1="228" x2="379" y2="228" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.v && <><path d="M80 112 L380 72 M80 146 L380 106" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="3 3" /><line x1="200" y1="76" x2="200" y2="94" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="200" y1="150" x2="200" y2="131" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.e} x={412} y={106} /><Sym s={l.lu} x={230} y={222} anchor="middle" /><Sym s={l.v} x={206} y={70} /></g>
+  <g class="note"><text x="404" y="148" text-anchor="end">length</text><text x="66" y="24">error</text></g>
+</svg>

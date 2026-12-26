@@ -1,0 +1,20 @@
+---
+/** Ball bearing in section with its main sizes. Slots: d, D, B. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 270" role="img" aria-label="A ball bearing cut open, with the bore, the outside diameter and the width.">
+  <Defs />
+  <rect x="170" y="30" width="64" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="170" y="70" width="64" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><circle cx="202" cy="57" r="16.2" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="170" y="186" width="64" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="170" y="226" width="64" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="202" cy="213" r="16.2" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M170 84 V186 M234 84 V186" fill="none" stroke="#14232b" stroke-width="1.4" />
+  <path d="M130 135 H290" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  {l.d && <><path d="M166 84 H112 M166 186 H112" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="120" y1="85" x2="120" y2="185" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M238 30 H312 M238 240 H312" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="304" y1="31" x2="304" y2="239" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.B && <><path d="M170 244 V264 M234 244 V264" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="171" y1="258" x2="233" y2="258" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={112} y={140} anchor="end" /><Sym s={l.D} x={310} y={140} /><Sym s={l.B} x={242} y={262} /></g>
+</svg>

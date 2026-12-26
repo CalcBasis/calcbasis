@@ -1,0 +1,17 @@
+---
+/** Tooth force over the path of contact. Slots: F, e, Fm. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 240" role="img" aria-label="The force on one tooth over its way through the mesh. Two pairs share the load at both ends, one pair carries it alone in the middle.">
+  <Defs />
+  <path d="M70 200 H400 M70 200 V30" fill="none" stroke="#14232b" stroke-width="1.6" />
+  <path d="M90 200 V128 H180 V62 H280 V128 H370 V200" fill="#fbe3d8" stroke="#b93a0a" stroke-width="2.4" />
+  <path d="M90 200 V104 H180 M280 152 H370" fill="none" stroke="#2f6f8f" stroke-width="1.6" stroke-dasharray="6 4" />
+  {l.e && <><path d="M90 204 V232 M370 204 V232" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="91" y1="225" x2="369" y2="225" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.e} x={230} y={220} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={230} y={54} anchor="middle" /></g>
+  <g class="note"><text x="135" y="176" text-anchor="middle">two pairs</text><text x="230" y="130" text-anchor="middle">one pair</text><text x="325" y="176" text-anchor="middle">two pairs</text></g>
+</svg>
