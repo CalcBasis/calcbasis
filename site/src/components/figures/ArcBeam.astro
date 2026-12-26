@@ -1,0 +1,28 @@
+---
+/** Beam that is curved in plan. Slots: R, Th, P, phi, q, T, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A beam from above that follows an arc between two fixed ends, with a load on it.">
+  <Defs />
+  <path d="M70 200 A150 150 0 0 1 370 200" fill="none" stroke="#14232b" stroke-width="16" />
+  <path d="M70 200 A150 150 0 0 1 370 200" fill="none" stroke="#dfe5e7" stroke-width="12.5" />
+  <rect x="54" y="200" width="32" height="10" fill="url(#hatch)" stroke="#14232b" stroke-width="0.8" />
+  <rect x="354" y="200" width="32" height="10" fill="url(#hatch)" stroke="#14232b" stroke-width="0.8" />
+  <line x1="54" y1="200" x2="86" y2="200" stroke="#14232b" stroke-width="2" />
+  <line x1="354" y1="200" x2="386" y2="200" stroke="#14232b" stroke-width="2" />
+  <circle cx="220" cy="200" r="2.5" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <path d="M220 200 H358" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="220" y1="200" x2="326" y2="94" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <circle cx="145" cy="70" r="9" fill="#ffffff" stroke="#b93a0a" stroke-width="2" />
+  <circle cx="145" cy="70" r="3" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <path d="M220 200 L149 77" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <path d="M220 200 H78" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <path d="M160 200 A60 60 0 0 1 190 148" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M186 200 A34 34 0 0 1 254 200" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.R} x={282} y={152} /><Sym s={l.phi} x={150} y={164} anchor="end" /><Sym s={l.Th} x={220} y={160} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={124} y={58} anchor="end" /></g>
+  <g class="note"><text x="220" y="234" text-anchor="middle">from above</text></g>
+</svg>

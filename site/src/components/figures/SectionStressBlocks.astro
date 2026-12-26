@@ -1,0 +1,22 @@
+---
+/** I-section with elastic and plastic bending stress. Slots: M, h, b, tw, tf, f. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Left, an I-section. Right, its stress in bending: a sloping line while it is elastic, two blocks when all of it yields.">
+  <Defs />
+  <path d="M78 46 L162 46 L162 55 L123.5 55 L123.5 177 L162 177 L162 186 L78 186 L78 177 L116.5 177 L116.5 55 L78 55 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  {l.h && <><path d="M72 46 H46 M72 186 H46" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="54" y1="47" x2="54" y2="185" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M78 192 V216 M162 192 V216" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="79" y1="208" x2="161" y2="208" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.tw && <><line x1="156" y1="130" x2="124.5" y2="130" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tf && <><line x1="182" y1="34" x2="160" y2="50" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M240 34 V198 M350 34 V198" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M240 46 H276 L204 186 H240 Z" fill="#f3c9b8" stroke="#b93a0a" stroke-width="1.6" />
+  <path d="M350 46 H386 V116 H314 V186 H350 Z" fill="#f3c9b8" stroke="#b93a0a" stroke-width="1.6" />
+  {l.f && <><path d="M350 40 V18 M386 40 V18" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="351" y1="26" x2="385" y2="26" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.M && <></>}
+  <g class="sym halo"><Sym s={l.h} x={48} y={121} anchor="end" /><Sym s={l.b} x={120} y={228} anchor="middle" /><Sym s={l.tw} x={160} y={135} /><Sym s={l.tf} x={186} y={36} /><Sym s={l.f} x={394} y={31} /></g>
+  <g class="note"><text x="240" y="216" text-anchor="middle">elastic</text><text x="350" y="216" text-anchor="middle">plastic</text></g>
+</svg>

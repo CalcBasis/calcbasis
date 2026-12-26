@@ -1,0 +1,23 @@
+---
+/** Continuous beam with its moments. Slots: L, g, q, Ms, Mf, R, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A beam over three spans with a permanent load on all spans and a live load on two of them. Below, its moment diagram.">
+  <Defs />
+  <path d="M50 50 H390" fill="none" stroke="#b93a0a" stroke-width="1.5" /><line x1="50" y1="50" x2="50" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="72.7" y1="50" x2="72.7" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="95.3" y1="50" x2="95.3" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="118" y1="50" x2="118" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="140.7" y1="50" x2="140.7" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="163.3" y1="50" x2="163.3" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="186" y1="50" x2="186" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="208.7" y1="50" x2="208.7" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="231.3" y1="50" x2="231.3" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="254" y1="50" x2="254" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="276.7" y1="50" x2="276.7" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="299.3" y1="50" x2="299.3" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="322" y1="50" x2="322" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="344.7" y1="50" x2="344.7" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="367.3" y1="50" x2="367.3" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="390" y1="50" x2="390" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <rect x="50" y="30" width="113" height="14" fill="#f3c9b8" stroke="#b93a0a" stroke-width="1.2" /><rect x="277" y="30" width="113" height="14" fill="#f3c9b8" stroke="#b93a0a" stroke-width="1.2" />
+  <line x1="50" y1="78" x2="390" y2="78" stroke="#14232b" stroke-width="6" />
+  <path d="M50 81 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M163 81 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M277 81 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M390 81 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M50 160 Q106 222 142 160 L163 126 L186 156 Q220 172 254 156 L277 126 L298 160 Q334 222 390 160 Z" fill="#f3c9b8" stroke="#b93a0a" stroke-width="1.6" />
+  <path d="M50 160 H390" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.L && <><path d="M50 100 V232 M163 164 V232" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="51" y1="224" x2="162" y2="224" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.R && <><line x1="163" y1="122" x2="163" y2="100" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={172} y={230} /></g>
+  <g class="sym load halo"><Sym s={l.q} x={106} y={24} anchor="middle" /><Sym s={l.g} x={220} y={46} anchor="middle" /><Sym s={l.Ms} x={170} y={128} /><Sym s={l.Mf} x={98} y={210} anchor="middle" /><Sym s={l.R} x={154} y={116} anchor="end" /></g>
+</svg>

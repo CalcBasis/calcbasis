@@ -1,0 +1,30 @@
+---
+/** Beam held against twist at its ends, with end moments and loads. Slots: MA, MB, q, P, a, L, zq, zP, b1, t1, b2, t2, hw, tw. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 496 236" role="img" aria-label="Left, a beam between two supports with moments at its ends, a line load and a point load. Right, its section with the height of the load above the shear centre.">
+  <Defs />
+  <rect x="50" y="79" width="250" height="42" fill="#dfe5e7" stroke="#14232b" stroke-width="1.2" /><rect x="50" y="70" width="250" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" /><rect x="50" y="121" width="250" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <path d="M56 131 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M294 131 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M26 126.2 A28 28 0 0 1 26 77.8" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M324 120.2 A28 28 0 0 0 324 71.8" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="190" y1="16" x2="190" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M56 40 H164" fill="none" stroke="#b93a0a" stroke-width="1.5" /><line x1="56" y1="40" x2="56" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="77.6" y1="40" x2="77.6" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="99.2" y1="40" x2="99.2" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="120.8" y1="40" x2="120.8" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="142.4" y1="40" x2="142.4" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="164" y1="40" x2="164" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <path d="M56 149 V214 M190 135 V194 M294 149 V214" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="57" y1="186" x2="189" y2="186" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="57" y1="206" x2="293" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M362 60 L438 60 L438 70 L404 70 L404 178 L426 178 L426 188 L374 188 L374 178 L396 178 L396 70 L362 70 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  {l.zP && <><line x1="400" y1="16" x2="400" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><circle cx="400" cy="112" r="3.5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" /><path d="M408 112 H470 M442 60 H470" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="460" y1="61" x2="460" y2="111" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b1 && <><path d="M362 54 V28 M438 54 V28" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="363" y1="36" x2="437" y2="36" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b2 && <><path d="M374 194 V218 M426 194 V218" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="375" y1="210" x2="425" y2="210" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t1 && <><line x1="456" y1="48" x2="440" y2="63" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.t2 && <><line x1="456" y1="170" x2="428" y2="182" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.hw && <><line x1="382" y1="71" x2="382" y2="177" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.tw && <><line x1="430" y1="130" x2="404.5" y2="130" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={122} y={180} anchor="middle" /><Sym s={l.L} x={240} y={200} anchor="middle" /><Sym s={l.zP} x={466} y={92} /><Sym s={l.b1} x={400} y={29} anchor="middle" /><Sym s={l.b2} x={434} y={216} /><Sym s={l.t1} x={460} y={50} /><Sym s={l.t2} x={460} y={172} /><Sym s={l.hw} x={376} y={130} anchor="end" /><Sym s={l.tw} x={434} y={135} /></g>
+  <g class="sym load halo"><Sym s={l.MA} x={14} y={66} /><Sym s={l.MB} x={318} y={62} /><Sym s={l.P} x={198} y={26} /><Sym s={l.q} x={60} y={34} /></g>
+</svg>

@@ -1,0 +1,20 @@
+---
+/** Beam next to a plastic hinge, held by braces. Slots: L, M1, M2, h, a. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A beam with a plastic hinge at its left end. Braces hold it at the hinge and at the next point. Below, the moment diagram of this part.">
+  <Defs />
+  <rect x="50" y="59" width="340" height="42" fill="#dfe5e7" stroke="#14232b" stroke-width="1.2" /><rect x="50" y="50" width="340" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" /><rect x="50" y="101" width="340" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="70" cy="80" r="11" fill="#ffffff" stroke="#b93a0a" stroke-width="2.4" />
+  <path d="M62 32 L78 44 M62 44 L78 32" fill="none" stroke="#2f6f8f" stroke-width="2.5" />
+  <path d="M302 32 L318 44 M302 44 L318 32" fill="none" stroke="#2f6f8f" stroke-width="2.5" />
+  {l.h && <><path d="M396 50 H420 M396 110 H420" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="412" y1="51" x2="412" y2="109" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M70 200 V150 L310 178 V200 Z" fill="#f3c9b8" stroke="#b93a0a" stroke-width="1.6" />
+  <path d="M70 98 V136 M310 116 V136" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="71" y1="128" x2="309" y2="128" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.h} x={418} y={85} /><Sym s={l.L} x={190} y={122} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.M2} x={62} y={168} anchor="end" /><Sym s={l.M1} x={318} y={192} /></g>
+</svg>

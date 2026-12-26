@@ -1,0 +1,17 @@
+---
+/** Bending strength of a beam over its unbraced length. Slots: Mp, Mr, Lp, Lr, M, Lm. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A curve of the strength over the length between braces: flat at first, then a sloping line, then a falling curve.">
+  <Defs />
+  <path d="M70 30 V214 H424" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M70 60 H160 L280 120 C310 150 350 172 410 184" fill="none" stroke="#2f6f8f" stroke-width="3" />
+  <path d="M160 60 V214 M280 120 V214 M70 120 H280" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  {l.M && <><path d="M70 96 H232 V214" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="7 4" /></>}
+  <g class="sym halo"><Sym s={l.Mp} x={62} y={65} anchor="end" /><Sym s={l.Mr} x={62} y={125} anchor="end" /><Sym s={l.Lp} x={160} y={234} anchor="middle" /><Sym s={l.Lr} x={280} y={234} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.M} x={62} y={95} anchor="end" /><Sym s={l.Lm} x={232} y={234} anchor="middle" /></g>
+  <g class="note"><text x="366" y="240" text-anchor="middle">unbraced length</text><text x="98" y="24" text-anchor="middle">strength</text></g>
+</svg>

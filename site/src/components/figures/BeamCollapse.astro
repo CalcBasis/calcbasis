@@ -1,0 +1,25 @@
+---
+/** Beam at plastic collapse. Slots: L, w, P, Mp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 220" role="img" aria-label="A beam between two fixed ends that has folded at three plastic hinges.">
+  <Defs />
+  <rect x="30" y="40" width="14" height="80" fill="url(#hatch)" stroke="#14232b" stroke-width="0.8" />
+  <line x1="44" y1="40" x2="44" y2="120" stroke="#14232b" stroke-width="2" />
+  <rect x="396" y="40" width="14" height="80" fill="url(#hatch)" stroke="#14232b" stroke-width="0.8" />
+  <line x1="396" y1="40" x2="396" y2="120" stroke="#14232b" stroke-width="2" />
+  <path d="M44 80 H396" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  <path d="M44 80 L220 136 L396 80" fill="none" stroke="#14232b" stroke-width="6" />
+  <circle cx="52" cy="82" r="7" fill="#ffffff" stroke="#b93a0a" stroke-width="2.2" />
+  <circle cx="220" cy="136" r="7" fill="#ffffff" stroke="#b93a0a" stroke-width="2.2" />
+  <circle cx="388" cy="82" r="7" fill="#ffffff" stroke="#b93a0a" stroke-width="2.2" />
+  {l.w && <><path d="M64 34 H376" fill="none" stroke="#b93a0a" stroke-width="1.5" /><line x1="64" y1="34" x2="64" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="95.2" y1="34" x2="95.2" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="126.4" y1="34" x2="126.4" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="157.6" y1="34" x2="157.6" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="188.8" y1="34" x2="188.8" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="220" y1="34" x2="220" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="251.2" y1="34" x2="251.2" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="282.4" y1="34" x2="282.4" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="313.6" y1="34" x2="313.6" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="344.8" y1="34" x2="344.8" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="376" y1="34" x2="376" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /></>}
+  {l.P && <><line x1="220" y1="46" x2="220" y2="124" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <path d="M44 124 V206 M396 124 V206" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="45" y1="198" x2="395" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.L} x={220} y={192} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.w} x={70} y={28} /><Sym s={l.P} x={228} y={102} /><Sym s={l.Mp} x={220} y={166} anchor="middle" /><Sym s={l.Mp} x={64} y={112} /><Sym s={l.Mp} x={376} y={112} anchor="end" /></g>
+</svg>
