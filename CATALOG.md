@@ -318259,7 +318259,7 @@ Tier `open` · version 1.0.0 · verified by test cases, open to community checki
 
 Temperature at which a mixture starts to boil and to condense at a pressure, or the two pressures at a temperature, with the composition of the first bubble and of the first drop.
 
-When to use: Use this for the temperature in a reboiler or condenser and for the pressure of a drum. Between bubble and dew point the mixture is in two phases: mechanical/S-4110 splits it.
+When to use: Use this for the temperature in a reboiler or condenser and for the pressure of a drum. Between bubble and dew point the mixture is in two phases; mechanical/S-2303 sizes a drum for them.
 
 **Inputs**
 
@@ -318481,7 +318481,7 @@ Tier `open` · version 1.0.0 · verified by test cases, open to community checki
 
 Composition of distillate and bottoms that a column with a given number of ideal stages, feed stage and reflux ratio delivers from a feed of two components.
 
-When to use: Use this for a column that exists: it shows what comes out when reflux, feed place or withdrawal change. Take the theoretical stages, thus trays times efficiency, from a test or from mechanical/S-4106.
+When to use: Use this for a column that exists: it shows what comes out when reflux, feed place or withdrawal change. Take the theoretical stages, thus trays times efficiency, from a test or from mechanical/S-4010.
 
 **Inputs**
 
