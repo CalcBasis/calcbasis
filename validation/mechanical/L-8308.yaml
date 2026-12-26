@@ -1,0 +1,138 @@
+calculation: mechanical/L-8308
+cases:
+- id: L-8308-V1
+  title: 'Strong record: velocity decides'
+  kind: hand_calculation
+  source: 'JJG (Earthquake) 003-2024 (B.5) to (B.7): I_A = 7.51, I_V = 7.54: I_V.'
+  inputs:
+    pga: 1.95 m/s^2
+    pgv: 0.18 m/s
+  expect:
+    warnings: []
+    results:
+      intensity_pga:
+        value: 7.50940972
+        unit: '1'
+        rel_tol: 2.0e-06
+      intensity_pgv:
+        value: 7.53581752
+        unit: '1'
+        rel_tol: 2.0e-06
+      instrumental_intensity:
+        value: 7.53581752
+        unit: '1'
+        rel_tol: 2.0e-06
+      intensity_degree:
+        value: 8.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      pga_at_degree:
+        value: 2.78480604
+        unit: m/s^2
+        rel_tol: 2.0e-06
+      pgv_at_degree:
+        value: 0.257039578
+        unit: m/s
+        rel_tol: 2.0e-06
+- id: L-8308-V2
+  title: 'Moderate record: mean of both'
+  kind: hand_calculation
+  source: 'JJG (Earthquake) 003-2024 (B.7): both below 6.'
+  inputs:
+    pga: 0.3 m/s^2
+    pgv: 0.03 m/s
+  expect:
+    warnings: []
+    results:
+      instrumental_intensity:
+        value: 5.06691907
+        unit: '1'
+        rel_tol: 2.0e-06
+      intensity_degree:
+        value: 5.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-8308-V3
+  title: One value below 6
+  kind: hand_calculation
+  source: 'JJG (Earthquake) 003-2024 (B.7): I_A = 6.59, I_V = 5.53: mean 6.06.'
+  inputs:
+    pga: 1 m/s^2
+    pgv: 38.5 mm/s
+  expect:
+    warnings: []
+    results:
+      intensity_pga:
+        value: 6.59
+        unit: '1'
+        rel_tol: 2.0e-06
+      instrumental_intensity:
+        value: 6.05819109
+        unit: '1'
+        rel_tol: 2.0e-06
+      intensity_degree:
+        value: 6.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-8308-V4
+  title: Acceleration in g, no velocity
+  kind: hand_calculation
+  source: JJG (Earthquake) 003-2024 0.2 g = 1.96133 m/s².
+  inputs:
+    pga: 1.96133 m/s^2
+  expect:
+    warnings:
+    - pga_only
+    results:
+      instrumental_intensity:
+        value: 7.51738563
+        unit: '1'
+        rel_tol: 2.0e-06
+      intensity_degree:
+        value: 8.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-8308-B1
+  title: 'Weak tremor: lower limit'
+  kind: boundary
+  source: JJG (Earthquake) 003-2024 1.0 when the result is less.
+  inputs:
+    pga: 0.001 m/s^2
+    pgv: 0.0001 m/s
+  expect:
+    warnings: []
+    results:
+      instrumental_intensity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      intensity_degree:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-8308-B2
+  title: 'Extreme motion: upper limit'
+  kind: boundary
+  source: JJG (Earthquake) 003-2024 12.0 when the result is more.
+  inputs:
+    pga: 60 m/s^2
+    pgv: 8 m/s
+  expect:
+    warnings: []
+    results:
+      instrumental_intensity:
+        value: 12.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      intensity_degree:
+        value: 12.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-8308-R1
+  title: Zero acceleration
+  kind: reject
+  source: JJG (Earthquake) 003-2024 The logarithm needs a value above zero.
+  inputs:
+    pga: 0 m/s^2
+    pgv: 0.1 m/s
+  expect_error: out_of_scope

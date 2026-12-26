@@ -60,7 +60,7 @@ LOAD_GROUPS = {
         "name": "Accidental actions and construction loads",
         "name_zh": "偶然作用与施工荷载",
         "description": "Vehicle, forklift, lift and helicopter impact, gas explosions, tie forces against "
-        "progressive collapse, loads while concrete is cast, flowing water, floods and waves.",
+        "progressive collapse, loads while concrete is cast, flowing water, ice, floods and waves.",
     },
     "snow-gb": {
         "name": "Snow and ice loads to GB 50009 and GB 50135",
@@ -85,7 +85,7 @@ LOAD_GROUPS = {
         "name_zh": "其它规范的荷载（加拿大、印度、日本、澳新、UBC、铁塔与线路）",
         "description": "Wind, snow and earthquake loads and load combinations to the National Building Code of Canada, the Indian standards "
         "IS 875 and IS 1893, the Building Standard Law of Japan, AS 1170.4, AS/NZS 1170.2 and the 1997 Uniform Building Code, wind on antenna towers "
-        "and ice with wind on conductors. Check the edition that is in force for the "
+        "and highway signs, icing to ISO 12494 and ice with wind on conductors. Check the edition that is in force for the "
         "project.",
     },
     "wind-gb": {
@@ -97,6 +97,23 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "τ'": r"\tau'",
+    "T_0'": r"T_0'",
+    "V'": r"V'",
+    "G'": r"G'",
+    "V_ult": r"V_{ult}",
+    "V_asd": r"V_{asd}",
+    "V_eq": r"V_{eq}",
+    "C_v V d": r"C_v V d",
+    "φ_ice": r"\varphi_{ice}",
+    "φ g_i": r"\varphi g_i",
+    "a_maxII": r"a_{maxII}",
+    "T_gII": r"T_{gII}",
+    "a_max1": r"a_{max1}",
+    "a_max2": r"a_{max2}",
+    "a_max3": r"a_{max3}",
+    "T_g2": r"T_{g2}",
+    "F_sp": r"F_{sp}",
     "L_u": r"L_u",
     "M_lee": r"M_{lee}",
     "C_fig": r"C_{fig}",
@@ -2286,6 +2303,35 @@ LOADS = {
             r"p_i = \pm GC_{pi}\, q_i",
         ],
     },
+    "mechanical/L-2013": {
+        "group": "wind-asce",
+        "slug": "l-2013-wind-averaging-period",
+        "featured_case": "L-2013-V2",
+        "guidance": (
+            "Use this when a wind speed has another averaging time than the code or the supplier uses, such "
+            "as a 1-minute typhoon speed against a 10-minute mean. The factors are for tropical cyclones. "
+            "Give the period in which the speed is the highest of its kind."
+        ),
+        "formulas_latex": [
+            r"V_{\tau,T_0} = G_{\tau,T_0} V_m",
+            r"V' = V \dfrac{G'}{G}, \quad G = 1 \text{ where } \tau = T_0",
+        ],
+    },
+    "mechanical/L-2015": {
+        "group": "wind-asce",
+        "slug": "l-2015-asce-wind-speed-editions",
+        "featured_case": "L-2015-V1",
+        "guidance": (
+            "Use this when a product or an old report is rated by the other kind of wind speed. For the "
+            "design itself take the speed from the map of the edition in force."
+        ),
+        "formulas_latex": [
+            r"V_{asd} = V_{ult} \sqrt{0.6}",
+            r"V_{eq} = \dfrac{V_{ult}}{\sqrt{1.6}} \quad \text{or} \quad V_{asd} \sqrt{1.6 I}",
+            r"r_p = \left(\dfrac{V_{asd}}{V_{ult}}\right)^2 = 0.6",
+            r"r_w = \dfrac{1.0 V_{ult}^2}{1.6 I V_{asd}^2}",
+        ],
+    },
     "mechanical/L-2101": {
         "group": "wind-asce",
         "slug": "l-2101-asce-wall-roof-pressure",
@@ -3196,6 +3242,25 @@ LOADS = {
             r"t_{iz} = 2.0 t_i I K_{iz} K_{zt}^{0.35}, \quad K_{iz} = \left(\dfrac{z}{33 \text{ ft}}\right)^{0.10} \le 1.4",
         ],
     },
+    "mechanical/L-4309": {
+        "group": "load-india",
+        "slug": "l-4309-highway-sign-wind",
+        "featured_case": "L-4309-V1",
+        "guidance": (
+            "Use this for each part of a sign bridge, light pole or signal mast arm, then add the forces. "
+            "Take the wind speed from the map for the recurrence interval of the support: 1700 years for a "
+            "high risk, 700 years as a rule, 10 years for service."
+        ),
+        "formulas_latex": [
+            r"P_z = 0.00256 K_z K_d G V^2 C_d \ (\text{lb/ft}^2,\ V \text{ in mph})",
+            r"K_z = 2.0 \left(\dfrac{z}{900 \text{ ft}}\right)^{2/9.5}, \quad z \ge 15 \text{ ft}",
+            r"\text{round:} \ C_d = 1.10 \ (C_v V d \le 39), \quad \dfrac{129}{(C_v V d)^{1.3}}, \quad 0.45 \ (\ge 78)",
+            r"\text{12 sides:} \ C_d = 1.20,\ \dfrac{10.8}{(C_v V d)^{0.6}},\ 0.79, \quad \text{8 sides:} \ 1.2",
+            r"\text{16 sides, } r_c < 0.26: \ C_d = 1.10,\ 1.37 + 1.08 r_c - \dfrac{C_v V d}{145} - \dfrac{C_v V d\, r_c}{36},\ 0.83 - 1.08 r_c",
+            r"\text{16 sides, } r_c \ge 0.26: \ C_d = 1.10,\ 0.55 + \dfrac{78.2 - C_v V d}{71},\ 0.55",
+            r"\text{panel:} \ C_d = 1.12,\ 1.19,\ 1.20,\ 1.23,\ 1.30 \ (L/W = 1,\ 2,\ 5,\ 10,\ 15), \quad F_w = P_z A",
+        ],
+    },
     "mechanical/L-4310": {
         "group": "load-basis",
         "slug": "l-4310-wind-code-comparison",
@@ -3795,6 +3860,21 @@ LOADS = {
             r"t = \alpha_1 \alpha_2 b, \quad q_l = \pi t (d + t) \gamma",
             r"t = \alpha_2 b, \quad q_a = 0.6 \alpha_2 b \gamma",
             r"d_i = d + 2 t",
+        ],
+    },
+    "mechanical/L-5304": {
+        "group": "load-india",
+        "slug": "l-5304-iso-atmospheric-icing",
+        "featured_case": "L-5304-V2",
+        "guidance": (
+            "Use this for towers, masts, cables and wind turbines when the ice class of the site is known. "
+            "Combine the reduced ice load with the full wind, and the full ice load with a reduced wind."
+        ),
+        "formulas_latex": [
+            r"m = \rho \dfrac{\pi}{4} \left[(d + 2 t)^2 - d^2\right] \ \text{(glaze, } \rho = 900 \text{ kg/m}^3\text{)}, \quad m \text{ by class (rime)}",
+            r"K_h = e^{0.01 H}",
+            r"D = \sqrt{d^2 + \dfrac{4 m}{\pi \gamma}}",
+            r"w = k q C D",
         ],
     },
     "mechanical/L-5305": {
@@ -4613,6 +4693,21 @@ LOADS = {
             r"\psi_E = 0.5\ \text{snow, dust}; \ 1.0,\ 0.8,\ 0.5\ \text{floor}; \ 0.3\ \text{hard-hook crane}; \ 0\ \text{roof live, soft-hook crane}",
         ],
     },
+    "mechanical/L-8007": {
+        "group": "seismic-gb",
+        "slug": "l-8007-gb-18306-site-adjustment",
+        "featured_case": "L-8007-V1",
+        "guidance": (
+            "Use this to turn the acceleration and period of the zonation map into values for the site "
+            "class, and for frequent, rare and very rare earthquakes. For the design spectrum of a building "
+            "use mechanical/L-8003 to L-8005."
+        ),
+        "formulas_latex": [
+            r"a_{max} = F_a a_{maxII}",
+            r"a_{maxII,i} = n_i a_{maxII}, \quad n_1 \ge \tfrac{1}{3}, \quad 1.6 \le n_2 \le 2.3, \quad 2.7 \le n_3 \le 3.2",
+            r"T_g = f(\text{zone},\ \text{site class}), \quad T_{g2} = T_g + \Delta T_g, \quad \Delta T_g \ge 0.05 \text{ s}",
+        ],
+    },
     "mechanical/L-8009": {
         "group": "seismic-gb",
         "slug": "l-8009-gb-topographic-amplification",
@@ -4885,6 +4980,20 @@ LOADS = {
             r"S_{EN} = \dfrac{a_g S}{g} \text{ to } \dfrac{2.5 a_g S}{g}, \text{ then } \times \dfrac{T_C}{T},\ \times \dfrac{T_C T_D}{T^2}",
             r"S_{GB} = \alpha(T)\text{: } 0.45 \alpha_{max},\ \alpha_{max},\ \left(\dfrac{T_g}{T}\right)^{0.9} \alpha_{max}, \text{ then linear}",
             r"S_{DS,EN} = \dfrac{2.5 a_g S}{g}, \quad S_{D1,EN} = T_C S_{DS,EN}, \quad S_{DS,GB} = \alpha_{max}, \quad S_{D1,GB} = \alpha(1\ \text{s})",
+        ],
+    },
+    "mechanical/L-8308": {
+        "group": "seismic-gb",
+        "slug": "l-8308-gb-instrumental-intensity",
+        "featured_case": "L-8308-V1",
+        "guidance": (
+            "Use this to turn a strong motion record into an intensity of the Chinese scale. Filter the "
+            "record from 0.1 to 10 Hz and take the largest vector sum of the three components first."
+        ),
+        "formulas_latex": [
+            r"I_A = 3.17 \lg PGA + 6.59",
+            r"I_V = 3.00 \lg PGV + 9.77",
+            r"I_I = I_V \ (I_A \ge 6.0 \text{ and } I_V \ge 6.0), \quad \dfrac{I_A + I_V}{2} \text{ otherwise}, \quad 1.0 \le I_I \le 12.0",
         ],
     },
     "mechanical/L-9001": {
@@ -5379,6 +5488,27 @@ LOADS = {
             r"F_i = 1.3 u \sqrt{k m_d (1 + c)}, \quad \dfrac{1}{k} = \dfrac{1}{k_s} + \dfrac{1}{k_d}",
             r"F_{dm} = \tfrac{1}{2} \rho_s C_d B_d\, h u^2, \quad B_d \ge 12 \text{ m}",
             r"F_b = \rho_s g V_w, \quad f_r = \rho_s g \min(h_{max} - h_1,\ h_b)",
+        ],
+    },
+    "mechanical/L-9207": {
+        "group": "load-accidental",
+        "slug": "l-9207-ice-forces",
+        "featured_case": "L-9207-V1",
+        "guidance": (
+            "Use this for bridge piers, intake towers, docks and dam gates in rivers and lakes that freeze. "
+            "Take the ice thickness from records. For a wide sloping face give the bending strength of the "
+            "ice and the ride-up height too."
+        ),
+        "formulas_latex": [
+            r"F_c = C_a p D h, \quad C_a = \sqrt{\dfrac{5 h}{D} + 1}",
+            r"F_b = 0.5 \tan(\alpha + 15^\circ) p h^2, \quad \alpha < 75^\circ",
+            r"F = \min(F_c,\ F_b) \ (D/h \le 6), \quad F_c \ (D/h > 6)",
+            r"p_A = \dfrac{8.1}{\sqrt{A}} \ge 1.5 \text{ MPa} \quad \text{or} \quad \dfrac{13}{\sqrt{A}} \ge 2 \text{ MPa}, \quad A = D h",
+            r"W = \dfrac{\rho_i g h z}{\sin \alpha}, \quad T = W (\sin \alpha + \mu \cos \alpha), \quad A = \left[\dfrac{E h^3}{12 (1 - \nu^2) \rho_w g}\right]^{1/4}",
+            r"C_V = \dfrac{\sigma h^2 + 6 A e^{-\pi/4} T \sin \alpha + T h \cos \alpha}{6 A e^{-\pi/4} - h \tan(\alpha + \arctan \mu)}",
+            r"H = D \left[C_V \tan(\alpha + \arctan \mu) + T \cos \alpha\right]",
+            r"F_{sp} = 3.3 h K_{1c} \sqrt{l}",
+            r"E_k = \tfrac{1}{2} \rho_i h l^2 (1 + c) v^2, \quad \delta = \dfrac{E_k}{F_c}",
         ],
     },
 }
