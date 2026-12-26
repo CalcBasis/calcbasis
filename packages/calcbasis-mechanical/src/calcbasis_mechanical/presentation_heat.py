@@ -254,7 +254,6 @@ HEAT_SYMBOLS = {
     "ε_2m": r"\varepsilon_{2m}",
     "Δt_i": r"\Delta t_i",
     "R_w/R_d": r"R_w / R_d",
-    "Ψ": r"\Psi",
     "ΔU_x": r"\Delta U_x",
     "ΔU_g": r"\Delta U_g",
     "ΔU_f": r"\Delta U_f",
