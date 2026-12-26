@@ -69,6 +69,15 @@ MASONRY_GROUPS = {
             "resistance of brick and block walls."
         ),
     },
+    "masonry-strengthening": {
+        "name": "Strengthening of masonry (GB 50702)",
+        "name_zh": "砌体加固（国标）",
+        "description": (
+            "Strengthening of old masonry to the Chinese codes GB 50702 and JGJ 116: concrete and mortar "
+            "layers, steel angles, prestressed struts, fibre sheets, wire ropes, pilasters and added "
+            "columns."
+        ),
+    },
 }
 
 MASONRY_SYMBOLS = {
@@ -194,6 +203,70 @@ MASONRY_SYMBOLS = {
     "n_V": r"n_V",
     "v_m": r"v_m",
     "V_w": r"V_w",
+    "h_m": r"h_m",
+    "f_m0": r"f_{m0}",
+    "t_c": r"t_c",
+    "N_R": r"N_R",
+    "N_0": r"N_0",
+    "N_e": r"N_e",
+    "e_a": r"e_a",
+    "V_cs": r"V_{cs}",
+    "r_V": r"r_V",
+    "V_sj": r"V_{sj}",
+    "E_m0": r"E_{m0}",
+    "A_a": r"A_a",
+    "E_a": r"E_a",
+    "f_a": r"f_a",
+    "φ_a": r"\varphi_a",
+    "N_m": r"N_m",
+    "M_m": r"M_m",
+    "N_a": r"N_a",
+    "M_a": r"M_a",
+    "σ_a": r"\sigma_a",
+    "σ_R": r"\sigma_R",
+    "e_m": r"e_m",
+    "A_p'": r"A_p'",
+    "f_py'": r"f_{py}'",
+    "φ_1": r"\varphi_1",
+    "σ_p'": r"\sigma_p'",
+    "N_1": r"N_1",
+    "N_p": r"N_p",
+    "A_min": r"A_{min}",
+    "φ_0": r"\varphi_0",
+    "r_h": r"r_h",
+    "A_f": r"A_f",
+    "V_F": r"V_F",
+    "f_f": r"f_f",
+    "α_f": r"\alpha_f",
+    "V_rw": r"V_{rw}",
+    "f_rw": r"f_{rw}",
+    "A_rw": r"A_{rw}",
+    "α_rw": r"\alpha_{rw}",
+    "b_f": r"b_f",
+    "t_w": r"t_w",
+    "b_p": r"b_p",
+    "d_p": r"d_p",
+    "f_m": r"f_m",
+    "β_0": r"\beta_0",
+    "h_T": r"h_T",
+    "y_1": r"y_1",
+    "A_m0": r"A_{m0}",
+    "A_m": r"A_m",
+    "t_w0": r"t_{w0}",
+    "A_0": r"A_0",
+    "η_P": r"\eta_P",
+    "η_j": r"\eta_j",
+    "η_0": r"\eta_0",
+    "η_k": r"\eta_k",
+    "r_A": r"r_A",
+    "A_1": r"A_1",
+    "A_2": r"A_2",
+    "A_3": r"A_3",
+    "A_4": r"A_4",
+    "η_c": r"\eta_c",
+    "η_m": r"\eta_m",
+    "H_0": r"H_0",
+    "A_s": r"A_s",
 }
 
 MASONRY = {
@@ -1076,6 +1149,195 @@ MASONRY = {
             r"V_R = \frac{1}{\gamma_{RE}} \left[f_{vE} A + \left(0.3 f_{t1} A_{c1} + 0.3 f_{t2} A_{c2} + 0.05 f_{y1} A_{s1} + 0.05 f_{y2} A_{s2}\right)\zeta_c\right]",
             r"\zeta_c = 0 \;(\rho < 0.15), \quad 1.0 \;(\rho < 0.25), \quad 1.10 \;(\rho < 0.5), \quad 1.15 \;(\rho \ge 0.5)",
             r"U = \frac{V}{V_R}",
+        ],
+    },
+    "mechanical/J-4401": {
+        "group": "masonry-strengthening",
+        "slug": "j-4401-concrete-overlay-compression",
+        "featured_case": "J-4401-V1",
+        "guidance": (
+            "Start with 60 mm of C25 concrete, which makes a brick column carry several times its old "
+            "load. For a wall enter 1000 mm as the width and the bars per metre. If the force is far from "
+            "the axis, the far bars decide: enter them with care."
+        ),
+        "formulas_latex": [
+            r"N_0 = \varphi_{com} \left(f_{m0} A_{m0} + \alpha_c f_c A_c + \alpha_s f_y' A_s'\right)",
+            r"\text{central: } \alpha_c = 0.8, \; \alpha_s = 0.85 \text{ (brick)}; \quad 0.7, \; 0.75 \text{ (blocks)}",
+            r"N_e = f_{m0} A_m' + \alpha_c f_c A_c' + \alpha_s f_y' A_s' - \sigma_s A_s",
+            r"\text{eccentric: } \alpha_c = 0.9, \; \alpha_s = 1.0 \text{ (brick)}; \quad 0.8, \; 0.95 \text{ (blocks)}",
+            r"f_{m0} S_{mN} + \alpha_c f_c S_{cN} + \alpha_s f_y' A_s' e_N' - \sigma_s A_s e_N = 0",
+            r"\sigma_s = f_y \; (x/h_0 \le \xi_b), \quad \text{else } 650 - 800\, x/h_0 \text{ within } \pm f_y",
+            r"e_N = e + e_a + \frac{h}{2} - a, \quad e_N' = e + e_a - \left(\frac{h}{2} - a\right)",
+            r"e_a = \frac{\beta^2 h}{2200} (1 - 0.022 \beta), \quad e \ge 0.05 h",
+        ],
+    },
+    "mechanical/J-4402": {
+        "group": "masonry-strengthening",
+        "slug": "j-4402-concrete-overlay-shear",
+        "featured_case": "J-4402-V1",
+        "guidance": (
+            "Even a thin concrete layer is much stronger in shear than an old brick wall, so a few walls "
+            "are enough. Spread them evenly over the plan: a stiff wall attracts more of the earthquake "
+            "force, which means a new distribution with mechanical/J-4003."
+        ),
+        "formulas_latex": [
+            r"V_{cs} = 0.44\, \alpha_c f_t b h + 0.8\, \alpha_s f_y A_s \frac{h}{s}",
+            r"\alpha_c = 0.8 \text{ (brick)}, \; 0.7 \text{ (blocks)}, \quad \alpha_s = 0.9",
+            r"V_R = V_m + V_{cs}, \quad \text{seismic: } V_m + \frac{V_{cs}}{0.85}",
+            r"U = \frac{V}{V_R}",
+        ],
+    },
+    "mechanical/J-4403": {
+        "group": "masonry-strengthening",
+        "slug": "j-4403-mortar-overlay-compression",
+        "featured_case": "J-4403-V1",
+        "guidance": (
+            "A wall of 240 mm with 40 mm of M15 on both faces carries more than twice its old load. When "
+            "50 mm are not enough, change to a concrete layer."
+        ),
+        "formulas_latex": [
+            r"N_0 = \varphi_{com} \left(f_{m0} A_{m0} + \alpha_c f_c A_c + \alpha_s f_y' A_s'\right)",
+            r"\text{central: } \alpha_c = 0.75, \; \alpha_s = 0.8 \text{ (brick)}; \quad 0.65, \; 0.7 \text{ (blocks)}",
+            r"N_e = f_{m0} A_m' + \alpha_c f_c A_c' + \alpha_s f_y' A_s' - \sigma_s A_s",
+            r"\text{eccentric: } \alpha_c = 0.85, \; \alpha_s = 0.9 \text{ (brick)}; \quad 0.75, \; 0.8 \text{ (blocks)}",
+            r"f_{m0} S_{mN} + \alpha_c f_c S_{cN} + \alpha_s f_y' A_s' e_N' - \sigma_s A_s e_N = 0",
+            r"\sigma_s = f_y \; (x/h_0 \le \xi_b), \quad \text{else } 650 - 800\, x/h_0 \text{ within } \pm f_y",
+            r"e_N = e + e_a + \frac{h}{2} - a, \quad e_N' = e + e_a - \left(\frac{h}{2} - a\right)",
+            r"e_a = \frac{\beta^2 h}{2200} (1 - 0.022 \beta), \quad e \ge 0.05 h",
+        ],
+    },
+    "mechanical/J-4404": {
+        "group": "masonry-strengthening",
+        "slug": "j-4404-mortar-overlay-shear",
+        "featured_case": "J-4404-V1",
+        "guidance": (
+            "Sprayed mortar counts half as much again as mortar put on by hand, on top of its higher "
+            "strength. Compare with a concrete layer (mechanical/J-4402) when the gain is too small."
+        ),
+        "formulas_latex": [
+            r"V_{sj} = k \left(0.02 f b h + 0.2 f_y A_s \frac{h}{s}\right)",
+            r"k = 1 \text{ (by hand)}, \; 1.5 \text{ (sprayed)}",
+            r"V_R = V_m + V_{sj}, \quad \text{seismic: } V_m + \frac{V_{sj}}{0.9}",
+            r"U = \frac{V}{V_R}",
+        ],
+    },
+    "mechanical/J-4405": {
+        "group": "masonry-strengthening",
+        "slug": "j-4405-steel-angle-jacket",
+        "featured_case": "J-4405-V1",
+        "guidance": (
+            "Masonry is soft, so even small angles take a good half of the load. If the check of the "
+            "masonry with its share fails, take larger angles and share the load again. Battens stand at "
+            "most 500 mm apart, near the ends 250 mm."
+        ),
+        "formulas_latex": [
+            r"N_m = \frac{k_m E_{m0} A_{m0}}{k_m E_{m0} A_{m0} + E_a A_a} N, \quad N_a = N - N_m",
+            r"M_m = \frac{k_m E_{m0} I_{m0}}{k_m E_{m0} I_{m0} + 0.9 E_a I_a} M, \quad M_a = M - M_m",
+            r"I_a = 0.5 A_a a^2",
+            r"k_m = 0.9 \text{ (sound)}, \; 0.8 \text{ (fair)}, \; 0.65 \text{ (repaired)}, \; 0 \text{ (cracked)}",
+            r"\sigma_a = \frac{N_a}{A_a} + \frac{2 M_a}{A_a a} \le \sigma_R = \psi \varphi_a f_a",
+            r"\psi = 0.95 \text{ (static)}, \; 0.90 \text{ (indirect)}, \; 0.85 \text{ (direct)}",
+        ],
+    },
+    "mechanical/J-4406": {
+        "group": "masonry-strengthening",
+        "slug": "j-4406-prestressed-strut-strengthening",
+        "featured_case": "J-4406-V1",
+        "guidance": (
+            "Bend the struts 3 to 5 mm further than the pull w and close only w on site, so that they "
+            "stay under pressure. The prestress makes the struts carry at once, which angles without it "
+            "do not."
+        ),
+        "formulas_latex": [
+            r"N_m = \varphi_0 f_{m0} A_{m0}, \quad N_1 = N - N_m",
+            r"N_1 \le N_p = \varphi_a f_{py}' A_p'",
+            r"N \le \varphi_0 (f_{m0} A_{m0} + f_{py}' A_p')",
+            r"N_R = N_m + \min(\varphi_a, \varphi_0) f_{py}' A_p', \quad U = \frac{N}{N_R}",
+            r"\varphi_0 = \frac{1}{1 + \alpha \beta^2}, \quad \beta = \frac{H_0}{b}",
+            r"0.4 f_{py}' \le \sigma_p' \le 0.7 f_{py}', \quad \sigma_p' \le \varphi_1 f_{py}'",
+            r"w = 0.5 L \sqrt{\frac{2 \sigma_p'}{0.9 E_a}} + \delta",
+        ],
+    },
+    "mechanical/J-4407": {
+        "group": "masonry-strengthening",
+        "slug": "j-4407-fibre-sheet-shear",
+        "featured_case": "J-4407-V1",
+        "guidance": (
+            "The gain ends at 40 %. When the warning about the limit shows, more fibre does not help: use "
+            "a mortar or concrete layer instead. Take the calculated thickness of the cloth (0.111 or "
+            "0.167 mm for usual carbon cloth) and not the thickness with glue."
+        ),
+        "formulas_latex": [
+            r"V_F = \alpha_f f_f\, n A_f \cos\alpha",
+            r"f_f = 0.28 \times \text{design strength of Table 9.1.7}",
+            r"V_R = V_m + V_F \le 1.4 \alpha_v V_m, \quad \text{seismic: } V_m + \frac{V_F}{\gamma_{RE}}",
+            r"\alpha_v = 1.0 \text{ or } 0.9, \quad \gamma_{RE} = 1.0, \; 0.85 \text{ (composite)}",
+            r"U = \frac{V}{V_R}",
+        ],
+    },
+    "mechanical/J-4408": {
+        "group": "masonry-strengthening",
+        "slug": "j-4408-wire-rope-mortar-shear",
+        "featured_case": "J-4408-V1",
+        "guidance": (
+            "Count the level ropes over the height of the wall and double them for nets on both faces. "
+            "The gain ends at 40 % of the old resistance."
+        ),
+        "formulas_latex": [
+            r"V_{rw} = \alpha_{rw} f_{rw}\, n A_{rw}",
+            r"f_{rw} = 0.28 \times \text{design strength of Table 10.1.4}",
+            r"V_R = V_m + V_{rw} \le 1.4 V_m, \quad \text{seismic: } V_m + \frac{V_{rw}}{0.9}",
+            r"U = \frac{V}{V_R}",
+        ],
+    },
+    "mechanical/J-4409": {
+        "group": "masonry-strengthening",
+        "slug": "j-4409-added-masonry-pilaster",
+        "featured_case": "J-4409-V1",
+        "guidance": (
+            "Pilasters help most against slenderness. Compare the new ratio with the limit in "
+            "mechanical/J-1401. When the wall fails for its load and not for its slenderness, a concrete "
+            "or mortar layer does more."
+        ),
+        "formulas_latex": [
+            r"N_R = \varphi \left(f_{m0} A_{m0} + 0.8 f_m A_m\right)",
+            r"\beta = \frac{H_0}{h_T}, \quad h_T = 3.5 \sqrt{\frac{I}{A}}",
+            r"\varphi = \frac{1}{1 + 12 \left(\dfrac{e}{h_T} + \sqrt{\dfrac{1}{12}\left(\dfrac{1}{\varphi_0} - 1\right)}\right)^2}",
+            r"\varphi_0 = \frac{1}{1 + \alpha (\gamma_\beta \beta)^2}",
+            r"U = \frac{N}{N_R}",
+        ],
+    },
+    "mechanical/J-4411": {
+        "group": "masonry-strengthening",
+        "slug": "j-4411-storey-seismic-gain-layers",
+        "featured_case": "J-4411-V1",
+        "guidance": (
+            "Multiply the capacity index of the storey by η_P. For walls with different layers, run each "
+            "kind on its own and add their gains (η_P - 1). The stiffness factor goes into the new "
+            "sharing of the storey shear."
+        ),
+        "formulas_latex": [
+            r"\eta_P = 1 + (\eta_j - 1) \frac{A_s}{A_0}",
+            r"\eta_j = \frac{240}{t_{w0}} \left[\eta_0 + 0.075 \left(\frac{t_{w0}}{240} - 1\right) / f_{vE}\right]",
+            r"\text{one face: } \eta_k = \frac{240}{t_{w0}} \eta_{k0} - 0.75 \left(\frac{240}{t_{w0}} - 1\right)",
+            r"\text{both faces: } \eta_k = \frac{240}{t_{w0}} \eta_{k0} - \left(\frac{240}{t_{w0}} - 1\right)",
+            r"\text{cavity wall: } 1.3\, \eta_0, \quad \eta_k = 1.67 (\eta_{k0} - 0.4)",
+            r"\text{concrete layer: } \eta_j = 2.5 \text{ (M2.5, M5)}, \; 2.0 \text{ (M7.5)}, \; 1.8 \text{ (M10)}",
+        ],
+    },
+    "mechanical/J-4412": {
+        "group": "masonry-strengthening",
+        "slug": "j-4412-storey-seismic-gain-columns",
+        "featured_case": "J-4412-V1",
+        "guidance": (
+            "Added columns mostly hold the walls together; they raise the shear capacity by 30 % at most. "
+            "When the storey lacks more than that, combine them with layers on some walls "
+            "(mechanical/J-4411)."
+        ),
+        "formulas_latex": [
+            r"\eta_c = 1 + \frac{\sum_{j=1}^{4} (\eta_j - 1) A_j}{A_0}",
+            r"\text{up to M2.5: } \eta_1 = 1.3, \; \eta_2 = 1.2, \; \eta_3 = 1.1, \; \eta_4 = 1.2",
+            r"\text{from M5: } \eta_1 = \eta_2 = \eta_4 = 1.1, \; \eta_3 = 1.0; \quad \text{class B: } \eta_4 = 1.0",
         ],
     },
 }

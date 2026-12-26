@@ -1,0 +1,15 @@
+---
+/** Plan of a wall with a new pilaster. Slots: bf (length of wall for one pilaster), tw (thickness of the wall), bp (width of the pilaster), dp (projection). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 234" role="img" aria-label="Plan of an old wall with a new masonry pilaster tied to one face.">
+  <Defs />
+  <rect x="60" y="70" width="320" height="50" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="180" y="120" width="80" height="60" fill="#e2b79c" stroke="#14232b" stroke-width="2" />
+  <path d="M195 84 V166 M245 84 V166" stroke="#2f6f8f" stroke-width="2.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="44" x2="380" y2="44" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="404" y1="70" x2="404" y2="120" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="180" y1="206" x2="260" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="286" y1="120" x2="286" y2="180" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M60 38 V64 M380 38 V64 M384 70 H410 M384 120 H410 M180 186 V212 M260 186 V212 M266 180 H292" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.bf} x={220} y={36} anchor="middle" /><Sym s={l.tw} x={412} y={100} /><Sym s={l.bp} x={220} y={224} anchor="middle" /><Sym s={l.dp} x={294} y={155} /></g>
+  <g class="note"></g>
+</svg>

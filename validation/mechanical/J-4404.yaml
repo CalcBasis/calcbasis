@@ -1,0 +1,206 @@
+calculation: mechanical/J-4404
+cases:
+- id: J-4404-V1
+  title: Wall 4 m long with 35 mm of M10 on both faces
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 6.3.2 and 6.4.2;
+    Table 6.2.1
+  inputs:
+    force: 175 kN
+    design: static
+    masonry_resistance: 150 kN
+    length: 4000 mm
+    total_thickness: 70 mm
+    bar_area: 28.3 mm**2
+    bar_spacing: 300 mm
+    bar_strength: 270 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.923892385
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 189.416
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 39.416
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 1.26277333
+        unit: '1'
+        rel_tol: 1.0e-06
+      mortar_strength:
+        value: 3.4
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4404-seismic
+  title: The same with an earthquake
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 6.3.2 and 6.4.2;
+    Table 6.2.1
+  inputs:
+    force: 200 kN
+    design: seismic
+    masonry_resistance: 160 kN
+    length: 4000 mm
+    total_thickness: 70 mm
+    bar_area: 28.3 mm**2
+    bar_spacing: 300 mm
+    bar_strength: 270 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.981375671
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 203.795556
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 43.7955556
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 1.27372222
+        unit: '1'
+        rel_tol: 1.0e-06
+      mortar_strength:
+        value: 3.4
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4404-sprayed
+  title: Sprayed composite mortar M30
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 6.3.2 and 6.4.2;
+    Table 6.2.1
+  inputs:
+    force: 300 kN
+    design: seismic
+    masonry_resistance: 160 kN
+    length: 4000 mm
+    total_thickness: 80 mm
+    bar_area: 28.3 mm**2
+    bar_spacing: 200 mm
+    bar_strength: 270 MPa
+    mortar: M30
+    work: sprayed
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.825370041
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 363.473333
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 203.473333
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 2.27170833
+        unit: '1'
+        rel_tol: 1.0e-06
+      mortar_strength:
+        value: 14.3
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4404-no-bars
+  title: Without horizontal bars
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 6.3.2 and 6.4.2;
+    Table 6.2.1
+  inputs:
+    force: 150 kN
+    design: static
+    masonry_resistance: 150 kN
+    length: 4000 mm
+    total_thickness: 40 mm
+    bar_area: 0 mm**2
+    bar_spacing: 300 mm
+    bar_strength: 270 MPa
+    mortar: M15
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.903614458
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 166.0
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 1.10666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      mortar_strength:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4404-over
+  title: Shear beyond the resistance
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 6.3.2 and 6.4.2;
+    Table 6.2.1
+  inputs:
+    force: 400 kN
+    design: static
+    masonry_resistance: 150 kN
+    length: 4000 mm
+    total_thickness: 70 mm
+    bar_area: 28.3 mm**2
+    bar_spacing: 300 mm
+    bar_strength: 270 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 2.11175402
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 189.416
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 39.416
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 1.26277333
+        unit: '1'
+        rel_tol: 1.0e-06
+      mortar_strength:
+        value: 3.4
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4404-grade
+  title: Mortar M20, which the table does not have
+  kind: reject
+  source: Table 6.2.1.
+  inputs:
+    force: 175 kN
+    design: static
+    masonry_resistance: 150 kN
+    length: 4000 mm
+    total_thickness: 70 mm
+    bar_area: 28.3 mm**2
+    bar_spacing: 300 mm
+    bar_strength: 270 MPa
+    mortar: M20
+  expect_error: invalid_value

@@ -336,3 +336,43 @@ def test_pier_stiffness_agrees_with_the_shares():
     stiff = [_run("J-4002", length=f"{b} m", modulus="2000 MPa", **pier)["stiffness"] for b in (5, 2)]
     share = _run("J-4003", storey_shear="1 kN", floor="rigid", walls=[{**pier, "length": f"{b} m"} for b in (5, 2)])
     assert share["share"] == pytest.approx(stiff[0] / sum(stiff), rel=1e-12)
+
+
+def test_layered_section_obeys_the_second_equation_of_the_code():
+    # equation 5.2.2-2, moments about the far bars, was not used in the solution
+    data = {
+        "force": "100 kN",
+        "eccentricity": "300 mm",
+        "width": "490 mm",
+        "depth": "620 mm",
+        "effective_height": "4.2 m",
+        "strength": "1.3 MPa",
+        "arrangement": "two_faces",
+        "layer_thickness": "60 mm",
+        "near_bars": "942 mm**2",
+        "far_bars": "942 mm**2",
+        "concrete": "C20",
+    }
+    out = _run("J-4401", **data)
+    x, depth, useful = out["compressed_depth"], 740.0, 705.0
+    masonry = 1.3 * 490.0 * (x - 60.0)
+    concrete = 0.9 * 9.6 * 490.0 * 60.0
+    moment = masonry * (useful - (60.0 + x) / 2.0) + concrete * (useful - 30.0) + 300.0 * 942.0 * (useful - 35.0)
+    arm = 300.0 + out["extra_eccentricity"] + depth / 2.0 - 35.0
+    assert 1000.0 * out["eccentric_resistance"] * arm == pytest.approx(moment, rel=1e-9)
+
+
+def test_pilaster_as_wide_as_the_wall_is_a_thicker_wall():
+    thick = _run(
+        "J-4409",
+        force="100 kN",
+        flange_width="1000 mm",
+        wall_thickness="240 mm",
+        pilaster_width="1000 mm",
+        projection="120 mm",
+        effective_height="3.6 m",
+        strength="1.3 MPa",
+        new_strength="1.3 MPa",
+        masonry="fired_brick",
+    )
+    assert thick["equivalent_thickness"] == pytest.approx(3.5 * 360.0 / 12.0**0.5, rel=1e-12)

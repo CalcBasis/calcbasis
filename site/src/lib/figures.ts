@@ -46,6 +46,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
   | 'impeller-disc-stress' | 'reference-fan'
   | 'mason-grout' | 'mason-plan' | 'mason-wind' | 'mason-beam-end' | 'mason-pilaster' | 'mason-slender' | 'mason-stiffened' | 'mason-stepped' | 'mason-eccentric' | 'mason-patch' | 'mason-beam-bearing' | 'mason-pad' | 'mason-spreader' | 'mason-bending' | 'mason-shear'
+  | 'mason-overlay-section' | 'mason-overlay-wall' | 'mason-steel-cage' | 'mason-struts' | 'mason-fibre-wall' | 'mason-rope-wall' | 'mason-added-pilaster' | 'mason-storey-layers' | 'mason-outer-columns'
   | 'mason-storeys' | 'mason-pier' | 'mason-pier-share' | 'mason-step-crack' | 'mason-seismic-wall' | 'mason-block-cores' | 'mason-bricks'
   | 'mason-is-height' | 'mason-is-load' | 'mason-free-wall'
   | 'timber-bearing' | 'timber-section' | 'timber-column' | 'timber-tipping' | 'timber-notch' | 'timber-sag'
@@ -7843,6 +7844,61 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'mason-block-cores', title: 'Block wall from above',
     labels: { L: 'L', t: 't', Ac1: 'A_c1', Ac2: 'A_c2' },
     caption: 'The dark cores are filled with grout and hold a bar.',
+  },
+  'mechanical/J-4401': {
+    figure: 'mason-overlay-section', title: 'Old masonry with new concrete layers',
+    labels: { N: 'N', b: 'b', hm: 'h_m', tc: 't_c', a: 'a' },
+    caption: 'The new concrete with its bars takes load that is added later.',
+  },
+  'mechanical/J-4402': {
+    figure: 'mason-overlay-wall', title: 'Wall with a concrete layer',
+    labels: { V: 'V', h: 'h', b: 'b', As: 'A_s', s: 's' },
+    caption: 'For layers on both faces, b is the sum of both thicknesses.',
+  },
+  'mechanical/J-4403': {
+    figure: 'mason-overlay-section', title: 'Old masonry with new mortar layers',
+    labels: { N: 'N', b: 'b', hm: 'h_m', tc: 't_c', a: 'a' },
+    caption: 'The mortar layer is 35 to 50 mm thick and holds a steel mesh.',
+  },
+  'mechanical/J-4404': {
+    figure: 'mason-overlay-wall', title: 'Wall with a layer of mortar and mesh',
+    labels: { V: 'V', h: 'h', b: 'b', As: 'A_s', s: 's' },
+    caption: 'For layers on both faces, b is the sum of both thicknesses.',
+  },
+  'mechanical/J-4405': {
+    figure: 'mason-steel-cage', title: 'Brick column in a steel frame',
+    labels: { Nm: 'N_m', Na: 'N_a', a: 'a', h: 'h', b: 'b' },
+    caption: 'Masonry and steel share the load by their stiffness.',
+  },
+  'mechanical/J-4406': {
+    figure: 'mason-struts', title: 'Prestressed struts beside a brick column',
+    labels: { N: 'N', dH: 'w', L: 'L' },
+    caption: 'Pulling the bent struts straight presses them against floor and ceiling.',
+  },
+  'mechanical/J-4407': {
+    figure: 'mason-fibre-wall', title: 'Fibre strips across a stepped crack',
+    labels: { V: 'V', Af: 'A_f', al: 'α' },
+    caption: 'Only strips that cross the crack count.',
+  },
+  'mechanical/J-4408': {
+    figure: 'mason-rope-wall', title: 'Wire ropes across a stepped crack',
+    labels: { V: 'V', Ar: 'A_rw' },
+    caption: 'Only level ropes that cross the crack count.',
+  },
+  'mechanical/J-4409': {
+    figure: 'mason-added-pilaster', title: 'Plan of the wall with a new pilaster',
+    labels: { bf: 'b_f', tw: 't_w', bp: 'b_p', dp: 'd_p' },
+    caption: 'Ties join the new pilaster to the old wall.',
+  },
+  'mechanical/J-4411': {
+    figure: 'mason-storey-layers', title: 'Storey with layers on some walls',
+    labels: { As: 'A_s', tw: 't_w0' },
+    caption: 'Only walls in the direction of the earthquake count.',
+  },
+  'mechanical/J-4412': {
+    figure: 'mason-outer-columns', title: 'Storey with new outside columns',
+    labels: { A1: 'A_1', A4: 'A_4' },
+    caption: 'Rods or ring beams join the columns across the building.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

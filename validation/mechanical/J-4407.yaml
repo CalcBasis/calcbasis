@@ -1,0 +1,409 @@
+calculation: mechanical/J-4407
+cases:
+- id: J-4407-V1
+  title: Five level strips of carbon cloth
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 9.1.7, 9.2.2,
+    9.2.3 and 9.3.2
+  inputs:
+    force: 165 kN
+    design: static
+    masonry_resistance: 150 kN
+    fibre: carbon_sheet_2
+    importance: important
+    pattern: horizontal
+    wall_ratio: 0.7
+    strips: 5
+    strip_area: 22.2 mm**2
+    condition: normal
+    composite: 'no'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.954619142
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 172.8438
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 22.8438
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 1.152292
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_strength:
+        value: 392.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      work_factor:
+        value: 0.525
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 210.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4407-crossed
+  title: Two crossed strips at 40°, earthquake
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 9.1.7, 9.2.2,
+    9.2.3 and 9.3.2
+  inputs:
+    force: 175 kN
+    design: seismic
+    masonry_resistance: 160 kN
+    fibre: carbon_sheet_2
+    importance: general
+    pattern: crossed
+    strips: 2
+    strip_area: 33.4 mm**2
+    angle: 40 deg
+    condition: normal
+    composite: 'no'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.949241291
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 184.357762
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 24.3577619
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 1.15223601
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_strength:
+        value: 560.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      work_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 224.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4407-glass
+  title: Glass fibre on composite masonry
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 9.1.7, 9.2.2,
+    9.2.3 and 9.3.2
+  inputs:
+    force: 190 kN
+    design: seismic
+    masonry_resistance: 180 kN
+    fibre: glass_s
+    importance: important
+    pattern: crossed
+    strips: 4
+    strip_area: 50 mm**2
+    angle: 45 deg
+    condition: normal
+    composite: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.979503843
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 193.975758
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 13.9757576
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 1.0776431
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_strength:
+        value: 140.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      work_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 252.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4407-e-glass
+  title: E glass, level strips
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 9.1.7, 9.2.2,
+    9.2.3 and 9.3.2
+  inputs:
+    force: 120 kN
+    design: static
+    masonry_resistance: 110 kN
+    fibre: glass_e
+    importance: general
+    pattern: horizontal
+    wall_ratio: 1.0
+    strips: 6
+    strip_area: 40 mm**2
+    condition: normal
+    composite: 'no'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.921942225
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 130.16
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 20.16
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 1.18327273
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_strength:
+        value: 140.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      work_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 154.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4407-end
+  title: Highest wall of the table
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 9.1.7, 9.2.2,
+    9.2.3 and 9.3.2
+  inputs:
+    force: 160 kN
+    design: static
+    masonry_resistance: 150 kN
+    fibre: carbon_plate_2
+    importance: important
+    pattern: horizontal
+    wall_ratio: 1.2
+    strips: 3
+    strip_area: 28 mm**2
+    condition: normal
+    composite: 'no'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.968007357
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 165.288
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 15.288
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 1.10192
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_strength:
+        value: 280.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      work_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 210.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4407-limited
+  title: Gain held at 40 %, less for strong mortar
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 9.1.7, 9.2.2,
+    9.2.3 and 9.3.2
+  inputs:
+    force: 180 kN
+    design: static
+    masonry_resistance: 150 kN
+    fibre: carbon_sheet_2
+    importance: important
+    pattern: horizontal
+    wall_ratio: 1.0
+    strips: 10
+    strip_area: 33.4 mm**2
+    condition: strong
+    composite: 'no'
+  expect:
+    warnings:
+    - limited
+    results:
+      utilization:
+        value: 0.952380952
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 189.0
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 78.5568
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 1.26
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_strength:
+        value: 392.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      work_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 189.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4407-over
+  title: Shear beyond the resistance
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 9.1.7, 9.2.2,
+    9.2.3 and 9.3.2
+  inputs:
+    force: 300 kN
+    design: static
+    masonry_resistance: 150 kN
+    fibre: carbon_sheet_3
+    importance: general
+    pattern: horizontal
+    wall_ratio: 0.6
+    strips: 3
+    strip_area: 22.2 mm**2
+    condition: normal
+    composite: 'no'
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.8611715
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 161.1888
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 11.1888
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 1.074592
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_strength:
+        value: 336.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      work_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 210.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4407-grade3
+  title: Grade III on an important member
+  kind: reject
+  source: Table 9.1.7-1.
+  inputs:
+    force: 165 kN
+    design: static
+    masonry_resistance: 150 kN
+    fibre: carbon_sheet_3
+    importance: important
+    pattern: horizontal
+    wall_ratio: 0.7
+    strips: 5
+    strip_area: 22.2 mm**2
+    condition: normal
+    composite: 'no'
+  expect_error: out_of_scope
+- id: J-4407-high
+  title: Wall higher than the table
+  kind: reject
+  source: Table 9.2.3-1.
+  inputs:
+    force: 165 kN
+    design: static
+    masonry_resistance: 150 kN
+    fibre: carbon_sheet_2
+    importance: important
+    pattern: horizontal
+    wall_ratio: 1.5
+    strips: 5
+    strip_area: 22.2 mm**2
+    condition: normal
+    composite: 'no'
+  expect_error: out_of_scope
+- id: J-4407-five
+  title: Five crossed strips
+  kind: reject
+  source: Table 9.2.3-2.
+  inputs:
+    force: 165 kN
+    design: static
+    masonry_resistance: 150 kN
+    fibre: carbon_sheet_2
+    importance: important
+    pattern: crossed
+    wall_ratio: 0.7
+    strips: 5
+    strip_area: 22.2 mm**2
+    angle: 45 deg
+    condition: normal
+    composite: 'no'
+  expect_error: out_of_scope
+- id: J-4407-no-angle
+  title: Crossed strips without an angle
+  kind: reject
+  source: ''
+  inputs:
+    force: 165 kN
+    design: static
+    masonry_resistance: 150 kN
+    fibre: carbon_sheet_2
+    importance: important
+    pattern: crossed
+    wall_ratio: 0.7
+    strips: 2
+    strip_area: 22.2 mm**2
+    condition: normal
+    composite: 'no'
+  expect_error: missing_input

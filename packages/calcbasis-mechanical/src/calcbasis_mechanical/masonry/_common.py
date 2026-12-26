@@ -601,3 +601,155 @@ SEISMIC_FACTOR = {"tied": 0.90, "bearing": 1.00, "self_bearing": 0.75}  # GB 550
 def pier_flexibility(ratio: float) -> float:
     """E·t/K of a pier of one storey: shear only below a ratio of 1, shear and bending up to 4."""
     return 3.0 * ratio if ratio < 1.0 else ratio**3 + 3.0 * ratio
+
+
+# ---- strengthening of masonry ----
+gb50702 = _read(
+    "GB 50702-2011, Code for design of strengthening masonry structures", _MOHURD, 2011, _LIBRARY + "715a132e75.html"
+)
+jgj116 = _read(
+    "JGJ 116-2009, Technical specification for seismic strengthening of buildings",
+    _MOHURD,
+    2009,
+    _LIBRARY + "49ab2905c2.html",
+)
+STRENGTHENING_SCOPE = (
+    "Follows GB 50702-2011. GB 55021-2021 has replaced some of its clauses on materials since 2022, not the equations "
+    "used here. No later edition of GB 50702 was found in December 2026."
+)
+OLD_STRENGTH = positive(
+    "strength",
+    "Design compressive strength of the old masonry as the appraisal of the building found it.",
+    "MPa",
+    "f_m0",
+)
+OLD_MASONRY = Param(
+    "masonry",
+    "brick: brick masonry. block: small hollow concrete blocks.",
+    kind="choice",
+    choices=("brick", "block"),
+    default="brick",
+    default_reason="brick masonry",
+)
+SHEAR_DESIGN = Param(
+    "design",
+    "static: without an earthquake. seismic: with the earthquake combination.",
+    kind="choice",
+    choices=("static", "seismic"),
+)
+OLD_SHEAR = positive(
+    "masonry_resistance",
+    "Shear resistance of the old wall: from mechanical/J-2203, or for an earthquake from mechanical/J-4005 or "
+    "mechanical/J-4006, there with the seismic factor.",
+    "kN",
+    "V_m",
+)
+LAYER_MORTAR = {  # GB 50702, Table 6.2.1: design compressive strength in MPa, sprayed and by hand
+    "M10": (3.8, 3.4),
+    "M15": (5.6, 5.0),
+    "M30": (14.3, 10.0),
+    "M35": (16.7, 11.6),
+    "M40": (19.1, 13.3),
+    "M45": (21.1, 14.7),
+}
+LAYER_WORK = Param(
+    "work",
+    "hand: mortar put on by hand. sprayed: sprayed mortar.",
+    kind="choice",
+    choices=("hand", "sprayed"),
+    default="hand",
+    default_reason="lower strength",
+)
+LAYER_BARS = {"HPB300": 270.0, "HRB335": 300.0, "HRB400": 360.0}
+
+
+def _strips(depth: float, layer: float, near: float, middle: float, x: float, axis: float) -> tuple[float, float]:
+    """Force of the compressed strips down to x in N, and their moment about the depth `axis` in N·mm."""
+    force = moment = 0.0
+    for top, end, line in ((0.0, layer, near), (layer, depth - layer, middle), (depth - layer, depth, near)):
+        end = min(end, x)
+        if end > top:
+            force += line * (end - top)
+            moment += line * (end - top) * ((top + end) / 2.0 - axis)
+    return force, moment
+
+
+def layered_compression(calc_id: str, v, ctx, layer_strength: float, use, limits) -> dict:
+    """Compression of old masonry with a new layer on both faces, GB 50702, 5.2 and 6.2.
+
+    use holds the factors of the layer and of the bars for central load, then both for eccentric load.
+    """
+    layer, wide, old = v["layer_thickness"], v["width"], v["depth"]
+    depth, jacket = old + 2.0 * layer, v["arrangement"] == "jacket"
+    outer = wide + 2.0 * layer if jacket else (v["layer_width"] or wide)
+    if outer > wide and not jacket:
+        raise wrong(calc_id, "the layer is wider than the section.", "Enter at most the width of the section.")
+    fresh = 2.0 * layer * (outer + (old if jacket else 0.0))
+    near, far, bar = v["near_bars"], v["far_bars"], LAYER_BARS[v["bar_grade"]]
+    least = min(depth, outer) if jacket else depth
+    slender, height = 1000.0 * v["effective_height"] / least, 1000.0 * v["effective_height"] / depth
+    if slender > 20.0 * (1.0 + 1e-9):
+        raise scope_error(calc_id, f"the slenderness of {slender:.4g} is above 20.", "Use a thicker section.")
+    ratio = (near + far) / (wide * old + fresh)
+    if ratio > 0.01 * (1.0 + 1e-9):
+        ctx.warn("many_bars", "The table for the stability factor ends at 1 % of bars; its value for 1 % is used.")
+    factor = composite_factor(slender, 100.0 * ratio)
+    axial = factor * (v["strength"] * wide * old + use[0] * layer_strength * fresh + use[1] * bar * (near + far)) / 1e3
+    out = {
+        "axial_resistance": axial,
+        "stability_factor": factor,
+        "slenderness": slender,
+        "layer_area": fresh,
+        "bar_ratio": ratio,
+    }
+    resistance = axial
+    if v["eccentricity"] > 0.0:
+        extra = height**2 * depth / 2200.0 * (1.0 - 0.022 * height)
+        shift = max(v["eccentricity"], 0.05 * depth) + extra
+        axis, edge, useful = depth / 2.0 - shift, v["bar_distance"], depth - v["bar_distance"]
+        line = use[2] * layer_strength * outer
+        middle = v["strength"] * wide + (use[2] * layer_strength * 2.0 * layer if jacket else 0.0)
+
+        def stress(x: float) -> float:
+            share = x / useful
+            return bar if share <= limits[v["bar_grade"]] else max(-bar, min(bar, 650.0 - 800.0 * share))
+
+        def balance(x: float) -> float:
+            moment = _strips(depth, layer, line, middle, x, axis)[1]
+            return moment + use[3] * bar * near * (edge - axis) - stress(x) * far * (useful - axis)
+
+        low, high = max(axis, 0.0), depth
+        if balance(low) > 0.0 or balance(high) < 0.0:
+            raise scope_error(
+                calc_id, "the bars at the two faces are too unequal for the equations.", "Enter areas closer together."
+            )
+        for _ in range(100):
+            middle_x = (low + high) / 2.0
+            low, high = (middle_x, high) if balance(middle_x) < 0.0 else (low, middle_x)
+        # at the step of the bar stress the lower end is kept: full tension, the lower resistance
+        force = _strips(depth, layer, line, middle, low, axis)[0] + use[3] * bar * near - stress(low) * far
+        resistance = min(axial, force / 1000.0)
+        out |= {
+            "eccentric_resistance": force / 1000.0,
+            "compressed_depth": low,
+            "far_stress": stress(low),
+            "extra_eccentricity": extra,
+        }
+        if low < 2.0 * edge:
+            ctx.warn("shallow", "The compressed depth is below 2·a: the bars there may not reach their strength.")
+    if v["force"] > resistance * (1.0 + 1e-9):
+        ctx.warn("overloaded", "The force is larger than the resistance.")
+    return out | {"utilization": v["force"] / resistance, "resistance": resistance}
+
+
+def with_new_shear(v, ctx, added: float, factor: float, cap: float | None = None) -> dict:
+    """Old wall plus new layer in shear; factor is the seismic factor of the new part, cap the limit over the old wall."""
+    gain = added / (factor if v["design"] == "seismic" else 1.0)
+    old = v["masonry_resistance"]
+    total = old + gain
+    if cap is not None and total > cap * old:
+        total = cap * old
+        ctx.warn("limited", "The code limits the gain: the resistance is held at its limit over that of the old wall.")
+    if v["force"] > total * (1.0 + 1e-9):
+        ctx.warn("overloaded", "The shear is larger than the resistance.")
+    return {"utilization": v["force"] / total, "resistance": total, "added_resistance": gain, "gain": total / old}
