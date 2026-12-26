@@ -75,6 +75,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'valve-rows' | 'holed-inlet-pipe' | 'vacuum-tower' | 'gravity-reflux' | 'paired-columns' | 'side-reboiler'
   | 'decanter-columns' | 'chimney-tray' | 'packed-beds' | 'parallel-flow' | 'two-towers' | 'uneven-liquid'
   | 'ammonia-share' | 'stepped-column' | 'glycol-contactor' | 'tray-stripper'
   | 'murphree-steps' | 'tangent-pinch' | 'packing-loads' | 'scrubber-loop'
@@ -14435,6 +14436,66 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'two-films', title: 'Coefficient of the liquid side',
     labels: { kl: 'k_L', d: 'δ' },
     caption: 'Three pictures of the surface give the same coefficient with a film thickness, a contact time or a rate of renewal.',
+  },
+  'mechanical/X-2013': {
+    figure: 'tray-column', title: 'Trays against heat',
+    labels: { F: 'x_F', Dd: 'x_D', R: 'R_b', N: 'N' },
+    caption: 'More reflux saves trays but costs heat; the sum has a flat lowest point a little above the least reflux.',
+  },
+  'mechanical/X-2210': {
+    figure: 'batch-still', title: 'One batch after the other',
+    labels: { W0: 'W_0', R: 'R', V: 'V', tau: 't_D' },
+    caption: 'The time of distillation follows from the vapour that the product and its reflux need.',
+  },
+  'mechanical/X-3303': {
+    figure: 'valve-rows', title: 'Valves in shifted rows',
+    labels: { t: 't', tr: 't_r', tn: 't_n', d0: 'd_0', Aa: 'A_a' },
+    caption: 'Each valve takes an area of pitch times distance between the rows.',
+  },
+  'mechanical/X-4203': {
+    figure: 'holed-inlet-pipe', title: 'Closed pipe with holes',
+    labels: { up: 'u_p', uh: 'u_h', Dp: 'D_p', dpb: 'Δ p_b' },
+    caption: 'The velocity turns into pressure towards the closed end, so the last holes give the most gas.',
+  },
+  'mechanical/X-6009': {
+    figure: 'flash-chain', title: 'Rich solvent in flash stages',
+    labels: { m0: 'L', V1: 'G_1', V2: 'G_2', V3: 'G_3', me: 'x_L' },
+    caption: 'At each lower pressure more gas leaves the solvent; the last pressure decides how lean it gets.',
+  },
+  'mechanical/X-6109': {
+    figure: 'scrubber-loop', title: 'Scrubber with a soluble alkali',
+    labels: { G: 'm_1', A: 'm_R', W: 'm_B' },
+    caption: 'The salts leave with the bleed, which sets the strength of the solution.',
+  },
+  'mechanical/X-6306': {
+    figure: 'vacuum-tower', title: 'Two stages under vacuum',
+    labels: { QW: 'Q_W', p1: 'p_1', p2: 'p_2', Q1: 'Q_1', Q2: 'Q_2', cE: 'c_E' },
+    caption: 'The first pump takes most of the gas at a higher pressure, so the second one stays small.',
+  },
+  'mechanical/X-7005': {
+    figure: 'gravity-reflux', title: 'Reflux without a pump',
+    labels: { mR: 'm_R', h: 'h', d: 'd', dpc: 'Δ p_C' },
+    caption: 'The height makes up for the pressure loss of condenser, pipe and valve.',
+  },
+  'mechanical/X-7104': {
+    figure: 'paired-columns', title: 'Vapour of one column heats the other',
+    labels: { P1: 'P_1', P2: 'P_2', tC1: 't_C1', tR1: 't_R1', tC2: 't_C2', tR2: 't_R2', Q: 'Q' },
+    caption: 'The heat is used twice: steam goes only to the column at high pressure.',
+  },
+  'mechanical/X-7106': {
+    figure: 'side-reboiler', title: 'Heat at two levels',
+    labels: { F: 'x_F', xI: 'x_I', sQ: 's_Q', tI: 't_I', tE: 't_E' },
+    caption: 'The side reboiler takes cheaper heat; the section below it runs with less vapour. Drawn for a reboiler.',
+  },
+  'mechanical/X-7206': {
+    figure: 'tray-column', title: 'Products of a running column',
+    labels: { F: 'z_F', Dd: 'x_1' },
+    caption: 'Drawing more distillate moves both contents, and the separation factor ties them together.',
+  },
+  'mechanical/X-7302': {
+    figure: 'tray-column', title: 'Streams of a column test',
+    labels: { F: 'F', Dd: 'D' },
+    caption: 'Feed and products must fit both balances; the measured values are moved as little as possible.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',

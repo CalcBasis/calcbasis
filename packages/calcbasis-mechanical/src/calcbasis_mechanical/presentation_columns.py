@@ -21,12 +21,13 @@ COLUMN_GROUPS = {
         "name_zh": "精馏过程计算",
         "description": (
             "Columns and stills beyond the standard design: balances and feed condition, several feeds "
-            "and side draws, stages in closed form and for traces, columns with one section, actual trays "
-            "with the Murphree efficiency, the least reflux of an inflected equilibrium, partial "
-            "condensers and cold reflux, the order of columns for a mixture, live steam, the products of "
-            "an existing column, the split of a feed with many components, solvent swap, pressure swing, "
-            "two columns with a decanter, distillation with steam or inert gas, in vacuum and in "
-            "molecular stills, and batch stills and columns with their heat and time."
+            "and side draws, stages in closed form and for traces, the reflux with the least cost, "
+            "columns with one section, actual trays with the Murphree efficiency, the least reflux of an "
+            "inflected equilibrium, partial condensers and cold reflux, the order of columns for a "
+            "mixture, live steam, the products of an existing column, the split of a feed with many "
+            "components, solvent swap, pressure swing, two columns with a decanter, distillation with "
+            "steam or inert gas, in vacuum and in molecular stills, and batch stills and columns with "
+            "their heat, time and yearly output."
         ),
     },
     "absorption-stripping": {
@@ -47,11 +48,12 @@ COLUMN_GROUPS = {
         "name_zh": "气体净化与水的吹脱",
         "description": (
             "Circulation, strength and loading of amine solutions for carbon dioxide and hydrogen "
-            "sulfide, the exchanger between lean and rich solution, the water in natural gas and its "
-            "removal with triethylene glycol, the heat to regenerate amine and glycol, alkali and waste "
-            "water of acid gas scrubbers, limestone scrubbers for flue gas with their gypsum, tower and "
-            "slurry tank, hot gas in a wet scrubber, absorption of organic vapours, and air stripping of "
-            "volatile substances and ammonia from water in packed and tray towers with its off-gas."
+            "sulfide, the exchanger between lean and rich solution, physical solvents with flash stages, "
+            "the water in natural gas and its removal with triethylene glycol, the heat to regenerate "
+            "amine and glycol, alkali and waste water of acid gas scrubbers, scrubbers with ammonia, soda "
+            "or limestone with their salts, tower and slurry tank, hot gas in a wet scrubber, absorption "
+            "of organic vapours, air stripping of volatile substances and ammonia from water with its "
+            "off-gas, steam stripping, and oxygen out of water by vacuum or nitrogen."
         ),
     },
     "column-energy": {
@@ -59,10 +61,12 @@ COLUMN_GROUPS = {
         "name_zh": "塔的标定与节能",
         "description": (
             "Condenser and reboiler duties, the heat balance of a whole column with feed preheating, the "
-            "pressure that a coolant allows, a heat pump that compresses the overhead vapour, product "
-            "lost at the vent, the least work of a separation with the thermodynamic efficiency of a "
-            "column, the evaluation of a test at total reflux, tray temperatures corrected for pressure, "
-            "and fouling or flooding seen from the pressure loss."
+            "pressure that a coolant allows, two columns that share their heat, intermediate reboilers "
+            "and condensers, a heat pump that compresses the overhead vapour, the load of the vacuum "
+            "system, product lost at the vent, reflux by gravity, the least work of a separation with the "
+            "thermodynamic efficiency of a column, start-up time, the evaluation of a test at total "
+            "reflux, measured data fitted to the balances, products after a change of operation, tray "
+            "temperatures corrected for pressure, and fouling or flooding seen from the pressure loss."
         ),
     },
 }
@@ -105,6 +109,10 @@ COLUMN_SYMBOLS = {
     "Δm_a": r"\Delta m_a",
     "x_B1": r"x_{B1}",
     "x_B2": r"x_{B2}",
+    "Δp_C": r"\Delta p_C",
+    "t_C1": r"t_{C1}",
+    "t_C2": r"t_{C2}",
+    "Δt_S": r"\Delta t_S",
 }
 
 COLUMNS = {
@@ -2155,6 +2163,283 @@ COLUMNS = {
             r"\text{film: } k_L = \frac{D}{\delta}",
             r"t_u = \frac{4 D}{\pi k_L^2}, \quad s_u = \frac{k_L^2}{D}, \quad \delta_u = \frac{D}{k_L}",
             r"k_2 = k_L \sqrt{\frac{D_2}{D}}, \quad k_3 = k_L \frac{D_2}{D}",
+        ],
+    },
+    "mechanical/X-2013": {
+        "group": "distillation-methods",
+        "slug": "x-2013-best-reflux-ratio",
+        "featured_case": "X-2013-V1",
+        "guidance": (
+            "Use this once the purity is fixed and before the column is sized. Costs in any currency "
+            "work, as long as both use the same one and the tower cost is per year."
+        ),
+        "formulas_latex": [
+            r"N(R): \ \text{closed form of X-2003}",
+            r"V = D (R + 1)",
+            r"C_N = c_N N \left( \frac{V}{V_0} \right)^n",
+            r"C_V = c_V V t_a",
+            r"C = C_N + C_V, \ \text{least at } R = R_b",
+            r"f_R = \frac{R_b}{R_m}, \quad r_C = \frac{C_1}{C} - 1",
+        ],
+    },
+    "mechanical/X-2210": {
+        "group": "distillation-methods",
+        "slug": "x-2210-batch-column-capacity",
+        "featured_case": "X-2210-V1",
+        "guidance": (
+            "Use this to see if an existing batch column can make the year's quantity, or how much "
+            "boil-up a new one needs. The mean reflux comes from mechanical/X-2204 or mechanical/X-2205."
+        ),
+        "formulas_latex": [
+            r"t_D = \frac{d\, W_0 (R + 1)}{V}",
+            r"t_B = t_D + t_s, \quad \eta_t = \frac{t_D}{t_B}",
+            r"n_B = \left\lfloor \frac{t_a}{t_B} \right\rfloor, \quad P = n_B d\, W_0",
+            r"P_m = \left\lfloor \frac{t_a}{t_s} \right\rfloor d\, W_0",
+            r"n_w = \left\lceil \frac{P_w}{d\, W_0} \right\rceil",
+            r"V_w = \frac{d\, W_0 (R + 1)}{t_a / n_w - t_s}",
+        ],
+    },
+    "mechanical/X-3303": {
+        "group": "tray-columns",
+        "slug": "x-3303-valve-tray-layout",
+        "featured_case": "X-3303-V1",
+        "guidance": (
+            "Use this after the diameter and the downcomer area are known. Take the active area without "
+            "the rim and the calming zones, and check the hole factor against mechanical/S-4008."
+        ),
+        "formulas_latex": [
+            r"n = \left\lfloor \frac{A_a}{t\, t_r} \right\rfloor",
+            r"t_u = t_r \ \text{or} \ \frac{A_a}{n_w t}",
+            r"t_n = \sqrt{\frac{t^2}{4} + t_u^2}",
+            r"r_a = \frac{n \pi d_0^2}{4 A_a}, \quad r_T = \frac{n \pi d_0^2}{4 A_T}",
+            r"u_0 = \frac{4 Q_V}{n \pi d_0^2}",
+            r"F_0 = u_0 \sqrt{\rho_V}",
+        ],
+    },
+    "mechanical/X-4203": {
+        "group": "packed-columns",
+        "slug": "x-4203-gas-inlet-distributor",
+        "featured_case": "X-4203-V1",
+        "guidance": (
+            "Use this for the pipe that feeds vapour or gas below a packed bed. The bed itself evens the "
+            "gas out only when its pressure loss is much larger than the velocity head of the inlet."
+        ),
+        "formulas_latex": [
+            r"u_p = \frac{4 Q_G}{\pi D_p^2}, \quad p_u = \frac{\rho u_p^2}{2}",
+            r"r_A = \frac{n_h d_h^2}{D_p^2}, \quad u_h = \frac{u_p}{r_A}",
+            r"\frac{\sqrt{\Delta p_h} + \sqrt{\Delta p_h + k p_u}}{2} = \sqrt{\frac{\rho}{2}}\, \frac{u_h}{C_d}",
+            r"s = \sqrt{1 + \frac{k p_u}{\Delta p_h}} - 1",
+            r"r_m: \ r_A \ \text{at which } s = s_w",
+            r"r_b = \frac{p_u}{\Delta p_b}",
+        ],
+    },
+    "mechanical/X-6009": {
+        "group": "gas-treating",
+        "slug": "x-6009-physical-solvent-flash",
+        "featured_case": "X-6009-V1",
+        "guidance": (
+            "Use this for water, methanol, propylene carbonate and similar solvents at high partial "
+            "pressure of the gas. At low partial pressure an amine needs less solution: compare "
+            "mechanical/X-6001."
+        ),
+        "formulas_latex": [
+            r"n_1 = \eta V y_1, \quad L = \frac{n_1 H_1}{f y_1 P}",
+            r"n_i = y_i \min \left( V, \frac{L P}{H_i} \right)",
+            r"\begin{gathered} \sum \frac{n_i}{G + L p_j / H_i} = 1 \\ G = 0 \ \text{if} \ \sum \frac{n_i H_i}{L p_j} \le 1 \end{gathered}",
+            r"g_i = \frac{n_i G}{G + L p_j / H_i}, \quad z = \frac{g_1}{G}",
+            r"n_i \leftarrow n_i - g_i \ \text{for the next stage}",
+            r"x_L = \frac{n_1}{L}, \quad y_L = \frac{H_1 x_L}{P}",
+        ],
+    },
+    "mechanical/X-6109": {
+        "group": "gas-treating",
+        "slug": "x-6109-ammonia-soda-scrubber-balance",
+        "featured_case": "X-6109-V1",
+        "guidance": (
+            "Use this to size tanks, blowers and the salt outlet of a scrubber with a soluble alkali. "
+            "Limestone is in mechanical/X-6103, and hydrogen chloride with caustic soda in "
+            "mechanical/X-6101."
+        ),
+        "formulas_latex": [
+            r"m_2 = \eta m_1, \quad n = \frac{m_2}{64.06}",
+            r"\begin{gathered} m_R = \frac{r_R z n M_R}{w_R} \\ \mathrm{NH_3}: \ z = 2, \ M_R = 17.031 \\ \mathrm{NaOH}: \ z = 2, \ M_R = 39.997 \\ \mathrm{Na_2CO_3}: \ z = 1, \ M_R = 105.99 \end{gathered}",
+            r"\begin{gathered} m_3 = (1 - \psi) n M_3 \\ M_3 = 116.14 \ \mathrm{(NH_4)_2SO_3}, \ 126.04 \ \mathrm{Na_2SO_3} \end{gathered}",
+            r"\begin{gathered} m_4 = \psi n M_4 \\ M_4 = 132.14 \ \mathrm{(NH_4)_2SO_4}, \ 142.04 \ \mathrm{Na_2SO_4} \end{gathered}",
+            r"m_A = \frac{16.00\, \psi n}{0.2314\, \varepsilon_O}",
+            r"m_B = \frac{m_3 + m_4}{w_S}",
+            r"m_C = 44.01\, n \ \text{with carbonate, else } 0",
+            r"g_R = \frac{m_R}{m_2}",
+        ],
+    },
+    "mechanical/X-6305": {
+        "group": "gas-treating",
+        "slug": "x-6305-steam-stripping-water",
+        "featured_case": "X-6305-V1",
+        "guidance": (
+            "Use this for solvents and other volatile substances in water. For air instead of steam take "
+            "mechanical/X-6302 or mechanical/X-6303, and for ammonia mechanical/X-6304."
+        ),
+        "formulas_latex": [
+            r"S = K r_S",
+            r"\varphi = \frac{S - 1}{S^{N + 1} - 1}, \quad S = 1: \ \frac{1}{N + 1}",
+            r"N_u = \frac{\ln [(S - 1) / \varphi_w + 1]}{\ln S} - 1",
+            r"e_V = \frac{1 - \varphi}{r_S}",
+            r"\begin{gathered} m_V = r_S m_W \\ m_H = \frac{m_W c_p (t_B - t_F)}{h_v} \\ m_S = m_V + m_H \end{gathered}",
+            r"r_m = \frac{1 - \varphi}{K}",
+        ],
+    },
+    "mechanical/X-6306": {
+        "group": "gas-treating",
+        "slug": "x-6306-vacuum-deaerator",
+        "featured_case": "X-6306-V1",
+        "guidance": (
+            "Use this for water that must not be heated, such as injection water, resin beds or brewing "
+            "water. Heating with steam instead is in mechanical/S-7006, nitrogen in mechanical/X-6307."
+        ),
+        "formulas_latex": [
+            r"p_w: \ \text{vapour pressure of water at } t",
+            r"n_O = \frac{Q_W c_O}{31.998}, \quad n_N = \frac{Q_W c_N}{28.014}",
+            r"\sum \frac{n_i}{G + H_i Q_W (p_j - p_w)} = 1",
+            r"g_i = \frac{n_i G}{G + H_i Q_W (p_j - p_w)}",
+            r"Q_j = \frac{G R T}{p_j - p_w}",
+            r"m_j = \sum g_i M_i + 18.015\, \frac{G p_w}{p_j - p_w}",
+        ],
+    },
+    "mechanical/X-6307": {
+        "group": "gas-treating",
+        "slug": "x-6307-nitrogen-oxygen-stripping",
+        "featured_case": "X-6307-V1",
+        "guidance": (
+            "Use this for solvents, oils, juice and water that take harm from oxygen. Take the solubility "
+            "for the liquid at hand: organic liquids hold several times more oxygen than water."
+        ),
+        "formulas_latex": [
+            r"c_e = \frac{\beta y_0 P \cdot 31.998}{R T}",
+            r"G_T = \frac{\beta V_L}{E} \ln \frac{c_1 - c_e}{c_2 - c_e}",
+            r"G_1 = \frac{\beta V_L}{E} \cdot \frac{c_1 - c_2}{c_2 - c_e}",
+            r"\begin{gathered} \frac{c_2 - c_e}{c_1 - c_e} = \frac{S - 1}{S^{N + 1} - 1} \\ G_N = S \beta V_L \end{gathered}",
+            r"G_m = \beta V_L \frac{c_1 - c_2}{c_1 - c_e}",
+            r"g_T = \frac{G_T}{V_L} \cdot \frac{273.15}{T} \cdot \frac{P}{101.325}",
+        ],
+    },
+    "mechanical/X-7004": {
+        "group": "column-energy",
+        "slug": "x-7004-vacuum-column-load",
+        "featured_case": "X-7004-V1",
+        "guidance": (
+            "Use this before choosing a pump or an ejector for a vacuum column. The leakage of air comes "
+            "from a pressure rise test or from the pump calculations."
+        ),
+        "formulas_latex": [
+            r"n_G = \frac{m_L}{28.96} + \frac{m_G}{M_G}",
+            r"n_V = n_G \frac{\sum p_i}{P - \sum p_i}",
+            r"m_V = n_V \frac{\sum p_i M_i}{\sum p_i}",
+            r"m_T = m_L + m_G + m_V, \quad M_m = \frac{m_T}{n_G + n_V}",
+            r"Q_S = \frac{(n_G + n_V) R T}{P}",
+            r"y_V = \frac{\sum p_i}{P}, \quad r_Q = \frac{P}{P - \sum p_i}",
+        ],
+    },
+    "mechanical/X-7005": {
+        "group": "column-energy",
+        "slug": "x-7005-gravity-reflux-height",
+        "featured_case": "X-7005-V1",
+        "guidance": (
+            "Use this for small columns with the condenser on top or on a platform, where the reflux runs "
+            "back without a pump. If the height is not there, a pump and a control valve are needed."
+        ),
+        "formulas_latex": [
+            r"w = \frac{4 m_R}{\rho \pi d^2}",
+            r"\Delta p_R = \left( \frac{\lambda l}{d} + \Sigma \zeta \right) \frac{\rho w^2}{2}",
+            r"h_m = \frac{\Delta p_C + \Delta p_R + \Delta p_V}{\rho g}",
+            r"h = f_S h_m",
+            r"m_m = m_R \sqrt{\frac{\rho g h_a - \Delta p_C}{\Delta p_R + \Delta p_V}}",
+            r"r_m = \frac{m_m}{m_R}",
+        ],
+    },
+    "mechanical/X-7104": {
+        "group": "column-energy",
+        "slug": "x-7104-double-effect-distillation",
+        "featured_case": "X-7104-V1",
+        "guidance": (
+            "Use this to see if a second column at another pressure is worth a closer look. The duties of "
+            "each column come from mechanical/X-7001 at its own pressure."
+        ),
+        "formulas_latex": [
+            r"s_H q_C = (1 - s_H) q_R",
+            r"Q = s_H F r_q q_R, \quad Q_1 = F q_R",
+            r"r_Q = 1 - \frac{Q}{Q_1}",
+            r"t_{\mathrm{C2}} = t_{\mathrm{R1}} + \Delta t_m",
+            r"\ln \frac{P_2}{P_1} = \frac{h_v}{R} \left( \frac{1}{T_{\mathrm{C1}}} - \frac{1}{T_{\mathrm{C2}}} \right)",
+            r"t_{\mathrm{R2}} = t_{\mathrm{C2}} + (t_{\mathrm{R1}} - t_{\mathrm{C1}}), \quad \Delta t_S = t_S - t_{\mathrm{R2}}",
+        ],
+    },
+    "mechanical/X-7106": {
+        "group": "column-energy",
+        "slug": "x-7106-intermediate-reboiler-condenser",
+        "featured_case": "X-7106-V1",
+        "guidance": (
+            "Use this when cheaper steam or waste heat is there below the temperature of the bottom, or "
+            "when a cold column could give off part of its heat to a warmer refrigerant."
+        ),
+        "formulas_latex": [
+            r"\frac{D}{F} = \frac{x_F - x_W}{x_D - x_W}, \quad \frac{W}{F} = 1 - \frac{D}{F}",
+            r"\begin{gathered} \text{reboiler: } v_F = (R + 1) \frac{D}{F} - (1 - q) \\ \text{condenser: } v_F = (R + 1) \frac{D}{F} \end{gathered}",
+            r"\begin{gathered} \text{reboiler: } v_m = f_M \frac{W}{F} \cdot \frac{x_I - x_W}{y_I - x_I} \\ y_I = \frac{\alpha x_I}{1 + (\alpha - 1) x_I} \end{gathered}",
+            r"\begin{gathered} \text{condenser: } v_m = \frac{D}{F} \left( 1 + f_M \frac{x_D - x_I}{x_I - x_e} \right) \\ x_e = \frac{x_I}{\alpha - (\alpha - 1) x_I} \end{gathered}",
+            r"s_Q = 1 - \frac{v_m}{v_F}",
+            r"e = 1 - \frac{T_0}{T}",
+            r"r_e = s_Q \left( \frac{e_I}{e_E} - 1 \right)",
+        ],
+    },
+    "mechanical/X-7206": {
+        "group": "column-energy",
+        "slug": "x-7206-separation-factor-shift",
+        "featured_case": "X-7206-V1",
+        "guidance": (
+            "Use this for a quick answer at a running column: what happens if I draw more, or if the feed "
+            "changes. For a full recount with trays take mechanical/X-2012."
+        ),
+        "formulas_latex": [
+            r"S = f_S \frac{x_D (1 - x_W)}{(1 - x_D) x_W}",
+            r"z_F = d_u x_1 + (1 - d_u) x_2",
+            r"x_1 = \frac{S x_2}{1 + (S - 1) x_2}",
+            r"\varphi_L = \frac{d_u x_1}{z_F}",
+            r"k_D = - \frac{x_1 - x_2}{d_u + (1 - d_u) \frac{x_2 (1 - x_2)}{x_1 (1 - x_1)}}",
+            r"x_3 = \frac{S x_w}{1 + (S - 1) x_w}, \quad d_w = \frac{z_F - x_w}{x_3 - x_w}",
+        ],
+    },
+    "mechanical/X-7302": {
+        "group": "column-energy",
+        "slug": "x-7302-column-data-reconciliation",
+        "featured_case": "X-7302-V1",
+        "guidance": (
+            "Use this before evaluating a test run: efficiencies and duties from data that do not balance "
+            "mislead. Average the readings over a steady period first."
+        ),
+        "formulas_latex": [
+            r"e_F = \frac{D + W - F}{F}",
+            r"e_C = \frac{D x_D + W x_W - F z_F}{F z_F}",
+            r"\chi = \sum \left( \frac{v_f - v}{u} \right)^2 \rightarrow \text{least}",
+            r"\begin{gathered} F_f = D_f + W_f \\ F_f z_f = D_f x_f + W_f x_b \end{gathered}",
+            r"\begin{gathered} \text{flows: } u = u_Q v \\ \text{contents: } u = u_x \min (v, 1 - v) \end{gathered}",
+            r"r_m = \max \frac{\left| v_f - v \right|}{u}",
+        ],
+    },
+    "mechanical/X-7305": {
+        "group": "column-energy",
+        "slug": "x-7305-column-startup-time",
+        "featured_case": "X-7305-V1",
+        "guidance": (
+            "Use this to plan a start-up or to see how large the reboiler must be to be ready in one "
+            "shift. The time to reach purity afterwards needs a test."
+        ),
+        "formulas_latex": [
+            r"\tau_F = \frac{m_L}{m_F}",
+            r"C = m_L c_L + m_S c_S",
+            r"\begin{gathered} \tau_H = \frac{C}{U\!A} \ln \frac{Q - U\!A (t_1 - t_0)}{Q - U\!A (t_2 - t_0)} \\ U\!A = 0: \ \tau_H = \frac{C (t_2 - t_1)}{Q} \end{gathered}",
+            r"Q_L = U\!A (t_2 - t_0)",
+            r"\tau_T = \frac{m_T h_v}{Q - Q_L}",
+            r"\tau = \tau_F + \tau_H + \tau_T, \quad E = Q (\tau_H + \tau_T)",
         ],
     },
 }
