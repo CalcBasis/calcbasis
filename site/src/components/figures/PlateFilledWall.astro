@@ -1,0 +1,38 @@
+---
+/** Wall of two steel plates with concrete between them, held by ties. Slots: tsc, t, w1, w2, b, dt, te, D, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 570 270" role="img" aria-label="Left, a long section of the wall with its two face plates, ties and end plates. Right, the face of the wall with a grid of ties.">
+  <Defs />
+  <rect x="50" y="70" width="230" height="60" fill="#d9d5cb" stroke="#14232b" stroke-width="1.2" />
+  <rect x="50" y="64" width="230" height="7" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <rect x="50" y="129" width="230" height="7" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <rect x="43" y="64" width="8" height="72" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <rect x="279" y="64" width="8" height="72" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <rect x="87.5" y="71" width="5" height="58" fill="#14232b" stroke="#14232b" stroke-width="0.4" />
+  <rect x="137.5" y="71" width="5" height="58" fill="#14232b" stroke="#14232b" stroke-width="0.4" />
+  <rect x="187.5" y="71" width="5" height="58" fill="#14232b" stroke="#14232b" stroke-width="0.4" />
+  <rect x="237.5" y="71" width="5" height="58" fill="#14232b" stroke="#14232b" stroke-width="0.4" />
+  {l.tsc && <><path d="M293 64 H330 M293 136 H330" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="322" y1="65" x2="322" y2="135" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="114" y1="164" x2="114" y2="137" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="114" y1="104" x2="114" y2="128" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M51 58 V26 M279 58 V26" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="52" y1="34" x2="278" y2="34" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dt && <><line x1="218" y1="168" x2="192" y2="118" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.te && <><line x1="30" y1="40" x2="46" y2="64" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <rect x="380" y="50" width="120" height="150" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="400" cy="75" r="4" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="400" cy="125" r="4" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="400" cy="175" r="4" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="440" cy="75" r="4" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="440" cy="125" r="4" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="440" cy="175" r="4" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="480" cy="75" r="4" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="480" cy="125" r="4" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="480" cy="175" r="4" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.w2 && <><path d="M400 44 V20 M440 44 V20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="401" y1="28" x2="439" y2="28" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.w1 && <><path d="M506 75 H530 M506 125 H530" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="522" y1="76" x2="522" y2="124" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.tsc} x={328} y={106} /><Sym s={l.t} x={120} y={164} /><Sym s={l.b} x={165} y={28} anchor="middle" /><Sym s={l.dt} x={222} y={180} /><Sym s={l.te} x={28} y={36} anchor="end" /><Sym s={l.w2} x={420} y={22} anchor="middle" /><Sym s={l.w1} x={528} y={106} /></g>
+  <g class="note"><text x="165" y="220" text-anchor="middle">section from above</text><text x="440" y="220" text-anchor="middle">face</text></g>
+</svg>

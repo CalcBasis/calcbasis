@@ -1,0 +1,244 @@
+calculation: mechanical/N-9012
+cases:
+- id: N-9012-V1
+  title: Closed circuit tower cooling 12 kg/s of water from 40 °C
+  kind: cross_check
+  source: The two resistances are solved again here step by step, with the film temperature from a root finder in each step.
+  inputs:
+    fluid_inlet: 40 degC
+    wet_bulb: 26 degC
+    fluid_flow: 12 kg/s
+    air_flow: 10 kg/s
+    coil_conductance: 25 kW/K
+    film_conductance: 8 kg/s
+  expect:
+    no_warnings: true
+    results:
+      fluid_outlet:
+        value: 36.7003838
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_range:
+        value: 3.29961618
+        unit: K
+        rel_tol: 1.0e-06
+      approach:
+        value: 10.7003838
+        unit: K
+        rel_tol: 1.0e-06
+      heat_duty:
+        value: 165.785916
+        unit: kW
+        rel_tol: 1.0e-06
+      outlet_enthalpy:
+        value: 97.1685673
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      film_top:
+        value: 33.2297994
+        unit: degC
+        rel_tol: 1.0e-05
+      film_bottom:
+        value: 30.2448464
+        unit: degC
+        rel_tol: 1.0e-05
+      evaporation:
+        value: 0.0676677206
+        unit: kg/s
+        rel_tol: 1.0e-06
+- id: N-9012-V2
+  title: More air over the same coil
+  kind: cross_check
+  source: Twice the air carries the heat away faster and the fluid leaves colder.
+  inputs:
+    fluid_inlet: 40 degC
+    wet_bulb: 26 degC
+    fluid_flow: 12 kg/s
+    air_flow: 20 kg/s
+    coil_conductance: 25 kW/K
+    film_conductance: 8 kg/s
+  expect:
+    no_warnings: true
+    results:
+      fluid_outlet:
+        value: 36.5213498
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_range:
+        value: 3.47865022
+        unit: K
+        rel_tol: 1.0e-06
+      approach:
+        value: 10.5213498
+        unit: K
+        rel_tol: 1.0e-06
+      heat_duty:
+        value: 174.781302
+        unit: kW
+        rel_tol: 1.0e-06
+      outlet_enthalpy:
+        value: 89.3290408
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      film_top:
+        value: 32.3850171
+        unit: degC
+        rel_tol: 1.0e-05
+      film_bottom:
+        value: 30.1777072
+        unit: degC
+        rel_tol: 1.0e-05
+      evaporation:
+        value: 0.0713393069
+        unit: kg/s
+        rel_tol: 1.0e-06
+- id: N-9012-V3
+  title: A glycol mixture in the coil
+  kind: cross_check
+  source: A specific heat of 3.6 kJ/(kg·K) moves the outlet.
+  inputs:
+    fluid_inlet: 40 degC
+    wet_bulb: 26 degC
+    fluid_flow: 12 kg/s
+    air_flow: 10 kg/s
+    coil_conductance: 25 kW/K
+    film_conductance: 8 kg/s
+    fluid_heat: 3.6 kJ/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      fluid_outlet:
+        value: 36.2373924
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_range:
+        value: 3.76260764
+        unit: K
+        rel_tol: 1.0e-06
+      approach:
+        value: 10.2373924
+        unit: K
+        rel_tol: 1.0e-06
+      heat_duty:
+        value: 162.54465
+        unit: kW
+        rel_tol: 1.0e-06
+      outlet_enthalpy:
+        value: 96.8444408
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      film_top:
+        value: 33.194218
+        unit: degC
+        rel_tol: 1.0e-05
+      film_bottom:
+        value: 30.0757342
+        unit: degC
+        rel_tol: 1.0e-05
+      evaporation:
+        value: 0.0663447552
+        unit: kg/s
+        rel_tol: 1.0e-06
+- id: N-9012-V4
+  title: Dry climate
+  kind: cross_check
+  source: A wet bulb of 18 °C lets the coil reach much lower.
+  inputs:
+    fluid_inlet: 40 degC
+    wet_bulb: 18 degC
+    fluid_flow: 12 kg/s
+    air_flow: 10 kg/s
+    coil_conductance: 25 kW/K
+    film_conductance: 8 kg/s
+  expect:
+    no_warnings: true
+    results:
+      fluid_outlet:
+        value: 35.3344328
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_range:
+        value: 4.66556717
+        unit: K
+        rel_tol: 1.0e-06
+      approach:
+        value: 17.3344328
+        unit: K
+        rel_tol: 1.0e-06
+      heat_duty:
+        value: 234.416757
+        unit: kW
+        rel_tol: 1.0e-06
+      outlet_enthalpy:
+        value: 74.3316067
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      film_top:
+        value: 30.6249669
+        unit: degC
+        rel_tol: 1.0e-05
+      film_bottom:
+        value: 25.9784435
+        unit: degC
+        rel_tol: 1.0e-05
+      evaporation:
+        value: 0.0956803089
+        unit: kg/s
+        rel_tol: 1.0e-06
+- id: N-9012-B1
+  title: A coil that hardly passes anything
+  kind: boundary
+  source: With a small conductance the fluid comes back nearly as it went in.
+  inputs:
+    fluid_inlet: 40 degC
+    wet_bulb: 26 degC
+    fluid_flow: 12 kg/s
+    air_flow: 10 kg/s
+    coil_conductance: 0.05 kW/K
+    film_conductance: 8 kg/s
+  expect:
+    results:
+      fluid_outlet:
+        value: 39.9861023
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_range:
+        value: 0.0138977009
+        unit: K
+        rel_tol: 1.0e-06
+      approach:
+        value: 13.9861023
+        unit: K
+        rel_tol: 1.0e-06
+      heat_duty:
+        value: 0.698276082
+        unit: kW
+        rel_tol: 1.0e-06
+      outlet_enthalpy:
+        value: 80.6598034
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      film_top:
+        value: 26.0354693
+        unit: degC
+        rel_tol: 1.0e-05
+      film_bottom:
+        value: 26.0199355
+        unit: degC
+        rel_tol: 1.0e-05
+      evaporation:
+        value: 0.000285010646
+        unit: kg/s
+        rel_tol: 1.0e-06
+- id: N-9012-R1
+  title: Fluid no warmer than the wet bulb
+  kind: reject
+  source: An evaporative cooler has nothing to work with.
+  inputs:
+    fluid_inlet: 24 degC
+    wet_bulb: 26 degC
+    fluid_flow: 12 kg/s
+    air_flow: 10 kg/s
+    coil_conductance: 25 kW/K
+    film_conductance: 8 kg/s
+  expect_error: out_of_scope

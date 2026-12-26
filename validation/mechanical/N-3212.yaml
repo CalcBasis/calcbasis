@@ -1,0 +1,166 @@
+calculation: mechanical/N-3212
+cases:
+- id: N-3212-V1
+  title: Platform of an underground station in the closed mode
+  kind: hand_calculation
+  source: 'Clause 13.2.3: 12.6·1 500 = 18 900 m³/h, and the carbon dioxide settles at 0.4 ‰ + 1 500·19/(1 000·18 900) =
+    1.908 ‰.'
+  inputs:
+    occupants: 1500
+    present_occupants: 300
+  expect:
+    no_warnings: true
+    results:
+      design_flow:
+        value: 18900.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      per_person_flow:
+        value: 12.6
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing_flow:
+        value: 18900.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      carbon_dioxide:
+        value: 0.000701587302
+        unit: '1'
+        rel_tol: 1.0e-06
+      carbon_dioxide_limit:
+        value: 0.0015
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: 0.000798412698
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3212-V2
+  title: The same station running on outside air
+  kind: hand_calculation
+  source: In the open mode the clause asks for 30 m³/h for each passenger.
+  inputs:
+    occupants: 1500
+    mode: open
+    present_occupants: 300
+  expect:
+    no_warnings: true
+    results:
+      design_flow:
+        value: 45000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      per_person_flow:
+        value: 30.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      carbon_dioxide:
+        value: 0.000526666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3212-V3
+  title: Rooms of the staff
+  kind: cross_check
+  source: 30 m³/h for each of them, and the tighter limit of 1.0 ‰.
+  inputs:
+    occupants: 20
+    room: staff
+  expect:
+    warnings:
+    - above_the_limit
+    results:
+      design_flow:
+        value: 600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      carbon_dioxide_limit:
+        value: 0.001
+        unit: '1'
+        rel_tol: 1.0e-06
+      carbon_dioxide:
+        value: 0.00103333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3212-V4
+  title: A tenth of the supply is the larger
+  kind: cross_check
+  source: 0.1·250 000 = 25 000 m³/h against the 12 600 m³/h the passengers need.
+  inputs:
+    occupants: 1000
+    present_occupants: 200
+    supply_flow: 250000 m**3/h
+  expect:
+    warnings:
+    - tenth_of_the_supply_governs
+    results:
+      design_flow:
+        value: 12600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum_share:
+        value: 25000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing_flow:
+        value: 25000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      carbon_dioxide:
+        value: 0.000552
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3212-V5
+  title: Air that already carries more carbon dioxide
+  kind: cross_check
+  source: Outside air at 0.45 ‰ leaves less room under the limit.
+  inputs:
+    occupants: 1500
+    present_occupants: 300
+    outdoor_concentration: 0.00045
+  expect:
+    no_warnings: true
+    results:
+      carbon_dioxide:
+        value: 0.000751587302
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3212-B1
+  title: A single passenger
+  kind: boundary
+  source: The flow follows the number of people straight.
+  inputs:
+    occupants: 1
+  expect:
+    warnings:
+    - above_the_limit
+    results:
+      design_flow:
+        value: 12.6
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      governing_flow:
+        value: 12.6
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3212-P1
+  title: Crowd on a platform with too little air
+  kind: hand_calculation
+  source: With the supply at a tenth and the people above it the limit is passed.
+  inputs:
+    occupants: 4000
+    carbon_dioxide_rate: 30 L/h
+  expect:
+    warnings:
+    - above_the_limit
+    results:
+      carbon_dioxide:
+        value: 0.00278095238
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3212-R1
+  title: Nobody there
+  kind: reject
+  source: The clause works on the people in the part.
+  inputs:
+    occupants: 0
+  expect_error: out_of_scope

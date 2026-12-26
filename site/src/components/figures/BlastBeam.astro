@@ -1,0 +1,27 @@
+---
+/** Beam under blast pressure, and the pressure over time. Slots: p, L, X, T, Th. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 230" role="img" aria-label="Left, a beam that bends under a blast. Right, the pressure, which starts at its peak and dies out.">
+  <Defs />
+  <path d="M40 40 H260" fill="none" stroke="#b93a0a" stroke-width="1.5" /><line x1="40" y1="40" x2="40" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="64.4" y1="40" x2="64.4" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="88.9" y1="40" x2="88.9" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="113.3" y1="40" x2="113.3" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="137.8" y1="40" x2="137.8" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="162.2" y1="40" x2="162.2" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="186.7" y1="40" x2="186.7" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="211.1" y1="40" x2="211.1" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="235.6" y1="40" x2="235.6" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="260" y1="40" x2="260" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="36" y1="76" x2="264" y2="76" stroke="#14232b" stroke-width="6" />
+  <path d="M36 79 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M264 79 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M36 76 L150 140 L264 76" fill="none" stroke="#b93a0a" stroke-width="2.4" stroke-dasharray="7 4" />
+  <circle cx="150" cy="140" r="6" fill="#ffffff" stroke="#b93a0a" stroke-width="2.2" />
+  <line x1="150" y1="80" x2="150" y2="132" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M96 76 A60 60 0 0 1 89 104.2" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M36 98 V196 M264 98 V196" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="37" y1="188" x2="263" y2="188" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M320 40 V150 H436" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M320 56 L400 150" fill="none" stroke="#b93a0a" stroke-width="2.4" />
+  <path d="M320 154 V178 M400 154 V178" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="321" y1="170" x2="399" y2="170" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.L} x={150} y={182} anchor="middle" /><Sym s={l.T} x={360} y={188} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.p} x={48} y={34} /><Sym s={l.X} x={158} y={112} /><Sym s={l.Th} x={100} y={96} /><Sym s={l.p} x={312} y={62} anchor="end" /></g>
+  <g class="note"><text x="426" y="168" text-anchor="middle">time</text></g>
+</svg>

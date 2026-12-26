@@ -1,0 +1,28 @@
+---
+/** Bending and shear parts of a deflection. Slots: db, ds, d, Av. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 220" role="img" aria-label="Left, a beam that bends in a smooth curve. Right, a beam whose slices slide past each other.">
+  <Defs />
+  <path d="M30 66 Q120 126 210 66 V96 Q120 156 30 96 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M75 87 L69 117" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M120 96 L120 126" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M165 87 L171 117" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M30 66 H210" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <line x1="120" y1="67" x2="120" y2="95" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M250 66 L340 100 L430 66 V96 L340 130 L250 96 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M280 77 V107" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M310 89 V119" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M340 100 V130" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M370 89 V119" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M400 77 V107" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M250 66 H430" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <line x1="340" y1="67" x2="340" y2="99" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="120" y1="30" x2="120" y2="60" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="340" y1="30" x2="340" y2="60" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.db} x={112} y={86} anchor="end" /><Sym s={l.ds} x={348} y={84} /></g>
+  <g class="note"><text x="120" y="190" text-anchor="middle">bending</text><text x="340" y="190" text-anchor="middle">shear</text></g>
+</svg>

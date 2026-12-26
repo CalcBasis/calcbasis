@@ -1,0 +1,28 @@
+---
+/** Bottom flange of a frame beam next to its column. Slots: l, b1, t1, hw, tw, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 476 250" role="img" aria-label="Left, the end of a beam at a column with a crossing secondary beam. The bottom flange near the column is pressed. Right, the section.">
+  <Defs />
+  <rect x="30" y="30" width="34" height="190" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <rect x="64" y="60" width="226" height="120" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <rect x="64" y="60" width="226" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <rect x="64" y="171" width="226" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <path d="M242 70 L282 70 L282 76 L264.5 76 L264.5 124 L282 124 L282 130 L242 130 L242 124 L259.5 124 L259.5 76 L242 76 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M66 176 Q96 206 128 176 T190 176" fill="none" stroke="#b93a0a" stroke-width="2.6" stroke-dasharray="7 4" />
+  <path d="M64 186 V226 M262 136 V226" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="65" y1="218" x2="261" y2="218" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.M && <><path d="M323 90.6 A34 34 0 0 1 323 149.4" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <path d="M362 60 L438 60 L438 69 L403.5 69 L403.5 171 L438 171 L438 180 L362 180 L362 171 L396.5 171 L396.5 69 L362 69 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M362 186 V212 M438 186 V212" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="363" y1="204" x2="437" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M444 171 H466 M444 180 H466" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="458" y1="152" x2="458" y2="170" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="458" y1="198" x2="458" y2="181" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="384" y1="70" x2="384" y2="170" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="428" y1="106" x2="404.5" y2="106" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.l} x={160} y={212} anchor="middle" /><Sym s={l.b1} x={400} y={226} anchor="middle" /><Sym s={l.t1} x={458} y={146} anchor="middle" /><Sym s={l.hw} x={378} y={124} anchor="end" /><Sym s={l.tw} x={432} y={111} /></g>
+</svg>

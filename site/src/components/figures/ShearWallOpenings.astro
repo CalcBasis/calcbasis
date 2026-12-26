@@ -1,0 +1,27 @@
+---
+/** Shear wall with a door and a window. Slots: V, L, h, ho, L1, C, v. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 270" role="img" aria-label="A long wall with a door and a window. Only the parts of full height between the openings count.">
+  <Defs />
+  <rect x="70" y="56" width="300" height="150" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="150" y="96" width="50" height="110" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <rect x="272" y="96" width="50" height="60" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <line x1="14" y1="60" x2="64" y2="60" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M374 56 H408 M374 206 H408" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="398" y1="57" x2="398" y2="205" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.ho && <><line x1="174" y1="97" x2="174" y2="205" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M150 52 V28 M70 52 V28" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="71" y1="36" x2="149" y2="36" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M200 52 V28 M272 52 V28" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="201" y1="36" x2="271" y2="36" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M70 244 V262 M370 244 V262" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="71" y1="254" x2="369" y2="254" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="74" y1="208" x2="74" y2="240" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="366" y1="240" x2="366" y2="208" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <rect x="66" y="48" width="308" height="8" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <g class="sym halo"><Sym s={l.h} x={404} y={136} /><Sym s={l.ho} x={180} y={156} /><Sym s={l.L1} x={110} y={28} anchor="middle" /><Sym s={l.L1} x={236} y={28} anchor="middle" /><Sym s={l.L} x={220} y={248} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.V} x={38} y={52} anchor="middle" /><Sym s={l.C} x={64} y={232} anchor="end" /></g>
+</svg>

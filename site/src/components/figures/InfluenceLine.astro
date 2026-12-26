@@ -1,0 +1,26 @@
+---
+/** Influence line for the moment at one section. Slots: x, a. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A beam with a unit load that moves. Below, the line that shows the moment at one section for each position of the load.">
+  <Defs />
+  <line x1="280" y1="24" x2="280" y2="70" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="50" y1="76" x2="390" y2="76" stroke="#14232b" stroke-width="6" />
+  <path d="M50 79 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M390 79 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M150 62 V92" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M150 62 V90" fill="none" stroke="#2f6f8f" stroke-width="2.5" />
+  <path d="M50 200 L150 140 L390 200 Z" fill="#f3c9b8" stroke="#b93a0a" stroke-width="1.8" />
+  <path d="M280 172 V200" fill="none" stroke="#b93a0a" stroke-width="2.2" />
+  <path d="M280 84 V166" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <path d="M150 94 V134" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <path d="M50 100 V124" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="51" y1="118" x2="149" y2="118" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M50 206 V232 M280 206 V232" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="51" y1="224" x2="279" y2="224" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.x} x={100} y={112} anchor="middle" /><Sym s={l.a} x={165} y={218} anchor="middle" /></g>
+  <g class="note"><text x="280" y="18" text-anchor="middle">unit load</text></g>
+</svg>

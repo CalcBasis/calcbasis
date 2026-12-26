@@ -1,0 +1,17 @@
+---
+/** I-section bent about both axes. Slots: Mx, My. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="An I-section with its two axes, a moment about each of them, and the corner with the largest stress.">
+  <Defs />
+  <path d="M152 50 L248 50 L248 60 L204 60 L204 170 L248 170 L248 180 L152 180 L152 170 L196 170 L196 60 L152 60 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M110 115 H300 M200 26 V204" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <path d="M304 115 H352" fill="none" stroke="#b93a0a" stroke-width="2.5" /><line x1="340" y1="115" x2="356" y2="115" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="352" y1="115" x2="370" y2="115" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="200" y1="34" x2="200" y2="16" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="200" y1="46" x2="200" y2="28" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <circle cx="152" cy="50" r="5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <g class="sym load halo"><Sym s={l.Mx} x={376} y={120} /><Sym s={l.My} x={210} y={24} /></g>
+  <g class="note"><text x="84" y="54" text-anchor="middle">largest stress</text></g>
+</svg>

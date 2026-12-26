@@ -1,0 +1,42 @@
+---
+/** Skin plate of a water gate with upright ribs. Slots: p, S, s, t, h, ts, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 444 250" role="img" aria-label="Left, the skin plate from behind with flat ribs between two girders. Right, a cut from above: the water presses the plate between the ribs.">
+  <Defs />
+  <rect x="40" y="40" width="170" height="170" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="40" y="40" width="170" height="14" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <rect x="40" y="196" width="170" height="14" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <rect x="62" y="54" width="6" height="142" fill="#2f6f8f" stroke="#14232b" stroke-width="1" />
+  <rect x="102" y="54" width="6" height="142" fill="#2f6f8f" stroke="#14232b" stroke-width="1" />
+  <rect x="142" y="54" width="6" height="142" fill="#2f6f8f" stroke="#14232b" stroke-width="1" />
+  <rect x="182" y="54" width="6" height="142" fill="#2f6f8f" stroke="#14232b" stroke-width="1" />
+  <path d="M36 54 H14 M36 196 H14" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="24" y1="55" x2="24" y2="195" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M105 200 V236 M145 200 V236" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="106" y1="228" x2="144" y2="228" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <rect x="250" y="110" width="180" height="9" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="276" y="119" width="7" height="44" fill="#2f6f8f" stroke="#14232b" stroke-width="1" />
+  <rect x="336" y="119" width="7" height="44" fill="#2f6f8f" stroke="#14232b" stroke-width="1" />
+  <rect x="396" y="119" width="7" height="44" fill="#2f6f8f" stroke="#14232b" stroke-width="1" />
+  <line x1="256" y1="66" x2="256" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="280" y1="66" x2="280" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="304" y1="66" x2="304" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="328" y1="66" x2="328" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="352" y1="66" x2="352" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="376" y1="66" x2="376" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="400" y1="66" x2="400" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="424" y1="66" x2="424" y2="104" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <path d="M256 66 H424" fill="none" stroke="#b93a0a" stroke-width="1.5" />
+  <path d="M283 122 Q310 142 336 122" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="5 3" />
+  <path d="M272 163 H252" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="260" y1="120" x2="260" y2="162" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.t && <><line x1="414" y1="142" x2="414" y2="120" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.ts && <><path d="M396 167 V190 M403 167 V190" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="378" y1="182" x2="395" y2="182" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="420" y1="182" x2="404" y2="182" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.S} x={18} y={130} anchor="end" /><Sym s={l.s} x={152} y={234} /><Sym s={l.h} x={254} y={146} anchor="end" /><Sym s={l.t} x={420} y={142} /><Sym s={l.ts} x={424} y={188} /></g>
+  <g class="sym load halo"><Sym s={l.p} x={340} y={58} anchor="middle" /></g>
+  <g class="note"><text x="330" y="220" text-anchor="middle">from above</text></g>
+</svg>

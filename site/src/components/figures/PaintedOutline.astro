@@ -1,0 +1,18 @@
+---
+/** Painted outline of a steel section. Slots: P, L, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 220" role="img" aria-label="Left, an I-section with its painted outline. Right, a member of a given length.">
+  <Defs />
+  <path d="M75 46 L165 46 L165 57 L124 57 L124 165 L165 165 L165 176 L75 176 L75 165 L116 165 L116 57 L75 57 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <g transform="translate(0 0)"><path d="M71 42 H169 V61 H128 V161 H169 V180 H71 V161 H112 V61 H71 Z" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 3" /></g>
+  <rect x="250" y="90" width="160" height="40" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M250 98 H410 M250 122 H410" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M250 136 V166 M410 136 V166" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="251" y1="158" x2="409" y2="158" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.L} x={330} y={152} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={178} y={56} /></g>
+</svg>

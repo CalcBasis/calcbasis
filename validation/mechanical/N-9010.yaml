@@ -1,0 +1,242 @@
+calculation: mechanical/N-9010
+cases:
+- id: N-9010-V1
+  title: Cross flow tower, 37 to about 32 °C against a wet bulb of 27 °C
+  kind: cross_check
+  source: The grid of twenty by twenty cells is marched again here, the water down the rows and the air across the columns.
+  inputs:
+    hot_water_temperature: 37 degC
+    wet_bulb: 27 degC
+    water_air_ratio: 1.0
+    merkel: 1.2
+  expect:
+    no_warnings: true
+    results:
+      cold_water_temperature:
+        value: 30.7821653
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_range:
+        value: 6.2178347
+        unit: K
+        rel_tol: 1.0e-06
+      approach:
+        value: 3.7821653
+        unit: K
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 0.62178347
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_enthalpy:
+        value: 111.091387
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      heat_per_water:
+        value: 26.0278561
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      coldest_column:
+        value: 29.1540651
+        unit: degC
+        rel_tol: 1.0e-06
+      warmest_column:
+        value: 32.2221982
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-9010-V2
+  title: More air through the same fill
+  kind: cross_check
+  source: A water to air ratio of 0.7 cools further.
+  inputs:
+    hot_water_temperature: 37 degC
+    wet_bulb: 27 degC
+    water_air_ratio: 0.7
+    merkel: 1.2
+  expect:
+    no_warnings: true
+    results:
+      cold_water_temperature:
+        value: 30.3345046
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_range:
+        value: 6.6654954
+        unit: K
+        rel_tol: 1.0e-06
+      approach:
+        value: 3.3345046
+        unit: K
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 0.66654954
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_enthalpy:
+        value: 104.594765
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      heat_per_water:
+        value: 27.9017637
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      coldest_column:
+        value: 29.1540651
+        unit: degC
+        rel_tol: 1.0e-06
+      warmest_column:
+        value: 31.4199262
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-9010-V3
+  title: A finer grid
+  kind: cross_check
+  source: Forty by forty cells cool a little less than twenty by twenty.
+  inputs:
+    hot_water_temperature: 37 degC
+    wet_bulb: 27 degC
+    water_air_ratio: 1.0
+    merkel: 1.2
+    cells: 40
+  expect:
+    no_warnings: true
+    results:
+      cold_water_temperature:
+        value: 30.8654935
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_range:
+        value: 6.13450651
+        unit: K
+        rel_tol: 1.0e-06
+      approach:
+        value: 3.86549349
+        unit: K
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 0.613450651
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_enthalpy:
+        value: 110.742575
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      heat_per_water:
+        value: 25.6790443
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      coldest_column:
+        value: 29.2218238
+        unit: degC
+        rel_tol: 1.0e-06
+      warmest_column:
+        value: 32.3053864
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-9010-V4
+  title: Dry climate, wet bulb of 18 °C
+  kind: cross_check
+  source: A low wet bulb lets the same fill cool much further.
+  inputs:
+    hot_water_temperature: 35 degC
+    wet_bulb: 18 degC
+    water_air_ratio: 1.1
+    merkel: 1.0
+  expect:
+    no_warnings: true
+    results:
+      cold_water_temperature:
+        value: 26.952423
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_range:
+        value: 8.04757695
+        unit: K
+        rel_tol: 1.0e-06
+      approach:
+        value: 8.95242305
+        unit: K
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 0.473386879
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_enthalpy:
+        value: 87.9458039
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      heat_per_water:
+        value: 33.6871571
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      coldest_column:
+        value: 24.4120479
+        unit: degC
+        rel_tol: 1.0e-06
+      warmest_column:
+        value: 29.0741585
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-9010-B1
+  title: A fill that does almost nothing
+  kind: boundary
+  source: With a Merkel number near zero the water comes back as it went in.
+  inputs:
+    hot_water_temperature: 35 degC
+    wet_bulb: 25 degC
+    water_air_ratio: 1.0
+    merkel: 0.001
+  expect:
+    results:
+      cold_water_temperature:
+        value: 34.9874114
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_range:
+        value: 0.0125886269
+        unit: K
+        rel_tol: 1.0e-06
+      approach:
+        value: 9.98741137
+        unit: K
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 0.00125886269
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_enthalpy:
+        value: 76.3593562
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      heat_per_water:
+        value: 0.0526959922
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      coldest_column:
+        value: 34.9874054
+        unit: degC
+        rel_tol: 1.0e-06
+      warmest_column:
+        value: 34.9874173
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-9010-R1
+  title: Water no warmer than the wet bulb
+  kind: reject
+  source: There is nothing for the tower to do.
+  inputs:
+    hot_water_temperature: 25 degC
+    wet_bulb: 27 degC
+    water_air_ratio: 1.0
+    merkel: 1.0
+  expect_error: out_of_scope
+- id: N-9010-R2
+  title: Far too little air for the fill
+  kind: reject
+  source: The air reaches the water before it leaves the fill.
+  inputs:
+    hot_water_temperature: 45 degC
+    wet_bulb: 28 degC
+    water_air_ratio: 8.0
+    merkel: 5.0
+  expect_error: out_of_scope

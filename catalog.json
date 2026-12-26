@@ -1509,7 +1509,7 @@
     }
   },
   "counts": {
-    "available": 5848,
+    "available": 5861,
     "hosted": 781,
     "planned": 0
   },
@@ -1132762,6 +1132762,194 @@
       "featured_case": "N-1106-V1"
     },
     {
+      "id": "mechanical/N-1107",
+      "name": "Adaptive predicted mean vote of a building without machine cooling or heating (GB/T 50785)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Adaptive predicted mean vote of a room that is not cooled or heated by machine, as GB/T 50785 of China defines it: the predicted mean vote of Fanger is divided by one plus the adaptive coefficient times itself, which pulls a warm vote down and a cool vote up because people who live with the weather accept more of it, and the result is read against the three grades of that standard.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pmv",
+          "description": "Predicted mean vote of Fanger for the room, which mechanical/N-1101 works out.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "PMV",
+          "unit": "1",
+          "range": {
+            "hard_min": -3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "PMV"
+        },
+        {
+          "name": "coefficient",
+          "description": "Adaptive coefficient of the room. Leave it out to take it from the climate zone and the kind of building below.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": -2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "climate",
+          "description": "Climate zone the building stands in. The first covers the severe cold and the cold zones, the second the hot summer and cold winter zone, the hot summer and warm winter zone and the mild zone.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "cold",
+            "warm"
+          ],
+          "default": {
+            "value": "cold",
+            "reason": "the severe cold and cold zones"
+          }
+        },
+        {
+          "name": "building",
+          "description": "Kind of building. The coefficients of education buildings are smaller than those of dwellings, shops, hotels and offices.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "general",
+            "education"
+          ],
+          "default": {
+            "value": "general",
+            "reason": "dwellings, shops, hotels and offices"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "adaptive_pmv",
+          "description": "Adaptive predicted mean vote of the room.",
+          "unit": "1",
+          "symbol": "aPMV",
+          "symbol_latex": "aPMV"
+        },
+        {
+          "name": "coefficient_used",
+          "description": "Adaptive coefficient the result was worked out with.",
+          "unit": "1",
+          "symbol": "λ_u",
+          "symbol_latex": "\\lambda_u"
+        },
+        {
+          "name": "shift",
+          "description": "Adaptive vote less the vote of Fanger, which is what the adaptation is worth.",
+          "unit": "1",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        },
+        {
+          "name": "grade",
+          "description": "Grade of GB/T 50785 the room reaches: 1 within ±0.5, 2 within ±1, 3 beyond it.",
+          "unit": "1",
+          "symbol": "G",
+          "symbol_latex": "G"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "aPMV = PMV/(1 + λ·PMV)",
+          "latex": "aPMV = \\frac{PMV}{1 + \\lambda \\, PMV}"
+        },
+        {
+          "text": "severe cold and cold zones: λ = 0.24 for a warm vote, −0.50 for a cool vote",
+          "latex": "\\text{severe cold and cold: } \\lambda = 0.24 \\ (PMV \\ge 0), \\ -0.50 \\ (PMV < 0)"
+        },
+        {
+          "text": "education there 0.21 and −0.29; other zones 0.21/−0.49, education 0.17/−0.28",
+          "latex": "\\text{education } 0.21 / -0.29; \\ \\text{other zones } 0.21 / -0.49, \\ \\text{education } 0.17 / -0.28"
+        },
+        {
+          "text": "Δ = aPMV − PMV",
+          "latex": "\\Delta = aPMV - PMV"
+        }
+      ],
+      "assumptions": [
+        "The room is not cooled or heated by machine, which is the case the standard writes the index for.",
+        "The people in it can open a window, change their clothing and move about, which is what the adaptation of the index stands for.",
+        "The vote of Fanger is worked out for the same hour with the measured air temperature, radiant temperature, air speed and humidity."
+      ],
+      "limitations": [
+        "The coefficients are the ones GB/T 50785-2012 gives for China. The standard itself was not read; they are quoted here from the paper in the sources, which also shows that a fit to a worldwide database gives other values.",
+        "The index is for a building without machine cooling or heating. A room with a working air conditioning system is judged by the vote of Fanger itself.",
+        "The index says nothing about the local discomfort of a draught, a cold floor or a radiant asymmetry.",
+        "The grades are those of GB/T 50785; another standard draws its lines elsewhere.",
+        "A vote of zero gives an adaptive vote of zero whatever the coefficient is, so the index moves nothing at neutral."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Zhang, Yao and Li, An improved approach for solving the adaptive coefficient in the aPMV index, Building and Environment 256 (2024) 111481",
+          "license_status": "method_cited",
+          "publisher": "Elsevier; author copy on the mirror of the repository of the University of Reading",
+          "year": 2024,
+          "section": "Section 2.1 with table 1",
+          "url": "https://reading-clone.eprints-hosting.org/116593/1/aPMV%20calculation-R2%20Cent%20AUR.pdf",
+          "note": "Read for the adaptive predicted mean vote of GB/T 50785-2012, aPMV = PMV/(1 + lambda*PMV), and for the adaptive coefficients that standard gives for the climate zones of China and for two kinds of building. The standard itself was not read; the paper quotes its coefficients."
+        }
+      ],
+      "related": [
+        "mechanical/N-1101",
+        "mechanical/N-1102",
+        "mechanical/N-1104",
+        "mechanical/N-1106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-1107.yaml"
+      },
+      "name_zh": "非人工冷热源建筑的预计适应性平均热感觉指数",
+      "keywords": [
+        "adaptive predicted mean vote",
+        "adaptive coefficient",
+        "free running building comfort",
+        "thermal comfort grade of a naturally ventilated room",
+        "non artificial cold and heat source",
+        "预计适应性平均热感觉指数",
+        "自适应系数",
+        "非人工冷热源",
+        "热舒适等级",
+        "自然通风房间热舒适"
+      ],
+      "group": "thermal-comfort",
+      "slug": "n-1107-adaptive-pmv",
+      "guidance": "Use this for a room that is not cooled or heated by machine. For the vote of Fanger itself use mechanical/N-1101.",
+      "updated": "2026-12-26",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-1107-V1"
+    },
+    {
       "id": "mechanical/N-1108",
       "name": "Draught rate: people bothered by moving air",
       "version": "1.0.0",
@@ -1156789,6 +1156977,278 @@
       "featured_case": "N-3211-V1"
     },
     {
+      "id": "mechanical/N-3212",
+      "name": "Fresh air an underground metro station and its tunnels need, and the carbon dioxide it holds down to (GB 50157)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fresh air an underground metro station needs after clause 13.2 of GB 50157 of China: 12.6 m³/h for each passenger while the station runs in the closed mode and 30 m³/h while it runs in the open mode, 30 m³/h for each member of staff in the rooms they work in, never less than a tenth of the air the system supplies, and the carbon dioxide the people in it give off divided by that air says whether the concentration stays under the limit of the clause.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mode",
+          "description": "How the station runs. In the closed mode the platform is shut off from the outside air and the air conditioning runs; in the open mode the trains push outside air through it.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "closed",
+            "open"
+          ],
+          "default": {
+            "value": "closed",
+            "reason": "the closed mode, which is what an air conditioned station runs in"
+          }
+        },
+        {
+          "name": "room",
+          "description": "Where the air is wanted. The public part is the hall and the platform; the staff part is the rooms the staff work in, which the clause gives a tighter limit of carbon dioxide.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "public",
+            "staff"
+          ],
+          "default": {
+            "value": "public",
+            "reason": "the hall and the platform"
+          }
+        },
+        {
+          "name": "occupants",
+          "description": "People the part handles at the busiest time: passengers in the public part, staff in their rooms. The fresh air of the clause follows this number.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "present_occupants",
+          "description": "People who are really in the part at one moment, which the carbon dioxide follows. A passenger stands on a platform for a few minutes, so this is far below the number the station handles in an hour. Leave it out to take the number above.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_p"
+        },
+        {
+          "name": "supply_flow",
+          "description": "Air the system supplies to that part. Leave it out not to check the tenth of clause 13.2.6.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_s",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000000.0,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "carbon_dioxide_rate",
+          "description": "Carbon dioxide one person gives off. Leave it out not to check the concentration.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "L/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "L/h"
+          },
+          "default": {
+            "value": 19.0,
+            "reason": "a person who walks about, which is what a passenger does",
+            "unit": "L/h"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "outdoor_concentration",
+          "description": "Carbon dioxide of the outside air, by volume.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.002,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0004,
+            "reason": "0.4 ‰, the usual outdoor value",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{o}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_flow",
+          "description": "Fresh air the part needs.",
+          "unit": "m**3/h",
+          "symbol": "L_x",
+          "symbol_latex": "L_x"
+        },
+        {
+          "name": "per_person_flow",
+          "description": "Fresh air each person gets.",
+          "unit": "m**3/h",
+          "symbol": "L_p",
+          "symbol_latex": "L_p"
+        },
+        {
+          "name": "minimum_share",
+          "description": "Fresh air a tenth of the supply comes to, where the supply is given.",
+          "unit": "m**3/h",
+          "symbol": "L_m",
+          "symbol_latex": "L_m"
+        },
+        {
+          "name": "governing_flow",
+          "description": "Larger of the two, which is what the system has to give.",
+          "unit": "m**3/h",
+          "symbol": "L_g",
+          "symbol_latex": "L_g"
+        },
+        {
+          "name": "carbon_dioxide",
+          "description": "Carbon dioxide the part settles at with that air, by volume.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "carbon_dioxide_limit",
+          "description": "Limit of the clause for that part, by volume.",
+          "unit": "1",
+          "symbol": "C_l",
+          "symbol_latex": "C_l"
+        },
+        {
+          "name": "margin",
+          "description": "Limit less the concentration. Below zero the air is not enough.",
+          "unit": "1",
+          "symbol": "ΔC",
+          "symbol_latex": "\\Delta C"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "closed mode, passengers: L_x = 12.6·n",
+          "latex": "L_x = 12.6 \\, n \\ \\text{(closed mode, passengers)}"
+        },
+        {
+          "text": "open mode, passengers, and staff rooms: L_x = 30·n",
+          "latex": "L_x = 30 \\, n \\ \\text{(open mode, and staff rooms)}"
+        },
+        {
+          "text": "L_m = 0.1·L_s, and the system gives the larger of L_x and L_m",
+          "latex": "L_m = 0.1 \\, L_s"
+        },
+        {
+          "text": "C = C_o + n·g/(1000·L_x)",
+          "latex": "C = C_o + \\frac{n \\, g}{1000 \\, L_x}"
+        },
+        {
+          "text": "limit 1.5 ‰ in the public part, 1.0 ‰ in the staff rooms",
+          "latex": "C \\le 0.15 \\ \\% \\ \\text{(public)}, \\quad C \\le 0.10 \\ \\% \\ \\text{(staff rooms)}"
+        }
+      ],
+      "assumptions": [
+        "The people are all in the part at once, which is the busiest quarter of an hour the clause designs for.",
+        "The air of the part is well mixed, which is what one concentration for the whole of it means.",
+        "The fresh air is the only thing that carries the carbon dioxide away, with nothing taking it out of the air."
+      ],
+      "limitations": [
+        "The clause also sets the temperature, the dust and the air speed of the platform, which this does not check: 30 °C on the platform and 33 °C in the tunnel in summer in the closed mode, dust under 0.25 mg/m³ and the air on the platform under 5 m/s.",
+        "The 12.6 m³/h of the closed mode is for a passenger in a station or a tunnel. A station that runs on outside air alone is designed by its air changes instead.",
+        "The rate of carbon dioxide one person gives off is not in this standard. The default of 19 L/h is the value for light activity that mechanical/N-1201 uses, and the clause itself only sets the limit.",
+        "The 12.6 m³/h of the clause is for each passenger the station handles in the design hour, while the carbon dioxide follows the people who stand in it at one moment. Handing the same number to both, which is what happens where the second number is left out, puts the concentration far too high: a platform really holds a small part of the passengers of an hour at a time.",
+        "The standard is for metro lines in China. A station elsewhere follows its own code, such as the standard for subway environment of the United States, which was not read."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50157-2013 Code for design of metro (地铁设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2013,
+          "section": "Clauses 13.2.3 to 13.2.9 and 13.2.13 to 13.2.21",
+          "url": "https://gf.cabr-fire.com/article-11693.htm",
+          "note": "Read for the fresh air a passenger of a metro station or a running tunnel has to be given, for the carbon dioxide and the dust the air may hold, for the temperatures the air has to stay within and for the share of fresh air of the supply."
+        }
+      ],
+      "related": [
+        "mechanical/N-1201",
+        "mechanical/N-3201",
+        "mechanical/N-3202",
+        "mechanical/N-1203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-3212.yaml"
+      },
+      "name_zh": "地下地铁车站的新风量与二氧化碳浓度",
+      "keywords": [
+        "fresh air of a metro station",
+        "underground station ventilation",
+        "closed mode and open mode",
+        "carbon dioxide in a station",
+        "metro tunnel ventilation",
+        "地铁车站新风量",
+        "地下车站通风",
+        "闭式运行与开式运行",
+        "车站二氧化碳浓度",
+        "区间隧道通风",
+        "metro station fresh air",
+        "闭式运行 开式运行"
+      ],
+      "group": "ventilation",
+      "slug": "n-3212-metro-station-fresh-air",
+      "guidance": "Use this for the fresh air of an underground station. For the fresh air of ordinary rooms use mechanical/N-1201.",
+      "updated": "2026-12-26",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-3212-V1"
+    },
+    {
       "id": "mechanical/N-3301",
       "name": "Clean room class: limit of airborne particles (GB 50073-2013, ISO 14644-1)",
       "version": "1.0.0",
@@ -1158908,6 +1159368,239 @@
         }
       ],
       "featured_case": "N-3309-V1"
+    },
+    {
+      "id": "mechanical/N-3310",
+      "name": "Leak scan of a high efficiency filter of a biosafety laboratory, and the efficiency it shows (GB 50346)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Judgement of a high efficiency filter of a biosafety laboratory after clauses 10.1.7 and 10.1.8 of GB 50346: a scan with a particle counter needs at least 4000 particles a litre of 0.5 µm and larger on the upstream side and counts more than three particles a litre downstream as a leak, a scan with a photometer counts more than 0.01 % of the upstream reading as a leak, and where the filter cannot be scanned it is judged by its efficiency, which may not fall below 99.99 %.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "Way the filter is judged. A particle counter counts particles of 0.5 µm and larger, a photometer reads the mass of an aerosol, and the efficiency method is for a filter that cannot be scanned.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "counter",
+            "photometer",
+            "efficiency"
+          ],
+          "default": {
+            "value": "counter",
+            "reason": "the direct scan with a particle counter, which clause 10.1.8 prefers"
+          }
+        },
+        {
+          "name": "upstream_concentration",
+          "description": "Concentration on the upstream side of the filter: particles a litre of 0.5 µm and larger for a counter, or the reading of the photometer in its own measure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_u",
+          "unit": "1/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000000000.0,
+            "unit": "1/L"
+          },
+          "symbol_latex": "C_{u}"
+        },
+        {
+          "name": "downstream_concentration",
+          "description": "Concentration the scan reads at the point in question, in the same measure as the upstream value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_d",
+          "unit": "1/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000000.0,
+            "unit": "1/L"
+          },
+          "symbol_latex": "C_{d}"
+        },
+        {
+          "name": "filter_flow",
+          "description": "Air that goes through the filter while it is scanned. Leave it out not to compare with the running flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "rated_flow",
+          "description": "Air that goes through the filter when the laboratory runs normally.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_r",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "q_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "penetration",
+          "description": "Share of the upstream concentration that comes through at the point.",
+          "unit": "1",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "penetration_percent",
+          "description": "The same as a percentage.",
+          "unit": "%",
+          "symbol": "P_p",
+          "symbol_latex": "P_p"
+        },
+        {
+          "name": "efficiency",
+          "description": "Efficiency the filter shows at the point.",
+          "unit": "%",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "limit",
+          "description": "Value the clause allows at the point, in the same measure as the concentrations.",
+          "unit": "1/L",
+          "symbol": "C_l",
+          "symbol_latex": "C_l"
+        },
+        {
+          "name": "margin",
+          "description": "Allowed value less the value read. Below zero the point is a leak.",
+          "unit": "1/L",
+          "symbol": "C_m",
+          "symbol_latex": "C_m"
+        },
+        {
+          "name": "leak",
+          "description": "1 when the point counts as a leak, 0 when it passes.",
+          "unit": "1",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "flow_share",
+          "description": "Flow of the scan against the running flow.",
+          "unit": "1",
+          "symbol": "x_q",
+          "symbol_latex": "x_{q}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P = C_d/C_u",
+          "latex": "P = \\frac{C_d}{C_u}"
+        },
+        {
+          "text": "η = (1 − P)·100 %",
+          "latex": "\\eta = (1 - P) \\times 100 \\ \\%"
+        },
+        {
+          "text": "counter: the point leaks where C_d > 3 particles a litre",
+          "latex": "C_u \\ge 4000 \\ \\mathrm{pc/L} \\ (\\ge 0.5 \\ \\mu\\mathrm{m})"
+        },
+        {
+          "text": "photometer: the point leaks where P > 0.01 %",
+          "latex": "C_d > 3 \\ \\mathrm{pc/L} \\ \\text{or} \\ P > 0.01 \\ \\% \\ \\Rightarrow \\ \\text{leak}"
+        },
+        {
+          "text": "efficiency method: the filter fails where η < 99.99 %",
+          "latex": "\\eta < 99.99 \\ \\% \\ \\Rightarrow \\ \\text{the filter fails}"
+        }
+      ],
+      "assumptions": [
+        "The aerosol is mixed evenly over the upstream face, which clause 10.1.7 asks to be shown where an artificial aerosol is used.",
+        "The probe is held still over the point while it is read, which is what the limit of the photometer is written for.",
+        "Upstream and downstream are read in the same measure, so their ratio is the penetration."
+      ],
+      "limitations": [
+        "This judges one point of a scan. The filter passes when every point of the face, its frame and its seal pass, which is a whole scan and not one reading.",
+        "The three particles a litre of clause 10.1.7 are for the first filter of the exhaust. A second filter in series is judged against the standard of clean room construction the clause points to.",
+        "The clause wants at least 4000 particles a litre of 0.5 µm and larger upstream when the atmosphere itself is used as the aerosol. Below that an artificial aerosol has to be brought in and shown to be even.",
+        "The flow during the scan may not fall below the flow of normal running, which is checked here only where both are given.",
+        "Leak testing of the filter housing, which clause 10.1.11 wants by pressure decay, is another test."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50346-2011 Architectural and technical code for biosafety laboratories (生物安全实验室建筑技术规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2011,
+          "section": "Clauses 10.1.7 and 10.1.8",
+          "url": "https://gf.cabr-fire.com/article-48225.htm",
+          "note": "Read for the way a high efficiency filter of a biosafety laboratory is scanned for leaks: the concentration the upstream side has to reach, the counts and the transmittance that count as a leak, and the efficiency the filter has to show when it is judged by its efficiency instead."
+        }
+      ],
+      "related": [
+        "mechanical/N-3305",
+        "mechanical/N-3306",
+        "mechanical/N-3308",
+        "mechanical/N-3301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-3310.yaml"
+      },
+      "name_zh": "生物安全实验室高效过滤器的检漏与效率",
+      "keywords": [
+        "leak scan of a high efficiency filter",
+        "HEPA filter integrity test",
+        "particle counter scan",
+        "photometer scan",
+        "filter efficiency test",
+        "高效过滤器检漏",
+        "原位扫描检漏",
+        "粒子计数器扫描法",
+        "光度计扫描法",
+        "过滤效率法",
+        "filter leak scan laboratory",
+        "hepa penetration photometer",
+        "过滤效率 扫描检测"
+      ],
+      "group": "ventilation",
+      "slug": "n-3310-filter-leak-scan",
+      "guidance": "Use this for the leak scan of a filter after it is installed. For the air changes of the room use mechanical/N-3301.",
+      "updated": "2026-12-26",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-3310-V1"
     },
     {
       "id": "mechanical/N-3401",
@@ -1186370,6 +1187063,333 @@
       "featured_case": "N-6108-V1"
     },
     {
+      "id": "mechanical/N-6109",
+      "name": "Momentum an air curtain over a doorway needs against the stack and the wind, and the air it blows",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Momentum an air curtain has to blow down a doorway to stand against the air that would otherwise cross it: the stack difference over the height of the opening and the wind pressure are added into one force on each metre of the door, the jet carries a momentum of its own that is the density times the thickness times the square of the velocity, and the two are set against each other to give the velocity the nozzle needs and the air it then blows.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "opening_height",
+          "description": "Height of the doorway the curtain covers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "opening_width",
+          "description": "Width of the doorway, to work the whole flow out.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50.0,
+            "unit": "m"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "indoor_temperature",
+          "description": "Air temperature inside the door.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "outdoor_temperature",
+          "description": "Air temperature outside the door.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "neutral_height",
+          "description": "Height of the neutral plane above the floor of the doorway, where the two pressures are equal. Half the height is the usual start where nothing else is known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_0",
+          "unit": "m",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "the neutral plane at the floor of the opening, which is the worst case for a door at the bottom of a tall room",
+            "unit": "m"
+          },
+          "symbol_latex": "y_0"
+        },
+        {
+          "name": "wind_pressure",
+          "description": "Wind pressure on the door, which adds to the stack difference over the whole height. Give it negative where the wind draws air out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_w",
+          "unit": "Pa",
+          "range": {
+            "hard_min": -500.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "Pa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "still air",
+            "unit": "Pa"
+          },
+          "symbol_latex": "p_{w}"
+        },
+        {
+          "name": "nozzle_width",
+          "description": "Thickness of the jet where it leaves the nozzle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "jet_velocity",
+          "description": "Velocity of the jet at the nozzle. Leave it out to get the velocity the balance asks for instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_0",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_0"
+        },
+        {
+          "name": "momentum_ratio",
+          "description": "Momentum the jet is asked to carry, as a multiple of the force it stands against. One is the bare balance; a curtain that really seals needs more, which the maker of the machine gives.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the bare balance of the two",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "jet_temperature",
+          "description": "Temperature of the air the curtain blows, which sets its density. Leave it out to take the indoor air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_j",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{j}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_force",
+          "description": "Force the air across the door puts on each metre of its width.",
+          "unit": "N/m",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "stack_difference",
+          "description": "Largest stack difference over the height of the door.",
+          "unit": "Pa",
+          "symbol": "Δp_m",
+          "symbol_latex": "\\Delta p_m"
+        },
+        {
+          "name": "jet_momentum",
+          "description": "Momentum the jet carries on each metre of the door, at the velocity that was given.",
+          "unit": "N/m",
+          "symbol": "J",
+          "symbol_latex": "J"
+        },
+        {
+          "name": "required_velocity",
+          "description": "Velocity the nozzle needs for the momentum that was asked for.",
+          "unit": "m/s",
+          "symbol": "v_r",
+          "symbol_latex": "v_{r}"
+        },
+        {
+          "name": "momentum_margin",
+          "description": "Momentum of the jet divided by the momentum it was asked for. At or above one the curtain holds.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "jet_flow",
+          "description": "Air the curtain blows at the velocity that was given.",
+          "unit": "m**3/h",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "required_flow",
+          "description": "Air the curtain blows at the velocity the balance asks for.",
+          "unit": "m**3/h",
+          "symbol": "L_r",
+          "symbol_latex": "L_r"
+        },
+        {
+          "name": "jet_density",
+          "description": "Density of the air the curtain blows.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_j",
+          "symbol_latex": "\\rho_{j}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Δp(y) = (ρ_w − ρ_n)·g·(y − y_0) + p_w",
+          "latex": "\\Delta p(y) = (\\rho_w - \\rho_n) g (y - y_0) + p_w"
+        },
+        {
+          "text": "F = ∫|Δp(y)|dy over the height of the door",
+          "latex": "F = \\int_0^H |\\Delta p(y)| \\, \\mathrm{d}y"
+        },
+        {
+          "text": "J = ρ_j·b·v_0²",
+          "latex": "J = \\rho_j b v_0^2"
+        },
+        {
+          "text": "v_r = √(k·F/(ρ_j·b))",
+          "latex": "v_r = \\sqrt{\\frac{k F}{\\rho_j b}}"
+        },
+        {
+          "text": "L = 3600·b·B·v_0",
+          "latex": "L = 3600 \\, b \\, B \\, v_0"
+        }
+      ],
+      "assumptions": [
+        "The air on each side is still but for the stack difference and the wind pressure that are given.",
+        "The jet leaves the nozzle at one velocity over its whole thickness, and it is the momentum at the nozzle that is set against the force.",
+        "The densities follow the ideal gas law at the standard pressure of the atmosphere.",
+        "The curtain blows down the whole width of the door."
+      ],
+      "limitations": [
+        "This is a momentum balance of our own, not a method of a standard. It says what the jet has to carry, not how much air still crosses the door, which only a test or a flow calculation gives.",
+        "A curtain that really seals needs a momentum well above the bare balance, because the jet spreads, bends and mixes on its way down. The multiple is left as an input, to be taken from the data of the machine.",
+        "The angle of the jet is not in this. A curtain blown at an angle into the wind holds more than one blown straight down, which the multiple has to cover.",
+        "The stack difference is worked out from the two temperatures alone. Where a fan or a shaft pressurises the room, that pressure goes in as the wind pressure.",
+        "A door that is open for a long time cools the room near it however good the curtain is; the heat that is lost is worked out by mechanical/N-2003 and mechanical/N-3204."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Momentum balance of an air curtain over a doorway",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The stack and wind force on the opening set against the momentum flux of the jet, worked out from first principles."
+        }
+      ],
+      "related": [
+        "mechanical/N-6108",
+        "mechanical/N-3204",
+        "mechanical/N-2003",
+        "mechanical/N-6003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 5,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-6109.yaml"
+      },
+      "name_zh": "门洞空气幕的动量平衡与风量",
+      "keywords": [
+        "air curtain over a doorway",
+        "jet momentum of an air curtain",
+        "stack pressure over a door",
+        "nozzle velocity of an air curtain",
+        "air curtain flow rate",
+        "空气幕风量",
+        "射流动量平衡",
+        "门洞热压差",
+        "空气幕出口风速",
+        "风幕机选型",
+        "air curtain jet momentum",
+        "doorway stack pressure curtain"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6109-air-curtain-momentum",
+      "guidance": "Use this for the jet an air curtain has to blow. For the air that crosses an open door use mechanical/N-3204.",
+      "updated": "2026-12-26",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6109-V1"
+    },
+    {
       "id": "mechanical/N-6110",
       "name": "Cold air from a high window or wall: velocity and temperature along the floor",
       "version": "1.0.0",
@@ -1206297,6 +1207317,309 @@
       "featured_case": "N-8301-V1"
     },
     {
+      "id": "mechanical/N-8302",
+      "name": "Part load efficiency of a chiller, IPLV and NPLV, with its test conditions (AHRI 550/590)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Part load efficiency of a water chilling package after clause 5.4.3 of AHRI 550/590: the efficiency measured at 100 %, 75 %, 50 % and 25 % of the rated capacity is weighted 0.01, 0.42, 0.45 and 0.12 into one figure, the standard rating takes the condenser temperatures of table 6 while the non-standard rating follows the selected full load temperature down a straight line, and a machine that cannot unload to a point has its measured efficiency corrected with the degradation factor of the cycling it then does.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rating",
+          "description": "Which rating is wanted. The integrated value is run at the conditions of table 6; the non-standard value starts from a full load condenser temperature of the designer and follows the straight line of the standard down.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "iplv",
+            "nplv"
+          ],
+          "default": {
+            "value": "iplv",
+            "reason": "the integrated value at the standard rating conditions"
+          }
+        },
+        {
+          "name": "cooling",
+          "description": "How the condenser is cooled, which sets its temperatures at the four points.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "water",
+            "air"
+          ],
+          "default": {
+            "value": "water",
+            "reason": "a water cooled condenser"
+          }
+        },
+        {
+          "name": "full_load",
+          "description": "Efficiency measured at the full load point, as the coefficient of performance or the energy efficiency ratio. Keep the same measure in all four.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "three_quarter",
+          "description": "Efficiency measured at 75 % of the rated capacity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "half",
+          "description": "Efficiency measured at 50 % of the rated capacity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "quarter",
+          "description": "Efficiency measured at 25 % of the rated capacity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "design_temperature",
+          "description": "Condenser temperature the machine is selected for at full load, for a non-standard rating: the entering water temperature of a water cooled machine or the entering air temperature of an air cooled one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_100",
+          "unit": "degC",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 29.44,
+            "reason": "the 85 °F of table 6, which is the standard rating condition",
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{100}"
+        },
+        {
+          "name": "minimum_capacity",
+          "description": "Smallest net capacity the machine can hold, as a share of its full load capacity. Below that share it cycles, and the points under it are corrected. Give 0 where it can unload all the way.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_min",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "the machine unloads to every point",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{min}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "part_load_value",
+          "description": "Part load efficiency, as the integrated or the non-standard value.",
+          "unit": "1",
+          "symbol": "IPLV",
+          "symbol_latex": "IPLV"
+        },
+        {
+          "name": "full_load_condition",
+          "description": "Condenser temperature at the full load point.",
+          "unit": "degC",
+          "symbol": "T_A",
+          "symbol_latex": "T_A"
+        },
+        {
+          "name": "three_quarter_condition",
+          "description": "Condenser temperature at the 75 % point.",
+          "unit": "degC",
+          "symbol": "T_B",
+          "symbol_latex": "T_B"
+        },
+        {
+          "name": "half_condition",
+          "description": "Condenser temperature at the 50 % point.",
+          "unit": "degC",
+          "symbol": "T_C",
+          "symbol_latex": "T_C"
+        },
+        {
+          "name": "quarter_condition",
+          "description": "Condenser temperature at the 25 % point.",
+          "unit": "degC",
+          "symbol": "T_D",
+          "symbol_latex": "T_D"
+        },
+        {
+          "name": "three_quarter_corrected",
+          "description": "Efficiency at the 75 % point after the correction for cycling.",
+          "unit": "1",
+          "symbol": "B_c",
+          "symbol_latex": "B_c"
+        },
+        {
+          "name": "half_corrected",
+          "description": "Efficiency at the 50 % point after the correction.",
+          "unit": "1",
+          "symbol": "C_c",
+          "symbol_latex": "C_{c}"
+        },
+        {
+          "name": "quarter_corrected",
+          "description": "Efficiency at the 25 % point after the correction.",
+          "unit": "1",
+          "symbol": "D_c",
+          "symbol_latex": "D_c"
+        },
+        {
+          "name": "quarter_degradation",
+          "description": "Degradation factor at the 25 % point, 1 where the machine still unloads that far.",
+          "unit": "1",
+          "symbol": "C_D",
+          "symbol_latex": "C_{D}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "IPLV or NPLV = 0.01·A + 0.42·B + 0.45·C + 0.12·D",
+          "latex": "IPLV = 0.01 A + 0.42 B + 0.45 C + 0.12 D"
+        },
+        {
+          "text": "C_D = 1.13 − 0.13·LF",
+          "latex": "C_D = 1.13 - 0.13 \\, LF, \\quad LF = \\frac{\\%Load \\cdot Q_{100\\%}}{Q_{min}}"
+        },
+        {
+          "text": "LF = (%Load·Q_100)/Q_min",
+          "latex": "\\text{water cooled: } 85, \\ 75, \\ 65, \\ 65 \\ ^\\circ\\mathrm{F} \\ \\text{entering}"
+        },
+        {
+          "text": "corrected efficiency = measured efficiency/C_D",
+          "latex": "\\text{air cooled: } 95, \\ 80, \\ 65, \\ 55 \\ ^\\circ\\mathrm{F} \\ \\text{entering}"
+        },
+        {
+          "text": "non-standard, water cooled: EWT 65 °F to half load, then a line up to T_100",
+          "latex": "\\text{corrected efficiency} = \\frac{\\text{measured efficiency}}{C_D}"
+        },
+        {
+          "text": "non-standard, air cooled: EDB 55 °F to a third of the load, then a line up to T_100",
+          "latex": "\\text{non-standard: a straight line up to } T_{100\\%}"
+        }
+      ],
+      "assumptions": [
+        "The four points are measured on the same machine with the same water flow as at full load, which is what note 3 of table 6 asks for.",
+        "The efficiencies handed in are already corrected for the fouling factors of the table.",
+        "A machine that cannot unload to a point holds its smallest step and cycles, which is what the degradation factor of equation 30 stands for."
+      ],
+      "limitations": [
+        "The weights stand for the hours a chiller of a commercial building in the United States runs at each load. They are not the hours of a plant that runs flat out, and they are not the hours of another climate.",
+        "The non-standard value only means something beside the conditions it was worked out at, which is why the standard asks for them to be reported with it.",
+        "The standard is written in I-P units; the temperatures of table 6 are given here in degrees Celsius, rounded from 85, 75, 65, 95, 80 and 55 °F.",
+        "The correction of equation 30 is for a machine that cycles on and off. A machine with hot gas bypass is measured as it runs instead.",
+        "This takes the efficiencies as measured. Running them is a test of the standard, not a calculation."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AHRI Standard 550/590 (I-P)-2023 Performance rating of water-chilling and heat pump water-heating packages using the vapor compression cycle",
+          "license_status": "method_cited",
+          "publisher": "Air-Conditioning, Heating, and Refrigeration Institute; free text of the publisher",
+          "year": 2023,
+          "section": "Clause 5.4.3 with equations 22 to 31 and table 6",
+          "url": "https://www.ahrinet.org/system/files/2023-06/ANSI%20AHRI%20Standard%20550%20590-2023%20%28I-P%29.pdf",
+          "note": "Read for the part load efficiency of a chiller: the weights of the four load points, the condenser temperatures each point is run at, the way a machine that cannot unload that far is handled, and what separates the non-standard rating from the integrated one."
+        }
+      ],
+      "related": [
+        "mechanical/N-8301",
+        "mechanical/N-8303",
+        "mechanical/N-8304",
+        "mechanical/N-8001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-8302.yaml"
+      },
+      "name_zh": "冷水机组的综合部分负荷性能系数",
+      "keywords": [
+        "part load efficiency of a chiller",
+        "integrated part load value",
+        "non-standard part load value",
+        "chiller degradation factor",
+        "condenser entering temperature at part load",
+        "冷水机组部分负荷性能",
+        "综合部分负荷性能系数",
+        "非标准工况部分负荷",
+        "冷凝器进水温度",
+        "冷水机组循环修正",
+        "chiller part load efficiency",
+        "非标准部分负荷值"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8302-chiller-part-load",
+      "guidance": "Use this for the part load figure of a chiller. For its full load efficiency at one condition use mechanical/N-8301.",
+      "updated": "2026-12-26",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8302-V1"
+    },
+    {
       "id": "mechanical/N-8303",
       "name": "SEER2 and HSPF2 of a single stage air conditioner or heat pump (AHRI 210/240)",
       "version": "1.0.0",
@@ -1207099,6 +1208422,602 @@
         }
       ],
       "featured_case": "N-8304-V1"
+    },
+    {
+      "id": "mechanical/N-8306",
+      "name": "Seasonal energy efficiency ratio of a fixed speed room air conditioner over the cooling season (GB 21455 annex A)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Seasonal energy efficiency ratio of a room air conditioner with a fixed speed compressor, after annex A of GB 21455 of China: the building load rises along a straight line from nothing at 23 °C to the rated capacity at 35 °C, the capacity and the power of the machine are carried from the two test points at 35 °C and 29 °C to every temperature of the season, the machine cycles wherever the load is below its capacity and its power is raised by the part load factor for that, and the heat it takes away over the season divided by the electricity it uses is the figure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rated_capacity",
+          "description": "Cooling capacity measured at the rated cooling condition, 35 °C outdoors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ_ful(35)",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500000.0,
+            "unit": "W"
+          },
+          "symbol_latex": "\\varphi_{ful(35)}"
+        },
+        {
+          "name": "rated_power",
+          "description": "Power measured at the rated cooling condition.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_ful(35)",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500000.0,
+            "unit": "W"
+          },
+          "symbol_latex": "P_{ful(35)}"
+        },
+        {
+          "name": "low_capacity",
+          "description": "Cooling capacity measured at the low temperature cooling condition, 29 °C outdoors. Table A.3 lets it be worked out as 1.077 times the rated capacity where that test is not run.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ_ful(29)",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500000.0,
+            "unit": "W"
+          },
+          "symbol_latex": "\\varphi_{ful(29)}"
+        },
+        {
+          "name": "low_power",
+          "description": "Power measured at the low temperature cooling condition. Table A.3 lets it be worked out as 0.914 times the rated power.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_ful(29)",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500000.0,
+            "unit": "W"
+          },
+          "symbol_latex": "P_{ful(29)}"
+        },
+        {
+          "name": "degradation",
+          "description": "Degradation factor of the cycling, which equation A.9 works out from the intermittent cooling test.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.25,
+            "reason": "the value the standard uses where the intermittent test is not run",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{D}"
+        },
+        {
+          "name": "bins",
+          "description": "Temperatures of the cooling season and the hours at each of them. Table B.1 of the standard gives the national mean: 24 °C to 38 °C with 54, 96, 97, 113, 98, 96, 110, 107, 105, 94, 76, 61, 22, 5 and 2 hours, 1 136 hours in all.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "temperature",
+              "description": "Outdoor temperature of that bin.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_j",
+              "unit": "degC",
+              "range": {
+                "hard_min": 15.0,
+                "hard_min_exclusive": false,
+                "hard_max": 50.0,
+                "unit": "degC"
+              },
+              "symbol_latex": "t_{j}"
+            },
+            {
+              "name": "hours",
+              "description": "Hours of the season at that temperature.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n_j",
+              "unit": "h",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 10000.0,
+                "unit": "h"
+              },
+              "symbol_latex": "n_{j}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "seasonal_efficiency",
+          "description": "Seasonal energy efficiency ratio of the machine.",
+          "unit": "1",
+          "symbol": "SEER",
+          "symbol_latex": "SEER"
+        },
+        {
+          "name": "seasonal_load",
+          "description": "Heat the machine takes away over the season.",
+          "unit": "kW*h",
+          "symbol": "CSTL",
+          "symbol_latex": "CSTL"
+        },
+        {
+          "name": "seasonal_energy",
+          "description": "Electricity the machine uses over the season.",
+          "unit": "kW*h",
+          "symbol": "CSTE",
+          "symbol_latex": "CSTE"
+        },
+        {
+          "name": "season_hours",
+          "description": "Hours of the season the bins add up to.",
+          "unit": "h",
+          "symbol": "Σn",
+          "symbol_latex": "Σn"
+        },
+        {
+          "name": "rated_efficiency",
+          "description": "Energy efficiency ratio at the rated condition, for comparison.",
+          "unit": "1",
+          "symbol": "EER",
+          "symbol_latex": "EER"
+        },
+        {
+          "name": "oversize_hours",
+          "description": "Hours the machine cycles because the load is below its capacity.",
+          "unit": "h",
+          "symbol": "n_c",
+          "symbol_latex": "n_c"
+        },
+        {
+          "name": "shortfall_hours",
+          "description": "Hours the load is above the capacity of the machine, which it then cannot hold.",
+          "unit": "h",
+          "symbol": "n_s",
+          "symbol_latex": "n_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L_c(t_j) = φ_ful(35)·(t_j − 23)/(35 − 23)",
+          "latex": "L_c(t_j) = \\phi_{ful}(35) \\frac{t_j - 23}{35 - 23}"
+        },
+        {
+          "text": "φ_ful(t_j) = φ_ful(35) + [φ_ful(29) − φ_ful(35)]·(35 − t_j)/(35 − 29)",
+          "latex": "\\phi_{ful}(t_j) = \\phi_{ful}(35) + \\frac{\\phi_{ful}(29) - \\phi_{ful}(35)}{35 - 29} (35 - t_j)"
+        },
+        {
+          "text": "P_ful(t_j) = P_ful(35) + [P_ful(29) − P_ful(35)]·(35 − t_j)/(35 − 29)",
+          "latex": "X(t_j) = \\frac{L_c(t_j)}{\\phi_{ful}(t_j)}, \\quad PLF(t_j) = 1 - C_D [1 - X(t_j)]"
+        },
+        {
+          "text": "X(t_j) = L_c(t_j)/φ_ful(t_j), PLF(t_j) = 1 − C_D·[1 − X(t_j)]",
+          "latex": "CSTE = \\sum \\frac{X(t_j) P_{ful}(t_j) n_j}{PLF(t_j)}"
+        },
+        {
+          "text": "CSTL = Σ L_c(t_j)·n_j below the balance point, Σ φ_ful(t_j)·n_j above it",
+          "latex": "CSTL = \\sum L_c(t_j) n_j \\ \\text{below the balance point}, \\ \\sum \\phi_{ful}(t_j) n_j \\ \\text{above it}"
+        },
+        {
+          "text": "CSTE = Σ X(t_j)·P_ful(t_j)·n_j/PLF(t_j), SEER = CSTL/CSTE",
+          "latex": "SEER = \\frac{CSTL}{CSTE}"
+        }
+      ],
+      "assumptions": [
+        "The compressor runs at one speed, which is the case annex A covers with equations A.1 to A.9.",
+        "The capacity and the power of the machine follow a straight line through the two test points, which is what equations A.4 and A.6 say.",
+        "Where the load is above the capacity the machine runs without stopping and takes away what it can, which is the second sum of equation A.3.",
+        "The indoor conditions are those of table A.1, 27 °C dry bulb and 19 °C wet bulb."
+      ],
+      "limitations": [
+        "This follows the fixed speed procedure alone. The variable speed procedure of equations A.10 to A.27, which needs the capacity and the power at the intermediate and the smallest speed as well, is not worked out here.",
+        "The hours of table B.1 are a national mean for China. A machine in one city sees other hours, and the figure then says less about what it will use there.",
+        "The straight building load line of equation A.1 stands for a mean dwelling. It is not the load of a particular room, which mechanical/N-1001 and mechanical/N-2101 work out.",
+        "The standard sets the grades the figure is judged against, which this does not read; it works the figure out only.",
+        "The result follows the measured values handed in. A machine measured another way, or one with a capacity that moves with the humidity, is outside this."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 21455-2019 Minimum allowable values of the energy efficiency and energy efficiency grades for room air conditioners (房间空气调节器能效限定值及能效等级)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2019,
+          "section": "Annex A, clauses A.1 to A.4 with tables A.1 to A.4",
+          "url": "https://gf.cabr-fire.com/article-54439.htm",
+          "note": "Read for the seasonal energy efficiency ratio of a room air conditioner: the building load line, the capacity and the power against the outdoor temperature, the part load factor with its degradation coefficient, and the sums over the temperature bins, for a fixed speed and for a variable speed machine. The formulas were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-8303",
+        "mechanical/N-8304",
+        "mechanical/N-8302",
+        "mechanical/N-8305"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-8306.yaml"
+      },
+      "name_zh": "定频房间空调器的制冷季节能效比",
+      "keywords": [
+        "seasonal energy efficiency ratio of a room air conditioner",
+        "cooling seasonal total load",
+        "cooling seasonal total energy",
+        "part load factor",
+        "building load line",
+        "房间空调器季节能效比",
+        "制冷季节耗电量",
+        "部分负荷系数",
+        "建筑冷负荷线",
+        "定频空调能效",
+        "seasonal energy efficiency ratio room",
+        "制冷季节能效比"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8306-room-air-conditioner-seer",
+      "guidance": "Use this for a room air conditioner with a fixed speed compressor. For the American figure use mechanical/N-8303.",
+      "updated": "2026-12-26",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8306-V1"
+    },
+    {
+      "id": "mechanical/N-8307",
+      "name": "Capacity a multi split system gives after the pipe, height and load corrections (JGJ 174)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Capacity a variable refrigerant flow system really gives, after clause 3.4 of JGJ 174 of China: the capacity of the outdoor unit at the design temperatures is multiplied by the correction factors of the maker for the length of the refrigerant pipe, the height between the units, the ratio of the indoor capacity to the outdoor capacity and the defrost, and the standard asks that the full load coefficient of performance at the longest pipe stay at or above 2.80, with the equivalent length kept to 70 m where it does not.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rated_capacity",
+          "description": "Capacity of the outdoor unit at the design outdoor and indoor temperatures, before the corrections, from the table of the maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_0",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000000.0,
+            "unit": "W"
+          },
+          "symbol_latex": "Q_{0}"
+        },
+        {
+          "name": "rated_power",
+          "description": "Power the outdoor unit takes at those temperatures and that capacity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_0",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000000.0,
+            "unit": "W"
+          },
+          "symbol_latex": "N_0"
+        },
+        {
+          "name": "pipe_length",
+          "description": "Equivalent length of the refrigerant pipe from the outdoor unit to the farthest indoor unit, the fittings counted in.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "height_difference",
+          "description": "Height of the outdoor unit above the farthest indoor unit. Give it negative where the outdoor unit stands below.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔH",
+          "unit": "m",
+          "range": {
+            "hard_min": -200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "the units on one level",
+            "unit": "m"
+          },
+          "symbol_latex": "\\Delta H"
+        },
+        {
+          "name": "length_factor",
+          "description": "Correction factor of the maker for that equivalent length and height, at the design condition. Leave it out to take the length alone against the limit of the clause.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no correction, which is what the table gives at the shortest pipe",
+            "unit": "1"
+          },
+          "symbol_latex": "f_{L}"
+        },
+        {
+          "name": "ratio_factor",
+          "description": "Correction factor for the ratio of the indoor capacity to the outdoor capacity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_R",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.3,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "a ratio of one, where the table needs no correction",
+            "unit": "1"
+          },
+          "symbol_latex": "f_{R}"
+        },
+        {
+          "name": "defrost_factor",
+          "description": "Correction factor for the defrost, which only bears on heating. Clause 3.4.4 asks for it where the outdoor unit has to defrost.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "cooling, or heating with no defrost",
+            "unit": "1"
+          },
+          "symbol_latex": "f_{D}"
+        },
+        {
+          "name": "indoor_capacity",
+          "description": "Capacity of all the indoor units added up, to work the ratio out. Leave it out not to work it out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_i",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000000.0,
+            "unit": "W"
+          },
+          "symbol_latex": "Q_i"
+        },
+        {
+          "name": "design_load",
+          "description": "Cooling or heating load the system has to carry. Leave it out not to compare.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_r",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000000.0,
+            "unit": "W"
+          },
+          "symbol_latex": "Q_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "corrected_capacity",
+          "description": "Capacity the system really gives after every correction.",
+          "unit": "W",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "corrected_efficiency",
+          "description": "Full load coefficient of performance at that capacity.",
+          "unit": "1",
+          "symbol": "COP",
+          "symbol_latex": "\\mathrm{COP}"
+        },
+        {
+          "name": "rated_efficiency",
+          "description": "Coefficient of performance before the corrections.",
+          "unit": "1",
+          "symbol": "COP_0",
+          "symbol_latex": "COP_0"
+        },
+        {
+          "name": "capacity_ratio",
+          "description": "Indoor capacity divided by the outdoor capacity.",
+          "unit": "1",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "total_factor",
+          "description": "The correction factors multiplied together.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "margin",
+          "description": "Corrected capacity less the load. Below zero the system is short.",
+          "unit": "W",
+          "symbol": "ΔQ",
+          "symbol_latex": "\\Delta Q"
+        },
+        {
+          "name": "meets_efficiency",
+          "description": "1 where the full load coefficient of performance is at or above 2.80, 0 where it is not.",
+          "unit": "1",
+          "symbol": "m_e",
+          "symbol_latex": "m_e"
+        },
+        {
+          "name": "meets_length",
+          "description": "1 where the equivalent length is at or inside 70 m, 0 where it is not.",
+          "unit": "1",
+          "symbol": "m_L",
+          "symbol_latex": "m_{L}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q = Q_0·f_L·f_R·f_D",
+          "latex": "Q = Q_0 f_L f_R f_D"
+        },
+        {
+          "text": "COP = Q/(N_0·f_R·f_D)",
+          "latex": "COP = \\frac{Q}{N_0 f_R f_D}"
+        },
+        {
+          "text": "R = Q_i/Q_0",
+          "latex": "R = \\frac{Q_i}{Q_0}"
+        },
+        {
+          "text": "clause 3.4.2: COP ≥ 2.80 at the longest pipe, or L ≤ 70 m",
+          "latex": "COP \\ge 2.80 \\ \\text{at the longest pipe, or} \\ L \\le 70 \\ \\mathrm{m}"
+        }
+      ],
+      "assumptions": [
+        "The correction factors come from the tables of the maker of that machine, which clause 3.4.4 asks the designer to use.",
+        "The power of the outdoor unit moves with the load it carries but not with the length of the pipe, so the pipe loss shows up as capacity it no longer gives.",
+        "The equivalent length already holds the bends, the branch fittings and the height, worked out the way the maker sets out."
+      ],
+      "limitations": [
+        "The correction factors themselves are the tables of one maker for one machine, which belong to that maker and are not reproduced here. They have to be read off the table of the machine that is being used.",
+        "Clause 3.4.2 allows either test: a coefficient of performance at or above 2.80 at the longest pipe, or an equivalent length inside 70 m. Both are reported, and which one the project leans on is the designer’s choice.",
+        "The standard is from 2010. A newer design rule for these systems, such as the energy grades of GB 21454, was not read.",
+        "The power is taken as moving with the ratio and the defrost in the same way as the capacity, which keeps the coefficient of performance of those two corrections unchanged. Where the maker gives a power correction of its own, it is the one to use.",
+        "This is the capacity at one condition. The seasonal figure of such a system is worked out another way."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 174-2010 Technical specification for multi-connected split air conditioning system (多联机空调系统工程技术规程)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2010,
+          "section": "Clauses 3.4.2 and 3.4.4 with their explanations",
+          "url": "https://gf.cabr-fire.com/article-10940.htm",
+          "note": "Read for what a multi-split system has to satisfy: the equivalent length of the refrigerant pipes, the coefficient of performance it still has to reach at full load, the height differences, and the corrections that carry the rated capacity of the outdoor unit to the design condition."
+        }
+      ],
+      "related": [
+        "mechanical/N-8303",
+        "mechanical/N-8306",
+        "mechanical/N-8302",
+        "mechanical/N-8001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-8307.yaml"
+      },
+      "name_zh": "多联机的配管长度与高差容量修正",
+      "keywords": [
+        "multi split system capacity correction",
+        "variable refrigerant flow pipe length",
+        "equivalent refrigerant pipe length",
+        "capacity ratio of indoor units",
+        "full load coefficient of performance",
+        "多联机容量修正",
+        "变制冷剂流量系统",
+        "等效配管长度",
+        "室内外机容量比",
+        "满负荷性能系数",
+        "multi split capacity correction",
+        "variable refrigerant flow pipe"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8307-multi-split-correction",
+      "guidance": "Use this for the capacity a multi split system really gives. For its seasonal figure use mechanical/N-8306.",
+      "updated": "2026-12-26",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8307-V1"
     },
     {
       "id": "mechanical/N-8309",
@@ -1216548,6 +1218467,928 @@
       "featured_case": "N-9009-V1"
     },
     {
+      "id": "mechanical/N-9010",
+      "name": "Cross flow cooling tower: cold water and outlet air from a two dimensional difference of Merkel",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Water a cross flow tower gives back and air it sends out, worked out on a grid: the water falls down through the fill while the air crosses it sideways, so the two states change in different directions and a single curve will not do. The fill is cut into cells, and in each cell what passes is driven by the enthalpy of saturated air at the water of that cell less the enthalpy of the air that enters it, which carries the water down the rows and the air across the columns.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "hot_water_temperature",
+          "description": "Temperature of the warm water that is spread over the top of the fill.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_h",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{h}"
+        },
+        {
+          "name": "wet_bulb",
+          "description": "Wet bulb temperature of the air that enters the fill from the side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_wb",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{wb}"
+        },
+        {
+          "name": "water_air_ratio",
+          "description": "Mass flow of water over the mass flow of dry air through the whole tower.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "merkel",
+          "description": "Merkel number of the fill, KaV/L, which mechanical/N-9002 works out from a test of the same fill.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Me",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "symbol_latex": "Me"
+        },
+        {
+          "name": "cells",
+          "description": "Cells along each side of the grid. Twenty is enough for a result good to a few hundredths of a degree.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 4.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 20.0,
+            "reason": "enough for a few hundredths of a degree",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "absolute_pressure",
+          "description": "Absolute pressure of the air. Leave it out for sea level, or give the altitude instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "kPa",
+            "reason": "the relations treat humid air as an ideal gas"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "altitude",
+          "description": "Height above sea level, for the pressure of the standard atmosphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "m",
+          "range": {
+            "hard_min": -5000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 11000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cold_water_temperature",
+          "description": "Mean temperature of the water that leaves the bottom of the fill.",
+          "unit": "degC",
+          "symbol": "T_c",
+          "symbol_latex": "T_{c}"
+        },
+        {
+          "name": "cooling_range",
+          "description": "Water temperature drop over the fill.",
+          "unit": "K",
+          "symbol": "ΔT",
+          "symbol_latex": "\\Delta T"
+        },
+        {
+          "name": "approach",
+          "description": "Cold water above the wet bulb temperature of the entering air.",
+          "unit": "K",
+          "symbol": "δT",
+          "symbol_latex": "δT"
+        },
+        {
+          "name": "effectiveness",
+          "description": "Range divided by the largest drop the air could drive.",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "outlet_enthalpy",
+          "description": "Mean enthalpy of the air that leaves the far side.",
+          "unit": "kJ/kg",
+          "symbol": "h_2",
+          "symbol_latex": "h_2"
+        },
+        {
+          "name": "outlet_wet_bulb",
+          "description": "Wet bulb temperature of that air, taken as saturated.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "heat_per_water",
+          "description": "Heat each kg of water gives up.",
+          "unit": "kJ/kg",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "coldest_column",
+          "description": "Coldest of the columns of water at the bottom, the one nearest the air inlet.",
+          "unit": "degC",
+          "symbol": "T_min",
+          "symbol_latex": "T_{\\min}"
+        },
+        {
+          "name": "warmest_column",
+          "description": "Warmest of those columns, the one farthest from the air inlet.",
+          "unit": "degC",
+          "symbol": "T_max",
+          "symbol_latex": "T_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "cell: Δt_w = Me·(h_s(t_w) − h_a)/n",
+          "latex": "\\Delta t_w = \\frac{Me \\, (h_s(t_w) - h_a)}{n}, \\quad \\text{per cell}"
+        },
+        {
+          "text": "cell: Δh_a = Me·λ·(h_s(t_w) − h_a)/n",
+          "latex": "\\Delta h_a = \\frac{Me \\, \\lambda \\, (h_s(t_w) - h_a)}{n}, \\quad \\text{per cell}"
+        },
+        {
+          "text": "the water falls down the rows, the air crosses the columns",
+          "latex": "T_c = \\text{mean of the columns}, \\quad h_2 = \\text{mean of the rows}"
+        },
+        {
+          "text": "T_c = mean of the columns at the bottom, h_2 = mean of the rows at the far side",
+          "latex": "\\text{the water falls down the rows, the air crosses the columns}"
+        },
+        {
+          "text": "ΔT = T_h − T_c, δT = T_c − t_wb, ε = ΔT/(T_h − t_wb)",
+          "latex": "\\varepsilon = \\frac{T_h - T_c}{T_h - t_{wb}}"
+        }
+      ],
+      "assumptions": [
+        "The heat and the mass that pass follow Merkel: the enthalpy of saturated air at the water is what drives them, and the water that evaporates is left out of the balance.",
+        "The air that enters is on the saturation curve at its wet bulb temperature, which is what the Merkel method takes.",
+        "The water is spread evenly over the top of the fill and the air evenly over its side, and neither mixes sideways inside it.",
+        "The transfer is spread evenly through the fill, so every cell holds the same share of it."
+      ],
+      "limitations": [
+        "This is a difference of our own on the Merkel model, not the method of a standard. A test of the tower is what settles its real performance.",
+        "The Merkel number has to come from a test of that fill in a cross flow tower. A number measured in a counterflow tower is not the same number.",
+        "The water that evaporates is left out, as Merkel does. It is about one part in a hundred of the flow, and leaving it out makes the result a little conservative.",
+        "The outlet air is taken as saturated to report its wet bulb temperature. Real outlet air is close to saturated but not quite.",
+        "The grid is explicit, so each cell is worked out from what enters it. Few cells cool a little too much; twenty by twenty is close to the limit of many."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Two dimensional difference of a cross flow cooling tower",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Merkel transfer in every cell of a grid, the water falling down the rows and the air crossing the columns."
+        }
+      ],
+      "related": [
+        "mechanical/N-9002",
+        "mechanical/N-9005",
+        "mechanical/N-9006",
+        "mechanical/N-9012"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-9010.yaml"
+      },
+      "name_zh": "横流冷却塔的二维差分热力计算",
+      "keywords": [
+        "cross flow cooling tower",
+        "two dimensional difference of a tower",
+        "Merkel number of a cross flow tower",
+        "cold water of a cross flow tower",
+        "outlet air of a cooling tower",
+        "横流冷却塔",
+        "二维差分",
+        "横流塔热力计算",
+        "冷却塔出水温度",
+        "冷却塔出口空气",
+        "two dimensional tower difference",
+        "冷却塔差分法"
+      ],
+      "group": "cooling-towers",
+      "slug": "n-9010-crossflow-tower",
+      "guidance": "Use this for a tower where the air crosses the falling water. For a counterflow tower use mechanical/N-9005.",
+      "updated": "2026-12-26",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-9010-V1"
+    },
+    {
+      "id": "mechanical/N-9012",
+      "name": "Closed circuit cooling tower: the fluid in the coil, the film on it and the air around it",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fluid a closed circuit cooling tower gives back, where the fluid runs inside a coil that is sprayed with water and the air takes the heat away by evaporating part of that spray. The two steps are worked out one after the other down the tower: the coil passes heat into the film of water on it, and the film passes it into the air through the enthalpy difference of Merkel, with the temperature of the film settling where the two are equal.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fluid_inlet",
+          "description": "Temperature of the fluid that enters the coil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 95.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "wet_bulb",
+          "description": "Wet bulb temperature of the air that enters the tower.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_wb",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{wb}"
+        },
+        {
+          "name": "fluid_flow",
+          "description": "Mass flow of the fluid through the coil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_f",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m_f"
+        },
+        {
+          "name": "fluid_heat",
+          "description": "Specific heat of that fluid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_f",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 4.187,
+            "reason": "water",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_f"
+        },
+        {
+          "name": "air_flow",
+          "description": "Mass flow of dry air through the tower.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_a",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m_{a}"
+        },
+        {
+          "name": "coil_conductance",
+          "description": "Heat the coil passes for each degree between the fluid and the film on it, UA of the coil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "UA",
+          "unit": "kW/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "kW/K"
+          },
+          "symbol_latex": "UA"
+        },
+        {
+          "name": "film_conductance",
+          "description": "Mass the film passes to the air for each kJ/kg of enthalpy difference, KaV of the Merkel model.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_a",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "K_a"
+        },
+        {
+          "name": "steps",
+          "description": "Steps the tower is cut into along its height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 4.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 40.0,
+            "reason": "enough for a result good to a hundredth of a degree",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "absolute_pressure",
+          "description": "Absolute pressure of the air. Leave it out for sea level, or give the altitude instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "kPa",
+            "reason": "the relations treat humid air as an ideal gas"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "altitude",
+          "description": "Height above sea level, for the pressure of the standard atmosphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "m",
+          "range": {
+            "hard_min": -5000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 11000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fluid_outlet",
+          "description": "Temperature of the fluid that leaves the coil.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "cooling_range",
+          "description": "Temperature the fluid drops by.",
+          "unit": "K",
+          "symbol": "ΔT",
+          "symbol_latex": "\\Delta T"
+        },
+        {
+          "name": "approach",
+          "description": "Outlet fluid above the wet bulb temperature.",
+          "unit": "K",
+          "symbol": "δT",
+          "symbol_latex": "δT"
+        },
+        {
+          "name": "heat_duty",
+          "description": "Heat the tower takes away.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "outlet_enthalpy",
+          "description": "Enthalpy of the air that leaves.",
+          "unit": "kJ/kg",
+          "symbol": "h_2",
+          "symbol_latex": "h_2"
+        },
+        {
+          "name": "outlet_wet_bulb",
+          "description": "Wet bulb temperature of that air, taken as saturated.",
+          "unit": "degC",
+          "symbol": "t_a2",
+          "symbol_latex": "t_{a2}"
+        },
+        {
+          "name": "film_top",
+          "description": "Temperature of the water film at the end where the fluid enters.",
+          "unit": "degC",
+          "symbol": "t_s1",
+          "symbol_latex": "t_{s1}"
+        },
+        {
+          "name": "film_bottom",
+          "description": "Temperature of the film at the end where the fluid leaves.",
+          "unit": "degC",
+          "symbol": "t_s2",
+          "symbol_latex": "t_{s2}"
+        },
+        {
+          "name": "evaporation",
+          "description": "Water that evaporates, taken at 2 450 kJ for each kg.",
+          "unit": "kg/s",
+          "symbol": "m_e",
+          "symbol_latex": "m_e"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "coil: dQ = UA·(t_f − t_s)/n",
+          "latex": "\\mathrm{d}Q = \\frac{UA (t_f - t_s)}{n} = \\frac{K_a (h_s(t_s) - h_a)}{n}"
+        },
+        {
+          "text": "film to air: dQ = K_a·(h_s(t_s) − h_a)/n",
+          "latex": "\\mathrm{d}t_f = \\frac{\\mathrm{d}Q}{m_f c_f}, \\quad \\mathrm{d}h_a = \\frac{\\mathrm{d}Q}{m_a}"
+        },
+        {
+          "text": "the film settles where the two are equal, which fixes t_s in each step",
+          "latex": "Q = m_f c_f (t_1 - t_2)"
+        },
+        {
+          "text": "fluid: dt_f = dQ/(m_f·c_f), air: dh_a = dQ/m_a",
+          "latex": "\\text{the film settles where the two are equal, which fixes } t_s \\ \\text{in each step}"
+        },
+        {
+          "text": "Q = m_f·c_f·(t_1 − t_2), m_e ≈ Q/2450",
+          "latex": "m_e \\approx \\frac{Q}{2450}"
+        }
+      ],
+      "assumptions": [
+        "The fluid flows down the tower against the air, which is how these coils are built.",
+        "The film on the coil is thin, so it holds no heat of its own and what the coil gives it goes straight into the air.",
+        "The air side follows Merkel, with the enthalpy of saturated air at the film temperature driving it.",
+        "The spray water goes round and round and ends up at the temperature the balance gives, so it carries no heat away itself."
+      ],
+      "limitations": [
+        "This is a two resistance model of our own, not the method of a standard. The maker of the tower gives the figures its machine really reaches.",
+        "The two conductances have to come from a test of that coil and that spray. They move with the flow of the fluid, of the spray and of the air.",
+        "The water that evaporates is left out of the air side balance, as Merkel does, and the figure reported for it is a rough one from a latent heat of 2 450 kJ/kg.",
+        "A coil that is not fully wetted passes far less heat than this gives, and dry patches are what spoils these towers in practice.",
+        "Where the fluid is close to freezing, or where the spray is turned off and the coil runs dry, this does not hold."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Two resistance model of a closed circuit cooling tower",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The coil passing heat into the water film and the film passing it into the air by the Merkel enthalpy difference, step by step down the tower."
+        }
+      ],
+      "related": [
+        "mechanical/N-9010",
+        "mechanical/N-9005",
+        "mechanical/N-9002",
+        "mechanical/N-8505"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-9012.yaml"
+      },
+      "name_zh": "闭式冷却塔的盘管与喷淋水膜传热",
+      "keywords": [
+        "closed circuit cooling tower",
+        "evaporative fluid cooler",
+        "spray water film temperature",
+        "coil of an evaporative cooler",
+        "closed tower outlet temperature",
+        "闭式冷却塔",
+        "蒸发式冷却器",
+        "喷淋水膜温度",
+        "盘管蒸发冷却",
+        "闭式塔出水温度",
+        "evaporative fluid cooler coil"
+      ],
+      "group": "cooling-towers",
+      "slug": "n-9012-closed-circuit-tower",
+      "guidance": "Use this for a tower where the fluid stays inside a coil. For an open tower use mechanical/N-9005.",
+      "updated": "2026-12-26",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-9012-V1"
+    },
+    {
+      "id": "mechanical/N-9013",
+      "name": "Natural draught cooling tower: the draught the warm moist air makes against the resistance of the tower",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Air a natural draught cooling tower draws through itself, from the balance of the two things that set it: the warm moist air inside the shell is lighter than the air outside, which over the height of the shell makes a draught, and the louvres, the fill, the drift eliminators and the shell itself resist the flow in proportion to the square of the velocity. Where the two are equal is the flow the tower runs at.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shell_height",
+          "description": "Height from the middle of the fill to the top of the shell, which is what makes the draught.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 250.0,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "throat_area",
+          "description": "Area the velocity and the resistance are referred to, usually the area of the fill the air passes through.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50000.0,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "loss_coefficient",
+          "description": "Sum of the loss coefficients of the louvres, the fill, the eliminators and the outlet, referred to that area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ξ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\xi"
+        },
+        {
+          "name": "inlet_temperature",
+          "description": "Dry bulb temperature of the air that enters at the bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 55.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "inlet_wet_bulb",
+          "description": "Wet bulb temperature of that air, which sets how much water it already carries.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_wb1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{wb1}"
+        },
+        {
+          "name": "outlet_temperature",
+          "description": "Temperature of the air that leaves the top, which the thermal calculation of the fill gives.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 70.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "outlet_saturation",
+          "description": "How saturated the air that leaves is, as a share. Air leaving a tower is close to saturated.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "saturated, which is what the air leaving a tower is taken to be",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_2"
+        },
+        {
+          "name": "water_flow",
+          "description": "Water the tower circulates, to report the water to air ratio. Leave it out not to report it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_w",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m_w"
+        },
+        {
+          "name": "absolute_pressure",
+          "description": "Absolute pressure of the air. Leave it out for sea level, or give the altitude instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "kPa",
+            "reason": "the relations treat humid air as an ideal gas"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "altitude",
+          "description": "Height above sea level, for the pressure of the standard atmosphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "m",
+          "range": {
+            "hard_min": -5000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 11000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "draught",
+          "description": "Pressure the difference of density makes over the height of the shell.",
+          "unit": "Pa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "air_velocity",
+          "description": "Velocity of the air through the area the resistance is referred to.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "volume_flow",
+          "description": "Air the tower draws, by volume at the inlet.",
+          "unit": "m**3/s",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Dry air the tower draws.",
+          "unit": "kg/s",
+          "symbol": "m_a",
+          "symbol_latex": "m_{a}"
+        },
+        {
+          "name": "inlet_density",
+          "description": "Density of the moist air that enters.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_1",
+          "symbol_latex": "\\rho_1"
+        },
+        {
+          "name": "outlet_density",
+          "description": "Density of the moist air that leaves.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_2",
+          "symbol_latex": "\\rho_2"
+        },
+        {
+          "name": "water_air_ratio",
+          "description": "Water over dry air, where the water flow was given.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "resistance",
+          "description": "Resistance of the tower at that velocity, which equals the draught.",
+          "unit": "Pa",
+          "symbol": "Δp_r",
+          "symbol_latex": "\\Delta p_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ρ = (1 + w)·p/(R·T·(1 + 1.608·w))",
+          "latex": "\\rho = \\frac{(1 + w) p}{R T (1 + 1.608 w)}"
+        },
+        {
+          "text": "Δp = (ρ_1 − ρ_2)·g·H",
+          "latex": "\\Delta p = (\\rho_1 - \\rho_2) g H"
+        },
+        {
+          "text": "Δp = ξ·ρ_m·v²/2, with ρ_m the mean of the two densities",
+          "latex": "\\Delta p = \\frac{\\xi \\rho_m v^2}{2}"
+        },
+        {
+          "text": "v = √(2·Δp/(ξ·ρ_m)), V = A·v, m_a = V·ρ_1/(1 + w_1)",
+          "latex": "v = \\sqrt{\\frac{2 \\Delta p}{\\xi \\rho_m}}, \\quad V = A v"
+        }
+      ],
+      "assumptions": [
+        "The air inside the shell is at one mean state between the fill and the top, which the two densities stand for.",
+        "The resistance of everything the air passes is held in one coefficient referred to one area, which is how these towers are measured.",
+        "The wind outside is left out, so this is the draught on a still day.",
+        "The air that leaves is at the temperature and the saturation that are given, which the thermal calculation of the fill has to settle."
+      ],
+      "limitations": [
+        "This is a draught balance of our own, not the method of a standard. The loss coefficients have to come from a test of that fill and that shell.",
+        "The thermal calculation and the draught are coupled: the air the tower draws sets how much the water cools, which sets the outlet air. Working the two out together takes a sweep over this calculation and mechanical/N-9005.",
+        "A tower works on the wind as well as on its own draught, and a strong cross wind can cut the flow. That is not in this.",
+        "The height that counts is from the middle of the fill to the top of the shell. Taking the whole height of the tower gives a draught that is too large.",
+        "The air that leaves a tower carries drops as well as vapour, which make it heavier than saturated air alone and the draught a little smaller."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Draught balance of a natural draught cooling tower",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The density difference of moist air over the height of the shell set against the resistance of the tower at the square of the velocity."
+        }
+      ],
+      "related": [
+        "mechanical/N-9003",
+        "mechanical/N-9005",
+        "mechanical/N-9009",
+        "mechanical/N-9010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-9013.yaml"
+      },
+      "name_zh": "自然通风冷却塔的抽力与阻力平衡",
+      "keywords": [
+        "natural draught cooling tower",
+        "draught of a cooling tower shell",
+        "hyperbolic tower air flow",
+        "resistance of a tower fill",
+        "moist air density difference",
+        "自然通风冷却塔",
+        "抽力",
+        "双曲线冷却塔",
+        "塔内阻力",
+        "湿空气密度差",
+        "冷却塔抽力",
+        "自然通风塔阻力"
+      ],
+      "group": "cooling-towers",
+      "slug": "n-9013-natural-draught-tower",
+      "guidance": "Use this for the air a shell draws by itself. For the air a fan moves use mechanical/N-9003.",
+      "updated": "2026-12-26",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-9013-V1"
+    },
+    {
       "id": "mechanical/N-9101",
       "name": "Evaporation loss of a cooling tower",
       "version": "1.0.0",
@@ -1217110,6 +1219951,431 @@
       "featured_case": "N-9102-V1"
     },
     {
+      "id": "mechanical/N-9103",
+      "name": "Make-up water, blowdown and drift of an open cooling system, and its side filter (GB/T 50050)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Water balance of an open industrial recirculating cooling system after clauses 3.1.11, 5.0.6, 4.0.3 and 4.0.4 of GB/T 50050: the tower evaporates a share of the circulating water that grows with the range, the cycles of concentration fix how much make-up that evaporation needs, what is left over the drift has to leave as blowdown, and a side stream is filtered or treated to hold the suspended solids or another substance at the value the water standard allows.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "circulating_flow",
+          "description": "Water the pumps move round the system.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_r",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_r"
+        },
+        {
+          "name": "temperature_drop",
+          "description": "Temperature the water loses over the tower, which is the range.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δt",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 40.0,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "evaporation_coefficient",
+          "description": "Evaporation coefficient of table 5.0.6, which depends on the air temperature at the tower: 0.0008 at −10 °C, 0.0010 at 0 °C, 0.0012 at 10 °C, 0.0014 at 20 °C, 0.0015 at 30 °C and 0.0016 at 40 °C, with straight interpolation between them. Leave it out to have it taken from the air temperature below.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0001,
+            "hard_min_exclusive": false,
+            "hard_max": 0.003,
+            "unit": "1/K"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "air_temperature",
+          "description": "Design dry bulb temperature of the air entering the tower, which sets the evaporation coefficient.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 30.0,
+            "reason": "a warm summer design day, the 0.0015 line of table 5.0.6",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "cycles",
+          "description": "Cycles of concentration the system is designed for. Clause 3.1.11 wants 5.0 or more for an indirect open system and not less than 3.0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.01,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "the value clause 3.1.11 asks for",
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "drift",
+          "description": "Water the tower throws out as drift, which the tower maker gives.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_w",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "m**3/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no drift given",
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_w"
+        },
+        {
+          "name": "make_up_solids",
+          "description": "Suspended solids of the make-up water. Leave this and the three below out not to work the side filter out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_ms",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000.0,
+            "unit": "mg/L"
+          },
+          "symbol_latex": "C_{ms}"
+        },
+        {
+          "name": "circulating_solids",
+          "description": "Suspended solids the circulating water may hold, from the water standard.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_rs",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000.0,
+            "unit": "mg/L"
+          },
+          "symbol_latex": "C_{rs}"
+        },
+        {
+          "name": "filtered_solids",
+          "description": "Suspended solids of the water that leaves the side filter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_ss",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000.0,
+            "unit": "mg/L"
+          },
+          "symbol_latex": "C_{ss}"
+        },
+        {
+          "name": "air_flow",
+          "description": "Air the tower moves. Leave it out to drop the dust the tower washes out of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "m**3/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "the dust of the air is left out",
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "air_dust",
+          "description": "Dust the air holds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "g/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "g/m**3"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "the dust of the air is left out",
+            "unit": "g/m**3"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "settling_coefficient",
+          "description": "Share of the dust that settles out in the basin. Clause 4.0.4 takes 0.2 where there is no measurement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.2,
+            "reason": "the value of clause 4.0.4",
+            "unit": "1"
+          },
+          "symbol_latex": "K_s"
+        },
+        {
+          "name": "make_up_substance",
+          "description": "Content of the substance in the make-up water. Leave this and the two below out not to work the side stream out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_mi",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "mg/L"
+          },
+          "symbol_latex": "C_{mi}"
+        },
+        {
+          "name": "circulating_substance",
+          "description": "Content the circulating water may hold.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_ri",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "mg/L"
+          },
+          "symbol_latex": "C_{ri}"
+        },
+        {
+          "name": "treated_substance",
+          "description": "Content of the water that leaves the side stream plant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_si",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "mg/L"
+          },
+          "symbol_latex": "C_{\\mathrm{si}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "evaporation",
+          "description": "Water the tower evaporates.",
+          "unit": "m**3/h",
+          "symbol": "Q_e",
+          "symbol_latex": "Q_{e}"
+        },
+        {
+          "name": "make_up",
+          "description": "Water the system has to be given.",
+          "unit": "m**3/h",
+          "symbol": "Q_m",
+          "symbol_latex": "Q_m"
+        },
+        {
+          "name": "blowdown",
+          "description": "Water that has to be bled off.",
+          "unit": "m**3/h",
+          "symbol": "Q_b",
+          "symbol_latex": "Q_b"
+        },
+        {
+          "name": "make_up_share",
+          "description": "Make-up against the circulating flow.",
+          "unit": "1",
+          "symbol": "x_m",
+          "symbol_latex": "x_m"
+        },
+        {
+          "name": "side_filter_flow",
+          "description": "Water a side filter has to take to hold the suspended solids.",
+          "unit": "m**3/h",
+          "symbol": "Q_sf",
+          "symbol_latex": "Q_{sf}"
+        },
+        {
+          "name": "side_filter_share",
+          "description": "Side filter flow against the circulating flow, which clause 4.0.4 keeps between 1 % and 5 % where the dust is not known.",
+          "unit": "1",
+          "symbol": "x_f",
+          "symbol_latex": "x_f"
+        },
+        {
+          "name": "side_stream_flow",
+          "description": "Water a side stream plant has to treat to hold the substance.",
+          "unit": "m**3/h",
+          "symbol": "Q_si",
+          "symbol_latex": "Q_{si}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_e = k·Δt·Q_r",
+          "latex": "Q_m = Q_e + Q_b + Q_w"
+        },
+        {
+          "text": "Q_m = Q_e·N/(N − 1)",
+          "latex": "Q_e = k \\, \\Delta t \\, Q_r, \\quad k = 0.0008 \\ \\text{to} \\ 0.0016"
+        },
+        {
+          "text": "Q_b = Q_m − Q_e − Q_w",
+          "latex": "N = \\frac{Q_m}{Q_b + Q_w}, \\quad Q_m = \\frac{Q_e N}{N - 1}"
+        },
+        {
+          "text": "N = Q_m/(Q_b + Q_w)",
+          "latex": "Q_b = Q_m - Q_e - Q_w"
+        },
+        {
+          "text": "Q_sf = [Q_m·C_ms + K_s·A·C − (Q_b + Q_w)·C_rs]/(C_rs − C_ss)",
+          "latex": "Q_{si} = \\frac{Q_m C_{mi} - (Q_b + Q_w) C_{ri}}{C_{ri} - C_{si}}"
+        },
+        {
+          "text": "Q_si = [Q_m·C_mi − (Q_b + Q_w)·C_ri]/(C_ri − C_si)",
+          "latex": "Q_{sf} = \\frac{Q_m C_{ms} + K_s A C - (Q_b + Q_w) C_{rs}}{C_{rs} - C_{ss}}"
+        }
+      ],
+      "assumptions": [
+        "The system is open and runs steadily, so what comes in as make-up leaves as evaporation, blowdown and drift.",
+        "The evaporation carries pure water away, which is what lets the cycles of concentration be written against the make-up.",
+        "The dust of the air is washed into the water and a share of it settles in the basin, as clause 4.0.4 has it."
+      ],
+      "limitations": [
+        "The coefficients of table 5.0.6 are for towers of the usual kind in the climate of China. A tower that works far from those conditions needs its own evaporation.",
+        "The drift comes from the tower maker; the standard does not give it. A modern tower with drift eliminators is usually well below 0.01 % of the flow.",
+        "Holding high cycles of concentration asks for a water standard the treatment can really reach, which is what section 3.1 is about and this calculation does not check.",
+        "The side filter of clause 4.0.4 is for suspended solids. Removing hardness, alkalinity or oil is the side stream of clause 4.0.3 instead."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50050-2017 Code for design of industrial recirculating cooling water treatment (工业循环冷却水处理设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2017,
+          "section": "Clause 5.0.6 with table 5.0.6, and clause 3.1.11 on article-45645",
+          "url": "https://gf.cabr-fire.com/article-45781.htm",
+          "note": "Read for the water an open recirculating cooling system needs: the evaporation from the tower, the blowdown and the drift, how the make-up follows from the cycles of concentration, and the evaporation coefficient against the air temperature at the tower. The formulas and the table were read from the pictures on those pages."
+        },
+        {
+          "title": "GB/T 50050-2017 Code for design of industrial recirculating cooling water treatment (工业循环冷却水处理设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2017,
+          "section": "Clauses 4.0.3 and 4.0.4",
+          "url": "https://gf.cabr-fire.com/article-45780.htm",
+          "note": "Read for the side stream a system needs to hold a substance or the suspended solids at their limit, with the dust the tower washes out of the air and the settling coefficient of 0.2. The formulas were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-9105",
+        "mechanical/N-9106",
+        "mechanical/N-9108",
+        "mechanical/N-9001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-9103.yaml"
+      },
+      "name_zh": "敞开式循环冷却水的补充水量与旁流水",
+      "keywords": [
+        "make-up water of a cooling tower",
+        "cycles of concentration",
+        "blowdown of a cooling system",
+        "drift loss",
+        "side stream filter flow",
+        "循环冷却水补充水量",
+        "浓缩倍数",
+        "排污水量",
+        "风吹损失水量",
+        "旁滤水量",
+        "cooling water make up blowdown",
+        "cycles of concentration tower",
+        "旁流水处理量"
+      ],
+      "group": "cooling-towers",
+      "slug": "n-9103-cooling-water-make-up",
+      "guidance": "Use this for the water an open cooling system loses and takes in. For the volume it holds use mechanical/N-9105.",
+      "updated": "2026-12-26",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-9103-V1"
+    },
+    {
       "id": "mechanical/N-9104",
       "name": "Open cooling water system: evaporation, blowdown and make-up (GB/T 50050-2017)",
       "version": "1.0.0",
@@ -1217369,6 +1220635,654 @@
         }
       ],
       "featured_case": "N-9104-V1"
+    },
+    {
+      "id": "mechanical/N-9105",
+      "name": "Water a recirculating cooling system holds, and the time its chemicals stay in it (GB/T 50050)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Water volume of an industrial recirculating cooling system and the design retention time of its treatment chemicals, after clauses 3.2.1 to 3.2.3 of GB/T 50050: the volume is the water in the pumps, the exchangers and the other plant, in the pipes and in the basin of an open system or in the process equipment and the expansion tank of a closed one, and the retention time is that volume divided by the water that leaves as blowdown and drift.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "system_type",
+          "description": "Kind of system. An open system runs over a cooling tower and holds water in its basin; a closed system is filled and sealed, with an expansion tank.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "open",
+            "closed"
+          ],
+          "default": {
+            "value": "open",
+            "reason": "the open system of clause 3.2.2, which is the usual one"
+          }
+        },
+        {
+          "name": "blowdown",
+          "description": "Water bled off the system, forced and natural together.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_b",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "m**3/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no bleed given",
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_b"
+        },
+        {
+          "name": "drift",
+          "description": "Water the tower throws out as drift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_w",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "m**3/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no drift given",
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_w"
+        },
+        {
+          "name": "equipment_volume",
+          "description": "Water in the pumps, the exchangers and the other treatment plant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_e",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_{e}"
+        },
+        {
+          "name": "pipe_volume",
+          "description": "Water in the pipes of the system.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_r",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "basin_volume",
+          "description": "Water in the basin of the tower and in the suction pit, for an open system.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_t",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "m**3"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no basin, as in a closed system",
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_t"
+        },
+        {
+          "name": "process_volume",
+          "description": "Water inside the process equipment, for a closed system.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_p",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "m**3"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none, as in an open system",
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_p"
+        },
+        {
+          "name": "tank_volume",
+          "description": "Water in the expansion tank or the break tank, for a closed system.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_k",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "m**3"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none, as in an open system",
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_k"
+        },
+        {
+          "name": "circulating_flow",
+          "description": "Water the pumps move round the system. Leave it out not to compare the volume against it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_r",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_r"
+        },
+        {
+          "name": "allowed_time",
+          "description": "Time the chemicals of the chosen formulation may stay in the system, which the maker of the chemicals gives. Leave it out not to compare.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_a",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "h"
+          },
+          "symbol_latex": "T_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "volume",
+          "description": "Water the system holds.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "retention_time",
+          "description": "Design retention time of the chemicals.",
+          "unit": "h",
+          "symbol": "T_d",
+          "symbol_latex": "T_d"
+        },
+        {
+          "name": "volume_share",
+          "description": "Volume against the hourly circulating flow.",
+          "unit": "1",
+          "symbol": "x_v",
+          "symbol_latex": "x_v"
+        },
+        {
+          "name": "time_margin",
+          "description": "Allowed time less the design retention time. Below zero the chemicals stay too long.",
+          "unit": "h",
+          "symbol": "T_m",
+          "symbol_latex": "T_m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "open system: V = V_e + V_r + V_t",
+          "latex": "T_d = \\frac{V}{Q_b + Q_w}"
+        },
+        {
+          "text": "closed system: V = V_p + V_e + V_r + V_k",
+          "latex": "V = V_e + V_r + V_t \\ \\text{(open system)}"
+        },
+        {
+          "text": "T_d = V/(Q_b + Q_w)",
+          "latex": "V = V_p + V_e + V_r + V_k \\ \\text{(closed system)}"
+        },
+        {
+          "text": "x_v = V/Q_r",
+          "latex": "G_f = \\frac{V g}{1000}"
+        }
+      ],
+      "assumptions": [
+        "The system runs steadily, so the blowdown and the drift are the only ways water leaves it.",
+        "The volumes handed in are the water the parts really hold, not the volume of their shells.",
+        "The chemicals leave with the water, which is what the retention time of the clause stands for."
+      ],
+      "limitations": [
+        "The retention time of clause 3.2.1 is a design figure for the chemicals, not the time a tracer needs to go round the system.",
+        "Clause 3.2.2 wants the volume of an open system below a third of the hourly circulating flow, and the explanation says metallurgy, power and refining plants may go above it. The check here reports the share and leaves the judgement to the designer.",
+        "The volume of the process equipment of a closed system comes from the process side, as the explanation of clause 3.2.3 says.",
+        "A closed system has no drift and usually no bleed, so its retention time only means something where water really leaves it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50050-2017 Code for design of industrial recirculating cooling water treatment (工业循环冷却水处理设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2017,
+          "section": "Clauses 3.2.1 to 3.2.3",
+          "url": "https://gf.cabr-fire.com/article-45744.htm",
+          "note": "Read for the water a recirculating cooling system holds and for the time the treatment chemicals stay in it. The formulas were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-9103",
+        "mechanical/N-9106",
+        "mechanical/N-9108",
+        "mechanical/N-7201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-9105.yaml"
+      },
+      "name_zh": "循环冷却水系统的水容积与停留时间",
+      "keywords": [
+        "water volume of a cooling water system",
+        "retention time of a water treatment chemical",
+        "design retention time",
+        "cooling tower basin volume",
+        "closed cooling system volume",
+        "循环冷却水系统水容积",
+        "药剂停留时间",
+        "设计停留时间",
+        "冷却塔集水池容积",
+        "闭式系统水容积",
+        "cooling system water volume",
+        "holding time circulating water",
+        "系统水容积",
+        "水的停留时间"
+      ],
+      "group": "cooling-towers",
+      "slug": "n-9105-system-water-volume",
+      "guidance": "Use this for the water a cooling system holds. For the water it loses and takes in use mechanical/N-9103.",
+      "updated": "2026-12-26",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-9105-V1"
+    },
+    {
+      "id": "mechanical/N-9106",
+      "name": "Scale inhibitor, biocide and sulphuric acid an industrial cooling water system needs (GB/T 50050)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Chemicals an industrial recirculating cooling system has to be given, after clauses 3.3.5 to 3.3.7 and 3.5.6 of GB/T 50050: the first charge of the scale and corrosion inhibitor fills the whole water volume to the concentration of the formulation, the running dose only has to replace what leaves with the blowdown and the drift of an open system or with the make-up of a closed one, the oxidising biocide is dosed on the circulating flow, and the sulphuric acid takes the alkalinity of the make-up down to the value the circulating water is held at.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "system_type",
+          "description": "Kind of system. An indirect open system or a direct system loses chemicals with its blowdown and its drift; a closed system loses them with its make-up.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "open",
+            "closed"
+          ],
+          "default": {
+            "value": "open",
+            "reason": "the indirect open system of clause 3.3.6"
+          }
+        },
+        {
+          "name": "system_volume",
+          "description": "Water the whole system holds, which mechanical/N-9105 works out.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "dose_concentration",
+          "description": "Concentration of the scale and corrosion inhibitor the formulation is run at.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "mg/L"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "blowdown",
+          "description": "Water bled off the system.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_b",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "m**3/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no bleed given",
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_b"
+        },
+        {
+          "name": "drift",
+          "description": "Water the tower throws out as drift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_w",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "m**3/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no drift given",
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_w"
+        },
+        {
+          "name": "make_up",
+          "description": "Water the system is given, which a closed system loses the chemicals with.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_m",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "m**3/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no make-up given",
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_m"
+        },
+        {
+          "name": "circulating_flow",
+          "description": "Water the pumps move round the system, which the biocide is dosed on. Leave it out not to work the biocide out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_r",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_r"
+        },
+        {
+          "name": "biocide_concentration",
+          "description": "Concentration of the oxidising biocide, as available chlorine. Clause 3.5.6 takes 0.2 mg/L to 0.5 mg/L where it is dosed all the time and 2 mg/L to 4 mg/L where it is shocked in.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g_o",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "mg/L"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "the top of the range clause 3.5.6 gives for continuous dosing",
+            "unit": "mg/L"
+          },
+          "symbol_latex": "g_{o}"
+        },
+        {
+          "name": "make_up_alkalinity",
+          "description": "Alkalinity of the make-up water, as calcium carbonate. Leave this and the two below out not to work the acid out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_m",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000.0,
+            "unit": "mg/L"
+          },
+          "symbol_latex": "M_m"
+        },
+        {
+          "name": "control_alkalinity",
+          "description": "Alkalinity the circulating water is held at, as calcium carbonate, which annex C of the standard gives against the pH.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_r",
+          "unit": "mg/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000.0,
+            "unit": "mg/L"
+          },
+          "symbol_latex": "M_r"
+        },
+        {
+          "name": "cycles",
+          "description": "Cycles of concentration the system runs at.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.01,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "the value clause 3.1.11 asks for",
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "first_charge",
+          "description": "Scale and corrosion inhibitor the system takes to be filled to its concentration.",
+          "unit": "kg",
+          "symbol": "G_f",
+          "symbol_latex": "G_f"
+        },
+        {
+          "name": "running_dose",
+          "description": "Scale and corrosion inhibitor the system takes every hour while it runs.",
+          "unit": "kg/h",
+          "symbol": "G_r",
+          "symbol_latex": "G_{r}"
+        },
+        {
+          "name": "daily_dose",
+          "description": "The same over a day.",
+          "unit": "kg/d",
+          "symbol": "G_d",
+          "symbol_latex": "G_{d}"
+        },
+        {
+          "name": "biocide_dose",
+          "description": "Oxidising biocide the system takes every hour, as available chlorine.",
+          "unit": "kg/h",
+          "symbol": "G_o",
+          "symbol_latex": "G_{o}"
+        },
+        {
+          "name": "acid_dose",
+          "description": "Sulphuric acid of 98 % the system takes every hour.",
+          "unit": "kg/h",
+          "symbol": "A_c",
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "acid_daily",
+          "description": "The same over a day.",
+          "unit": "kg/d",
+          "symbol": "A_d",
+          "symbol_latex": "A_d"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G_f = V·g/1000",
+          "latex": "G_f = \\frac{V g}{1000}"
+        },
+        {
+          "text": "open system: G_r = (Q_b + Q_w)·g/1000",
+          "latex": "G_r = \\frac{(Q_b + Q_w) g}{1000} \\ \\text{(open system)}"
+        },
+        {
+          "text": "closed system: G_r = Q_m·g/1000",
+          "latex": "G_r = \\frac{Q_m g}{1000} \\ \\text{(closed system)}"
+        },
+        {
+          "text": "G_o = Q_r·g_o/1000",
+          "latex": "G_o = \\frac{Q_r g_o}{1000}"
+        },
+        {
+          "text": "A_c = (M_m − M_r/N)·Q_m/1000",
+          "latex": "A_c = \\frac{(M_m - M_r / N) Q_m}{1000}"
+        }
+      ],
+      "assumptions": [
+        "The chemicals are mixed through the whole volume, so what leaves with the water leaves at the concentration of the circulating water.",
+        "The inhibitor is not used up by the reactions it takes part in, which is what lets the running dose stand for the losses alone.",
+        "The acid only has to take the alkalinity the make-up brings in down to the value the circulating water is held at."
+      ],
+      "limitations": [
+        "The concentration of the formulation and the time it may stay in the system come from a dynamic simulation test or from a plant that runs on the same water, as clause 3.3.1 says. They are not in the standard.",
+        "The dose is the active formulation. A product that is sold diluted takes more of itself in the same measure.",
+        "The acid of clause 3.3.7 is 98 % sulphuric acid. Another strength takes the dose divided by its own strength.",
+        "A biocide that is not oxidising is dosed on the readings of the microbial monitoring, which clause 3.5.7 leaves to the operator.",
+        "Zinc salts in the formulation are held below 2.0 mg/L by clause 3.3.2 and phosphorus free formulations are preferred, neither of which is checked here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50050-2017 Code for design of industrial recirculating cooling water treatment (工业循环冷却水处理设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2017,
+          "section": "Clauses 3.3.5 to 3.3.7, and clause 3.5.6 on article-45778",
+          "url": "https://gf.cabr-fire.com/article-45749.htm",
+          "note": "Read for the first charge and the running dose of the scale and corrosion inhibitor, for the dose of the oxidising biocide and for the sulphuric acid that holds the alkalinity down. The formulas were read from the pictures on those pages."
+        }
+      ],
+      "related": [
+        "mechanical/N-9105",
+        "mechanical/N-9103",
+        "mechanical/N-9108",
+        "mechanical/N-9001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-9106.yaml"
+      },
+      "name_zh": "工业循环冷却水的阻垢缓蚀与杀菌投药量",
+      "keywords": [
+        "dose of a scale and corrosion inhibitor",
+        "first charge of water treatment chemicals",
+        "oxidising biocide dose",
+        "sulphuric acid dose of a cooling system",
+        "chlorine dose",
+        "阻垢缓蚀剂加药量",
+        "首次加药量",
+        "氧化型杀生剂加药量",
+        "硫酸投加量",
+        "循环冷却水加药",
+        "cooling water dosing inhibitor",
+        "biocide sulphuric acid tower",
+        "阻垢缓蚀剂投加量",
+        "杀菌剂 加酸量"
+      ],
+      "group": "cooling-towers",
+      "slug": "n-9106-water-treatment-dosing",
+      "guidance": "Use this for the chemicals a cooling system needs. For the water it loses use mechanical/N-9103.",
+      "updated": "2026-12-26",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-9106-V1"
     },
     {
       "id": "mechanical/N-9108",

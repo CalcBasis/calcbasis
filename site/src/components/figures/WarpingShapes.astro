@@ -1,0 +1,22 @@
+---
+/** I, channel and Z sections. Slots: h, b, tf, tw, e. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 220" role="img" aria-label="Three open sections. The channel has its shear centre behind the web.">
+  <Defs />
+  <path d="M50 46 L130 46 L130 56 L93.5 56 L93.5 166 L130 166 L130 176 L50 176 L50 166 L86.5 166 L86.5 56 L50 56 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M44 46 H24 M44 176 H24" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="32" y1="47" x2="32" y2="175" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M50 40 V18 M130 40 V18" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="51" y1="26" x2="129" y2="26" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="118" y1="120" x2="94" y2="120" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="148" y1="34" x2="131" y2="48" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M236 46 L296 46 L296 56 L244 56 L244 166 L296 166 L296 176 L236 176 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="212" cy="111" r="4" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  {l.e && <><path d="M212 118 V204 M236 182 V204" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="213" y1="196" x2="235" y2="196" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M330 46 L384 46 L384 166 L438 166 L438 176 L376 176 L376 56 L330 56 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <g class="sym halo"><Sym s={l.h} x={26} y={116} anchor="end" /><Sym s={l.b} x={90} y={20} anchor="middle" /><Sym s={l.tw} x={122} y={125} /><Sym s={l.tf} x={152} y={36} /><Sym s={l.e} x={206} y={201} anchor="end" /></g>
+</svg>

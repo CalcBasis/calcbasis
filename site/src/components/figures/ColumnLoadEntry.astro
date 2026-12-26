@@ -1,0 +1,23 @@
+---
+/** Filled column with a beam that brings its load into it. Slots: P, L, H. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="A concrete filled tube cut open. A beam brings its load into the tube, and studs inside pass part of it to the concrete over a certain length.">
+  <Defs />
+  <rect x="170" y="24" width="90" height="236" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="178" y="24" width="74" height="236" fill="#d9d5cb" stroke="#14232b" stroke-width="1.2" />
+  <rect x="178" y="88" width="22" height="5" fill="#14232b" stroke="#14232b" stroke-width="0.5" /><rect x="198" y="85" width="5" height="11" fill="#14232b" stroke="#14232b" stroke-width="0.5" /><rect x="230" y="88" width="22" height="5" fill="#14232b" stroke="#14232b" stroke-width="0.5" /><rect x="227" y="85" width="5" height="11" fill="#14232b" stroke="#14232b" stroke-width="0.5" />
+  <rect x="178" y="118" width="22" height="5" fill="#14232b" stroke="#14232b" stroke-width="0.5" /><rect x="198" y="115" width="5" height="11" fill="#14232b" stroke="#14232b" stroke-width="0.5" /><rect x="230" y="118" width="22" height="5" fill="#14232b" stroke="#14232b" stroke-width="0.5" /><rect x="227" y="115" width="5" height="11" fill="#14232b" stroke="#14232b" stroke-width="0.5" />
+  <rect x="178" y="148" width="22" height="5" fill="#14232b" stroke="#14232b" stroke-width="0.5" /><rect x="198" y="145" width="5" height="11" fill="#14232b" stroke="#14232b" stroke-width="0.5" /><rect x="230" y="148" width="22" height="5" fill="#14232b" stroke="#14232b" stroke-width="0.5" /><rect x="227" y="145" width="5" height="11" fill="#14232b" stroke="#14232b" stroke-width="0.5" />
+  <rect x="178" y="178" width="22" height="5" fill="#14232b" stroke="#14232b" stroke-width="0.5" /><rect x="198" y="175" width="5" height="11" fill="#14232b" stroke="#14232b" stroke-width="0.5" /><rect x="230" y="178" width="22" height="5" fill="#14232b" stroke="#14232b" stroke-width="0.5" /><rect x="227" y="175" width="5" height="11" fill="#14232b" stroke="#14232b" stroke-width="0.5" />
+  <rect x="260" y="104" width="120" height="46" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M260 112 H380 M260 142 H380" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="330" y1="44" x2="330" y2="101" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.L && <><path d="M164 74 H104 M164 200 H104" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="112" y1="75" x2="112" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M140 260 H290" fill="none" stroke="#14232b" stroke-width="2" /><rect x="140" y="260" width="150" height="8" fill="url(#hatch)" />
+  <g class="sym halo"><Sym s={l.L} x={106} y={142} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={340} y={62} /></g>
+</svg>

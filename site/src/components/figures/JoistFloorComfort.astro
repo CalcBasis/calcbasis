@@ -1,0 +1,31 @@
+---
+/** Light floor on steel joists with a point load. Slots: L, S, t, P, dl. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="Left, a cut across the joists. A load on one joist bends the board, and the joists beside it help. Right, one joist from the side.">
+  <Defs />
+  <rect x="30" y="70" width="232" height="10" fill="#ead9b8" stroke="#14232b" stroke-width="2" />
+  <path d="M60 92 V84 H46 V142 H60 V134" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M108 92 V84 H94 V142 H108 V134" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M156 92 V84 H142 V142 H156 V134" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M204 92 V84 H190 V142 H204 V134" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M252 92 V84 H238 V142 H252 V134" fill="none" stroke="#14232b" stroke-width="4" />
+  <line x1="142" y1="26" x2="142" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M46 150 Q94 152 142 172 Q190 152 238 150" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="7 4" />
+  <path d="M46 160 V202 M94 160 V202" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="47" y1="194" x2="93" y2="194" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="216" y1="46" x2="216" y2="69" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <rect x="282" y="84" width="146" height="26" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M282 89 H428 M282 105 H428" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M288 112 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M422 112 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <line x1="355" y1="34" x2="355" y2="80" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M288 110 Q355 144 422 110" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="7 4" />
+  <path d="M288 130 V176 M422 130 V176" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="289" y1="168" x2="421" y2="168" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.S} x={70} y={214} anchor="middle" /><Sym s={l.t} x={222} y={54} /><Sym s={l.L} x={355} y={188} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.dl} x={355} y={146} anchor="middle" /></g>
+</svg>

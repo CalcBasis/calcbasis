@@ -1,0 +1,23 @@
+---
+/** Section whose thin web counts only in part, with its stress line. Slots: h, tw, s1, s2, e. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="An I-section with a thin web. A part of the web on the pressed side is drawn faint. Right, the stress line.">
+  <Defs />
+  <path d="M100 40 L200 40 L200 50 L153.5 50 L153.5 180 L200 180 L200 190 L100 190 L100 180 L146.5 180 L146.5 50 L100 50 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="146.5" y="74" width="7" height="34" fill="#ffffff" stroke="#aab4b9" stroke-width="1" />
+  <path d="M140 50 H64 M140 180 H64" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="72" y1="51" x2="72" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.tw && <><line x1="196" y1="146" x2="154.5" y2="146" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <circle cx="150" cy="115" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="150" cy="128" r="3.2" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <path d="M156 115 H240 M156 128 H240" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="232" y1="97" x2="232" y2="114" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="232" y1="146" x2="232" y2="129" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M300 50 V180 M300 50 H372 L282 180 H300" fill="#f3c9b8" stroke="#b93a0a" stroke-width="1.6" />
+  <g class="sym halo"><Sym s={l.h} x={66} y={120} anchor="end" /><Sym s={l.tw} x={200} y={151} /><Sym s={l.e} x={246} y={126} /></g>
+  <g class="sym load halo"><Sym s={l.s1} x={380} y={56} /><Sym s={l.s2} x={278} y={196} anchor="end" /></g>
+</svg>

@@ -1,0 +1,22 @@
+---
+/** Girder whose flanges are stronger than its web, with the stress over its depth. Slots: s, h, tw, ff, fw, b. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Left, an I-section whose web is of a weaker steel than its flanges. Right, the stress over the depth: it is cut off in the web.">
+  <Defs />
+  <rect x="60" y="40" width="120" height="14" fill="#2f6f8f" stroke="#14232b" stroke-width="2" />
+  <rect x="60" y="196" width="120" height="14" fill="#2f6f8f" stroke="#14232b" stroke-width="2" />
+  <rect x="116" y="54" width="8" height="142" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.h && <><path d="M110 54 H40 M110 196 H40" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="48" y1="55" x2="48" y2="195" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M60 34 V14 M180 34 V14" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="61" y1="22" x2="179" y2="22" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.tf && <><line x1="204" y1="34" x2="184" y2="45" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <line x1="150" y1="110" x2="125" y2="110" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M320 34 V216" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M320 40 H404 L396 54 H376 V83 L264 167 V196 H244 L236 210 H320 Z" fill="#f3c9b8" stroke="#b93a0a" stroke-width="2" />
+  <g class="sym halo"><Sym s={l.h} x={42} y={130} anchor="end" /><Sym s={l.b} x={120} y={17} anchor="middle" /><Sym s={l.tf} x={210} y={36} /><Sym s={l.tw} x={156} y={115} /></g>
+  <g class="sym load halo"><Sym s={l.s} x={352} y={30} anchor="middle" /></g>
+  <g class="note"><text x="320" y="236" text-anchor="middle">stress</text><text x="120" y="236" text-anchor="middle">section</text></g>
+</svg>

@@ -1,0 +1,30 @@
+---
+/** I-section with a thin web, part of which does not count. Slots: b1, t1, b2, t2, h, tw, eN, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 260" role="img" aria-label="An I-section. The middle of its web is drawn faint because it does not count. The centre of the rest lies away from the centre of the full section.">
+  <Defs />
+  <rect x="120" y="36" width="140" height="12" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="140" y="208" width="100" height="12" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="186" y="48" width="8" height="160" fill="#eef2f3" stroke="#aab4b9" stroke-width="1" />
+  <rect x="186" y="48" width="8" height="34" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="186" y="126" width="8" height="82" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M120 30 V8 M260 30 V8" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="121" y1="20" x2="259" y2="20" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M140 226 V250 M240 226 V250" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="141" y1="242" x2="239" y2="242" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M114 48 H76 M134 208 H76" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="86" y1="49" x2="86" y2="207" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="160" y1="104" x2="185" y2="104" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="290" y1="28" x2="264" y2="40" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="276" y1="228" x2="244" y2="215" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M176 128 H330 M176 146 H330" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <circle cx="190" cy="128" r="4" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="190" cy="146" r="4" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <line x1="318" y1="104" x2="318" y2="127" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="318" y1="170" x2="318" y2="147" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.b1} x={190} y={16} anchor="middle" /><Sym s={l.b2} x={248} y={248} /><Sym s={l.h} x={78} y={134} anchor="end" /><Sym s={l.tw} x={154} y={109} anchor="end" /><Sym s={l.t1} x={296} y={30} /><Sym s={l.t2} x={282} y={234} /><Sym s={l.eN} x={326} y={142} /></g>
+</svg>

@@ -1,0 +1,154 @@
+calculation: mechanical/N-9106
+cases:
+- id: N-9106-V1
+  title: Open system held at 100 mg/L of the formulation
+  kind: hand_calculation
+  source: 'Clause 3.3.5: G_f = 300·100/1000 = 30 kg; clause 3.3.6: G_r = (13 + 2)·100/1000 = 1.5 kg/h.'
+  inputs:
+    system_volume: 300 m**3
+    dose_concentration: 100 mg/L
+    blowdown: 13 m**3/h
+    drift: 2 m**3/h
+    circulating_flow: 1200 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      first_charge:
+        value: 30.0
+        unit: kg
+        rel_tol: 1.0e-06
+      running_dose:
+        value: 1.5
+        unit: kg/h
+        rel_tol: 1.0e-06
+      daily_dose:
+        value: 36.0
+        unit: kg/d
+        rel_tol: 1.0e-06
+      biocide_dose:
+        value: 0.6
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-9106-V2
+  title: Closed system dosed on the make-up
+  kind: hand_calculation
+  source: 'Clause 3.3.6-2 takes the make-up: 4·80/1000 = 0.32 kg/h.'
+  inputs:
+    system_type: closed
+    system_volume: 145 m**3
+    dose_concentration: 80 mg/L
+    make_up: 4 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      first_charge:
+        value: 11.6
+        unit: kg
+        rel_tol: 1.0e-06
+      running_dose:
+        value: 0.32
+        unit: kg/h
+        rel_tol: 1.0e-06
+      daily_dose:
+        value: 7.68
+        unit: kg/d
+        rel_tol: 1.0e-06
+- id: N-9106-V3
+  title: Acid against the alkalinity of the make-up
+  kind: cross_check
+  source: 'Clause 3.3.7: (200 − 500/5)·15/1000 = 1.5 kg/h of acid.'
+  inputs:
+    system_volume: 300 m**3
+    dose_concentration: 100 mg/L
+    blowdown: 13 m**3/h
+    drift: 2 m**3/h
+    make_up: 15 m**3/h
+    make_up_alkalinity: 200 mg/L
+    control_alkalinity: 500 mg/L
+  expect:
+    no_warnings: true
+    results:
+      acid_dose:
+        value: 1.5
+        unit: kg/h
+        rel_tol: 1.0e-06
+      acid_daily:
+        value: 36.0
+        unit: kg/d
+        rel_tol: 1.0e-06
+      running_dose:
+        value: 1.5
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-9106-V4
+  title: Biocide at another concentration
+  kind: cross_check
+  source: 'Clause 3.5.6: 1 200·2/1000 = 2.4 kg/h.'
+  inputs:
+    system_volume: 300 m**3
+    dose_concentration: 100 mg/L
+    blowdown: 15 m**3/h
+    circulating_flow: 1200 m**3/h
+    biocide_concentration: 2 mg/L
+  expect:
+    no_warnings: true
+    results:
+      biocide_dose:
+        value: 2.4
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-9106-B1
+  title: Make-up softer than the water is held at
+  kind: boundary
+  source: No acid is needed.
+  inputs:
+    system_volume: 200 m**3
+    dose_concentration: 60 mg/L
+    blowdown: 5 m**3/h
+    make_up: 6 m**3/h
+    make_up_alkalinity: 50 mg/L
+    control_alkalinity: 500 mg/L
+  expect:
+    warnings:
+    - no_acid_needed
+    results:
+      acid_dose:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      acid_daily:
+        value: 0.0
+        unit: kg/d
+        abs_tol: 1.0e-09
+- id: N-9106-B2
+  title: Nothing leaves an open system
+  kind: boundary
+  source: Only the first charge is left.
+  inputs:
+    system_volume: 100 m**3
+    dose_concentration: 50 mg/L
+  expect:
+    warnings:
+    - no_losses_given
+    results:
+      first_charge:
+        value: 5.0
+        unit: kg
+        rel_tol: 1.0e-06
+      running_dose:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      daily_dose:
+        value: 0.0
+        unit: kg/d
+        abs_tol: 1.0e-09
+- id: N-9106-R1
+  title: No volume
+  kind: reject
+  source: A system with no water holds no charge.
+  inputs:
+    system_volume: 0 m**3
+    dose_concentration: 50 mg/L
+    blowdown: 5 m**3/h
+  expect_error: out_of_scope

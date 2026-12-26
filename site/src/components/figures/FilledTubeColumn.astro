@@ -1,0 +1,20 @@
+---
+/** Rectangular and round steel tubes filled with concrete. Slots: H, B, t, D, As, Ac, N. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Sections of a rectangular and a round steel tube, both filled with concrete.">
+  <Defs />
+  <rect x="110" y="44" width="96" height="130" rx="10" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="117" y="51" width="82" height="116" rx="5" fill="#d9d5cb" stroke="#14232b" stroke-width="1.3" />
+  {l.H && <><path d="M104 44 H64 M104 174 H64" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="72" y1="45" x2="72" y2="173" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.B && <><path d="M110 180 V208 M206 180 V208" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="111" y1="200" x2="205" y2="200" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="230" y1="78" x2="207" y2="78" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="180" y1="78" x2="198" y2="78" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <circle cx="330" cy="109" r="58" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="330" cy="109" r="51" fill="#d9d5cb" stroke="#14232b" stroke-width="1.3" />
+  {l.D && <><path d="M272 114 V208 M388 114 V208" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="273" y1="200" x2="387" y2="200" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.As && <><line x1="258" y1="34" x2="204" y2="52" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="276" y1="34" x2="298" y2="62" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.H} x={66} y={114} anchor="end" /><Sym s={l.B} x={158} y={222} anchor="middle" /><Sym s={l.t} x={234} y={83} /><Sym s={l.D} x={330} y={222} anchor="middle" /><Sym s={l.As} x={267} y={30} anchor="middle" /><Sym s={l.Ac} x={330} y={114} anchor="middle" /></g>
+</svg>

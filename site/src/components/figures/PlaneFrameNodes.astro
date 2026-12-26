@@ -1,0 +1,23 @@
+---
+/** Plane frame with numbered nodes. Slots: Fx, Fy, M, x, y. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="A plane frame of straight members between numbered points, with loads at one point. The shape after loading is dashed.">
+  <Defs />
+  <path d="M34 250 V26 M34 250 H410" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M100 230 V100 H300 V230" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M100 230 Q104 160 126 104 Q220 122 326 104 Q322 160 300 230" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="7 4" />
+  <path d="M80 230 H120" fill="none" stroke="#14232b" stroke-width="2" /><rect x="80" y="230" width="40" height="8" fill="url(#hatch)" />
+  <path d="M280 230 H320" fill="none" stroke="#14232b" stroke-width="2" /><rect x="280" y="230" width="40" height="8" fill="url(#hatch)" />
+  <circle cx="100" cy="222" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="100" cy="100" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="300" cy="100" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="300" cy="222" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <line x1="54" y1="100" x2="88" y2="100" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="100" y1="50" x2="100" y2="88" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym load halo"><Sym s={l.Fx} x={66} y={90} anchor="middle" /><Sym s={l.Fy} x={110} y={62} /></g>
+  <g class="note"><text x="28" y="30" text-anchor="end">y</text><text x="416" y="254">x</text><text x="100" y="226" text-anchor="middle">1</text><text x="100" y="104" text-anchor="middle">2</text><text x="300" y="104" text-anchor="middle">3</text><text x="300" y="226" text-anchor="middle">4</text></g>
+</svg>

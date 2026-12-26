@@ -1,0 +1,19 @@
+---
+/** Unsymmetrical section with its axes. Slots: xc, yc, al, A1, A2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 240" role="img" aria-label="A section with unequal parts, its centroid, the upright axes and the slanted main axes.">
+  <Defs />
+  <path d="M130 40 L150 40 L150 160 L270 160 L270 184 L130 184 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="176" cy="134" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M90 134 H330 M176 24 V214" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M96 174 L300 72 M133 48 L217 216" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.al && <><path d="M268 134 A92 92 0 0 0 258.3 92.8" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.A1 && <></>}
+  {l.yc && <><path d="M124 184 H70 M90 134 H70" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="78" y1="135" x2="78" y2="183" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.xc && <><path d="M130 190 V232 M176 214 V232" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="224" x2="175" y2="224" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.al} x={276} y={122} /><Sym s={l.A1} x={306} y={72} /><Sym s={l.A2} x={224} y={220} /><Sym s={l.yc} x={72} y={164} anchor="end" /><Sym s={l.xc} x={124} y={230} anchor="end" /></g>
+</svg>

@@ -1,0 +1,21 @@
+---
+/** Angle and tee stem in shear. Slots: b, t, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 220" role="img" aria-label="An angle whose upright leg carries a shear force, and a tee whose stem does.">
+  <Defs />
+  <path d="M110 50 L122 50 L122 158 L210 158 L210 170 L110 170 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M104 50 H72 M104 170 H72" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="80" y1="51" x2="80" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M110 44 V22 M122 44 V22" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="92" y1="30" x2="109" y2="30" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="140" y1="30" x2="123" y2="30" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="152" y1="52" x2="152" y2="140" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M270 50 L370 50 L370 62 L326 62 L326 170 L314 170 L314 62 L270 62 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="350" y1="78" x2="350" y2="162" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.b} x={74} y={115} anchor="end" /><Sym s={l.t} x={144} y={35} /></g>
+  <g class="sym load halo"><Sym s={l.V} x={160} y={100} /></g>
+</svg>

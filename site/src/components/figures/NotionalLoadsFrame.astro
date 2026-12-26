@@ -1,0 +1,26 @@
+---
+/** Frame with small sideways loads at each floor. Slots: Y, Nn, h, phi, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="A frame of two storeys that leans a little to one side, with loads from above and small sideways loads at each floor.">
+  <Defs />
+  <path d="M110 240 L128 60 H308 L290 240 M119 150 H299" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M110 240 V44" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <path d="M90 240 H130" fill="none" stroke="#14232b" stroke-width="2" /><rect x="90" y="240" width="40" height="8" fill="url(#hatch)" />
+  <path d="M270 240 H310" fill="none" stroke="#14232b" stroke-width="2" /><rect x="270" y="240" width="40" height="8" fill="url(#hatch)" />
+  <line x1="160" y1="16" x2="160" y2="55" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="218" y1="16" x2="218" y2="55" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="276" y1="16" x2="276" y2="55" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="160" y1="114" x2="160" y2="145" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="218" y1="114" x2="218" y2="145" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="276" y1="114" x2="276" y2="145" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="62" y1="60" x2="122" y2="60" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="54" y1="150" x2="112" y2="150" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.phi && <><path d="M110 90 A150 150 0 0 1 124.9 90.7" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M306 150 H350 M314 240 H350" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="342" y1="151" x2="342" y2="239" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.phi} x={102} y={84} anchor="end" /><Sym s={l.h} x={348} y={200} /></g>
+  <g class="sym load halo"><Sym s={l.Y} x={286} y={32} /><Sym s={l.Nn} x={70} y={50} anchor="middle" /></g>
+</svg>

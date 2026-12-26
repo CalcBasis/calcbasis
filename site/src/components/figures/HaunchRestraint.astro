@@ -1,0 +1,28 @@
+---
+/** Haunched rafter end held at its tension flange. Slots: Lt, Ly, Lh, h, hh, a, tf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="A rafter with a haunch at the column. Purlins hold its top flange. A tie to the bottom flange holds it against twist at two points.">
+  <Defs />
+  <rect x="30" y="40" width="26" height="190" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <rect x="56" y="69" width="334" height="38" fill="#dfe5e7" stroke="#14232b" stroke-width="1.2" /><rect x="56" y="60" width="334" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" /><rect x="56" y="107" width="334" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <path d="M56 116 L200 116 L56 176 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <rect x="83" y="46" width="14" height="13" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="163" y="46" width="14" height="13" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="243" y="46" width="14" height="13" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="323" y="46" width="14" height="13" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <path d="M330 54 L356 114" fill="none" stroke="#2f6f8f" stroke-width="2.5" />
+  <path d="M56 182 V250 M330 122 V250" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="57" y1="242" x2="329" y2="242" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M200 122 V216" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="57" y1="206" x2="199" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M250 34 V18 M330 34 V18" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="251" y1="26" x2="329" y2="26" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="300" y1="61" x2="300" y2="115" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="76" y1="117" x2="76" y2="166" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.a && <><path d="M394 88 H420 M340 48 H420" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="412" y1="49" x2="412" y2="87" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Lt} x={220} y={236} anchor="middle" /><Sym s={l.Lh} x={150} y={200} anchor="middle" /><Sym s={l.Ly} x={344} y={32} /><Sym s={l.h} x={294} y={96} anchor="end" /><Sym s={l.hh} x={82} y={148} /><Sym s={l.a} x={418} y={74} /></g>
+</svg>

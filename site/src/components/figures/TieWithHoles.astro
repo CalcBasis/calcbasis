@@ -1,0 +1,22 @@
+---
+/** Tension member with bolt holes. Slots: N, A, An. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 210" role="img" aria-label="A flat bar pulled at both ends. On the right a joint with bolt holes, with two section cuts: one through the full bar and one through the holes.">
+  <Defs />
+  <rect x="80" y="70" width="280" height="70" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="270" cy="88" r="7" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="270" cy="122" r="7" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="310" cy="88" r="7" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="310" cy="122" r="7" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <line x1="76" y1="105" x2="28" y2="105" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="364" y1="105" x2="412" y2="105" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M160 54 V156" fill="none" stroke="#2f6f8f" stroke-width="1.4" stroke-dasharray="7 4" />
+  <path d="M270 54 V156" fill="none" stroke="#b93a0a" stroke-width="1.4" stroke-dasharray="7 4" />
+  <g class="sym halo"><Sym s={l.A} x={160} y={48} anchor="middle" /><Sym s={l.An} x={270} y={48} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.N} x={388} y={88} anchor="middle" /></g>
+  <g class="note"><text x="140" y="176" text-anchor="middle">whole section</text><text x="290" y="176" text-anchor="middle">through the holes</text></g>
+</svg>

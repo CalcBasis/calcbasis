@@ -1,0 +1,23 @@
+---
+/** End of a girder with two stiffeners close together. Slots: e, h, t, A, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 260" role="img" aria-label="The end of a plate girder from the side. Two upright stiffeners close to each other hold the pull of the buckled web.">
+  <Defs />
+  <rect x="90" y="55" width="270" height="132" fill="#dfe5e7" stroke="#14232b" stroke-width="1.2" /><rect x="90" y="46" width="270" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" /><rect x="90" y="187" width="270" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <rect x="94" y="55" width="9" height="132" fill="#2f6f8f" stroke="#14232b" stroke-width="1" />
+  <rect x="134" y="55" width="9" height="132" fill="#2f6f8f" stroke="#14232b" stroke-width="1" />
+  <rect x="300" y="55" width="7" height="132" fill="#2f6f8f" stroke="#14232b" stroke-width="1" />
+  <path d="M146 78 L256 187 H300 V166 L186 55 H146 Z" fill="#f3c9b8" stroke="#b93a0a" stroke-width="1.2" />
+  <path d="M98.5 42 V16 M138.5 42 V16" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="99.5" y1="24" x2="137.5" y2="24" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="138" y1="250" x2="138" y2="200" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M86 55 H54 M86 187 H54" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="62" y1="56" x2="62" y2="186" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.A && <><line x1="176" y1="226" x2="142" y2="180" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.t && <></>}
+  <g class="sym halo"><Sym s={l.e} x={146} y={29} /><Sym s={l.h} x={54} y={126} anchor="end" /><Sym s={l.A} x={182} y={238} /></g>
+</svg>

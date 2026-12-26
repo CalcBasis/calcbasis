@@ -1,0 +1,26 @@
+---
+/** Composite beam with the planes along which the slab can shear off. Slots: At, Ab, b1, b2, be, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Section of a slab with bars at top and bottom on a steel beam with studs. Red lines mark upright cuts beside the studs and a cut around the studs.">
+  <Defs />
+  <rect x="60" y="60" width="300" height="62" fill="#d9d5cb" stroke="#14232b" stroke-width="1.4" />
+  <path d="M165 122 L255 122 L255 132 L214 132 L214 202 L255 202 L255 212 L165 212 L165 202 L206 202 L206 132 L165 132 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="191" y="82" width="6" height="40" fill="#14232b" stroke="#14232b" stroke-width="0.5" /><rect x="188" y="78" width="12" height="5" fill="#14232b" stroke="#14232b" stroke-width="0.5" />
+  <rect x="223" y="82" width="6" height="40" fill="#14232b" stroke="#14232b" stroke-width="0.5" /><rect x="220" y="78" width="12" height="5" fill="#14232b" stroke="#14232b" stroke-width="0.5" />
+  <path d="M66 74 H354" fill="none" stroke="#2f6f8f" stroke-width="3" />
+  <path d="M66 108 H354" fill="none" stroke="#2f6f8f" stroke-width="3" />
+  <path d="M150 54 V128 M270 54 V128" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <path d="M178 122 V72 H242 V122" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <path d="M60 54 V14 M360 54 V14" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.be && <><line x1="61" y1="20" x2="359" y2="20" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b1 && <><path d="M150 48 V34" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="61" y1="42" x2="149" y2="42" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b2 && <><path d="M270 48 V34" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="271" y1="42" x2="359" y2="42" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <line x1="390" y1="60" x2="357" y2="73" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="390" y1="128" x2="357" y2="109" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.be} x={210} y={16} anchor="middle" /><Sym s={l.b1} x={105} y={37} anchor="middle" /><Sym s={l.b2} x={315} y={37} anchor="middle" /><Sym s={l.At} x={394} y={64} /><Sym s={l.Ab} x={394} y={136} /></g>
+  <g class="note"><text x="150" y="142" text-anchor="middle">a</text><text x="270" y="142" text-anchor="middle">a</text><text x="250" y="92">b</text></g>
+</svg>

@@ -1,0 +1,25 @@
+---
+/** Pot bearing cut open. Slots: P, H, D, th, hr, tw, tb, tp, hw, c. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 280" role="img" aria-label="A cut through a round steel pot with a rubber disc in it. A piston presses on the disc.">
+  <Defs />
+  <path d="M90 126 V220 H350 V126 H328 V196 H112 V126 Z" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="113" y="160" width="214" height="36" fill="#5e6a70" stroke="#14232b" stroke-width="2" />
+  <path d="M118 160 V116 H60 V92 H380 V116 H322 V160 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M70 220 H370" fill="none" stroke="#14232b" stroke-width="2" /><rect x="70" y="220" width="300" height="8" fill="url(#hatch)" />
+  <line x1="220" y1="30" x2="220" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.H && <><line x1="20" y1="104" x2="58" y2="104" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <path d="M112 230 V262 M328 230 V262" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="113" y1="254" x2="327" y2="254" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="190" y1="161" x2="190" y2="195" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="260" y1="197" x2="260" y2="219" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="370" y1="176" x2="351" y2="176" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="290" y1="93" x2="290" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M271.6 52.9 A110 110 0 0 1 306.7 82.3" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.D} x={220} y={248} anchor="middle" /><Sym s={l.hr} x={182} y={184} anchor="end" /><Sym s={l.tb} x={266} y={214} /><Sym s={l.tw} x={374} y={181} /><Sym s={l.tp} x={284} y={134} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={228} y={46} /><Sym s={l.H} x={34} y={96} anchor="middle" /><Sym s={l.th} x={300} y={60} /></g>
+</svg>

@@ -1,0 +1,40 @@
+---
+/** Plate between two splice plates, joined by bolts in a line. Slots: P, Lj, Lce, Lci, t, d, T. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 410 284" role="img" aria-label="Above, a bolted joint with two shear planes from the side. Below, the plate from above with its line of holes.">
+  <Defs />
+  <rect x="40" y="56" width="220" height="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="110" y="42" width="250" height="14" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="110" y="76" width="250" height="14" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="135" y="34" width="10" height="64" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="180" y="34" width="10" height="64" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="225" y="34" width="10" height="64" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="130" y="28" width="20" height="9" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="175" y="28" width="20" height="9" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="220" y="28" width="20" height="9" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="130" y="95" width="20" height="9" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="175" y="95" width="20" height="9" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="220" y="95" width="20" height="9" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <line x1="38" y1="66" x2="4" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="76" y1="38" x2="76" y2="55" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="76" y1="96" x2="76" y2="77" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="362" y1="66" x2="398" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.T && <><line x1="230" y1="26" x2="230" y2="2" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <rect x="40" y="170" width="220" height="56" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="140" cy="198" r="9" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="185" cy="198" r="9" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="230" cy="198" r="9" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M140 192 V140 M230 192 V140" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="141" y1="148" x2="229" y2="148" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M149 204 V252 M176 204 V252 M239 204 V252 M260 230 V252" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="150" y1="244" x2="175" y2="244" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="222" y1="244" x2="238" y2="244" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="278" y1="244" x2="261" y2="244" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="296" y1="172" x2="238" y2="193" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.t} x={82} y={46} /><Sym s={l.Lj} x={185} y={143} anchor="middle" /><Sym s={l.Lci} x={162} y={264} anchor="middle" /><Sym s={l.Lce} x={284} y={250} /><Sym s={l.d} x={300} y={172} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={22} y={56} anchor="middle" /><Sym s={l.T} x={238} y={16} /></g>
+</svg>

@@ -1,0 +1,22 @@
+---
+/** Gusset plate cut by a level shear plane. Slots: L, t, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 264" role="img" aria-label="A gusset plate on a chord with two diagonals. A dashed line above the chord marks the plane on which the plate can shear.">
+  <Defs />
+  <path d="M96 90 H324 V226 H96 Z" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="30" y="176" width="360" height="40" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M90 40 L170 140" fill="none" stroke="#14232b" stroke-width="28" />
+  <path d="M90 40 L170 140" fill="none" stroke="#dfe5e7" stroke-width="24" />
+  <path d="M330 40 L250 140" fill="none" stroke="#14232b" stroke-width="28" />
+  <path d="M330 40 L250 140" fill="none" stroke="#dfe5e7" stroke-width="24" />
+  <path d="M96 164 H324" fill="none" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="8 5" />
+  <line x1="126" y1="155" x2="196" y2="155" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="98" y1="236" x2="322" y2="236" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="352" y1="122" x2="326" y2="128" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.L} x={210} y={252} anchor="middle" /><Sym s={l.t} x={356} y={126} /></g>
+  <g class="sym load halo"><Sym s={l.V} x={204} y={152} /></g>
+</svg>

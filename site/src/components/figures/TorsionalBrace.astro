@@ -1,0 +1,24 @@
+---
+/** Two beams joined by a cross-beam that keeps them from twisting. Slots: ho, tst, tw, M, S, bs. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Two I-beams side by side, seen in section, joined by a cross-beam between stiffeners. Curved arrows show the moments at its ends.">
+  <Defs />
+  <path d="M70 50 L150 50 L150 60 L114 60 L114 190 L150 190 L150 200 L70 200 L70 190 L106 190 L106 60 L70 60 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M290 50 L370 50 L370 60 L334 60 L334 190 L370 190 L370 200 L290 200 L290 190 L326 190 L326 60 L290 60 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="114" y="60" width="24" height="130" fill="#c6d0d4" stroke="#14232b" stroke-width="1.4" />
+  <rect x="302" y="60" width="24" height="130" fill="#c6d0d4" stroke="#14232b" stroke-width="1.4" />
+  <rect x="138" y="100" width="164" height="48" fill="#a9c8d8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M138 108 H302 M138 140 H302" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M177.2 160 A44 44 0 0 0 177.2 88" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M262.8 160 A44 44 0 0 1 262.8 88" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.ho && <><path d="M66 55 H30 M66 195 H30" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="38" y1="56" x2="38" y2="194" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.S && <><path d="M110 206 V232 M330 206 V232" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="111" y1="224" x2="329" y2="224" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.tw && <><line x1="76" y1="166" x2="105" y2="166" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.bs && <><path d="M114 44 V20 M138 44 V20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="96" y1="28" x2="113" y2="28" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="156" y1="28" x2="139" y2="28" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.ho} x={32} y={132} anchor="end" /><Sym s={l.S} x={220} y={218} anchor="middle" /><Sym s={l.tw} x={86} y={158} anchor="middle" /><Sym s={l.bs} x={160} y={33} /></g>
+  <g class="sym load halo"><Sym s={l.M} x={220} y={84} anchor="middle" /></g>
+</svg>

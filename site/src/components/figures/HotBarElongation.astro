@@ -1,0 +1,22 @@
+---
+/** Bar that gets longer when it is heated. Slots: l, D, T. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 190" role="img" aria-label="A bar fixed at its left end. After heating it is longer by a small amount.">
+  <Defs />
+  <rect x="40" y="40" width="14" height="70" fill="url(#hatch)" stroke="#14232b" stroke-width="1.4" />
+  <rect x="54" y="56" width="270" height="38" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="324" y="56" width="46" height="38" fill="#f3c9b8" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  <line x1="100" y1="136" x2="100" y2="102" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="160" y1="136" x2="160" y2="102" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="220" y1="136" x2="220" y2="102" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="280" y1="136" x2="280" y2="102" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <path d="M54 116 V178 M324 102 V178 M370 100 V178" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="55" y1="168" x2="323" y2="168" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="325" y1="168" x2="369" y2="168" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.l} x={190} y={162} anchor="middle" /><Sym s={l.D} x={347} y={160} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.T} x={300} y={130} /></g>
+</svg>

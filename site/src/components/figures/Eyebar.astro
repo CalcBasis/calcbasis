@@ -1,0 +1,27 @@
+---
+/** Eyebar with a round head, or a plate with a pin. Slots: P, w, D, dh, dp, a, r, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 290" role="img" aria-label="Left, an eyebar whose round head is wider than its body, on a pin. Right, the bar from its edge.">
+  <Defs />
+  <path d="M96 270 V176 C96 160 92 150 80 140 A66 66 0 1 1 204 140 C192 150 188 160 188 176 V270 Z" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <circle cx="142" cy="117" r="25" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <circle cx="142" cy="114" r="22" fill="#c3ccd0" stroke="#14232b" stroke-width="1.8" />
+  <line x1="142" y1="220" x2="142" y2="276" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="98" y1="200" x2="186" y2="200" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.D && <><path d="M76 100 V12 M208 100 V12" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="77" y1="20" x2="207" y2="20" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <line x1="142" y1="52" x2="142" y2="91" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="232" y1="86" x2="162" y2="108" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="232" y1="124" x2="167" y2="122" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  {l.r && <><line x1="226" y1="176" x2="196" y2="152" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <rect x="330" y="34" width="22" height="236" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <path d="M322 92 H360 M322 142 H360" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  <line x1="306" y1="210" x2="328" y2="210" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="376" y1="210" x2="354" y2="210" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.w} x={116} y={194} anchor="middle" /><Sym s={l.D} x={214} y={24} /><Sym s={l.a} x={148} y={76} /><Sym s={l.dp} x={236} y={88} /><Sym s={l.dh} x={236} y={130} /><Sym s={l.r} x={230} y={182} /><Sym s={l.t} x={382} y={215} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={152} y={244} /></g>
+  <g class="note"><text x="341" y="24" text-anchor="middle">edge</text></g>
+</svg>

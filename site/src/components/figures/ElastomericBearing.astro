@@ -1,0 +1,36 @@
+---
+/** Rubber bearing pad with steel plates inside. Slots: P, L, W, hri, hrc, hs, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 456 250" role="img" aria-label="Left, a rubber pad with four thin steel plates inside, under a girder. Right, the pad pushed sideways.">
+  <Defs />
+  <rect x="44" y="30" width="232" height="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="60" y="50" width="200" height="112" fill="#5e6a70" stroke="#14232b" stroke-width="2" />
+  <rect x="66" y="60" width="188" height="5" fill="#ffffff" stroke="#14232b" stroke-width="1" />
+  <rect x="66" y="87" width="188" height="5" fill="#ffffff" stroke="#14232b" stroke-width="1" />
+  <rect x="66" y="114" width="188" height="5" fill="#ffffff" stroke="#14232b" stroke-width="1" />
+  <rect x="66" y="141" width="188" height="5" fill="#ffffff" stroke="#14232b" stroke-width="1" />
+  <path d="M36 162 H284" fill="none" stroke="#14232b" stroke-width="2" /><rect x="36" y="162" width="248" height="8" fill="url(#hatch)" />
+  <line x1="160" y1="2" x2="160" y2="29" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M60 176 V208 M260 176 V208" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="62" y1="200" x2="258" y2="200" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M264 92 H304 M264 114 H304" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="294" y1="93" x2="294" y2="113" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="26" y1="34" x2="26" y2="49" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="26" y1="76" x2="26" y2="61" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M56 50 H20 M62 60 H20" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M350 60 L430 60 L414 150 L334 150 Z" fill="#5e6a70" stroke="#14232b" stroke-width="2" />
+  <line x1="350" y1="75" x2="424" y2="75" stroke="#ffffff" stroke-width="3" />
+  <line x1="346.1" y1="95" x2="420.1" y2="95" stroke="#ffffff" stroke-width="3" />
+  <line x1="342.2" y1="115" x2="416.2" y2="115" stroke="#ffffff" stroke-width="3" />
+  <line x1="338.3" y1="135" x2="412.3" y2="135" stroke="#ffffff" stroke-width="3" />
+  <rect x="338" y="44" width="104" height="16" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M326 150 H436" fill="none" stroke="#14232b" stroke-width="2" /><rect x="326" y="150" width="110" height="8" fill="url(#hatch)" />
+  {l.D && <><path d="M334 30 V150" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 3" /><path d="M350 30 V58" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 3" /><line x1="316" y1="36" x2="333" y2="36" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="368" y1="36" x2="351" y2="36" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={160} y={194} anchor="middle" /><Sym s={l.hri} x={300} y={108} /><Sym s={l.hrc} x={22} y={94} anchor="middle" /><Sym s={l.D} x={372} y={34} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={168} y={18} /></g>
+  <g class="note"><text x="384" y="184" text-anchor="middle">pushed sideways</text></g>
+</svg>

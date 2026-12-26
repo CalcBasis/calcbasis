@@ -1,0 +1,18 @@
+---
+/** Strength and stiffness of hot steel. Slots: ky, kp, kE, T. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Three falling lines over the steel temperature. The strength stays full for a while; the stiffness and the proportional limit fall earlier.">
+  <Defs />
+  <path d="M60 20 V200 H400" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M60 42 H200 C250 60 270 150 310 180 S370 196 394 198" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M60 42 H100 C190 60 220 100 250 150 S330 196 394 199" fill="none" stroke="#2f6f8f" stroke-width="2.2" />
+  <path d="M60 42 H100 C150 76 190 124 236 164 S330 198 394 199" fill="none" stroke="#b93a0a" stroke-width="2.2" stroke-dasharray="7 4" />
+  <path d="M330 120 L247 142" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <g class="sym halo"><Sym s={l.ky} x={252} y={72} /><Sym s={l.kE} x={334} y={124} /><Sym s={l.T} x={404} y={222} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.kp} x={150} y={130} /></g>
+  <g class="note"><text x="50" y="46" text-anchor="end">1</text><text x="50" y="204" text-anchor="end">0</text></g>
+</svg>

@@ -1,0 +1,24 @@
+---
+/** Round and I-shaped columns with thin walls. Slots: P, D, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 240" role="img" aria-label="Left, a pressed column with small waves in its wall. Right, a thin round tube and an I-section whose plates count only in part.">
+  <Defs />
+  <rect x="66" y="56" width="48" height="140" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M66 90 q-9 9 0 18 t0 18 t0 18 M114 90 q9 9 0 18 t0 18 t0 18" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="5 3" />
+  <line x1="90" y1="14" x2="90" y2="52" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M50 196 H130" fill="none" stroke="#14232b" stroke-width="2" /><rect x="50" y="196" width="80" height="8" fill="url(#hatch)" />
+  <circle cx="220" cy="110" r="44" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="220" cy="110" r="38" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M176 116 V184 M264 116 V184" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="177" y1="176" x2="263" y2="176" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="290" y1="62" x2="253" y2="82" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M335 60 L425 60 L425 68 L382.5 68 L382.5 162 L425 162 L425 170 L335 170 L335 162 L377.5 162 L377.5 68 L335 68 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="377.5" y="96" width="5" height="38" fill="#ffffff" stroke="#aab4b9" stroke-width="1" />
+  <g class="sym halo"><Sym s={l.D} x={220} y={194} anchor="middle" /><Sym s={l.t} x={294} y={62} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={98} y={30} /></g>
+  <g class="note"><text x="380" y="196" text-anchor="middle">counts less</text></g>
+</svg>

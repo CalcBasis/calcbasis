@@ -1,0 +1,29 @@
+---
+/** Column flanges joined by a weld that does not go through. Slots: t, a, P, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 270" role="img" aria-label="Left, a column splice under tension and bending. Right, one flange enlarged: the weld fills only part of the thickness and leaves a slit.">
+  <Defs />
+  <rect x="70" y="50" width="80" height="170" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M78 50 V220 M142 50 V220" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="70" y1="135" x2="150" y2="135" stroke="#b93a0a" stroke-width="2.5" />
+  <line x1="110" y1="48" x2="110" y2="14" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="110" y1="222" x2="110" y2="256" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M147.3 25.6 A58 58 0 0 1 160.2 99" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <circle cx="148" cy="135" r="13" fill="none" stroke="#3a4a52" stroke-width="1.2" />
+  <path d="M161 132 L268 110" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M280 40 H350 V130 L326 134 H280 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M280 236 H350 V146 L326 138 H280 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M350 130 L326 134 V138 L350 146 C356 142 356 134 350 130 Z" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <path d="M280 242 V262 M350 242 V262" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="281" y1="256" x2="349" y2="256" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="281" y1="152" x2="325" y2="152" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M326 142 V160" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="315" y1="36" x2="315" y2="8" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.t} x={315} y={250} anchor="middle" /><Sym s={l.a} x={302} y={170} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={118} y={24} /><Sym s={l.M} x={174} y={62} /></g>
+  <g class="note"><text x="378" y="122" text-anchor="middle">weld</text><text x="250" y="140" text-anchor="middle">slit</text></g>
+</svg>

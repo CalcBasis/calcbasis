@@ -1,0 +1,23 @@
+---
+/** Steel beam that carries wet concrete. Slots: L, q, d, b, h. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 520 250" role="img" aria-label="A steel beam on two supports under wet concrete and workers load. It sags, and the concrete fills the sag. Right, the slab on sheeting in section.">
+  <Defs />
+  <path d="M50 80 Q180 116 310 80 V56 H50 Z" fill="#d9d5cb" stroke="#14232b" stroke-width="1.4" />
+  <path d="M50 86 Q180 122 310 86" fill="none" stroke="#14232b" stroke-width="5" />
+  <path d="M50 90 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M310 90 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M50 24 H310" fill="none" stroke="#b93a0a" stroke-width="1.5" /><line x1="50" y1="24" x2="50" y2="50" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="82.5" y1="24" x2="82.5" y2="50" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="115" y1="24" x2="115" y2="50" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="147.5" y1="24" x2="147.5" y2="50" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="180" y1="24" x2="180" y2="50" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="212.5" y1="24" x2="212.5" y2="50" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="245" y1="24" x2="245" y2="50" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="277.5" y1="24" x2="277.5" y2="50" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="310" y1="24" x2="310" y2="50" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  {l.d && <><path d="M50 90 H310" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" /></>}
+  {l.d && <><line x1="180" y1="144" x2="180" y2="109" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M50 112 V178 M310 112 V178" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="51" y1="170" x2="309" y2="170" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M350 60 L470 60 L470 84 L457 84 L450 104 L430 104 L423 84 L397 84 L390 104 L370 104 L363 84 L350 84 Z" fill="#d9d5cb" stroke="#14232b" stroke-width="1.2" /><path d="M470 84 L457 84 L450 104 L430 104 L423 84 L397 84 L390 104 L370 104 L363 84 L350 84" fill="none" stroke="#2f6f8f" stroke-width="2.6" />
+  {l.h && <><path d="M474 60 H492 M474 104 H492" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="486" y1="61" x2="486" y2="103" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={188} y={146} /><Sym s={l.L} x={180} y={164} anchor="middle" /><Sym s={l.h} x={492} y={87} /></g>
+  <g class="sym load halo"><Sym s={l.q} x={320} y={34} /></g>
+</svg>

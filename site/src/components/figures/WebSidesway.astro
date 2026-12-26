@@ -1,0 +1,27 @@
+---
+/** Web that sways under a load on the top flange. Slots: R, Lb, h, tw, bf, tf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 260" role="img" aria-label="Left, a beam from the side with a load on its top flange. Right, the section: the top flange is held, and the bottom flange moves sideways.">
+  <Defs />
+  <rect x="40" y="79" width="250" height="92" fill="#dfe5e7" stroke="#14232b" stroke-width="1.2" /><rect x="40" y="70" width="250" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" /><rect x="40" y="171" width="250" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <line x1="165" y1="16" x2="165" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M48 182 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M282 182 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M48 202 V236 M282 202 V236" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="49" y1="228" x2="281" y2="228" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M345 70 L415 70 L415 79 L383.5 79 L383.5 171 L415 171 L415 180 L345 180 L345 171 L376.5 171 L376.5 79 L345 79 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="380" y1="18" x2="380" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M424 60 l-8 8 M432 70 l-10 6" fill="none" stroke="#14232b" stroke-width="0.1" />
+  <path d="M380 79 Q380 130 408 172 M374 174 L440 166" fill="none" stroke="#b93a0a" stroke-width="3" stroke-dasharray="7 4" />
+  <rect x="330" y="70" width="12" height="9" fill="url(#hatch)" stroke="#14232b" stroke-width="0.8" />
+  <rect x="418" y="70" width="12" height="9" fill="url(#hatch)" stroke="#14232b" stroke-width="0.8" />
+  <path d="M340 79 H318 M340 171 H318" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="324" y1="80" x2="324" y2="170" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.bf && <><path d="M345 186 V214 M415 186 V214" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="346" y1="206" x2="414" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Lb} x={165} y={222} anchor="middle" /><Sym s={l.h} x={318} y={130} anchor="end" /><Sym s={l.bf} x={380} y={228} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.R} x={174} y={34} /></g>
+</svg>

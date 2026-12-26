@@ -1,0 +1,29 @@
+---
+/** Column of two chords joined by battens. Slots: N, h0, a, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="Left, two chords joined by flat plates, pressed from above. Right, the section of the column.">
+  <Defs />
+  <rect x="103" y="54" width="14" height="226" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <rect x="183" y="54" width="14" height="226" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <rect x="106" y="61" width="88" height="26" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="106" y="123" width="88" height="26" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="106" y="185" width="88" height="26" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="106" y="247" width="88" height="26" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="96" y="44" width="108" height="10" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <path d="M84 280 H216" fill="none" stroke="#14232b" stroke-width="2" /><rect x="84" y="280" width="132" height="8" fill="url(#hatch)" />
+  <line x1="150" y1="6" x2="150" y2="41" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.a && <><path d="M202 136 H238 M202 198 H238" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="230" y1="137" x2="230" y2="197" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M94 44 H42 M80 280 H42" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="50" y1="45" x2="50" y2="279" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M300 90 L330 90 L330 98 L308 98 L308 152 L330 152 L330 160 L300 160 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M430 90 L400 90 L400 98 L422 98 L422 152 L400 152 L400 160 L430 160 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <rect x="322" y="83" width="86" height="7" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="322" y="160" width="86" height="7" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <path d="M310 172 V202 M420 172 V202" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="311" y1="194" x2="419" y2="194" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.a} x={236} y={172} /><Sym s={l.L} x={44} y={166} anchor="end" /><Sym s={l.h0} x={365} y={188} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.N} x={160} y={20} /></g>
+</svg>
