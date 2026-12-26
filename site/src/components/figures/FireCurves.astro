@@ -1,0 +1,16 @@
+---
+/** Gas temperature over time for three kinds of fire. Slots: g, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Three temperature lines over time: a steep one for burning liquids, the standard one, and one that falls again when the fire load is used up.">
+  <Defs />
+  <path d="M60 20 V200 H400" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M60 196 C66 80 80 52 130 48 H390" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <path d="M60 196 C78 120 130 90 200 78 C270 66 340 58 390 54" fill="none" stroke="#b93a0a" stroke-width="3" />
+  <path d="M60 196 C80 110 130 74 180 66 L330 190" fill="none" stroke="#14232b" stroke-width="2" stroke-dasharray="8 4" />
+  <g class="sym halo"><Sym s={l.g} x={52} y={34} anchor="end" /><Sym s={l.t} x={404} y={220} anchor="end" /></g>
+  <g class="note"><text x="300" y="40" text-anchor="middle">burning liquid</text><text x="392" y="82" text-anchor="end">standard</text><text x="312" y="160">real room</text></g>
+</svg>

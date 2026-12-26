@@ -1,0 +1,22 @@
+---
+/** Girder flange that gets narrower between two braces, from above. Slots: Lb, L2, b1, b2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 230" role="img" aria-label="A pressed flange seen from above between two braces. Its left part is narrower than its right part.">
+  <Defs />
+  <rect x="60" y="92" width="110" height="30" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="170" y="82" width="230" height="50" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M60 60 V154" fill="none" stroke="#2f6f8f" stroke-width="3" />
+  <path d="M400 60 V154" fill="none" stroke="#2f6f8f" stroke-width="3" />
+  <path d="M60 107 Q230 170 400 107" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  <path d="M60 160 V212 M400 160 V212" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="61" y1="204" x2="399" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M170 138 V180" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.L2 && <><line x1="61" y1="172" x2="169" y2="172" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b1 && <><path d="M54 92 H20 M54 122 H20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="28" y1="74" x2="28" y2="91" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="28" y1="140" x2="28" y2="123" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.b2 && <><path d="M406 82 H432 M406 132 H432" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="424" y1="83" x2="424" y2="131" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Lb} x={230} y={198} anchor="middle" /><Sym s={l.L2} x={115} y={166} anchor="middle" /><Sym s={l.b1} x={22} y={70} anchor="middle" /><Sym s={l.b2} x={430} y={112} /></g>
+</svg>

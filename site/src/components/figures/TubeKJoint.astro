@@ -1,5 +1,5 @@
 ---
-/** Two branch tubes welded to a chord tube. Slots: D, t, d1, d2, th1, th2, g, N1, N2, e, dN. */
+/** Two branch tubes welded to a chord tube. Slots: D, t, d1, d2, th1, th2, g, N1, N2, dN, bw (outside width of a square chord). */
 import Defs from "./Defs.astro";
 import Sym from "./Sym.astro";
 interface Props { labels: Record<string, string> }
@@ -26,7 +26,7 @@ const { labels: l } = Astro.props;
   {l.bw && <><rect x="366" y="160" width="60" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="373" y="167" width="46" height="46" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><path d="M366 224 V246 M426 224 V246" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="367" y1="238" x2="425" y2="238" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
   <line x1="396" y1="140" x2="396" y2="159" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
   <line x1="396" y1="184" x2="396" y2="168" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
-  {l.d2 && <></>}
-  <g class="sym halo"><Sym s={l.th1} x={94} y={162} anchor="end" /><Sym s={l.th2} x={280} y={152} /><Sym s={l.g} x={190} y={136} anchor="middle" /><Sym s={l.D} x={52} y={212} /><Sym s={l.bw} x={396} y={234} anchor="middle" /><Sym s={l.t} x={402} y={150} /></g>
+  {l.d2 && <><line x1="298" y1="122" x2="265" y2="99" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.th1} x={94} y={162} anchor="end" /><Sym s={l.th2} x={280} y={152} /><Sym s={l.g} x={190} y={136} anchor="middle" /><Sym s={l.D} x={52} y={212} /><Sym s={l.bw} x={396} y={234} anchor="middle" /><Sym s={l.t} x={402} y={150} /><Sym s={l.d1} x={76} y={132} anchor="end" /><Sym s={l.d2} x={304} y={130} /></g>
   <g class="sym load halo"><Sym s={l.N1} x={46} y={46} anchor="end" /><Sym s={l.N2} x={334} y={48} /><Sym s={l.dN} x={344} y={180} /></g>
 </svg>

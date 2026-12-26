@@ -1,0 +1,21 @@
+---
+/** Edge girder with a bracket that carries the wet edge of the deck. Slots: a, h, p, bf, tf, F, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="An edge girder with a triangular bracket on its outer side. The load on the bracket pulls at the top flange and pushes on the web below.">
+  <Defs />
+  <path d="M220 60 L320 60 L320 72 L274.5 72 L274.5 218 L320 218 L320 230 L220 230 L220 218 L265.5 218 L265.5 72 L220 72 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="130" y="36" width="250" height="20" fill="#eceae3" stroke="#14232b" stroke-width="1.4" />
+  <path d="M266 72 H140 L266 176" fill="none" stroke="#2f6f8f" stroke-width="4" />
+  <path d="M140 72 V60" fill="none" stroke="#2f6f8f" stroke-width="3" />
+  <line x1="150" y1="6" x2="150" y2="33" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.h && <><path d="M276 72 H384 M276 176 H384" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="376" y1="73" x2="376" y2="175" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.a && <><path d="M150 80 V256 M270 236 V256" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="151" y1="248" x2="269" y2="248" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Fl && <></>}
+  {l.tf && <><line x1="344" y1="212" x2="322" y2="224" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.h} x={382} y={130} /><Sym s={l.a} x={210} y={242} anchor="middle" /><Sym s={l.tf} x={348} y={212} /></g>
+  <g class="sym load halo"><Sym s={l.p} x={160} y={20} /></g>
+</svg>
