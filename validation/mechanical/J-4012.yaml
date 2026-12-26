@@ -1,0 +1,322 @@
+calculation: mechanical/J-4012
+cases:
+- id: J-4012-V1
+  title: Grade 2
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, 10.5.7, 10.5.8
+  inputs:
+    grade: '2'
+    left_moment: 35 kN*m
+    right_moment: 30 kN*m
+    gravity_shear: 12 kN
+    span: 1.2 m
+    width: 190 mm
+    depth: 800 mm
+    bar_distance: 60 mm
+    strength: 6.5 MPa
+    stirrup_area: 101 mm**2
+    stirrup_spacing: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 77.0
+        unit: kN
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 161.276471
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 134.959773
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_need:
+        value: 0.152749129
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.57054038
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4012-three
+  title: Grade 3, ribbed stirrups
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, 10.5.7, 10.5.8
+  inputs:
+    grade: '3'
+    left_moment: 50 kN*m
+    right_moment: 50 kN*m
+    gravity_shear: 15 kN
+    span: 1.5 m
+    width: 190 mm
+    depth: 1000 mm
+    bar_distance: 60 mm
+    strength: 7.5 MPa
+    stirrup_area: 157 mm**2
+    stirrup_spacing: 200 mm
+    stirrup_strength: 360 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 88.3333333
+        unit: kN
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 236.382353
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 236.382353
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_need:
+        value: 0.0611947564
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.373688358
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4012-light
+  title: 'Small moments: no stirrups are needed'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, 10.5.7, 10.5.8
+  inputs:
+    grade: '4'
+    left_moment: 5 kN*m
+    right_moment: 5 kN*m
+    gravity_shear: 5 kN
+    span: 1 m
+    width: 190 mm
+    depth: 800 mm
+    bar_distance: 60 mm
+    strength: 6.5 MPa
+    stirrup_area: 57 mm**2
+    stirrup_spacing: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 161.276471
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 75.3135963
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_need:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.199167225
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4012-ratio
+  title: Span right at 2.5 times the depth
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, 10.5.7, 10.5.8
+  inputs:
+    grade: '1'
+    left_moment: 20 kN*m
+    right_moment: 20 kN*m
+    gravity_shear: 10 kN
+    span: 2 m
+    width: 190 mm
+    depth: 800 mm
+    bar_distance: 60 mm
+    strength: 6.5 MPa
+    stirrup_area: 101 mm**2
+    stirrup_spacing: 200 mm
+    seismic_factor: 0.8
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 36.0
+        unit: kN
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 171.35625
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 143.394759
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_need:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.251055201
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4012-stirrups
+  title: Too few stirrups
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, 10.5.7, 10.5.8
+  inputs:
+    grade: '1'
+    left_moment: 50 kN*m
+    right_moment: 50 kN*m
+    gravity_shear: 10 kN
+    span: 1.2 m
+    width: 190 mm
+    depth: 800 mm
+    bar_distance: 60 mm
+    strength: 8 MPa
+    stirrup_area: 57 mm**2
+    stirrup_spacing: 400 mm
+  expect:
+    warnings:
+    - overloaded
+    results:
+      design_shear:
+        value: 118.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 198.494118
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 81.5883069
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_need:
+        value: 0.365818122
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.45037123
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4012-small
+  title: Section too small
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, 10.5.7, 10.5.8
+  inputs:
+    grade: '1'
+    left_moment: 120 kN*m
+    right_moment: 120 kN*m
+    gravity_shear: 20 kN
+    span: 1.2 m
+    width: 190 mm
+    depth: 600 mm
+    bar_distance: 60 mm
+    strength: 6.5 MPa
+    stirrup_area: 157 mm**2
+    stirrup_spacing: 100 mm
+  expect:
+    warnings:
+    - section_small
+    results:
+      design_shear:
+        value: 280.0
+        unit: kN
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 117.688235
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 117.688235
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_need:
+        value: 2.01674275
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.37916729
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4012-long
+  title: Slender beam
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, 10.5.6
+  inputs:
+    grade: '2'
+    left_moment: 35 kN*m
+    right_moment: 35 kN*m
+    gravity_shear: 10 kN
+    span: 2.4 m
+    width: 190 mm
+    depth: 800 mm
+    bar_distance: 60 mm
+    strength: 6.5 MPa
+    stirrup_area: 101 mm**2
+    stirrup_spacing: 200 mm
+  expect_error: out_of_scope
+- id: J-4012-a
+  title: Bar distance larger than the beam
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, 10.5.8
+  inputs:
+    grade: '2'
+    left_moment: 35 kN*m
+    right_moment: 35 kN*m
+    gravity_shear: 10 kN
+    span: 1 m
+    width: 190 mm
+    depth: 600 mm
+    bar_distance: 600 mm
+    strength: 6.5 MPa
+    stirrup_area: 101 mm**2
+    stirrup_spacing: 200 mm
+  expect_error: invalid_value

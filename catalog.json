@@ -1504,7 +1504,7 @@
     }
   },
   "counts": {
-    "available": 5547,
+    "available": 5564,
     "hosted": 688,
     "planned": 0
   },
@@ -713539,6 +713539,173 @@
       "featured_case": "J-1007-V1"
     },
     {
+      "id": "mechanical/J-1008",
+      "name": "Strength grade of stone from cubes of other sizes (GB 50003)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength of building stone for its grade MU, from three cubes with sides of 50 to 200 mm, converted to the cube of 70 mm.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "side",
+          "description": "Side of the cubes in mm.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "200",
+            "150",
+            "100",
+            "70",
+            "50"
+          ],
+          "default": {
+            "value": "70",
+            "reason": "the standard cube"
+          }
+        },
+        {
+          "name": "cubes",
+          "description": "Cubes of one sample, one row each. The code asks for three.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "load",
+              "description": "Load at failure.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "F",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN"
+              },
+              "symbol_latex": "F"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 50
+        }
+      ],
+      "outputs": [
+        {
+          "name": "strength",
+          "description": "Mean strength converted to the 70 mm cube.",
+          "unit": "MPa",
+          "symbol": "f_70",
+          "symbol_latex": "f_{70}"
+        },
+        {
+          "name": "cube_strength",
+          "description": "Mean strength of the cubes as tested.",
+          "unit": "MPa",
+          "symbol": "f_c",
+          "symbol_latex": "f_c"
+        },
+        {
+          "name": "size_factor",
+          "description": "Factor for the size.",
+          "unit": "1",
+          "symbol": "k_s",
+          "symbol_latex": "k_{s}"
+        },
+        {
+          "name": "grade",
+          "description": "Highest grade MU that the strength reaches: 100, 80, 60, 50, 40, 30 or 20. 0: below MU20.",
+          "unit": "1",
+          "symbol": "MU",
+          "symbol_latex": "\\mathrm{MU}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f_70 = k_s·f_c",
+          "latex": "f_{70} = k_s f_c"
+        },
+        {
+          "text": "f_c = mean(F/a²)",
+          "latex": "f_c = \\frac{1}{n} \\sum \\frac{F}{a^2}"
+        }
+      ],
+      "assumptions": [
+        "Stone without visible weathering, cubes cut true to size."
+      ],
+      "limitations": [
+        "Follows GB 50003-2011. GB 55007-2021 has replaced its mandatory clauses since 2022 and goes first where the two differ.",
+        "Only the five sizes of the table. The code gives nothing between them."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50003-2011, Code for design of masonry structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2011,
+          "section": "3.1.1, A.0.2, Table A.0.2",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/0348447a.html",
+          "note": "Factors for the size of the cube, and the grades of stone. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-1004",
+        "mechanical/J-4512"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-1008.yaml"
+      },
+      "name_zh": "石材强度等级的试块尺寸换算",
+      "keywords": [
+        "stone strength",
+        "stone cube",
+        "size factor",
+        "strength grade",
+        "rubble",
+        "石材强度等级",
+        "试块尺寸",
+        "换算系数",
+        "毛石",
+        "料石",
+        "MU30",
+        "masonry",
+        "砌体结构",
+        "GB 50003",
+        "GB 50003 表A.0.2",
+        "石材立方体试块"
+      ],
+      "group": "masonry-material",
+      "slug": "j-1008-stone-cube-strength-conversion",
+      "guidance": "Large cubes hold more flaws and break at a lower stress, so their result is raised; small cubes are lowered. The grade is the mean strength in MPa, rounded down to the next grade of the code.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-1008-V1"
+    },
+    {
       "id": "mechanical/J-1009",
       "name": "Design strengths of autoclaved aerated concrete block masonry (JGJ/T 17)",
       "version": "1.0.0",
@@ -713756,6 +713923,323 @@
         }
       ],
       "featured_case": "J-1009-V1"
+    },
+    {
+      "id": "mechanical/J-1010",
+      "name": "Strength and stiffness of grouted concrete module masonry (CJJ/T 230)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design compressive, tensile and shear strength of walls of large hollow concrete modules filled with concrete, as used for channels and manholes, with their modulus of elasticity and shear modulus.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "module",
+          "description": "Nominal thickness of the module in mm. 180 and 240 are curved modules only.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "400",
+            "300",
+            "240",
+            "180"
+          ]
+        },
+        {
+          "name": "unit",
+          "description": "Strength grade of the modules.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "MU7.5",
+            "MU10",
+            "MU12.5",
+            "MU15"
+          ]
+        },
+        {
+          "name": "grout",
+          "description": "Grade of the concrete in the holes.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "C20",
+            "C25",
+            "C30"
+          ]
+        },
+        {
+          "name": "piece",
+          "description": "wall: straight wall. end: wall of end modules. tee: T-shaped section, the module is that of the flange.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "wall",
+            "end",
+            "tee"
+          ],
+          "default": {
+            "value": "wall",
+            "reason": "the common wall"
+          }
+        },
+        {
+          "name": "reinforced",
+          "description": "yes: reinforced masonry.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "plain masonry"
+          }
+        },
+        {
+          "name": "section_area",
+          "description": "Area of the section. Give it below 0.3 m², or 0.2 m² when reinforced.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "traffic",
+          "description": "yes: vehicles make up 75 % or more of the load effect.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "soil and dead load govern"
+          }
+        },
+        {
+          "name": "workmanship",
+          "description": "Class of the work on site.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "B",
+            "C"
+          ],
+          "default": {
+            "value": "B",
+            "reason": "the class of the tables"
+          }
+        },
+        {
+          "name": "stage",
+          "description": "construction: check during construction.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "use",
+            "construction"
+          ],
+          "default": {
+            "value": "use",
+            "reason": "finished structure"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "strength",
+          "description": "Design compressive strength with all factors.",
+          "unit": "MPa",
+          "symbol": "f_g,a",
+          "symbol_latex": "f_{g,a}"
+        },
+        {
+          "name": "table_strength",
+          "description": "Design compressive strength without the factor γ_a, for local bearing.",
+          "unit": "MPa",
+          "symbol": "f_g",
+          "symbol_latex": "f_g"
+        },
+        {
+          "name": "characteristic",
+          "description": "Characteristic compressive strength.",
+          "unit": "MPa",
+          "symbol": "f_gk",
+          "symbol_latex": "f_{gk}"
+        },
+        {
+          "name": "adjustment",
+          "description": "Factor γ_a.",
+          "unit": "1",
+          "symbol": "γ_a",
+          "symbol_latex": "\\gamma_a"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design shear strength along the joints, Table 3.3.2-2.",
+          "unit": "MPa",
+          "symbol": "f_v",
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "aligned_shear",
+          "description": "Design shear strength of masonry laid with its holes in line, equation 3.3.3.",
+          "unit": "MPa",
+          "symbol": "f_vg",
+          "symbol_latex": "f_{vg}"
+        },
+        {
+          "name": "bed_flexure",
+          "description": "Design bending tensile strength across the bed joints.",
+          "unit": "MPa",
+          "symbol": "f_tm1",
+          "symbol_latex": "f_{tm1}"
+        },
+        {
+          "name": "toothed_flexure",
+          "description": "Design bending tensile strength along the bed joints, toothed.",
+          "unit": "MPa",
+          "symbol": "f_tm2",
+          "symbol_latex": "f_{tm2}"
+        },
+        {
+          "name": "bed_tension",
+          "description": "Design tensile strength across the bed joints.",
+          "unit": "MPa",
+          "symbol": "f_t1",
+          "symbol_latex": "f_{t1}"
+        },
+        {
+          "name": "toothed_tension",
+          "description": "Design tensile strength along the bed joints, toothed.",
+          "unit": "MPa",
+          "symbol": "f_t2",
+          "symbol_latex": "f_{t2}"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity.",
+          "unit": "MPa",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus.",
+          "unit": "MPa",
+          "symbol": "G",
+          "symbol_latex": "G"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f_g = f_gk/1.5, f_v = f_vk/1.6, f_tm = f_tmk/1.7, f_t = 0.9·f_tm",
+          "latex": "f_g = \\frac{f_{gk}}{1.5}, \\quad f_v = \\frac{f_{vk}}{1.6}, \\quad f_{tm} = \\frac{f_{tmk}}{1.7}, \\quad f_t = 0.9 f_{tm}"
+        },
+        {
+          "text": "f_vg = 0.25·f_g^0.55",
+          "latex": "f_{vg} = 0.25 f_g^{0.55}"
+        },
+        {
+          "text": "E = 1900·f_g, G = 760·f_g",
+          "latex": "E = 1900 f_g, \\quad G = 760 f_g"
+        }
+      ],
+      "assumptions": [
+        "Mortar M10 or stronger and all holes filled with concrete. Modules laid dry and then filled count the same (3.3.6).",
+        "The design strengths are the characteristic ones over 1.5, 1.6 and 1.7, not the rounded values of the design tables.",
+        "The modulus follows the strength without γ_a."
+      ],
+      "limitations": [
+        "Follows CJJ/T 230-2015, for buried channels, manholes and tanks of drainage works. Look for a later edition before you build.",
+        "The design table prints 6.83 MPa for MU15, 300 mm and C25. Its own characteristic value of 9.94 MPa gives 6.63 MPa, which is used here.",
+        "The two shear strengths differ by about a third. The table goes with the tests of the joints; equation 3.3.3 needs holes that line up from course to course.",
+        "The toothed tensile strengths need an overlap of at least the height of a module."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CJJ/T 230-2015, Technical specification for concrete module masonry structure of drainage works",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2015,
+          "section": "3.3.1 to 3.3.8, Tables 3.3.1-1 to 3.3.2-2",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/d371337952.html",
+          "note": "Strengths, the factor for special cases, and the elastic constants. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-2008",
+        "mechanical/J-2107",
+        "mechanical/J-3309",
+        "mechanical/J-1003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-1010.yaml"
+      },
+      "name_zh": "混凝土模块砌体的强度与弹性指标",
+      "keywords": [
+        "compressive strength",
+        "shear strength",
+        "modulus of elasticity",
+        "grouted hollow block",
+        "manhole",
+        "抗压强度设计值",
+        "抗剪强度",
+        "弹性模量",
+        "剪切模量",
+        "检查井",
+        "灌孔混凝土",
+        "concrete module masonry",
+        "drainage works",
+        "混凝土模块砌体",
+        "排水工程",
+        "CJJ/T 230",
+        "masonry",
+        "砌体结构",
+        "CJJ/T 230 表3.3.1",
+        "模块砌体弹性模量"
+      ],
+      "group": "masonry-material",
+      "slug": "j-1010-module-masonry-strength",
+      "guidance": "The concrete in the holes does most of the work: from C20 to C30 the wall gains about 40 %, while a stronger module adds little. Use the value without γ_a for local bearing and for the modulus.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-1010-V1"
     },
     {
       "id": "mechanical/J-1101",
@@ -716495,7 +716979,7 @@
       "group": "masonry-india",
       "slug": "j-1204-mortar-mix-grades-india",
       "guidance": "A mortar should not be stronger than the bricks need: more cement brings cracks and little extra strength of the wall. Mixes with lime hold water better and seal the joints against rain.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -720401,7 +720885,7 @@
       "group": "masonry-eurocode",
       "slug": "j-1311-sway-second-order-eurocode",
       "guidance": "Add the force from the lean to the wind before you check the shear walls. When the check fails, one longer wall helps far more than several short ones, because the stiffness grows with the cube of the length.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -724052,6 +724536,281 @@
       "featured_case": "J-2007-V1"
     },
     {
+      "id": "mechanical/J-2008",
+      "name": "Compression of a concrete module wall (CJJ/T 230)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Load that a plain wall of filled concrete modules carries with its slenderness and an eccentricity up to 0.95 of the distance from the axis to the edge, as in the walls of buried channels.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force",
+          "description": "Design axial force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "moment",
+          "description": "Design moment out of the plane of the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "load in the axis",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness h of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Width of the section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 1000.0,
+            "reason": "one metre of wall",
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "height",
+          "description": "Effective height of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_0"
+        },
+        {
+          "name": "strength",
+          "description": "Design compressive strength of the module masonry with the factor γ_a, from mechanical/J-1010.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_g",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_g"
+        },
+        {
+          "name": "bed_flexure",
+          "description": "Design bending tensile strength across the bed joints. Needed when the eccentricity is above 0.7·y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_tm",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{tm}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "capacity",
+          "description": "Load that the section carries at this eccentricity.",
+          "unit": "kN",
+          "symbol": "N_u",
+          "symbol_latex": "N_u"
+        },
+        {
+          "name": "factor",
+          "description": "Factor φ for slenderness and eccentricity.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "axial_factor",
+          "description": "Factor φ_0 for slenderness alone.",
+          "unit": "1",
+          "symbol": "φ_0",
+          "symbol_latex": "\\varphi_0"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness β = H_0/h.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Eccentricity M/N.",
+          "unit": "mm",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "edge_ratio",
+          "description": "Eccentricity over the distance y from the axis to the edge.",
+          "unit": "1",
+          "symbol": "r_y",
+          "symbol_latex": "r_y"
+        },
+        {
+          "name": "tension_capacity",
+          "description": "Load at which the edge in tension cracks. Only above 0.7·y.",
+          "unit": "kN",
+          "symbol": "N_t",
+          "symbol_latex": "N_t"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "N ≤ φ·f_g·A",
+          "latex": "N \\le \\varphi f_g A"
+        },
+        {
+          "text": "φ = 1/{1 + 12·[e/h + √((1/φ_0 - 1)/12)]²·[1 + 6·(e/h)·(e/h - 0.2)]}, φ_0 = 1/(1 + 0.0015·β²)",
+          "latex": "\\begin{aligned} \\varphi &= \\frac{1}{1 + 12 \\left[\\frac{e}{h} + \\sqrt{\\frac{1}{12}\\left(\\frac{1}{\\varphi_0} - 1\\right)}\\right]^2 \\left[1 + 6 \\frac{e}{h}\\left(\\frac{e}{h} - 0.2\\right)\\right]} \\\\ \\varphi_0 &= \\frac{1}{1 + 0.0015 \\beta^2} \\end{aligned}"
+        },
+        {
+          "text": "β ≤ 3: φ = 1/(1 + 12·(e/h)²)",
+          "latex": "\\beta \\le 3: \\; \\varphi = \\frac{1}{1 + 12 (e/h)^2}"
+        },
+        {
+          "text": "0.7·y < e ≤ 0.95·y: N ≤ f_tm·A/(6·e/h - 1)",
+          "latex": "0.7 y < e \\le 0.95 y: \\; N \\le \\frac{f_{tm} A}{6 e/h - 1}"
+        }
+      ],
+      "assumptions": [
+        "Rectangular section, mortar M7.5 or stronger.",
+        "Above 0.7·y both limits are checked: compression with φ, and cracking of the edge in tension."
+      ],
+      "limitations": [
+        "Follows CJJ/T 230-2015, for buried channels, manholes and tanks of drainage works. Look for a later edition before you build.",
+        "This code allows more eccentricity than GB 50003, which stops at 0.6·y. It does so for thick walls of buried works with a small axial load, not for buildings.",
+        "A T-shaped section needs its own properties and is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CJJ/T 230-2015, Technical specification for concrete module masonry structure of drainage works",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2015,
+          "section": "5.3.1, 5.3.2, C.0.1",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/d371337952.html",
+          "note": "Equations 5.3.1 to 5.3.2-4 and C.0.1-1 to C.0.1-3 for the factor φ. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-1010",
+        "mechanical/J-2001",
+        "mechanical/J-3309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 3,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/J-2008.yaml"
+      },
+      "name_zh": "混凝土模块砌体受压承载力",
+      "keywords": [
+        "compression",
+        "eccentric load",
+        "buried channel wall",
+        "slenderness",
+        "受压承载力",
+        "偏心受压",
+        "轴向力影响系数",
+        "排水管渠侧墙",
+        "concrete module masonry",
+        "drainage works",
+        "混凝土模块砌体",
+        "排水工程",
+        "CJJ/T 230",
+        "masonry",
+        "砌体结构",
+        "CJJ/T 230 5.3.1",
+        "模块砌体轴向力影响系数"
+      ],
+      "group": "masonry-strength-checks",
+      "slug": "j-2008-module-wall-compression",
+      "guidance": "A channel wall is loaded by soil from the side and by the cover from above. Check the state with the most soil and the least cover too: the smaller the axial force, the larger its eccentricity.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-2008-V1"
+    },
+    {
       "id": "mechanical/J-2101",
       "name": "Local compression of masonry under an even load (GB 50003)",
       "version": "1.0.0",
@@ -725377,6 +726136,633 @@
         }
       ],
       "featured_case": "J-2104-V1"
+    },
+    {
+      "id": "mechanical/J-2106",
+      "name": "Beam on a pad on an aerated concrete block wall (JGJ/T 17)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Check of the masonry of aerated concrete blocks below a rigid concrete pad that carries the end of a beam and the wall above.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "beam_reaction",
+          "description": "Design reaction of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_l",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_l"
+        },
+        {
+          "name": "stress_above",
+          "description": "Design stress from the wall above.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_0",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no wall above",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_0"
+        },
+        {
+          "name": "pad_depth",
+          "description": "Length of the pad into the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_b"
+        },
+        {
+          "name": "pad_width",
+          "description": "Width of the pad along the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{b}"
+        },
+        {
+          "name": "load_distance",
+          "description": "Distance of the beam reaction from the inner face of the wall, for example 0.4 of the effective bearing length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{l}"
+        },
+        {
+          "name": "strength",
+          "description": "Design compressive strength of the masonry, from mechanical/J-1009.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "capacity",
+          "description": "Load that the masonry below the pad carries.",
+          "unit": "kN",
+          "symbol": "N_u",
+          "symbol_latex": "N_u"
+        },
+        {
+          "name": "force",
+          "description": "Reaction and load from above together.",
+          "unit": "kN",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "above",
+          "description": "Load from above on the pad.",
+          "unit": "kN",
+          "symbol": "N_0",
+          "symbol_latex": "N_0"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Eccentricity of the two loads on the pad.",
+          "unit": "mm",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "factor",
+          "description": "Factor φ for the eccentricity.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "reduced_capacity",
+          "description": "The same with the factor 0.75 that the code uses for whole walls.",
+          "unit": "kN",
+          "symbol": "N_75",
+          "symbol_latex": "N_{75}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "N_0 + N_l ≤ φ·f·A_l, A_l = a_b·b_b",
+          "latex": "N_0 + N_l \\le \\varphi f A_l, \\quad A_l = a_b b_b"
+        },
+        {
+          "text": "φ = 1/(1 + 12·(e/a_b)²), e = N_l·(a_b/2 - d_l)/(N_0 + N_l)",
+          "latex": "\\varphi = \\frac{1}{1 + 12 (e/a_b)^2}, \\quad e = \\frac{N_l (a_b/2 - d_l)}{N_0 + N_l}"
+        }
+      ],
+      "assumptions": [
+        "Rigid pad: at least 180 mm thick, and standing out from the beam by no more than its thickness, as in GB 50003.",
+        "The masonry around the pad gives no extra strength: the code has no factor for it."
+      ],
+      "limitations": [
+        "Follows JGJ/T 17-2020. GB 55007-2021 goes first where the two differ.",
+        "The code does not say where the reaction acts on the pad. Take 0.4 of the effective bearing length as GB 50003 does.",
+        "Check the wall as a whole with mechanical/J-2007."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ/T 17-2020, Technical standard for application of autoclaved aerated concrete products",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2020,
+          "section": "5.3.7 to 5.3.9",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/9644b003a7.html",
+          "note": "Equation 5.3.9 for the pad, with the factor 0.75 of equation 5.3.7-1 for comparison. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-2007",
+        "mechanical/J-2103",
+        "mechanical/J-1009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-2106.yaml"
+      },
+      "name_zh": "加气混凝土砌体梁端垫块局部受压",
+      "keywords": [
+        "autoclaved aerated concrete",
+        "AAC block wall",
+        "bearing pad",
+        "beam end",
+        "local bearing",
+        "加气混凝土砌块",
+        "梁端垫块",
+        "刚性垫块",
+        "局部受压",
+        "masonry",
+        "砌体结构",
+        "JGJ/T 17",
+        "JGJ/T 17 5.3.9",
+        "AAC wall beam pad"
+      ],
+      "group": "masonry-strength-checks",
+      "slug": "j-2106-beam-pad-aac-wall",
+      "guidance": "Aerated concrete is weak, so a beam should never sit on it without a pad. If the pad gets too long, use a tie column or a ring beam below the beam instead.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-2106-V1"
+    },
+    {
+      "id": "mechanical/J-2107",
+      "name": "Local bearing on a concrete module wall (CJJ/T 230)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Local bearing on a filled module wall: below an evenly loaded area, below the end of a beam or slab, below a rigid pad, and below a bearing beam along the wall.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "case",
+          "description": "even: evenly loaded area. beam: beam or slab right on the wall. pad: beam on a rigid concrete pad. bearing_beam: beam on a concrete beam that runs along the wall.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "even",
+            "beam",
+            "pad",
+            "bearing_beam"
+          ]
+        },
+        {
+          "name": "load",
+          "description": "Design load on the area, or reaction of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_l",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_l"
+        },
+        {
+          "name": "stress_above",
+          "description": "Design stress from the wall above. Not used for even: give the whole load there.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_0",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no load from above",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_0"
+        },
+        {
+          "name": "strength",
+          "description": "Design compressive strength of the module masonry from mechanical/J-1010, without the factor γ_a.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_g",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_g"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Thickness of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Side of the loaded area, the beam or the pad along the wall. Not for bearing_beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Length into the wall: of the area, of the bearing of the beam, or of the pad. For bearing_beam the width of that beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "place",
+          "description": "middle: masonry on all sides. edge: at one face of the wall. corner: at the corner of two walls. end: at the end of a wall.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "middle",
+            "edge",
+            "corner",
+            "end"
+          ],
+          "default": {
+            "value": "edge",
+            "reason": "a beam that bears on a wall"
+          }
+        },
+        {
+          "name": "side_1",
+          "description": "Masonry along the wall on one side of the area. It counts up to the thickness of the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c_1"
+        },
+        {
+          "name": "side_2",
+          "description": "The same on the other side, for middle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c_{2}"
+        },
+        {
+          "name": "beam_height",
+          "description": "Height of the beam or slab. For beam and pad.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "full_pressure",
+          "description": "yes: lintel over an opening, the pressure below it is even.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "beam that turns at its end"
+          }
+        },
+        {
+          "name": "beam_stiffness",
+          "description": "Bending stiffness E_b·I_b of the bearing beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "EI",
+          "unit": "kN*m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m**2"
+          },
+          "symbol_latex": "EI"
+        },
+        {
+          "name": "load_across",
+          "description": "even or uneven load across the thickness of the wall, for the bearing beam.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "even",
+            "uneven"
+          ],
+          "default": {
+            "value": "uneven",
+            "reason": "a beam from one side"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "demand",
+          "description": "Load that counts.",
+          "unit": "kN",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "capacity",
+          "description": "Load that the masonry carries.",
+          "unit": "kN",
+          "symbol": "N_u",
+          "symbol_latex": "N_u"
+        },
+        {
+          "name": "above",
+          "description": "Load from above that counts.",
+          "unit": "kN",
+          "symbol": "N_0",
+          "symbol_latex": "N_0"
+        },
+        {
+          "name": "spread",
+          "description": "Factor for the masonry around the area. For the pad with 0.8, at least 1.",
+          "unit": "1",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "influence_area",
+          "description": "Area of the wall that helps.",
+          "unit": "mm**2",
+          "symbol": "A_0",
+          "symbol_latex": "A_0"
+        },
+        {
+          "name": "bearing_length",
+          "description": "Effective bearing length of the beam.",
+          "unit": "mm",
+          "symbol": "a_0",
+          "symbol_latex": "a_0"
+        },
+        {
+          "name": "factor",
+          "description": "Factor φ for the eccentricity on the pad.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "equivalent_height",
+          "description": "Equivalent height of the bearing beam.",
+          "unit": "mm",
+          "symbol": "h_0",
+          "symbol_latex": "h_0"
+        },
+        {
+          "name": "least_length",
+          "description": "Length of the bearing beam over which the load spreads.",
+          "unit": "mm",
+          "symbol": "l_b",
+          "symbol_latex": "l_{b}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "γ = 1 + 0.35·√(A_0/A_l - 1)",
+          "latex": "\\gamma = 1 + 0.35 \\sqrt{\\frac{A_0}{A_l} - 1}"
+        },
+        {
+          "text": "even: N ≤ γ·f_g·A_l",
+          "latex": "\\text{even: } N \\le \\gamma f_g A_l"
+        },
+        {
+          "text": "beam: ψ·N_0 + N_l ≤ η·γ·f_g·a_0·b, a_0 = 14·√(h_c/f_g), ψ = 1.5 - 0.5·A_0/A_l",
+          "latex": "\\begin{aligned} \\text{beam: } & \\psi N_0 + N_l \\le \\eta \\gamma f_g a_0 b \\\\ & a_0 = 14 \\sqrt{h_c/f_g}, \\quad \\psi = 1.5 - 0.5 \\frac{A_0}{A_l} \\ge 0 \\end{aligned}"
+        },
+        {
+          "text": "pad: N_0 + N_l ≤ φ·γ_l·f_g·A_b, a_0 = δ_1·√(1.6·h_c/f_g), γ_l = 0.8·γ ≥ 1",
+          "latex": "\\begin{aligned} \\text{pad: } & N_0 + N_l \\le \\varphi \\gamma_l f_g A_b \\\\ & a_0 = \\delta_1 \\sqrt{1.6 h_c/f_g}, \\quad \\gamma_l = 0.8 \\gamma \\ge 1 \\end{aligned}"
+        },
+        {
+          "text": "bearing beam: N_0 + N_l ≤ 2.4·δ_2·f_g·b_b·h_0, h_0 = 2·(E_b·I_b/(E·h))^(1/3), N_0 = π·b_b·h_0·σ_0/2",
+          "latex": "\\begin{aligned} \\text{bearing beam: } & N_0 + N_l \\le 2.4 \\delta_2 f_g b_b h_0 \\\\ & h_0 = 2 \\sqrt[3]{\\frac{E_b I_b}{E h}}, \\quad N_0 = \\tfrac{1}{2} \\pi b_b h_0 \\sigma_0 \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "The strength goes in without γ_a, as the code says for local bearing.",
+        "The bearing beam lies on a wall with E = 1900·f_g and is at least as long as least_length.",
+        "The pad is rigid: at least 180 mm thick, and it stands out from the beam by no more than its thickness."
+      ],
+      "limitations": [
+        "Follows CJJ/T 230-2015, for buried channels, manholes and tanks of drainage works. Look for a later edition before you build.",
+        "At a corner the code counts (a_1 + a_2 + c_1)·h. That is kept here, with one limit of 1.5.",
+        "The factor 14 in the bearing length is larger than the 10 of GB 50003: the code expects stiff slabs that turn half as much. Do not use it for slender beams."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CJJ/T 230-2015, Technical specification for concrete module masonry structure of drainage works",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2015,
+          "section": "5.3.3 to 5.3.9, Tables 5.3.5 and 5.3.8",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/d371337952.html",
+          "note": "Four cases of local bearing. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-1010",
+        "mechanical/J-2101",
+        "mechanical/J-2102",
+        "mechanical/J-2103",
+        "mechanical/J-2104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 8,
+          "reject": 3
+        },
+        "file": "validation/mechanical/J-2107.yaml"
+      },
+      "name_zh": "混凝土模块砌体局部受压",
+      "keywords": [
+        "local bearing",
+        "beam end",
+        "bearing pad",
+        "bearing beam",
+        "cover slab",
+        "局部受压",
+        "梁端支承",
+        "刚性梁垫",
+        "垫梁",
+        "盖板支承",
+        "concrete module masonry",
+        "drainage works",
+        "混凝土模块砌体",
+        "排水工程",
+        "CJJ/T 230",
+        "masonry",
+        "砌体结构",
+        "CJJ/T 230 5.3.6",
+        "模块砌体梁垫"
+      ],
+      "group": "masonry-strength-checks",
+      "slug": "j-2107-local-bearing-module-wall",
+      "guidance": "Cover slabs of channels usually pass with room to spare. Beams with wheel loads right above them are the case to look at; a pad or a bearing beam helps more than a thicker wall.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-2107-V1"
     },
     {
       "id": "mechanical/J-2201",
@@ -727512,6 +728898,233 @@
         }
       ],
       "featured_case": "J-2303-V1"
+    },
+    {
+      "id": "mechanical/J-2304",
+      "name": "Parapets and balcony walls of aerated concrete blocks (JGJ/T 17)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Height to thickness limit of a free-standing parapet or balcony wall of aerated concrete blocks in earthquake regions, with the bending check at its foot when the limit is passed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "intensity",
+          "description": "Seismic fortification intensity.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "name": "height",
+          "description": "Free height of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "load",
+          "description": "Design load on the face from earthquake or wind, for the check at the foot.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "bed_strength",
+          "description": "Design bending tensile strength across the bed joints, with any seismic factor. Needed with load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_tm",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{tm}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "limit_use",
+          "description": "Height ratio over its limit. No seismic check is needed up to 1.",
+          "unit": "1",
+          "symbol": "u_H",
+          "symbol_latex": "u_{H}"
+        },
+        {
+          "name": "ratio",
+          "description": "Height over thickness.",
+          "unit": "1",
+          "symbol": "H/h",
+          "symbol_latex": "\\mathrm{H/h}"
+        },
+        {
+          "name": "limit",
+          "description": "Limit of the ratio.",
+          "unit": "1",
+          "symbol": "β_max",
+          "symbol_latex": "\\beta_{max}"
+        },
+        {
+          "name": "tallest",
+          "description": "Height at the limit.",
+          "unit": "m",
+          "symbol": "H_max",
+          "symbol_latex": "H_{max}"
+        },
+        {
+          "name": "least_thickness",
+          "description": "Thickness at the limit.",
+          "unit": "mm",
+          "symbol": "h_min",
+          "symbol_latex": "h_{min}"
+        },
+        {
+          "name": "moment",
+          "description": "Moment at the foot, for one metre.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "bending_use",
+          "description": "Bending stress at the foot over the strength.",
+          "unit": "1",
+          "symbol": "u_M",
+          "symbol_latex": "u_{M}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "H/h ≤ 8, 6, 4, 2 for intensity 6, 7, 8, 9",
+          "latex": "\\frac{H}{h} \\le 8,\\ 6,\\ 4,\\ 2 \\quad \\text{for intensity } 6,\\ 7,\\ 8,\\ 9"
+        },
+        {
+          "text": "M = q·H²/2 ≤ f_tm·h²/6",
+          "latex": "M = \\frac{q H^2}{2} \\le f_{tm} \\frac{h^2}{6}"
+        }
+      ],
+      "assumptions": [
+        "Free top, no posts and no reinforcement. The own weight, which would help, is left out."
+      ],
+      "limitations": [
+        "Follows JGJ/T 17-2020. GB 55007-2021 goes first where the two differ.",
+        "A wall within the limit still has to stand up to wind and to people who lean on it.",
+        "GB/T 50011 allows parapets without anchorage only up to 0.5 m at intensity 6 to 8, away from entrances."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ/T 17-2020, Technical standard for application of autoclaved aerated concrete products",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2020,
+          "section": "5.3.6, Table 5.3.6",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/9644b003a7.html",
+          "note": "Limits of the ratio, and the seismic check above them. Read from a public full-text copy."
+        },
+        {
+          "title": "Structural mechanics, derived here",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Bending at the foot",
+          "note": "M = q·H²/2 for a strip of one metre fixed at its foot."
+        }
+      ],
+      "related": [
+        "mechanical/J-2303",
+        "mechanical/J-2503",
+        "mechanical/J-1009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-2304.yaml"
+      },
+      "name_zh": "加气混凝土女儿墙、栏板悬臂高厚比",
+      "keywords": [
+        "parapet",
+        "balcony wall",
+        "cantilever wall",
+        "height to thickness",
+        "autoclaved aerated concrete",
+        "女儿墙",
+        "阳台栏板",
+        "悬臂墙",
+        "高厚比限值",
+        "加气混凝土砌块",
+        "抗震设防烈度",
+        "女儿墙高度",
+        "加气块女儿墙",
+        "女儿墙最高多高",
+        "masonry",
+        "砌体结构",
+        "JGJ/T 17",
+        "JGJ/T 17 表5.3.6",
+        "parapet height limit seismic"
+      ],
+      "group": "masonry-strength-checks",
+      "slug": "j-2304-parapet-slenderness-aac",
+      "guidance": "At intensity 8 a parapet of 200 mm may be only 0.8 m high. Tie columns every 3 to 4 m with a ring beam on top are the usual way to go higher; then the wall spans between the columns.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-2304-V1"
     },
     {
       "id": "mechanical/J-2306",
@@ -732188,7 +733801,7 @@
       "group": "masonry-eurocode",
       "slug": "j-2412-chases-recesses-eurocode",
       "guidance": "Upright chases are far better than level ones: a level cut takes away part of the section over its full length and moves the load off centre. In walls up to 115 mm a level chase always needs a calculation.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -732428,7 +734041,7 @@
       "group": "masonry-eurocode",
       "slug": "j-2413-stability-core-eccentricity-eurocode",
       "guidance": "Check the core at its foot with the total eccentricity in the direction of the bending. When the factor is above about 1.2, a wider footing helps more than a stronger wall.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -733124,7 +734737,7 @@
       "group": "masonry-india",
       "slug": "j-2502-cavity-faced-wall-india",
       "guidance": "The outer leaf stiffens the inner one, but it does not share its load. For a floor that rests on the inner leaf the method with the leaf alone nearly always gives the higher load, unless the wall is very slender.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -734263,7 +735876,7 @@
       "group": "masonry-india",
       "slug": "j-2506-basement-wall-thickness-india",
       "guidance": "The weight of the house holds a basement wall upright. Do not fill the ground against it before the floor above and the walls on it are built.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -734533,7 +736146,7 @@
       "group": "masonry-india",
       "slug": "j-2507-brick-corbel-india",
       "guidance": "Four times the corbel load stands for the bending that the load beside the wall brings. Header courses hold a corbel better than stretchers, since more of each brick stays in the wall.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -737695,6 +739308,347 @@
         }
       ],
       "featured_case": "J-3011-V1"
+    },
+    {
+      "id": "mechanical/J-3012",
+      "name": "Ring beams and ring beams used as lintels (GB 50003)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Least section and bars of a concrete ring beam in a masonry building, the lap of the extra ring beam where an opening cuts it, and the bars to add where the ring beam also works as a lintel.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wall_thickness",
+          "description": "Thickness of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Width of the ring beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "height",
+          "description": "Height of the ring beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_b"
+        },
+        {
+          "name": "bars",
+          "description": "Number of longitudinal bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "bar_diameter",
+          "description": "Diameter of the longitudinal bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "stirrup_spacing",
+          "description": "Spacing of the stirrups.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "opening",
+          "description": "Clear width of the opening that cuts the ring beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_n",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_n"
+        },
+        {
+          "name": "offset",
+          "description": "Distance between the centre lines of the ring beam and the extra one above the opening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_v",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{v}"
+        },
+        {
+          "name": "moment",
+          "description": "Design moment of the lintel part, when the ring beam is a lintel too.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "bar_distance",
+          "description": "From the lower face to the centre of the lower bars.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 40.0,
+            "reason": "cover, stirrup and half a bar",
+            "unit": "mm"
+          },
+          "symbol_latex": "a_s"
+        },
+        {
+          "name": "concrete",
+          "description": "Concrete of the beam.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "C20",
+            "C25",
+            "C30",
+            "C35",
+            "C40"
+          ],
+          "default": {
+            "value": "C25",
+            "reason": "common for ring beams"
+          }
+        },
+        {
+          "name": "steel",
+          "description": "Steel of the lintel bars.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "HPB300",
+            "HRB400"
+          ],
+          "default": {
+            "value": "HRB400",
+            "reason": "common grade"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "least_width",
+          "description": "Least width of the ring beam.",
+          "unit": "mm",
+          "symbol": "b_min",
+          "symbol_latex": "b_{min}"
+        },
+        {
+          "name": "bar_area",
+          "description": "Area of the bars that the ring beam has.",
+          "unit": "mm**2",
+          "symbol": "A_r",
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "lap",
+          "description": "Lap of the extra ring beam with the cut one, at each side.",
+          "unit": "m",
+          "symbol": "l_l",
+          "symbol_latex": "l_l"
+        },
+        {
+          "name": "extra_length",
+          "description": "Length of the extra ring beam.",
+          "unit": "m",
+          "symbol": "l_e",
+          "symbol_latex": "l_e"
+        },
+        {
+          "name": "lintel_bars",
+          "description": "Bars to add below for the lintel.",
+          "unit": "mm**2",
+          "symbol": "A_s",
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "compression_depth",
+          "description": "Depth of the concrete in compression.",
+          "unit": "mm",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "rules_met",
+          "description": "1: all rules for the section are met. 0: at least one is not.",
+          "unit": "1",
+          "symbol": "ok",
+          "symbol_latex": "\\mathrm{ok}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "b ≥ 2/3·h for h ≥ 240 mm, else b ≥ h; h_b ≥ 120 mm",
+          "latex": "b \\ge \\tfrac{2}{3} h \\; (h \\ge 240\\ \\text{mm}), \\; \\text{else } b \\ge h; \\quad h_b \\ge 120\\ \\text{mm}"
+        },
+        {
+          "text": "l_l = max(2·h_v, 1 m), l_e = l_n + 2·l_l",
+          "latex": "l_l = \\max(2 h_v,\\ 1\\ \\text{m}), \\quad l_e = l_n + 2 l_l"
+        },
+        {
+          "text": "M = f_c·b·x·(h_0 - x/2), A_s = f_c·b·x/f_y",
+          "latex": "M = f_c b x \\left(h_0 - \\frac{x}{2}\\right), \\quad A_s = \\frac{f_c b x}{f_y}"
+        }
+      ],
+      "assumptions": [
+        "The bars of the lintel come on top of those of the ring beam, as 7.1.5 asks.",
+        "The extra ring beam has the same section and bars as the cut one."
+      ],
+      "limitations": [
+        "Follows GB 50003-2011. GB 55007-2021 has replaced its mandatory clauses since 2022 and goes first where the two differ.",
+        "Which floors need a ring beam is in 7.1.2 to 7.1.4, and for earthquakes in GB/T 50011, 7.3.3 and 7.3.4, with more bars.",
+        "The shear of the lintel and its bearing on the wall need their own check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50003-2011, Code for design of masonry structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2011,
+          "section": "7.1.5",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/0348447a.html",
+          "note": "Section, bars, lap of the extra ring beam, and the rule for lintels. Read from a public full-text copy."
+        },
+        {
+          "title": "Structural mechanics, derived here",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Bending of the lintel part",
+          "note": "Rectangular concrete section with bars below only, stress block with α_1 = 1 as in GB/T 50010."
+        }
+      ],
+      "related": [
+        "mechanical/J-3001",
+        "mechanical/J-3002",
+        "mechanical/J-4001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-3012.yaml"
+      },
+      "name_zh": "圈梁兼过梁、圈梁截面与配筋校核",
+      "keywords": [
+        "ring beam",
+        "bond beam",
+        "tie beam",
+        "lintel",
+        "opening",
+        "圈梁",
+        "圈梁兼过梁",
+        "附加圈梁",
+        "搭接长度",
+        "构造要求",
+        "纵向钢筋",
+        "minimum size of ring beam",
+        "ring beam bars",
+        "masonry building",
+        "masonry",
+        "砌体结构",
+        "GB 50003",
+        "GB 50003 7.1.5",
+        "ring beam lap over opening"
+      ],
+      "group": "masonry-lintels",
+      "slug": "j-3012-ring-beam-lintel",
+      "guidance": "Get the moment of the lintel part from mechanical/J-3001 with the span of the opening. The four bars of the ring beam hold the building together; they must not be counted for the lintel.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-3012-V1"
     },
     {
       "id": "mechanical/J-3101",
@@ -743092,6 +745046,784 @@
       "featured_case": "J-3307-V1"
     },
     {
+      "id": "mechanical/J-3309",
+      "name": "Reinforced concrete module masonry: compression, bending and shear (CJJ/T 230)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Resistance of a wall of filled concrete modules with bars to axial load, to bending with or without axial load, and to shear, with the 0.7 on the steel that this code uses to limit cracks.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "check",
+          "description": "axial: axial compression. bending: bending, with an axial load if there is one. shear: shear with axial compression or tension.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "axial",
+            "bending",
+            "shear"
+          ]
+        },
+        {
+          "name": "force",
+          "description": "Design axial force. Tension only for shear, with a minus sign.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "no axial load",
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "moment",
+          "description": "Design moment. For bending and shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "shear_force",
+          "description": "Design shear force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "width",
+          "description": "Width of the section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 1000.0,
+            "reason": "one metre of wall",
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the section in the direction of bending: the thickness of a wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "strength",
+          "description": "Design compressive strength of the module masonry, from mechanical/J-1010.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_g",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_g"
+        },
+        {
+          "name": "bar_distance",
+          "description": "From a face to the centre of the bars at that face. 90 mm for bars in the bed joints.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "level bars, 5.4.11",
+            "unit": "mm"
+          },
+          "symbol_latex": "a_s"
+        },
+        {
+          "name": "tension_bars",
+          "description": "Bars at the face in tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "compression_bars",
+          "description": "Bars in compression that are held by stirrups or level bars. For axial: all bars.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_s'",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none that are held",
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s'"
+        },
+        {
+          "name": "steel",
+          "description": "Steel of the bars.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "HPB300",
+            "HRB335",
+            "HRB400"
+          ],
+          "default": {
+            "value": "HRB400",
+            "reason": "common grade"
+          }
+        },
+        {
+          "name": "height",
+          "description": "Height of the wall. For axial, and for bending with an axial load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_0"
+        },
+        {
+          "name": "shear_bars",
+          "description": "Shear bars in one layer.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_sh",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{sh}"
+        },
+        {
+          "name": "shear_bar_spacing",
+          "description": "Spacing of the layers of shear bars.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 200.0,
+            "reason": "one course",
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "axial_capacity",
+          "description": "Axial load that the section carries, at the given eccentricity.",
+          "unit": "kN",
+          "symbol": "N_u",
+          "symbol_latex": "N_u"
+        },
+        {
+          "name": "moment_capacity",
+          "description": "Moment that the section carries.",
+          "unit": "kN*m",
+          "symbol": "M_u",
+          "symbol_latex": "M_u"
+        },
+        {
+          "name": "shear_capacity",
+          "description": "Shear force that the section carries.",
+          "unit": "kN",
+          "symbol": "V_u",
+          "symbol_latex": "V_u"
+        },
+        {
+          "name": "compression_depth",
+          "description": "Depth of masonry in compression.",
+          "unit": "mm",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "bar_stress",
+          "description": "Stress in the bars at the far face, tension positive.",
+          "unit": "MPa",
+          "symbol": "σ_s",
+          "symbol_latex": "\\sigma_s"
+        },
+        {
+          "name": "slenderness",
+          "description": "Height over depth.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "factor",
+          "description": "Factor φ_0 for slenderness.",
+          "unit": "1",
+          "symbol": "φ_0",
+          "symbol_latex": "\\varphi_0"
+        },
+        {
+          "name": "total_eccentricity",
+          "description": "Eccentricity with the additional one.",
+          "unit": "mm",
+          "symbol": "e_t",
+          "symbol_latex": "e_{t}"
+        },
+        {
+          "name": "span_ratio",
+          "description": "Shear span ratio that counts.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "section_limit",
+          "description": "Most shear force for the section, whatever the bars.",
+          "unit": "kN",
+          "symbol": "V_max",
+          "symbol_latex": "V_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "axial: N ≤ φ_0·(f_g·A + 0.7·f_y·A_s'), φ_0 = 1/(1 + 0.001·β²)",
+          "latex": "\\text{axial: } N \\le \\varphi_0 (f_g A + 0.7 f_y A_s'), \\quad \\varphi_0 = \\frac{1}{1 + 0.001 \\beta^2}"
+        },
+        {
+          "text": "bending: f_g·b·x = 0.7·f_y·A_s, M ≤ f_g·b·x·(h_0 - x/2)",
+          "latex": "\\text{bending: } f_g b x = 0.7 f_y A_s, \\quad M \\le f_g b x \\left(h_0 - \\frac{x}{2}\\right)"
+        },
+        {
+          "text": "with N: N = f_g·b·x + 0.7·f_y·A_s' - σ_s·A_s, N·e_N = f_g·b·x·(h_0 - x/2) + 0.7·f_y·A_s'·(h_0 - a_s)",
+          "latex": "\\begin{aligned} \\text{with } N\\text{: } N &= f_g b x + 0.7 f_y A_s' - \\sigma_s A_s \\\\ N e_N &= f_g b x \\left(h_0 - \\frac{x}{2}\\right) + 0.7 f_y A_s' (h_0 - a_s) \\end{aligned}"
+        },
+        {
+          "text": "e_N = e + e_a + h/2 - a_s, e_a = β²·h/2200·(1 - 0.022·β)",
+          "latex": "e_N = e + e_a + \\frac{h}{2} - a_s, \\quad e_a = \\frac{\\beta^2 h}{2200}(1 - 0.022 \\beta)"
+        },
+        {
+          "text": "shear: V ≤ (0.6·f_vg·b·h_0 + 0.12·N)/(λ - 0.5) + 0.63·f_y·A_sh/s·h_0, V ≤ 0.25·f_g·b·h",
+          "latex": "\\begin{aligned} \\text{shear: } V &\\le \\frac{0.6 f_{vg} b h_0 + 0.12 N}{\\lambda - 0.5} + 0.63 f_y \\frac{A_{sh}}{s} h_0 \\\\ V &\\le 0.25 f_g b h \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "Rectangular section, all holes filled, holes in line: f_vg = 0.25·f_g^0.55.",
+        "For bending with an axial load the capacity is found at the given eccentricity, so force and moment grow together.",
+        "Without an axial load the bars in compression are not counted, as in 5.4.10."
+      ],
+      "limitations": [
+        "Follows CJJ/T 230-2015, for buried channels, manholes and tanks of drainage works. Look for a later edition before you build.",
+        "The code takes 0.7 of the steel strength because it has no check of the crack width. Do not add that factor to the inputs again.",
+        "Water-tight structures need more: cracks, joints and the ends of the bars."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CJJ/T 230-2015, Technical specification for concrete module masonry structure of drainage works",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2015,
+          "section": "5.4.4, 5.4.6, 5.4.8, 5.4.10",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/d371337952.html",
+          "note": "Equations 5.4.4-1 to 5.4.6-9, 5.4.8-1 to 5.4.8-4 and 5.4.10-1 to 5.4.10-4. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-1010",
+        "mechanical/J-2008",
+        "mechanical/J-3302",
+        "mechanical/J-3304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 16,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 8,
+          "reject": 4
+        },
+        "file": "validation/mechanical/J-3309.yaml"
+      },
+      "name_zh": "配筋混凝土模块砌体受压、受弯、受剪",
+      "keywords": [
+        "reinforced module masonry",
+        "module wall",
+        "moment capacity of a wall with bars",
+        "water tank wall",
+        "tank wall",
+        "retaining wall",
+        "bending with axial load",
+        "shear",
+        "配筋模块砌体",
+        "受弯承载力",
+        "偏心受压",
+        "斜截面受剪",
+        "水池",
+        "挡墙",
+        "concrete module masonry",
+        "drainage works",
+        "混凝土模块砌体",
+        "排水工程",
+        "CJJ/T 230",
+        "masonry",
+        "砌体结构",
+        "CJJ/T 230 5.4.10",
+        "配筋模块砌体 0.7fy"
+      ],
+      "group": "masonry-reinforced",
+      "slug": "j-3309-reinforced-module-masonry",
+      "guidance": "The bars sit 90 mm from the face of the module, so a 400 mm wall works with only 310 mm. Check shear at the foot of tank walls first: there are seldom shear bars in the bed joints.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-3309-V1"
+    },
+    {
+      "id": "mechanical/J-3311",
+      "name": "Wall of hollow gypsum panels filled with concrete (JGJ 217)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Compression out of the plane and shear in the plane of a wall of hollow fibre-gypsum panels whose cells are filled with concrete, without and with earthquake.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "concrete",
+          "description": "Concrete in the cells.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "C20",
+            "C25",
+            "C30",
+            "C35",
+            "C40"
+          ],
+          "default": {
+            "value": "C25",
+            "reason": "common fill"
+          }
+        },
+        {
+          "name": "length",
+          "description": "Length of the wall in its plane.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the panel. The common panel has 120 mm.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 120.0,
+            "reason": "the common panel",
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "height",
+          "description": "Effective height: storey height between floors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_0"
+        },
+        {
+          "name": "force",
+          "description": "Design axial force on the wall. Tension only for shear, with a minus sign.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Eccentricity across the thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "load in the axis",
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "shear_force",
+          "description": "Design shear force in the plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "moment",
+          "description": "Design moment in the plane at the same section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "bar_distance",
+          "description": "From the end of the wall to the centre of the end bars.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 250.0,
+            "reason": "bars in the end cells",
+            "unit": "mm"
+          },
+          "symbol_latex": "a_s"
+        },
+        {
+          "name": "intensity",
+          "description": "none: no earthquake. 6, 7, 8: design state with earthquake at this fortification intensity.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "6",
+            "7",
+            "8"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "load state without earthquake"
+          }
+        },
+        {
+          "name": "bottom",
+          "description": "yes: strengthened zone at the bottom of the building, whose shear force is raised.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "storey above it"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "axial_capacity",
+          "description": "Axial load that the wall carries.",
+          "unit": "kN",
+          "symbol": "N_u",
+          "symbol_latex": "N_u"
+        },
+        {
+          "name": "shear_capacity",
+          "description": "Shear force that the wall carries.",
+          "unit": "kN",
+          "symbol": "V_u",
+          "symbol_latex": "V_u"
+        },
+        {
+          "name": "strength",
+          "description": "Design compressive strength of the filled panel.",
+          "unit": "MPa",
+          "symbol": "f_g",
+          "symbol_latex": "f_g"
+        },
+        {
+          "name": "factor",
+          "description": "Factor φ for slenderness and eccentricity.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "slenderness",
+          "description": "Height over thickness.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "axial_use",
+          "description": "Axial force over its capacity.",
+          "unit": "1",
+          "symbol": "u_N",
+          "symbol_latex": "u_N"
+        },
+        {
+          "name": "shear_use",
+          "description": "Shear force over its capacity.",
+          "unit": "1",
+          "symbol": "u_V",
+          "symbol_latex": "u_V"
+        },
+        {
+          "name": "raised_shear",
+          "description": "Shear force after the increase for the bottom zone.",
+          "unit": "kN",
+          "symbol": "V_w",
+          "symbol_latex": "V_w"
+        },
+        {
+          "name": "span_ratio",
+          "description": "Shear span ratio that counts.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "section_limit",
+          "description": "Most shear force for the section.",
+          "unit": "kN",
+          "symbol": "V_max",
+          "symbol_latex": "V_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "N ≤ φ·A·f_g/γ_RE, f_g = 0.64·f_c",
+          "latex": "N \\le \\frac{\\varphi A f_g}{\\gamma_{RE}}, \\quad f_g = 0.64 f_c"
+        },
+        {
+          "text": "φ = (1 - 2·e/b)/(1 + 0.00048·β² + 0.000029·β³)",
+          "latex": "\\varphi = \\frac{1 - 2 e/b}{1 + 0.00048 \\beta^2 + 0.000029 \\beta^3}"
+        },
+        {
+          "text": "V ≤ [(0.05 - 0.02·λ)·f_g·b·h + 0.12·N]/γ_RE, λ = M/(V·h_0)",
+          "latex": "V \\le \\frac{(0.05 - 0.02 \\lambda) f_g b h + 0.12 N}{\\gamma_{RE}}, \\quad \\lambda = \\frac{M}{V h_0}"
+        },
+        {
+          "text": "V ≤ 0.25·f_g·b·h; with earthquake 0.20·f_g·b·h/γ_RE for λ > 2, else 0.15·f_g·b·h/γ_RE",
+          "latex": "V \\le 0.25 f_g b h; \\; \\text{earthquake: } \\frac{0.20 f_g b h}{\\gamma_{RE}} \\; (\\lambda > 2), \\; \\frac{0.15 f_g b h}{\\gamma_{RE}} \\; (\\lambda \\le 2)"
+        }
+      ],
+      "assumptions": [
+        "Rectangular wall. γ_RE is 0.85 for compression and 0.90 for shear (Table 5.1.2).",
+        "The factor φ follows the equation of the commentary. It gives the values of Table 5.2.2 to within its rounding."
+      ],
+      "limitations": [
+        "Follows JGJ 217-2010, for buildings up to six storeys. Look for a later edition before you build.",
+        "Bending with axial load in the plane of the wall (5.2.3) needs the end bars and is not covered.",
+        "A panel above a door or window is a concrete beam 94 mm wide after its ribs are cut out (5.2.7). Check it as a concrete beam."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 217-2010, Technical specification for composite wall structure of hollow fibre-reinforced gypsum panels",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2010,
+          "section": "5.1.2, 5.1.8, 5.2.2, 5.2.4",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/140466b1c8.html",
+          "note": "Equations 5.2.2-1, 5.2.2-2 and 5.2.4-1 to 5.2.4-9, and equation 1 of the commentary on 5.2.2. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-3301",
+        "mechanical/J-3304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/J-3311.yaml"
+      },
+      "name_zh": "纤维石膏空心大板复合墙受压、受剪",
+      "keywords": [
+        "glass fibre reinforced gypsum",
+        "GFRG panel",
+        "rapid wall",
+        "filled gypsum panel",
+        "shear wall",
+        "compression",
+        "纤维石膏空心大板",
+        "复合墙体",
+        "灌芯石膏墙板",
+        "受压承载力",
+        "受剪承载力",
+        "masonry",
+        "砌体结构",
+        "JGJ 217",
+        "JGJ 217 5.2.2",
+        "rapidwall building panel"
+      ],
+      "group": "masonry-reinforced",
+      "slug": "j-3311-gypsum-panel-wall-capacity",
+      "guidance": "The gypsum is only a mould that stays: all strength comes from the concrete cores, 94 mm thick in a 120 mm panel. The 0.64 already takes this into account, so enter the full thickness of the panel.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-3311-V1"
+    },
+    {
       "id": "mechanical/J-3401",
       "name": "Reinforced masonry in bending, with a small axial load (Eurocode 6)",
       "version": "1.0.0",
@@ -743793,7 +746525,7 @@
       "group": "masonry-reinforced",
       "slug": "j-3402-reinforced-span-limits-eurocode",
       "guidance": "Start a design here: the depth from these limits is often larger than the one that the strength needs. The flange width goes into mechanical/J-3401.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -744521,7 +747253,7 @@
       "group": "masonry-reinforced",
       "slug": "j-3404-deep-beam-shear-eurocode",
       "guidance": "Bending governs most deep beams over openings. Shear matters for short, heavily loaded openings, and links in the joints beside the supports are the usual answer.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -744869,7 +747601,7 @@
       "group": "masonry-reinforced",
       "slug": "j-3405-bar-anchorage-lap-eurocode",
       "guidance": "Ribbed bars in infill that the units enclose have up to three times the bond of the same bars in an open joint. Stagger the laps, so that fewer than 30 % of the bars are lapped at one place.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -745218,7 +747950,7 @@
       "group": "masonry-reinforced",
       "slug": "j-3406-prestressed-masonry-bending-eurocode",
       "guidance": "Keep the moment in use below the decompression moment, so that the wall stays closed. The moment at failure is then rarely the problem.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -747784,7 +750516,7 @@
       "group": "masonry-india",
       "slug": "j-3707-brick-panel-floor-india",
       "guidance": "Stage II often governs the panel, because the wet concrete adds weight but no strength. Do not take the props away before the concrete has reached its strength.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -749777,6 +752509,570 @@
       "featured_case": "J-4006-V1"
     },
     {
+      "id": "mechanical/J-4007",
+      "name": "Seismic shear of a wall with reinforced mortar faces (JGJ 13)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Seismic shear resistance of a masonry wall that is built with bar mesh and cement mortar on one or both faces.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shear_force",
+          "description": "Design shear force with earthquake.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "length",
+          "description": "Length of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the masonry without its faces.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "seismic_strength",
+          "description": "Seismic shear strength f_vE of the masonry, from mechanical/J-4004.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_vE",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{vE}"
+        },
+        {
+          "name": "stress_factor",
+          "description": "Factor ζ_N for the vertical stress, from mechanical/J-4004.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ζ_N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\zeta_N"
+        },
+        {
+          "name": "face_thickness",
+          "description": "Thickness of one mortar face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "faces",
+          "description": "Faces with mortar and mesh.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1",
+            "2"
+          ],
+          "default": {
+            "value": "2",
+            "reason": "both sides"
+          }
+        },
+        {
+          "name": "mortar_strength",
+          "description": "Compressive strength of the mortar.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_m"
+        },
+        {
+          "name": "bar_diameter",
+          "description": "Diameter of the level bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "bar_spacing",
+          "description": "Spacing of the level bars. The upright bars are the same.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "bar_strength",
+          "description": "Design strength of the bars.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 270.0,
+            "reason": "HPB300",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "duty",
+          "description": "tied: load-bearing wall with tie columns or core columns at both ends. bearing: other load-bearing wall. self_bearing: wall that carries only its own weight.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "tied",
+            "bearing",
+            "self_bearing"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "capacity",
+          "description": "Shear force that the wall carries.",
+          "unit": "kN",
+          "symbol": "V_u",
+          "symbol_latex": "V_u"
+        },
+        {
+          "name": "masonry_part",
+          "description": "Part of the masonry.",
+          "unit": "kN",
+          "symbol": "V_1",
+          "symbol_latex": "V_1"
+        },
+        {
+          "name": "mortar_part",
+          "description": "Part of the mortar.",
+          "unit": "kN",
+          "symbol": "V_2",
+          "symbol_latex": "V_2"
+        },
+        {
+          "name": "bar_part",
+          "description": "Part of the bars.",
+          "unit": "kN",
+          "symbol": "V_3",
+          "symbol_latex": "V_{3}"
+        },
+        {
+          "name": "plain_capacity",
+          "description": "Capacity of the wall without its faces.",
+          "unit": "kN",
+          "symbol": "V_p",
+          "symbol_latex": "V_p"
+        },
+        {
+          "name": "seismic_factor",
+          "description": "Factor of the earthquake for the resistance.",
+          "unit": "1",
+          "symbol": "γ_RE",
+          "symbol_latex": "\\gamma_{RE}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V ≤ (0.5·f_vE·A + 0.029·ζ_N·f_m·A_m + 0.24·f_y·A_s·L/s)/γ_RE",
+          "latex": "V \\le \\frac{1}{\\gamma_{RE}} \\left(0.5 f_{vE} A + 0.029 \\zeta_N f_m A_m + 0.24 f_y A_s \\frac{L}{s}\\right)"
+        }
+      ],
+      "assumptions": [
+        "The mesh is tied through the wall, so masonry and mortar work together. The factor 0.5 on the masonry covers that they do not peak at the same time.",
+        "Upright bars are the same as the level ones.",
+        "γ_RE follows GB 55002, Table 4.3.1."
+      ],
+      "limitations": [
+        "Follows GB/T 50011-2010 with its revision of 2024. GB 55002-2021 has replaced its mandatory clauses since 2022 and goes first where the two differ.",
+        "Follows JGJ 13-2014 for new walls. For strengthening an existing wall use mechanical/J-4404 or mechanical/J-4411.",
+        "The code gives this equation for bars in both directions with the same size and spacing."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 13-2014, Technical specification for confined masonry and reinforced masonry structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2014,
+          "section": "5.3.6",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/af25630a5c.html",
+          "note": "Equation 5.3.6 with μ_0 = 0.50 and μ_s = 0.24. Read from a public full-text copy."
+        },
+        {
+          "title": "GB 55002-2021, General code for seismic precaution of buildings and municipal engineering",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2021,
+          "section": "4.3.1, Table 4.3.1",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/fd720f0fa5.html",
+          "note": "Factors γ_RE for masonry walls. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-4004",
+        "mechanical/J-4005",
+        "mechanical/J-4404",
+        "mechanical/J-4411"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-4007.yaml"
+      },
+      "name_zh": "墙面配筋砌体抗震受剪承载力",
+      "keywords": [
+        "reinforced mortar face",
+        "ferrocement",
+        "mesh on masonry",
+        "seismic shear",
+        "composite wall",
+        "墙面配筋砌体",
+        "钢筋网水泥砂浆面层",
+        "抗震受剪承载力",
+        "约束砌体",
+        "masonry",
+        "砌体结构",
+        "JGJ 13",
+        "JGJ 13 5.3.6",
+        "mesh and mortar faces"
+      ],
+      "group": "masonry-seismic",
+      "slug": "j-4007-surface-reinforced-wall-shear",
+      "guidance": "For walls with bars only in the bed joints use mechanical/J-4005: its equation is the same as 5.3.4 of this code. Mortar faces pay off where the bricks and the mortar of the wall are weak.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-4007-V1"
+    },
+    {
+      "id": "mechanical/J-4008",
+      "name": "Seismic shear of an aerated concrete block wall (JGJ/T 17)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Seismic shear resistance of a load-bearing wall of aerated concrete blocks from the splitting strength of the blocks, the vertical stress and the bars in the bed joints.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shear_force",
+          "description": "Design shear force with earthquake.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "length",
+          "description": "Length of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "splitting_strength",
+          "description": "Design splitting strength of the load-bearing aerated concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_t"
+        },
+        {
+          "name": "vertical_stress",
+          "description": "Mean vertical stress from the gravity load that acts with the earthquake.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_0",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_0"
+        },
+        {
+          "name": "bar_ratio",
+          "description": "Level bars over the upright section of the wall, in percent. 0.05 to 0.11 count.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no bars",
+            "unit": "1"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "bar_strength",
+          "description": "Design strength of the bars.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 270.0,
+            "reason": "HPB300",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "capacity",
+          "description": "Shear force that the wall carries.",
+          "unit": "kN",
+          "symbol": "V_u",
+          "symbol_latex": "V_u"
+        },
+        {
+          "name": "plain_capacity",
+          "description": "The same without bars.",
+          "unit": "kN",
+          "symbol": "V_p",
+          "symbol_latex": "V_p"
+        },
+        {
+          "name": "stress_factor",
+          "description": "Factor for the vertical stress.",
+          "unit": "1",
+          "symbol": "ζ_t",
+          "symbol_latex": "\\zeta_t"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Vertical stress over splitting strength.",
+          "unit": "1",
+          "symbol": "r_σ",
+          "symbol_latex": "r_{\\sigma}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V ≤ 0.53·(f_t·ζ_t + f_y·ρ_s)·A/γ_RE, γ_RE = 1.0",
+          "latex": "V \\le \\frac{0.53}{\\gamma_{RE}} (f_t \\zeta_t + f_y \\rho_s) A, \\quad \\gamma_{RE} = 1.0"
+        }
+      ],
+      "assumptions": [
+        "γ_RE = 1.0 for all walls, as this code says.",
+        "Straight lines between the values of the table."
+      ],
+      "limitations": [
+        "Follows JGJ/T 17-2020. GB 55007-2021 goes first where the two differ.",
+        "The equation comes from tests of a few dozen walls, which carried 1.55 times its values on average.",
+        "Tie columns and ring beams of 6.3 are needed as well; they are not counted."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ/T 17-2020, Technical standard for application of autoclaved aerated concrete products",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2020,
+          "section": "6.2.8, Table 6.2.8",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/9644b003a7.html",
+          "note": "Equation 6.2.8 and the factor for the vertical stress. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-1009",
+        "mechanical/J-2007",
+        "mechanical/J-4004",
+        "mechanical/J-4005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 5,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-4008.yaml"
+      },
+      "name_zh": "加气混凝土砌块墙抗震受剪",
+      "keywords": [
+        "autoclaved aerated concrete",
+        "AAC block wall",
+        "seismic shear",
+        "splitting strength",
+        "bed joint bars",
+        "加气混凝土砌块墙",
+        "抗震受剪承载力",
+        "劈拉强度",
+        "水平配筋",
+        "masonry",
+        "砌体结构",
+        "JGJ/T 17",
+        "JGJ/T 17 6.2.8",
+        "AAC shear wall"
+      ],
+      "group": "masonry-seismic",
+      "slug": "j-4008-aac-wall-seismic-shear",
+      "guidance": "Walls in the top storey carry the least vertical load and get the least help from it, but the force is small there. Check the ground floor and each storey where the blocks change.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-4008-V1"
+    },
+    {
       "id": "mechanical/J-4010",
       "name": "Reinforced block wall in an earthquake: design shear and section limit (GB 50003)",
       "version": "1.0.0",
@@ -750430,6 +753726,350 @@
       "featured_case": "J-4011-V1"
     },
     {
+      "id": "mechanical/J-4012",
+      "name": "Coupling beam of reinforced blocks in an earthquake (GB 50003)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design shear force of a coupling beam between two walls of reinforced blocks from its end moments, raised for the seismic grade, and the check of its section and stirrups.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "grade",
+          "description": "Seismic grade of the wall.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "name": "left_moment",
+          "description": "Design moment at the left end with earthquake.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_l",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_l"
+        },
+        {
+          "name": "right_moment",
+          "description": "Design moment at the right end, turning the same way.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_r",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_r"
+        },
+        {
+          "name": "gravity_shear",
+          "description": "Shear force from the gravity load that acts with the earthquake, on a simple beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_G",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_G"
+        },
+        {
+          "name": "span",
+          "description": "Clear span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_n",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_n"
+        },
+        {
+          "name": "width",
+          "description": "Width of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "bar_distance",
+          "description": "From the edge in tension to the centre of the bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_s"
+        },
+        {
+          "name": "strength",
+          "description": "Design compressive strength f_g of the grouted masonry, from mechanical/J-1003.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_g",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_g"
+        },
+        {
+          "name": "stirrup_area",
+          "description": "Area of all legs of the stirrups in one section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_sv",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{sv}"
+        },
+        {
+          "name": "stirrup_spacing",
+          "description": "Spacing of the stirrups.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "stirrup_strength",
+          "description": "Design strength of the stirrups.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_yv",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 270.0,
+            "reason": "HPB300",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{yv}"
+        },
+        {
+          "name": "seismic_factor",
+          "description": "Factor of the earthquake for the resistance, GB 50003, Table 10.1.5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_RE",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.85,
+            "reason": "walls of reinforced blocks",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{RE}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "design_shear",
+          "description": "Design shear force.",
+          "unit": "kN",
+          "symbol": "V_b",
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "capacity",
+          "description": "Shear force that the beam carries.",
+          "unit": "kN",
+          "symbol": "V_u",
+          "symbol_latex": "V_u"
+        },
+        {
+          "name": "section_limit",
+          "description": "Most shear force for the section, whatever the stirrups.",
+          "unit": "kN",
+          "symbol": "V_max",
+          "symbol_latex": "V_{max}"
+        },
+        {
+          "name": "raise_factor",
+          "description": "Factor for the seismic grade.",
+          "unit": "1",
+          "symbol": "η_v",
+          "symbol_latex": "\\eta_v"
+        },
+        {
+          "name": "span_ratio",
+          "description": "Span over depth.",
+          "unit": "1",
+          "symbol": "l_n/h",
+          "symbol_latex": "l_{n/h}"
+        },
+        {
+          "name": "stirrup_need",
+          "description": "Stirrup area over spacing that is needed.",
+          "unit": "mm",
+          "symbol": "a_sv",
+          "symbol_latex": "a_{sv}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_b = η_v·(M_l + M_r)/l_n + V_G",
+          "latex": "V_b = \\eta_v \\frac{M_l + M_r}{l_n} + V_G"
+        },
+        {
+          "text": "V_b ≤ 0.15·f_g·b·h_0/γ_RE",
+          "latex": "V_b \\le \\frac{0.15 f_g b h_0}{\\gamma_{RE}}"
+        },
+        {
+          "text": "V_b ≤ (0.56·f_vg·b·h_0 + 0.7·f_yv·A_sv/s·h_0)/γ_RE, f_vg = 0.2·f_g^0.55",
+          "latex": "V_b \\le \\frac{1}{\\gamma_{RE}} \\left(0.56 f_{vg} b h_0 + 0.7 f_{yv} \\frac{A_{sv}}{s} h_0\\right), \\quad f_{vg} = 0.2 f_g^{0.55}"
+        }
+      ],
+      "assumptions": [
+        "The two end moments turn the same way, as in an earthquake. Take the direction with the larger sum."
+      ],
+      "limitations": [
+        "Follows GB 50003-2011. GB 55007-2021 has replaced its mandatory clauses since 2022 and goes first where the two differ.",
+        "Bending needs its own check: mechanical/J-3305 with the moment times γ_RE.",
+        "The rules for the least stirrups and bars of 10.5.14 are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50003-2011, Code for design of masonry structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2011,
+          "section": "10.5.6 to 10.5.8, 3.2.1, 3.2.2",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/0348447a.html",
+          "note": "Raised shear force, limit of the section, and stirrups of the coupling beam. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-3305",
+        "mechanical/J-4010",
+        "mechanical/J-4011",
+        "mechanical/J-1003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-4012.yaml"
+      },
+      "name_zh": "配筋砌块抗震墙连梁受剪",
+      "keywords": [
+        "coupling beam",
+        "reinforced block masonry",
+        "seismic grade",
+        "strong shear weak bending",
+        "stirrups",
+        "连梁",
+        "配筋砌块砌体抗震墙",
+        "强剪弱弯",
+        "剪力增大系数",
+        "抗震等级",
+        "masonry",
+        "砌体结构",
+        "GB 50003",
+        "GB 50003 10.5.8",
+        "配筋砌块连梁抗震"
+      ],
+      "group": "masonry-seismic",
+      "slug": "j-4012-block-coupling-beam-seismic",
+      "guidance": "The beam must bend before it shears: that is what the factor for the seismic grade is for. If the section is too small, a lower beam often passes, since its end moments drop faster than its strength.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-4012-V1"
+    },
+    {
       "id": "mechanical/J-4013",
       "name": "Least bars and edge members of reinforced block walls in earthquakes (GB 50003)",
       "version": "1.0.0",
@@ -750767,6 +754407,258 @@
         }
       ],
       "featured_case": "J-4013-V1"
+    },
+    {
+      "id": "mechanical/J-4014",
+      "name": "Limits for houses of adobe, rammed earth and lime earth (GB/T 50011)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Check of the storeys, height, wall spacing, openings and vault span of an earthen house against the seismic rules of the Chinese code.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "kind",
+          "description": "earth: adobe or rammed earth. lime_earth: earth with lime. vault: earthen vault or cave dwelling.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "earth",
+            "lime_earth",
+            "vault"
+          ]
+        },
+        {
+          "name": "intensity",
+          "description": "Seismic fortification intensity.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        {
+          "name": "storeys",
+          "description": "Number of storeys.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "eaves_height",
+          "description": "Height of the eaves above the ground; for two storeys the total height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "wall_spacing",
+          "description": "Largest spacing of the load-bearing cross walls. Not for vault.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "s_w"
+        },
+        {
+          "name": "opening_width",
+          "description": "Widest door or window in a load-bearing wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_o",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no openings in these walls",
+            "unit": "m"
+          },
+          "symbol_latex": "b_{o}"
+        },
+        {
+          "name": "vault_span",
+          "description": "Clear span of the vault. For vault.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_n",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rules_met",
+          "description": "1: all limits are met. 0: at least one is not.",
+          "unit": "1",
+          "symbol": "ok",
+          "symbol_latex": "\\mathrm{ok}"
+        },
+        {
+          "name": "largest_use",
+          "description": "Largest value over its limit.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "storey_limit",
+          "description": "Most storeys.",
+          "unit": "1",
+          "symbol": "n_max",
+          "symbol_latex": "n_{max}"
+        },
+        {
+          "name": "height_limit",
+          "description": "Largest height.",
+          "unit": "m",
+          "symbol": "H_max",
+          "symbol_latex": "H_{max}"
+        },
+        {
+          "name": "spacing_limit",
+          "description": "Largest spacing of the cross walls.",
+          "unit": "m",
+          "symbol": "s_max",
+          "symbol_latex": "s_{\\max}"
+        },
+        {
+          "name": "span_limit",
+          "description": "Largest span of the vault.",
+          "unit": "m",
+          "symbol": "l_max",
+          "symbol_latex": "l_{max}"
+        },
+        {
+          "name": "opening_limit",
+          "description": "Largest opening at intensity 6 and 7.",
+          "unit": "m",
+          "symbol": "b_max",
+          "symbol_latex": "b_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "one storey: H ≤ 2.5 m, s_w ≤ 3.2 m; lime earth: n ≤ 2, H ≤ 6 m",
+          "latex": "\\text{one storey: } H \\le 2.5\\ \\text{m}, \\; s_w \\le 3.2\\ \\text{m}; \\quad \\text{lime earth: } n \\le 2, \\; H \\le 6\\ \\text{m}"
+        },
+        {
+          "text": "vault: l_n ≤ 2.5 m; openings at intensity 6 and 7: b_o ≤ 1.5 m",
+          "latex": "\\text{vault: } l_n \\le 2.5\\ \\text{m}; \\quad \\text{openings (6, 7): } b_o \\le 1.5\\ \\text{m}"
+        }
+      ],
+      "assumptions": [
+        "Walls are tied at corners and junctions every 0.5 m of height, with a light roof, as 11.2.3 and 11.2.4 ask.",
+        "Lime earth walls get a ring beam in each storey (11.2.7)."
+      ],
+      "limitations": [
+        "Follows GB/T 50011-2010 with its revision of 2024. GB 55002-2021 has replaced its mandatory clauses since 2022 and goes first where the two differ.",
+        "These are rules of construction, not a calculation of strength. They do not make an earthen house safe at intensity 8 or above; regional rules can be stricter.",
+        "The code gives no limit of the wall spacing for houses of two storeys."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50011-2010 (2024 edition), Standard for seismic design of buildings (建筑抗震设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "11.2.2, 11.2.4, 11.2.7",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2d595270e2.html",
+          "note": "Limits of storeys, height, wall spacing, vault span and openings. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-4001",
+        "mechanical/J-4205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-4014.yaml"
+      },
+      "name_zh": "土坯、灰土墙房屋抗震限值校核",
+      "keywords": [
+        "adobe",
+        "rammed earth",
+        "earthen house",
+        "lime earth wall",
+        "cave dwelling",
+        "seismic limits",
+        "生土房屋",
+        "土坯房",
+        "土坯房抗震",
+        "层高限值",
+        "横墙间距限值",
+        "土坯墙",
+        "灰土墙",
+        "夯土墙",
+        "土拱窑洞",
+        "抗震构造",
+        "masonry",
+        "砌体结构",
+        "GB/T 50011",
+        "GB/T 50011 11.2.2",
+        "earth building earthquake China"
+      ],
+      "group": "masonry-seismic",
+      "slug": "j-4014-adobe-house-limits-china",
+      "guidance": "A light roof matters more than a thick wall: a heavy earth roof is what kills people in these houses. Let the purlins overlap on the inner walls and spread their load with a wooden plate.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-4014-V1"
     },
     {
       "id": "mechanical/J-4101",
@@ -752903,7 +756795,7 @@
       "group": "masonry-india",
       "slug": "j-4204-low-strength-masonry-india",
       "guidance": "Bands at lintel and roof level help such a building more than anything else, because they tie the walls together. Cement mortar 1:6 instead of mud often allows one more storey in stone.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -753230,7 +757122,7 @@
       "group": "masonry-india",
       "slug": "j-4205-earthen-house-limits-india",
       "guidance": "A small, square plan with short walls and few openings is the best protection. Buttresses at the corners and at mid-length let a wall be longer.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -753449,7 +757341,7 @@
       "group": "masonry-india",
       "slug": "j-4206-seismic-separation-gap-india",
       "guidance": "Keep the gap clean while you build: mortar and boards left in it carry the blow from one house to the other. A gap also splits an L-shaped house into simple parts.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -753839,7 +757731,7 @@
       "group": "masonry-eurocode",
       "slug": "j-4302-masonry-fire-residual-section",
       "guidance": "Bowing towards the fire governs tall thin walls, because it grows with the square of the height. A thicker wall helps twice: more section stays cold, and it bows less.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -757814,7 +761706,7 @@
       "group": "masonry-india",
       "slug": "j-4413-seismic-belts-retrofit-india",
       "guidance": "Fix the mesh to the raked wall with nails or through ties and cover it with cement mortar 1:3. Start with the belt above the lintels: it does most of the work.",
-      "updated": "2026-12-26T09:22:54+00:00",
+      "updated": "2026-12-26T09:25:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -757831,6 +761723,369 @@
         }
       ],
       "featured_case": "J-4413-V1"
+    },
+    {
+      "id": "mechanical/J-4501",
+      "name": "First-level seismic appraisal of a masonry building: wall spacing and width (GB 50023)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Corrects the limits of cross wall spacing and building width from the table of the Chinese appraisal standard for wall type, weight, openings, storey and inner walls, and compares them with the building.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "table_spacing",
+          "description": "Limit L of Table 5.2.9-1 for this intensity, number of storeys, storey and mortar.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_0"
+        },
+        {
+          "name": "table_width",
+          "description": "Limit B of the same place in the table.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "B_{0}"
+        },
+        {
+          "name": "wall_spacing",
+          "description": "Spacing of the load-bearing cross walls: the mean for a rigid floor, the largest for a flexible one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_w"
+        },
+        {
+          "name": "building_width",
+          "description": "Width of the building. Needs table_width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B_w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "B_{w}"
+        },
+        {
+          "name": "wall",
+          "description": "Kind of wall. solid: solid brick of 180, 240, 370 or 480 mm. rowlock: brick cavity bond of 240 mm. hollow: hollow wall of 300 or 420 mm. perforated: perforated brick of 190 mm. small_block, medium_block: any thickness.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "solid",
+            "rowlock",
+            "hollow",
+            "perforated",
+            "small_block",
+            "medium_block"
+          ],
+          "default": {
+            "value": "solid",
+            "reason": "ordinary brick wall"
+          }
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 240.0,
+            "reason": "thickness of the table",
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "gravity",
+          "description": "Gravity load of a storey per floor area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g_E",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 12.0,
+            "reason": "value behind the table",
+            "unit": "kPa"
+          },
+          "symbol_latex": "g_{E}"
+        },
+        {
+          "name": "cross_openings",
+          "description": "Share of doors and windows in the cross walls at half the storey height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.9,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.25,
+            "reason": "share behind the table",
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda_c"
+        },
+        {
+          "name": "long_openings",
+          "description": "The same for the long walls.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_l",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.9,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "share behind the table",
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda_l"
+        },
+        {
+          "name": "inner_long_walls",
+          "description": "Inner long walls of the same thickness.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "0",
+            "1",
+            "2"
+          ],
+          "default": {
+            "value": "1",
+            "reason": "one corridor wall"
+          }
+        },
+        {
+          "name": "role",
+          "description": "bearing: load-bearing wall. self_bearing: carries its own weight. roof_room: stair or tank room on the roof.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "bearing",
+            "self_bearing",
+            "roof_room"
+          ],
+          "default": {
+            "value": "bearing",
+            "reason": "the usual case"
+          }
+        },
+        {
+          "name": "weak_case",
+          "description": "yes: the building is of the kind of 5.2.7, whose limits drop to 0.8.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "not of that kind"
+          }
+        },
+        {
+          "name": "wooden_roof",
+          "description": "yes: top storey below a roof of wooden or steel-and-wood trusses on concrete floors.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "other storey or roof"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "largest_use",
+          "description": "Largest value over its limit. The first level is passed up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "spacing_limit",
+          "description": "Limit of the cross wall spacing.",
+          "unit": "m",
+          "symbol": "L_a",
+          "symbol_latex": "L_{a}"
+        },
+        {
+          "name": "width_limit",
+          "description": "Limit of the building width.",
+          "unit": "m",
+          "symbol": "B_a",
+          "symbol_latex": "B_{a}"
+        },
+        {
+          "name": "spacing_use",
+          "description": "Spacing over its limit.",
+          "unit": "1",
+          "symbol": "u_L",
+          "symbol_latex": "u_L"
+        },
+        {
+          "name": "width_use",
+          "description": "Width over its limit.",
+          "unit": "1",
+          "symbol": "u_B",
+          "symbol_latex": "u_{B}"
+        },
+        {
+          "name": "wall_factor",
+          "description": "Factor for the kind of wall.",
+          "unit": "1",
+          "symbol": "k_w",
+          "symbol_latex": "k_w"
+        },
+        {
+          "name": "common_factor",
+          "description": "Factors that count for both limits.",
+          "unit": "1",
+          "symbol": "k_g",
+          "symbol_latex": "k_g"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L_a = L_0·k_g·0.25/λ_c",
+          "latex": "L_a = L_0 k_g \\frac{0.25}{\\lambda_c}"
+        },
+        {
+          "text": "B_a = B_0·k_g·k_n·0.50/λ_l, k_n = 1, 1.4, 1.8 for 0, 1, 2 inner walls",
+          "latex": "B_a = B_0 k_g k_n \\frac{0.50}{\\lambda_l}, \\quad k_n = 1,\\ 1.4,\\ 1.8"
+        },
+        {
+          "text": "k_g = k_w·k_r·12/g_E",
+          "latex": "k_g = k_w k_r \\frac{12\\ \\text{kPa}}{g_E}"
+        }
+      ],
+      "assumptions": [
+        "Building with rigid scheme and storeys of about 3 m, as the table supposes.",
+        "Between intensities with 0.15g and 0.30g, and between mortar grades, read the table with straight lines."
+      ],
+      "limitations": [
+        "Follows GB 50023-2009. GB 55021-2021 goes first where the two differ. Look for a later edition before you report a result.",
+        "You enter the two limits from Table 5.2.9-1. This tool does not repeat that table.",
+        "The spacing must also stay below the limit of the rigid scheme in Table 5.2.2, and the building must pass the other checks of the first level."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50023-2009, Standard for seismic appraisal of buildings",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2009,
+          "section": "5.2.9, Table 5.2.9-2 and commentary",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/e514e4c659.html",
+          "note": "Factors for the limits of cross wall spacing and building width. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-4502",
+        "mechanical/J-1301",
+        "mechanical/J-4001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-4501.yaml"
+      },
+      "name_zh": "砌体房屋第一级鉴定横墙间距与房屋宽度",
+      "keywords": [
+        "seismic appraisal",
+        "existing building",
+        "cross wall spacing",
+        "building width",
+        "first level",
+        "第一级鉴定",
+        "抗震鉴定",
+        "抗震横墙间距",
+        "房屋宽度限值",
+        "简化验算",
+        "masonry",
+        "砌体结构",
+        "GB 50023",
+        "GB 50023 5.2.9",
+        "GB 50023 表5.2.9-2"
+      ],
+      "group": "masonry-appraisal",
+      "slug": "j-4501-first-level-seismic-appraisal",
+      "guidance": "The table supposes 12 kPa for each storey, a quarter of the cross walls and half of the long walls taken by openings. A building with light floors gets more, one with wide windows less.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-4501-V1"
     },
     {
       "id": "mechanical/J-4502",
@@ -759189,6 +763444,468 @@
       "featured_case": "J-4507-V1"
     },
     {
+      "id": "mechanical/J-4508",
+      "name": "Mortar strength from the push-out test (GB/T 50315)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength of the mortar in a brick wall from the forces that push single header bricks out of the wall and the share of mortar found below them.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bricks",
+          "description": "Bricks of one test zone, one row each. The standard asks for at least 3.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "force",
+              "description": "Peak force that pushes the brick out.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "N",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN"
+              },
+              "symbol_latex": "N"
+            },
+            {
+              "name": "fullness",
+              "description": "Share of the bed that was covered with mortar.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "B",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "B"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 50
+        },
+        {
+          "name": "brick",
+          "description": "fired: fired solid or perforated bricks. autoclaved: lime-sand or fly ash bricks.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "fired",
+            "autoclaved"
+          ],
+          "default": {
+            "value": "fired",
+            "reason": "common bricks"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "zone_strength",
+          "description": "Mean strength of the mortar in the zone.",
+          "unit": "MPa",
+          "symbol": "f_2",
+          "symbol_latex": "f_2"
+        },
+        {
+          "name": "mean_force",
+          "description": "Mean force with the factor for the brick.",
+          "unit": "kN",
+          "symbol": "N_m",
+          "symbol_latex": "N_m"
+        },
+        {
+          "name": "mean_fullness",
+          "description": "Mean share of mortar.",
+          "unit": "1",
+          "symbol": "B_m",
+          "symbol_latex": "B_{m}"
+        },
+        {
+          "name": "fullness_factor",
+          "description": "Factor for the share of mortar.",
+          "unit": "1",
+          "symbol": "ξ_3",
+          "symbol_latex": "\\xi_{3}"
+        },
+        {
+          "name": "points",
+          "description": "Number of bricks.",
+          "unit": "1",
+          "symbol": "n_1",
+          "symbol_latex": "n_1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f_2 = 0.30·(N_m/ξ_3)^1.19",
+          "latex": "f_2 = 0.30 \\left(\\frac{N_m}{\\xi_3}\\right)^{1.19}"
+        },
+        {
+          "text": "ξ_3 = 0.45·B_m² + 0.90·B_m",
+          "latex": "\\xi_3 = 0.45 B_m^2 + 0.90 B_m"
+        },
+        {
+          "text": "N_m = ξ_2·mean(N), ξ_2 = 1.00 for fired and 1.14 for autoclaved bricks",
+          "latex": "N_m = \\xi_2 \\frac{1}{n_1} \\sum N, \\quad \\xi_2 = 1.00 \\text{ (fired)},\\ 1.14 \\text{ (autoclaved)}"
+        }
+      ],
+      "assumptions": [
+        "Wall of 240 mm, header bricks freed at the top and the sides as in 9.3.1, loaded at about 5 kN/min.",
+        "The mean values of the zone go into the equation, not each brick on its own."
+      ],
+      "limitations": [
+        "Follows GB/T 50315-2011. Look for a later edition before you report a result.",
+        "The equation has a scatter of about 21 %. Do not use it for walls after fire, heat or chemical attack.",
+        "For the strength of a whole part of the building put the zones together with mechanical/J-4512."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50315-2011, Technical standard for site testing of masonry engineering",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2011,
+          "section": "9.1.1, 9.4.1 to 9.4.4",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/89ea9f2983.html",
+          "note": "Equations 9.4.1 to 9.4.3-2 and the range of the method. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-4510",
+        "mechanical/J-4512",
+        "mechanical/J-4507",
+        "mechanical/J-4509"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-4508.yaml"
+      },
+      "name_zh": "推出法推定砌筑砂浆强度",
+      "keywords": [
+        "push-out test",
+        "single brick",
+        "mortar strength on site",
+        "mortar fullness",
+        "推出法",
+        "丁砖推出力",
+        "砂浆饱满度",
+        "砂浆强度推定",
+        "现场检测",
+        "masonry",
+        "砌体结构",
+        "GB/T 50315",
+        "GB/T 50315 9.4.3",
+        "推出力 Ni 饱满度修正系数"
+      ],
+      "group": "masonry-appraisal",
+      "slug": "j-4508-push-out-mortar-strength",
+      "guidance": "Look at the bed below each brick after the test and measure the mortar with a grid. A low force can come from a bed that is half empty, not from weak mortar; the factor for the fullness takes care of that.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-4508-V1"
+    },
+    {
+      "id": "mechanical/J-4509",
+      "name": "Mortar strength from crushing in a tube or from slice shear (GB/T 50315)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength of the mortar taken from a brick wall: from the share of coarse grains left after crushing in a steel tube, or from the shear strength of thin slices.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "tube: crushed grains. slice: shear of mortar slices.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "tube",
+            "slice"
+          ]
+        },
+        {
+          "name": "mortar",
+          "description": "Kind of mortar, for tube. cement: cement mortar with medium or fine sand. fine_sand: cement mortar with extra fine sand. lime: cement-lime mortar. fly_ash: with fly ash. stone_dust: with limestone dust in the sand.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "cement",
+            "fine_sand",
+            "lime",
+            "fly_ash",
+            "stone_dust"
+          ],
+          "default": {
+            "value": "lime",
+            "reason": "common in older walls"
+          }
+        },
+        {
+          "name": "samples",
+          "description": "Samples of one zone for tube, one row each. The standard asks for 3.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "coarse",
+              "description": "Mass left on the 10 mm (9.5 mm) sieve.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_2",
+              "unit": "g",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "g"
+              },
+              "symbol_latex": "t_2"
+            },
+            {
+              "name": "middle",
+              "description": "Mass left on the 5 mm (4.75 mm) sieve.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_1",
+              "unit": "g",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "g"
+              },
+              "symbol_latex": "t_1"
+            },
+            {
+              "name": "fine",
+              "description": "Mass in the pan.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_3",
+              "unit": "g",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "g"
+              },
+              "symbol_latex": "t_3"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        },
+        {
+          "name": "slices",
+          "description": "Slices of one zone for slice, one row each. The standard asks for 5.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "force",
+              "description": "Shear force at failure.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "V",
+              "unit": "N",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "N"
+              },
+              "symbol_latex": "V"
+            },
+            {
+              "name": "area",
+              "description": "Area of the sheared section.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A",
+              "unit": "mm**2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm**2"
+              },
+              "symbol_latex": "A"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 50
+        }
+      ],
+      "outputs": [
+        {
+          "name": "zone_strength",
+          "description": "Mean strength of the mortar in the zone.",
+          "unit": "MPa",
+          "symbol": "f_2",
+          "symbol_latex": "f_2"
+        },
+        {
+          "name": "ratio",
+          "description": "Mean share of grains above 5 mm, for tube.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "mean_shear",
+          "description": "Mean shear strength of the slices.",
+          "unit": "MPa",
+          "symbol": "τ_m",
+          "symbol_latex": "\\tau_m"
+        },
+        {
+          "name": "weak_factor",
+          "description": "Factor for weak mortar, for slice.",
+          "unit": "1",
+          "symbol": "k_τ",
+          "symbol_latex": "k_\\tau"
+        },
+        {
+          "name": "points",
+          "description": "Number of samples or slices.",
+          "unit": "1",
+          "symbol": "n_1",
+          "symbol_latex": "n_1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "η = (t_1 + t_2)/(t_1 + t_2 + t_3)",
+          "latex": "\\eta = \\frac{t_1 + t_2}{t_1 + t_2 + t_3}"
+        },
+        {
+          "text": "cement 34.58·η^2.06; extra fine sand 21.36·η^3.07",
+          "latex": "\\text{cement: } f_2 = 34.58 \\eta^{2.06}; \\quad \\text{extra fine sand: } f_2 = 21.36 \\eta^{3.07}"
+        },
+        {
+          "text": "lime 6.10·η + 11.0·η²; fly ash 2.52 - 9.40·η + 32.80·η²; stone dust 2.70 - 13.90·η + 44.90·η²",
+          "latex": "\\begin{aligned} \\text{lime: } f_2 &= 6.10 \\eta + 11.0 \\eta^2 \\\\ \\text{fly ash: } f_2 &= 2.52 - 9.40 \\eta + 32.80 \\eta^2 \\\\ \\text{stone dust: } f_2 &= 2.70 - 13.90 \\eta + 44.90 \\eta^2 \\end{aligned}"
+        },
+        {
+          "text": "slice: τ = 0.95·V/A, f_2 = 7.17·k_τ·τ_m",
+          "latex": "\\text{slice: } \\tau = 0.95 \\frac{V}{A}, \\quad f_2 = 7.17 k_\\tau \\tau_m"
+        }
+      ],
+      "assumptions": [
+        "Grains of 5 to 15 mm, 500 g for each sample, crushed with the force that the standard gives for the kind of mortar (10.3.5).",
+        "Straight lines between the values of the table for weak mortar, and 0.35 below 0.15 MPa."
+      ],
+      "limitations": [
+        "Follows GB/T 50315-2011. Look for a later edition before you report a result.",
+        "Only for walls of fired bricks, not after fire, heat, long wetting or chemical attack.",
+        "For the strength of a whole part of the building put the zones together with mechanical/J-4512."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50315-2011, Technical standard for site testing of masonry engineering",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2011,
+          "section": "10.1.2, 10.3.8, 10.4.1 to 10.4.3",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/89ea9f2983.html",
+          "note": "Equations 10.4.1 to 10.4.3-5 for the tube test. Read from a public full-text copy."
+        },
+        {
+          "title": "GB/T 50315-2011, Technical standard for site testing of masonry engineering",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2011,
+          "section": "11.4.1 to 11.4.4, 15.0.6",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/89ea9f2983.html",
+          "note": "Equations 11.4.1 to 11.4.3 and the factor for weak mortar. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-4508",
+        "mechanical/J-4510",
+        "mechanical/J-4511",
+        "mechanical/J-4512"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 7,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-4509.yaml"
+      },
+      "name_zh": "筒压法、砂浆片剪切法推定砂浆强度",
+      "keywords": [
+        "crushing test",
+        "tube compression",
+        "mortar slice",
+        "shear of mortar slices",
+        "mortar strength on site",
+        "筒压法",
+        "筒压比",
+        "砂浆片剪切法",
+        "砂浆强度推定",
+        "现场检测",
+        "masonry",
+        "砌体结构",
+        "GB/T 50315",
+        "GB/T 50315 10.4.3",
+        "GB/T 50315 11.4.3"
+      ],
+      "group": "masonry-appraisal",
+      "slug": "j-4509-tube-compression-slice-shear",
+      "guidance": "The tube test needs about 4 kg of mortar from each zone, the slice test only a few pieces. The curves for the kinds of mortar lie far apart, so find out first which mortar it is; lime shows with acid.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-4509-V1"
+    },
+    {
       "id": "mechanical/J-4510",
       "name": "Mortar strength from the rebound hammer (GB/T 50315)",
       "version": "1.0.0",
@@ -759362,6 +764079,235 @@
         }
       ],
       "featured_case": "J-4510-V1"
+    },
+    {
+      "id": "mechanical/J-4511",
+      "name": "Mortar strength from point loads and brick strength from the rebound hammer (GB/T 50315)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength of mortar pieces broken between two points, or of the bricks in a wall from the rebound of a hammer, with the mean of the test zone.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "point_load: mortar pieces broken between two points. solid_brick or perforated_brick: rebound hammer on fired bricks.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "point_load",
+            "solid_brick",
+            "perforated_brick"
+          ]
+        },
+        {
+          "name": "pieces",
+          "description": "Mortar pieces of one zone, for point_load.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "force",
+              "description": "Load at failure.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "N",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN"
+              },
+              "symbol_latex": "N"
+            },
+            {
+              "name": "radius",
+              "description": "Shortest distance from the point of the load to the edge of the crack.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "r",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "r"
+            },
+            {
+              "name": "thickness",
+              "description": "Thickness of the piece.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "t"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 50
+        },
+        {
+          "name": "bricks",
+          "description": "Bricks of one zone, for the hammer. The standard asks for 10.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "rebound",
+              "description": "Mean rebound of the 5 blows on the brick.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "R",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              },
+              "symbol_latex": "R"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 50
+        }
+      ],
+      "outputs": [
+        {
+          "name": "zone_strength",
+          "description": "Mean strength of the zone.",
+          "unit": "MPa",
+          "symbol": "f_z",
+          "symbol_latex": "f_{z}"
+        },
+        {
+          "name": "lowest",
+          "description": "Lowest strength.",
+          "unit": "MPa",
+          "symbol": "f_min",
+          "symbol_latex": "f_{min}"
+        },
+        {
+          "name": "highest",
+          "description": "Highest strength.",
+          "unit": "MPa",
+          "symbol": "f_max",
+          "symbol_latex": "f_{max}"
+        },
+        {
+          "name": "points",
+          "description": "Number of pieces or bricks.",
+          "unit": "1",
+          "symbol": "n_1",
+          "symbol_latex": "n_1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "mortar: f_2 = (33.30·ξ_4·ξ_5·N - 1.10)^1.09",
+          "latex": "\\text{mortar: } f_2 = (33.30 \\xi_4 \\xi_5 N - 1.10)^{1.09}"
+        },
+        {
+          "text": "ξ_4 = 1/(0.05·r + 1), ξ_5 = 1/(0.03·t·(0.10·t + 1) + 0.40)",
+          "latex": "\\xi_4 = \\frac{1}{0.05 r + 1}, \\quad \\xi_5 = \\frac{1}{0.03 t (0.10 t + 1) + 0.40}"
+        },
+        {
+          "text": "solid brick: f_1 = 0.02·R² - 0.45·R + 1.25; perforated: f_1 = 0.0017·R^2.48",
+          "latex": "\\text{solid brick: } f_1 = 0.02 R^2 - 0.45 R + 1.25; \\quad \\text{perforated: } f_1 = 0.0017 R^{2.48}"
+        }
+      ],
+      "assumptions": [
+        "Hammer for bricks with a direct scale, held level against the long face of the brick, 5 blows on each brick.",
+        "Mortar pieces in the state of moisture of the wall."
+      ],
+      "limitations": [
+        "Follows GB/T 50315-2011. Look for a later edition before you report a result.",
+        "Not for bricks with a weathered or frost-damaged face, and not for walls after fire, heat or chemical attack.",
+        "For the strength of a whole part of the building put the zones together with mechanical/J-4512."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50315-2011, Technical standard for site testing of masonry engineering",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2011,
+          "section": "13.3.1, 13.4.1, 13.4.2",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/89ea9f2983.html",
+          "note": "Equations 13.4.1-1 to 13.4.1-3 for the point load. Read from a public full-text copy."
+        },
+        {
+          "title": "GB/T 50315-2011, Technical standard for site testing of masonry engineering",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2011,
+          "section": "14.1.2, 14.4.1 to 14.4.4",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/89ea9f2983.html",
+          "note": "Equations 14.4.2-1 and 14.4.2-2 for the rebound of fired bricks. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-4509",
+        "mechanical/J-4510",
+        "mechanical/J-4512",
+        "mechanical/J-1001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-4511.yaml"
+      },
+      "name_zh": "点荷法推定砂浆强度、砖回弹法推定砖强度",
+      "keywords": [
+        "point load test",
+        "brick rebound hammer",
+        "brick strength on site",
+        "mortar strength on site",
+        "点荷法",
+        "点荷载值",
+        "烧结砖回弹法",
+        "砖抗压强度换算",
+        "砂浆强度推定",
+        "现场检测",
+        "masonry",
+        "砌体结构",
+        "GB/T 50315",
+        "GB/T 50315 13.4.1",
+        "GB/T 50315 14.4.2"
+      ],
+      "group": "masonry-appraisal",
+      "slug": "j-4511-point-load-brick-rebound",
+      "guidance": "With the strength of the bricks from the hammer and that of the mortar from one of the site tests, mechanical/J-1001 gives the strength of the masonry. Check both on a few cores or cut samples.",
+      "updated": "2026-12-26T09:47:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-4511-V1"
     },
     {
       "id": "mechanical/J-4512",
@@ -1490773,7 +1495719,7 @@
             "reason": "does not run",
             "unit": "mol"
           },
-          "symbol_latex": "\\xi_3"
+          "symbol_latex": "\\xi_{3}"
         }
       ],
       "outputs": [

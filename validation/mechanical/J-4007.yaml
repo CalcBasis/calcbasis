@@ -1,0 +1,258 @@
+calculation: mechanical/J-4007
+cases:
+- id: J-4007-V1
+  title: Mesh on both sides
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of JGJ 13-2014, 5.3.6 and GB 55002-2021,
+    Table 4.3.1
+  inputs:
+    shear_force: 280 kN
+    length: 4000 mm
+    thickness: 240 mm
+    seismic_strength: 0.16 MPa
+    stress_factor: 1.3
+    face_thickness: 35 mm
+    mortar_strength: 10 MPa
+    bar_diameter: 6 mm
+    bar_spacing: 200 mm
+    duty: tied
+  expect:
+    no_warnings: true
+    results:
+      masonry_part:
+        value: 85.3333333
+        unit: kN
+        rel_tol: 1.0e-06
+      mortar_part:
+        value: 117.288889
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 81.4300816
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 284.052304
+        unit: kN
+        rel_tol: 1.0e-06
+      plain_capacity:
+        value: 170.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.985733952
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4007-one
+  title: Mesh on one side, stronger bars
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of JGJ 13-2014, 5.3.6 and GB 55002-2021,
+    Table 4.3.1
+  inputs:
+    shear_force: 180 kN
+    length: 3600 mm
+    thickness: 240 mm
+    seismic_strength: 0.14 MPa
+    stress_factor: 1.2
+    face_thickness: 40 mm
+    faces: '1'
+    mortar_strength: 15 MPa
+    bar_diameter: 8 mm
+    bar_spacing: 250 mm
+    bar_strength: 360 MPa
+    duty: bearing
+  expect:
+    no_warnings: true
+    results:
+      masonry_part:
+        value: 60.48
+        unit: kN
+        rel_tol: 1.0e-06
+      mortar_part:
+        value: 75.168
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 62.5383027
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 198.186303
+        unit: kN
+        rel_tol: 1.0e-06
+      plain_capacity:
+        value: 120.96
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.908236329
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4007-partition
+  title: Wall that carries only itself
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of JGJ 13-2014, 5.3.6 and GB 55002-2021,
+    Table 4.3.1
+  inputs:
+    shear_force: 150 kN
+    length: 3000 mm
+    thickness: 190 mm
+    seismic_strength: 0.12 MPa
+    stress_factor: 1.0
+    face_thickness: 30 mm
+    mortar_strength: 7.5 MPa
+    bar_diameter: 6 mm
+    bar_spacing: 250 mm
+    duty: self_bearing
+  expect:
+    no_warnings: true
+    results:
+      masonry_part:
+        value: 45.6
+        unit: kN
+        rel_tol: 1.0e-06
+      mortar_part:
+        value: 52.2
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 58.6296587
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 156.429659
+        unit: kN
+        rel_tol: 1.0e-06
+      plain_capacity:
+        value: 91.2
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.958897444
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4007-poor
+  title: Thin face gives less than it takes away
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of JGJ 13-2014, 5.3.6 and GB 55002-2021,
+    Table 4.3.1
+  inputs:
+    shear_force: 100 kN
+    length: 3000 mm
+    thickness: 370 mm
+    seismic_strength: 0.25 MPa
+    stress_factor: 1.1
+    face_thickness: 20 mm
+    faces: '1'
+    mortar_strength: 5 MPa
+    bar_diameter: 6 mm
+    bar_spacing: 300 mm
+    duty: bearing
+  expect:
+    warnings:
+    - no_gain
+    results:
+      masonry_part:
+        value: 138.75
+        unit: kN
+        rel_tol: 1.0e-06
+      mortar_part:
+        value: 9.57
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 18.3217684
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 166.641768
+        unit: kN
+        rel_tol: 1.0e-06
+      plain_capacity:
+        value: 277.5
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.600089647
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4007-over
+  title: Too much shear
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of JGJ 13-2014, 5.3.6 and GB 55002-2021,
+    Table 4.3.1
+  inputs:
+    shear_force: 700 kN
+    length: 4000 mm
+    thickness: 240 mm
+    seismic_strength: 0.16 MPa
+    stress_factor: 1.3
+    face_thickness: 35 mm
+    mortar_strength: 10 MPa
+    bar_diameter: 6 mm
+    bar_spacing: 200 mm
+    duty: tied
+  expect:
+    warnings:
+    - overloaded
+    results:
+      masonry_part:
+        value: 85.3333333
+        unit: kN
+        rel_tol: 1.0e-06
+      mortar_part:
+        value: 117.288889
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 81.4300816
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 284.052304
+        unit: kN
+        rel_tol: 1.0e-06
+      plain_capacity:
+        value: 170.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.46433488
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4007-zero
+  title: Bars without spacing
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of JGJ 13-2014, 5.3.6
+  inputs:
+    shear_force: 100 kN
+    length: 3000 mm
+    thickness: 240 mm
+    seismic_strength: 0.15 MPa
+    stress_factor: 1.2
+    face_thickness: 35 mm
+    mortar_strength: 10 MPa
+    bar_diameter: 6 mm
+    bar_spacing: 0 mm
+    duty: tied
+  expect_error: out_of_scope

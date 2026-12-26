@@ -1,0 +1,285 @@
+calculation: mechanical/J-4008
+cases:
+- id: J-4008-V1
+  title: Wall with level bars
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 6.2.8
+  inputs:
+    shear_force: 120 kN
+    length: 4000 mm
+    thickness: 250 mm
+    splitting_strength: 0.15 MPa
+    vertical_stress: 0.3 MPa
+    bar_ratio: 0.08
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 1.16
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_capacity:
+        value: 92.22
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 206.7
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.580551524
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4008-plain
+  title: Wall without bars, between two rows
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 6.2.8
+  inputs:
+    shear_force: 90 kN
+    length: 5000 mm
+    thickness: 240 mm
+    splitting_strength: 0.12 MPa
+    vertical_stress: 0.3 MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 1.225
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_capacity:
+        value: 93.492
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 93.492
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.962649211
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4008-strong
+  title: Ribbed bars
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 6.2.8
+  inputs:
+    shear_force: 150 kN
+    length: 4500 mm
+    thickness: 300 mm
+    splitting_strength: 0.17 MPa
+    vertical_stress: 0.51 MPa
+    bar_ratio: 0.1
+    bar_strength: 360 MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 1.29
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_capacity:
+        value: 156.90915
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 414.48915
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.361891258
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4008-top
+  title: No vertical stress
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 6.2.8
+  inputs:
+    shear_force: 40 kN
+    length: 4000 mm
+    thickness: 240 mm
+    splitting_strength: 0.15 MPa
+    vertical_stress: 0 MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      stress_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_capacity:
+        value: 61.056
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 61.056
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.655136268
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4008-nine
+  title: Stress right at the end of the table
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 6.2.8
+  inputs:
+    shear_force: 60 kN
+    length: 3000 mm
+    thickness: 250 mm
+    splitting_strength: 0.1 MPa
+    vertical_stress: 0.9 MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 1.91
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_capacity:
+        value: 75.9225
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 75.9225
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.790279561
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4008-many
+  title: 'Too many bars: 0.11 % counts'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 6.2.8
+  inputs:
+    shear_force: 120 kN
+    length: 4000 mm
+    thickness: 250 mm
+    splitting_strength: 0.15 MPa
+    vertical_stress: 0.3 MPa
+    bar_ratio: 0.2
+  expect:
+    warnings:
+    - many_bars
+    results:
+      stress_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 1.16
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_capacity:
+        value: 92.22
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 249.63
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.480711453
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4008-few
+  title: Too few bars do not count
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 6.2.8
+  inputs:
+    shear_force: 80 kN
+    length: 4000 mm
+    thickness: 250 mm
+    splitting_strength: 0.15 MPa
+    vertical_stress: 0.3 MPa
+    bar_ratio: 0.03
+  expect:
+    warnings:
+    - few_bars
+    results:
+      stress_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 1.16
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_capacity:
+        value: 92.22
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 92.22
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.867490783
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4008-over
+  title: Too much shear
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 6.2.8
+  inputs:
+    shear_force: 250 kN
+    length: 4000 mm
+    thickness: 250 mm
+    splitting_strength: 0.15 MPa
+    vertical_stress: 0.3 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      stress_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 1.16
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_capacity:
+        value: 92.22
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 92.22
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.7109087
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4008-crushed
+  title: Stress beyond the table
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 6.2.8
+  inputs:
+    shear_force: 100 kN
+    length: 3000 mm
+    thickness: 250 mm
+    splitting_strength: 0.1 MPa
+    vertical_stress: 1 MPa
+  expect_error: out_of_scope

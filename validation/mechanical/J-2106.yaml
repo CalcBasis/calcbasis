@@ -1,0 +1,275 @@
+calculation: mechanical/J-2106
+cases:
+- id: J-2106-V1
+  title: Beam in the ground floor
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 5.3.9
+  inputs:
+    beam_reaction: 40 kN
+    stress_above: 0.3 MPa
+    pad_depth: 250 mm
+    pad_width: 700 mm
+    load_distance: 80 mm
+    strength: 1.3 MPa
+  expect:
+    no_warnings: true
+    results:
+      above:
+        value: 52.5
+        unit: kN
+        rel_tol: 1.0e-06
+      force:
+        value: 92.5
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 19.4594595
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.932222964
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 212.080724
+        unit: kN
+        rel_tol: 1.0e-06
+      reduced_capacity:
+        value: 159.060543
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.436154678
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2106-roof
+  title: Roof beam
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 5.3.9
+  inputs:
+    beam_reaction: 30 kN
+    pad_depth: 240 mm
+    pad_width: 500 mm
+    load_distance: 75 mm
+    strength: 0.9 MPa
+  expect:
+    no_warnings: true
+    results:
+      above:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      force:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.703296703
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 75.956044
+        unit: kN
+        rel_tol: 1.0e-06
+      reduced_capacity:
+        value: 56.967033
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.394965278
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2106-central
+  title: Reaction in the middle of the pad
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 5.3.9
+  inputs:
+    beam_reaction: 50 kN
+    stress_above: 0.2 MPa
+    pad_depth: 200 mm
+    pad_width: 600 mm
+    load_distance: 100 mm
+    strength: 1.3 MPa
+  expect:
+    no_warnings: true
+    results:
+      above:
+        value: 24.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force:
+        value: 74.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 156.0
+        unit: kN
+        rel_tol: 1.0e-06
+      reduced_capacity:
+        value: 117.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.474358974
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2106-margin
+  title: Passes only without the factor 0.75
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 5.3.9
+  inputs:
+    beam_reaction: 62 kN
+    pad_depth: 240 mm
+    pad_width: 400 mm
+    load_distance: 90 mm
+    strength: 1.0 MPa
+  expect:
+    warnings:
+    - thin_margin
+    results:
+      above:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      force:
+        value: 62.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.842105263
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 80.8421053
+        unit: kN
+        rel_tol: 1.0e-06
+      reduced_capacity:
+        value: 60.6315789
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.766927083
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2106-over
+  title: Pad too short
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 5.3.9
+  inputs:
+    beam_reaction: 90 kN
+    stress_above: 0.2 MPa
+    pad_depth: 240 mm
+    pad_width: 400 mm
+    load_distance: 80 mm
+    strength: 1.0 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      above:
+        value: 19.2
+        unit: kN
+        rel_tol: 1.0e-06
+      force:
+        value: 109.2
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 32.967033
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.815380071
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 78.2764868
+        unit: kN
+        rel_tol: 1.0e-06
+      reduced_capacity:
+        value: 58.7073651
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.39505495
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2106-quarter
+  title: Eccentricity right at a quarter of the pad
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 5.3.9
+  inputs:
+    beam_reaction: 20 kN
+    pad_depth: 240 mm
+    pad_width: 500 mm
+    load_distance: 60 mm
+    strength: 0.9 MPa
+  expect:
+    no_warnings: true
+    results:
+      above:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      force:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.571428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 61.7142857
+        unit: kN
+        rel_tol: 1.0e-06
+      reduced_capacity:
+        value: 46.2857143
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.324074074
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2106-out
+  title: Reaction beside the pad
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 5.3.9
+  inputs:
+    beam_reaction: 40 kN
+    pad_depth: 200 mm
+    pad_width: 500 mm
+    load_distance: 220 mm
+    strength: 1.3 MPa
+  expect_error: invalid_value
+- id: J-2106-edge
+  title: Reaction near the edge of the pad
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 5.3.8
+  inputs:
+    beam_reaction: 40 kN
+    pad_depth: 240 mm
+    pad_width: 500 mm
+    load_distance: 30 mm
+    strength: 1.3 MPa
+  expect_error: out_of_scope

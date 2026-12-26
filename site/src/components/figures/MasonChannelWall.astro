@@ -1,0 +1,16 @@
+---
+/** Side wall of a buried channel. Slots: N (load), e (eccentricity), h (thickness), H0 (height). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 282" role="img" aria-label="A channel in section between two slabs. The soil beside it bends the wall, so the load acts beside the axis.">
+  <Defs />
+  <rect x="20" y="60" width="90" height="170" fill="#d9cdb4" stroke="none" /><rect x="110" y="40" width="250" height="20" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="110" y="60" width="44" height="150" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M110 76 H154 M110 92 H154 M110 108 H154 M110 124 H154 M110 140 H154 M110 156 H154 M110 172 H154 M110 188 H154 M110 204 H154" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="316" y="60" width="44" height="150" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M316 76 H360 M316 92 H360 M316 108 H360 M316 124 H360 M316 140 H360 M316 156 H360 M316 172 H360 M316 188 H360 M316 204 H360" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="90" y="210" width="290" height="24" fill="#e4e9eb" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="142" y1="4" x2="142" y2="36" marker-end="url(#ah)" /><line x1="60" y1="100" x2="106" y2="100" marker-end="url(#ah)" /><line x1="44" y1="140" x2="106" y2="140" marker-end="url(#ah)" /><line x1="24" y1="180" x2="106" y2="180" marker-end="url(#ah)" /></g>
+  <path d="M132 60 V210" stroke="#14232b" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="110" y1="252" x2="154" y2="252" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="196" y1="60" x2="196" y2="210" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M110 236 V258 M154 236 V258 M142 130 V152 M132 150 V160 M132 142 H176" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.N} x={150} y={18} /><Sym s={l.e} x={180} y={147} /><Sym s={l.h} x={132} y={270} anchor="middle" /><Sym s={l.H0} x={204} y={140} /></g>
+  <g class="note"><text x="235" y="130" text-anchor="start">channel</text></g>
+</svg>

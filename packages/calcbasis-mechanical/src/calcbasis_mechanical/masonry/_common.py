@@ -1086,3 +1086,18 @@ IS_IMPORTANCE = Param(
     default_reason="ordinary building",
 )
 IS_CATEGORY = {"1.0": {"II": "B", "III": "C", "IV": "D", "V": "E"}, "1.5": {"II": "C", "III": "D", "IV": "E", "V": "E"}}
+
+
+# ---- concrete modules, gypsum panels ----
+cjj230 = _read(
+    "CJJ/T 230-2015, Technical specification for concrete module masonry structure of drainage works",
+    _MOHURD,
+    2015,
+    _LIBRARY + "d371337952.html",
+)
+jgj217 = _read(
+    "JGJ 217-2010, Technical specification for composite wall structure of hollow fibre-reinforced gypsum panels",
+    _MOHURD,
+    2010,
+    _LIBRARY + "140466b1c8.html",
+)

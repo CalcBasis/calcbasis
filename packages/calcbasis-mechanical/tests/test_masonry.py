@@ -679,3 +679,32 @@ def test_fire_section_with_no_heat_is_the_cold_wall():
     assert out["warm_area"] == pytest.approx(0.0, abs=1e-9)
     assert out["cold_area"] == pytest.approx(120000.0)
     assert out["bowing"] == 0.0
+
+
+def test_mean_of_equal_cubes_is_the_cube():
+    row = {"load": "245 kN"}
+    out = _run("J-1008", side="70", cubes=[row, row, row])
+    assert out["strength"] == pytest.approx(50.0)
+    assert out["grade"] == 50
+
+
+def test_module_section_does_not_jump_where_the_bars_change_their_stress():
+    # equation 5.4.6-3 gives the full stress of the bars at the balanced depth
+    wall = dict(check="bending", moment="60 kN*m", depth="400 mm", strength="6 MPa", height="3 m")
+    wall |= dict(tension_bars="1005 mm**2", bar_distance="90 mm")
+    loads = [_run("J-3309", force=f"{n} kN", **wall) for n in range(150, 400, 5)]
+    depths = [o["compression_depth"] for o in loads]
+    assert all(0.0 <= b - a < 12.0 for a, b in zip(depths, depths[1:], strict=False))
+
+
+def test_level_bars_of_a_mesh_never_lower_the_shear_strength():
+    wall = dict(shear_force="100 kN", length="4000 mm", thickness="240 mm", seismic_strength="0.16 MPa")
+    wall |= dict(stress_factor=1.3, face_thickness="35 mm", mortar_strength="10 MPa", bar_diameter="6 mm", duty="tied")
+    wide, close = (_run("J-4007", bar_spacing=s, **wall)["capacity"] for s in ("300 mm", "150 mm"))
+    assert close > wide
+
+
+def test_slice_factor_meets_the_values_of_its_table():
+    for shear, factor in ((0.15, 0.35), (0.20, 0.75), (0.25, 0.86), (0.30, 1.0)):
+        rows = [{"force": f"{shear * 1000 / 0.95} N", "area": "1000 mm**2"}] * 5
+        assert _run("J-4509", method="slice", slices=rows)["weak_factor"] == pytest.approx(factor)

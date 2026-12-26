@@ -1,0 +1,237 @@
+calculation: mechanical/J-4014
+cases:
+- id: J-4014-V1
+  title: Adobe house at intensity 7
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50011-2010 (2024), 11.2.2 and
+    11.2.4
+  inputs:
+    kind: earth
+    intensity: '7'
+    storeys: 1
+    eaves_height: 2.4 m
+    wall_spacing: 3 m
+    opening_width: 1.2 m
+  expect:
+    no_warnings: true
+    results:
+      rules_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      storey_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 3.2
+        unit: m
+        rel_tol: 1.0e-06
+      opening_limit:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-4014-lime
+  title: Two storeys of lime earth
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50011-2010 (2024), 11.2.2 and
+    11.2.4
+  inputs:
+    kind: lime_earth
+    intensity: '7'
+    storeys: 2
+    eaves_height: 5.4 m
+    wall_spacing: 3.3 m
+    opening_width: 1 m
+  expect:
+    no_warnings: true
+    results:
+      rules_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      storey_limit:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      opening_limit:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-4014-vault
+  title: Earthen vaults
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50011-2010 (2024), 11.2.2 and
+    11.2.4
+  inputs:
+    kind: vault
+    intensity: '8'
+    storeys: 1
+    eaves_height: 2.8 m
+    vault_span: 2.4 m
+  expect:
+    no_warnings: true
+    results:
+      rules_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      storey_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_limit:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-4014-exact
+  title: All values right at their limits
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50011-2010 (2024), 11.2.2 and
+    11.2.4
+  inputs:
+    kind: earth
+    intensity: '6'
+    storeys: 1
+    eaves_height: 2.5 m
+    wall_spacing: 3.2 m
+    opening_width: 1.5 m
+  expect:
+    no_warnings: true
+    results:
+      rules_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      storey_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 3.2
+        unit: m
+        rel_tol: 1.0e-06
+      opening_limit:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-4014-bad
+  title: Two storeys of adobe, all too large
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50011-2010 (2024), 11.2.2 and
+    11.2.4
+  inputs:
+    kind: earth
+    intensity: '7'
+    storeys: 2
+    eaves_height: 5 m
+    wall_spacing: 3 m
+    opening_width: 1.8 m
+  expect:
+    warnings:
+    - storeys_above_limit
+    - height_above_limit
+    - opening_above_limit
+    results:
+      rules_met:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      largest_use:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      storey_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      opening_limit:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-4014-eight
+  title: Two storeys of lime earth at intensity 8
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50011-2010 (2024), 11.2.2 and
+    11.2.4
+  inputs:
+    kind: lime_earth
+    intensity: '8'
+    storeys: 2
+    eaves_height: 5 m
+    wall_spacing: 3 m
+    opening_width: 1.6 m
+  expect:
+    warnings:
+    - wide_opening
+    - two_storeys
+    results:
+      rules_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      storey_limit:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-4014-gap
+  title: House without the wall spacing
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50011-2010 (2024), 11.2.2
+  inputs:
+    kind: earth
+    intensity: '7'
+    storeys: 1
+    eaves_height: 2.4 m
+  expect_error: missing_input
+- id: J-4014-half
+  title: One and a half storeys
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50011-2010 (2024), 11.2.2
+  inputs:
+    kind: earth
+    intensity: '7'
+    storeys: 1.5
+    eaves_height: 2.4 m
+    wall_spacing: 3 m
+  expect_error: out_of_scope

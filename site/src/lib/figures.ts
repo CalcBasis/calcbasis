@@ -53,6 +53,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'impeller-disc-stress' | 'reference-fan'
   | 'mason-grout' | 'mason-plan' | 'mason-wind' | 'mason-beam-end' | 'mason-pilaster' | 'mason-slender' | 'mason-stiffened' | 'mason-stepped' | 'mason-eccentric' | 'mason-patch' | 'mason-beam-bearing' | 'mason-pad' | 'mason-spreader' | 'mason-bending' | 'mason-shear'
   | 'mason-dry-mix' | 'mason-lean' | 'mason-core' | 'mason-chases' | 'mason-corbel' | 'mason-span-limits' | 'mason-deep-shear' | 'mason-anchorage' | 'mason-prestress' | 'mason-panel-floor' | 'mason-weak-wall' | 'mason-earth-house' | 'mason-gap' | 'mason-fire-wall' | 'mason-belts'
+  | 'mason-stone-cube' | 'mason-channel-wall' | 'mason-block-pad' | 'mason-ring-beam' | 'mason-module-section' | 'mason-filled-wall' | 'mason-aac-shear' | 'mason-sway-beam' | 'mason-adobe-rooms' | 'mason-survey-plan' | 'mason-edge-beam' | 'mason-push-out' | 'mason-tube-slice' | 'mason-point-load'
   | 'mason-mortar-mix' | 'mason-prism' | 'mason-floor-ecc' | 'mason-cross-walls' | 'mason-parapet' | 'mason-panel-wind' | 'mason-shear-section' | 'mason-triangle' | 'mason-confined-load' | 'mason-tie-detail' | 'mason-wall-index' | 'mason-arch-ring' | 'mason-flat-arch' | 'mason-hinged-arch' | 'mason-seismic-pier' | 'mason-simple-plan' | 'mason-bands'
   | 'mason-stone' | 'mason-aac-block' | 'mason-joints' | 'mason-infill-ties' | 'mason-aac-panel' | 'mason-wall-plan' | 'mason-strong-storeys' | 'mason-cracked' | 'mason-jack-test' | 'mason-push-test' | 'mason-rebound' | 'mason-zone-scatter'
   | 'mason-portal' | 'mason-tipping' | 'mason-held-panel' | 'mason-flanged' | 'mason-link-beam' | 'mason-bar-lap' | 'mason-seismic-base' | 'mason-wall-bars' | 'mason-frame-base' | 'mason-frame-shear'
@@ -8883,6 +8884,91 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'mason-belts', title: 'Belts and corner bars',
     labels: { L: 'L', hb: 'h_b', bv: 'b_v', dv: 'd_v', dw: 'd_w' },
     caption: 'The belts tie the walls together like the band of a new house.',
+  },
+  'mechanical/J-1008': {
+    figure: 'mason-stone-cube', title: 'Cubes of several sizes',
+    labels: { fc: 'f_c', ks: 'k_s', f: 'f_70' },
+    caption: 'Small cubes give higher values, so the result is turned into that of a 70 mm cube.',
+  },
+  'mechanical/J-1010': {
+    figure: 'mason-flexure', title: 'Bending across and along the bed joints',
+    labels: { f1: 'f_tm1', f2: 'f_tm2' },
+    caption: 'Along the bed joints the crack must pass the toothed blocks, so the strength is higher.',
+  },
+  'mechanical/J-2008': {
+    figure: 'mason-channel-wall', title: 'Side wall of a buried channel',
+    labels: { N: 'N', e: 'e', h: 'h', H0: 'H_0' },
+    caption: 'The soil bends the wall and moves the load away from the axis.',
+  },
+  'mechanical/J-2106': {
+    figure: 'mason-block-pad', title: 'Pad below a beam',
+    labels: { Nl: 'N_l', N0: 'N_0', dl: 'd_l', ab: 'a_b', e: 'e' },
+    caption: 'The dashed red line is the resultant of the two loads.',
+  },
+  'mechanical/J-2107': {
+    figure: 'mason-edge-beam', title: 'End of a beam on the wall',
+    labels: { Nl: 'N_l', hc: 'h_c', b: 'b', a0: 'a_0', h: 'h', A0: 'A_0', c1: 'c_1' },
+    caption: 'A bending beam presses only on the length next to the opening.',
+  },
+  'mechanical/J-2304': {
+    figure: 'mason-parapet', title: 'Parapet under a level load',
+    labels: { H: 'H', h: 'h', w: 'q', M: 'M' },
+    caption: 'Only the weak bed joint at the foot holds the wall.',
+  },
+  'mechanical/J-3012': {
+    figure: 'mason-ring-beam', title: 'Ring beam cut by a window',
+    labels: { ln: 'l_n', hv: 'h_v', ll: 'l_l', hb: 'h_b', b: 'b' },
+    caption: 'The second beam laps with the ring on both sides of the opening.',
+  },
+  'mechanical/J-3309': {
+    figure: 'mason-module-section', title: 'Module wall with bars near both faces',
+    labels: { N: 'N', M: 'M', h: 'h', x: 'x', As: 'A_s', Asc: 'A_s\'', a: 'a_s' },
+    caption: 'The shaded part is in compression.',
+  },
+  'mechanical/J-3311': {
+    figure: 'mason-filled-wall', title: 'Hollow gypsum panels filled with concrete',
+    labels: { N: 'N', V: 'V', h: 'h', b: 'b', H0: 'H_0' },
+    caption: 'The panels stay in place as formwork. Only the row of concrete columns inside them counts.',
+  },
+  'mechanical/J-4007': {
+    figure: 'mason-overlay-wall', title: 'Wall with a mesh in a cement face',
+    labels: { V: 'V', h: 'L', b: 't_m', As: 'd', s: 's' },
+    caption: 'Brick, mortar and level bars each carry a part of the shear.',
+  },
+  'mechanical/J-4008': {
+    figure: 'mason-aac-shear', title: 'Wall of aerated blocks with level bars',
+    labels: { V: 'V', s: 'σ_0', L: 'L', t: 't', rho: 'ρ' },
+    caption: 'The bars cross the inclined crack.',
+  },
+  'mechanical/J-4012': {
+    figure: 'mason-sway-beam', title: 'Beam between two walls that sway',
+    labels: { Ml: 'M_l', Mr: 'M_r', VG: 'V_G', ln: 'l_n', h: 'h', Av: 'A_sv', s: 's' },
+    caption: 'Both ends turn the same way, and the moments add up to the shear.',
+  },
+  'mechanical/J-4014': {
+    figure: 'mason-adobe-rooms', title: 'Earthen house and vault',
+    labels: { sw: 's_w', bo: 'b_o', H: 'H', ln: 'l_n' },
+    caption: 'The spacing is measured between the cross walls, the span inside the vault.',
+  },
+  'mechanical/J-4501': {
+    figure: 'mason-survey-plan', title: 'Plan of an existing house',
+    labels: { Lw: 'L_w', Bw: 'B_w', t: 't' },
+    caption: 'The table gives the largest spacing and the largest width.',
+  },
+  'mechanical/J-4508': {
+    figure: 'mason-push-out', title: 'Header brick pushed out over its bed',
+    labels: { N: 'N_m', B: 'B_m', f2: 'f_2' },
+    caption: 'Blue marks the mortar that touched the brick.',
+  },
+  'mechanical/J-4509': {
+    figure: 'mason-tube-slice', title: 'Grains in a tube, and a slice in shear',
+    labels: { eta: 'η', tau: 'τ_m', f2: 'f_2' },
+    caption: 'Weak mortar is crushed to dust in the tube; the slice breaks at the edge of the plates.',
+  },
+  'mechanical/J-4511': {
+    figure: 'mason-point-load', title: 'Point load and rebound hammer',
+    labels: { f: 'f_z', lo: 'f_min', hi: 'f_max' },
+    caption: 'The points crack a flat piece of mortar; the hammer rebounds from the face of a brick.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',
