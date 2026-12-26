@@ -45,6 +45,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'intake-model' | 'fan-part-load'
   | 'conveyor-section' | 'conveyor-line' | 'belt-loading' | 'conveyor-pulley' | 'drive-tensions' | 'conveyor-discharge'
   | 'screw-conveyor' | 'screw-blank' | 'apron-section' | 'bucket-elevator' | 'bucket-pole'
+  | 'roller-pitch' | 'bend-guard' | 'taper-roller' | 'load-incline' | 'gap-pull' | 'roller-section'
   | 'belt-concave' | 'belt-convex' | 'belt-transition' | 'belt-take-up' | 'idler-load' | 'belt-grip'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
@@ -52,6 +53,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'seated-person' | 'globe-thermometer' | 'draught-desk' | 'comfort-band' | 'supply-line' | 'coil-bypass' | 'air-handling-unit' | 'cooling-tower' | 'enthalpy-lines'
   | 'pipes-in-box' | 'thaw-zone' | 'board-above-pipe' | 'loop-against-frost'
   | 'tilted-gap' | 'wall-in-wind' | 'pool-fire' | 'sun-path' | 'frost-layer' | 'borehole-tubes' | 'soil-grains' | 'glazing-panes' | 'powder-vacuum'
   | 'sphere-in-flow' | 'recovery-skin' | 'annulus-gap' | 'bed-gas-solid' | 'bed-grains' | 'gas-blend' | 'louvre-rays' | 'wall-damping' | 'index-scale'
@@ -3525,6 +3527,91 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'plastic-insert', title: 'Metal insert in a plastic boss',
     labels: { D: 'D', Db: 'D_b', L: 'L', d: 'd', F: 'F' },
     caption: 'A pull on the screw shears the plastic along the red faces. If the boss is thin, it tears off below the insert instead.',
+  },
+  'mechanical/N-1101': {
+    figure: 'seated-person', title: 'Heat balance of a person',
+    labels: { ta: 't_a', tr: 't_r', va: 'v_a', RH: 'RH', M: 'M_t', Icl: 'I_c', C: 'C_c', R: 'R_c', E: 'E_s' },
+    caption: 'When the losses match the heat produced, people feel neutral.',
+  },
+  'mechanical/N-1102': {
+    figure: 'globe-thermometer', title: 'Globe between radiation and air',
+    labels: { tg: 't_g', ta: 't_a', v: 'v_a', D: 'D_g', tr: 't_r' },
+    caption: 'In wind the globe stays closer to the air and the correction grows.',
+  },
+  'mechanical/N-1104': {
+    figure: 'seated-person', title: 'Air and surfaces around a person',
+    labels: { ta: 't_a', tr: 't_r', va: 'v_a', C: 'h_c', R: 'h_r', to: 't_o' },
+    caption: 'The faster the air, the more its own temperature counts.',
+  },
+  'mechanical/N-1106': {
+    figure: 'comfort-band', title: 'Accepted room temperature',
+    labels: { tm: 't_m', tn: 't_n', tL: 't_L2', tU: 't_U2', to: 't_o' },
+    caption: 'People adapt to the weather of the last days, not to that of the hour.',
+  },
+  'mechanical/N-1108': {
+    figure: 'draught-desk', title: 'Air outlet above a desk',
+    labels: { ta: 't_a', va: 'v_a', Tu: 'T_u', DR: 'DR' },
+    caption: 'Unsteady air is felt more than a smooth stream of the same mean velocity.',
+  },
+  'mechanical/N-1109': {
+    figure: 'draught-desk', title: 'Warm above, cold below',
+    labels: { dth: 'Δ t_h', tF: 't_F', dtp: 'Δ t_p', PD: 'PD' },
+    caption: 'Each cause has its own share; the largest one decides.',
+  },
+  'mechanical/N-1110': {
+    figure: 'globe-thermometer', title: 'The three thermometers',
+    labels: { tg: 't_g', ta: 't_a', tnw: 't_nw', W: 'WBGT' },
+    caption: 'The wet thermometer counts most, because sweat has to evaporate.',
+  },
+  'mechanical/N-5001': {
+    figure: 'supply-line', title: 'From supply air to room air',
+    labels: { ti: 't_i', ts: 't_s', tadp: 't_ADP', Wi: 'W_i', Ws: 'W_s', eps: 'ε_h', phi: 'φ_i' },
+    caption: 'A room with much moisture has a steep line, which may miss the curve.',
+  },
+  'mechanical/N-5003': {
+    figure: 'coil-bypass', title: 'Air through a cooling coil',
+    labels: { t1: 't_1', W1: 'W_1', t2: 't_2', W2: 'W_2', tD: 't_D', X: 'X', b: 'β_c', dh: 'Δ h' },
+    caption: 'More rows and closer fins leave less air untouched.',
+  },
+  'mechanical/N-5004': {
+    figure: 'air-handling-unit', title: 'Air handling unit in summer',
+    labels: { to: 't_o', mo: 'm_o', xo: 'x_o', tm: 't_m', Qc: 'Q_c', tc: 't_cg', Qh: 'Q_h', ts: 't_s', ms: 'm_s', ti: 't_i' },
+    caption: 'Reheat adds its heat to the coil load a second time.',
+  },
+  'mechanical/N-9001': {
+    figure: 'cooling-tower', title: 'Water and air in the tower',
+    labels: { Th: 'T_h', Tc: 'T_c', L: 'L', twb: 't_wb' },
+    caption: 'The wet bulb temperature of the air is the limit for the cold water.',
+  },
+  'mechanical/N-9002': {
+    figure: 'enthalpy-lines', title: 'Driving difference in the tower',
+    labels: { Tc: 'T_c', Th: 'T_h', h1: 'h_1', h2: 'h_2', dh: 'Δ h_a', lam: 'λ' },
+    caption: 'Where the gap is small, the water needs much more surface.',
+  },
+  'mechanical/N-9003': {
+    figure: 'enthalpy-lines', title: 'Line of the least air flow',
+    labels: { Tc: 'T_c', Th: 'T_h', h2: 'h_2', lam: 'λ', lm: 'λ_m' },
+    caption: 'The dashed line touches the curve: there the tower would need endless height.',
+  },
+  'mechanical/N-9004': {
+    figure: 'cooling-tower', title: 'Height of the fill',
+    labels: { Th: 'T_h', Tc: 'T_c', L: 'L_a', G: 'G_a', t1: 't_1', Z: 'Z_f' },
+    caption: 'Only the wetted fill is counted, not the spray above and the rain below.',
+  },
+  'mechanical/N-9005': {
+    figure: 'cooling-tower', title: 'An existing tower on another day',
+    labels: { Th: 'T_h', Tc: 'T_c', L: 'λ', twb: 't_wb', t2: 't_2' },
+    caption: 'With the same heat load the range stays and both water temperatures move.',
+  },
+  'mechanical/N-9101': {
+    figure: 'cooling-tower', title: 'Where the water goes',
+    labels: { Th: 'T_h', Tc: 'T_c', L: 'V_w', t1: 't_1', t2: 't_2', E: 'E', twb: 't_wb' },
+    caption: 'The leaving air is saturated and warmer, so it carries more water.',
+  },
+  'mechanical/N-9102': {
+    figure: 'cooling-tower', title: 'Water balance of the tower',
+    labels: { E: 'E', D: 'D', B: 'B', M: 'M_w' },
+    caption: 'Blowdown carries the salts away that the vapour leaves behind.',
   },
   'mechanical/P-101': {
     figure: 'pipe-section', title: 'Pipe cross section',
@@ -12675,5 +12762,45 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'bucket-pole', title: 'Forces on a grain at the head',
     labels: { l: 'l_p', D: 'D', p: 'p', n: 'n_h' },
     caption: 'The resultant of weight and centrifugal force points away from the pole. The faster the wheel, the lower the pole.',
+  },
+  'mechanical/Z-5301': {
+    figure: 'roller-pitch', title: 'Load on its rollers',
+    labels: { l: 'l', p: 'p', m: 'm' },
+    caption: 'Three rollers must be under the load at every moment, so the pitch is at most a third of its length.',
+  },
+  'mechanical/Z-5304': {
+    figure: 'roller-pitch', title: 'Load on free rollers',
+    labels: { p: 'p', m: 'm' },
+    caption: 'Every roller that the load reaches must first be brought to its speed. This limits the speed on a long slope.',
+  },
+  'mechanical/Z-5311': {
+    figure: 'roller-pitch', title: 'Load on driven rollers',
+    labels: { m: 'm', v: 'v' },
+    caption: 'One roller holds the motor and drives the others of its zone by belts.',
+  },
+  'mechanical/Z-5310': {
+    figure: 'bend-guard', title: 'Load in the bend',
+    labels: { r: 'r', w: 'w', l: 'l', K: 'K' },
+    caption: 'To scale for a load of 700 x 400 mm and an inner radius of 800 mm, with 50 mm of clearance at the outer corners.',
+  },
+  'mechanical/Z-5309': {
+    figure: 'taper-roller', title: 'Cone with its tip in the centre of the bend',
+    labels: { r: 'r_b', b: 'b', di: 'd_i', do: 'd_o', t: 'τ_r' },
+    caption: 'The upper line of the roller is level. Its speed grows outwards just as that of the load.',
+  },
+  'mechanical/Z-5111': {
+    figure: 'load-incline', title: 'Load on a rising belt',
+    labels: { b: 'β', h: 'h_s', er: 'e_r', ef: 'e_f' },
+    caption: 'The load tips when the line of the resultant force passes the edge of its base.',
+  },
+  'mechanical/Z-5402': {
+    figure: 'gap-pull', title: 'Two belts with a step in speed',
+    labels: { s1: 's_1', s2: 's_2', l: 'l', v1: 'v_1', v2: 'v_b' },
+    caption: 'The time between two loads stays the same, so their distance grows with the speed.',
+  },
+  'mechanical/Z-5303': {
+    figure: 'roller-section', title: 'Tube, bearings and fixed axle',
+    labels: { F: 'F', b: 'b', L: 'L', c: 'c', D: 'D', d: 'd' },
+    caption: 'The tube bends between the bearings and the axle between its supports in the frame.',
   },
 };

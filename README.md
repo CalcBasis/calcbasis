@@ -80,15 +80,15 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,029** in total: 4,354 open source, 675 closed source in the hosted service |
-| **Verification cases** | **30,433**: 2,137 from published literature, 11,860 hand calculations, 2,125 cross-checks, 6,363 boundary and 7,948 reject cases |
+| **Calculations** | **5,062** in total: 4,387 open source, 675 closed source in the hosted service |
+| **Verification cases** | **30,636**: 2,162 from published literature, 11,909 hand calculations, 2,157 cross-checks, 6,400 boundary and 8,008 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Eighteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Nineteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -706,6 +706,25 @@ length of a field of boreholes for a ground source heat pump; the solar absorpta
 </details>
 
 <details>
+<summary><b>💨 Heating, ventilation and air conditioning</b> · 18 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Thermal comfort and heat stress](https://calcbasis.com/calculations/mechanical/thermal-comfort/) | 8 |
+| [Air conditioning processes](https://calcbasis.com/calculations/mechanical/air-conditioning-processes/) | 3 |
+| [Cooling towers](https://calcbasis.com/calculations/mechanical/cooling-towers/) | 7 |
+
+Comfort: PMV and PPD, draughts, floors, layers of air and radiant asymmetry after ISO 7730, mean radiant and operative
+temperature, adaptive comfort of buildings without cooling, wet bulb globe temperature, heat index. Air conditioning:
+supply air for the loads of a room, dew point and bypass factor of cooling coils, systems with return air, fresh air
+and reheat. Cooling towers: range and approach, Merkel number, least air flow, fill height, cold water at other weather,
+load or fan speed, evaporation, cycles of concentration, blowdown and make-up water.
+
+</details>
+
+<details>
 <summary><b>🌀 Pumps, fans and compressors</b> · 190 open, 19 hosted</summary>
 
 <br>
@@ -786,7 +805,7 @@ boring bar. Milling: chip thinning, power and torque, ball nose cutters and scal
 </details>
 
 <details>
-<summary><b>⛏️ Conveyors</b> · 37 open, more being added</summary>
+<summary><b>⛏️ Conveyors</b> · 52 open, more being added</summary>
 
 <br>
 
@@ -799,6 +818,8 @@ boring bar. Milling: chip thinning, power and torque, ball nose cutters and scal
 | [Belt conveyor parts and transfer points](https://calcbasis.com/calculations/mechanical/belt-conveyor-parts/) | 3 |
 | [Screw conveyors](https://calcbasis.com/calculations/mechanical/screw-conveyors/) | 4 |
 | [Flight conveyors, apron conveyors and bucket elevators](https://calcbasis.com/calculations/mechanical/chain-conveyors-elevators/) | 8 |
+| [Roller conveyors](https://calcbasis.com/calculations/mechanical/roller-conveyors/) | 6 |
+| [Flow and handling of unit loads](https://calcbasis.com/calculations/mechanical/unit-load-flow/) | 9 |
 
 Flow, load per metre and transit time of bulk material, the design flow from the yearly tonnage. Belt conveyors: cross
 section and capacity of flat and troughed belts, belt width for a flow and lump size, highest belt speed, resistance and
@@ -807,6 +828,8 @@ and downhill, belt tensions against slip and sag, belt strength, and the dischar
 coasting times, brakes and holdbacks, grip of the material, vertical curves, transitions, idler loads and take-up weights.
 Screw conveyors: capacity, flight blanks, sag and thermal growth. Flight and apron conveyors: capacity, lump size, chain
 pull. Bucket elevators: capacity, tension, power, holdback and discharge.
+Roller conveyors and unit loads: roller spacing and bending, gravity slopes, bends, throughput, gaps, merging, sorting,
+accumulation, transfers and stops.
 
 </details>
 

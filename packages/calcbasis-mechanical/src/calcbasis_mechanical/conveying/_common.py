@@ -360,3 +360,48 @@ BUCKET_LOAD = Param(
 BUCKET_SPACING = Param(
     "spacing", "Spacing of the buckets.", unit="m", symbol="S", hard_min=0.0, hard_min_exclusive=True
 )
+
+
+# --- roller conveyors and unit loads -------------------------------------------------------------------------
+
+
+ROLLER_CODE = Source(
+    title="IS 5895:1985, Specification for steel roller conveyors (non-powered)",
+    publisher="Bureau of Indian Standards",
+    license_status="method_cited",
+    year=1985,
+    section="Clause 3.2.4, table 2, appendix A and explanatory note",
+    url=f"{BIS}is.5895.1985.pdf",
+    note="Read for the least contact of three rollers, the recommended pitches, the rating of the rollers, the clearance "
+    "at bends and the usual slopes. Whether the code has been revised since was not found out.",
+)
+LOAD_BALANCE = _own(
+    "Balance of a load that rests on a belt or on rollers",
+    "Weight, friction and inertia, and their moments about the edge over which the load would tip.",
+)
+ROLLER_BEAM = _own(
+    "Bending of a roller", "The tube is a simply supported beam, the fixed axle a beam with two equal point loads."
+)
+ROLLER_RUN = _own(
+    "Load that starts resting rollers",
+    "Bringing a roller from rest to the speed of the load by friction takes twice its energy of rotation.",
+)
+TAPER = _own(
+    "Cone that rolls about the centre of the bend", "Its tip lies in the centre, so every point runs without slip."
+)
+SPACING = _own("Spacing of moving loads", "Speed is the number of loads per time times the distance between them.")
+MOVE_TIME = _own(
+    "Move from rest to rest", "Even acceleration, a stretch at full speed if the way is long enough, and an equal stop."
+)
+IMPACT = _own("Energy of a stopped load", "Energy of motion and work of the drive are taken up by the stop.")
+# Roller size: rating in kg per roller, outer diameter and greatest length in mm, pitches in mm
+ROLLERS = {
+    "25": (10.0, 25.0, 500.0, (50, 100)),
+    "38": (16.0, 38.0, 630.0, (50, 100, 150)),
+    "50": (20.0, 50.0, 800.0, (100, 150)),
+    "57_light": (32.0, 57.0, 800.0, (100, 150)),
+    "57": (40.0, 57.0, 800.0, (100, 150)),
+    "63.5": (80.0, 63.5, 800.0, (100, 150, 200)),
+    "76_light": (100.0, 76.0, 1000.0, (150, 200, 250)),
+    "76": (160.0, 76.0, 1000.0, (200, 250)),
+}

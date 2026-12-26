@@ -1,0 +1,109 @@
+calculation: mechanical/Z-5311
+cases:
+- id: Z-5311-V1
+  title: Tote of 50 kg at 0.5 m/s, started in 0.5 s
+  kind: hand_calculation
+  source: Friction 0.04 of the weight and 1 m/s² on 50 kg and 5 kg of rollers; radius 25 mm; efficiency 0.8.
+  inputs:
+    load_mass: 50 kg
+    resistance: 0.04
+    speed: 0.5 m/s
+    start_time: 0.5 s
+    rotating_mass: 5 kg
+    roller_diameter: 50 mm
+    efficiency: 0.8
+    friction: 0.3
+  expect:
+    no_warnings: true
+    results:
+      steady_force:
+        value: 19.6133
+        unit: N
+        rel_tol: 1.0e-06
+      start_force:
+        value: 74.6133
+        unit: N
+        rel_tol: 1.0e-06
+      steady_torque:
+        value: 0.612915625
+        unit: N*m
+        rel_tol: 1.0e-06
+      start_torque:
+        value: 2.33166562
+        unit: N*m
+        rel_tol: 1.0e-06
+      roller_speed:
+        value: 190.985932
+        unit: rpm
+        rel_tol: 1.0e-06
+      steady_power:
+        value: 12.2583125
+        unit: W
+        rel_tol: 1.0e-06
+      peak_power:
+        value: 46.6333125
+        unit: W
+        rel_tol: 1.0e-06
+      needed_friction:
+        value: 0.141971621
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-5311-V2
+  title: Pallet uphill with two motors
+  kind: cross_check
+  source: Power as force times speed equals torque times turning speed.
+  inputs:
+    load_mass: 800 kg
+    resistance: 0.03
+    slope: 3 deg
+    speed: 0.3 m/s
+    roller_diameter: 80 mm
+    motors: 2
+    efficiency: 0.75
+  expect:
+    no_warnings: true
+    results:
+      steady_power:
+        value: 129.125874
+        unit: W
+        rel_tol: 1.0e-06
+      steady_torque:
+        value: 17.2167833
+        unit: N*m
+        rel_tol: 1.0e-06
+      needed_friction:
+        value: 0.0824077793
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-5311-B1
+  title: Friction just too low
+  kind: boundary
+  source: The loads need 0.142 and have 0.14.
+  inputs:
+    load_mass: 50 kg
+    resistance: 0.04
+    speed: 0.5 m/s
+    start_time: 0.5 s
+    roller_diameter: 50 mm
+    efficiency: 0.8
+    friction: 0.14
+  expect:
+    warnings:
+    - rollers_slip
+    results:
+      needed_friction:
+        value: 0.141971621
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-5311-R1
+  title: Loads that run down
+  kind: reject
+  source: At -5 deg no drive is needed.
+  inputs:
+    load_mass: 50 kg
+    resistance: 0.04
+    slope: -5 deg
+    speed: 0.5 m/s
+    roller_diameter: 50 mm
+    efficiency: 0.8
+  expect_error: out_of_scope

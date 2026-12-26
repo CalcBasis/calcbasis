@@ -1,0 +1,108 @@
+calculation: mechanical/Z-5401
+cases:
+- id: Z-5401-V1
+  title: 1200 cartons of 400 mm per hour with gaps of 200 mm
+  kind: hand_calculation
+  source: 0.6 m every 3 s are 0.2 m/s.
+  inputs:
+    load_length: 400 mm
+    flow: 1200 1/hour
+    gap: 200 mm
+    load_mass: 12 kg
+    length: 30 m
+  expect:
+    no_warnings: true
+    results:
+      belt_speed:
+        value: 0.2
+        unit: m/s
+        rel_tol: 1.0e-06
+      pitch:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 3.0
+        unit: s
+        rel_tol: 1.0e-06
+      cover:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_load:
+        value: 20.0
+        unit: kg/m
+        rel_tol: 1.0e-06
+      loads_on_conveyor:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      transit_time:
+        value: 150.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: Z-5401-V2
+  title: Gap at 0.5 m/s
+  kind: hand_calculation
+  source: 1800 per hour are one every 2 s, so 1 m apart.
+  inputs:
+    load_length: 350 mm
+    flow: 1800 1/hour
+    speed: 0.5 m/s
+  expect:
+    no_warnings: true
+    results:
+      load_gap:
+        value: 650.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5401-B1
+  title: Loads end to end
+  kind: boundary
+  source: 'No gap: 3600 per hour of 0.5 m at 0.5 m/s.'
+  inputs:
+    load_length: 500 mm
+    gap: 0 mm
+    speed: 0.5 m/s
+  expect:
+    no_warnings: true
+    results:
+      throughput:
+        value: 3600.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      cover:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-5401-R1
+  title: Too many for the speed
+  kind: reject
+  source: 3600 loads of 600 mm need 0.6 m/s.
+  inputs:
+    load_length: 600 mm
+    flow: 3600 1/hour
+    speed: 0.5 m/s
+  expect_error: out_of_scope
+- id: Z-5401-R2
+  title: Only one of three
+  kind: reject
+  source: Two are needed.
+  inputs:
+    load_length: 600 mm
+    flow: 3600 1/hour
+  expect_error: missing_input
+- id: Z-5401-R3
+  title: All three
+  kind: reject
+  source: The third would contradict.
+  inputs:
+    load_length: 600 mm
+    flow: 3600 1/hour
+    speed: 1 m/s
+    gap: 100 mm
+  expect_error: invalid_value

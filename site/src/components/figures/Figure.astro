@@ -1046,6 +1046,15 @@ import ThermalBridges from './ThermalBridges.astro';
 import SunlitRoof from './SunlitRoof.astro';
 import GroundFloor from './GroundFloor.astro';
 import BentProfile from './BentProfile.astro';
+import SeatedPerson from './SeatedPerson.astro';
+import GlobeThermometer from './GlobeThermometer.astro';
+import DraughtDesk from './DraughtDesk.astro';
+import ComfortBand from './ComfortBand.astro';
+import SupplyLine from './SupplyLine.astro';
+import CoilBypass from './CoilBypass.astro';
+import AirHandlingUnit from './AirHandlingUnit.astro';
+import CoolingTower from './CoolingTower.astro';
+import EnthalpyLines from './EnthalpyLines.astro';
 import PipesInBox from './PipesInBox.astro';
 import ThawZone from './ThawZone.astro';
 import BoardAbovePipe from './BoardAbovePipe.astro';
@@ -1753,6 +1762,12 @@ import ScrewBlank from './ScrewBlank.astro';
 import ApronSection from './ApronSection.astro';
 import BucketElevator from './BucketElevator.astro';
 import BucketPole from './BucketPole.astro';
+import RollerPitch from './RollerPitch.astro';
+import BendGuard from './BendGuard.astro';
+import TaperRoller from './TaperRoller.astro';
+import LoadIncline from './LoadIncline.astro';
+import GapPull from './GapPull.astro';
+import RollerSection from './RollerSection.astro';
 import type { FigureName } from '../../lib/figures';
 interface Props { figure: FigureName; labels: Record<string, string>; cone?: boolean }
 const { figure, labels, cone } = Astro.props;
@@ -1862,6 +1877,7 @@ const all = { 'bolted-joint': BoltedJoint, 'thread-profile': ThreadProfile, 'fil
   'intake-model': IntakeModel, 'fan-part-load': FanPartLoad,
   'conveyor-section': ConveyorSection, 'conveyor-line': ConveyorLine, 'belt-loading': BeltLoading, 'conveyor-pulley': ConveyorPulley, 'drive-tensions': DriveTensions, 'conveyor-discharge': ConveyorDischarge,
   'screw-conveyor': ScrewConveyor, 'screw-blank': ScrewBlank, 'apron-section': ApronSection, 'bucket-elevator': BucketElevator, 'bucket-pole': BucketPole,
+  'roller-pitch': RollerPitch, 'bend-guard': BendGuard, 'taper-roller': TaperRoller, 'load-incline': LoadIncline, 'gap-pull': GapPull, 'roller-section': RollerSection,
   'belt-concave': BeltConcave, 'belt-convex': BeltConvex, 'belt-transition': BeltTransition, 'belt-take-up': BeltTakeUp, 'idler-load': IdlerLoad, 'belt-grip': BeltGrip,
   'rotary-dryer': RotaryDryer, 'rotary-flights': RotaryFlights, 'drum-pair': DrumPair, 'calandria': Calandria, 'sorption-curve': SorptionCurve, 'cost-curves': CostCurves,
   'mixer-settler': MixerSettler, 'rotating-disc-column': RotatingDiscColumn, 'film-tubes': FilmTubes, 'submerged-burner': SubmergedBurner, 'desiccant-wheel': DesiccantWheel, 'solubility-cross': SolubilityCross, 'log-line': LogLine, 'nucleus-barrier': NucleusBarrier, 'pool-surface': PoolSurface, 'board-shrink': BoardShrink, 'moisture-decay': MoistureDecay,
@@ -1876,6 +1892,7 @@ const all = { 'bolted-joint': BoltedJoint, 'thread-profile': ThreadProfile, 'fil
   'flash-tank': FlashTank, 'three-phase-drum': ThreePhaseDrum, 'aerated-tank': AeratedTank, 'jet-tank': JetTank, 'cyclone-dimensions': CycloneDimensions, 'thickener': Thickener, 'open-expansion-tank': OpenTank, 'suction-vessel': SuctionVessel, 'seal-drum': SealDrum,
   'tray-column': TrayColumn, 'sieve-tray': SieveTray, 'packed-tower': PackedTower, 'stage-diagram': StageDiagram, 'countercurrent-stages': CountercurrentStages, 'ribbon-mixer': RibbonMixer, 'static-mixer': StaticMixer, 'settling-basin': SettlingBasin, 'centrifuge-bowl': CentrifugeBowl, 'filter-cake': FilterCake, 'settling-suspension': SettlingSuspension,
   'layered-wall': LayeredWall, 'layered-ring': LayeredRing, 'parallel-paths': ParallelPaths, 'tapered-strut': TaperedStrut, 'insulation-pins': InsulationPins, 'heated-slab': HeatedSlab, 'heated-round': HeatedRound, 'straight-fin': StraightFin, 'finned-wall': FinnedWall, 'vapor-profile': VaporProfile, 'thermal-bridges': ThermalBridges, 'sunlit-roof': SunlitRoof, 'ground-floor': GroundFloor, 'bent-profile': BentProfile,
+  'seated-person': SeatedPerson, 'globe-thermometer': GlobeThermometer, 'draught-desk': DraughtDesk, 'comfort-band': ComfortBand, 'supply-line': SupplyLine, 'coil-bypass': CoilBypass, 'air-handling-unit': AirHandlingUnit, 'cooling-tower': CoolingTower, 'enthalpy-lines': EnthalpyLines,
   'pipes-in-box': PipesInBox, 'thaw-zone': ThawZone, 'board-above-pipe': BoardAbovePipe, 'loop-against-frost': LoopAgainstFrost,
   'tilted-gap': TiltedGap, 'wall-in-wind': WallInWind, 'pool-fire': PoolFire, 'sun-path': SunPath, 'frost-layer': FrostLayer, 'borehole-tubes': BoreholeTubes, 'soil-grains': SoilGrains, 'glazing-panes': GlazingPanes, 'powder-vacuum': PowderVacuum,
   'sphere-in-flow': SphereInFlow, 'recovery-skin': RecoverySkin, 'annulus-gap': AnnulusGap, 'bed-gas-solid': BedGasSolid, 'bed-grains': BedGrains, 'gas-blend': GasBlend, 'louvre-rays': LouvreRays, 'wall-damping': WallDamping, 'index-scale': IndexScale,

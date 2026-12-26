@@ -1,0 +1,118 @@
+calculation: mechanical/N-9002
+cases:
+- id: N-9002-V1
+  title: Example 1 of EGG-GTH-5775
+  kind: published
+  source: '119 °F to 89 °F, wet bulb 75 °F, L/G = 1.36: the report finds 1.408 with Simpson’s rule and values of a chart.'
+  inputs:
+    hot_water_temperature: 48.333333 degC
+    cold_water_temperature: 31.666667 degC
+    air_temperature: 29.444444 degC
+    air_wet_bulb: 23.888889 degC
+    water_air_ratio: 1.36
+  expect:
+    no_warnings: true
+    results:
+      merkel_number:
+        value: 1.408
+        unit: '1'
+        rel_tol: 0.025
+- id: N-9002-V2
+  title: Example 6.2 of the NPTEL course
+  kind: published
+  source: The lecture finds N = 3.004, enthalpies 71.7 and 154.8 kJ/kg from its table.
+  inputs: &id001
+    hot_water_temperature: 43.3 degC
+    cold_water_temperature: 29.4 degC
+    air_temperature: 29.4 degC
+    air_wet_bulb: 23.9 degC
+    water_air_ratio: 1.4285776984521754
+  expect:
+    no_warnings: true
+    results:
+      transfer_units:
+        value: 3.004
+        unit: '1'
+        rel_tol: 0.03
+      inlet_enthalpy:
+        value: 71.7
+        unit: kJ/kg
+        rel_tol: 0.003
+      outlet_enthalpy:
+        value: 154.8
+        unit: kJ/kg
+        rel_tol: 0.002
+- id: N-9002-V3
+  title: The same, independent
+  kind: cross_check
+  source: Adaptive quadrature with the saturation curve of PsychroLib.
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      merkel_number:
+        value: 2.15531852
+        unit: '1'
+        rel_tol: 0.002
+      merkel_four_point:
+        value: 2.15245817
+        unit: '1'
+        rel_tol: 0.002
+      transfer_units:
+        value: 3.07903996
+        unit: '1'
+        rel_tol: 0.002
+      outlet_temperature:
+        value: 38.5801154
+        unit: degC
+        rel_tol: 0.001
+      least_difference:
+        value: 23.4208495
+        unit: kJ/kg
+        rel_tol: 0.005
+      mean_difference:
+        value: 26.9961955
+        unit: kJ/kg
+        rel_tol: 0.002
+- id: N-9002-B1
+  title: Next to no water
+  kind: boundary
+  source: 'For λ → 0 the air stays the same: only the saturation curve counts.'
+  inputs:
+    hot_water_temperature: 43.3 degC
+    cold_water_temperature: 29.4 degC
+    air_temperature: 29.4 degC
+    air_wet_bulb: 23.9 degC
+    water_air_ratio: 1.0e-09
+  expect:
+    results:
+      merkel_number:
+        value: 1.02185595
+        unit: '1'
+        rel_tol: 0.002
+      outlet_enthalpy:
+        value: 71.5698619
+        unit: kJ/kg
+        rel_tol: 0.001
+- id: N-9002-R1
+  title: Too little air
+  kind: reject
+  source: The operating line cuts the saturation curve.
+  inputs:
+    hot_water_temperature: 43.3 degC
+    cold_water_temperature: 29.4 degC
+    air_temperature: 29.4 degC
+    air_wet_bulb: 23.9 degC
+    water_air_ratio: 2.5
+  expect_error: out_of_scope
+- id: N-9002-R2
+  title: Below the wet bulb
+  kind: reject
+  source: The water cannot get that cold.
+  inputs:
+    hot_water_temperature: 43.3 degC
+    cold_water_temperature: 23 degC
+    air_temperature: 29.4 degC
+    air_wet_bulb: 23.9 degC
+    water_air_ratio: 1.4285776984521754
+  expect_error: out_of_scope

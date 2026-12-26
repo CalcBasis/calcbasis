@@ -58,6 +58,22 @@ CONVEYING_GROUPS = {
             "capacity, tension, power, holdback and discharge of bucket elevators."
         ),
     },
+    "roller-conveyors": {
+        "name": "Roller conveyors",
+        "name_zh": "辊子输送机",
+        "description": (
+            "Roller pitch and load per roller, bending of tube and axle, speed on a gravity slope, "
+            "tapered rollers and guard rails in bends, and the drive of powered rollers."
+        ),
+    },
+    "unit-load-flow": {
+        "name": "Flow and handling of unit loads",
+        "name_zh": "件货流程与分拣",
+        "description": (
+            "Throughput, spacing and speed of single loads, gaps, merging, sorting, accumulation and "
+            "transfer cycles, grip and tipping on a belt, and the force on a stop."
+        ),
+    },
 }
 
 CONVEYING_SYMBOLS = {
@@ -441,6 +457,229 @@ CONVEYING = {
             r"x = r \sin\theta + V \cos\theta\, t_f, \quad r \cos\theta + h = V \sin\theta\, t_f + \frac{g\, t_f^2}{2}",
             r"V_h^2 = V^2 + 2 g (r \cos\theta + h), \quad \cos\gamma = \frac{V \cos\theta}{V_h}",
             r"r_u = r + H_1, \quad V_u = V\, \frac{r_u}{r}",
+        ],
+    },
+    "mechanical/Z-5111": {
+        "group": "unit-load-flow",
+        "slug": "z-5111-load-slip-tip",
+        "featured_case": "Z-5111-V1",
+        "guidance": (
+            "Use this to choose the slope and the ramps of a belt for boxes, totes and bottles. The "
+            "centre of gravity need not be in the middle: give both edges. For bulk material use "
+            "mechanical/Z-3103."
+        ),
+        "formulas_latex": [
+            r"\beta_s = \arctan \mu, \quad \beta_t = \arctan \frac{e_r}{h_s}",
+            r"a_{s1} = g (\mu \cos\beta - \sin\beta), \quad a_{t1} = g \left( \frac{e_r}{h_s} \cos\beta - \sin\beta \right)",
+            r"a_{s2} = g (\mu \cos\beta + \sin\beta), \quad a_{t2} = g \left( \frac{e_f}{h_s} \cos\beta + \sin\beta \right)",
+        ],
+    },
+    "mechanical/Z-5301": {
+        "group": "roller-conveyors",
+        "slug": "z-5301-roller-pitch-load",
+        "featured_case": "Z-5301-V1",
+        "guidance": (
+            "Use this first when laying out a roller conveyor. Take the shortest load for the pitch and "
+            "the heaviest load per length for the roller. For the bending of a roller use "
+            "mechanical/Z-5303."
+        ),
+        "formulas_latex": [
+            r"p_{max} = \frac{l}{3}, \quad n = \left\lfloor \frac{l}{p_u} \right\rfloor",
+            r"m_1 = \frac{m}{\varphi\, n}, \quad F_1 = m_1\, g, \quad u = \frac{m_1}{m_r}",
+        ],
+    },
+    "mechanical/Z-5303": {
+        "group": "roller-conveyors",
+        "slug": "z-5303-conveyor-roller-bending",
+        "featured_case": "Z-5303-V1",
+        "guidance": (
+            "Use this for rollers of unit load conveyors and for belt return rollers with a fixed axle. "
+            "Compare the tilt with the limit of the bearing: deep groove ball bearings stand only a few "
+            "minutes of arc, about 0.05 to 0.15 deg."
+        ),
+        "formulas_latex": [
+            r"I = \frac{\pi}{64} \left( D^4 - (D - 2t)^4 \right), \quad \sigma_t = \frac{F (2L - b)}{8} \cdot \frac{D}{2 I}",
+            r"y_t = \frac{F (8 L^3 - 4 L b^2 + b^3)}{384\, E_t I}, \quad \theta_t = \frac{F (3 L^2 - b^2)}{48\, E_t I}",
+            r"\sigma_a = \frac{16\, F\, c}{\pi d^3}, \quad \theta_a = \frac{F\, c\, L}{4\, E_a I_a}, \quad y_a = \frac{F c^2 (2c + 3L)}{12\, E_a I_a}",
+            r"\theta_b = \left| \theta_a - \theta_t \right|",
+        ],
+    },
+    "mechanical/Z-5304": {
+        "group": "roller-conveyors",
+        "slug": "z-5304-gravity-roller-speed",
+        "featured_case": "Z-5304-V1",
+        "guidance": (
+            "Use this to see if light loads keep moving and heavy ones get too fast. If the final speed "
+            "is too high, use brake rollers or a smaller slope. The energy at the end is what the stop "
+            "must take, see mechanical/Z-5408."
+        ),
+        "formulas_latex": [
+            r"\beta_0 = \arctan f, \quad a_0 = g (\sin\beta - f \cos\beta)",
+            r"v_t = \sqrt{\frac{a_0\, m\, p}{m_r}}",
+            r"v_e^2 = v_t^2 + (v_0^2 - v_t^2)\, e^{-k}, \quad k = \frac{2\, m_r\, L}{m\, p}",
+            r"t = \frac{v_t}{2 a_0} \left( 2 \ln \frac{v_t + v_e}{v_t + v_0} + k \right), \quad E_k = \frac{m v_e^2}{2}",
+        ],
+    },
+    "mechanical/Z-5309": {
+        "group": "roller-conveyors",
+        "slug": "z-5309-tapered-roller-bend",
+        "featured_case": "Z-5309-V1",
+        "guidance": (
+            "Use this for bends of driven and of gravity roller conveyors. Makers sell a few fixed "
+            "tapers: give the taper to get the radius that belongs to it."
+        ),
+        "formulas_latex": [
+            r"\tau_r = 2 \arcsin \frac{d_i}{2 r_b}",
+            r"d_o = d_i\, \frac{r_b + b}{r_b}, \quad i = \frac{r_b + b}{r_b}",
+            r"n = \frac{v}{r_b + b/2} \cdot \frac{r_b}{d_i / 2} \cdot \frac{30}{\pi}",
+            r"z = \left\lceil \frac{\alpha\, r_b}{p_i} \right\rceil, \quad p_o = \frac{\alpha (r_b + b)}{z}",
+        ],
+    },
+    "mechanical/Z-5310": {
+        "group": "roller-conveyors",
+        "slug": "z-5310-roller-bend-guard-width",
+        "featured_case": "Z-5310-V1",
+        "guidance": (
+            "Use this for bends of roller, belt and chain conveyors with guard rails. The longest load "
+            "decides, not the widest. Compare the result with the length of the rollers."
+        ),
+        "formulas_latex": [
+            r"K = \sqrt{(r + w)^2 + \left( \frac{l}{2} \right)^2} + c - r",
+            r"l_{max} = 2 \sqrt{(r + K_a - c)^2 - (r + w)^2}",
+            r"s = K - c, \quad s_x = K - c - w, \quad r_o = r + K",
+        ],
+    },
+    "mechanical/Z-5311": {
+        "group": "roller-conveyors",
+        "slug": "z-5311-powered-roller-drive",
+        "featured_case": "Z-5311-V1",
+        "guidance": (
+            "Use this to choose a motor roller for a zone of a roller conveyor. Compare the start torque "
+            "with the peak torque and the steady torque with the rated torque in the data sheet, at the "
+            "speed given here."
+        ),
+        "formulas_latex": [
+            r"F = m\, g (f \cos\beta + \sin\beta), \quad F_a = F + (m + m_r)\, \frac{v}{t_a}",
+            r"M = \frac{F\, d}{2\, z\, \eta}, \quad M_a = \frac{F_a\, d}{2\, z\, \eta}",
+            r"n = \frac{60\, v}{\pi d}, \quad P = \frac{F\, v}{z\, \eta}, \quad P_a = \frac{F_a\, v}{z\, \eta}",
+            r"\mu_n = \frac{F + m\, v / t_a}{m\, g \cos\beta}",
+        ],
+    },
+    "mechanical/Z-5401": {
+        "group": "unit-load-flow",
+        "slug": "z-5401-unit-load-throughput",
+        "featured_case": "Z-5401-V1",
+        "guidance": (
+            "Use this for cartons, totes, pallets, bags and pieces on any conveyor. For loads of "
+            "different length take the mean length for the flow and the longest for each device."
+        ),
+        "formulas_latex": [
+            r"p = l + s_u, \quad q_u = \frac{3600\, v_u}{p}",
+            r"T = \frac{p}{v_u}, \quad \varphi = \frac{l}{p}, \quad m_G = \frac{m}{p}",
+            r"N = \frac{L}{p}, \quad t_L = \frac{L}{v_u}",
+        ],
+    },
+    "mechanical/Z-5402": {
+        "group": "unit-load-flow",
+        "slug": "z-5402-gap-by-speed-step",
+        "featured_case": "Z-5402-V1",
+        "guidance": (
+            "Use this ahead of scanners, scales and sorters. The number of loads per hour stays the same; "
+            "only their distance grows with the speed."
+        ),
+        "formulas_latex": [
+            r"s_2 = i \left( s_1 + \frac{l + l_2}{2} \right) - \frac{l + l_2}{2}, \quad i = \frac{v_b}{v_1}",
+            r"t_s = \frac{|v_b - v_1|}{\mu g}, \quad x_s = \frac{(v_b - v_1)^2}{2 \mu g}",
+            r"q = \frac{3600\, v_1}{s_1 + (l + l_2)/2}",
+        ],
+    },
+    "mechanical/Z-5403": {
+        "group": "unit-load-flow",
+        "slug": "z-5403-unit-load-acceleration",
+        "featured_case": "Z-5403-V1",
+        "guidance": (
+            "Use this for induction belts, start and stop zones and transfers. With a belt that ramps "
+            "together with the load nothing slips and only the distance counts; on a belt at full speed "
+            "the load also slips by the slip distance."
+        ),
+        "formulas_latex": [
+            r"a = g \left( \frac{\mu}{S} \cos\beta \mp \sin\beta \right)",
+            r"t = \frac{|v_2 - v_1|}{a}, \quad x = \frac{|v_2^2 - v_1^2|}{2 a}",
+            r"x_s = \frac{(v_2 - v_1)^2}{2 a}, \quad F = m\, g\, \frac{\mu}{S} \cos\beta",
+        ],
+    },
+    "mechanical/Z-5404": {
+        "group": "unit-load-flow",
+        "slug": "z-5404-conveyor-merge-capacity",
+        "featured_case": "Z-5404-V1",
+        "guidance": (
+            "Use this for merges in warehouses and parcel hubs that release lines in turn. A longer cycle "
+            "loses less time but needs longer queues. For the flow on one line use mechanical/Z-5401."
+        ),
+        "formulas_latex": [
+            r"u = \sum_i \frac{q_i (l_i + s)}{3600\, v}",
+            r"T_{min} = \frac{z\, t_c}{1 - u}, \quad t_r = T (1 - u) - z\, t_c",
+            r"t_{g,i} = T\, \frac{q_i (l_i + s)}{3600\, v}, \quad N_i = \frac{q_i (T - t_{g,i})}{3600}, \quad L_i = N_i (l_i + s_q)",
+        ],
+    },
+    "mechanical/Z-5405": {
+        "group": "unit-load-flow",
+        "slug": "z-5405-sorter-throughput",
+        "featured_case": "Z-5405-V1",
+        "guidance": (
+            "Use this to compare a promised rate, which mostly counts every place, with what leaves at "
+            "the outlets. For a shoe or wheel sorter the pitch is the load plus the gap that the switch "
+            "needs."
+        ),
+        "formulas_latex": [
+            r"q_p = \frac{3600\, v_s}{p}, \quad T = \frac{p}{v_s}",
+            r"q_c = \frac{q_p\, \varphi}{1 + d}, \quad q_s = q_c (1 - r), \quad q_1 = \frac{q_s}{z}",
+        ],
+    },
+    "mechanical/Z-5406": {
+        "group": "unit-load-flow",
+        "slug": "z-5406-accumulation-buffer-length",
+        "featured_case": "Z-5406-V1",
+        "guidance": (
+            "Use this between two machines that stop now and then. The loads already on the conveyor take "
+            "room, so a slow or dense flow needs a longer conveyor than the arriving loads alone."
+        ),
+        "formulas_latex": [
+            r"p_0 = l + s_0, \quad p = \frac{3600\, v}{q}",
+            r"N_f = \frac{L_b}{p_0}, \quad N_r = \frac{L_b}{p}, \quad N_s = N_f - N_r = \frac{q\, t_b}{60}",
+            r"t_c = \frac{60\, N_s}{q_2 - q}",
+        ],
+    },
+    "mechanical/Z-5407": {
+        "group": "unit-load-flow",
+        "slug": "z-5407-turntable-transfer-cycle",
+        "featured_case": "Z-5407-V1",
+        "guidance": (
+            "Use this for corner transfers, turntables, lifts and shuttle cars, often the slowest place "
+            "of a pallet line. A distance for running in is the length of the load plus the gap to its "
+            "waiting place."
+        ),
+        "formulas_latex": [
+            r"t_i = \begin{cases} \dfrac{x_i}{v_i} + \dfrac{v_i}{a_i} & x_i \ge v_i^2 / a_i \\ 2 \sqrt{x_i / a_i} & \text{else} \end{cases}",
+            r"t_t = \begin{cases} \dfrac{\alpha}{6 n} + t_r & \alpha \ge 6 n\, t_r \\ 2 \sqrt{\alpha\, t_r / (6 n)} & \text{else} \end{cases}",
+            r"T = \sum t_i + k\, t_t + t_f, \quad q = \frac{3600}{T}",
+        ],
+    },
+    "mechanical/Z-5408": {
+        "group": "unit-load-flow",
+        "slug": "z-5408-conveyor-stop-impact",
+        "featured_case": "Z-5408-V1",
+        "guidance": (
+            "Use this for blade stops, end stops and pushers that catch pallets, totes and cartons. For a "
+            "queue take the mass of all loads that arrive as one. After the stop the push force stays on "
+            "the blade."
+        ),
+        "formulas_latex": [
+            r"E_k = \frac{m v^2}{2}, \quad F_p = m\, g (\mu \cos\beta + \sin\beta)",
+            r"E = E_k + F_p\, x",
+            r"x = s, \quad F = \frac{E}{\eta\, s}",
+            r"x = \frac{F_p + \sqrt{F_p^2 + 2 k E_k}}{k}, \quad F = k\, x",
+            r"a = \frac{F - F_p}{m}",
         ],
     },
     "mechanical/Z-6001": {

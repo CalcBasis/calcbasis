@@ -1,0 +1,157 @@
+calculation: mechanical/N-5003
+cases:
+- id: N-5003-V1
+  title: Coil of question 6 in NPTEL lecture 30
+  kind: published
+  source: 'Mixture at 26.5 °C and 0.0103 kg/kg, dew point 6.38 °C, bypass factor 0.15: the lecture finds 9.4 °C and 0.0066
+    kg/kg.'
+  inputs:
+    inlet_temperature: 26.5 degC
+    inlet_humidity_ratio: 0.0103
+    coil_dew_point: 6.38 degC
+    bypass_factor: 0.15
+  expect:
+    no_warnings: true
+    results:
+      outlet_temperature_result:
+        value: 9.4
+        unit: degC
+        rel_tol: 0.001
+      outlet_humidity:
+        value: 0.0066
+        unit: '1'
+        rel_tol: 0.01
+      contact_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5003-V2
+  title: Back from the outlet
+  kind: cross_check
+  source: Root search on the saturation curve of PsychroLib.
+  inputs:
+    inlet_temperature: 26.5 degC
+    inlet_humidity_ratio: 0.0103
+    outlet_temperature: 9.4 degC
+    outlet_relative_humidity: 0.9020438574168496
+  expect:
+    no_warnings: true
+    results:
+      dew_point_coil:
+        value: 6.3640272
+        unit: degC
+        rel_tol: 0.005
+      bypass_factor_result:
+        value: 0.150773585
+        unit: '1'
+        rel_tol: 0.005
+      enthalpy_drop:
+        value: 26.8485926
+        unit: kJ/kg
+        rel_tol: 0.001
+      sensible_factor:
+        value: 0.652928146
+        unit: '1'
+        rel_tol: 0.002
+- id: N-5003-V3
+  title: Humid outdoor air
+  kind: cross_check
+  source: Mixture of 10 % untouched air and air saturated at 10 °C.
+  inputs:
+    inlet_temperature: 30 degC
+    inlet_relative_humidity: 0.6
+    coil_dew_point: 10 degC
+    bypass_factor: 0.1
+  expect:
+    no_warnings: true
+    results:
+      outlet_temperature_result:
+        value: 12.0
+        unit: degC
+        rel_tol: 1.0e-06
+      outlet_humidity:
+        value: 0.0084711386
+        unit: '1'
+        rel_tol: 0.0005
+      outlet_relative_humidity_result:
+        value: 0.97073341
+        unit: '1'
+        rel_tol: 0.001
+- id: N-5003-B1
+  title: No bypass
+  kind: boundary
+  source: The air leaves saturated at the dew point.
+  inputs:
+    inlet_temperature: 26.5 degC
+    inlet_humidity_ratio: 0.0103
+    coil_dew_point: 6.38 degC
+    bypass_factor: 0
+  expect:
+    results:
+      outlet_temperature_result:
+        value: 6.38
+        unit: degC
+        rel_tol: 1.0e-06
+      outlet_relative_humidity_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5003-P1
+  title: Dry coil
+  kind: hand_calculation
+  source: 'A coil at 20 °C stays above the dew point: the humidity does not change and all heat is sensible.'
+  inputs:
+    inlet_temperature: 26.5 degC
+    inlet_humidity_ratio: 0.0103
+    coil_dew_point: 20 degC
+    bypass_factor: 0.15
+  expect:
+    warnings:
+    - dry_coil
+    results:
+      outlet_humidity:
+        value: 0.0103
+        unit: '1'
+        rel_tol: 1.0e-06
+      sensible_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_temperature_result:
+        value: 20.975
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-5003-R1
+  title: Both ways mixed
+  kind: reject
+  source: A pair is needed.
+  inputs:
+    inlet_temperature: 26.5 degC
+    inlet_humidity_ratio: 0.0103
+    outlet_temperature: 10 degC
+    bypass_factor: 0.1
+  expect_error: missing_input
+- id: N-5003-R2
+  title: Outlet too dry
+  kind: reject
+  source: No coil makes such air without reheat.
+  inputs:
+    inlet_temperature: 26.5 degC
+    inlet_humidity_ratio: 0.0103
+    outlet_temperature: 20 degC
+    outlet_relative_humidity: 0.2
+  expect_error: out_of_scope
+- id: N-5003-R3
+  title: Warm coil
+  kind: reject
+  source: It cannot cool.
+  inputs:
+    inlet_temperature: 26.5 degC
+    inlet_humidity_ratio: 0.0103
+    coil_dew_point: 30 degC
+    bypass_factor: 0.15
+  expect_error: out_of_scope

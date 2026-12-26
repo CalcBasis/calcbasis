@@ -1,0 +1,111 @@
+calculation: mechanical/N-1108
+cases:
+- id: N-1108-V1
+  title: Seat below an air outlet
+  kind: hand_calculation
+  source: 12·0.2^0.62·(0.37·0.25·40 + 3.14) = 30.3 %; the limit by a root finder.
+  inputs:
+    air_temperature: 22 degC
+    air_velocity: 0.25 m/s
+    allowed_rate: 0.2
+  expect:
+    warnings:
+    - draught
+    results:
+      draught_rate:
+        value: 0.302604892
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_limit:
+        value: 0.182368433
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-1108-V2
+  title: Even flow
+  kind: hand_calculation
+  source: Turbulence of 10 %.
+  inputs:
+    air_temperature: 22 degC
+    air_velocity: 0.25 m/s
+    turbulence: 0.1
+    allowed_rate: 0.2
+  expect:
+    no_warnings: true
+    results:
+      draught_rate:
+        value: 0.179837557
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_limit:
+        value: 0.27796101
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-1108-V3
+  title: Warmer air
+  kind: hand_calculation
+  source: At 26 °C.
+  inputs:
+    air_temperature: 26 degC
+    air_velocity: 0.2 m/s
+  expect:
+    no_warnings: true
+    results:
+      draught_rate:
+        value: 0.15052076
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1108-B1
+  title: Hardly any movement
+  kind: boundary
+  source: Up to 0.05 m/s nobody is bothered.
+  inputs:
+    air_temperature: 22 degC
+    air_velocity: 0.03 m/s
+  expect:
+    results:
+      draught_rate:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-1108-B2
+  title: Strong cold wind
+  kind: boundary
+  source: The share ends at 100 %.
+  inputs:
+    air_temperature: 12 degC
+    air_velocity: 0.9 m/s
+  expect:
+    warnings:
+    - outside_recommended_range
+    - outside_recommended_range
+    results:
+      draught_rate:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1108-P1
+  title: Air as warm as the skin
+  kind: hand_calculation
+  source: No velocity is felt as a draught.
+  inputs:
+    air_temperature: 34 degC
+    air_velocity: 0.3 m/s
+    allowed_rate: 0.1
+  expect:
+    warnings:
+    - no_limit
+    - outside_recommended_range
+    results:
+      draught_rate:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-1108-R1
+  title: Nobody bothered
+  kind: reject
+  source: A share of 0 has no velocity.
+  inputs:
+    air_temperature: 22 degC
+    air_velocity: 0.25 m/s
+    allowed_rate: 0
+  expect_error: out_of_scope
