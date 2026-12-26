@@ -41,6 +41,22 @@ LECTURE_PRESSURE_DROP = _fogler(
     "Lecture 8", _LECTURES, "Read for the equation of the pressure along the catalyst with the parameter α."
 )
 LECTURE_SEMIBATCH = _fogler("Lecture 9", _LECTURES, "Read for the balances of the semi-batch reactor.")
+LECTURE_SELECTIVITY = _fogler("Lecture 10", _LECTURES, "Read for the selectivity of reactions that run side by side.")
+LECTURE_RATE_DATA = _fogler(
+    "Lecture 11", _LECTURES, "Read for the differential and the integral method of finding the order of a reaction."
+)
+LECTURE_EQUILIBRIUM = _fogler(
+    "Lectures 13 to 15", _LECTURES, "Read for the adiabatic heat balance, the equilibrium and cooling between beds."
+)
+LECTURE_STEADY_STATES = _fogler(
+    "Lectures 17 and 18", _LECTURES, "Read for the heat balance of the cooled stirred tank and its steady states."
+)
+LECTURE_HOT_BATCH = _fogler("Lectures 19 and 20", _LECTURES, "Read for the heat balance of the batch reactor.")
+CATALYSIS_CHAPTER = _fogler(
+    "Chapter 10, summary",
+    "https://websites.umich.edu/~elements/7e/10chap/summary.html",
+    "Read for the rate laws with adsorption and for the decay laws of catalysts.",
+)
 DESIGN_EQUATIONS = _fogler(
     "Chapter 2, summary",
     "https://websites.umich.edu/~elements/7e/02chap/summary.html",
@@ -179,3 +195,14 @@ def rising(calc_id: str, values: list[float], name: str) -> None:
 
 def exp_or_zero(x: float) -> float:
     return math.exp(x) if x > -700.0 else 0.0
+
+
+def fit_line(x: list[float], y: list[float]) -> tuple[float, float, float]:
+    """Slope, intercept and r² of the line of best fit."""
+    n = len(x)
+    mx, my = sum(x) / n, sum(y) / n
+    sxx = sum((a - mx) ** 2 for a in x)
+    syy = sum((b - my) ** 2 for b in y)
+    slope = sum((a - mx) * (b - my) for a, b in zip(x, y, strict=True)) / sxx
+    rest = sum((b - my - slope * (a - mx)) ** 2 for a, b in zip(x, y, strict=True))
+    return slope, my - slope * mx, 1.0 - rest / syy if syy > 0.0 else 0.0

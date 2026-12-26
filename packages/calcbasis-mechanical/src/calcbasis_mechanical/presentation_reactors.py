@@ -39,6 +39,49 @@ REACTOR_GROUPS = {
             "conversion with tanks in series or axial dispersion."
         ),
     },
+    "reaction-heat": {
+        "name": "Reaction heat and equilibrium",
+        "name_zh": "反应热与化学平衡",
+        "description": (
+            "Properties of ideal gases from the NASA data, heat of reaction at any temperature, adiabatic "
+            "temperature rise of gases and liquids, equilibrium constants, equilibrium conversion of "
+            "gases and liquids, adiabatic equilibrium, and the water-gas shift."
+        ),
+    },
+    "reactor-heat": {
+        "name": "Heat and temperature of reactors",
+        "name_zh": "反应器的热量与温度",
+        "description": (
+            "Cooling duty and area, adiabatic and cooled stirred tanks, several steady states with "
+            "ignition and extinction, adiabatic batches and tubes, beds with cooling in between, dosing "
+            "limited by the cooling, reflux cooling and scale-up."
+        ),
+    },
+    "catalyst-particles": {
+        "name": "Catalyst particles and beds",
+        "name_zh": "催化剂颗粒与床层",
+        "description": (
+            "Effective diffusivity, Thiele modulus and effectiveness factor, the criteria of Weisz-Prater "
+            "and Mears, mass transfer to particles, beds under transfer control, and the proportions of a "
+            "catalyst bed."
+        ),
+    },
+    "reaction-safety": {
+        "name": "Reaction safety",
+        "name_zh": "反应安全",
+        "description": (
+            "Highest temperature after loss of cooling, time to maximum rate of a decomposition, time "
+            "left to act, and emergency cooling with cold liquid."
+        ),
+    },
+    "treatment-reactors": {
+        "name": "Reactors for waste gas and water",
+        "name_zh": "废气与水处理反应器",
+        "description": (
+            "Catalytic and noncatalytic NOx removal with ammonia or urea, thermal and catalytic "
+            "incinerators for organics, the explosive limit of waste gas, and disinfection contact tanks."
+        ),
+    },
 }
 
 REACTOR_SYMBOLS = {
@@ -62,6 +105,40 @@ REACTOR_SYMBOLS = {
     "C_Bo": r"C_{Bo}",
     "C_Bt": r"C_{Bt}",
     "V_ct": r"V_{ct}",
+    "Δ H_A": r"\Delta H_A",
+    "Δ H_R": r"\Delta H_R",
+    "Δ H_c": r"\Delta H_c",
+    "Δ C_p": r"\Delta C_p",
+    "Δ t_ad": r"\Delta t_{ad}",
+    "Δ t_g": r"\Delta t_g",
+    "k_ln": r"k_{ln}",
+    "Δ G_r": r"\Delta G_r",
+    "Δ ν": r"\Delta \nu",
+    "Δ H_T": r"\Delta H_T",
+    "F_CO": r"F_{CO}",
+    "Δ t_a": r"\Delta t_a",
+    "y_CO": r"y_{CO}",
+    "F_CO1": r"F_{CO1}",
+    "F_C1": r"F_{C1}",
+    "r_20": r"r_{20}",
+    "r_21": r"r_{21}",
+    "r_22": r"r_{22}",
+    "r_23": r"r_{23}",
+    "p_Am": r"p_{Am}",
+    "C_B0": r"C_{B0}",
+    "Δ β": r"\Delta \beta",
+    "Δ E": r"\Delta E",
+    "Δ t_u": r"\Delta t_u",
+    "Δ t_m": r"\Delta t_m",
+    "D_AB": r"D_{AB}",
+    "N_WP": r"N_{WP}",
+    "R_95": r"R_{95}",
+    "Δ p_max": r"\Delta p_{max}",
+    "Δ t_d": r"\Delta t_d",
+    "t_24": r"t_{24}",
+    "Δ t_s": r"\Delta t_s",
+    "Δ_24": r"\Delta_{24}",
+    "Δ t_b": r"\Delta t_b",
 }
 
 # The rate laws shared by the calculations of ideal reactors.
@@ -545,6 +622,708 @@ REACTORS = {
             r"\tau = \frac{L}{u}, \quad Pe = \frac{u L}{D_a}, \quad \sigma = \tau \sqrt{\frac{2}{Pe}}",
             r"t_r = \frac{R^2}{14.68 \, D_m}, \quad L_n = 5 \, u \, t_r",
             r"Re = \frac{u d}{\nu}",
+        ],
+    },
+    "mechanical/U-1101": {
+        "group": "reaction-heat",
+        "slug": "u-1101-gas-enthalpy-entropy",
+        "featured_case": "U-1101-V1",
+        "guidance": (
+            "Use this for heat balances of gases over a wide range of temperature. Differences of the "
+            "enthalpy between species already contain the heat of reaction."
+        ),
+        "formulas_latex": [
+            r"\frac{C_p}{R} = \frac{a_1}{T^2} + \frac{a_2}{T} + a_3 + a_4 T + a_5 T^2 + a_6 T^3 + a_7 T^4",
+            r"\frac{H}{R T} = -\frac{a_1}{T^2} + \frac{a_2 \ln T}{T} + a_3 + \frac{a_4 T}{2} + \frac{a_5 T^2}{3} + \frac{a_6 T^3}{4} + \frac{a_7 T^4}{5} + \frac{b_1}{T}",
+            r"\frac{S}{R} = -\frac{a_1}{2 T^2} - \frac{a_2}{T} + a_3 \ln T + a_4 T + \frac{a_5 T^2}{2} + \frac{a_6 T^3}{3} + \frac{a_7 T^4}{4} + b_2 - \ln \frac{p}{1 \, \text{bar}}",
+        ],
+    },
+    "mechanical/U-1102": {
+        "group": "reaction-heat",
+        "slug": "u-1102-reaction-heat-formation",
+        "featured_case": "U-1102-V1",
+        "guidance": (
+            "Use this when the enthalpies of formation are known, also for liquids and solids. Take the "
+            "state seriously: water as a liquid releases 44 kJ/mol more than steam."
+        ),
+        "formulas_latex": [
+            r"\Delta H = \sum \nu_i H_i",
+            r"\Delta H_A = \frac{\Delta H}{|\nu_1|}, \quad q_m = -\frac{1000 \, \Delta H_A}{M_1}",
+            r"Q = -\frac{F_r \, \Delta H_A}{3.6}",
+            r"\sum \nu_i M_i = 0 \quad \text{(check)}",
+        ],
+    },
+    "mechanical/U-1103": {
+        "group": "reaction-heat",
+        "slug": "u-1103-reaction-heat-temperature",
+        "featured_case": "U-1103-V1",
+        "guidance": (
+            "Use this when tables give the heat of reaction at 25 °C and the reactor runs hot. The "
+            "correction is often only a few per cent, but it grows if the reaction changes the number of "
+            "moles."
+        ),
+        "formulas_latex": [
+            r"\Delta H = \Delta H_R + \Delta H_c, \quad \Delta H_c = \int_{T_R}^{T} \sum \nu_i C_{pi} \, dT",
+            r"\Delta H_c = \frac{1}{1000} \sum \nu_i \left[ a_i (T - T_R) + \frac{b_i}{2} (T^2 - T_R^2) + \frac{c_i}{3} (T^3 - T_R^3) \right]",
+            r"\Delta C_p = \frac{1000 \, \Delta H_c}{T - T_R}",
+        ],
+    },
+    "mechanical/U-1105": {
+        "group": "reaction-heat",
+        "slug": "u-1105-adiabatic-gas-outlet",
+        "featured_case": "U-1105-V1",
+        "guidance": (
+            "Use this for a catalyst bed without cooling. Enter inert gases with the coefficient 0: they "
+            "take up heat and keep the temperature down."
+        ),
+        "formulas_latex": [
+            r"\xi = \frac{X F_1}{|\nu_1|}, \quad F_{i,out} = F_i + \nu_i \xi",
+            r"\sum F_i H_i(T_0) = \sum F_{i,out} H_i(T_1) + 3600 \, Q_c",
+            r"Q_r = -\frac{\xi}{3600} \sum \nu_i H_i(T_0)",
+        ],
+    },
+    "mechanical/U-1106": {
+        "group": "reaction-heat",
+        "slug": "u-1106-adiabatic-liquid-rise",
+        "featured_case": "U-1106-V1",
+        "guidance": (
+            "Use this first when the safety of a batch or semi-batch process is looked at. In a "
+            "semi-batch process the share comes from mechanical/U-3101 as the reactant that has piled up."
+        ),
+        "formulas_latex": [
+            r"q = \frac{1000 (-\Delta H) C_{A0}}{\rho}",
+            r"\Delta t_{ad} = \frac{q}{c_p}, \quad \Delta t = X_a \, \Delta t_{ad}, \quad t_1 = t_0 + \Delta t",
+            r"\Delta t_g = t_g - t_1, \quad X_g = \frac{t_g - t_0}{\Delta t_{ad}}",
+        ],
+    },
+    "mechanical/U-1201": {
+        "group": "reaction-heat",
+        "slug": "u-1201-equilibrium-constant-gibbs",
+        "featured_case": "U-1201-V1",
+        "guidance": (
+            "Use this to see whether a gas reaction can run at all at a temperature. Then take the "
+            "constant to mechanical/U-1203 for the conversion."
+        ),
+        "formulas_latex": [
+            r"\Delta H = \sum \nu_i H_i(T), \quad \Delta S = \sum \nu_i S_i(T)",
+            r"\Delta G_r = \Delta H - T \Delta S, \quad k_{ln} = -\frac{\Delta G_r}{R T}",
+            r"K_p = e^{k_{ln}} = \prod \left( \frac{p_i}{1 \, \text{bar}} \right)^{\nu_i}",
+        ],
+    },
+    "mechanical/U-1202": {
+        "group": "reaction-heat",
+        "slug": "u-1202-vant-hoff-equation",
+        "featured_case": "U-1202-V1",
+        "guidance": (
+            "Use this for the equilibrium at the temperature of the plant when one value is known. A "
+            "reaction that releases heat loses equilibrium conversion as it gets hotter."
+        ),
+        "formulas_latex": [
+            r"\ln \frac{K_T}{K_R} = \frac{\Delta H - T_R \Delta C_p}{R} \left( \frac{1}{T_R} - \frac{1}{T} \right) + \frac{\Delta C_p}{R} \ln \frac{T}{T_R}",
+            r"\Delta H_T = \Delta H_R + \Delta C_p (T - T_R)",
+        ],
+    },
+    "mechanical/U-1203": {
+        "group": "reaction-heat",
+        "slug": "u-1203-gas-equilibrium-conversion",
+        "featured_case": "U-1203-V1",
+        "guidance": (
+            "Use this to see how far a gas reaction can go. Higher pressure helps reactions that lose "
+            "moles; inert gas has the effect of a lower pressure."
+        ),
+        "formulas_latex": [
+            r"F_{i,e} = F_i + \nu_i \xi_e, \quad y_i = \frac{F_{i,e}}{F_t}",
+            r"\prod \left( \frac{y_i \, p}{1 \, \text{bar}} \right)^{\nu_i} = \frac{K_p}{K_\varphi}",
+            r"X_e = \frac{|\nu_1| \, \xi_e}{F_1}",
+        ],
+    },
+    "mechanical/U-1204": {
+        "group": "reaction-heat",
+        "slug": "u-1204-liquid-equilibrium-conversion",
+        "featured_case": "U-1204-V1",
+        "guidance": (
+            "Use this for esterifications and similar reactions. More of the second reactant pushes the "
+            "conversion of the first one up; water in the raw materials pushes it down."
+        ),
+        "formulas_latex": [
+            r"C_i = C_{i0} + \nu_i \xi_e",
+            r"\prod C_i^{\nu_i} = K_c",
+            r"X_e = \frac{|\nu_1| \, \xi_e}{C_{10}}",
+        ],
+    },
+    "mechanical/U-1205": {
+        "group": "reaction-heat",
+        "slug": "u-1205-adiabatic-equilibrium",
+        "featured_case": "U-1205-V1",
+        "guidance": (
+            "Use this to see how far one adiabatic bed can go. If the conversion is too low, cool between "
+            "several beds as in mechanical/U-5103."
+        ),
+        "formulas_latex": [
+            r"F_i = F_{i0} + \nu_i \xi, \quad X = \frac{|\nu_1| \, \xi}{F_{10}}",
+            r"T = T_0 - \frac{\xi \, \Delta H(T_0)}{\sum (F_{i0} + \nu_i \xi) c_i}, \quad \Delta H(T_0) = \Delta H + \sum \nu_i c_i (T_0 - T_R)",
+            r"\prod a_i^{\nu_i} = K(T), \quad a_i = y_i \, p \ \text{(gas)}, \quad a_i = C_i \ \text{(liquid)}",
+        ],
+    },
+    "mechanical/U-1207": {
+        "group": "reaction-heat",
+        "slug": "u-1207-water-gas-shift",
+        "featured_case": "U-1207-V1",
+        "guidance": (
+            "Use this for shift converters behind a reformer or a gasifier. The approach to equilibrium "
+            "measured in operation shows how active the catalyst still is."
+        ),
+        "formulas_latex": [
+            r"(F_C + \xi)(F_H + \xi) = K_w (F_{CO} - \xi)(F_w - \xi)",
+            r"K_w = \exp \left[ -\frac{\sum \nu_i G_i(T)}{R T} \right], \quad T = T_1 + \Delta t_a",
+            r"\sum F_{i0} H_i(T_0) = \sum F_i H_i(T_1) \quad \text{(adiabatic)}",
+            r"X = \frac{\xi}{F_{CO}}, \quad y_{CO} = \frac{F_{CO} - \xi}{\sum F_{dry}}",
+        ],
+    },
+    "mechanical/U-2003": {
+        "group": "reaction-kinetics",
+        "slug": "u-2003-rate-constant-units",
+        "featured_case": "U-2003-V1",
+        "guidance": (
+            "Use this when a paper gives the rate per gram of catalyst and per bar and the reactor sizing "
+            "needs mol/L. State the total order: the factor depends on it."
+        ),
+        "formulas_latex": [
+            r"r = k C^n: \quad k_b = k_a f_k, \quad f_k = \frac{f_r}{f_C^n}",
+            r"C = \frac{p}{R T}",
+            r"r_V = \rho_b \, r_m",
+        ],
+    },
+    "mechanical/U-2101": {
+        "group": "reaction-kinetics",
+        "slug": "u-2101-differential-method-order",
+        "featured_case": "U-2101-V1",
+        "guidance": (
+            "Use this when the order is not known at all. Then fix the order at a reasonable value and "
+            "take the rate constant from the integral method."
+        ),
+        "formulas_latex": [
+            r"r_i = -\frac{dC}{dt} \quad \text{(parabola through three points)}",
+            r"\ln r = \ln k + n \ln C",
+            r"\ln k_h = \overline{\ln r - n_h \ln C}",
+        ],
+    },
+    "mechanical/U-2102": {
+        "group": "reaction-kinetics",
+        "slug": "u-2102-integral-method-order",
+        "featured_case": "U-2102-V1",
+        "guidance": (
+            "Use this to confirm an order that is expected and to get the rate constant. The order with a "
+            "coefficient of determination closest to 1 fits best; close values mean that the test does "
+            "not decide."
+        ),
+        "formulas_latex": [
+            r"G = \frac{C^{1-n} - 1}{n - 1}, \quad G = -\ln C \ (n = 1): \quad G = G_0 + k t",
+            r"t_h = \frac{2^{n-1} - 1}{k (n - 1) C_0^{n-1}}, \quad t_h = \frac{\ln 2}{k} \ (n = 1)",
+            r"\ln t_h = \text{const.} + (1 - n) \ln C_0",
+        ],
+    },
+    "mechanical/U-2201": {
+        "group": "reaction-kinetics",
+        "slug": "u-2201-langmuir-hinshelwood-rate",
+        "featured_case": "U-2201-V1",
+        "guidance": (
+            "Use this when more reactant stops helping or a product slows the reaction down. The apparent "
+            "order shows it: near 1 at low pressure, 0 or below when the surface is full."
+        ),
+        "formulas_latex": [
+            r"s = 1 + K_A p_A + K_B p_B + K_C p_C, \quad \theta_v = \frac{1}{s}, \quad \theta_i = \frac{K_i p_i}{s}",
+            r"r_A = \frac{k_1 p_A}{s} \ \text{(single\_site)}, \quad r_A = \frac{k_1 p_A}{s^2} \ \text{(dual\_site)}",
+            r"r_A = \frac{k_2 p_A p_B}{s^2} \ \text{(two\_adsorbed)}",
+            r"r_A = \frac{k_2 p_A p_B}{s} \ \text{(eley\_rideal, } K_B = 0 \text{)}",
+            r"n_A = 1 - m \, \theta_A, \quad m = 1, 2 \ \text{(power of } s \text{)}",
+        ],
+    },
+    "mechanical/U-2202": {
+        "group": "reaction-kinetics",
+        "slug": "u-2202-catalyst-deactivation",
+        "featured_case": "U-2202-V1",
+        "guidance": (
+            "Use this to plan how long a catalyst lasts and how far the temperature has to be raised at "
+            "the end of its life. Size the reactor for the activity at the end, not at the start."
+        ),
+        "formulas_latex": [
+            r"-\frac{da}{dt} = k_d a^2, \quad a = \frac{1}{1 + k_d t} \quad \text{(sintering)}",
+            r"a = \frac{1}{1 + B_c t^{n_c}} \quad \text{(coking)}",
+            r"-\frac{da}{dt} = k_d C_p a^{m_d} \quad \text{(poisoning)}",
+            r"\frac{1}{T_c} = \frac{1}{T_0} + \frac{R}{E_a} \ln a",
+        ],
+    },
+    "mechanical/U-3304": {
+        "group": "ideal-reactors",
+        "slug": "u-3304-parallel-reactions-selectivity",
+        "featured_case": "U-3304-V1",
+        "guidance": (
+            "Use this to choose between a batch, a tube and a stirred tank. If the wanted reaction has "
+            "the higher order, high concentration helps: plug flow or batch. If it has the lower order, a "
+            "stirred tank or slow dosing is better."
+        ),
+        "formulas_latex": [
+            r"S = \frac{r_D}{r_U} = \frac{k_D}{k_U} C_A^{\alpha_1 - \alpha_2} C_B^{\beta_1 - \beta_2}",
+            r"\varphi = \frac{S}{1 + S}",
+            r"\varphi_P = \frac{1}{C_{A0} X} \int_{C_{A0}(1-X)}^{C_{A0}} \varphi \, dC_A, \quad \varphi_T = \varphi \ \text{(outlet)}",
+            r"Y = \varphi X",
+        ],
+    },
+    "mechanical/U-5001": {
+        "group": "reactor-heat",
+        "slug": "u-5001-heat-released-cooling",
+        "featured_case": "U-5001-V1",
+        "guidance": (
+            "Use this for the cooling duty of a vessel. If the coolant temperature comes out below what "
+            "the plant has, the reaction must run slower, with dosing for example, or boil under reflux."
+        ),
+        "formulas_latex": [
+            r"Q_r = -\frac{F_r \, \Delta H}{3.6}, \quad F_r = r_A V",
+            r"Q_f = \frac{\dot{m}_f c_f (t - t_0)}{3600}",
+            r"Q = Q_r - Q_f + P_s - Q_l",
+            r"A_n = \frac{1000 \, Q}{U (t - t_c)}, \quad t_n = t - \frac{1000 \, Q}{U A_h}",
+        ],
+    },
+    "mechanical/U-5002": {
+        "group": "reactor-heat",
+        "slug": "u-5002-adiabatic-stirred-tank",
+        "featured_case": "U-5002-V1",
+        "guidance": (
+            "Use this when the reaction may warm the feed itself. The tank runs at the hot outlet "
+            "temperature, so for reactions that release much heat it can be smaller than a tube."
+        ),
+        "formulas_latex": [
+            r"s = s_R \exp \left[ \frac{E_a}{R} \left( \frac{1}{T_R} - \frac{1}{T} \right) \right], \quad s_R = k C_{A0}^{n-1} = \frac{r_0}{C_{A0}}",
+            r"g = (1 - X)^n, \quad \Delta t_{ad} = \frac{1000 (-\Delta H) C_{A0}}{\rho c_p}",
+            r"t = t_0 + X \, \Delta t_{ad}",
+            r"\tau = \frac{X}{s(T) \, g(X)}, \quad V = \frac{q \tau}{60}",
+            r"Q_r = -\frac{\Delta H \, C_{A0} \, q \, X}{3.6}",
+        ],
+    },
+    "mechanical/U-5003": {
+        "group": "reactor-heat",
+        "slug": "u-5003-cooled-stirred-tank",
+        "featured_case": "U-5003-V1",
+        "guidance": (
+            "Use this to size a cooled tank. If the slope ratio is below 1, choose a warmer coolant with "
+            "more area: a small difference to the coolant makes the operation stable."
+        ),
+        "formulas_latex": [
+            r"s = s_R \exp \left[ \frac{E_a}{R} \left( \frac{1}{T_R} - \frac{1}{T} \right) \right], \quad s_R = k C_{A0}^{n-1} = \frac{r_0}{C_{A0}}",
+            r"g = (1 - X)^n, \quad \Delta t_{ad} = \frac{1000 (-\Delta H) C_{A0}}{\rho c_p}",
+            r"\tau = \frac{X}{s(T) \, g(X)}, \quad V = \frac{q \tau}{60}",
+            r"\Delta t_{ad} X = (t - t_0) + \kappa (t - t_c), \quad \kappa = \frac{3.6 \, U A_h}{q \rho c_p}",
+            r"Q = Q_r - Q_f = \frac{U A_h (t - t_c)}{1000}",
+            r"m_s = \frac{1 + \kappa}{\Delta t_{ad} \, dX/dT}, \quad \frac{dX}{dT} = \frac{X \, E_a / (R T^2)}{1 + n X / (1 - X)}",
+        ],
+    },
+    "mechanical/U-5004": {
+        "group": "reactor-heat",
+        "slug": "u-5004-multiple-steady-states",
+        "featured_case": "U-5004-V1",
+        "guidance": (
+            "Use this for start-up and for safety. To run in the hot state, warm the feed or the content "
+            "above the ignition point first; keep a distance from extinction in operation."
+        ),
+        "formulas_latex": [
+            r"s = s_R \exp \left[ \frac{E_a}{R} \left( \frac{1}{T_R} - \frac{1}{T} \right) \right], \quad s_R = k C_{A0}^{n-1} = \frac{r_0}{C_{A0}}",
+            r"g = (1 - X)^n, \quad \Delta t_{ad} = \frac{1000 (-\Delta H) C_{A0}}{\rho c_p}",
+            r"X = s(T) \, \tau \, g(X), \quad \tau = \frac{60 \, V}{q}",
+            r"\Delta t_{ad} X = (t - t_0) + \kappa (t - t_c), \quad \kappa = \frac{3.6 \, U A_h}{q \rho c_p}",
+            r"t_z = \max t_0(X), \quad t_x = \min t_0(X) \quad \text{(turning points)}",
+        ],
+    },
+    "mechanical/U-5006": {
+        "group": "reactor-heat",
+        "slug": "u-5006-adiabatic-batch-time",
+        "featured_case": "U-5006-V1",
+        "guidance": (
+            "Use this to see how much time is left after a cooling failure, and for reactions that heat "
+            "themselves up on purpose. Most of the time passes at the start, while hardly anything seems "
+            "to happen."
+        ),
+        "formulas_latex": [
+            r"s = s_R \exp \left[ \frac{E_a}{R} \left( \frac{1}{T_R} - \frac{1}{T} \right) \right], \quad s_R = k C_{A0}^{n-1} = \frac{r_0}{C_{A0}}",
+            r"g = (1 - X)^n, \quad \Delta t_{ad} = \frac{1000 (-\Delta H) C_{A0}}{\rho c_p}",
+            r"t = t_0 + X \, \Delta t_{ad}",
+            r"\theta = \int_0^X \frac{dX}{s(T) \, g(X)}",
+            r"w = \Delta t_{ad} \, s(T) \, g(X)",
+        ],
+    },
+    "mechanical/U-5009": {
+        "group": "reactor-heat",
+        "slug": "u-5009-dosing-time-cooling",
+        "featured_case": "U-5009-V1",
+        "guidance": (
+            "Use this for exothermic reactions that are controlled by the dosing. The start is critical, "
+            "because little of the jacket is wetted then. Keep some cooling in reserve."
+        ),
+        "formulas_latex": [
+            r"H_t = n_D (-\Delta H) - H_f, \quad H_f = \frac{m_f c_f (t - t_f)}{1000}",
+            r"Q_i = \frac{(1 - f_r) \, U A_i (t - t_c)}{1000}",
+            r"\theta_c = \frac{H_t}{3.6 \, Q_1}, \quad F_D = \frac{n_D}{\theta_c}",
+            r"\theta_g = \frac{H_t \ln (Q_2 / Q_1)}{3.6 (Q_2 - Q_1)}",
+        ],
+    },
+    "mechanical/U-5011": {
+        "group": "reactor-heat",
+        "slug": "u-5011-reflux-cooling",
+        "featured_case": "U-5011-V1",
+        "guidance": (
+            "Use this when the jacket is too small. Boiling keeps the temperature constant by itself. "
+            "Look at the speed of the vapour: a full riser floods and holds the condensate back."
+        ),
+        "formulas_latex": [
+            r"\dot{m}_v = \frac{3600 (Q_r - Q_j)}{h_v + c_l \, \Delta t_u}",
+            r"Q_c = Q_r - Q_j",
+            r"\rho_v = \frac{p M}{R T_b}, \quad q_v = \frac{\dot{m}_v}{\rho_v}, \quad w = \frac{q_v}{3600 \, A}",
+            r"\Delta t_m = \frac{t_{w2} - t_{w1}}{\ln \dfrac{t_b - t_{w1}}{t_b - t_{w2}}}, \quad A_c = \frac{1000 \, Q_c}{U_c \, \Delta t_m}",
+            r"\dot{m}_w = \frac{3600 \, Q_c}{4.19 (t_{w2} - t_{w1})}",
+        ],
+    },
+    "mechanical/U-5012": {
+        "group": "reactor-heat",
+        "slug": "u-5012-scale-up-cooling",
+        "featured_case": "U-5012-V1",
+        "guidance": (
+            "Use this before a recipe goes from the laboratory to the plant. A thousand times the volume "
+            "leaves a tenth of the area per litre: what the flask cools easily can run away in the plant."
+        ),
+        "formulas_latex": [
+            r"D = \sqrt[3]{\frac{4 V}{\pi h}}, \quad A = \pi D^2 \left( h + \frac{1}{4} \right)",
+            r"a = \frac{A}{V} = \frac{4 + 1/h}{D}, \quad r_a = \left( \frac{V_1}{V_2} \right)^{1/3} \ \text{(same shape)}",
+            r"q_i = \frac{U_i a_i \, \Delta t}{1000}",
+            r"\theta_2 = \theta_1 \frac{U_1 a_1}{U_2 a_2}",
+        ],
+    },
+    "mechanical/U-5101": {
+        "group": "reactor-heat",
+        "slug": "u-5101-adiabatic-tubular-reactor",
+        "featured_case": "U-5101-V1",
+        "guidance": (
+            "Use this for a tube or a bed without cooling. If the conversion of fastest reaction lies far "
+            "above 0, a stirred tank in front of the tube saves volume."
+        ),
+        "formulas_latex": [
+            r"s = s_R \exp \left[ \frac{E_a}{R} \left( \frac{1}{T_R} - \frac{1}{T} \right) \right], \quad s_R = k C_{A0}^{n-1} = \frac{r_0}{C_{A0}}",
+            r"\Delta t_{ad} = \frac{1000 (-\Delta H) C_{A0}}{\rho c_p}, \quad T = T_0 + X \, \Delta t_{ad}",
+            r"c = \frac{1 - X}{v}, \quad v = (1 + \varepsilon X) \frac{T}{T_0} \ \text{(gas)}, \quad v = 1 \ \text{(liquid)}",
+            r"g = c^n, \quad g = \frac{1 - X - X/K}{v}, \ \ln \frac{K}{K_R} = \frac{\Delta H}{R} \left( \frac{1}{T_R} - \frac{1}{T} \right)",
+            r"\tau = \int_0^X \frac{dX}{s(T) \, g}, \quad V = \frac{q \tau}{60}, \quad V_T = \frac{q X}{60 \, s(T) \, g(X)}",
+        ],
+    },
+    "mechanical/U-5103": {
+        "group": "reactor-heat",
+        "slug": "u-5103-interstage-cooling-beds",
+        "featured_case": "U-5103-V1",
+        "guidance": (
+            "Use this when one adiabatic bed stops at the equilibrium. The inlet temperature of the beds "
+            "is limited by the catalyst, which needs a lowest temperature to start."
+        ),
+        "formulas_latex": [
+            r"X = \frac{|\nu_1| \, \xi}{F_{10}}, \quad F_i = F_{i0} + \nu_i \xi",
+            r"T = T_{in} - \frac{(\xi - \xi_{j-1}) \, \Delta H(T_{in})}{\sum (F_{i0} + \nu_i \xi) c_i}",
+            r"\xi_j = \xi_{j-1} + \eta_b (\xi_e - \xi_{j-1}), \quad \prod a_i^{\nu_i} = K(T) \ \text{at} \ \xi_e",
+            r"Q_j = \frac{\sum F_i c_i (T_j - T_z)}{3600}",
+        ],
+    },
+    "mechanical/U-6001": {
+        "group": "catalyst-particles",
+        "slug": "u-6001-effective-diffusivity",
+        "featured_case": "U-6001-V1",
+        "guidance": (
+            "Use this before the Thiele modulus in U-6003. Correct the molecular diffusivity to the "
+            "temperature and pressure first with U-6002."
+        ),
+        "formulas_latex": [
+            r"r_u = \frac{2 V_g}{S_a}",
+            r"D_K = \frac{2}{3} \, r_u \sqrt{\frac{8 R T}{\pi M}}",
+            r"\frac{1}{D_p} = \frac{1}{D_{AB}} + \frac{1}{D_K}",
+            r"D_e = \frac{D_p \, \varepsilon_p \sigma_c}{\tau_p}",
+        ],
+    },
+    "mechanical/U-6002": {
+        "group": "catalyst-particles",
+        "slug": "u-6002-diffusivity-scaling",
+        "featured_case": "U-6002-V1",
+        "guidance": ("Use this to bring a value from a table to the conditions of the reactor."),
+        "formulas_latex": [
+            r"D_2 = D_1 \, \frac{p_1}{p_2} \left( \frac{T_2}{T_1} \right)^{1.75}",
+            r"D_2 = D_1 \sqrt{\frac{T_2}{T_1}}",
+            r"D_2 = D_1 \, \frac{\mu_1}{\mu_2} \, \frac{T_2}{T_1}",
+        ],
+    },
+    "mechanical/U-6003": {
+        "group": "catalyst-particles",
+        "slug": "u-6003-thiele-effectiveness",
+        "featured_case": "U-6003-V1",
+        "guidance": (
+            "Use this if the rate constant of fine powder is known. If only a rate measured on whole "
+            "particles is known, use U-6008."
+        ),
+        "formulas_latex": [
+            r"\varphi^2 = \frac{r_s R^2}{D_e C_s}, \quad r_s = k C_s^n",
+            r"\begin{gathered} \eta = \frac{3}{\varphi^2} (\varphi \coth \varphi - 1) \; \text{(sphere)} \\ \eta = \frac{\tanh \varphi}{\varphi} \; \text{(slab)}, \quad \eta = \frac{2 I_1(\varphi)}{\varphi I_0(\varphi)} \; \text{(cylinder)} \end{gathered}",
+            r"\begin{gathered} y'' + \frac{a}{x} y' = \varphi^2 y^n, \quad y(1) = 1, \quad y'(0) = 0 \\ \eta = \frac{(a + 1) \, y'(1)}{\varphi^2} \end{gathered}",
+            r"r_v = \eta \, r_s",
+        ],
+    },
+    "mechanical/U-6007": {
+        "group": "catalyst-particles",
+        "slug": "u-6007-overall-effectiveness",
+        "featured_case": "U-6007-V1",
+        "guidance": ("Use the effective rate constant per bed volume in U-3201 with the superficial residence time."),
+        "formulas_latex": [
+            r"\eta_o = \frac{\eta}{1 + \dfrac{\eta \, k_m \rho_b}{k_c a_c}}",
+            r"y_s = \frac{\eta_o}{\eta}, \quad f_o = 1 - y_s",
+            r"k_b = \eta_o k_m \rho_b, \quad r_b = k_b C_b",
+        ],
+    },
+    "mechanical/U-6008": {
+        "group": "catalyst-particles",
+        "slug": "u-6008-weisz-prater-criterion",
+        "featured_case": "U-6008-V1",
+        "guidance": (
+            "Use this with a rate measured in the laboratory. Its strength is that the true rate constant "
+            "need not be known."
+        ),
+        "formulas_latex": [
+            r"N_{WP} = \frac{r_m \rho_p R^2}{D_e C_s}",
+            r"N_{WP} = \eta \varphi^2 = 3 (\varphi \coth \varphi - 1)",
+            r"r_t = \frac{r_m}{\eta}, \quad R_{95} = R \, \frac{\varphi_{95}}{\varphi}, \quad \eta(\varphi_{95}) = 0.95",
+        ],
+    },
+    "mechanical/U-6009": {
+        "group": "catalyst-particles",
+        "slug": "u-6009-mears-criteria",
+        "featured_case": "U-6009-V1",
+        "guidance": (
+            "Use this with the measured rate. If a number is too large, raise the flow or take smaller particles."
+        ),
+        "formulas_latex": [
+            r"N_m = \frac{r_m \rho_b R \, n}{k_c C_b} < 0.15",
+            r"N_h = \frac{|\Delta H| \, r_m \rho_b R \, E_a}{h T^2 R_g} < 0.15",
+            r"f_m = \frac{N_m}{0.15}, \quad f_h = \frac{N_h}{0.15}",
+        ],
+    },
+    "mechanical/U-6011": {
+        "group": "catalyst-particles",
+        "slug": "u-6011-particle-mass-transfer",
+        "featured_case": "U-6011-V1",
+        "guidance": (
+            "Use this for U-6007, U-6009 and U-6012. The default is meant for packed beds; for a drop or "
+            "a single particle choose single_sphere."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{u d_p}{\nu}, \quad Sc = \frac{\nu}{D_{AB}}, \quad k_c = \frac{Sh \, D_{AB}}{d_p}",
+            r"Sh = 2 + 0.6 \, Re^{1/2} Sc^{1/3}",
+            r"\frac{Sh \, \varepsilon}{(1 - \varepsilon) \gamma} = \left[ \frac{Re}{(1 - \varepsilon) \gamma} \right]^{1/2} Sc^{1/3}",
+            r"\frac{\varepsilon \, Sh}{Re \, Sc^{1/3}} = \frac{0.765}{Re^{0.82}} + \frac{0.365}{Re^{0.386}}",
+            r"a_c = \frac{6 (1 - \varepsilon) \gamma}{d_p}, \quad k_a = k_c a_c",
+        ],
+    },
+    "mechanical/U-6012": {
+        "group": "catalyst-particles",
+        "slug": "u-6012-transfer-limited-bed",
+        "featured_case": "U-6012-V1",
+        "guidance": (
+            "Compare the result with the conversion from the kinetics. The lower one counts, and if they "
+            "are close, use U-6007."
+        ),
+        "formulas_latex": [
+            r"a_c = \frac{6 (1 - \varepsilon)}{d_p}, \quad L_1 = \frac{u}{k_c a_c}",
+            r"N_t = \frac{L_r}{L_1}, \quad X = 1 - e^{-N_t}",
+        ],
+    },
+    "mechanical/U-6101": {
+        "group": "catalyst-particles",
+        "slug": "u-6101-catalyst-bed-proportions",
+        "featured_case": "U-6101-V1",
+        "guidance": (
+            "Use this after the catalyst volume is known. A wider bed has less pressure loss but a more "
+            "expensive vessel and a harder distribution of the flow."
+        ),
+        "formulas_latex": [
+            r"u = \frac{q}{3600 A}, \quad A = \frac{\pi D^2}{4}, \quad H = \frac{V_c}{A}",
+            r"\frac{\Delta p}{H} = \frac{150 \mu (1 - \varepsilon)^2 u}{\varepsilon^3 d_p^2} + \frac{1.75 (1 - \varepsilon) \rho u^2}{\varepsilon^3 d_p}",
+            r"\Delta p (D) = \Delta p_{max} \quad \text{or} \quad D = \left( \frac{4 V_c}{\pi r_h} \right)^{1/3}",
+        ],
+    },
+    "mechanical/U-8002": {
+        "group": "reaction-safety",
+        "slug": "u-8002-cooling-failure-temperature",
+        "featured_case": "U-8002-V1",
+        "guidance": (
+            "Use this first in a safety assessment. If the highest temperature lies above the "
+            "decomposition limit, change the process: dose slower, dilute, or work at another "
+            "temperature."
+        ),
+        "formulas_latex": [
+            r"\Delta t_u = \Delta t_{ad} \quad \text{or} \quad \frac{q_r}{c_p}",
+            r"t_s = t_p + \frac{x_a \, \Delta t_u}{r_m}, \quad t_f = t_s + \Delta t_d",
+            r"\Delta_m = t_m - t_s, \quad \Delta_{24} = t_{24} - t_s",
+            r"x_p = \frac{[\min(t_m, t_{24}) - t_p] \, r_m}{\Delta t_u}, \quad 0 \le x_p \le 1",
+        ],
+    },
+    "mechanical/U-8101": {
+        "group": "reaction-safety",
+        "slug": "u-8101-time-to-maximum-rate",
+        "featured_case": "U-8101-V1",
+        "guidance": (
+            "Use this with a heat release from calorimetry. Compare the limit temperature with the "
+            "highest temperature from U-8002."
+        ),
+        "formulas_latex": [
+            r"q(T) = q_0 \exp \left[ \frac{E_a}{R} \left( \frac{1}{T_0} - \frac{1}{T} \right) \right]",
+            r"\theta_m = \frac{c_p R T^2}{q \, E_a}, \quad w_0 = \frac{q}{c_p}",
+            r"\theta_m (t_w) = \theta_w",
+        ],
+    },
+    "mechanical/U-8107": {
+        "group": "reaction-safety",
+        "slug": "u-8107-time-after-cooling-loss",
+        "featured_case": "U-8107-V1",
+        "guidance": (
+            "Compare the time with what alarm, decision and emergency cooling need. If it is too short, "
+            "an automatic measure is necessary."
+        ),
+        "formulas_latex": [
+            r"q(T) = q_0 \exp \left[ \frac{E_a}{R} \left( \frac{1}{T_0} - \frac{1}{T} \right) \right]",
+            r"Q(T) = m \, q(T) + P_s - U_A (t - t_c)",
+            r"w = \frac{Q}{m c_p + C_v}",
+            r"\theta_l = \int_{t_s}^{t_l} \frac{dt}{w}",
+        ],
+    },
+    "mechanical/U-8108": {
+        "group": "reaction-safety",
+        "slug": "u-8108-emergency-quench",
+        "featured_case": "U-8108-V1",
+        "guidance": (
+            "Use this to size a quench tank. Make sure that the wanted temperature stops the reaction for "
+            "hours; U-8101 gives the time."
+        ),
+        "formulas_latex": [
+            r"t_x = \frac{(m_1 c_1 + C_v) \, t_1 + m_q c_2 t_2 + Q_r - x_v m_q r_v}{m_1 c_1 + C_v + m_q c_2}",
+            r"m_q = \frac{(m_1 c_1 + C_v)(t_1 - t_w) + Q_r}{c_2 (t_w - t_2) + x_v r_v}",
+            r"V_q = \frac{m_q}{\rho_2}, \quad V_f = \frac{m_1}{\rho_1} + (1 - x_v) V_q",
+        ],
+    },
+    "mechanical/U-9201": {
+        "group": "treatment-reactors",
+        "slug": "u-9201-scr-catalyst-volume",
+        "featured_case": "U-9201-V1",
+        "guidance": (
+            "Use this for a first size of the catalyst. Then find the cross-section and the number of "
+            "layers with U-9202."
+        ),
+        "formulas_latex": [
+            r"V_c = 2.81 \, Q_B \, f_\eta f_s f_N f_S \frac{f_t}{n_R}",
+            r"\begin{gathered} f_\eta = 0.2869 + 1.058 \, \eta_N, \quad f_s = 1.2835 - 0.0567 \, c_s \\ f_N = 0.8524 + 0.3208 \, x_N, \quad f_S = 0.9636 + 0.0455 \, S_f \end{gathered}",
+            r"f_t = 15.16 - 0.03937 \, T + 2.74 \cdot 10^{-5} \, T^2",
+            r"q_g = \frac{484 \, Q_B (460 + T)}{(460 + 700) \, n_R}",
+            r"V_a = -\frac{q \, \ln (1 - \eta_N / r_s)}{K_c a_c}",
+        ],
+    },
+    "mechanical/U-9202": {
+        "group": "treatment-reactors",
+        "slug": "u-9202-scr-reactor-size",
+        "featured_case": "U-9202-V1",
+        "guidance": (
+            "Use this after U-9201. If a layer comes out too high, take a larger number of layers through "
+            "a lower nominal height."
+        ),
+        "formulas_latex": [
+            r"A_c = \frac{q}{3600 \, w}, \quad A_R = 1.15 \, A_c, \quad b = \sqrt{A_R}",
+            r"n_l = \frac{V_c}{h_0 A_c} \; (\text{rounded}), \quad n_l \ge 2",
+            r"h_l = \frac{V_c}{n_l A_c} + 0.3048",
+            r"n_t = n_l + n_e, \quad H = n_t (c_1 + h_l) + c_2",
+        ],
+    },
+    "mechanical/U-9204": {
+        "group": "treatment-reactors",
+        "slug": "u-9204-scr-reagent-storage",
+        "featured_case": "U-9204-V1",
+        "guidance": (
+            "Use this for the injection pumps and the tank. For injection into the furnace without a "
+            "catalyst use U-9206, which needs more reagent."
+        ),
+        "formulas_latex": [
+            r"m_N = 0.0036 \, x_N Q_B \eta_N",
+            r"m_r = \frac{m_N \, r_u M_r}{46.01}",
+            r"m_s = \frac{m_r}{w_s}, \quad V_s = \frac{m_s}{\rho_s}, \quad V_t = 24 \, V_s t_s",
+        ],
+    },
+    "mechanical/U-9206": {
+        "group": "treatment-reactors",
+        "slug": "u-9206-sncr-reagent",
+        "featured_case": "U-9206-V1",
+        "guidance": (
+            "Use this for the reagent of injection into the furnace. More than about half of the NOx can "
+            "seldom be removed this way; then use a catalyst."
+        ),
+        "formulas_latex": [
+            r"r_u = \frac{(2 x_N + 0.7) \, \eta_N}{x_N}",
+            r"r_a = \frac{r_u}{s_r}, \quad \eta_r = \frac{\eta_N}{r_u}",
+            r"m_r = \frac{0.0036 \, x_N Q_B \, r_a M_r}{46.01}",
+            r"m_s = \frac{m_r}{w_s}, \quad V_s = \frac{m_s}{\rho_s}, \quad V_t = 24 \, V_s t_s",
+            r"m_N = 0.0036 \, x_N Q_B \eta_N",
+        ],
+    },
+    "mechanical/U-9207": {
+        "group": "treatment-reactors",
+        "slug": "u-9207-thermal-incinerator",
+        "featured_case": "U-9207-V1",
+        "guidance": (
+            "Use this to compare fuel use with and without heat recovery. Find the heat of the waste gas "
+            "and its share of the lower explosive limit first with U-9209."
+        ),
+        "formulas_latex": [
+            r"t_p = t_w + \eta_h (t_o - t_w), \quad t_e = t_o - (t_p - t_w)",
+            r"\frac{m_f}{m_w} = \frac{(1 + f_l) \, c_p (t_o - t_f) - c_p (t_p - t_f) - h_w}{h_f - (1 + f_l) \, c_p (t_o - t_f)}",
+            r"q_f = \frac{q_w \rho_w}{\rho_f} \, \frac{m_f}{m_w}, \quad q_o = q_w + q_f, \quad P_f = \frac{q_f \rho_f h_f}{3600}",
+            r"V = \frac{q_o \tau}{3600} \, \frac{t_o + 273.15}{298.15}",
+        ],
+    },
+    "mechanical/U-9208": {
+        "group": "treatment-reactors",
+        "slug": "u-9208-catalytic-incinerator",
+        "featured_case": "U-9208-V1",
+        "guidance": (
+            "Use this for waste gas with little organics. If the rise in the bed is too large, dilute the "
+            "gas or lower the heat recovery."
+        ),
+        "formulas_latex": [
+            r"t_p = t_w + \eta_h (t_o - t_w), \quad t_e = t_o - (t_p - t_w)",
+            r"\frac{m_f}{m_w} = \frac{(1 + f_l) \, c_p (t_o - t_f) - c_p (t_p - t_f) - h_w}{h_f - (1 + f_l) \, c_p (t_o - t_f)}",
+            r"q_f = \frac{q_w \rho_w}{\rho_f} \, \frac{m_f}{m_w}, \quad q_o = q_w + q_f, \quad P_f = \frac{q_f \rho_f h_f}{3600}",
+            r"t_b = t_f + \frac{c_p (t_p - t_f) + (m_f / m_w) \, h_f}{(1 + f_l) \, c_p (1 + m_f / m_w)}, \quad \Delta t_b = t_o - t_b",
+            r"V_c = \frac{q_o}{S_v} \cdot \frac{288.71}{298.15}",
+        ],
+    },
+    "mechanical/U-9209": {
+        "group": "treatment-reactors",
+        "slug": "u-9209-waste-gas-explosive-limit",
+        "featured_case": "U-9209-V1",
+        "guidance": ("Use this first for every incinerator. Its heat per mass is an input of U-9207 and U-9208."),
+        "formulas_latex": [
+            r"L_m = \frac{\sum x_i}{\sum x_i / L_i}, \quad f_L = \frac{\sum x_i}{L_m}",
+            r"r_d = \frac{f_L}{f_p} - 1 \ge 0, \quad q_d = r_d q_w",
+            r"H_v = \sum x_i H_i, \quad h_w = \frac{H_v}{\rho_w}, \quad \Delta t = \frac{h_w}{c_p}",
+        ],
+    },
+    "mechanical/U-9301": {
+        "group": "treatment-reactors",
+        "slug": "u-9301-disinfection-ct",
+        "featured_case": "U-9301-V1",
+        "guidance": (
+            "Use this to check a clearwell or a contact pipe. Baffles are often the cheapest way to more contact time."
+        ),
+        "formulas_latex": [
+            r"t_h = \frac{60 \sum V_i}{q}, \quad t_{10} = \frac{60 \sum \beta_i V_i}{q}",
+            r"K_a = C \, t_{10}, \quad r_K = \frac{K_a}{K_r}, \quad l_a = 3 \, r_K",
+            r"K_r = 1.059 \left( 12.006 + e^{2.46 - 0.073 t + 0.125 C + 0.389 \, \mathrm{pH}} \right), \quad t < 12.5",
+            r"K_r = 1.083 \left( -2.261 + e^{2.69 - 0.065 t + 0.111 C + 0.361 \, \mathrm{pH}} \right), \quad t \ge 12.5",
         ],
     },
 }

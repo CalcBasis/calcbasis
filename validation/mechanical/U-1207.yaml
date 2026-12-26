@@ -1,0 +1,124 @@
+calculation: mechanical/U-1207
+cases:
+- id: U-1207-V1
+  title: High temperature shift behind a reformer
+  kind: cross_check
+  source: Quadratic equation for the extent in the enthalpy balance; Heat capacity integrated numerically from 298.15 K,
+    started from the enthalpy of formation and the entropy of table B1.
+  inputs:
+    carbon_monoxide: 10.0 kmol/h
+    steam: 40.0 kmol/h
+    carbon_dioxide: 8.0 kmol/h
+    hydrogen: 60.0 kmol/h
+    nitrogen: 2.0 kmol/h
+    methane: 1.0 kmol/h
+    inlet_temperature: 350 degC
+  expect:
+    no_warnings: true
+    results:
+      outlet_temperature:
+        value: 416.052212
+        unit: degC
+        rel_tol: 1.0e-05
+      conversion:
+        value: 0.705666753
+        unit: '1'
+        rel_tol: 0.0001
+      co_dry:
+        value: 0.0334254356
+        unit: '1'
+        rel_tol: 0.0001
+      hydrogen_out:
+        value: 67.0566675
+        unit: kmol/h
+        rel_tol: 1.0e-05
+      steam_out:
+        value: 32.9433325
+        unit: kmol/h
+        rel_tol: 1.0e-05
+      equilibrium_constant:
+        value: 10.4127149
+        unit: '1'
+        rel_tol: 0.0002
+- id: U-1207-V2
+  title: Low temperature shift at constant temperature, 15 K approach
+  kind: cross_check
+  source: Equilibrium of 235 °C; heat from the enthalpies at 220 °C.
+  inputs:
+    carbon_monoxide: 10.0 kmol/h
+    steam: 40.0 kmol/h
+    carbon_dioxide: 8.0 kmol/h
+    hydrogen: 60.0 kmol/h
+    nitrogen: 2.0 kmol/h
+    methane: 1.0 kmol/h
+    inlet_temperature: 220 degC
+    mode: isothermal
+    approach: 15 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      outlet_temperature:
+        value: 220.0
+        unit: degC
+        rel_tol: 1.0e-06
+      conversion:
+        value: 0.965487253
+        unit: '1'
+        rel_tol: 1.0e-05
+      heat_removed:
+        value: 106.941841
+        unit: kW
+        rel_tol: 1.0e-05
+- id: U-1207-P1
+  title: Reverse shift
+  kind: cross_check
+  source: 'Much CO2 and H2: CO is formed and the gas cools.'
+  inputs:
+    carbon_monoxide: 1.0 kmol/h
+    steam: 1.0 kmol/h
+    carbon_dioxide: 10.0 kmol/h
+    hydrogen: 10.0 kmol/h
+    inlet_temperature: 500 degC
+  expect:
+    warnings:
+    - runs_backwards
+    results:
+      conversion:
+        value: -1.69632398
+        unit: '1'
+        rel_tol: 0.0001
+      outlet_temperature:
+        value: 425.920572
+        unit: degC
+        rel_tol: 1.0e-05
+- id: U-1207-B1
+  title: Endless steam
+  kind: boundary
+  source: All carbon monoxide reacts and the temperature hardly moves.
+  inputs:
+    carbon_monoxide: 1.0 kmol/h
+    steam: 100000.0 kmol/h
+    inlet_temperature: 300 degC
+  expect:
+    results:
+      conversion:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      outlet_temperature:
+        value: 300.0
+        unit: degC
+        rel_tol: 0.0001
+      steam_ratio:
+        value: 100000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1207-R1
+  title: No steam
+  kind: reject
+  source: The reaction needs it.
+  inputs:
+    carbon_monoxide: 1 kmol/h
+    steam: 0 kmol/h
+    inlet_temperature: 300 degC
+  expect_error: invalid_value

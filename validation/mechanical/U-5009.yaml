@@ -1,0 +1,118 @@
+calculation: mechanical/U-5009
+cases:
+- id: U-5009-V1
+  title: Cold feed and growing area
+  kind: hand_calculation
+  source: 1500 − 1500·2·40/1000 = 1380 MJ over 120 kW; with growing area ·ln(5/3)/(2/3).
+  inputs:
+    reaction_enthalpy: -150 kJ/mol
+    dosed: 10 kmol
+    temperature: 60 degC
+    coolant_temperature: 10 degC
+    heat_transfer: 400 W/(m**2*K)
+    area_start: 6 m**2
+    dosed_mass: 1500 kg
+    feed_specific_heat: 2 kJ/(kg*K)
+    feed_temperature: 20 degC
+    area_end: 10 m**2
+  expect:
+    no_warnings: true
+    results:
+      heat_total:
+        value: 1380.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      heat_feed:
+        value: 120.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      cooling_start:
+        value: 120.0
+        unit: kW
+        rel_tol: 1.0e-06
+      cooling_end:
+        value: 200.0
+        unit: kW
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 3.19444444
+        unit: h
+        rel_tol: 1.0e-06
+      dosing_rate:
+        value: 3.13043478
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      time_growing:
+        value: 2.44770611
+        unit: h
+        rel_tol: 1.0e-06
+- id: U-5009-V2
+  title: 30 % of the cooling in reserve
+  kind: hand_calculation
+  source: 1500 MJ over 84 kW.
+  inputs:
+    reaction_enthalpy: -150 kJ/mol
+    dosed: 10 kmol
+    temperature: 60 degC
+    coolant_temperature: 10 degC
+    heat_transfer: 400 W/(m**2*K)
+    area_start: 6 m**2
+    reserve: 0.3
+  expect:
+    no_warnings: true
+    results:
+      cooling_start:
+        value: 84.0
+        unit: kW
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 4.96031746
+        unit: h
+        rel_tol: 1.0e-06
+- id: U-5009-B1
+  title: Area that stays the same
+  kind: boundary
+  source: Both times are equal.
+  inputs:
+    reaction_enthalpy: -150 kJ/mol
+    dosed: 10 kmol
+    temperature: 60 degC
+    coolant_temperature: 10 degC
+    heat_transfer: 400 W/(m**2*K)
+    area_start: 6 m**2
+    area_end: 6 m**2
+  expect:
+    results:
+      time_constant:
+        value: 3.47222222
+        unit: h
+        rel_tol: 1.0e-06
+      time_growing:
+        value: 3.47222222
+        unit: h
+        rel_tol: 1.0e-06
+- id: U-5009-R1
+  title: Coolant as warm as the reactor
+  kind: reject
+  source: No cooling.
+  inputs:
+    reaction_enthalpy: -150 kJ/mol
+    dosed: 10 kmol
+    temperature: 60 degC
+    coolant_temperature: 60 degC
+    heat_transfer: 400 W/(m**2*K)
+    area_start: 6 m**2
+  expect_error: out_of_scope
+- id: U-5009-R2
+  title: Feed mass without its temperature
+  kind: reject
+  source: Three values belong together.
+  inputs:
+    reaction_enthalpy: -150 kJ/mol
+    dosed: 10 kmol
+    temperature: 60 degC
+    coolant_temperature: 10 degC
+    heat_transfer: 400 W/(m**2*K)
+    area_start: 6 m**2
+    dosed_mass: 1500 kg
+  expect_error: missing_input

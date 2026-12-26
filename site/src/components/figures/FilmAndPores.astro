@@ -1,0 +1,13 @@
+---
+/** Concentration from the fluid through a film to the surface of a particle and on into the pores. Slots: cb, ys, kc, eta, rb. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="A part of the concentration is lost in the film, another part in the pores.">
+  <Defs />
+
+  <rect x="250" y="30" width="180" height="170" fill="#ecd9b8" /><rect x="170" y="30" width="80" height="170" fill="#e6f0f5" /><path d="M250 30 V200" stroke="#14232b" stroke-width="2" /><path d="M170 30 V200" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" fill="none" /><path d="M40 64 H170 L250 108 C290 150 330 172 430 180" stroke="#b93a0a" stroke-width="2.5" fill="none" /><circle cx="250.0" cy="108.0" r="5" fill="#14232b" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="40" y1="204" x2="430" y2="204"  /></g>
+  <g class="sym"><Sym s={l.cb} x={70} y={54} anchor="middle" /><Sym s={l.ys} x={262} y={106} /><Sym s={l.kc} x={210} y={190} anchor="middle" /><Sym s={l.eta} x={380} y={150} anchor="middle" /><Sym s={l.rb} x={340} y={56} anchor="middle" /></g><g class="note"><text x="105" y="222" text-anchor="middle">fluid</text><text x="210" y="222" text-anchor="middle">film</text><text x="340" y="222" text-anchor="middle">particle</text></g>
+</svg>

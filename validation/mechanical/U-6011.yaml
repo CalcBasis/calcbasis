@@ -1,0 +1,151 @@
+calculation: mechanical/U-6011
+cases:
+- id: U-6011-V1
+  title: Hydrazine in a thruster bed
+  kind: published
+  source: 'Elements of Chemical Reaction Engineering, example 11-3: 15 m/s, particles 3.61 mm, 4.5e-4 m²/s, void fraction
+    0.3, shape factor 1.2 at 750 K give k_c = 3.52 m/s (Sh′ = 13.05).'
+  inputs:
+    diameter: 3.61 mm
+    velocity: 15 m/s
+    viscosity: 450 mm**2/s
+    diffusivity: 3.47 cm**2/s
+    void_fraction: 0.3
+    shape_factor: 1.2
+    arrangement: bed_thoenes_kramers
+  expect:
+    no_warnings: true
+    results:
+      transfer_coefficient:
+        value: 3.52
+        unit: m/s
+        rel_tol: 0.01
+      sherwood:
+        value: 36.54
+        unit: '1'
+        rel_tol: 0.01
+      outer_surface:
+        value: 1396.12188
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+- id: U-6011-V2
+  title: Single sphere in air
+  kind: hand_calculation
+  source: Re = 20, Sc = 0.75; Sh = 2 + 0.6·√20·0.75^(1/3).
+  inputs:
+    arrangement: single_sphere
+    diameter: 3 mm
+    velocity: 0.1 m/s
+    viscosity: 15 mm**2/s
+    diffusivity: 0.2 cm**2/s
+  expect:
+    no_warnings: true
+    results:
+      reynolds:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      schmidt:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      sherwood:
+        value: 4.4379231
+        unit: '1'
+        rel_tol: 1.0e-06
+      transfer_coefficient:
+        value: 0.029586154
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: U-6011-V3
+  title: Bed in air by Dwivedi and Upadhyay
+  kind: hand_calculation
+  source: Re = 133.3; ε·J = 0.765/Re^0.82 + 0.365/Re^0.386.
+  inputs:
+    diameter: 4 mm
+    velocity: 0.5 m/s
+    viscosity: 15 mm**2/s
+    diffusivity: 0.2 cm**2/s
+    void_fraction: 0.4
+  expect:
+    no_warnings: true
+    results:
+      sherwood:
+        value: 20.9146366
+        unit: '1'
+        rel_tol: 1.0e-06
+      transfer_coefficient:
+        value: 0.104573183
+        unit: m/s
+        rel_tol: 1.0e-06
+      outer_surface:
+        value: 900.0
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+      volumetric:
+        value: 94.1158646
+        unit: 1/s
+        rel_tol: 1.0e-06
+- id: U-6011-B1
+  title: Bed at the lowest Reynolds number of the correlation
+  kind: boundary
+  source: Re/(1 − ε) = 40.
+  inputs:
+    arrangement: bed_thoenes_kramers
+    diameter: 4 mm
+    velocity: 0.12 m/s
+    viscosity: 20 mm**2/s
+    diffusivity: 0.2 cm**2/s
+    void_fraction: 0.4
+  expect:
+    results:
+      reynolds:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sherwood:
+        value: 9.48683298
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6011-B2
+  title: Slow gas in a bed
+  kind: boundary
+  source: 'Re = 1 is below 10: warned.'
+  inputs:
+    diameter: 1 mm
+    velocity: 0.015 m/s
+    viscosity: 15 mm**2/s
+    diffusivity: 0.2 cm**2/s
+    void_fraction: 0.4
+  expect:
+    warnings:
+    - out_of_range
+    results:
+      sherwood:
+        value: 2.56668284
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6011-R1
+  title: Void fraction of 0.6
+  kind: reject
+  source: Thoenes and Kramers end at 0.5.
+  inputs:
+    diameter: 3.61 mm
+    velocity: 15 m/s
+    viscosity: 450 mm**2/s
+    diffusivity: 3.47 cm**2/s
+    void_fraction: 0.6
+    shape_factor: 1.2
+    arrangement: bed_thoenes_kramers
+  expect_error: out_of_scope
+- id: U-6011-R2
+  title: Bed without void fraction
+  kind: reject
+  source: It is needed.
+  inputs:
+    diameter: 3.61 mm
+    velocity: 15 m/s
+    viscosity: 450 mm**2/s
+    diffusivity: 3.47 cm**2/s
+    shape_factor: 1.2
+  expect_error: missing_input

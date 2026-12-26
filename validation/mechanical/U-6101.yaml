@@ -1,0 +1,178 @@
+calculation: mechanical/U-6101
+cases:
+- id: U-6101-V1
+  title: Bed for 20 kPa
+  kind: cross_check
+  source: Diameter found with scipy.
+  inputs:
+    volume: 10 m**3
+    flow: 7200 m**3/h
+    particle_diameter: 4 mm
+    density: 5 kg/m**3
+    viscosity: 0.02 mPa*s
+    max_pressure_loss: 20 kPa
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 2.12619942
+        unit: m
+        rel_tol: 1.0e-06
+      height:
+        value: 2.81645053
+        unit: m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.32464081
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.563290105
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 20.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 531.549856
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_particles:
+        value: 704.112632
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6101-V2
+  title: Height twice the diameter
+  kind: hand_calculation
+  source: D³ = 4·10/(2π).
+  inputs:
+    volume: 10 m**3
+    flow: 7200 m**3/h
+    particle_diameter: 4 mm
+    density: 5 kg/m**3
+    viscosity: 0.02 mPa*s
+    height_ratio: 2
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 1.85336109
+        unit: m
+        rel_tol: 1.0e-06
+      height:
+        value: 3.70672218
+        unit: m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.741344436
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 44.6764094
+        unit: kPa
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 463.340272
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_particles:
+        value: 926.680545
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6101-V3
+  title: Given diameter of 2 m
+  kind: hand_calculation
+  source: A = 3.1416 m², u = 0.6366 m/s, H = 3.183 m.
+  inputs:
+    volume: 10 m**3
+    flow: 7200 m**3/h
+    particle_diameter: 4 mm
+    density: 5 kg/m**3
+    viscosity: 0.02 mPa*s
+    bed_diameter: 2 m
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      height:
+        value: 3.18309886
+        unit: m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.59154943
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.636619772
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 28.5935806
+        unit: kPa
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 500.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_particles:
+        value: 795.774715
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6101-V4
+  title: Same bed as in mechanical/S-6301
+  kind: cross_check
+  source: The pressure loss of the other calculation.
+  inputs:
+    volume: 10 m**3
+    flow: 7200 m**3/h
+    particle_diameter: 4 mm
+    density: 5 kg/m**3
+    viscosity: 0.02 mPa*s
+    bed_diameter: 2 m
+  expect:
+    no_warnings: true
+    results:
+      pressure_loss:
+        value: 28.5935806
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: U-6101-B1
+  title: Height equal to the diameter
+  kind: boundary
+  source: Ratio 1.
+  inputs:
+    volume: 10 m**3
+    flow: 7200 m**3/h
+    particle_diameter: 4 mm
+    density: 5 kg/m**3
+    viscosity: 0.02 mPa*s
+    height_ratio: 1
+  expect:
+    results:
+      ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter:
+        value: 2.33508865
+        unit: m
+        rel_tol: 1.0e-06
+- id: U-6101-R1
+  title: Nothing to size with
+  kind: reject
+  source: One of three is needed.
+  inputs:
+    volume: 10 m**3
+    flow: 7200 m**3/h
+    particle_diameter: 4 mm
+    density: 5 kg/m**3
+    viscosity: 0.02 mPa*s
+  expect_error: missing_input

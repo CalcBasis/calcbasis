@@ -1,0 +1,13 @@
+---
+/** Plan of a basin with baffles that make the water flow back and forth. Slots: q, V, b, C, t10. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="Baffles stop the water from taking a short cut.">
+  <Defs />
+
+  <rect x="80" y="40" width="300" height="150" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M155 40 V150 M230 190 V80 M305 40 V150" stroke="#14232b" stroke-width="2" /><path d="M20 62 H100 Q118 62 118 90 V150 Q118 170 156 170 T192 140 V90 Q192 62 230 62 T268 90 V140 Q268 170 305 170 T342 140 V90 Q342 62 360 62 H440" stroke="#2f6f8f" stroke-width="2" fill="none" marker-end="url(#ah)" />
+  <g class="sym"><Sym s={l.q} x={44} y={52} anchor="middle" /><Sym s={l.V} x={230} y={214} anchor="middle" /><Sym s={l.C} x={416} y={52} anchor="middle" /><Sym s={l.b} x={420} y={122} anchor="middle" /><Sym s={l.t10} x={104} y={134} anchor="middle" /></g><g class="note"><text x="14" y="84" text-anchor="start">chlorine</text><text x="446" y="84" text-anchor="end">residual</text></g>
+</svg>

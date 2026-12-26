@@ -1,0 +1,13 @@
+---
+/** Enthalpy of the reactants and of the products as two levels. The step is the heat of reaction. Slots: h, q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="The products lie lower than the reactants, and the difference leaves as heat.">
+  <Defs />
+
+  <path d="M60 26 V206 H436" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M80 64 H210" stroke="#2f6f8f" stroke-width="5" /><path d="M260 164 H420" stroke="#5b8c3e" stroke-width="5" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="214" y1="64" x2="300" y2="64" stroke-dasharray="4 4" /><line x1="236" y1="68" x2="236" y2="160" marker-end="url(#ah)" /><line x1="214" y1="164" x2="256" y2="164" stroke-dasharray="4 4" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="340" y1="150" x2="340" y2="96" marker-end="url(#af)" /><line x1="364" y1="150" x2="364" y2="96" marker-end="url(#af)" /><line x1="388" y1="150" x2="388" y2="96" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.h} x={228} y={120} anchor="end" /><Sym s={l.q} x={364} y={84} anchor="middle" /></g><g class="note"><text x="68" y="24" text-anchor="start">enthalpy</text><text x="145" y="52" text-anchor="middle">reactants</text><text x="340" y="186" text-anchor="middle">products</text></g>
+</svg>

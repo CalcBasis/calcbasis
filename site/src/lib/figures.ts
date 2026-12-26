@@ -50,6 +50,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'gas-heat-curve' | 'enthalpy-levels' | 'kirchhoff-square' | 'insulated-reactor' | 'rise-bar' | 'vant-hoff-line' | 'gibbs-valley' | 'adiabatic-equilibrium' | 'shift-bed' | 'rate-units' | 'rate-order-line' | 'integral-line' | 'surface-sites' | 'activity-decay' | 'competing-paths' | 'jacketed-tank' | 'insulated-tank' | 'heat-curves' | 'hot-batch' | 'dosed-cooling' | 'reflux-condenser' | 'scale-up-vessels' | 'hot-tube' | 'bed-staircase'
   | 'reactor-balance' | 'limiting-bars' | 'mole-change' | 'reactor-loop' | 'yield-chain' | 'arrhenius-hill' | 'arrhenius-plot' | 'decay-halves' | 'two-way-rates' | 'catalyst-hours' | 'batch-reactor' | 'semi-batch-dosing' | 'series-reaction' | 'stirred-flow' | 'stirred-row' | 'plug-flow-tube' | 'swelling-flow' | 'inverse-rate' | 'rate-table' | 'tube-bundle-reactor' | 'pressure-bed' | 'tracer-pulse' | 'tracer-step' | 'ideal-ages' | 'tank-model' | 'axial-spread' | 'taylor-tube'
   | 'seated-person' | 'globe-thermometer' | 'draught-desk' | 'comfort-band' | 'supply-line' | 'coil-bypass' | 'air-handling-unit' | 'cooling-tower' | 'enthalpy-lines'
   | 'pipes-in-box' | 'thaw-zone' | 'board-above-pipe' | 'loop-against-frost'
@@ -6905,6 +6906,246 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'taylor-tube', title: 'Laminar flow and diffusion',
     labels: { u: 'u', d: 'd', Dm: 'D_m', Da: 'D_a', L: 'L' },
     caption: 'Slow diffusion makes the spread larger, not smaller.',
+  },
+  'mechanical/U-1101': {
+    figure: 'gas-heat-curve', title: 'Heat capacity and enthalpy of a gas',
+    labels: { cp: 'C_p', H: 'H_s', t: 't' },
+    caption: 'The enthalpy rise counts from 25 °C.',
+  },
+  'mechanical/U-1102': {
+    figure: 'enthalpy-levels', title: 'Step between reactants and products',
+    labels: { h: 'Δ H', q: 'Q' },
+    caption: 'A negative value means that the reaction gives off heat.',
+  },
+  'mechanical/U-1103': {
+    figure: 'kirchhoff-square', title: 'Two ways from reactants to products',
+    labels: { h: 'Δ H', hr: 'Δ H_R', t: 't', tr: 't_R', cp: 'Δ C_p' },
+    caption: 'The change of the heat capacity shifts the heat of reaction.',
+  },
+  'mechanical/U-1105': {
+    figure: 'insulated-reactor', title: 'Insulated reactor for a gas',
+    labels: { t0: 't_0', X: 'X', t1: 't_1', dt: 'Δ t', F: 'F_t', Q: 'Q_c' },
+    caption: 'Inert gas in the feed lowers the outlet temperature.',
+  },
+  'mechanical/U-1106': {
+    figure: 'rise-bar', title: 'Temperature if all the heat stays inside',
+    labels: { t0: 't_0', dt: 'Δ t', t1: 't_1', tg: 't_g', m: 'Δ t_g', c0: 'C_A0' },
+    caption: 'Dilution lowers the rise in proportion.',
+  },
+  'mechanical/U-1201': {
+    figure: 'vant-hoff-line', title: 'Equilibrium constant and temperature',
+    labels: { K1: 'K_p', t1: 't', h: 'Δ H' },
+    caption: 'The slope of the line is the heat of reaction.',
+  },
+  'mechanical/U-1202': {
+    figure: 'vant-hoff-line', title: 'From one temperature to another',
+    labels: { K1: 'K_R', K2: 'K_T', t1: 't_R', t2: 't', h: 'Δ H' },
+    caption: 'The slope of the line is the heat of reaction.',
+  },
+  'mechanical/U-1203': {
+    figure: 'gibbs-valley', title: 'Where a gas reaction stops',
+    labels: { X: 'X_e', K: 'K_p', Q: 'Q_0', p: 'p' },
+    caption: 'Pressure and inert gas move the lowest point.',
+  },
+  'mechanical/U-1204': {
+    figure: 'gibbs-valley', title: 'Where a reaction in a liquid stops',
+    labels: { X: 'X_e', K: 'K_c', Q: 'Q_0' },
+    caption: 'An excess of one reactant moves the lowest point to the right.',
+  },
+  'mechanical/U-1205': {
+    figure: 'adiabatic-equilibrium', title: 'End point of an insulated reactor',
+    labels: { t0: 't_0', te: 't_e', X: 'X_e', Xi: 'X_i', dt: 'Δ t' },
+    caption: 'Drawn for a reaction that gives off heat.',
+  },
+  'mechanical/U-1207': {
+    figure: 'shift-bed', title: 'Water-gas shift reactor',
+    labels: { co: 'F_CO', w: 'F_w', t0: 't_0', X: 'X', t1: 't_1', h: 'F_H1', y: 'y_CO', Q: 'Q' },
+    caption: 'A low outlet temperature leaves less carbon monoxide.',
+  },
+  'mechanical/U-2003': {
+    figure: 'rate-units', title: 'One rate constant in two units',
+    labels: { ka: 'k_a', f: 'f_k', kb: 'k_b', t: 't', rb: 'ρ_b', n: 'n' },
+    caption: 'The factor depends on the order.',
+  },
+  'mechanical/U-2101': {
+    figure: 'rate-order-line', title: 'Order from measured rates',
+    labels: { n: 'n', k: 'k', r2: 'r_2' },
+    caption: 'Rates that span a wide range of concentrations fix the slope best.',
+  },
+  'mechanical/U-2102': {
+    figure: 'integral-line', title: 'Order from a concentration against time',
+    labels: { k: 'C_f', n: 'k', r2: 'r_2' },
+    caption: 'Drawn for second order. A bend shows that the order is wrong.',
+  },
+  'mechanical/U-2201': {
+    figure: 'surface-sites', title: 'Reaction on a catalyst surface',
+    labels: { pa: 'p_A', pb: 'p_B', ta: 'θ_A', tb: 'θ_B', tv: 'θ_v', r: 'r_A' },
+    caption: 'The coverages and the free share add up to one.',
+  },
+  'mechanical/U-2202': {
+    figure: 'activity-decay', title: 'Activity over the time on stream',
+    labels: { a: 'a', t: 't', m: 'a_m', k: 'k_d' },
+    caption: 'The dashed line is the mean activity up to that time.',
+  },
+  'mechanical/U-3304': {
+    figure: 'competing-paths', title: 'Two reactions of the same reactant',
+    labels: { ca: 'C_A0', cb: 'C_B0', kd: 'k_D', ku: 'k_U', s: 'S_0', y: 'Y_P' },
+    caption: 'The reaction with the higher order gains from a high concentration.',
+  },
+  'mechanical/U-5001': {
+    figure: 'jacketed-tank', title: 'Heat balance of a cooled reactor',
+    labels: { Qr: 'Q_r', Q: 'Q', t: 't', tc: 't_c', A: 'A_h', t0: 't_0', Qf: 'Q_f', U: 'U' },
+    caption: 'Cold feed takes up a part of the heat.',
+  },
+  'mechanical/U-5002': {
+    figure: 'insulated-tank', title: 'Insulated stirred tank',
+    labels: { t0: 't_0', c0: 'C_A0', q: 'q', V: 'V', X: 'X', t: 't', dt: 'Δ t_ad' },
+    caption: 'The whole tank works at the outlet temperature.',
+  },
+  'mechanical/U-5003': {
+    figure: 'jacketed-tank', title: 'Cooled stirred tank',
+    labels: { Qr: 'Q_r', Q: 'Q', t: 't', tc: 't_c', A: 'A_h', t0: 't_0', c0: 'C_A0', U: 'U', V: 'V', X: 'X' },
+    caption: 'The area must carry away what the feed does not take up.',
+  },
+  'mechanical/U-5004': {
+    figure: 'heat-curves', title: 'Heat released and heat removed',
+    labels: { t1: 't_1', t2: 't_2', t3: 't_3' },
+    caption: 'A warmer feed moves the straight line to the right until the lower crossing disappears.',
+  },
+  'mechanical/U-5006': {
+    figure: 'hot-batch', title: 'Insulated batch',
+    labels: { t0: 't_0', dt: 'Δ t_ad', tm: 't_m', th: 'θ', w: 'w_m' },
+    caption: 'The marked point is where the temperature rises fastest.',
+  },
+  'mechanical/U-5009': {
+    figure: 'dosed-cooling', title: 'Dosing at the pace of the cooling',
+    labels: { F: 'F_D', tf: 't_f', A1: 'A_1', A2: 'A_2', Q1: 'Q_1', Q2: 'Q_2', t: 't', tc: 't_c' },
+    caption: 'Dosing that follows the growing area is faster than a constant rate.',
+  },
+  'mechanical/U-5011': {
+    figure: 'reflux-condenser', title: 'Boiling under reflux',
+    labels: { Qr: 'Q_r', mv: 'm_v', d: 'd_r', D: 'D_v', w: 'w_r', Qc: 'Q_c', t1: 't_w1', t2: 't_w2', tb: 't_b' },
+    caption: 'The riser must be wide enough for vapour and returning liquid.',
+  },
+  'mechanical/U-5012': {
+    figure: 'scale-up-vessels', title: 'Small and large vessel',
+    labels: { V1: 'V_1', V2: 'V_2', a1: 'a_1', a2: 'a_2', q1: 'q_1', q2: 'q_2' },
+    caption: 'A cooling coil makes up for the missing wall.',
+  },
+  'mechanical/U-5101': {
+    figure: 'hot-tube', title: 'Insulated tube or fixed bed',
+    labels: { t0: 't_0', c0: 'C_A0', q: 'q', V: 'V', X: 'X', t: 't', dt: 'Δ t_ad' },
+    caption: 'Drawn for a reaction that gives off heat.',
+  },
+  'mechanical/U-5103': {
+    figure: 'bed-staircase', title: 'Beds with cooling in between',
+    labels: { t0: 't_0', tz: 't_z', X1: 'X_1', X2: 'X_2', X: 'X' },
+    caption: 'Drawn for a reaction that gives off heat.',
+  },
+  'mechanical/U-6001': {
+    figure: 'pore-path', title: 'Winding pore in a catalyst particle',
+    labels: { De: 'D_e', r: 'r_p', tau: 'τ_p', eps: 'ε_p' },
+    caption: 'In narrow pores the molecules hit the wall more often than each other.',
+  },
+  'mechanical/U-6002': {
+    figure: 'diffusivity-curve', title: 'Diffusivity and temperature',
+    labels: { D1: 'D_1', D2: 'D_2', t1: 't_1', t2: 't_2' },
+    caption: 'Drawn for a gas at constant pressure.',
+  },
+  'mechanical/U-6003': {
+    figure: 'pellet-profile', title: 'Concentration inside a particle',
+    labels: { cs: 'C_s', yc: 'y_c', R: 'R', eta: 'η' },
+    caption: 'A large modulus means a steep curve and an idle core.',
+  },
+  'mechanical/U-6007': {
+    figure: 'film-and-pores', title: 'Film and pores in a row',
+    labels: { cb: 'C_b', ys: 'y_s', kc: 'k_c', eta: 'η', rb: 'ρ_b' },
+    caption: 'Both resistances together give the overall factor.',
+  },
+  'mechanical/U-6008': {
+    figure: 'pellet-profile', title: 'Is the inside of the particle at work',
+    labels: { cs: 'C_s', R: 'R', eta: 'η', r: 'r_m' },
+    caption: 'The measured rate already contains the effect of the diffusion.',
+  },
+  'mechanical/U-6009': {
+    figure: 'film-drops', title: 'Transfer through the film',
+    labels: { k: 'k_c', c: 'C_b', h: 'h', t: 't', R: 'R', dH: 'Δ H' },
+    caption: 'Drawn for a reaction that gives off heat.',
+  },
+  'mechanical/U-6011': {
+    figure: 'flow-past-particles', title: 'Flow between the particles',
+    labels: { u: 'u', d: 'd_p', k: 'k_c', e: 'ε', a: 'a_c' },
+    caption: 'The transfer coefficient grows with the velocity.',
+  },
+  'mechanical/U-6012': {
+    figure: 'transfer-bed-curve', title: 'Conversion along the bed',
+    labels: { u: 'u', X: 'X', L: 'L_r', L1: 'L_1', k: 'k_c' },
+    caption: 'After one transfer unit 63 % has reacted.',
+  },
+  'mechanical/U-6101': {
+    figure: 'bed-proportions', title: 'Diameter and height of the bed',
+    labels: { D: 'D', H: 'H', u: 'u', p: 'Δ p' },
+    caption: 'Half the diameter means four times the height.',
+  },
+  'mechanical/U-8002': {
+    figure: 'cooling-failure-curve', title: 'Temperature after loss of cooling',
+    labels: { tp: 't_p', ts: 't_s', tf: 't_f', tm: 't_m', t24: 't_24', d: 'Δ t_s' },
+    caption: 'The highest temperature has to stay below both limits.',
+  },
+  'mechanical/U-8101': {
+    figure: 'runaway-time', title: 'Self-heating up to the maximum rate',
+    labels: { t: 't', q: 'q', w: 'w_0', th: 'θ_m' },
+    caption: 'Most of the time passes near the start temperature.',
+  },
+  'mechanical/U-8107': {
+    figure: 'warming-to-limit', title: 'Time to the limit temperature',
+    labels: { ts: 't_s', tl: 't_l', th: 'θ_l', w: 'w_0' },
+    caption: 'The dashed line is the rise at the start.',
+  },
+  'mechanical/U-8108': {
+    figure: 'quench-pour', title: 'Cold liquid into a hot vessel',
+    labels: { m2: 'm_q', t2: 't_2', t1: 't_1', tx: 't_x', V: 'V_f' },
+    caption: 'The vessel must have room for the cold liquid.',
+  },
+  'mechanical/U-9201': {
+    figure: 'catalyst-layers', title: 'Catalyst in the flue gas',
+    labels: { x: 'x_N', q: 'q', t: 't', V: 'V_c', eta: 'η_N', s: 'c_s' },
+    caption: 'A small part of the ammonia slips through.',
+  },
+  'mechanical/U-9202': {
+    figure: 'reactor-tower', title: 'Layers in the reactor',
+    labels: { w: 'w', hl: 'h_l', H: 'H', b: 'b', ne: 'n_e', nl: 'n_l' },
+    caption: 'The space between the layers is needed for cleaning and loading.',
+  },
+  'mechanical/U-9204': {
+    figure: 'reagent-tank', title: 'Reagent from the tank to the duct',
+    labels: { Vt: 'V_t', Vs: 'V_s', ms: 'm_s', x: 'x_N', eta: 'η_N' },
+    caption: 'The pump doses after the nitrogen oxides in the gas.',
+  },
+  'mechanical/U-9206': {
+    figure: 'furnace-injection', title: 'Injection into the furnace',
+    labels: { ms: 'm_s', r: 'r_u', x: 'x_N', eta: 'η_N' },
+    caption: 'Only a part of the reagent reacts with the nitrogen oxides.',
+  },
+  'mechanical/U-9207': {
+    figure: 'incinerator-recuperator', title: 'Incinerator with heat recovery',
+    labels: { tw: 't_w', tp: 't_p', to: 't_o', te: 't_e', qf: 'q_f', V: 'V' },
+    caption: 'Left the heat exchanger, right the combustion chamber.',
+  },
+  'mechanical/U-9208': {
+    figure: 'catalytic-incinerator', title: 'Catalytic incinerator with heat recovery',
+    labels: { tw: 't_w', tp: 't_p', to: 't_o', te: 't_e', qf: 'q_f', V: 'V_c', tb: 't_b' },
+    caption: 'The burner only warms the gas; the organics burn in the bed.',
+  },
+  'mechanical/U-9209': {
+    figure: 'explosive-share', title: 'Distance to the explosive limit',
+    labels: { fL: 'f_L', fp: 'f_p', Lm: 'L_m' },
+    caption: 'Air added to the gas moves it to the left.',
+  },
+  'mechanical/U-9301': {
+    figure: 'baffled-basin', title: 'Contact basin with baffles',
+    labels: { q: 'q', V: 't_h', b: 'K_a', C: 'C', t10: 't_10' },
+    caption: 'The baffling factor tells how much of the volume counts.',
   },
   'mechanical/V-1002': {
     figure: 'vessel-level', title: 'Liquid column above a component',
