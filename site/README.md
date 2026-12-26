@@ -32,6 +32,12 @@ Each calculation page also answers at its short id, for example `/calculations/m
 
 After a deploy, `scripts/indexnow.mjs` sends the added, updated and removed pages to [IndexNow](https://www.indexnow.org), which passes them to Bing, Yandex and other engines, but not Google. It compares the sitemap from before the deploy with the new one. `public/<key>.txt` proves that the site is ours; the key is public by design. To change it, rename the file, edit its content and `KEY` in the script. A failure shows a warning on the run and does not fail the deploy.
 
+## Page size and dates
+
+Googlebot reads only the first 2 MB of an HTML page. `/calculations/` and `/calculations/mechanical/` therefore list areas and groups, the group pages list the calculations, and the changelog has a page per day. `scripts/check-site.mjs` fails the build when a page is over 1.5 MB.
+
+`lastmod` in the sitemap comes from the change history in `catalog.json`: a calculation page has the date of its newest entry, a group page the newest date in the group.
+
 ## Content rules
 
 - Say what exists today. Mark anything planned as planned, and mark example output as illustrative.

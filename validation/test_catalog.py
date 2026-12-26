@@ -18,7 +18,6 @@ def _built():
         cases=validation.load_cases(ROOT / "validation"),
         cases_root=ROOT,
         presentation=calcbasis_mechanical.CATALOG_PRESENTATION,
-        planned_source=Path(calcbasis_mechanical.planned.__file__),
         changes=calcbasis_mechanical.CATALOG_CHANGES,
     )
 
@@ -36,8 +35,7 @@ def test_committed_catalog_is_up_to_date():
     built = _catalog()
     lock = catalog.finish(built)
     on_disk = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
-    # "updated" comes from git history, not from the code, so it is not compared.
-    assert catalog.without_dates(on_disk) == catalog.without_dates(built), f"Run: {REGENERATE}"
+    assert on_disk == built, f"Run: {REGENERATE}"
     assert (ROOT / "CATALOG.md").read_text(encoding="utf-8") == catalog.render_markdown(built), f"Run: {REGENERATE}"
     assert json.loads((ROOT / "catalog.lock.json").read_text(encoding="utf-8")) == lock, (
         f"A calculation's definition changed. Bump its version and add a CATALOG_CHANGES entry, then run: {REGENERATE}"
@@ -53,6 +51,12 @@ def test_every_calculation_has_a_change_history():
         if entry["availability"] == "available":
             assert entry["changes"][-1]["kind"] == "added", entry["id"]
             assert entry["changes"][0]["version"] == entry["version"], entry["id"]
+
+
+def test_updated_is_the_date_of_the_newest_change():
+    for entry in _catalog()["calculations"]:
+        if entry["changes"]:
+            assert entry["updated"] == max(change["date"] for change in entry["changes"]), entry["id"]
 
 
 def test_change_history_rules():

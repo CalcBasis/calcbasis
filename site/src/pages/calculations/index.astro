@@ -1,14 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/calc/Crumbs.astro';
-import CalcTable from '../../components/calc/CalcTable.astro';
-import { GITHUB_REPO } from '../../i18n';
-import { calculations, groups, DOMAINS, domains, groupsOf, inGroup, groupUrl, isOpen } from '../../lib/catalog';
+import { GITHUB_REPO, defaultLocale } from '../../i18n';
+import { calculations, isOpen } from '../../lib/catalog';
+import { areaSections } from '../../lib/areas';
 
 const open = calculations.filter(isOpen);
-// Search filter chips: one per ID prefix (B-, W-, P-, …) present in the catalog.
-const AREA_NAMES: Record<string, string> = { B: 'Bolted joints', W: 'Welds', P: 'Piping', G: 'Structural steel', L: 'Loads', V: 'Pressure vessels', F: 'Hydraulics and pneumatics' };
-const areas = [...new Set(calculations.map((c) => c.id.split('/')[1][0]))];
+// The page lists areas and groups; the calculations are listed on the group pages. With thousands of calculations a
+// full list here is longer than the 2 MB that Googlebot reads of a page.
+const sections = areaSections(defaultLocale);
+const areas = sections.flatMap((s) => s.items);
 const cases = open.reduce((a, c) => a + (c.verification?.cases ?? 0), 0);
 const description = 'Every calculation CalcBasis offers, with its formulas, limits, sources and verification cases. Open-source and cloud-only calculations are both listed.';
 ---
@@ -34,7 +35,7 @@ const description = 'Every calculation CalcBasis offers, with its formulas, limi
       <p id="search-help" class="small">Searches names, IDs, symbols, standards and keywords. Spelling slips, partial words, common synonyms and pinyin are fine.</p>
       <div class="search-filters" hidden>
         <div class="chips" data-areas role="group" aria-label="Area">
-          {['', ...areas].map((a) => <button type="button" class="chip" data-area={a} aria-pressed={a === '' ? 'true' : 'false'}>{a ? AREA_NAMES[a] ?? a : 'All'}<span data-count></span></button>)}
+          {[{ key: '', name: 'All' }, ...areas.map((a) => ({ key: a.idPrefix[0], name: a.title }))].map((a) => <button type="button" class="chip" data-area={a.key} aria-pressed={a.key === '' ? 'true' : 'false'}>{a.name}<span data-count></span></button>)}
         </div>
         <label class="check"><input type="checkbox" data-open-only /> Open source only</label>
       </div>
@@ -43,6 +44,21 @@ const description = 'Every calculation CalcBasis offers, with its formulas, limi
     <ol class="search-results" data-results hidden></ol>
   </section>
   <div data-catalog>
+  <section class="list-section">
+    <h2 class="h-small">Browse by area</h2>
+    <p class="measure soft">{areas.length} areas. Open a group for its calculations, or see <a href="/calculations/mechanical/">what each group covers</a>.</p>
+  </section>
+  {sections.map((section) => (
+    <section class="area-index">
+      <h3 class="scope-h">{section.title}</h3>
+      {section.items.map((a) => (
+        <div class="area-row">
+          <h4>{a.title} <span class="small">{a.n}</span></h4>
+          <ul>{a.groups.map((g) => <li><a href={g.href}>{g.name}</a> <span class="small">{g.n}</span></li>)}</ul>
+        </div>
+      ))}
+    </section>
+  ))}
   <section class="list-section">
     <h2 class="h-small">How to read a calculation page</h2>
     <dl class="guide">
@@ -53,13 +69,6 @@ const description = 'Every calculation CalcBasis offers, with its formulas, limi
       <div><dt>Open and cloud</dt><dd>Open calculations are AGPL-3.0 source code in the public repository and can be self-hosted. Cloud calculations are closed source and run only on the hosted service; their formulas, limits and sources are still published here.</dd></div>
     </dl>
   </section>
-  {domains().map((domain) => groupsOf(domain).map((g) => (
-    <section class="list-section">
-      <h2 class="h-small"><a href={`/calculations/${domain}/`}>{DOMAINS[domain].name}</a> · <a href={groupUrl(domain, g)}>{groups[g].name}</a></h2>
-      <p class="measure soft">{groups[g].description}</p>
-      <CalcTable items={inGroup(domain, g)} />
-    </section>
-  )))}
   </div>
 </Base>
 <script>
