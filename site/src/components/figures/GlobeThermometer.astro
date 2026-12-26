@@ -1,0 +1,15 @@
+---
+/** A black globe with a thermometer in its middle, beside a thermometer for the air and one with a wet sock. Slots: tg, ta, tnw, D, v, tr, W (index; draws the sun). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 292" role="img" aria-label="The globe takes up radiation and is cooled by the air until both are in balance.">
+  <Defs />
+
+  <path d="M40 250 H420" stroke="#14232b" stroke-width="2" fill="none" /><path d="M200 250 V178" stroke="#6b7c85" stroke-width="6" /><circle cx="200" cy="124" r="54" fill="#2b3338" stroke="#14232b" stroke-width="2" /><path d="M200 124 V36" stroke="#d8e6ec" stroke-width="7" /><path d="M200 124 V58" stroke="#c0392b" stroke-width="3" /><circle cx="200" cy="124" r="7" fill="#c0392b" />
+  <path d="M322 250 V60" stroke="#6b7c85" stroke-width="3" /><path d="M322 186 V76" stroke="#d8e6ec" stroke-width="7" /><path d="M322 186 V110" stroke="#c0392b" stroke-width="3" /><circle cx="322" cy="186" r="7" fill="#c0392b" />{l.tnw && <g><path d="M388 186 V76" stroke="#d8e6ec" stroke-width="7" /><path d="M388 186 V134" stroke="#c0392b" stroke-width="3" /><rect x="380" y="168" width="16" height="62" rx="5" fill="#8fb9cf" stroke="#14232b" stroke-width="1" /><path d="M374 222 H402 V250 H374 Z" fill="#cfe6ee" stroke="#14232b" stroke-width="2" /></g>}{l.W && <circle cx="60" cy="52" r="20" fill="#f2b84b" stroke="#14232b" stroke-width="2" />}
+  <g stroke="#d9822b" stroke-width="1.8" fill="none"><path d="M84 66 q8 -2 10 7 t10 7 t10 7 t10 7 l12 6" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M36 150 h84" marker-end="url(#ah)" /><path d="M36 180 h84" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="146" y1="128" x2="146" y2="270"  /><line x1="254" y1="128" x2="254" y2="270"  /><line x1="148" y1="262" x2="252" y2="262" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.tg} x={212} y={46} /><Sym s={l.ta} x={334} y={92} /><Sym s={l.tnw} x={400} y={120} /><Sym s={l.v} x={70} y={204} anchor="middle" /><Sym s={l.tr} x={116} y={56} /><Sym s={l.D} x={200} y={280} anchor="middle" /><Sym s={l.W} x={340} y={40} anchor="middle" /></g>
+</svg>

@@ -88,7 +88,7 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 ## What it covers
 
-Eighteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Nineteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -702,6 +702,25 @@ of polygons in any position and with screens in between, the fired chamber as on
 intermittent furnaces, foam with multilayer insulation of variable density, heat pipes with control gas, and to GB
 50176 the tables of materials and air layers, planted roofs, and the highest inner surface temperature in summer; the
 length of a field of boreholes for a ground source heat pump; the solar absorptance of outer surfaces.
+
+</details>
+
+<details>
+<summary><b>💨 Heating, ventilation and air conditioning</b> · 18 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Thermal comfort and heat stress](https://calcbasis.com/calculations/mechanical/thermal-comfort/) | 8 |
+| [Air conditioning processes](https://calcbasis.com/calculations/mechanical/air-conditioning-processes/) | 3 |
+| [Cooling towers](https://calcbasis.com/calculations/mechanical/cooling-towers/) | 7 |
+
+Comfort: PMV and PPD, draughts, floors, layers of air and radiant asymmetry after ISO 7730, mean radiant and operative
+temperature, adaptive comfort of buildings without cooling, wet bulb globe temperature, heat index. Air conditioning:
+supply air for the loads of a room, dew point and bypass factor of cooling coils, systems with return air, fresh air
+and reheat. Cooling towers: range and approach, Merkel number, least air flow, fill height, cold water at other weather,
+load or fan speed, evaporation, cycles of concentration, blowdown and make-up water.
 
 </details>
 

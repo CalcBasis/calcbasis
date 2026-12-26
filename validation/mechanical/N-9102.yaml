@@ -1,0 +1,141 @@
+calculation: mechanical/N-9102
+cases:
+- id: N-9102-V1
+  title: From three to six cycles
+  kind: published
+  source: The guide of the EPA names a saving of 20 % of the make-up.
+  inputs:
+    evaporation: 10 m**3/h
+    cycles: 6
+    present_cycles: 3
+  expect:
+    no_warnings: true
+    results:
+      saved_share:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      blowdown_result:
+        value: 2.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      makeup:
+        value: 12.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      present_makeup:
+        value: 15.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      water_saved:
+        value: 3.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-9102-V2
+  title: Contents and drift
+  kind: hand_calculation
+  source: 'r = 2000/500 = 4: B = (10 − 0.5·3)/3.'
+  inputs:
+    evaporation: 10 m**3/h
+    drift: 0.5 m**3/h
+    makeup_content: 500
+    allowed_content: 2000
+  expect:
+    no_warnings: true
+    results:
+      blowdown_result:
+        value: 2.83333333
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      makeup:
+        value: 13.3333333
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cycles_result:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9102-V3
+  title: Measured blowdown
+  kind: hand_calculation
+  source: (10 + 2 + 0.5)/2.5 = 5.
+  inputs:
+    evaporation: 10 m**3/h
+    drift: 0.5 m**3/h
+    blowdown: 2 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      cycles_result:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      makeup:
+        value: 12.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-9102-B1
+  title: Drift just enough
+  kind: boundary
+  source: 'E = D·(r − 1): no blowdown.'
+  inputs:
+    evaporation: 10 m**3/h
+    drift: 2 m**3/h
+    cycles: 6
+  expect:
+    results:
+      blowdown_result:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      makeup:
+        value: 12.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-9102-P1
+  title: Drift more than enough
+  kind: hand_calculation
+  source: The cycles stay at 13/3.
+  inputs:
+    evaporation: 10 m**3/h
+    drift: 3 m**3/h
+    cycles: 6
+  expect:
+    warnings:
+    - drift_is_enough
+    results:
+      blowdown_result:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      cycles_result:
+        value: 4.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9102-R1
+  title: Nothing leaves
+  kind: reject
+  source: Without blowdown and drift the salts pile up.
+  inputs:
+    evaporation: 10 m**3/h
+    blowdown: 0 m**3/h
+  expect_error: out_of_scope
+- id: N-9102-R2
+  title: Two ways at once
+  kind: reject
+  source: Cycles and blowdown.
+  inputs:
+    evaporation: 10 m**3/h
+    cycles: 6
+    present_cycles: 3
+    blowdown: 2 m**3/h
+  expect_error: invalid_value
+- id: N-9102-R3
+  title: Salty make-up
+  kind: reject
+  source: It is above the allowed content.
+  inputs:
+    evaporation: 10 m**3/h
+    makeup_content: 500
+    allowed_content: 400
+  expect_error: out_of_scope

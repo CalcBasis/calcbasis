@@ -17,6 +17,24 @@ A calculation's version changes whenever a result or the accepted input range ca
 ## 2026-12-26
 
 - **Engine** · A feed can be given per revolution or per tooth (mm/rev, mm/r, in/rev, mm/tooth) and means the length itself, and convert_units does the same: 1 mm/turn is 1 mm. ipr, ipt, ipm and sfm are understood. A length per turn was refused before, except mm/turn, which came out too small by the factor 2π in any length given that way. Reason: The unit library counts a turn as 2π. ([#631](https://github.com/CalcBasis/calcbasis/pull/631))
+- `mechanical/N-1101` 1.0.0 · added · First release.
+- `mechanical/N-1102` 1.0.0 · added · First release.
+- `mechanical/N-1104` 1.0.0 · added · First release.
+- `mechanical/N-1106` 1.0.0 · added · First release.
+- `mechanical/N-1108` 1.0.0 · added · First release.
+- `mechanical/N-1109` 1.0.0 · added · First release.
+- `mechanical/N-1110` 1.0.0 · added · First release.
+- `mechanical/N-1111` 1.0.0 · added · First release.
+- `mechanical/N-5001` 1.0.0 · added · First release.
+- `mechanical/N-5003` 1.0.0 · added · First release.
+- `mechanical/N-5004` 1.0.0 · added · First release.
+- `mechanical/N-9001` 1.0.0 · added · First release.
+- `mechanical/N-9002` 1.0.0 · added · First release.
+- `mechanical/N-9003` 1.0.0 · added · First release.
+- `mechanical/N-9004` 1.0.0 · added · First release.
+- `mechanical/N-9005` 1.0.0 · added · First release.
+- `mechanical/N-9101` 1.0.0 · added · First release.
+- `mechanical/N-9102` 1.0.0 · added · First release.
 - `mechanical/Y-1001` 1.0.0 · added · First release. ([#631](https://github.com/CalcBasis/calcbasis/pull/631))
 - `mechanical/Y-1002` 1.0.0 · added · First release. ([#631](https://github.com/CalcBasis/calcbasis/pull/631))
 - `mechanical/Y-1003` 1.0.0 · added · First release. ([#631](https://github.com/CalcBasis/calcbasis/pull/631))
