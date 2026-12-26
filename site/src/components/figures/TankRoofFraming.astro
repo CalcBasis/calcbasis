@@ -1,0 +1,46 @@
+---
+/** Roof frame of a tank from above and in section. Slots: D, Rk, Hs, P0. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 490 270" role="img" aria-label="Left, the roof from above: a centre column, a ring of five columns with girders, and rafters. Right, the tank in section with its columns.">
+  <Defs />
+  <circle cx="150" cy="140" r="118" fill="#f7f8f8" stroke="#14232b" stroke-width="2.4" />
+  <path d="M150 140 L150.0 22.0" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L186.5 27.8" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L219.4 44.5" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L245.5 70.6" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L262.2 103.5" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L268.0 140.0" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L262.2 176.5" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L245.5 209.4" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L219.4 235.5" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L186.5 252.2" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L150.0 258.0" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L113.5 252.2" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L80.6 235.5" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L54.5 209.4" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L37.8 176.5" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L32.0 140.0" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L37.8 103.5" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L54.5 70.6" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L80.6 44.5" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150 140 L113.5 27.8" fill="none" stroke="#6b7a80" stroke-width="0.9" />
+  <path d="M150.0 78.0 L209.0 120.8 L186.4 190.2 L113.6 190.2 L91.0 120.8 Z" fill="none" stroke="#2f6f8f" stroke-width="3.5" />
+  <circle cx="150" cy="78" r="5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="209" cy="120.8" r="5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="186.4" cy="190.2" r="5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="113.6" cy="190.2" r="5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="91" cy="120.8" r="5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="150" cy="140" r="6" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  {l.Rk && <><path d="M150 140 V140" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="150" y1="132" x2="150" y2="84" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M300 110 V230 H470 V110 L385 76 Z" fill="#f7f8f8" stroke="#14232b" stroke-width="2.4" />
+  <path d="M385 78 V230 M335 98 V230 M435 98 V230" fill="none" stroke="#b93a0a" stroke-width="4" />
+  {l.Hs && <><line x1="316" y1="111" x2="316" y2="229" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M300 234 V258 M470 234 V258" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="301" y1="250" x2="469" y2="250" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.P0 && <><line x1="385" y1="40" x2="385" y2="72" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.Rk} x={157} y={112} /><Sym s={l.Hs} x={322} y={176} /><Sym s={l.D} x={385} y={268} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.P0} x={393} y={58} /></g>
+</svg>

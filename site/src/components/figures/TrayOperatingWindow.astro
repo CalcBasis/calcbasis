@@ -1,0 +1,19 @@
+---
+/** Working area of a tray: liquid flow across, vapour flow upward. Slots: x, y, u, m, P. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 270" role="img" aria-label="A diagram with a closed area. Its upper edge is flooding and its lower edge is weeping. A line from the origin crosses it at a lower and an upper point.">
+  <Defs />
+  <line x1="60" y1="230" x2="60" y2="16" stroke="#14232b" stroke-width="1.6" marker-end="url(#ah)" />
+  <line x1="54" y1="224" x2="440" y2="224" stroke="#14232b" stroke-width="1.6" marker-end="url(#ah)" />
+  <path d="M110 74 Q220 66 330 104 L330 168 Q220 176 110 182 Z" fill="#e7eef1" stroke="#b93a0a" stroke-width="2.4" />
+  <path d="M60 224 L330 88" fill="none" stroke="#14232b" stroke-width="1.8" stroke-dasharray="6 4" />
+  <circle cx="150" cy="178.7" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="230" cy="138.4" r="6" fill="#2f6f8f" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="300" cy="103.1" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <g class="sym halo"><Sym s={l.x} x={420} y={246} anchor="middle" /><Sym s={l.y} x={50} y={28} anchor="end" /><Sym s={l.P} x={240} y={154} /><Sym s={l.u} x={296} y={92} anchor="end" /><Sym s={l.m} x={156} y={200} /></g>
+  <g class="note"><text x="210" y="60" text-anchor="middle">flooding</text><text x="240" y="192">weeping</text><text x="338" y="140">downcomer full</text></g>
+</svg>

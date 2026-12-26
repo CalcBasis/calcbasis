@@ -1,0 +1,20 @@
+---
+/** Hopper outlet with an arch of solid above it. Slots: th, b, ga, s1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="A hopper in section. The solid forms an arch over the outlet and nothing flows out.">
+  <Defs />
+  <path d="M110 40 H330 L254 200 H186 Z" fill="#e3d3b4" stroke="none" stroke-width="0" />
+  <path d="M160 145 Q220 86 280 145 L254 200 H186 Z" fill="#ffffff" stroke="none" stroke-width="0" />
+  <path d="M110 40 L186 200 M330 40 L254 200" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M160 145 Q220 86 280 145" fill="none" stroke="#b93a0a" stroke-width="2.4" />
+  <path d="M220 20 V214" fill="none" stroke="#14232b" stroke-width="1" stroke-dasharray="8 4 2 4" />
+  {l.th && <><path d="M330 40 V120" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M330 100 A60 60 0 0 1 304.6 94.4" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M186 204 V234 M254 204 V234" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="187" y1="226" x2="253" y2="226" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.s1 && <><line x1="220" y1="84" x2="220" y2="112" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.th} x={336} y={116} /><Sym s={l.b} x={220} y={250} anchor="middle" /><Sym s={l.ga} x={190} y={72} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.s1} x={228} y={100} /></g>
+</svg>

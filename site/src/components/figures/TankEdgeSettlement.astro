@@ -1,0 +1,19 @@
+---
+/** Edge of a tank that has sunk. Slots: B, R. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 210" role="img" aria-label="The shell stands on the edge of a tank bottom. The outer strip of the bottom has bent down below the level of the rest.">
+  <Defs />
+  <path d="M330 24 V150 M322 24 V150" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <rect x="322" y="24" width="8" height="126" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M60 90 H200 Q250 92 290 128 Q310 148 346 150 L346 156 Q306 154 286 134 Q248 98 200 96 H60 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M60 96 H200 Q250 98 286 134 Q306 154 346 156 H430 V194 H60 Z" fill="#efe6d5" stroke="none" stroke-width="0" />
+  <path d="M346 156 H430" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M200 90 H400" fill="none" stroke="#14232b" stroke-width="1.2" stroke-dasharray="6 4" />
+  {l.B && <><path d="M350 150 H400" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="390" y1="91" x2="390" y2="149" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.R && <><path d="M200 86 V38" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="201" y1="46" x2="321" y2="46" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.B} x={397} y={126} /><Sym s={l.R} x={260} y={40} anchor="middle" /></g>
+</svg>

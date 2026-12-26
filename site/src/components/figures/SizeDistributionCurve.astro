@@ -1,0 +1,18 @@
+---
+/** Share of the mass below each size. Slots: a, b, c, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 250" role="img" aria-label="A rising curve of the mass below a size. Three marks lead from the curve down to three sizes.">
+  <Defs />
+  <line x1="70" y1="214" x2="70" y2="16" stroke="#14232b" stroke-width="1.6" marker-end="url(#ah)" />
+  <line x1="64" y1="208" x2="440" y2="208" stroke="#14232b" stroke-width="1.6" marker-end="url(#ah)" />
+  <path d="M70 208 C150 204 170 170 200 124 C232 72 262 44 400 40" fill="none" stroke="#b93a0a" stroke-width="3" />
+  <path d="M70 176 H164 V208" fill="none" stroke="#14232b" stroke-width="1.2" stroke-dasharray="5 4" /><circle cx="164" cy="176" r="4.5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.4" />
+  <path d="M70 124 H200 V208" fill="none" stroke="#14232b" stroke-width="1.2" stroke-dasharray="5 4" /><circle cx="200" cy="124" r="4.5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.4" />
+  <path d="M70 65 H262 V208" fill="none" stroke="#14232b" stroke-width="1.2" stroke-dasharray="5 4" /><circle cx="262" cy="65" r="4.5" fill="#2f6f8f" stroke="#14232b" stroke-width="1.4" />
+  <g class="sym halo"><Sym s={l.a} x={160} y={230} anchor="middle" /><Sym s={l.b} x={202} y={230} anchor="middle" /><Sym s={l.c} x={262} y={230} anchor="middle" /></g>
+  <g class="note"><text x="62" y="181" text-anchor="end">16 %</text><text x="62" y="129" text-anchor="end">50 %</text><text x="62" y="70" text-anchor="end">84 %</text><text x="425" y="230" text-anchor="middle">size</text></g>
+</svg>
