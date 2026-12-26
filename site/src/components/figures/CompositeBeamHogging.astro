@@ -1,0 +1,36 @@
+---
+/** Steel beam under a cracked slab with bars, over a support. Slots: As, hs, b1, t1, hw, tw, b2, t2, ys. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Section of a composite beam over a support. The slab is cracked, and the bars in it are pulled together with the upper part of the steel.">
+  <Defs />
+  <rect x="70" y="40" width="270" height="46" fill="#d9d5cb" stroke="#14232b" stroke-width="1.4" />
+  <path d="M100 40 l3 14 l-4 14 l3 16" fill="none" stroke="#b93a0a" stroke-width="1.2" />
+  <path d="M150 40 l3 14 l-4 14 l3 16" fill="none" stroke="#b93a0a" stroke-width="1.2" />
+  <path d="M260 40 l3 14 l-4 14 l3 16" fill="none" stroke="#b93a0a" stroke-width="1.2" />
+  <path d="M310 40 l3 14 l-4 14 l3 16" fill="none" stroke="#b93a0a" stroke-width="1.2" />
+  <circle cx="90" cy="56" r="4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="114" cy="56" r="4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="138" cy="56" r="4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="162" cy="56" r="4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="186" cy="56" r="4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="210" cy="56" r="4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="234" cy="56" r="4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="258" cy="56" r="4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="282" cy="56" r="4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="306" cy="56" r="4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <path d="M165 86 L245 86 L245 95 L209 95 L209 206 L260 206 L260 218 L150 218 L150 206 L201 206 L201 95 L165 95 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="354" y1="28" x2="311" y2="53" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  {l.hs && <><path d="M340 56 H398 M250 86 H398" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="390" y1="57" x2="390" y2="85" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ys && <><path d="M340 56 H350 M150 128 H352" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" /><line x1="344" y1="57" x2="344" y2="127" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t1 && <><line x1="134" y1="104" x2="163" y2="92" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.b1 && <><path d="M165 100 V126 M245 100 V126" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="166" y1="118" x2="244" y2="118" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hw && <><path d="M195 95 H88 M144 206 H88" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="96" y1="96" x2="96" y2="205" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.tw && <><line x1="236" y1="170" x2="210" y2="170" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.b2 && <><path d="M150 224 V252 M260 224 V252" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="151" y1="244" x2="259" y2="244" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t2 && <><line x1="290" y1="196" x2="262" y2="210" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.As} x={360} y={32} /><Sym s={l.hs} x={396} y={77} /><Sym s={l.ys} x={338} y={120} anchor="end" /><Sym s={l.t1} x={130} y={109} anchor="end" /><Sym s={l.b1} x={252} y={112} /><Sym s={l.hw} x={90} y={156} anchor="end" /><Sym s={l.tw} x={240} y={175} /><Sym s={l.b2} x={205} y={266} anchor="middle" /><Sym s={l.t2} x={294} y={196} /></g>
+</svg>

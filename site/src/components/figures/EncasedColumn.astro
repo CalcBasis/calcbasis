@@ -1,0 +1,28 @@
+---
+/** Steel I-section encased in reinforced concrete, and a filled tube. Slots: b, h, ha, bf, tf, tw, as, Aa, Ac, As, B. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Section of a concrete column with a steel I-section inside and bars near its corners.">
+  <Defs />
+  <rect x="130" y="40" width="150" height="170" fill="#d9d5cb" stroke="#14232b" stroke-width="1.8" />
+  <rect x="140" y="50" width="130" height="150" fill="none" stroke="#2f6f8f" stroke-width="1.6" />
+  <circle cx="149" cy="59" r="5.5" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="149" cy="191" r="5.5" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="261" cy="59" r="5.5" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="261" cy="191" r="5.5" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <path d="M167 72 L243 72 L243 83 L209.5 83 L209.5 167 L243 167 L243 178 L167 178 L167 167 L200.5 167 L200.5 83 L167 83 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  {l.h && <><path d="M286 40 H362 M286 210 H362" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="354" y1="41" x2="354" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M130 216 V244 M280 216 V244" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="236" x2="279" y2="236" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ha && <><path d="M248 72 H326 M248 178 H326" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="318" y1="73" x2="318" y2="177" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.bf && <><line x1="168" y1="106" x2="242" y2="106" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M167 86 V112 M243 86 V112" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.tf && <><line x1="104" y1="96" x2="166" y2="79" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tw && <><line x1="104" y1="150" x2="200" y2="146" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.as && <><path d="M124 191 H88 M124 210 H88" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="96" y1="173" x2="96" y2="190" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="96" y1="228" x2="96" y2="211" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Aa && <><line x1="104" y1="120" x2="199" y2="124" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Ac && <><line x1="330" y1="72" x2="262" y2="90" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.As && <><line x1="326" y1="242" x2="267" y2="196" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.h} x={360} y={130} /><Sym s={l.b} x={205} y={258} anchor="middle" /><Sym s={l.ha} x={312} y={130} anchor="end" /><Sym s={l.bf} x={228} y={122} anchor="middle" /><Sym s={l.tf} x={98} y={101} anchor="end" /><Sym s={l.tw} x={98} y={154} anchor="end" /><Sym s={l.as} x={88} y={226} anchor="end" /><Sym s={l.Aa} x={98} y={125} anchor="end" /><Sym s={l.Ac} x={336} y={76} /><Sym s={l.As} x={332} y={250} /></g>
+</svg>

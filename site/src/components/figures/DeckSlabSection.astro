@@ -1,0 +1,26 @@
+---
+/** Slab on profiled sheeting in section. Slots: h, hc, e, As, ds, dp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A concrete slab on profiled steel sheeting with bars near its top.">
+  <Defs />
+  <path d="M80 50 L350 50 L350 100 L332 100 L323 146 L287 146 L278 100 L242 100 L233 146 L197 146 L188 100 L152 100 L143 146 L107 146 L98 100 L80 100 Z" fill="#d9d5cb" stroke="#14232b" stroke-width="1.2" /><path d="M350 100 L332 100 L323 146 L287 146 L278 100 L242 100 L233 146 L197 146 L188 100 L152 100 L143 146 L107 146 L98 100 L80 100" fill="none" stroke="#2f6f8f" stroke-width="2.6" />
+  <circle cx="100" cy="64" r="3.5" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="134" cy="64" r="3.5" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="168" cy="64" r="3.5" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="202" cy="64" r="3.5" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="236" cy="64" r="3.5" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="270" cy="64" r="3.5" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="304" cy="64" r="3.5" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="338" cy="64" r="3.5" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.h && <><path d="M74 50 H36 M74 146 H36" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="44" y1="51" x2="44" y2="145" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hc && <><path d="M356 50 H394 M356 100 H394" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="386" y1="51" x2="386" y2="99" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.e && <><path d="M74 122 H396" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" /><path d="M356 146 H394" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="386" y1="123" x2="386" y2="145" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.As && <><line x1="296" y1="28" x2="308" y2="58" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.dp && <><line x1="170" y1="51" x2="170" y2="121" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.h} x={38} y={104} anchor="end" /><Sym s={l.hc} x={392} y={80} /><Sym s={l.e} x={392} y={140} /><Sym s={l.As} x={284} y={26} anchor="end" /><Sym s={l.dp} x={178} y={92} /></g>
+  <g class="note"><text x="215" y="176" text-anchor="middle">sheeting</text></g>
+</svg>

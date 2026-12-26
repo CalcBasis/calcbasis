@@ -1,0 +1,30 @@
+---
+/** Composite beam with a large opening in its web. Slots: h, hs, ho, lo, be. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 500 240" role="img" aria-label="A composite beam from the side with a rectangular opening in its web. The parts above and below the opening bend like short beams. Right, its section at the opening.">
+  <Defs />
+  <rect x="40" y="50" width="270" height="28" fill="#d9d5cb" stroke="#14232b" stroke-width="1.4" />
+  <rect x="40" y="86" width="270" height="84" fill="#dfe5e7" stroke="#14232b" stroke-width="1.2" /><rect x="40" y="78" width="270" height="8" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" /><rect x="40" y="170" width="270" height="8" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <rect x="120" y="102" width="100" height="54" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="120" cy="102" r="4" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="120" cy="156" r="4" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="220" cy="102" r="4" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="220" cy="156" r="4" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <path d="M120 162 V212 M220 162 V212" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="121" y1="204" x2="219" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M114 102 H82 M114 156 H82" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="90" y1="103" x2="90" y2="155" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <rect x="350" y="50" width="100" height="28" fill="#d9d5cb" stroke="#14232b" stroke-width="1.4" />
+  <rect x="378" y="78" width="44" height="8" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <rect x="397" y="86" width="6" height="16" fill="#dfe5e7" stroke="#14232b" stroke-width="1.4" />
+  <rect x="397" y="156" width="6" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="1.4" />
+  <rect x="378" y="170" width="44" height="8" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  {l.h && <><path d="M428 78 H484 M428 178 H484" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="476" y1="79" x2="476" y2="177" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hs && <><path d="M344 50 H326 M344 78 H326" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="334" y1="51" x2="334" y2="77" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.be && <><path d="M350 44 V20 M450 44 V20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="351" y1="28" x2="449" y2="28" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.lo} x={170} y={198} anchor="middle" /><Sym s={l.ho} x={84} y={134} anchor="end" /><Sym s={l.h} x={482} y={132} /><Sym s={l.hs} x={328} y={44} anchor="middle" /><Sym s={l.be} x={400} y={22} anchor="middle" /></g>
+</svg>

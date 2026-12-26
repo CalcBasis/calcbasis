@@ -10,7 +10,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
-  | 'i-section' | 'box-section' | 'column-buckling' | 'braced-column' | 'crane-stepped-column' | 'tie-with-holes' | 'tie-length' | 'part-joined-section' | 'threaded-rod' | 'sagging-rod' | 'tie-plates-member' | 'one-leg-angle-strut' | 'slender-round-column' | 'double-angle-strut' | 'short-pressed-column' | 'twisting-column' | 'effective-h-column' | 'truss-member-lengths' | 'crossed-diagonals' | 'laced-column' | 'laced-column-section' | 'battened-column' | 'lattice-beam-column' | 'leaning-columns' | 'self-loaded-column' | 'mid-braced-column' | 'driven-h-pile' | 'blast-side-column' | 'cable-strand' | 'hanging-cable' | 'stay-cable' | 'channel-section-dims' | 'i-and-channel-dims' | 'angle-section-dims' | 'tee-section-dims' | 'plate-built-section' | 'principal-axes' | 'thin-wall-torsion' | 'warping-shapes' | 'shear-centre-axes' | 'unequal-i-section' | 'cover-plated-i' | 'tapered-i-member' | 'section-kern-force' | 'bar-grating-parts' | 'painted-outline' | 'plate-parts' | 'long-beam-on-soil' | 'simple-beam-results' | 'continuous-beam-results' | 'wheels-on-span' | 'influence-line' | 'stepped-beam' | 'shear-deflection' | 'semi-rigid-beam' | 'arc-beam' | 'beam-collapse' | 'portal-collapse' | 'hinge-segment' | 'beam-seat-plate' | 'sloped-purlin' | 'box-with-overhangs' | 'tub-shear-flow' | 'flange-net-holes' | 'king-post' | 'blast-beam' | 'inclined-blast' | 'beam-chord-rotation' | 'brick-lintel' | 'runway-wheel-forces' | 'runway-girder-section' | 'surge-girder' | 'trolley-on-flange' | 'rail-clips' | 'beam-between-braces' | 'strength-over-length' | 'flange-ripple' | 'weak-axis-bending' | 'tee-in-bending' | 'bar-in-bending' | 'unsymmetrical-bending' | 'moment-quarter-points' | 'section-stress-blocks' | 'moment-with-shear' | 'two-way-bending' | 'web-shear-flow' | 'bottom-flange-support' | 'beam-brace-plan' | 'cantilever-sideways' | 'fork-beam' | 'fork-beam-tapered' | 'haunch-restraint' | 'leg-in-shear' | 'tube-in-shear' | 'i-section-shear-torsion' | 'twisted-beam' | 'flange-into-web' | 'open-stiffener-twist' | 'girder-proportions' | 'girder-cover-plate' | 'tub-stiffened-flange' | 'beam-web-opening' | 'cellular-beam' | 'corrugated-web-girder' | 'tub-pier-diaphragm' | 'tub-distortion' | 'orthotropic-deck-ribs' | 'curved-flange-cutting' | 'growing-crack' | 'blast-door-plate' | 'door-plate-stiffener' | 'fragment-on-plate' | 'gate-skin-plate' | 'wall-panel-pressure' | 'girder-local-load' | 'rail-wheel-local-load' | 'beam-opposed-forces' | 'web-sidesway' | 'beam-end-bearing' | 'flange-pulled' | 'bearing-stiffeners' | 'rigid-end-post' | 'compressed-plate-panel' | 'girder-web-panel' | 'girder-web-tension' | 'girder-web-stiffened' | 'tapered-web-panel' | 'effective-i-section' | 'hybrid-girder' | 'shear-lag-flange' | 'deck-diaphragm' | 'deck-diaphragm-perforated' | 'deck-diaphragm-cellular' | 'deck-diaphragm-fill' | 'deck-cover-plate' | 'double-skin-panel' | 'deck-edge-load' | 'stressed-skin-roof' | 'floor-diaphragm' | 'sheeting-spans' | 'purlin-overlaps' | 'sag-rods' | 'roof-purlin' | 'wall-girt' | 'purlin-under-sheet' | 'purlin-roof-anchor' | 'stud-wall-wind' | 'veneer-stud-wall' | 'box-header' | 'l-header' | 'sheathed-shear-wall' | 'shear-wall-openings' | 'strap-braced-wall' | 'strap-wall-column' | 'strap-end-connection' | 'strap-wall-anchor' | 'joist-floor-comfort' | 'sway-frame-load' | 'bolted-moment-frame' | 'truss-web-eccentric' | 'thin-gusset-plate' | 'coped-heel' | 'effective-lipped-channel' | 'thin-column' | 'thin-beam-sideways' | 'web-crippling' | 'web-crippling-hole' | 'thin-web-shear' | 'sheet-screw' | 'sheet-to-wood' | 'sheet-over-insulation' | 'sheet-bolt-pattern' | 'staggered-tear' | 'arc-spot-weld' | 'deck-side-lap' | 'thin-sheet-welds' | 'bent-corner' | 'flange-curling' | 'thin-tube' | 'stud-in-track' | 'joist-bearing-stiffener' | 'built-up-i' | 'brace-forces' | 'lipped-channel-section' | 'distortional-buckling' | 'thin-section-modes' | 'holed-member-modes' | 'effective-width-inner' | 'effective-width-gradient' | 'effective-width-outer' | 'effective-width-hole' | 'flange-lip-spring' | 'intermediate-stiffener' | 'stiffened-flange' | 'stiffened-lipped-flange' | 'trapezoidal-flange' | 'eyebar' | 'chord-gusset-splice' | 'gusset-shear-plane' | 'elastomeric-bearing' | 'pot-bearing' | 'spherical-bearing' | 'disc-bearing' | 'bearing-anchor-rods' | 'bridge-bolted-joint' | 'flange-web-weld' | 'crack-splice-plates' | 'connection-angle-bend' | 'double-nut-base' | 'lost-column-joint' | 'double-tee-joint' | 'slotted-web-joint' | 'cast-bracket-joint' | 'flange-holes-hinge' | 'semi-rigid-joint' | 'flange-angle-joint' | 'hole-fatigue' | 'gusset-fold' | 'strut-splice' | 'beam-splice' | 'column-splice-storey' | 'partial-weld-splice' | 'seated-beam' | 'base-shear' | 'shear-lug' | 'base-rotation' | 'embedded-base' | 'roller-bearing' | 'cube-stresses' | 'plate-net-bending' | 'ribbed-tube-flange' | 'tube-end-plate' | 'plate-on-hss' | 'tube-k-joint' | 'tube-t-joint' | 'moment-rotation' | 'joint-springs' | 'panel-zone' | 'column-flange-force' | 'flange-couple' | 'bolted-flange-plates' | 'welded-moment-joint' | 'extended-end-plate' | 'dog-bone' | 'frame-end-plate' | 'haunched-joint' | 'uniform-force' | 'whitmore-section' | 'truss-gusset' | 'shear-lag' | 'floor-frame-steel' | 'floor-bay-beams' | 'beam-lateral-braces' | 'truss-sag' | 'masonry-triangle' | 'silo-wall-pressure' | 'pipe-rack-loads' | 'stepped-bent-crane' | 'tapered-frame' | 'tapered-member' | 'frame-member-tolerances' | 'tower-sway-accel' | 'falsework-overturning' | 'joint-restrainers' | 'column-steel-jacket' | 'ductile-end-frame' | 'crack-stop-hole' | 'buried-steel-pipe' | 'high-mast' | 'tunnel-rib' | 'blast-frame' | 'open-web-joist' | 'building-ties' | 'guide-rail' | 'utility-pole' | 'miter-gate' | 'cantilever-column' | 'bridge-wind-section' | 'girder-bridge-section' | 'truck-on-span' | 'bridge-wind' | 'curved-girders-plan' | 'truck-in-curve' | 'curved-single-girder' | 'tub-girder-lateral' | 'cross-frame' | 'curved-girder-lift' | 'bearing-movement' | 'deck-joint' | 'skewed-support' | 'damaged-member' | 'vee-heat' | 'jacked-column' | 'flange-jacking' | 'falsework-beam' | 'steel-post-section' | 'chevron-beam' | 'ebf-link' | 'steel-plate-wall' | 'truss-moment-frame' | 'buckling-restrained-brace' | 'beam-end-hinges' | 'strong-column-joint' | 'lead-rubber-bearing' | 'friction-pendulum' | 'temperature-block' | 'beam-deflection-parts' | 'gable-drift' | 'ponding-roof' | 'truss-panels' | 'brace-eccentricity' | 'vierendeel-girder' | 'space-grid' | 'portal-moments' | 'substitute-frame' | 'portal-method' | 'linked-columns' | 'storey-racking' | 'floor-plate-panel' | 'industrial-stairs' | 'fixed-ladder' | 'steel-platform' | 'lifting-spreader' | 'pinned-plate' | 'two-leg-sling' | 'lift-points-plan' | 'beam-two-slings' | 'steel-stack' | 'lattice-tower-panel' | 'vortex-shedding' | 'equipment-legs' | 'sign-on-post' | 'solar-table' | 'scaffold-upright' | 'pallet-rack-sway' | 'suspension-cable' | 'section-tolerances' | 'bent-member' | 'guyed-column' | 'transport-size' | 'frame-end-column' | 'holed-flange' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
+  | 'i-section' | 'box-section' | 'column-buckling' | 'braced-column' | 'filled-tube-column' | 'encased-column' | 'column-load-entry' | 'girder-over-pier' | 'girder-stages' | 'curved-stud-girder' | 'deck-cast-stages' | 'deck-bars-over-pier' | 'plate-filled-wall' | 'coupling-beam-walls' | 'coupled-walls' | 'wall-element-forces' | 'missile-on-wall' | 'composite-beam-plates' | 'composite-beam-hogging' | 'composite-floor-width' | 'slab-shear-planes' | 'stud-in-rib' | 'studs-along-beam' | 'stud-row-pitch' | 'composite-force-pair' | 'composite-deck-beam' | 'wet-concrete-beam' | 'deck-slab-section' | 'deck-slab-test' | 'slab-local-load' | 'composite-beam-opening' | 'crane-stepped-column' | 'tie-with-holes' | 'tie-length' | 'part-joined-section' | 'threaded-rod' | 'sagging-rod' | 'tie-plates-member' | 'one-leg-angle-strut' | 'slender-round-column' | 'double-angle-strut' | 'short-pressed-column' | 'twisting-column' | 'effective-h-column' | 'truss-member-lengths' | 'crossed-diagonals' | 'laced-column' | 'laced-column-section' | 'battened-column' | 'lattice-beam-column' | 'leaning-columns' | 'self-loaded-column' | 'mid-braced-column' | 'driven-h-pile' | 'blast-side-column' | 'cable-strand' | 'hanging-cable' | 'stay-cable' | 'channel-section-dims' | 'i-and-channel-dims' | 'angle-section-dims' | 'tee-section-dims' | 'plate-built-section' | 'principal-axes' | 'thin-wall-torsion' | 'warping-shapes' | 'shear-centre-axes' | 'unequal-i-section' | 'cover-plated-i' | 'tapered-i-member' | 'section-kern-force' | 'bar-grating-parts' | 'painted-outline' | 'plate-parts' | 'long-beam-on-soil' | 'simple-beam-results' | 'continuous-beam-results' | 'wheels-on-span' | 'influence-line' | 'stepped-beam' | 'shear-deflection' | 'semi-rigid-beam' | 'arc-beam' | 'beam-collapse' | 'portal-collapse' | 'hinge-segment' | 'beam-seat-plate' | 'sloped-purlin' | 'box-with-overhangs' | 'tub-shear-flow' | 'flange-net-holes' | 'king-post' | 'blast-beam' | 'inclined-blast' | 'beam-chord-rotation' | 'brick-lintel' | 'runway-wheel-forces' | 'runway-girder-section' | 'surge-girder' | 'trolley-on-flange' | 'rail-clips' | 'beam-between-braces' | 'strength-over-length' | 'flange-ripple' | 'weak-axis-bending' | 'tee-in-bending' | 'bar-in-bending' | 'unsymmetrical-bending' | 'moment-quarter-points' | 'section-stress-blocks' | 'moment-with-shear' | 'two-way-bending' | 'web-shear-flow' | 'bottom-flange-support' | 'beam-brace-plan' | 'cantilever-sideways' | 'fork-beam' | 'fork-beam-tapered' | 'haunch-restraint' | 'leg-in-shear' | 'tube-in-shear' | 'i-section-shear-torsion' | 'twisted-beam' | 'flange-into-web' | 'open-stiffener-twist' | 'girder-proportions' | 'girder-cover-plate' | 'tub-stiffened-flange' | 'beam-web-opening' | 'cellular-beam' | 'corrugated-web-girder' | 'tub-pier-diaphragm' | 'tub-distortion' | 'orthotropic-deck-ribs' | 'curved-flange-cutting' | 'growing-crack' | 'blast-door-plate' | 'door-plate-stiffener' | 'fragment-on-plate' | 'gate-skin-plate' | 'wall-panel-pressure' | 'girder-local-load' | 'rail-wheel-local-load' | 'beam-opposed-forces' | 'web-sidesway' | 'beam-end-bearing' | 'flange-pulled' | 'bearing-stiffeners' | 'rigid-end-post' | 'compressed-plate-panel' | 'girder-web-panel' | 'girder-web-tension' | 'girder-web-stiffened' | 'tapered-web-panel' | 'effective-i-section' | 'hybrid-girder' | 'shear-lag-flange' | 'deck-diaphragm' | 'deck-diaphragm-perforated' | 'deck-diaphragm-cellular' | 'deck-diaphragm-fill' | 'deck-cover-plate' | 'double-skin-panel' | 'deck-edge-load' | 'stressed-skin-roof' | 'floor-diaphragm' | 'sheeting-spans' | 'purlin-overlaps' | 'sag-rods' | 'roof-purlin' | 'wall-girt' | 'purlin-under-sheet' | 'purlin-roof-anchor' | 'stud-wall-wind' | 'veneer-stud-wall' | 'box-header' | 'l-header' | 'sheathed-shear-wall' | 'shear-wall-openings' | 'strap-braced-wall' | 'strap-wall-column' | 'strap-end-connection' | 'strap-wall-anchor' | 'joist-floor-comfort' | 'sway-frame-load' | 'bolted-moment-frame' | 'truss-web-eccentric' | 'thin-gusset-plate' | 'coped-heel' | 'effective-lipped-channel' | 'thin-column' | 'thin-beam-sideways' | 'web-crippling' | 'web-crippling-hole' | 'thin-web-shear' | 'sheet-screw' | 'sheet-to-wood' | 'sheet-over-insulation' | 'sheet-bolt-pattern' | 'staggered-tear' | 'arc-spot-weld' | 'deck-side-lap' | 'thin-sheet-welds' | 'bent-corner' | 'flange-curling' | 'thin-tube' | 'stud-in-track' | 'joist-bearing-stiffener' | 'built-up-i' | 'brace-forces' | 'lipped-channel-section' | 'distortional-buckling' | 'thin-section-modes' | 'holed-member-modes' | 'effective-width-inner' | 'effective-width-gradient' | 'effective-width-outer' | 'effective-width-hole' | 'flange-lip-spring' | 'intermediate-stiffener' | 'stiffened-flange' | 'stiffened-lipped-flange' | 'trapezoidal-flange' | 'eyebar' | 'chord-gusset-splice' | 'gusset-shear-plane' | 'elastomeric-bearing' | 'pot-bearing' | 'spherical-bearing' | 'disc-bearing' | 'bearing-anchor-rods' | 'bridge-bolted-joint' | 'flange-web-weld' | 'crack-splice-plates' | 'connection-angle-bend' | 'double-nut-base' | 'lost-column-joint' | 'double-tee-joint' | 'slotted-web-joint' | 'cast-bracket-joint' | 'flange-holes-hinge' | 'semi-rigid-joint' | 'flange-angle-joint' | 'hole-fatigue' | 'gusset-fold' | 'strut-splice' | 'beam-splice' | 'column-splice-storey' | 'partial-weld-splice' | 'seated-beam' | 'base-shear' | 'shear-lug' | 'base-rotation' | 'embedded-base' | 'roller-bearing' | 'cube-stresses' | 'plate-net-bending' | 'ribbed-tube-flange' | 'tube-end-plate' | 'plate-on-hss' | 'tube-k-joint' | 'tube-t-joint' | 'moment-rotation' | 'joint-springs' | 'panel-zone' | 'column-flange-force' | 'flange-couple' | 'bolted-flange-plates' | 'welded-moment-joint' | 'extended-end-plate' | 'dog-bone' | 'frame-end-plate' | 'haunched-joint' | 'uniform-force' | 'whitmore-section' | 'truss-gusset' | 'shear-lag' | 'floor-frame-steel' | 'floor-bay-beams' | 'beam-lateral-braces' | 'truss-sag' | 'masonry-triangle' | 'silo-wall-pressure' | 'pipe-rack-loads' | 'stepped-bent-crane' | 'tapered-frame' | 'tapered-member' | 'frame-member-tolerances' | 'tower-sway-accel' | 'falsework-overturning' | 'joint-restrainers' | 'column-steel-jacket' | 'ductile-end-frame' | 'crack-stop-hole' | 'buried-steel-pipe' | 'high-mast' | 'tunnel-rib' | 'blast-frame' | 'open-web-joist' | 'building-ties' | 'guide-rail' | 'utility-pole' | 'miter-gate' | 'cantilever-column' | 'bridge-wind-section' | 'girder-bridge-section' | 'truck-on-span' | 'bridge-wind' | 'curved-girders-plan' | 'truck-in-curve' | 'curved-single-girder' | 'tub-girder-lateral' | 'cross-frame' | 'curved-girder-lift' | 'bearing-movement' | 'deck-joint' | 'skewed-support' | 'damaged-member' | 'vee-heat' | 'jacked-column' | 'flange-jacking' | 'falsework-beam' | 'steel-post-section' | 'chevron-beam' | 'ebf-link' | 'steel-plate-wall' | 'truss-moment-frame' | 'buckling-restrained-brace' | 'beam-end-hinges' | 'strong-column-joint' | 'lead-rubber-bearing' | 'friction-pendulum' | 'temperature-block' | 'beam-deflection-parts' | 'gable-drift' | 'ponding-roof' | 'truss-panels' | 'brace-eccentricity' | 'vierendeel-girder' | 'space-grid' | 'portal-moments' | 'substitute-frame' | 'portal-method' | 'linked-columns' | 'storey-racking' | 'floor-plate-panel' | 'industrial-stairs' | 'fixed-ladder' | 'steel-platform' | 'lifting-spreader' | 'pinned-plate' | 'two-leg-sling' | 'lift-points-plan' | 'beam-two-slings' | 'steel-stack' | 'lattice-tower-panel' | 'vortex-shedding' | 'equipment-legs' | 'sign-on-post' | 'solar-table' | 'scaffold-upright' | 'pallet-rack-sway' | 'suspension-cable' | 'section-tolerances' | 'bent-member' | 'guyed-column' | 'transport-size' | 'frame-end-column' | 'holed-flange' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
   | 'con-storey-shortening' | 'con-span-bars' | 'con-equivalent-column' | 'con-chord-floor' | 'con-boundary-wall' | 'con-joint-pull' | 'con-standard-hooks' | 'con-tension-area' | 'con-weak-floor' | 'con-fibre-crack' | 'con-fibre-cube' | 'con-load-test' | 'con-old-storey' | 'con-shear-keys' | 'con-sleeve-row' | 'con-tendon-column' | 'con-tendon-joint' | 'con-rocking-joint' | 'con-tower-section' | 'con-warm-wall' | 'con-pipe-rack' | 'con-dome-load' | 'con-external-tee' | 'con-mesh-lap' | 'con-flat-moments' | 'con-flat-frame' | 'con-load-width' | 'con-stud-rings' | 'con-twist-strip' | 'con-long-building' | 'con-prestress-end' | 'con-cut-bars' | 'con-headed-bar' | 'con-age-steps' | 'con-facade-panel' | 'con-box-frame' | 'con-core-batch' | 'con-void-slab' | 'con-tube-panel' | 'con-tube-bending' | 'con-void-panel' | 'con-shaped-column' | 'con-shaped-shear' | 'con-shaped-kinds' | 'con-shaped-joint' | 'con-silo-wall' | 'con-cone-hopper' | 'con-silo' | 'con-dome' | 'con-ribbed-shell' | 'con-ring-columns' | 'con-lost-column' | 'con-removed-column' | 'con-wall-brace' | 'con-jacketed-beam' | 'con-angle-column' | 'con-glued-bar' | 'con-external-tendon' | 'con-wrapped-column' | 'con-top-sway' | 'con-performance' | 'con-tower-tips' | 'con-shored-floors' | 'con-storey-frame' | 'con-frame-drift' | 'con-yield-fan' | 'con-hillerborg-strips' | 'con-stepped-bent' | 'con-hollow-core' | 'con-ribbed-slab' | 'con-fire-zones' | 'con-fire-moments' | 'con-near-load' | 'con-beam-cross' | 'con-crack-points' | 'con-bar-ends' | 'con-fatigue-curve' | 'con-head-punching' | 'con-braced-building' | 'con-half-joint' | 'con-strut-tie-beam' | 'con-staggered-laps' | 'con-bar-bend' | 'con-bearing-length' | 'con-tee-fatigue' | 'con-stair-beams' | 'con-folded-stair' | 'con-slab-opening' | 'con-floor-shares' | 'con-i-column' | 'con-lap-bundle' | 'con-bent-anchors' | 'con-batch-tension' | 'con-curved-tendon' | 'con-least-steel' | 'con-web-stress' | 'con-transfer-floor' | 'con-floor-beam' | 'con-transfer-column' | 'con-short-legs' | 'con-coupled-walls' | 'con-flat-slab-walls' | 'con-core-frame' | 'con-transfer-beam' | 'con-transfer-ratio' | 'con-flat-beam-joint' | 'con-hidden-beam' | 'con-cantilever-bars' | 'con-bar-cut-off' | 'con-deep-mesh' | 'con-deep-hangers' | 'con-flat-beam' | 'con-canopy-beam' | 'con-edge-top-bars' | 'con-web-bars' | 'con-two-way-shear' | 'con-wall-bending' | 'con-lowered-moments' | 'con-diagonal-bars' | 'con-wall-hole' | 'con-falling-curve' | 'con-confined-core' | 'con-strain-parts' | 'con-held-shrinkage' | 'con-outer-cover' | 'con-chloride-depth' | 'con-floor-shortens' | 'con-ring-section' | 'con-bent-up-bars' | 'con-kinked-beam' | 'con-box-torsion' | 'con-workshop-bent' | 'con-prestress-tee' | 'con-prestress-tee-height' | 'con-fire-column' | 'con-hot-factors' | 'con-hot-heat' | 'con-isotherm' | 'con-tank-crack' | 'con-restrained-wall' | 'con-mix-parts' | 'con-mix-aggregate' | 'con-cube-results' | 'con-enlarged-beam' | 'con-jacketed-column' | 'con-glued-plate' | 'con-fibre-beam' | 'con-fibre-strips' | 'con-round-tank' | 'con-flat-tank-wall' | 'con-formwork-ties' | 'con-shoring-post' | 'con-drift-limit' | 'con-tall-weight' | 'con-soft-storey' | 'con-weak-storey' | 'con-tower-twist' | 'con-tower-base' | 'con-topped-beam' | 'con-topping-joint' | 'con-mould-lift' | 'con-lift-points' | 'con-handling-stress' | 'con-slab-bar-spacing' | 'con-two-way-slab' | 'con-flat-slab-strips' | 'con-punching-perimeter-en' | 'con-punching-links' | 'con-integrity-bars' | 'con-grid-beams' | 'con-stair-slab' | 'con-cantilever-slab' | 'con-prestress-bending' | 'con-unbonded-beam' | 'con-prestress-shear' | 'con-anchor-spiral' | 'con-end-splitting' | 'con-net-stress' | 'con-prestress-crack' | 'con-camber' | 'con-tendon-count' | 'con-tendon-jack' | 'con-slip-line' | 'con-duct-friction' | 'con-loss-time' | 'con-shortening' | 'con-loss-stack' | 'con-tendon-stretch' | 'con-tendon-profile' | 'con-transfer' | 'con-secondary-moment' | 'con-prestress-section' | 'con-lifting' | 'con-span-moments' | 'con-flat-strips' | 'con-mean-curve' | 'con-design-curves' | 'con-strength-age' | 'con-creep' | 'con-shrinkage' | 'con-floor-ties' | 'con-lean-column' | 'con-biaxial' | 'con-flange-shear' | 'con-tension-shift' | 'con-cracked-section' | 'con-span-depth' | 'con-corbel-strut' | 'con-node-kinds' | 'con-bottle-strut' | 'con-bond-length' | 'con-interface' | 'con-joint' | 'con-joint-plan' | 'con-joint-ties' | 'con-joint-bars' | 'con-corbel' | 'con-lap-zone' | 'con-bar-row' | 'con-bar-swap' | 'con-wall-section' | 'con-wall-shear' | 'con-wall-joint' | 'con-wall-buckle' | 'con-wall-zone' | 'con-wall-ends' | 'con-wall-bars' | 'con-coupling-beam' | 'con-wall-openings' | 'con-dual-system' | 'con-wall-plan' | 'con-tied-column' | 'con-spiral-column' | 'con-column-length' | 'con-column-area' | 'con-column-bow' | 'con-storey-sway' | 'con-eccentric' | 'con-force-moment' | 'con-tension-member' | 'con-column-shear' | 'con-frame-joint' | 'con-quake-column' | 'con-dense-ties' | 'con-stress-curve' | 'con-redistribution' | 'con-deep-beam' | 'con-floor-swing' | 'con-quake-beam' | 'con-dense-stirrups' | 'con-slab-ways' | 'con-slab-bars' | 'con-yield-lines' | 'con-slab-share' | 'con-column-head' | 'con-punching' | 'con-punch-moment'
   | 'con-tee-slab' | 'con-tee-stress' | 'con-strains' | 'con-bar-gaps' | 'con-side-bars' | 'con-web-crush' | 'con-stirrups' | 'con-hanger' | 'con-torsion-parts' | 'con-torsion-cage' | 'con-torsion-bars' | 'con-crack-width' | 'con-stiffness' | 'con-deflection'
   | 'alu-screw-chase' | 'alu-angle-beam' | 'alu-beam-brace'
@@ -4582,6 +4582,241 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'stay-cable', title: 'Stay cable that vibrates',
     labels: { L: 'L', a: 'a' },
     caption: 'Wind and rain, or a deck that moves at the same or twice the frequency, can make the cable swing. The amplitude a is compared with L/500. Dampers raise the damping ratio ζ.',
+  },
+  'mechanical/G-7188': {
+    figure: 'composite-beam-plates', title: 'Composite bridge girder',
+    labels: { be: 'b_eff', hc1: 't_s', hc2: 'h_c', b1: 'b_c', t1: 't_c', hw: 'D', tw: 't_w', b2: 'b_t', t2: 't_t' },
+    caption: 'The studs join the slab to the steel beam, so both bend as one section. In sagging bending the slab is pressed and the lower part of the girder is pulled. Near the full moment both yield in blocks.',
+  },
+  'mechanical/G-7502': {
+    figure: 'composite-beam-plates', title: 'Composite beam in sagging bending',
+    labels: { be: 'b_e', hc1: 'h_c1', hc2: 'h_c2', b1: 'b_1', t1: 't_1', hw: 'h_w', tw: 't_w', b2: 'b_2', t2: 't_2' },
+    caption: 'The studs join the slab to the steel beam, so both bend as one section. With enough studs the slab carries the pressing force and the steel the pulling force. Concrete that is pulled does not count.',
+  },
+  'mechanical/G-7503': {
+    figure: 'composite-beam-plates', title: 'Composite beam with fewer studs',
+    labels: { be: 'b_e', hc1: 'h_c1', hc2: 'h_c2', b1: 'b_1', t1: 't_1', hw: 'h_w', tw: 't_w', b2: 'b_2', t2: 't_2' },
+    caption: 'With fewer studs than for full connection, they limit the pressing force in the slab. The slab and the steel beam then each have their own neutral axis.',
+  },
+  'mechanical/G-7644': {
+    figure: 'composite-beam-plates', title: 'Composite bridge girder',
+    labels: { be: 'b_s', hc1: 't_s', b1: 'b_t', t1: 't_t', hw: 'D', tw: 't_w', b2: 'b_b', t2: 't_b' },
+    caption: 'The slab is turned into an equal steel area: its width is divided by n for short loads and by about 3n for lasting loads. Where the slab is cracked, only its bars count.',
+  },
+  'mechanical/G-7678': {
+    figure: 'composite-beam-plates', title: 'Girder with connectors added later',
+    labels: { be: 'b_eff', hc1: 't_d', b1: 'b_f', t1: 't_f', h: 'd', tw: 't_w' },
+    caption: 'Threaded rods are fixed into holes drilled through the slab and the top flange. After that both bend as one section. The own weight still acts on the steel alone.',
+  },
+  'mechanical/G-7504': {
+    figure: 'composite-beam-hogging', title: 'Composite beam over a support',
+    labels: { As: 'A_st', hs: 'a_st', b1: 'b_1', t1: 't_1', hw: 'h_w', tw: 't_w', b2: 'b_2', t2: 't_2' },
+    caption: 'Over a support the slab is pulled and cracks, so its concrete does not count. The bars (blue) carry the pull together with the upper part of the steel beam. Its lower part is pressed.',
+  },
+  'mechanical/G-7512': {
+    figure: 'composite-beam-hogging', title: 'Composite beam over a support',
+    labels: { As: 'A_st', hs: 'h_st', ys: 'y_s', t1: 't_1', hw: 'h_w', tw: 't_w', b2: 'b_2', t2: 't_2' },
+    caption: 'Over a support the slab is pulled and cracks, so its concrete does not count. The stress in the bars (blue) decides how wide the cracks open. It grows with their distance y_s from the neutral axis of the bars and the steel.',
+  },
+  'mechanical/G-7501': {
+    figure: 'composite-floor-width', title: 'Slab width that acts with a beam',
+    labels: { be: 'b_e', b0: 'b_0', b1: 'b_1', b2: 'b_2', S0: 'S_0', S1: 'S_1' },
+    caption: 'Slab far from the beam carries less stress than slab right above it. So only a part (shaded) counts, limited by the span, by the distance to the next beam and at an edge beam by the slab that is there.',
+  },
+  'mechanical/G-7511': {
+    figure: 'slab-shear-planes', title: 'Cuts along which the slab can shear off',
+    labels: { be: 'b_e', b1: 'b_1', b2: 'b_2', At: 'A_t', Ab: 'A_b' },
+    caption: 'The studs push their force into the slab, which can shear off along the upright cuts a beside the beam or along the cut b around the studs (red). The bars across these cuts (blue) hold the slab together.',
+  },
+  'mechanical/G-7505': {
+    figure: 'stud-in-rib', title: 'Headed stud in a deck rib',
+    labels: { d: 'd_sa', wr: 'w_r', hr: 'h_r', hs: 'h_s', tf: 't_f' },
+    caption: 'The stud holds the slab on the beam against sliding. In a rib there is less concrete in front of it, so it carries less than in a solid slab. On a thin flange it can tear out the steel.',
+  },
+  'mechanical/G-7507': {
+    figure: 'stud-in-rib', title: 'Headed stud in a deck rib',
+    labels: { d: 'd', wr: 'b_w', hr: 'h_e', hs: 'h_d' },
+    caption: 'The stud holds the slab on the beam against sliding. Either the concrete in front of it is crushed or its shank shears off. Ribs across the beam lower the strength by β_v.',
+  },
+  'mechanical/G-7506': {
+    figure: 'studs-along-beam', title: 'Studs between the support and the largest moment',
+    labels: { ls: 'l_s', p: 'p' },
+    caption: 'All studs over the length l_s, from the support to the largest moment, together bring the pressing force into the slab. Because they give way a little, they can share it evenly.',
+  },
+  'mechanical/G-7189': {
+    figure: 'stud-row-pitch', title: 'Stud rows on a bridge girder',
+    labels: { p: 'p', h: 'h', d: 'd' },
+    caption: 'Every truck moves the slab a little along the girder. The rows of studs, at the pitch p, must stand this again and again, and all studs together must also carry the largest slab force once.',
+  },
+  'mechanical/G-7513': {
+    figure: 'stud-row-pitch', title: 'Studs on a slender flange',
+    labels: { p: 's', e: 'e', t: 't_f' },
+    caption: 'The studs hold a thin pressed flange against the slab, so that it cannot buckle. For this they must stand close enough, both along the beam (s) and to the edge of the flange (e).',
+  },
+  'mechanical/G-7508': {
+    figure: 'composite-force-pair', title: 'Forces in a composite section',
+    labels: { d1: 'd_1', d3: 'd_3', C: 'C_f' },
+    caption: 'The slab force acts at the distance d_1 above the top of the steel, and the steel force at d_3 below it. With fewer studs, slab and steel slip a little, so the stiffness lies between that of the steel alone and that of the full section.',
+  },
+  'mechanical/G-7509': {
+    figure: 'composite-deck-beam', title: 'Composite beam with creep and shrinkage',
+    labels: { be: 'b_eff', hc: 'h_c', hp: 'h_p', h: 'h_a', z: 'z_a' },
+    caption: 'Under lasting load the concrete slowly gives way and passes stress to the steel. It also shrinks, which bends the beam down even without load. The concrete in the ribs does not count here.',
+  },
+  'mechanical/G-7517': {
+    figure: 'composite-deck-beam', title: 'Composite beam with headed studs',
+    labels: { hc: 't_c', hp: 'h_r', h: 'd', bf: 'b_f', tf: 't_f', tw: 't_w' },
+    caption: 'While the concrete is wet, the steel beam carries everything alone. Once it is hard, the studs make slab and beam act as one, and the sheeting ribs across the beam leave a layer without concrete.',
+  },
+  'mechanical/G-7510': {
+    figure: 'wet-concrete-beam', title: 'Steel beam while the concrete is wet',
+    labels: { L: 'L', q: 'q_c', d: 'δ', h: 'h' },
+    caption: 'Until the concrete is hard, the steel beam carries its weight and the workers alone. When the beam sags, more concrete is needed to make the top level, and this adds load.',
+  },
+  'mechanical/G-7514': {
+    figure: 'deck-slab-section', title: 'Slab on profiled sheeting',
+    labels: { h: 'h', hc: 'h_c', e: 'e', As: 'A_s' },
+    caption: 'The sheeting (blue) first carries the wet concrete alone. Later it is the lower reinforcement of the slab. The dashed line goes through the centroid of the sheet.',
+  },
+  'mechanical/G-7515': {
+    figure: 'deck-slab-test', title: 'Sliding between concrete and sheeting',
+    labels: { L: 'L', Ls: 'L_s', h: 'h', dp: 'd_p' },
+    caption: 'After the slab cracks under the load (red), only the bond over the shear span L_s keeps the concrete from sliding on the sheeting. It is found from tests, as the factors m and k or as the strength τ_u,Rd.',
+  },
+  'mechanical/G-7516': {
+    figure: 'slab-local-load', title: 'Load on a small area of a deck slab',
+    labels: { bp: 'b_p', bm: 'b_m', hc: 'h_c', hf: 'h_f', hp: 'h_p', Q: 'Q_k' },
+    caption: 'The load spreads at 45 degrees through the finishes and the concrete, down to the top of the ribs. Bending and cross bars then spread it over the larger widths b_em and b_ev.',
+  },
+  'mechanical/G-7518': {
+    figure: 'composite-beam-opening', title: 'Composite beam with a web opening',
+    labels: { h: 'h', hs: 'h_s', ho: 'h_o', lo: 'l_o', be: 'b_eff' },
+    caption: 'At the opening the shear must pass through the parts above and below it. They bend like short beams between the four corners (red), and the slab helps the upper part.',
+  },
+  'mechanical/G-7601': {
+    figure: 'filled-tube-column', title: 'Steel tubes filled with concrete',
+    labels: { As: 'A_s', Ac: 'A_c' },
+    caption: 'The tube keeps the concrete together, and the concrete keeps the tube wall from buckling inwards. Both share the axial force. A thin wall, with a large ratio λ, still buckles outwards and lowers the strength.',
+  },
+  'mechanical/G-7603': {
+    figure: 'filled-tube-column', title: 'Steel tubes filled with concrete',
+    labels: { H: 'H', B: 'B', t: 't' },
+    caption: 'The tube keeps the concrete together, and the concrete keeps the tube wall from buckling inwards. Under a moment one side of the concrete is pulled and does not count, while the tube carries both pull and pressure.',
+  },
+  'mechanical/G-7605': {
+    figure: 'filled-tube-column', title: 'Steel tubes filled with concrete',
+    labels: { H: 'h', B: 'b', D: 'D', t: 't' },
+    caption: 'The tube keeps the concrete together, and the concrete keeps the tube wall from buckling inwards. A round tube holds the concrete tightly all around and makes it stronger. A rectangular one does so mainly at its corners.',
+  },
+  'mechanical/G-7519': {
+    figure: 'filled-tube-column', title: 'Steel tubes filled with concrete',
+    labels: { Ac: 'A_c' },
+    caption: 'The shear of a filled tube is carried by the tube walls along the force and by the concrete inside. For an encased section and for a beam with a deck, other parts count.',
+  },
+  'mechanical/G-7602': {
+    figure: 'encased-column', title: 'Steel section encased in concrete',
+    labels: { Aa: 'A_s', Ac: 'A_c', As: 'A_sr' },
+    caption: 'Steel section, bars and concrete share the axial force. The concrete also keeps the thin plates of the steel from buckling, and the ties around the bars hold it together.',
+  },
+  'mechanical/G-7604': {
+    figure: 'encased-column', title: 'Steel section encased in concrete',
+    labels: { Aa: 'A_a', Ac: 'A_c', As: 'A_s' },
+    caption: 'Steel section, concrete and bars share the axial force. Concrete under lasting load gives way slowly, so its stiffness is lowered. The method also covers filled tubes.',
+  },
+  'mechanical/G-7608': {
+    figure: 'encased-column', title: 'Steel section encased in concrete',
+    labels: { Aa: 'A_s', Ac: 'A_c', As: 'A_rs', b: 'B_c' },
+    caption: 'The strength and stiffness of the concrete and of the bars are turned into those of the steel. The column is then checked like a steel one. Filled tubes are covered as well.',
+  },
+  'mechanical/G-7607': {
+    figure: 'encased-column', title: 'Steel section encased in concrete',
+    labels: { b: 'b', h: 'h', ha: 'h_a', bf: 'b_f', tf: 't_f', tw: 't_w', as: 'a_s', As: 'A_s' },
+    caption: 'Under bending, one side of the concrete is pressed. The bars and the flange on the other side are pulled, and the web takes part of the moment and much of the shear.',
+  },
+  'mechanical/G-7606': {
+    figure: 'column-load-entry', title: 'Load brought into a filled column',
+    labels: { P: 'P_r', L: 'L_in' },
+    caption: 'The beam loads only the steel tube. Part of the force must pass into the concrete by studs, by bond or by a plate that bears on it, within the length L_in around the joint.',
+  },
+  'mechanical/G-7192': {
+    figure: 'girder-over-pier', title: 'Bridge girder over a pier',
+    labels: { M: 'M_e', D: 'D', Lb: 'L_b' },
+    caption: 'Over the pier the moment is largest and the lower flange is pressed. When the section can yield without buckling, a part of this moment may move into the spans.',
+  },
+  'mechanical/G-7194': {
+    figure: 'girder-stages', title: 'Three stages of a composite girder',
+    labels: { M1: 'M_D1', M2: 'M_D2', M3: 'M_LL' },
+    caption: 'Each load acts on the section that exists when it comes. The stresses (red) of the three stages are added. For lasting loads the slab counts less, because it creeps.',
+  },
+  'mechanical/G-7616': {
+    figure: 'girder-stages', title: 'Three stages of a composite girder',
+    labels: { M1: 'M_D1', M2: 'M_D2', M3: 'M_LL' },
+    caption: 'Each load acts on the section that exists when it comes, and the stresses (red) are added. The sum in each flange must stay below its strength, and the slab must not be crushed.',
+  },
+  'mechanical/G-7623': {
+    figure: 'curved-stud-girder', title: 'Studs on a curved girder',
+    labels: { R: 'R', l: 'l' },
+    caption: 'The pull in the curved lower flange acts towards the centre of the curve (red), as in a bent belt, and the cross-frames bring it up to the studs. They must pass this radial force into the slab, on top of the shear along the girder.',
+  },
+  'mechanical/G-7641': {
+    figure: 'deck-cast-stages', title: 'Deck cast in stages',
+    labels: { R: 'R' },
+    caption: 'Each new part of the wet slab bends the steel, and also the parts that are already hard, which can crack. An end support can be relieved so much that the girder lifts off.',
+  },
+  'mechanical/G-7658': {
+    figure: 'deck-bars-over-pier', title: 'Bars in the deck over a pier',
+    labels: { W: 'W', ts: 't_s', be: 'b_e' },
+    caption: 'Over the pier the slab is pulled and cracks. Many bars, at least 1 % of the concrete area and two thirds of them at the top, keep the cracks narrow.',
+  },
+  'mechanical/G-7762': {
+    figure: 'plate-filled-wall', title: 'Wall of steel plates filled with concrete',
+    labels: { tsc: 't_sc', t: 't', w1: 'w_1', w2: 'w_2', dt: 'd_tie' },
+    caption: 'The two steel plates are the form for the concrete and later its reinforcement. The tie bars hold them together against the wet concrete. In an earthquake the ties also keep the plates from buckling outwards.',
+  },
+  'mechanical/G-7763': {
+    figure: 'plate-filled-wall', title: 'Wall of steel plates filled with concrete',
+    labels: { tsc: 't_sc', t: 't', b: 'b', te: 't_e' },
+    caption: 'The two steel plates are the form for the concrete and later its reinforcement. When the wall bends in its long direction, one end is pressed and the other pulled, and the end plates work the most.',
+  },
+  'mechanical/G-7764': {
+    figure: 'plate-filled-wall', title: 'Wall of steel plates filled with concrete',
+    labels: { tsc: 't_sc', t: 't', b: 'b', te: 't_f' },
+    caption: 'The two steel plates are the form for the concrete and later its reinforcement. The plates and the concrete share the shear in the plane of the wall. Under pressure the wall can also buckle out of its plane.',
+  },
+  'mechanical/G-7782': {
+    figure: 'plate-filled-wall', title: 'Wall of steel plates filled with concrete',
+    labels: { tsc: 't_sc', t: 't_p', w1: 's_t', dt: 'A_tie' },
+    caption: 'The two steel plates are the form for the concrete and later its reinforcement. Studs and ties hold the plates to the concrete, close enough that a plate yields before it buckles between them. The ties also keep the wall from splitting in its thickness.',
+  },
+  'mechanical/G-7783': {
+    figure: 'plate-filled-wall', title: 'Wall of steel plates filled with concrete',
+    labels: { tsc: 't_sc', t: 't_p' },
+    caption: 'The two steel plates are the form for the concrete and later its reinforcement. Once the concrete cracks from shear or heat, the wall gets softer. The analysis uses this lower stiffness and one uniform wall thickness t_m.',
+  },
+  'mechanical/G-7784': {
+    figure: 'plate-filled-wall', title: 'Wall of steel plates filled with concrete',
+    labels: { tsc: 't_sc', t: 't_p', w1: 's_tl', w2: 's_tt' },
+    caption: 'The two steel plates are the form for the concrete and later its reinforcement. In tension only the plates count. In compression and shear the concrete helps, and the ties carry the shear across the thickness.',
+  },
+  'mechanical/G-7765': {
+    figure: 'coupling-beam-walls', title: 'Beam between two walls',
+    labels: { L: 'L_cb', d: 'd', b: 'b', tf: 't_f', tw: 't_w' },
+    caption: 'In an earthquake the two walls bend and force the short beam between them into an S-shape. Hinges (red) form at its ends, and the joints to the walls must be stronger than these.',
+  },
+  'mechanical/G-7766': {
+    figure: 'coupled-walls', title: 'Two walls joined by beams',
+    labels: { L: 'L_cb', Lw: 'L_w', V: 'V_base', M: 'M_ot' },
+    caption: 'The beams pass shear from wall to wall. This pulls one wall up and presses the other down, and this pair of forces at the distance L_w carries much of the overturning moment.',
+  },
+  'mechanical/G-7785': {
+    figure: 'wall-element-forces', title: 'Piece of a wall with its forces',
+    labels: { Sx: 'S_rx', Sy: 'S_ry', Sxy: 'S_rxy', Mx: 'M_rx', Vx: 'V_rx', t: 't_sc' },
+    caption: 'The forces act on one metre of the wall. For the check the wall is split into two halves, one for each face plate, and the moments become a pull in one half and pressure in the other.',
+  },
+  'mechanical/G-7787': {
+    figure: 'missile-on-wall', title: 'Missile that hits the wall',
+    labels: { V: 'V_i', d: 'd', tc: 't_c', tp: 't_p', Vr: 'V_r' },
+    caption: 'The missile breaks a cone out of the concrete (red) and pushes it ahead. The rear plate must catch missile and cone, so it needs a least thickness.',
   },
   'mechanical/G-4401': {
     figure: 'braced-column', title: 'Column held by a brace',

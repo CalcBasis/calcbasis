@@ -1,0 +1,45 @@
+---
+/** Curved girder seen from above, with cross-frames. Slots: R, l, w, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A curved girder flange with two rows of studs seen from above. Cross-frames join it to the next girder, and small arrows point to the centre of the curve.">
+  <Defs />
+  <path d="M50 160 Q220 60 390 160" fill="none" stroke="#14232b" stroke-width="22" />
+  <path d="M50 160 Q220 60 390 160" fill="none" stroke="#dfe5e7" stroke-width="18.5" />
+  <circle cx="80" cy="140.5" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="110" cy="127.8" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="140" cy="118" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="170" cy="110.7" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="195" cy="107" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="220" cy="106" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="245" cy="107" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="270" cy="110.7" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="300" cy="118" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="330" cy="127.8" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="360" cy="140.5" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="80" cy="148.5" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="110" cy="135.8" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="140" cy="126" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="170" cy="118.7" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="195" cy="115" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="220" cy="114" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="245" cy="115" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="270" cy="118.7" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="300" cy="126" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="330" cy="135.8" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="360" cy="148.5" r="2.6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <line x1="130" y1="128" x2="118" y2="206" stroke="#8fa0a8" stroke-width="3" />
+  <line x1="310" y1="128" x2="322" y2="206" stroke="#8fa0a8" stroke-width="3" />
+  {l.l && <><path d="M130 114 V38 M310 114 V38" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="46" x2="309" y2="46" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.R && <><line x1="220" y1="236" x2="220" y2="124" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.F && <></>}
+  <line x1="160" y1="134" x2="164" y2="156" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="190" y1="129" x2="192" y2="151" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="250" y1="129" x2="248" y2="151" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="280" y1="134" x2="276" y2="156" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.l} x={220} y={40} anchor="middle" /><Sym s={l.R} x={228} y={190} /></g>
+  <g class="note"><text x="330" y="222">cross-frame</text></g>
+</svg>
