@@ -1,0 +1,129 @@
+calculation: mechanical/J-6304
+cases:
+- id: J-6304-V1
+  title: Roof beam of 15 m, top at 14°, soffit at 8°
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.3.5
+  inputs:
+    span: 15 m
+    load: 6 kN/m
+    width: 170 mm
+    end_depth: 600 mm
+    middle_depth: 1400 mm
+    top_angle: 14 deg
+    bottom_angle: 8 deg
+    modulus: 10500 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.343053649
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 20.5832189
+        unit: mm
+        rel_tol: 1.0e-06
+      equivalent_depth:
+        value: 1089.08456
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6304-flat
+  title: Straight beam of even depth
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.3.5
+  inputs:
+    span: 9 m
+    load: 8 kN/m
+    width: 130 mm
+    end_depth: 700 mm
+    middle_depth: 700 mm
+    top_angle: 0 deg
+    bottom_angle: 0 deg
+    modulus: 9500 MPa
+    limit_ratio: 250
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.537794644
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 19.3606072
+        unit: mm
+        rel_tol: 1.0e-06
+      equivalent_depth:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 36.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6304-soft
+  title: Slender beam under heavy snow
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.3.5
+  inputs:
+    span: 20 m
+    load: 14 kN/m
+    width: 130 mm
+    end_depth: 600 mm
+    middle_depth: 1500 mm
+    top_angle: 15 deg
+    bottom_angle: 12 deg
+    modulus: 9500 MPa
+    limit_ratio: 300
+  expect:
+    warnings:
+    - too_soft
+    results:
+      utilization:
+        value: 4.07708377
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 271.805584
+        unit: mm
+        rel_tol: 1.0e-06
+      equivalent_depth:
+        value: 1014.02245
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 66.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6304-steep
+  title: Soffit steeper than the top
+  kind: reject
+  source: ''
+  inputs:
+    span: 15 m
+    load: 6 kN/m
+    width: 170 mm
+    end_depth: 600 mm
+    middle_depth: 1400 mm
+    top_angle: 8 deg
+    bottom_angle: 14 deg
+    modulus: 10500 MPa
+  expect_error: invalid_value
+- id: J-6304-upside
+  title: Ends deeper than the middle
+  kind: reject
+  source: ''
+  inputs:
+    span: 15 m
+    load: 6 kN/m
+    width: 170 mm
+    end_depth: 1500 mm
+    middle_depth: 1400 mm
+    top_angle: 14 deg
+    bottom_angle: 8 deg
+    modulus: 10500 MPa
+  expect_error: invalid_value

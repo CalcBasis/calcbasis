@@ -1,0 +1,388 @@
+calculation: mechanical/J-9011
+cases:
+- id: J-9011-V1
+  title: Gypsum on both sides of a void
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex E, with
+    factors read from Tables E2 to E7
+  inputs:
+    exposed_board: gypsum_a_h
+    exposed_thickness: 12.5 mm
+    cavity: void
+    cavity_depth: 95 mm
+    unexposed_board: gypsum_a_h
+    unexposed_thickness: 12.5 mm
+    required_time: 30 min
+  expect:
+    no_warnings: true
+    results:
+      separating_time:
+        value: 31.25
+        unit: min
+        rel_tol: 1.0e-06
+      exposed_part:
+        value: 14.0
+        unit: min
+        rel_tol: 1.0e-06
+      cavity_part:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      unexposed_part:
+        value: 12.25
+        unit: min
+        rel_tol: 1.0e-06
+      exposed_position:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      unexposed_position:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.96
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9011-rock
+  title: Plywood and rock wool of 95 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex E, with
+    factors read from Tables E2 to E7
+  inputs:
+    exposed_board: plywood
+    exposed_thickness: 12 mm
+    cavity: rock
+    cavity_depth: 95 mm
+    insulation_density: 38 kg/m**3
+    unexposed_board: plywood
+    unexposed_thickness: 12 mm
+    exposed_joint: butt
+    unexposed_joint: tongue_groove
+  expect:
+    no_warnings: true
+    results:
+      separating_time:
+        value: 28.5684
+        unit: min
+        rel_tol: 1.0e-06
+      exposed_part:
+        value: 8.892
+        unit: min
+        rel_tol: 1.0e-06
+      cavity_part:
+        value: 19.95
+        unit: min
+        rel_tol: 1.0e-06
+      unexposed_part:
+        value: 17.1
+        unit: min
+        rel_tol: 1.0e-06
+      exposed_position:
+        value: 0.78
+        unit: '1'
+        rel_tol: 1.0e-06
+      unexposed_position:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9011-floor
+  title: Floor with gypsum F below and glass wool
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex E, with
+    factors read from Tables E2 to E7
+  inputs:
+    assembly: floor
+    exposed_board: gypsum_f
+    exposed_thickness: 15 mm
+    cavity: glass
+    cavity_depth: 95 mm
+    insulation_density: 20 kg/m**3
+    unexposed_board: particleboard
+    unexposed_thickness: 22 mm
+    required_time: 45 min
+  expect:
+    no_warnings: true
+    results:
+      separating_time:
+        value: 54.408
+        unit: min
+        rel_tol: 1.0e-06
+      exposed_part:
+        value: 14.112
+        unit: min
+        rel_tol: 1.0e-06
+      cavity_part:
+        value: 19.0
+        unit: min
+        rel_tol: 1.0e-06
+      unexposed_part:
+        value: 21.296
+        unit: min
+        rel_tol: 1.0e-06
+      exposed_position:
+        value: 0.672
+        unit: '1'
+        rel_tol: 1.0e-06
+      unexposed_position:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.827084252
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9011-deep
+  title: 'Open joints in both boards: less than 60 minutes'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex E, with
+    factors read from Tables E2 to E7
+  inputs:
+    exposed_board: gypsum_a_h
+    exposed_thickness: 12.5 mm
+    cavity: rock
+    cavity_depth: 145 mm
+    insulation_density: 50 kg/m**3
+    unexposed_board: particleboard
+    unexposed_thickness: 12 mm
+    exposed_joint: gypsum_tapered
+    unexposed_joint: half_lap
+    required_time: 60 min
+  expect:
+    warnings:
+    - too_short
+    results:
+      separating_time:
+        value: 49.41775
+        unit: min
+        rel_tol: 1.0e-06
+      exposed_part:
+        value: 13.825
+        unit: min
+        rel_tol: 1.0e-06
+      cavity_part:
+        value: 31.9
+        unit: min
+        rel_tol: 1.0e-06
+      unexposed_part:
+        value: 51.48
+        unit: min
+        rel_tol: 1.0e-06
+      exposed_position:
+        value: 0.79
+        unit: '1'
+        rel_tol: 1.0e-06
+      unexposed_position:
+        value: 3.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.21413864
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9011-panelling
+  title: Wood panelling before glass wool
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex E, with
+    factors read from Tables E2 to E7
+  inputs:
+    exposed_board: wood_panelling
+    exposed_thickness: 19 mm
+    cavity: glass
+    cavity_depth: 70 mm
+    insulation_density: 15 kg/m**3
+    unexposed_board: gypsum_a_h
+    unexposed_thickness: 9 mm
+    unexposed_joint: gypsum_filled
+  expect:
+    no_warnings: true
+    results:
+      separating_time:
+        value: 23.482
+        unit: min
+        rel_tol: 1.0e-06
+      exposed_part:
+        value: 8.74
+        unit: min
+        rel_tol: 1.0e-06
+      cavity_part:
+        value: 6.3
+        unit: min
+        rel_tol: 1.0e-06
+      unexposed_part:
+        value: 8.442
+        unit: min
+        rel_tol: 1.0e-06
+      exposed_position:
+        value: 0.92
+        unit: '1'
+        rel_tol: 1.0e-06
+      unexposed_position:
+        value: 0.67
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9011-thin
+  title: Least void and least boards
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex E, with
+    factors read from Tables E2 to E7
+  inputs:
+    exposed_board: particleboard
+    exposed_thickness: 9 mm
+    cavity: void
+    cavity_depth: 45 mm
+    unexposed_board: plywood
+    unexposed_thickness: 9 mm
+    exposed_joint: double_tongue_groove
+    unexposed_joint: spline
+  expect:
+    no_warnings: true
+    results:
+      separating_time:
+        value: 11.804
+        unit: min
+        rel_tol: 1.0e-06
+      exposed_part:
+        value: 7.92
+        unit: min
+        rel_tol: 1.0e-06
+      cavity_part:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      unexposed_part:
+        value: 5.13
+        unit: min
+        rel_tol: 1.0e-06
+      exposed_position:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      unexposed_position:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9011-max
+  title: Result above 60 minutes
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex E, with
+    factors read from Tables E2 to E7
+  inputs:
+    exposed_board: gypsum_f
+    exposed_thickness: 15 mm
+    cavity: rock
+    cavity_depth: 195 mm
+    insulation_density: 50 kg/m**3
+    unexposed_board: gypsum_f
+    unexposed_thickness: 15 mm
+    required_time: 60 min
+  expect:
+    warnings:
+    - beyond_60_minutes
+    results:
+      separating_time:
+        value: 184.89
+        unit: min
+        rel_tol: 1.0e-06
+      exposed_part:
+        value: 17.64
+        unit: min
+        rel_tol: 1.0e-06
+      cavity_part:
+        value: 64.35
+        unit: min
+        rel_tol: 1.0e-06
+      unexposed_part:
+        value: 102.9
+        unit: min
+        rel_tol: 1.0e-06
+      exposed_position:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+      unexposed_position:
+        value: 4.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9011-density
+  title: Insulation without its density
+  kind: reject
+  source: ''
+  inputs:
+    exposed_board: gypsum_a_h
+    exposed_thickness: 12.5 mm
+    cavity: rock
+    cavity_depth: 95 mm
+    unexposed_board: gypsum_a_h
+    unexposed_thickness: 12.5 mm
+  expect_error: missing_input
+- id: J-9011-light
+  title: Rock wool that is too light
+  kind: reject
+  source: ''
+  inputs:
+    exposed_board: gypsum_a_h
+    exposed_thickness: 12.5 mm
+    cavity: rock
+    cavity_depth: 95 mm
+    insulation_density: 20 kg/m**3
+    unexposed_board: gypsum_a_h
+    unexposed_thickness: 12.5 mm
+  expect_error: out_of_scope
+- id: J-9011-thick
+  title: Board outside of the tables
+  kind: reject
+  source: ''
+  inputs:
+    exposed_board: gypsum_a_h
+    exposed_thickness: 18 mm
+    cavity: rock
+    cavity_depth: 95 mm
+    insulation_density: 30 kg/m**3
+    unexposed_board: gypsum_a_h
+    unexposed_thickness: 12.5 mm
+  expect_error: out_of_scope
+- id: J-9011-joint
+  title: Joint of a wood panel on gypsum
+  kind: reject
+  source: ''
+  inputs:
+    exposed_board: gypsum_a_h
+    exposed_thickness: 12.5 mm
+    cavity: rock
+    cavity_depth: 95 mm
+    insulation_density: 30 kg/m**3
+    unexposed_board: gypsum_a_h
+    unexposed_thickness: 12.5 mm
+    exposed_joint: spline
+  expect_error: out_of_scope
+- id: J-9011-narrow
+  title: Void of 30 mm
+  kind: reject
+  source: ''
+  inputs:
+    exposed_board: gypsum_a_h
+    exposed_thickness: 12.5 mm
+    cavity: void
+    cavity_depth: 30 mm
+    insulation_density: 30 kg/m**3
+    unexposed_board: gypsum_a_h
+    unexposed_thickness: 12.5 mm
+  expect_error: out_of_scope
+- id: J-9011-thin_wool
+  title: Insulation of 40 mm
+  kind: reject
+  source: ''
+  inputs:
+    exposed_board: gypsum_a_h
+    exposed_thickness: 12.5 mm
+    cavity: rock
+    cavity_depth: 40 mm
+    insulation_density: 30 kg/m**3
+    unexposed_board: gypsum_a_h
+    unexposed_thickness: 12.5 mm
+  expect_error: out_of_scope

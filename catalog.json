@@ -1277,6 +1277,11 @@
       "name_zh": "既有与古建筑木结构",
       "description": "Strength of old timber, stacked beams and periods of historic timber buildings to GB/T 50165, and the safety grades of existing timber members to GB 50292."
     },
+    "timber-bridges": {
+      "name": "Timber bridges",
+      "name_zh": "木桥",
+      "description": "Decks of laminated timber under wheels and prestress, notches between timber and concrete, fatigue, and footbridges under walking people, to EN 1995-2."
+    },
     "humid-air": {
       "name": "Humid air",
       "name_zh": "湿空气",
@@ -1499,7 +1504,7 @@
     }
   },
   "counts": {
-    "available": 5515,
+    "available": 5530,
     "hosted": 688,
     "planned": 0
   },
@@ -756140,7 +756145,7 @@
       "group": "timber-material",
       "slug": "j-5010-incised-treated-timber",
       "guidance": "Many species take up preservative only through small cuts in the surface. For thin lumber the loss is one fifth of the strength, so sill plates and decks in treated wood often need one size more.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -763411,6 +763416,265 @@
       "featured_case": "J-6303-V1"
     },
     {
+      "id": "mechanical/J-6304",
+      "name": "Deflection of a pitched curved glulam beam (GB/T 50708)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Midspan deflection of a glued laminated beam with a curved soffit and a pitched top, from a beam of equal depth that bends as much.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "load",
+          "description": "Even characteristic load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_k",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "q_k"
+        },
+        {
+          "name": "width",
+          "description": "Width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "end_depth",
+          "description": "Depth at the supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_a"
+        },
+        {
+          "name": "middle_depth",
+          "description": "Depth in the middle of the span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_b"
+        },
+        {
+          "name": "top_angle",
+          "description": "Slope of the top.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_T",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_{T}"
+        },
+        {
+          "name": "bottom_angle",
+          "description": "Slope of the soffit beside its curved part.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_B",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_B"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "limit_ratio",
+          "description": "Span over the allowed deflection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_l",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 250.0,
+            "reason": "floor beams and roofs in general",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{l}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection in the middle of the span.",
+          "unit": "mm",
+          "symbol": "ω_c",
+          "symbol_latex": "\\omega_c"
+        },
+        {
+          "name": "equivalent_depth",
+          "description": "Depth of an even beam that bends as much.",
+          "unit": "mm",
+          "symbol": "h_eq",
+          "symbol_latex": "h_{eq}"
+        },
+        {
+          "name": "limit",
+          "description": "Allowed deflection.",
+          "unit": "mm",
+          "symbol": "w_lim",
+          "symbol_latex": "w_{lim}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "h_eq = (h_a + h_b)·(0.5 + 0.735·tan θ_T) - 1.41·h_b·tan θ_B",
+          "latex": "h_{eq} = (h_a + h_b)(0.5 + 0.735 \\tan\\theta_T) - 1.41\\, h_b \\tan\\theta_B"
+        },
+        {
+          "text": "ω_c = 5·q_k·l⁴/(32·E·b·h_eq³) ≤ l/n_l",
+          "latex": "\\omega_c = \\frac{5 q_k l^4}{32 E b h_{eq}^3} \\le \\frac{l}{n_l}"
+        }
+      ],
+      "assumptions": [
+        "The beam rests on two hinged supports, is symmetric about the middle and carries an even load."
+      ],
+      "limitations": [
+        "Follows GB/T 50708-2012. GB 50005-2017 has its own rules and strength tables for glulam, with other grade names; take strengths and rules from one of the two.",
+        "The supports of such a beam also move apart as it bends. Leave room for it, or design for the thrust.",
+        "Creep under long loads comes on top.",
+        "Bending, shear and tension across the grain have their own checks (mechanical/J-6303)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50708-2012, Technical code of glued laminated timber structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2012,
+          "section": "5.3.5",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/58efafb548.html",
+          "note": "Equations 5.3.5-1 and 5.3.5-2. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6303",
+        "mechanical/J-6104",
+        "mechanical/J-9205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-6304.yaml"
+      },
+      "name_zh": "变截面曲线形胶合木梁挠度",
+      "keywords": [
+        "pitched curved beam",
+        "glulam deflection",
+        "equivalent depth",
+        "曲线梁",
+        "变截面",
+        "挠度",
+        "等效高度",
+        "GB/T 50708",
+        "glulam",
+        "胶合木",
+        "木结构",
+        "GB/T 50708 5.3.5",
+        "双坡曲线梁挠度"
+      ],
+      "group": "timber-members",
+      "slug": "j-6304-pitched-curved-glulam-deflection",
+      "guidance": "The deep middle makes this beam stiffer than its ends suggest, but a steep soffit takes much of that away. The equivalent depth lies near the mean of both depths for common slopes.",
+      "updated": "2026-12-26T09:02:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-6304-V1"
+    },
+    {
       "id": "mechanical/J-6305",
       "name": "Notched end or bolted end of a glulam beam (GB/T 50708)",
       "version": "1.0.0",
@@ -768926,6 +769190,805 @@
         }
       ],
       "featured_case": "J-6504-V1"
+    },
+    {
+      "id": "mechanical/J-6505",
+      "name": "Spaced timber column with packs or gussets (Eurocode 5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Buckling of a column of two to four equal shafts that packs or gussets hold apart, with the forces on the packs and their fasteners.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "timber",
+          "description": "solid: solid timber. glulam: glued laminated timber or LVL.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "solid",
+            "glulam"
+          ]
+        },
+        {
+          "name": "shafts",
+          "description": "Number of equal shafts, 2 to 4.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "shaft_width",
+          "description": "Width of a shaft, along the packs' free edge (y direction).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "shaft_depth",
+          "description": "Thickness of a shaft, in the direction in which the shafts stand apart (z).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "clear_distance",
+          "description": "Clear distance between two shafts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "length",
+          "description": "Buckling length of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "pack_spacing",
+          "description": "Distance between the centres of the packs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_1"
+        },
+        {
+          "name": "pack_length",
+          "description": "Length of a pack or gusset along the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{2}"
+        },
+        {
+          "name": "connection",
+          "description": "How the shafts are joined. packs_bolted needs connectors in the joints.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "packs_glued",
+            "packs_nailed",
+            "packs_bolted",
+            "gussets_glued",
+            "gussets_nailed"
+          ]
+        },
+        {
+          "name": "duration",
+          "description": "Load duration: long for permanent and long-term loads, short for medium-term and short-term loads.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "long",
+            "short"
+          ],
+          "default": {
+            "value": "long",
+            "reason": "the larger factors"
+          }
+        },
+        {
+          "name": "compressive_strength",
+          "description": "Design compressive strength along the grain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c,0,d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c,0,d}"
+        },
+        {
+          "name": "compressive_strength_k",
+          "description": "Characteristic compressive strength along the grain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c,0,k",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c,0,k}"
+        },
+        {
+          "name": "modulus_5",
+          "description": "Modulus of elasticity along the grain, 5 % value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_0,05",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{0,05}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design axial force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_c,d",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{c,d}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "capacity",
+          "description": "Smaller buckling load of both directions.",
+          "unit": "kN",
+          "symbol": "F_R",
+          "symbol_latex": "F_{R}"
+        },
+        {
+          "name": "capacity_z",
+          "description": "Buckling load across the gaps, as one column.",
+          "unit": "kN",
+          "symbol": "F_Rz",
+          "symbol_latex": "F_{Rz}"
+        },
+        {
+          "name": "capacity_y",
+          "description": "Buckling load the other way, sum of the shafts.",
+          "unit": "kN",
+          "symbol": "F_Ry",
+          "symbol_latex": "F_{Ry}"
+        },
+        {
+          "name": "effective_slenderness",
+          "description": "Slenderness with the slip and bending of the shafts.",
+          "unit": "1",
+          "symbol": "λ_ef",
+          "symbol_latex": "\\lambda_{ef}"
+        },
+        {
+          "name": "solid_slenderness",
+          "description": "Slenderness as if the shafts were one piece.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "shaft_slenderness",
+          "description": "Slenderness of a shaft between packs, at least 30.",
+          "unit": "1",
+          "symbol": "λ_1",
+          "symbol_latex": "\\lambda_1"
+        },
+        {
+          "name": "buckling_factor",
+          "description": "Factor for buckling across the gaps.",
+          "unit": "1",
+          "symbol": "k_c",
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "shear_force",
+          "description": "Design shear force of the column.",
+          "unit": "kN",
+          "symbol": "V_d",
+          "symbol_latex": "V_d"
+        },
+        {
+          "name": "pack_shear",
+          "description": "Shear force T_d on a pack or gusset.",
+          "unit": "kN",
+          "symbol": "T_d",
+          "symbol_latex": "T_d"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "λ_ef = √(λ² + η·n/2·λ_1²)",
+          "latex": "\\lambda_{ef} = \\sqrt{\\lambda^2 + \\eta \\frac{n}{2} \\lambda_1^2}"
+        },
+        {
+          "text": "λ = l·√(A_tot/I_tot), λ_1 = √12·l_1/h ≥ 30",
+          "latex": "\\lambda = l \\sqrt{A_{tot}/I_{tot}}, \\quad \\lambda_1 = \\sqrt{12}\\, l_1/h \\ge 30"
+        },
+        {
+          "text": "F_R = k_c·f_c,0,d·A_tot",
+          "latex": "F_R = k_c f_{c,0,d} A_{tot}"
+        },
+        {
+          "text": "V_d = F_c,d·λ_ef/(3600·k_c), with λ_ef from 30 to 60",
+          "latex": "V_d = \\frac{F_{c,d}\\, \\lambda_{ef}}{3600\\, k_c}, \\quad 30 \\le \\lambda_{ef} \\le 60"
+        },
+        {
+          "text": "T_d = V_d·l_1/a_1, a_1 = a + h",
+          "latex": "T_d = \\frac{V_d l_1}{a_1}, \\quad a_1 = a + h"
+        }
+      ],
+      "assumptions": [
+        "The shafts are equal, the load acts in the middle and the column is hinged at both ends for the buckling length given.",
+        "For four shafts the second moment of area follows from statics; the standard prints it for two and three."
+      ],
+      "limitations": [
+        "Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The National Annex of your country can set others, and later amendments and a second generation exist.",
+        "The joints need at least four nails or two bolts with connectors in each shear plane, and nailed ones at least four nails in a row at each end.",
+        "With three shafts each side of a pack takes half of T_d. With four shafts the packs take 0.3, 0.4 and 0.3 of T_d.",
+        "A small moment, for example from self weight, needs the check of 6.3.2 on top."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1995-1-1:2004+A1:2008, Design of timber structures, Part 1-1: General, common rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "European Committee for Standardization (CEN)",
+          "year": 2008,
+          "section": "C.2.2, C.3 and 6.3.2",
+          "url": "https://www.phd.eng.br/wp-content/uploads/2015/12/en.1995.1.1.2004.pdf",
+          "note": "Equations C.5 to C.13, Table C.1 and the buckling factor. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6504",
+        "mechanical/J-6506",
+        "mechanical/J-6406",
+        "mechanical/J-6005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-6505.yaml"
+      },
+      "name_zh": "带填块或缀板的分肢木柱（欧标）",
+      "keywords": [
+        "spaced column",
+        "packs",
+        "gussets",
+        "effective slenderness",
+        "分肢柱",
+        "填块",
+        "缀板",
+        "换算长细比",
+        "EN 1995-1-1",
+        "Eurocode 5",
+        "timber",
+        "木结构",
+        "EN 1995-1-1 C.3",
+        "η 系数 填块",
+        "λef=√(λ²+ηn/2λ1²)",
+        "timber posts with spacer blocks",
+        "spacer blocks between posts",
+        "木柱中间加垫块",
+        "垫块 双肢木柱"
+      ],
+      "group": "timber-systems-en",
+      "slug": "j-6505-spaced-column-packs-gussets",
+      "guidance": "Slip in the joints matters most: glued packs can double the buckling load of nailed ones. Closer packs cut the slenderness of a shaft, which counts several times in the total.",
+      "updated": "2026-12-26T09:02:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-6505-V1"
+    },
+    {
+      "id": "mechanical/J-6506",
+      "name": "Timber lattice column (Eurocode 5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Buckling of a timber column of two flanges with a V or N lattice between them, glued or nailed, and the shear force on the lattice.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "timber",
+          "description": "solid: solid timber. glulam: glued laminated timber or LVL.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "solid",
+            "glulam"
+          ]
+        },
+        {
+          "name": "lattice",
+          "description": "v: diagonals only. n: diagonals and posts.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "v",
+            "n"
+          ]
+        },
+        {
+          "name": "joints",
+          "description": "Glued or nailed nodes.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "glued",
+            "nailed"
+          ]
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of a flange, at right angles to the lattice.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_depth",
+          "description": "Depth of a flange, in the plane of the lattice.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_f"
+        },
+        {
+          "name": "flange_distance",
+          "description": "Distance between the axes of the flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "length",
+          "description": "Buckling length of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "node_distance",
+          "description": "Distance between the nodes of a flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_1"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Distance by which the axes of the lattice miss each other at the flange. For glued joints.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "diagonal_angle",
+          "description": "Angle between diagonal and flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 45.0,
+            "reason": "usual slope",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "nails",
+          "description": "Nails in one diagonal, all pieces of it together. For nailed joints.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "slip_modulus",
+          "description": "Slip modulus of a nail in the ultimate limit state.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_u",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "K_{u}"
+        },
+        {
+          "name": "modulus_mean",
+          "description": "Mean modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_mean",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{mean}"
+        },
+        {
+          "name": "compressive_strength",
+          "description": "Design compressive strength along the grain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c,0,d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c,0,d}"
+        },
+        {
+          "name": "compressive_strength_k",
+          "description": "Characteristic compressive strength along the grain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c,0,k",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c,0,k}"
+        },
+        {
+          "name": "modulus_5",
+          "description": "Modulus of elasticity along the grain, 5 % value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_0,05",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{0,05}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design axial force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_c,d",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{c,d}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "capacity",
+          "description": "Smaller buckling load of both directions.",
+          "unit": "kN",
+          "symbol": "F_R",
+          "symbol_latex": "F_{R}"
+        },
+        {
+          "name": "capacity_z",
+          "description": "Buckling load in the plane of the lattice.",
+          "unit": "kN",
+          "symbol": "F_Rz",
+          "symbol_latex": "F_{Rz}"
+        },
+        {
+          "name": "capacity_y",
+          "description": "Buckling load the other way, sum of the flanges.",
+          "unit": "kN",
+          "symbol": "F_Ry",
+          "symbol_latex": "F_{Ry}"
+        },
+        {
+          "name": "effective_slenderness",
+          "description": "Slenderness with the give of the lattice.",
+          "unit": "1",
+          "symbol": "λ_ef",
+          "symbol_latex": "\\lambda_{ef}"
+        },
+        {
+          "name": "solid_slenderness",
+          "description": "Slenderness as if the flanges were one piece.",
+          "unit": "1",
+          "symbol": "λ_tot",
+          "symbol_latex": "\\lambda_{tot}"
+        },
+        {
+          "name": "lattice_factor",
+          "description": "Extra give of the lattice.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "flange_slenderness",
+          "description": "Slenderness of a flange between nodes, at most 60.",
+          "unit": "1",
+          "symbol": "λ_f",
+          "symbol_latex": "\\lambda_f"
+        },
+        {
+          "name": "buckling_factor",
+          "description": "Factor for buckling in the plane of the lattice.",
+          "unit": "1",
+          "symbol": "k_c",
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "shear_force",
+          "description": "Design shear force of the lattice.",
+          "unit": "kN",
+          "symbol": "V_d",
+          "symbol_latex": "V_d"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "λ_ef = max(λ_tot·√(1 + μ), 1.05·λ_tot), λ_tot = 2·l/h",
+          "latex": "\\lambda_{ef} = \\max(\\lambda_{tot} \\sqrt{1 + \\mu},\\ 1.05 \\lambda_{tot}), \\quad \\lambda_{tot} = 2 l/h"
+        },
+        {
+          "text": "glued: μ = c·e²·A_f/I_f·(h/l)², c = 4 (V) or 1 (N)",
+          "latex": "\\text{glued: } \\mu = c \\frac{e^2 A_f}{I_f} \\left(\\frac{h}{l}\\right)^2, \\; c = 4 \\text{ (V) or } 1 \\text{ (N)}"
+        },
+        {
+          "text": "nailed: μ = c·h·E_mean·A_f/(l²·n·K_u·sin 2θ), c = 25 (V) or 50 (N)",
+          "latex": "\\text{nailed: } \\mu = c \\frac{h E_{mean} A_f}{l^2 n K_u \\sin 2\\theta}, \\; c = 25 \\text{ (V) or } 50 \\text{ (N)}"
+        },
+        {
+          "text": "F_R = k_c·f_c,0,d·2·A_f",
+          "latex": "F_R = k_c f_{c,0,d} \\, 2 A_f"
+        },
+        {
+          "text": "V_d = F_c,d·λ_ef/(3600·k_c), with λ_ef from 30 to 60",
+          "latex": "V_d = \\frac{F_{c,d}\\, \\lambda_{ef}}{3600\\, k_c}, \\quad 30 \\le \\lambda_{ef} \\le 60"
+        }
+      ],
+      "assumptions": [
+        "The column is symmetric, has two equal rectangular flanges and is braced at both ends.",
+        "The slenderness of a flange between nodes uses its smaller side."
+      ],
+      "limitations": [
+        "Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The National Annex of your country can set others, and later amendments and a second generation exist.",
+        "Lattices on both sides may be shifted by half of the distance of the nodes.",
+        "The posts of an N lattice need at least n·sin θ nails.",
+        "Check the diagonals, posts and nodes for the shear force."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1995-1-1:2004+A1:2008, Design of timber structures, Part 1-1: General, common rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "European Committee for Standardization (CEN)",
+          "year": 2008,
+          "section": "C.2.2, C.4 and 6.3.2",
+          "url": "https://www.phd.eng.br/wp-content/uploads/2015/12/en.1995.1.1.2004.pdf",
+          "note": "Equations C.5, C.14 to C.19 and the buckling factor. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6505",
+        "mechanical/J-6504",
+        "mechanical/J-6406",
+        "mechanical/J-7208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-6506.yaml"
+      },
+      "name_zh": "木格构柱（欧标）",
+      "keywords": [
+        "lattice column",
+        "laced column",
+        "V-truss",
+        "N-truss",
+        "格构柱",
+        "缀条",
+        "换算长细比",
+        "EN 1995-1-1",
+        "Eurocode 5",
+        "timber",
+        "木结构",
+        "EN 1995-1-1 C.4",
+        "格构柱 μ 系数",
+        "λef=λtot√(1+μ)",
+        "timber lattice column",
+        "lattice column slenderness"
+      ],
+      "group": "timber-systems-en",
+      "slug": "j-6506-timber-lattice-column",
+      "guidance": "With well made glued nodes the column is almost as good as a solid one. Nailed nodes need many stiff nails, or the lattice gives way long before the flanges are used up.",
+      "updated": "2026-12-26T09:02:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-6506-V1"
     },
     {
       "id": "mechanical/J-6601",
@@ -784019,6 +785082,190 @@
       "featured_case": "J-7213-V1"
     },
     {
+      "id": "mechanical/J-7214",
+      "name": "Timber joint under a force that changes sign (Eurocode 5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design forces of a timber joint whose force alternates between tension and compression under long-term or medium-term loads.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tension",
+          "description": "Largest design tensile force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_t,Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{t,Ed}"
+        },
+        {
+          "name": "compression",
+          "description": "Largest design compressive force, as a positive number.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_c,Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{c,Ed}"
+        },
+        {
+          "name": "tension_capacity",
+          "description": "Design capacity of the joint in tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_t,Rd",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{t,Rd}"
+        },
+        {
+          "name": "compression_capacity",
+          "description": "Design capacity of the joint in compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_c,Rd",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{c,Rd}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_tension",
+          "description": "Tensile force to design the joint for.",
+          "unit": "kN",
+          "symbol": "F_t",
+          "symbol_latex": "F_t"
+        },
+        {
+          "name": "design_compression",
+          "description": "Compressive force to design the joint for.",
+          "unit": "kN",
+          "symbol": "F_c",
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "increase",
+          "description": "Larger design force over the larger acting force.",
+          "unit": "1",
+          "symbol": "k_r",
+          "symbol_latex": "k_r"
+        },
+        {
+          "name": "utilization",
+          "description": "Largest utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_t = F_t,Ed + 0.5·F_c,Ed",
+          "latex": "F_t = F_{t,Ed} + 0.5 F_{c,Ed}"
+        },
+        {
+          "text": "F_c = F_c,Ed + 0.5·F_t,Ed",
+          "latex": "F_c = F_{c,Ed} + 0.5 F_{t,Ed}"
+        },
+        {
+          "text": "u = max(F_t/F_t,Rd, F_c/F_c,Rd)",
+          "latex": "u = \\max(F_t/F_{t,Rd},\\ F_c/F_{c,Rd})"
+        }
+      ],
+      "assumptions": [
+        "Both forces come from long-term or medium-term actions."
+      ],
+      "limitations": [
+        "Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The National Annex of your country can set others, and later amendments and a second generation exist.",
+        "Wind and other short loads do not need the increase.",
+        "Frequent changes, as on bridges, need a fatigue check (mechanical/J-8405)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1995-1-1:2004+A1:2008, Design of timber structures, Part 1-1: General, common rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "European Committee for Standardization (CEN)",
+          "year": 2008,
+          "section": "8.1.5",
+          "url": "https://www.phd.eng.br/wp-content/uploads/2015/12/en.1995.1.1.2004.pdf",
+          "note": "Alternating connection forces. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-7201",
+        "mechanical/J-7208",
+        "mechanical/J-8405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-7214.yaml"
+      },
+      "name_zh": "交变荷载下木连接的设计力（欧标）",
+      "keywords": [
+        "alternating force",
+        "load reversal",
+        "joint",
+        "交变荷载",
+        "拉压交替",
+        "连接设计力",
+        "EN 1995-1-1",
+        "Eurocode 5",
+        "timber",
+        "木结构",
+        "EN 1995-1-1 8.1.5",
+        "Ft+0.5Fc"
+      ],
+      "group": "timber-joints-en",
+      "slug": "j-7214-alternating-joint-force",
+      "guidance": "Snow on one half of an arch or truss is the usual case where a web member changes from tension to compression. Equal forces both ways raise the design force by one half.",
+      "updated": "2026-12-26T09:02:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-7214-V1"
+    },
+    {
       "id": "mechanical/J-7216",
       "name": "Moment joint of timber members with a group of dowels",
       "version": "1.0.0",
@@ -785435,6 +786682,374 @@
         }
       ],
       "featured_case": "J-7302-V1"
+    },
+    {
+      "id": "mechanical/J-7303",
+      "name": "Toothed-plate connector with a bolt (Eurocode 5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength of a toothed-plate connector of type C1 to C11 pressed between timbers, added to the strength of its bolt.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "type",
+          "description": "c1_to_c9: stamped plates with bent teeth. c10_c11: cast rings with spikes.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "c1_to_c9",
+            "c10_c11"
+          ]
+        },
+        {
+          "name": "connector_size",
+          "description": "Diameter of a round connector, side of a square one, or the square root of both sides of an oval or rectangular one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "tooth_depth",
+          "description": "Depth to which the teeth enter the timber.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{e}"
+        },
+        {
+          "name": "side_thickness",
+          "description": "Thickness of the outer member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "middle_thickness",
+          "description": "Thickness of the inner member with connectors on both sides, if there is one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Diameter of the bolt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "end_distance",
+          "description": "Distance to the loaded end. Without it the least distance of the standard is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_3,t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{3,t}"
+        },
+        {
+          "name": "density",
+          "description": "Characteristic density of the timber, for example 350 kg/m³ for C24.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_k",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{k}"
+        },
+        {
+          "name": "bolt_capacity",
+          "description": "Characteristic capacity of the bolt in the same shear plane, from mechanical/J-7201 or J-7202.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_b,Rk",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "connector alone",
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{b,Rk}"
+        },
+        {
+          "name": "connectors",
+          "description": "Number of connectors with their bolts that act together.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "one connector",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "modification_factor",
+          "description": "Factor for load duration and moisture from mechanical/J-5101. For two materials the root of their product.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_mod",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.1,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{mod}"
+        },
+        {
+          "name": "material_factor",
+          "description": "Partial factor for connections.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.3,
+            "reason": "recommended for connections",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_M"
+        },
+        {
+          "name": "force",
+          "description": "Design force on the joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{Ed}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "connector_capacity",
+          "description": "Characteristic capacity of one connector.",
+          "unit": "kN",
+          "symbol": "F_v,Rk",
+          "symbol_latex": "F_{v,Rk}"
+        },
+        {
+          "name": "joint_capacity",
+          "description": "Characteristic capacity of all connectors with bolts.",
+          "unit": "kN",
+          "symbol": "F_Rk",
+          "symbol_latex": "F_{Rk}"
+        },
+        {
+          "name": "design_capacity",
+          "description": "Design capacity of the joint.",
+          "unit": "kN",
+          "symbol": "F_Rd",
+          "symbol_latex": "F_{Rd}"
+        },
+        {
+          "name": "thickness_factor",
+          "description": "Factor for thin members.",
+          "unit": "1",
+          "symbol": "k_1",
+          "symbol_latex": "k_1"
+        },
+        {
+          "name": "end_factor",
+          "description": "Factor for the end distance.",
+          "unit": "1",
+          "symbol": "k_2",
+          "symbol_latex": "k_{2}"
+        },
+        {
+          "name": "density_factor",
+          "description": "Factor for the density.",
+          "unit": "1",
+          "symbol": "k_3",
+          "symbol_latex": "k_{3}"
+        },
+        {
+          "name": "least_end_distance",
+          "description": "Least distance to the loaded end.",
+          "unit": "mm",
+          "symbol": "a_min",
+          "symbol_latex": "a_{min}"
+        },
+        {
+          "name": "utilization",
+          "description": "Largest utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_v,Rk = c·k_1·k_2·k_3·d_c^1.5, c = 18 (C1 to C9) or 25 (C10, C11), in N and mm",
+          "latex": "F_{v,Rk} = c\\, k_1 k_2 k_3 d_c^{1.5}, \\; c = 18 \\text{ (C1 to C9) or } 25 \\text{ (C10, C11)}"
+        },
+        {
+          "text": "k_1 = min(1, t_1/(3·h_e), t_2/(5·h_e))",
+          "latex": "k_1 = \\min\\left(1, \\frac{t_1}{3 h_e}, \\frac{t_2}{5 h_e}\\right)"
+        },
+        {
+          "text": "k_2 = min(1, a_3,t/(1.5·d_c)) or min(1, a_3,t/(2·d_c)) for C10, C11",
+          "latex": "k_2 = \\min\\left(1, \\frac{a_{3,t}}{1.5 d_c}\\right) \\text{ or } \\min\\left(1, \\frac{a_{3,t}}{2 d_c}\\right) \\text{ for C10, C11}"
+        },
+        {
+          "text": "a_min = max(1.1·d_c, 7·d, 80 mm), 1.5·d_c for C10, C11",
+          "latex": "a_{min} = \\max(1.1 d_c,\\ 7 d,\\ 80\\text{ mm}), \\; 1.5 d_c \\text{ for C10, C11}"
+        },
+        {
+          "text": "k_3 = min(1.5, ρ_k/350)",
+          "latex": "k_3 = \\min\\left(1.5, \\frac{\\rho_k}{350}\\right)"
+        },
+        {
+          "text": "F_Rd = k_mod·n·(F_v,Rk + F_b,Rk)/γ_M",
+          "latex": "F_{Rd} = \\frac{k_{mod}\\, n (F_{v,Rk} + F_{b,Rk})}{\\gamma_M}"
+        }
+      ],
+      "assumptions": [
+        "Connector and bolt reach their strength together, as the standard allows.",
+        "The end distance that is given counts in k_2. The standard writes its least value there."
+      ],
+      "limitations": [
+        "Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The National Annex of your country can set others, and later amendments and a second generation exist.",
+        "For several connectors in a row along the grain take the effective number of 8.9(12) (mechanical/J-7302).",
+        "Keep the spacings of Tables 8.8 and 8.9 and the washers and bolts of 10.4.3.",
+        "The standard mentions connectors of type C to EN 912 and EN 14545 only."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1995-1-1:2004+A1:2008, Design of timber structures, Part 1-1: General, common rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "European Committee for Standardization (CEN)",
+          "year": 2008,
+          "section": "8.10",
+          "url": "https://www.phd.eng.br/wp-content/uploads/2015/12/en.1995.1.1.2004.pdf",
+          "note": "Equations 8.72 to 8.78. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-7302",
+        "mechanical/J-7201",
+        "mechanical/J-7202",
+        "mechanical/J-7208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-7303.yaml"
+      },
+      "name_zh": "齿盘连接件承载力（欧标）",
+      "keywords": [
+        "toothed-plate connector",
+        "bulldog connector",
+        "shear connector",
+        "齿盘",
+        "齿环",
+        "连接件",
+        "EN 1995-1-1",
+        "EN 912",
+        "Eurocode 5",
+        "timber",
+        "木结构",
+        "EN 1995-1-1 8.10",
+        "Bulldog connector C1",
+        "18k1k2k3dc^1.5"
+      ],
+      "group": "timber-joints-en",
+      "slug": "j-7303-toothed-plate-connector",
+      "guidance": "A toothed plate stiffens a bolted joint and often doubles its strength, for the price of pressing it in. Thin members limit it: the outer one should be three times as thick as the teeth are deep.",
+      "updated": "2026-12-26T09:02:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-7303-V1"
     },
     {
       "id": "mechanical/J-7401",
@@ -789290,7 +790905,7 @@
       "group": "timber-systems",
       "slug": "j-7603-timber-sill-anchor-bolts",
       "guidance": "Long walls are often ruled by the spacing of 2 m, short stiff walls by the shear. Short pieces of plate still need two bolts, since a single one lets the plate turn.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -789697,7 +791312,7 @@
       "group": "timber-systems",
       "slug": "j-8001-prescriptive-timber-shear-walls",
       "guidance": "In quiet regions wind on the long face usually rules for the walls across it, and earthquakes rule for compact houses with several storeys. If the length does not fit between the windows, sheathing on both faces halves it.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -792135,7 +793750,7 @@
       "group": "timber-systems",
       "slug": "j-8009-floor-joist-wall-cantilever",
       "guidance": "A wall set back by a little more than the joist depth suddenly counts in full. Moving it closer to the support, or doubling the joists below it, is the usual cure.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -792371,7 +793986,7 @@
       "group": "timber-systems",
       "slug": "j-8010-timber-roof-uplift-ties",
       "guidance": "Light roofs with wide eaves in strong wind are the usual problem. The corners and edges of the roof see much more suction than its middle, so use the edge values for the trusses there.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -792790,7 +794405,7 @@
       "group": "timber-systems",
       "slug": "j-8014-timber-framed-infill-wall",
       "guidance": "Wind nearly always rules, and stiffness before strength: with a brittle finish the depth of the studs follows from H/360. In a warm outer wall the insulation often asks for deeper studs anyway.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -793380,7 +794995,7 @@
       "group": "timber-systems",
       "slug": "j-8103-light-truss-support-bearing",
       "guidance": "Bearing across the grain is the weakest link of many light trusses. With a post above the support, nail plates on both faces of the chord bring back the full one-sided capacity.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -793644,7 +795259,7 @@
       "group": "timber-systems",
       "slug": "j-8104-light-truss-deflection",
       "guidance": "Each member adds the product of its two forces, so the chords in the middle of the span matter most. A floor truss that meets the limits can still feel lively, so check its vibration as well.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -793938,7 +795553,7 @@
       "group": "timber-systems",
       "slug": "j-8106-sawn-timber-truss-chord",
       "guidance": "Purlins between the joints save rafters and cost chord depth. Set at the joints they take the moment out of the chord, and the slenderness between the ties is what is left to check.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -794491,7 +796106,7 @@
       "group": "timber-systems",
       "slug": "j-8108-multi-ply-truss-nailing",
       "guidance": "The nails nearest to the loaded truss pass on the most. With three plies they carry two thirds of the load, so nail the plies one after the other and never only from the outside.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -799809,7 +801424,7 @@
       "group": "timber-nds",
       "slug": "j-8304-clt-wall-compression",
       "guidance": "The cross layers add no strength but hold the upright ones apart and give the stiffness. For walls of the usual height the loss from shear is some 5 to 15 %. Buckling rules thin three-layer walls, crushing thick ones.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -800216,6 +801831,1467 @@
         }
       ],
       "featured_case": "J-8401-V1"
+    },
+    {
+      "id": "mechanical/J-8402",
+      "name": "Notch between timber and concrete in a composite deck (Eurocode 5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks a notch cut in the timber and filled with concrete: contact pressure on both sides, shear of the timber ahead and of the concrete tooth, and the tie that holds both together.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shear_force",
+          "description": "Design shear force on one notch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_v,Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{v,Ed}"
+        },
+        {
+          "name": "width",
+          "description": "Width of the notch across the span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "notch_depth",
+          "description": "Depth of the notch in the timber.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "notch_length",
+          "description": "Length of the notch along the span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_n"
+        },
+        {
+          "name": "timber_ahead",
+          "description": "Length of timber in front of the notch, to the next notch or the end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{s}"
+        },
+        {
+          "name": "compressive_strength",
+          "description": "Design compressive strength of the timber along the grain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c,0,d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c,0,d}"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design shear strength of the timber.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_v,d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{v,d}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Design compressive strength of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_cd",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{cd}"
+        },
+        {
+          "name": "concrete_shear_strength",
+          "description": "Design shear strength of the concrete tooth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_cvd",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{cvd}"
+        },
+        {
+          "name": "tie_capacity",
+          "description": "Design withdrawal capacity of the screws or bolts at the notch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_ax,Rd",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{ax,Rd}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "contact_pressure",
+          "description": "Pressure between concrete and timber.",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "timber_shear",
+          "description": "Shear stress of the timber in front of the notch.",
+          "unit": "MPa",
+          "symbol": "τ_t",
+          "symbol_latex": "\\tau_t"
+        },
+        {
+          "name": "concrete_shear",
+          "description": "Shear stress at the foot of the concrete tooth.",
+          "unit": "MPa",
+          "symbol": "τ_c",
+          "symbol_latex": "\\tau_c"
+        },
+        {
+          "name": "tie_force",
+          "description": "Tensile force between timber and concrete.",
+          "unit": "kN",
+          "symbol": "F_t,Ed",
+          "symbol_latex": "F_{t,Ed}"
+        },
+        {
+          "name": "capacity",
+          "description": "Design shear capacity of the notch from the parts that were given.",
+          "unit": "kN",
+          "symbol": "F_v,Rd",
+          "symbol_latex": "F_{v,Rd}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "σ_c = F_v,Ed/(b·t_n) ≤ min(f_c,0,d, f_cd)",
+          "latex": "\\sigma_c = \\frac{F_{v,Ed}}{b\\, t_n} \\le \\min(f_{c,0,d},\\ f_{cd})"
+        },
+        {
+          "text": "τ_t = F_v,Ed/(b·l_s) ≤ f_v,d",
+          "latex": "\\tau_t = \\frac{F_{v,Ed}}{b\\, l_s} \\le f_{v,d}"
+        },
+        {
+          "text": "τ_c = F_v,Ed/(b·l_n) ≤ f_cvd",
+          "latex": "\\tau_c = \\frac{F_{v,Ed}}{b\\, l_n} \\le f_{cvd}"
+        },
+        {
+          "text": "F_t,Ed = 0.1·F_v,Ed",
+          "latex": "F_{t,Ed} = 0.1 F_{v,Ed}"
+        }
+      ],
+      "assumptions": [
+        "All of the shear goes through direct contact at the face of the notch, as the standard asks. Friction and glue do not count.",
+        "The stresses are even over the areas."
+      ],
+      "limitations": [
+        "Follows the first generation of EN 1995-2 for timber bridges and the values that it recommends. The National Annex of your country can set others, and a second generation exists.",
+        "The standard gives the principle and the tensile force of 10 %; the three stresses follow from statics.",
+        "Long timber in front of a notch is not loaded evenly. Do not count more than your National Annex or product allows.",
+        "Timber and concrete also need ties where no shear acts, against lifting."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1995-2:2004, Design of timber structures, Part 2: Bridges",
+          "license_status": "method_cited",
+          "publisher": "European Committee for Standardization (CEN)",
+          "year": 2004,
+          "section": "5.3 and 8.2.2",
+          "url": "https://www.phd.eng.br/wp-content/uploads/2015/02/en.1995.2.2004.pdf",
+          "note": "Force by contact pressure, equation 8.1 and no friction. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-8401",
+        "mechanical/J-7201",
+        "mechanical/J-7205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-8402.yaml"
+      },
+      "name_zh": "木-混凝土组合板开槽连接（欧标）",
+      "keywords": [
+        "timber-concrete composite",
+        "notch",
+        "grooved connection",
+        "开槽连接",
+        "木混凝土组合",
+        "槽口承压",
+        "EN 1995-2",
+        "timber bridge",
+        "木桥",
+        "Eurocode 5",
+        "timber",
+        "木结构",
+        "EN 1995-2 8.2.2",
+        "0.1Fv,Ed 抗拔",
+        "TCC notch"
+      ],
+      "group": "timber-bridges",
+      "slug": "j-8402-timber-concrete-notch",
+      "guidance": "Shear of the timber in front of the first notch, at the end of the span, usually decides. A notch of 20 to 30 mm is enough for most floors, since the timber ahead gives out before the contact face.",
+      "updated": "2026-12-26T09:02:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-8402-V1"
+    },
+    {
+      "id": "mechanical/J-8403",
+      "name": "Wheel load on a laminated timber deck (Eurocode 5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Spreads a wheel load through the pavement to the middle of a laminated timber deck and gives the width of the strip that carries it as a beam.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "deck",
+          "description": "Kind of deck plate.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "nail_laminated",
+            "stress_laminated",
+            "glued_laminated",
+            "cross_laminated"
+          ]
+        },
+        {
+          "name": "deck_depth",
+          "description": "Depth of the timber deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "pavement_thickness",
+          "description": "Thickness of the pavement and of boards or planks on the deck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "wheels on the timber",
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "wheel_width",
+          "description": "Width of the loaded area across the laminations.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{w}"
+        },
+        {
+          "name": "wheel_length",
+          "description": "Length of the loaded area along the laminations.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_w"
+        },
+        {
+          "name": "wheel_load",
+          "description": "Wheel load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "span",
+          "description": "Span of the deck, for the moment with the wheel in the middle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_width",
+          "description": "Width of the strip that carries the load as a beam.",
+          "unit": "mm",
+          "symbol": "b_ef",
+          "symbol_latex": "b_{ef}"
+        },
+        {
+          "name": "middle_width",
+          "description": "Loaded width in the middle of the deck, across the laminations.",
+          "unit": "mm",
+          "symbol": "b_m",
+          "symbol_latex": "b_m"
+        },
+        {
+          "name": "middle_length",
+          "description": "Loaded length in the middle of the deck, along the laminations.",
+          "unit": "mm",
+          "symbol": "l_m",
+          "symbol_latex": "l_m"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure in the middle of the deck.",
+          "unit": "kPa",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "moment",
+          "description": "Largest bending moment of the strip.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress of the strip.",
+          "unit": "MPa",
+          "symbol": "σ_m",
+          "symbol_latex": "\\sigma_m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "b_m = b_w + 2·t_p + h·tan β_90",
+          "latex": "b_m = b_w + 2 t_p + h \\tan\\beta_{90}"
+        },
+        {
+          "text": "l_m = l_w + 2·t_p + h",
+          "latex": "l_m = l_w + 2 t_p + h"
+        },
+        {
+          "text": "b_ef = b_m + a, a = 0.1 m (nailed), 0.3 m (stressed or glued), 0.5 m (cross-laminated)",
+          "latex": "\\begin{aligned} b_{ef} = {} & b_m + a, \\; a = 0.1\\text{ m (nailed)}, \\\\ & 0.3\\text{ m (stressed, glued)},\\ 0.5\\text{ m (cross-laminated)} \\end{aligned}"
+        },
+        {
+          "text": "p = Q/(b_m·l_m), M = Q·(2·l - l_m)/8, σ_m = 6·M/(b_ef·h²)",
+          "latex": "p = \\frac{Q}{b_m l_m}, \\quad M = \\frac{Q (2 l - l_m)}{8}, \\quad \\sigma_m = \\frac{6 M}{b_{ef} h^2}"
+        }
+      ],
+      "assumptions": [
+        "The laminations run along the span.",
+        "The spread in the timber goes down to the middle of the deck, half of its depth.",
+        "For the moment the strip rests on two hinged supports and the wheel stands in the middle."
+      ],
+      "limitations": [
+        "Follows the first generation of EN 1995-2 for timber bridges and the values that it recommends. The National Annex of your country can set others, and a second generation exists.",
+        "Near a free edge less width is there to spread the load: use only the width that exists.",
+        "Wheels that stand closer than the effective width overlap. Add their loads on the common strip.",
+        "For decks with concrete on the timber the table gives a = 0.6 m; design those as composite decks (mechanical/J-8401)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1995-2:2004, Design of timber structures, Part 2: Bridges",
+          "license_status": "method_cited",
+          "publisher": "European Committee for Standardization (CEN)",
+          "year": 2004,
+          "section": "5.1.2 and 5.1.3",
+          "url": "https://www.phd.eng.br/wp-content/uploads/2015/02/en.1995.2.2004.pdf",
+          "note": "Tables 5.2 and 5.3 and equation 5.1. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-8404",
+        "mechanical/J-8405",
+        "mechanical/J-6403"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-8403.yaml"
+      },
+      "name_zh": "叠合木桥面板轮压扩散与有效宽度（欧标）",
+      "keywords": [
+        "laminated deck",
+        "wheel load",
+        "dispersion angle",
+        "effective width",
+        "叠合木桥面板",
+        "轮压",
+        "扩散角",
+        "有效宽度",
+        "EN 1995-2",
+        "timber bridge",
+        "木桥",
+        "Eurocode 5",
+        "timber",
+        "木结构",
+        "EN 1995-2 5.1.3",
+        "bef=bw,middle+a",
+        "轮载 45度扩散"
+      ],
+      "group": "timber-bridges",
+      "slug": "j-8403-laminated-deck-wheel-load",
+      "guidance": "The strip is the quick way for short decks. A plate or grid analysis gives lower stresses for wide decks, since stressed and glued laminations pass more load sideways than the strip admits.",
+      "updated": "2026-12-26T09:02:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-8403-V1"
+    },
+    {
+      "id": "mechanical/J-8404",
+      "name": "Stress-laminated timber deck (Eurocode 5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks that prestressing keeps the laminations of a timber deck from slipping, with friction by surface and moisture, and gives the rules for butt joints.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "deck_depth",
+          "description": "Depth of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "shear_force",
+          "description": "Design shear force between two laminations, per metre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_v,Ed",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "F_{v,Ed}"
+        },
+        {
+          "name": "direction",
+          "description": "across: the force acts at right angles to the grain, from loads on the deck. along: parallel to the grain.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "across",
+            "along"
+          ],
+          "default": {
+            "value": "across",
+            "reason": "wheel loads"
+          }
+        },
+        {
+          "name": "surface",
+          "description": "Surfaces in contact.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "sawn",
+            "planed",
+            "sawn_planed",
+            "concrete"
+          ],
+          "default": {
+            "value": "planed",
+            "reason": "the least friction"
+          }
+        },
+        {
+          "name": "moisture",
+          "description": "Moisture content of the laminations.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ω",
+          "unit": "%",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "%"
+          },
+          "default": {
+            "value": 12.0,
+            "reason": "the least friction",
+            "unit": "%"
+          },
+          "symbol_latex": "\\omega"
+        },
+        {
+          "name": "residual_stress",
+          "description": "Compression between the laminations that is left in the long run.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_p,min",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{p,min}"
+        },
+        {
+          "name": "initial_stress",
+          "description": "Compression between the laminations at prestressing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_p,0",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{p,0}"
+        },
+        {
+          "name": "bar_spacing",
+          "description": "Distance between the prestressing bars.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "lamination_thickness",
+          "description": "Thickness of a lamination.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "butt_interval",
+          "description": "One butt joint in this many laminations side by side, within the length l_1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "slip_capacity",
+          "description": "Shear between laminations that friction can carry.",
+          "unit": "kN/m",
+          "symbol": "F_v,Rd",
+          "symbol_latex": "F_{v,Rd}"
+        },
+        {
+          "name": "friction",
+          "description": "Design coefficient of friction.",
+          "unit": "1",
+          "symbol": "μ_d",
+          "symbol_latex": "\\mu_d"
+        },
+        {
+          "name": "least_residual_stress",
+          "description": "Least residual stress for this force, 0.35 MPa at least.",
+          "unit": "MPa",
+          "symbol": "σ_req",
+          "symbol_latex": "\\sigma_{req}"
+        },
+        {
+          "name": "joint_length",
+          "description": "Length in which only one of four laminations may have a butt joint.",
+          "unit": "m",
+          "symbol": "l_1",
+          "symbol_latex": "l_1"
+        },
+        {
+          "name": "section_factor",
+          "description": "Factor for the section with butt joints.",
+          "unit": "1",
+          "symbol": "k_b",
+          "symbol_latex": "k_b"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_v,Ed ≤ F_v,Rd = μ_d·σ_p,min·h",
+          "latex": "F_{v,Ed} \\le F_{v,Rd} = \\mu_d \\sigma_{p,min} h"
+        },
+        {
+          "text": "σ_req = max(F_v,Ed/(μ_d·h), 0.35 MPa)",
+          "latex": "\\sigma_{req} = \\max\\left(\\frac{F_{v,Ed}}{\\mu_d h},\\ 0.35\\text{ MPa}\\right)"
+        },
+        {
+          "text": "l_1 = min(2·d, 30·t, 1.2 m)",
+          "latex": "l_1 = \\min(2 d,\\ 30 t,\\ 1.2\\text{ m})"
+        },
+        {
+          "text": "k_b = (n_b - 1)/n_b",
+          "latex": "k_b = \\frac{n_b - 1}{n_b}"
+        }
+      ],
+      "assumptions": [
+        "The laminations are softwood and the prestress acts in the middle of the depth."
+      ],
+      "limitations": [
+        "Follows the first generation of EN 1995-2 for timber bridges and the values that it recommends. The National Annex of your country can set others, and a second generation exists.",
+        "Friction from Table 6.1. Between 12 and 16 % of moisture it follows a straight line.",
+        "About half of the prestress is lost with time. Tension the bars again as the maker says.",
+        "Check the pressure across the grain below the anchor plates with k_c,90 = 1.3.",
+        "For the bending strength count joints within four thicknesses of a lamination as a loss of section."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1995-2:2004, Design of timber structures, Part 2: Bridges",
+          "license_status": "method_cited",
+          "publisher": "European Committee for Standardization (CEN)",
+          "year": 2004,
+          "section": "6.1.2",
+          "url": "https://www.phd.eng.br/wp-content/uploads/2015/02/en.1995.2.2004.pdf",
+          "note": "Equations 6.5 and 6.6, Table 6.1, and the limits of 0.35 and 1.0 MPa. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-8403",
+        "mechanical/J-8405",
+        "mechanical/J-6007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-8404.yaml"
+      },
+      "name_zh": "横向预应力叠合木桥面板（欧标）",
+      "keywords": [
+        "stress-laminated deck",
+        "prestressing",
+        "friction coefficient",
+        "butt joints",
+        "预应力木桥面板",
+        "层间滑移",
+        "摩擦系数",
+        "对接接头",
+        "EN 1995-2",
+        "timber bridge",
+        "木桥",
+        "Eurocode 5",
+        "timber",
+        "木结构",
+        "EN 1995-2 6.1.2",
+        "0.35 N/mm2 预应力",
+        "层压木桥面板 预应力"
+      ],
+      "group": "timber-bridges",
+      "slug": "j-8404-stress-laminated-deck",
+      "guidance": "Friction between planed dry laminations is low, so the prestress must do the work. Losses over the years are large: plan for tightening the bars and keep water out of the deck.",
+      "updated": "2026-12-26T09:02:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-8404-V1"
+    },
+    {
+      "id": "mechanical/J-8405",
+      "name": "Fatigue of timber bridge members and joints (Eurocode 5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fatigue check of timber members, dowels and nails under traffic: whether a check is needed, the cycles in the life of the bridge and the reduced strength.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "detail",
+          "description": "Kind of stress or joint. compression: along or across the grain.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "bending_tension",
+            "shear",
+            "dowels",
+            "nails",
+            "other_joint"
+          ]
+        },
+        {
+          "name": "stress_max",
+          "description": "Numerically largest design stress or force from the fatigue load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_max",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{max}"
+        },
+        {
+          "name": "stress_min",
+          "description": "Numerically smallest one. Negative if the sign changes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_min",
+          "unit": "MPa",
+          "default": {
+            "value": 0.0,
+            "reason": "the load leaves the bridge",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{min}"
+        },
+        {
+          "name": "strength",
+          "description": "Characteristic strength for static loads. For joints enter forces per area in the same way.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_k",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_k"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Partial factor for fatigue.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M,fat",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "recommended value",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M,fat}"
+        },
+        {
+          "name": "daily_vehicles",
+          "description": "Mean number of vehicles in a day, 1000 at least.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_ADT",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1000.0,
+            "reason": "the least number",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{ADT}"
+        },
+        {
+          "name": "heavy_share",
+          "description": "Share of heavy lorries.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.1,
+            "reason": "the example of the standard",
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "life",
+          "description": "Design life of the bridge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_L",
+          "unit": "year",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "year"
+          },
+          "default": {
+            "value": 100.0,
+            "reason": "usual for bridges",
+            "unit": "year"
+          },
+          "symbol_latex": "t_{L}"
+        },
+        {
+          "name": "consequences",
+          "description": "Would a failure have substantial consequences?",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "substantial",
+            "minor"
+          ],
+          "default": {
+            "value": "substantial",
+            "reason": "the safe side"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Range of stress over the design strength.",
+          "unit": "1",
+          "symbol": "κ",
+          "symbol_latex": "\\kappa"
+        },
+        {
+          "name": "ratio_limit",
+          "description": "Limit below which no check is needed.",
+          "unit": "1",
+          "symbol": "κ_lim",
+          "symbol_latex": "\\kappa_{lim}"
+        },
+        {
+          "name": "check_needed",
+          "description": "1: a check is needed. 0: it is not.",
+          "unit": "1",
+          "symbol": "m_f",
+          "symbol_latex": "m_f"
+        },
+        {
+          "name": "cycles_per_year",
+          "description": "Stress cycles in a year.",
+          "unit": "1",
+          "symbol": "N_obs",
+          "symbol_latex": "N_{obs}"
+        },
+        {
+          "name": "fatigue_factor",
+          "description": "Reduction of the strength.",
+          "unit": "1",
+          "symbol": "k_fat",
+          "symbol_latex": "k_{fat}"
+        },
+        {
+          "name": "fatigue_strength",
+          "description": "Design fatigue strength.",
+          "unit": "MPa",
+          "symbol": "f_fat,d",
+          "symbol_latex": "f_{fat,d}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "κ = |σ_max - σ_min|/(f_k/γ_M,fat)",
+          "latex": "\\kappa = \\frac{|\\sigma_{max} - \\sigma_{min}|}{f_k/\\gamma_{M,fat}}"
+        },
+        {
+          "text": "N_obs = 365·n_ADT·α",
+          "latex": "N_{obs} = 365\\, n_{ADT}\\, \\alpha"
+        },
+        {
+          "text": "k_fat = 1 - (1 - R)/(a·(b - R))·log10(β·N_obs·t_L) ≥ 0, R = σ_min/σ_max",
+          "latex": "k_{fat} = 1 - \\frac{1 - R}{a (b - R)} \\log_{10}(\\beta N_{obs} t_L) \\ge 0, \\quad R = \\frac{\\sigma_{min}}{\\sigma_{max}}"
+        },
+        {
+          "text": "σ_max ≤ f_fat,d = k_fat·f_k/γ_M,fat",
+          "latex": "\\sigma_{max} \\le f_{fat,d} = k_{fat} \\frac{f_k}{\\gamma_{M,fat}}"
+        }
+      ],
+      "assumptions": [
+        "The full spectrum of loads is replaced by equal cycles between both stresses.",
+        "The logarithm has the base 10."
+      ],
+      "limitations": [
+        "Follows the first generation of EN 1995-2 for timber bridges and the values that it recommends. The National Annex of your country can set others, and a second generation exists.",
+        "The values for dowels come from tests with tight dowels of 12 mm. Thicker dowels and loose bolts may do worse.",
+        "If the ratio keeps its limit the check is not needed, whatever the utilization says.",
+        "Take the stresses from an elastic analysis with the fatigue load model of EN 1991-2, with the slip of the joints.",
+        "Steel parts and concrete have their own fatigue checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1995-2:2004, Design of timber structures, Part 2: Bridges",
+          "license_status": "method_cited",
+          "publisher": "European Committee for Standardization (CEN)",
+          "year": 2004,
+          "section": "Annex A",
+          "url": "https://www.phd.eng.br/wp-content/uploads/2015/02/en.1995.2.2004.pdf",
+          "note": "Equations A.1 to A.6, Table A.1 and the limits of the ratio. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-8403",
+        "mechanical/J-8404",
+        "mechanical/J-7201",
+        "mechanical/J-7214"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-8405.yaml"
+      },
+      "name_zh": "木桥构件与连接疲劳验算（欧标）",
+      "keywords": [
+        "timber fatigue",
+        "load cycles",
+        "lorry traffic",
+        "疲劳",
+        "疲劳强度",
+        "循环次数",
+        "货车",
+        "EN 1995-2",
+        "timber bridge",
+        "木桥",
+        "Eurocode 5",
+        "timber",
+        "木结构",
+        "EN 1995-2 Annex A",
+        "kfat",
+        "βNobs tL"
+      ],
+      "group": "timber-bridges",
+      "slug": "j-8405-timber-bridge-fatigue",
+      "guidance": "Timber members rarely fail by fatigue, joints do. Nails and stressed shear planes reach their limit first, so on road bridges use tight dowels and keep the range of their force low.",
+      "updated": "2026-12-26T09:02:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-8405-V1"
+    },
+    {
+      "id": "mechanical/J-8406",
+      "name": "Vibration of a timber footbridge from pedestrians (Eurocode 5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Vertical and sideways acceleration of a simply supported timber footbridge from one person, a group, a stream of people and a runner.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span of the bridge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "mass",
+          "description": "Mass of the bridge per metre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "deck_width",
+          "description": "Clear width of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "damping",
+          "description": "Damping ratio, for example 0.010 without and 0.015 with mechanical joints.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ζ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.2,
+            "unit": "1"
+          },
+          "symbol_latex": "\\zeta"
+        },
+        {
+          "name": "vertical_frequency",
+          "description": "First natural frequency of the vertical vibration.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_vert",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_{vert}"
+        },
+        {
+          "name": "horizontal_frequency",
+          "description": "First natural frequency of the sideways vibration.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_hor",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_{hor}"
+        },
+        {
+          "name": "vertical_limit",
+          "description": "Largest vertical acceleration that you accept.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_lim",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "a_{lim}"
+        },
+        {
+          "name": "horizontal_limit",
+          "description": "Largest sideways acceleration that you accept.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_hlim",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "a_{hlim}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vertical_one",
+          "description": "Vertical acceleration from one person.",
+          "unit": "m/s**2",
+          "symbol": "a_v1",
+          "symbol_latex": "a_{v1}"
+        },
+        {
+          "name": "vertical_group",
+          "description": "Vertical acceleration from a group of 13.",
+          "unit": "m/s**2",
+          "symbol": "a_vg",
+          "symbol_latex": "a_{vg}"
+        },
+        {
+          "name": "vertical_stream",
+          "description": "Vertical acceleration from a stream of people.",
+          "unit": "m/s**2",
+          "symbol": "a_vs",
+          "symbol_latex": "a_{vs}"
+        },
+        {
+          "name": "vertical_runner",
+          "description": "Vertical acceleration from one runner.",
+          "unit": "m/s**2",
+          "symbol": "a_vr",
+          "symbol_latex": "a_{vr}"
+        },
+        {
+          "name": "horizontal_one",
+          "description": "Sideways acceleration from one person.",
+          "unit": "m/s**2",
+          "symbol": "a_h1",
+          "symbol_latex": "a_{h1}"
+        },
+        {
+          "name": "horizontal_group",
+          "description": "Sideways acceleration from a group of 13.",
+          "unit": "m/s**2",
+          "symbol": "a_hg",
+          "symbol_latex": "a_{hg}"
+        },
+        {
+          "name": "horizontal_stream",
+          "description": "Sideways acceleration from a stream of people.",
+          "unit": "m/s**2",
+          "symbol": "a_hs",
+          "symbol_latex": "a_{hs}"
+        },
+        {
+          "name": "stream_people",
+          "description": "People in the stream.",
+          "unit": "1",
+          "symbol": "n_s",
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "vertical_factor",
+          "description": "Factor k_vert for several people.",
+          "unit": "1",
+          "symbol": "k_v",
+          "symbol_latex": "k_v"
+        },
+        {
+          "name": "total_mass",
+          "description": "Mass of the bridge.",
+          "unit": "kg",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "utilization",
+          "description": "Largest acceleration over its limit.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "a_v1 = 200/(M·ζ) up to 2.5 Hz, 100/(M·ζ) up to 5 Hz, M = m·l",
+          "latex": "a_{v1} = \\frac{200}{M\\zeta} \\text{ up to 2.5 Hz}, \\; \\frac{100}{M\\zeta} \\text{ up to 5 Hz}, \\quad M = m l"
+        },
+        {
+          "text": "a_v = 0.23·a_v1·n·k_v",
+          "latex": "a_v = 0.23\\, a_{v1}\\, n\\, k_v"
+        },
+        {
+          "text": "a_vr = 600/(M·ζ) from 2.5 to 3.5 Hz",
+          "latex": "a_{vr} = \\frac{600}{M\\zeta} \\text{ from 2.5 to 3.5 Hz}"
+        },
+        {
+          "text": "a_h1 = 50/(M·ζ) from 0.5 to 2.5 Hz, a_h = 0.18·a_h1·n·k_h",
+          "latex": "a_{h1} = \\frac{50}{M\\zeta} \\text{ from 0.5 to 2.5 Hz}, \\quad a_h = 0.18\\, a_{h1}\\, n\\, k_h"
+        },
+        {
+          "text": "n = 13 (group) or 0.6·b·l (stream)",
+          "latex": "n = 13 \\text{ (group) or } 0.6\\, b\\, l \\text{ (stream)}"
+        }
+      ],
+      "assumptions": [
+        "The bridge is a simply supported beam or truss.",
+        "The mass is that of the bridge alone, without people."
+      ],
+      "limitations": [
+        "Follows the first generation of EN 1995-2 for timber bridges and the values that it recommends. The National Annex of your country can set others, and a second generation exists.",
+        "The annex gives no limits for the acceleration. They come from EN 1990, Annex A2, or from the owner.",
+        "The factors for several people are read from Figures B.1 and B.2: straight lines through 0.33 at 1 Hz, 1 from 1.5 to 2.5 Hz and 0 at 5 Hz, and sideways 1 up to 1.25 Hz and 0 at 2.5 Hz.",
+        "Sideways frequencies outside of 0.5 to 2.5 Hz give no result.",
+        "Lively bridges need a dynamic analysis with their real shape and damping."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1995-2:2004, Design of timber structures, Part 2: Bridges",
+          "license_status": "method_cited",
+          "publisher": "European Committee for Standardization (CEN)",
+          "year": 2004,
+          "section": "Annex B",
+          "url": "https://www.phd.eng.br/wp-content/uploads/2015/02/en.1995.2.2004.pdf",
+          "note": "Equations B.1 to B.5 and Figures B.1 and B.2. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-9201",
+        "mechanical/J-8403",
+        "mechanical/J-6411"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-8406.yaml"
+      },
+      "name_zh": "木人行桥行人振动（欧标）",
+      "keywords": [
+        "footbridge vibration",
+        "pedestrian",
+        "acceleration",
+        "natural frequency",
+        "人行桥",
+        "行人振动",
+        "加速度",
+        "自振频率",
+        "EN 1995-2",
+        "timber bridge",
+        "木桥",
+        "Eurocode 5",
+        "timber",
+        "木结构",
+        "EN 1995-2 Annex B",
+        "avert 200/(Mζ)",
+        "木人行桥 加速度"
+      ],
+      "group": "timber-bridges",
+      "slug": "j-8406-timber-footbridge-vibration",
+      "guidance": "Light timber bridges of 15 to 30 m often lie between 2 and 4 Hz, where walkers and runners meet them. Mass from an asphalt layer helps twice: it lowers the acceleration and adds damping.",
+      "updated": "2026-12-26T09:02:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-8406-V1"
     },
     {
       "id": "mechanical/J-8407",
@@ -803571,6 +806647,979 @@
       "featured_case": "J-9008-V1"
     },
     {
+      "id": "mechanical/J-9009",
+      "name": "Charring of timber in a natural fire (Eurocode 5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Charring rate, depth and strength factor of a bare softwood beam in a natural fire with cooling, from the openings, walls and fire load of the room.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "opening_factor",
+          "description": "Opening factor O = A_v·√h_eq/A_t of the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "O",
+          "unit": "m**0.5",
+          "range": {
+            "hard_min": 0.02,
+            "hard_min_exclusive": false,
+            "hard_max": 0.2,
+            "unit": "m**0.5"
+          },
+          "symbol_latex": "O"
+        },
+        {
+          "name": "absorptivity",
+          "description": "Thermal absorptivity √(ρ·c·λ) of walls, floor and ceiling.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_t",
+          "unit": "J/(m**2*s**0.5*K)",
+          "range": {
+            "hard_min": 100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2200.0,
+            "unit": "J/(m**2*s**0.5*K)"
+          },
+          "symbol_latex": "b_{t}"
+        },
+        {
+          "name": "fire_load",
+          "description": "Design fire load per area of all surfaces around the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_t,d",
+          "unit": "MJ/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MJ/m**2"
+          },
+          "symbol_latex": "q_{t,d}"
+        },
+        {
+          "name": "notional_rate",
+          "description": "Notional charring rate in the standard fire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_n",
+          "unit": "mm/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm/min"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "solid softwood from 290 kg/m³",
+            "unit": "mm/min"
+          },
+          "symbol_latex": "\\beta_n"
+        },
+        {
+          "name": "time",
+          "description": "Time from the start. Without it the end of the charring.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "width",
+          "description": "Width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "char_depth",
+          "description": "Depth of the char at this time.",
+          "unit": "mm",
+          "symbol": "d_char",
+          "symbol_latex": "d_{char}"
+        },
+        {
+          "name": "final_char_depth",
+          "description": "Depth of the char after the fire.",
+          "unit": "mm",
+          "symbol": "d_end",
+          "symbol_latex": "d_{end}"
+        },
+        {
+          "name": "charring_rate",
+          "description": "Charring rate while the fire grows.",
+          "unit": "mm/min",
+          "symbol": "β_par",
+          "symbol_latex": "\\beta_{par}"
+        },
+        {
+          "name": "heating_time",
+          "description": "Time with an even charring rate.",
+          "unit": "min",
+          "symbol": "t_0",
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "wall_factor",
+          "description": "Factor for openings and walls.",
+          "unit": "1",
+          "symbol": "Γ",
+          "symbol_latex": "\\Gamma"
+        },
+        {
+          "name": "residual_width",
+          "description": "Width that is left, both sides charred.",
+          "unit": "mm",
+          "symbol": "b_r",
+          "symbol_latex": "b_r"
+        },
+        {
+          "name": "residual_depth",
+          "description": "Depth that is left, one side charred.",
+          "unit": "mm",
+          "symbol": "h_r",
+          "symbol_latex": "h_r"
+        },
+        {
+          "name": "strength_factor",
+          "description": "Factor for the bending strength of what is left.",
+          "unit": "1",
+          "symbol": "k_mod,fi",
+          "symbol_latex": "k_{mod,fi}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Γ = (O/b_t)²/(0.04/1160)²",
+          "latex": "\\Gamma = \\frac{(O/b_t)^2}{(0.04/1160)^2}"
+        },
+        {
+          "text": "β_par = 1.5·β_n·(0.2·√Γ - 0.04)/(0.16·√Γ + 0.08)",
+          "latex": "\\beta_{par} = 1.5 \\beta_n \\frac{0.2\\sqrt{\\Gamma} - 0.04}{0.16\\sqrt{\\Gamma} + 0.08}"
+        },
+        {
+          "text": "t_0 = 0.009·q_t,d/O",
+          "latex": "t_0 = 0.009 \\frac{q_{t,d}}{O}"
+        },
+        {
+          "text": "d_char = β_par·t; β_par·(1.5·t - t²/(4·t_0) - t_0/4) after t_0; 2·β_par·t_0 after 3·t_0",
+          "latex": "\\begin{aligned} d_{char} = {} & \\beta_{par} t; \\quad \\beta_{par}\\left(1.5 t - \\frac{t^2}{4 t_0} - \\frac{t_0}{4}\\right) \\text{ after } t_0; \\\\ & 2 \\beta_{par} t_0 \\text{ after } 3 t_0 \\end{aligned}"
+        },
+        {
+          "text": "k_mod,fi = 1 - p/(200·A_r) up to 3·t_0, 1 - 3.2·d_char/b at 5·t_0",
+          "latex": "k_{mod,fi} = 1 - \\frac{p}{200 A_r} \\text{ up to } 3 t_0, \\; 1 - 3.2 \\frac{d_{char}}{b} \\text{ at } 5 t_0"
+        }
+      ],
+      "assumptions": [
+        "The beam is bare softwood, bends about its strong axis and burns on three sides.",
+        "Between three and five times the heating time the strength factor follows a straight line; after that it stays."
+      ],
+      "limitations": [
+        "Follows the first generation of EN 1995-1-2, Annex A, for a room fire with cooling and bare softwood. The National Annex of your country can forbid the annex or set other values, and a second generation exists.",
+        "Openings from 0.02 to 0.20 m^0.5, a heating time of at most 40 min, and char of at most a quarter of the section.",
+        "The strength factor needs a width of at least 130 mm.",
+        "The wood stays hot after the flames: the lowest strength comes late, in the cooling phase.",
+        "Heavy timber that takes part in the fire adds to the fire load."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1995-1-2:2004, Design of timber structures, Part 1-2: General, structural fire design",
+          "license_status": "method_cited",
+          "publisher": "European Committee for Standardization (CEN)",
+          "year": 2004,
+          "section": "Annex A and 4.2.3",
+          "url": "https://www.phd.eng.br/wp-content/uploads/2015/12/en.1995.1.2.2004.pdf",
+          "note": "Equations A.1 to A.8 and 4.2. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-9005",
+        "mechanical/J-9006",
+        "mechanical/J-9012"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-9009.yaml"
+      },
+      "name_zh": "参数火灾下木材炭化深度（欧标）",
+      "keywords": [
+        "parametric fire",
+        "natural fire",
+        "charring",
+        "opening factor",
+        "fire load",
+        "参数火灾",
+        "自然火灾",
+        "炭化",
+        "火荷载",
+        "开口系数",
+        "EN 1995-1-2",
+        "fire",
+        "抗火",
+        "Eurocode 5",
+        "timber",
+        "木结构",
+        "EN 1995-1-2 Annex A",
+        "βpar",
+        "自然火灾 炭化速度"
+      ],
+      "group": "timber-fire",
+      "slug": "j-9009-parametric-fire-charring",
+      "guidance": "The total char is twice the heating rate times the heating time, however long the fire smoulders. Small windows make a slow but long fire, and that often chars deeper than a fierce short one.",
+      "updated": "2026-12-26T09:02:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-9009-V1"
+    },
+    {
+      "id": "mechanical/J-9010",
+      "name": "Studs and joists in insulated walls and floors in fire (Eurocode 5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Charring and strength of studs and joists between batts of insulation behind wood panels or gypsum boards in the standard fire, up to 60 minutes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "time",
+          "description": "Time in the standard fire.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "min"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "width",
+          "description": "Width of the stud or joist, on the side of the fire.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 38.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the stud or joist.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "cladding",
+          "description": "Lining on the side of the fire.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "wood_panel",
+            "gypsum_a",
+            "gypsum_f"
+          ]
+        },
+        {
+          "name": "board_thickness",
+          "description": "Thickness of the lining, of the outer layer if there are two.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_p"
+        },
+        {
+          "name": "inner_board",
+          "description": "Thickness of a second layer of the same gypsum board.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "one layer",
+            "unit": "mm"
+          },
+          "symbol_latex": "h_i"
+        },
+        {
+          "name": "board_joint",
+          "description": "Joint of the gypsum boards on this member. tight: gaps up to 2 mm. open: wider gaps. none: no joint, or one in the inner layer only.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "tight",
+            "open"
+          ],
+          "default": {
+            "value": "tight",
+            "reason": "boards meet on the studs"
+          }
+        },
+        {
+          "name": "panel_rate",
+          "description": "Charring rate of a wood panel, along its thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_p",
+          "unit": "mm/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm/min"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "plywood",
+            "unit": "mm/min"
+          },
+          "symbol_latex": "\\beta_p"
+        },
+        {
+          "name": "insulation",
+          "description": "Batts that fill the cavity.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rock",
+            "glass"
+          ],
+          "default": {
+            "value": "rock",
+            "reason": "stays in place after the lining falls"
+          }
+        },
+        {
+          "name": "failure_time",
+          "description": "Time at which gypsum F falls off by its own damage, from tests.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_f,test",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t_{f,test}"
+        },
+        {
+          "name": "fastener_length",
+          "description": "Length of the fasteners of gypsum F, for their pull-out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_f"
+        },
+        {
+          "name": "member_rate",
+          "description": "Charring rate of the member along one direction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_0",
+          "unit": "mm/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm/min"
+          },
+          "default": {
+            "value": 0.65,
+            "reason": "softwood from 290 kg/m³",
+            "unit": "mm/min"
+          },
+          "symbol_latex": "\\beta_0"
+        },
+        {
+          "name": "use",
+          "description": "What the factor is for. tension_side: bending, fire on the tension side. compression_side: bending, fire on the compression side. compression: strength of studs. buckling_out: stiffness for buckling out of the wall. buckling_in: within the wall.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "tension_side",
+            "compression_side",
+            "compression",
+            "buckling_out",
+            "buckling_in"
+          ],
+          "default": {
+            "value": "tension_side",
+            "reason": "floor joists above a fire"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "char_depth",
+          "description": "Notional depth of the char.",
+          "unit": "mm",
+          "symbol": "d_char,n",
+          "symbol_latex": "d_{char,n}"
+        },
+        {
+          "name": "residual_depth",
+          "description": "Depth that is left.",
+          "unit": "mm",
+          "symbol": "h_r",
+          "symbol_latex": "h_r"
+        },
+        {
+          "name": "strength_factor",
+          "description": "Factor for the strength or the stiffness of what is left.",
+          "unit": "1",
+          "symbol": "k_mod,fi",
+          "symbol_latex": "k_{mod,fi}"
+        },
+        {
+          "name": "charring_start",
+          "description": "Time at which the member starts to char.",
+          "unit": "min",
+          "symbol": "t_ch",
+          "symbol_latex": "t_{ch}"
+        },
+        {
+          "name": "lining_failure",
+          "description": "Time at which the lining falls off.",
+          "unit": "min",
+          "symbol": "t_f",
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "rate_behind_lining",
+          "description": "Charring rate while the lining holds.",
+          "unit": "mm/min",
+          "symbol": "β_1",
+          "symbol_latex": "\\beta_1"
+        },
+        {
+          "name": "rate_after_failure",
+          "description": "Charring rate after the lining has gone.",
+          "unit": "mm/min",
+          "symbol": "β_2",
+          "symbol_latex": "\\beta_2"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "β_1 = k_s·k_2·1.5·β_0, β_2 = k_s·k_3·1.5·β_0",
+          "latex": "\\beta_1 = k_s k_2 \\cdot 1.5 \\beta_0, \\quad \\beta_2 = k_s k_3 \\cdot 1.5 \\beta_0"
+        },
+        {
+          "text": "k_2 = 1.05 - 0.0073·h_p (no joint) or 0.86 - 0.0037·h_p, k_3 = 0.036·t_f + 1",
+          "latex": "k_2 = 1.05 - 0.0073 h_p \\text{ (no joint) or } 0.86 - 0.0037 h_p, \\quad k_3 = 0.036 t_f + 1"
+        },
+        {
+          "text": "t_f = h_p/β_p - 4 (wood) or 2.8·h_p - 14 (gypsum A)",
+          "latex": "t_f = h_p/\\beta_p - 4 \\text{ (wood) or } 2.8 h_p - 14 \\text{ (gypsum A)}"
+        },
+        {
+          "text": "t_f = t_ch + (l_f - 10 - h_p)/(k_s·k_2·1.5·k_j·β_0) (gypsum F)",
+          "latex": "t_f = t_{ch} + \\frac{l_f - 10 - h_p}{k_s k_2 \\cdot 1.5\\, k_j \\beta_0} \\text{ (gypsum F)}"
+        },
+        {
+          "text": "k_mod,fi = a_0 - a_1·d_char,n/h",
+          "latex": "k_{mod,fi} = a_0 - a_1 \\frac{d_{char,n}}{h}"
+        }
+      ],
+      "assumptions": [
+        "The batts fill the cavity and stay in place, and the fire burns on one side.",
+        "Without char the member already loses strength from heat, so the factor starts below 1."
+      ],
+      "limitations": [
+        "Follows the first generation of EN 1995-1-2 for the standard fire curve and the values that it recommends. The National Annex of your country can set others, and a second generation exists.",
+        "For the standard fire up to 60 minutes. Studs must be held against buckling within the wall, and joists against tipping.",
+        "Fire on both sides of a wall has other factors, which the standard gives only for studs of 145 mm.",
+        "Cavities without insulation follow Annex D and mechanical/J-9005.",
+        "The wall or floor must also keep out heat and flames, see mechanical/J-9011."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1995-1-2:2004, Design of timber structures, Part 1-2: General, structural fire design",
+          "license_status": "method_cited",
+          "publisher": "European Committee for Standardization (CEN)",
+          "year": 2004,
+          "section": "Annex C and 3.4.3.3",
+          "url": "https://www.phd.eng.br/wp-content/uploads/2015/12/en.1995.1.2.2004.pdf",
+          "note": "Equations C.1 to C.14, Tables C1, C2 and C4, and the start of charring behind gypsum. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-9011",
+        "mechanical/J-9005",
+        "mechanical/J-9012",
+        "mechanical/J-8206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 5
+        },
+        "file": "validation/mechanical/J-9010.yaml"
+      },
+      "name_zh": "填充保温的木骨架墙、楼板抗火（欧标）",
+      "keywords": [
+        "timber frame fire",
+        "insulated wall",
+        "stud",
+        "joist",
+        "gypsum board failure",
+        "轻型木结构抗火",
+        "填充墙",
+        "墙骨柱",
+        "石膏板",
+        "岩棉",
+        "EN 1995-1-2",
+        "fire",
+        "抗火",
+        "Eurocode 5",
+        "timber",
+        "木结构",
+        "EN 1995-1-2 Annex C",
+        "k2 1.05-0.0073hp",
+        "木骨架墙 60分钟 抗火",
+        "石膏板后面的木龙骨",
+        "木龙骨 火灾"
+      ],
+      "group": "timber-fire",
+      "slug": "j-9010-insulated-timber-frame-fire",
+      "guidance": "Rock wool guards the sides of the studs, so only the narrow face chars. Once the lining falls the rate more than doubles, so the life of the lining and the length of its screws decide the result.",
+      "updated": "2026-12-26T09:02:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-9010-V1"
+    },
+    {
+      "id": "mechanical/J-9011",
+      "name": "Time that a timber frame wall or floor keeps out the heat (Eurocode 5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fire separating time of a timber frame wall or floor with one board on each side, from the boards, the cavity and the joints.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "assembly",
+          "description": "wall, or floor with the fire below.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "wall",
+            "floor"
+          ],
+          "default": {
+            "value": "wall",
+            "reason": "a wall"
+          }
+        },
+        {
+          "name": "exposed_board",
+          "description": "Board on the side of the fire. plywood from 450 kg/m³, particleboard or fibreboard from 600, wood panelling from 400.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "plywood",
+            "particleboard",
+            "wood_panelling",
+            "gypsum_a_h",
+            "gypsum_f"
+          ]
+        },
+        {
+          "name": "exposed_thickness",
+          "description": "Its thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "cavity",
+          "description": "What lies between the boards.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "void",
+            "rock",
+            "glass"
+          ]
+        },
+        {
+          "name": "cavity_depth",
+          "description": "Depth of the void, or thickness of the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "insulation_density",
+          "description": "Density of the insulation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_i",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_i"
+        },
+        {
+          "name": "unexposed_board",
+          "description": "Board on the other side.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "plywood",
+            "particleboard",
+            "wood_panelling",
+            "gypsum_a_h",
+            "gypsum_f"
+          ]
+        },
+        {
+          "name": "unexposed_thickness",
+          "description": "Its thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_2"
+        },
+        {
+          "name": "exposed_joint",
+          "description": "Worst joint of the exposed board that is not backed by a batten, with gaps up to 2 mm.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "backed",
+            "butt",
+            "half_lap",
+            "spline",
+            "tongue_groove",
+            "double_tongue_groove",
+            "gypsum_filled",
+            "gypsum_square",
+            "gypsum_tapered"
+          ],
+          "default": {
+            "value": "backed",
+            "reason": "joints on studs"
+          }
+        },
+        {
+          "name": "unexposed_joint",
+          "description": "The same for the other board.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "backed",
+            "butt",
+            "half_lap",
+            "spline",
+            "tongue_groove",
+            "double_tongue_groove",
+            "gypsum_filled",
+            "gypsum_square",
+            "gypsum_tapered"
+          ],
+          "default": {
+            "value": "backed",
+            "reason": "joints on studs"
+          }
+        },
+        {
+          "name": "required_time",
+          "description": "Time that is asked for, up to 60 minutes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_req",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "min"
+          },
+          "symbol_latex": "t_{\\mathrm{req}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "separating_time",
+          "description": "Time until the far side gets too hot.",
+          "unit": "min",
+          "symbol": "t_ins",
+          "symbol_latex": "t_{ins}"
+        },
+        {
+          "name": "exposed_part",
+          "description": "Share of the exposed board, without joint.",
+          "unit": "min",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "cavity_part",
+          "description": "Share of the cavity.",
+          "unit": "min",
+          "symbol": "t_c",
+          "symbol_latex": "t_c"
+        },
+        {
+          "name": "unexposed_part",
+          "description": "Share of the other board, without joint.",
+          "unit": "min",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "exposed_position",
+          "description": "Position factor of the exposed board.",
+          "unit": "1",
+          "symbol": "k_p1",
+          "symbol_latex": "k_{p1}"
+        },
+        {
+          "name": "unexposed_position",
+          "description": "Position factor of the other board.",
+          "unit": "1",
+          "symbol": "k_p2",
+          "symbol_latex": "k_{p2}"
+        },
+        {
+          "name": "utilization",
+          "description": "Time that is asked for over the time that is there.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_ins = t_1·k_j1 + t_c + t_2·k_j2",
+          "latex": "t_{ins} = t_1 k_{j1} + t_c + t_2 k_{j2}"
+        },
+        {
+          "text": "t_i = c·h_i·k_pi, c = 0.95 (plywood), 1.1 (particleboard), 0.5 (panelling), 1.4 (gypsum)",
+          "latex": "\\begin{aligned} t_i = {} & c\\, h_i k_{pi}, \\; c = 0.95 \\text{ (plywood)},\\ 1.1 \\text{ (particleboard)}, \\\\ & 0.5 \\text{ (panelling)},\\ 1.4 \\text{ (gypsum)} \\end{aligned}"
+        },
+        {
+          "text": "t_c = 5 min (void), 0.2·h_c·k_dens (rock) or 0.1·h_c·k_dens (glass), times k_pos",
+          "latex": "t_c = 5\\text{ min (void)},\\ 0.2 h_c k_{dens} \\text{ (rock) or } 0.1 h_c k_{dens} \\text{ (glass), times } k_{pos}"
+        },
+        {
+          "text": "k_p1 = min(0.02·h_1 + 0.54, 1) before insulation, 0.8 before a void, 0.8 times that in floors",
+          "latex": "k_{p1} = \\min(0.02 h_1 + 0.54,\\ 1) \\text{ before insulation}, \\; 0.8 \\text{ before a void}"
+        }
+      ],
+      "assumptions": [
+        "The worst path goes through the joints of both boards at the same place. If the joints are shifted this is on the safe side.",
+        "Heavier insulation than in Table E2 counts as the heaviest there."
+      ],
+      "limitations": [
+        "Follows the first generation of EN 1995-1-2 for the standard fire curve and the values that it recommends. The National Annex of your country can set others, and a second generation exists.",
+        "For one board on each side. Walls with two layers on each side have their own factors in Table E5.",
+        "The board on the cool side must be fixed to wood that does not burn.",
+        "Sockets, pipes and ducts need their own check.",
+        "Load-bearing walls must also carry their load for the same time, see mechanical/J-9010."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1995-1-2:2004, Design of timber structures, Part 1-2: General, structural fire design",
+          "license_status": "method_cited",
+          "publisher": "European Committee for Standardization (CEN)",
+          "year": 2004,
+          "section": "Annex E",
+          "url": "https://www.phd.eng.br/wp-content/uploads/2015/12/en.1995.1.2.2004.pdf",
+          "note": "Equations E.1 to E.10 and Tables E2, E3, E4, E6 and E7. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-9010",
+        "mechanical/J-9005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 6
+        },
+        "file": "validation/mechanical/J-9011.yaml"
+      },
+      "name_zh": "木骨架墙、楼板隔热时间（欧标）",
+      "keywords": [
+        "separating function",
+        "insulation time",
+        "fire resistance",
+        "timber frame wall",
+        "隔热时间",
+        "分隔构件",
+        "耐火隔热性",
+        "木骨架墙",
+        "EN 1995-1-2",
+        "fire",
+        "抗火",
+        "Eurocode 5",
+        "timber",
+        "木结构",
+        "EN 1995-1-2 Annex E",
+        "tins=Σtins,0 kpos kj",
+        "EI 30 EI 60 timber wall"
+      ],
+      "group": "timber-fire",
+      "slug": "j-9011-separating-timber-assembly-fire",
+      "guidance": "The board on the cool side counts most when thick rock wool lies in front of it. An unbacked open joint there can cost half of the time, so set the joints on studs or fill them.",
+      "updated": "2026-12-26T09:02:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-9011-V1"
+    },
+    {
       "id": "mechanical/J-9012",
       "name": "Design strength of timber in fire (Eurocode 5)",
       "version": "1.0.0",
@@ -805069,7 +809118,7 @@
       "group": "timber-systems",
       "slug": "j-9103-timber-over-concrete-earthquake",
       "guidance": "A concrete ground floor is usually far stiffer than ten times the timber above, so the two-part method applies and saves a model. Joints between both parts then take 1.2 times their force.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -805239,7 +809288,7 @@
       "group": "timber-systems",
       "slug": "j-9104-timber-house-height-limits",
       "guidance": "Post-and-beam houses often carry a heavy earth roof on thin posts and did worst in past earthquakes, hence their low limit. A lighter roof helps more than thicker posts.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -805477,6 +809526,308 @@
         }
       ],
       "featured_case": "J-9105-V1"
+    },
+    {
+      "id": "mechanical/J-9106",
+      "name": "Detailing of timber joints and floors in earthquakes (Eurocode 8)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks bolts, carpentry joints, joists and the nails of floor sheets of a dissipative timber building against the earthquake rules of Eurocode 8.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ground_acceleration",
+          "description": "Design ground acceleration a_g over g.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "soil_factor",
+          "description": "Soil factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "rock",
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Largest bolt or dowel in joints of timber with timber or steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "connectors",
+          "description": "These bolts sit in timber connectors.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "plain bolts"
+          }
+        },
+        {
+          "name": "joint_shear_stress",
+          "description": "Design shear stress in a carpentry joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_d"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design shear strength of its timber.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_v,d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{v,d}"
+        },
+        {
+          "name": "joist_width",
+          "description": "Width of the floor joists.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "joist_depth",
+          "description": "Depth of the floor joists.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "blocking",
+          "description": "Blocking between the joists over their full depth.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "joists without blocking"
+          }
+        },
+        {
+          "name": "nail_spacing",
+          "description": "Spacing of the sheet nails from the design for gravity and wind.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "least_nail_spacing",
+          "description": "Least spacing that EN 1995-1-1 allows for these nails.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_min",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{min}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "bolt_use",
+          "description": "Diameter over 16 mm.",
+          "unit": "1",
+          "symbol": "u_d",
+          "symbol_latex": "u_{d}"
+        },
+        {
+          "name": "joint_use",
+          "description": "Shear stress with the factor 1.3 over the strength.",
+          "unit": "1",
+          "symbol": "u_v",
+          "symbol_latex": "u_{v}"
+        },
+        {
+          "name": "joist_ratio",
+          "description": "Depth over width of the joists.",
+          "unit": "1",
+          "symbol": "r_h",
+          "symbol_latex": "r_h"
+        },
+        {
+          "name": "reduced_spacing",
+          "description": "Spacing of the nails where the floor is interrupted.",
+          "unit": "mm",
+          "symbol": "s_r",
+          "symbol_latex": "s_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "d < 16 mm, unless with connectors",
+          "latex": "d < 16\\text{ mm, unless with connectors}"
+        },
+        {
+          "text": "u_v = 1.3·τ_d/f_v,d ≤ 1",
+          "latex": "u_v = \\frac{1.3 \\tau_d}{f_{v,d}} \\le 1"
+        },
+        {
+          "text": "h/b < 4 without blocking",
+          "latex": "h/b < 4 \\text{ without blocking}"
+        },
+        {
+          "text": "s_r = max(0.75·s, s_min) if α·S ≥ 0.2",
+          "latex": "s_r = \\max(0.75 s,\\ s_{min}) \\text{ if } \\alpha S \\ge 0.2"
+        }
+      ],
+      "assumptions": [
+        "Items that are left out are not checked."
+      ],
+      "limitations": [
+        "Follows EN 1998-1:2004, 8.5 and 8.6. A National Annex and a second generation of the standard can differ.",
+        "In the floor sheets the increases of 1.2 for nails at the edges and 1.5 for their spacing on staggered sheets must not be used.",
+        "Dowels, smooth nails and staples need something that holds them against pulling out, and tension across the grain needs plates against splitting.",
+        "Other members and joints need enough overstrength over the parts that yield, above all anchor ties and the joints of floors with walls. The standard gives no number."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1998-1:2004, Eurocode 8: Design of structures for earthquake resistance — Part 1: General rules, seismic actions and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "8.5.2, 8.5.3 and 8.6",
+          "note": "Diameter of 16 mm, ratio of 4, 25 % closer nails and the factor 1.3 for carpentry joints. Recommended values; a National Annex may set others. Read from a public PDF copy of the 2004 text with corrigendum AC1; amendment A1:2013 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/J-9105",
+        "mechanical/J-8111",
+        "mechanical/J-8201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/J-9106.yaml"
+      },
+      "name_zh": "木结构抗震连接构造（欧标）",
+      "keywords": [
+        "seismic detailing",
+        "carpentry joint",
+        "diaphragm nails",
+        "dissipative zone",
+        "抗震构造",
+        "榫卯",
+        "楼盖钉间距",
+        "耗能区",
+        "EN 1998-1",
+        "Eurocode 8",
+        "timber",
+        "木结构",
+        "EN 1998-1 8.5.2",
+        "EN 1998-1 8.6",
+        "d<16mm 销",
+        "bolts in earthquake resistant timber frame",
+        "抗震木结构螺栓直径"
+      ],
+      "group": "timber-systems-en",
+      "slug": "j-9106-seismic-timber-joint-details",
+      "guidance": "Thin nails and dowels bend and soak up energy; thick bolts split the wood first. Many thin fasteners are therefore better than a few thick ones, and carpentry joints must stay closed when the force turns.",
+      "updated": "2026-12-26T09:02:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-9106-V1"
     },
     {
       "id": "mechanical/J-9201",
@@ -806477,6 +810828,224 @@
       "featured_case": "J-9204-V1"
     },
     {
+      "id": "mechanical/J-9205",
+      "name": "Camber of glulam trusses and roof beams (GB/T 50708)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Camber to build into a glued laminated truss or a long roof beam, from its span or its deflection under dead load.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member",
+          "description": "truss: camber from the span. beam: roof beam of long span, camber from the dead load.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "truss",
+            "beam"
+          ]
+        },
+        {
+          "name": "span",
+          "description": "Span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "dead_deflection",
+          "description": "Deflection under dead load. Give it, or the next four values.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_g"
+        },
+        {
+          "name": "dead_load",
+          "description": "Even characteristic dead load on the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g_k",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "g_k"
+        },
+        {
+          "name": "width",
+          "description": "Width of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "camber",
+          "description": "Camber in the middle of the span.",
+          "unit": "mm",
+          "symbol": "f_0",
+          "symbol_latex": "f_{0}"
+        },
+        {
+          "name": "deflection_used",
+          "description": "Deflection under dead load.",
+          "unit": "mm",
+          "symbol": "w_d",
+          "symbol_latex": "w_{d}"
+        },
+        {
+          "name": "radius",
+          "description": "Radius of a circular camber.",
+          "unit": "m",
+          "symbol": "R",
+          "symbol_latex": "R"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f_0 = l/200 (truss)",
+          "latex": "f_0 = l/200 \\text{ (truss)}"
+        },
+        {
+          "text": "f_0 = 1.5·w_d (beam), w_d = 5·g_k·l⁴/(32·E·b·h³)",
+          "latex": "f_0 = 1.5 w_d \\text{ (beam)}, \\quad w_d = \\frac{5 g_k l^4}{32 E b h^3}"
+        },
+        {
+          "text": "R = l²/(8·f_0) + f_0/2",
+          "latex": "R = \\frac{l^2}{8 f_0} + \\frac{f_0}{2}"
+        }
+      ],
+      "assumptions": [
+        "A beam without a given deflection rests on two hinged supports, has an even depth and carries an even load."
+      ],
+      "limitations": [
+        "Follows GB/T 50708-2012. GB 50005-2017 has its own rules and strength tables for glulam, with other grade names; take strengths and rules from one of the two.",
+        "The rule for beams is for long roof beams. Short floor beams are usually made straight.",
+        "Camber hides the sag but adds no stiffness: the deflection must still keep its limit.",
+        "Bend the laminations no tighter than their thickness allows (mechanical/J-6303)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50708-2012, Technical code of glued laminated timber structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2012,
+          "section": "8.1.13",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/58efafb548.html",
+          "note": "Camber of l/200 for trusses and 1.5 times the dead load deflection for long roof beams. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6304",
+        "mechanical/J-6303",
+        "mechanical/J-6104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-9205.yaml"
+      },
+      "name_zh": "胶合木桁架与屋面梁起拱值",
+      "keywords": [
+        "camber",
+        "glulam truss",
+        "roof beam",
+        "dead load deflection",
+        "起拱",
+        "起拱值",
+        "胶合木桁架",
+        "屋面梁",
+        "GB/T 50708",
+        "glulam",
+        "胶合木",
+        "木结构",
+        "GB/T 50708 8.1.13",
+        "起拱 1/200 跨度"
+      ],
+      "group": "timber-members",
+      "slug": "j-9205-glulam-camber",
+      "guidance": "Half as much again as the first deflection covers the creep under dead load, so the beam ends up about level. Flat roofs need more slope than that to drain.",
+      "updated": "2026-12-26T09:02:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "J-9205-V1"
+    },
+    {
       "id": "mechanical/J-9301",
       "name": "Design strengths of old timber in historic buildings (GB/T 50165)",
       "version": "1.0.0",
@@ -806739,7 +811308,7 @@
       "group": "timber-heritage",
       "slug": "j-9301-historic-timber-strength",
       "guidance": "Old timber that stayed dry and sound keeps most of its strength; the factors cover the long loading and the brittleness of aged wood. Losses of section from rot usually matter more.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -807014,7 +811583,7 @@
       "group": "timber-heritage",
       "slug": "j-9302-stacked-timber-beams",
       "guidance": "Without joints two equal beams carry twice the load of one, not four times. The deepest beam of the stack draws the most load and has the highest stress, whatever its place.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -807145,7 +811714,7 @@
       "group": "timber-heritage",
       "slug": "j-9303-historic-timber-frame-period",
       "guidance": "A single hall with columns of 5 m swings with a period of about 0.4 s. Bracket sets and mortise joints work loose with age, so a measured period above the estimate hints at a soft frame.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -807521,7 +812090,7 @@
       "group": "timber-heritage",
       "slug": "j-9304-existing-timber-safety-grade",
       "guidance": "Tap and probe the ends first: rot starts where beams enter damp walls. A deflection near the limit of l²/(3000·h) means the wood is close to splitting, whatever the calculation says.",
-      "updated": "2026-12-26T08:42:35+00:00",
+      "updated": "2026-12-26T08:44:24+00:00",
       "changes": [
         {
           "version": "1.0.0",

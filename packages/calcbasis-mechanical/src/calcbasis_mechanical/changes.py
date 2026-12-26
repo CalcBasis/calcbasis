@@ -1560,6 +1560,51 @@ CATALOG_CHANGES = {
     "mechanical/J-9304": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
     ],
+    "mechanical/J-6304": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
+    "mechanical/J-6505": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
+    "mechanical/J-6506": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
+    "mechanical/J-7214": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
+    "mechanical/J-7303": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
+    "mechanical/J-8402": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
+    "mechanical/J-8403": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
+    "mechanical/J-8404": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
+    "mechanical/J-8405": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
+    "mechanical/J-8406": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
+    "mechanical/J-9009": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
+    "mechanical/J-9010": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
+    "mechanical/J-9011": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
+    "mechanical/J-9106": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
+    "mechanical/J-9205": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
     "mechanical/K-4111": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],

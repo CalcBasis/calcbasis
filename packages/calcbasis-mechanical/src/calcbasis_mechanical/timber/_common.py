@@ -945,3 +945,13 @@ gb50165 = _read(
     2020,
     _LIBRARY + "49db964dfe.html",
 )
+
+
+EC5_BRIDGE_SCOPE = (
+    "Follows the first generation of EN 1995-2 for timber bridges and the values that it recommends. The National "
+    "Annex of your country can set others, and a second generation exists."
+)
+EC5_PARAMETRIC_SCOPE = (
+    "Follows the first generation of EN 1995-1-2, Annex A, for a room fire with cooling and bare softwood. The National "
+    "Annex of your country can forbid the annex or set other values, and a second generation exists."
+)

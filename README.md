@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **6,203** in total: 5,515 open source, 688 closed source in the hosted service |
-| **Verification cases** | **37,736**: 2,575 from published literature, 14,226 hand calculations, 3,057 cross-checks, 7,997 boundary and 9,881 reject cases |
+| **Calculations** | **6,218** in total: 5,530 open source, 688 closed source in the hosted service |
+| **Verification cases** | **37,836**: 2,575 from published literature, 14,278 hand calculations, 3,057 cross-checks, 8,014 boundary and 9,912 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -914,7 +914,7 @@ compression from test data or in small steps with an equation of state, and the 
 </details>
 
 <details>
-<summary><b>🧱 Masonry and timber structures</b> · 303 open, more being added</summary>
+<summary><b>🧱 Masonry and timber structures</b> · 318 open, more being added</summary>
 
 <br>
 
@@ -932,17 +932,18 @@ compression from test data or in small steps with an equation of state, and the 
 | [Testing and appraisal of old masonry](https://calcbasis.com/calculations/mechanical/masonry-appraisal/) | 6 |
 | [Masonry arches](https://calcbasis.com/calculations/mechanical/masonry-arches/) | 3 |
 | [Timber strengths and factors](https://calcbasis.com/calculations/mechanical/timber-material/) | 11 |
-| [Timber members](https://calcbasis.com/calculations/mechanical/timber-members/) | 31 |
+| [Timber members](https://calcbasis.com/calculations/mechanical/timber-members/) | 33 |
 | [Timber joints to the Chinese code](https://calcbasis.com/calculations/mechanical/timber-joints/) | 18 |
-| [Timber joints to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-joints-en/) | 16 |
-| [Timber floors, walls and bracing to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-systems-en/) | 14 |
-| [Timber in fire](https://calcbasis.com/calculations/mechanical/timber-fire/) | 9 |
+| [Timber joints to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-joints-en/) | 18 |
+| [Timber floors, walls and bracing to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-systems-en/) | 17 |
+| [Timber in fire](https://calcbasis.com/calculations/mechanical/timber-fire/) | 12 |
 | [Light timber frames and cross-laminated timber](https://calcbasis.com/calculations/mechanical/timber-systems/) | 26 |
 | [Timber to the Indian code IS 883](https://calcbasis.com/calculations/mechanical/timber-india/) | 15 |
 | [Timber to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-nds/) | 11 |
 | [Timber joints to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-joints-nds/) | 6 |
 | [Timber walls and diaphragms to the American SDPWS](https://calcbasis.com/calculations/mechanical/timber-systems-us/) | 5 |
 | [Old and historic timber](https://calcbasis.com/calculations/mechanical/timber-heritage/) | 4 |
+| [Timber bridges](https://calcbasis.com/calculations/mechanical/timber-bridges/) | 5 |
 
 Masonry to the Chinese code GB 50003, Eurocode 6 and the Indian code IS 1905: design strengths with their factors, the
 scheme of a building, slenderness, members under central, eccentric and local load, shear and bending, lintels,
@@ -953,7 +954,8 @@ appraisal of old masonry to GB/T 50315, GB 50023 and GB 50292. Timber to the Chi
 duration, moisture and size, beams, curved and tapered glulam, I-joists, ties, columns, purlins, box, built-up and
 spaced columns, notches and deflection, joints with steps, nails, screws, bolts, dowels, rings, staples and truss
 plates, frame corners, flitch beams, glued thin-webbed beams and stressed-skin panels, timber-concrete floors, light
-timber floors, roofs and shear walls, cross-laminated timber, vibration, fire and earthquake, and old and historic timber to GB/T 50165 and GB 50292.
+timber floors, roofs and shear walls, cross-laminated timber, timber bridges to EN 1995-2, vibration, fire and earthquake,
+and old and historic timber to GB/T 50165 and GB 50292.
 
 </details>
 
@@ -1203,7 +1205,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 5,515 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,530 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

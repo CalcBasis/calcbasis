@@ -1,0 +1,363 @@
+calculation: mechanical/J-9010
+cases:
+- id: J-9010-V1
+  title: Stud of 45 x 145 behind gypsum A, 30 min
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex C
+  inputs:
+    time: 30 min
+    width: 45 mm
+    depth: 145 mm
+    cladding: gypsum_a
+    board_thickness: 12.5 mm
+    use: compression
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 20.03157
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 124.96843
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.494740497
+        unit: '1'
+        rel_tol: 1.0e-06
+      charring_start:
+        value: 21.0
+        unit: min
+        rel_tol: 1.0e-06
+      lining_failure:
+        value: 21.0
+        unit: min
+        rel_tol: 1.0e-06
+      rate_behind_lining:
+        value: 0.0
+        unit: mm/min
+        abs_tol: 1.0e-06
+      rate_after_failure:
+        value: 2.22573
+        unit: mm/min
+        rel_tol: 1.0e-06
+- id: J-9010-gypsum_f
+  title: Joist of 60 x 220 behind gypsum F, 60 min
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex C
+  inputs:
+    time: 60 min
+    width: 60 mm
+    depth: 220 mm
+    cladding: gypsum_f
+    board_thickness: 15 mm
+    failure_time: 50 min
+    fastener_length: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 49.0121775
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 170.987822
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.646380861
+        unit: '1'
+        rel_tol: 1.0e-06
+      charring_start:
+        value: 28.0
+        unit: min
+        rel_tol: 1.0e-06
+      lining_failure:
+        value: 50.0
+        unit: min
+        rel_tol: 1.0e-06
+      rate_behind_lining:
+        value: 0.86282625
+        unit: mm/min
+        rel_tol: 1.0e-06
+      rate_after_failure:
+        value: 3.003
+        unit: mm/min
+        rel_tol: 1.0e-06
+- id: J-9010-double
+  title: Two layers of gypsum F, no joint on the stud
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex C
+  inputs:
+    time: 60 min
+    width: 50 mm
+    depth: 195 mm
+    cladding: gypsum_f
+    board_thickness: 15 mm
+    inner_board: 15 mm
+    board_joint: none
+    failure_time: 70 min
+    fastener_length: 70 mm
+    use: buckling_out
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      residual_depth:
+        value: 195.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.68
+        unit: '1'
+        rel_tol: 1.0e-06
+      charring_start:
+        value: 61.6
+        unit: min
+        rel_tol: 1.0e-06
+      lining_failure:
+        value: 70.0
+        unit: min
+        rel_tol: 1.0e-06
+      rate_behind_lining:
+        value: 0.9992775
+        unit: mm/min
+        rel_tol: 1.0e-06
+      rate_after_failure:
+        value: 4.2328
+        unit: mm/min
+        rel_tol: 1.0e-06
+- id: J-9010-plywood
+  title: Stud behind plywood, buckling within the wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex C
+  inputs:
+    time: 25 min
+    width: 38 mm
+    depth: 120 mm
+    cladding: wood_panel
+    board_thickness: 18 mm
+    use: buckling_in
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 22.58256
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 97.41744
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.50214224
+        unit: '1'
+        rel_tol: 1.0e-06
+      charring_start:
+        value: 14.0
+        unit: min
+        rel_tol: 1.0e-06
+      lining_failure:
+        value: 14.0
+        unit: min
+        rel_tol: 1.0e-06
+      rate_behind_lining:
+        value: 0.0
+        unit: mm/min
+        abs_tol: 1.0e-06
+      rate_after_failure:
+        value: 2.05296
+        unit: mm/min
+        rel_tol: 1.0e-06
+- id: J-9010-start
+  title: Exactly when the member starts to char
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex C
+  inputs:
+    time: 21 min
+    width: 45 mm
+    depth: 145 mm
+    cladding: gypsum_a
+    board_thickness: 12.5 mm
+    use: compression_side
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      residual_depth:
+        value: 145.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      charring_start:
+        value: 21.0
+        unit: min
+        rel_tol: 1.0e-06
+      lining_failure:
+        value: 21.0
+        unit: min
+        rel_tol: 1.0e-06
+      rate_behind_lining:
+        value: 0.0
+        unit: mm/min
+        abs_tol: 1.0e-06
+      rate_after_failure:
+        value: 2.22573
+        unit: mm/min
+        rel_tol: 1.0e-06
+- id: J-9010-glass
+  title: Glass fibre melts after the lining falls
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex C
+  inputs:
+    time: 40 min
+    width: 45 mm
+    depth: 145 mm
+    cladding: gypsum_a
+    board_thickness: 12.5 mm
+    insulation: glass
+  expect:
+    warnings:
+    - insulation_lost
+    - burnt_through
+    results:
+      char_depth:
+        value: 145.0
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      strength_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      charring_start:
+        value: 21.0
+        unit: min
+        rel_tol: 1.0e-06
+      lining_failure:
+        value: 21.0
+        unit: min
+        rel_tol: 1.0e-06
+      rate_behind_lining:
+        value: 0.0
+        unit: mm/min
+        abs_tol: 1.0e-06
+      rate_after_failure:
+        value: 2.22573
+        unit: mm/min
+        rel_tol: 1.0e-06
+- id: J-9010-pullout
+  title: Short screws of gypsum F without a test value
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex C
+  inputs:
+    time: 40 min
+    width: 45 mm
+    depth: 145 mm
+    cladding: gypsum_f
+    board_thickness: 12.5 mm
+    board_joint: open
+    fastener_length: 35 mm
+  expect:
+    warnings:
+    - no_test_value
+    results:
+      char_depth:
+        value: 50.9601812
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 94.0398188
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.507789733
+        unit: '1'
+        rel_tol: 1.0e-06
+      charring_start:
+        value: 12.0
+        unit: min
+        rel_tol: 1.0e-06
+      lining_failure:
+        value: 22.5383642
+        unit: min
+        rel_tol: 1.0e-06
+      rate_behind_lining:
+        value: 1.03142812
+        unit: mm/min
+        rel_tol: 1.0e-06
+      rate_after_failure:
+        value: 2.29592556
+        unit: mm/min
+        rel_tol: 1.0e-06
+- id: J-9010-no_time
+  title: Gypsum F without its failure time
+  kind: reject
+  source: ''
+  inputs:
+    time: 30 min
+    width: 45 mm
+    depth: 145 mm
+    cladding: gypsum_f
+    board_thickness: 15 mm
+  expect_error: missing_input
+- id: J-9010-shallow
+  title: Stud of 80 mm of depth
+  kind: reject
+  source: ''
+  inputs:
+    time: 30 min
+    width: 45 mm
+    depth: 80 mm
+    cladding: gypsum_a
+    board_thickness: 15 mm
+  expect_error: out_of_scope
+- id: J-9010-screws
+  title: Screws that hardly reach the stud
+  kind: reject
+  source: ''
+  inputs:
+    time: 30 min
+    width: 45 mm
+    depth: 145 mm
+    cladding: gypsum_f
+    board_thickness: 15 mm
+    fastener_length: 20 mm
+  expect_error: out_of_scope
+- id: J-9010-two_panels
+  title: Two layers of plywood
+  kind: reject
+  source: ''
+  inputs:
+    time: 30 min
+    width: 45 mm
+    depth: 145 mm
+    cladding: wood_panel
+    board_thickness: 15 mm
+    inner_board: 12 mm
+  expect_error: out_of_scope
+- id: J-9010-open_a
+  title: Gypsum A with open joints
+  kind: reject
+  source: ''
+  inputs:
+    time: 30 min
+    width: 45 mm
+    depth: 145 mm
+    cladding: gypsum_a
+    board_thickness: 15 mm
+    board_joint: open
+  expect_error: out_of_scope

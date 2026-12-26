@@ -98,6 +98,14 @@ TIMBER_GROUPS = {
             "50165, and the safety grades of existing timber members to GB 50292."
         ),
     },
+    "timber-bridges": {
+        "name": "Timber bridges",
+        "name_zh": "木桥",
+        "description": (
+            "Decks of laminated timber under wheels and prestress, notches between timber and concrete, "
+            "fatigue, and footbridges under walking people, to EN 1995-2."
+        ),
+    },
 }
 
 TIMBER_SYMBOLS = {
@@ -1010,6 +1018,72 @@ TIMBER_SYMBOLS = {
     "γ_E": r"\gamma_{E}",
     "γ_w": r"\gamma_{w}",
     "σ_90": r"\sigma_{90}",
+    "F_Rz": r"F_{Rz}",
+    "F_Ry": r"F_{Ry}",
+    "T_d": r"T_{d}",
+    "λ_tot": r"\lambda_{tot}",
+    "λ_f": r"\lambda_{f}",
+    "F_t,Ed": r"F_{t,Ed}",
+    "F_c,Ed": r"F_{c,Ed}",
+    "F_t,Rd": r"F_{t,Rd}",
+    "F_c,Rd": r"F_{c,Rd}",
+    "F_b,Rk": r"F_{b,Rk}",
+    "F_Rk": r"F_{Rk}",
+    "a_min": r"a_{min}",
+    "F_v,Ed": r"F_{v,Ed}",
+    "t_n": r"t_{n}",
+    "f_cd": r"f_{cd}",
+    "f_cvd": r"f_{cvd}",
+    "F_ax,Rd": r"F_{ax,Rd}",
+    "τ_t": r"\tau_{t}",
+    "τ_c": r"\tau_{c}",
+    "F_v,Rd": r"F_{v,Rd}",
+    "b_m": r"b_{m}",
+    "σ_p,min": r"\sigma_{p,min}",
+    "σ_p,0": r"\sigma_{p,0}",
+    "μ_d": r"\mu_{d}",
+    "σ_req": r"\sigma_{req}",
+    "σ_max": r"\sigma_{max}",
+    "σ_min": r"\sigma_{min}",
+    "γ_M,fat": r"\gamma_{M,fat}",
+    "n_ADT": r"n_{ADT}",
+    "t_L": r"t_{L}",
+    "κ_lim": r"\kappa_{lim}",
+    "m_f": r"m_{f}",
+    "N_obs": r"N_{obs}",
+    "k_fat": r"k_{fat}",
+    "f_fat,d": r"f_{fat,d}",
+    "f_vert": r"f_{vert}",
+    "f_hor": r"f_{hor}",
+    "a_lim": r"a_{lim}",
+    "a_hlim": r"a_{hlim}",
+    "a_v1": r"a_{v1}",
+    "a_vg": r"a_{vg}",
+    "a_vs": r"a_{vs}",
+    "a_vr": r"a_{vr}",
+    "a_h1": r"a_{h1}",
+    "a_hg": r"a_{hg}",
+    "a_hs": r"a_{hs}",
+    "q_t,d": r"q_{t,d}",
+    "d_char": r"d_{char}",
+    "d_end": r"d_{end}",
+    "β_par": r"\beta_{par}",
+    "t_0": r"t_{0}",
+    "β_p": r"\beta_{p}",
+    "t_f,test": r"t_{f,test}",
+    "l_f": r"l_{f}",
+    "d_char,n": r"d_{char,n}",
+    "β_1": r"\beta_{1}",
+    "β_2": r"\beta_{2}",
+    "t_ins": r"t_{ins}",
+    "t_c": r"t_{c}",
+    "k_p1": r"k_{p1}",
+    "k_p2": r"k_{p2}",
+    "s_min": r"s_{min}",
+    "u_d": r"u_{d}",
+    "u_v": r"u_{v}",
+    "r_h": r"r_{h}",
+    "f_0": r"f_{0}",
 }
 
 TIMBER = {
@@ -3762,6 +3836,242 @@ TIMBER = {
             r"\begin{aligned} w_{lim} = {} & l_0/200 \text{ (truss)},\ \min(l_0^2/(3000 h),\ l_0/150) \text{ (beam)}, \\ & \min(l_0^2/(2400 h),\ l_0/120) \text{ (joist)},\ l_0/100 \text{ (rafter)} \end{aligned}",
             r"e_{lim} = l_c/200 \text{ (column) or } l_c/150 \text{ (beam)}",
             r"\begin{aligned} & \rho \le 10\,\% \text{ (tension)},\ 15\,\% \text{ (bending)},\ 20\,\% \text{ (compression)}; \\ & r_d \le 5\,\%,\ \text{piles } 10\,\% \end{aligned}",
+        ],
+    },
+    "mechanical/J-6304": {
+        "group": "timber-members",
+        "slug": "j-6304-pitched-curved-glulam-deflection",
+        "featured_case": "J-6304-V1",
+        "guidance": (
+            "The deep middle makes this beam stiffer than its ends suggest, but a steep soffit takes much "
+            "of that away. The equivalent depth lies near the mean of both depths for common slopes."
+        ),
+        "formulas_latex": [
+            r"h_{eq} = (h_a + h_b)(0.5 + 0.735 \tan\theta_T) - 1.41\, h_b \tan\theta_B",
+            r"\omega_c = \frac{5 q_k l^4}{32 E b h_{eq}^3} \le \frac{l}{n_l}",
+        ],
+    },
+    "mechanical/J-6505": {
+        "group": "timber-systems-en",
+        "slug": "j-6505-spaced-column-packs-gussets",
+        "featured_case": "J-6505-V1",
+        "guidance": (
+            "Slip in the joints matters most: glued packs can double the buckling load of nailed ones. "
+            "Closer packs cut the slenderness of a shaft, which counts several times in the total."
+        ),
+        "formulas_latex": [
+            r"\lambda_{ef} = \sqrt{\lambda^2 + \eta \frac{n}{2} \lambda_1^2}",
+            r"\lambda = l \sqrt{A_{tot}/I_{tot}}, \quad \lambda_1 = \sqrt{12}\, l_1/h \ge 30",
+            r"F_R = k_c f_{c,0,d} A_{tot}",
+            r"V_d = \frac{F_{c,d}\, \lambda_{ef}}{3600\, k_c}, \quad 30 \le \lambda_{ef} \le 60",
+            r"T_d = \frac{V_d l_1}{a_1}, \quad a_1 = a + h",
+        ],
+    },
+    "mechanical/J-6506": {
+        "group": "timber-systems-en",
+        "slug": "j-6506-timber-lattice-column",
+        "featured_case": "J-6506-V1",
+        "guidance": (
+            "With well made glued nodes the column is almost as good as a solid one. Nailed nodes need "
+            "many stiff nails, or the lattice gives way long before the flanges are used up."
+        ),
+        "formulas_latex": [
+            r"\lambda_{ef} = \max(\lambda_{tot} \sqrt{1 + \mu},\ 1.05 \lambda_{tot}), \quad \lambda_{tot} = 2 l/h",
+            r"\text{glued: } \mu = c \frac{e^2 A_f}{I_f} \left(\frac{h}{l}\right)^2, \; c = 4 \text{ (V) or } 1 \text{ (N)}",
+            r"\text{nailed: } \mu = c \frac{h E_{mean} A_f}{l^2 n K_u \sin 2\theta}, \; c = 25 \text{ (V) or } 50 \text{ (N)}",
+            r"F_R = k_c f_{c,0,d} \, 2 A_f",
+            r"V_d = \frac{F_{c,d}\, \lambda_{ef}}{3600\, k_c}, \quad 30 \le \lambda_{ef} \le 60",
+        ],
+    },
+    "mechanical/J-7214": {
+        "group": "timber-joints-en",
+        "slug": "j-7214-alternating-joint-force",
+        "featured_case": "J-7214-V1",
+        "guidance": (
+            "Snow on one half of an arch or truss is the usual case where a web member changes from "
+            "tension to compression. Equal forces both ways raise the design force by one half."
+        ),
+        "formulas_latex": [
+            r"F_t = F_{t,Ed} + 0.5 F_{c,Ed}",
+            r"F_c = F_{c,Ed} + 0.5 F_{t,Ed}",
+            r"u = \max(F_t/F_{t,Rd},\ F_c/F_{c,Rd})",
+        ],
+    },
+    "mechanical/J-7303": {
+        "group": "timber-joints-en",
+        "slug": "j-7303-toothed-plate-connector",
+        "featured_case": "J-7303-V1",
+        "guidance": (
+            "A toothed plate stiffens a bolted joint and often doubles its strength, for the price of "
+            "pressing it in. Thin members limit it: the outer one should be three times as thick as the "
+            "teeth are deep."
+        ),
+        "formulas_latex": [
+            r"F_{v,Rk} = c\, k_1 k_2 k_3 d_c^{1.5}, \; c = 18 \text{ (C1 to C9) or } 25 \text{ (C10, C11)}",
+            r"k_1 = \min\left(1, \frac{t_1}{3 h_e}, \frac{t_2}{5 h_e}\right)",
+            r"k_2 = \min\left(1, \frac{a_{3,t}}{1.5 d_c}\right) \text{ or } \min\left(1, \frac{a_{3,t}}{2 d_c}\right) \text{ for C10, C11}",
+            r"a_{min} = \max(1.1 d_c,\ 7 d,\ 80\text{ mm}), \; 1.5 d_c \text{ for C10, C11}",
+            r"k_3 = \min\left(1.5, \frac{\rho_k}{350}\right)",
+            r"F_{Rd} = \frac{k_{mod}\, n (F_{v,Rk} + F_{b,Rk})}{\gamma_M}",
+        ],
+    },
+    "mechanical/J-8402": {
+        "group": "timber-bridges",
+        "slug": "j-8402-timber-concrete-notch",
+        "featured_case": "J-8402-V1",
+        "guidance": (
+            "Shear of the timber in front of the first notch, at the end of the span, usually decides. A "
+            "notch of 20 to 30 mm is enough for most floors, since the timber ahead gives out before the "
+            "contact face."
+        ),
+        "formulas_latex": [
+            r"\sigma_c = \frac{F_{v,Ed}}{b\, t_n} \le \min(f_{c,0,d},\ f_{cd})",
+            r"\tau_t = \frac{F_{v,Ed}}{b\, l_s} \le f_{v,d}",
+            r"\tau_c = \frac{F_{v,Ed}}{b\, l_n} \le f_{cvd}",
+            r"F_{t,Ed} = 0.1 F_{v,Ed}",
+        ],
+    },
+    "mechanical/J-8403": {
+        "group": "timber-bridges",
+        "slug": "j-8403-laminated-deck-wheel-load",
+        "featured_case": "J-8403-V1",
+        "guidance": (
+            "The strip is the quick way for short decks. A plate or grid analysis gives lower stresses "
+            "for wide decks, since stressed and glued laminations pass more load sideways than the strip "
+            "admits."
+        ),
+        "formulas_latex": [
+            r"b_m = b_w + 2 t_p + h \tan\beta_{90}",
+            r"l_m = l_w + 2 t_p + h",
+            r"\begin{aligned} b_{ef} = {} & b_m + a, \; a = 0.1\text{ m (nailed)}, \\ & 0.3\text{ m (stressed, glued)},\ 0.5\text{ m (cross-laminated)} \end{aligned}",
+            r"p = \frac{Q}{b_m l_m}, \quad M = \frac{Q (2 l - l_m)}{8}, \quad \sigma_m = \frac{6 M}{b_{ef} h^2}",
+        ],
+    },
+    "mechanical/J-8404": {
+        "group": "timber-bridges",
+        "slug": "j-8404-stress-laminated-deck",
+        "featured_case": "J-8404-V1",
+        "guidance": (
+            "Friction between planed dry laminations is low, so the prestress must do the work. Losses "
+            "over the years are large: plan for tightening the bars and keep water out of the deck."
+        ),
+        "formulas_latex": [
+            r"F_{v,Ed} \le F_{v,Rd} = \mu_d \sigma_{p,min} h",
+            r"\sigma_{req} = \max\left(\frac{F_{v,Ed}}{\mu_d h},\ 0.35\text{ MPa}\right)",
+            r"l_1 = \min(2 d,\ 30 t,\ 1.2\text{ m})",
+            r"k_b = \frac{n_b - 1}{n_b}",
+        ],
+    },
+    "mechanical/J-8405": {
+        "group": "timber-bridges",
+        "slug": "j-8405-timber-bridge-fatigue",
+        "featured_case": "J-8405-V1",
+        "guidance": (
+            "Timber members rarely fail by fatigue, joints do. Nails and stressed shear planes reach "
+            "their limit first, so on road bridges use tight dowels and keep the range of their force "
+            "low."
+        ),
+        "formulas_latex": [
+            r"\kappa = \frac{|\sigma_{max} - \sigma_{min}|}{f_k/\gamma_{M,fat}}",
+            r"N_{obs} = 365\, n_{ADT}\, \alpha",
+            r"k_{fat} = 1 - \frac{1 - R}{a (b - R)} \log_{10}(\beta N_{obs} t_L) \ge 0, \quad R = \frac{\sigma_{min}}{\sigma_{max}}",
+            r"\sigma_{max} \le f_{fat,d} = k_{fat} \frac{f_k}{\gamma_{M,fat}}",
+        ],
+    },
+    "mechanical/J-8406": {
+        "group": "timber-bridges",
+        "slug": "j-8406-timber-footbridge-vibration",
+        "featured_case": "J-8406-V1",
+        "guidance": (
+            "Light timber bridges of 15 to 30 m often lie between 2 and 4 Hz, where walkers and runners "
+            "meet them. Mass from an asphalt layer helps twice: it lowers the acceleration and adds "
+            "damping."
+        ),
+        "formulas_latex": [
+            r"a_{v1} = \frac{200}{M\zeta} \text{ up to 2.5 Hz}, \; \frac{100}{M\zeta} \text{ up to 5 Hz}, \quad M = m l",
+            r"a_v = 0.23\, a_{v1}\, n\, k_v",
+            r"a_{vr} = \frac{600}{M\zeta} \text{ from 2.5 to 3.5 Hz}",
+            r"a_{h1} = \frac{50}{M\zeta} \text{ from 0.5 to 2.5 Hz}, \quad a_h = 0.18\, a_{h1}\, n\, k_h",
+            r"n = 13 \text{ (group) or } 0.6\, b\, l \text{ (stream)}",
+        ],
+    },
+    "mechanical/J-9009": {
+        "group": "timber-fire",
+        "slug": "j-9009-parametric-fire-charring",
+        "featured_case": "J-9009-V1",
+        "guidance": (
+            "The total char is twice the heating rate times the heating time, however long the fire "
+            "smoulders. Small windows make a slow but long fire, and that often chars deeper than a "
+            "fierce short one."
+        ),
+        "formulas_latex": [
+            r"\Gamma = \frac{(O/b_t)^2}{(0.04/1160)^2}",
+            r"\beta_{par} = 1.5 \beta_n \frac{0.2\sqrt{\Gamma} - 0.04}{0.16\sqrt{\Gamma} + 0.08}",
+            r"t_0 = 0.009 \frac{q_{t,d}}{O}",
+            r"\begin{aligned} d_{char} = {} & \beta_{par} t; \quad \beta_{par}\left(1.5 t - \frac{t^2}{4 t_0} - \frac{t_0}{4}\right) \text{ after } t_0; \\ & 2 \beta_{par} t_0 \text{ after } 3 t_0 \end{aligned}",
+            r"k_{mod,fi} = 1 - \frac{p}{200 A_r} \text{ up to } 3 t_0, \; 1 - 3.2 \frac{d_{char}}{b} \text{ at } 5 t_0",
+        ],
+    },
+    "mechanical/J-9010": {
+        "group": "timber-fire",
+        "slug": "j-9010-insulated-timber-frame-fire",
+        "featured_case": "J-9010-V1",
+        "guidance": (
+            "Rock wool guards the sides of the studs, so only the narrow face chars. Once the lining "
+            "falls the rate more than doubles, so the life of the lining and the length of its screws "
+            "decide the result."
+        ),
+        "formulas_latex": [
+            r"\beta_1 = k_s k_2 \cdot 1.5 \beta_0, \quad \beta_2 = k_s k_3 \cdot 1.5 \beta_0",
+            r"k_2 = 1.05 - 0.0073 h_p \text{ (no joint) or } 0.86 - 0.0037 h_p, \quad k_3 = 0.036 t_f + 1",
+            r"t_f = h_p/\beta_p - 4 \text{ (wood) or } 2.8 h_p - 14 \text{ (gypsum A)}",
+            r"t_f = t_{ch} + \frac{l_f - 10 - h_p}{k_s k_2 \cdot 1.5\, k_j \beta_0} \text{ (gypsum F)}",
+            r"k_{mod,fi} = a_0 - a_1 \frac{d_{char,n}}{h}",
+        ],
+    },
+    "mechanical/J-9011": {
+        "group": "timber-fire",
+        "slug": "j-9011-separating-timber-assembly-fire",
+        "featured_case": "J-9011-V1",
+        "guidance": (
+            "The board on the cool side counts most when thick rock wool lies in front of it. An unbacked "
+            "open joint there can cost half of the time, so set the joints on studs or fill them."
+        ),
+        "formulas_latex": [
+            r"t_{ins} = t_1 k_{j1} + t_c + t_2 k_{j2}",
+            r"\begin{aligned} t_i = {} & c\, h_i k_{pi}, \; c = 0.95 \text{ (plywood)},\ 1.1 \text{ (particleboard)}, \\ & 0.5 \text{ (panelling)},\ 1.4 \text{ (gypsum)} \end{aligned}",
+            r"t_c = 5\text{ min (void)},\ 0.2 h_c k_{dens} \text{ (rock) or } 0.1 h_c k_{dens} \text{ (glass), times } k_{pos}",
+            r"k_{p1} = \min(0.02 h_1 + 0.54,\ 1) \text{ before insulation}, \; 0.8 \text{ before a void}",
+        ],
+    },
+    "mechanical/J-9106": {
+        "group": "timber-systems-en",
+        "slug": "j-9106-seismic-timber-joint-details",
+        "featured_case": "J-9106-V1",
+        "guidance": (
+            "Thin nails and dowels bend and soak up energy; thick bolts split the wood first. Many thin "
+            "fasteners are therefore better than a few thick ones, and carpentry joints must stay closed "
+            "when the force turns."
+        ),
+        "formulas_latex": [
+            r"d < 16\text{ mm, unless with connectors}",
+            r"u_v = \frac{1.3 \tau_d}{f_{v,d}} \le 1",
+            r"h/b < 4 \text{ without blocking}",
+            r"s_r = \max(0.75 s,\ s_{min}) \text{ if } \alpha S \ge 0.2",
+        ],
+    },
+    "mechanical/J-9205": {
+        "group": "timber-members",
+        "slug": "j-9205-glulam-camber",
+        "featured_case": "J-9205-V1",
+        "guidance": (
+            "Half as much again as the first deflection covers the creep under dead load, so the beam "
+            "ends up about level. Flat roofs need more slope than that to drain."
+        ),
+        "formulas_latex": [
+            r"f_0 = l/200 \text{ (truss)}",
+            r"f_0 = 1.5 w_d \text{ (beam)}, \quad w_d = \frac{5 g_k l^4}{32 E b h^3}",
+            r"R = \frac{l^2}{8 f_0} + \frac{f_0}{2}",
         ],
     },
 }

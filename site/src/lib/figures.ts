@@ -67,6 +67,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'timber-layers' | 'timber-bracing' | 'timber-diaphragm' | 'timber-wall-panels' | 'timber-wall-length' | 'timber-char' | 'timber-floor-point'
   | 'timber-nail-node' | 'timber-disc' | 'timber-plank-beam' | 'timber-roof-truss' | 'timber-floor-joists'
   | 'timber-laminated' | 'timber-taper-column' | 'timber-built-up' | 'timber-mono-slope' | 'timber-stagger' | 'timber-many-members' | 'timber-bolt-group' | 'timber-shear-plate' | 'timber-net-holes'
+  | 'timber-curved-sag' | 'timber-pack-column' | 'timber-lattice' | 'timber-reversal' | 'timber-teeth' | 'timber-concrete-notch' | 'timber-wheel' | 'timber-stressed' | 'timber-cycles' | 'timber-footbridge' | 'timber-natural-fire' | 'timber-stud-fire' | 'timber-wall-layers' | 'timber-quake-joints' | 'timber-camber'
   | 'timber-incised' | 'timber-sill-anchors' | 'timber-house-plan' | 'timber-joist-wall' | 'timber-roof-uplift' | 'timber-infill-wall' | 'timber-heel-bearing' | 'timber-truss-sag' | 'timber-chord-purlins' | 'timber-plies' | 'timber-clt-column' | 'timber-podium' | 'timber-tie-house' | 'timber-age-curve' | 'timber-stack' | 'timber-hall' | 'timber-survey'
   | 'timber-tapered' | 'timber-apex' | 'timber-thin-web' | 'timber-skin-panel' | 'timber-many-plates' | 'timber-moment-joint' | 'timber-truss-plate' | 'timber-connector' | 'timber-lean' | 'timber-concrete-slab' | 'timber-flitch' | 'timber-sheathing-nail'
   | 'timber-curved-beam' | 'timber-i-joist' | 'timber-ring' | 'timber-clt-wall' | 'timber-creep'
@@ -8721,6 +8722,81 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'timber-survey', title: 'Beam and post under inspection',
     labels: { w: 'w', l: 'l_0', h: 'h', e: 'e', lc: 'l_c' },
     caption: 'Rot often starts where a beam enters a damp wall.',
+  },
+  'mechanical/J-6304': {
+    figure: 'timber-curved-sag', title: 'Curved beam before and after bending',
+    labels: { q: 'q_k', hb: 'h_b', ha: 'h_a', l: 'l', w: 'ω_c', tT: 'θ_T', tB: 'θ_B' },
+    caption: 'The dashed line shows the soffit after bending.',
+  },
+  'mechanical/J-6505': {
+    figure: 'timber-pack-column', title: 'Two shafts with packs between them',
+    labels: { F: 'F_c,d', l: 'l', l1: 'l_1', l2: 'l_2', h: 'h', a: 'a', b: 'b' },
+    caption: 'The packs hold the shafts apart and make them bend together.',
+  },
+  'mechanical/J-6506': {
+    figure: 'timber-lattice', title: 'Two flanges with lattice bars',
+    labels: { F: 'F_c,d', l: 'l', l1: 'l_1', h: 'h', hf: 'h_f', bf: 'b_f' },
+    caption: 'The lattice passes the shear from one flange to the other.',
+  },
+  'mechanical/J-7214': {
+    figure: 'timber-reversal', title: 'Force that changes from pull to push',
+    labels: { T: 'F_t,Ed', C: 'F_c,Ed' },
+    caption: 'Each design force takes half of the opposite one on top.',
+  },
+  'mechanical/J-7303': {
+    figure: 'timber-teeth', title: 'Toothed plates between three timbers',
+    labels: { t1: 't_1', t2: 't_2', he: 'h_e', dc: 'd_c', a: 'a_3,t', d: 'd' },
+    caption: 'The bolt keeps the teeth pressed into the timber.',
+  },
+  'mechanical/J-8402': {
+    figure: 'timber-concrete-notch', title: 'Concrete that fills a notch in the timber',
+    labels: { F: 'F_v,Ed', tn: 't_n', ln: 'l_n', ls: 'l_s', T: 'F_t,Ed' },
+    caption: 'The face of the notch carries the shear, and the screw keeps the concrete down.',
+  },
+  'mechanical/J-8403': {
+    figure: 'timber-wheel', title: 'Wheel load that spreads in the deck',
+    labels: { Q: 'Q', bw: 'b_w', tp: 't_p', h: 'h', bm: 'b_m', be: 'b_ef' },
+    caption: 'The load spreads at 45 degrees in the pavement and less in the laminations.',
+  },
+  'mechanical/J-8404': {
+    figure: 'timber-stressed', title: 'Laminations squeezed by a steel bar',
+    labels: { s: 'σ_p,min', F: 'F_v,Ed', t: 't', h: 'h' },
+    caption: 'Friction between the laminations carries the shear.',
+  },
+  'mechanical/J-8405': {
+    figure: 'timber-cycles', title: 'Stress cycles and the strength that falls',
+    labels: { hi: 'σ_max', lo: 'σ_min', k: 'k_fat' },
+    caption: 'The factor falls in a straight line with the logarithm of the cycles.',
+  },
+  'mechanical/J-8406': {
+    figure: 'timber-footbridge', title: 'People who make a bridge vibrate',
+    labels: { a: 'a_v1', l: 'l', m: 'm' },
+    caption: 'The mass is that of the bridge alone.',
+  },
+  'mechanical/J-9009': {
+    figure: 'timber-natural-fire', title: 'Char in a fire that burns out',
+    labels: { d: 'd_end', t: 't_0', b: 'b', h: 'h' },
+    caption: 'After the even rate the charring slows down and stops.',
+  },
+  'mechanical/J-9010': {
+    figure: 'timber-stud-fire', title: 'Stud between batts of rock wool',
+    labels: { b: 'b', h: 'h', d: 'd_char,n', hp: 'h_p' },
+    caption: 'The batts guard the sides, so only the narrow face chars.',
+  },
+  'mechanical/J-9011': {
+    figure: 'timber-wall-layers', title: 'Board, cavity and board',
+    labels: { h1: 'h_1', hc: 'h_c', h2: 'h_2', t1: 't_1', tc: 't_c', t2: 't_2' },
+    caption: 'Every layer adds its share of time.',
+  },
+  'mechanical/J-9106': {
+    figure: 'timber-quake-joints', title: 'Floor nails, joist and frame joint',
+    labels: { s: 's', b: 'b', h: 'h', d: 'd', t: 'τ_d' },
+    caption: 'Thin bolts and closely spaced nails bend before the wood splits.',
+  },
+  'mechanical/J-9205': {
+    figure: 'timber-camber', title: 'Beam made with a camber',
+    labels: { c: 'f_0', l: 'l' },
+    caption: 'The dead load brings the beam back to about level.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

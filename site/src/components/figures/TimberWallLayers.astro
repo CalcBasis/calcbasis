@@ -1,0 +1,15 @@
+---
+/** Layers of a wall that keep out the heat. Slots: h1, hc, h2 (thicknesses), t1, tc, t2 (times). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 220" role="img" aria-label="Heat passes from the left through a board, a cavity with insulation and a second board.">
+  <Defs />
+  <rect x="130" y="40" width="30" height="130" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="160" y="40" width="130" height="130" fill="#f4ecc8" stroke="#14232b" stroke-width="2" /><path d="M176 48 q14 28 0 57 t0 57 M198 48 q14 28 0 57 t0 57 M220 48 q14 28 0 57 t0 57 M242 48 q14 28 0 57 t0 57 M264 48 q14 28 0 57 t0 57" fill="none" stroke="#cbb96a" stroke-width="1.5" /><rect x="290" y="40" width="30" height="130" fill="#e4e9eb" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="60" y1="60" x2="122" y2="60" marker-end="url(#ah)" /><line x1="60" y1="90" x2="122" y2="90" marker-end="url(#ah)" /><line x1="60" y1="120" x2="122" y2="120" marker-end="url(#ah)" /><line x1="60" y1="150" x2="122" y2="150" marker-end="url(#ah)" /><line x1="326" y1="105" x2="376" y2="105" stroke-dasharray="5 4" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="130" y1="190" x2="160" y2="190" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="160" y1="190" x2="290" y2="190" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="290" y1="190" x2="320" y2="190" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M130 174 V196 M160 174 V196 M290 174 V196 M320 174 V196" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.h1} x={145} y={210} anchor="middle" /><Sym s={l.hc} x={225} y={210} anchor="middle" /><Sym s={l.h2} x={305} y={210} anchor="middle" /><Sym s={l.t1} x={145} y={30} anchor="middle" /><Sym s={l.tc} x={225} y={30} anchor="middle" /><Sym s={l.t2} x={305} y={30} anchor="middle" /></g>
+  <g class="note"><text x="56" y="110" text-anchor="end">fire</text></g>
+</svg>

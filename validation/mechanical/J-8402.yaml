@@ -1,0 +1,141 @@
+calculation: mechanical/J-8402
+cases:
+- id: J-8402-V1
+  title: Strip of 1 m with notches of 30 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, 8.2.2, and statics
+  inputs:
+    shear_force: 220 kN
+    width: 1000 mm
+    notch_depth: 30 mm
+    notch_length: 200 mm
+    timber_ahead: 300 mm
+    compressive_strength: 14 MPa
+    shear_strength: 1.6 MPa
+    concrete_strength: 16.7 MPa
+    concrete_shear_strength: 1.4 MPa
+    tie_capacity: 25 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 7.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      timber_shear:
+        value: 0.733333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 1.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 22.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8402-contact
+  title: Contact alone decides at exactly full use
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, 8.2.2, and statics
+  inputs:
+    shear_force: 168 kN
+    width: 400 mm
+    notch_depth: 30 mm
+    notch_length: 250 mm
+    timber_ahead: 400 mm
+    compressive_strength: 14 MPa
+    shear_strength: 2.0 MPa
+    concrete_strength: 16.7 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 14.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      timber_shear:
+        value: 1.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 1.68
+        unit: MPa
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 16.8
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 168.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8402-tie
+  title: Tie too weak
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, 8.2.2, and statics
+  inputs:
+    shear_force: 150 kN
+    width: 600 mm
+    notch_depth: 40 mm
+    notch_length: 200 mm
+    timber_ahead: 350 mm
+    compressive_strength: 14 MPa
+    shear_strength: 1.6 MPa
+    concrete_strength: 20 MPa
+    concrete_shear_strength: 1.5 MPa
+    tie_capacity: 8 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.875
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 6.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      timber_shear:
+        value: 0.714285714
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 1.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8402-flat
+  title: Notch without depth
+  kind: reject
+  source: ''
+  inputs:
+    shear_force: 10 kN
+    width: 100 mm
+    notch_depth: 0 mm
+    notch_length: 100 mm
+    timber_ahead: 200 mm
+    compressive_strength: 14 MPa
+    shear_strength: 1.6 MPa
+    concrete_strength: 16 MPa
+  expect_error: out_of_scope

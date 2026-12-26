@@ -1,0 +1,269 @@
+calculation: mechanical/J-8405
+cases:
+- id: J-8405-V1
+  title: Glulam girder in bending under steady traffic
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, Annex A
+  inputs:
+    detail: bending_tension
+    stress_max: 8 MPa
+    stress_min: 2 MPa
+    strength: 28 MPa
+    daily_vehicles: 2000
+    heavy_share: 0.05
+    life: 80 year
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.214285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cycles_per_year:
+        value: 36500.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_factor:
+        value: 0.355185377
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_strength:
+        value: 9.94519056
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.80440892
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8405-dowels
+  title: Dowels under a load that changes sign
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, Annex A
+  inputs:
+    detail: dowels
+    stress_max: 6 MPa
+    stress_min: -3 MPa
+    strength: 30 MPa
+    safety_factor: 1.1
+    daily_vehicles: 3000
+    heavy_share: 0.1
+    life: 100 year
+    consequences: minor
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.33
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      check_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      cycles_per_year:
+        value: 109500.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_factor:
+        value: 0.296058588
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_strength:
+        value: 8.07432513
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.74309616
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8405-shear
+  title: Shear that a bridge does not last
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, Annex A
+  inputs:
+    detail: shear
+    stress_max: 1.2 MPa
+    strength: 3.5 MPa
+    daily_vehicles: 8000
+    heavy_share: 0.1
+  expect:
+    warnings:
+    - overloaded
+    results:
+      stress_ratio:
+        value: 0.342857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cycles_per_year:
+        value: 292000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_factor:
+        value: 0.0881166353
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_strength:
+        value: 0.308408224
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 3.89094683
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8405-none
+  title: 'Ratio exactly at the limit: no check'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, Annex A
+  inputs:
+    detail: nails
+    stress_max: 3 MPa
+    strength: 30 MPa
+    daily_vehicles: 1000
+    heavy_share: 0.02
+    life: 50 year
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      check_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      cycles_per_year:
+        value: 7300.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_factor:
+        value: 0.27060216
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_strength:
+        value: 8.11806479
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.369546201
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8405-quiet
+  title: Quiet road counts as 1000 vehicles
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, Annex A
+  inputs:
+    detail: compression
+    stress_max: 9 MPa
+    stress_min: 1 MPa
+    strength: 24 MPa
+    daily_vehicles: 200
+  expect:
+    warnings:
+    - little_traffic
+    results:
+      stress_ratio:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      check_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      cycles_per_year:
+        value: 36500.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_factor:
+        value: 0.648029294
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_strength:
+        value: 15.5527031
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.578677544
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8405-other
+  title: Joint without a fatigue curve
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, Annex A
+  inputs:
+    detail: other_joint
+    stress_max: 5 MPa
+    strength: 20 MPa
+  expect:
+    warnings:
+    - ratio_exceeded
+    results:
+      stress_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cycles_per_year:
+        value: 36500.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8405-swapped
+  title: Smaller stress given as the larger
+  kind: reject
+  source: ''
+  inputs:
+    detail: shear
+    stress_max: 1 MPa
+    stress_min: -2 MPa
+    strength: 3.5 MPa
+  expect_error: invalid_value
+- id: J-8405-short
+  title: Less than one cycle
+  kind: reject
+  source: ''
+  inputs:
+    detail: shear
+    stress_max: 1 MPa
+    strength: 3.5 MPa
+    heavy_share: 1.0e-08
+    life: 1 year
+  expect_error: missing_input
