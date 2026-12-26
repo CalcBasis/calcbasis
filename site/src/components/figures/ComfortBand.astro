@@ -1,0 +1,13 @@
+---
+/** Room temperature that people accept against the running mean outdoors, with a narrow and a wide band. Slots: tm, tn, tL, tU, to, dv. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="The warmer the last days outdoors, the warmer a room may be.">
+  <Defs />
+
+  <path d="M70 24 V240 H440" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M97 221 L417 122 V27 L97 126 Z" fill="#d5e8d4" /><path d="M97 207 L417 108 V40 L97 139 Z" fill="#a9d1a7" /><path d="M97 173 L417 74" stroke="#b93a0a" stroke-width="2.5" fill="none" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="260.4" y1="240" x2="260.4" y2="75.16799999999998" stroke-dasharray="4 4" /><line x1="70" y1="122.76799999999999" x2="260.4" y2="122.76799999999999" stroke-dasharray="4 4" /><line x1="70" y1="170.368" x2="260.4" y2="170.368" stroke-dasharray="4 4" /><line x1="70" y1="75.16799999999998" x2="260.4" y2="75.16799999999998" stroke-dasharray="4 4" /></g><circle cx="260" cy="99" r="5" fill="#b93a0a" />
+  <g class="sym"><Sym s={l.tm} x={260.4} y={260} anchor="middle" /><Sym s={l.tn} x={62} y={126.76799999999999} anchor="end" /><Sym s={l.tL} x={62} y={174.368} anchor="end" /><Sym s={l.tU} x={62} y={79.16799999999998} anchor="end" /><Sym s={l.to} x={270.4} y={100.56000000000003} /></g>
+</svg>

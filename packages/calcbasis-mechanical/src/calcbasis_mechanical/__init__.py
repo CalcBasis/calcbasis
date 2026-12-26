@@ -9,6 +9,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     fluidpower,
     foundations,
     heat,
+    hvac,
     loads,
     machine,
     piping,
