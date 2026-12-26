@@ -1,0 +1,154 @@
+calculation: mechanical/Y-5309
+cases:
+- id: Y-5309-V1
+  title: Aluminium skin with 3 % stretch
+  kind: cross_check
+  source: Force and moment integrated over the thickness.
+  inputs:
+    thickness: 2 mm
+    width: 1000 mm
+    block_radius: 500 mm
+    wrap_angle: 60 deg
+    friction: 0.1
+    mean_strain: 0.03
+    strength_coefficient: 350 MPa
+    hardening_exponent: 0.2
+    elastic_modulus: 70 GPa
+  expect:
+    no_warnings: true
+    results:
+      crown_force:
+        value: 347.113068
+        unit: kN
+        rel_tol: 1.0e-06
+      grip_force:
+        value: 385.434136
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_strain:
+        value: 0.028003992
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_strain:
+        value: 0.031996008
+        unit: '1'
+        rel_tol: 1.0e-06
+      springback_ratio:
+        value: 1.01681993
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_radius:
+        value: 508.426787
+        unit: mm
+        rel_tol: 1.0e-06
+      unstretched_ratio:
+        value: 67.7165746
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5309-V2
+  title: Steel bar 30 × 4 on 200 mm
+  kind: cross_check
+  source: The same integrals.
+  inputs:
+    thickness: 4 mm
+    width: 30 mm
+    block_radius: 200 mm
+    wrap_angle: 0 deg
+    friction: 0.2
+    mean_strain: 0.05
+    strength_coefficient: 900 MPa
+    hardening_exponent: 0.15
+    elastic_modulus: 206 GPa
+  expect:
+    no_warnings: true
+    results:
+      crown_force:
+        value: 68.8499165
+        unit: kN
+        rel_tol: 1.0e-06
+      grip_force:
+        value: 68.8499165
+        unit: kN
+        rel_tol: 1.0e-06
+      springback_ratio:
+        value: 1.0084864
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_radius:
+        value: 201.714253
+        unit: mm
+        rel_tol: 1.0e-06
+      unstretched_ratio:
+        value: 1.44535418
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5309-B1
+  title: No hardening
+  kind: boundary
+  source: 'Even stress of 200 MPa: no springback at all; bending alone springs back.'
+  inputs:
+    thickness: 2 mm
+    width: 1000 mm
+    block_radius: 100 mm
+    wrap_angle: 60 deg
+    friction: 0.1
+    mean_strain: 0.03
+    strength_coefficient: 200 MPa
+    hardening_exponent: 0
+    elastic_modulus: 70 GPa
+  expect:
+    no_warnings: true
+    results:
+      crown_force:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      springback_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_radius:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      unstretched_ratio:
+        value: 1.76322418
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5309-B2
+  title: Stretched past the neck
+  kind: boundary
+  source: 25 % with an exponent of 0.2.
+  inputs:
+    thickness: 2 mm
+    width: 1000 mm
+    block_radius: 500 mm
+    wrap_angle: 60 deg
+    friction: 0.1
+    mean_strain: 0.25
+    strength_coefficient: 350 MPa
+    hardening_exponent: 0.2
+    elastic_modulus: 70 GPa
+  expect:
+    warnings:
+    - necking
+    results:
+      crown_force:
+        value: 530.499896
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5309-R1
+  title: Too little stretch
+  kind: reject
+  source: 0.1 % while bending needs 0.2 %.
+  inputs:
+    thickness: 2 mm
+    width: 1000 mm
+    block_radius: 500 mm
+    wrap_angle: 60 deg
+    friction: 0.1
+    mean_strain: 0.001
+    strength_coefficient: 350 MPa
+    hardening_exponent: 0.2
+    elastic_modulus: 70 GPa
+  expect_error: out_of_scope

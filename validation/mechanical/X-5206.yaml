@@ -1,0 +1,212 @@
+calculation: mechanical/X-5206
+cases:
+- id: X-5206-V1
+  title: Flue gas with 10 % carbon dioxide
+  kind: cross_check
+  source: The bed integrated with scipy's solve_ivp; at each point the enhancement factor is the unknown of brentq, not
+    the content at the interface as in the calculation.
+  inputs:
+    gas_flux: 20 mol/(m**2*s)
+    pressure: 101.325 kPa
+    gas_inlet: 0.1
+    gas_outlet: 0.01
+    liquid_load: 20 m**3/(m**2*h)
+    hydroxide: 2 mol/L
+    interfacial_area: 100 m**2/m**3
+    gas_coefficient: 2e-05 mol/(m**2*s*Pa)
+    liquid_coefficient: 0.0002 m/s
+    solubility: 0.00025 mol/(m**3*Pa)
+    rate_constant: 10 m**3/(mol*s)
+    gas_diffusivity: 1.6e-09 m**2/s
+    hydroxide_diffusivity: 2.8e-09 m**2/s
+  expect:
+    no_warnings: true
+    results:
+      height:
+        value: 3.58488589
+        unit: m
+        rel_tol: 1.0e-05
+      hydroxide_outlet:
+        value: 1.34545455
+        unit: mol/L
+        rel_tol: 1.0e-06
+      hydroxide_use:
+        value: 0.327272727
+        unit: '1'
+        rel_tol: 1.0e-06
+      removal:
+        value: 0.909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_enhancement:
+        value: 28.2321522
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom_enhancement:
+        value: 22.6808853
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_gas_share:
+        value: 0.0659272127
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom_gas_share:
+        value: 0.0536595953
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5206-V2
+  title: Carbon dioxide out of air
+  kind: cross_check
+  source: The bed integrated with scipy's solve_ivp; at each point the enhancement factor is the unknown of brentq, not
+    the content at the interface as in the calculation.
+  inputs:
+    gas_flux: 40 mol/(m**2*s)
+    pressure: 101.325 kPa
+    gas_inlet: 0.0004
+    gas_outlet: 5.0e-05
+    liquid_load: 10 m**3/(m**2*h)
+    hydroxide: 1 mol/L
+    interfacial_area: 150 m**2/m**3
+    gas_coefficient: 3e-05 mol/(m**2*s*Pa)
+    liquid_coefficient: 0.0001 m/s
+    solubility: 0.0003 mol/(m**3*Pa)
+    rate_constant: 8 m**3/(mol*s)
+    gas_diffusivity: 1.7e-09 m**2/s
+    hydroxide_diffusivity: 2.9e-09 m**2/s
+  expect:
+    no_warnings: true
+    results:
+      height:
+        value: 5.13769233
+        unit: m
+        rel_tol: 1.0e-05
+      hydroxide_outlet:
+        value: 0.989919496
+        unit: mol/L
+        rel_tol: 1.0e-06
+      hydroxide_use:
+        value: 0.010080504
+        unit: '1'
+        rel_tol: 1.0e-06
+      removal:
+        value: 0.875043752
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_enhancement:
+        value: 36.8770409
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom_enhancement:
+        value: 36.6827371
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_gas_share:
+        value: 0.0355654909
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom_gas_share:
+        value: 0.0353847284
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5206-V3
+  title: Hydroxide nearly used up
+  kind: cross_check
+  source: The bed integrated with scipy's solve_ivp; at each point the enhancement factor is the unknown of brentq, not
+    the content at the interface as in the calculation.
+  inputs:
+    gas_flux: 20 mol/(m**2*s)
+    pressure: 120 kPa
+    gas_inlet: 0.1
+    gas_outlet: 0.02
+    liquid_load: 10 m**3/(m**2*h)
+    hydroxide: 1.28 mol/L
+    interfacial_area: 120 m**2/m**3
+    gas_coefficient: 2e-05 mol/(m**2*s*Pa)
+    liquid_coefficient: 0.0002 m/s
+    solubility: 0.00025 mol/(m**3*Pa)
+    rate_constant: 10 m**3/(mol*s)
+    gas_diffusivity: 1.6e-09 m**2/s
+    hydroxide_diffusivity: 2.8e-09 m**2/s
+  expect:
+    warnings:
+    - nearly_used
+    results:
+      height:
+        value: 2.88337498
+        unit: m
+        rel_tol: 1.0e-05
+      hydroxide_outlet:
+        value: 0.104489796
+        unit: mol/L
+        rel_tol: 1.0e-06
+      hydroxide_use:
+        value: 0.918367347
+        unit: '1'
+        rel_tol: 1.0e-06
+      removal:
+        value: 0.816326531
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_enhancement:
+        value: 22.5036885
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom_enhancement:
+        value: 5.92769897
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_gas_share:
+        value: 0.0532627031
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom_gas_share:
+        value: 0.0146028443
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5206-B1
+  title: Reaction so slow that nothing is enhanced
+  kind: boundary
+  source: E is nearly 1 and the hydroxide hardly changes, so Z = (G/(P·a))·(1/k_G + 1/(H·k_L))·ln(y_1/y_2) for a very dilute
+    gas.
+  inputs:
+    gas_flux: 1 mol/(m**2*s)
+    pressure: 100 kPa
+    gas_inlet: 1.0e-05
+    gas_outlet: 5.0e-06
+    liquid_load: 100 m**3/(m**2*h)
+    hydroxide: 1 mol/L
+    interfacial_area: 100 m**2/m**3
+    gas_coefficient: 2e-5 mol/(m**2*s*Pa)
+    liquid_coefficient: 1e-4 m/s
+    solubility: 3e-4 mol/(m**3*Pa)
+    rate_constant: 1e-9 m**3/(mol*s)
+    gas_diffusivity: 1e-9 m**2/s
+    hydroxide_diffusivity: 2e-9 m**2/s
+  expect:
+    results:
+      height:
+        value: 2.31395634
+        unit: m
+        rel_tol: 0.0001
+      top_enhancement:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.0001
+- id: X-5206-R1
+  title: Too little hydroxide
+  kind: reject
+  source: The liquid is used up before the bottom.
+  inputs:
+    gas_flux: 20 mol/(m**2*s)
+    gas_inlet: 0.1
+    gas_outlet: 0.01
+    liquid_load: 2 m**3/(m**2*h)
+    hydroxide: 1 mol/L
+    interfacial_area: 100 m**2/m**3
+    gas_coefficient: 2e-5 mol/(m**2*s*Pa)
+    liquid_coefficient: 2e-4 m/s
+    solubility: 2.5e-4 mol/(m**3*Pa)
+    rate_constant: 10 m**3/(mol*s)
+    gas_diffusivity: 1.6e-9 m**2/s
+    hydroxide_diffusivity: 2.8e-9 m**2/s
+  expect_error: out_of_scope

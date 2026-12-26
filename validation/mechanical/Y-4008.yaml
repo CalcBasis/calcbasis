@@ -1,0 +1,132 @@
+calculation: mechanical/Y-4008
+cases:
+- id: Y-4008-V1
+  title: Hollow shank of 48 mm at 15 000 rpm
+  kind: cross_check
+  source: Both parts as turning rings in plane stress, from the general solution of the differential equation.
+  inputs:
+    seat_diameter: 48 mm
+    shank_bore: 32 mm
+    spindle_diameter: 80 mm
+    interference: 10 um
+    speed: 15000 rpm
+    seat_length: 25 mm
+  expect:
+    no_warnings: true
+    results:
+      growth_difference:
+        value: 5.00422289
+        unit: um
+        rel_tol: 1.0e-06
+      remaining_interference:
+        value: 4.99577711
+        unit: um
+        rel_tol: 1.0e-06
+      loose_speed:
+        value: 21204.251
+        unit: rpm
+        rel_tol: 1.0e-06
+      rest_pressure:
+        value: 9.08289242
+        unit: MPa
+        rel_tol: 1.0e-06
+      speed_pressure:
+        value: 4.5376106
+        unit: MPa
+        rel_tol: 1.0e-06
+      seat_torque:
+        value: 41.0553335
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Y-4008-V2
+  title: Face contact 53 to 63 mm, 30 kN
+  kind: cross_check
+  source: Bending stress of the ring equals the pressure of the drawbar.
+  inputs:
+    seat_diameter: 48 mm
+    shank_bore: 32 mm
+    spindle_diameter: 80 mm
+    interference: 10 um
+    speed: 15000 rpm
+    seat_length: 25 mm
+    drawbar_force: 30 kN
+    face_outer: 63 mm
+    face_inner: 53 mm
+  expect:
+    no_warnings: true
+    results:
+      lifting_moment:
+        value: 403.452381
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Y-4008-B1
+  title: Solid shank, too fast
+  kind: boundary
+  source: The seat has come loose.
+  inputs:
+    seat_diameter: 48 mm
+    shank_bore: 0 mm
+    spindle_diameter: 80 mm
+    interference: 10 um
+    speed: 40000 rpm
+    seat_length: 25 mm
+  expect:
+    warnings:
+    - seat_loose
+    results:
+      growth_difference:
+        value: 42.3637917
+        unit: um
+        rel_tol: 1.0e-06
+      rest_pressure:
+        value: 13.7333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      speed_pressure:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      seat_torque:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-06
+- id: Y-4008-R1
+  title: Spindle smaller than the seat
+  kind: reject
+  source: The diameters do not fit.
+  inputs:
+    seat_diameter: 48 mm
+    shank_bore: 32 mm
+    spindle_diameter: 40 mm
+    interference: 10 um
+    speed: 15000 rpm
+    seat_length: 25 mm
+  expect_error: out_of_scope
+- id: Y-4008-R2
+  title: Force without a face
+  kind: reject
+  source: The lever is missing.
+  inputs:
+    seat_diameter: 48 mm
+    shank_bore: 32 mm
+    spindle_diameter: 80 mm
+    interference: 10 um
+    speed: 15000 rpm
+    seat_length: 25 mm
+    drawbar_force: 30 kN
+  expect_error: missing_input
+- id: Y-4008-R3
+  title: Face without width
+  kind: reject
+  source: Inner and outer diameter are equal.
+  inputs:
+    seat_diameter: 48 mm
+    shank_bore: 32 mm
+    spindle_diameter: 80 mm
+    interference: 10 um
+    speed: 15000 rpm
+    seat_length: 25 mm
+    drawbar_force: 30 kN
+    face_outer: 60 mm
+    face_inner: 60 mm
+  expect_error: out_of_scope

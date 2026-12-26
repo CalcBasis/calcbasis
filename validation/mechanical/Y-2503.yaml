@@ -1,0 +1,105 @@
+calculation: mechanical/Y-2503
+cases:
+- id: Y-2503-V1
+  title: Gear in the source, 0.2 mm
+  kind: published
+  source: The article gives 0.2 mm for this gear, hob and feed. The depth is not printed there; 7.75 mm is about
+    3 modules.
+  inputs:
+    module: 2.557 mm
+    teeth: 40
+    helix_angle: 20 deg
+    hob_diameter: 110 mm
+    gashes: 20
+    starts: 3
+    axial_feed: 1.95 mm/rev
+    depth: 7.75 mm
+  expect:
+    no_warnings: true
+    results:
+      chip_thickness:
+        value: 0.2
+        unit: mm
+        rel_tol: 0.02
+      effective_gashes:
+        value: 6.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2503-V2
+  title: Feed for a thinner chip
+  kind: hand_calculation
+  source: Logarithms of the equation; the feed goes with the thickness to the power 1/0.511.
+  inputs:
+    module: 2.557 mm
+    teeth: 40
+    helix_angle: 20 deg
+    hob_diameter: 110 mm
+    gashes: 20
+    starts: 3
+    axial_feed: 1.95 mm/rev
+    depth: 7.75 mm
+    profile_shift: 0.3
+    target_thickness: 0.15 mm
+  expect:
+    warnings:
+    - chip_too_thick
+    results:
+      chip_thickness:
+        value: 0.198511375
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_feed:
+        value: 1.12690061
+        unit: mm/rev
+        rel_tol: 1.0e-06
+- id: Y-2503-B1
+  title: Spur gear, everything at one module
+  kind: boundary
+  source: 'm = 1, hob radius, feed and depth of 1 mm: h = 4.9·z^−0.542·i^−0.877.'
+  inputs:
+    module: 1 mm
+    teeth: 100
+    hob_diameter: 2 mm
+    gashes: 10
+    axial_feed: 1 mm/rev
+    depth: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      chip_thickness:
+        value: 0.0536038619
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2503-B2
+  title: Very deep cut
+  kind: boundary
+  source: Four modules deep.
+  inputs:
+    module: 2 mm
+    teeth: 30
+    hob_diameter: 80 mm
+    gashes: 12
+    axial_feed: 2 mm/rev
+    depth: 8 mm
+  expect:
+    warnings:
+    - deep_cut
+    results:
+      chip_thickness:
+        value: 0.139158517
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2503-R1
+  title: Half a tooth
+  kind: reject
+  source: Teeth are whole numbers.
+  inputs:
+    module: 2.557 mm
+    teeth: 20.5
+    helix_angle: 20 deg
+    hob_diameter: 110 mm
+    gashes: 20
+    starts: 3
+    axial_feed: 1.95 mm/rev
+    depth: 7.75 mm
+  expect_error: out_of_scope

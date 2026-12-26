@@ -1,0 +1,177 @@
+calculation: mechanical/X-3004
+cases:
+- id: X-3004-V1
+  title: Above and below the feed
+  kind: hand_calculation
+  source: Diameter of each section from its own area; the lower one decides.
+  inputs:
+    sections:
+    - vapor_flow: 18000 kg/h
+      vapor_density: 2.6 kg/m**3
+      liquid_density: 760 kg/m**3
+      capacity: 0.095 m/s
+      downcomer_share: 0.1
+      height: 9 m
+    - vapor_flow: 24000 kg/h
+      vapor_density: 3.0 kg/m**3
+      liquid_density: 720 kg/m**3
+      capacity: 0.09 m/s
+      downcomer_share: 0.12
+      height: 12 m
+    flooding_share: 0.8
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 1699.58051
+        unit: mm
+        rel_tol: 1.0e-06
+      governing_section:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_diameter:
+        value: 1448.22936
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_section:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 0.852109889
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_approach:
+        value: 0.580873011
+        unit: '1'
+        rel_tol: 1.0e-06
+      shell_saving:
+        value: 0.0633814761
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3004-V2
+  title: Three sections, foaming
+  kind: cross_check
+  source: The same for three sections with numpy.
+  inputs:
+    sections:
+    - vapor_flow: 9000 kg/h
+      vapor_density: 1.2 kg/m**3
+      liquid_density: 800 kg/m**3
+      capacity: 0.08 m/s
+      downcomer_share: 0.1
+      height: 5 m
+    - vapor_flow: 30000 kg/h
+      vapor_density: 1.6 kg/m**3
+      liquid_density: 790 kg/m**3
+      capacity: 0.085 m/s
+      downcomer_share: 0.1
+      height: 8 m
+    - vapor_flow: 31000 kg/h
+      vapor_density: 2.1 kg/m**3
+      liquid_density: 900 kg/m**3
+      capacity: 0.07 m/s
+      downcomer_share: 0.15
+      height: 10 m
+    flooding_share: 0.7
+  expect:
+    warnings:
+    - wide_section
+    results:
+      diameter:
+        value: 2462.1547
+        unit: mm
+        rel_tol: 1.0e-06
+      governing_section:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_diameter:
+        value: 1428.25242
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_section:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 0.580082326
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_approach:
+        value: 0.235546853
+        unit: '1'
+        rel_tol: 1.0e-06
+      shell_saving:
+        value: 0.105444303
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3004-B1
+  title: Two equal sections
+  kind: boundary
+  source: Nothing is saved and the first one is named.
+  inputs:
+    sections:
+    - vapor_flow: 18000 kg/h
+      vapor_density: 2.6 kg/m**3
+      liquid_density: 760 kg/m**3
+      capacity: 0.095 m/s
+      downcomer_share: 0.1
+      height: 9 m
+    - vapor_flow: 18000 kg/h
+      vapor_density: 2.6 kg/m**3
+      liquid_density: 760 kg/m**3
+      capacity: 0.095 m/s
+      downcomer_share: 0.1
+      height: 9 m
+    flooding_share: 0.8
+  expect:
+    results:
+      diameter:
+        value: 1448.22936
+        unit: mm
+        rel_tol: 1.0e-06
+      governing_section:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_diameter:
+        value: 1448.22936
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_section:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_approach:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      shell_saving:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: X-3004-R1
+  title: Densities exchanged in the second section
+  kind: reject
+  source: The liquid must be heavier.
+  inputs:
+    sections:
+    - vapor_flow: 18000 kg/h
+      vapor_density: 2.6 kg/m**3
+      liquid_density: 760 kg/m**3
+      capacity: 0.095 m/s
+      downcomer_share: 0.1
+      height: 9 m
+    - vapor_flow: 24000 kg/h
+      vapor_density: 720 kg/m**3
+      liquid_density: 3.0 kg/m**3
+      capacity: 0.09 m/s
+      downcomer_share: 0.12
+      height: 12 m
+  expect_error: invalid_value

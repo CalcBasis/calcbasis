@@ -1,0 +1,123 @@
+calculation: mechanical/Y-8105
+cases:
+- id: Y-8105-V1
+  title: Same temperature
+  kind: hand_calculation
+  source: 0.09/30 mm²/h; 0.45 mm takes 2.25 times as long.
+  inputs:
+    trial_depth: 0.3 mm
+    trial_time: 30 h
+    trial_temperature: 520 degC
+    wanted_depth: 0.45 mm
+  expect:
+    no_warnings: true
+    results:
+      growth_constant:
+        value: 0.003
+        unit: mm**2/h
+        rel_tol: 1.0e-06
+      job_time:
+        value: 67.5
+        unit: h
+        rel_tol: 1.0e-06
+- id: Y-8105-V2
+  title: Two trials
+  kind: cross_check
+  source: Depths made with 80 kJ/mol; the third temperature must follow.
+  inputs:
+    trial_depth: 0.3 mm
+    trial_time: 30 h
+    trial_temperature: 520 degC
+    second_depth: 0.305549329213 mm
+    second_time: 20 h
+    second_temperature: 550 degC
+    temperature: 535 degC
+    time: 40 h
+  expect:
+    no_warnings: true
+    results:
+      energy:
+        value: 80.0
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      growth_constant:
+        value: 0.0037575859
+        unit: mm**2/h
+        rel_tol: 1.0e-06
+      job_depth:
+        value: 0.387689871
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-8105-B1
+  title: Job is the trial
+  kind: boundary
+  source: The trial comes back.
+  inputs:
+    trial_depth: 0.3 mm
+    trial_time: 30 h
+    trial_temperature: 520 degC
+    time: 30 h
+  expect:
+    no_warnings: true
+    results:
+      job_depth:
+        value: 0.3
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-8105-B2
+  title: Far from the trial
+  kind: boundary
+  source: 60 K hotter with 80 kJ/mol.
+  inputs:
+    trial_depth: 0.3 mm
+    trial_time: 30 h
+    trial_temperature: 520 degC
+    activation_energy: 80 kJ/mol
+    temperature: 580 degC
+    time: 30 h
+  expect:
+    warnings:
+    - far_from_trial
+    results:
+      job_depth:
+        value: 0.459600848
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-8105-R1
+  title: Other temperature without energy
+  kind: reject
+  source: A second trial or an energy is needed.
+  inputs:
+    trial_depth: 0.3 mm
+    trial_time: 30 h
+    trial_temperature: 520 degC
+    temperature: 540 degC
+    time: 30 h
+  expect_error: missing_input
+- id: Y-8105-R2
+  title: Slower at the higher temperature
+  kind: reject
+  source: The trials do not fit.
+  inputs:
+    trial_depth: 0.3 mm
+    trial_time: 30 h
+    trial_temperature: 520 degC
+    second_depth: 0.2 mm
+    second_time: 30 h
+    second_temperature: 550 degC
+    time: 30 h
+  expect_error: out_of_scope
+- id: Y-8105-R3
+  title: Second trial and energy
+  kind: reject
+  source: The trials give it.
+  inputs:
+    trial_depth: 0.3 mm
+    trial_time: 30 h
+    trial_temperature: 520 degC
+    second_depth: 0.4 mm
+    second_time: 30 h
+    second_temperature: 550 degC
+    activation_energy: 80 kJ/mol
+    time: 30 h
+  expect_error: invalid_value

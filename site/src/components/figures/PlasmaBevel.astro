@@ -1,0 +1,14 @@
+---
+/** A torch cuts a plate at an angle. Slots: s (plate), b (cut face), be (bevel angle), v (speed). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 216" role="img" aria-label="A tilted torch has to cut the whole length of the slanted face.">
+  <Defs />
+  <path d="M20 120 H190 L270 200 H20 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M204 120 H440 V200 H284 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><g transform="translate(197 120) rotate(-45)"><rect x="-14" y="-96" width="28" height="70" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M0 -26 V0" stroke="#b93a0a" stroke-width="4" /></g><path d="M190 113 L284 207" stroke="#b93a0a" stroke-width="3" fill="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="122" x2="60" y2="198" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M197 120 V30" stroke-dasharray="4 4" /><path d="M197.0 44.0 L195.0 44.0 L193.0 44.1 L191.0 44.2 L189.1 44.4 L187.1 44.7 L185.1 44.9 L183.2 45.3 L181.2 45.7 L179.3 46.1 L177.3 46.6 L175.4 47.1 L173.5 47.7 L171.6 48.4 L169.8 49.0 L167.9 49.8 L166.1 50.6 L164.3 51.4 L162.5 52.3 L160.7 53.2 L159.0 54.2 L157.3 55.2 L155.6 56.3 L154.0 57.4 L152.3 58.5 L150.7 59.7 L149.2 60.9 L147.6 62.2 L146.1 63.5 L144.7 64.9 L143.3 66.3" /><line x1="212" y1="117" x2="295" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.s} x={68} y={166} /><Sym s={l.be} x={172} y={36} anchor="middle" /><Sym s={l.b} x={268} y={150} /></g>
+  <g class="note"><text x="400" y="182" text-anchor="end">plate</text></g>
+</svg>

@@ -1,0 +1,124 @@
+calculation: mechanical/X-4203
+cases:
+- id: X-4203-V1
+  title: Steam pipe with 60 holes
+  kind: cross_check
+  source: First and last hole from the orifice equation, pressure of the first hole with scipy's root finder.
+  inputs:
+    gas_flow: 1500 m**3/h
+    gas_density: 1.2 kg/m**3
+    pipe_diameter: 200 mm
+    hole_diameter: 15 mm
+    holes: 60
+    bed_loss: 500 Pa
+  expect:
+    no_warnings: true
+    results:
+      pipe_velocity:
+        value: 13.2629119
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_head:
+        value: 105.5429
+        unit: Pa
+        rel_tol: 1.0e-06
+      hole_velocity:
+        value: 39.2975168
+        unit: m/s
+        rel_tol: 1.0e-06
+      hole_loss:
+        value: 2357.96716
+        unit: Pa
+        rel_tol: 1.0e-06
+      spread:
+        value: 0.0221350805
+        unit: '1'
+        rel_tol: 1.0e-06
+      hole_share:
+        value: 0.3375
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_hole_share:
+        value: 0.703928678
+        unit: '1'
+        rel_tol: 1.0e-06
+      bed_ratio:
+        value: 0.211085799
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-4203-V2
+  title: Too many holes
+  kind: cross_check
+  source: First and last hole from the orifice equation, pressure of the first hole with scipy's root finder.
+  inputs:
+    gas_flow: 2000 m**3/h
+    gas_density: 2 kg/m**3
+    pipe_diameter: 250 mm
+    hole_diameter: 20 mm
+    holes: 150
+    recovery: 0.7
+    wanted_spread: 0.05
+  expect:
+    warnings:
+    - uneven
+    results:
+      pipe_velocity:
+        value: 11.3176848
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_head:
+        value: 128.08999
+        unit: Pa
+        rel_tol: 1.0e-06
+      hole_velocity:
+        value: 11.789255
+        unit: m/s
+        rel_tol: 1.0e-06
+      hole_loss:
+        value: 318.125658
+        unit: Pa
+        rel_tol: 1.0e-06
+      spread:
+        value: 0.132187142
+        unit: '1'
+        rel_tol: 1.0e-06
+      hole_share:
+        value: 0.96
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_hole_share:
+        value: 0.602139833
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-4203-B1
+  title: No recovery of pressure
+  kind: boundary
+  source: 'All holes see the same pressure: Δp = ρ/2·(u_h/C_d)², spread 0.'
+  inputs:
+    gas_flow: 1500 m**3/h
+    gas_density: 1.2 kg/m**3
+    pipe_diameter: 200 mm
+    hole_diameter: 15 mm
+    holes: 60
+    recovery: 0
+  expect:
+    results:
+      spread:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      hole_loss:
+        value: 2410.44978
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: X-4203-R1
+  title: Far too many holes
+  kind: reject
+  source: The first holes would suck gas in.
+  inputs:
+    gas_flow: 1500 m**3/h
+    gas_density: 1.2 kg/m**3
+    pipe_diameter: 200 mm
+    hole_diameter: 20 mm
+    holes: 1000
+  expect_error: out_of_scope

@@ -1,0 +1,126 @@
+calculation: mechanical/Y-2009
+cases:
+- id: Y-2009-V1
+  title: 3 mm blade, 0.1 mm feed, 50 mm bar
+  kind: hand_calculation
+  source: k_c = 1700·0.1^−0.25 = 3023 MPa.
+  inputs:
+    blade_width: 3 mm
+    feed: 0.1 mm
+    diameter: 50 mm
+    cutting_speed: 120 m/min
+    unit_cutting_force: 1700 MPa
+    thickness_exponent: 0.25
+  expect:
+    no_warnings: true
+    results:
+      specific_force:
+        value: 3023.075
+        unit: MPa
+        rel_tol: 1.0e-06
+      cutting_force:
+        value: 906.922499
+        unit: N
+        rel_tol: 1.0e-06
+      torque:
+        value: 22.6730625
+        unit: N*m
+        rel_tol: 1.0e-06
+      power:
+        value: 1.813845
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 2.26730625
+        unit: kW
+        rel_tol: 1.0e-06
+      spindle_speed:
+        value: 763.943727
+        unit: rpm
+        rel_tol: 1.0e-06
+      removal_rate:
+        value: 36.0
+        unit: cm**3/min
+        rel_tol: 1.0e-06
+- id: Y-2009-V2
+  title: Highest feed for 3 kW
+  kind: cross_check
+  source: Root of the power equation found numerically.
+  inputs:
+    blade_width: 4 mm
+    feed: 0.08 mm
+    diameter: 80 mm
+    cutting_speed: 100 m/min
+    unit_cutting_force: 2200 MPa
+    thickness_exponent: 0.23
+    rake_angle: 10 deg
+    force_factor: 1.2
+    efficiency: 0.75
+    power_limit: 3 kW
+  expect:
+    warnings:
+    - too_much_power
+    results:
+      motor_power:
+        value: 3.0204608
+        unit: kW
+        rel_tol: 1.0e-06
+      largest_feed:
+        value: 0.0792969141
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2009-V3
+  title: Example of the source for H13
+  kind: published
+  source: 'k_c for 0.1 mm, 10° rake: 3745 MPa.'
+  inputs:
+    blade_width: 4 mm
+    feed: 0.1 mm
+    diameter: 50 mm
+    cutting_speed: 100 m/min
+    unit_cutting_force: 2450 MPa
+    thickness_exponent: 0.23
+    rake_angle: 10 deg
+  expect:
+    no_warnings: true
+    results:
+      specific_force:
+        value: 3745.0
+        unit: MPa
+        rel_tol: 0.0003
+- id: Y-2009-B1
+  title: Too much for the motor
+  kind: boundary
+  source: 'Constant k_c of 2000 MPa: 6 kW at the edge, 7.5 kW from a 5 kW motor; two thirds of the feed.'
+  inputs:
+    blade_width: 6 mm
+    feed: 0.3 mm
+    diameter: 100 mm
+    cutting_speed: 100 m/min
+    unit_cutting_force: 2000 MPa
+    thickness_exponent: 0
+    power_limit: 5 kW
+  expect:
+    warnings:
+    - too_much_power
+    results:
+      motor_power:
+        value: 7.5
+        unit: kW
+        rel_tol: 1.0e-06
+      largest_feed:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2009-R1
+  title: No feed
+  kind: reject
+  source: The feed must be above zero.
+  inputs:
+    blade_width: 3 mm
+    feed: 0 mm
+    diameter: 50 mm
+    cutting_speed: 120 m/min
+    unit_cutting_force: 1700 MPa
+    thickness_exponent: 0.25
+  expect_error: out_of_scope

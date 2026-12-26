@@ -1,0 +1,110 @@
+calculation: mechanical/Y-5103
+cases:
+- id: Y-5103-V1
+  title: 20 by 250 mm at 80 MPa
+  kind: hand_calculation
+  source: 5000 mm² need 400 kN.
+  inputs:
+    pressed_width: 20 mm
+    bend_length: 250 mm
+    unit_pressure: 80 MPa
+    blankholder_force: 50 kN
+    press_force: 600 kN
+  expect:
+    no_warnings: true
+    results:
+      bottoming_force:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      total_force:
+        value: 450.0
+        unit: kN
+        rel_tol: 1.0e-06
+      area:
+        value: 50.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      press_use:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      available_pressure:
+        value: 110.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      longest_bend:
+        value: 343.75
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5103-V2
+  title: No press given
+  kind: hand_calculation
+  source: 100 MPa on 30 by 100 mm.
+  inputs:
+    pressed_width: 30 mm
+    bend_length: 100 mm
+    unit_pressure: 100 MPa
+  expect:
+    no_warnings: true
+    results:
+      bottoming_force:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      total_force:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5103-B1
+  title: Press just enough
+  kind: boundary
+  source: 400 kN of 400.
+  inputs:
+    pressed_width: 20 mm
+    bend_length: 250 mm
+    unit_pressure: 80 MPa
+    press_force: 400 kN
+  expect:
+    no_warnings: true
+    results:
+      press_use:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      available_pressure:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      longest_bend:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5103-B2
+  title: Press too small
+  kind: boundary
+  source: 400 kN of 250.
+  inputs:
+    pressed_width: 20 mm
+    bend_length: 250 mm
+    unit_pressure: 80 MPa
+    press_force: 250 kN
+  expect:
+    warnings:
+    - press_too_small
+    results:
+      press_use:
+        value: 160.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5103-R1
+  title: Springs eat the press
+  kind: reject
+  source: 60 kN of springs on 50 kN.
+  inputs:
+    pressed_width: 20 mm
+    bend_length: 250 mm
+    unit_pressure: 80 MPa
+    blankholder_force: 60 kN
+    press_force: 50 kN
+  expect_error: out_of_scope

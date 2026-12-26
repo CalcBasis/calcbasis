@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **6,026** in total: 5,351 open source, 675 closed source in the hosted service |
-| **Verification cases** | **36,844**: 2,541 from published literature, 13,999 hand calculations, 2,873 cross-checks, 7,767 boundary and 9,664 reject cases |
+| **Calculations** | **6,175** in total: 5,487 open source, 688 closed source in the hosted service |
+| **Verification cases** | **37,534**: 2,578 from published literature, 14,087 hand calculations, 3,082 cross-checks, 7,943 boundary and 9,844 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -582,7 +582,7 @@ complete circuits follow.
 </details>
 
 <details>
-<summary><b>🧪 Process vessel sizing</b> · 110 open, 9 hosted, more being added</summary>
+<summary><b>🧪 Process vessel sizing</b> · 121 open, 9 hosted, more being added</summary>
 
 <br>
 
@@ -595,8 +595,8 @@ complete circuits follow.
 | [Cyclones](https://calcbasis.com/calculations/mechanical/cyclones/) | 4 | – |
 | [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 6 | – |
 | [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 8 | – |
-| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 15 | 1 |
-| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 14 | 1 |
+| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 20 | 1 |
+| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 20 | 1 |
 | [Distillation and absorption stages](https://calcbasis.com/calculations/mechanical/distillation-absorption/) | 4 | – |
 | [Settling, centrifuges and filters](https://calcbasis.com/calculations/mechanical/settling-filtration/) | 6 | – |
 
@@ -650,37 +650,49 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🗼 Distillation and absorption</b> · 72 open, more being added</summary>
+<summary><b>🗼 Distillation and absorption</b> · 126 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 17 |
-| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 20 |
-| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 15 |
-| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 11 |
-| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 9 |
+| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 28 |
+| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 31 |
+| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 24 |
+| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 25 |
+| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 18 |
 
-Properties: vapour pressure and heat of vaporization from the critical point, liquid density at another temperature,
-density and viscosity of a liquid mixture, diffusivity in gases and liquids, Peng-Robinson and Soave-Redlich-Kwong.
-Vapour-liquid equilibrium: Antoine constants, vapour pressure from two or three boiling points, activity coefficients
-by Margules, van Laar, Wilson and NRTL, boiling curves with x-y data, binary azeotropes, bubble and dew points,
-flashes with and without heat, Henry's law and its units. Distillation: balances and feed condition, several feeds and
-side draws, partial condenser and cold reflux, actual trays with the Murphree efficiency, least reflux with a tangent
-pinch, order of columns, batch columns with constant or rising reflux, their heat and time, simple, vacuum and
-molecular distillation, live steam, the products of an existing column, the split of a feed with many components,
-solvent swaps, pressure swing, steam distillation. Absorption: the loop of absorber and stripper, concentrated gases
-and curved equilibrium, warming by the heat of absorption, recirculated liquid, solvent losses, two-film theory,
+Properties: vapour pressure and heat of vaporization from the critical point, the Wagner equation, acentric factor,
+liquid density at another temperature, density and viscosity of a liquid mixture, surface tension of liquids and
+mixtures, diffusivity in gases, gas mixtures and liquids at any state, second virial coefficient, Peng-Robinson and
+Soave-Redlich-Kwong. Vapour-liquid equilibrium: Antoine constants, vapour pressure from two or three boiling points,
+activity coefficients by Margules, van Laar, Wilson, NRTL and UNIQUAC, constants from infinite dilution, a consistency test of
+data, boiling curves with x-y data, binary azeotropes, bubble and dew points, also with free water, flashes with and
+without heat, Henry's law and its units. Distillation: balances and feed condition, several feeds and side draws,
+partial condenser and cold reflux, actual trays with the Murphree efficiency, least reflux with a tangent pinch, stages
+in closed form and for traces, columns with one section only, the reflux with the least cost, order of columns, batch
+columns with constant or rising reflux, their heat, time and yearly output, total reflux in cycles, simple, vacuum and
+molecular distillation, carrier gas, two columns with a decanter, extractive distillation, live steam, the products of
+an existing column, the split of a feed with many components, solvent swaps, pressure swing, steam distillation.
+Absorption: the loop of absorber and stripper, concentrated gases and curved equilibrium, warming by the heat of
+absorption, recirculated liquid, solvent losses, parallel flow, two towers in series, several components in lean oil,
+bubble columns and spray towers, carbon dioxide in caustic soda, two-film, penetration and surface renewal theory,
 diffusion through a stagnant film, the analogy with heat transfer, forms of the mass transfer coefficient, transfer
 units from a column test, the Hatta number, the enhancement factor and slow reactions in the bulk. Amine circulation,
-lean and rich exchanger and reboiler duty, glycol regeneration, saturation of flue gas, alkali of acid gas scrubbers,
-limestone scrubbers with gypsum and tower size, air stripping of water and its off-gas, condenser and reboiler duties,
-heat balance with feed preheating, column pressure from the coolant, vapour recompression, vent losses, the least work
-of a separation, tests at total reflux, tray temperatures corrected for pressure, fouling and flooding seen from the
-pressure loss. Trays and packings: efficiency of absorber trays, point and tray efficiency, hold-up, loading,
-flooding, pressure loss and transfer units by Billet and Schultes, operating range. More hydraulics are listed under
-process vessel sizing.
+usual strength and loading, lean and rich exchanger and reboiler duty, water content of natural gas, dew point,
+circulation, stages and regeneration of triethylene glycol, physical solvents with flash stages, saturation of flue
+gas, alkali of acid gas scrubbers, limestone scrubbers with gypsum and tower size, scrubbers with ammonia or soda,
+absorption of organic vapours, ammonia in water, air stripping in packed and tray towers and its off-gas, steam
+stripping, oxygen out of water by vacuum or nitrogen, condenser and reboiler duties, heat balance with feed preheating,
+column pressure from the coolant, vapour recompression, two columns that share their heat, intermediate reboilers and
+condensers, vent losses, load of the vacuum system, reflux by gravity, start-up time, the least vapour of a binary
+column, the least work of a separation, tests at total reflux, measured data fitted to the balances, products after a
+change of operation, the tray for temperature control, tray temperatures corrected for pressure, fouling and flooding
+seen from the pressure loss. Trays and packings: diameter with foaming and hole area, sections of two diameters,
+efficiency of absorber trays, point and tray efficiency, hold-up, loading, flooding, pressure loss and transfer units
+by Billet and Schultes, wetted area and coefficients by Onda, three flooding methods side by side, pressure over
+several beds, uneven liquid, chimney trays, gas distributors, layout of valves, two-pass trays, drain holes, operating
+range. More hydraulics are listed under process vessel sizing.
 
 </details>
 
@@ -942,41 +954,41 @@ timber floors, roofs and shear walls, cross-laminated timber, vibration, fire an
 </details>
 
 <details>
-<summary><b>🛠️ Machining and manufacturing</b> · 237 open, more being added</summary>
+<summary><b>🛠️ Machining and manufacturing</b> · 308 open, 13 hosted, more being added</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Cutting speed, force and power](https://calcbasis.com/calculations/mechanical/cutting-basics/) | 14 |
-| [Tool life and cutting economics](https://calcbasis.com/calculations/mechanical/tool-life/) | 9 |
-| [Turning and boring](https://calcbasis.com/calculations/mechanical/turning-boring/) | 8 |
-| [Milling](https://calcbasis.com/calculations/mechanical/milling/) | 9 |
-| [Drilling, tapping and threading](https://calcbasis.com/calculations/mechanical/drilling-threading/) | 17 |
-| [Gear cutting, broaching and sawing](https://calcbasis.com/calculations/mechanical/gear-cutting-sawing/) | 8 |
-| [Grinding](https://calcbasis.com/calculations/mechanical/grinding/) | 11 |
-| [Spark, electrochemical, jet and laser cutting](https://calcbasis.com/calculations/mechanical/nontraditional-machining/) | 10 |
-| [Machine tools, locating and clamping](https://calcbasis.com/calculations/mechanical/machine-tools-fixtures/) | 23 |
-| [Blanking, punching and shearing](https://calcbasis.com/calculations/mechanical/blanking-punching/) | 9 |
-| [Sheet metal bending](https://calcbasis.com/calculations/mechanical/sheet-bending/) | 6 |
-| [Deep drawing and hole flanging](https://calcbasis.com/calculations/mechanical/deep-drawing/) | 7 |
-| [Sheet metal strain and forming limits](https://calcbasis.com/calculations/mechanical/sheet-strain-limits/) | 4 |
-| [Plate rolling and tube bending](https://calcbasis.com/calculations/mechanical/plate-rolling-tube-bending/) | 5 |
-| [Forging and upsetting](https://calcbasis.com/calculations/mechanical/forging/) | 7 |
-| [Rolling, extrusion and wire drawing](https://calcbasis.com/calculations/mechanical/rolling-extrusion-drawing/) | 6 |
-| [Powder metallurgy](https://calcbasis.com/calculations/mechanical/powder-metallurgy/) | 4 |
-| [Sand and centrifugal casting](https://calcbasis.com/calculations/mechanical/sand-casting/) | 11 |
-| [Die casting and injection moulding](https://calcbasis.com/calculations/mechanical/die-casting-injection-molding/) | 13 |
-| [Plastics forming and composites](https://calcbasis.com/calculations/mechanical/polymer-composite-forming/) | 8 |
-| [Additive manufacturing](https://calcbasis.com/calculations/mechanical/additive-manufacturing/) | 5 |
-| [Hardenability, hardening and tempering](https://calcbasis.com/calculations/mechanical/heat-treatment-hardening/) | 7 |
-| [Carburising](https://calcbasis.com/calculations/mechanical/carburizing/) | 4 |
-| [Surface hardening and coating](https://calcbasis.com/calculations/mechanical/surface-treatment-coating/) | 7 |
-| [Production time and capacity](https://calcbasis.com/calculations/mechanical/production-time-capacity/) | 6 |
-| [Manufacturing cost and lot size](https://calcbasis.com/calculations/mechanical/manufacturing-cost/) | 5 |
-| [Production line flow](https://calcbasis.com/calculations/mechanical/production-line-flow/) | 3 |
-| [Process control and sampling](https://calcbasis.com/calculations/mechanical/process-control-sampling/) | 5 |
-| [Measurement and inspection](https://calcbasis.com/calculations/mechanical/measurement-inspection/) | 6 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Cutting speed, force and power](https://calcbasis.com/calculations/mechanical/cutting-basics/) | 18 | 1 |
+| [Tool life and cutting economics](https://calcbasis.com/calculations/mechanical/tool-life/) | 12 | 2 |
+| [Turning and boring](https://calcbasis.com/calculations/mechanical/turning-boring/) | 9 | – |
+| [Milling](https://calcbasis.com/calculations/mechanical/milling/) | 9 | 1 |
+| [Drilling, tapping and threading](https://calcbasis.com/calculations/mechanical/drilling-threading/) | 19 | – |
+| [Gear cutting, broaching and sawing](https://calcbasis.com/calculations/mechanical/gear-cutting-sawing/) | 12 | – |
+| [Grinding](https://calcbasis.com/calculations/mechanical/grinding/) | 16 | – |
+| [Spark, electrochemical, jet and laser cutting](https://calcbasis.com/calculations/mechanical/nontraditional-machining/) | 18 | – |
+| [Machine tools, locating and clamping](https://calcbasis.com/calculations/mechanical/machine-tools-fixtures/) | 27 | 2 |
+| [Blanking, punching and shearing](https://calcbasis.com/calculations/mechanical/blanking-punching/) | 12 | 1 |
+| [Sheet metal bending](https://calcbasis.com/calculations/mechanical/sheet-bending/) | 11 | 1 |
+| [Deep drawing and hole flanging](https://calcbasis.com/calculations/mechanical/deep-drawing/) | 14 | 1 |
+| [Sheet metal strain and forming limits](https://calcbasis.com/calculations/mechanical/sheet-strain-limits/) | 5 | – |
+| [Plate rolling and tube bending](https://calcbasis.com/calculations/mechanical/plate-rolling-tube-bending/) | 10 | – |
+| [Forging and upsetting](https://calcbasis.com/calculations/mechanical/forging/) | 9 | 1 |
+| [Rolling, extrusion and wire drawing](https://calcbasis.com/calculations/mechanical/rolling-extrusion-drawing/) | 12 | 2 |
+| [Powder metallurgy](https://calcbasis.com/calculations/mechanical/powder-metallurgy/) | 6 | – |
+| [Sand and centrifugal casting](https://calcbasis.com/calculations/mechanical/sand-casting/) | 12 | – |
+| [Die casting and injection moulding](https://calcbasis.com/calculations/mechanical/die-casting-injection-molding/) | 14 | – |
+| [Plastics forming and composites](https://calcbasis.com/calculations/mechanical/polymer-composite-forming/) | 8 | – |
+| [Additive manufacturing](https://calcbasis.com/calculations/mechanical/additive-manufacturing/) | 5 | – |
+| [Hardenability, hardening and tempering](https://calcbasis.com/calculations/mechanical/heat-treatment-hardening/) | 9 | – |
+| [Carburising](https://calcbasis.com/calculations/mechanical/carburizing/) | 5 | – |
+| [Surface hardening and coating](https://calcbasis.com/calculations/mechanical/surface-treatment-coating/) | 8 | – |
+| [Production time and capacity](https://calcbasis.com/calculations/mechanical/production-time-capacity/) | 8 | – |
+| [Manufacturing cost and lot size](https://calcbasis.com/calculations/mechanical/manufacturing-cost/) | 5 | – |
+| [Production line flow](https://calcbasis.com/calculations/mechanical/production-line-flow/) | 3 | 1 |
+| [Process control and sampling](https://calcbasis.com/calculations/mechanical/process-control-sampling/) | 5 | – |
+| [Measurement and inspection](https://calcbasis.com/calculations/mechanical/measurement-inspection/) | 7 | – |
 
 Spindle speed, feed and removal rate, torque and power against the limits of a spindle. Chip ratio and shear angle,
 Merchant's circle, cutting force from shear strength or hardness and from the specific cutting force. Cutting
@@ -999,6 +1011,14 @@ lot size. Queues and lines that fail. Control charts, sampling plans, gauge R&R,
 Feed on arcs and short paths, ramping, plunging, thread milling, peck cycles, change gears, helix milling. Wheel wear, dressing,
 centreless grinding, honing, lapping. Wire and electrode use, common cuts. Runout, stable speeds, thermal growth, bushings,
 blank sizes, vises, vacuum tables, expansion sleeves, clamp cylinders, chips and coolant.
+Constant surface speed, tool angles, wear curves, parting, shaping, broach gullets, chip room and heat in grinding, peening coverage,
+saturation curves, sparks, water jets. Die load centre, bottoming, press brake crowning, ironing, shear spinning, hydroforming, stretch
+forming, section rolling, crank press check, roll crown, extrusion yield, tube drawing, oil in sintered bearings.
+Oblique cutting, broach teeth, centreless rounding, flame cutting oxygen, rest pads, magnetic chucks, box blanks, flanging force, bulging,
+Hill 48, tube springback, roll forming, levelling, can extrusion, Heckel curve, carbon equivalent, thin wall filling, Ac1 and Ac3, tempered
+hardness, nitriding time, roughness shapes.
+Hobbing chips, thread rolling force, deep hole coolant, beam focus, holder seat at speed, fine blanking, sheared edges, hot flow stress, hot
+rolling, forward extrusion, carbon potential, press brake and clamping times.
 
 </details>
 
@@ -1179,7 +1199,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 5,351 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,487 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

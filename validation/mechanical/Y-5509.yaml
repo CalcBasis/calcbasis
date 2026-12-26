@@ -1,0 +1,124 @@
+calculation: mechanical/Y-5509
+cases:
+- id: Y-5509-V1
+  title: Section with Z = 30 cm³ to 1 m
+  kind: cross_check
+  source: Loaded radius found as a root; roll forces from the balance of half of the bar.
+  inputs:
+    plastic_modulus: 30 cm**3
+    inertia: 100 cm**4
+    edge_distance: 45 mm
+    yield_strength: 275 MPa
+    wanted_radius: 1000 mm
+    roll_span: 600 mm
+    speed: 5 m/min
+    efficiency: 0.5
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 8.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      loaded_radius:
+        value: 961.493582
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_force:
+        value: 52.2542526
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_force:
+        value: 27.5
+        unit: kN
+        rel_tol: 1.0e-06
+      roll_travel:
+        value: 48.0003372
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_strain:
+        value: 4.68021845
+        unit: percent
+        rel_tol: 1.0e-06
+      power:
+        value: 1.43006675
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-5509-V2
+  title: With hardening
+  kind: cross_check
+  source: 15 % more moment.
+  inputs:
+    plastic_modulus: 50 cm**3
+    inertia: 200 cm**4
+    edge_distance: 60 mm
+    yield_strength: 355 MPa
+    wanted_radius: 3000 mm
+    roll_span: 1000 mm
+    hardening_factor: 1.15
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 20.4125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      loaded_radius:
+        value: 2611.7964
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_force:
+        value: 80.1398416
+        unit: kN
+        rel_tol: 1.0e-06
+      roll_travel:
+        value: 48.3065063
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5509-B1
+  title: Very large ring
+  kind: boundary
+  source: '50 m radius: the core stays elastic.'
+  inputs:
+    plastic_modulus: 30 cm**3
+    inertia: 100 cm**4
+    edge_distance: 45 mm
+    yield_strength: 275 MPa
+    wanted_radius: 50000 mm
+    roll_span: 600 mm
+  expect:
+    warnings:
+    - partly_elastic
+    results:
+      loaded_radius:
+        value: 16653.1932
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_strain:
+        value: 0.270218447
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5509-R1
+  title: Rolls too far apart
+  kind: reject
+  source: 2.5 m between rolls for 1 m radius.
+  inputs:
+    plastic_modulus: 30 cm**3
+    inertia: 100 cm**4
+    edge_distance: 45 mm
+    yield_strength: 275 MPa
+    wanted_radius: 1000 mm
+    roll_span: 2500 mm
+  expect_error: out_of_scope
+- id: Y-5509-R2
+  title: Z below I/c
+  kind: reject
+  source: 100/4.5 = 22 cm³ against 15.
+  inputs:
+    plastic_modulus: 15 cm**3
+    inertia: 100 cm**4
+    edge_distance: 45 mm
+    yield_strength: 275 MPa
+    wanted_radius: 1000 mm
+    roll_span: 600 mm
+  expect_error: out_of_scope

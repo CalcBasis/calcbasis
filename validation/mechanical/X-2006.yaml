@@ -1,0 +1,101 @@
+calculation: mechanical/X-2006
+cases:
+- id: X-2006-V1
+  title: Stripping column with 6 stages
+  kind: cross_check
+  source: The contents were made by stepping down the column tray by tray with whole numbers of stages, so the closed form
+    must give these numbers back.
+  inputs:
+    section: stripping
+    relative_volatility: 2.5
+    feed_fraction: 0.5
+    product_fraction: 0.022583709275530852
+    overhead_share: 0.8
+  expect:
+    no_warnings: true
+    results:
+      limit_share:
+        value: 0.690205157
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_fraction:
+        value: 0.619354073
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.990966516
+        unit: '1'
+        rel_tol: 1.0e-06
+      heavy_recovery:
+        value: 0.390966516
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2006-V2
+  title: Rectifying column with 5 stages
+  kind: cross_check
+  source: The contents were made by stepping down the column tray by tray with whole numbers of stages, so the closed form
+    must give these numbers back.
+  inputs:
+    section: rectifying
+    relative_volatility: 3
+    feed_fraction: 0.495095291696345
+    product_fraction: 0.97
+    overhead_share: 0.25
+  expect:
+    no_warnings: true
+    results:
+      limit_share:
+        value: 0.343746608
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_fraction:
+        value: 0.336793722
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.489804698
+        unit: '1'
+        rel_tol: 1.0e-06
+      heavy_recovery:
+        value: 0.985145712
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2006-B1
+  title: 'One stage: a single flash'
+  kind: boundary
+  source: With one stage the bottoms are in equilibrium with the vapour, as in a flash of half the feed.
+  inputs:
+    section: stripping
+    relative_volatility: 4
+    feed_fraction: 0.2
+    product_fraction: 0.09772373998204363
+    overhead_share: 0.5
+  expect:
+    results:
+      stages:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_fraction:
+        value: 0.30227626
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2006-R1
+  title: Too little vapour
+  kind: reject
+  source: The least overhead share is 0.69.
+  inputs:
+    section: stripping
+    relative_volatility: 2.5
+    feed_fraction: 0.5
+    product_fraction: 0.02
+    overhead_share: 0.6
+  expect_error: out_of_scope

@@ -1,0 +1,139 @@
+calculation: mechanical/X-7305
+cases:
+- id: X-7305-V1
+  title: Toluene column
+  kind: cross_check
+  source: Heat balance integrated with scipy's LSODA up to the boiling point.
+  inputs:
+    liquid_mass: 8000 kg
+    fill_rate: 10000 kg/h
+    liquid_heat_capacity: 1.9 kJ/(kg*K)
+    steel_mass: 20000 kg
+    start_temperature: 20 degC
+    boiling_temperature: 115 degC
+    ambient_temperature: 10 degC
+    heating_power: 600 kW
+    loss_coefficient: 400 W/K
+    tray_liquid: 2500 kg
+    heat_of_vaporization: 360 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      fill_time:
+        value: 0.8
+        unit: h
+        rel_tol: 1.0e-06
+      heating_time:
+        value: 1.13462936
+        unit: h
+        rel_tol: 1.0e-06
+      loading_time:
+        value: 0.448028674
+        unit: h
+        rel_tol: 1.0e-06
+      total_time:
+        value: 2.38265803
+        unit: h
+        rel_tol: 1.0e-06
+      heat:
+        value: 949.594819
+        unit: kWh
+        rel_tol: 1.0e-06
+      final_loss:
+        value: 42.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-7305-V2
+  title: Poor insulation in winter
+  kind: cross_check
+  source: Heat balance integrated with scipy's LSODA up to the boiling point.
+  inputs:
+    liquid_mass: 3000 kg
+    fill_rate: 6000 kg/h
+    liquid_heat_capacity: 4.2 kJ/(kg*K)
+    steel_mass: 10000 kg
+    start_temperature: 5 degC
+    boiling_temperature: 100 degC
+    ambient_temperature: -10 degC
+    heating_power: 150 kW
+    loss_coefficient: 600 W/K
+    tray_liquid: 800 kg
+    heat_of_vaporization: 2257 kJ/kg
+  expect:
+    warnings:
+    - loss
+    results:
+      fill_time:
+        value: 0.5
+        unit: h
+        rel_tol: 1.0e-06
+      heating_time:
+        value: 4.17231935
+        unit: h
+        rel_tol: 1.0e-06
+      loading_time:
+        value: 5.97089947
+        unit: h
+        rel_tol: 1.0e-06
+      total_time:
+        value: 10.6432188
+        unit: h
+        rel_tol: 1.0e-06
+      heat:
+        value: 1521.48282
+        unit: kWh
+        rel_tol: 1.0e-06
+      final_loss:
+        value: 66.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-7305-B1
+  title: No loss, nothing on the trays
+  kind: boundary
+  source: 3600 kg of water by 50 K with 210 kW take 3600 s.
+  inputs:
+    liquid_mass: 3600 kg
+    fill_rate: 3600 kg/h
+    liquid_heat_capacity: 4.2 kJ/(kg*K)
+    steel_mass: 1e-6 kg
+    start_temperature: 20 degC
+    boiling_temperature: 70 degC
+    heating_power: 210 kW
+    heat_of_vaporization: 2300 kJ/kg
+  expect:
+    results:
+      heating_time:
+        value: 1.0
+        unit: h
+        rel_tol: 1.0e-06
+      loading_time:
+        value: 0.0
+        unit: h
+        abs_tol: 1.0e-09
+      total_time:
+        value: 2.0
+        unit: h
+        rel_tol: 1.0e-06
+      heat:
+        value: 210.0
+        unit: kWh
+        rel_tol: 1.0e-06
+      final_loss:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+- id: X-7305-R1
+  title: Heat below the loss
+  kind: reject
+  source: At 100 °C 80 kW are lost.
+  inputs:
+    liquid_mass: 3600 kg
+    fill_rate: 3600 kg/h
+    liquid_heat_capacity: 4.2 kJ/(kg*K)
+    steel_mass: 1000 kg
+    start_temperature: 20 degC
+    boiling_temperature: 100 degC
+    heating_power: 70 kW
+    loss_coefficient: 1000 W/K
+    heat_of_vaporization: 2300 kJ/kg
+  expect_error: out_of_scope

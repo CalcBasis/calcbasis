@@ -1,0 +1,158 @@
+calculation: mechanical/X-6111
+cases:
+- id: X-6111-V1
+  title: Solvent that water takes up well
+  kind: cross_check
+  source: Stages N from A⁰ + A¹ + … + A^N = (y_1 − y_e)/(y_2 − y_e) of a cascade, the sum taken as an integral for broken
+    N and solved with scipy.
+  inputs:
+    gas_flow: 400 kmol/h
+    vapor_fraction: 0.002
+    removal: 0.95
+    equilibrium_slope: 2.5
+    liquid_molar_mass: 18.015 g/mol
+    liquid_density: 997 kg/m**3
+    available_liquid: 40 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      least_liquid:
+        value: 950.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      liquid_flow:
+        value: 1425.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      liquid_volume:
+        value: 25.7486209
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      absorption_factor:
+        value: 1.425
+        unit: '1'
+        rel_tol: 1.0e-06
+      ideal_stages:
+        value: 5.35649623
+        unit: '1'
+        rel_tol: 1.0e-06
+      rich_fraction:
+        value: 0.000533333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_removed:
+        value: 0.76
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      liquid_ratio:
+        value: 2.87193505
+        unit: L/m**3
+        rel_tol: 1.0e-06
+      liquid_use:
+        value: 0.643715522
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6111-V2
+  title: Oil that comes back from the still
+  kind: cross_check
+  source: Stages N from A⁰ + A¹ + … + A^N = (y_1 − y_e)/(y_2 − y_e) of a cascade, the sum taken as an integral for broken
+    N and solved with scipy.
+  inputs:
+    gas_flow: 400 kmol/h
+    vapor_fraction: 0.001
+    removal: 0.9
+    equilibrium_slope: 0.5
+    liquid_molar_mass: 300 g/mol
+    liquid_density: 850 kg/m**3
+    inlet_fraction: 0.0001
+    liquid_margin: 1.3
+  expect:
+    no_warnings: true
+    results:
+      least_liquid:
+        value: 189.473684
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      liquid_flow:
+        value: 246.315789
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      liquid_volume:
+        value: 86.9349845
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      absorption_factor:
+        value: 1.23157895
+        unit: '1'
+        rel_tol: 1.0e-06
+      ideal_stages:
+        value: 7.09612526
+        unit: '1'
+        rel_tol: 1.0e-06
+      rich_fraction:
+        value: 0.00156153846
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_removed:
+        value: 0.36
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: X-6111-B1
+  title: Vapour that water hardly takes
+  kind: boundary
+  source: At a slope of 300 the gas would need thousands of cubic metres of water per hour.
+  inputs:
+    gas_flow: 400 kmol/h
+    vapor_fraction: 0.002
+    removal: 0.95
+    equilibrium_slope: 300
+    liquid_molar_mass: 18.015 g/mol
+    liquid_density: 997 kg/m**3
+    available_liquid: 40 m**3/h
+  expect:
+    warnings:
+    - not_enough
+    results:
+      liquid_volume:
+        value: 3089.8345
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      liquid_use:
+        value: 77.2458626
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6111-B2
+  title: Absorption factor of one
+  kind: boundary
+  source: The stages are the ratio of the contents less one.
+  inputs:
+    gas_flow: 400 kmol/h
+    vapor_fraction: 0.002
+    removal: 0.95
+    equilibrium_slope: 2.5
+    liquid_molar_mass: 18.015 g/mol
+    liquid_density: 997 kg/m**3
+    liquid_margin: 1.0526315789473684
+  expect:
+    results:
+      absorption_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ideal_stages:
+        value: 19.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-6111-R1
+  title: Liquid that is too rich
+  kind: reject
+  source: The removal cannot be reached with it.
+  inputs:
+    gas_flow: 400 kmol/h
+    vapor_fraction: 0.002
+    removal: 0.95
+    equilibrium_slope: 2.5
+    liquid_molar_mass: 18.015 g/mol
+    liquid_density: 997 kg/m**3
+    inlet_fraction: 0.0001
+  expect_error: out_of_scope

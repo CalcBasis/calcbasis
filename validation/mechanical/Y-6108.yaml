@@ -1,0 +1,95 @@
+calculation: mechanical/Y-6108
+cases:
+- id: Y-6108-V1
+  title: Two-high mill, 800 mm strip
+  kind: cross_check
+  source: Bending and shear integrated along the roll.
+  inputs:
+    rolling_force: 2000 kN
+    strip_width: 800 mm
+    roll_diameter: 500 mm
+    body_length: 1000 mm
+    bearing_distance: 1800 mm
+    elastic_modulus: 210 GPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.0970087272
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 0.0142279467
+        unit: mm
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.0827807806
+        unit: mm
+        rel_tol: 1.0e-06
+      crown_needed:
+        value: 0.194017454
+        unit: mm
+        rel_tol: 1.0e-06
+      strip_crown:
+        value: 0.194017454
+        unit: mm
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 57.0411316
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-6108-V2
+  title: Ground crown and warm middle
+  kind: hand_calculation
+  source: 15 K more in the middle bulge 0.09 mm; 0.05 mm ground.
+  inputs:
+    rolling_force: 2000 kN
+    strip_width: 800 mm
+    roll_diameter: 500 mm
+    body_length: 1000 mm
+    bearing_distance: 1800 mm
+    elastic_modulus: 210 GPa
+    ground_crown: 0.05 mm
+    heat_difference: 15 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      crown_needed:
+        value: 0.104017454
+        unit: mm
+        rel_tol: 1.0e-06
+      strip_crown:
+        value: 0.0540174544
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-6108-B1
+  title: Short thick roll
+  kind: boundary
+  source: Beam theory is at its end.
+  inputs:
+    rolling_force: 1000 kN
+    strip_width: 900 mm
+    roll_diameter: 600 mm
+    body_length: 900 mm
+    bearing_distance: 1100 mm
+    elastic_modulus: 210 GPa
+  expect:
+    warnings:
+    - stout_roll
+    results:
+      deflection:
+        value: 0.0164523265
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-6108-R1
+  title: Strip wider than the roll
+  kind: reject
+  source: 1100 on 1000 mm.
+  inputs:
+    rolling_force: 2000 kN
+    strip_width: 1100 mm
+    roll_diameter: 500 mm
+    body_length: 1000 mm
+    bearing_distance: 1800 mm
+    elastic_modulus: 210 GPa
+  expect_error: out_of_scope

@@ -1,0 +1,117 @@
+calculation: mechanical/X-2308
+cases:
+- id: X-2308-V1
+  title: High boiler under vacuum with nitrogen
+  kind: hand_calculation
+  source: y = 0.7·0.5/5 = 0.07 in the still, so 0.93/0.07 = 13.286 mol of gas carry one mole.
+  inputs:
+    distillate: 50 kg/h
+    molar_mass: 300 g/mol
+    vapor_pressure: 0.5 kPa
+    pressure: 5 kPa
+    condenser_vapor_pressure: 0.0005 kPa
+  expect:
+    no_warnings: true
+    results:
+      mole_ratio:
+        value: 13.2857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_flow:
+        value: 62.0287857
+        unit: kg/h
+        rel_tol: 1.0e-06
+      gas_volume:
+        value: 49.631
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      gas_per_product:
+        value: 1.24057571
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss:
+        value: 0.066435215
+        unit: kg/h
+        rel_tol: 1.0e-06
+      recovery:
+        value: 0.998671296
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2308-V2
+  title: Carbon dioxide, condenser at higher pressure
+  kind: hand_calculation
+  source: Mole fractions in still and condenser, each from its own pressure.
+  inputs:
+    distillate: 20 kg/h
+    molar_mass: 180 g/mol
+    vapor_pressure: 3 kPa
+    saturation: 0.9
+    gas_molar_mass: 44.01 g/mol
+    condenser_vapor_pressure: 0.2 kPa
+    condenser_pressure: 120 kPa
+  expect:
+    warnings:
+    - loss
+    results:
+      mole_ratio:
+        value: 36.5277778
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_flow:
+        value: 178.620833
+        unit: kg/h
+        rel_tol: 1.0e-06
+      gas_volume:
+        value: 90.9704012
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      gas_per_product:
+        value: 8.93104167
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss:
+        value: 1.2196253
+        unit: kg/h
+        rel_tol: 1.0e-06
+      recovery:
+        value: 0.939018735
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2308-B1
+  title: Full saturation at half the pressure
+  kind: boundary
+  source: One mole of gas for each mole of vapour.
+  inputs:
+    distillate: 28.013 kg/h
+    molar_mass: 28.013 g/mol
+    vapor_pressure: 50 kPa
+    pressure: 100 kPa
+    saturation: 1
+  expect:
+    results:
+      mole_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_per_product:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      recovery:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2308-R1
+  title: Liquid that boils without gas
+  kind: reject
+  source: The vapour pressure is above the pressure in the still.
+  inputs:
+    distillate: 50 kg/h
+    molar_mass: 100 g/mol
+    vapor_pressure: 20 kPa
+    pressure: 5 kPa
+  expect_error: out_of_scope

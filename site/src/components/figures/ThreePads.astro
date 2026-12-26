@@ -1,0 +1,14 @@
+---
+/** Three rest pads in plan. Slots: N1, N2, N3 (reactions), F (force), xc, yc (its position). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 262" role="img" aria-label="A part lies on three pads that form a triangle; the force acts inside it.">
+  <Defs />
+  <rect x="70" y="24" width="320" height="190" rx="6" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M110 180 H350 L230 56 Z" fill="none" stroke="#2f6f8f" stroke-dasharray="6 4" stroke-width="1.5" /><circle cx="110" cy="180" r="11" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><circle cx="350" cy="180" r="11" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><circle cx="230" cy="56" r="11" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><circle cx="260" cy="140" r="7" fill="#b93a0a" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="112" y1="240" x2="258" y2="240" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M110 194 V248 M260 150 V248 M124 180 H410 M270 140 H434" /><line x1="424" y1="142" x2="424" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.N1} x={94} y={172} anchor="end" /><Sym s={l.N2} x={366} y={172} /><Sym s={l.N3} x={246} y={48} /><Sym s={l.F} x={272} y={132} /><Sym s={l.xc} x={185} y={234} anchor="middle" /><Sym s={l.yc} x={432} y={164} /></g>
+  <g class="note"><text x="230" y="172" text-anchor="middle">no pad lifts</text></g>
+</svg>

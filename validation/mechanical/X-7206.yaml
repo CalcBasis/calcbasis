@@ -1,0 +1,155 @@
+calculation: mechanical/X-7206
+cases:
+- id: X-7206-V1
+  title: More distillate than before
+  kind: cross_check
+  source: Bottoms from the quadratic equation (numpy), sensitivity by a small step of the share.
+  inputs:
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+    feed_fraction: 0.5
+    distillate_share: 0.52
+    wanted_bottoms: 0.03
+  expect:
+    no_warnings: true
+    results:
+      separation_factor:
+        value: 361.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_share_used:
+        value: 0.52
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_distillate:
+        value: 0.929170768
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_bottoms:
+        value: 0.0350650015
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.966337599
+        unit: '1'
+        rel_tol: 1.0e-06
+      sensitivity:
+        value: -1.16605675
+        unit: '1'
+        rel_tol: 1.0e-05
+      needed_share:
+        value: 0.529400535
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_distillate:
+        value: 0.91779661
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7206-V2
+  title: Leaner feed, same distillate
+  kind: cross_check
+  source: Bottoms from the quadratic equation (numpy), sensitivity by a small step of the share.
+  inputs:
+    distillate_fraction: 0.99
+    bottoms_fraction: 0.02
+    feed_fraction: 0.4
+  expect:
+    no_warnings: true
+    results:
+      separation_factor:
+        value: 4851.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_share_used:
+        value: 0.391752577
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_distillate:
+        value: 0.99
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_bottoms:
+        value: 0.02
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.969587629
+        unit: '1'
+        rel_tol: 1.0e-06
+      sensitivity:
+        value: -0.607784811
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-7206-V3
+  title: 'Less reflux: the factor falls by a third'
+  kind: cross_check
+  source: Bottoms from the quadratic equation (numpy), sensitivity by a small step of the share.
+  inputs:
+    distillate_fraction: 0.98
+    bottoms_fraction: 0.01
+    feed_fraction: 0.5
+    distillate_share: 0.505
+    separation_change: 0.6667
+  expect:
+    no_warnings: true
+    results:
+      separation_factor:
+        value: 3234.1617
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_share_used:
+        value: 0.505
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_distillate:
+        value: 0.977250445
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_bottoms:
+        value: 0.0131081321
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.987022949
+        unit: '1'
+        rel_tol: 1.0e-06
+      sensitivity:
+        value: -1.21577124
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-7206-B1
+  title: Nothing changed
+  kind: boundary
+  source: 'With the old feed and share the old products come back: S = 19·19 = 361.'
+  inputs:
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+    feed_fraction: 0.5
+    distillate_share: 0.5
+  expect:
+    results:
+      separation_factor:
+        value: 361.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_distillate:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_bottoms:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7206-R1
+  title: Products exchanged
+  kind: reject
+  source: The distillate must hold more of the light component.
+  inputs:
+    distillate_fraction: 0.05
+    bottoms_fraction: 0.95
+    feed_fraction: 0.5
+  expect_error: invalid_value

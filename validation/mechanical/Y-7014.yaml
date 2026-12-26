@@ -1,0 +1,116 @@
+calculation: mechanical/Y-7014
+cases:
+- id: Y-7014-V1
+  title: Grey iron
+  kind: hand_calculation
+  source: 3.3 + 0.7 = 4.0; sum of the seven terms by hand.
+  inputs:
+    carbon: 3.3 percent
+    silicon: 2.1 percent
+    manganese: 0.7 percent
+    phosphorus: 0.1 percent
+    sulphur: 0.08 percent
+    nickel: 0.5 percent
+    chromium: 0.2 percent
+    wanted_equivalent: 4.1 percent
+  expect:
+    no_warnings: true
+    results:
+      carbon_equivalent:
+        value: 4.0
+        unit: percent
+        rel_tol: 1.0e-06
+      liquidus_equivalent:
+        value: 3.8672
+        unit: percent
+        rel_tol: 1.0e-06
+      eutectic_carbon:
+        value: 3.5425
+        unit: percent
+        rel_tol: 1.0e-06
+      saturation:
+        value: 0.931545519
+        unit: '1'
+        rel_tol: 1.0e-06
+      carbon_change:
+        value: 0.1
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-7014-V2
+  title: Without the small elements
+  kind: hand_calculation
+  source: Only carbon and silicon.
+  inputs:
+    carbon: 3.3 percent
+    silicon: 2.1 percent
+  expect:
+    no_warnings: true
+    results:
+      carbon_equivalent:
+        value: 4.0
+        unit: percent
+        rel_tol: 1.0e-06
+      liquidus_equivalent:
+        value: 3.783
+        unit: percent
+        rel_tol: 1.0e-06
+      saturation:
+        value: 0.92339979
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7014-B1
+  title: Exactly eutectic
+  kind: boundary
+  source: '1.6 % silicon: 3.73 % carbon.'
+  inputs:
+    carbon: 3.73 percent
+    silicon: 1.6 percent
+  expect:
+    no_warnings: true
+    results:
+      saturation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eutectic_carbon:
+        value: 3.73
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-7014-B2
+  title: Ductile iron above the eutectic
+  kind: boundary
+  source: 3.7 % carbon and 2.6 % silicon.
+  inputs:
+    carbon: 3.7 percent
+    silicon: 2.6 percent
+  expect:
+    warnings:
+    - above_eutectic
+    results:
+      saturation:
+        value: 1.08266277
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7014-B3
+  title: A steel
+  kind: boundary
+  source: 0.4 % carbon.
+  inputs:
+    carbon: 0.4 percent
+    silicon: 0.3 percent
+  expect:
+    warnings:
+    - not_cast_iron
+    results:
+      carbon_equivalent:
+        value: 0.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-7014-R1
+  title: Ten percent of carbon
+  kind: reject
+  source: No cast iron holds that.
+  inputs:
+    carbon: 10 percent
+    silicon: 2.1 percent
+  expect_error: out_of_scope

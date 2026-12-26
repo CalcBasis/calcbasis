@@ -1,0 +1,98 @@
+calculation: mechanical/Y-9007
+cases:
+- id: Y-9007-V1
+  title: Part of the source, 4 × 1 cm
+  kind: published
+  source: The source gives 4.35 s for the handling (3.8 + 0.11·5).
+  inputs:
+    part_length: 40 mm
+    part_width: 10 mm
+    bends: 2
+    stroke_time: 4 s
+  expect:
+    no_warnings: true
+    results:
+      handling_time:
+        value: 4.35
+        unit: s
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 12.35
+        unit: s
+        rel_tol: 1.0e-06
+      part_time:
+        value: 12.35
+        unit: s
+        rel_tol: 1.0e-06
+      lot_time:
+        value: 0.00343055556
+        unit: hour
+        rel_tol: 1.0e-06
+      parts_per_hour:
+        value: 291.497976
+        unit: 1/hour
+        rel_tol: 1.0e-06
+- id: Y-9007-V2
+  title: Lot of 50 with set-up
+  kind: hand_calculation
+  source: 3.8 + 0.11·70 = 11.5 s; 4·5 + 3·2 = 26 s; 30 min over 50 parts.
+  inputs:
+    part_length: 400 mm
+    part_width: 300 mm
+    bends: 4
+    stroke_time: 5 s
+    turn_time: 2 s
+    setup_time: 30 min
+    lot_size: 50
+    hourly_rate: 72 1/hour
+  expect:
+    no_warnings: true
+    results:
+      handling_time:
+        value: 11.5
+        unit: s
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 37.5
+        unit: s
+        rel_tol: 1.0e-06
+      part_time:
+        value: 73.5
+        unit: s
+        rel_tol: 1.0e-06
+      lot_time:
+        value: 1.02083333
+        unit: hour
+        rel_tol: 1.0e-06
+      part_cost:
+        value: 1.47
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9007-B1
+  title: Large sheet with one bend
+  kind: boundary
+  source: The turn does not count; two people are needed.
+  inputs:
+    part_length: 2000 mm
+    part_width: 1000 mm
+    bends: 1
+    stroke_time: 6 s
+    turn_time: 9 s
+  expect:
+    warnings:
+    - large_part
+    results:
+      cycle_time:
+        value: 42.8
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-9007-R1
+  title: No bend
+  kind: reject
+  source: Nothing to do.
+  inputs:
+    part_length: 40 mm
+    part_width: 10 mm
+    bends: 0
+    stroke_time: 4 s
+  expect_error: out_of_scope

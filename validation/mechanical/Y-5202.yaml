@@ -1,0 +1,117 @@
+calculation: mechanical/Y-5202
+cases:
+- id: Y-5202-V1
+  title: Box of 120 × 80 × 30 with 3 mm to trim
+  kind: cross_check
+  source: Surface of the corners integrated over the bottom radius.
+  inputs:
+    length: 120 mm
+    width: 80 mm
+    height: 30 mm
+    corner_radius: 12 mm
+    bottom_radius: 5 mm
+    trim: 3 mm
+    draw_limit: 2.6
+  expect:
+    no_warnings: true
+    results:
+      wall_length:
+        value: 35.8539816
+        unit: mm
+        rel_tol: 1.0e-06
+      blank_length:
+        value: 181.707963
+        unit: mm
+        rel_tol: 1.0e-06
+      blank_width:
+        value: 141.707963
+        unit: mm
+        rel_tol: 1.0e-06
+      corner_blank_radius:
+        value: 29.6808986
+        unit: mm
+        rel_tol: 1.0e-06
+      corner_ratio:
+        value: 2.47340822
+        unit: '1'
+        rel_tol: 1.0e-06
+      box_area:
+        value: 211.712145
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: Y-5202-V2
+  title: Sharp bottom
+  kind: hand_calculation
+  source: 'Corner: √(12² + 2·12·30); walls simply folded.'
+  inputs:
+    length: 120 mm
+    width: 80 mm
+    height: 30 mm
+    corner_radius: 12 mm
+    bottom_radius: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      wall_length:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      blank_length:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      blank_width:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      corner_blank_radius:
+        value: 29.3938769
+        unit: mm
+        rel_tol: 1.0e-06
+      box_area:
+        value: 208.583361
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: Y-5202-B1
+  title: Round cup
+  kind: boundary
+  source: 'The corner radius is half the width: the blank of a cup of 80 mm.'
+  inputs:
+    length: 80 mm
+    width: 80 mm
+    height: 30 mm
+    corner_radius: 40 mm
+    bottom_radius: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      corner_blank_radius:
+        value: 61.8447954
+        unit: mm
+        rel_tol: 1.0e-06
+      box_area:
+        value: 120.158967
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: Y-5202-R1
+  title: Corner radius above half the width
+  kind: reject
+  source: 50 mm at a width of 80.
+  inputs:
+    length: 120 mm
+    width: 80 mm
+    height: 30 mm
+    corner_radius: 50 mm
+    bottom_radius: 5 mm
+  expect_error: out_of_scope
+- id: Y-5202-R2
+  title: Bottom radius above the corner radius
+  kind: reject
+  source: 15 against 12 mm.
+  inputs:
+    length: 120 mm
+    width: 80 mm
+    height: 30 mm
+    corner_radius: 12 mm
+    bottom_radius: 15 mm
+  expect_error: out_of_scope

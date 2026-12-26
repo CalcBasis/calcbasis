@@ -1,0 +1,14 @@
+---
+/** Tool for fine blanking. Slots: Fs (punch force), Fr (ring force), Fc (counter force), t (sheet). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A sheet is held by a ring with a V-shaped edge while punch and counter punch squeeze the part.">
+  <Defs />
+  <rect x="40" y="122" width="380" height="38" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M60 50 H166 V120 H146 L138 132 L130 120 H60 Z M294 50 H400 V120 H330 L322 132 L314 120 H294 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><rect x="170" y="30" width="120" height="90" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M60 162 H168 V240 H60 Z M292 162 H400 V240 H292 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><rect x="172" y="162" width="116" height="78" fill="url(#hatch)" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="2" fill="none"><line x1="230" y1="0" x2="230" y2="28" marker-end="url(#af)" /><line x1="100" y1="16" x2="100" y2="48" marker-end="url(#af)" /><line x1="360" y1="16" x2="360" y2="48" marker-end="url(#af)" /><line x1="230" y1="274" x2="230" y2="242" marker-end="url(#af)" /></g><path d="M169 122 V160 M291 122 V160" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="4 3" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="440" y1="123" x2="440" y2="159" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M420 122 H446 M420 160 H446" /></g>
+  <g class="sym"><Sym s={l.Fs} x={240} y={18} /><Sym s={l.Fr} x={110} y={30} /><Sym s={l.Fc} x={240} y={268} /><Sym s={l.t} x={432} y={146} anchor="end" /></g>
+  <g class="note"><text x="114" y="92" text-anchor="middle">V-ring</text><text x="114" y="206" text-anchor="middle">die</text><text x="346" y="206" text-anchor="middle">die</text></g>
+</svg>

@@ -1,0 +1,134 @@
+calculation: mechanical/X-3002
+cases:
+- id: X-3002-V1
+  title: Plain tray
+  kind: hand_calculation
+  source: F_LV = 1.25·√(2.5/780) = 0.0708, so the downcomer takes 10 %; u_F = 0.1·√(777.5/2.5) = 1.7635 m/s.
+  inputs:
+    vapor_flow: 20000 kg/h
+    liquid_flow: 25000 kg/h
+    vapor_density: 2.5 kg/m**3
+    liquid_density: 780 kg/m**3
+    capacity_factor: 0.1 m/s
+  expect:
+    no_warnings: true
+    results:
+      flow_parameter:
+        value: 0.0707673146
+        unit: '1'
+        rel_tol: 1.0e-06
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 0.1
+        unit: m/s
+        rel_tol: 1.0e-06
+      flooding_velocity:
+        value: 1.76351921
+        unit: m/s
+        rel_tol: 1.0e-06
+      downcomer_share_used:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter:
+        value: 1492.76848
+        unit: mm
+        rel_tol: 1.0e-06
+- id: X-3002-V2
+  title: Much liquid, foam and few holes
+  kind: cross_check
+  source: Areas added up step by step, factors by interpolation between the ends of their ranges (numpy).
+  inputs:
+    vapor_flow: 20000 kg/h
+    liquid_flow: 200000 kg/h
+    vapor_density: 8 kg/m**3
+    liquid_density: 700 kg/m**3
+    capacity_factor: 0.07 m/s
+    surface_tension: 45 mN/m
+    foaming_factor: 0.85
+    hole_share: 0.08
+    flooding_share: 0.75
+    column_diameter: 2200 mm
+  expect:
+    no_warnings: true
+    results:
+      flow_parameter:
+        value: 1.06904497
+        unit: '1'
+        rel_tol: 1.0e-06
+      hole_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      downcomer_share_used:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      flooding_velocity:
+        value: 0.585738853
+        unit: m/s
+        rel_tol: 1.0e-06
+      diameter:
+        value: 1586.157
+        unit: mm
+        rel_tol: 1.0e-06
+      flooding_approach:
+        value: 0.389859611
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3002-B1
+  title: Least hole area, no downcomer
+  kind: boundary
+  source: At 0.06 the factor is 0.8.
+  inputs:
+    vapor_flow: 20000 kg/h
+    liquid_flow: 25000 kg/h
+    vapor_density: 2.5 kg/m**3
+    liquid_density: 780 kg/m**3
+    capacity_factor: 0.1 m/s
+    hole_share: 0.06
+    downcomer_share: 0
+  expect:
+    results:
+      hole_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      downcomer_share_used:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      diameter:
+        value: 1583.32007
+        unit: mm
+        rel_tol: 1.0e-06
+- id: X-3002-R1
+  title: Hardly any holes
+  kind: reject
+  source: The source gives no factor below 0.06.
+  inputs:
+    vapor_flow: 20000 kg/h
+    liquid_flow: 25000 kg/h
+    vapor_density: 2.5 kg/m**3
+    liquid_density: 780 kg/m**3
+    capacity_factor: 0.1 m/s
+    hole_share: 0.04
+  expect_error: out_of_scope
+- id: X-3002-R2
+  title: Vapour heavier than the liquid
+  kind: reject
+  source: The densities are exchanged.
+  inputs:
+    vapor_flow: 20000 kg/h
+    liquid_flow: 25000 kg/h
+    vapor_density: 800 kg/m**3
+    liquid_density: 780 kg/m**3
+    capacity_factor: 0.1 m/s
+  expect_error: invalid_value

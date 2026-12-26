@@ -1,0 +1,148 @@
+calculation: mechanical/Y-4007
+cases:
+- id: Y-4007-V1
+  title: Shaft of 100 mm between centres
+  kind: cross_check
+  source: Balance of forces and moments of the work solved as linear equations.
+  inputs:
+    cutting_force: 3000 N
+    feed_force: 1200 N
+    passive_force: 800 N
+    work_diameter: 100 mm
+    work_length: 800 mm
+    tool_position: 300 mm
+    work_mass: 49 kg
+    preload: 2000 N
+  expect:
+    no_warnings: true
+    results:
+      headstock_vertical:
+        value: 884.737075
+        unit: N
+        rel_tol: 1.0e-06
+      headstock_horizontal:
+        value: 375.0
+        unit: N
+        rel_tol: 1.0e-06
+      headstock_axial:
+        value: 3200.0
+        unit: N
+        rel_tol: 1.0e-06
+      tailstock_vertical:
+        value: 1634.73708
+        unit: N
+        rel_tol: 1.0e-06
+      tailstock_horizontal:
+        value: 425.0
+        unit: N
+        rel_tol: 1.0e-06
+      tailstock_axial:
+        value: 2000.0
+        unit: N
+        rel_tol: 1.0e-06
+      tailstock_radial:
+        value: 1689.07972
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-4007-V2
+  title: Saddle on the guides
+  kind: hand_calculation
+  source: 'Moments about the rear guide: 3000·200 + 800·200 over 300 mm; the rear guide takes the rest.'
+  inputs:
+    cutting_force: 3000 N
+    feed_force: 1200 N
+    passive_force: 800 N
+    work_diameter: 100 mm
+    work_length: 800 mm
+    tool_position: 300 mm
+    work_mass: 49 kg
+    preload: 2000 N
+    saddle_length: 400 mm
+    saddle_width: 300 mm
+    centre_height: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      front_guide:
+        value: 2533.33333
+        unit: N
+        rel_tol: 1.0e-06
+      rear_guide:
+        value: 466.666667
+        unit: N
+        rel_tol: 1.0e-06
+      saddle_pitch:
+        value: 600.0
+        unit: N
+        rel_tol: 1.0e-06
+      saddle_yaw:
+        value: 150.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-4007-B1
+  title: Tool at the tailstock, large work
+  kind: boundary
+  source: The tailstock takes the whole cut; the rear guide lifts.
+  inputs:
+    cutting_force: 1000 N
+    feed_force: 0 N
+    passive_force: 500 N
+    work_diameter: 300 mm
+    work_length: 500 mm
+    tool_position: 0 mm
+    saddle_length: 400 mm
+    saddle_width: 300 mm
+    centre_height: 200 mm
+  expect:
+    warnings:
+    - rear_guide_lifts
+    results:
+      tailstock_vertical:
+        value: 1000.0
+        unit: N
+        rel_tol: 1.0e-06
+      tailstock_horizontal:
+        value: 500.0
+        unit: N
+        rel_tol: 1.0e-06
+      headstock_vertical:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      rear_guide:
+        value: -333.333333
+        unit: N
+        rel_tol: 1.0e-06
+      front_guide:
+        value: 1333.33333
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-4007-R1
+  title: Tool beyond the headstock
+  kind: reject
+  source: 900 of 800 mm.
+  inputs:
+    cutting_force: 3000 N
+    feed_force: 1200 N
+    passive_force: 800 N
+    work_diameter: 100 mm
+    work_length: 800 mm
+    tool_position: 900 mm
+    work_mass: 49 kg
+    preload: 2000 N
+  expect_error: out_of_scope
+- id: Y-4007-R2
+  title: Saddle half given
+  kind: reject
+  source: Width and height are missing.
+  inputs:
+    cutting_force: 3000 N
+    feed_force: 1200 N
+    passive_force: 800 N
+    work_diameter: 100 mm
+    work_length: 800 mm
+    tool_position: 300 mm
+    work_mass: 49 kg
+    preload: 2000 N
+    saddle_length: 400 mm
+  expect_error: missing_input

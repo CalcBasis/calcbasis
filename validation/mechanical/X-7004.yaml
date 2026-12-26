@@ -1,0 +1,146 @@
+calculation: mechanical/X-7004
+cases:
+- id: X-7004-V1
+  title: Styrene column
+  kind: cross_check
+  source: Volume from the partial pressure of the gas alone, vapour added substance by substance.
+  inputs:
+    pressure: 5 kPa
+    temperature: 30 degC
+    air_leakage: 10 kg/h
+    vapors:
+    - partial_pressure: 1.1 kPa
+      molar_mass: 104.15 g/mol
+    - partial_pressure: 0.3 kPa
+      molar_mass: 106.17 g/mol
+  expect:
+    no_warnings: true
+    results:
+      gas_moles:
+        value: 0.345303867
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      vapor_moles:
+        value: 0.134284837
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      vapor_flow:
+        value: 14.043892
+        unit: kg/h
+        rel_tol: 1.0e-06
+      total_flow:
+        value: 24.043892
+        unit: kg/h
+        rel_tol: 1.0e-06
+      suction_volume:
+        value: 241.763481
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mean_molar_mass:
+        value: 50.1344
+        unit: g/mol
+        rel_tol: 1.0e-06
+      vapor_share:
+        value: 0.28
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 1.38888889
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7004-V2
+  title: Light gas and much vapour
+  kind: cross_check
+  source: Volume from the partial pressure of the gas alone, vapour added substance by substance.
+  inputs:
+    pressure: 8 kPa
+    temperature: 35 degC
+    air_leakage: 20 kg/h
+    process_gas: 5 kg/h
+    process_gas_mass: 16.04 g/mol
+    vapors:
+    - partial_pressure: 5.6 kPa
+      molar_mass: 18.015 g/mol
+    - partial_pressure: 0.4 kPa
+      molar_mass: 86.18 g/mol
+  expect:
+    warnings:
+    - mostly_vapor
+    results:
+      gas_moles:
+        value: 1.00232843
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      vapor_moles:
+        value: 3.0069853
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      vapor_flow:
+        value: 67.8355837
+        unit: kg/h
+        rel_tol: 1.0e-06
+      total_flow:
+        value: 92.8355837
+        unit: kg/h
+        rel_tol: 1.0e-06
+      suction_volume:
+        value: 1284.03367
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mean_molar_mass:
+        value: 23.1549811
+        unit: g/mol
+        rel_tol: 1.0e-06
+      vapor_share:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7004-B1
+  title: Half vapour
+  kind: boundary
+  source: With half the pressure from the vapour, one mole goes with each mole of gas.
+  inputs:
+    pressure: 10 kPa
+    temperature: 26.85 degC
+    air_leakage: 28.96 kg/h
+    vapors:
+    - partial_pressure: 5 kPa
+      molar_mass: 18 g/mol
+  expect:
+    results:
+      gas_moles:
+        value: 1.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      vapor_moles:
+        value: 1.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      vapor_flow:
+        value: 18.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      suction_volume:
+        value: 498.867757
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: X-7004-R1
+  title: Vapour above the pressure
+  kind: reject
+  source: Nothing would condense.
+  inputs:
+    pressure: 5 kPa
+    temperature: 40 degC
+    air_leakage: 10 kg/h
+    vapors:
+    - partial_pressure: 6 kPa
+      molar_mass: 18 g/mol
+  expect_error: out_of_scope

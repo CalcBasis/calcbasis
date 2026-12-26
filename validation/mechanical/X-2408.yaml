@@ -1,0 +1,94 @@
+calculation: mechanical/X-2408
+cases:
+- id: X-2408-V1
+  title: Two esters
+  kind: hand_calculation
+  source: Rates of both substances in proportion to x·p/√M.
+  inputs:
+    light_pressure: 1 Pa
+    heavy_pressure: 0.4 Pa
+    light_mass: 280 g/mol
+    heavy_mass: 430 g/mol
+    feed_fraction: 0.3
+    wanted_fraction: 0.95
+  expect:
+    no_warnings: true
+    results:
+      relative_volatility:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      separation_factor:
+        value: 3.0980985
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_fraction:
+        value: 0.570401801
+        unit: '1'
+        rel_tol: 1.0e-06
+      evaporation_ratio:
+        value: 1.3277565
+        unit: '1'
+        rel_tol: 1.0e-06
+      passes:
+        value: 3.35317942
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2408-V2
+  title: Same vapour pressure, other mass
+  kind: hand_calculation
+  source: 'Only the mass separates: √(600/300) = 1.4142.'
+  inputs:
+    light_pressure: 0.5 Pa
+    heavy_pressure: 0.5 Pa
+    light_mass: 300 g/mol
+    heavy_mass: 600 g/mol
+    activity_ratio: 1.2
+    feed_fraction: 0.6
+  expect:
+    no_warnings: true
+    results:
+      relative_volatility:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      separation_factor:
+        value: 1.69705627
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_fraction:
+        value: 0.717959049
+        unit: '1'
+        rel_tol: 1.0e-06
+      evaporation_ratio:
+        value: 2.54558441
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2408-B1
+  title: One pass is just enough
+  kind: boundary
+  source: The wanted content is that of one pass.
+  inputs:
+    light_pressure: 1 Pa
+    heavy_pressure: 0.4 Pa
+    light_mass: 280 g/mol
+    heavy_mass: 430 g/mol
+    feed_fraction: 0.3
+    wanted_fraction: 0.570401800664691
+  expect:
+    results:
+      passes:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2408-R1
+  title: Substances exchanged
+  kind: reject
+  source: The first one must leave faster.
+  inputs:
+    light_pressure: 0.2 Pa
+    heavy_pressure: 0.4 Pa
+    light_mass: 280 g/mol
+    heavy_mass: 430 g/mol
+    feed_fraction: 0.3
+  expect_error: invalid_value

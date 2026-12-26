@@ -334,3 +334,120 @@ def test_change_gears_never_use_one_gear_twice():
     gears = [{"teeth": z} for z in (20, 40, 80)]
     out = run("Y-2311", wanted_pitch="1 mm", screw_pitch="4 mm", gears=gears)
     assert (out["driver_1"], out["driven_1"]) == (20, 80)
+
+
+def test_tool_angles_come_back_after_both_conversions():
+    there = run("Y-1105", edge_angle="75 deg", side_rake="12 deg", back_rake="-4 deg")
+    back = run(
+        "Y-1105",
+        edge_angle="75 deg",
+        orthogonal_rake=f"{there['orthogonal_rake_result']!r} deg",
+        inclination=f"{there['inclination_result']!r} deg",
+    )
+    assert back["side_rake_result"] == pytest.approx(12, rel=1e-9)
+    assert back["back_rake_result"] == pytest.approx(-4, rel=1e-9)
+
+
+def test_part_as_long_as_the_brake_is_the_full_beam_of_the_roll():
+    """The press brake and the rolling mill use the same beam under a part load."""
+    roll = run(
+        "Y-6108",
+        rolling_force="1000 kN",
+        strip_width="800 mm",
+        roll_diameter="400 mm",
+        body_length="900 mm",
+        bearing_distance="1500 mm",
+        elastic_modulus="206 GPa",
+    )
+    inertia = math.pi * 40**4 / 64
+    sag = {"span": "1500 mm", "inertia": f"{inertia!r} cm**4", "shear_area": "1e12 cm**2"}
+    brake = run(
+        "Y-5111",
+        force="1000 kN",
+        bend_length="800 mm",
+        **{f"{part}_{k}": x for part in ("ram", "bed") for k, x in sag.items()},
+    )
+    assert brake["ram_deflection"] == pytest.approx(roll["bending_part"], rel=1e-6)
+
+
+def test_fixed_plug_without_friction_on_it_equals_ironing_with_a_smooth_punch():
+    common = {"die_angle": "10 deg", "die_friction": 0.06, "flow_stress": "400 MPa", "end_strength": "500 MPa"}
+    tube = run(
+        "Y-6209",
+        process="fixed_plug",
+        start_diameter="52 mm",
+        start_thickness="1 mm",
+        end_diameter="51.6 mm",
+        end_thickness="0.8 mm",
+        plug_friction=0,
+        **common,
+    )
+    cup = run(
+        "Y-5208", start_thickness="1 mm", end_thickness="0.8 mm", punch_diameter="50 mm", punch_friction=0, **common
+    )
+    assert tube["largest_reduction"] == pytest.approx(cup["largest_reduction"], rel=1e-9)
+
+
+def test_oblique_cutting_without_inclination_is_the_circle_of_merchant():
+    b = run(
+        "Y-1108",
+        width="3 mm",
+        uncut_thickness="0.2 mm",
+        shear_strength="500 MPa",
+        shear_angle="28 deg",
+        normal_rake="6 deg",
+        inclination="0 deg",
+        friction_coefficient=0.6,
+    )
+    assert b["side_force"] == pytest.approx(0, abs=1e-9)
+    assert b["thrust_force"] / b["cutting_force"] == pytest.approx(math.tan(math.atan(0.6) - math.radians(6)))
+
+
+def test_box_with_the_largest_corner_radius_is_a_round_cup():
+    box = run("Y-5202", length="80 mm", width="80 mm", height="30 mm", corner_radius="40 mm", bottom_radius="5 mm")
+    assert box["box_area"] == pytest.approx(math.pi * box["corner_blank_radius"] ** 2 / 100, rel=1e-9)
+
+
+def test_every_lobe_that_grows_is_counted():
+    machine = {
+        "work_diameter": "20 mm",
+        "wheel_diameter": "500 mm",
+        "regulating_diameter": "250 mm",
+        "work_height": "22 mm",
+        "blade_angle": "20 deg",
+    }
+    whole = run("Y-3012", **machine)
+    margins = [run("Y-3012", lobes=n, **machine)["margin"] for n in range(2, 31)]
+    assert whole["growing_count"] == sum(a < 0 for a in margins)
+    assert whole["worst_margin"] == pytest.approx(min(margins))
+
+
+def test_carbon_potential_instruments_agree():
+    gas = {"temperature": "900 degC", "carbon_monoxide": "24 percent", "hydrogen": "30 percent"}
+    a = run("Y-8104", **gas, carbon_dioxide="0.2 percent")
+    b = run("Y-8104", **gas, dew_point=f"{a['dew_reading']!r} degC")
+    c = run("Y-8104", **gas, probe_voltage=f"{a['probe_reading']!r} mV")
+    for other in (b, c):
+        assert other["carbon_potential"] == pytest.approx(a["carbon_potential"], rel=1e-9)
+        assert other["dioxide_reading"] == pytest.approx(0.2, rel=1e-9)
+
+
+def test_hobbing_feed_for_a_chip_gives_that_chip():
+    hob = dict(
+        module="3 mm", teeth=31, helix_angle="15 deg", hob_diameter="90 mm", gashes=14, starts=2, depth="6.75 mm"
+    )
+    feed = run("Y-2503", **hob, axial_feed="1 mm/rev", target_thickness="0.25 mm")["allowed_feed"]
+    assert run("Y-2503", **hob, axial_feed=f"{feed!r} mm/rev")["chip_thickness"] == pytest.approx(0.25)
+
+
+def test_best_extrusion_angle_needs_the_least_force():
+    rod = dict(
+        billet_diameter="40 mm",
+        rod_diameter="25 mm",
+        contact_length="50 mm",
+        mean_flow_stress="700 MPa",
+        initial_flow_stress="350 MPa",
+    )
+    best = run("Y-6203", **rod, half_angle="30 deg")["best_half_angle"]
+    low, mid, high = (run("Y-6203", **rod, half_angle=f"{best + d} deg")["punch_force"] for d in (-1, 0, 1))
+    assert mid < low and mid < high

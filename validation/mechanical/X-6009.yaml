@@ -1,0 +1,198 @@
+calculation: mechanical/X-6009
+cases:
+- id: X-6009-V1
+  title: Carbon dioxide out of synthesis gas, three flashes
+  kind: cross_check
+  source: Balances and flash equation of every gas solved with scipy's root finder.
+  inputs:
+    gas_flow: 1000 kmol/h
+    pressure: 3000 kPa
+    components:
+    - fraction: 0.3
+      henry_constant: 8000 kPa
+    - fraction: 0.6
+      henry_constant: 800000 kPa
+    - fraction: 0.1
+      henry_constant: 400000 kPa
+    removal: 0.9
+    saturation: 0.8
+    flash_pressures:
+    - pressure: 1000 kPa
+    - pressure: 300 kPa
+    - pressure: 20 kPa
+  expect:
+    no_warnings: true
+    results:
+      solvent_flow:
+        value: 3000.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      absorbed_first:
+        value: 270.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      absorbed_others:
+        value: 9.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      loss_others:
+        value: 0.0128571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      flash_content_1:
+        value: 0.677820676
+        unit: '1'
+        rel_tol: 1.0e-06
+      flash_gas_1:
+        value: 23.3354441
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      flash_content_2:
+        value: 0.989838873
+        unit: '1'
+        rel_tol: 1.0e-06
+      flash_gas_2:
+        value: 144.29205
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      flash_content_3:
+        value: 0.999849671
+        unit: '1'
+        rel_tol: 1.0e-06
+      flash_gas_3:
+        value: 103.873616
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      lean_content:
+        value: 0.00249962418
+        unit: '1'
+        rel_tol: 1.0e-06
+      lean_gas_content:
+        value: 0.00666566447
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6009-V2
+  title: Natural gas, flash to one atmosphere
+  kind: cross_check
+  source: Balances and flash equation of every gas solved with scipy's root finder.
+  inputs:
+    gas_flow: 500 kmol/h
+    pressure: 6000 kPa
+    components:
+    - fraction: 0.1
+      henry_constant: 5000 kPa
+    - fraction: 0.9
+      henry_constant: 60000 kPa
+    removal: 0.8
+    saturation: 0.7
+    flash_pressures:
+    - pressure: 1500 kPa
+    - pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      solvent_flow:
+        value: 476.190476
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      absorbed_first:
+        value: 40.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      absorbed_others:
+        value: 42.8571429
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      loss_others:
+        value: 0.0952380952
+        unit: '1'
+        rel_tol: 1.0e-06
+      flash_content_1:
+        value: 0.215535007
+        unit: '1'
+        rel_tol: 1.0e-06
+      flash_gas_1:
+        value: 42.7275585
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      flash_content_2:
+        value: 0.723150955
+        unit: '1'
+        rel_tol: 1.0e-06
+      flash_gas_2:
+        value: 32.9285448
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      lean_content:
+        value: 0.0146546541
+        unit: '1'
+        rel_tol: 1.0e-06
+      lean_gas_content:
+        value: 0.0122122118
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6009-B1
+  title: One gas and one flash
+  kind: boundary
+  source: L = 90·1000/(1·0.1·1000) = 900 kmol/h; the solvent holds p/H = 0.1 mole per mole afterwards.
+  inputs:
+    gas_flow: 1000 kmol/h
+    pressure: 1000 kPa
+    components:
+    - fraction: 0.1
+      henry_constant: 1000 kPa
+    removal: 0.9
+    saturation: 1
+    flash_pressures:
+    - pressure: 50 kPa
+  expect:
+    warnings:
+    - not_lean
+    results:
+      solvent_flow:
+        value: 900.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      absorbed_first:
+        value: 90.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      absorbed_others:
+        value: 0.0
+        unit: kmol/h
+        abs_tol: 1.0e-09
+      loss_others:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      flash_gas_1:
+        value: 45.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      flash_content_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lean_content:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      lean_gas_content:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6009-R1
+  title: Pressures not falling
+  kind: reject
+  source: The second stage is above the first.
+  inputs:
+    gas_flow: 1000 kmol/h
+    pressure: 1000 kPa
+    components:
+    - fraction: 0.1
+      henry_constant: 1000 kPa
+    removal: 0.9
+    flash_pressures:
+    - pressure: 50 kPa
+    - pressure: 60 kPa
+  expect_error: invalid_value
