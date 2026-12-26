@@ -1,0 +1,15 @@
+---
+/** Plan of a small timber house. Slots: L (face that meets the wind), A (floor area), lw (length of a shear wall), aw (distance of the shear walls), w (wind). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 254" role="img" aria-label="Plan of a house. Wind blows on the long face; shear walls run across the house at both ends and in the middle.">
+  <Defs />
+  <rect x="60" y="70" width="340" height="130" fill="#f7f4ec" stroke="#14232b" stroke-width="2" /><rect x="60" y="70" width="10" height="130" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><rect x="225" y="70" width="10" height="75" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><rect x="390" y="70" width="10" height="130" fill="#ecd3a4" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="80" y1="20" x2="80" y2="62" marker-end="url(#ah)" /><line x1="120" y1="20" x2="120" y2="62" marker-end="url(#ah)" /><line x1="160" y1="20" x2="160" y2="62" marker-end="url(#ah)" /><line x1="200" y1="20" x2="200" y2="62" marker-end="url(#ah)" /><line x1="240" y1="20" x2="240" y2="62" marker-end="url(#ah)" /><line x1="280" y1="20" x2="280" y2="62" marker-end="url(#ah)" /><line x1="320" y1="20" x2="320" y2="62" marker-end="url(#ah)" /><line x1="360" y1="20" x2="360" y2="62" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="226" x2="400" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="70" y1="170" x2="225" y2="170" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="250" y1="70" x2="250" y2="145" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M60 204 V232 M400 204 V232 M225 148 V176 M238 145 H256" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.w} x={212} y={14} /><Sym s={l.L} x={230} y={244} anchor="middle" /><Sym s={l.aw} x={148} y={162} anchor="middle" /><Sym s={l.lw} x={258} y={114} /><Sym s={l.A} x={330} y={140} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

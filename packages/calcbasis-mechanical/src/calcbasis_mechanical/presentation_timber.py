@@ -90,6 +90,14 @@ TIMBER_GROUPS = {
             "floor and roof diaphragms to SDPWS 2027."
         ),
     },
+    "timber-heritage": {
+        "name": "Old and historic timber",
+        "name_zh": "既有与古建筑木结构",
+        "description": (
+            "Strength of old timber, stacked beams and periods of historic timber buildings to GB/T "
+            "50165, and the safety grades of existing timber members to GB 50292."
+        ),
+    },
 }
 
 TIMBER_SYMBOLS = {
@@ -938,6 +946,70 @@ TIMBER_SYMBOLS = {
     "λ_h": r"\lambda_{h}",
     "σ_r": r"\sigma_{r}",
     "ω_c": r"\omega_{c}",
+    "f_mi": r"f_{mi}",
+    "f_ci": r"f_{ci}",
+    "f_ti": r"f_{ti}",
+    "f_vi": r"f_{vi}",
+    "f_90i": r"f_{90i}",
+    "k_f": r"k_{f}",
+    "A_p": r"A_{p}",
+    "COV_E": r"COV_{E}",
+    "EI_a": r"EI_{a}",
+    "EI_m": r"EI_{m}",
+    "E_a": r"E_{a}",
+    "F_E": r"F_{E}",
+    "GA_e": r"GA_{e}",
+    "G_r": r"G_{r}",
+    "G_w": r"G_{w}",
+    "H_max": r"H_{max}",
+    "I_t": r"I_{t}",
+    "K_l": r"K_{l}",
+    "L_1": r"L_{1}",
+    "L_2": r"L_{2}",
+    "M_j": r"M_{j}",
+    "M_l": r"M_{l}",
+    "N_v": r"N_{v}",
+    "P_Ek": r"P_{Ek}",
+    "P_a": r"P_{a}",
+    "P_j": r"P_{j}",
+    "T_b": r"T_{b}",
+    "T_l": r"T_{l}",
+    "T_t": r"T_{t}",
+    "T_u": r"T_{u}",
+    "T_w": r"T_{w}",
+    "Z_v": r"Z_{v}",
+    "a_w": r"a_{w}",
+    "c_b": r"c_{b}",
+    "c_max": r"c_{max}",
+    "f_90a": r"f_{90a}",
+    "f_ca": r"f_{ca}",
+    "f_ma": r"f_{ma}",
+    "f_va": r"f_{va}",
+    "f_vt": r"f_{vt}",
+    "g_R": r"g_{R}",
+    "g_k": r"g_{k}",
+    "i_r": r"i_{r}",
+    "k_j": r"k_{j}",
+    "l_0x": r"l_{0x}",
+    "l_0y": r"l_{0y}",
+    "l_E": r"l_{E}",
+    "l_W": r"l_{W}",
+    "l_i": r"l_{i}",
+    "l_min": r"l_{min}",
+    "m_E": r"m_{E}",
+    "n_l": r"n_{l}",
+    "n_max": r"n_{max}",
+    "n_min": r"n_{min}",
+    "n_u": r"n_{u}",
+    "q_Ek": r"q_{Ek}",
+    "r_K": r"r_{K}",
+    "r_R": r"r_{R}",
+    "r_T": r"r_{T}",
+    "s_max": r"s_{max}",
+    "w_0": r"w_{0}",
+    "γ_E": r"\gamma_{E}",
+    "γ_w": r"\gamma_{w}",
+    "σ_90": r"\sigma_{90}",
 }
 
 TIMBER = {
@@ -3433,6 +3505,263 @@ TIMBER = {
             r"f_{m,fi} = \min(k_v, \varphi_l)\cdot 1.36f_{mk}, \quad f_{c,fi} = \varphi\cdot 1.36f_{ck}",
             r"f_{mE} = 1.22\cdot\frac{0.67\,(1.05E)}{\lambda^2}, \quad f_{cE} = 1.22\cdot\frac{0.47\,(1.05E)}{(l_0/b)^2}",
             r"U = \left(\frac{\sigma_c}{f_{c,fi}}\right)^2 + \frac{\sigma_m}{f_{m,fi}\left(1 - \frac{\sigma_c}{f_{cEx}}\right)} \text{ (both loads)}",
+        ],
+    },
+    "mechanical/J-5010": {
+        "group": "timber-material",
+        "slug": "j-5010-incised-treated-timber",
+        "featured_case": "J-5010-V1",
+        "guidance": (
+            "Many species take up preservative only through small cuts in the surface. For thin lumber "
+            "the loss is one fifth of the strength, so sill plates and decks in treated wood often need "
+            "one size more."
+        ),
+        "formulas_latex": [
+            r"f_i = k_f f, \quad k_f = 0.8",
+            r"E_i = k_m E, \quad k_m = 0.9",
+        ],
+    },
+    "mechanical/J-7603": {
+        "group": "timber-systems",
+        "slug": "j-7603-timber-sill-anchor-bolts",
+        "featured_case": "J-7603-V1",
+        "guidance": (
+            "Long walls are often ruled by the spacing of 2 m, short stiff walls by the shear. Short "
+            "pieces of plate still need two bolts, since a single one lets the plate turn."
+        ),
+        "formulas_latex": [
+            r"V_b = \frac{1.2 V}{n}, \quad T_b = \frac{1.2 T}{n}",
+            r"u = \frac{V_b}{Z_v} + \frac{T_b}{Z_t} \le 1",
+            r"s = \frac{L - 2 a_1}{n - 1} \le 2\text{ m}",
+            r"d \ge 12\text{ mm}, \; l_e \ge 300\text{ mm}, \; 100\text{ mm} \le a_1 \le 300\text{ mm}",
+        ],
+    },
+    "mechanical/J-8001": {
+        "group": "timber-systems",
+        "slug": "j-8001-prescriptive-timber-shear-walls",
+        "featured_case": "J-8001-V1",
+        "guidance": (
+            "In quiet regions wind on the long face usually rules for the walls across it, and "
+            "earthquakes rule for compact houses with several storeys. If the length does not fit between "
+            "the windows, sheathing on both faces halves it."
+        ),
+        "formulas_latex": [
+            r"l_E = k_s k_c c_E A",
+            r"l_W = k_s c_W L",
+            r"l_{min} = \max(l_E, l_W)",
+            r"\begin{aligned} & k_s = 1,\ 0.5 \text{ (both sides)},\ 2 \text{ (gypsum) or } 3.5/f_{vt}; \\ & k_c = 1.2 \text{ with a concrete topping} \end{aligned}",
+        ],
+    },
+    "mechanical/J-8009": {
+        "group": "timber-systems",
+        "slug": "j-8009-floor-joist-wall-cantilever",
+        "featured_case": "J-8009-V1",
+        "guidance": (
+            "A wall set back by a little more than the joist depth suddenly counts in full. Moving it "
+            "closer to the support, or doubling the joists below it, is the usual cure."
+        ),
+        "formulas_latex": [
+            r"P_c = 0 \text{ if } a_w < h, \text{ else } P",
+            r"V = \frac{q l}{2} + P_c \left(1 - \frac{a_w}{l}\right)",
+            r"\tau = \frac{1.5 V}{b h} \le f_v",
+            r"c_{max} = 400\text{ mm for } 40 \times 185\text{ mm, } 610\text{ mm from } 40 \times 235\text{ mm}",
+        ],
+    },
+    "mechanical/J-8010": {
+        "group": "timber-systems",
+        "slug": "j-8010-timber-roof-uplift-ties",
+        "featured_case": "J-8010-V1",
+        "guidance": (
+            "Light roofs with wide eaves in strong wind are the usual problem. The corners and edges of "
+            "the roof see much more suction than its middle, so use the edge values for the trusses "
+            "there."
+        ),
+        "formulas_latex": [
+            r"n_u = 1.2 \left(\frac{w_u l}{2} + w_c c\right) - g \left(\frac{l}{2} + c\right)",
+            r"F_t = n_u s \le R_t",
+            r"s_{max} = \min\left(2.4\text{ m}, \frac{R_t}{n_u}\right)",
+        ],
+    },
+    "mechanical/J-8014": {
+        "group": "timber-systems",
+        "slug": "j-8014-timber-framed-infill-wall",
+        "featured_case": "J-8014-V1",
+        "guidance": (
+            "Wind nearly always rules, and stiffness before strength: with a brittle finish the depth of "
+            "the studs follows from H/360. In a warm outer wall the insulation often asks for deeper "
+            "studs anyway."
+        ),
+        "formulas_latex": [
+            r"q_{Ek} = \beta_E \alpha_{max} g_k, \; \beta_E = 5.0; \quad P_{Ek} = \beta_E \alpha_{max} g_k H L",
+            r"q_d = \max(\gamma_w w_k,\ \gamma_E q_{Ek} + 0.2 \gamma_w w_k)",
+            r"M = \frac{q_d s H^2}{8}, \quad \sigma_m = \frac{6 M}{b h^2} \le f_m",
+            r"\tau = \frac{1.5 q_d s H}{2 b h} \le f_v",
+            r"w = \frac{5 w_k s H^4}{384 E I} \le H/360 \text{ or } H/250",
+        ],
+    },
+    "mechanical/J-8103": {
+        "group": "timber-systems",
+        "slug": "j-8103-light-truss-support-bearing",
+        "featured_case": "J-8103-V1",
+        "guidance": (
+            "Bearing across the grain is the weakest link of many light trusses. With a post above the "
+            "support, nail plates on both faces of the chord bring back the full one-sided capacity."
+        ),
+        "formulas_latex": [
+            r"\frac{N_c}{A K_B K_{Zcp}} \le f_{c,90}",
+            r"A = b L_1, \text{ or } \frac{b (L_1 + L_2)}{2} \le 1.5 b L_1 \text{ for loads on both sides}",
+            r"K_B \text{ from } 1.75 \text{ (12.5 mm) to } 1.00 \text{ (150 mm)}",
+            r"K_{Zcp} = 1.00 \text{ for } b/h \le 1 \text{ to } 1.15 \text{ for } b/h \ge 2",
+        ],
+    },
+    "mechanical/J-8104": {
+        "group": "timber-systems",
+        "slug": "j-8104-light-truss-deflection",
+        "featured_case": "J-8104-V1",
+        "guidance": (
+            "Each member adds the product of its two forces, so the chords in the middle of the span "
+            "matter most. A floor truss that meets the limits can still feel lively, so check its "
+            "vibration as well."
+        ),
+        "formulas_latex": [
+            r"w = \sum \frac{N n_1 l_i}{E A}",
+            r"w \le w_{lim} = l/n_l",
+            r"\begin{aligned} n_l = {} & 180 \text{ or } 360 \text{ (panel)},\ 120 \text{ (cantilever, overhang)}, \\ & 180 \text{ (span)},\ 360 \text{ or } 240 \text{ (span, dead or live load alone)} \end{aligned}",
+        ],
+    },
+    "mechanical/J-8106": {
+        "group": "timber-systems",
+        "slug": "j-8106-sawn-timber-truss-chord",
+        "featured_case": "J-8106-V1",
+        "guidance": (
+            "Purlins between the joints save rafters and cost chord depth. Set at the joints they take "
+            "the moment out of the chord, and the slenderness between the ties is what is left to check."
+        ),
+        "formulas_latex": [
+            r"M_l = \frac{(g + q) l^2}{8}, \quad M_j = -\frac{(g + q) l^2}{10}",
+            r"P_j = (g + q) l",
+            r"l_{0x} = l; \quad l_{0y} = l_y \text{ for chords, } l \text{ for web members}",
+            r"\lambda = \max(l_{0x}/i_x,\ l_{0y}/i_y) \le 120 \text{ or } 150",
+        ],
+    },
+    "mechanical/J-8108": {
+        "group": "timber-systems",
+        "slug": "j-8108-multi-ply-truss-nailing",
+        "featured_case": "J-8108-V1",
+        "guidance": (
+            "The nails nearest to the loaded truss pass on the most. With three plies they carry two "
+            "thirds of the load, so nail the plies one after the other and never only from the outside."
+        ),
+        "formulas_latex": [
+            r"q_1 = q/n",
+            r"F_n = q \left(\frac{n-1}{n}\right) \left(\frac{s}{n_r}\right) \le N_v",
+            r"s_{max} = \frac{N_v n_r n}{q (n-1)}",
+        ],
+    },
+    "mechanical/J-8304": {
+        "group": "timber-nds",
+        "slug": "j-8304-clt-wall-compression",
+        "featured_case": "J-8304-V1",
+        "guidance": (
+            "The cross layers add no strength but hold the upright ones apart and give the stiffness. For "
+            "walls of the usual height the loss from shear is some 5 to 15 %. Buckling rules thin "
+            "three-layer walls, crushing thick ones."
+        ),
+        "formulas_latex": [
+            r"EI_a = \frac{EI_e}{1 + \dfrac{K_s EI_e}{GA_e H^2}}",
+            r"EI_m = k_E \, EI_a (1 - 1.645\, COV_E) \frac{1.03}{1.66}",
+            r"F_{cE} = \frac{\pi^2 EI_m}{l_e^2 A_p}, \quad l_e = H \text{ or } H/2",
+            r"C_P = \frac{1+\alpha}{2c} - \sqrt{\left(\frac{1+\alpha}{2c}\right)^2 - \frac{\alpha}{c}}, \quad \alpha = \frac{F_{cE}}{F_c^*}, \; c = 0.9",
+            r"P_a = C_P F_c^* A_p",
+        ],
+    },
+    "mechanical/J-9103": {
+        "group": "timber-systems",
+        "slug": "j-9103-timber-over-concrete-earthquake",
+        "featured_case": "J-9103-V1",
+        "guidance": (
+            "A concrete ground floor is usually far stiffer than ten times the timber above, so the "
+            "two-part method applies and saves a model. Joints between both parts then take 1.2 times "
+            "their force."
+        ),
+        "formulas_latex": [
+            r"r_K = K_l/K_u, \quad r_T = T_w/T_u",
+            r"m_E = 3 \text{ if } r_K > 10 \text{ and } r_T \le 1.1; \; 1 \text{ if } r_K < 4; \text{ else } 2",
+            r"G_{eq} = G_r + G_w/2",
+            r"F_E = \frac{G_r}{G_{eq}} F_{Ek}",
+        ],
+    },
+    "mechanical/J-9104": {
+        "group": "timber-systems",
+        "slug": "j-9104-timber-house-height-limits",
+        "featured_case": "J-9104-V1",
+        "guidance": (
+            "Post-and-beam houses often carry a heavy earth roof on thin posts and did worst in past "
+            "earthquakes, hence their low limit. A lighter roof helps more than thicker posts."
+        ),
+        "formulas_latex": [
+            r"u = \max(H/H_{max},\ n/n_{max})",
+            r"\begin{aligned} & H_{max} = 6\text{ m},\ n_{max} = 2 \text{ at 6 to 8}; \quad 3.3\text{ m and } 1 \text{ at 9}; \\ & \text{posts and beams: } 3\text{ m and } 1 \end{aligned}",
+        ],
+    },
+    "mechanical/J-9301": {
+        "group": "timber-heritage",
+        "slug": "j-9301-historic-timber-strength",
+        "featured_case": "J-9301-V1",
+        "guidance": (
+            "Old timber that stayed dry and sound keeps most of its strength; the factors cover the long "
+            "loading and the brittleness of aged wood. Losses of section from rot usually matter more."
+        ),
+        "formulas_latex": [
+            r"f_{ca} = k_1 f_c, \quad f_{ma} = k_2 f_m, \quad f_{va} = k_2 f_v",
+            r"f_{90a} = k_3 f_{c,90}, \quad E_a = k_3 E",
+            r"k = k_{age} k_g; \quad k_g = 0.8 \text{ for dead load alone}",
+            r"\begin{aligned} k_{age}: {} & 0.95,\ 0.90,\ 0.90 \text{ at 100 years};\ 0.85,\ 0.80,\ 0.85 \text{ at 300}; \\ & 0.75,\ 0.70,\ 0.75 \text{ from 500}; \text{ new pieces } 0.85 \end{aligned}",
+        ],
+    },
+    "mechanical/J-9302": {
+        "group": "timber-heritage",
+        "slug": "j-9302-stacked-timber-beams",
+        "featured_case": "J-9302-V1",
+        "guidance": (
+            "Without joints two equal beams carry twice the load of one, not four times. The deepest beam "
+            "of the stack draws the most load and has the highest stress, whatever its place."
+        ),
+        "formulas_latex": [
+            r"k_j = \frac{I_j}{\sum I}",
+            r"\sigma_m = \frac{k_j M}{W_j} \le f_m",
+            r"\tau = \frac{1.5 k_j V}{A_j}, \text{ or } 4/3 \text{ for round beams, } \le f_v",
+            r"k_n = 1 \text{ if the upper beams are shorter}",
+        ],
+    },
+    "mechanical/J-9303": {
+        "group": "timber-heritage",
+        "slug": "j-9303-historic-timber-frame-period",
+        "featured_case": "J-9303-V1",
+        "guidance": (
+            "A single hall with columns of 5 m swings with a period of about 0.4 s. Bracket sets and "
+            "mortise joints work loose with age, so a measured period above the estimate hints at a soft "
+            "frame."
+        ),
+        "formulas_latex": [
+            r"T_t = 0.05 + 0.075 H",
+            r"T_l = 0.05 + 0.072 H",
+            r"T \text{ in s}, \; H \text{ in m}",
+        ],
+    },
+    "mechanical/J-9304": {
+        "group": "timber-heritage",
+        "slug": "j-9304-existing-timber-safety-grade",
+        "featured_case": "J-9304-V1",
+        "guidance": (
+            "Tap and probe the ends first: rot starts where beams enter damp walls. A deflection near the "
+            "limit of l²/(3000·h) means the wood is close to splitting, whatever the calculation says."
+        ),
+        "formulas_latex": [
+            r"a, b, c \text{ for } r_R \ge 1.00,\ 0.95,\ 0.90 \text{ (main) or } 1.00,\ 0.90,\ 0.85 \text{ (other), else } d",
+            r"\begin{aligned} w_{lim} = {} & l_0/200 \text{ (truss)},\ \min(l_0^2/(3000 h),\ l_0/150) \text{ (beam)}, \\ & \min(l_0^2/(2400 h),\ l_0/120) \text{ (joist)},\ l_0/100 \text{ (rafter)} \end{aligned}",
+            r"e_{lim} = l_c/200 \text{ (column) or } l_c/150 \text{ (beam)}",
+            r"\begin{aligned} & \rho \le 10\,\% \text{ (tension)},\ 15\,\% \text{ (bending)},\ 20\,\% \text{ (compression)}; \\ & r_d \le 5\,\%,\ \text{piles } 10\,\% \end{aligned}",
         ],
     },
 }

@@ -67,6 +67,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'timber-layers' | 'timber-bracing' | 'timber-diaphragm' | 'timber-wall-panels' | 'timber-wall-length' | 'timber-char' | 'timber-floor-point'
   | 'timber-nail-node' | 'timber-disc' | 'timber-plank-beam' | 'timber-roof-truss' | 'timber-floor-joists'
   | 'timber-laminated' | 'timber-taper-column' | 'timber-built-up' | 'timber-mono-slope' | 'timber-stagger' | 'timber-many-members' | 'timber-bolt-group' | 'timber-shear-plate' | 'timber-net-holes'
+  | 'timber-incised' | 'timber-sill-anchors' | 'timber-house-plan' | 'timber-joist-wall' | 'timber-roof-uplift' | 'timber-infill-wall' | 'timber-heel-bearing' | 'timber-truss-sag' | 'timber-chord-purlins' | 'timber-plies' | 'timber-clt-column' | 'timber-podium' | 'timber-tie-house' | 'timber-age-curve' | 'timber-stack' | 'timber-hall' | 'timber-survey'
   | 'timber-tapered' | 'timber-apex' | 'timber-thin-web' | 'timber-skin-panel' | 'timber-many-plates' | 'timber-moment-joint' | 'timber-truss-plate' | 'timber-connector' | 'timber-lean' | 'timber-concrete-slab' | 'timber-flitch' | 'timber-sheathing-nail'
   | 'timber-curved-beam' | 'timber-i-joist' | 'timber-ring' | 'timber-clt-wall' | 'timber-creep'
   | 'timber-shear-wall'
@@ -8635,6 +8636,91 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'mason-bands', title: 'Openings, band and upright bars',
     labels: { lw: 'l_w', bo: 'b_o', b4: 'b_4', b5: 'b_5', hb: 'h_b', dv: 'd_v' },
     caption: 'The band ties the walls together above the openings.',
+  },
+  'mechanical/J-5010': {
+    figure: 'timber-incised', title: 'Lumber with small cuts for the preservative',
+    labels: { b: 'f_m', c: 'f_c', E: 'E' },
+    caption: 'The cuts let the preservative in and take some strength away.',
+  },
+  'mechanical/J-7603': {
+    figure: 'timber-sill-anchors', title: 'Sill plate on concrete',
+    labels: { V: 'V', T: 'T', s: 's', a: 'a_1', le: 'l_e', L: 'L' },
+    caption: 'The outer bolts stand 100 to 300 mm from the ends of the plate.',
+  },
+  'mechanical/J-8001': {
+    figure: 'timber-house-plan', title: 'Plan with shear walls across the house',
+    labels: { L: 'L', A: 'A', lw: 'l_w', aw: 'a_w', w: 'w_0' },
+    caption: 'Wind on the long face goes into the walls that run across the house.',
+  },
+  'mechanical/J-8009': {
+    figure: 'timber-joist-wall', title: 'Joist with a wall near its support',
+    labels: { P: 'P', a: 'a_w', h: 'h', l: 'l', c: 'c', q: 'q' },
+    caption: 'A wall closer to the support than the depth of the joist adds no shear.',
+  },
+  'mechanical/J-8010': {
+    figure: 'timber-roof-uplift', title: 'Wind that lifts a roof',
+    labels: { w: 'w_u', g: 'g', l: 'l', c: 'c', F: 'F_t' },
+    caption: 'The ties carry the suction that is left after the weight of the roof.',
+  },
+  'mechanical/J-8014': {
+    figure: 'timber-infill-wall', title: 'Studs that bend in the wind',
+    labels: { w: 'w_k', H: 'H', s: 's', h: 'h', b: 'b', d: 'w' },
+    caption: 'Each stud carries a strip of the wall from floor to floor.',
+  },
+  'mechanical/J-8103': {
+    figure: 'timber-heel-bearing', title: 'Heel of a truss on a wall',
+    labels: { N: 'N_c', L: 'L_1', h: 'h', a: 'a_e' },
+    caption: 'The support presses across the grain of the bottom chord.',
+  },
+  'mechanical/J-8104': {
+    figure: 'timber-truss-sag', title: 'Truss with its bent bottom chord',
+    labels: { l: 'l', w: 'w', N: 'N' },
+    caption: 'Every member adds to the deflection as it stretches or shortens.',
+  },
+  'mechanical/J-8106': {
+    figure: 'timber-chord-purlins', title: 'Top chord with purlins between the joints',
+    labels: { q: 'q', l: 'l', ly: 'l_y', Mj: 'M_j', Ml: 'M_l' },
+    caption: 'The chord runs over its joints, so the moment changes sign there.',
+  },
+  'mechanical/J-8108': {
+    figure: 'timber-plies', title: 'Three trusses that act as one',
+    labels: { q: 'q', n: 'n', s: 's', F: 'F_n' },
+    caption: 'The load hangs on the outer truss, and the nails pass it on.',
+  },
+  'mechanical/J-8304': {
+    figure: 'timber-clt-column', title: 'Panel of five layers under load',
+    labels: { P: 'P', H: 'H', A: 'A_p' },
+    caption: 'Only the upright layers carry the load; the cross layers hold them apart.',
+  },
+  'mechanical/J-9103': {
+    figure: 'timber-podium', title: 'Timber storeys on a concrete ground floor',
+    labels: { F: 'F_E', Gr: 'G_r', Ku: 'K_u', Kl: 'K_l' },
+    caption: 'A base that is much stiffer than the timber lets both parts be checked on their own.',
+  },
+  'mechanical/J-9104': {
+    figure: 'timber-tie-house', title: 'Frame with ties through its posts',
+    labels: { H: 'H', n: 'n' },
+    caption: 'The height counts from the ground to the eaves.',
+  },
+  'mechanical/J-9301': {
+    figure: 'timber-age-curve', title: 'Strength that is left in old timber',
+    labels: { a: 'k_1', b: 'k_2', t: 't_a' },
+    caption: 'The factors fall for 500 years and stay level after that.',
+  },
+  'mechanical/J-9302': {
+    figure: 'timber-stack', title: 'Two loose beams under one load',
+    labels: { M: 'M', V: 'V', h: 'h', b: 'b' },
+    caption: 'Without joints each beam bends for itself and takes the share of its stiffness.',
+  },
+  'mechanical/J-9303': {
+    figure: 'timber-hall', title: 'Hall with bracket sets on its columns',
+    labels: { H: 'H', T: 'T_t' },
+    caption: 'The height counts up to the underside of the bracket sets.',
+  },
+  'mechanical/J-9304': {
+    figure: 'timber-survey', title: 'Beam and post under inspection',
+    labels: { w: 'w', l: 'l_0', h: 'h', e: 'e', lc: 'l_c' },
+    caption: 'Rot often starts where a beam enters a damp wall.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',
