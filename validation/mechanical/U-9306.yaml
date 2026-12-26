@@ -1,0 +1,109 @@
+calculation: mechanical/U-9306
+cases:
+- id: U-9306-V1
+  title: Lamp of 254 nm, absorbance 1
+  kind: cross_check
+  source: Time also from ln(e^x − 1) of the closed solution for light absorbed by the reactant alone.
+  inputs:
+    light_power: 10 W
+    wavelength: 254 nm
+    path_length: 2 cm
+    absorptivity: 500 L/(mol*cm)
+    concentration: 0.001 mol/L
+    quantum_yield: 0.1
+    volume: 5 L
+    conversion: 0.9
+  expect:
+    no_warnings: true
+    results:
+      photon_flow:
+        value: 0.0764378711
+        unit: mol/h
+        rel_tol: 1.0e-06
+      absorbance:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      absorbed_share:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      useful_share:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate:
+        value: 0.00137588168
+        unit: mol/(L*h)
+        rel_tol: 1.0e-06
+      energy_photon:
+        value: 470.970731
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      time:
+        value: 1.00805256
+        unit: h
+        rel_tol: 1.0e-07
+      time_full:
+        value: 0.588713414
+        unit: h
+        rel_tol: 1.0e-06
+- id: U-9306-V2
+  title: Something else absorbs too
+  kind: cross_check
+  source: Rate integrated by scipy.
+  inputs:
+    light_power: 10 W
+    wavelength: 254 nm
+    path_length: 2 cm
+    absorptivity: 500 L/(mol*cm)
+    concentration: 0.001 mol/L
+    quantum_yield: 0.1
+    volume: 5 L
+    other_absorbance: 1.5
+    conversion: 0.8
+  expect:
+    warnings:
+    - light_lost
+    results:
+      useful_share:
+        value: 0.398735089
+        unit: '1'
+        rel_tol: 1.0e-06
+      time:
+        value: 2.12548058
+        unit: h
+        rel_tol: 1.0e-07
+- id: U-9306-B1
+  title: Very thin solution
+  kind: boundary
+  source: Share absorbed ln(10)·A.
+  inputs:
+    light_power: 10 W
+    wavelength: 254 nm
+    path_length: 2 cm
+    absorptivity: 500 L/(mol*cm)
+    concentration: 1e-9 mol/L
+    quantum_yield: 0.1
+    volume: 5 L
+  expect:
+    warnings:
+    - light_lost
+    results:
+      useful_share:
+        value: 2.30258509e-06
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: U-9306-R1
+  title: No light
+  kind: reject
+  source: The power must be positive.
+  inputs:
+    light_power: 0 W
+    wavelength: 254 nm
+    path_length: 2 cm
+    absorptivity: 500 L/(mol*cm)
+    concentration: 0.001 mol/L
+    quantum_yield: 0.1
+    volume: 5 L
+  expect_error: out_of_scope

@@ -1,0 +1,347 @@
+calculation: mechanical/U-4106
+cases:
+- id: U-4106-V1
+  title: Triangle, straight lines
+  kind: hand_calculation
+  source: 'Tracer 0, 1, 0 at 0, 10, 20 min: ∫e^(−0.1t)·E dt = (1 − e^(−1))².'
+  inputs:
+    curve:
+    - time: 0 min
+      tracer: 0
+    - time: 10 min
+      tracer: 1
+    - time: 20 min
+      tracer: 0
+    order: 1
+    rate_constant: 0.1 1/min
+    concentration: 1 mol/L
+    rule: trapezoid
+  expect:
+    no_warnings: true
+    results:
+      conversion:
+        value: 0.600423599
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_time:
+        value: 10.0
+        unit: min
+        rel_tol: 1.0e-06
+      variance:
+        value: 0.166666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_tube:
+        value: 0.632120559
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_tank:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_time:
+        value: 9.17350291
+        unit: min
+        rel_tol: 1.0e-05
+- id: U-4106-V2
+  title: Three tanks in series, second order
+  kind: cross_check
+  source: Exact curve of three tanks of 5 min each, integrated by scipy to 200 min.
+  inputs:
+    curve:
+    - time: 0.0 min
+      tracer: 0.0
+    - time: 0.5 min
+      tracer: 0.00090483742
+    - time: 1.0 min
+      tracer: 0.003274923
+    - time: 1.5 min
+      tracer: 0.006667364
+    - time: 2.0 min
+      tracer: 0.010725121
+    - time: 2.5 min
+      tracer: 0.015163266
+    - time: 3.0 min
+      tracer: 0.019757219
+    - time: 3.5 min
+      tracer: 0.02433268
+    - time: 4.0 min
+      tracer: 0.028757054
+    - time: 4.5 min
+      tracer: 0.032932142
+    - time: 5.0 min
+      tracer: 0.036787944
+    - time: 5.5 min
+      tracer: 0.040277401
+    - time: 6.0 min
+      tracer: 0.043371967
+    - time: 6.5 min
+      tracer: 0.046057873
+    - time: 7.0 min
+      tracer: 0.048333005
+    - time: 7.5 min
+      tracer: 0.050204286
+    - time: 8.0 min
+      tracer: 0.051685509
+    - time: 8.5 min
+      tracer: 0.052795538
+    - time: 9.0 min
+      tracer: 0.05355684
+    - time: 9.5 min
+      tracer: 0.053994272
+    - time: 10.0 min
+      tracer: 0.054134113
+    - time: 10.5 min
+      tracer: 0.054003285
+    - time: 11.0 min
+      tracer: 0.053628729
+    - time: 11.5 min
+      tracer: 0.053036928
+    - time: 12.0 min
+      tracer: 0.052253541
+    - time: 12.5 min
+      tracer: 0.051303124
+    - time: 13.0 min
+      tracer: 0.050208939
+    - time: 13.5 min
+      tracer: 0.048992819
+    - time: 14.0 min
+      tracer: 0.047675089
+    - time: 14.5 min
+      tracer: 0.046274528
+    - time: 15.0 min
+      tracer: 0.044808362
+    - time: 15.5 min
+      tracer: 0.043292284
+    - time: 16.0 min
+      tracer: 0.041740497
+    - time: 16.5 min
+      tracer: 0.040165769
+    - time: 17.0 min
+      tracer: 0.0385795
+    - time: 17.5 min
+      tracer: 0.036991795
+    - time: 18.0 min
+      tracer: 0.035411544
+    - time: 18.5 min
+      tracer: 0.033846508
+    - time: 19.0 min
+      tracer: 0.032303395
+    - time: 19.5 min
+      tracer: 0.030787947
+    - time: 20.0 min
+      tracer: 0.029305022
+    - time: 20.5 min
+      tracer: 0.027858667
+    - time: 21.0 min
+      tracer: 0.026452198
+    - time: 21.5 min
+      tracer: 0.025088266
+    - time: 22.0 min
+      tracer: 0.02376893
+    - time: 22.5 min
+      tracer: 0.022495718
+    - time: 23.0 min
+      tracer: 0.021269684
+    - time: 23.5 min
+      tracer: 0.020091467
+    - time: 24.0 min
+      tracer: 0.018961337
+    - time: 24.5 min
+      tracer: 0.017879246
+    - time: 25.0 min
+      tracer: 0.016844867
+    - time: 25.5 min
+      tracer: 0.015857638
+    - time: 26.0 min
+      tracer: 0.01491679
+    - time: 26.5 min
+      tracer: 0.014021387
+    - time: 27.0 min
+      tracer: 0.01317035
+    - time: 27.5 min
+      tracer: 0.012362484
+    - time: 28.0 min
+      tracer: 0.011596501
+    - time: 28.5 min
+      tracer: 0.010871042
+    - time: 29.0 min
+      tracer: 0.010184694
+    - time: 29.5 min
+      tracer: 0.0095360074
+    - time: 30.0 min
+      tracer: 0.0089235078
+    - time: 30.5 min
+      tracer: 0.0083457108
+    - time: 31.0 min
+      tracer: 0.0078011314
+    - time: 31.5 min
+      tracer: 0.0072882937
+    - time: 32.0 min
+      tracer: 0.0068057386
+    - time: 32.5 min
+      tracer: 0.0063520306
+    - time: 33.0 min
+      tracer: 0.0059257632
+    - time: 33.5 min
+      tracer: 0.0055255635
+    - time: 34.0 min
+      tracer: 0.0051500963
+    - time: 34.5 min
+      tracer: 0.0047980664
+    - time: 35.0 min
+      tracer: 0.0044682216
+    - time: 35.5 min
+      tracer: 0.0041593539
+    - time: 36.0 min
+      tracer: 0.0038703008
+    - time: 36.5 min
+      tracer: 0.0035999461
+    - time: 37.0 min
+      tracer: 0.0033472201
+    - time: 37.5 min
+      tracer: 0.0031110996
+    - time: 38.0 min
+      tracer: 0.0028906075
+    - time: 38.5 min
+      tracer: 0.0026848124
+    - time: 39.0 min
+      tracer: 0.0024928276
+    - time: 39.5 min
+      tracer: 0.0023138104
+    - time: 40.0 min
+      tracer: 0.0021469608
+    - time: 40.5 min
+      tracer: 0.0019915203
+    - time: 41.0 min
+      tracer: 0.0018467706
+    - time: 41.5 min
+      tracer: 0.0017120324
+    - time: 42.0 min
+      tracer: 0.0015866638
+    - time: 42.5 min
+      tracer: 0.001470059
+    - time: 43.0 min
+      tracer: 0.0013616464
+    - time: 43.5 min
+      tracer: 0.001260888
+    - time: 44.0 min
+      tracer: 0.0011672769
+    - time: 44.5 min
+      tracer: 0.0010803367
+    - time: 45.0 min
+      tracer: 0.00099961941
+    - time: 45.5 min
+      tracer: 0.00092470456
+    - time: 46.0 min
+      tracer: 0.0008551975
+    - time: 46.5 min
+      tracer: 0.00079072818
+    - time: 47.0 min
+      tracer: 0.00073094984
+    - time: 47.5 min
+      tracer: 0.00067553776
+    - time: 48.0 min
+      tracer: 0.00062418804
+    - time: 48.5 min
+      tracer: 0.0005766164
+    - time: 49.0 min
+      tracer: 0.00053255716
+    - time: 49.5 min
+      tracer: 0.00049176206
+    - time: 50.0 min
+      tracer: 0.0004539993
+    - time: 50.5 min
+      tracer: 0.00041905254
+    - time: 51.0 min
+      tracer: 0.00038672
+    - time: 51.5 min
+      tracer: 0.00035681351
+    - time: 52.0 min
+      tracer: 0.00032915774
+    - time: 52.5 min
+      tracer: 0.00030358935
+    - time: 53.0 min
+      tracer: 0.00027995629
+    - time: 53.5 min
+      tracer: 0.00025811699
+    - time: 54.0 min
+      tracer: 0.00023793981
+    - time: 54.5 min
+      tracer: 0.00021930228
+    - time: 55.0 min
+      tracer: 0.00020209058
+    - time: 55.5 min
+      tracer: 0.00018619894
+    - time: 56.0 min
+      tracer: 0.00017152912
+    - time: 56.5 min
+      tracer: 0.00015798987
+    - time: 57.0 min
+      tracer: 0.00014549652
+    - time: 57.5 min
+      tracer: 0.00013397049
+    - time: 58.0 min
+      tracer: 0.00012333888
+    - time: 58.5 min
+      tracer: 0.00011353409
+    - time: 59.0 min
+      tracer: 0.00010449346
+    - time: 59.5 min
+      tracer: 9.6158922e-05
+    - time: 60.0 min
+      tracer: 8.8476658e-05
+    order: 2
+    rate_constant_second: 0.1 L/(mol*min)
+    concentration: 1 mol/L
+  expect:
+    no_warnings: true
+    results:
+      conversion:
+        value: 0.554685532
+        unit: '1'
+        rel_tol: 0.002
+      mean_time:
+        value: 15.0
+        unit: min
+        rel_tol: 0.003
+- id: U-4106-B1
+  title: Curve cut off
+  kind: boundary
+  source: The last trace is still at half of the peak.
+  inputs:
+    curve:
+    - time: 0 min
+      tracer: 0
+    - time: 10 min
+      tracer: 1
+    - time: 20 min
+      tracer: 0.5
+    order: 1
+    rate_constant: 0.1 1/min
+    concentration: 1 mol/L
+    rule: trapezoid
+  expect:
+    warnings:
+    - curve_cut_off
+    results:
+      mean_time:
+        value: 11.3333333
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-4106-R1
+  title: Empty curve
+  kind: reject
+  source: There is no tracer.
+  inputs:
+    curve:
+    - time: 0 min
+      tracer: 0
+    - time: 10 min
+      tracer: 0
+    - time: 20 min
+      tracer: 0
+    order: 1
+    rate_constant: 0.1 1/min
+    concentration: 1 mol/L
+  expect_error: invalid_value

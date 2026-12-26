@@ -1,0 +1,91 @@
+calculation: mechanical/U-9305
+cases:
+- id: U-9305-V1
+  title: Flow example of the report
+  kind: published
+  source: 'Printed: 0.78 kWh/m³/order for 25 kW, 20 m³/h and 200 to 5.'
+  inputs:
+    power: 25 kW
+    flow: 20 m**3/h
+    start_concentration: 0.2 mg/L
+    end_concentration: 0.005 mg/L
+  expect:
+    no_warnings: true
+    results:
+      energy_order:
+        value: 0.78
+        unit: kW*h/m**3
+        rel_tol: 0.003
+      energy_volume:
+        value: 1.25
+        unit: kW*h/m**3
+        rel_tol: 1.0e-06
+- id: U-9305-V2
+  title: Batch example of the report
+  kind: published
+  source: 'Printed: 375 kWh/kg for 30 kW, 2000 L, 10 h and 400 mg/L removed.'
+  inputs:
+    power: 30 kW
+    volume: 2 m**3
+    time: 10 h
+    start_concentration: 500 mg/L
+    end_concentration: 100 mg/L
+    target_flow: 10 m**3/h
+    target_logs: 2
+  expect:
+    no_warnings: true
+    results:
+      energy_mass:
+        value: 375.0
+        unit: kW*h/kg
+        rel_tol: 1.0e-06
+      mass_removed:
+        value: 0.8
+        unit: kg
+        rel_tol: 1.0e-06
+      logs:
+        value: 0.698970004
+        unit: '1'
+        rel_tol: 1.0e-06
+      power_needed:
+        value: 4292.02967
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-9305-B1
+  title: One order exactly
+  kind: boundary
+  source: Energy per order and per volume are the same.
+  inputs:
+    power: 5 kW
+    flow: 10 m**3/h
+    start_concentration: 1 mg/L
+    end_concentration: 0.1 mg/L
+  expect:
+    results:
+      energy_order:
+        value: 0.5
+        unit: kW*h/m**3
+        rel_tol: 1.0e-06
+      energy_volume:
+        value: 0.5
+        unit: kW*h/m**3
+        rel_tol: 1.0e-06
+- id: U-9305-R1
+  title: Concentration rises
+  kind: reject
+  source: Nothing is removed.
+  inputs:
+    power: 5 kW
+    flow: 10 m**3/h
+    start_concentration: 1 mg/L
+    end_concentration: 2 mg/L
+  expect_error: invalid_value
+- id: U-9305-R2
+  title: No water
+  kind: reject
+  source: Flow or batch is needed.
+  inputs:
+    power: 5 kW
+    start_concentration: 1 mg/L
+    end_concentration: 0.2 mg/L
+  expect_error: missing_input

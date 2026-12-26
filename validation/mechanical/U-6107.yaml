@@ -1,0 +1,105 @@
+calculation: mechanical/U-6107
+cases:
+- id: U-6107-V1
+  title: Second order, first order decay
+  kind: cross_check
+  source: Activity and conversion integrated along the bed by scipy.
+  inputs:
+    initial_rate: 0.5 mol/(kg*min)
+    order: 2
+    molar_feed: 30 mol/min
+    catalyst_feed: 10 kg/min
+    decay_constant: 0.72 1/min
+    catalyst_mass: 22 kg
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.155399982
+        unit: '1'
+        rel_tol: 1.0e-06
+      activity_exit:
+        value: 0.205152843
+        unit: '1'
+        rel_tol: 1.0e-06
+      residence_time:
+        value: 2.2
+        unit: min
+        rel_tol: 1.0e-06
+      conversion_fresh:
+        value: 0.268292683
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6107-V2
+  title: 'First order, second order decay: mass for the conversion'
+  kind: cross_check
+  source: The way back from the integration by scipy must give 300 kg.
+  inputs:
+    initial_rate: 0.5 mol/(kg*min)
+    order: 1
+    molar_feed: 30 mol/min
+    catalyst_feed: 10 kg/min
+    decay_constant: 0.72 1/min
+    activity_order: 2
+    conversion: 0.514097680261
+  expect:
+    warnings:
+    - spent_catalyst
+    results:
+      mass_result:
+        value: 300.0
+        unit: kg
+        rel_tol: 1.0e-06
+      activity_exit:
+        value: 0.0442477876
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6107-B1
+  title: Constant loss, catalyst dead inside the bed
+  kind: boundary
+  source: 'Order 0: dead after 1/0.072 kg; effective mass half of it.'
+  inputs:
+    initial_rate: 0.5 mol/(kg*min)
+    order: 2
+    molar_feed: 30 mol/min
+    catalyst_feed: 10 kg/min
+    decay_constant: 0.72 1/min
+    activity_order: 0
+    catalyst_mass: 50 kg
+  expect:
+    warnings:
+    - spent_catalyst
+    results:
+      effective_mass:
+        value: 6.94444444
+        unit: kg
+        rel_tol: 1.0e-06
+      activity_exit:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-6107-R1
+  title: Catalyst spent before
+  kind: reject
+  source: At most 1/0.072 kg of fresh catalyst count.
+  inputs:
+    initial_rate: 0.5 mol/(kg*min)
+    order: 2
+    molar_feed: 30 mol/min
+    catalyst_feed: 10 kg/min
+    decay_constant: 0.72 1/min
+    conversion: 0.5
+  expect_error: out_of_scope
+- id: U-6107-R2
+  title: Mass and conversion
+  kind: reject
+  source: One of them.
+  inputs:
+    initial_rate: 0.5 mol/(kg*min)
+    order: 2
+    molar_feed: 30 mol/min
+    catalyst_feed: 10 kg/min
+    decay_constant: 0.72 1/min
+    conversion: 0.1
+    catalyst_mass: 5 kg
+  expect_error: invalid_value
