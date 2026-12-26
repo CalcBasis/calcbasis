@@ -908307,7 +908307,7 @@
     {
       "id": "mechanical/L-1218",
       "name": "Pattern loading of imposed load on continuous beams",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Places the imposed load as a free action on the most unfavourable spans of a continuous beam (EN 1991-1-1 6.2.1(1)P): every on/off pattern of up to 8 spans is solved with the three-moment equation to give the largest span and support moments, the governing pattern, and the all-spans-loaded value for comparison.",
@@ -908490,7 +908490,8 @@
         "Pinned end supports, no settlement, constant EI, uniform load over whole spans."
       ],
       "limitations": [
-        "At most 8 spans; cantilevers and fixed ends are not covered."
+        "At most 8 spans; cantilevers and fixed ends are not covered.",
+        "One factor γ_G acts on the permanent load of every span. Where the permanent load relieves a moment, as it can in a short span beside a long one, a second run with the favourable factor (often 1.0) governs; a warning says so. Hogging within a span is not reported."
       ],
       "applicability_checks": [],
       "sources": [
@@ -908507,13 +908508,13 @@
         "mechanical/L-1206"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 9,
         "by_kind": {
           "boundary": 1,
-          "hand_calculation": 3,
+          "hand_calculation": 4,
           "published": 2,
           "reject": 2
         },
@@ -908533,8 +908534,23 @@
       "group": "load-basis",
       "slug": "l-1218-pattern-live-load",
       "guidance": "Use this to find which spans of a continuous beam to load with imposed load for the largest span and support moments, compared with loading every span.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-26T15:17:38+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "Warns when a reported moment is larger with a permanent load factor of 1.0 than with the factor given, and says in the limitations that one factor acts on every span.",
+          "reason": "In a short span beside a long one the permanent load relieves the span moment. With the unfavourable factor alone the result was too small for design, and nothing said so. Noted by an outside test of the hosted service.",
+          "effect_on_results": "None. Only the warning is new.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 669,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/669"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
