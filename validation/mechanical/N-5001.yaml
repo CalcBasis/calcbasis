@@ -1,0 +1,168 @@
+calculation: mechanical/N-5001
+cases:
+- id: N-5001-V1
+  title: Room of question 4 in NPTEL lecture 30
+  kind: published
+  source: 'Answers of the lecture: 39.154 kg/s, 0.0083 kg/kg, room sensible heat factor 0.8.'
+  inputs: &id001
+    room_temperature: 24 degC
+    room_relative_humidity: 0.5
+    sensible_load: 400 kW
+    latent_load: 100 kW
+    supply_temperature: 14 degC
+  expect:
+    no_warnings: true
+    results:
+      supply_flow:
+        value: 39.154
+        unit: kg/s
+        rel_tol: 0.003
+      supply_humidity:
+        value: 0.0083
+        unit: '1'
+        rel_tol: 0.005
+      sensible_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5001-V2
+  title: The same, independent
+  kind: cross_check
+  source: State of the air from PsychroLib, dew point by a root search on the saturation curve.
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      supply_flow:
+        value: 39.0894038
+        unit: kg/s
+        rel_tol: 1.0e-06
+      supply_humidity:
+        value: 0.00827561911
+        unit: '1'
+        rel_tol: 0.0005
+      dew_point_room:
+        value: 10.5575338
+        unit: degC
+        rel_tol: 0.002
+      supply_enthalpy:
+        value: 34.9968205
+        unit: kJ/kg
+        rel_tol: 0.001
+      room_enthalpy:
+        value: 47.8146467
+        unit: kJ/kg
+        rel_tol: 0.001
+      supply_volume:
+        value: 115995.149
+        unit: m**3/h
+        rel_tol: 0.001
+      heat_moisture_ratio:
+        value: 12505.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+- id: N-5001-V3
+  title: Load of question 6
+  kind: published
+  source: 'Sensible 60 kW and latent 40 kW: 5.873 kg/s and 0.0066 kg/kg. The line misses the curve, as the lecture finds:
+    reheat.'
+  inputs:
+    room_temperature: 24 degC
+    room_relative_humidity: 0.5
+    sensible_load: 60 kW
+    latent_load: 40 kW
+    supply_temperature: 14 degC
+  expect:
+    warnings:
+    - reheat_needed
+    results:
+      supply_flow:
+        value: 5.873
+        unit: kg/s
+        rel_tol: 0.003
+      supply_humidity:
+        value: 0.0066
+        unit: '1'
+        rel_tol: 0.008
+- id: N-5001-V4
+  title: Moisture given
+  kind: hand_calculation
+  source: 100 kW are 143.9 kg/h of vapour.
+  inputs:
+    room_temperature: 24 degC
+    room_relative_humidity: 0.5
+    sensible_load: 400 kW
+    moisture_load: 143.9424230307877 kg/h
+    temperature_difference: 10 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      supply_humidity:
+        value: 0.00827561911
+        unit: '1'
+        rel_tol: 0.0005
+      sensible_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      supply_temperature_result:
+        value: 14.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-5001-B1
+  title: Dry load
+  kind: boundary
+  source: 'No latent load: the humidity stays and the dew point is that of the room air.'
+  inputs:
+    room_temperature: 24 degC
+    room_relative_humidity: 0.5
+    sensible_load: 400 kW
+    supply_temperature: 14 degC
+  expect:
+    results:
+      supply_humidity:
+        value: 0.00929850518
+        unit: '1'
+        rel_tol: 0.0005
+      sensible_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dew_point_room:
+        value: 12.9463695
+        unit: degC
+        rel_tol: 0.002
+- id: N-5001-R1
+  title: Warm supply air
+  kind: reject
+  source: It cannot cool.
+  inputs:
+    room_temperature: 24 degC
+    room_relative_humidity: 0.5
+    sensible_load: 400 kW
+    latent_load: 100 kW
+    supply_temperature: 26 degC
+  expect_error: out_of_scope
+- id: N-5001-R2
+  title: Supply state above saturation
+  kind: reject
+  source: At 8 °C the air would hold too much water.
+  inputs:
+    room_temperature: 24 degC
+    room_relative_humidity: 0.5
+    sensible_load: 400 kW
+    latent_load: 100 kW
+    supply_temperature: 8 degC
+  expect_error: out_of_scope
+- id: N-5001-R3
+  title: Both kinds of moisture
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    room_temperature: 24 degC
+    room_relative_humidity: 0.5
+    sensible_load: 400 kW
+    latent_load: 100 kW
+    supply_temperature: 14 degC
+    moisture_load: 10 kg/h
+  expect_error: invalid_value

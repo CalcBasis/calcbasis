@@ -1,0 +1,13 @@
+---
+/** A tube in which a slice of tracer spreads along the axis while it moves. Slots: L, u, Da, Pe, tau, X. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 230" role="img" aria-label="The slice grows wider on its way through the tube. The Peclet number compares flow with spreading.">
+  <Defs />
+
+  <rect x="50" y="50" width="350" height="70" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><rect x="78" y="51" width="8" height="68" fill="#b93a0a" opacity="0.9" /><rect x="168" y="51" width="34" height="68" fill="#b93a0a" opacity="0.25" /><rect x="175" y="51" width="20" height="68" fill="#b93a0a" opacity="0.3" /><rect x="276" y="51" width="84" height="68" fill="#b93a0a" opacity="0.13" /><rect x="290" y="51" width="56" height="68" fill="#b93a0a" opacity="0.14" /><rect x="304" y="51" width="28" height="68" fill="#b93a0a" opacity="0.15" /><g stroke="#2f6f8f" stroke-width="2.5" fill="none"><line x1="4" y1="85" x2="46" y2="85" marker-end="url(#ah)" /><line x1="404" y1="85" x2="450" y2="85" marker-end="url(#ah)" /></g><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="100" y1="85" x2="150" y2="85" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none">{l.Da && <path d="M280 140 H356" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.L && <path d="M50 124 V196 M400 124 V196" />}{l.L && <path d="M52 188 H398" marker-start="url(#ah)" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.u} x={125} y={75} anchor="middle" /><Sym s={l.Da} x={318} y={158} anchor="middle" /><Sym s={l.L} x={225} y={208} anchor="middle" /><Sym s={l.Pe} x={225} y={40} anchor="middle" /><Sym s={l.tau} x={100} y={40} anchor="middle" /><Sym s={l.X} x={426} y={74} anchor="middle" /></g>
+</svg>

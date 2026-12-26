@@ -1,0 +1,139 @@
+calculation: mechanical/U-3202
+cases:
+- id: U-3202-V1
+  title: Cracking to two moles
+  kind: hand_calculation
+  source: τ = [2·ln(1/0.2) − 0.8]/k; true time ln(1/0.2)/k for first order.
+  inputs:
+    order: 1
+    rate_constant: 0.07 1/s
+    concentration: 0.0055 mol/L
+    flow: 1000 m**3/h
+    feed_fraction: 1
+    mole_change: 1
+    conversion: 0.8
+  expect:
+    no_warnings: true
+    results:
+      space_time:
+        value: 34.5553689
+        unit: s
+        rel_tol: 1.0e-06
+      residence_time:
+        value: 22.9919702
+        unit: s
+        rel_tol: 1.0e-06
+      volume_no_change:
+        value: 6.38665838
+        unit: m**3
+        rel_tol: 1.0e-06
+      flow_out:
+        value: 1800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      concentration_out:
+        value: 0.000611111111
+        unit: mol/L
+        rel_tol: 1.0e-06
+      stirred_tank_volume:
+        value: 28.5714286
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: U-3202-V2
+  title: Second order that shrinks
+  kind: cross_check
+  source: '2 A → B with 60 % inert gas: ε = −0.2; quadrature.'
+  inputs:
+    order: 2
+    rate_constant_second: 5 L/(mol*min)
+    concentration: 0.02 mol/L
+    flow: 60 m**3/h
+    feed_fraction: 0.4
+    mole_change: -0.5
+    conversion: 0.75
+  expect:
+    no_warnings: true
+    results:
+      space_time:
+        value: 23.936142
+        unit: min
+        rel_tol: 1.0e-06
+      volume_result:
+        value: 23.936142
+        unit: m**3
+        rel_tol: 1.0e-06
+      residence_time:
+        value: 26.7725887
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-3202-V3
+  title: Order 1.5 in a given volume
+  kind: cross_check
+  source: Root of the quadrature.
+  inputs:
+    order: 1.5
+    initial_rate: 0.01 mol/(L*min)
+    concentration: 0.05 mol/L
+    flow: 6 m**3/h
+    feed_fraction: 0.45
+    mole_change: 2
+    volume: 1 m**3
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.625757453
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: U-3202-B1
+  title: Moles stay the same
+  kind: boundary
+  source: As with constant density.
+  inputs:
+    order: 1
+    rate_constant: 0.07 1/s
+    concentration: 0.0055 mol/L
+    flow: 1000 m**3/h
+    feed_fraction: 1
+    mole_change: 0
+    conversion: 0.8
+  expect:
+    results:
+      space_time:
+        value: 22.9919702
+        unit: s
+        rel_tol: 1.0e-06
+      volume_result:
+        value: 6.38665838
+        unit: m**3
+        rel_tol: 1.0e-06
+      volume_no_change:
+        value: 6.38665838
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: U-3202-R1
+  title: Full conversion
+  kind: reject
+  source: Endless tube.
+  inputs:
+    order: 1
+    rate_constant: 0.07 1/s
+    concentration: 0.0055 mol/L
+    flow: 1000 m**3/h
+    feed_fraction: 1
+    mole_change: 1
+    conversion: 1
+  expect_error: out_of_scope
+- id: U-3202-R2
+  title: Reactor far too large
+  kind: reject
+  source: A is used up.
+  inputs:
+    order: 1
+    rate_constant: 0.07 1/s
+    concentration: 0.0055 mol/L
+    flow: 1000 m**3/h
+    feed_fraction: 1
+    mole_change: 1
+    volume: 1000 m**3
+  expect_error: out_of_scope

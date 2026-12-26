@@ -1,0 +1,140 @@
+calculation: mechanical/J-1005
+cases:
+- id: J-1005-V1
+  title: Fired bricks with M7.5
+  kind: hand_calculation
+  source: Row of Table 3.2.2.
+  inputs:
+    masonry: fired_brick
+    mortar: M7.5
+  expect:
+    no_warnings: true
+    results:
+      tension:
+        value: 0.16
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_toothed:
+        value: 0.29
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_bed:
+        value: 0.14
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 0.14
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1005-V2
+  title: Short lap, small section, cement mortar
+  kind: hand_calculation
+  source: Lap factor 0.8; factor (0.2 + 0.7)·0.8 = 0.72.
+  inputs:
+    masonry: fired_brick
+    mortar: M2.5
+    lap_ratio: 0.8
+    section_area: 0.2 m**2
+    cement_mortar: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      tension:
+        value: 0.05184
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_toothed:
+        value: 0.09792
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_bed:
+        value: 0.0576
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 0.0576
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1005-V3
+  title: Autoclaved bricks with special mortar
+  kind: hand_calculation
+  source: Shear strength of fired bricks, 0.11 in place of 0.08 MPa.
+  inputs:
+    masonry: autoclaved_brick
+    mortar: M5
+    special_mortar: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 0.11
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension:
+        value: 0.08
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1005-P1
+  title: Shear against the characteristic value
+  kind: published
+  source: GB 50003-2011, Table B.0.2-5 prints f_v,k = 0.13 MPa for blocks with Mb7.5; divided by 1.6 and rounded
+    this is 0.08.
+  inputs:
+    masonry: block
+    mortar: M7.5
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 0.08125
+        unit: MPa
+        rel_tol: 0.02
+- id: J-1005-B1
+  title: Lap longer than the unit is high
+  kind: boundary
+  source: The factor stays at 1.0.
+  inputs:
+    masonry: concrete_brick
+    mortar: M10
+    lap_ratio: 2
+  expect:
+    no_warnings: true
+    results:
+      lap_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension:
+        value: 0.19
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1005-B2
+  title: Rubble
+  kind: boundary
+  source: No value along bed joints; shear 0.16 MPa.
+  inputs:
+    masonry: rubble
+    mortar: M5
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 0.16
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_toothed:
+        value: 0.09
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1005-R1
+  title: Blocks with M2.5
+  kind: reject
+  source: The table starts at Mb5.
+  inputs:
+    masonry: block
+    mortar: M2.5
+  expect_error: invalid_value

@@ -1,0 +1,101 @@
+calculation: mechanical/U-2001
+cases:
+- id: U-2001-V1
+  title: Ten degrees at room temperature
+  kind: hand_calculation
+  source: '50 kJ/mol from 25 to 35 °C: 1.92, the old rule of two.'
+  inputs:
+    activation_energy: 50 kJ/mol
+    rate_constant: 0.004
+    reference_temperature: 25 degC
+    temperature: 35 degC
+  expect:
+    no_warnings: true
+    results:
+      rate_ratio_result:
+        value: 1.92426482
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_constant_result:
+        value: 0.00769705926
+        unit: '1'
+        rel_tol: 1.0e-06
+      pre_exponential_result:
+        value: 2299752.01
+        unit: '1'
+        rel_tol: 1.0e-06
+      doubling_rise:
+        value: 11.3480171
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: U-2001-V2
+  title: Temperature for ten times the rate
+  kind: hand_calculation
+  source: 1/T = 1/353.15 − (R/E)·ln 10.
+  inputs:
+    activation_energy: 80 kJ/mol
+    reference_temperature: 80 degC
+    rate_ratio: 10
+  expect:
+    no_warnings: true
+    results:
+      temperature_result:
+        value: 112.600609
+        unit: degC
+        rel_tol: 1.0e-06
+      rate_ratio_result:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2001-V3
+  title: From the pre-exponential factor
+  kind: hand_calculation
+  source: A = 1e13, 100 kJ/mol, 400 K.
+  inputs:
+    activation_energy: 100 kJ/mol
+    pre_exponential: 10000000000000.0
+    temperature: 400 K
+  expect:
+    no_warnings: true
+    results:
+      rate_constant_result:
+        value: 0.874168131
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2001-B1
+  title: Same temperature
+  kind: boundary
+  source: Nothing changes.
+  inputs:
+    activation_energy: 50 kJ/mol
+    rate_constant: 2
+    reference_temperature: 25 degC
+    temperature: 25 degC
+  expect:
+    results:
+      rate_ratio_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_constant_result:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2001-R1
+  title: Impossible factor
+  kind: reject
+  source: Even endless heat gives only exp(E/RT).
+  inputs:
+    activation_energy: 5 kJ/mol
+    reference_temperature: 25 degC
+    rate_ratio: 10
+  expect_error: out_of_scope
+- id: U-2001-R2
+  title: Reference temperature left out
+  kind: reject
+  source: The known constant belongs to a temperature.
+  inputs:
+    activation_energy: 50 kJ/mol
+    rate_constant: 2
+    temperature: 25 degC
+  expect_error: missing_input

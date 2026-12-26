@@ -1,0 +1,131 @@
+calculation: mechanical/J-1304
+cases:
+- id: J-1304-V1
+  title: Beam of 60 kN on a wall of 240 mm
+  kind: hand_calculation
+  source: 60·(0.12 − 0.06) = 3.6 kN·m; 3.6/240 = 15 mm.
+  inputs:
+    beam_reaction: 60 kN
+    load_above: 180 kN
+    wall_thickness: 240 mm
+    effective_bearing: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 3.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      total_load:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-1304-V2
+  title: Beam of 10 m on a wall that gets thinner
+  kind: hand_calculation
+  source: Upper wall of 240 mm flush with the outer face, so it stands 65 mm outside the axis of the lower one.
+  inputs:
+    beam_reaction: 150 kN
+    load_above: 300 kN
+    offset_above: 65 mm
+    wall_thickness: 370 mm
+    effective_bearing: 160 mm
+    bearing_length: 240 mm
+    beam_span: 10 m
+    beam_load: 30 kN/m
+    wall_height: 3.6 m
+    upper_thickness: 240 mm
+    upper_height: 3.3 m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: -1.35
+        unit: kN*m
+        rel_tol: 1.0e-06
+      fixed_end_moment:
+        value: 250.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      restraint_factor:
+        value: 0.161077453
+        unit: '1'
+        rel_tol: 1.0e-06
+      restraint_moment:
+        value: 40.2693633
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lower_moment:
+        value: 31.0307074
+        unit: kN*m
+        rel_tol: 1.0e-06
+      upper_moment:
+        value: 9.23865587
+        unit: kN*m
+        rel_tol: 1.0e-06
+      restraint_eccentricity:
+        value: 68.9571276
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1304-V3
+  title: Pilaster wall, top storey, short beam
+  kind: hand_calculation
+  source: 80·(0.33 − 0.08) = 20 kN·m; without a wall above the lower one takes the whole restraint.
+  inputs:
+    beam_reaction: 80 kN
+    wall_thickness: 420 mm
+    inner_distance: 330 mm
+    effective_bearing: 200 mm
+    bearing_length: 370 mm
+    beam_span: 8 m
+    beam_load: 20 kN/m
+    wall_height: 4 m
+  expect:
+    warnings:
+    - short_beam
+    results:
+      moment:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lower_moment:
+        value: 20.0232669
+        unit: kN*m
+        rel_tol: 1.0e-06
+      upper_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+- id: J-1304-B1
+  title: Reaction in the axis of the wall
+  kind: boundary
+  source: 0.4·a_0 = h/2 leaves no moment.
+  inputs:
+    beam_reaction: 50 kN
+    wall_thickness: 240 mm
+    effective_bearing: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      eccentricity:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-1304-R1
+  title: Span without load
+  kind: reject
+  source: The end restraint needs the load too.
+  inputs:
+    beam_reaction: 50 kN
+    wall_thickness: 240 mm
+    effective_bearing: 150 mm
+    beam_span: 10 m
+  expect_error: missing_input

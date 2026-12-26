@@ -1,0 +1,96 @@
+calculation: mechanical/J-1002
+cases:
+- id: J-1002-V1
+  title: MU10 blocks with Mb7.5 mortar
+  kind: hand_calculation
+  source: Table 3.2.1-4 gives 2.50 MPa.
+  inputs:
+    block: aligned
+    block_grade: MU10
+    mortar: M7.5
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      form_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1002-P1
+  title: Characteristic value for MU15 and Mb10
+  kind: published
+  source: GB 50003-2011, Table B.0.2-2 prints f_k = 6.44 MPa.
+  inputs:
+    block: aligned
+    block_grade: MU15
+    mortar: M10
+  expect:
+    no_warnings: true
+    results:
+      characteristic_strength:
+        value: 6.44
+        unit: MPa
+        rel_tol: 0.002
+- id: J-1002-V2
+  title: Free standing pier of 390 by 390 mm
+  kind: hand_calculation
+  source: 4.95·0.7·(0.1521 + 0.7).
+  inputs:
+    block: aligned
+    block_grade: MU20
+    mortar: M10
+    form: pier
+    section_area: 0.1521 m**2
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 2.9525265
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1002-V3
+  title: Two leaves of light blocks
+  kind: hand_calculation
+  source: 1.88·0.8.
+  inputs:
+    block: light_multi_row
+    block_grade: MU7.5
+    mortar: M5
+    form: double
+  expect:
+    warnings:
+    - weak_mortar
+    results:
+      strength:
+        value: 1.504
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1002-B1
+  title: Weakest light block with fresh mortar
+  kind: boundary
+  source: Last cell of Table 3.2.1-5, 0.56 MPa, times 1.1 for the building stage.
+  inputs:
+    block: light_multi_row
+    block_grade: MU3.5
+    mortar: fresh
+    stage: construction
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 0.616
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1002-R1
+  title: T section of light blocks
+  kind: reject
+  source: The code gives the factor 0.85 for aligned blocks only.
+  inputs:
+    block: light_multi_row
+    block_grade: MU10
+    mortar: M10
+    form: t_section
+  expect_error: invalid_value

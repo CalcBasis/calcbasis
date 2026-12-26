@@ -1,0 +1,141 @@
+calculation: mechanical/U-1001
+cases:
+- id: U-1001-V1
+  title: Oxidation with a by-product
+  kind: hand_calculation
+  source: '100 mol fed, 20 left: 80 converted. 60 mol P from one A each: Y = 0.6, S = 0.75. 30 mol U at 2 per A use 15 mol
+    A: 0.1875.'
+  inputs:
+    reactant_in: 100 mol
+    reactant_out: 20 mol
+    product_out: 60 mol
+    byproduct_out: 30 mol
+    byproduct_yield: 2
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_result:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      selectivity_result:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      byproduct_selectivity:
+        value: 0.1875
+        unit: '1'
+        rel_tol: 1.0e-06
+      unaccounted:
+        value: 0.0625
+        unit: '1'
+        rel_tol: 1.0e-06
+      product_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1001-V2
+  title: Product from conversion and selectivity
+  kind: hand_calculation
+  source: '2 A → 3 P: 200·0.9·0.8·3/2 = 216 mol, plus 4 mol in the feed.'
+  inputs:
+    reactant_in: 200 mol
+    conversion: 0.9
+    selectivity: 0.8
+    reactant_coefficient: 2
+    product_coefficient: 3
+    product_in: 4 mol
+  expect:
+    no_warnings: true
+    results:
+      product_formed:
+        value: 216.0
+        unit: mol
+        rel_tol: 1.0e-06
+      product_total:
+        value: 220.0
+        unit: mol
+        rel_tol: 1.0e-06
+      yield_result:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-06
+      converted:
+        value: 180.0
+        unit: mol
+        rel_tol: 1.0e-06
+- id: U-1001-V3
+  title: Selectivity from yield
+  kind: hand_calculation
+  source: S = 0.45/0.6.
+  inputs:
+    reactant_in: 1 kmol
+    conversion: 0.6
+    yield_share: 0.45
+  expect:
+    no_warnings: true
+    results:
+      selectivity_result:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      product_formed:
+        value: 450.0
+        unit: mol
+        rel_tol: 1.0e-06
+- id: U-1001-P1
+  title: Balance that does not close
+  kind: hand_calculation
+  source: P takes 50 and U 40 of 80 mol converted, by an analysis that finds too much.
+  inputs:
+    reactant_in: 100 mol
+    reactant_out: 20 mol
+    product_out: 50 mol
+    byproduct_out: 40 mol
+  expect:
+    warnings:
+    - balance_not_closed
+    results:
+      unaccounted:
+        value: -0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1001-B1
+  title: Nothing converted
+  kind: boundary
+  source: No selectivity without conversion.
+  inputs:
+    reactant_in: 100 mol
+    reactant_out: 100 mol
+    product_out: 0 mol
+  expect:
+    results:
+      conversion_result:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      yield_result:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-1001-R1
+  title: More leaves than enters
+  kind: reject
+  source: Wrong analysis.
+  inputs:
+    reactant_in: 100 mol
+    reactant_out: 120 mol
+  expect_error: invalid_value
+- id: U-1001-R2
+  title: Yield above the conversion
+  kind: reject
+  source: Not possible.
+  inputs:
+    reactant_in: 100 mol
+    conversion: 0.5
+    yield_share: 0.6
+  expect_error: invalid_value
