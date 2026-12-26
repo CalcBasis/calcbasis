@@ -46,6 +46,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
   | 'impeller-disc-stress' | 'reference-fan'
   | 'mason-grout' | 'mason-plan' | 'mason-wind' | 'mason-beam-end' | 'mason-pilaster' | 'mason-slender' | 'mason-stiffened' | 'mason-stepped' | 'mason-eccentric' | 'mason-patch' | 'mason-beam-bearing' | 'mason-pad' | 'mason-spreader' | 'mason-bending' | 'mason-shear'
+  | 'mason-unit-mortar' | 'mason-grout-wall' | 'mason-cavity-wall' | 'mason-biaxial' | 'mason-round-tank' | 'mason-wall-beam' | 'mason-wall-arch' | 'mason-wall-beam-shear' | 'mason-wall-beam-flange' | 'mason-mesh' | 'mason-composite-brick' | 'mason-tie-eccentric'
   | 'mason-overlay-section' | 'mason-overlay-wall' | 'mason-steel-cage' | 'mason-struts' | 'mason-fibre-wall' | 'mason-rope-wall' | 'mason-added-pilaster' | 'mason-storey-layers' | 'mason-outer-columns'
   | 'mason-storeys' | 'mason-pier' | 'mason-pier-share' | 'mason-step-crack' | 'mason-seismic-wall' | 'mason-block-cores' | 'mason-bricks'
   | 'mason-is-height' | 'mason-is-load' | 'mason-free-wall'
@@ -7899,6 +7900,76 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'mason-outer-columns', title: 'Storey with new outside columns',
     labels: { A1: 'A_1', A4: 'A_4' },
     caption: 'Rods or ring beams join the columns across the building.',
+  },
+  'mechanical/J-1007': {
+    figure: 'mason-unit-mortar', title: 'Units and mortar make the masonry',
+    labels: { f1: 'f_1', f2: 'f_2', fm: 'f_m' },
+    caption: 'The masonry is weaker than its units and often stronger than its mortar.',
+  },
+  'mechanical/J-1206': {
+    figure: 'mason-grout-wall', title: 'Hollow block wall from above',
+    labels: { t: 't', d: 'δ', r: 'ρ' },
+    caption: 'Here one hole in three is filled with grout.',
+  },
+  'mechanical/J-1404': {
+    figure: 'mason-cavity-wall', title: 'Cavity wall in section',
+    labels: { h1: 'h_1', h2: 'h_2', c: 'c', H0: 'H_0' },
+    caption: 'Ties join the leaves; a shelf at the floor carries the outer one.',
+  },
+  'mechanical/J-2002': {
+    figure: 'mason-biaxial', title: 'Force off both axes',
+    labels: { b: 'b', h: 'h', eb: 'e_b', eh: 'e_h', N: 'N' },
+    caption: 'Section from above.',
+  },
+  'mechanical/J-2004': {
+    figure: 'mason-eccentric', title: 'Load on fresh masonry',
+    labels: { N: 'N', e: 'e', H0: 'H_0', h: 'h', b: 'b' },
+    caption: 'Slender masonry bends sideways most while the mortar is soft.',
+  },
+  'mechanical/J-2201': {
+    figure: 'mason-round-tank', title: 'Round tank and half of its ring',
+    labels: { H: 'H', D: 'D', h: 'h', Nt: 'N_t' },
+    caption: 'The water pushes the ring outward; the wall holds it by tension.',
+  },
+  'mechanical/J-3004': {
+    figure: 'mason-wall-beam', title: 'Wall on a supporting beam',
+    labels: { Q1: 'Q_1', Q2: 'Q_2', hw: 'h_w', hb: 'h_b', l0: 'l_0', bh: 'b_h', hh: 'h_h', a: 'a' },
+    caption: 'The wall of the first storey works together with the beam.',
+  },
+  'mechanical/J-3005': {
+    figure: 'mason-wall-arch', title: 'Arch in the wall, tie in the beam',
+    labels: { Q2: 'Q_2', Nb: 'N_bt', H0: 'H_0', l0: 'l_0', hw: 'h_w', hb: 'h_b' },
+    caption: 'The beam ties the ends of the arch together.',
+  },
+  'mechanical/J-3006': {
+    figure: 'mason-wall-beam-shear', title: 'Shear at the supports',
+    labels: { Q1: 'Q_1', Q2: 'Q_2', Vb: 'V_b', ln: 'l_n' },
+    caption: 'The shear is taken at the edges of the supports.',
+  },
+  'mechanical/J-3007': {
+    figure: 'mason-wall-beam-flange', title: 'Wall with its ring beam and cross wall',
+    labels: { Q2: 'Q_2', hw: 'h_w', ht: 'h_t', h: 'h', bf: 'b_f' },
+    caption: 'On the right the end of the wall from above.',
+  },
+  'mechanical/J-3201': {
+    figure: 'mason-mesh', title: 'Mesh in the bed joints',
+    labels: { N: 'N', h: 'h', sn: 's_n', a: 'a', bn: 'b_n' },
+    caption: 'On the right one mesh from above.',
+  },
+  'mechanical/J-3202': {
+    figure: 'mason-composite-brick', title: 'Brick section with reinforced faces',
+    labels: { b: 'b', h: 'h', bc: 'b_c', tc: 't_c', As: 'A_s\'' },
+    caption: 'A_s\' is the area of all bars together.',
+  },
+  'mechanical/J-3203': {
+    figure: 'mason-composite-brick', title: 'Brick section with reinforced faces',
+    labels: { b: 'b', h: 'h', bc: 'b_c', tc: 't_c', As: 'A_s\'' },
+    caption: 'A_s\' stands at the face near the force.',
+  },
+  'mechanical/J-3205': {
+    figure: 'mason-tie-eccentric', title: 'Tie column and eccentric load',
+    labels: { l: 'l', bc: 'b_c', h: 'h', e: 'e', N: 'N', As: 'A_s' },
+    caption: 'On the right the wall in section.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

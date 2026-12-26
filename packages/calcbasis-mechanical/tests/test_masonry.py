@@ -376,3 +376,65 @@ def test_pilaster_as_wide_as_the_wall_is_a_thicker_wall():
         masonry="fired_brick",
     )
     assert thick["equivalent_thickness"] == pytest.approx(3.5 * 360.0 / 12.0**0.5, rel=1e-12)
+
+
+def test_mean_strength_gives_the_printed_design_tables():
+    for unit, mortar, design in ((10, 10, 1.89), (15, 5, 1.83), (30, 15, 3.94), (20, 2.5, 1.84)):
+        out = _run("J-1007", masonry="brick", unit_strength=f"{unit} MPa", mortar_strength=f"{mortar} MPa")
+        assert out["design"] == pytest.approx(design, abs=0.015)
+
+
+def test_mesh_factor_follows_the_printed_table():
+    # Table D.0.2 for 0.3 % of steel: rows 4 to 16, columns e/h = 0, 0.05, 0.10, 0.15 and 0.17
+    table = {
+        4: (0.96, 0.87, 0.76, 0.65, 0.61),
+        8: (0.84, 0.74, 0.62, 0.53, 0.49),
+        12: (0.71, 0.60, 0.51, 0.43, 0.40),
+        16: (0.58, 0.49, 0.41, 0.35, 0.32),
+    }
+    diameter = math.sqrt(4.0 * 0.003 * 50.0 * 200.0 / (2.0 * math.pi))
+    for slender, row in table.items():
+        for relative, factor in zip((0.0, 0.05, 0.10, 0.15, 0.17), row, strict=True):
+            out = _run(
+                "J-3201",
+                force="1 kN",
+                eccentricity=f"{240 * relative} mm",
+                height="240 mm",
+                width="1000 mm",
+                effective_height=f"{0.24 * slender} m",
+                strength="1.69 MPa",
+                bar_diameter=f"{diameter} mm",
+                mesh_a="50 mm",
+                mesh_b="50 mm",
+                mesh_spacing="200 mm",
+            )
+            assert out["factor"] == pytest.approx(factor, abs=0.011), (slender, relative)
+
+
+def test_biaxial_compression_with_one_eccentricity_is_the_plain_check():
+    shared = dict(force="100 kN", width="490 mm", height="490 mm", effective_height="4.2 m", strength="1.5 MPa")
+    both = _run("J-2002", eccentricity_b="0 mm", eccentricity_h="80 mm", masonry="fired_brick", **shared)
+    one = _run("J-2001", eccentricity="80 mm", masonry="fired_brick", **shared)
+    assert both["capacity"] == pytest.approx(one["capacity"], rel=1e-12)
+
+
+def test_composite_section_obeys_the_second_equation_of_the_code():
+    # equation 8.2.4-2, moments about the far bars, was not used in the solution
+    out = _run(
+        "J-3203",
+        force="100 kN",
+        eccentricity="500 mm",
+        width="490 mm",
+        depth="620 mm",
+        face_thickness="120 mm",
+        face_width="250 mm",
+        strength="1.69 MPa",
+        effective_height="5 m",
+        near_bars="763 mm**2",
+        far_bars="763 mm**2",
+    )
+    x, useful = out["compressed_depth"], 585.0
+    masonry = 1.69 * (490.0 * x * (useful - x / 2.0) - 250.0 * 120.0 * (useful - 60.0))
+    concrete = 9.6 * 250.0 * 120.0 * (useful - 60.0)
+    arm = 500.0 + out["extra_eccentricity"] + 310.0 - 35.0
+    assert 1000.0 * out["capacity"] * arm == pytest.approx(masonry + concrete + 270.0 * 763.0 * 550.0, rel=1e-9)

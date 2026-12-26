@@ -1,0 +1,123 @@
+calculation: mechanical/J-1206
+cases:
+- id: J-1206-V1
+  title: Fully grouted wall of 190 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1; volume
+    of the holes
+  inputs:
+    area: 50 m**2
+    grouted_share: 1.0
+  expect:
+    no_warnings: true
+    results:
+      area_ratio:
+        value: 0.46
+        unit: '1'
+        rel_tol: 1.0e-06
+      per_area:
+        value: 0.0874
+        unit: m**3/m**2
+        rel_tol: 1.0e-06
+      net_grout:
+        value: 4.37
+        unit: m**3
+        rel_tol: 1.0e-06
+      grout:
+        value: 4.5885
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: J-1206-third
+  title: One hole in three filled, 240 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1; volume
+    of the holes
+  inputs:
+    area: 120 m**2
+    grouted_share: 0.34
+    thickness: 240 mm
+    void_ratio: 0.42
+    waste: 0.1
+  expect:
+    no_warnings: true
+    results:
+      area_ratio:
+        value: 0.1428
+        unit: '1'
+        rel_tol: 1.0e-06
+      per_area:
+        value: 0.034272
+        unit: m**3/m**2
+        rel_tol: 1.0e-06
+      net_grout:
+        value: 4.11264
+        unit: m**3
+        rel_tol: 1.0e-06
+      grout:
+        value: 4.523904
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: J-1206-few
+  title: Too few filled holes to count as grouted
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1; volume
+    of the holes
+  inputs:
+    area: 30 m**2
+    grouted_share: 0.2
+  expect:
+    warnings:
+    - few_holes
+    results:
+      area_ratio:
+        value: 0.092
+        unit: '1'
+        rel_tol: 1.0e-06
+      per_area:
+        value: 0.01748
+        unit: m**3/m**2
+        rel_tol: 1.0e-06
+      net_grout:
+        value: 0.5244
+        unit: m**3
+        rel_tol: 1.0e-06
+      grout:
+        value: 0.55062
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: J-1206-no-waste
+  title: No allowance
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1; volume
+    of the holes
+  inputs:
+    area: 10 m**2
+    grouted_share: 0.33
+    waste: 0.0
+  expect:
+    no_warnings: true
+    results:
+      area_ratio:
+        value: 0.1518
+        unit: '1'
+        rel_tol: 1.0e-06
+      per_area:
+        value: 0.028842
+        unit: m**3/m**2
+        rel_tol: 1.0e-06
+      net_grout:
+        value: 0.28842
+        unit: m**3
+        rel_tol: 1.0e-06
+      grout:
+        value: 0.28842
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: J-1206-share
+  title: More than all holes
+  kind: reject
+  source: ''
+  inputs:
+    area: 10 m**2
+    grouted_share: 1.2
+  expect_error: out_of_scope

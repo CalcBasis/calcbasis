@@ -674,6 +674,43 @@ def _strips(depth: float, layer: float, near: float, middle: float, x: float, ax
     return force, moment
 
 
+def eccentric_section(calc_id: str, section, bars, eccentricity: float, slenderness: float) -> dict:
+    """Section with equal faces under an eccentric force, GB 50003, 8.2.4 and 8.2.5, and GB 50702, 5.2.2.
+
+    section: depth, thickness of a face, and the resistance per mm of depth in the faces and between them, N/mm.
+    bars: force of the near bars in N, area and strength of the far bars, limit depth, distance from the edge.
+    """
+    depth, layer, line, middle = section
+    near, far, bar, limit, edge = bars
+    extra = slenderness**2 * depth / 2200.0 * (1.0 - 0.022 * slenderness)
+    axis, useful = depth / 2.0 - max(eccentricity, 0.05 * depth) - extra, depth - edge
+
+    def stress(x: float) -> float:
+        share = x / useful
+        return bar if share <= limit else max(-bar, min(bar, 650.0 - 800.0 * share))
+
+    def balance(x: float) -> float:
+        moment = _strips(depth, layer, line, middle, x, axis)[1]
+        return moment + near * (edge - axis) - stress(x) * far * (useful - axis)
+
+    low, high = max(axis, 0.0), depth
+    if balance(low) > 0.0 or balance(high) < 0.0:
+        raise scope_error(
+            calc_id, "the bars at the two faces are too unequal for the equations.", "Enter areas closer together."
+        )
+    for _ in range(100):
+        x = (low + high) / 2.0
+        low, high = (x, high) if balance(x) < 0.0 else (low, x)
+    # at the step of the bar stress the lower end is kept: full tension, the lower resistance
+    force = _strips(depth, layer, line, middle, low, axis)[0] + near - stress(low) * far
+    return {
+        "eccentric_resistance": force / 1000.0,
+        "compressed_depth": low,
+        "far_stress": stress(low),
+        "extra_eccentricity": extra,
+    }
+
+
 def layered_compression(calc_id: str, v, ctx, layer_strength: float, use, limits) -> dict:
     """Compression of old masonry with a new layer on both faces, GB 50702, 5.2 and 6.2.
 
@@ -704,38 +741,18 @@ def layered_compression(calc_id: str, v, ctx, layer_strength: float, use, limits
     }
     resistance = axial
     if v["eccentricity"] > 0.0:
-        extra = height**2 * depth / 2200.0 * (1.0 - 0.022 * height)
-        shift = max(v["eccentricity"], 0.05 * depth) + extra
-        axis, edge, useful = depth / 2.0 - shift, v["bar_distance"], depth - v["bar_distance"]
         line = use[2] * layer_strength * outer
         middle = v["strength"] * wide + (use[2] * layer_strength * 2.0 * layer if jacket else 0.0)
-
-        def stress(x: float) -> float:
-            share = x / useful
-            return bar if share <= limits[v["bar_grade"]] else max(-bar, min(bar, 650.0 - 800.0 * share))
-
-        def balance(x: float) -> float:
-            moment = _strips(depth, layer, line, middle, x, axis)[1]
-            return moment + use[3] * bar * near * (edge - axis) - stress(x) * far * (useful - axis)
-
-        low, high = max(axis, 0.0), depth
-        if balance(low) > 0.0 or balance(high) < 0.0:
-            raise scope_error(
-                calc_id, "the bars at the two faces are too unequal for the equations.", "Enter areas closer together."
-            )
-        for _ in range(100):
-            middle_x = (low + high) / 2.0
-            low, high = (middle_x, high) if balance(middle_x) < 0.0 else (low, middle_x)
-        # at the step of the bar stress the lower end is kept: full tension, the lower resistance
-        force = _strips(depth, layer, line, middle, low, axis)[0] + use[3] * bar * near - stress(low) * far
-        resistance = min(axial, force / 1000.0)
-        out |= {
-            "eccentric_resistance": force / 1000.0,
-            "compressed_depth": low,
-            "far_stress": stress(low),
-            "extra_eccentricity": extra,
-        }
-        if low < 2.0 * edge:
+        part = eccentric_section(
+            calc_id,
+            (depth, layer, line, middle),
+            (use[3] * bar * near, far, bar, limits[v["bar_grade"]], v["bar_distance"]),
+            v["eccentricity"],
+            height,
+        )
+        out |= part
+        resistance = min(axial, part["eccentric_resistance"])
+        if part["compressed_depth"] < 2.0 * v["bar_distance"]:
             ctx.warn("shallow", "The compressed depth is below 2·a: the bars there may not reach their strength.")
     if v["force"] > resistance * (1.0 + 1e-9):
         ctx.warn("overloaded", "The force is larger than the resistance.")
@@ -753,3 +770,72 @@ def with_new_shear(v, ctx, added: float, factor: float, cap: float | None = None
     if v["force"] > total * (1.0 + 1e-9):
         ctx.warn("overloaded", "The shear is larger than the resistance.")
     return {"utilization": v["force"] / total, "resistance": total, "added_resistance": gain, "gain": total / old}
+
+
+# ---- wall beams, mesh and composite brickwork ----
+COMPOSITE_LIMITS = {"HPB300": 0.47, "HRB335": 0.44, "HRB400": 0.36}  # limit depth, GB 50003, 8.2.5
+FACE_STRENGTH = {  # design compressive strength of the face in MPa, GB 50003, 8.2.3
+    "M7.5": 2.5,
+    "M10": 3.4,
+    "M15": 5.0,
+    **{k: CONCRETE[k][0] for k in ("C20", "C25", "C30", "C35", "C40")},
+}
+FACE = Param(
+    "face",
+    "Material of the faces: concrete C20 to C40, or cement mortar M7.5 to M15.",
+    kind="choice",
+    choices=tuple(FACE_STRENGTH),
+    default="C20",
+    default_reason="the grade that 8.2.6 names",
+)
+COMPOSITE_BARS = Param(
+    "bar_grade",
+    "Grade of the vertical bars.",
+    kind="choice",
+    choices=tuple(COMPOSITE_LIMITS),
+    default="HPB300",
+    default_reason="the grade that 8.2.6 prefers",
+)
+WALL_BEAM = Param(
+    "beam_type",
+    "simple: wall beam with one span. continuous: wall beam over several spans, or on a frame.",
+    kind="choice",
+    choices=("simple", "continuous"),
+)
+SELF_BEARING = Param(
+    "self_bearing",
+    "yes: the wall beam carries only its own wall. no: floors rest on the wall.",
+    kind="choice",
+    choices=("no", "yes"),
+    default="no",
+    default_reason="floors rest on the wall",
+)
+OWN_LOAD = not_negative(
+    "own_load", "Design line load on the top of the supporting beam (mechanical/J-3004).", "kN/m", "Q_1", required=False
+)
+TOP_LOAD = not_negative(
+    "top_load", "Design line load on the top of the wall beam (mechanical/J-3004).", "kN/m", "Q_2", required=False
+)
+
+
+def composite_shape(calc_id: str, v) -> tuple[float, float, float, float]:
+    """Width, total depth, width and thickness of each face of a composite section."""
+    width, depth, face, wide = v["width"], v["depth"], v["face_thickness"], v["face_width"] or v["width"]
+    if wide > width * (1.0 + 1e-9):
+        raise wrong(calc_id, "the faces are wider than the section.", "Enter at most the width of the section.")
+    if 2.0 * face >= depth:
+        raise wrong(calc_id, "the two faces are as deep as the section.", "Enter the total depth and one face.")
+    return width, depth, wide, face
+
+
+def face_rules(v, ctx) -> None:
+    if v["face"].startswith("M") and v["face_thickness"] > 45.0 * (1.0 + 1e-9):
+        ctx.warn("thick_mortar", "Mortar faces are 30 to 45 mm thick; above 45 mm the face should be concrete.")
+    if v["face"] == "M7.5":
+        ctx.warn("weak_mortar", "The mortar of the faces should reach at least M10.")
+
+
+def overloaded(v, ctx, resistance: float) -> float:
+    if v["force"] > resistance * (1.0 + 1e-9):
+        ctx.warn("overloaded", "The force is larger than the resistance.")
+    return v["force"] / resistance

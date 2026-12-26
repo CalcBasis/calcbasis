@@ -267,6 +267,82 @@ MASONRY_SYMBOLS = {
     "η_m": r"\eta_m",
     "H_0": r"H_0",
     "A_s": r"A_s",
+    "f_1": r"f_1",
+    "f_2": r"f_2",
+    "f_k": r"f_k",
+    "δ_f": r"\delta_f",
+    "γ_f": r"\gamma_f",
+    "V_o": r"V_o",
+    "V_g": r"V_g",
+    "v_g": r"v_g",
+    "h_1": r"h_1",
+    "h_2": r"h_2",
+    "h_l": r"h_l",
+    "e_b": r"e_b",
+    "e_h": r"e_h",
+    "e_ib": r"e_{ib}",
+    "e_ih": r"e_{ih}",
+    "β_max": r"\beta_{max}",
+    "γ_a": r"\gamma_a",
+    "γ_w": r"\gamma_w",
+    "γ_Q": r"\gamma_Q",
+    "N_t": r"N_t",
+    "h_min": r"h_{min}",
+    "l_n": r"l_n",
+    "l_c": r"l_c",
+    "h_b": r"h_b",
+    "h_w": r"h_w",
+    "H_t": r"H_t",
+    "b_h": r"b_h",
+    "h_h": r"h_h",
+    "g_b": r"g_b",
+    "g_w": r"g_w",
+    "q_f": r"q_f",
+    "q_u": r"q_u",
+    "F_u": r"F_u",
+    "q_s": r"q_s",
+    "l_0": r"l_0",
+    "Q_1": r"Q_1",
+    "Q_2": r"Q_2",
+    "q_c": r"q_c",
+    "h_w0": r"h_{w0}",
+    "r_w": r"r_w",
+    "r_b": r"r_b",
+    "n_f": r"n_f",
+    "M_1": r"M_1",
+    "M_2": r"M_2",
+    "M_1j": r"M_{1j}",
+    "M_2j": r"M_{2j}",
+    "M_b": r"M_b",
+    "N_bt": r"N_{bt}",
+    "M_bj": r"M_{bj}",
+    "e_0": r"e_0",
+    "α_M": r"\alpha_M",
+    "η_N": r"\eta_N",
+    "ψ_M": r"\psi_M",
+    "α_Mj": r"\alpha_{Mj}",
+    "V_1": r"V_1",
+    "V_2": r"V_2",
+    "V_b": r"V_b",
+    "β_v": r"\beta_v",
+    "V_1b": r"V_{1b}",
+    "V_2b": r"V_{2b}",
+    "h_t": r"h_t",
+    "Q_R": r"Q_R",
+    "u_V": r"u_V",
+    "u_Q": r"u_Q",
+    "ξ_1": r"\xi_1",
+    "ξ_2": r"\xi_2",
+    "b_n": r"b_n",
+    "s_n": r"s_n",
+    "f_n": r"f_n",
+    "φ_n": r"\varphi_n",
+    "φ_0n": r"\varphi_{0n}",
+    "ξ_b": r"\xi_b",
+    "η_s": r"\eta_s",
+    "r_m": r"r_m",
+    "N_u": r"N_u",
+    "f_y": r"f_y",
 }
 
 MASONRY = {
@@ -1338,6 +1414,249 @@ MASONRY = {
             r"\eta_c = 1 + \frac{\sum_{j=1}^{4} (\eta_j - 1) A_j}{A_0}",
             r"\text{up to M2.5: } \eta_1 = 1.3, \; \eta_2 = 1.2, \; \eta_3 = 1.1, \; \eta_4 = 1.2",
             r"\text{from M5: } \eta_1 = \eta_2 = \eta_4 = 1.1, \; \eta_3 = 1.0; \quad \text{class B: } \eta_4 = 1.0",
+        ],
+    },
+    "mechanical/J-1007": {
+        "group": "masonry-material",
+        "slug": "j-1007-mean-characteristic-design-strength",
+        "featured_case": "J-1007-V1",
+        "guidance": (
+            "Useful for old buildings, where the mortar was tested and lies between two grades. Enter the "
+            "measured strength of the mortar and the grade of the units; the result takes the place of "
+            "the table value."
+        ),
+        "formulas_latex": [
+            r"\text{compression: } f_m = k_1 f_1^{\alpha} (1 + 0.07 f_2) k_2",
+            r"k_1 = 0.78 \text{ (brick)}, \, 0.46 \text{ (block)}, \, 0.79 \text{ (dressed)}, \, 0.22 \text{ (rubble)}",
+            r"\alpha = 0.5, \; \text{blocks } 0.9",
+            r"k_2 = 1; \quad \text{bricks, dressed stone } 0.6 + 0.4 f_2 \; (f_2 < 1)",
+            r"k_2 = 0.4 + 0.24 f_2 \text{ (rubble, } f_2 < 2.5), \quad 0.8 \text{ (blocks, } f_2 = 0)",
+            r"\text{blocks: also} \times (1.1 - 0.01 f_2) \; (f_2 > 10), \; \times 0.95 \text{ (MU20)}",
+            r"\text{joints: } f_m = k \sqrt{f_2}",
+            r"f_k = f_m (1 - 1.645 \delta_f), \quad f = \frac{f_k}{\gamma_f}",
+        ],
+    },
+    "mechanical/J-1206": {
+        "group": "masonry-material",
+        "slug": "j-1206-grout-volume-block-wall",
+        "featured_case": "J-1206-V1",
+        "guidance": (
+            "With one filled hole in three enter 0.33. Divide the volume of the holes in the drawing of "
+            "the block by its outer volume for the void ratio. The strength that the grout brings is in "
+            "mechanical/J-1003."
+        ),
+        "formulas_latex": [
+            r"\alpha = \delta \rho",
+            r"v_g = \alpha t, \quad V_g = v_g A",
+            r"V_o = V_g (1 + w)",
+        ],
+    },
+    "mechanical/J-1404": {
+        "group": "masonry-buildings",
+        "slug": "j-1404-cavity-wall-effective-thickness",
+        "featured_case": "J-1404-V1",
+        "guidance": (
+            "The outer leaf helps against buckling but not in strength: use the effective thickness for "
+            "the height to thickness ratio, and the inner leaf alone in mechanical/J-2001."
+        ),
+        "formulas_latex": [
+            r"h_l = \sqrt{h_1^2 + h_2^2}",
+            r"\beta = \frac{H_0}{h_l}",
+            r"A = h_1 \cdot 1000\,\text{mm}",
+            r"s \le s_{max} = 9\,\text{m} \text{ (intensity 6)}, \; 6\,\text{m} \text{ (7)}, \; 3\,\text{m} \text{ (8, 9)}",
+        ],
+    },
+    "mechanical/J-2002": {
+        "group": "masonry-strength-checks",
+        "slug": "j-2002-biaxial-eccentric-compression",
+        "featured_case": "J-2002-V1",
+        "guidance": (
+            "Corner columns and columns with beams from two sides are the usual cases. Add up the moments "
+            "of each direction and divide by the total force for each eccentricity."
+        ),
+        "formulas_latex": [
+            r"N \le N_u = \varphi f b h",
+            r"\varphi = \frac{1}{1 + 12 \left[\left(\frac{e_b + e_{ib}}{b}\right)^2 + \left(\frac{e_h + e_{ih}}{h}\right)^2\right]}",
+            r"e_{ib} = \frac{b}{\sqrt{12}} \sqrt{\frac{1}{\varphi_0} - 1} \; \frac{e_b/b}{e_b/b + e_h/h}",
+            r"e_{ih} = \frac{h}{\sqrt{12}} \sqrt{\frac{1}{\varphi_0} - 1} \; \frac{e_h/h}{e_b/b + e_h/h}",
+            r"\varphi_0 = \frac{1}{1 + \alpha \beta^2}, \; 1 \text{ for } \beta \le 3, \quad \beta = \gamma_\beta \frac{H_0}{\min(b, h)}",
+            r"e_b \le 0.25 b, \quad e_h \le 0.25 h",
+        ],
+    },
+    "mechanical/J-2004": {
+        "group": "masonry-strength-checks",
+        "slug": "j-2004-fresh-masonry-construction-stage",
+        "featured_case": "J-2004-V1",
+        "guidance": (
+            "Fresh brickwork reaches about a third of its later strength, and slenderness hurts it far "
+            "more. If the check fails, wait some days before the next floor, or prop the floor beside the "
+            "wall."
+        ),
+        "formulas_latex": [
+            r"N \le N_u = \varphi f b h",
+            r"f = \gamma_a f_0, \quad f_0 \text{ for mortar without strength}",
+            r"\gamma_a = 1.1 \text{ (wall)}, \; 1.1 (A + 0.7) \text{ (column, } A = b h < 0.3\,\text{m}^2)",
+            r"\text{column of aligned blocks: } \gamma_a \text{ also} \times 0.7",
+            r"\varphi = \frac{1}{1 + 12 \left[\frac{e}{h} + \sqrt{\frac{1}{12} \left(\frac{1}{\varphi_0} - 1\right)}\right]^2}, \quad \varphi_0 = \frac{1}{1 + 0.009 (\gamma_\beta H_0/h)^2}",
+            r"\beta = \frac{H_0}{h} \le \beta_{max} = 14 \text{ (walls)}, \; 11 \text{ (columns)}",
+        ],
+    },
+    "mechanical/J-2201": {
+        "group": "masonry-strength-checks",
+        "slug": "j-2201-masonry-tank-hoop-tension",
+        "featured_case": "J-2201-V1",
+        "guidance": (
+            "Masonry carries very little tension: a wall of 370 mm with mortar M10 holds only a few "
+            "metres of water in a small tank. Larger tanks need steel rings or reinforced concrete."
+        ),
+        "formulas_latex": [
+            r"p = \gamma_Q \gamma_w H",
+            r"N_t = \frac{p D}{2} \le N_R = f_t h",
+            r"h_{min} = \frac{N_t}{f_t}, \quad H_{max} = \frac{2 f_t h}{\gamma_Q \gamma_w D}",
+        ],
+    },
+    "mechanical/J-3004": {
+        "group": "masonry-lintels",
+        "slug": "j-3004-wall-beam-layout-loads",
+        "featured_case": "J-3004-V1",
+        "guidance": (
+            "Start here for a wall over a shop or garage. A beam of a tenth to a seventh of the span is "
+            "usual. Then go on with moment and tension (mechanical/J-3005), shear of the beam "
+            "(mechanical/J-3006) and the wall itself (mechanical/J-3007)."
+        ),
+        "formulas_latex": [
+            r"l_0 = \min(1.1 l_n, l_c), \quad \text{on a frame } l_c",
+            r"h_{w0} = \min(h_w, l_0), \quad H_0 = h_{w0} + 0.5 h_b",
+            r"\text{floors on the wall: } Q_1 = g_b + q_f, \quad Q_2 = g_w H_t + q_u + \frac{F_u}{l_0}",
+            r"\text{own wall only: } Q_1 = 0, \quad Q_2 = g_b + g_w H_t",
+            r"q_c = g_b + q_s + g_w \min(H_t, l_0/3)",
+            r"H_t \le 18\,\text{m}; \quad l_0 \le 9\,\text{m, own wall only } 12\,\text{m}",
+            r"\frac{h_w}{l_0} \ge 0.4 \text{, own wall only } \frac{1}{3}; \quad \frac{h_b}{l_0} \ge \frac{1}{10} \text{, own wall only } \frac{1}{15}",
+            r"\frac{b_h}{l_0} \le 0.3 \text{, own wall only } 0.8",
+            r"h_h \le \frac{5 h_w}{6}, \; h_w - h_h \ge 0.4\,\text{m; own wall only } h_w - h_h \ge 0.5\,\text{m}",
+            r"a \ge 0.15 l_0 \text{ (edge; own wall only } 0.1 l_0), \; 0.07 l_0 \text{ (middle)}",
+        ],
+    },
+    "mechanical/J-3005": {
+        "group": "masonry-lintels",
+        "slug": "j-3005-wall-beam-moment-tension",
+        "featured_case": "J-3005-V1",
+        "guidance": (
+            "The wall takes most of the moment as an arch, and the beam becomes its tie: expect a small "
+            "moment and a large tension. A door near the support breaks the arch and can treble the "
+            "moment."
+        ),
+        "formulas_latex": [
+            r"M_b = M_1 + \alpha_M M_2, \quad N_{bt} = \eta_N \frac{M_2}{H_0}",
+            r"\text{simple: } \alpha_M = \psi_M \left(1.7 \frac{h_b}{l_0} - 0.03\right), \; \frac{h_b}{l_0} \le \frac{1}{6}",
+            r"\text{simple: } \psi_M = 4.5 - 10 \frac{a}{l_0}, \quad \eta_N = 0.44 + 2.1 \frac{h_w}{l_0}",
+            r"\text{continuous: } \alpha_M = \psi_M \left(2.7 \frac{h_b}{l_0} - 0.08\right), \; \frac{h_b}{l_0} \le \frac{1}{7}",
+            r"\text{continuous: } \psi_M = 3.8 - 8 \frac{a}{l_0}, \quad \eta_N = 0.8 + 2.6 \frac{h_w}{l_0}",
+            r"\text{no opening: } \psi_M = 1; \quad a \le 0.35 l_0, \; h_w \le l_0, \; \alpha_M \le 1",
+            r"\text{simple, own wall only: } \alpha_M \text{ and } \eta_N \times 0.8",
+            r"M_{bj} = M_{1j} + \alpha_{Mj} M_{2j}, \quad \alpha_{Mj} = 0.4, \; \text{with an opening } 0.75 - \frac{a}{l_0}",
+            r"H_0 = h_w + 0.5 h_b",
+        ],
+    },
+    "mechanical/J-3006": {
+        "group": "masonry-lintels",
+        "slug": "j-3006-wall-beam-shear-force",
+        "featured_case": "J-3006-V1",
+        "guidance": (
+            "Much more of the shear than of the moment stays in the beam, because the arch in the wall "
+            "ends close to the supports. Then design the stirrups with mechanical/R-2102."
+        ),
+        "formulas_latex": [
+            r"V_b = V_1 + \beta_v V_2",
+            r"\beta_v = 0.6 \text{ (edge)}, \; 0.7 \text{ (middle)}; \quad \text{with an opening } 0.7, \; 0.8",
+            r"\text{own wall only: } \beta_v = 0.45, \; \text{with an opening } 0.5",
+            r"\text{simple beam: } V_1 = \frac{Q_1 l_n}{2}, \quad V_2 = \frac{Q_2 l_n}{2}",
+        ],
+    },
+    "mechanical/J-3007": {
+        "group": "masonry-lintels",
+        "slug": "j-3007-wall-beam-wall-check",
+        "featured_case": "J-3007-V1",
+        "guidance": (
+            "Shear of the wall often governs. Tie columns at the supports settle both checks at once and "
+            "are usual in new buildings; a deeper ring beam also helps."
+        ),
+        "formulas_latex": [
+            r"V_2 \le V_R = \xi_1 \xi_2 \left(0.2 + \frac{h_b}{l_0} + \frac{h_t}{l_0}\right) f h h_w",
+            r"\xi_1 = 1 \text{ (one storey)}; \quad \text{else } 1.3 \; (b_f/h = 3) \text{ to } 1.5 \; (b_f/h \ge 7)",
+            r"\xi_2 = 1; \quad \text{with an opening } 0.9 \text{ (several storeys)}, \; 0.6 \text{ (one)}",
+            r"Q_2 \le Q_R = \xi f h, \quad \xi = 0.25 + 0.08 \frac{b_f}{h}",
+            r"\text{simple beam: } V_2 = \frac{Q_2 l_n}{2}",
+        ],
+    },
+    "mechanical/J-3201": {
+        "group": "masonry-reinforced",
+        "slug": "j-3201-mesh-reinforced-brick-compression",
+        "featured_case": "J-3201-V1",
+        "guidance": (
+            "The mesh keeps the bricks from splitting and can raise the strength by half or more in a "
+            "short column. It does nothing against buckling or bending. Keep the meshes close: one every "
+            "three to five courses."
+        ),
+        "formulas_latex": [
+            r"N \le N_u = \varphi_n f_n b h",
+            r"f_n = f + 2 \left(1 - \frac{2 e}{y}\right) \rho f_y, \quad y = \frac{h}{2}, \; f_y \le 320\,\text{MPa}",
+            r"\rho = \frac{(a + b_n) A_s}{a b_n s_n}, \quad A_s = \frac{\pi d^2}{4}",
+            r"\varphi_n = \frac{1}{1 + 12 \left[\frac{e}{h} + \sqrt{\frac{1}{12} \left(\frac{1}{\varphi_{0n}} - 1\right)}\right]^2}",
+            r"\varphi_{0n} = \frac{1}{1 + (0.0015 + 0.45 \rho) \beta^2}, \quad \beta = \gamma_\beta \frac{H_0}{h} \le 16",
+            r"\frac{e}{h} \le 0.17, \quad 0.1\,\% \le \rho \le 1\,\%",
+        ],
+    },
+    "mechanical/J-3202": {
+        "group": "masonry-reinforced",
+        "slug": "j-3202-composite-brick-axial-compression",
+        "featured_case": "J-3202-V1",
+        "guidance": (
+            "For a new column with faces from the start. When faces are added to an old column, use "
+            "mechanical/J-4401 or mechanical/J-4403, which reduce the strength of the new part."
+        ),
+        "formulas_latex": [
+            r"N \le N_u = \varphi_{com} (f A + f_c A_c + \eta_s f_y' A_s')",
+            r"A_c = 2 b_c t_c, \quad A = b h - A_c",
+            r"\eta_s = 1.0 \text{ (concrete)}, \; 0.9 \text{ (mortar)}",
+            r"\varphi_{com} \text{ from } \beta = \frac{H_0}{\min(b, h)} \text{ and } \rho = \frac{A_s'}{b h} \text{, Table 8.2.3}",
+        ],
+    },
+    "mechanical/J-3203": {
+        "group": "masonry-reinforced",
+        "slug": "j-3203-composite-brick-eccentric-compression",
+        "featured_case": "J-3203-V1",
+        "guidance": (
+            "The choice when the force lies more than 0.3·h off the axis, where plain masonry is not "
+            "allowed. Crane columns of brick are the classic case. Try equal bars on both faces first, "
+            "since wind and cranes push both ways."
+        ),
+        "formulas_latex": [
+            r"N \le N_u = f A' + f_c A_c' + \eta_s f_y' A_s' - \sigma_s A_s",
+            r"f S_N + f_c S_{cN} + \eta_s f_y' A_s' e_N' - \sigma_s A_s e_N = 0",
+            r"e_N = e + e_a + \frac{h}{2} - a, \quad e_N' = e + e_a - \left(\frac{h}{2} - a\right)",
+            r"e_a = \frac{\beta^2 h}{2200} (1 - 0.022 \beta), \quad \beta = \frac{H_0}{h}, \; e \ge 0.05 h",
+            r"\sigma_s = f_y \; (\xi = x/h_0 \le \xi_b), \quad \text{else } 650 - 800 \xi \text{ within } \pm f_y",
+            r"\xi_b = 0.47 \text{ (HPB300)}, \; 0.44 \text{ (HRB335)}, \; 0.36 \text{ (HRB400)}",
+            r"\eta_s = 1.0 \text{ (concrete)}, \; 0.9 \text{ (mortar)}",
+        ],
+    },
+    "mechanical/J-3205": {
+        "group": "masonry-reinforced",
+        "slug": "j-3205-tie-column-wall-eccentric",
+        "featured_case": "J-3205-V1",
+        "guidance": (
+            "Take the moment out of the plane from the beam that rests on the wall (mechanical/J-1304) or "
+            "from wind (mechanical/J-1303), and divide it by the force. More bars help only when the "
+            "eccentricity is large."
+        ),
+        "formulas_latex": [
+            r"\text{small, } \xi > \xi_b: \; N_e = [f (l - b_c) + f_c b_c] x + f_y A_s - \sigma_s A_s",
+            r"\sigma_s = 650 - 800 \xi \text{ within } \pm f_y, \quad \xi = x/h_0",
+            r"\text{large: } N_e = f (l - b_c) x - f_y A_s",
+            r"x \text{ from the moments about the force, with } e_N = e + e_a + \frac{h}{2} - a",
+            r"e_a = \frac{\beta^2 h}{2200} (1 - 0.022 \beta), \quad \beta = \frac{H_0}{h}, \; e \ge 0.05 h",
+            r"N \le N_u = \min(N_e, N_0), \quad N_0 \text{ as in J-3204}",
         ],
     },
 }
