@@ -1,0 +1,113 @@
+calculation: mechanical/X-6310
+cases:
+- id: X-6310-V1
+  title: Trichloroethylene from groundwater
+  kind: hand_calculation
+  source: '50·2·0.98 = 98 g/h in 2000 m³/h of air: 49 mg/m³ or 9.0 ppm by volume.'
+  inputs:
+    water_flow: 50 m**3/h
+    inlet_concentration: 2 mg/L
+    removal: 0.98
+    air_flow: 2000 m**3/h
+    molar_mass: 131.39 g/mol
+    temperature: 15 degC
+    operating_hours: 8000 h
+    treatment: 0.9
+    concentration_limit: 20 mg/m**3
+    emission_limit: 0.05 kg/h
+  expect:
+    no_warnings: true
+    results:
+      air_ratio:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stripped:
+        value: 0.098
+        unit: kg/h
+        rel_tol: 1.0e-06
+      concentration:
+        value: 49.0
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      volume_fraction:
+        value: 8.81799735e-06
+        unit: '1'
+        rel_tol: 1.0e-06
+      stack_concentration:
+        value: 4.9
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      emission:
+        value: 0.0098
+        unit: kg/h
+        rel_tol: 1.0e-06
+      emission_per_year:
+        value: 0.0784
+        unit: t
+        rel_tol: 1.0e-06
+      needed_treatment:
+        value: 0.591836735
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6310-V2
+  title: Mass flow decides
+  kind: hand_calculation
+  source: 1 − 0.02/0.098 = 0.796 is more than 1 − 20/49 = 0.592.
+  inputs:
+    water_flow: 50 m**3/h
+    inlet_concentration: 2 mg/L
+    removal: 0.98
+    air_flow: 2000 m**3/h
+    molar_mass: 131.39 g/mol
+    temperature: 15 degC
+    treatment: 0.8
+    concentration_limit: 20 mg/m**3
+    emission_limit: 0.02 kg/h
+  expect:
+    no_warnings: true
+    results:
+      needed_treatment:
+        value: 0.795918367
+        unit: '1'
+        rel_tol: 1.0e-06
+      emission:
+        value: 0.0196
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: X-6310-B1
+  title: Limit is not kept
+  kind: boundary
+  source: Without treatment 49 mg/m³ leave where 20 are allowed.
+  inputs:
+    water_flow: 50 m**3/h
+    inlet_concentration: 2 mg/L
+    removal: 0.98
+    air_flow: 2000 m**3/h
+    molar_mass: 131.39 g/mol
+    temperature: 15 degC
+    concentration_limit: 20 mg/m**3
+  expect:
+    warnings:
+    - above_limit
+    results:
+      stack_concentration:
+        value: 49.0
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      needed_treatment:
+        value: 0.591836735
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6310-R1
+  title: Hardly any air
+  kind: reject
+  source: The gas would hold more than it can.
+  inputs:
+    water_flow: 50 m**3/h
+    inlet_concentration: 5000 mg/L
+    removal: 0.98
+    air_flow: 5 m**3/h
+    molar_mass: 131.39 g/mol
+    temperature: 15 degC
+  expect_error: out_of_scope

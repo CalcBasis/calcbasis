@@ -1,0 +1,117 @@
+calculation: mechanical/X-6106
+cases:
+- id: X-6106-V1
+  title: Tower for a million cubic metres per hour
+  kind: hand_calculation
+  source: A = 277.78/3.5 = 79.37 m², V_L = 12,000 m³/h, V_1 = 1000 m³, V_2 = 13,000·15/(0.15·1090) = 1192.7 m³.
+  inputs:
+    gas_flow: 1000000 m**3/h
+    gas_velocity: 3.5 m/s
+    liquid_ratio: 12 L/m**3
+    spray_height: 12 m
+    liquid_time: 5 min
+    tank_diameter: 13000 mm
+    solids_flow: 13000 kg/h
+    solids_time: 15 h
+    solids_share: 0.15
+    slurry_density: 1090 kg/m**3
+    pumps: 4
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 79.3650794
+        unit: m**2
+        rel_tol: 1.0e-06
+      diameter:
+        value: 10052.4006
+        unit: mm
+        rel_tol: 1.0e-06
+      circulation:
+        value: 12000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pump_flow:
+        value: 3000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      spray_density:
+        value: 151.2
+        unit: m/h
+        rel_tol: 1.0e-06
+      contact_time:
+        value: 3.42857143
+        unit: s
+        rel_tol: 1.0e-06
+      liquid_volume:
+        value: 1000.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      solids_volume:
+        value: 1192.66055
+        unit: m**3
+        rel_tol: 1.0e-06
+      tank_volume:
+        value: 1192.66055
+        unit: m**3
+        rel_tol: 1.0e-06
+      tank_level:
+        value: 8.98545903
+        unit: m
+        rel_tol: 1.0e-06
+- id: X-6106-V2
+  title: Tank as wide as the tower
+  kind: hand_calculation
+  source: 'The level is the volume over the cross-section: 1000/79.37 = 12.6 m.'
+  inputs:
+    gas_flow: 1000000 m**3/h
+    gas_velocity: 3.5 m/s
+    liquid_ratio: 12 L/m**3
+    spray_height: 12 m
+    liquid_time: 5 min
+  expect:
+    no_warnings: true
+    results:
+      tank_volume:
+        value: 1000.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      tank_level:
+        value: 12.6
+        unit: m
+        rel_tol: 1.0e-06
+      pump_flow:
+        value: 12000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: X-6106-B1
+  title: Narrow tank
+  kind: boundary
+  source: 8 m wide and 19.9 m high is fine; at 6 m the slurry would stand 35 m high.
+  inputs:
+    gas_flow: 1000000 m**3/h
+    gas_velocity: 3.5 m/s
+    liquid_ratio: 12 L/m**3
+    spray_height: 12 m
+    liquid_time: 5 min
+    tank_diameter: 6000 mm
+  expect:
+    warnings:
+    - tall_tank
+    results:
+      tank_level:
+        value: 35.3677651
+        unit: m
+        rel_tol: 1.0e-06
+- id: X-6106-R1
+  title: Solids without their time
+  kind: reject
+  source: All four values are needed.
+  inputs:
+    gas_flow: 1000000 m**3/h
+    gas_velocity: 3.5 m/s
+    liquid_ratio: 12 L/m**3
+    spray_height: 12 m
+    liquid_time: 5 min
+    solids_flow: 13000 kg/h
+  expect_error: missing_input

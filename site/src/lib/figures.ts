@@ -60,6 +60,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'murphree-steps' | 'tangent-pinch' | 'packing-loads' | 'scrubber-loop'
   | 'column-streams' | 'condenser-reflux' | 'column-orders' | 'batch-cycle' | 'pressure-profile' | 'absorber-lines' | 'bubble-shift' | 'loss-over-load' | 'stefan-tube' | 'cubic-isotherm' | 'equilibrium-curve' | 'towards-critical'
   | 'equilibrium-drum' | 'feed-lines' | 'column-flows' | 'batch-still' | 'short-path' | 'downcomer-gap' | 'tray-samples' | 'recycle-absorber' | 'vent-cooler' | 'lean-rich-profile' | 'quench-tower' | 'heat-pump-column'
   | 'vapor-curve' | 'azeotrope-lens' | 'boiling-lens' | 'gas-over-water' | 'live-steam-column' | 'pressure-swing' | 'solvent-swap' | 'steam-still' | 'sieve-pattern' | 'tray-plan' | 'nozzle-cones' | 'absorber-stripper' | 'two-films' | 'separation-work'
@@ -12863,6 +12864,61 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'loss-over-load', title: 'Pressure loss over load',
     labels: { F0: 'F_0', dp0: 'Δ p_0', F1: 'F_1', dp1: 'Δ p_1', dpe: 'Δ p_e' },
     caption: 'A blocked column lies above the clean curve at every load. Near flooding the loss shoots up.',
+  },
+  'mechanical/X-2008': {
+    figure: 'murphree-steps', title: 'Real trays in the x-y diagram',
+    labels: { xD: 'x_D', xF: 'x_F', xW: 'x_W', E: 'E_1' },
+    caption: 'A tray only reaches the dashed curve, so there are more steps than with ideal trays. The last step is the reboiler.',
+  },
+  'mechanical/X-2010': {
+    figure: 'tangent-pinch', title: 'Line that touches the curve',
+    labels: { xD: 'x_D', xF: 'x_F', xp: 'x_p', yp: 'y_p' },
+    caption: 'The upper line touches the inflected curve before it meets it at the feed. There the stages crowd together.',
+  },
+  'mechanical/X-4001': {
+    figure: 'packed-tower', title: 'Packing with its liquid',
+    labels: { D: 'D', H: 'Z', B: 'u_L' },
+    caption: 'The liquid on the packing takes free volume from the gas.',
+  },
+  'mechanical/X-4002': {
+    figure: 'packing-loads', title: 'Pressure loss over gas velocity',
+    labels: { uS: 'u_S', uF: 'u_F' },
+    caption: 'From the loading point on the gas holds the liquid back. At flooding it no longer runs down.',
+  },
+  'mechanical/X-4003': {
+    figure: 'packed-tower', title: 'Packed column',
+    labels: { D: 'D', H: 'Z', ug: 'u_V', dp: 'p_b' },
+    caption: 'The liquid narrows the way of the gas, and near the wall the packing is looser.',
+  },
+  'mechanical/X-4011': {
+    figure: 'packing-loads', title: 'Room up to flooding',
+    labels: { uF: 'u_F' },
+    caption: 'The load can rise until the gas comes too close to flooding and fall until the packing is no longer wet.',
+  },
+  'mechanical/X-4102': {
+    figure: 'packed-tower', title: 'Transfer in a packing',
+    labels: { D: 'D', H: 'Z', ug: 'm_V', B: 'm_L' },
+    caption: 'The height of the packing is the height of one transfer unit times their number.',
+  },
+  'mechanical/X-6101': {
+    figure: 'scrubber-loop', title: 'Scrubber with its loop',
+    labels: { G: 'G', A: 'm_L', F: 'm_F', W: 'm_W' },
+    caption: 'Fresh water replaces what evaporates and what carries the salt out.',
+  },
+  'mechanical/X-6103': {
+    figure: 'scrubber-loop', title: 'Limestone scrubber',
+    labels: { G: 'm_1', A: 'm_K', F: 'm_F', W: 'm_P' },
+    caption: 'The gypsum grows in the tank and is filtered from the stream that leaves.',
+  },
+  'mechanical/X-6106': {
+    figure: 'scrubber-loop', title: 'Spray tower and tank',
+    labels: { G: 'V_G', L: 'V_L', D: 'D', V: 'V_T' },
+    caption: 'The tank must hold the slurry long enough for the crystals to grow.',
+  },
+  'mechanical/X-6310': {
+    figure: 'packed-tower', title: 'Water stripped with air',
+    labels: { ug: 'Q_G', B: 'Q_W', Z2: 'c_1' },
+    caption: 'What the water loses leaves with the air at the top.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',
