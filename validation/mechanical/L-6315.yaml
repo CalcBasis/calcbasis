@@ -1,0 +1,186 @@
+calculation: mechanical/L-6315
+cases:
+- id: L-6315-V1
+  title: Certified for the roof, 2021 IBC
+  kind: hand_calculation
+  source: 'ICC-ES AC156 6.5.2: 1.5·(1 + 2) = 4.5, limited to min(2.4, 3.2); A_RIG-H = 0.4·4.5; vertical 2/3·1.5 = 1.0 and
+    0.4.'
+  inputs:
+    sds: 1.5
+  expect:
+    warnings:
+    - flexible_limited
+    results:
+      flexible_horizontal:
+        value: 2.4
+        unit: '1'
+        rel_tol: 2.0e-06
+      rigid_horizontal:
+        value: 1.8
+        unit: '1'
+        rel_tol: 2.0e-06
+      flexible_vertical:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      rigid_vertical:
+        value: 0.4
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6315-V2
+  title: Certified for grade level, 2021 IBC
+  kind: hand_calculation
+  source: ICC-ES AC156 6.5.2 with z/h = 0.
+  inputs:
+    sds: 2.0
+    height_ratio: 0.0
+  expect:
+    warnings: []
+    results:
+      flexible_horizontal:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      rigid_horizontal:
+        value: 0.8
+        unit: '1'
+        rel_tol: 2.0e-06
+      flexible_vertical:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 2.0e-06
+      rigid_vertical:
+        value: 0.533333333
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6315-V3
+  title: Roof level, 2024 IBC, unknown building
+  kind: hand_calculation
+  source: 'ICC-ES AC156 6.5.1: H_f = 3.5, R_μ = 1.3; 1.5·2.6923 = 4.038, limited to max(2.4, 3.2).'
+  inputs:
+    sds: 1.5
+    code: ibc_2024
+  expect:
+    warnings:
+    - draft_text
+    - flexible_limited
+    results:
+      height_factor:
+        value: 3.5
+        unit: '1'
+        rel_tol: 2.0e-06
+      ductility_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 2.0e-06
+      flexible_horizontal:
+        value: 3.2
+        unit: '1'
+        rel_tol: 2.0e-06
+      rigid_horizontal:
+        value: 1.61538462
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6315-V4
+  title: Mid height, 2024 IBC, unknown building
+  kind: hand_calculation
+  source: 'ICC-ES AC156 6.5.1: H_f = 2.25: 1.0·2.25/1.3 = 1.731.'
+  inputs:
+    sds: 1.0
+    code: ibc_2024
+    height_ratio: 0.5
+  expect:
+    warnings:
+    - draft_text
+    results:
+      flexible_horizontal:
+        value: 1.73076923
+        unit: '1'
+        rel_tol: 2.0e-06
+      rigid_horizontal:
+        value: 0.692307692
+        unit: '1'
+        rel_tol: 2.0e-06
+      flexible_vertical:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6315-V5
+  title: Known building, 2024 IBC
+  kind: hand_calculation
+  source: 'ICC-ES AC156 6.5.1: H_f = 2.0, R_μ = 1.6.'
+  inputs:
+    sds: 1.2
+    code: ibc_2024
+    height_factor: 2.0
+    ductility_factor: 1.6
+  expect:
+    warnings:
+    - draft_text
+    results:
+      amplification:
+        value: 1.25
+        unit: '1'
+        rel_tol: 2.0e-06
+      flexible_horizontal:
+        value: 1.5
+        unit: '1'
+        rel_tol: 2.0e-06
+      rigid_horizontal:
+        value: 0.6
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6315-B1
+  title: The limit is met exactly
+  kind: boundary
+  source: 'ICC-ES AC156 6.5.2: 1 + 2·0.3 = 1.6.'
+  inputs:
+    sds: 1.0
+    height_ratio: 0.3
+  expect:
+    warnings: []
+    results:
+      flexible_horizontal:
+        value: 1.6
+        unit: '1'
+        rel_tol: 2.0e-06
+      rigid_horizontal:
+        value: 0.64
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6315-B2
+  title: At grade, 2024 IBC
+  kind: boundary
+  source: 'ICC-ES AC156 6.5.1: H_f = 1.0 and R_μ = 1.0 at or below grade.'
+  inputs:
+    sds: 1.0
+    height_ratio: 0.0
+    code: ibc_2024
+  expect:
+    warnings:
+    - draft_text
+    results:
+      flexible_horizontal:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      ductility_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6315-R1
+  title: New factors with the old code
+  kind: reject
+  source: ICC-ES AC156 6.5.2 has no H_f.
+  inputs:
+    sds: 1.0
+    height_factor: 2.0
+  expect_error: conflicting_inputs
+- id: L-6315-R2
+  title: Point above the roof
+  kind: reject
+  source: ICC-ES AC156 z/h is at most 1.
+  inputs:
+    sds: 1.0
+    height_ratio: 1.2
+  expect_error: out_of_scope
