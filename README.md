@@ -89,7 +89,6 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 ## What it covers
 
 Twenty-two areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
-Twenty-two areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -636,7 +635,6 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 
 <details>
 <summary><b>🗼 Distillation and absorption</b> · 22 open, more being added</summary>
-<summary><b>⚗️ Chemical reactors</b> · 29 open, more being added</summary>
 
 <br>
 
@@ -655,6 +653,16 @@ distillation. Absorption: the loop of absorber and stripper, forms of the mass t
 from a column test, the Hatta number and the enhancement factor. Amine circulation and reboiler duty, air stripping of
 water, the least work of a separation and tests at total reflux. Tray and packing hydraulics are listed under process
 vessel sizing.
+
+</details>
+
+<details>
+<summary><b>⚗️ Chemical reactors</b> · 29 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
 | [Stoichiometry of reactors](https://calcbasis.com/calculations/mechanical/reaction-stoichiometry/) | 6 |
 | [Reaction rates and space velocity](https://calcbasis.com/calculations/mechanical/reaction-kinetics/) | 5 |
 | [Ideal reactors](https://calcbasis.com/calculations/mechanical/ideal-reactors/) | 11 |
