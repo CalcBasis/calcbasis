@@ -317921,7 +317921,7 @@ Related: `mechanical/Z-1102`, `mechanical/Z-2006`, `mechanical/M-6313`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 
 ## mechanical/Z-1102
 
@@ -317979,7 +317979,7 @@ Related: `mechanical/Z-1101`, `mechanical/Z-2006`, `mechanical/Z-2007`
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 
 ## mechanical/Z-2001
 
@@ -318042,7 +318042,7 @@ Related: `mechanical/Z-2006`, `mechanical/Z-2007`, `mechanical/Z-1101`
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 
 ## mechanical/Z-2006
 
@@ -318109,7 +318109,7 @@ Related: `mechanical/Z-2001`, `mechanical/Z-2007`, `mechanical/Z-2008`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 
 ## mechanical/Z-2007
 
@@ -318174,7 +318174,7 @@ Related: `mechanical/Z-2006`, `mechanical/Z-2008`, `mechanical/Z-2001`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 
 ## mechanical/Z-2008
 
@@ -318227,7 +318227,7 @@ Related: `mechanical/Z-2006`, `mechanical/Z-2007`, `mechanical/Z-4401`
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 
 ## mechanical/Z-2101
 
@@ -318300,7 +318300,7 @@ Related: `mechanical/Z-2104`, `mechanical/Z-2106`, `mechanical/Z-2108`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 
 ## mechanical/Z-2104
 
@@ -318362,7 +318362,7 @@ Related: `mechanical/Z-2101`, `mechanical/Z-2106`, `mechanical/Z-2108`
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 
 ## mechanical/Z-2106
 
@@ -318428,7 +318428,7 @@ Related: `mechanical/Z-2101`, `mechanical/Z-2201`, `mechanical/Z-3001`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 
 ## mechanical/Z-2108
 
@@ -318506,7 +318506,7 @@ Related: `mechanical/Z-2101`, `mechanical/Z-2104`, `mechanical/Z-2106`
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 
 ## mechanical/Z-2201
 
@@ -318573,7 +318573,7 @@ Related: `mechanical/Z-2101`, `mechanical/Z-2106`, `mechanical/Z-3001`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 
 ## mechanical/Z-3001
 
@@ -318644,7 +318644,7 @@ Related: `mechanical/Z-2101`, `mechanical/Z-2201`, `mechanical/Z-2106`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 
 ## mechanical/Z-4401
 
@@ -318711,7 +318711,7 @@ Related: `mechanical/Z-2006`, `mechanical/Z-2001`, `mechanical/Z-2008`
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 
 ## Changes and errata
 
