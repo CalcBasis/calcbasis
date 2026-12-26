@@ -154,6 +154,42 @@ cases:
         value: 60.0
         unit: kN*m
         rel_tol: 1.0e-06
+- id: L-1218-V6
+  title: Short end spans, permanent load relieves the end span
+  kind: hand_calculation
+  source: >-
+    Spans 3, 9, 3; q = 1.5 x 10 on spans 1 and 3. Factor 1.35: w = 28.5, 13.5; 33 M = −(28.5 x 27 + 13.5 x 729)/4,
+    M = −80.3864; x0 = 1.5 − 80.3864/85.5 = 0.55981; span 1 = 28.5 x0²/2 = 4.4658. Factor 1.0: w = 25, 10;
+    M = −60.3409, x0 = 0.69545, span 1 = 25 x0²/2 = 6.0457, which is larger, so the warning must appear.
+  inputs:
+    spans:
+    - length:
+        value: 3
+        unit: m
+    - length:
+        value: 9
+        unit: m
+    - length:
+        value: 3
+        unit: m
+    dead_load:
+      value: 10
+      unit: kN/m
+    imposed_load:
+      value: 10
+      unit: kN/m
+    gamma_g: 1.35
+    gamma_q: 1.5
+    target_span: 1
+  expect:
+    warnings:
+    - span_pattern
+    - permanent_load_relieves
+    results:
+      span_moment:
+        value: 4.4658
+        unit: kN*m
+        rel_tol: 1.0e-04
 - id: L-1218-B1
   title: 'Single span: pattern equals full load'
   kind: boundary

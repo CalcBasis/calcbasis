@@ -73,6 +73,24 @@ def _loaded(pattern) -> str:
     return ", ".join(str(i + 1) for i, p in enumerate(pattern) if p) or "none"
 
 
+def _relieved(spans: list[float], v, q: float, sag, hog) -> list[str]:
+    """Reported moments that are larger with γ_G = 1.0 than with the factor given: the permanent load relieves them."""
+    n = len(spans)
+    sag_low, hog_low = envelope(spans, v["dead_load"], q)
+    pairs = [("the largest span moment", max(s for s, _ in sag), max(s for s, _ in sag_low))]
+    if n > 1:
+        pairs.append(
+            ("the largest support moment", -min(h for h, _ in hog[1:n]), -min(h for h, _ in hog_low[1:n]))
+        )  # fmt: skip
+    if v["target_span"] is not None:
+        j = int(v["target_span"])
+        pairs.append((f"the moment in span {j}", sag[j - 1][0], sag_low[j - 1][0]))
+    if v["target_support"] is not None:
+        i = int(v["target_support"])
+        pairs.append((f"the moment at support {i}", -hog[i][0], -hog_low[i][0]))
+    return [f"{name} is {low:.4g} kN·m" for name, high, low in pairs if low > high + 1e-9 * max(1.0, abs(low))]
+
+
 def _formula(v, ctx):
     spans = [r["length"] for r in v["spans"]]
     n = len(spans)
@@ -103,6 +121,12 @@ def _formula(v, ctx):
         out["support_moment_all_loaded"] = -full[i]
         if q > 0.0:
             ctx.warn("support_pattern", f"Largest hogging at support {i}: imposed load on spans {_loaded(pat)}.")
+    if v["gamma_g"] > 1.0:
+        relieved = _relieved(spans, v, q, sag, hog)
+        if relieved:
+            ctx.warn("permanent_load_relieves", f"With γ_G = 1.0, {' and '.join(relieved)}, more than with the "
+                     f"γ_G = {v['gamma_g']:g} given. The permanent load relieves here: run again with the factor "
+                     "for a favourable permanent load and use the larger moment.")  # fmt: skip
     return out
 
 
@@ -110,7 +134,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Pattern loading of imposed load on continuous beams",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Places the imposed load as a free action on the most unfavourable spans of a continuous beam (EN "
             "1991-1-1 6.2.1(1)P): every on/off pattern of up to 8 spans is solved with the three-moment equation "
@@ -200,7 +224,12 @@ register(
             "w_j = γ_G g + γ_Q q p_j, p_j ∈ {0, 1}; envelope over all 2^n patterns",
         ),
         assumptions=("Pinned end supports, no settlement, constant EI, uniform load over whole spans.",),
-        limitations=(f"At most {MAX_SPANS} spans; cantilevers and fixed ends are not covered.",),
+        limitations=(
+            f"At most {MAX_SPANS} spans; cantilevers and fixed ends are not covered.",
+            "One factor γ_G acts on the permanent load of every span. Where the permanent load relieves a moment, as "
+            "it can in a short span beside a long one, a second run with the favourable factor (often 1.0) governs; "
+            "a warning says so. Hogging within a span is not reported.",
+        ),
         sources=(
             en1991_1_1(
                 "6.2.1(1)P, (2), (3)P; 6.2.2(1)",

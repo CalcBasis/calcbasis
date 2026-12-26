@@ -17398,6 +17398,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-1218": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 483},
+        {"version": "1.0.1", "date": "2026-12-26", "kind": "change", "summary": "Warns when a reported moment is larger with a permanent load factor of 1.0 than with the factor given, and says in the limitations that one factor acts on every span.", "reason": "In a short span beside a long one the permanent load relieves the span moment. With the unfavourable factor alone the result was too small for design, and nothing said so. Noted by an outside test of the hosted service.", "effect_on_results": "None. Only the warning is new.", "pr": 668},
     ],
     "mechanical/L-1219": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 504},

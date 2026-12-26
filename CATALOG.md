@@ -3102,7 +3102,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/L-1215`](#mechanicall-1215) | Forklift axle loads, classes FL1 to FL6 (EN 1991-1-1) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/L-1216`](#mechanicall-1216) | Rooftop helipad load (GB 55001) | `open` | available | 1.0.0 | 4 |
 | [`mechanical/L-1217`](#mechanicall-1217) | Dynamic factor on live loads (GB 55001, GB 50009) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/L-1218`](#mechanicall-1218) | Pattern loading of imposed load on continuous beams | `open` | available | 1.0.0 | 8 |
+| [`mechanical/L-1218`](#mechanicall-1218) | Pattern loading of imposed load on continuous beams | `open` | available | 1.0.1 | 9 |
 | [`mechanical/L-1219`](#mechanicall-1219) | Live load of petrochemical floors and platforms with reduction (GB 51006) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/L-1221`](#mechanicall-1221) | Live load reduction by tributary area (NBC Canada 2025) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/L-1301`](#mechanicall-1301) | Active earth pressure on retaining walls (GB 50007) | `open` | available | 1.0.0 | 8 |
@@ -206746,7 +206746,7 @@ Related: `mechanical/L-1216`
 
 **Pattern loading of imposed load on continuous beams**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Places the imposed load as a free action on the most unfavourable spans of a continuous beam (EN 1991-1-1 6.2.1(1)P): every on/off pattern of up to 8 spans is solved with the three-moment equation to give the largest span and support moments, the governing pattern, and the all-spans-loaded value for comparison.
 
@@ -206787,17 +206787,19 @@ When to use: Use this to find which spans of a continuous beam to load with impo
 **Limitations**
 
 - At most 8 spans; cantilevers and fixed ends are not covered.
+- One factor γ_G acts on the permanent load of every span. Where the permanent load relieves a moment, as it can in a short span beside a long one, a second run with the favourable factor (often 1.0) governs; a warning says so. Hogging within a span is not reported.
 
 **Methods and sources**
 
 - EN 1991-1-1:2002 (incorporating corrigenda), Actions on structures — densities, self-weight, imposed loads for buildings (CEN). Status: method_cited. Imposed load is a free action at the most unfavourable part of the influence area; the concentrated load is checked separately; for columns and walls, at all unfavourable locations. The three-moment equation (Clapeyron) is standard structural analysis, derived here, not quoted from the standard. Recommended values (underlined in the standard); a National Annex may set others.
 
-**Verification**: 8 cases (1 boundary, 3 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/L-1218.yaml`](validation/mechanical/L-1218.yaml).
+**Verification**: 9 cases (1 boundary, 4 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/L-1218.yaml`](validation/mechanical/L-1218.yaml).
 
 Related: `mechanical/L-1107`, `mechanical/L-1206`
 
 **History**
 
+- 2026-12-26 · 1.0.1 · change · Warns when a reported moment is larger with a permanent load factor of 1.0 than with the factor given, and says in the limitations that one factor acts on every span. ([#668](https://github.com/CalcBasis/calcbasis/pull/668))
 - 2026-12-22 · 1.0.0 · added · First release. ([#483](https://github.com/CalcBasis/calcbasis/pull/483))
 
 ## mechanical/L-1219
