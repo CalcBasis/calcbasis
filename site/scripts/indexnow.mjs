@@ -23,15 +23,15 @@ export function parseSitemap(xml) {
   return pages;
 }
 
-// Pages with a lastmod of their own: calculations and notes. The home page, the lists and the changelog take the newest
-// date of all calculations, so they look changed at every deploy, many times a day.
+// Pages with content of their own: calculations and notes. The home page, the lists and the changelog take the newest
+// date of what they list, so they look changed at almost every deploy.
 const hasOwnDate = (url) => /^\/(calculations\/[^/]+|notes)\/[^/]+\/$/.test(new URL(url).pathname);
 
-/** The pages to send: added, removed, or with a new date of their own. */
+/** The pages to send: added, removed, or with a newer date of their own. An earlier date is a corrected date, not a change. */
 export function changedPages(before, after) {
   const added = Object.keys(after).filter((u) => !(u in before));
   const removed = Object.keys(before).filter((u) => !(u in after));
-  const updated = Object.keys(after).filter((u) => u in before && hasOwnDate(u) && Date.parse(after[u]) !== Date.parse(before[u]));
+  const updated = Object.keys(after).filter((u) => u in before && hasOwnDate(u) && !(Date.parse(after[u]) <= Date.parse(before[u])));
   return { added, updated, removed };
 }
 

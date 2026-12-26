@@ -28,7 +28,7 @@ list of strings and is now a list of objects.
 | `group` | Key into `groups`. |
 | `slug` | URL name: the lowercase id plus two to four English words, for example `b-02-long-torque-preload`. A slug never changes once published. |
 | `guidance` | Two to four hand-written sentences: when to use this calculation and when a neighbouring one fits better. |
-| `updated` | When the calculation last changed, ISO 8601 in UTC. See below. |
+| `updated` | Date of the newest entry in `changes`, `YYYY-MM-DD` (UTC). See below. |
 | `changes` | The calculation's change history, newest first. See below. Closed-source entries may have an empty list. |
 
 ## Available calculations also have
@@ -70,14 +70,12 @@ summaries, notes) is not part of the fingerprint.
 
 ## The `updated` date
 
-`updated` is the time of the last git commit that touched the calculation's source file or its
-verification case file, whichever is later. For closed-source entries it is the last change of the
-file that lists them. If a file has uncommitted changes when the catalog is generated, the time of
-generation is used.
+`updated` is the date of the newest entry in `changes`, so it moves only when a change to the calculation
+is recorded. Edits to a file that leave the calculation as it was do not move it. The website uses it as
+the page's modification date and as `lastmod` in the sitemap.
 
-Because the date comes from git history and not from the code, the check that the committed
-`catalog.json` is up to date ignores it. The committed value can therefore be a little older than
-the merge that carried the change; it is corrected the next time the catalog is regenerated.
+Until December 2026 the date came from git history. That was wrong for catalogs generated in a shallow
+clone, where git reports every older file as changed in the oldest commit that was fetched.
 
 ## LaTeX
 
