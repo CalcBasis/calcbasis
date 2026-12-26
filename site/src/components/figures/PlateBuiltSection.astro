@@ -1,0 +1,19 @@
+---
+/** Section made of rectangular plates. Slots: yc, xc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 230" role="img" aria-label="A section of three plates of different sizes, with its centroid or neutral axis.">
+  <Defs />
+  <rect x="140" y="50" width="150" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="200" y="64" width="12" height="102" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="170" y="166" width="70" height="16" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M110 100 H330" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.xc && <><path d="M208 34 V206" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" /></>}
+  <path d="M110 182 H164" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="120" y1="101" x2="120" y2="181" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.xc && <><path d="M120 186 V222 M208 206 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="214" x2="207" y2="214" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.yc} x={114} y={146} anchor="end" /><Sym s={l.xc} x={164} y={208} anchor="middle" /></g>
+</svg>

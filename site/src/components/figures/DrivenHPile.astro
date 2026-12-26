@@ -1,0 +1,26 @@
+---
+/** Driven steel pile with a free length. Slots: P, M, V, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="A steel pile driven into the ground. Its upper part stands free in water. Force, moment and shear act at its head. Right, the H-section.">
+  <Defs />
+  <rect x="150" y="60" width="26" height="210" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M156 60 V270 M170 60 V270" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="60" y="160" width="90" height="110" fill="#d9d5cb" stroke="#14232b" stroke-width="0" />
+  <rect x="176" y="160" width="90" height="110" fill="#d9d5cb" stroke="#14232b" stroke-width="0" />
+  <path d="M60 160 H150 M176 160 H266" fill="none" stroke="#14232b" stroke-width="1.6" />
+  <path d="M60 90 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 h10 M176 90 h10 q8 -6 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#2f6f8f" stroke-width="1.2" />
+  <rect x="142" y="50" width="42" height="10" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <line x1="163" y1="6" x2="163" y2="47" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="94" y1="55" x2="139" y2="55" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M195.1 17.7 A50 50 0 0 1 201.3 88.1" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M190 62 H306 M270 160 H306" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="298" y1="63" x2="298" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M345 110 L435 110 L435 120 L394 120 L394 190 L435 190 L435 200 L345 200 L345 190 L386 190 L386 120 L345 120 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <g class="sym halo"><Sym s={l.L} x={304} y={116} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={172} y={22} /><Sym s={l.V} x={104} y={46} anchor="middle" /><Sym s={l.M} x={222} y={52} /></g>
+  <g class="note"><text x="100" y="220" text-anchor="middle">soil</text></g>
+</svg>

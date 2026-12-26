@@ -1,0 +1,25 @@
+---
+/** Column with a spring at mid-height. Slots: P, L, k. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A column with hinged ends pressed from above, with a spring that holds its middle. The dashed line shows it buckling in two half waves.">
+  <Defs />
+  <line x1="180" y1="56" x2="180" y2="246" stroke="#14232b" stroke-width="4.5" />
+  <path d="M180 56 Q216 104 180 151 Q144 198 180 246" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  <circle cx="180" cy="56" r="4.5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="180" cy="246" r="4.5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M150 252 H210" fill="none" stroke="#14232b" stroke-width="2" /><rect x="150" y="252" width="60" height="8" fill="url(#hatch)" />
+  <path d="M196 46 V66" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <path d="M185 56 H196" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="180" y1="8" x2="180" y2="49" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M184 151 h14 l5 -9 l9 18 l9 -18 l9 18 l9 -18 l5 9 h16" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <path d="M260 134 V168" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="260" y="134" width="8" height="34" fill="url(#hatch)" stroke="#14232b" stroke-width="0" />
+  <path d="M172 56 H106 M146 246 H106" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="114" y1="57" x2="114" y2="245" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.k} x={222} y={134} anchor="middle" /><Sym s={l.L} x={108} y={156} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={190} y={26} /></g>
+</svg>

@@ -1,0 +1,24 @@
+---
+/** Column with a load at its top and a load spread along its length. Slots: P, q, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A column fixed at its base with a load at its top and small arrows along its length. The dashed line shows it bowing sideways.">
+  <Defs />
+  <rect x="196" y="56" width="14" height="200" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <line x1="224" y1="64" x2="224" y2="84" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="224" y1="94" x2="224" y2="114" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="224" y1="124" x2="224" y2="144" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="224" y1="154" x2="224" y2="174" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="224" y1="184" x2="224" y2="204" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="224" y1="214" x2="224" y2="234" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="203" y1="8" x2="203" y2="53" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M160 256 H246" fill="none" stroke="#14232b" stroke-width="2" /><rect x="160" y="256" width="86" height="8" fill="url(#hatch)" />
+  <path d="M203 256 Q206 140 270 58" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  <path d="M190 56 H130 M156 256 H130" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="138" y1="57" x2="138" y2="255" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.L} x={132} y={162} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.q} x={234} y={160} /><Sym s={l.P} x={212} y={26} /></g>
+</svg>

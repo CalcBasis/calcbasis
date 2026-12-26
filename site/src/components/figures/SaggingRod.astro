@@ -1,0 +1,23 @@
+---
+/** Sloping rod that sags under its own weight. Slots: L, T, f, th, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A thin sloping rod between two points. It hangs below the straight line between its ends.">
+  <Defs />
+  <path d="M70 200 L370 80" fill="none" stroke="#3a4a52" stroke-width="1.3" stroke-dasharray="7 4" />
+  <path d="M70 200 Q232 180 370 80" fill="none" stroke="#14232b" stroke-width="3" />
+  <circle cx="70" cy="200" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="370" cy="80" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <line x1="376" y1="76" x2="414" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="220" y1="141" x2="220" y2="159.5" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M70 200 H178" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M156 200 A86 86 0 0 0 149.8 168.1" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M66 192 L52 157 M366 72 L352 37" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="56" y1="166" x2="356" y2="46" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="300" y1="166" x2="290" y2="137" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.f} x={224} y={180} /><Sym s={l.th} x={186} y={201} /><Sym s={l.L} x={198} y={96} anchor="middle" /><Sym s={l.d} x={304} y={178} /></g>
+  <g class="sym load halo"><Sym s={l.T} x={406} y={50} /></g>
+</svg>

@@ -1,0 +1,23 @@
+---
+/** Thin-walled open section given by its centre line, with the place of its shear centre. Slots: x, y. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 250" role="img" aria-label="The centre line of a thin open section, its centroid and its shear centre outside the section, measured from two axes.">
+  <Defs />
+  <path d="M80 220 H400 M80 220 V20" fill="none" stroke="#3a4a52" stroke-width="1.2" />
+  <path d="M320 60 H230 V170 H296" fill="none" stroke="#14232b" stroke-width="12" stroke-linecap="square" stroke-linejoin="round" /><path d="M320 60 H230 V170 H296" fill="none" stroke="#dfe5e7" stroke-width="9" stroke-linecap="square" stroke-linejoin="round" />
+  <path d="M320 60 H230 V170 H296" fill="none" stroke="#14232b" stroke-width="1.4" stroke-dasharray="6 4" />
+  <circle cx="320" cy="60" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="230" cy="60" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="230" cy="170" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="296" cy="170" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="186" cy="104" r="4.5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="256" cy="108" r="4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <line x1="81" y1="104" x2="181" y2="104" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="186" y1="110" x2="186" y2="219" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.x} x={116} y={98} anchor="middle" /><Sym s={l.y} x={192} y={170} /></g>
+  <g class="note"><text x="190" y="76" text-anchor="end">shear centre</text><text x="266" y="113">centroid</text></g>
+</svg>

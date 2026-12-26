@@ -1,0 +1,23 @@
+---
+/** H-section and box with thin plates in compression. Slots: h, tw, b, tf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="An H-section and a box. The middle strips of their thin plates are drawn faint because they do not count.">
+  <Defs />
+  <path d="M75 50 L185 50 L185 60 L133.5 60 L133.5 180 L185 180 L185 190 L75 190 L75 180 L126.5 180 L126.5 60 L75 60 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="126.5" y="96" width="7" height="48" fill="#ffffff" stroke="#aab4b9" stroke-width="1" />
+  <path d="M68 60 H42 M68 180 H42" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="50" y1="61" x2="50" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M75 44 V20 M185 44 V20" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="76" y1="28" x2="184" y2="28" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="172" y1="80" x2="134" y2="80" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="212" y1="36" x2="186" y2="52" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <rect x="280" y="54" width="110" height="132" fill="none" stroke="#14232b" stroke-width="9" /><rect x="280" y="54" width="110" height="132" fill="none" stroke="#dfe5e7" stroke-width="6" />
+  <rect x="276.5" y="96" width="7" height="48" fill="#ffffff" stroke="#aab4b9" stroke-width="1" />
+  <rect x="386.5" y="96" width="7" height="48" fill="#ffffff" stroke="#aab4b9" stroke-width="1" />
+  <g class="sym halo"><Sym s={l.h} x={44} y={126} anchor="end" /><Sym s={l.b} x={130} y={22} anchor="middle" /><Sym s={l.tw} x={176} y={85} /><Sym s={l.tf} x={216} y={38} /></g>
+  <g class="note"><text x="230" y="220" text-anchor="middle">faint: does not count</text></g>
+</svg>
