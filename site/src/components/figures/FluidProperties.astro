@@ -1,0 +1,14 @@
+---
+/** Viscosity, density and vapour pressure of a heat transfer liquid against the temperature. Slots: mu, rho, pv, t, tF. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The viscosity changes most: a cold pump needs far more power than a warm one.">
+  <Defs />
+
+  <path d="M60 24 V240 H430" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M96 34 Q112 176 200 204 Q300 226 420 230" stroke="#2f6f8f" stroke-width="2.5" fill="none" /><path d="M96 70 L420 128" stroke="#5a7a3a" stroke-width="2.5" fill="none" /><path d="M250 238 Q350 232 420 164" stroke="#b93a0a" stroke-width="2.5" fill="none" />
+  {l.tF && <g stroke="#3a4a52" stroke-width="1" fill="none" stroke-dasharray="4 4"><line x1="96" y1="34" x2="96" y2="240"  /></g>}
+  <g class="sym"><Sym s={l.mu} x={127} y={128} /><Sym s={l.rho} x={330} y={102} anchor="middle" /><Sym s={l.pv} x={412} y={160} anchor="end" /><Sym s={l.t} x={426} y={262} anchor="end" /><Sym s={l.tF} x={96} y={262} anchor="middle" /></g><g class="note"><text x="102" y="226" text-anchor="start">viscosity</text><text x="220" y="78" text-anchor="middle">density</text><text x="330" y="190" text-anchor="middle">vapour pressure</text></g>
+</svg>

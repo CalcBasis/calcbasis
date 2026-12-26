@@ -1,0 +1,383 @@
+calculation: mechanical/H-6001
+cases:
+- id: H-6001-V1
+  title: District heating DN 200, 110/60 °C
+  kind: hand_calculation
+  source: Two equations for two losses, solved as a matrix.
+  inputs:
+    pipe_diameter_1: 219 mm
+    jacket_diameter_1: 315 mm
+    depth_1: 1.2 m
+    temperature_1: 110 degC
+    pipe_diameter_2: 219 mm
+    jacket_diameter_2: 315 mm
+    depth_2: 1.2 m
+    temperature_2: 60 degC
+    spacing: 0.515 m
+    insulation_conductivity: 0.028 W/(m*K)
+    ground_conductivity: 1.6 W/(m*K)
+    ground_temperature: 8 degC
+    length: 1000 m
+  expect:
+    no_warnings: true
+    results:
+      loss_1:
+        value: 42.3594006
+        unit: W/m
+        rel_tol: 1.0e-06
+      loss_2:
+        value: 19.4378744
+        unit: W/m
+        rel_tol: 1.0e-06
+      loss_total:
+        value: 61.7972751
+        unit: W/m
+        rel_tol: 1.0e-06
+      jacket_1:
+        value: 22.4779648
+        unit: degC
+        rel_tol: 1.0e-06
+      jacket_2:
+        value: 19.8379036
+        unit: degC
+        rel_tol: 1.0e-06
+      mutual_resistance:
+        value: 0.155331822
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      resistance_1:
+        value: 2.33668744
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      resistance_2:
+        value: 2.33668744
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      neighbour_saving:
+        value: 0.0623317097
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_power:
+        value: 61.7972751
+        unit: kW
+        rel_tol: 1.0e-06
+- id: H-6001-V2
+  title: The same against a numerical solution
+  kind: cross_check
+  source: Plane heat flow around two round pipes with their insulation, solved with multipoles and their images.
+  inputs:
+    pipe_diameter_1: 219 mm
+    jacket_diameter_1: 315 mm
+    depth_1: 1.2 m
+    temperature_1: 110 degC
+    pipe_diameter_2: 219 mm
+    jacket_diameter_2: 315 mm
+    depth_2: 1.2 m
+    temperature_2: 60 degC
+    spacing: 0.515 m
+    insulation_conductivity: 0.028 W/(m*K)
+    ground_conductivity: 1.6 W/(m*K)
+    ground_temperature: 8 degC
+  expect:
+    no_warnings: true
+    results:
+      loss_1:
+        value: 42.1799602
+        unit: W/m
+        rel_tol: 0.006
+      loss_2:
+        value: 19.3401623
+        unit: W/m
+        rel_tol: 0.006
+      jacket_1:
+        value: 22.8487204
+        unit: degC
+        rel_tol: 0.02
+      jacket_2:
+        value: 20.0397941
+        unit: degC
+        rel_tol: 0.02
+- id: H-6001-V3
+  title: Steam pipe with its condensate pipe
+  kind: hand_calculation
+  source: Different sizes, depths and insulation, with a film at the surface of the ground.
+  inputs:
+    pipe_diameter_1: 273 mm
+    jacket_diameter_1: 630 mm
+    depth_1: 1.5 m
+    temperature_1: 200 degC
+    pipe_diameter_2: 108 mm
+    jacket_diameter_2: 250 mm
+    depth_2: 1.4 m
+    temperature_2: 90 degC
+    spacing: 0.8 m
+    insulation_conductivity: 0.06 W/(m*K)
+    ground_conductivity: 1.5 W/(m*K)
+    ground_temperature: 12 degC
+    return_conductivity: 0.035 W/(m*K)
+    surface_coefficient: 15 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      loss_1:
+        value: 75.367045
+        unit: W/m
+        rel_tol: 1.0e-06
+      loss_2:
+        value: 16.1235803
+        unit: W/m
+        rel_tol: 1.0e-06
+      loss_total:
+        value: 91.4906253
+        unit: W/m
+        rel_tol: 1.0e-06
+      jacket_1:
+        value: 32.8195563
+        unit: degC
+        rel_tol: 1.0e-06
+      jacket_2:
+        value: 28.4616059
+        unit: degC
+        rel_tol: 1.0e-06
+      mutual_resistance:
+        value: 0.14631966
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      resistance_1:
+        value: 2.46315619
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      resistance_2:
+        value: 4.15368784
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      neighbour_saving:
+        value: 0.0379871795
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-6001-V4
+  title: Steam and condensate against a numerical solution
+  kind: cross_check
+  source: Multipole solution for unequal pipes.
+  inputs:
+    pipe_diameter_1: 273 mm
+    jacket_diameter_1: 630 mm
+    depth_1: 1.5 m
+    temperature_1: 200 degC
+    pipe_diameter_2: 108 mm
+    jacket_diameter_2: 250 mm
+    depth_2: 1.4 m
+    temperature_2: 90 degC
+    spacing: 0.8 m
+    insulation_conductivity: 0.06 W/(m*K)
+    ground_conductivity: 1.5 W/(m*K)
+    ground_temperature: 12 degC
+    return_conductivity: 0.035 W/(m*K)
+    surface_coefficient: 15 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      loss_1:
+        value: 75.2274916
+        unit: W/m
+        rel_tol: 0.006
+      loss_2:
+        value: 16.0500119
+        unit: W/m
+        rel_tol: 0.006
+- id: H-6001-P1
+  title: Cold pipe beside a hot one
+  kind: hand_calculation
+  source: The pipe at 15 °C takes up heat although the ground has 10 °C.
+  inputs:
+    pipe_diameter_1: 114 mm
+    jacket_diameter_1: 200 mm
+    depth_1: 1 m
+    temperature_1: 90 degC
+    pipe_diameter_2: 114 mm
+    jacket_diameter_2: 200 mm
+    depth_2: 1 m
+    temperature_2: 15 degC
+    spacing: 0.25 m
+    insulation_conductivity: 0.03 W/(m*K)
+    ground_conductivity: 1.2 W/(m*K)
+    ground_temperature: 10 degC
+  expect:
+    warnings:
+    - takes_heat
+    - close_pipes
+    results:
+      loss_1:
+        value: 23.7127109
+        unit: W/m
+        rel_tol: 1.0e-06
+      loss_2:
+        value: -0.462905913
+        unit: W/m
+        rel_tol: 1.0e-06
+      loss_total:
+        value: 23.249805
+        unit: W/m
+        rel_tol: 1.0e-06
+      jacket_1:
+        value: 19.2855309
+        unit: degC
+        rel_tol: 1.0e-06
+      jacket_2:
+        value: 16.3804472
+        unit: degC
+        rel_tol: 1.0e-06
+      mutual_resistance:
+        value: 0.276822653
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      resistance_1:
+        value: 3.37912199
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      resistance_2:
+        value: 3.37912199
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      neighbour_saving:
+        value: 0.0757185024
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-6001-P2
+  title: Too little insulation
+  kind: hand_calculation
+  source: The jacket is hotter than 50 °C.
+  inputs:
+    pipe_diameter_1: 219 mm
+    jacket_diameter_1: 240 mm
+    depth_1: 1 m
+    temperature_1: 130 degC
+    pipe_diameter_2: 219 mm
+    jacket_diameter_2: 240 mm
+    depth_2: 1 m
+    temperature_2: 70 degC
+    spacing: 0.6 m
+    insulation_conductivity: 0.04 W/(m*K)
+    ground_conductivity: 1.5 W/(m*K)
+    ground_temperature: 10 degC
+  expect:
+    warnings:
+    - hot_jacket
+    results:
+      loss_1:
+        value: 169.82721
+        unit: W/m
+        rel_tol: 1.0e-06
+      loss_2:
+        value: 56.6506331
+        unit: W/m
+        rel_tol: 1.0e-06
+      loss_total:
+        value: 226.477843
+        unit: W/m
+        rel_tol: 1.0e-06
+      jacket_1:
+        value: 68.1261246
+        unit: degC
+        rel_tol: 1.0e-06
+      jacket_2:
+        value: 49.360232
+        unit: degC
+        rel_tol: 1.0e-06
+      mutual_resistance:
+        value: 0.132317351
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      resistance_1:
+        value: 0.662462384
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      resistance_2:
+        value: 0.662462384
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      neighbour_saving:
+        value: 0.166483046
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-6001-B1
+  title: Pipes very far apart
+  kind: boundary
+  source: Each loses what a single pipe loses.
+  inputs:
+    pipe_diameter_1: 219 mm
+    jacket_diameter_1: 315 mm
+    depth_1: 1.2 m
+    temperature_1: 110 degC
+    pipe_diameter_2: 219 mm
+    jacket_diameter_2: 315 mm
+    depth_2: 1.2 m
+    temperature_2: 110 degC
+    spacing: 100000.0 m
+    insulation_conductivity: 0.028 W/(m*K)
+    ground_conductivity: 1.6 W/(m*K)
+    ground_temperature: 8 degC
+  expect:
+    results:
+      loss_1:
+        value: 43.6515377
+        unit: W/m
+        rel_tol: 1.0e-06
+      loss_2:
+        value: 43.6515377
+        unit: W/m
+        rel_tol: 1.0e-06
+- id: H-6001-R1
+  title: Overlapping jackets
+  kind: reject
+  source: The spacing is less than the diameter.
+  inputs:
+    pipe_diameter_1: 219 mm
+    jacket_diameter_1: 315 mm
+    depth_1: 1.2 m
+    temperature_1: 110 degC
+    pipe_diameter_2: 219 mm
+    jacket_diameter_2: 315 mm
+    depth_2: 1.2 m
+    temperature_2: 60 degC
+    spacing: 0.3 m
+    insulation_conductivity: 0.028 W/(m*K)
+    ground_conductivity: 1.6 W/(m*K)
+    ground_temperature: 8 degC
+  expect_error: out_of_scope
+- id: H-6001-R2
+  title: Pipe not covered
+  kind: reject
+  source: Its axis lies 100 mm deep.
+  inputs:
+    pipe_diameter_1: 219 mm
+    jacket_diameter_1: 315 mm
+    depth_1: 0.1 m
+    temperature_1: 110 degC
+    pipe_diameter_2: 219 mm
+    jacket_diameter_2: 315 mm
+    depth_2: 1.2 m
+    temperature_2: 60 degC
+    spacing: 0.515 m
+    insulation_conductivity: 0.028 W/(m*K)
+    ground_conductivity: 1.6 W/(m*K)
+    ground_temperature: 8 degC
+  expect_error: out_of_scope
+- id: H-6001-R3
+  title: Jacket smaller than the pipe
+  kind: reject
+  source: The diameters are exchanged.
+  inputs:
+    pipe_diameter_1: 219 mm
+    jacket_diameter_1: 200 mm
+    depth_1: 1.2 m
+    temperature_1: 110 degC
+    pipe_diameter_2: 219 mm
+    jacket_diameter_2: 315 mm
+    depth_2: 1.2 m
+    temperature_2: 60 degC
+    spacing: 0.515 m
+    insulation_conductivity: 0.028 W/(m*K)
+    ground_conductivity: 1.6 W/(m*K)
+    ground_temperature: 8 degC
+  expect_error: out_of_scope

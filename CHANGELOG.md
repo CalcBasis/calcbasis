@@ -1905,6 +1905,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-9301` 1.1.0 · change · Follows section E3 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The column curve is the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - `mechanical/G-9610` 1.1.0 · change · Follows Appendix 5.4.2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The rating rule is the same. The load test rules moved from Appendix 5.4.1 to 5.4.2. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - `mechanical/H-1008` 1.0.0 · added · First release.
+- `mechanical/H-1009` 1.0.0 · added · First release.
 - `mechanical/H-1104` 1.0.0 · added · First release.
 - `mechanical/H-1201` 1.0.0 · added · First release.
 - `mechanical/H-1202` 1.0.0 · added · First release.
@@ -1940,10 +1941,12 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-3209` 1.0.0 · added · First release.
 - `mechanical/H-3301` 1.0.0 · added · First release.
 - `mechanical/H-3302` 1.0.0 · added · First release.
+- `mechanical/H-3303` 1.0.0 · added · First release.
 - `mechanical/H-3304` 1.0.0 · added · First release.
 - `mechanical/H-3305` 1.0.0 · added · First release.
 - `mechanical/H-3401` 1.0.0 · added · First release.
 - `mechanical/H-3403` 1.0.0 · added · First release.
+- `mechanical/H-3404` 1.0.0 · added · First release.
 - `mechanical/H-4006` 1.0.0 · added · First release.
 - `mechanical/H-4007` 1.0.0 · added · First release.
 - `mechanical/H-4009` 1.0.0 · added · First release.
@@ -1957,6 +1960,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-4202` 1.0.0 · added · First release.
 - `mechanical/H-4203` 1.0.0 · added · First release.
 - `mechanical/H-4204` 1.0.0 · added · First release.
+- `mechanical/H-4205` 1.0.0 · added · First release.
 - `mechanical/H-4206` 1.0.0 · added · First release.
 - `mechanical/H-4301` 1.0.0 · added · First release.
 - `mechanical/H-4302` 1.0.0 · added · First release.
@@ -1992,6 +1996,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-5205` 1.0.0 · added · First release.
 - `mechanical/H-5301` 1.0.0 · added · First release.
 - `mechanical/H-5302` 1.0.0 · added · First release.
+- `mechanical/H-6001` 1.0.0 · added · First release.
+- `mechanical/H-6003` 1.0.0 · added · First release.
+- `mechanical/H-6004` 1.0.0 · added · First release.
 - `mechanical/H-6009` 1.0.0 · added · First release.
 - `mechanical/H-6010` 1.0.0 · added · First release.
 - `mechanical/H-6102` 1.0.0 · added · First release.
@@ -2017,6 +2024,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-7204` 1.0.0 · added · First release.
 - `mechanical/H-7205` 1.0.0 · added · First release.
 - `mechanical/H-7206` 1.0.0 · added · First release.
+- `mechanical/H-7304` 1.0.0 · added · First release.
 - `mechanical/H-7401` 1.0.0 · added · First release.
 - `mechanical/H-7402` 1.0.0 · added · First release.
 - `mechanical/H-7405` 1.0.0 · added · First release.
@@ -2050,6 +2058,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-9010` 1.0.0 · added · First release.
 - `mechanical/H-9101` 1.0.0 · added · First release.
 - `mechanical/H-9102` 1.0.0 · added · First release.
+- `mechanical/H-9103` 1.0.0 · added · First release.
 - `mechanical/H-9104` 1.0.0 · added · First release.
 - `mechanical/H-9105` 1.0.0 · added · First release.
 - `mechanical/H-9106` 1.0.0 · added · First release.
