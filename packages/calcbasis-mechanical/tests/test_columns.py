@@ -306,3 +306,78 @@ def test_sulfur_balance_of_the_limestone_scrubber():
     gas = out["removed"] + out["limestone"] + out["oxidation_air"] * 0.2314 + out["makeup_water"] - 20000
     solid = out["byproduct"] + out["carbon_dioxide"]
     assert gas == pytest.approx(solid, rel=1e-4)
+
+
+def test_saturated_gas_and_dew_point_are_inverse():
+    for t in (20, 45, 90):
+        wet = _run("X-6201", pressure="6000 kPa", temperature=f"{t} degC")["saturated_content"]
+        back = _run("X-6201", pressure="6000 kPa", water_content=f"{wet} mg/m**3")
+        assert back["dew_point"] == pytest.approx(t, abs=1e-6)
+
+
+def test_glycol_strength_and_dew_point_are_inverse():
+    base = {"temperature": "38 degC", "activity_coefficient": 0.55}
+    dew = _run("X-6203", **base, glycol_fraction=0.985)["real_dew_point"]
+    back = _run("X-6203", **base, wanted_dew_point=f"{dew} degC")
+    assert back["glycol_fraction_used"] == pytest.approx(0.985)
+
+
+def test_onda_gives_the_same_tower_in_both_calculations():
+    packing = {"packing_area": "157 1/m", "packing_material": "polyethylene", "packing_size": "50.8 mm"}
+    fluid = {
+        "gas_density": "1.2 kg/m**3",
+        "gas_viscosity": "0.018 mPa*s",
+        "liquid_density": "1000 kg/m**3",
+        "liquid_viscosity": "1 mPa*s",
+        "surface_tension": "72.8 mN/m",
+        "gas_diffusivity": "9e-6 m**2/s",
+        "liquid_diffusivity": "9e-10 m**2/s",
+        "column_diameter": "1000 mm",
+        "henry_constant": 0.3,
+    }
+    part = _run("X-4101", **packing, **fluid, gas_flow="1200 kg/h", liquid_flow="50000 kg/h")
+    contents = {"inlet_concentration": "1 mg/L", "outlet_concentration": "0.05 mg/L"}
+    tower = _run("X-6301", **packing, **fluid, **contents, air_flow="1000 m**3/h", water_flow="50 m**3/h")
+    assert tower["transfer_unit"] == pytest.approx(part["transfer_unit"])
+    ratio = _run("X-6303", **contents, henry_constant=0.3, air_flow="1000 m**3/h", water_flow="50 m**3/h")
+    assert tower["transfer_units"] == pytest.approx(ratio["transfer_units"])
+
+
+def test_least_vapor_agrees_with_the_least_reflux_of_the_pinch():
+    top = 0.95
+    feed, share = 0.4, 0.9  # recovery of the light component
+    heavy = share * feed * (1 - top) / top / (1 - feed)
+    out = _run("X-7107", relative_volatility=2.2, feed_fraction=feed, light_recovery=share, heavy_recovery=heavy)
+    y = 2.2 * feed / (1 + 1.2 * feed)
+    assert out["distillate_fraction"] == pytest.approx(top)
+    assert out["minimum_reflux"] == pytest.approx((top - y) / (y - feed))
+
+
+def test_closed_form_reaches_the_least_stages_and_matches_the_trace_formula():
+    column = {"relative_volatility": 1.5, "feed_fraction": 0.5, "distillate_fraction": 0.99, "bottoms_fraction": 1e-6}
+    out = _run("X-2003", **column, reflux_ratio=1e5)
+    assert out["stages"] == pytest.approx(out["least_stages"], rel=1e-3)
+    pure = {"relative_volatility": 1.5, "feed_fraction": 0.5, "distillate_fraction": 0.99, "reflux_ratio": 6}
+    more = _run("X-2003", **pure, bottoms_fraction=1e-8)["lower_stages"]
+    less = _run("X-2003", **pure, bottoms_fraction=1e-6)["lower_stages"]
+    ratio = (6 + 0.99 / 0.5) / 7  # liquid over vapour below the feed with a boiling feed
+    ends = {"start_content": 1e-3, "relative_volatility": 1.5, "flow_ratio": ratio}
+    trace = [_run("X-2011", end="bottom", **ends, end_content=x)["stages"] for x in (1e-8, 1e-6)]
+    assert more - less == pytest.approx(trace[0] - trace[1], abs=0.02)
+
+
+def test_simple_distillation_of_two_components_agrees_with_the_binary_formula():
+    rows = [{"fraction": 0.5, "volatility": 2.5}, {"fraction": 0.5, "volatility": 1.0}]
+    out = _run("X-2203", components=rows, distilled_share=0.4)
+    x = out["residue_1"]
+    left = (x * 0.5 / (0.5 * (1 - x))) ** (1 / 1.5) * (1 - 0.5) / (1 - x)
+    assert left == pytest.approx(0.6, rel=1e-6)
+
+
+def test_one_component_absorbs_as_by_kremser():
+    lean = {"gas_flow": "100 kmol/h", "stages": 6}
+    rows = [{"fraction": 1e-6, "equilibrium_ratio": 1.2}, {"fraction": 1 - 1e-6, "equilibrium_ratio": 1e9}]
+    out = _run("X-5008", **lean, solvent_flow="150 kmol/h", components=rows)
+    series = {"gas_flow": "100 kmol/h", "liquid_flow": "150 kmol/h", "slope": 1.2}
+    kremser = _run("X-5006", **series, stages_1=6, stages_2=1)["single_rest"]
+    assert 1 - out["recovery_1"] == pytest.approx(kremser, rel=1e-4)

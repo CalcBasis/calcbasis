@@ -1,0 +1,126 @@
+calculation: mechanical/X-4109
+cases:
+- id: X-4109-V1
+  title: Half the area gets 20 % less
+  kind: cross_check
+  source: Balance and rate equation of each half as a linear system, solved with the matrix exponential of scipy; the units
+    of the even column by root finding.
+  inputs:
+    transfer_units: 6
+    stripping_factor: 0.75
+    poor_area: 0.5
+    poor_liquid: 0.8
+  expect:
+    no_warnings: true
+    results:
+      even_rest:
+        value: 0.0669937916
+        unit: '1'
+        rel_tol: 1.0e-06
+      uneven_rest:
+        value: 0.0815434708
+        unit: '1'
+        rel_tol: 1.0e-06
+      poor_rest:
+        value: 0.120774951
+        unit: '1'
+        rel_tol: 1.0e-06
+      rich_rest:
+        value: 0.0423119911
+        unit: '1'
+        rel_tol: 1.0e-06
+      rich_liquid:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_units:
+        value: 5.35665314
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.892775523
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-4109-V2
+  title: Tall bed, a dry quarter
+  kind: cross_check
+  source: Balance and rate equation of each half as a linear system, solved with the matrix exponential of scipy; the units
+    of the even column by root finding.
+  inputs:
+    transfer_units: 10
+    stripping_factor: 0.7
+    poor_area: 0.25
+    poor_liquid: 0.4
+  expect:
+    warnings:
+    - distribution
+    results:
+      even_rest:
+        value: 0.0154754548
+        unit: '1'
+        rel_tol: 1.0e-06
+      uneven_rest:
+        value: 0.112065902
+        unit: '1'
+        rel_tol: 1.0e-06
+      poor_rest:
+        value: 0.428706921
+        unit: '1'
+        rel_tol: 1.0e-06
+      rich_rest:
+        value: 0.00651889533
+        unit: '1'
+        rel_tol: 1.0e-06
+      rich_liquid:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_units:
+        value: 4.05662212
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.405662212
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-4109-B1
+  title: Slope and flows equal, even liquid
+  kind: boundary
+  source: With S = 1 and even liquid 1/(1 + N) is left and nothing is lost.
+  inputs:
+    transfer_units: 5
+    stripping_factor: 1
+    poor_area: 0.3
+    poor_liquid: 1
+  expect:
+    results:
+      even_rest:
+        value: 0.166666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      uneven_rest:
+        value: 0.166666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      rich_liquid:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_units:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-4109-R1
+  title: Poor area with more than the mean
+  kind: reject
+  source: The poor area gets less liquid by definition.
+  inputs:
+    transfer_units: 5
+    stripping_factor: 0.8
+    poor_area: 0.3
+    poor_liquid: 1.2
+  expect_error: out_of_scope

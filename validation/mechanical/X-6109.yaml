@@ -1,0 +1,188 @@
+calculation: mechanical/X-6109
+cases:
+- id: X-6109-V1
+  title: Ammonia to ammonium sulfate
+  kind: cross_check
+  source: Molar masses added up from the atomic masses of IUPAC.
+  inputs:
+    sulfur_dioxide: 1000 kg/h
+    removal: 0.95
+    reagent: ammonia
+    reagent_ratio: 1.03
+    reagent_content: 0.996
+    oxidation: 1
+    oxygen_use: 0.3
+    salt_content: 0.4
+  expect:
+    no_warnings: true
+    results:
+      removed:
+        value: 950.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      reagent_flow:
+        value: 522.394097
+        unit: kg/h
+        rel_tol: 0.0002
+      sulfite:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      sulfate:
+        value: 1959.58819
+        unit: kg/h
+        rel_tol: 0.0002
+      oxidation_air:
+        value: 3417.89297
+        unit: kg/h
+        rel_tol: 0.0002
+      bleed:
+        value: 4898.97046
+        unit: kg/h
+        rel_tol: 0.0002
+      carbon_dioxide:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      reagent_per_sulfur_dioxide:
+        value: 0.549888523
+        unit: '1'
+        rel_tol: 0.0002
+- id: X-6109-V2
+  title: Caustic soda, half oxidized
+  kind: cross_check
+  source: Molar masses added up from the atomic masses of IUPAC.
+  inputs:
+    sulfur_dioxide: 200 kg/h
+    removal: 0.9
+    reagent: sodium_hydroxide
+    reagent_ratio: 1.05
+    reagent_content: 0.3
+    oxidation: 0.5
+    oxygen_use: 0.25
+    salt_content: 0.1
+  expect:
+    no_warnings: true
+    results:
+      removed:
+        value: 180.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      reagent_flow:
+        value: 786.727965
+        unit: kg/h
+        rel_tol: 0.0002
+      sulfite:
+        value: 177.079053
+        unit: kg/h
+        rel_tol: 0.0002
+      sulfate:
+        value: 199.557276
+        unit: kg/h
+        rel_tol: 0.0002
+      oxidation_air:
+        value: 388.560464
+        unit: kg/h
+        rel_tol: 0.0002
+      bleed:
+        value: 3766.3633
+        unit: kg/h
+        rel_tol: 0.0002
+      carbon_dioxide:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      reagent_per_sulfur_dioxide:
+        value: 4.37071092
+        unit: '1'
+        rel_tol: 0.0002
+- id: X-6109-V3
+  title: Soda ash, no oxidation
+  kind: cross_check
+  source: Molar masses added up from the atomic masses of IUPAC.
+  inputs:
+    sulfur_dioxide: 300 kg/h
+    removal: 0.92
+    reagent: sodium_carbonate
+    reagent_ratio: 1.1
+    reagent_content: 0.99
+    oxidation: 0
+    oxygen_use: 0.3
+    salt_content: 0.15
+  expect:
+    no_warnings: true
+    results:
+      removed:
+        value: 276.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      reagent_flow:
+        value: 507.399336
+        unit: kg/h
+        rel_tol: 0.0002
+      sulfite:
+        value: 543.04243
+        unit: kg/h
+        rel_tol: 0.0002
+      sulfate:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      oxidation_air:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      bleed:
+        value: 3620.28287
+        unit: kg/h
+        rel_tol: 0.0002
+      carbon_dioxide:
+        value: 189.616972
+        unit: kg/h
+        rel_tol: 0.0002
+      reagent_per_sulfur_dioxide:
+        value: 1.83840339
+        unit: '1'
+        rel_tol: 0.0002
+- id: X-6109-B1
+  title: One kilomole with pure ammonia
+  kind: boundary
+  source: 64.06 kg of sulfur dioxide bind 34.062 kg of ammonia and give 132.14 kg of sulfate.
+  inputs:
+    sulfur_dioxide: 128.12 kg/h
+    removal: 0.5
+    reagent: ammonia
+    oxygen_use: 1
+    salt_content: 1
+  expect:
+    results:
+      reagent_flow:
+        value: 34.062
+        unit: kg/h
+        rel_tol: 1.0e-06
+      sulfate:
+        value: 132.14
+        unit: kg/h
+        rel_tol: 1.0e-06
+      sulfite:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      bleed:
+        value: 132.14
+        unit: kg/h
+        rel_tol: 1.0e-06
+      oxidation_air:
+        value: 69.1443388
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: X-6109-R1
+  title: Less reagent than bound
+  kind: reject
+  source: The ratio cannot be below 1.
+  inputs:
+    sulfur_dioxide: 100 kg/h
+    removal: 0.5
+    reagent: ammonia
+    reagent_ratio: 0.8
+  expect_error: out_of_scope

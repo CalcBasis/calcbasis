@@ -1,0 +1,159 @@
+calculation: mechanical/X-1006
+cases:
+- id: X-1006-V1
+  title: Pyridine
+  kind: cross_check
+  source: Library chemicals 1.5.2, function Riedel, Chen and Vetere; the documentation gives 35.090 kJ/mol for Riedel, equal
+    to the measured value.
+  inputs:
+    boiling_point: 115.25 degC
+    critical_temperature: 620 K
+    critical_pressure: 5630 kPa
+    molar_mass: 79.1 g/mol
+  expect:
+    no_warnings: true
+    results:
+      heat_riedel:
+        value: 35.0898018
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      heat_chen:
+        value: 34.960075
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      heat_vetere:
+        value: 34.5612961
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      mean_heat:
+        value: 34.870391
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      spread:
+        value: 1.51562877
+        unit: '%'
+        rel_tol: 1.0e-05
+      reduced_boiling_point:
+        value: 0.626451613
+        unit: '1'
+        rel_tol: 1.0e-06
+      specific_heat_of_vaporization:
+        value: 440.83933
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+- id: X-1006-V2
+  title: Boiling point 294 K
+  kind: cross_check
+  source: Library chemicals 1.5.2, function Riedel, Chen and Vetere, with the example of the documentation (26.706 and 26.363
+    kJ/mol).
+  inputs:
+    boiling_point: 20.85 degC
+    critical_temperature: 466 K
+    critical_pressure: 5550 kPa
+  expect:
+    no_warnings: true
+    results:
+      heat_riedel:
+        value: 26.8285904
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      heat_chen:
+        value: 26.7059026
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      heat_vetere:
+        value: 26.363439
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      mean_heat:
+        value: 26.632644
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      spread:
+        value: 1.74654627
+        unit: '%'
+        rel_tol: 1.0e-05
+      reduced_boiling_point:
+        value: 0.630901288
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1006-V3
+  title: Data that do not go together well
+  kind: cross_check
+  source: Library chemicals 1.5.2, function Riedel, Chen and Vetere.
+  inputs:
+    boiling_point: 100 degC
+    critical_temperature: 520 K
+    critical_pressure: 2000 kPa
+  expect:
+    no_warnings: true
+    results:
+      heat_riedel:
+        value: 31.654794
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      heat_chen:
+        value: 31.297659
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      heat_vetere:
+        value: 31.1840625
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      mean_heat:
+        value: 31.3788385
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      spread:
+        value: 1.500156
+        unit: '%'
+        rel_tol: 1.0e-05
+      reduced_boiling_point:
+        value: 0.717596154
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1006-B1
+  title: Boiling point at 0.85 of the critical temperature
+  kind: boundary
+  source: Edge of the range; Library chemicals 1.5.2, function Riedel, Chen and Vetere.
+  inputs:
+    boiling_point: 66.85 degC
+    critical_temperature: 400 K
+    critical_pressure: 1500 kPa
+  expect:
+    warnings:
+    - spread
+    results:
+      heat_riedel:
+        value: 65.4675128
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      heat_chen:
+        value: 46.6996208
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      heat_vetere:
+        value: 46.3338226
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      mean_heat:
+        value: 52.8336521
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      spread:
+        value: 36.2149681
+        unit: '%'
+        rel_tol: 1.0e-05
+      reduced_boiling_point:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1006-R1
+  title: Boiling point near the critical point
+  kind: reject
+  source: No ordinary liquid.
+  inputs:
+    boiling_point: 100 degC
+    critical_temperature: 390 K
+    critical_pressure: 3000 kPa
+  expect_error: out_of_scope

@@ -1,0 +1,134 @@
+calculation: mechanical/Y-2208
+cases:
+- id: Y-2208-V1
+  title: One duct of 4 mm, 36 L/min
+  kind: hand_calculation
+  source: '0.6 L/s through 12.57 mm²: 47.7 m/s; Blasius; 100 diameters long.'
+  inputs:
+    flute_area: 60 mm**2
+    chip_speed: 10 m/s
+    duct_diameter: 4 mm
+    duct_length: 400 mm
+    viscosity: 10 mm**2/s
+    density: 850 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 36.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      duct_speed:
+        value: 47.7464829
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 19098.5932
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.0269144885
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure:
+        value: 40.6102697
+        unit: bar
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 2.43661618
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-2208-V2
+  title: Two ducts, heat and chips
+  kind: hand_calculation
+  source: Half the flow in each duct; 2 kW into 0.51 kg/s; 30 cm³/min of steel as 10 times its volume.
+  inputs:
+    flute_area: 60 mm**2
+    chip_speed: 10 m/s
+    duct_diameter: 4 mm
+    duct_length: 400 mm
+    viscosity: 10 mm**2/s
+    density: 850 kg/m**3
+    duct_count: 2
+    cutting_power: 2 kW
+    removal_rate: 30 cm**3/min
+  expect:
+    no_warnings: true
+    results:
+      duct_speed:
+        value: 23.8732415
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure:
+        value: 11.3860565
+        unit: bar
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 2.06398349
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      chip_share:
+        value: 0.00833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2208-B1
+  title: Laminar flow of thick oil
+  kind: boundary
+  source: 'Hagen-Poiseuille: 32·ν·ρ·L·v/d², no other loss.'
+  inputs:
+    flute_area: 0.6 mm**2
+    chip_speed: 1 m/s
+    duct_diameter: 1 mm
+    duct_length: 100 mm
+    viscosity: 40 mm**2/s
+    density: 900 kg/m**3
+    loss_factor: 0
+  expect:
+    no_warnings: true
+    results:
+      reynolds:
+        value: 19.0985932
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure:
+        value: 0.880063173
+        unit: bar
+        rel_tol: 1.0e-06
+- id: Y-2208-B2
+  title: Too little coolant
+  kind: boundary
+  source: The chips fill the flute and the oil gets hot.
+  inputs:
+    flute_area: 60 mm**2
+    chip_speed: 0.5 m/s
+    duct_diameter: 4 mm
+    duct_length: 400 mm
+    viscosity: 10 mm**2/s
+    density: 850 kg/m**3
+    cutting_power: 3 kW
+    removal_rate: 200 cm**3/min
+  expect:
+    warnings:
+    - coolant_hot
+    - chips_pack
+    results:
+      temperature_rise:
+        value: 61.9195046
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      chip_share:
+        value: 1.11111111
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2208-R1
+  title: No flute
+  kind: reject
+  source: Nothing can leave the hole.
+  inputs:
+    flute_area: 0 mm**2
+    chip_speed: 10 m/s
+    duct_diameter: 4 mm
+    duct_length: 400 mm
+    viscosity: 10 mm**2/s
+    density: 850 kg/m**3
+  expect_error: out_of_scope

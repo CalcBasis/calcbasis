@@ -1,0 +1,211 @@
+calculation: mechanical/X-1206
+cases:
+- id: X-1206-V1
+  title: Water, ethanol and benzene at 25 °C
+  kind: cross_check
+  source: Library thermo 0.6.1, class UNIQUAC; part of size by differentiating its excess energy over the amounts; the documentation
+    gives 1.5704, 0.29482 and 18.114.
+  inputs:
+    temperature: 25 degC
+    components:
+    - fraction: 0.7273
+      volume: 0.92
+      surface: 1.4
+    - fraction: 0.0909
+      volume: 2.1055
+      surface: 1.972
+    - fraction: 0.1818
+      volume: 3.1878
+      surface: 2.4
+    pairs:
+    - first: 1
+      second: 2
+      energy_ij: 526.02 K
+      energy_ji: -318.06 K
+    - first: 1
+      second: 3
+      energy_ij: 309.64 K
+      energy_ji: 1325.1 K
+    - first: 2
+      second: 3
+      energy_ij: -91.532 K
+      energy_ji: 302.57 K
+  expect:
+    no_warnings: true
+    results:
+      gamma_1:
+        value: 1.57039333
+        unit: '1'
+        rel_tol: 1.0e-07
+      gamma_2:
+        value: 0.294824161
+        unit: '1'
+        rel_tol: 1.0e-07
+      gamma_3:
+        value: 18.114329
+        unit: '1'
+        rel_tol: 1.0e-07
+      size_part_1:
+        value: 0.187341294
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_part_2:
+        value: 0.111168371
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_part_3:
+        value: 0.743346845
+        unit: '1'
+        rel_tol: 1.0e-06
+      excess_energy:
+        value: 0.743847048
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-1206-V2
+  title: Two components at 60 °C
+  kind: cross_check
+  source: Library thermo 0.6.1, class UNIQUAC; part of size by differentiating its excess energy over the amounts.
+  inputs:
+    temperature: 60 degC
+    components:
+    - fraction: 0.4
+      volume: 2.1055
+      surface: 1.972
+    - fraction: 0.6
+      volume: 3.1878
+      surface: 2.4
+    pairs:
+    - first: 1
+      second: 2
+      energy_ij: -91.532 K
+      energy_ji: 302.57 K
+  expect:
+    no_warnings: true
+    results:
+      gamma_1:
+        value: 1.42762724
+        unit: '1'
+        rel_tol: 1.0e-07
+      gamma_2:
+        value: 1.238701
+        unit: '1'
+        rel_tol: 1.0e-07
+      size_part_1:
+        value: 0.0675982203
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_part_2:
+        value: 0.0206314451
+        unit: '1'
+        rel_tol: 1.0e-06
+      excess_energy:
+        value: 0.270843466
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-1206-V3
+  title: One pair without constants
+  kind: cross_check
+  source: Library thermo 0.6.1, class UNIQUAC; part of size by differentiating its excess energy over the amounts.
+  inputs:
+    temperature: 25 degC
+    components:
+    - fraction: 0.7273
+      volume: 0.92
+      surface: 1.4
+    - fraction: 0.0909
+      volume: 2.1055
+      surface: 1.972
+    - fraction: 0.1818
+      volume: 3.1878
+      surface: 2.4
+    pairs:
+    - first: 1
+      second: 2
+      energy_ij: 526.02 K
+      energy_ji: -318.06 K
+    - first: 1
+      second: 3
+      energy_ij: 309.64 K
+      energy_ji: 1325.1 K
+  expect:
+    warnings:
+    - missing_pairs
+    results:
+      gamma_1:
+        value: 1.59549711
+        unit: '1'
+        rel_tol: 1.0e-07
+      gamma_2:
+        value: 0.203616392
+        unit: '1'
+        rel_tol: 1.0e-07
+      gamma_3:
+        value: 15.5452911
+        unit: '1'
+        rel_tol: 1.0e-07
+      size_part_1:
+        value: 0.187341294
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_part_2:
+        value: 0.111168371
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_part_3:
+        value: 0.743346845
+        unit: '1'
+        rel_tol: 1.0e-06
+      excess_energy:
+        value: 0.69393013
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-1206-B1
+  title: Equal molecules without interaction
+  kind: boundary
+  source: All activity coefficients are 1.
+  inputs:
+    temperature: 25 degC
+    components:
+    - fraction: 0.5
+      volume: 2
+      surface: 2
+    - fraction: 0.5
+      volume: 2
+      surface: 2
+    pairs:
+    - first: 1
+      second: 2
+      energy_ij: 0 K
+      energy_ji: 0 K
+  expect:
+    results:
+      gamma_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gamma_2:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      excess_energy:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: X-1206-R1
+  title: Pair outside the table
+  kind: reject
+  source: There is no component 3.
+  inputs:
+    temperature: 25 degC
+    components:
+    - &id001
+      fraction: 0.5
+      volume: 2
+      surface: 2
+    - *id001
+    pairs:
+    - first: 1
+      second: 3
+      energy_ij: 10 K
+      energy_ji: 10 K
+  expect_error: invalid_value

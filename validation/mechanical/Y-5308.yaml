@@ -1,0 +1,106 @@
+calculation: mechanical/Y-5308
+cases:
+- id: Y-5308-V1
+  title: Tube 60 × 2 at 150 MPa
+  kind: hand_calculation
+  source: Areas from the radii 30 and 28 mm.
+  inputs:
+    outer_diameter: 60 mm
+    thickness: 2 mm
+    pressure: 150 MPa
+    guide_length: 100 mm
+    friction: 0.05
+    axial_stress: 300 MPa
+    part_length: 800 mm
+    part_width: 65 mm
+    safety: 1.2
+  expect:
+    no_warnings: true
+    results:
+      seal_force:
+        value: 369.451296
+        unit: kN
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 131.946891
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_force:
+        value: 109.327424
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 610.725612
+        unit: kN
+        rel_tol: 1.0e-06
+      closing_force:
+        value: 9360.0
+        unit: kN
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 3378.26644
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5308-V2
+  title: Seal only
+  kind: hand_calculation
+  source: 'No feed and no guide: 100 MPa on 40 mm bore.'
+  inputs:
+    outer_diameter: 45 mm
+    thickness: 2.5 mm
+    pressure: 100 MPa
+    guide_length: 0 mm
+    friction: 0.05
+    axial_stress: 0 MPa
+    part_length: 800 mm
+    part_width: 65 mm
+  expect:
+    no_warnings: true
+    results:
+      seal_force:
+        value: 125.663706
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 125.663706
+        unit: kN
+        rel_tol: 1.0e-06
+      closing_force:
+        value: 5200.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5308-B1
+  title: Long guide
+  kind: boundary
+  source: Friction above everything else.
+  inputs:
+    outer_diameter: 60 mm
+    thickness: 2 mm
+    pressure: 150 MPa
+    guide_length: 1500 mm
+    friction: 0.1
+    axial_stress: 0 MPa
+    part_length: 800 mm
+    part_width: 65 mm
+  expect:
+    warnings:
+    - mostly_friction
+    results:
+      friction_force:
+        value: 3958.40674
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5308-R1
+  title: Thick tube
+  kind: reject
+  source: 7 mm wall on 60 mm.
+  inputs:
+    outer_diameter: 60 mm
+    thickness: 7 mm
+    pressure: 150 MPa
+    guide_length: 100 mm
+    friction: 0.05
+    axial_stress: 300 MPa
+    part_length: 800 mm
+    part_width: 65 mm
+  expect_error: out_of_scope

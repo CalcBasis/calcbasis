@@ -1,0 +1,127 @@
+calculation: mechanical/Y-3103
+cases:
+- id: Y-3103-V1
+  title: Example of the source, 58 % in the first pass
+  kind: published
+  source: A = 0.87; 7 passes give 99.8 %, 4 give 97 %.
+  inputs:
+    trial_coverage: 58 percent
+    wanted_coverage: 99.7 percent
+    passes: 4
+  expect:
+    no_warnings: true
+    results:
+      indent_ratio:
+        value: 0.87
+        unit: '1'
+        rel_tol: 0.005
+      whole_passes:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coverage_reached:
+        value: 99.8
+        unit: percent
+        rel_tol: 0.0005
+      coverage_checked:
+        value: 97.0
+        unit: percent
+        rel_tol: 0.005
+- id: Y-3103-V2
+  title: 240 dents of 1 mm² on 100 mm²
+  kind: cross_check
+  source: 'Chance that a point is missed by every one of 240 dents: 0.99^240, close to exp(−2.4).'
+  inputs:
+    indent_diameter: 1.1283791671 mm
+    impact_density: 2.4 1/mm**2
+    wanted_coverage: 98 percent
+    pass_time: 2 min
+    passes: 1
+  expect:
+    no_warnings: true
+    results:
+      indent_ratio:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      coverage_checked:
+        value: 91.0371381
+        unit: percent
+        rel_tol: 0.002
+      exact_passes:
+        value: 1.63000959
+        unit: '1'
+        rel_tol: 1.0e-06
+      whole_passes:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_time:
+        value: 4.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-3103-V3
+  title: Trial of several passes
+  kind: hand_calculation
+  source: '75 % after 2 passes: half is left after each; 98 % needs 5.64.'
+  inputs:
+    trial_coverage: 75 percent
+    trial_passes: 2
+    wanted_coverage: 98 percent
+  expect:
+    no_warnings: true
+    results:
+      indent_ratio:
+        value: 0.693147181
+        unit: '1'
+        rel_tol: 1.0e-06
+      exact_passes:
+        value: 5.64385619
+        unit: '1'
+        rel_tol: 1.0e-06
+      whole_passes:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coverage_reached:
+        value: 98.4375
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-3103-B1
+  title: Whole passes exactly
+  kind: boundary
+  source: '50 % per pass, 87.5 % wanted: three.'
+  inputs:
+    trial_coverage: 50 percent
+    wanted_coverage: 87.5 percent
+  expect:
+    no_warnings: true
+    results:
+      exact_passes:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      whole_passes:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coverage_reached:
+        value: 87.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-3103-R1
+  title: Full cover wanted
+  kind: reject
+  source: 100 % is never reached.
+  inputs:
+    trial_coverage: 58 percent
+    wanted_coverage: 100 percent
+  expect_error: out_of_scope
+- id: Y-3103-R2
+  title: Dents without their number
+  kind: reject
+  source: Both are needed.
+  inputs:
+    indent_diameter: 1 mm
+    wanted_coverage: 98 percent
+  expect_error: missing_input

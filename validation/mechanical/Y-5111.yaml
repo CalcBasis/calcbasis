@@ -1,0 +1,102 @@
+calculation: mechanical/Y-5111
+cases:
+- id: Y-5111-V1
+  title: 3 m bend with 1000 kN
+  kind: cross_check
+  source: Curvature integrated numerically; angle from the depth.
+  inputs:
+    force: 1000 kN
+    bend_length: 3000 mm
+    ram_span: 3300 mm
+    ram_inertia: 800000 cm**4
+    ram_shear_area: 600 cm**2
+    bed_span: 3600 mm
+    bed_inertia: 900000 cm**4
+    bed_shear_area: 700 cm**2
+    die_opening: 50 mm
+  expect:
+    warnings:
+    - crowning_needed
+    results:
+      ram_deflection:
+        value: 0.359461891
+        unit: mm
+        rel_tol: 1.0e-06
+      bed_deflection:
+        value: 0.362017526
+        unit: mm
+        rel_tol: 1.0e-06
+      crowning:
+        value: 0.721479417
+        unit: mm
+        rel_tol: 1.0e-06
+      angle_error:
+        value: 1.67759794
+        unit: deg
+        rel_tol: 1.0e-06
+      load_per_metre:
+        value: 333.333333
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: Y-5111-V2
+  title: Load over the whole span
+  kind: hand_calculation
+  source: 5·q·L⁴/(384·E·I) and 1.2·q·L²/(8·G·A).
+  inputs:
+    force: 2000 kN
+    bend_length: 2000 mm
+    ram_span: 2000 mm
+    ram_inertia: 200000 cm**4
+    ram_shear_area: 300 cm**2
+    bed_span: 2000 mm
+    bed_inertia: 200000 cm**4
+    bed_shear_area: 300 cm**2
+  expect:
+    no_warnings: true
+    results:
+      ram_deflection:
+        value: 0.758827987
+        unit: mm
+        rel_tol: 1.0e-06
+      crowning:
+        value: 1.51765597
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5111-B1
+  title: Small die, large error
+  kind: boundary
+  source: The same machine with a die of 16 mm.
+  inputs:
+    force: 2000 kN
+    bend_length: 2000 mm
+    ram_span: 2000 mm
+    ram_inertia: 200000 cm**4
+    ram_shear_area: 300 cm**2
+    bed_span: 2000 mm
+    bed_inertia: 200000 cm**4
+    bed_shear_area: 300 cm**2
+    die_opening: 16 mm
+    bend_angle: 120 deg
+  expect:
+    warnings:
+    - crowning_needed
+    results:
+      angle_error:
+        value: 17.6230273
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-5111-R1
+  title: Bend longer than the machine
+  kind: reject
+  source: 3.5 m between cylinders 3.3 m apart.
+  inputs:
+    force: 1000 kN
+    bend_length: 3500 mm
+    ram_span: 3300 mm
+    ram_inertia: 800000 cm**4
+    ram_shear_area: 600 cm**2
+    bed_span: 3600 mm
+    bed_inertia: 900000 cm**4
+    bed_shear_area: 700 cm**2
+    die_opening: 50 mm
+  expect_error: out_of_scope

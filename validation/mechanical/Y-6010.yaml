@@ -1,0 +1,139 @@
+calculation: mechanical/Y-6010
+cases:
+- id: Y-6010-V1
+  title: 1600 kN press 40 mm above the bottom
+  kind: cross_check
+  source: Speed of the slide per crank angle from differences of its position.
+  inputs:
+    rated_force: 1600 kN
+    rated_distance: 6 mm
+    stroke: 200 mm
+    rod_length: 800 mm
+    working_height: 40 mm
+    needed_force: 500 kN
+    needed_work: 12 kJ
+    flywheel_inertia: 150 kg*m**2
+    flywheel_speed: 300 rpm
+  expect:
+    no_warnings: true
+    results:
+      rated_torque:
+        value: 57.7411491
+        unit: kN*m
+        rel_tol: 1.0e-06
+      crank_angle:
+        value: 50.4159624
+        unit: deg
+        rel_tol: 1.0e-06
+      allowed_force:
+        value: 693.700646
+        unit: kN
+        rel_tol: 1.0e-06
+      midstroke_force:
+        value: 574.022699
+        unit: kN
+        rel_tol: 1.0e-06
+      force_use:
+        value: 72.0771997
+        unit: percent
+        rel_tol: 1.0e-06
+      energy:
+        value: 14.0641863
+        unit: kJ
+        rel_tol: 1.0e-06
+      energy_use:
+        value: 85.323102
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6010-V2
+  title: Below the rated distance
+  kind: hand_calculation
+  source: 'The frame is the limit: 1600 kN.'
+  inputs:
+    rated_force: 1600 kN
+    rated_distance: 6 mm
+    stroke: 200 mm
+    rod_length: 800 mm
+    working_height: 3 mm
+    needed_force: 1200 kN
+  expect:
+    no_warnings: true
+    results:
+      allowed_force:
+        value: 1600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_use:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6010-B1
+  title: At the rated distance
+  kind: boundary
+  source: Full rating, just used.
+  inputs:
+    rated_force: 1600 kN
+    rated_distance: 6 mm
+    stroke: 200 mm
+    rod_length: 800 mm
+    working_height: 6 mm
+    needed_force: 1600 kN
+  expect:
+    no_warnings: true
+    results:
+      allowed_force:
+        value: 1600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_use:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6010-B2
+  title: Too much, too high, too little energy
+  kind: boundary
+  source: 1000 kN needed 80 mm above the bottom.
+  inputs:
+    rated_force: 1600 kN
+    rated_distance: 6 mm
+    stroke: 200 mm
+    rod_length: 800 mm
+    working_height: 80 mm
+    needed_force: 1000 kN
+    needed_work: 20 kJ
+    flywheel_inertia: 150 kg*m**2
+    flywheel_speed: 300 rpm
+  expect:
+    warnings:
+    - overload
+    - too_little_energy
+    results:
+      allowed_force:
+        value: 578.887703
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-6010-R1
+  title: Above the stroke
+  kind: reject
+  source: 250 of 200 mm.
+  inputs:
+    rated_force: 1600 kN
+    rated_distance: 6 mm
+    stroke: 200 mm
+    rod_length: 800 mm
+    working_height: 250 mm
+    needed_force: 500 kN
+  expect_error: out_of_scope
+- id: Y-6010-R2
+  title: Speed without inertia
+  kind: reject
+  source: Both are needed.
+  inputs:
+    rated_force: 1600 kN
+    rated_distance: 6 mm
+    stroke: 200 mm
+    rod_length: 800 mm
+    working_height: 40 mm
+    needed_force: 500 kN
+    flywheel_speed: 300 rpm
+  expect_error: missing_input

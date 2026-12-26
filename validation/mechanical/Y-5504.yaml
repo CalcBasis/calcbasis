@@ -1,0 +1,105 @@
+calculation: mechanical/Y-5504
+cases:
+- id: Y-5504-V1
+  title: Shell of 1000 mm with 100 mm flat
+  kind: hand_calculation
+  source: Tangent of 100 mm on a radius of 520 mm.
+  inputs:
+    inner_diameter: 1000 mm
+    thickness: 20 mm
+    flat_length: 100 mm
+    shell_length: 2000 mm
+    root_gap: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      net_length:
+        value: 3202.42451
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_length:
+        value: 3402.42451
+        unit: mm
+        rel_tol: 1.0e-06
+      seam_peak:
+        value: 9.52809179
+        unit: mm
+        rel_tol: 1.0e-06
+      seam_angle:
+        value: 21.7710541
+        unit: deg
+        rel_tol: 1.0e-06
+      waste_mass:
+        value: 62.8
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Y-5504-V2
+  title: From the machine
+  kind: hand_calculation
+  source: Lower rolls 300 mm apart leave 150 mm.
+  inputs:
+    inner_diameter: 2000 mm
+    thickness: 25 mm
+    roll_distance: 300 mm
+    allowed_deviation: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      flat_end:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_flat:
+        value: 157.302257
+        unit: mm
+        rel_tol: 1.0e-06
+      seam_peak:
+        value: 10.9174678
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5504-B1
+  title: Flat end just allowed
+  kind: boundary
+  source: 5 mm out of round.
+  inputs:
+    inner_diameter: 1000 mm
+    thickness: 20 mm
+    flat_length: 72.284161474 mm
+    allowed_deviation: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      seam_peak:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_flat:
+        value: 72.2841615
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5504-B2
+  title: Flat end too long
+  kind: boundary
+  source: 9.5 mm against 3 mm.
+  inputs:
+    inner_diameter: 1000 mm
+    thickness: 20 mm
+    flat_length: 100 mm
+    allowed_deviation: 3 mm
+  expect:
+    warnings:
+    - prebend
+    results:
+      largest_flat:
+        value: 55.9374651
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5504-R1
+  title: Shell shorter than its flats
+  kind: reject
+  source: 200 mm shell on a large machine.
+  inputs:
+    inner_diameter: 100 mm
+    thickness: 10 mm
+    flat_length: 200 mm
+  expect_error: out_of_scope

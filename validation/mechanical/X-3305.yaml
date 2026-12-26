@@ -1,0 +1,154 @@
+calculation: mechanical/X-3305
+cases:
+- id: X-3305-V1
+  title: Four holes of 10 mm
+  kind: cross_check
+  source: Time integrated over the level with scipy's quad.
+  inputs:
+    area: 1.5 m**2
+    level: 60 mm
+    hole_diameter: 10 mm
+    holes: 4
+    liquid_flow: 30 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      hole_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drain_time:
+        value: 11.6058534
+        unit: min
+        rel_tol: 1.0e-06
+      hole_area:
+        value: 3.14159265
+        unit: cm**2
+        rel_tol: 1.0e-06
+      hole_share:
+        value: 0.00020943951
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume:
+        value: 87.0
+        unit: L
+        rel_tol: 1.0e-06
+      leak:
+        value: 0.760667785
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      leak_share:
+        value: 0.0253555928
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3305-V2
+  title: Empty in 20 minutes
+  kind: cross_check
+  source: Time integrated over the level with scipy's quad. Number of holes by trying one after the other.
+  inputs:
+    area: 3 m**2
+    level: 80 mm
+    last_level: 5 mm
+    hole_diameter: 12 mm
+    wanted_time: 20 min
+  expect:
+    no_warnings: true
+    results:
+      hole_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drain_time:
+        value: 17.0776012
+        unit: min
+        rel_tol: 1.0e-06
+      hole_area:
+        value: 4.52389342
+        unit: cm**2
+        rel_tol: 1.0e-06
+      hole_share:
+        value: 0.000150796447
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume:
+        value: 225.0
+        unit: L
+        rel_tol: 1.0e-06
+      leak:
+        value: 1.26481464
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: X-3305-V3
+  title: Leak too large
+  kind: cross_check
+  source: Time integrated over the level with scipy's quad.
+  inputs:
+    area: 1 m**2
+    level: 50 mm
+    hole_diameter: 15 mm
+    holes: 10
+    liquid_flow: 20 m**3/h
+  expect:
+    warnings:
+    - leak
+    results:
+      hole_count:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drain_time:
+        value: 1.22889368
+        unit: min
+        rel_tol: 1.0e-06
+      hole_area:
+        value: 17.6714587
+        unit: cm**2
+        rel_tol: 1.0e-06
+      hole_share:
+        value: 0.00176714587
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume:
+        value: 48.0
+        unit: L
+        rel_tol: 1.0e-06
+      leak:
+        value: 3.90595223
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      leak_share:
+        value: 0.195297611
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3305-B1
+  title: A quarter of the depth
+  kind: boundary
+  source: 'Down to a quarter of the depth takes half of the time of the full depth: √h_0/2.'
+  inputs:
+    area: 1 m**2
+    level: 40 mm
+    last_level: 10 mm
+    hole_diameter: 10 mm
+    holes: 1
+    discharge_coefficient: 1
+  expect:
+    results:
+      drain_time:
+        value: 9.58326568
+        unit: min
+        rel_tol: 1.0e-06
+      volume:
+        value: 30.0
+        unit: L
+        rel_tol: 1.0e-06
+- id: X-3305-R1
+  title: Last depth above the first
+  kind: reject
+  source: Nothing would run out.
+  inputs:
+    area: 1 m**2
+    level: 10 mm
+    last_level: 20 mm
+    hole_diameter: 10 mm
+    holes: 1
+  expect_error: invalid_value

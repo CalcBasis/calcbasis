@@ -1,0 +1,102 @@
+calculation: mechanical/Y-4207
+cases:
+- id: Y-4207-V1
+  title: 1 T on 100 cm²
+  kind: hand_calculation
+  source: B²/(2·μ₀) = 0.398 MPa.
+  inputs:
+    flux_density: 1 T
+    contact_area: 100 cm**2
+    side_force: 1000 N
+    pole_share: 0.6
+    friction_coefficient: 0.15
+    wanted_safety: 0.3
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 0.397887358
+        unit: MPa
+        rel_tol: 1.0e-06
+      pull:
+        value: 2387.32415
+        unit: N
+        rel_tol: 1.0e-06
+      side_hold:
+        value: 358.098622
+        unit: N
+        rel_tol: 1.0e-06
+      safety:
+        value: 0.358098622
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4207-V2
+  title: Thin plate on wide poles
+  kind: hand_calculation
+  source: '3 mm over poles of 12 mm at 1.6 T: 0.8 T.'
+  inputs:
+    flux_density: 1 T
+    contact_area: 100 cm**2
+    pole_width: 12 mm
+    work_thickness: 3 mm
+  expect:
+    warnings:
+    - thin_work
+    results:
+      used_flux:
+        value: 0.8
+        unit: T
+        rel_tol: 1.0e-06
+      pull:
+        value: 2546.47909
+        unit: N
+        rel_tol: 1.0e-06
+      full_thickness:
+        value: 3.75
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-4207-B1
+  title: Just thick enough
+  kind: boundary
+  source: 3.75 mm carries the whole flux.
+  inputs:
+    flux_density: 1 T
+    contact_area: 100 cm**2
+    pole_width: 12 mm
+    work_thickness: 3.75 mm
+  expect:
+    no_warnings: true
+    results:
+      used_flux:
+        value: 1.0
+        unit: T
+        rel_tol: 1.0e-06
+      pull:
+        value: 3978.87358
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-4207-B2
+  title: Side force too large
+  kind: boundary
+  source: 398 N of friction against 398 N.
+  inputs:
+    flux_density: 1 T
+    contact_area: 100 cm**2
+    side_force: 397.88735773 N
+  expect:
+    warnings:
+    - work_may_slide
+    results:
+      safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4207-R1
+  title: Pole width without thickness
+  kind: reject
+  source: Both are needed.
+  inputs:
+    flux_density: 1 T
+    contact_area: 100 cm**2
+    pole_width: 12 mm
+  expect_error: missing_input

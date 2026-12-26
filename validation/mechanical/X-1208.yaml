@@ -1,0 +1,224 @@
+calculation: mechanical/X-1208
+cases:
+- id: X-1208-V1
+  title: Alcohol and hydrocarbon, moderate
+  kind: cross_check
+  source: Excess energies differentiated numerically over the amounts; Wilson constants with scipy's fsolve.
+  inputs:
+    gamma_1: 5
+    gamma_2: 3
+    liquid_fraction: 0.3
+  expect:
+    no_warnings: true
+    results:
+      margules_12:
+        value: 1.60943791
+        unit: '1'
+        rel_tol: 1.0e-06
+      margules_21:
+        value: 1.09861229
+        unit: '1'
+        rel_tol: 1.0e-06
+      margules_gamma_1:
+        value: 1.89352817
+        unit: '1'
+        rel_tol: 1.0e-07
+      margules_gamma_2:
+        value: 1.17731819
+        unit: '1'
+        rel_tol: 1.0e-07
+      van_laar_gamma_1:
+        value: 1.83558296
+        unit: '1'
+        rel_tol: 1.0e-07
+      van_laar_gamma_2:
+        value: 1.17753944
+        unit: '1'
+        rel_tol: 1.0e-07
+      wilson_12:
+        value: 0.272739166
+        unit: '1'
+        rel_tol: 1.0e-06
+      wilson_21:
+        value: 0.689801465
+        unit: '1'
+        rel_tol: 1.0e-06
+      wilson_gamma_1:
+        value: 1.76468476
+        unit: '1'
+        rel_tol: 1.0e-07
+      wilson_gamma_2:
+        value: 1.17255089
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-1208-V2
+  title: Negative deviation
+  kind: cross_check
+  source: Excess energies differentiated numerically over the amounts; Wilson constants with scipy's fsolve.
+  inputs:
+    gamma_1: 0.4
+    gamma_2: 0.6
+    liquid_fraction: 0.5
+  expect:
+    no_warnings: true
+    results:
+      margules_12:
+        value: -0.916290732
+        unit: '1'
+        rel_tol: 1.0e-06
+      margules_21:
+        value: -0.510825624
+        unit: '1'
+        rel_tol: 1.0e-06
+      margules_gamma_1:
+        value: 0.880111737
+        unit: '1'
+        rel_tol: 1.0e-07
+      margules_gamma_2:
+        value: 0.795270729
+        unit: '1'
+        rel_tol: 1.0e-07
+      van_laar_gamma_1:
+        value: 0.889231407
+        unit: '1'
+        rel_tol: 1.0e-07
+      van_laar_gamma_2:
+        value: 0.810112918
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-1208-V3
+  title: Very unlike substances
+  kind: cross_check
+  source: Excess energies differentiated numerically over the amounts; Wilson constants with scipy's fsolve.
+  inputs:
+    gamma_1: 20
+    gamma_2: 4
+    liquid_fraction: 0.2
+  expect:
+    warnings:
+    - two_liquids
+    results:
+      margules_12:
+        value: 2.99573227
+        unit: '1'
+        rel_tol: 1.0e-06
+      margules_21:
+        value: 1.38629436
+        unit: '1'
+        rel_tol: 1.0e-06
+      margules_gamma_1:
+        value: 4.5052913
+        unit: '1'
+        rel_tol: 1.0e-07
+      margules_gamma_2:
+        value: 1.17170013
+        unit: '1'
+        rel_tol: 1.0e-07
+      van_laar_gamma_1:
+        value: 3.53521459
+        unit: '1'
+        rel_tol: 1.0e-07
+      van_laar_gamma_2:
+        value: 1.18595763
+        unit: '1'
+        rel_tol: 1.0e-07
+      wilson_12:
+        value: 0.0722263409
+        unit: '1'
+        rel_tol: 1.0e-06
+      wilson_21:
+        value: 0.632218193
+        unit: '1'
+        rel_tol: 1.0e-06
+      wilson_gamma_1:
+        value: 2.81190218
+        unit: '1'
+        rel_tol: 1.0e-07
+      wilson_gamma_2:
+        value: 1.1698177
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-1208-V4
+  title: One above and one below 1
+  kind: cross_check
+  source: Excess energies differentiated numerically over the amounts; Wilson constants with scipy's fsolve.
+  inputs:
+    gamma_1: 1.5
+    gamma_2: 0.8
+    liquid_fraction: 0.6
+  expect:
+    no_warnings: true
+    results:
+      margules_12:
+        value: 0.405465108
+        unit: '1'
+        rel_tol: 1.0e-06
+      margules_21:
+        value: -0.223143551
+        unit: '1'
+        rel_tol: 1.0e-06
+      margules_gamma_1:
+        value: 0.945710819
+        unit: '1'
+        rel_tol: 1.0e-07
+      margules_gamma_2:
+        value: 1.10595323
+        unit: '1'
+        rel_tol: 1.0e-07
+      wilson_12:
+        value: 0.0782784869
+        unit: '1'
+        rel_tol: 1.0e-06
+      wilson_21:
+        value: 3.14201736
+        unit: '1'
+        rel_tol: 1.0e-06
+      wilson_gamma_1:
+        value: 0.96038518
+        unit: '1'
+        rel_tol: 1.0e-07
+      wilson_gamma_2:
+        value: 0.926915594
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-1208-B1
+  title: Ideal mixture
+  kind: boundary
+  source: 'All constants of an ideal mixture: 0 for Margules, 1 for Wilson.'
+  inputs:
+    gamma_1: 1
+    gamma_2: 1
+  expect:
+    results:
+      margules_12:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      margules_21:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      wilson_12:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wilson_21:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wilson_gamma_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      margules_gamma_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1208-R1
+  title: Coefficient of zero
+  kind: reject
+  source: An activity coefficient is positive.
+  inputs:
+    gamma_1: 0
+    gamma_2: 2
+  expect_error: out_of_scope

@@ -1,0 +1,175 @@
+calculation: mechanical/Y-1204
+cases:
+- id: Y-1204-V1
+  title: Exact data
+  kind: hand_calculation
+  source: Forces made with 1800 MPa and 0.25.
+  inputs:
+    tests:
+    - thickness: 0.05 mm
+      width: 3 mm
+      force: 570.980482258 N
+    - thickness: 0.1 mm
+      width: 3 mm
+      force: 960.270881421 N
+    - thickness: 0.2 mm
+      width: 3 mm
+      force: 1614.97668372 N
+    - thickness: 0.4 mm
+      width: 3 mm
+      force: 2716.05620812 N
+  expect:
+    no_warnings: true
+    results:
+      unit_cutting_force:
+        value: 1800.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      thickness_exponent:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      fit_quality:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-06
+- id: Y-1204-V2
+  title: Scattered forces
+  kind: cross_check
+  source: Linear least squares of a numerical library.
+  inputs:
+    tests:
+    - thickness: 0.08 mm
+      width: 2 mm
+      force: 610 N
+    - thickness: 0.12 mm
+      width: 2 mm
+      force: 840 N
+    - thickness: 0.2 mm
+      width: 2.5 mm
+      force: 1560 N
+    - thickness: 0.3 mm
+      width: 2.5 mm
+      force: 2160 N
+    - thickness: 0.45 mm
+      width: 3 mm
+      force: 3700 N
+  expect:
+    no_warnings: true
+    results:
+      unit_cutting_force:
+        value: 2304.63437
+        unit: MPa
+        rel_tol: 1.0e-06
+      thickness_exponent:
+        value: 0.19621058
+        unit: '1'
+        rel_tol: 1.0e-06
+      fit_quality:
+        value: 0.990787987
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 1.6769585
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-1204-V3
+  title: With the cutting speed
+  kind: cross_check
+  source: Three constants fitted by a numerical library, for 120 m/min.
+  inputs:
+    tests:
+    - thickness: 0.1 mm
+      width: 2 mm
+      force: 650 N
+      speed: 80 m/min
+    - thickness: 0.2 mm
+      width: 2 mm
+      force: 1080 N
+      speed: 80 m/min
+    - thickness: 0.1 mm
+      width: 2 mm
+      force: 600 N
+      speed: 160 m/min
+    - thickness: 0.2 mm
+      width: 2 mm
+      force: 1010 N
+      speed: 160 m/min
+    - thickness: 0.3 mm
+      width: 3 mm
+      force: 2150 N
+      speed: 240 m/min
+    reference_speed: 120 m/min
+  expect:
+    no_warnings: true
+    results:
+      unit_cutting_force:
+        value: 1874.46606
+        unit: MPa
+        rel_tol: 1.0e-06
+      thickness_exponent:
+        value: 0.216606845
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_exponent:
+        value: -0.0646037516
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1204-B1
+  title: Two tests
+  kind: boundary
+  source: 'The line goes through both points: k_c 3000 at 0.1 and 2400 MPa at 0.2 mm.'
+  inputs:
+    tests:
+    - thickness: 0.1 mm
+      width: 1 mm
+      force: 300 N
+    - thickness: 0.2 mm
+      width: 1 mm
+      force: 480 N
+  expect:
+    no_warnings: true
+    results:
+      thickness_exponent:
+        value: 0.321928095
+        unit: '1'
+        rel_tol: 1.0e-06
+      fit_quality:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unit_cutting_force:
+        value: 1429.52962
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-1204-R1
+  title: One thickness only
+  kind: reject
+  source: No slope can be found.
+  inputs:
+    tests:
+    - thickness: 0.1 mm
+      width: 1 mm
+      force: 300 N
+    - thickness: 0.1 mm
+      width: 1 mm
+      force: 310 N
+  expect_error: out_of_scope
+- id: Y-1204-R2
+  title: Speed missing in one row
+  kind: reject
+  source: All or none.
+  inputs:
+    tests:
+    - thickness: 0.1 mm
+      width: 1 mm
+      force: 300 N
+      speed: 100 m/min
+    - thickness: 0.2 mm
+      width: 1 mm
+      force: 480 N
+  expect_error: missing_input

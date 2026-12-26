@@ -1,0 +1,128 @@
+calculation: mechanical/Y-3006
+cases:
+- id: Y-3006-V1
+  title: 0.5 mm deep, 60 m/s, 6 m/min
+  kind: hand_calculation
+  source: Contact 10 mm; speeds 1 to 600.
+  inputs:
+    wheel_speed: 60 m/s
+    work_speed: 6 m/min
+    depth_of_cut: 0.5 mm
+    wheel_diameter: 200 mm
+    spacing: 12 mm
+    protrusion: 0.05 mm
+  expect:
+    no_warnings: true
+    results:
+      contact_length:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      volume_protrusion:
+        value: 0.833333333
+        unit: um
+        rel_tol: 1.0e-06
+      largest_thickness:
+        value: 2.0
+        unit: um
+        rel_tol: 1.0e-06
+      least_protrusion:
+        value: 2.0
+        unit: um
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      protrusion_use:
+        value: 4.0
+        unit: percent
+        rel_tol: 1.0e-06
+      spacing_use:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-3006-V2
+  title: Closely spaced grits
+  kind: cross_check
+  source: Thickness from the balance of the chip volume per second; the volume decides the protrusion.
+  inputs:
+    wheel_speed: 30 m/s
+    work_speed: 18 m/min
+    depth_of_cut: 0.1 mm
+    wheel_diameter: 150 mm
+    spacing: 3 mm
+    protrusion: 0.05 mm
+    chip_length_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      largest_thickness:
+        value: 1.54919334
+        unit: um
+        rel_tol: 1.0e-06
+      volume_protrusion:
+        value: 1.0
+        unit: um
+        rel_tol: 1.0e-06
+      least_protrusion:
+        value: 1.54919334
+        unit: um
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 1.93649167
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3006-B1
+  title: Spacing just as long as the chip
+  kind: boundary
+  source: 10 mm on both sides, no warning; thickness twice the volume height.
+  inputs:
+    wheel_speed: 60 m/s
+    work_speed: 6 m/min
+    depth_of_cut: 0.5 mm
+    wheel_diameter: 200 mm
+    spacing: 10 mm
+    protrusion: 0.05 mm
+  expect:
+    no_warnings: true
+    results:
+      spacing_use:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_thickness:
+        value: 1.66666667
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-3006-B2
+  title: Chip longer than the gap
+  kind: boundary
+  source: 5 mm of space for 10 mm of chip.
+  inputs:
+    wheel_speed: 60 m/s
+    work_speed: 6 m/min
+    depth_of_cut: 0.5 mm
+    wheel_diameter: 200 mm
+    spacing: 5 mm
+    protrusion: 0.05 mm
+  expect:
+    warnings:
+    - no_room
+    results:
+      spacing_use:
+        value: 200.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-3006-R1
+  title: Too deep
+  kind: reject
+  source: Depth above a tenth of the wheel.
+  inputs:
+    wheel_speed: 60 m/s
+    work_speed: 6 m/min
+    depth_of_cut: 30 mm
+    wheel_diameter: 200 mm
+    spacing: 12 mm
+    protrusion: 0.05 mm
+  expect_error: out_of_scope

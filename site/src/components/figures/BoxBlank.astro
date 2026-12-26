@@ -1,0 +1,14 @@
+---
+/** Blank of a rectangular box in plan. Slots: A, B (blank), a, b (box), R (corner of the blank), rc (corner of the box). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 284" role="img" aria-label="The outline of a box with round corners inside its blank, whose corners are cut to an arc.">
+  <Defs />
+  <path d="M130 30 H330 M130 230 H330 M60 100 V160 M400 100 V160" fill="none" stroke="none" /><path d="M132 26 H328 C352 26 352 50 372 48 C 396 72 396 72 396 92 V168 C396 188 396 188 372 212 C352 210 352 234 328 234 H132 C108 234 108 210 88 212 C64 188 64 188 64 168 V92 C64 72 64 72 88 48 C108 50 108 26 132 26 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  <rect x="104" y="66" width="252" height="128" rx="28" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M132 92 L88 48" marker-end="url(#ah)" /><path d="M328 92 L348 72" marker-end="url(#ah)" /><path d="M64 236 V276 M396 236 V276 M26 26 H128 M26 234 H128" /><line x1="66" y1="268" x2="394" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="36" y1="28" x2="36" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="106" y1="180" x2="354" y2="180" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="200" y1="68" x2="200" y2="192" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.A} x={230} y={262} anchor="middle" /><Sym s={l.B} x={30} y={134} anchor="end" /><Sym s={l.a} x={270} y={174} anchor="middle" /><Sym s={l.b} x={208} y={120} /><Sym s={l.R} x={120} y={60} /><Sym s={l.rc} x={318} y={112} anchor="end" /></g>
+  <g class="note"></g>
+</svg>

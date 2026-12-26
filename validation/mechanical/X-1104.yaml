@@ -1,0 +1,149 @@
+calculation: mechanical/X-1104
+cases:
+- id: X-1104-V1
+  title: Two liquids
+  kind: cross_check
+  source: Library chemicals 1.5.2, function Winterfeld_Scriven_Davis, with the example of its documentation (24.967 mN/m).
+  inputs:
+    components:
+    - fraction: 0.1606
+      surface_tension: 15.47 mN/m
+      molar_mass: 100 g/mol
+      density: 861 kg/m**3
+    - fraction: 0.8394
+      surface_tension: 28.77 mN/m
+      molar_mass: 100 g/mol
+      density: 1553 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      surface_tension:
+        value: 24.9673885
+        unit: mN/m
+        rel_tol: 1.0e-06
+      molar_mean:
+        value: 26.63402
+        unit: mN/m
+        rel_tol: 1.0e-06
+      molar_volume:
+        value: 72.7029548
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      lowest:
+        value: 15.47
+        unit: mN/m
+        rel_tol: 1.0e-06
+- id: X-1104-V2
+  title: Hexane, benzene and cyclohexane
+  kind: cross_check
+  source: Library chemicals 1.5.2, function Winterfeld_Scriven_Davis; rounded properties near 20 to 25 °C.
+  inputs:
+    components:
+    - fraction: 0.3
+      surface_tension: 18.4 mN/m
+      molar_mass: 86.18 g/mol
+      density: 655 kg/m**3
+    - fraction: 0.3
+      surface_tension: 28.2 mN/m
+      molar_mass: 78.11 g/mol
+      density: 874 kg/m**3
+    - fraction: 0.4
+      surface_tension: 24.6 mN/m
+      molar_mass: 84.16 g/mol
+      density: 774 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      surface_tension:
+        value: 23.0825255
+        unit: mN/m
+        rel_tol: 1.0e-06
+      molar_mean:
+        value: 23.82
+        unit: mN/m
+        rel_tol: 1.0e-06
+      molar_volume:
+        value: 109.776509
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      lowest:
+        value: 18.4
+        unit: mN/m
+        rel_tol: 1.0e-06
+- id: X-1104-V3
+  title: With water
+  kind: cross_check
+  source: Library chemicals 1.5.2, function Winterfeld_Scriven_Davis.
+  inputs:
+    components:
+    - fraction: 0.5
+      surface_tension: 72 mN/m
+      molar_mass: 18.02 g/mol
+      density: 997 kg/m**3
+    - fraction: 0.5
+      surface_tension: 22 mN/m
+      molar_mass: 46.07 g/mol
+      density: 785 kg/m**3
+  expect:
+    warnings:
+    - water
+    results:
+      surface_tension:
+        value: 31.1804486
+        unit: mN/m
+        rel_tol: 1.0e-06
+      molar_mean:
+        value: 47.0
+        unit: mN/m
+        rel_tol: 1.0e-06
+      molar_volume:
+        value: 38.3810604
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      lowest:
+        value: 22.0
+        unit: mN/m
+        rel_tol: 1.0e-06
+- id: X-1104-B1
+  title: Equal components
+  kind: boundary
+  source: Two equal liquids keep their surface tension.
+  inputs:
+    components:
+    - fraction: 0.5
+      surface_tension: 25 mN/m
+      molar_mass: 80 g/mol
+      density: 800 kg/m**3
+    - fraction: 0.5
+      surface_tension: 25 mN/m
+      molar_mass: 80 g/mol
+      density: 800 kg/m**3
+  expect:
+    results:
+      surface_tension:
+        value: 25.0
+        unit: mN/m
+        rel_tol: 1.0e-06
+      molar_mean:
+        value: 25.0
+        unit: mN/m
+        rel_tol: 1.0e-06
+      molar_volume:
+        value: 100.0
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+- id: X-1104-R1
+  title: Fractions do not add up
+  kind: reject
+  source: The sum is 0.8.
+  inputs:
+    components:
+    - fraction: 0.4
+      surface_tension: 25 mN/m
+      molar_mass: 80 g/mol
+      density: 800 kg/m**3
+    - fraction: 0.4
+      surface_tension: 20 mN/m
+      molar_mass: 80 g/mol
+      density: 800 kg/m**3
+  expect_error: invalid_value

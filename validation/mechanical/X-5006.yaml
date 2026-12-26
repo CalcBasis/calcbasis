@@ -1,0 +1,126 @@
+calculation: mechanical/X-5006
+cases:
+- id: X-5006-V1
+  title: Towers of 3 and 5 stages
+  kind: cross_check
+  source: Stage balances of each tower as a linear system (numpy); the best share with scipy's minimize_scalar.
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 250 kmol/h
+    slope: 1.0
+    stages_1: 3
+    stages_2: 5
+    first_share: 0.4
+  expect:
+    no_warnings: true
+    results:
+      split_rest:
+        value: 0.0120300752
+        unit: '1'
+        rel_tol: 1.0e-06
+      counterflow_rest:
+        value: 0.000393319106
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_rest:
+        value: 0.039408867
+        unit: '1'
+        rel_tol: 1.0e-06
+      between_rest:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_share:
+        value: 1.0000662e-06
+        unit: '1'
+        rel_tol: 0.0001
+      best_rest:
+        value: 0.00616928079
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_factor:
+        value: 30.5860432
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5006-V2
+  title: Little solvent
+  kind: cross_check
+  source: Stage balances of each tower as a linear system (numpy); the best share with scipy's minimize_scalar.
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 120 kmol/h
+    slope: 1.0
+    stages_1: 4
+    stages_2: 2
+    first_share: 0.7
+  expect:
+    no_warnings: true
+    results:
+      split_rest:
+        value: 0.184622878
+        unit: '1'
+        rel_tol: 1.0e-06
+      counterflow_rest:
+        value: 0.0774239263
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_rest:
+        value: 0.134379703
+        unit: '1'
+        rel_tol: 1.0e-06
+      between_rest:
+        value: 0.275014239
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_share:
+        value: 0.999998985
+        unit: '1'
+        rel_tol: 0.0001
+      best_rest:
+        value: 0.134379861
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_factor:
+        value: 2.38457137
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5006-B1
+  title: Factor of 1 in each tower
+  kind: boundary
+  source: With A = 1 in each tower 1/4 is left twice; equal towers want equal shares.
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 200 kmol/h
+    slope: 1
+    stages_1: 3
+    stages_2: 3
+  expect:
+    results:
+      split_rest:
+        value: 0.0625
+        unit: '1'
+        rel_tol: 1.0e-06
+      between_rest:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      counterflow_rest:
+        value: 0.00787401575
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 0.0001
+- id: X-5006-R1
+  title: All solvent to the first tower
+  kind: reject
+  source: The share must lie between 0 and 1.
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 200 kmol/h
+    slope: 1
+    stages_1: 3
+    stages_2: 3
+    first_share: 1
+  expect_error: out_of_scope

@@ -1,0 +1,105 @@
+calculation: mechanical/Y-6204
+cases:
+- id: Y-6204-V1
+  title: Can of 50 mm with a 40 mm punch
+  kind: cross_check
+  source: Work per millimetre of stroke over the area of the punch; volume of the billet kept.
+  inputs:
+    billet_diameter: 50 mm
+    punch_diameter: 40 mm
+    flow_stress: 700 MPa
+    efficiency: 0.6
+    billet_height: 30 mm
+    bottom_thickness: 8 mm
+    punch_limit: 2500 MPa
+  expect:
+    no_warnings: true
+    results:
+      reduction:
+        value: 64.0
+        unit: percent
+        rel_tol: 1.0e-06
+      strain:
+        value: 1.02165125
+        unit: '1'
+        rel_tol: 1.0e-06
+      punch_pressure:
+        value: 1862.38509
+        unit: MPa
+        rel_tol: 1.0e-06
+      punch_force:
+        value: 2340.34212
+        unit: kN
+        rel_tol: 1.0e-06
+      can_height:
+        value: 69.1111111
+        unit: mm
+        rel_tol: 1.0e-06
+      punch_use:
+        value: 74.4954035
+        unit: percent
+        rel_tol: 1.0e-06
+      wall:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-6204-V2
+  title: No losses, half the area
+  kind: hand_calculation
+  source: p = σ·ln 2/0.5.
+  inputs:
+    billet_diameter: 50 mm
+    punch_diameter: 35.355339059327 mm
+    flow_stress: 700 MPa
+    efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      punch_pressure:
+        value: 970.406053
+        unit: MPa
+        rel_tol: 1.0e-06
+      reduction:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6204-B1
+  title: Thin wall on a weak punch
+  kind: boundary
+  source: 92 % of the area and a limit of 2000 MPa.
+  inputs:
+    billet_diameter: 50 mm
+    punch_diameter: 48 mm
+    flow_stress: 700 MPa
+    efficiency: 0.6
+    punch_limit: 2000 MPa
+  expect:
+    warnings:
+    - punch_overloaded
+    - unusual_reduction
+    results:
+      punch_pressure:
+        value: 3222.93104
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-6204-R1
+  title: Punch as wide as the die
+  kind: reject
+  source: No wall is left.
+  inputs:
+    billet_diameter: 50 mm
+    punch_diameter: 50 mm
+    flow_stress: 700 MPa
+    efficiency: 0.6
+  expect_error: out_of_scope
+- id: Y-6204-R2
+  title: Billet height alone
+  kind: reject
+  source: The bottom is missing.
+  inputs:
+    billet_diameter: 50 mm
+    punch_diameter: 40 mm
+    flow_stress: 700 MPa
+    efficiency: 0.6
+    billet_height: 30 mm
+  expect_error: missing_input

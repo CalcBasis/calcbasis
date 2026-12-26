@@ -1,0 +1,140 @@
+calculation: mechanical/X-2003
+cases:
+- id: X-2003-V1
+  title: Easy separation, 5 and 8 stages
+  kind: cross_check
+  source: The contents were made by stepping down the column tray by tray with whole numbers of stages, so the closed form
+    must give these numbers back.
+  inputs:
+    relative_volatility: 2.5
+    feed_fraction: 0.48584129351562766
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.011806608166570939
+    reflux_ratio: 2.0
+  expect:
+    no_warnings: true
+    results:
+      minimum_reflux:
+        value: 1.14150364
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_stages:
+        value: 8.04510812
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_stages:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_stages:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      crossing:
+        value: 0.485841294
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2003-V2
+  title: Close boiling isomers, 60 and 70 stages
+  kind: cross_check
+  source: The contents were made by stepping down the column tray by tray with whole numbers of stages, so the closed form
+    must give these numbers back.
+  inputs:
+    relative_volatility: 1.12
+    feed_fraction: 0.5349146018150457
+    distillate_fraction: 0.98
+    bottoms_fraction: 0.011018258300742335
+    reflux_ratio: 20.0
+  expect:
+    no_warnings: true
+    results:
+      minimum_reflux:
+        value: 14.8658745
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_stages:
+        value: 74.0231161
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_stages:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_stages:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stages:
+        value: 130.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      crossing:
+        value: 0.534914602
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2003-V3
+  title: Vapour feed, 4 and 6 stages
+  kind: cross_check
+  source: The contents were made by stepping down the column tray by tray with whole numbers of stages, so the closed form
+    must give these numbers back. With q = 0 the feed content is that of the vapour at the crossing.
+  inputs:
+    relative_volatility: 2.0
+    feed_fraction: 0.576646509749828
+    distillate_fraction: 0.9
+    bottoms_fraction: 0.04782794162393336
+    reflux_ratio: 4.0
+    feed_quality: 0
+  expect:
+    no_warnings: true
+    results:
+      minimum_reflux:
+        value: 1.88528717
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_stages:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_stages:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      crossing:
+        value: 0.495808137
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2003-B1
+  title: Nearly total reflux
+  kind: boundary
+  source: The stages approach ln 361/ln 2.5, the number at total reflux.
+  inputs:
+    relative_volatility: 2.5
+    feed_fraction: 0.5
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+    reflux_ratio: 100000.0
+  expect:
+    results:
+      least_stages:
+        value: 6.42686623
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages:
+        value: 6.42686623
+        unit: '1'
+        rel_tol: 0.0001
+- id: X-2003-R1
+  title: Reflux below the least one
+  kind: reject
+  source: The least reflux ratio is 1.1.
+  inputs:
+    relative_volatility: 2.5
+    feed_fraction: 0.5
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+    reflux_ratio: 1
+  expect_error: out_of_scope

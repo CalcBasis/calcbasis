@@ -1,0 +1,15 @@
+---
+/** Work on a magnetic chuck. Slots: t (thickness), wp (pole width), B (flux density), Fs (side force), Fm (pull). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 264" role="img" aria-label="Flux leaves one pole, runs through the work and goes back into the next pole.">
+  <Defs />
+  <rect x="60" y="60" width="330" height="50" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><rect x="40" y="112" width="370" height="100" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><rect x="70" y="112" width="60" height="100" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><rect x="170" y="112" width="60" height="100" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><rect x="270" y="112" width="60" height="100" fill="#cfe3ee" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M110 176 V96 C110 78 210 78 210 96 V172" marker-end="url(#ah)" /><path d="M210 176 V96 C210 78 310 78 310 96 V172" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="2" fill="none"><line x1="440" y1="84" x2="394" y2="84" marker-end="url(#af)" /><line x1="150" y1="24" x2="150" y2="56" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M70 214 V240 M130 214 V240" /><line x1="72" y1="232" x2="128" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="48" y1="62" x2="48" y2="109" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.t} x={40} y={90} anchor="end" /><Sym s={l.wp} x={100} y={254} anchor="middle" /><Sym s={l.B} x={104} y={150} anchor="end" /><Sym s={l.Fs} x={432} y={70} anchor="middle" /><Sym s={l.Fm} x={158} y={40} /></g>
+  <g class="note"><text x="340" y="90" text-anchor="middle">work</text><text x="370" y="170" text-anchor="middle">chuck</text></g>
+</svg>

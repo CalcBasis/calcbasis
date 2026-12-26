@@ -1,0 +1,118 @@
+calculation: mechanical/Y-6306
+cases:
+- id: Y-6306-V1
+  title: Bronze bush of 10 cm³
+  kind: hand_calculation
+  source: 2 cm³ of oil in 10 cm³; solid 8.8 g/cm³.
+  inputs:
+    dry_mass: 60 g
+    soaked_mass: 61.8 g
+    oil_density: 0.9 g/cm**3
+    volume: 10 cm**3
+    solid_density: 8.8 g/cm**3
+  expect:
+    no_warnings: true
+    results:
+      oil_content:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-06
+      oil_volume:
+        value: 2.0
+        unit: cm**3
+        rel_tol: 1.0e-06
+      dry_density:
+        value: 6.0
+        unit: g/cm**3
+        rel_tol: 1.0e-06
+      wet_density:
+        value: 6.18
+        unit: g/cm**3
+        rel_tol: 1.0e-06
+      total_porosity:
+        value: 31.8181818
+        unit: percent
+        rel_tol: 1.0e-06
+      closed_porosity:
+        value: 11.8181818
+        unit: percent
+        rel_tol: 1.0e-06
+      filling:
+        value: 62.8571429
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6306-V2
+  title: Weighed in water
+  kind: hand_calculation
+  source: '51.82 g in water of 0.998: 10 cm³.'
+  inputs:
+    dry_mass: 60 g
+    soaked_mass: 61.8 g
+    oil_density: 0.9 g/cm**3
+    submerged_mass: 51.82 g
+  expect:
+    no_warnings: true
+    results:
+      oil_content:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-06
+      wet_density:
+        value: 6.18
+        unit: g/cm**3
+        rel_tol: 1.0e-06
+- id: Y-6306-B1
+  title: All pores open and full, too little asked
+  kind: boundary
+  source: 'Oil fills exactly the pores: 20 % of 20 %.'
+  inputs:
+    dry_mass: 60 g
+    soaked_mass: 61.8 g
+    oil_density: 0.9 g/cm**3
+    volume: 10 cm**3
+    solid_density: 7.5 g/cm**3
+    least_content: 25 percent
+  expect:
+    warnings:
+    - too_little_oil
+    results:
+      filling:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      closed_porosity:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-06
+- id: Y-6306-B2
+  title: More oil than pores
+  kind: boundary
+  source: The oil sticks outside.
+  inputs:
+    dry_mass: 60 g
+    soaked_mass: 61.8 g
+    oil_density: 0.9 g/cm**3
+    volume: 10 cm**3
+    solid_density: 7 g/cm**3
+  expect:
+    warnings:
+    - more_oil_than_pores
+    results:
+      oil_content:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-06
+      total_porosity:
+        value: 14.2857143
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6306-R1
+  title: Lighter after soaking
+  kind: reject
+  source: The masses are swapped.
+  inputs:
+    dry_mass: 60 g
+    soaked_mass: 59 g
+    oil_density: 0.9 g/cm**3
+    volume: 10 cm**3
+  expect_error: out_of_scope

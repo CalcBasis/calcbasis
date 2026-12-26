@@ -1,0 +1,129 @@
+calculation: mechanical/Y-5014
+cases:
+- id: Y-5014-V1
+  title: 2 mm sheet with a third of burnish
+  kind: hand_calculation
+  source: 1.2 mm of fracture; atan(0.1/1.2) = 4.76°.
+  inputs:
+    thickness: 2 mm
+    rollover: 0.15 mm
+    burnish: 0.65 mm
+    clearance: 0.1 mm
+    burr: 0.03 mm
+    burr_limit: 0.05 mm
+  expect:
+    no_warnings: true
+    results:
+      fracture_height:
+        value: 1.2
+        unit: mm
+        rel_tol: 1.0e-06
+      rollover_share:
+        value: 7.5
+        unit: percent
+        rel_tol: 1.0e-06
+      burnish_share:
+        value: 32.5
+        unit: percent
+        rel_tol: 1.0e-06
+      fracture_share:
+        value: 60.0
+        unit: percent
+        rel_tol: 1.0e-06
+      fracture_angle:
+        value: 4.76364169
+        unit: deg
+        rel_tol: 1.0e-06
+      clearance_share:
+        value: 5.0
+        unit: percent
+        rel_tol: 1.0e-06
+      meeting_clearance:
+        value: 0.104986396
+        unit: mm
+        rel_tol: 1.0e-06
+      burr_share:
+        value: 1.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5014-V2
+  title: Large clearance and burr
+  kind: hand_calculation
+  source: The clearance is more than twice the one at which the cracks meet.
+  inputs:
+    thickness: 2 mm
+    rollover: 0.15 mm
+    burnish: 0.65 mm
+    clearance: 0.3 mm
+    burr: 0.1 mm
+    burr_limit: 0.05 mm
+    crack_angle: 6 deg
+  expect:
+    warnings:
+    - clearance_large
+    - burr_high
+    results:
+      fracture_angle:
+        value: 14.0362435
+        unit: deg
+        rel_tol: 1.0e-06
+      meeting_clearance:
+        value: 0.126125082
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5014-V3
+  title: Small clearance
+  kind: hand_calculation
+  source: 0.03 mm.
+  inputs:
+    thickness: 2 mm
+    rollover: 0.15 mm
+    burnish: 0.65 mm
+    clearance: 0.03 mm
+  expect:
+    warnings:
+    - clearance_small
+    results:
+      clearance_share:
+        value: 1.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5014-B1
+  title: Smooth through the thickness
+  kind: boundary
+  source: No fracture.
+  inputs:
+    thickness: 2 mm
+    rollover: 0.15 mm
+    burnish: 1.85 mm
+    clearance: 0.01 mm
+  expect:
+    warnings:
+    - all_smooth
+    results:
+      fracture_height:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      burnish_share:
+        value: 92.5
+        unit: percent
+        rel_tol: 1.0e-06
+      fracture_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-06
+      meeting_clearance:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-5014-R1
+  title: Zones higher than the sheet
+  kind: reject
+  source: 1.9 and 0.15 mm in 2 mm.
+  inputs:
+    thickness: 2 mm
+    rollover: 0.15 mm
+    burnish: 1.9 mm
+    clearance: 0.1 mm
+  expect_error: out_of_scope

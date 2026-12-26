@@ -1,0 +1,95 @@
+calculation: mechanical/Y-5305
+cases:
+- id: Y-5305-V1
+  title: 4 mm sheet to a cone of 30°
+  kind: cross_check
+  source: Volume per turn times stress times shear strain over √3, over the way of a turn.
+  inputs:
+    thickness: 4 mm
+    half_angle: 30 deg
+    feed: 0.5 mm/rev
+    flow_stress: 600 MPa
+    diameter: 300 mm
+    spindle_speed: 200 rpm
+  expect:
+    no_warnings: true
+    results:
+      wall_thickness:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tangential_force:
+        value: 600.0
+        unit: N
+        rel_tol: 1.0e-06
+      torque:
+        value: 90.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      power:
+        value: 1.88495559
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-5305-V2
+  title: Extra work of 30 % at 45°
+  kind: hand_calculation
+  source: 1.3·600·4·0.5·cos 45°/√3.
+  inputs:
+    thickness: 4 mm
+    half_angle: 45 deg
+    feed: 0.5 mm/rev
+    flow_stress: 600 MPa
+    friction_share: 0.3
+  expect:
+    no_warnings: true
+    results:
+      tangential_force:
+        value: 636.867333
+        unit: N
+        rel_tol: 1.0e-06
+      wall_thickness:
+        value: 2.82842712
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5305-B1
+  title: Steep cone
+  kind: boundary
+  source: 12° is below the usual limit of one pass.
+  inputs:
+    thickness: 4 mm
+    half_angle: 12 deg
+    feed: 0.5 mm/rev
+    flow_stress: 600 MPa
+  expect:
+    warnings:
+    - steep_cone
+    results:
+      strain:
+        value: 2.71621946
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5305-R1
+  title: Speed without diameter
+  kind: reject
+  source: No power without the way.
+  inputs:
+    thickness: 4 mm
+    half_angle: 30 deg
+    feed: 0.5 mm/rev
+    flow_stress: 600 MPa
+    spindle_speed: 200 rpm
+  expect_error: missing_input
+- id: Y-5305-R2
+  title: Flat disc
+  kind: reject
+  source: 90° is no cone.
+  inputs:
+    thickness: 4 mm
+    half_angle: 90 deg
+    feed: 0.5 mm/rev
+    flow_stress: 600 MPa
+  expect_error: out_of_scope

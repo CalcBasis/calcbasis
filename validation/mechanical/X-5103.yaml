@@ -1,0 +1,108 @@
+calculation: mechanical/X-5103
+cases:
+- id: X-5103-V1
+  title: Bubble of 4 mm rising at 0.2 m/s
+  kind: cross_check
+  source: The flux √(D/(π·t)) into a deep liquid averaged over 0.02 s with scipy's quad.
+  inputs:
+    diffusivity: 2e-9 m**2/s
+    bubble_diameter: 4 mm
+    bubble_velocity: 0.2 m/s
+    other_diffusivity: 1e-9 m**2/s
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 0.000356824823
+        unit: m/s
+        rel_tol: 1.0e-06
+      contact_time_used:
+        value: 0.02
+        unit: s
+        rel_tol: 1.0e-06
+      renewal_rate_used:
+        value: 63.6619772
+        unit: 1/s
+        rel_tol: 1.0e-06
+      film_thickness_used:
+        value: 0.00560499122
+        unit: mm
+        rel_tol: 1.0e-06
+      other_coefficient:
+        value: 0.000252313252
+        unit: m/s
+        rel_tol: 1.0e-06
+      other_film_coefficient:
+        value: 0.000178412412
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: X-5103-V2
+  title: Renewal 30 times per second
+  kind: cross_check
+  source: The same flux weighted with the ages s·exp(−s·t) of the surface, by quadrature in √t.
+  inputs:
+    diffusivity: 1.5e-9 m**2/s
+    renewal_rate: 30 1/s
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 0.000212132034
+        unit: m/s
+        rel_tol: 1.0e-06
+      contact_time_used:
+        value: 0.0424413182
+        unit: s
+        rel_tol: 1.0e-06
+- id: X-5103-V3
+  title: Film of 0.01 mm
+  kind: hand_calculation
+  source: 2e-9/1e-5 = 2e-4 m/s.
+  inputs:
+    diffusivity: 2e-9 m**2/s
+    film_thickness: 0.01 mm
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 0.0002
+        unit: m/s
+        rel_tol: 1.0e-06
+      renewal_rate_used:
+        value: 20.0
+        unit: 1/s
+        rel_tol: 1.0e-06
+      contact_time_used:
+        value: 0.0636619772
+        unit: s
+        rel_tol: 1.0e-06
+- id: X-5103-B1
+  title: Same substance
+  kind: boundary
+  source: The coefficient carried over to the same diffusivity is unchanged.
+  inputs:
+    diffusivity: 1e-9 m**2/s
+    contact_time: 1 s
+    other_diffusivity: 1e-9 m**2/s
+  expect:
+    results:
+      coefficient:
+        value: 3.56824823e-05
+        unit: m/s
+        rel_tol: 1.0e-06
+      other_coefficient:
+        value: 3.56824823e-05
+        unit: m/s
+        rel_tol: 1.0e-06
+      other_film_coefficient:
+        value: 3.56824823e-05
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: X-5103-R1
+  title: Bubble without a velocity
+  kind: reject
+  source: The time follows from diameter and velocity.
+  inputs:
+    diffusivity: 1e-9 m**2/s
+    bubble_diameter: 4 mm
+  expect_error: invalid_value
