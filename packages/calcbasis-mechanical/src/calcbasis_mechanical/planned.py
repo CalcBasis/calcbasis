@@ -8644,6 +8644,282 @@ _PLANNED = (
         related=("mechanical/U-9301", "mechanical/U-9302", "mechanical/U-9304",),
     ),
     PlannedCalculation(
+        id="mechanical/X-1009",
+        name="Vapour pressure and boiling point of 415 substances from stored constants",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Vapour pressure at a temperature, boiling point at a pressure, heat of vaporization and Antoine constants of a substance from a list of 415."
+        ),
+        methods=("Vapour pressure curves of the ChemSep collection",),
+        keywords=("vapour pressure database", "Antoine constants table", "vapor pressure of common chemicals", "boiling point at reduced pressure", "Antoine coefficients lookup", "saturation pressure solvent", "蒸气压 查询", "安托因常数 表", "物质沸点 查询", "减压沸点", "饱和蒸气压 数据",),
+        related=("mechanical/X-1001", "mechanical/X-1010", "mechanical/X-1401", "mechanical/X-1002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-1010",
+        name="Critical constants, boiling point and acentric factor of 431 substances",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Molar mass, critical temperature, pressure and volume, acentric factor, melting and boiling point of a substance from a list of 431, with its reduced state."
+        ),
+        methods=("Constants of the ChemSep collection",),
+        keywords=("critical temperature table", "critical pressure lookup", "acentric factor table", "critical constants of chemicals", "molar mass lookup", "reduced temperature and pressure", "临界温度 查询", "临界压力 表", "偏心因子 查询", "临界参数 数据", "物性常数 查询",),
+        related=("mechanical/X-1009", "mechanical/X-1003", "mechanical/X-1301", "mechanical/X-1007",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-1209",
+        name="Regression of NRTL or Wilson constants from measured vapour-liquid data of two substances",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Least squares fit of the two binary constants of NRTL or Wilson to measured boiling points or pressures, with or without vapour compositions, with their uncertainty and the deviations that remain."
+        ),
+        methods=("Least squares fit of activity coefficient models",),
+        keywords=("regression of VLE data", "fit NRTL parameters to experimental data", "Wilson parameters from data", "least squares activity model", "T-x-y data regression", "P-x data Barker method", "汽液平衡数据 回归", "NRTL 参数 拟合", "威尔逊参数 回归", "试验数据 最小二乘", "活度系数 参数 回归",),
+        related=("mechanical/X-1204", "mechanical/X-1210", "mechanical/X-1211", "mechanical/X-1203",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-1211",
+        name="Binary parameters of NRTL, Wilson and UNIQUAC from a table, with activity coefficients",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Stored binary parameters of NRTL, Wilson or UNIQUAC for two substances: constants at a temperature, activity coefficients, vapour above the liquid and azeotrope."
+        ),
+        methods=("Binary parameters of the ChemSep collection",),
+        keywords=("NRTL parameters table", "Wilson parameters lookup", "UNIQUAC interaction parameters", "binary interaction parameters database", "activity coefficient ethanol water", "azeotrope of two substances", "NRTL 参数 查询", "威尔逊参数 表", "二元交互参数 查询", "活度系数 参数", "共沸 查询",),
+        related=("mechanical/X-1204", "mechanical/X-1206", "mechanical/X-1203", "mechanical/X-1213",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-1212",
+        name="Activity coefficients from the structure of the molecules: UNIFAC for up to four of 310 substances",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Activity coefficients of a liquid mixture estimated from the groups of the molecules, with the coefficients at high dilution, the boiling pressure and the vapour."
+        ),
+        methods=("UNIFAC",),
+        keywords=("UNIFAC", "group contribution activity coefficient", "estimate activity coefficients without data", "predict VLE without measurements", "infinite dilution activity coefficient estimate", "UNIFAC 基团贡献法", "活度系数 估算", "无试验数据 汽液平衡 预测", "基团贡献 活度系数", "无限稀释活度系数 估算",),
+        related=("mechanical/X-1204", "mechanical/X-1211", "mechanical/X-1407", "mechanical/X-1214",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-1214",
+        name="Do two liquids mix? Miscibility gap and heterogeneous azeotrope from NRTL or Margules constants",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Whether a liquid of two substances splits in two layers, the compositions and amounts of the layers, and the heterogeneous azeotrope above them, from the constants of NRTL or Margules."
+        ),
+        methods=("Equal activities in two liquids",),
+        keywords=("liquid-liquid equilibrium binary", "miscibility gap", "mutual solubility from NRTL", "phase split two liquids", "heterogeneous azeotrope composition", "spinodal and binodal", "液液平衡 两组分", "液液分层 判别", "互溶度 NRTL", "非均相共沸 组成", "分层组成",),
+        related=("mechanical/X-1204", "mechanical/X-1211", "mechanical/X-2302", "mechanical/X-1407",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-1304",
+        name="Interaction parameter k_ij of Peng-Robinson from a table, with the fugacities of a pair",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Stored interaction parameter k_12 of the Peng-Robinson equation for two substances, with the K-values, bubble point pressure and vapour of a mixture at high pressure."
+        ),
+        methods=("Peng-Robinson with interaction parameters of the ChemSep collection",),
+        keywords=("kij Peng-Robinson table", "binary interaction parameter lookup", "cubic equation of state kij", "high pressure bubble point", "carbon dioxide methane kij", "PR 方程 交互系数", "kij 查询", "二元交互系数 表", "高压 泡点压力",),
+        related=("mechanical/X-1301", "mechanical/X-1010", "mechanical/X-1003",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-1407",
+        name="Three-phase flash of up to four substances: vapour and two liquids with UNIFAC",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number, amounts and compositions of the phases of a mixture at a temperature and a pressure, with up to two liquids and a vapour, with activity coefficients by UNIFAC."
+        ),
+        methods=("Three-phase flash with a stability test",),
+        keywords=("three phase flash", "VLLE flash", "vapour liquid liquid equilibrium", "two liquid phases and vapour", "decanter and vapour split", "heterogeneous mixture flash", "三相闪蒸", "汽液液平衡", "液液分层 闪蒸", "汽液液三相", "两液相 闪蒸",),
+        related=("mechanical/X-1212", "mechanical/X-1403", "mechanical/X-1409", "mechanical/X-2302",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-1408",
+        name="High pressure flash of hydrocarbons and gases with Peng-Robinson and stored constants",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Vapour and liquid of up to eight hydrocarbons and gases at a temperature and a pressure by the Peng-Robinson equation, with stored critical data and interaction parameters: amounts, compositions and densities."
+        ),
+        methods=("Isothermal flash with the Peng-Robinson equation",),
+        keywords=("Peng-Robinson flash", "high pressure flash", "equation of state flash", "natural gas liquids flash", "LPG flash calculation", "phi-phi flash", "PR 方程 闪蒸", "状态方程 闪蒸", "高压 闪蒸 烃类", "天然气 凝液 闪蒸", "液化气 闪蒸",),
+        related=("mechanical/X-1301", "mechanical/X-1304", "mechanical/X-1403", "mechanical/X-1010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-1503",
+        name="Henry constants of 24 gases in water from a table",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Stored Henry constant of a gas in water at a temperature in the usual units, with the dissolved gas at a partial pressure and the heat of solution."
+        ),
+        methods=("Henry constants of gases in water",),
+        keywords=("Henry constant table water", "Henry law constant oxygen", "solubility of gases in water", "Henry constant temperature dependence", "dissolved oxygen saturation", "亨利常数 查询", "气体溶解度 水", "亨利系数 表", "氧 水 溶解度", "二氧化碳 亨利常数",),
+        related=("mechanical/X-1501", "mechanical/X-1502", "mechanical/X-6301", "mechanical/X-6307",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-2104",
+        name="Shortcut design of a multicomponent column with stored properties: temperatures, volatilities, stages and duties",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Shortcut design of a column for up to eight substances from a list: top and bottom temperature, relative volatilities, least reflux, stages, feed stage and duties from stored vapour pressures and heats."
+        ),
+        methods=("Fenske-Underwood-Gilliland with stored properties",),
+        keywords=("shortcut distillation with properties", "Fenske Underwood Gilliland automatic volatility", "multicomponent column design", "column temperatures and duties", "DSTWU", "depentanizer benzene toluene xylene column", "多组分精馏 简捷计算", "塔顶温度 塔釜温度", "自动 相对挥发度", "精馏塔 初步设计", "FUG 法",),
+        related=("mechanical/S-4011", "mechanical/X-2106", "mechanical/X-2101", "mechanical/X-7001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-2106",
+        name="Rigorous multicomponent column: stage by stage balances of mass, equilibrium and heat",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Stage by stage calculation of a column with up to eight substances and constant pressure loss per stage: products, temperatures, flows and duties for given stages, reflux and distillate."
+        ),
+        methods=("Bubble point method (Wang-Henke)",),
+        keywords=("rigorous distillation calculation", "MESH equations", "bubble point method", "Wang Henke", "column simulation multicomponent", "tray by tray with heat balance", "RADFRAC", "严格精馏计算", "逐板计算 热量衡算", "泡点法", "MESH 方程", "多组分精馏 模拟",),
+        related=("mechanical/X-2104", "mechanical/X-2105", "mechanical/X-2009", "mechanical/S-4011",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-2107",
+        name="Rigorous column for mixtures that are not ideal, such as alcohols with water, with UNIFAC",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Stage by stage calculation of a column with up to six substances and activity coefficients by UNIFAC: products, temperatures, flows and duties for given stages, reflux and distillate."
+        ),
+        methods=("Rigorous column with activity coefficients",),
+        keywords=("rigorous distillation non-ideal", "ethanol water column simulation", "azeotropic column rigorous", "Naphtali Sandholm", "simultaneous correction method", "UNIFAC column", "RADFRAC NRTL column", "非理想体系 精馏 严格计算", "乙醇 水 精馏塔 模拟", "同时校正法", "甲醇 水 精馏 逐板",),
+        related=("mechanical/X-2106", "mechanical/X-2108", "mechanical/X-1212", "mechanical/X-2303",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-2108",
+        name="Rigorous column with several feeds, side draws and intermediate heat exchangers",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Stage by stage calculation of a column with up to six substances, five feeds, three side draws and heaters or coolers on any stage: products, temperatures, flows and duties."
+        ),
+        methods=("Newton's method for all stages together",),
+        keywords=("rigorous distillation side draw", "multiple feed column simulation", "side stream column", "intercooler pumparound column", "intermediate reboiler column rigorous", "complex column MESH", "侧线采出 精馏 严格计算", "多进料 精馏塔 模拟", "中间再沸器 精馏", "中间冷凝器 塔 计算", "复杂塔 严格计算",),
+        related=("mechanical/X-2106", "mechanical/X-2107", "mechanical/X-2004", "mechanical/X-7106",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-2209",
+        name="Batch distillation of several substances with cuts: composition of every fraction over time",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Course of a batch column with up to six substances and constant reflux in every cut: composition of the cuts, residue, temperatures, vapour and time."
+        ),
+        methods=("Batch column followed over time",),
+        keywords=("multicomponent batch distillation simulation", "batch distillation cuts", "slop cut intermediate fraction", "batch column fractions", "solvent recovery batch still", "多组分 间歇精馏", "间歇精馏 切割方案", "馏分 过渡馏分", "间歇精馏 动态模拟", "溶剂回收 间歇精馏",),
+        related=("mechanical/X-2204", "mechanical/X-2202", "mechanical/X-2206", "mechanical/X-2208",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-2405",
+        name="Reactive distillation: rigorous column with one liquid reaction on some of the stages",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Stage by stage calculation of a column with up to six substances and a reversible catalysed reaction in the liquid of chosen stages: conversion, products, temperatures, flows and duties."
+        ),
+        methods=("Rigorous column with a reaction on some stages",),
+        keywords=("reactive distillation", "reactive distillation column simulation", "catalytic distillation", "MTBE column", "methyl acetate reactive distillation", "equilibrium stage reaction column", "esterification column", "反应精馏", "反应精馏 逐板计算", "催化精馏", "MTBE 反应精馏", "酯化 反应精馏塔",),
+        related=("mechanical/X-2108", "mechanical/X-2107", "mechanical/X-1212",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-3306",
+        name="Preliminary design of a sieve tray column: diameter, tray layout, pressure loss, weeping, downcomer, efficiency and height",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Goes from flows, densities and ideal stages to the whole column: trays, diameter in steps of the maker, hole pattern, pressure loss, weeping at part load, entrainment, filling of the downcomer and height."
+        ),
+        methods=("Sieve tray design with Fair's flooding velocity",),
+        keywords=("sieve tray column design", "tray column preliminary design", "distillation column sizing complete", "tray layout design", "tray hydraulics check", "tower sizing sieve trays", "板式塔 设计", "筛板塔 初步设计", "塔板 布置 计算", "塔板 水力学 校核", "精馏塔 塔径 塔高 设计",),
+        related=("mechanical/X-3002", "mechanical/X-3302", "mechanical/X-3301", "mechanical/S-4003", "mechanical/S-4009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-4110",
+        name="Height of a packed distillation column for two substances from the film heights, without HETP",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Integrates the exchange of matter between vapour and liquid along a packed column for two real substances: height of both sections, transfer units, compositions at the interface and the plate height that would give the same."
+        ),
+        methods=("Two-film integration over the packing",),
+        keywords=("rate-based packed column", "non-equilibrium stage model", "two film theory packed distillation", "transfer units distillation", "HETP from transfer units", "packed height binary distillation", "填料精馏塔 高度", "非平衡级 模型", "传质单元 填料塔 精馏", "双膜理论 填料塔", "等板高度 计算",),
+        related=("mechanical/X-4102", "mechanical/X-4106", "mechanical/S-4105", "mechanical/X-2009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-4209",
+        name="Preliminary design of a packed column: diameter, beds, pressure loss, wetting, liquid distributor, weight and height",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Goes from flows, densities and the packing to the whole column: diameter in steps of the maker, height and number of beds, pressure loss, wetting, pour points and holes of the distributor, weight and total height."
+        ),
+        methods=("Packed column design with the Eckert correlation",),
+        keywords=("packed column design", "packed tower sizing complete", "random packing column preliminary design", "scrubber sizing", "packed bed absorber design", "stripper sizing packing", "填料塔 设计", "填料塔 塔径 床高 计算", "填料吸收塔 初步设计", "液体分布器 填料塔", "洗涤塔 设计",),
+        related=("mechanical/S-4101", "mechanical/S-4103", "mechanical/S-4109", "mechanical/X-4010", "mechanical/X-4208",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-5208",
+        name="Packed absorber with a chemical reaction: enhancement factor, temperature and height, segment by segment",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Follows gas and liquid along a packed column in which the absorbed gas reacts at once with a dissolved reactant, with the enhancement factor, the heat of reaction and the evaporation of water at every height."
+        ),
+        methods=("Film model with a fast second order reaction, along the packing",),
+        keywords=("chemical absorption column", "reactive absorption packed column", "enhancement factor absorber profile", "caustic scrubber packed height", "amine absorber rate based", "CO2 absorption sodium hydroxide column", "化学吸收 填料塔", "增强因子 逐段计算", "碱液 吸收 二氧化碳", "反应吸收 塔高", "胺液 吸收塔 温度",),
+        related=("mechanical/X-5203", "mechanical/X-5302", "mechanical/X-4101", "mechanical/X-6001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-5302",
+        name="Temperature profile of a packed absorber with heat of absorption and evaporation of water",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Solves the exchange of gas, water vapour and heat along a packed column with an aqueous solvent: temperature bulge, outlet gas and liquid, removal and evaporated water."
+        ),
+        methods=("Heat and mass balances along the packing",),
+        keywords=("temperature bulge absorber", "absorber temperature profile", "non-isothermal absorption packed column", "heat of absorption packed column", "ammonia absorption temperature rise", "adiabatic absorber rate based", "吸收塔 温度分布", "温度鼓包", "非等温 吸收", "吸收热 填料塔", "氨 吸收 温升",),
+        related=("mechanical/X-5301", "mechanical/X-5304", "mechanical/X-4101", "mechanical/X-6001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-6013",
+        name="Amine unit for sour gas: circulation, temperatures, heat exchanger, reboiler, coolers and pump together",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Closes the mass and heat balances of a whole amine unit: solution flow, rich solution temperature, lean-rich exchanger, regenerator, condenser, lean cooler, pump and steam."
+        ),
+        methods=("Mass and heat balances of an amine unit",),
+        keywords=("amine unit design", "gas sweetening plant balance", "amine treating complete calculation", "MEA DEA MDEA plant", "acid gas removal unit", "lean rich exchanger reboiler duty circulation", "CO2 capture amine energy", "胺法脱硫 计算", "醇胺 脱碳 装置", "天然气 脱硫 全流程", "胺液 循环量 再沸器",),
+        related=("mechanical/X-6001", "mechanical/X-6002", "mechanical/X-6003", "mechanical/X-6004", "mechanical/X-6011",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-7108",
+        name="Heat integration of a distillation column with a process: place against the pinch and saving",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Puts the condenser and reboiler of a column into the heat balance of hot and cold streams by temperature: least utilities with and without it, the pinch, the saving, and the shift of temperature that saves most."
+        ),
+        methods=("Pinch analysis with a column",),
+        keywords=("column heat integration", "grand composite curve distillation column", "pinch analysis column", "appropriate placement distillation", "problem table algorithm column", "heat cascade reboiler condenser", "塔的热集成", "夹点分析 精馏塔", "总组合曲线", "精馏塔 热集成 位置", "夹点技术 公用工程",),
+        related=("mechanical/X-7101", "mechanical/X-7104", "mechanical/X-7103", "mechanical/X-7201",),
+    ),
+    PlannedCalculation(
         id="mechanical/J-2005",
         name="Bearing wall of a multi-storey building, checked storey by storey (GB 50003)",
         tier="cloud",

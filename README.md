@@ -86,7 +86,7 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **6,476** in total: 5,728 open source, 748 closed source in the hosted service |
+| **Calculations** | **6,499** in total: 5,728 open source, 771 closed source in the hosted service |
 | **Verification cases** | **39,204**: 2,616 from published literature, 14,771 hand calculations, 3,266 cross-checks, 8,290 boundary and 10,261 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
@@ -582,7 +582,7 @@ complete circuits follow.
 </details>
 
 <details>
-<summary><b>🧪 Process vessel sizing</b> · 130 open, 9 hosted, more being added</summary>
+<summary><b>🧪 Process vessel sizing</b> · 130 open, 12 hosted, more being added</summary>
 
 <br>
 
@@ -595,8 +595,8 @@ complete circuits follow.
 | [Cyclones](https://calcbasis.com/calculations/mechanical/cyclones/) | 4 | – |
 | [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 6 | – |
 | [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 8 | – |
-| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 28 | 1 |
-| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 21 | 1 |
+| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 28 | 2 |
+| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 21 | 3 |
 | [Distillation and absorption stages](https://calcbasis.com/calculations/mechanical/distillation-absorption/) | 4 | – |
 | [Settling, centrifuges and filters](https://calcbasis.com/calculations/mechanical/settling-filtration/) | 6 | – |
 
@@ -650,17 +650,17 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🗼 Distillation and absorption</b> · 158 open, more being added</summary>
+<summary><b>🗼 Distillation and absorption</b> · 158 open, 20 hosted, more being added</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 34 |
-| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 40 |
-| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 31 |
-| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 29 |
-| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 24 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 34 | 10 |
+| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 40 | 6 |
+| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 31 | 2 |
+| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 29 | 1 |
+| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 24 | 1 |
 
 Properties: vapour pressure and heat of vaporization from the critical point, the Wagner equation, acentric factor,
 liquid density at another temperature, density and viscosity of a liquid mixture, surface tension of liquids and
@@ -693,6 +693,12 @@ efficiency of absorber trays, point and tray efficiency, hold-up, loading, flood
 by Billet and Schultes, wetted area and coefficients by Onda, three flooding methods side by side, pressure over
 several beds, uneven liquid, chimney trays, gas distributors, layout of valves, two-pass trays, drain holes, operating
 range. More hydraulics are listed under process vessel sizing.
+
+Hosted: vapour pressure and critical constants of about 400 substances, stored parameters of NRTL, Wilson, UNIQUAC and
+Peng-Robinson, Henry constants of gases in water, the regression of measured equilibrium data, UNIFAC, flashes with
+two liquids and at high pressure, the shortcut design of a column from the names of the substances, rigorous columns,
+also for mixtures that are not ideal, with side draws and in batches, reactive distillation, whole designs of sieve
+tray and packed columns, absorbers with heat and reaction, amine units and the heat integration of a column.
 
 </details>
 
