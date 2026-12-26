@@ -95,8 +95,6 @@ COLUMN_SYMBOLS = {
     "y_x8": r"y_{x8}",
     "y_x9": r"y_{x9}",
     "Δt_B": r"\Delta t_B",
-    "H_OG": r"H_{OG}",
-    "N_OG": r"N_{OG}",
     "Δt_L": r"\Delta t_L",
     "Δm_a": r"\Delta m_a",
 }
