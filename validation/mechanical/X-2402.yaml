@@ -1,0 +1,362 @@
+calculation: mechanical/X-2402
+cases:
+- id: X-2402-V1
+  title: Esterification, four components
+  kind: cross_check
+  source: Law of mass action solved with scipy brentq; the transformed liquid from the mixture before the reaction, which
+    must be the same.
+  inputs:
+    components:
+    - fraction: 0.5
+      coefficient: -1
+      volatility: 2
+    - fraction: 0.5
+      coefficient: -1
+      volatility: 0.6
+    - fraction: 0
+      coefficient: 1
+      volatility: 4
+    - fraction: 0
+      coefficient: 1
+      volatility: 1.2
+    equilibrium_constant: 5
+    reference: 4
+  expect:
+    no_warnings: true
+    results:
+      extent:
+        value: 0.345491503
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_difference:
+        value: 0.440060924
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_1:
+        value: 0.154508497
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_1:
+        value: 0.140572306
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_liquid_1:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_vapor_1:
+        value: 0.329169845
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_2:
+        value: 0.154508497
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_2:
+        value: 0.0421716918
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_liquid_2:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_vapor_2:
+        value: 0.230769231
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_3:
+        value: 0.345491503
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_3:
+        value: 0.628658463
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_vapor_3:
+        value: 0.440060924
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_4:
+        value: 0.345491503
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_4:
+        value: 0.188597539
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-2402-V2
+  title: Two components join, with an inert
+  kind: cross_check
+  source: Law of mass action solved with scipy brentq; the transformed liquid from the mixture before the reaction, which
+    must be the same.
+  inputs:
+    components:
+    - fraction: 0.45
+      coefficient: -1
+      volatility: 5
+    - fraction: 0.4
+      coefficient: -1
+      volatility: 3
+    - fraction: 0.0
+      coefficient: 1
+      volatility: 0.8
+    - fraction: 0.15
+      coefficient: 0
+      volatility: 8
+    equilibrium_constant: 20
+    reference: 3
+  expect:
+    no_warnings: true
+    results:
+      extent:
+        value: 0.317914762
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_difference:
+        value: 0.308830387
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_1:
+        value: 0.193649167
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_1:
+        value: 0.279721455
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_liquid_1:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_vapor_1:
+        value: 0.34976564
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_2:
+        value: 0.120344546
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_2:
+        value: 0.104300841
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_liquid_2:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_vapor_2:
+        value: 0.191403973
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_3:
+        value: 0.466092423
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_3:
+        value: 0.107721445
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_4:
+        value: 0.219913863
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_4:
+        value: 0.508256259
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_liquid_4:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_vapor_4:
+        value: 0.458830387
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-2402-V3
+  title: Disproportionation from the product side
+  kind: cross_check
+  source: Law of mass action solved with scipy brentq; the transformed liquid from the mixture before the reaction, which
+    must be the same.
+  inputs:
+    components:
+    - fraction: 0.1
+      coefficient: -2
+      volatility: 2
+    - fraction: 0.2
+      coefficient: 1
+      volatility: 6
+    - fraction: 0.7
+      coefficient: 1
+      volatility: 1
+    equilibrium_constant: 0.8
+    reference: 1
+  expect:
+    no_warnings: true
+    results:
+      extent:
+        value: -0.0927004681
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_difference:
+        value: 0.260016381
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_1:
+        value: 0.285400936
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_1:
+        value: 0.313300572
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_2:
+        value: 0.107299532
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_2:
+        value: 0.353366095
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_liquid_2:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_vapor_2:
+        value: 0.510016381
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_3:
+        value: 0.607299532
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_3:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_liquid_3:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_vapor_3:
+        value: 0.489983619
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-2402-B1
+  title: 'Equal volatilities: reactive azeotrope'
+  kind: boundary
+  source: The vapour is the liquid, so nothing changes by boiling.
+  inputs:
+    components:
+    - fraction: 0.5
+      coefficient: -1
+      volatility: 1
+    - fraction: 0.5
+      coefficient: -1
+      volatility: 1
+    - fraction: 0
+      coefficient: 1
+      volatility: 1
+    equilibrium_constant: 3
+    reference: 3
+  expect:
+    warnings:
+    - reactive_azeotrope
+    results:
+      extent:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_1:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_1:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_liquid_1:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_vapor_1:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_2:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_2:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_liquid_2:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-07
+      transformed_vapor_2:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_3:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_3:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-2402-R1
+  title: Inert as reference
+  kind: reject
+  source: The inert has the coefficient 0.
+  inputs:
+    components:
+    - fraction: 0.4
+      coefficient: -1
+      volatility: 2
+    - fraction: 0.4
+      coefficient: -1
+      volatility: 1
+    - fraction: 0
+      coefficient: 1
+      volatility: 3
+    - fraction: 0.2
+      coefficient: 0
+      volatility: 5
+    equilibrium_constant: 4
+    reference: 4
+  expect_error: invalid_value
+- id: X-2402-R2
+  title: No product in the reaction
+  kind: reject
+  source: Only reactants.
+  inputs:
+    components:
+    - fraction: 0.5
+      coefficient: -1
+      volatility: 2
+    - fraction: 0.5
+      coefficient: -1
+      volatility: 1
+    equilibrium_constant: 4
+    reference: 1
+  expect_error: invalid_value
+- id: X-2402-R3
+  title: Nothing to react
+  kind: reject
+  source: One reactant and the product are missing.
+  inputs:
+    components:
+    - fraction: 1
+      coefficient: -1
+      volatility: 2
+    - fraction: 0
+      coefficient: -1
+      volatility: 1
+    - fraction: 0
+      coefficient: 1
+      volatility: 3
+    equilibrium_constant: 4
+    reference: 3
+  expect_error: out_of_scope

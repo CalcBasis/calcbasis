@@ -92,6 +92,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'enthalpy-diagram' | 'residue-triangle' | 'falling-film-tubes' | 'cooled-absorber'
   | 'oxidation-tank' | 'exergy-stairs'
   | 'two-pass-tray' | 'draining-tray' | 'extractive-column' | 'consistency-areas' | 'profile-shift'
   | 'valve-rows' | 'holed-inlet-pipe' | 'vacuum-tower' | 'gravity-reflux' | 'paired-columns' | 'side-reboiler'
@@ -15388,6 +15389,31 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'tray-column', title: 'Same column, two purities',
     labels: { F: 'x_F', Dd: 'x_1', R: 'R_1', N: 'N' },
     caption: 'The stages stay as they are. A lower purity needs less reflux and gives more distillate.',
+  },
+  'mechanical/X-2009': {
+    figure: 'enthalpy-diagram', title: 'Stages in the enthalpy diagram',
+    labels: { D: 'H_D', W: 'H_W', F: 'h_F', H: 'H', h: 'h' },
+    caption: 'More reflux moves the upper point up and the lower one down. The stages alternate between tie lines and lines to these points.',
+  },
+  'mechanical/X-2303': {
+    figure: 'residue-triangle', title: 'Residue curves in the triangle',
+    labels: { a: 'a_1', b: 'b_3', z: 'z_i', x: 'x_i' },
+    caption: 'While the liquid boils away its composition moves along the curve, away from the lightest and towards the heaviest boiling point.',
+  },
+  'mechanical/X-2304': {
+    figure: 'extractive-column', title: 'What the solvent has to do',
+    labels: { S: 'x_3', F: 'x_s' },
+    caption: 'On the trays below the solvent the liquid must hold enough of it to keep the two components apart.',
+  },
+  'mechanical/X-5304': {
+    figure: 'falling-film-tubes', title: 'Absorber with a cooled film',
+    labels: { G: 'G', L: 'L', y1: 'y_1', y2: 'y_2', t1: 't_1', t2: 't_2', W1: 't_W1', W2: 't_W2', l: 'l_T' },
+    caption: 'The heat of absorption goes from the film through the wall into the water.',
+  },
+  'mechanical/X-5306': {
+    figure: 'cooled-absorber', title: 'Cooler between two stages',
+    labels: { y1: 'y_1', y2: 'y_2', t2: 't_2', tv: 't_v', tK: 't_K', t1: 't_1', Q: 'Q_K', k: 'k_u' },
+    caption: 'Cold liquid takes up more. Too high in the tower there is little heat to remove, too low the cooling comes too late.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',

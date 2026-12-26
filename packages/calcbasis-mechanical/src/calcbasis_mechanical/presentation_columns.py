@@ -24,28 +24,31 @@ COLUMN_GROUPS = {
         "name_zh": "精馏过程计算",
         "description": (
             "Columns and stills beyond the standard design: a first check if distillation is the right "
-            "way, balances and feed condition, several feeds and side draws, stages in closed form and "
-            "for traces, the reflux with the least cost, columns with one section, actual trays with the "
-            "Murphree efficiency, the least reflux of an inflected equilibrium, partial condensers and "
-            "cold reflux, the order of columns for a mixture, live steam, the products of an existing "
-            "column, also tray by tray for several components, the split of a feed with many components, "
-            "solvent swap, pressure swing, two columns with a decanter, extractive distillation with its "
-            "solvent, distillation with steam or inert gas, in vacuum and in molecular stills, and batch "
-            "stills and columns with their heat, time and yearly output, also at total reflux in cycles."
+            "way, balances and feed condition, several feeds and side draws, stages in closed form, with "
+            "heat balances and for traces, the reflux with the least cost, columns with one section, "
+            "actual trays with the Murphree efficiency, the least reflux of an inflected equilibrium, "
+            "partial condensers and cold reflux, the order of columns for a mixture, live steam, the "
+            "products of an existing column, also tray by tray for several components, the split of a "
+            "feed with many components, solvent swap, pressure swing, two columns with a decanter, "
+            "extractive distillation with its solvent and the choice of it, residue curves of three "
+            "components, reactive distillation in chemical equilibrium, distillation with steam or inert "
+            "gas, in vacuum and in molecular stills, and batch stills and columns with their heat, time "
+            "and yearly output, also at total reflux in cycles."
         ),
     },
     "absorption-stripping": {
         "name": "Absorption and stripping",
         "name_zh": "吸收与解吸",
         "description": (
-            "The loop of absorber and stripper with its solvent and stages, parallel flow, two towers in "
-            "series, gases with several components, concentrated gases with a curved equilibrium, the "
-            "warming of the liquid by the heat of absorption, recirculation over an absorber, solvent "
-            "lost with the gas, diffusion coefficients in gases, gas mixtures and liquids, diffusion "
-            "through a stagnant film, the two-film, penetration and surface renewal theories, the analogy "
-            "with heat transfer, the forms of a mass transfer coefficient, the height of a transfer unit "
-            "from a column test, bubble columns and spray towers, and absorption with a chemical reaction "
-            "in the liquid, also as the height of a bed for carbon dioxide in caustic soda."
+            "The loop of absorber and stripper with its solvent and stages, solvents compared, parallel "
+            "flow, two towers in series, gases with several components, concentrated gases with a curved "
+            "equilibrium, the warming of the liquid by the heat of absorption, intercoolers, cooled "
+            "falling film absorbers, recirculation over an absorber, solvent lost with the gas, diffusion "
+            "coefficients in gases, gas mixtures and liquids, diffusion through a stagnant film, the "
+            "two-film, penetration and surface renewal theories, the analogy with heat transfer, the "
+            "forms of a mass transfer coefficient, the height of a transfer unit from a column test, "
+            "bubble columns and spray towers, and absorption with a chemical reaction in the liquid, also "
+            "as the height of a bed for carbon dioxide in caustic soda."
         ),
     },
     "gas-treating": {
@@ -140,6 +143,13 @@ COLUMN_SYMBOLS = {
     "x_W8": r"x_{W8}",
     "N_mS": r"N_{mS}",
     "R_mS": r"R_{mS}",
+    "x_e1": r"x_{e1}",
+    "x_e2": r"x_{e2}",
+    "y_e1": r"y_{e1}",
+    "y_e2": r"y_{e2}",
+    "t_W1": r"t_{W1}",
+    "t_W2": r"t_{W2}",
+    "t_1o": r"t_{1o}",
 }
 
 COLUMNS = {
@@ -2897,6 +2907,129 @@ COLUMNS = {
             r"v_i = (R_i + 1) \frac{D_i}{F}",
             r"\delta_v = 100 \left( 1 - \frac{v_2}{v_1} \right), \quad \delta_D = 100 \left( \frac{D_2}{D_1} - 1 \right)",
             r"Q_s = F (v_1 - v_2) h_v, \quad D_g = D_2 - D_1",
+        ],
+    },
+    "mechanical/X-2009": {
+        "group": "distillation-methods",
+        "slug": "x-2009-ponchon-savarit",
+        "featured_case": "X-2009-V1",
+        "guidance": (
+            "Use this when the heats of vaporization of the two components differ much, or when mixing "
+            "heat matters. With constant flows mechanical/X-2003 is quicker."
+        ),
+        "formulas_latex": [
+            r"H_D = h(x_D) + (R + 1) \left[ H(x_D) - h(x_D) \right]",
+            r"\frac{D}{F} = \frac{x_F - x_W}{x_D - x_W}, \quad \frac{W}{F} = 1 - \frac{D}{F}",
+            r"H_W = \frac{h_F - H_D\, D/F}{W/F}",
+            r"\text{stage: } x_n \text{ in equilibrium with } y_n",
+            r"\begin{gathered} y_{n+1}: \text{ where the line from } (x_n, h_n) \text{ to } (x_D, H_D) \\ \text{or, below the feed, to } (x_W, H_W) \text{ meets } H(y) \end{gathered}",
+            r"R_m: \text{ smallest } R \text{ for which no tie line runs into the difference point}",
+            r"q_C = \left[ H_D - h(x_D) \right] \frac{D}{F}, \quad q_R = q_C + h(x_D) \frac{D}{F} + h(x_W) \frac{W}{F} - h_F",
+            r"Q = F q",
+        ],
+    },
+    "mechanical/X-2303": {
+        "group": "distillation-methods",
+        "slug": "x-2303-residue-curve",
+        "featured_case": "X-2303-V1",
+        "guidance": (
+            "Use this for azeotropic mixtures of three components, to see which products a column can "
+            "reach from a feed. The constants come from mechanical/X-1204 or a data book."
+        ),
+        "formulas_latex": [
+            r"\frac{dx_i}{d\xi} = x_i - y_i, \quad \xi = \ln \frac{1}{1 - e}",
+            r"y_i = \frac{\gamma_i x_i p_i(t)}{P}, \quad \sum_i y_i = 1",
+            r"x_{D,i} = \frac{z_i - (1 - e)\, x_i}{e}",
+            r"a: \ \xi \to -\infty, \quad b: \ \xi \to +\infty",
+        ],
+    },
+    "mechanical/X-2304": {
+        "group": "distillation-methods",
+        "slug": "x-2304-entrainer-screening",
+        "featured_case": "X-2304-V1",
+        "guidance": (
+            "Use this to compare solvents for an azeotropic or close-boiling pair. The column with the "
+            "chosen solvent follows with mechanical/X-2306."
+        ),
+        "formulas_latex": [
+            r"x_1 = x_s (1 - x_3), \quad x_2 = (1 - x_s)(1 - x_3)",
+            r"\sum_i \gamma_i x_i p_i(t) = P",
+            r"\alpha = \frac{\gamma_1 p_1(t)}{\gamma_2 p_2(t)}",
+            r"\alpha(x_w) = \alpha_w, \quad r_w = \frac{x_w}{1 - x_w}",
+            r"\alpha(x_e) = 1",
+            r"\alpha_3 = \frac{\gamma_3 p_3(t)}{\min \left[ \gamma_1 p_1(t), \gamma_2 p_2(t) \right]}",
+        ],
+    },
+    "mechanical/X-2402": {
+        "group": "distillation-methods",
+        "slug": "x-2402-reactive-transformed-compositions",
+        "featured_case": "X-2402-V1",
+        "guidance": (
+            "Use this at the start of a reactive column, to see if the reaction in equilibrium leaves a "
+            "way past the azeotropes. With the transformed compositions go on as for ordinary "
+            "distillation."
+        ),
+        "formulas_latex": [
+            r"x_i = \frac{z_i + \nu_i \xi}{1 + \nu_T \xi}, \quad \nu_T = \sum_i \nu_i",
+            r"\prod_i x_i^{\nu_i} = K_x",
+            r"y_i = \frac{\alpha_i x_i}{\sum_j \alpha_j x_j}",
+            r"X_i = \frac{\nu_k x_i - \nu_i x_k}{\nu_k - \nu_T x_k}",
+            r"Y_i = \frac{\nu_k y_i - \nu_i y_k}{\nu_k - \nu_T y_k}",
+            r"\delta_X = \max_i \left| Y_i - X_i \right|",
+        ],
+    },
+    "mechanical/X-5009": {
+        "group": "absorption-stripping",
+        "slug": "x-5009-solvent-comparison",
+        "featured_case": "X-5009-V1",
+        "guidance": (
+            "Use this at the start of a design with several candidate solvents. The loop with the chosen "
+            "one follows with mechanical/X-5007."
+        ),
+        "formulas_latex": [
+            r"Y = \frac{y}{1 - y}, \quad G_C = G (1 - y_1), \quad n = G_C (Y_1 - Y_2)",
+            r"x_m = \frac{y_1}{m_i}, \quad X_m = \frac{x_m}{1 - x_m}",
+            r"L_i = \frac{f_L\, n M_i}{X_m}, \quad V_i = \frac{L_i}{\rho_i}",
+            r"S_i = M_i G_C (1 + Y_2) \frac{p_i}{P - p_i}",
+            r"Q_i = L_i c_i \Delta T_i + n H_i",
+            r"i_V, i_S, i_Q: \text{ smallest } V_i, S_i, Q_i",
+        ],
+    },
+    "mechanical/X-5304": {
+        "group": "absorption-stripping",
+        "slug": "x-5304-falling-film-absorber",
+        "featured_case": "X-5304-V1",
+        "guidance": (
+            "Use this for gases that dissolve with much heat, such as hydrogen chloride or ammonia. "
+            "Without cooling take mechanical/X-5301."
+        ),
+        "formulas_latex": [
+            r"Y = \frac{y}{1 - y}, \quad n_A = G (1 - y_1)(Y_1 - Y_2)",
+            r"Q = n_A H_A - L c_L (t_2 - t_1)",
+            r"\Delta y_m = \frac{(y_1 - y_{\mathrm{e1}}) - (y_2 - y_{\mathrm{e2}})}{\ln \frac{y_1 - y_{\mathrm{e1}}}{y_2 - y_{\mathrm{e2}}}}",
+            r"\Delta T_m = \frac{(t_1 - t_{\mathrm{W2}}) - (t_2 - t_{\mathrm{W1}})}{\ln \frac{t_1 - t_{\mathrm{W2}}}{t_2 - t_{\mathrm{W1}}}}",
+            r"A_m = \frac{n_A}{K_y \Delta y_m}",
+            r"A_Q = \frac{Q}{U \Delta T_m}, \quad A = \max (A_m, A_Q)",
+            r"m_W = \frac{Q}{c_W (t_{\mathrm{W2}} - t_{\mathrm{W1}})}, \quad c_W = 4.18\ \mathrm{kJ/(kg\,K)}",
+            r"l_T = \frac{A}{\pi d_i n_T}, \quad \Gamma = \frac{L}{\pi d_i n_T}",
+        ],
+    },
+    "mechanical/X-5306": {
+        "group": "absorption-stripping",
+        "slug": "x-5306-absorber-intercooler",
+        "featured_case": "X-5306-V1",
+        "guidance": (
+            "Use this when mechanical/X-5301 shows that the liquid becomes too warm. It takes one cooler; "
+            "a second one can be tried by hand from its outlet."
+        ),
+        "formulas_latex": [
+            r"Y = \frac{y}{1 - y}, \quad X = \frac{x}{1 - x}",
+            r"Y_{n+1} = Y_2 + l_G (X_n - X_2)",
+            r"t = t_a + \frac{H_A (X - X_a)}{c_L}, \quad a: \text{ top or cooler}",
+            r"m(t) = m\, \exp \left[ \frac{H_A}{R} \left( \frac{1}{T_2} - \frac{1}{T} \right) \right]",
+            r"\text{stage: } Y_n \text{ in equilibrium with } X_n \text{ at } t(X_n)",
+            r"k_u: \text{ smallest } N_K",
+            r"q_K = l_G c_L (t_v - t_K), \quad Q_K = G_C q_K",
         ],
     },
 }

@@ -1,0 +1,16 @@
+---
+/** A tray absorber whose liquid passes a cooler outside between two stages. Slots: y1, y2, L, t2, tv, tK, t1, Q, k. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 340" role="img" aria-label="The liquid of one stage leaves the tower, is cooled and goes back to the next stage.">
+  <Defs />
+
+  <path d="M170 60 A50 24 0 0 1 270 60 V280 A50 24 0 0 1 170 280 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><line x1="172" y1="90" x2="268" y2="90" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 3" /><line x1="172" y1="120" x2="268" y2="120" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 3" /><line x1="172" y1="150" x2="268" y2="150" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 3" /><line x1="172" y1="200" x2="268" y2="200" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 3" /><line x1="172" y1="230" x2="268" y2="230" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 3" /><line x1="172" y1="260" x2="268" y2="260" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 3" />
+  <g stroke="#2f6f8f" stroke-width="2" fill="none"><path d="M330 50 L276 50" marker-end="url(#ah)" /><path d="M270 160 L370 160" /><path d="M370 160 V188 H276" marker-end="url(#ah)" /><path d="M220 304 V330" marker-end="url(#ah)" /></g>
+  <circle cx="370" cy="174" r="14" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M346 194 L394 154" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" />
+  <g stroke="#b93a0a" stroke-width="2" fill="none"><line x1="100" y1="284" x2="166" y2="284" marker-end="url(#af)" /><line x1="220" y1="34" x2="220" y2="10" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.y1} x={96} y={289} anchor="end" /><Sym s={l.y2} x={208} y={18} anchor="end" /><Sym s={l.t2} x={336} y={55} /><Sym s={l.tv} x={310} y={150} anchor="middle" /><Sym s={l.tK} x={310} y={208} anchor="middle" /><Sym s={l.Q} x={400} y={156} /><Sym s={l.t1} x={232} y={328} /><Sym s={l.k} x={160} y={155} anchor="end" /></g><g class="note"><text x="110" y="274">gas</text><text x="300" y="40">solvent</text></g>
+</svg>
