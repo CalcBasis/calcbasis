@@ -7,13 +7,13 @@ kinds. The history is published in catalog.json and CHANGELOG.md.
 
 CATALOG_CHANGES = {
     "mechanical/Y-2504": [
-        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 666},
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Y-3404": [
-        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 666},
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Y-9306": [
-        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 666},
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/J-2005": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
