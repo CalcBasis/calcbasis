@@ -1,0 +1,117 @@
+calculation: mechanical/Y-2307
+cases:
+- id: Y-2307-V1
+  title: M30 × 2 with a 20 mm single-row cutter
+  kind: hand_calculation
+  source: 'Centre on 10 mm diameter: a third of the feed; 10 turns for 20 mm.'
+  inputs:
+    side: inside
+    thread_diameter: 30 mm
+    pitch: 2 mm
+    thread_length: 20 mm
+    cutter_diameter: 20 mm
+    teeth: '3'
+    feed_per_tooth: 0.1 mm
+    cutting_speed: 100 m/min
+  expect:
+    no_warnings: true
+    results:
+      path_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spindle_speed:
+        value: 1591.54943
+        unit: rpm
+        rel_tol: 1.0e-06
+      edge_feed:
+        value: 477.464829
+        unit: mm/min
+        rel_tol: 1.0e-06
+      centre_feed:
+        value: 159.154943
+        unit: mm/min
+        rel_tol: 1.0e-06
+      turns:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      time:
+        value: 124.608761
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-2307-V2
+  title: Outside thread with a full-form cutter
+  kind: hand_calculation
+  source: '15 rows of 1.5 mm: one turn for 20 mm, two cuts.'
+  inputs:
+    side: outside
+    thread_diameter: 40 mm
+    pitch: 1.5 mm
+    thread_length: 20 mm
+    cutter_diameter: 16 mm
+    row_length: 22.5 mm
+    teeth: '4'
+    feed_per_tooth: 0.05 mm
+    cutting_speed: 80 m/min
+    cuts: '2'
+    extra_turns: '0.25'
+  expect:
+    no_warnings: true
+    results:
+      path_diameter:
+        value: 56.0
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_feed:
+        value: 445.633841
+        unit: mm/min
+        rel_tol: 1.0e-06
+      turns:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      time:
+        value: 59.2197788
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-2307-B1
+  title: Rows that end exactly
+  kind: boundary
+  source: 4 rows of 1 mm cut 8 mm in 2 turns.
+  inputs:
+    side: inside
+    thread_diameter: 20 mm
+    pitch: 1 mm
+    thread_length: 8 mm
+    cutter_diameter: 12 mm
+    row_length: 4 mm
+    teeth: '3'
+    feed_per_tooth: 0.05 mm
+    cutting_speed: 100 m/min
+    extra_turns: '0'
+  expect:
+    no_warnings: true
+    results:
+      turns:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      path_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2307-R1
+  title: Cutter too large
+  kind: reject
+  source: 20 mm in a 20 mm thread.
+  inputs:
+    side: inside
+    thread_diameter: 20 mm
+    pitch: 1 mm
+    thread_length: 8 mm
+    cutter_diameter: 20 mm
+    teeth: '3'
+    feed_per_tooth: 0.05 mm
+    cutting_speed: 100 m/min
+  expect_error: out_of_scope

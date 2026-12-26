@@ -1,0 +1,97 @@
+calculation: mechanical/Y-4210
+cases:
+- id: Y-4210-V1
+  title: '5 kN by air at 0.6 MPa, lever 60 : 40'
+  kind: hand_calculation
+  source: 3.92 kN; 91 mm, so 100 mm bore.
+  inputs:
+    clamping_force: 5 kN
+    pressure: 0.6 MPa
+    cylinder_arm: 60 mm
+    clamp_arm: 40 mm
+    efficiency: 85 percent
+    bore: 100 mm
+    rod_diameter: 25 mm
+    clamp_travel: 20 mm
+    clamps: '2'
+  expect:
+    no_warnings: true
+    results:
+      cylinder_force:
+        value: 3.92156863
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_bore:
+        value: 91.2240489
+        unit: mm
+        rel_tol: 1.0e-06
+      force_at_bore:
+        value: 6.00829595
+        unit: kN
+        rel_tol: 1.0e-06
+      reserve:
+        value: 1.20165919
+        unit: '1'
+        rel_tol: 1.0e-06
+      stroke:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      fluid_per_cycle:
+        value: 0.913025365
+        unit: L
+        rel_tol: 1.0e-06
+- id: Y-4210-V2
+  title: Oil cylinder that pulls
+  kind: hand_calculation
+  source: 20 kN at 7 MPa, 25 mm rod, 50 mm bore is too small.
+  inputs:
+    clamping_force: 20 kN
+    pressure: 7 MPa
+    efficiency: 90 percent
+    side: pull
+    rod_diameter: 25 mm
+    bore: 50 mm
+  expect:
+    warnings:
+    - bore_too_small
+    results:
+      needed_bore:
+        value: 68.3156666
+        unit: mm
+        rel_tol: 1.0e-06
+      force_at_bore:
+        value: 9.27751581
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-4210-B1
+  title: Bore exactly as needed
+  kind: boundary
+  source: '1 MPa on 100 mm: 2.5π kN.'
+  inputs:
+    clamping_force: 7.853981633974483 kN
+    pressure: 1 MPa
+    efficiency: 100 percent
+    bore: 100.0000001 mm
+  expect:
+    no_warnings: true
+    results:
+      needed_bore:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      reserve:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4210-R1
+  title: Rod as thick as the bore
+  kind: reject
+  source: 50 mm.
+  inputs:
+    clamping_force: 20 kN
+    pressure: 7 MPa
+    efficiency: 90 percent
+    rod_diameter: 50 mm
+    bore: 50 mm
+  expect_error: out_of_scope

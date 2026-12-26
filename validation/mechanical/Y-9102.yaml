@@ -1,0 +1,108 @@
+calculation: mechanical/Y-9102
+cases:
+- id: Y-9102-V1
+  title: Extrusion against water jet
+  kind: published
+  source: The lecture reads about 3000 parts and 2.20 per part from its chart; the equation gives 2778.
+  inputs:
+    first_fixed: 5000
+    first_variable: 0.4
+    second_fixed: 0
+    second_variable: 2.2
+  expect:
+    no_warnings: true
+    results:
+      break_even:
+        value: 2777.77778
+        unit: '1'
+        rel_tol: 1.0e-06
+      cost_there:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9102-V2
+  title: 10 000 parts planned
+  kind: hand_calculation
+  source: 9000 against 22 000.
+  inputs:
+    first_fixed: 5000
+    first_variable: 0.4
+    second_fixed: 0
+    second_variable: 2.2
+    planned_parts: 10000
+  expect:
+    no_warnings: true
+    results:
+      first_cost:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_cost:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      cheaper:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving:
+        value: 13000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9102-V3
+  title: One process always cheaper
+  kind: hand_calculation
+  source: Lower in both costs.
+  inputs:
+    first_fixed: 100
+    first_variable: 1
+    second_fixed: 200
+    second_variable: 2
+    planned_parts: 10
+  expect:
+    warnings:
+    - no_break_even
+    results:
+      cheaper:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving:
+        value: 110.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9102-B1
+  title: Planned number at the break-even
+  kind: boundary
+  source: Both cost 300.
+  inputs:
+    first_fixed: 200
+    first_variable: 1
+    second_fixed: 100
+    second_variable: 2
+    planned_parts: 100
+  expect:
+    no_warnings: true
+    results:
+      break_even:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cheaper:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      saving:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Y-9102-R1
+  title: No break-even and no number
+  kind: reject
+  source: One process is always cheaper.
+  inputs:
+    first_fixed: 100
+    first_variable: 1
+    second_fixed: 200
+    second_variable: 2
+  expect_error: out_of_scope

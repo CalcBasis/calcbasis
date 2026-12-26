@@ -1,0 +1,133 @@
+calculation: mechanical/Y-4107
+cases:
+- id: Y-4107-V1
+  title: 'Shaft: rough, finish, grind'
+  kind: cross_check
+  source: Limits of the size followed through the operations.
+  inputs:
+    kind: outside
+    finished_size: 50 mm
+    operations:
+    - allowance: 4 mm
+      tolerance: 0.25 mm
+    - allowance: 0.7 mm
+      tolerance: 0.1 mm
+    - allowance: 0.3 mm
+      tolerance: 0.016 mm
+    blank_less: 1 mm
+    blank_more: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      blank_size:
+        value: 55.0
+        unit: mm
+        rel_tol: 1.0e-06
+      total_allowance:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_allowance:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+      least_operation:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_largest:
+        value: 6.25
+        unit: mm
+        rel_tol: 1.0e-06
+      last_least:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+      last_largest:
+        value: 0.316
+        unit: mm
+        rel_tol: 1.0e-06
+      size_before_last:
+        value: 50.3
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-4107-V2
+  title: Hole whose finishing cut may find nothing
+  kind: cross_check
+  source: 0.1 mm after a tolerance of 0.25 mm.
+  inputs:
+    kind: inside
+    finished_size: 40 mm
+    operations:
+    - allowance: 3 mm
+      tolerance: 0.2 mm
+    - allowance: 0.2 mm
+      tolerance: 0.25 mm
+    - allowance: 0.1 mm
+      tolerance: 0.02 mm
+    blank_less: 0.5 mm
+    blank_more: 0.5 mm
+  expect:
+    warnings:
+    - allowance_used_up
+    results:
+      blank_size:
+        value: 36.7
+        unit: mm
+        rel_tol: 1.0e-06
+      least_allowance:
+        value: -0.15
+        unit: mm
+        rel_tol: 1.0e-06
+      least_operation:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_largest:
+        value: 3.7
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-4107-B1
+  title: One operation on an exact blank
+  kind: boundary
+  source: All allowances are the nominal one.
+  inputs:
+    kind: outside
+    finished_size: 20 mm
+    operations:
+    - allowance: 1 mm
+      tolerance: 0 mm
+    blank_less: 0 mm
+    blank_more: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      blank_size:
+        value: 21.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_allowance:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      first_largest:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      last_largest:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-4107-R1
+  title: Hole smaller than its allowances
+  kind: reject
+  source: 2 mm hole, 3 mm allowance.
+  inputs:
+    kind: inside
+    finished_size: 2 mm
+    operations:
+    - allowance: 3 mm
+      tolerance: 0.1 mm
+    blank_less: 0 mm
+    blank_more: 0 mm
+  expect_error: out_of_scope

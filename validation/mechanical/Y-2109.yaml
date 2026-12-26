@@ -1,0 +1,136 @@
+calculation: mechanical/Y-2109
+cases:
+- id: Y-2109-V1
+  title: Slot of 80 mm with a 20 mm cutter
+  kind: hand_calculation
+  source: '60 mm at 3° is 3.14 mm: 10 mm needs 4 passes of 2.5 mm.'
+  inputs:
+    path: slot
+    tool_diameter: 20 mm
+    size: 80 mm
+    depth: 10 mm
+    largest_angle: 3 deg
+    feed_rate: 1000 mm/min
+  expect:
+    no_warnings: true
+    results:
+      passes:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pass_depth:
+        value: 2.5
+        unit: mm
+        rel_tol: 1.0e-06
+      ramp_angle:
+        value: 2.38594403
+        unit: deg
+        rel_tol: 1.0e-06
+      travel:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      path_length:
+        value: 300.208243
+        unit: mm
+        rel_tol: 1.0e-06
+      time:
+        value: 0.300208243
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-2109-V2
+  title: Helix in a 30 mm bore with a 16 mm cutter
+  kind: hand_calculation
+  source: '2 mm per turn allowed: 20 mm in 10 turns.'
+  inputs:
+    path: helix
+    tool_diameter: 16 mm
+    size: 30 mm
+    depth: 20 mm
+    largest_angle: 5 deg
+    depth_limit: 2 mm
+    feed_rate: 800 mm/min
+  expect:
+    no_warnings: true
+    results:
+      passes:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pass_depth:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      travel:
+        value: 43.9822972
+        unit: mm
+        rel_tol: 1.0e-06
+      path_length:
+        value: 484.259762
+        unit: mm
+        rel_tol: 1.0e-06
+      ramp_angle:
+        value: 2.60360829
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-2109-B1
+  title: Depth of exactly one ramp
+  kind: boundary
+  source: 45° over 10 mm.
+  inputs:
+    path: slot
+    tool_diameter: 10 mm
+    size: 20 mm
+    depth: 10 mm
+    largest_angle: 45 deg
+    feed_rate: 100 mm/min
+  expect:
+    no_warnings: true
+    results:
+      passes:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ramp_angle:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-06
+      path_length:
+        value: 24.1421356
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2109-V3
+  title: Wide bore
+  kind: hand_calculation
+  source: 50 mm with a 20 mm cutter leaves a core.
+  inputs:
+    path: helix
+    tool_diameter: 20 mm
+    size: 50 mm
+    depth: 5 mm
+    largest_angle: 10 deg
+    feed_rate: 1000 mm/min
+  expect:
+    warnings:
+    - core_left
+    results:
+      passes:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      travel:
+        value: 94.2477796
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2109-R1
+  title: Slot as long as the cutter
+  kind: reject
+  source: No room to ramp.
+  inputs:
+    path: slot
+    tool_diameter: 20 mm
+    size: 20 mm
+    depth: 5 mm
+    largest_angle: 3 deg
+    feed_rate: 100 mm/min
+  expect_error: out_of_scope

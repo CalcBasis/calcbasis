@@ -1,0 +1,122 @@
+calculation: mechanical/Y-7010
+cases:
+- id: Y-7010-V1
+  title: Core with two prints
+  kind: hand_calculation
+  source: '14 kg of metal displaced, 4 kg of core: 10 kg up. The prints carry 40 N.'
+  inputs:
+    wetted_volume: 2000 cm**3
+    core_volume: 2500 cm**3
+    metal_density: 7000 kg/m**3
+    core_density: 1600 kg/m**3
+    print_area: 20 cm**2
+    print_strength: 20 kPa
+    chaplet_load: 25 N
+  expect:
+    no_warnings: true
+    results:
+      lift:
+        value: 137.2931
+        unit: N
+        rel_tol: 1.0e-06
+      net_lift:
+        value: 98.0665
+        unit: N
+        rel_tol: 1.0e-06
+      print_load:
+        value: 40.0
+        unit: N
+        rel_tol: 1.0e-06
+      print_pressure:
+        value: 49.03325
+        unit: kPa
+        rel_tol: 1.0e-06
+      remaining:
+        value: 58.0665
+        unit: N
+        rel_tol: 1.0e-06
+      chaplets:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7010-V2
+  title: No load given for the chaplets
+  kind: hand_calculation
+  source: The rest is reported.
+  inputs:
+    wetted_volume: 2000 cm**3
+    core_volume: 2500 cm**3
+    metal_density: 7000 kg/m**3
+    core_density: 1600 kg/m**3
+    print_area: 20 cm**2
+    print_strength: 20 kPa
+  expect:
+    warnings:
+    - chaplets_needed
+    results:
+      remaining:
+        value: 58.0665
+        unit: N
+        rel_tol: 1.0e-06
+      chaplets:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Y-7010-V3
+  title: Large prints
+  kind: hand_calculation
+  source: 60 cm² carry 120 N.
+  inputs:
+    wetted_volume: 2000 cm**3
+    core_volume: 2500 cm**3
+    metal_density: 7000 kg/m**3
+    core_density: 1600 kg/m**3
+    print_area: 60 cm**2
+    print_strength: 20 kPa
+    chaplet_load: 25 N
+  expect:
+    no_warnings: true
+    results:
+      remaining:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      chaplets:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Y-7010-B1
+  title: Core as dense as the metal
+  kind: boundary
+  source: It neither lifts nor sinks when all of it is wetted.
+  inputs:
+    wetted_volume: 2000 cm**3
+    core_volume: 2000 cm**3
+    metal_density: 7000 kg/m**3
+    core_density: 7000 kg/m**3
+    print_area: 20 cm**2
+    print_strength: 20 kPa
+  expect:
+    warnings:
+    - core_does_not_float
+    results:
+      net_lift:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      remaining:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+- id: Y-7010-R1
+  title: More core in the metal than in all
+  kind: reject
+  source: 3000 of 2500 cm³.
+  inputs:
+    wetted_volume: 3000 cm**3
+    core_volume: 2500 cm**3
+    metal_density: 7000 kg/m**3
+    core_density: 1600 kg/m**3
+    print_area: 20 cm**2
+    print_strength: 20 kPa
+  expect_error: out_of_scope

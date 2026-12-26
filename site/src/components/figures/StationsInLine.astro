@@ -1,0 +1,14 @@
+---
+/** Stations with stock between them. Slots: ti (process time), L (work in progress), la (throughput), W (lead time). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 218" role="img" aria-label="Pieces pass three stations and wait between them. The slowest station sets the output.">
+  <Defs />
+  <rect x="80" y="90" width="60" height="60" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><rect x="200" y="90" width="60" height="60" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><rect x="320" y="90" width="60" height="60" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><circle cx="152" cy="120" r="7" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><circle cx="170" cy="120" r="7" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><circle cx="188" cy="120" r="7" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><circle cx="272" cy="120" r="7" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><circle cx="290" cy="120" r="7" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="24" y1="120" x2="74" y2="120" marker-end="url(#af)" /><line x1="386" y1="120" x2="440" y2="120" marker-end="url(#af)" /></g>
+  {l.W && <g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M80 154 V206 M380 154 V206" /><line x1="82" y1="198" x2="378" y2="198" marker-start="url(#ah)" marker-end="url(#ah)" /></g></g>}
+  <g class="sym"><Sym s={l.ti} x={230} y={124} anchor="middle" /><Sym s={l.L} x={170} y={78} anchor="middle" /><Sym s={l.la} x={412} y={110} anchor="middle" /><Sym s={l.W} x={230} y={190} anchor="middle" /></g>
+  <g class="note"><text x="110" y="124" text-anchor="middle">1</text><text x="350" y="124" text-anchor="middle">3</text></g>
+</svg>

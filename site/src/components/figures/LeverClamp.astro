@@ -1,0 +1,14 @@
+---
+/** A cylinder clamps a part through a lever. Slots: Fc (cylinder), Fs (clamping force), l1, l2 (arms), D (bore), s1 (stroke). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 236" role="img" aria-label="A cylinder pushes one end of a lever up. The other end presses on the part.">
+  <Defs />
+  <rect x="50" y="70" width="330" height="26" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M190 130 L214 96 L238 130 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><rect x="60" y="116" width="70" height="76" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M88 96 V130 H102 V96 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="64" y="130" width="62" height="14" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="320" y="110" width="80" height="60" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><path d="M346 96 H374 V110 H346 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="95" y1="180" x2="95" y2="148" marker-end="url(#af)" /><line x1="360" y1="34" x2="360" y2="66" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M95 66 V14 M214 94 V14 M360 32 V14" stroke-dasharray="4 4" /><line x1="97" y1="22" x2="212" y2="22" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="216" y1="22" x2="358" y2="22" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M60 196 V216 M130 196 V216" /><line x1="62" y1="209" x2="128" y2="209" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.l1} x={154} y={40} anchor="middle" /><Sym s={l.l2} x={286} y={40} anchor="middle" /><Sym s={l.Fc} x={104} y={170} /><Sym s={l.Fs} x={370} y={54} /><Sym s={l.D} x={95} y={228} anchor="middle" /></g>
+  <g class="note"><text x="360" y="146" text-anchor="middle">part</text><text x="260" y="124">pivot</text></g>
+</svg>

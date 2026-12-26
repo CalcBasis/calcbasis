@@ -1,0 +1,118 @@
+calculation: mechanical/Y-3009
+cases:
+- id: Y-3009-V1
+  title: G = 60 on a 400 mm wheel
+  kind: hand_calculation
+  source: 'Mean diameter 350 mm: 0.379 µm per part, 52 parts per dressing.'
+  inputs:
+    part_volume: 500 mm**3
+    wheel_diameter: 400 mm
+    worn_diameter: 300 mm
+    wheel_width: 20 mm
+    grinding_ratio: '60'
+    wear_limit: 20 um
+    dressing_depth: 30 um
+    wheel_price: '200'
+  expect:
+    no_warnings: true
+    results:
+      wear_per_part:
+        value: 0.378940341
+        unit: um
+        rel_tol: 1.0e-06
+      parts_per_dressing:
+        value: 52.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dressings:
+        value: 1005.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      parts_per_wheel:
+        value: 52260.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dressing_share:
+        value: 60.3562252
+        unit: percent
+        rel_tol: 1.0e-06
+      cost_per_part:
+        value: 0.00382701875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-3009-V2
+  title: Ratio from a trial
+  kind: hand_calculation
+  source: 20 parts of 1000 mm³ wore 5 µm off a 300 × 25 mm wheel.
+  inputs:
+    part_volume: 1000 mm**3
+    wheel_diameter: 300 mm
+    worn_diameter: 200 mm
+    wheel_width: 25 mm
+    trial_parts: '20'
+    trial_wear: 5 um
+    wear_limit: 10 um
+    dressing_depth: 20 um
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 169.765273
+        unit: '1'
+        rel_tol: 1.0e-06
+      wear_per_part:
+        value: 0.3
+        unit: um
+        rel_tol: 1.0e-06
+      parts_per_dressing:
+        value: 33.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dressings:
+        value: 1672.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-3009-B1
+  title: Exactly ten parts, no dressing loss
+  kind: boundary
+  source: 1 µm per part.
+  inputs:
+    part_volume: 47.12388980384689 mm**3
+    wheel_diameter: 200 mm
+    worn_diameter: 100 mm
+    wheel_width: 10 mm
+    grinding_ratio: '10'
+    wear_limit: 10 um
+    dressing_depth: 0 um
+  expect:
+    no_warnings: true
+    results:
+      wear_per_part:
+        value: 1.0
+        unit: um
+        rel_tol: 1.0e-06
+      parts_per_dressing:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dressings:
+        value: 5000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dressing_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-06
+- id: Y-3009-R1
+  title: One part wears too much
+  kind: reject
+  source: Limit below the wear of a part.
+  inputs:
+    part_volume: 5000 mm**3
+    wheel_diameter: 200 mm
+    worn_diameter: 100 mm
+    wheel_width: 10 mm
+    grinding_ratio: '1'
+    wear_limit: 10 um
+    dressing_depth: 10 um
+  expect_error: out_of_scope

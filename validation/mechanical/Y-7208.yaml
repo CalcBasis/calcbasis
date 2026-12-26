@@ -1,0 +1,102 @@
+calculation: mechanical/Y-7208
+cases:
+- id: Y-7208-V1
+  title: 100 mm with 1.5 to 2.5 %
+  kind: hand_calculation
+  source: 100/0.98 = 102.04 mm; the parts vary by 1 % of it.
+  inputs:
+    part_size: 100 mm
+    smallest_shrinkage: 1.5 percent
+    largest_shrinkage: 2.5 percent
+    part_tolerance: 1.2 mm
+  expect:
+    no_warnings: true
+    results:
+      cavity_size:
+        value: 102.040816
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_part:
+        value: 99.4897959
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_part:
+        value: 100.510204
+        unit: mm
+        rel_tol: 1.0e-06
+      spread:
+        value: 1.02040816
+        unit: mm
+        rel_tol: 1.0e-06
+      tolerance_use:
+        value: 0.850340136
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_range:
+        value: 1.176
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-7208-V2
+  title: With mould tolerance
+  kind: hand_calculation
+  source: '0.4 to 0.7 %, mould ±0.02 mm: more than 0.18 mm.'
+  inputs:
+    part_size: 50 mm
+    smallest_shrinkage: 0.4 percent
+    largest_shrinkage: 0.7 percent
+    part_tolerance: 0.18 mm
+    mold_tolerance: 0.04 mm
+  expect:
+    warnings:
+    - tolerance_exceeded
+    results:
+      smallest_part:
+        value: 49.9047252
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_part:
+        value: 50.0953348
+        unit: mm
+        rel_tol: 1.0e-06
+      spread:
+        value: 0.190609563
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7208-B1
+  title: One shrinkage, exact mould
+  kind: boundary
+  source: Every part is on size.
+  inputs:
+    part_size: 99 mm
+    smallest_shrinkage: 1 percent
+    largest_shrinkage: 1 percent
+    part_tolerance: 0.1 mm
+  expect:
+    no_warnings: true
+    results:
+      cavity_size:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_part:
+        value: 99.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_part:
+        value: 99.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spread:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-7208-R1
+  title: Range upside down
+  kind: reject
+  source: 2 to 1 %.
+  inputs:
+    part_size: 100 mm
+    smallest_shrinkage: 2 percent
+    largest_shrinkage: 1 percent
+    part_tolerance: 1 mm
+  expect_error: out_of_scope

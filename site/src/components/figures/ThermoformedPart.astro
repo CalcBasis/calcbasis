@@ -1,0 +1,14 @@
+---
+/** A sheet drawn into a mould. Slots: t0 (sheet), t (wall), H (depth), L (opening). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 262" role="img" aria-label="A flat sheet has been drawn down into a mould. Its wall is thinner than the sheet.">
+  <Defs />
+  <path d="M30 70 H110 L124 214 H336 L350 70 H430 V250 H30 Z" fill="url(#hatch)" /><path d="M30 70 V250 H430 V70" fill="none" stroke="#14232b" stroke-width="2" /><path d="M30 58 H122 L136 202 H324 L338 58 H430 V70 H350 L336 214 H124 L110 70 H30 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><path d="M122 58 H338" fill="none" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="6 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M122 54 V24 M338 54 V24" /><line x1="124" y1="30" x2="336" y2="30" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="270" y1="60" x2="270" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="60" y1="30" x2="60" y2="56" marker-end="url(#ah)" /><line x1="60" y1="100" x2="60" y2="72" marker-end="url(#ah)" /><line x1="200" y1="176" x2="200" y2="200" marker-end="url(#ah)" /><line x1="200" y1="240" x2="200" y2="216" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.L} x={230} y={22} anchor="middle" /><Sym s={l.H} x={262} y={134} anchor="end" /><Sym s={l.t0} x={68} y={48} /><Sym s={l.t} x={208} y={190} /></g>
+  <g class="note"></g>
+</svg>

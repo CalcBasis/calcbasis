@@ -1,0 +1,15 @@
+---
+/** Pouring basin, sprue, runner and casting. Slots: hb, hs (basin and sprue), H (head over the gate), ch (casting height), p (height over the gate), At, Af (sprue areas). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 275" role="img" aria-label="Metal runs from the basin down the sprue and through a gate into the mould.">
+  <Defs />
+  <path d="M20 20 H440 V260 H20 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M60 36 H170 V66 H128 L122 200 H270 V84 H380 V220 H98 L92 66 H60 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" />
+  {l.hb && <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M172 40 H214 M172 66 H214" /><line x1="206" y1="41" x2="206" y2="65" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.hs && <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M130 200 H214" /><line x1="206" y1="67" x2="206" y2="199" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+  {l.H && <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M172 40 H214 M130 210 H268" stroke-dasharray="4 4" /><line x1="206" y1="41" x2="206" y2="209" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.ch && <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M382 84 H430 M382 220 H430" /><line x1="420" y1="86" x2="420" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.p && <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M272 210 H350" stroke-dasharray="4 4" /><line x1="330" y1="86" x2="330" y2="209" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+  <g class="sym"><Sym s={l.hb} x={216} y={58} /><Sym s={l.hs} x={216} y={140} /><Sym s={l.H} x={216} y={130} /><Sym s={l.ch} x={412} y={158} anchor="end" /><Sym s={l.p} x={322} y={152} anchor="end" /><Sym s={l.At} x={84} y={82} anchor="end" /><Sym s={l.Af} x={90} y={204} anchor="end" /></g>
+  <g class="note"><text x="325" y="76" text-anchor="middle">casting</text></g>
+</svg>

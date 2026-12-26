@@ -1,0 +1,107 @@
+calculation: mechanical/Y-1207
+cases:
+- id: Y-1207-V1
+  title: 5 kW cut, 3 kW base load
+  kind: hand_calculation
+  source: '4 min cut, 2 min idle: 0.3 + 0.41667 kWh.'
+  inputs:
+    cutting_power: 5 kW
+    cutting_time: 4 min
+    base_power: 3 kW
+    idle_time: 2 min
+    drive_efficiency: 80 percent
+    removed_volume: 200 cm**3
+    energy_price: '0.15'
+    parts: '100'
+  expect:
+    no_warnings: true
+    results:
+      part_energy:
+        value: 0.716666667
+        unit: kW*hour
+        rel_tol: 1.0e-06
+      cutting_energy:
+        value: 0.333333333
+        unit: kW*hour
+        rel_tol: 1.0e-06
+      base_energy:
+        value: 0.3
+        unit: kW*hour
+        rel_tol: 1.0e-06
+      cutting_share:
+        value: 46.5116279
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 7.16666667
+        unit: kW
+        rel_tol: 1.0e-06
+      total_energy:
+        value: 71.6666667
+        unit: kW*hour
+        rel_tol: 1.0e-06
+      volume_energy:
+        value: 12.9
+        unit: kJ/cm**3
+        rel_tol: 1.0e-06
+      cost:
+        value: 10.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1207-V2
+  title: Light finishing
+  kind: hand_calculation
+  source: 0.5 kW at the tool, 4 kW base.
+  inputs:
+    cutting_power: 0.5 kW
+    cutting_time: 6 min
+    base_power: 4 kW
+    idle_time: 0 min
+    drive_efficiency: 100 percent
+  expect:
+    no_warnings: true
+    results:
+      part_energy:
+        value: 0.45
+        unit: kW*hour
+        rel_tol: 1.0e-06
+      cutting_share:
+        value: 11.1111111
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-1207-B1
+  title: Cutting air
+  kind: boundary
+  source: No cutting power.
+  inputs:
+    cutting_power: 0 kW
+    cutting_time: 3 min
+    base_power: 2 kW
+    idle_time: 0 min
+    drive_efficiency: 80 percent
+  expect:
+    no_warnings: true
+    results:
+      part_energy:
+        value: 0.1
+        unit: kW*hour
+        rel_tol: 1.0e-06
+      cutting_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-06
+      mean_power:
+        value: 2.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-1207-R1
+  title: Machine switched off
+  kind: reject
+  source: Both powers zero.
+  inputs:
+    cutting_power: 0 kW
+    cutting_time: 3 min
+    base_power: 0 kW
+    idle_time: 1 min
+    drive_efficiency: 80 percent
+  expect_error: out_of_scope

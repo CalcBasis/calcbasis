@@ -1,0 +1,142 @@
+calculation: mechanical/Y-7209
+cases:
+- id: Y-7209-V1
+  title: Sleeve on a core with 1° draft
+  kind: cross_check
+  source: Forces along and across the tapered face are balanced.
+  inputs:
+    core_diameter: 40 mm
+    contact_length: 50 mm
+    wall: 2 mm
+    modulus: 1000 MPa
+    shrinkage: 0.5 percent
+    poisson: 0.35
+    friction: 0.3
+    draft_angle: 1 deg
+    pins: 4
+    pin_diameter: 4 mm
+  expect:
+    no_warnings: true
+    results:
+      hoop_stress:
+        value: 7.69230769
+        unit: MPa
+        rel_tol: 1.0e-06
+      force:
+        value: 1358.48793
+        unit: N
+        rel_tol: 1.0e-06
+      pin_stress:
+        value: 27.0262587
+        unit: MPa
+        rel_tol: 1.0e-06
+      free_draft:
+        value: 16.6992442
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-7209-V2
+  title: Closed cup, no draft
+  kind: hand_calculation
+  source: 2·π·σ·t·L·μ and 100 kPa under the bottom.
+  inputs:
+    core_diameter: 40 mm
+    contact_length: 50 mm
+    wall: 2 mm
+    modulus: 1000 MPa
+    shrinkage: 0.5 percent
+    poisson: 0.35
+    friction: 0.3
+    draft_angle: 0 deg
+    vacuum: 100 kPa
+  expect:
+    no_warnings: true
+    results:
+      grip_force:
+        value: 1449.96584
+        unit: N
+        rel_tol: 1.0e-06
+      force:
+        value: 1575.62955
+        unit: N
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 0.769230769
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-7209-V3
+  title: Draft beyond friction
+  kind: hand_calculation
+  source: 20° with μ = 0.3.
+  inputs:
+    core_diameter: 40 mm
+    contact_length: 50 mm
+    wall: 2 mm
+    modulus: 1000 MPa
+    shrinkage: 0.5 percent
+    poisson: 0.35
+    friction: 0.3
+    draft_angle: 20 deg
+  expect:
+    warnings:
+    - releases_itself
+    results:
+      force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+- id: Y-7209-B1
+  title: Wall of exactly a tenth of the core
+  kind: boundary
+  source: The limit of the thin wall.
+  inputs:
+    core_diameter: 40 mm
+    contact_length: 50 mm
+    wall: 4 mm
+    modulus: 1000 MPa
+    shrinkage: 0.5 percent
+    poisson: 0.35
+    friction: 0.3
+    draft_angle: 1 deg
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 2716.97586
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-7209-V4
+  title: Thick wall
+  kind: cross_check
+  source: 5 mm on 40 mm.
+  inputs:
+    core_diameter: 40 mm
+    contact_length: 50 mm
+    wall: 5 mm
+    modulus: 1000 MPa
+    shrinkage: 0.5 percent
+    poisson: 0.35
+    friction: 0.3
+    draft_angle: 1 deg
+  expect:
+    warnings:
+    - thick_wall
+    results:
+      force:
+        value: 3396.21983
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-7209-R1
+  title: Pins without a diameter
+  kind: reject
+  source: Only their number is given.
+  inputs:
+    core_diameter: 40 mm
+    contact_length: 50 mm
+    wall: 2 mm
+    modulus: 1000 MPa
+    shrinkage: 0.5 percent
+    poisson: 0.35
+    friction: 0.3
+    draft_angle: 1 deg
+    pins: 4
+  expect_error: missing_input

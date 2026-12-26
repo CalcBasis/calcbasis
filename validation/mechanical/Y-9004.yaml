@@ -1,0 +1,119 @@
+calculation: mechanical/Y-9004
+cases:
+- id: Y-9004-V1
+  title: A shift
+  kind: hand_calculation
+  source: 420 min, 60 min stops, 300 pieces of 60 s, 15 bad.
+  inputs:
+    planned_time: 420 min
+    stop_time: 60 min
+    ideal_cycle: 60 s
+    pieces: 300
+    bad_pieces: 15
+  expect:
+    no_warnings: true
+    results:
+      availability:
+        value: 85.7142857
+        unit: percent
+        rel_tol: 1.0e-06
+      performance:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      quality:
+        value: 95.0
+        unit: percent
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 67.8571429
+        unit: percent
+        rel_tol: 1.0e-06
+      speed_loss:
+        value: 60.0
+        unit: min
+        rel_tol: 1.0e-06
+      quality_loss:
+        value: 15.0
+        unit: min
+        rel_tol: 1.0e-06
+      good_time:
+        value: 285.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-9004-V2
+  title: Losses add up
+  kind: hand_calculation
+  source: Planned time = good time and the three losses.
+  inputs:
+    planned_time: 1000 min
+    stop_time: 100 min
+    ideal_cycle: 30 s
+    pieces: 1500
+    bad_pieces: 100
+  expect:
+    no_warnings: true
+    results:
+      stop_loss:
+        value: 100.0
+        unit: min
+        rel_tol: 1.0e-06
+      speed_loss:
+        value: 150.0
+        unit: min
+        rel_tol: 1.0e-06
+      quality_loss:
+        value: 50.0
+        unit: min
+        rel_tol: 1.0e-06
+      good_time:
+        value: 700.0
+        unit: min
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 70.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-9004-B1
+  title: Perfect machine
+  kind: boundary
+  source: 100 % everywhere.
+  inputs:
+    planned_time: 60 min
+    stop_time: 0 min
+    ideal_cycle: 60 s
+    pieces: 60
+    bad_pieces: 0
+  expect:
+    no_warnings: true
+    results:
+      effectiveness:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      performance:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-9004-R1
+  title: Faster than the ideal cycle
+  kind: reject
+  source: 70 pieces of 60 s in 60 min.
+  inputs:
+    planned_time: 60 min
+    stop_time: 0 min
+    ideal_cycle: 60 s
+    pieces: 70
+    bad_pieces: 0
+  expect_error: out_of_scope
+- id: Y-9004-R2
+  title: Stopped all day
+  kind: reject
+  source: No running time.
+  inputs:
+    planned_time: 60 min
+    stop_time: 60 min
+    ideal_cycle: 60 s
+    pieces: 1
+    bad_pieces: 0
+  expect_error: out_of_scope

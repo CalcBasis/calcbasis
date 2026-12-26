@@ -1,0 +1,109 @@
+calculation: mechanical/Y-2303
+cases:
+- id: Y-2303-V1
+  title: M12 × 1.75
+  kind: cross_check
+  source: Area integrated over the height of the profile.
+  inputs:
+    diameter: 12 mm
+    pitch: 1.75 mm
+    hole_diameter: 10.2 mm
+    flutes: '3'
+    chamfer_angle: 23 deg
+    unit_cutting_force: 1600 MPa
+    thickness_exponent: '0.25'
+    cutting_speed: 15 m/min
+    allowed_torque: 40 N*m
+  expect:
+    no_warnings: true
+    results:
+      torque:
+        value: 8.54039619
+        unit: N*m
+        rel_tol: 1.0e-06
+      profile_area:
+        value: 0.664528718
+        unit: mm**2
+        rel_tol: 1.0e-06
+      chip_thickness:
+        value: 0.227926492
+        unit: mm
+        rel_tol: 1.0e-06
+      specific_force:
+        value: 2315.64127
+        unit: MPa
+        rel_tol: 1.0e-06
+      spindle_speed:
+        value: 397.887358
+        unit: rpm
+        rel_tol: 1.0e-06
+      power:
+        value: 0.355849841
+        unit: kW
+        rel_tol: 1.0e-06
+      torque_use:
+        value: 21.3509905
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-2303-V2
+  title: M20 with a worn tap
+  kind: cross_check
+  source: Factor 1.5; more than the torque allowed.
+  inputs:
+    diameter: 20 mm
+    pitch: 2.5 mm
+    hole_diameter: 17.5 mm
+    flutes: '4'
+    chamfer_angle: 8 deg
+    unit_cutting_force: 1800 MPa
+    thickness_exponent: '0.2'
+    force_factor: '1.5'
+    allowed_torque: 50 N*m
+  expect:
+    warnings:
+    - torque_exceeded
+    results:
+      torque:
+        value: 53.3282601
+        unit: N*m
+        rel_tol: 1.0e-06
+      torque_use:
+        value: 106.65652
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-2303-B1
+  title: Sharp root of the profile
+  kind: boundary
+  source: 'The flanks meet: the largest height a 60° thread can have.'
+  inputs:
+    diameter: 10 mm
+    pitch: 1.5 mm
+    hole_diameter: 7.7266833150658485 mm
+    flutes: '3'
+    chamfer_angle: 20 deg
+    unit_cutting_force: 1500 MPa
+    thickness_exponent: '0.25'
+  expect:
+    no_warnings: true
+    results:
+      profile_area:
+        value: 0.959055476
+        unit: mm**2
+        rel_tol: 1.0e-06
+      torque:
+        value: 9.91395769
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Y-2303-R1
+  title: Hole too small for the pitch
+  kind: reject
+  source: 7 mm for M10 × 1.5.
+  inputs:
+    diameter: 10 mm
+    pitch: 1.5 mm
+    hole_diameter: 7 mm
+    flutes: '3'
+    chamfer_angle: 20 deg
+    unit_cutting_force: 1500 MPa
+    thickness_exponent: '0.25'
+  expect_error: out_of_scope
