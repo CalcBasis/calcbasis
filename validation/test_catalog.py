@@ -18,7 +18,6 @@ def _built():
         cases=validation.load_cases(ROOT / "validation"),
         cases_root=ROOT,
         presentation=calcbasis_mechanical.CATALOG_PRESENTATION,
-        planned_source=Path(calcbasis_mechanical.planned.__file__),
         changes=calcbasis_mechanical.CATALOG_CHANGES,
     )
 
@@ -36,8 +35,7 @@ def test_committed_catalog_is_up_to_date():
     built = _catalog()
     lock = catalog.finish(built)
     on_disk = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
-    # "updated" comes from git history, not from the code, so it is not compared.
-    assert catalog.without_dates(on_disk) == catalog.without_dates(built), f"Run: {REGENERATE}"
+    assert on_disk == built, f"Run: {REGENERATE}"
     assert (ROOT / "CATALOG.md").read_text(encoding="utf-8") == catalog.render_markdown(built), f"Run: {REGENERATE}"
     assert json.loads((ROOT / "catalog.lock.json").read_text(encoding="utf-8")) == lock, (
         f"A calculation's definition changed. Bump its version and add a CATALOG_CHANGES entry, then run: {REGENERATE}"
@@ -53,6 +51,12 @@ def test_every_calculation_has_a_change_history():
         if entry["availability"] == "available":
             assert entry["changes"][-1]["kind"] == "added", entry["id"]
             assert entry["changes"][0]["version"] == entry["version"], entry["id"]
+
+
+def test_updated_is_the_date_of_the_newest_change():
+    for entry in _catalog()["calculations"]:
+        if entry["changes"]:
+            assert entry["updated"] == max(change["date"] for change in entry["changes"]), entry["id"]
 
 
 def test_change_history_rules():
@@ -226,6 +230,7 @@ def test_schema_2_fields_for_the_website():
         "freezing-heat-storage",
         "thermal-radiation",
         "equipment-insulation",
+        "insulation-gb50264",
         "furnaces",
         "cryogenic-insulation",
         "electronics-cooling",
@@ -3669,6 +3674,23 @@ def test_published_slugs_never_change():
         "mechanical/H-6103": "h-6103-pipe-thaw-zone",
         "mechanical/H-6104": "h-6104-board-over-pipe",
         "mechanical/H-6105": "h-6105-circulation-against-freezing",
+        "mechanical/H-3007": "h-3007-wind-on-insulated-pipe",
+        "mechanical/H-5001": "h-5001-economic-thickness-pipe-gb50264",
+        "mechanical/H-5002": "h-5002-economic-thickness-flat-gb50264",
+        "mechanical/H-5003": "h-5003-permitted-loss-thickness-gb50264",
+        "mechanical/H-5004": "h-5004-two-layers-gb50264",
+        "mechanical/H-5005": "h-5005-condensation-thickness-gb50264",
+        "mechanical/H-5006": "h-5006-condensation-two-layers-gb50264",
+        "mechanical/H-5007": "h-5007-surface-temperature-thickness-gb50264",
+        "mechanical/H-5008": "h-5008-freeze-delay-thickness-gb50264",
+        "mechanical/H-5009": "h-5009-temperature-drop-thickness-gb50264",
+        "mechanical/H-5010": "h-5010-sphere-cold-insulation-gb50264",
+        "mechanical/H-5011": "h-5011-permitted-cold-loss-gb50264",
+        "mechanical/H-5012": "h-5012-loss-surface-temperature-gb50264",
+        "mechanical/H-5013": "h-5013-surface-coefficient-gb50264",
+        "mechanical/H-5014": "h-5014-energy-insulation-prices-gb50264",
+        "mechanical/H-5015": "h-5015-cold-insulation-values-gb50264",
+        "mechanical/H-5106": "h-5106-insulation-layers-joints-gb50264",
         "mechanical/H-7001": "h-7001-wall-transmittance-gb",
         "mechanical/H-7002": "h-7002-mixed-wall-gb",
         "mechanical/H-7003": "h-7003-mean-transmittance-gb",

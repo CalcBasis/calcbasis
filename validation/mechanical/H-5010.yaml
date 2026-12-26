@@ -1,0 +1,137 @@
+calculation: mechanical/H-5010
+cases:
+- id: H-5010-V1
+  title: Sphere of 1000 m³ for liquefied gas
+  kind: hand_calculation
+  source: Whole resistances of shell and surface, 1/(2πλ)·(1/D_0 − 1/D_1) and 1/(πD_1²α_s); root by bracketing.
+  inputs:
+    sphere_diameter: 12.3 m
+    medium_temperature: -30 degC
+    ambient_temperature: 33 degC
+    dew_point: 28.7 degC
+    conductivity: 0.033 W/(m*K)
+    correction: 1.3
+  expect:
+    no_warnings: true
+    results:
+      design_surface:
+        value: 29.0
+        unit: degC
+        rel_tol: 1.0e-06
+      basic_thickness:
+        value: 59.2197124
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness:
+        value: 76.9856261
+        unit: mm
+        rel_tol: 1.0e-06
+      rounded_thickness:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: -24.4317455
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      total_loss:
+        value: -11.9162733
+        unit: kW
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 29.9989257
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5010-V2
+  title: Small sphere, where the curvature counts
+  kind: hand_calculation
+  source: The same resistances.
+  inputs:
+    sphere_diameter: 0.6 m
+    medium_temperature: -100 degC
+    ambient_temperature: 30 degC
+    dew_point: 24.7 degC
+    conductivity: 0.03 W/(m*K)
+    correction: 1.3
+  expect:
+    no_warnings: true
+    results:
+      basic_thickness:
+        value: 73.9148997
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5010-V3
+  title: Dew point from the humidity
+  kind: cross_check
+  source: Dew point by the Magnus equation of the WMO.
+  inputs:
+    sphere_diameter: 12.3 m
+    medium_temperature: -30 degC
+    ambient_temperature: 33 degC
+    conductivity: 0.033 W/(m*K)
+    correction: 1.3
+    relative_humidity: 0.78
+  expect:
+    no_warnings: true
+    results:
+      used_dew_point:
+        value: 28.6476098
+        unit: degC
+        rel_tol: 0.003
+      basic_thickness:
+        value: 58.4098197
+        unit: mm
+        rel_tol: 0.02
+- id: H-5010-B1
+  title: Very large sphere
+  kind: boundary
+  source: 'Like a flat wall: δ_0 = λ/α_s·59/4.'
+  inputs:
+    sphere_diameter: 1000000 m
+    medium_temperature: -30 degC
+    ambient_temperature: 33 degC
+    dew_point: 28.7 degC
+    conductivity: 0.033 W/(m*K)
+    correction: 1.3
+  expect:
+    results:
+      basic_thickness:
+        value: 59.7899521
+        unit: mm
+        rel_tol: 1.0e-05
+- id: H-5010-R1
+  title: Warm sphere
+  kind: reject
+  source: Nothing condenses.
+  inputs:
+    sphere_diameter: 12.3 m
+    medium_temperature: 30 degC
+    ambient_temperature: 33 degC
+    dew_point: 28.7 degC
+    conductivity: 0.033 W/(m*K)
+    correction: 1.3
+  expect_error: out_of_scope
+- id: H-5010-R2
+  title: Saturated air
+  kind: reject
+  source: No thickness helps.
+  inputs:
+    sphere_diameter: 12.3 m
+    medium_temperature: -30 degC
+    ambient_temperature: 33 degC
+    dew_point: 32.8 degC
+    conductivity: 0.033 W/(m*K)
+    correction: 1.3
+  expect_error: out_of_scope
+- id: H-5010-R3
+  title: Dew point above the air
+  kind: reject
+  source: That cannot be.
+  inputs:
+    sphere_diameter: 12.3 m
+    medium_temperature: -30 degC
+    ambient_temperature: 33 degC
+    dew_point: 34 degC
+    conductivity: 0.033 W/(m*K)
+    correction: 1.3
+  expect_error: out_of_scope

@@ -1,0 +1,44 @@
+---
+// /changelog/2026-12/ lists the days of one month in short; /changelog/2026-12-24/ has every entry of one day.
+// The addresses never change once the month or the day is over.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/calc/Crumbs.astro';
+import ChangeDays from '../../components/calc/ChangeDays.astro';
+import { date } from '../../lib/catalog';
+import { changeDates, day, dayUrl, months, monthDays, monthName, monthUrl } from '../../lib/changelog';
+export const getStaticPaths = () => [...months, ...changeDates].map((period) => ({ params: { period } }));
+const { period } = Astro.params as { period: string };
+const isDay = period.length === 10;
+const month = period.slice(0, 7);
+const days = isDay ? [day(period)] : monthDays(month);
+const count = days.reduce((n, d) => n + d.count, 0);
+const entries = `${count} ${count === 1 ? 'entry' : 'entries'}`;
+const [all, url, label] = isDay ? [changeDates, dayUrl, date] : [months, monthUrl, monthName];
+const name = label(period);
+const i = all.indexOf(period);
+const newer = all[i - 1];
+const older = all[i + 1];
+const crumbs = [
+  { name: 'Changelog', href: '/changelog/' },
+  ...(isDay ? [{ name: monthName(month), href: monthUrl(month) }] : []),
+];
+const site = Astro.site!;
+const graph = [{
+  '@type': 'BreadcrumbList',
+  itemListElement: [...crumbs, { name, href: url(period) }]
+    .map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: new URL(x.href, site).href })),
+}];
+const description = `Every change to a CalcBasis calculation ${isDay ? 'on' : 'in'} ${name}: ${entries}, with what changed, why, and the issue or pull request behind it.`;
+---
+<Base title={`Changelog, ${name} | CalcBasis`} description={description} path={url(period)} graph={graph} modified={days[0]?.date}>
+  <Crumbs items={[...crumbs, { name }]} />
+  <h1 class="calc-title">Changelog, {name}</h1>
+  <p class="calc-lead">{entries}{!isDay && ` on ${days.length} ${days.length === 1 ? 'day' : 'days'}. Open a day for the names of its new calculations`}. The <a href="/changelog/">changelog</a> explains each kind of entry.</p>
+  <section class="list-section">
+    <ChangeDays days={days} short={!isDay} />
+  </section>
+  {(older || newer) && <nav class="pager" aria-label={isDay ? 'Days' : 'Months'}>
+    {older ? <a class="prev" href={url(older)}>← {label(older)}</a> : <span />}
+    {newer ? <a class="next" href={url(newer)}>{label(newer)} →</a> : <span />}
+  </nav>}
+</Base>

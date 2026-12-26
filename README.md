@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **6,584** in total: 5,807 open source, 777 closed source in the hosted service |
-| **Verification cases** | **39,792**: 2,667 from published literature, 14,941 hand calculations, 3,358 cross-checks, 8,423 boundary and 10,403 reject cases |
+| **Calculations** | **6,614** in total: 5,837 open source, 777 closed source in the hosted service |
+| **Verification cases** | **40,027**: 2,667 from published literature, 15,017 hand calculations, 3,417 cross-checks, 8,462 boundary and 10,464 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -754,7 +754,7 @@ temperature line, relief over time, chain length distributions, and the CT table
 </details>
 
 <details>
-<summary><b>🔥 Heat transfer and insulation</b> · 199 open, 14 hosted, more being added</summary>
+<summary><b>🔥 Heat transfer and insulation</b> · 216 open, 14 hosted, more being added</summary>
 
 <br>
 
@@ -765,8 +765,9 @@ temperature line, relief over time, chain length distributions, and the CT table
 | [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 19 | 1 |
 | [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 18 | – |
 | [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 23 | 3 |
-| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 26 | – |
-| [Insulation of equipment](https://calcbasis.com/calculations/mechanical/equipment-insulation/) | 15 | – |
+| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 27 | – |
+| [Insulation of equipment](https://calcbasis.com/calculations/mechanical/equipment-insulation/) | 16 | – |
+| [Industrial insulation (GB 50264)](https://calcbasis.com/calculations/mechanical/insulation-gb50264/) | 15 | – |
 | [Furnaces and linings](https://calcbasis.com/calculations/mechanical/furnaces/) | 15 | 2 |
 | [Cryogenic insulation](https://calcbasis.com/calculations/mechanical/cryogenic-insulation/) | 9 | 1 |
 | [Electronics cooling](https://calcbasis.com/calculations/mechanical/electronics-cooling/) | 8 | – |
@@ -815,7 +816,9 @@ sun, heat from pool fires, frost on cold plates, thermal conductivity of soil, b
 under vacuum. Heating: load of halls, loss of district heating networks, pipes in shallow trenches, horizontal ground
 loops. Buildings to GB 50176-2016: resistance and heat transfer coefficient, mixed walls, thermal bridges, thermal
 inertia, sol-air temperature, least resistance of walls, roofs, floors and basement walls, surface condensation,
-vapour pressure and condensation inside the wall.
+vapour pressure and condensation inside the wall. Industrial insulation to GB 50264: economic thickness, permitted
+loss, two layers, condensation, surface temperature, freezing and cooling along a pipe, spheres, layers and expansion
+joints.
 
 Hosted: heat flow through a thermal bridge section of any rectangles, unsteady conduction through layers, view factors
 of polygons in any position and with screens in between, the fired chamber as one well stirred gas, linings of
@@ -826,22 +829,22 @@ length of a field of boreholes for a ground source heat pump; the solar absorpta
 </details>
 
 <details>
-<summary><b>💨 Heating, ventilation and air conditioning</b> · 286 open, more being added</summary>
+<summary><b>💨 Heating, ventilation and air conditioning</b> · 299 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Thermal comfort and heat stress](https://calcbasis.com/calculations/mechanical/thermal-comfort/) | 11 |
+| [Thermal comfort and heat stress](https://calcbasis.com/calculations/mechanical/thermal-comfort/) | 12 |
 | [Heating and cooling loads of buildings](https://calcbasis.com/calculations/mechanical/building-loads/) | 34 |
-| [Ventilation and indoor air](https://calcbasis.com/calculations/mechanical/ventilation/) | 56 |
-| [Room air distribution and ducts](https://calcbasis.com/calculations/mechanical/room-air-distribution/) | 22 |
+| [Ventilation and indoor air](https://calcbasis.com/calculations/mechanical/ventilation/) | 58 |
+| [Room air distribution and ducts](https://calcbasis.com/calculations/mechanical/room-air-distribution/) | 23 |
 | [Smoke control in buildings](https://calcbasis.com/calculations/mechanical/smoke-control/) | 30 |
 | [Air conditioning processes](https://calcbasis.com/calculations/mechanical/air-conditioning-processes/) | 35 |
 | [Radiators and radiant surfaces](https://calcbasis.com/calculations/mechanical/heating-cooling-terminals/) | 10 |
 | [Chilled and heating water systems](https://calcbasis.com/calculations/mechanical/hydronic-systems/) | 22 |
-| [Refrigeration, heat pumps and thermal storage](https://calcbasis.com/calculations/mechanical/refrigeration-heat-pumps/) | 53 |
-| [Cooling towers](https://calcbasis.com/calculations/mechanical/cooling-towers/) | 13 |
+| [Refrigeration, heat pumps and thermal storage](https://calcbasis.com/calculations/mechanical/refrigeration-heat-pumps/) | 56 |
+| [Cooling towers](https://calcbasis.com/calculations/mechanical/cooling-towers/) | 19 |
 
 Comfort: PMV and PPD, draughts, floors, layers of air and radiant asymmetry after ISO 7730, mean radiant and operative
 temperature, adaptive comfort of buildings without cooling, wet bulb globe temperature, heat index. Loads after
@@ -1220,7 +1223,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 5,807 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,837 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

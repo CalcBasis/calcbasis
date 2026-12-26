@@ -4,35 +4,12 @@ from __future__ import annotations
 
 import math
 
-from calcbasis import Calculation, Output, Param, Source, register
+from calcbasis import Calculation, Output, Param, register
 
 from ._common import fraction, layer_table, positive, scope_error, temperature
-from ._insulation import AMBIENT
+from ._insulation import AMBIENT, IS14164, is14164_coefficients
 
 CALC_ID = "mechanical/H-5105"
-
-
-IS14164 = Source(
-    title="IS 14164:2008 Industrial application and finishing of thermal insulation materials at temperatures above "
-    "-80 °C and up to 750 °C, code of practice (first revision), with amendment 1 of 2011",
-    publisher="Bureau of Indian Standards",
-    year=2008,
-    license_status="method_cited",
-    section="Annex B",
-    url="https://law.resource.org/pub/in/bis/S02/is.14164.2008.pdf",
-    note="Read for the equations of flat and cylindrical walls and of the two surface coefficients, and for the limit "
-    "of 55 °C for the surface in clause B-4.5.",
-)
-KCAL = 1.163  # W per kcal/h
-
-
-def _coefficients(surface, air, emissivity, speed, diameter):
-    apart = surface - air
-    radiation = 4.876e-8 * emissivity * ((surface + 273.0) ** 4 - (air + 273.0) ** 4) / apart
-    mean = (surface + air) / 2.0 + 273.15
-    convection = 2.71 * 1.15 * (1.0 / (39.37 * diameter)) ** 0.2 * (0.55 / mean) ** 0.181
-    convection *= abs(apart) ** 0.266 * 1.8**1.266 * math.sqrt(196.85 * speed / 68.9 + 1.0)
-    return KCAL * convection, KCAL * radiation
 
 
 def _formula(v, ctx):
@@ -55,7 +32,7 @@ def _formula(v, ctx):
 
     def balance(share):
         surface = air + share * (hot - air)
-        convection, radiation = _coefficients(surface, air, v["emissivity"], v["air_velocity"], size)
+        convection, radiation = is14164_coefficients(surface, air, v["emissivity"], v["air_velocity"], size)
         given_off = (convection + radiation) * share
         return given_off - (1.0 - share) / resistance, surface, convection, radiation
 

@@ -1,0 +1,175 @@
+calculation: mechanical/H-5002
+cases:
+- id: H-5002-V1
+  title: Flue gas duct at 160 °C
+  kind: hand_calculation
+  source: 1.8975·10⁻³ is √(3.6·10⁻⁶), from the least of energy and capital cost.
+  inputs:
+    medium_temperature: 160 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.048 W/(m*K)
+    surface_coefficient: 11 W/(m**2*K)
+    energy_price: 45 1/GJ
+    insulation_price: 900 1/m**3
+    interest_rate: 0.1
+    years: 8
+  expect:
+    no_warnings: true
+    results:
+      annual_share:
+        value: 0.187444018
+        unit: '1'
+        rel_tol: 1.0e-06
+      economic_thickness:
+        value: 222.847749
+        unit: mm
+        rel_tol: 0.0002
+      rounded_thickness:
+        value: 230.0
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 28.6733902
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 22.6066718
+        unit: degC
+        rel_tol: 1.0e-06
+      energy_cost:
+        value: 37.1607137
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      capital_cost:
+        value: 38.8009116
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+- id: H-5002-V2
+  title: Least cost found by search
+  kind: cross_check
+  source: For a flat wall the equation is the exact least of the two costs, with the surface resistance.
+  inputs:
+    medium_temperature: 160 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.048 W/(m*K)
+    surface_coefficient: 11 W/(m**2*K)
+    energy_price: 45 1/GJ
+    insulation_price: 900 1/m**3
+    interest_rate: 0.1
+    years: 8
+    flux_limit: 200 W/m**2
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 222.847747
+        unit: mm
+        rel_tol: 0.0002
+- id: H-5002-V3
+  title: The permitted loss governs
+  kind: hand_calculation
+  source: 80 % of 60 W/m².
+  inputs:
+    medium_temperature: 160 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.048 W/(m*K)
+    surface_coefficient: 11 W/(m**2*K)
+    energy_price: 6 1/GJ
+    insulation_price: 900 1/m**3
+    interest_rate: 0.1
+    years: 8
+    flux_limit: 60 W/m**2
+    limit_share: 0.8
+  expect:
+    warnings:
+    - limit_governs
+    results:
+      limit_thickness:
+        value: 135.636364
+        unit: mm
+        rel_tol: 1.0e-06
+      rounded_thickness:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5002-B1
+  title: Paid off in one year without interest
+  kind: boundary
+  source: The share is 1.
+  inputs:
+    medium_temperature: 160 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.048 W/(m*K)
+    surface_coefficient: 11 W/(m**2*K)
+    energy_price: 45 1/GJ
+    insulation_price: 900 1/m**3
+    interest_rate: 0
+    years: 1
+  expect:
+    results:
+      annual_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      economic_thickness:
+        value: 94.007091
+        unit: mm
+        rel_tol: 0.0002
+- id: H-5002-B2
+  title: Not worth it
+  kind: boundary
+  source: The thickness is 0 and the bare wall loses 11·10 W/m².
+  inputs:
+    medium_temperature: 30 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.048 W/(m*K)
+    surface_coefficient: 11 W/(m**2*K)
+    energy_price: 0.1 1/GJ
+    insulation_price: 900 1/m**3
+    interest_rate: 0.1
+    years: 8
+  expect:
+    warnings:
+    - not_worthwhile
+    results:
+      thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      heat_flux:
+        value: 110.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5002-R1
+  title: No difference
+  kind: reject
+  source: Wall and air are equally warm.
+  inputs:
+    medium_temperature: 20 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.048 W/(m*K)
+    surface_coefficient: 11 W/(m**2*K)
+    energy_price: 45 1/GJ
+    insulation_price: 900 1/m**3
+    interest_rate: 0.1
+    years: 8
+  expect_error: out_of_scope
+- id: H-5002-R2
+  title: Longer than a year
+  kind: reject
+  source: A leap year has 8784 h.
+  inputs:
+    medium_temperature: 160 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.048 W/(m*K)
+    surface_coefficient: 11 W/(m**2*K)
+    energy_price: 45 1/GJ
+    insulation_price: 900 1/m**3
+    interest_rate: 0.1
+    years: 8
+    operating_hours: 9000 h
+  expect_error: out_of_scope

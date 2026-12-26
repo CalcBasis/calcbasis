@@ -2,7 +2,7 @@
  * Search box on /calculations/. Fuzzy, prefix and synonym matching over IDs, names, keywords (English and
  * Chinese), outputs and symbols, standards and summaries. The documents come from /search-index.json;
  * the index is built and searched in a Web Worker (calc-search.worker.ts), so that the page never waits
- * for it. Without JavaScript the full list below stays usable.
+ * for it. Without JavaScript the areas and groups below stay usable.
  */
 import type { Answer, Doc, Hit, Query, Reply } from './calc-search.worker';
 
@@ -87,7 +87,7 @@ function init(root: HTMLElement) {
       if (catalog) catalog.hidden = false;
       list.hidden = true;
       list.innerHTML = '';
-      status.textContent = q ? 'The search could not be loaded. Reload the page, or use the list below.' : '';
+      status.textContent = q ? 'The search could not be loaded. Reload the page, or pick a group below.' : '';
       return;
     }
     if (list.hidden) status.textContent = 'Searching…';

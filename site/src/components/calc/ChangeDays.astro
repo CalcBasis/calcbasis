@@ -2,9 +2,10 @@
 // One block per day: new calculations grouped in one line per group, every other change in a table row.
 import ChangeRefs from './ChangeRefs.astro';
 import { calcUrl, shortId, domainOf, date, linkIds, CHANGE_KIND } from '../../lib/catalog';
-import type { Day } from '../../lib/changelog';
-interface Props { days: Day[] }
-const { days } = Astro.props;
+import { dayUrl, type Day } from '../../lib/changelog';
+/** `short`: for pages with many days. New calculations and entries without an effect on results are counted, not listed. */
+interface Props { days: Day[]; short?: boolean }
+const { days, short = false } = Astro.props;
 // Verification cases and code maintenance do not change results, so they are folded away; the rest stays open.
 const quiet = (k?: string) => k === 'verification' || k === 'maintenance';
 const major = (d: Day) => d.rows.filter((r) => !quiet(r.change.kind));
@@ -12,21 +13,23 @@ const minor = (d: Day) => d.rows.filter((r) => quiet(r.change.kind));
 ---
 {days.map((d) => (
   <section class="change-day" id={d.date}>
-    <h3 class="day"><a href={`#${d.date}`}>{date(d.date)}</a> <span class="day-count">{d.count} {d.count === 1 ? 'entry' : 'entries'}</span></h3>
+    <h3 class="day"><a href={short ? dayUrl(d.date) : `#${d.date}`}>{date(d.date)}</a> {short
+      ? <a class="day-count all" href={dayUrl(d.date)}>{d.count === 1 ? 'See the entry' : `See all ${d.count} entries`}</a>
+      : <span class="day-count">{d.count} {d.count === 1 ? 'entry' : 'entries'}</span>}</h3>
     {d.added.length > 0 && (
       <ul class="added-groups">
         {d.added.map((g) => (
           <li>
             <span class="kind added">Added</span>
             <span class="added-line"><b>{g.calcs.length} {g.calcs.length === 1 ? 'calculation' : 'calculations'}</b> in {g.name}, first release. <span class="small"><ChangeRefs refs={g.refs} /></span></span>
-            <details>
+            {!short && <details>
               <summary>Show {g.calcs.length === 1 ? 'it' : `all ${g.calcs.length}`}</summary>
               <ul class="added-calcs">
                 {g.calcs.map((c) => (
                   <li><span class="mono small ink">{shortId(c)}</span> {calcUrl(c) ? <a href={calcUrl(c)}>{c.name}</a> : c.name}</li>
                 ))}
               </ul>
-            </details>
+            </details>}
           </li>
         ))}
       </ul>
@@ -56,7 +59,8 @@ const minor = (d: Day) => d.rows.filter((r) => quiet(r.change.kind));
         </table>
       </div>
     )}
-    {minor(d).length > 0 && (
+    {short && minor(d).length > 0 && <p class="small"><a href={dayUrl(d.date)}>{minor(d).length} verification and maintenance {minor(d).length === 1 ? 'entry' : 'entries'}</a> (results unchanged)</p>}
+    {!short && minor(d).length > 0 && (
       <details class="minor-changes">
         <summary>{minor(d).length} verification and maintenance {minor(d).length === 1 ? 'entry' : 'entries'} (results unchanged)</summary>
         <div class="scroll">
