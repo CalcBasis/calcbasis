@@ -1,0 +1,249 @@
+calculation: mechanical/N-7111
+cases:
+- id: N-7111-V1
+  title: Heating coil with an equal percentage valve half open
+  kind: hand_calculation
+  source: φ_i = 30^(−0.5), the authority bends it, and the coil is solved by the effectiveness.
+  inputs:
+    design_output: 40 kW
+    design_flow: 1.8 m**3/h
+    entering_water: 60 degC
+    entering_air: 20 degC
+    air_flow: 6000 m**3/h
+    lift: 0.5
+  expect:
+    no_warnings: true
+    results:
+      valve_share:
+        value: 0.182574186
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_share:
+        value: 0.254000254
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 0.457200457
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      output:
+        value: 17.7901414
+        unit: kW
+        rel_tol: 1.0e-06
+      output_share:
+        value: 0.444753534
+        unit: '1'
+        rel_tol: 1.0e-06
+      leaving_water:
+        value: 26.5425353
+        unit: degC
+        rel_tol: 1.0e-06
+      leaving_air:
+        value: 28.8508166
+        unit: degC
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 0.836436618
+        unit: '1'
+        rel_tol: 1.0e-06
+      ntu:
+        value: 2.12174957
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_ua:
+        value: 1.95185177
+        unit: kW/K
+        rel_tol: 1.0e-06
+      deviation:
+        value: -0.0552464657
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7111-V2
+  title: The same coil with a linear valve
+  kind: hand_calculation
+  source: A linear valve passes half of its capacity at half lift.
+  inputs:
+    design_output: 40 kW
+    design_flow: 1.8 m**3/h
+    entering_water: 60 degC
+    entering_air: 20 degC
+    air_flow: 6000 m**3/h
+    lift: 0.5
+    characteristic: linear
+  expect:
+    no_warnings: true
+    results:
+      valve_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_share:
+        value: 0.632455532
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 1.13841996
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      output:
+        value: 31.9807004
+        unit: kW
+        rel_tol: 1.0e-06
+      output_share:
+        value: 0.799517511
+        unit: '1'
+        rel_tol: 1.0e-06
+      leaving_water:
+        value: 35.8450715
+        unit: degC
+        rel_tol: 1.0e-06
+      leaving_air:
+        value: 35.9107962
+        unit: degC
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 0.603873212
+        unit: '1'
+        rel_tol: 1.0e-06
+      ntu:
+        value: 1.22737315
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_ua:
+        value: 1.95185177
+        unit: kW/K
+        rel_tol: 1.0e-06
+      deviation:
+        value: 0.299517511
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7111-V3
+  title: Poor authority and a wide rangeability
+  kind: hand_calculation
+  source: With an authority of 0.2 the valve passes far more than its own characteristic says.
+  inputs:
+    design_output: 25 kW
+    design_flow: 1.1 m**3/h
+    entering_water: 55 degC
+    entering_air: 18 degC
+    air_flow: 4000 m**3/h
+    lift: 0.3
+    authority: 0.2
+    rangeability: 50.0
+    flow_exponent: 0.5
+  expect:
+    no_warnings: true
+    results:
+      valve_share:
+        value: 0.0646727007
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_share:
+        value: 0.143417824
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 0.157759607
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      output:
+        value: 6.2964498
+        unit: kW
+        rel_tol: 1.0e-06
+      output_share:
+        value: 0.251857992
+        unit: '1'
+        rel_tol: 1.0e-06
+      leaving_water:
+        value: 20.6821387
+        unit: degC
+        rel_tol: 1.0e-06
+      leaving_air:
+        value: 22.6988431
+        unit: degC
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 0.927509766
+        unit: '1'
+        rel_tol: 1.0e-06
+      ntu:
+        value: 2.88326929
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_ua:
+        value: 1.39688023
+        unit: kW/K
+        rel_tol: 1.0e-06
+      deviation:
+        value: -0.0481420079
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7111-B1
+  title: Valve wide open
+  kind: boundary
+  source: At full lift the valve passes its whole capacity and the coil gives its design output.
+  inputs:
+    design_output: 40 kW
+    design_flow: 1.8 m**3/h
+    entering_water: 60 degC
+    entering_air: 20 degC
+    air_flow: 6000 m**3/h
+    lift: 1.0
+  expect:
+    results:
+      valve_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 1.8
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      output:
+        value: 40.0
+        unit: kW
+        rel_tol: 1.0e-06
+      output_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      leaving_water:
+        value: 40.8923283
+        unit: degC
+        rel_tol: 1.0e-06
+      leaving_air:
+        value: 39.9004975
+        unit: degC
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 0.497512438
+        unit: '1'
+        rel_tol: 1.0e-06
+      ntu:
+        value: 0.971070535
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_ua:
+        value: 1.95185177
+        unit: kW/K
+        rel_tol: 1.0e-06
+      deviation:
+        value: -1.11022302e-15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7111-R1
+  title: More output than the coil can reach
+  kind: reject
+  source: The coil would have to be more than fully effective at its design point.
+  inputs:
+    design_output: 400 kW
+    design_flow: 1.8 m**3/h
+    entering_water: 60 degC
+    entering_air: 20 degC
+    air_flow: 6000 m**3/h
+    lift: 0.5
+  expect_error: out_of_scope

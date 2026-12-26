@@ -317,7 +317,32 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "缝隙法渗透",
         "冷风渗透量计算",
     ),
+    "mechanical/N-2007": (
+        "heat transfer between dwellings",
+        "intermittent heating factor radiant",
+        "户间传热负荷",
+        "间歇供暖修正系数",
+    ),
+    "mechanical/N-2008": (
+        "local radiant heating factor",
+        "partly heated floor load",
+        "局部供暖面积比",
+        "地面辐射高度附加",
+    ),
+    "mechanical/N-2009": (
+        "mean transfer coefficient uninsulated floor",
+        "ground floor heat loss",
+        "非保温地面平均传热系数",
+        "地面耗热量",
+    ),
     "mechanical/N-2011": ("design heating load worksheet", "infiltration heat loss", "设计热负荷汇总", "新风耗热量"),
+    "mechanical/N-2013": ("lumped capacity preheat", "night setback recovery time", "集总热容模型", "升温时间 供暖"),
+    "mechanical/N-2014": (
+        "make-up air heating load",
+        "air balance workshop infiltration",
+        "机械排风补风加热",
+        "风量平衡 热负荷",
+    ),
     "mechanical/N-2101": (
         "solar cooling load of windows",
         "cooling load temperature method",
@@ -348,6 +373,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "新风负荷计算",
         "新风热回收节省冷量",
     ),
+    "mechanical/N-2111": ("fan temperature rise cooling load", "duct leakage addition", "风机温升", "冷源附加冷负荷"),
     "mechanical/N-2116": ("rack power density air flow", "UPS losses heat in the room", "机柜功率密度", "UPS 损耗散热"),
     "mechanical/N-2201": (
         "cooling load temperature difference table",
@@ -888,11 +914,29 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/N-7006": ("underfloor heating design", "floor too warm", "地暖够不够热", "地暖设计计算"),
     "mechanical/N-7008": ("underfloor heating pipe", "heating manifold loops", "地暖盘管长度", "分水器几路"),
     "mechanical/N-7009": ("PEX pipe friction loss", "JGJ 142 pipe hydraulics", "地暖盘管水力计算", "铝塑复合管比摩阻"),
+    "mechanical/N-7010": (
+        "heating cable spacing floor",
+        "downward heat share cable",
+        "发热电缆布线间距",
+        "向下传热比例",
+    ),
     "mechanical/N-7011": (
         "chilled ceiling condensation",
         "cooled floor dew point",
         "冷辐射吊顶结露",
         "毛细管网供冷温度",
+    ),
+    "mechanical/N-7012": (
+        "ceiling radiant panel angle correction",
+        "hot water panel heating hall",
+        "吊顶辐射板安装角度修正",
+        "辐射板块数",
+    ),
+    "mechanical/N-7013": (
+        "unit heater entering air correction",
+        "throw of a unit heater",
+        "暖风机射程",
+        "暖风机换气次数",
     ),
     "mechanical/N-7101": (
         "water flow of fan coils",
@@ -918,6 +962,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "水力平衡计算",
         "并联环路压力损失相对差额",
     ),
+    "mechanical/N-7105": (
+        "radiators in series riser",
+        "area correction radiator exponent",
+        "散热器串联 面积修正",
+        "立管温降",
+    ),
     "mechanical/N-7106": (
         "pump head of chilled water system",
         "reverse return pressure loss",
@@ -930,11 +980,29 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "静态平衡阀选型",
         "平衡阀开度计算",
     ),
+    "mechanical/N-7108": (
+        "differential pressure bypass flow capacity",
+        "minimum chiller flow bypass",
+        "旁通阀流通能力",
+        "冷水机组最小流量",
+    ),
     "mechanical/N-7109": (
         "control valve sizing chilled water coil",
         "three-way valve authority",
         "调节阀流通能力计算",
         "阀权度计算",
+    ),
+    "mechanical/N-7110": (
+        "steam valve Kv critical flow",
+        "choked steam control valve",
+        "蒸汽阀临界流动",
+        "调节阀 Kv 值",
+    ),
+    "mechanical/N-7111": (
+        "installed characteristic valve coil",
+        "equal percentage valve coil",
+        "实际工作特性 等百分比",
+        "盘管部分负荷换热",
     ),
     "mechanical/N-7112": (
         "pump electricity per heat GB 50189",
@@ -960,11 +1028,41 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "补水量计算",
         "补水泵扬程流量",
     ),
+    "mechanical/N-7203": (
+        "glycol antifreeze correction factors",
+        "pump power with glycol",
+        "防冻液系统修正",
+        "乙二醇换热修正",
+    ),
     "mechanical/N-7204": (
         "short cycling of a chiller",
         "minimum water volume heat pump",
         "热泵缓冲水箱计算",
         "冷水机组最小水容量",
+    ),
+    "mechanical/N-7205": (
+        "heat exchanger selection factor substation",
+        "one exchanger out of service",
+        "换热器台数",
+        "一台停运 保证率",
+    ),
+    "mechanical/N-7206": (
+        "mixing station injection circuit",
+        "mixing pump flow floor heating",
+        "混水比 混水泵流量",
+        "地暖混水",
+    ),
+    "mechanical/N-7207": (
+        "heating curve quality quantity control",
+        "part load water temperature radiator",
+        "供热调节曲线",
+        "相对热负荷 供水温度",
+    ),
+    "mechanical/N-7208": (
+        "heat meter permanent flow sizing",
+        "minimum flow heat meter",
+        "热计量表选型",
+        "热量表最小流量",
     ),
     "mechanical/N-8001": (
         "refrigeration cycle superheat subcooling isentropic efficiency",

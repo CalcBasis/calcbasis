@@ -1,0 +1,193 @@
+calculation: mechanical/N-2008
+cases:
+- id: N-2008-V1
+  title: Workshop corner heated by the floor
+  kind: hand_calculation
+  source: K = 0.40, so the factor is 0.54 and the load 1620 W.
+  inputs:
+    whole_room_load: 3000 W
+    heated_area: 16 m**2
+    room_area: 40 m**2
+    convective_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      area_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.54
+        unit: '1'
+        rel_tol: 1.0e-06
+      local_load:
+        value: 1620.0
+        unit: W
+        rel_tol: 1.0e-06
+      height_addition:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      design_load:
+        value: 1620.0
+        unit: W
+        rel_tol: 1.0e-06
+      load_per_heated_area:
+        value: 101.25
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      radiant_temperature:
+        value: 18.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-2008-V2
+  title: Hall 6 m high, a quarter of the floor heated
+  kind: hand_calculation
+  source: K = 0.25 gives 0.38, and 2 % is added for the height.
+  inputs:
+    whole_room_load: 5000 W
+    heated_area: 10 m**2
+    room_area: 40 m**2
+    height: 6 m
+  expect:
+    no_warnings: true
+    results:
+      area_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.38
+        unit: '1'
+        rel_tol: 1.0e-06
+      local_load:
+        value: 1900.0
+        unit: W
+        rel_tol: 1.0e-06
+      height_addition:
+        value: 0.02
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 1938.0
+        unit: W
+        rel_tol: 1.0e-06
+      load_per_heated_area:
+        value: 193.8
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2008-V3
+  title: Between two lines of the table
+  kind: hand_calculation
+  source: K = 0.35 lies between 0.25 and 0.40, so the factor is read in a straight line.
+  inputs:
+    whole_room_load: 4000 W
+    heated_area: 14 m**2
+    room_area: 40 m**2
+  expect:
+    no_warnings: true
+    results:
+      area_ratio:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.486666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      local_load:
+        value: 1946.66667
+        unit: W
+        rel_tol: 1.0e-06
+      height_addition:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      design_load:
+        value: 1946.66667
+        unit: W
+        rel_tol: 1.0e-06
+      load_per_heated_area:
+        value: 139.047619
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2008-B1
+  title: Four fifths of the room heated
+  kind: boundary
+  source: Over 0.75 the factor is 1 and the explanation asks for the load of the whole room.
+  inputs:
+    whole_room_load: 2500 W
+    heated_area: 32 m**2
+    room_area: 40 m**2
+  expect:
+    warnings:
+    - whole_room
+    results:
+      area_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      local_load:
+        value: 2500.0
+        unit: W
+        rel_tol: 1.0e-06
+      height_addition:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      design_load:
+        value: 2500.0
+        unit: W
+        rel_tol: 1.0e-06
+      load_per_heated_area:
+        value: 78.125
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2008-B2
+  title: Very high hall, the addition is capped
+  kind: boundary
+  source: The addition for height stops at 8 %.
+  inputs:
+    whole_room_load: 5000 W
+    heated_area: 6 m**2
+    room_area: 40 m**2
+    height: 20 m
+  expect:
+    results:
+      area_ratio:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      local_load:
+        value: 1500.0
+        unit: W
+        rel_tol: 1.0e-06
+      height_addition:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 1620.0
+        unit: W
+        rel_tol: 1.0e-06
+      load_per_heated_area:
+        value: 270.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2008-R1
+  title: Heated floor larger than the room
+  kind: reject
+  source: The heated area cannot pass the floor of the room.
+  inputs:
+    whole_room_load: 3000 W
+    heated_area: 50 m**2
+    room_area: 40 m**2
+  expect_error: out_of_scope

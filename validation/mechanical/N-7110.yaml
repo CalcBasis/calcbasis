@@ -1,0 +1,177 @@
+calculation: mechanical/N-7110
+cases:
+- id: N-7110-V1
+  title: Steam valve that stays under the critical ratio
+  kind: hand_calculation
+  source: P₂/P₁ = 0.667, so the first form holds with the density behind the valve.
+  inputs:
+    steam_flow: 1200 kg/h
+    inlet_pressure: 600 kPa
+    outlet_pressure: 400 kPa
+    steam_temperature: 158.8 degC
+  expect:
+    warnings:
+    - ideal_gas
+    results:
+      flow_capacity:
+        value: 18.9425675
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      selected_capacity:
+        value: 20.8368243
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cv:
+        value: 22.1059763
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      pressure_drop:
+        value: 200.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      density_used:
+        value: 2.00657228
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: N-7110-V2
+  title: Critical flow at a quarter of the pressure
+  kind: hand_calculation
+  source: Under half the pressure the flow is critical and the second form holds.
+  inputs:
+    steam_flow: 800 kg/h
+    inlet_pressure: 800 kPa
+    outlet_pressure: 200 kPa
+    steam_temperature: 170.4 degC
+  expect:
+    warnings:
+    - ideal_gas
+    results:
+      flow_capacity:
+        value: 9.04735334
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      selected_capacity:
+        value: 9.95208867
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cv:
+        value: 10.5582613
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 600.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      density_used:
+        value: 1.95409513
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: N-7110-V3
+  title: Density read from steam tables
+  kind: hand_calculation
+  source: With the density given the ideal gas is not used.
+  inputs:
+    steam_flow: 1500 kg/h
+    inlet_pressure: 700 kPa
+    outlet_pressure: 500 kPa
+    steam_temperature: 164.9 degC
+    outlet_density: 2.65 kg/m**3
+    margin: 1.2
+  expect:
+    no_warnings: true
+    results:
+      flow_capacity:
+        value: 20.6040846
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      selected_capacity:
+        value: 24.7249015
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cv:
+        value: 24.0449667
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.714285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      pressure_drop:
+        value: 200.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      density_used:
+        value: 2.65
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: N-7110-B1
+  title: Exactly at the critical ratio
+  kind: boundary
+  source: At P₂ = 0.5·P₁ the second form takes over.
+  inputs:
+    steam_flow: 1000 kg/h
+    inlet_pressure: 600 kPa
+    outlet_pressure: 300 kPa
+    steam_temperature: 158.8 degC
+  expect:
+    warnings:
+    - ideal_gas
+    results:
+      flow_capacity:
+        value: 14.8804392
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      selected_capacity:
+        value: 16.3684831
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cv:
+        value: 17.3654725
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 300.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      density_used:
+        value: 1.50492921
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: N-7110-R1
+  title: Pressure behind the valve not lower
+  kind: reject
+  source: Steam cannot flow against the pressure.
+  inputs:
+    steam_flow: 1000 kg/h
+    inlet_pressure: 400 kPa
+    outlet_pressure: 400 kPa
+    steam_temperature: 143.6 degC
+  expect_error: out_of_scope

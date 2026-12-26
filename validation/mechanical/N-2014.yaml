@@ -1,0 +1,223 @@
+calculation: mechanical/N-2014
+cases:
+- id: N-2014-V1
+  title: Workshop with hoods and a warm supply
+  kind: hand_calculation
+  source: 3000 m³/h leak in, the supply is blown in 7 K over the room, and the machines carry 8 kW.
+  inputs:
+    envelope_loss: 45000 W
+    exhaust: 12000 m**3/h
+    supply: 9000 m**3/h
+    supply_temperature: 25 degC
+    internal_gains: 8000 W
+    outdoor_temperature: -9 degC
+    volume: 6000 m**3
+  expect:
+    no_warnings: true
+    results:
+      infiltration:
+        value: 3000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      infiltration_load:
+        value: 27135.0
+        unit: W
+        rel_tol: 1.0e-06
+      supply_load:
+        value: 102510.0
+        unit: W
+        rel_tol: 1.0e-06
+      supply_credit:
+        value: -21105.0
+        unit: W
+        rel_tol: 1.0e-06
+      room_load:
+        value: 43030.0
+        unit: W
+        rel_tol: 1.0e-06
+      total_load:
+        value: 145540.0
+        unit: W
+        rel_tol: 1.0e-06
+      balance:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 2.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-2014-V2
+  title: Exhaust alone, no supply fans
+  kind: hand_calculation
+  source: All of the air that leaves leaks in from outdoors.
+  inputs:
+    envelope_loss: 30000 W
+    exhaust: 8000 m**3/h
+    outdoor_temperature: -9 degC
+    volume: 5000 m**3
+  expect:
+    no_warnings: true
+    results:
+      infiltration:
+        value: 8000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      infiltration_load:
+        value: 72360.0
+        unit: W
+        rel_tol: 1.0e-06
+      supply_load:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      supply_credit:
+        value: -0.0
+        unit: W
+        abs_tol: 1.0e-09
+      room_load:
+        value: 102360.0
+        unit: W
+        rel_tol: 1.0e-06
+      total_load:
+        value: 102360.0
+        unit: W
+        rel_tol: 1.0e-06
+      balance:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      air_changes:
+        value: 1.6
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-2014-V3
+  title: More air blown in than taken out
+  kind: hand_calculation
+  source: The room is under a positive pressure, so nothing leaks in.
+  inputs:
+    envelope_loss: 50000 W
+    exhaust: 10000 m**3/h
+    supply: 12000 m**3/h
+    outdoor_temperature: -15 degC
+  expect:
+    warnings:
+    - positive_pressure
+    results:
+      infiltration:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      infiltration_load:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      supply_load:
+        value: 140700.0
+        unit: W
+        rel_tol: 1.0e-06
+      supply_credit:
+        value: -8040.0
+        unit: W
+        rel_tol: 1.0e-06
+      room_load:
+        value: 41960.0
+        unit: W
+        rel_tol: 1.0e-06
+      total_load:
+        value: 182660.0
+        unit: W
+        rel_tol: 1.0e-06
+      balance:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2014-B1
+  title: Air exactly in balance
+  kind: boundary
+  source: Supply and exhaust are the same, so neither infiltration nor a credit is left.
+  inputs:
+    envelope_loss: 20000 W
+    exhaust: 6000 m**3/h
+    supply: 6000 m**3/h
+    outdoor_temperature: -9 degC
+  expect:
+    results:
+      infiltration:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      infiltration_load:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      supply_load:
+        value: 58290.0
+        unit: W
+        rel_tol: 1.0e-06
+      supply_credit:
+        value: -4020.0
+        unit: W
+        rel_tol: 1.0e-06
+      room_load:
+        value: 15980.0
+        unit: W
+        rel_tol: 1.0e-06
+      total_load:
+        value: 74270.0
+        unit: W
+        rel_tol: 1.0e-06
+      balance:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2014-P1
+  title: Gains larger than the loss
+  kind: cross_check
+  source: The machines carry more than the room loses, so it needs no heating.
+  inputs:
+    envelope_loss: 10000 W
+    exhaust: 3000 m**3/h
+    supply: 3000 m**3/h
+    internal_gains: 40000 W
+    outdoor_temperature: -9 degC
+  expect:
+    warnings:
+    - no_heating
+    results:
+      infiltration:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      infiltration_load:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      supply_load:
+        value: 29145.0
+        unit: W
+        rel_tol: 1.0e-06
+      supply_credit:
+        value: -2010.0
+        unit: W
+        rel_tol: 1.0e-06
+      room_load:
+        value: -32010.0
+        unit: W
+        rel_tol: 1.0e-06
+      total_load:
+        value: -2865.0
+        unit: W
+        rel_tol: 1.0e-06
+      balance:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2014-R1
+  title: Exhaust left out
+  kind: reject
+  source: The balance needs the air that the fans take out.
+  inputs:
+    envelope_loss: 30000 W
+    outdoor_temperature: -9 degC
+  expect_error: missing_input

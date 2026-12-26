@@ -1,0 +1,175 @@
+calculation: mechanical/N-2013
+cases:
+- id: N-2013-V1
+  title: Office warmed up in the morning
+  kind: hand_calculation
+  source: Time constant 40 000/400/3.6 = 27.8 h; the curve reaches 18 °C after about two and a half hours.
+  inputs:
+    loss_coefficient: 400 W/K
+    capacity: 40000 kJ/K
+    setback_temperature: 12 degC
+    outdoor_temperature: -5 degC
+    power: 12000 W
+  expect:
+    no_warnings: true
+    results:
+      steady_load:
+        value: 9200.0
+        unit: W
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 27.7777778
+        unit: h
+        rel_tol: 1.0e-06
+      steady_temperature:
+        value: 25.0
+        unit: degC
+        rel_tol: 1.0e-06
+      preheat_time:
+        value: 17.1955336
+        unit: h
+        rel_tol: 1.0e-06
+      preheat_factor:
+        value: 1.30434783
+        unit: '1'
+        rel_tol: 1.0e-06
+      preheat_energy:
+        value: 206.346403
+        unit: kW*h
+        rel_tol: 1.0e-06
+- id: N-2013-V2
+  title: The same building in two hours
+  kind: hand_calculation
+  source: The power follows from the same curve read the other way round.
+  inputs:
+    loss_coefficient: 400 W/K
+    capacity: 40000 kJ/K
+    setback_temperature: 12 degC
+    outdoor_temperature: -5 degC
+    time: 2 h
+  expect:
+    no_warnings: true
+    results:
+      steady_load:
+        value: 9200.0
+        unit: W
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 27.7777778
+        unit: h
+        rel_tol: 1.0e-06
+      required_power:
+        value: 41347.7321
+        unit: W
+        rel_tol: 1.0e-06
+      preheat_factor:
+        value: 4.49431871
+        unit: '1'
+        rel_tol: 1.0e-06
+      preheat_energy:
+        value: 82.6954642
+        unit: kW*h
+        rel_tol: 1.0e-06
+      steady_temperature:
+        value: 98.3693302
+        unit: degC
+        rel_tol: 1.0e-06
+      final_temperature:
+        value: 18.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-2013-V3
+  title: Heavy building, large plant
+  kind: hand_calculation
+  source: A heavy building has a long time constant, so a large plant is needed to come back quickly.
+  inputs:
+    loss_coefficient: 250 W/K
+    capacity: 150000 kJ/K
+    design_temperature: 20 degC
+    setback_temperature: 14 degC
+    outdoor_temperature: -10 degC
+    power: 20000 W
+  expect:
+    no_warnings: true
+    results:
+      steady_load:
+        value: 7500.0
+        unit: W
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 166.666667
+        unit: h
+        rel_tol: 1.0e-06
+      steady_temperature:
+        value: 70.0
+        unit: degC
+        rel_tol: 1.0e-06
+      preheat_time:
+        value: 18.8881142
+        unit: h
+        rel_tol: 1.0e-06
+      preheat_factor:
+        value: 2.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      preheat_energy:
+        value: 377.762284
+        unit: kW*h
+        rel_tol: 1.0e-06
+- id: N-2013-B1
+  title: Almost nothing left to catch up
+  kind: boundary
+  source: With the room a tenth of a degree low the time goes towards zero.
+  inputs:
+    loss_coefficient: 400 W/K
+    capacity: 40000 kJ/K
+    setback_temperature: 17.9 degC
+    outdoor_temperature: -5 degC
+    power: 10000 W
+  expect:
+    results:
+      steady_load:
+        value: 9200.0
+        unit: W
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 27.7777778
+        unit: h
+        rel_tol: 1.0e-06
+      steady_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      preheat_time:
+        value: 1.35528234
+        unit: h
+        rel_tol: 1.0e-06
+      preheat_factor:
+        value: 1.08695652
+        unit: '1'
+        rel_tol: 1.0e-06
+      preheat_energy:
+        value: 13.5528234
+        unit: kW*h
+        rel_tol: 1.0e-06
+- id: N-2013-R1
+  title: Power too small
+  kind: reject
+  source: A power that only holds the room below the design temperature never reaches it.
+  inputs:
+    loss_coefficient: 400 W/K
+    capacity: 40000 kJ/K
+    setback_temperature: 12 degC
+    outdoor_temperature: -5 degC
+    power: 8000 W
+  expect_error: out_of_scope
+- id: N-2013-R2
+  title: Neither power nor time
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    loss_coefficient: 400 W/K
+    capacity: 40000 kJ/K
+    setback_temperature: 12 degC
+    outdoor_temperature: -5 degC
+  expect_error: missing_input

@@ -1,0 +1,145 @@
+calculation: mechanical/N-7010
+cases:
+- id: N-7010-V1
+  title: Bathroom and bedroom of a dwelling
+  kind: hand_calculation
+  source: L = 1.16·1.1·1600/20 = 102.08 m, so the spacing is 16 000/102.08 mm.
+  inputs:
+    upward_heat: 1600 W
+    cable_area: 16 m**2
+    linear_power: 20 W/m
+    rated_current: 16 A
+  expect:
+    no_warnings: true
+    results:
+      cable_length:
+        value: 102.08
+        unit: m
+        rel_tol: 1.0e-06
+      spacing:
+        value: 156.739812
+        unit: mm
+        rel_tol: 1.0e-06
+      total_power:
+        value: 2041.6
+        unit: W
+        rel_tol: 1.0e-06
+      power_per_area:
+        value: 127.6
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      current:
+        value: 9.28
+        unit: A
+        rel_tol: 1.0e-06
+      loops:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7010-V2
+  title: Carpet over expanded polystyrene
+  kind: hand_calculation
+  source: A carpet sends 0.27 of the power downwards, so the cable is longer.
+  inputs:
+    upward_heat: 900 W
+    cable_area: 12 m**2
+    downward_share: 0.27
+    safety_factor: 1.2
+    linear_power: 17 W/m
+  expect:
+    no_warnings: true
+    results:
+      cable_length:
+        value: 80.6823529
+        unit: m
+        rel_tol: 1.0e-06
+      spacing:
+        value: 148.731409
+        unit: mm
+        rel_tol: 1.0e-06
+      total_power:
+        value: 1371.6
+        unit: W
+        rel_tol: 1.0e-06
+      power_per_area:
+        value: 114.3
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      current:
+        value: 6.23454545
+        unit: A
+        rel_tol: 1.0e-06
+- id: N-7010-V3
+  title: Short cable over a large floor
+  kind: hand_calculation
+  source: A cable of 30 W/m over 20 m² leaves a spacing over 300 mm.
+  inputs:
+    upward_heat: 500 W
+    cable_area: 20 m**2
+    linear_power: 30 W/m
+  expect:
+    warnings:
+    - wide_spacing
+    results:
+      cable_length:
+        value: 21.2666667
+        unit: m
+        rel_tol: 1.0e-06
+      spacing:
+        value: 940.438871
+        unit: mm
+        rel_tol: 1.0e-06
+      total_power:
+        value: 638.0
+        unit: W
+        rel_tol: 1.0e-06
+      power_per_area:
+        value: 31.9
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      current:
+        value: 2.9
+        unit: A
+        rel_tol: 1.0e-06
+- id: N-7010-B1
+  title: Spacing at the limit of the code
+  kind: boundary
+  source: A cable of 10 W/m over 8 m² falls under the 100 mm of clause 3.7.1.
+  inputs:
+    upward_heat: 2000 W
+    cable_area: 8 m**2
+    linear_power: 10 W/m
+  expect:
+    warnings:
+    - close_spacing
+    results:
+      cable_length:
+        value: 255.2
+        unit: m
+        rel_tol: 1.0e-06
+      spacing:
+        value: 31.3479624
+        unit: mm
+        rel_tol: 1.0e-06
+      total_power:
+        value: 2552.0
+        unit: W
+        rel_tol: 1.0e-06
+      power_per_area:
+        value: 319.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      current:
+        value: 11.6
+        unit: A
+        rel_tol: 1.0e-06
+- id: N-7010-R1
+  title: Share downwards past the range
+  kind: reject
+  source: More than 0.6 of the power cannot go downwards in a floor like this.
+  inputs:
+    upward_heat: 1600 W
+    cable_area: 16 m**2
+    linear_power: 20 W/m
+    downward_share: 0.8
+  expect_error: out_of_scope

@@ -1,0 +1,231 @@
+calculation: mechanical/N-7012
+cases:
+- id: N-7012-V1
+  title: Workshop with flat panels under the roof
+  kind: hand_calculation
+  source: 42 000/3500 = 12 panels, the water flow 42/(1.163·20) m³/h.
+  inputs:
+    heat_load: 42000 W
+    panel_output: 3500 W
+    mounting_height: 8 m
+    supply_temperature: 90 degC
+    return_temperature: 70 degC
+    ceiling_area: 600 m**2
+    panel_area: 4 m**2
+  expect:
+    no_warnings: true
+    results:
+      angle_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_output:
+        value: 3500.0
+        unit: W
+        rel_tol: 1.0e-06
+      panel_count:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      installed_output:
+        value: 42000.0
+        unit: W
+        rel_tol: 1.0e-06
+      mean_water_temperature:
+        value: 80.0
+        unit: degC
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 1.80567498
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      load_per_panel:
+        value: 3500.0
+        unit: W
+        rel_tol: 1.0e-06
+      coverage:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7012-V2
+  title: Panels hung at 30 degrees
+  kind: hand_calculation
+  source: The factor of table 5.4.14 at 30° is 1.066.
+  inputs:
+    heat_load: 30000 W
+    panel_output: 3000 W
+    tilt: 30 deg
+    mounting_height: 6 m
+    supply_temperature: 80 degC
+    return_temperature: 60 degC
+  expect:
+    no_warnings: true
+    results:
+      angle_factor:
+        value: 1.066
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_output:
+        value: 3198.0
+        unit: W
+        rel_tol: 1.0e-06
+      panel_count:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      installed_output:
+        value: 31980.0
+        unit: W
+        rel_tol: 1.0e-06
+      mean_water_temperature:
+        value: 70.0
+        unit: degC
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 1.28976784
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      load_per_panel:
+        value: 3000.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-7012-V3
+  title: Flow under the least the product asks for
+  kind: hand_calculation
+  source: The output is divided by the safety factor 1.18.
+  inputs:
+    heat_load: 30000 W
+    panel_output: 3000 W
+    flow_state: below_minimum
+    mounting_height: 5 m
+    supply_temperature: 85 degC
+    return_temperature: 65 degC
+  expect:
+    no_warnings: true
+    results:
+      angle_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_output:
+        value: 2542.37288
+        unit: W
+        rel_tol: 1.0e-06
+      panel_count:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      installed_output:
+        value: 30508.4746
+        unit: W
+        rel_tol: 1.0e-06
+      mean_water_temperature:
+        value: 75.0
+        unit: degC
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 1.28976784
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      load_per_panel:
+        value: 2500.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-7012-B1
+  title: At the top of every limit
+  kind: boundary
+  source: 40° is the last line of the table, 30 m the tallest building and 95 °C the warmest water.
+  inputs:
+    heat_load: 20000 W
+    panel_output: 2000 W
+    tilt: 40 deg
+    mounting_height: 30 m
+    supply_temperature: 95 degC
+    return_temperature: 75 degC
+  expect:
+    results:
+      angle_factor:
+        value: 1.088
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_output:
+        value: 2176.0
+        unit: W
+        rel_tol: 1.0e-06
+      panel_count:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      installed_output:
+        value: 21760.0
+        unit: W
+        rel_tol: 1.0e-06
+      mean_water_temperature:
+        value: 85.0
+        unit: degC
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 0.859845228
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      load_per_panel:
+        value: 2000.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-7012-P1
+  title: Low room, cool water and a cold roof
+  kind: cross_check
+  source: Three of the rules of the code are passed at once.
+  inputs:
+    heat_load: 20000 W
+    panel_output: 2500 W
+    mounting_height: 2.5 m
+    supply_temperature: 35 degC
+    return_temperature: 28 degC
+    roof_share: 0.4
+  expect:
+    warnings:
+    - height_outside
+    - temperature_outside
+    - roof_loss
+    results:
+      angle_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_output:
+        value: 2500.0
+        unit: W
+        rel_tol: 1.0e-06
+      panel_count:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      installed_output:
+        value: 20000.0
+        unit: W
+        rel_tol: 1.0e-06
+      mean_water_temperature:
+        value: 31.5
+        unit: degC
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 2.45670065
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      load_per_panel:
+        value: 2500.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-7012-R1
+  title: Steeper than the table
+  kind: reject
+  source: Table 5.4.14 of the code stops at 40 degrees.
+  inputs:
+    heat_load: 20000 W
+    panel_output: 2500 W
+    tilt: 50 deg
+    mounting_height: 6 m
+    supply_temperature: 90 degC
+    return_temperature: 70 degC
+  expect_error: out_of_scope

@@ -1,0 +1,240 @@
+calculation: mechanical/N-7208
+cases:
+- id: N-7208-V1
+  title: Heat meter on a substation branch
+  kind: hand_calculation
+  source: The flow is 350·3600/(4186.8·25) = 12.04 m³/h, a little under the 15 m³/h of the meter.
+  inputs:
+    load: 350 kW
+    supply_temperature: 85 degC
+    return_temperature: 60 degC
+    permanent_flow: 15 m**3/h
+    meter_pressure_drop: 20 kPa
+    hours: 1500 h
+  expect:
+    no_warnings: true
+    results:
+      design_flow:
+        value: 12.0378332
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 0.802522213
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 12.880838
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_flow:
+        value: 0.15
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum_load:
+        value: 4.36125
+        unit: kW
+        rel_tol: 1.0e-06
+      load_turndown:
+        value: 80.2522213
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_difference:
+        value: 25.0
+        unit: K
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 12037.8332
+        unit: kg/h
+        rel_tol: 1.0e-06
+      metered_heat:
+        value: 525000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+- id: N-7208-V2
+  title: Dwelling meter with a wide range
+  kind: hand_calculation
+  source: A meter with a range of 250 can still read a small part of the load.
+  inputs:
+    load: 60 kW
+    supply_temperature: 60 degC
+    return_temperature: 45 degC
+    permanent_flow: 6 m**3/h
+    dynamic_range: 250.0
+  expect:
+    no_warnings: true
+    results:
+      design_flow:
+        value: 3.43938091
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 0.573230152
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 8.21482018
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_flow:
+        value: 0.024
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum_load:
+        value: 0.41868
+        unit: kW
+        rel_tol: 1.0e-06
+      load_turndown:
+        value: 143.307538
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_difference:
+        value: 15.0
+        unit: K
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 3439.38091
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-7208-V3
+  title: Chilled water meter with a small difference
+  kind: hand_calculation
+  source: A difference of 5 K on chilled water leaves the meter far under its permanent flow.
+  inputs:
+    load: 120 kW
+    supply_temperature: 12 degC
+    return_temperature: 7 degC
+    permanent_flow: 25 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      design_flow:
+        value: 20.6362855
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 0.825451419
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 17.0342511
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_flow:
+        value: 0.25
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum_load:
+        value: 1.45375
+        unit: kW
+        rel_tol: 1.0e-06
+      load_turndown:
+        value: 82.5451419
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_difference:
+        value: 5.0
+        unit: K
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 20636.2855
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-7208-B1
+  title: Design flow exactly at the permanent flow
+  kind: boundary
+  source: At the permanent flow the meter takes the pressure the product gives.
+  inputs:
+    load: 290.75 kW
+    supply_temperature: 85 degC
+    return_temperature: 60 degC
+    permanent_flow: 10 m**3/h
+  expect:
+    results:
+      design_flow:
+        value: 10.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 25.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_flow:
+        value: 0.1
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum_load:
+        value: 2.9075
+        unit: kW
+        rel_tol: 1.0e-06
+      load_turndown:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_difference:
+        value: 25.0
+        unit: K
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 10000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-7208-P1
+  title: Too large a meter and too small a difference
+  kind: cross_check
+  source: Both of the warnings about the range are given.
+  inputs:
+    load: 100 kW
+    supply_temperature: 14 degC
+    return_temperature: 11 degC
+    permanent_flow: 20 m**3/h
+  expect:
+    warnings:
+    - meter_small
+    - small_difference
+    results:
+      design_flow:
+        value: 28.6615076
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 1.43307538
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 51.3426261
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_flow:
+        value: 0.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum_load:
+        value: 0.6978
+        unit: kW
+        rel_tol: 1.0e-06
+      load_turndown:
+        value: 143.307538
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_difference:
+        value: 3.0
+        unit: K
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 28661.5076
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-7208-R1
+  title: Both temperatures the same
+  kind: reject
+  source: The meter reads no heat when the water does not change temperature.
+  inputs:
+    load: 100 kW
+    supply_temperature: 60 degC
+    return_temperature: 60 degC
+    permanent_flow: 10 m**3/h
+  expect_error: out_of_scope

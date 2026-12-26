@@ -565,6 +565,84 @@ JGJ_142_PIPES = _chinese(
 )
 
 
+JGJ_142_LOADS = _chinese(
+    "JGJ 142-2012 Technical specification for radiant heating and cooling (辐射供暖供冷技术规程)",
+    2012,
+    "Clauses 3.3.2, 3.3.3, 3.3.4, 3.3.6 and 3.3.7 with table 3.3.3 and the explanations of clauses 3.3.3 and 3.3.7",
+    "nuantong/d6732634.html",
+    "Read for the lower design temperature of a radiant room, the factors of a local radiant system, the addition "
+    "for height, and the heat between dwellings with the factor for intermittent heating of table 3 of the "
+    "explanation. The tables were read from the pictures on that page.",
+)
+JGJ_142_CABLE = _chinese(
+    "JGJ 142-2012 Technical specification for radiant heating and cooling (辐射供暖供冷技术规程)",
+    2012,
+    "Clauses 3.7.1 to 3.7.4 with formulas 3.7.2-1 and 3.7.2-2 and table 3.7.2",
+    "nuantong/d6732634.html",
+    "Read for the length and the spacing of a heating cable, the share of its power that goes downwards, and the "
+    "least spacing and the distances to the walls. Table 3.7.2 was read from the picture on that page.",
+)
+MEASURES_GROUND = _chinese(
+    "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning "
+    "(全国民用建筑工程设计技术措施 暖通空调·动力)",
+    2009,
+    "Clauses 2.2.7 and 2.2.9 with formula 2.2.7 and table 2.2.7-1",
+    "nuantong/ae16f016.html",
+    "Read for the heat that a floor on the ground loses with the mean transfer coefficient of an uninsulated floor, "
+    "and for the addition for the height of a room. Table 2.2.7-2, for a room with two outside walls, is a whole "
+    "table of values and is not included.",
+)
+MEASURES_UNIT_HEATER = _chinese(
+    "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning "
+    "(全国民用建筑工程设计技术措施 暖通空调·动力)",
+    2009,
+    "Clauses 2.8.10, 2.8.11 and 2.8.12 with formulas 2.8.10 and 2.8.12",
+    "nuantong/ae16f016.html",
+    "Read for the correction of the rated output of a unit heater to another entering air temperature, the air "
+    "changes, the supply temperature and the mounting height of small hung unit heaters, and the throw of one that "
+    "blows horizontally.",
+)
+MEASURES_RISE = _chinese(
+    "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning "
+    "(全国民用建筑工程设计技术措施 暖通空调·动力)",
+    2009,
+    "Clauses 5.2.4, 5.2.5 and 5.2.7 with formula 5.2.5",
+    "nuantong/ae16f016.html",
+    "Read for the temperature a fan adds to the air, for the additions that belong in the load of the cold source, "
+    "and for the loss of a supply duct that leaks. The tables of estimated rises of ducts, pumps and pipes are "
+    "whole tables of values and are not included; the page also leaves the fan efficiency of formula 5.2.5 unnamed.",
+)
+MEASURES_CONTROL_VALVE = _chinese(
+    "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning "
+    "(全国民用建筑工程设计技术措施 暖通空调·动力)",
+    2009,
+    "Clause 11.3.3 with formulas 11.3.3-1 to 11.3.3-3",
+    "nuantong/ae16f016.html",
+    "Read for the flow capacity of a control valve on water and on steam, with the critical flow when the pressure "
+    "after the valve falls to half of the pressure before it, and for the relation Cv = 1.167·Kv.",
+)
+GB_50736_PANEL = _chinese(
+    "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings "
+    "(民用建筑供暖通风与空气调节设计规范)",
+    2012,
+    "Clauses 5.4.11 to 5.4.15 with table 5.4.14, and clauses 5.6.3 to 5.6.6",
+    "nuantong/908efaf8.html",
+    "Read for the heights and water temperatures of hot water ceiling panels, the correction of their output when "
+    "they hang at an angle, the safety factor of 1.18 when the flow is not turbulent, and the rules for gas fired "
+    "radiant heaters. Table 5.4.15, of the highest mean water temperature, is a whole table of values and is not "
+    "included.",
+)
+GB_50736_EXCHANGER = _chinese(
+    "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings "
+    "(民用建筑供暖通风与空气调节设计规范)",
+    2012,
+    "Clauses 8.11.1 to 8.11.3 with table 8.11.3",
+    "nuantong/908efaf8.html",
+    "Read for the number of heat exchangers of a substation, the factor added to the design load when they are "
+    "chosen, and the heat that the rest have to carry when one of them stops.",
+)
+
+
 NPTEL_COMPRESSOR = Source(
     title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 18: reciprocating compressors, ideal cycle",
     publisher="NPTEL (Indian Institutes of Technology)",

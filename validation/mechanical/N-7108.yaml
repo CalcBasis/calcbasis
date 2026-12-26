@@ -1,0 +1,160 @@
+calculation: mechanical/N-7108
+cases:
+- id: N-7108-V1
+  title: Two chillers, the smaller one alone at night
+  kind: hand_calculation
+  source: The bypass carries 60 − 18 = 42 m³/h and Kv = 42/√0.6.
+  inputs:
+    design_flow: 180 m**3/h
+    minimum_flow: 60 m**3/h
+    smallest_load_flow: 0.1
+    differential_pressure: 60 kPa
+    circuit_pressure: 90 kPa
+    diameter: 80 mm
+  expect:
+    no_warnings: true
+    results:
+      bypass_flow:
+        value: 42.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      bypass_share:
+        value: 0.233333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_capacity:
+        value: 54.2217668
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cv:
+        value: 63.2768019
+        unit: '1'
+        rel_tol: 1.0e-06
+      terminal_flow:
+        value: 18.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      authority:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity:
+        value: 2.32100959
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-7108-V2
+  title: Terminals that can all close
+  kind: hand_calculation
+  source: With nothing left in the terminals the bypass carries the whole least flow, and the valve holds only 0.2 of the
+    branch.
+  inputs:
+    design_flow: 100 m**3/h
+    minimum_flow: 35 m**3/h
+    differential_pressure: 40 kPa
+    circuit_pressure: 160 kPa
+    diameter: 65 mm
+  expect:
+    warnings:
+    - low_authority
+    results:
+      bypass_flow:
+        value: 35.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      bypass_share:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_capacity:
+        value: 55.3398591
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cv:
+        value: 64.5816155
+        unit: '1'
+        rel_tol: 1.0e-06
+      terminal_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      authority:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity:
+        value: 2.92987403
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-7108-V3
+  title: Larger plant, no branch pressure given
+  kind: hand_calculation
+  source: Kv = 44/√1 = 44 m³/h at a difference of 1 bar.
+  inputs:
+    design_flow: 240 m**3/h
+    minimum_flow: 80 m**3/h
+    smallest_load_flow: 0.15
+    differential_pressure: 100 kPa
+  expect:
+    no_warnings: true
+    results:
+      bypass_flow:
+        value: 44.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      bypass_share:
+        value: 0.183333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_capacity:
+        value: 44.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cv:
+        value: 51.348
+        unit: '1'
+        rel_tol: 1.0e-06
+      terminal_flow:
+        value: 36.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-7108-B1
+  title: The terminals already pass the least flow
+  kind: boundary
+  source: The bypass carries nothing at this condition.
+  inputs:
+    design_flow: 120 m**3/h
+    minimum_flow: 30 m**3/h
+    smallest_load_flow: 0.25
+    differential_pressure: 50 kPa
+  expect:
+    warnings:
+    - no_bypass
+    results:
+      bypass_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      bypass_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      flow_capacity:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      cv:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      terminal_flow:
+        value: 30.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-7108-R1
+  title: No differential pressure
+  kind: reject
+  source: The capacity needs the pressure the valve is set to.
+  inputs:
+    design_flow: 120 m**3/h
+    minimum_flow: 40 m**3/h
+  expect_error: missing_input

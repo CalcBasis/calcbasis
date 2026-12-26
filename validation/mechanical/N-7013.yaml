@@ -1,0 +1,258 @@
+calculation: mechanical/N-7013
+cases:
+- id: N-7013-V1
+  title: Hall heated by hung unit heaters
+  kind: hand_calculation
+  source: The correction is (80 − 16)/(80 − 15) = 0.985 and the air changes decide the number.
+  inputs:
+    heat_load: 90000 W
+    rated_output: 30000 W
+    medium_temperature: 80 degC
+    entering_temperature: 16 degC
+    unit_flow: 3000 m**3/h
+    outlet_velocity: 5 m/s
+    outlet_diameter: 0.5 m
+    room_volume: 9000 m**3
+  expect:
+    no_warnings: true
+    results:
+      actual_output:
+        value: 29538.4615
+        unit: W
+        rel_tol: 1.0e-06
+      correction:
+        value: 0.984615385
+        unit: '1'
+        rel_tol: 1.0e-06
+      units_for_load:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      units_for_changes:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unit_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 1.66666667
+        unit: 1/h
+        rel_tol: 1.0e-06
+      supply_temperature:
+        value: 45.391504
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 29.391504
+        unit: K
+        rel_tol: 1.0e-06
+      throw:
+        value: 28.25
+        unit: m
+        rel_tol: 1.0e-06
+      height_minimum:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      height_maximum:
+        value: 3.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-7013-V2
+  title: Steam heaters in a cold workshop
+  kind: hand_calculation
+  source: A warmer medium and colder air give a correction over 1, and the load decides the number.
+  inputs:
+    heat_load: 120000 W
+    rated_output: 25000 W
+    medium_temperature: 110 degC
+    entering_temperature: 12 degC
+    unit_flow: 2500 m**3/h
+    outlet_velocity: 7 m/s
+    outlet_diameter: 0.4 m
+    room_volume: 8000 m**3
+  expect:
+    no_warnings: true
+    results:
+      actual_output:
+        value: 25789.4737
+        unit: W
+        rel_tol: 1.0e-06
+      correction:
+        value: 1.03157895
+        unit: '1'
+        rel_tol: 1.0e-06
+      units_for_load:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      units_for_changes:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unit_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 1.5625
+        unit: 1/h
+        rel_tol: 1.0e-06
+      supply_temperature:
+        value: 42.7934014
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 30.7934014
+        unit: K
+        rel_tol: 1.0e-06
+      throw:
+        value: 31.64
+        unit: m
+        rel_tol: 1.0e-06
+      height_minimum:
+        value: 3.5
+        unit: m
+        rel_tol: 1.0e-06
+      height_maximum:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-7013-V3
+  title: Warm water heater, cool supply
+  kind: hand_calculation
+  source: A heater of 60 °C water over 4000 m³/h leaves the air under 35 °C.
+  inputs:
+    heat_load: 40000 W
+    rated_output: 20000 W
+    medium_temperature: 60 degC
+    entering_temperature: 18 degC
+    unit_flow: 4000 m**3/h
+    outlet_velocity: 4 m/s
+    outlet_diameter: 0.45 m
+    room_volume: 10000 m**3
+  expect:
+    warnings:
+    - cool_supply
+    results:
+      actual_output:
+        value: 18666.6667
+        unit: W
+        rel_tol: 1.0e-06
+      correction:
+        value: 0.933333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      units_for_load:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      units_for_changes:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unit_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 1.6
+        unit: 1/h
+        rel_tol: 1.0e-06
+      supply_temperature:
+        value: 31.9303483
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 13.9303483
+        unit: K
+        rel_tol: 1.0e-06
+      throw:
+        value: 20.34
+        unit: m
+        rel_tol: 1.0e-06
+      height_minimum:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      height_maximum:
+        value: 3.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-7013-B1
+  title: Air at the temperature of the rating
+  kind: boundary
+  source: At 15 °C going in the correction is exactly 1.
+  inputs:
+    heat_load: 60000 W
+    rated_output: 30000 W
+    medium_temperature: 95 degC
+    entering_temperature: 15 degC
+    unit_flow: 2000 m**3/h
+    outlet_velocity: 5 m/s
+    outlet_diameter: 0.5 m
+    room_volume: 6000 m**3
+  expect:
+    warnings:
+    - hot_supply
+    results:
+      actual_output:
+        value: 30000.0
+        unit: W
+        rel_tol: 1.0e-06
+      correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      units_for_load:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      units_for_changes:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unit_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 1.66666667
+        unit: 1/h
+        rel_tol: 1.0e-06
+      supply_temperature:
+        value: 59.7761194
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 44.7761194
+        unit: K
+        rel_tol: 1.0e-06
+      throw:
+        value: 28.25
+        unit: m
+        rel_tol: 1.0e-06
+      height_minimum:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      height_maximum:
+        value: 3.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-7013-R1
+  title: Medium colder than the air
+  kind: reject
+  source: A heater whose medium is colder than the air gives nothing off.
+  inputs:
+    heat_load: 60000 W
+    rated_output: 30000 W
+    medium_temperature: 25 degC
+    entering_temperature: 30 degC
+    unit_flow: 2000 m**3/h
+    outlet_velocity: 5 m/s
+    outlet_diameter: 0.5 m
+    room_volume: 6000 m**3
+  expect_error: out_of_scope

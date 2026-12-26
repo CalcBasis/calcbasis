@@ -1,0 +1,203 @@
+calculation: mechanical/N-2111
+cases:
+- id: N-2111-V1
+  title: Air handling unit with its pump and a long duct
+  kind: hand_calculation
+  source: Δt = 0.0008·900·0.85/(0.6·0.85) = 1.2 K, the pump adds g·30/(4186.8·0.7) and the duct 10 %.
+  inputs:
+    air_flow: 20000 m**3/h
+    fan_pressure: 900 Pa
+    supply_difference: 10 K
+    water_flow: 40 m**3/h
+    pump_head: 30 m
+    duct_length: 25 m
+    base_load: 120 kW
+  expect:
+    no_warnings: true
+    results:
+      fan_temperature_rise:
+        value: 1.2
+        unit: K
+        rel_tol: 1.0e-06
+      fan_load:
+        value: 8.04
+        unit: kW
+        rel_tol: 1.0e-06
+      fan_share:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      pump_temperature_rise:
+        value: 100.383348
+        unit: K
+        rel_tol: 1.0e-06
+      pump_load:
+        value: 4669.83333
+        unit: kW
+        rel_tol: 1.0e-06
+      leakage_rate:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      leakage_load:
+        value: 12.0
+        unit: kW
+        rel_tol: 1.0e-06
+      total_addition:
+        value: 4689.87333
+        unit: kW
+        rel_tol: 1.0e-06
+      total_load:
+        value: 4809.87333
+        unit: kW
+        rel_tol: 1.0e-06
+      addition_share:
+        value: 39.0822778
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2111-V2
+  title: Motor inside the air stream
+  kind: hand_calculation
+  source: 'With the motor in the air its loss stays there: Δt = 0.0008·600/(0.6·0.85).'
+  inputs:
+    air_flow: 15000 m**3/h
+    fan_pressure: 600 Pa
+    motor: in_air
+    supply_difference: 8 K
+  expect:
+    no_warnings: true
+    results:
+      fan_temperature_rise:
+        value: 0.941176471
+        unit: K
+        rel_tol: 1.0e-06
+      fan_load:
+        value: 4.72941176
+        unit: kW
+        rel_tol: 1.0e-06
+      fan_share:
+        value: 0.117647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_addition:
+        value: 4.72941176
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-2111-V3
+  title: Large unit with a duct of 15 m
+  kind: hand_calculation
+  source: The leakage rate of a duct between 10 and 20 m is 5 %.
+  inputs:
+    air_flow: 30000 m**3/h
+    fan_pressure: 1200 Pa
+    fan_efficiency: 0.7
+    motor_efficiency: 0.9
+    duct_length: 15 m
+    base_load: 200 kW
+  expect:
+    no_warnings: true
+    results:
+      fan_temperature_rise:
+        value: 1.37142857
+        unit: K
+        rel_tol: 1.0e-06
+      fan_load:
+        value: 13.7828571
+        unit: kW
+        rel_tol: 1.0e-06
+      leakage_rate:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      leakage_load:
+        value: 10.0
+        unit: kW
+        rel_tol: 1.0e-06
+      total_addition:
+        value: 23.7828571
+        unit: kW
+        rel_tol: 1.0e-06
+      total_load:
+        value: 223.782857
+        unit: kW
+        rel_tol: 1.0e-06
+      addition_share:
+        value: 0.118914286
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2111-B1
+  title: Short duct, nothing added for leakage
+  kind: boundary
+  source: Under 10 m the clause counts no leakage.
+  inputs:
+    air_flow: 10000 m**3/h
+    fan_pressure: 400 Pa
+    duct_length: 5 m
+    base_load: 60 kW
+  expect:
+    results:
+      fan_temperature_rise:
+        value: 0.533333333
+        unit: K
+        rel_tol: 1.0e-06
+      fan_load:
+        value: 1.78666667
+        unit: kW
+        rel_tol: 1.0e-06
+      leakage_rate:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      leakage_load:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      total_addition:
+        value: 1.78666667
+        unit: kW
+        rel_tol: 1.0e-06
+      total_load:
+        value: 61.7866667
+        unit: kW
+        rel_tol: 1.0e-06
+      addition_share:
+        value: 0.0297777778
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2111-P1
+  title: Leakage rate without a load
+  kind: cross_check
+  source: Without the load of the unit the rate cannot be turned into a load.
+  inputs:
+    air_flow: 10000 m**3/h
+    fan_pressure: 400 Pa
+    duct_length: 30 m
+  expect:
+    warnings:
+    - no_base_load
+    results:
+      fan_temperature_rise:
+        value: 0.533333333
+        unit: K
+        rel_tol: 1.0e-06
+      fan_load:
+        value: 1.78666667
+        unit: kW
+        rel_tol: 1.0e-06
+      leakage_rate:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_addition:
+        value: 1.78666667
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-2111-R1
+  title: Efficiency above one
+  kind: reject
+  source: A fan cannot be more than fully efficient.
+  inputs:
+    air_flow: 10000 m**3/h
+    fan_pressure: 400 Pa
+    fan_efficiency: 1.4
+  expect_error: out_of_scope

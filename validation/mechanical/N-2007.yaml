@@ -1,0 +1,186 @@
+calculation: mechanical/N-2007
+cases:
+- id: N-2007-V1
+  title: Living room of a metered dwelling
+  kind: hand_calculation
+  source: 1.1·1200 + 7·20 = 1460 W.
+  inputs:
+    room_loss: 1200 W
+    floor_area: 20 m**2
+  expect:
+    no_warnings: true
+    results:
+      design_load:
+        value: 1460.0
+        unit: W
+        rel_tol: 1.0e-06
+      riser_load:
+        value: 1320.0
+        unit: W
+        rel_tol: 1.0e-06
+      interheat:
+        value: 140.0
+        unit: W
+        rel_tol: 1.0e-06
+      intermittent_addition:
+        value: 120.0
+        unit: W
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: 73.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      addition_share:
+        value: 1.21666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2007-V2
+  title: Room heated by a cable, larger factor
+  kind: hand_calculation
+  source: 1.3·900 + 7·15 = 1275 W.
+  inputs:
+    room_loss: 900 W
+    floor_area: 15 m**2
+    intermittent_factor: 1.3
+  expect:
+    no_warnings: true
+    results:
+      design_load:
+        value: 1275.0
+        unit: W
+        rel_tol: 1.0e-06
+      riser_load:
+        value: 990.0
+        unit: W
+        rel_tol: 1.0e-06
+      interheat:
+        value: 105.0
+        unit: W
+        rel_tol: 1.0e-06
+      intermittent_addition:
+        value: 270.0
+        unit: W
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: 85.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      addition_share:
+        value: 1.41666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2007-V3
+  title: Dwelling with its own gas boiler
+  kind: hand_calculation
+  source: 1.45·2000 + 7·34 = 3138 W; the factor is still inside table 3.
+  inputs:
+    room_loss: 2000 W
+    floor_area: 34 m**2
+    intermittent_factor: 1.45
+  expect:
+    no_warnings: true
+    results:
+      design_load:
+        value: 3138.0
+        unit: W
+        rel_tol: 1.0e-06
+      riser_load:
+        value: 2200.0
+        unit: W
+        rel_tol: 1.0e-06
+      interheat:
+        value: 238.0
+        unit: W
+        rel_tol: 1.0e-06
+      intermittent_addition:
+        value: 900.0
+        unit: W
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: 92.2941176
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      addition_share:
+        value: 1.569
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2007-B1
+  title: Neither addition
+  kind: boundary
+  source: With a factor of 1 and no heat between dwellings the load is the heat loss itself.
+  inputs:
+    room_loss: 1000 W
+    floor_area: 12 m**2
+    intermittent_factor: 1.0
+    interheat_flux: 0 W/m**2
+  expect:
+    results:
+      design_load:
+        value: 1000.0
+        unit: W
+        rel_tol: 1.0e-06
+      riser_load:
+        value: 1100.0
+        unit: W
+        rel_tol: 1.0e-06
+      interheat:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      intermittent_addition:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      load_per_area:
+        value: 83.3333333
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      addition_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2007-P1
+  title: Factor past table 3
+  kind: cross_check
+  source: A factor of 1.8 is past the 1.5 the table reaches.
+  inputs:
+    room_loss: 1000 W
+    floor_area: 12 m**2
+    intermittent_factor: 1.8
+  expect:
+    warnings:
+    - large_factor
+    results:
+      design_load:
+        value: 1884.0
+        unit: W
+        rel_tol: 1.0e-06
+      riser_load:
+        value: 1100.0
+        unit: W
+        rel_tol: 1.0e-06
+      interheat:
+        value: 84.0
+        unit: W
+        rel_tol: 1.0e-06
+      intermittent_addition:
+        value: 800.0
+        unit: W
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: 157.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      addition_share:
+        value: 1.884
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2007-R1
+  title: Factor under one
+  kind: reject
+  source: An intermittent system cannot need less than the steady loss.
+  inputs:
+    room_loss: 1000 W
+    floor_area: 12 m**2
+    intermittent_factor: 0.9
+  expect_error: out_of_scope
