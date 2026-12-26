@@ -1,56 +1,45 @@
-name: Calculation error
-description: A CalcBasis calculation returned a wrong value, accepted an input it should refuse, or cites the wrong method.
-title: "[calc] <calculation id>: <short description>"
-labels: ["calculation-error"]
+name: A result looks wrong
+description: A wrong number, formula, source or limit. You do not have to be sure.
+title: "[calc] "
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you. Reports like this are the most valuable contribution to CalcBasis.
-        Please do not include confidential design data.
+        Thank you. This is the most useful thing you can do for CalcBasis.
+        Only the first two fields are required. The issue is public, so please leave out confidential design data.
   - type: input
     id: calculation
     attributes:
-      label: Calculation id and version
-      description: As returned in the result, for example `mechanical/B-02-long` version `1.0.0`.
-      placeholder: mechanical/B-02-long 1.0.0
+      label: Which calculation?
+      description: The id if you have it, otherwise its name or the page address.
+      placeholder: B-02-long, or "bolt torque from preload"
     validations:
       required: true
-  - type: input
-    id: result_hash
+  - type: textarea
+    id: wrong
     attributes:
-      label: result_hash (if you have it)
-      placeholder: "sha256:..."
+      label: What looks wrong?
+      description: What you got and what you expected. A rough "I expected about 40 N·m" is fine.
+    validations:
+      required: true
   - type: textarea
     id: inputs
     attributes:
       label: Inputs, with units
-      description: The exact inputs you sent.
-      render: json
-    validations:
-      required: true
-  - type: textarea
-    id: actual
-    attributes:
-      label: What CalcBasis returned
-      render: json
-    validations:
-      required: true
-  - type: textarea
-    id: expected
-    attributes:
-      label: What you expected
-      description: The expected value(s) with units.
-    validations:
-      required: true
+      description: They let us repeat the calculation. Change the numbers if the real ones are confidential.
   - type: textarea
     id: source
     attributes:
-      label: Where the expected value comes from
-      description: Publication and page or clause, a public worked example, or your hand calculation step by step.
-    validations:
-      required: true
+      label: Where does your expected value come from?
+      description: A code clause, a book and page, another program, a hand calculation, or experience.
   - type: textarea
-    id: notes
+    id: result
     attributes:
-      label: Anything else
+      label: The result as returned
+      description: Paste it if you can. It holds the version and the result_hash.
+  - type: input
+    id: credit
+    attributes:
+      label: Credit
+      description: If this is confirmed, we name you in the errata. Write the name to use, or "no credit".
