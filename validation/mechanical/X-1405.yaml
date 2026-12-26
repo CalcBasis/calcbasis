@@ -1,0 +1,419 @@
+calculation: mechanical/X-1405
+cases:
+- id: X-1405-V1
+  title: A third of the feed evaporated
+  kind: cross_check
+  source: Balances, equilibrium and heat solved together with scipy fsolve for the mole numbers in the liquid.
+  inputs:
+    components:
+    - fraction: 0.4
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+      liquid_heat_capacity: 150 J/(mol*K)
+      heat_of_vaporization: 31.0 kJ/mol
+    - fraction: 0.35
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+      liquid_heat_capacity: 175 J/(mol*K)
+      heat_of_vaporization: 33.5 kJ/mol
+    - fraction: 0.25
+      antoine_a: 6.99052
+      antoine_b: 1453.43
+      antoine_c: 215.307
+      liquid_heat_capacity: 205 J/(mol*K)
+      heat_of_vaporization: 36.0 kJ/mol
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    feed_temperature: 25 degC
+    pressure: 101.325 kPa
+    vapor_share: 0.33
+    feed: 100 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 102.917964
+        unit: degC
+        rel_tol: 1.0e-06
+      used_share:
+        value: 0.33
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_heat:
+        value: 24.101176
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      bubble_temperature:
+        value: 98.4211025
+        unit: degC
+        rel_tol: 1.0e-06
+      dew_temperature:
+        value: 113.236712
+        unit: degC
+        rel_tol: 1.0e-06
+      duty:
+        value: 669.477111
+        unit: kW
+        rel_tol: 1.0e-06
+      liquid_1:
+        value: 0.306702837
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_1:
+        value: 0.589421512
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_2:
+        value: 0.374849354
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_2:
+        value: 0.299548281
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_3:
+        value: 0.318447808
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_3:
+        value: 0.111030207
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1405-V2
+  title: Given heat
+  kind: cross_check
+  source: Balances, equilibrium and heat solved together with scipy fsolve for the mole numbers in the liquid.
+  inputs:
+    components:
+    - fraction: 0.4
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+      liquid_heat_capacity: 150 J/(mol*K)
+      heat_of_vaporization: 31.0 kJ/mol
+    - fraction: 0.35
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+      liquid_heat_capacity: 175 J/(mol*K)
+      heat_of_vaporization: 33.5 kJ/mol
+    - fraction: 0.25
+      antoine_a: 6.99052
+      antoine_b: 1453.43
+      antoine_c: 215.307
+      liquid_heat_capacity: 205 J/(mol*K)
+      heat_of_vaporization: 36.0 kJ/mol
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    feed_temperature: 40 degC
+    pressure: 101.325 kPa
+    heat: 25 kJ/mol
+    feed: 80 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 104.398843
+        unit: degC
+        rel_tol: 1.0e-06
+      used_share:
+        value: 0.428549235
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_heat:
+        value: 25.0
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      bubble_temperature:
+        value: 98.4211025
+        unit: degC
+        rel_tol: 1.0e-06
+      dew_temperature:
+        value: 113.236712
+        unit: degC
+        rel_tol: 1.0e-06
+      duty:
+        value: 555.555556
+        unit: kW
+        rel_tol: 1.0e-06
+      liquid_1:
+        value: 0.280114629
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_1:
+        value: 0.559861648
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_2:
+        value: 0.376633337
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_2:
+        value: 0.314485666
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_3:
+        value: 0.343252034
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_3:
+        value: 0.125652686
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1405-V3
+  title: Two components in vacuum
+  kind: cross_check
+  source: Balances, equilibrium and heat solved together with scipy fsolve for the mole numbers in the liquid.
+  inputs:
+    components:
+    - fraction: 0.5
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+      liquid_heat_capacity: 150 J/(mol*K)
+      heat_of_vaporization: 33.0 kJ/mol
+    - fraction: 0.5
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+      liquid_heat_capacity: 175 J/(mol*K)
+      heat_of_vaporization: 36.0 kJ/mol
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    feed_temperature: 20 degC
+    pressure: 30 kPa
+    vapor_share: 0.6
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 59.7746229
+        unit: degC
+        rel_tol: 1.0e-06
+      used_share:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_heat:
+        value: 26.9813358
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      bubble_temperature:
+        value: 55.5658256
+        unit: degC
+        rel_tol: 1.0e-06
+      dew_temperature:
+        value: 62.4259655
+        unit: degC
+        rel_tol: 1.0e-06
+      liquid_1:
+        value: 0.348299615
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_1:
+        value: 0.60113359
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_2:
+        value: 0.651700385
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_2:
+        value: 0.39886641
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1405-B1
+  title: Above 10 bar
+  kind: boundary
+  source: Balances, equilibrium and heat solved together with scipy fsolve for the mole numbers in the liquid. The vapour
+    is no ideal gas any more.
+  inputs:
+    components:
+    - fraction: 0.5
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+      liquid_heat_capacity: 175 J/(mol*K)
+      heat_of_vaporization: 30.0 kJ/mol
+    - fraction: 0.5
+      antoine_a: 6.99052
+      antoine_b: 1453.43
+      antoine_c: 215.307
+      liquid_heat_capacity: 205 J/(mol*K)
+      heat_of_vaporization: 33.0 kJ/mol
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    feed_temperature: 150 degC
+    pressure: 1050 kPa
+    vapor_share: 0.5
+  expect:
+    warnings:
+    - high_pressure
+    results:
+      temperature:
+        value: 237.501503
+        unit: degC
+        rel_tol: 1.0e-06
+      used_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_heat:
+        value: 32.2760725
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      bubble_temperature:
+        value: 235.237031
+        unit: degC
+        rel_tol: 1.0e-06
+      dew_temperature:
+        value: 239.732102
+        unit: degC
+        rel_tol: 1.0e-06
+      liquid_1:
+        value: 0.433857919
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_1:
+        value: 0.566142081
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_2:
+        value: 0.566142081
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_2:
+        value: 0.433857919
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1405-R1
+  title: Heat too small
+  kind: reject
+  source: The feed does not even reach its bubble point.
+  inputs:
+    components:
+    - fraction: 0.4
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+      liquid_heat_capacity: 150 J/(mol*K)
+      heat_of_vaporization: 31.0 kJ/mol
+    - fraction: 0.35
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+      liquid_heat_capacity: 175 J/(mol*K)
+      heat_of_vaporization: 33.5 kJ/mol
+    - fraction: 0.25
+      antoine_a: 6.99052
+      antoine_b: 1453.43
+      antoine_c: 215.307
+      liquid_heat_capacity: 205 J/(mol*K)
+      heat_of_vaporization: 36.0 kJ/mol
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    feed_temperature: 25 degC
+    pressure: 101.325 kPa
+    heat: 2 kJ/mol
+  expect_error: out_of_scope
+- id: X-1405-R2
+  title: Heat too large
+  kind: reject
+  source: Everything evaporates.
+  inputs:
+    components:
+    - fraction: 0.4
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+      liquid_heat_capacity: 150 J/(mol*K)
+      heat_of_vaporization: 31.0 kJ/mol
+    - fraction: 0.35
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+      liquid_heat_capacity: 175 J/(mol*K)
+      heat_of_vaporization: 33.5 kJ/mol
+    - fraction: 0.25
+      antoine_a: 6.99052
+      antoine_b: 1453.43
+      antoine_c: 215.307
+      liquid_heat_capacity: 205 J/(mol*K)
+      heat_of_vaporization: 36.0 kJ/mol
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    feed_temperature: 25 degC
+    pressure: 101.325 kPa
+    heat: 90 kJ/mol
+  expect_error: out_of_scope
+- id: X-1405-R3
+  title: Feed above its bubble point
+  kind: reject
+  source: The feed flashes without heat.
+  inputs:
+    components:
+    - fraction: 0.4
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+      liquid_heat_capacity: 150 J/(mol*K)
+      heat_of_vaporization: 31.0 kJ/mol
+    - fraction: 0.35
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+      liquid_heat_capacity: 175 J/(mol*K)
+      heat_of_vaporization: 33.5 kJ/mol
+    - fraction: 0.25
+      antoine_a: 6.99052
+      antoine_b: 1453.43
+      antoine_c: 215.307
+      liquid_heat_capacity: 205 J/(mol*K)
+      heat_of_vaporization: 36.0 kJ/mol
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    feed_temperature: 140 degC
+    pressure: 101.325 kPa
+    vapor_share: 0.5
+  expect_error: out_of_scope
+- id: X-1405-R4
+  title: Share and heat both given
+  kind: reject
+  source: One of the two is enough.
+  inputs:
+    components:
+    - fraction: 0.4
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+      liquid_heat_capacity: 150 J/(mol*K)
+      heat_of_vaporization: 31.0 kJ/mol
+    - fraction: 0.35
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+      liquid_heat_capacity: 175 J/(mol*K)
+      heat_of_vaporization: 33.5 kJ/mol
+    - fraction: 0.25
+      antoine_a: 6.99052
+      antoine_b: 1453.43
+      antoine_c: 215.307
+      liquid_heat_capacity: 205 J/(mol*K)
+      heat_of_vaporization: 36.0 kJ/mol
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    feed_temperature: 25 degC
+    pressure: 101.325 kPa
+    vapor_share: 0.5
+    heat: 25 kJ/mol
+  expect_error: invalid_value

@@ -1,0 +1,231 @@
+calculation: mechanical/X-7102
+cases:
+- id: X-7102-V1
+  title: Column with pressure drop
+  kind: cross_check
+  source: 'Entropy balance: loss = T_0 times the entropy made, pressure drop integrated.'
+  inputs:
+    reboiler_duty: 1000 kW
+    steam_temperature: 150 degC
+    reboiler_temperature: 112 degC
+    condenser_duty: 960 kW
+    condenser_temperature: 80 degC
+    coolant_temperature: 30 degC
+    surroundings_temperature: 25 degC
+    least_work: 40 kW
+    vapor_flow: 110 kmol/h
+    top_pressure: 105 kPa
+    bottom_pressure: 125 kPa
+  expect:
+    no_warnings: true
+    results:
+      supplied:
+        value: 295.403521
+        unit: kW
+        rel_tol: 1.0e-06
+      reboiler_loss:
+        value: 69.5175028
+        unit: kW
+        rel_tol: 1.0e-06
+      condenser_loss:
+        value: 133.677793
+        unit: kW
+        rel_tol: 1.0e-06
+      coolant_exergy:
+        value: 15.8337457
+        unit: kW
+        rel_tol: 1.0e-06
+      column_loss:
+        value: 23.1679236
+        unit: kW
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 13.5408
+        unit: '%'
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 45.2526066
+        unit: '%'
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 13.2065558
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-7102-V2
+  title: Without data for the pressure drop
+  kind: cross_check
+  source: 'Entropy balance: loss = T_0 times the entropy made, pressure drop integrated.'
+  inputs:
+    reboiler_duty: 2500 kW
+    steam_temperature: 133 degC
+    reboiler_temperature: 105 degC
+    condenser_duty: 2450 kW
+    condenser_temperature: 65 degC
+    coolant_temperature: 28 degC
+    surroundings_temperature: 20 degC
+    least_work: 90 kW
+  expect:
+    no_warnings: true
+    results:
+      supplied:
+        value: 695.555829
+        unit: kW
+        rel_tol: 1.0e-06
+      reboiler_loss:
+        value: 133.609512
+        unit: kW
+        rel_tol: 1.0e-06
+      condenser_loss:
+        value: 260.954895
+        unit: kW
+        rel_tol: 1.0e-06
+      coolant_exergy:
+        value: 65.0838453
+        unit: kW
+        rel_tol: 1.0e-06
+      column_loss:
+        value: 145.907577
+        unit: kW
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 12.939292
+        unit: '%'
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 37.5174622
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-7102-V3
+  title: Column with a refrigerant
+  kind: cross_check
+  source: 'Entropy balance: loss = T_0 times the entropy made, pressure drop integrated.'
+  inputs:
+    reboiler_duty: 500 kW
+    steam_temperature: 120 degC
+    reboiler_temperature: 60 degC
+    condenser_duty: 480 kW
+    condenser_temperature: -5 degC
+    coolant_temperature: -15 degC
+    surroundings_temperature: 25 degC
+    least_work: 20 kW
+  expect:
+    warnings:
+    - cold_coolant
+    results:
+      supplied:
+        value: 120.819026
+        unit: kW
+        rel_tol: 1.0e-06
+      reboiler_loss:
+        value: 68.2901349
+        unit: kW
+        rel_tol: 1.0e-06
+      condenser_loss:
+        value: 20.6740766
+        unit: kW
+        rel_tol: 1.0e-06
+      coolant_exergy:
+        value: -74.3753632
+        unit: kW
+        rel_tol: 1.0e-06
+      column_loss:
+        value: 86.2301775
+        unit: kW
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 16.5536842
+        unit: '%'
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 71.3713564
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-7102-B1
+  title: Duties far apart
+  kind: boundary
+  source: 'Entropy balance: loss = T_0 times the entropy made, pressure drop integrated.'
+  inputs:
+    reboiler_duty: 1000 kW
+    steam_temperature: 150 degC
+    reboiler_temperature: 112 degC
+    condenser_duty: 600 kW
+    condenser_temperature: 80 degC
+    coolant_temperature: 30 degC
+    surroundings_temperature: 25 degC
+    least_work: 40 kW
+  expect:
+    warnings:
+    - streams
+    results:
+      supplied:
+        value: 295.403521
+        unit: kW
+        rel_tol: 1.0e-06
+      reboiler_loss:
+        value: 69.5175028
+        unit: kW
+        rel_tol: 1.0e-06
+      condenser_loss:
+        value: 83.5486208
+        unit: kW
+        rel_tol: 1.0e-06
+      coolant_exergy:
+        value: 9.89609104
+        unit: kW
+        rel_tol: 1.0e-06
+      column_loss:
+        value: 92.4413066
+        unit: kW
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 13.5408
+        unit: '%'
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 31.2932311
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-7102-R1
+  title: Reboiler hotter than the steam
+  kind: reject
+  source: Heat does not flow that way.
+  inputs:
+    reboiler_duty: 1000 kW
+    steam_temperature: 100 degC
+    reboiler_temperature: 112 degC
+    condenser_duty: 960 kW
+    condenser_temperature: 80 degC
+    coolant_temperature: 30 degC
+    surroundings_temperature: 25 degC
+    least_work: 40 kW
+  expect_error: invalid_value
+- id: X-7102-R2
+  title: Least work above the work value of the steam
+  kind: reject
+  source: The balance would be negative.
+  inputs:
+    reboiler_duty: 1000 kW
+    steam_temperature: 150 degC
+    reboiler_temperature: 112 degC
+    condenser_duty: 960 kW
+    condenser_temperature: 80 degC
+    coolant_temperature: 30 degC
+    surroundings_temperature: 25 degC
+    least_work: 400 kW
+  expect_error: out_of_scope
+- id: X-7102-R3
+  title: Pressure drop only half given
+  kind: reject
+  source: The pressure at the bottom is missing.
+  inputs:
+    reboiler_duty: 1000 kW
+    steam_temperature: 150 degC
+    reboiler_temperature: 112 degC
+    condenser_duty: 960 kW
+    condenser_temperature: 80 degC
+    coolant_temperature: 30 degC
+    surroundings_temperature: 25 degC
+    least_work: 40 kW
+    vapor_flow: 110 kmol/h
+    top_pressure: 105 kPa
+  expect_error: missing_input
