@@ -1,0 +1,27 @@
+---
+/** Flow on the shell side with its leaks. Slots: Sm, Sw, Ssb, Stb, Fsb, Li, Lc, Lo. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A shell with four baffles. The main stream winds around them; small streams leak through the gaps.">
+  <Defs />
+  <rect x="40" y="40" width="360" height="7" fill="#dfe5e7" stroke="#14232b" stroke-width="1.4" />
+  <rect x="40" y="193" width="360" height="7" fill="#dfe5e7" stroke="#14232b" stroke-width="1.4" />
+  <rect x="28" y="32" width="12" height="176" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <rect x="400" y="32" width="12" height="176" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <rect x="116.5" y="58" width="7" height="98" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <rect x="183.5" y="84" width="7" height="100" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <rect x="249.5" y="58" width="7" height="98" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <rect x="316.5" y="84" width="7" height="100" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <path d="M84 60 C84 170 90 176 120 176 C154 176 152 160 152 120 C152 80 156 66 187 66 C220 66 220 90 220 120 C220 160 224 176 253 176 C286 176 286 160 286 120" fill="none" stroke="#2f6f8f" stroke-width="2.6" />
+  <line x1="286" y1="122" x2="286" y2="80" stroke="#2f6f8f" stroke-width="2.6" marker-end="url(#ah)" />
+  {l.Ssb && <><line x1="234" y1="53" x2="274" y2="53" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /></>}
+  {l.Stb && <><line x1="168" y1="130" x2="206" y2="130" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /></>}
+  {l.Sw && <><path d="M118 168 L72 148" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.Li && <><path d="M40 212 V248 M120 204 V248" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="41" y1="240" x2="119" y2="240" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Lc && <><path d="M187 204 V248 M253 204 V248" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="188" y1="240" x2="252" y2="240" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Lo && <><path d="M320 204 V248 M400 212 V248" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="321" y1="240" x2="399" y2="240" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Ssb} x={254} y={30} anchor="middle" /><Sym s={l.Stb} x={206} y={150} /><Sym s={l.Sw} x={48} y={150} /><Sym s={l.Sm} x={281} y={112} anchor="end" /><Sym s={l.Li} x={80} y={234} anchor="middle" /><Sym s={l.Lc} x={220} y={234} anchor="middle" /><Sym s={l.Lo} x={360} y={234} anchor="middle" /></g>
+</svg>

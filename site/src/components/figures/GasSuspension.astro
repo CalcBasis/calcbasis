@@ -1,0 +1,25 @@
+---
+/** Wheel suspension with a cylinder and an accumulator. Slots: m, D, p0, V0, s, c, ps. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A mass rests on a cylinder whose oil presses on the gas of an accumulator.">
+  <Defs />
+  <rect x="50" y="30" width="190" height="40" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="136" y="70" width="28" height="60" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <rect x="104" y="110" width="9" height="120" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="187" y="110" width="9" height="120" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="104" y="230" width="92" height="12" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="113" y="146" width="74" height="84" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="114" y="130" width="72" height="16" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" />
+  <circle cx="150" cy="254" r="11" fill="#ffffff" stroke="#14232b" stroke-width="1.7" />
+  <path d="M196 212 H310 V190" fill="none" stroke="#14232b" stroke-width="2.4" />
+  <path d="M279.0 111.0 A31.0 31.0 0 0 1 341.0 111.0 V159.0 A31.0 31.0 0 0 1 279.0 159.0 Z" fill="#f3efe2" stroke="#14232b" stroke-width="2" /><path d="M279.0 140.5 H341.0 V159.0 A31.0 31.0 0 0 1 279.0 159.0 Z" fill="#f6d9c9" stroke="#14232b" stroke-width="1.6" />
+  <line x1="145" y1="4" x2="145" y2="27" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.D && <><line x1="114" y1="190" x2="186" y2="190" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.s && <><line x1="268" y1="32" x2="268" y2="72" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.D} x={150} y={184} anchor="middle" /><Sym s={l.V0} x={310} y={116} anchor="middle" /><Sym s={l.s} x={274} y={56} /></g>
+  <g class="sym load halo"><Sym s={l.m} x={153} y={20} /><Sym s={l.ps} x={346} y={170} /></g>
+</svg>

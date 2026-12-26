@@ -1,0 +1,28 @@
+---
+/** Slipper on a plate with an oil film. Slots: dp, d, D, p, d0, l0, h, Fs, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A slipper cut open. Oil comes through a thin bore to a pocket in its face, and lifts it off the plate.">
+  <Defs />
+  <rect x="170" y="14" width="100" height="60" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="214" y="14" width="12" height="60" fill="#f6d9c9" stroke="#14232b" stroke-width="1.2" />
+  <path d="M120 212 V170 H176 V136 H264 V170 H320 V212 H262 V196 H178 V212 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="220" cy="104" r="38" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="216" y="66" width="8" height="130" fill="#f6d9c9" stroke="#14232b" stroke-width="1" />
+  <rect x="179" y="197" width="82" height="22" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="120" y="213" width="200" height="6" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="60" y="220" width="320" height="26" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <line x1="116" y1="216" x2="84" y2="216" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="324" y1="216" x2="356" y2="216" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  {l.dp && <><path d="M170 48 H120 M270 48 H320" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="140" y1="48" x2="169" y2="48" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="300" y1="48" x2="271" y2="48" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.d0 && <><path d="M224 160 L300 130" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.d && <><line x1="179" y1="206" x2="261" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M120 224 V266 M320 224 V266" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="260" x2="319" y2="260" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M324 212 H404 M382 219 H404" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="396" y1="192" x2="396" y2="211" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="396" y1="238" x2="396" y2="220" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.l0 && <></>}
+  <g class="sym halo"><Sym s={l.Q} x={88} y={206} /><Sym s={l.dp} x={326} y={54} /><Sym s={l.d0} x={304} y={132} /><Sym s={l.d} x={196} y={202} anchor="middle" /><Sym s={l.D} x={326} y={264} /><Sym s={l.h} x={402} y={206} /></g>
+  <g class="sym load halo"><Sym s={l.p} x={232} y={30} /></g>
+</svg>

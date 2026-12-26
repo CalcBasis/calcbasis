@@ -1,0 +1,29 @@
+---
+/** Pipe with gas and liquid. Slots: d, L, dp, g, l. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 220" role="img" aria-label="A level pipe with liquid at the bottom and gas bubbles in its upper part.">
+  <Defs />
+  <rect x="50" y="78" width="340" height="50" fill="#d8e8ee" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="80" cy="96" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  <circle cx="110" cy="90" r="8" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  <circle cx="150" cy="98" r="4" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  <circle cx="176" cy="88" r="9" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  <circle cx="214" cy="96" r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  <circle cx="250" cy="90" r="8" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  <circle cx="290" cy="97" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  <circle cx="322" cy="89" r="9" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  <circle cx="358" cy="95" r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  <line x1="6" y1="103" x2="44" y2="103" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M60 66 H190 M250 66 H380" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.g && <><path d="M322 84 L340 48" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.l && <><path d="M200 118 L214 150" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <path d="M50 134 V198 M390 134 V198" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="51" y1="190" x2="389" y2="190" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.d && <><path d="M394 78 H424 M394 128 H424" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="416" y1="79" x2="416" y2="127" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.g} x={344} y={46} /><Sym s={l.l} x={216} y={164} /><Sym s={l.L} x={220} y={206} anchor="middle" /><Sym s={l.d} x={422} y={108} /></g>
+  <g class="sym load halo"><Sym s={l.dp} x={220} y={60} anchor="middle" /></g>
+</svg>

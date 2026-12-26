@@ -1,0 +1,24 @@
+---
+/** Flare with its flame and a person on the ground. Slots: H, R, xc, yc, D, hr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="A tall stack with a flame blown to the side by the wind. A dashed line leads from the middle of the flame to a person on the ground.">
+  <Defs />
+  <path d="M20 262 H430" fill="none" stroke="#14232b" stroke-width="2" /><rect x="20" y="262" width="410" height="8" fill="url(#hatch)" />
+  <rect x="66" y="110" width="12" height="152" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M66 108 C80 40 130 20 186 34 C160 60 120 74 78 108 Z" fill="#f6dfd5" stroke="#b93a0a" stroke-width="1.8" />
+  <circle cx="130" cy="58" r="4.5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <path d="M130 58 L340 224" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="7 5" />
+  <circle cx="346" cy="226" r="6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M346 232 V250 M346 250 l-6 12 M346 250 l6 12 M336 240 H356" fill="none" stroke="#14232b" stroke-width="2.4" />
+  {l.H && <><path d="M62 110 H24" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="34" y1="111" x2="34" y2="261" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.R && <><path d="M72 270 V294 M346 270 V294" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="73" y1="288" x2="345" y2="288" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.xc && <><path d="M72 106 V6 M130 52 V6" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="73" y1="12" x2="129" y2="12" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.yc && <><path d="M136 58 H214 M82 110 H214" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="206" y1="59" x2="206" y2="109" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hr && <><path d="M356 226 H400" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="392" y1="227" x2="392" y2="261" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.H} x={40} y={190} /><Sym s={l.R} x={210} y={284} anchor="middle" /><Sym s={l.xc} x={138} y={17} /><Sym s={l.yc} x={212} y={82} /><Sym s={l.hr} x={398} y={250} /></g>
+  <g class="sym load halo"><Sym s={l.D} x={250} y={136} /></g>
+</svg>

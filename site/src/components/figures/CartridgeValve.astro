@@ -1,0 +1,30 @@
+---
+/** Cartridge valve with an orifice in its cover. Slots: AX, s, d, pp, pc, pT, Qc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="A poppet in a sleeve under a cover. Oil enters above it through an orifice and pushes it down on its seat.">
+  <Defs />
+  <rect x="110" y="40" width="220" height="34" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="110" y="74" width="60" height="150" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="270" y="74" width="60" height="76" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="270" y="200" width="60" height="24" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="170" y="74" width="100" height="56" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="270" y="151" width="90" height="48" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M330 150 H360 M330 200 H360" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <rect x="170" y="150" width="100" height="110" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M170 224 V262 M270 224 V262" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <path d="M171 120 H269 V176 L250 200 H190 L171 176 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M220 74 L204 76.9 L236 82.6 L204 88.4 L236 94.1 L204 99.9 L236 105.6 L204 111.4 L236 117.1 L220 120" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <rect x="236" y="22" width="16" height="52" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M236 22 V46 L242 52 V62 L236 68 V74 M252 22 V46 L246 52 V62 L252 68 V74" fill="none" stroke="#14232b" stroke-width="1.7" />
+  <line x1="244" y1="4" x2="244" y2="38" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.d && <><path d="M247 57 L352 57" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.AX && <><line x1="172" y1="140" x2="268" y2="140" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.s && <><line x1="150" y1="176" x2="150" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <line x1="220" y1="274" x2="220" y2="232" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.d} x={358} y={62} /><Sym s={l.AX} x={220} y={158} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.pp} x={260} y={22} /><Sym s={l.pc} x={196} y={100} anchor="middle" /><Sym s={l.pT} x={346} y={181} anchor="middle" /></g>
+</svg>

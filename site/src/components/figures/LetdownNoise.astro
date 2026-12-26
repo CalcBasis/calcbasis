@@ -1,0 +1,26 @@
+---
+/** Valve that lets pressure down and makes the pipe behind it shake. Slots: p1, p2, D, L, W. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 220" role="img" aria-label="A valve between a pipe with high pressure and a wide pipe behind it. Sound waves run along the pipe and fade.">
+  <Defs />
+  <path d="M30 96 H100 M30 140 H100" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M100 92 L100 144 L140 92 L140 144 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="120" y1="118" x2="120" y2="70" stroke="#14232b" stroke-width="2" />
+  <line x1="108" y1="70" x2="132" y2="70" stroke="#14232b" stroke-width="2.5" />
+  <path d="M140 96 L160 82 H410 M140 140 L160 154 H410" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M172 90 Q185 118 172 146" fill="none" stroke="#b93a0a" stroke-width="3" />
+  <path d="M196 90 Q209 118 196 146" fill="none" stroke="#b93a0a" stroke-width="2.6" />
+  <path d="M224 91 Q236 118 224 145" fill="none" stroke="#b93a0a" stroke-width="2.2" />
+  <path d="M256 92 Q268 118 256 144" fill="none" stroke="#b93a0a" stroke-width="1.7" />
+  <path d="M292 93 Q303 118 292 143" fill="none" stroke="#b93a0a" stroke-width="1.2" />
+  <path d="M332 94 Q343 118 332 142" fill="none" stroke="#b93a0a" stroke-width="0.8" />
+  <line x1="38" y1="118" x2="88" y2="118" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.D && <><line x1="390" y1="83" x2="390" y2="153" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M120 150 V198 M360 160 V198" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="190" x2="359" y2="190" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.D} x={384} y={122} anchor="end" /><Sym s={l.L} x={240} y={184} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.p1} x={60} y={82} anchor="middle" /><Sym s={l.p2} x={300} y={72} anchor="middle" /></g>
+</svg>

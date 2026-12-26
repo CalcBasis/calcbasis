@@ -1,0 +1,37 @@
+---
+/** Hand pump that lifts a load with a cylinder. Slots: Fh, i, d, s, D, H, F, p, h. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="A hand lever drives a small pump piston. The oil lifts a large piston with a load.">
+  <Defs />
+  <path d="M40 60 L170 96" fill="none" stroke="#14232b" stroke-width="9" />
+  <path d="M40 60 L170 96" fill="none" stroke="#c6d0d4" stroke-width="6" />
+  <circle cx="170" cy="96" r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <path d="M176 96 V120" fill="none" stroke="#14232b" stroke-width="2" />
+  <circle cx="130" cy="85" r="4" fill="#ffffff" stroke="#14232b" stroke-width="1.4" />
+  <path d="M130 88 V150" fill="none" stroke="#14232b" stroke-width="8" />
+  <path d="M130 88 V150" fill="none" stroke="#c6d0d4" stroke-width="5" />
+  <rect x="106" y="140" width="8" height="80" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="146" y="140" width="8" height="80" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="114" y="162" width="32" height="52" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="114" y="150" width="32" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" />
+  <rect x="300" y="110" width="8" height="110" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="388" y="110" width="8" height="110" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="308" y="154" width="80" height="60" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="309" y="138" width="78" height="16" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" />
+  <rect x="334" y="80" width="28" height="58" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <rect x="300" y="48" width="96" height="32" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="106" y="212" width="290" height="20" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M106 220 V234 H396 V220 M154 214 H300" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <line x1="40" y1="14" x2="40" y2="54" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="348" y1="8" x2="348" y2="44" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.i && <></>}
+  {l.d && <><path d="M114 146 V146" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="94" y1="176" x2="113" y2="176" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="166" y1="176" x2="147" y2="176" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.D && <><line x1="309" y1="184" x2="387" y2="184" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.s && <></>}
+  <g class="sym halo"><Sym s={l.d} x={88} y={182} anchor="end" /><Sym s={l.D} x={348} y={178} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.Fh} x={50} y={26} /><Sym s={l.F} x={356} y={26} /><Sym s={l.p} x={227} y={229} anchor="middle" /></g>
+</svg>

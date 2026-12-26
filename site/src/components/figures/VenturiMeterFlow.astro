@@ -1,0 +1,18 @@
+---
+/** Venturi tube with two pressure tappings. Slots: D, d, dp, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A pipe that narrows to a throat and widens slowly. A gauge measures the pressure difference between the pipe and the throat.">
+  <Defs />
+  <path d="M30 90 H130 L190 112 H226 L380 90 H420 M30 170 H130 L190 148 H226 L380 170 H420" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M100 90 V44 H140 M208 112 V44 H168" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="154" cy="44" r="15" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <line x1="40" y1="130" x2="90" y2="130" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.D && <><line x1="118" y1="91" x2="118" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="208" y1="113" x2="208" y2="147" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.D} x={124} y={150} /><Sym s={l.d} x={208} y={172} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.dp} x={154} y={22} anchor="middle" /><Sym s={l.Q} x={64} y={122} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,17 @@
+---
+/** Cylinder with its oil volumes. Slots: D, d, Da, s, LB, LK, V1, V2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A cylinder cut along its length with the oil on both sides of the piston.">
+  <Defs />
+  <rect x="60" y="56" width="70" height="88" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" /><rect x="150" y="56" width="150" height="88" fill="#e3eef4" stroke="#14232b" stroke-width="0.1" /><rect x="46" y="47" width="268" height="9" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="46" y="144" width="268" height="9" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="46" y="56" width="14" height="88" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="300" y="56" width="14" height="26" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="300" y="118" width="14" height="26" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="150" y="82" width="260" height="36" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" /><rect x="130" y="57" width="20" height="86" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" /><rect x="70" y="35" width="12" height="21" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><rect x="71" y="50" width="10" height="8" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" /><rect x="278" y="35" width="12" height="21" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><rect x="279" y="50" width="10" height="8" fill="#e3eef4" stroke="#14232b" stroke-width="0.1" />
+  {l.D && <><line x1="170" y1="57" x2="170" y2="143" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="270" y1="83" x2="270" y2="117" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Da && <><path d="M42 47 H10 M42 153 H10" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="18" y1="48" x2="18" y2="152" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.LB && <><path d="M46 157 V222 M314 157 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="47" y1="214" x2="313" y2="214" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.LK && <><path d="M130 157 V190 M410 122 V190" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="182" x2="409" y2="182" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.V1} x={95} y={106} anchor="middle" /><Sym s={l.V2} x={224} y={76} anchor="middle" /><Sym s={l.D} x={176} y={134} /><Sym s={l.d} x={276} y={106} /><Sym s={l.Da} x={24} y={80} /><Sym s={l.LB} x={180} y={208} anchor="middle" /><Sym s={l.LK} x={352} y={176} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,21 @@
+---
+/** Cone whose ends are set off against each other. Slots: DL, Ds, L, H, a1, a2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A cone that joins a wide shell to a narrow one whose axis is shifted sideways.">
+  <Defs />
+  <path d="M80 30 V70 L190 200 V244 M320 30 V70 L290 200 V244" fill="none" stroke="#14232b" stroke-width="7" />
+  <path d="M80 30 V70 L190 200 V244 M320 30 V70 L290 200 V244" fill="none" stroke="#dfe5e7" stroke-width="4" />
+  <path d="M200 24 V90" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <path d="M240 180 V252" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.DL && <><line x1="84" y1="46" x2="316" y2="46" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Ds && <><line x1="194" y1="232" x2="286" y2="232" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M200 90 V130 M240 180 V112" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="201" y1="120" x2="239" y2="120" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.H && <><path d="M326 70 H372 M296 200 H372" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="364" y1="71" x2="364" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.a1 && <><path d="M80 74 V130" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" /><path d="M80 118 A48 48 0 0 0 110.9 106.8" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.a2 && <><path d="M320 74 V130" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" /><path d="M320 120 A50 50 0 0 1 308.8 118.7" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.DL} x={150} y={40} /><Sym s={l.Ds} x={214} y={226} /><Sym s={l.L} x={220} y={114} anchor="middle" /><Sym s={l.H} x={370} y={140} /><Sym s={l.a1} x={90} y={136} /><Sym s={l.a2} x={326} y={134} /></g>
+</svg>

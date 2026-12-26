@@ -1,0 +1,29 @@
+---
+/** Pump with a drain line from its case to the tank. Slots: QL, QD, d, pT, pC, n. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A pump in its case. Oil that leaks inside flows from the case through a drain line to the tank.">
+  <Defs />
+  <circle cx="110" cy="120" r="62" fill="#d6e6ef" stroke="#14232b" stroke-width="1.9" />
+  <circle cx="110" cy="120" r="38" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M110 86 L98 104 L122 104 Z" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M110 182 V230 M110 58 V20" fill="none" stroke="#14232b" stroke-width="2.6" />
+  <line x1="110" y1="44" x2="110" y2="14" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <path d="M10 120 H48" fill="none" stroke="#8fa0a8" stroke-width="6" />
+  <path d="M160 84 H330 V180" fill="none" stroke="#14232b" stroke-width="9" />
+  <path d="M156 84 H330 V182" fill="none" stroke="#d6e6ef" stroke-width="6" />
+  <path d="M260 140 V224 H410 V140" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <rect x="261" y="166" width="148" height="57" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M260 166 H410" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="230" y1="64" x2="290" y2="64" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="136" y1="136" x2="158" y2="148" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#ah)" />
+  <line x1="84" y1="136" x2="62" y2="148" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#ah)" />
+  <path d="M40 66 L66 84" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.d && <><line x1="200" y1="114" x2="200" y2="90" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="200" y1="54" x2="200" y2="78" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.n && <><path d="M30.2 103.1 A18 18 0 0 1 30.2 136.9" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.QD} x={260} y={56} anchor="middle" /><Sym s={l.QL} x={176} y={166} /><Sym s={l.d} x={208} y={114} /><Sym s={l.n} x={12} y={96} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.pC} x={36} y={66} anchor="end" /><Sym s={l.pT} x={372} y={156} /></g>
+</svg>

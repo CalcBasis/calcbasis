@@ -1,0 +1,22 @@
+---
+/** Control valve between two reducers. Slots: D1, D2, d, p1, p2, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 220" role="img" aria-label="A pipe narrows to a control valve and widens again behind it. The pressure is lower behind the valve.">
+  <Defs />
+  <path d="M30 90 H130 L170 104 H200 V146 H170 L130 160 H30" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M410 90 H310 L270 104 H240 V146 H270 L310 160 H410" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M196 100 L196 150 L244 100 L244 150 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="220" y1="125" x2="220" y2="62" stroke="#14232b" stroke-width="2" />
+  <path d="M196 62 a24 20 0 0 1 48 0 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="40" y1="125" x2="110" y2="125" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="330" y1="125" x2="400" y2="125" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.D1 && <><line x1="120" y1="91" x2="120" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D2 && <><line x1="320" y1="91" x2="320" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="184" y1="105" x2="184" y2="145" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M184 150 V178" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.D1} x={112} y={176} anchor="middle" /><Sym s={l.D2} x={326} y={176} anchor="middle" /><Sym s={l.d} x={184} y={194} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.Q} x={74} y={116} anchor="middle" /><Sym s={l.p1} x={60} y={78} anchor="middle" /><Sym s={l.p2} x={380} y={78} anchor="middle" /></g>
+</svg>

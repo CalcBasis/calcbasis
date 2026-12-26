@@ -1,0 +1,21 @@
+---
+/** Rectangular duct and ring-shaped gap between two pipes. Slots: a, b, Do, Di. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="Left, a rectangular duct in section. Right, the ring between an outer and an inner pipe. The area with flow is shaded.">
+  <Defs />
+  <rect x="40" y="60" width="130" height="84" fill="#d8e8ee" stroke="#14232b" stroke-width="2.6" />
+  <path d="M40 150 V182 M170 150 V182" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="41" y1="174" x2="169" y2="174" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M176 60 H206 M176 144 H206" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="198" y1="61" x2="198" y2="143" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <circle cx="330" cy="102" r="66" fill="#d8e8ee" stroke="#14232b" stroke-width="2.6" />
+  <circle cx="330" cy="102" r="32" fill="#ffffff" stroke="#14232b" stroke-width="2.6" />
+  <path d="M264 108 V204 M396 108 V204" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="265" y1="196" x2="395" y2="196" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="299" y1="102" x2="361" y2="102" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.a} x={105} y={168} anchor="middle" /><Sym s={l.b} x={204} y={108} /><Sym s={l.Do} x={330} y={190} anchor="middle" /><Sym s={l.Di} x={330} y={96} anchor="middle" /></g>
+</svg>

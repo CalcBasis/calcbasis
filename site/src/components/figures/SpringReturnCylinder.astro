@@ -1,0 +1,20 @@
+---
+/** Air cylinder with a return spring. Slots: D, d, p, F1, Fs, s, c. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 455 200" role="img" aria-label="An air cylinder with a spring around the rod that pushes the piston back.">
+  <Defs />
+  <rect x="60" y="48" width="70" height="84" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" /><rect x="150" y="48" width="160" height="84" fill="#eaf3f7" stroke="#14232b" stroke-width="0.1" /><rect x="46" y="39" width="278" height="9" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="46" y="132" width="278" height="9" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="46" y="48" width="14" height="84" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="310" y="48" width="14" height="30" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="310" y="102" width="14" height="30" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="150" y="78" width="260" height="24" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" /><rect x="130" y="49" width="20" height="82" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" /><rect x="70" y="27" width="12" height="21" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><rect x="71" y="42" width="10" height="8" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M150 72 L164.5 54 L179 73 L193.5 54 L208 73 L222.5 54 L237 73 L251.5 54 L266 73 L280.5 54 L295 73" fill="none" stroke="#14232b" stroke-width="1.8" /><path d="M150 107 L164.5 126 L179 107 L193.5 126 L208 107 L222.5 126 L237 107 L251.5 126 L266 107 L280.5 126 L295 107" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <line x1="94" y1="68" x2="126" y2="68" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="94" y1="112" x2="126" y2="112" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  {l.D && <><path d="M42 48 H18 M42 132 H18" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="26" y1="49" x2="26" y2="131" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="380" y1="79" x2="380" y2="101" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Fs && <><line x1="446" y1="90" x2="414" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.s && <><path d="M130 142 V182 M310 142 V182" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="174" x2="309" y2="174" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.D} x={14} y={94} anchor="middle" /><Sym s={l.d} x={374} y={72} anchor="end" /><Sym s={l.c} x={234} y={158} anchor="middle" /><Sym s={l.s} x={318} y={180} /></g>
+  <g class="sym load halo"><Sym s={l.p} x={80} y={94} /><Sym s={l.Fs} x={430} y={80} anchor="middle" /></g>
+</svg>

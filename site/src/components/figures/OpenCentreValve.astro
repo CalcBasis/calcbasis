@@ -1,0 +1,30 @@
+---
+/** Servo valve whose edges are all a little open in the middle. Slots: U, x, pS, QS, QL. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 445 210" role="img" aria-label="A spool valve in its middle position. Every edge is open by the same small gap, so oil always flows through.">
+  <Defs />
+  <rect x="60" y="50" width="60" height="26" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <path d="M60 50 H200 V76 H60 Z M240 50 H380 V76 H240 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M60 136 H138 V162 H60 Z M166 136 H274 V162 H166 Z M302 136 H380 V162 H302 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="60" y="76" width="320" height="60" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <rect x="170" y="76" width="100" height="60" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="200" y="20" width="40" height="58" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M200 20 V50 M240 20 V50" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <rect x="138" y="134" width="28" height="50" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <rect x="274" y="134" width="28" height="50" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M138 162 V184 M166 162 V184 M274 162 V184 M302 162 V184" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <rect x="40" y="96" width="360" height="20" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <rect x="144" y="77" width="16" height="58" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="280" y="77" width="16" height="58" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <line x1="220" y1="18" x2="220" y2="60" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <path d="M200 84 H180 L163 128 V158" fill="none" stroke="#2f6f8f" stroke-width="1.6" />
+  <path d="M240 84 H260 L277 128 V158" fill="none" stroke="#2f6f8f" stroke-width="1.6" />
+  {l.U && <><path d="M138 188 V206 M144 140 V206" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="120" y1="200" x2="137" y2="200" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="162" y1="200" x2="145" y2="200" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.x && <><line x1="404" y1="84" x2="436" y2="84" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.QS} x={192} y={36} anchor="end" /><Sym s={l.U} x={168} y={206} /><Sym s={l.x} x={414} y={76} /></g>
+  <g class="sym load halo"><Sym s={l.pS} x={246} y={34} /></g>
+</svg>

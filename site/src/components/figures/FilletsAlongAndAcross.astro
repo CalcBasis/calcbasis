@@ -1,0 +1,19 @@
+---
+/** Lap joint with welds along and across the force. Slots: P, Rl, Rt. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A narrow plate on a wide one from above, welded along both sides and across its end, and pulled to the right.">
+  <Defs />
+  <rect x="30" y="40" width="250" height="140" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="120" y="70" width="250" height="80" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="120" y="60" width="160" height="10" fill="#f3c9b8" stroke="#b93a0a" stroke-width="1.4" />
+  <rect x="120" y="150" width="160" height="10" fill="#f3c9b8" stroke="#b93a0a" stroke-width="1.4" />
+  <rect x="110" y="60" width="10" height="100" fill="#a9c8d8" stroke="#14232b" stroke-width="1.4" />
+  <line x1="374" y1="110" x2="430" y2="110" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M200 166 V204 M108 110 H76" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <g class="sym halo"><Sym s={l.Rl} x={200} y={220} anchor="middle" /><Sym s={l.Rt} x={70} y={116} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={402} y={98} anchor="middle" /></g>
+</svg>

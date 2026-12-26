@@ -1,0 +1,26 @@
+---
+/** Butt joint with offset plates and butt joint with an angle. Slots: t, e, al, l, s, y. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 445 220" role="img" aria-label="Left, two plates welded with their middles offset. Right, two plates that meet at a small angle.">
+  <Defs />
+  <rect x="24" y="70" width="84" height="26" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="122" y="86" width="84" height="26" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M108 70 L122 86 V112 L108 96 Z" fill="#5f6f76" stroke="#14232b" stroke-width="1.8" />
+  <path d="M14 83 H150 M80 99 H216" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.e && <><line x1="142" y1="58" x2="142" y2="82" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="142" y1="124" x2="142" y2="100" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="60" y1="46" x2="60" y2="69" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="60" y1="120" x2="60" y2="97" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <line x1="208" y1="99" x2="236" y2="99" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M258 124 L342 92 L342 118 L266 147 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M352 92 L436 124 L428 147 L352 118 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M342 92 L352 92 L352 118 L342 118 Z" fill="#5f6f76" stroke="#14232b" stroke-width="1.5" />
+  <path d="M347 105 L262 72" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  {l.al && <><path d="M281.6 79.9 A70 70 0 0 0 281.6 130.1" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M347 122 V180 M430 150 V180" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="348" y1="172" x2="429" y2="172" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.e} x={150} y={62} /><Sym s={l.t} x={68} y={58} /><Sym s={l.al} x={268} y={108} anchor="end" /><Sym s={l.l} x={388} y={166} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.s} x={222} y={88} anchor="middle" /></g>
+  <g class="note"><text x="114" y="160" text-anchor="middle">offset</text><text x="347" y="206" text-anchor="middle">angle</text></g>
+</svg>

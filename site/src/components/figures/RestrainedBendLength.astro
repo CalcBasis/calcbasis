@@ -1,0 +1,25 @@
+---
+/** Buried pipe bend whose joints next to it are held together. Slots: L, th, F, f, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A pipe bend from above. The joints on both sides are locked over a length, and the friction of the soil holds the pipe.">
+  <Defs />
+  <path d="M30 190 H240 L360 70" fill="none" stroke="#14232b" stroke-width="30" />
+  <path d="M30 190 H240 L360 70" fill="none" stroke="#ffffff" stroke-width="26.5" />
+  <path d="M100 190 H240 L330 100" fill="none" stroke="#d8e8ee" stroke-width="26.5" />
+  <path d="M100 172 V208" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M170 172 V208" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M272 131 L299 158 M317 87 L344 114" fill="none" stroke="#14232b" stroke-width="4" />
+  <line x1="246" y1="212" x2="264" y2="254" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="150" y1="222" x2="120" y2="222" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="200" y1="222" x2="170" y2="222" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  {l.f && <></>}
+  {l.L && <><path d="M100 168 V130 M240 170 V130" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="101" y1="138" x2="239" y2="138" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M240 190 H350" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.th && <><path d="M310 190 A70 70 0 0 0 289.5 140.5" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.f} x={160} y={246} anchor="middle" /><Sym s={l.L} x={170} y={132} anchor="middle" /><Sym s={l.th} x={316} y={170} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={272} y={254} /></g>
+</svg>

@@ -1,0 +1,22 @@
+---
+/** Compressed air or vacuum line with an elbow, a tee and a bend. Slots: d, L, p1, p2, Q, k1, k2, k3, dp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 220" role="img" aria-label="An air line with bends and a tee, and the flow through it.">
+  <Defs />
+  <path d="M30 150 H170 Q190 150 190 130 V80 Q190 60 210 60 H410" fill="none" stroke="#14232b" stroke-width="24" />
+  <path d="M29 150 H170 Q190 150 190 130 V80 Q190 60 210 60 H411" fill="none" stroke="#eaf3f7" stroke-width="20.5" />
+  <rect x="298" y="72" width="22" height="40" fill="#eaf3f7" stroke="#14232b" stroke-width="0.1" /><path d="M298 71.5 V112 M320 71.5 V112" fill="none" stroke="#14232b" stroke-width="1.9" />
+  <path d="M299 71 H319" fill="none" stroke="#eaf3f7" stroke-width="3" />
+  <line x1="40" y1="150" x2="90" y2="150" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="350" y1="60" x2="396" y2="60" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.d && <><line x1="140" y1="140" x2="140" y2="160" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M30 168 V210 M410 78 V210" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="31" y1="202" x2="409" y2="202" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.k1 && <><path d="M196 146 L226 162" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.k3 && <><path d="M324 90 L344 100" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={64} y={130} anchor="middle" /><Sym s={l.d} x={146} y={156} /><Sym s={l.L} x={300} y={196} anchor="middle" /><Sym s={l.k1} x={230} y={170} /><Sym s={l.k3} x={348} y={108} /></g>
+  <g class="sym load halo"><Sym s={l.p1} x={22} y={130} /><Sym s={l.p2} x={400} y={40} anchor="middle" /><Sym s={l.dp} x={270} y={40} anchor="middle" /></g>
+</svg>

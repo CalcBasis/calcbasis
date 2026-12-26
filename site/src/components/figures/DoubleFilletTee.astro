@@ -1,0 +1,21 @@
+---
+/** Plate welded to another one by two fillet welds. Slots: t, z, a, F, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="An upright plate on a level one with a fillet weld on each side, in section. The upright plate is pulled.">
+  <Defs />
+  <rect x="70" y="170" width="300" height="34" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="200" y="56" width="40" height="114" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M200 126 L200 170 L156 170 Z" fill="#f6dfd5" stroke="#14232b" stroke-width="1.8" />
+  <path d="M240 126 L240 170 L284 170 Z" fill="#f6dfd5" stroke="#14232b" stroke-width="1.8" />
+  <line x1="220" y1="52" x2="220" y2="8" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.t && <><line x1="170" y1="80" x2="199" y2="80" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="270" y1="80" x2="241" y2="80" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.z && <><path d="M194 126 H112 M150 170 H112" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="120" y1="127" x2="120" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.a && <><path d="M240 170 L262 148" fill="none" stroke="#b93a0a" stroke-width="2" /><path d="M264 146 L304 118" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.p && <></>}
+  <g class="sym halo"><Sym s={l.t} x={276} y={85} /><Sym s={l.z} x={114} y={153} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={230} y={28} /><Sym s={l.a} x={308} y={120} /></g>
+</svg>

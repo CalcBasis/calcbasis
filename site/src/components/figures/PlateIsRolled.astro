@@ -1,0 +1,21 @@
+---
+/** Plate rolled to a cylinder. Slots: t, Rf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 220" role="img" aria-label="A flat plate that is bent to a radius. The outer face gets longer, the inner one shorter.">
+  <Defs />
+  <rect x="30" y="160" width="110" height="20" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="150" y1="170" x2="196" y2="170" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.t && <><line x1="60" y1="136" x2="60" y2="159" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="60" y1="204" x2="60" y2="181" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M238 176 A100 100 0 0 1 402 176" fill="none" stroke="#14232b" stroke-width="22" />
+  <path d="M238 176 A100 100 0 0 1 402 176" fill="none" stroke="#dfe5e7" stroke-width="18.5" />
+  <path d="M230 170 A109 109 0 0 1 410 170" fill="none" stroke="#b93a0a" stroke-width="2.4" />
+  <path d="M246 182 A90 90 0 0 1 394 182" fill="none" stroke="#2f6f8f" stroke-width="2.4" />
+  <circle cx="320" cy="206" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.Rf && <><line x1="320" y1="204" x2="362" y2="142" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.t} x={68} y={150} /><Sym s={l.Rf} x={350} y={186} /></g>
+  <g class="note"><text x="320" y="112" text-anchor="middle">gets longer</text></g>
+</svg>

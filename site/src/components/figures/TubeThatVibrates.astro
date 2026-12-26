@@ -1,0 +1,26 @@
+---
+/** Tube that swings between two supports in a cross flow. Slots: L, y, V, d, F, f1, tb. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A tube between two baffle plates with a flow from below. Dashed lines show how far it swings.">
+  <Defs />
+  <rect x="80" y="60" width="10" height="120" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <rect x="350" y="60" width="10" height="120" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <path d="M30 120 H410" fill="none" stroke="#14232b" stroke-width="17" />
+  <path d="M30 120 H410" fill="none" stroke="#a9c8d8" stroke-width="13.5" />
+  <path d="M90 120 Q220 68 350 120 M90 120 Q220 172 350 120" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="7 5" />
+  <line x1="150" y1="222" x2="150" y2="182" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="220" y1="222" x2="220" y2="182" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="290" y1="222" x2="290" y2="182" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  {l.y && <></>}
+  {l.L && <><path d="M85 56 V20 M355 56 V20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="86" y1="28" x2="354" y2="28" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.F && <><line x1="410" y1="120" x2="440" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="30" y1="120" x2="0" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.d && <><line x1="120" y1="88" x2="120" y2="110" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="120" y1="152" x2="120" y2="130" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tb && <><line x1="56" y1="72" x2="79" y2="72" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="114" y1="72" x2="91" y2="72" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.y && <><path d="M220 146 L240 164" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.V} x={300} y={212} /><Sym s={l.L} x={220} y={46} anchor="middle" /><Sym s={l.d} x={127} y={104} /><Sym s={l.tb} x={50} y={76} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={424} y={108} anchor="middle" /><Sym s={l.f1} x={220} y={86} anchor="middle" /><Sym s={l.y} x={244} y={176} /></g>
+</svg>

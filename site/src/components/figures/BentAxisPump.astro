@@ -1,0 +1,23 @@
+---
+/** Axial piston pump with a bent axis. Slots: d, Df, be, h, n. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A drive shaft with a flange. Piston rods join it to a cylinder block whose axis is bent away from the shaft.">
+  <Defs />
+  <g transform="rotate(-24 152 150)"><rect x="232" y="84" width="130" height="132" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="233" y="98" width="129" height="28" fill="#f6d9c9" stroke="#14232b" stroke-width="1.5" /><rect x="296" y="99" width="24" height="26" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" /><rect x="233" y="174" width="129" height="28" fill="#d6e6ef" stroke="#14232b" stroke-width="1.5" /><rect x="252" y="175" width="24" height="26" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" /><path d="M152 150 H400" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" /></g>
+  <path d="M152 95 L269.9 55.9" fill="none" stroke="#14232b" stroke-width="9" /><path d="M152 95 L269.9 55.9" fill="none" stroke="#c6d0d4" stroke-width="6" />
+  <path d="M152 205 L260.6 143.2" fill="none" stroke="#14232b" stroke-width="9" /><path d="M152 205 L260.6 143.2" fill="none" stroke="#c6d0d4" stroke-width="6" />
+  <rect x="20" y="138" width="110" height="24" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="130" y="70" width="22" height="160" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="152" cy="95" r="7" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="152" cy="205" r="7" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <path d="M10 150 H330" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.be && <><path d="M272 150 A120 120 0 0 0 261.6 101.2" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Df && <><path d="M126 95 H92 M126 205 H92" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="100" y1="96" x2="100" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.n && <><path d="M39 130.9 A22 22 0 0 1 39 169.1" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="293.5" y1="30.1" x2="304.8" y2="55.7" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.be} x={278} y={134} /><Sym s={l.Df} x={94} y={118} anchor="end" /><Sym s={l.n} x={56} y={130} /><Sym s={l.d} x={310.7} y={44.3} /></g>
+</svg>

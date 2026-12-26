@@ -1,0 +1,18 @@
+---
+/** Wavy fin sheet between two flat plates, seen along the flow. Slots: p, b, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 220" role="img" aria-label="A folded sheet between two flat plates forms many narrow channels.">
+  <Defs />
+  <rect x="40" y="40" width="340" height="10" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="40" y="150" width="340" height="10" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <path d="M50 147 V53 H100 V147 H150 V53 H200 V147 H250 V53 H300 V147 H350 V53 H372" fill="none" stroke="#14232b" stroke-width="6" />
+  <path d="M50 147 V53 H100 V147 H150 V53 H200 V147 H250 V53 H300 V147 H350 V53 H372" fill="none" stroke="#a9c8d8" stroke-width="3.4" />
+  {l.p && <><path d="M100 164 V202 M150 164 V202" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="101" y1="194" x2="149" y2="194" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M384 50 H412 M384 150 H412" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="404" y1="51" x2="404" y2="149" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="224" y1="100" x2="246" y2="100" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="276" y1="100" x2="254" y2="100" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.p} x={158} y={200} /><Sym s={l.b} x={398} y={108} anchor="end" /><Sym s={l.t} x={282} y={105} /></g>
+</svg>

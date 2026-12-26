@@ -1,0 +1,19 @@
+---
+/** Expansion joint between two anchors with the forces on them. Slots: dm, p, x, F, Ae. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 230" role="img" aria-label="A pipe with a bellows. Pressure inside tries to pull the bellows apart and pushes on the anchors at both ends.">
+  <Defs />
+  <path d="M60 86 H170 q5 -26 10 0 q5 -26 10 0 q5 -26 10 0 q5 -26 10 0 q5 -26 10 0 H340 M60 150 H170 q5 26 10 0 q5 26 10 0 q5 26 10 0 q5 26 10 0 q5 26 10 0 H340" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <rect x="48" y="70" width="12" height="96" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <rect x="340" y="70" width="12" height="96" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <line x1="130" y1="118" x2="68" y2="118" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="270" y1="118" x2="332" y2="118" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.dm && <><line x1="236" y1="81" x2="236" y2="155" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M220 80 H242 M220 156 H242" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.x && <><path d="M170 170 V206 M220 170 V206" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="171" y1="198" x2="219" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.dm} x={242} y={146} /><Sym s={l.x} x={195} y={192} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={300} y={108} anchor="middle" /><Sym s={l.p} x={195} y={123} anchor="middle" /></g>
+</svg>

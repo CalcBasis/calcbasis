@@ -1,0 +1,26 @@
+---
+/** Tall column in the wind. Slots: b, l, ls, q, F, z, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="A tall round column on the ground. The wind gets faster with the height and pushes at one marked section.">
+  <Defs />
+  <rect x="210" y="24" width="44" height="236" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M40 260 H420" fill="none" stroke="#14232b" stroke-width="2" /><rect x="40" y="260" width="380" height="8" fill="url(#hatch)" />
+  <rect x="210" y="90" width="44" height="60" fill="#f3c9b8" stroke="#14232b" stroke-width="1.6" />
+  <line x1="60" y1="40" x2="164" y2="40" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="60" y1="80" x2="158" y2="80" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="60" y1="120" x2="150" y2="120" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="60" y1="160" x2="140" y2="160" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="60" y1="200" x2="126" y2="200" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="60" y1="236" x2="104" y2="236" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  {l.F && <><line x1="258" y1="120" x2="300" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.b && <><line x1="182" y1="14" x2="209" y2="14" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="282" y1="14" x2="255" y2="14" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><path d="M210 20 V8 M254 20 V8" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.l && <><path d="M258 24 H392" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="384" y1="25" x2="384" y2="259" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ls && <><path d="M258 90 H352 M258 150 H352" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="344" y1="91" x2="344" y2="149" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.z && <><path d="M206 120 H28" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="36" y1="121" x2="36" y2="259" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.V} x={100} y={30} anchor="middle" /><Sym s={l.b} x={288} y={20} /><Sym s={l.l} x={390} y={190} /><Sym s={l.ls} x={352} y={140} /><Sym s={l.z} x={30} y={196} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.q} x={188} y={110} anchor="middle" /><Sym s={l.F} x={305} y={126} /></g>
+</svg>

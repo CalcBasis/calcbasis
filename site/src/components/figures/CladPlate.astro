@@ -1,0 +1,20 @@
+---
+/** Steel plate with a thin layer of another metal on it, warm. Slots: tc, tb, sc, sb. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 210" role="img" aria-label="A thick base plate with a thin layer on top. Arrows in the layer point inwards, arrows in the base point outwards.">
+  <Defs />
+  <rect x="80" y="50" width="270" height="24" fill="#f3c9b8" stroke="#14232b" stroke-width="1.8" />
+  <rect x="80" y="74" width="270" height="80" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <line x1="34" y1="62" x2="76" y2="62" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="396" y1="62" x2="354" y2="62" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="76" y1="114" x2="34" y2="114" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="354" y1="114" x2="396" y2="114" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.tc && <><line x1="200" y1="26" x2="200" y2="49" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><path d="" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.tb && <><line x1="215" y1="75" x2="215" y2="153" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.tc} x={208} y={40} /><Sym s={l.tb} x={222} y={120} /></g>
+  <g class="sym load halo"><Sym s={l.sc} x={50} y={46} anchor="middle" /><Sym s={l.sb} x={56} y={98} anchor="middle" /></g>
+</svg>

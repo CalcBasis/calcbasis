@@ -1,0 +1,29 @@
+---
+/** Stirred vessel with a jacket and a coil. Slots: Da, DT, n, h, Dc, dc, Dj, Hj, din, Dt. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 310" role="img" aria-label="A vessel with a stirrer on a shaft. Heat comes from a jacket around it or from a coil inside.">
+  <Defs />
+  {l.Dj && <><path d="M112 96 V206 Q112 262 220 262 Q328 262 328 206 V96" fill="#f6dfd5" stroke="#14232b" stroke-width="1.8" /></>}
+  <path d="M130 40 V200 Q130 246 220 246 Q310 246 310 200 V40" fill="#ffffff" stroke="#14232b" stroke-width="2.4" />
+  <path d="M131 80 H309 V200 Q309 245 220 245 Q131 245 131 200 Z" fill="#d8e8ee" stroke="none" stroke-width="0" />
+  <path d="M130 80 H310" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.Dc && <><circle cx="152" cy="106" r="7" fill="#f2c9b8" stroke="#14232b" stroke-width="1.4" /><circle cx="152" cy="126" r="7" fill="#f2c9b8" stroke="#14232b" stroke-width="1.4" /><circle cx="152" cy="146" r="7" fill="#f2c9b8" stroke="#14232b" stroke-width="1.4" /><circle cx="152" cy="166" r="7" fill="#f2c9b8" stroke="#14232b" stroke-width="1.4" /><circle cx="152" cy="186" r="7" fill="#f2c9b8" stroke="#14232b" stroke-width="1.4" /><circle cx="288" cy="106" r="7" fill="#f2c9b8" stroke="#14232b" stroke-width="1.4" /><circle cx="288" cy="126" r="7" fill="#f2c9b8" stroke="#14232b" stroke-width="1.4" /><circle cx="288" cy="146" r="7" fill="#f2c9b8" stroke="#14232b" stroke-width="1.4" /><circle cx="288" cy="166" r="7" fill="#f2c9b8" stroke="#14232b" stroke-width="1.4" /><circle cx="288" cy="186" r="7" fill="#f2c9b8" stroke="#14232b" stroke-width="1.4" /></>}
+  <line x1="220" y1="18" x2="220" y2="206" stroke="#14232b" stroke-width="4" />
+  <rect x="184" y="200" width="72" height="12" fill="#5f6f76" stroke="#14232b" stroke-width="1.4" />
+  {l.n && <><path d="M202 34 A18 6 0 1 0 238 34" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.Da && <><path d="M184 196 V176 M256 196 V176" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="185" y1="182" x2="255" y2="182" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.DT && <><path d="M130 36 V8 M310 36 V8" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="14" x2="309" y2="14" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Dt && <><path d="M130 36 V8 M310 36 V8" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="14" x2="309" y2="14" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Dj && <><path d="M112 266 V302 M328 266 V302" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="113" y1="294" x2="327" y2="294" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Hj && <><path d="M332 96 H376 M250 262 H376" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="368" y1="97" x2="368" y2="261" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.din && <><rect x="76" y="224" width="40" height="14" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><line x1="40" y1="231" x2="72" y2="231" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M76 220 V220" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="88" y1="200" x2="88" y2="223" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="88" y1="262" x2="88" y2="239" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Dc && <><path d="M152 196 V284 M288 196 V284" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="153" y1="276" x2="287" y2="276" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dc && <><path d="M295 126 L346 112" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.h && <><line x1="108" y1="150" x2="128" y2="150" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="332" y1="150" x2="312" y2="150" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.n} x={246} y={32} /><Sym s={l.Da} x={226} y={176} /><Sym s={l.DT} x={318} y={20} /><Sym s={l.Dt} x={318} y={20} /><Sym s={l.Dj} x={336} y={300} /><Sym s={l.Hj} x={374} y={184} /><Sym s={l.din} x={82} y={204} anchor="end" /><Sym s={l.Dc} x={296} y={284} /><Sym s={l.dc} x={350} y={116} /></g>
+  <g class="sym load halo"><Sym s={l.h} x={100} y={155} anchor="end" /></g>
+</svg>

@@ -1,0 +1,24 @@
+---
+/** Metering notches on the edge of a spool. Slots: x, be, th, b, h, R. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 445 240" role="img" aria-label="The edge of a spool with small notches, from above and from the side, cut as a V and as a U.">
+  <Defs />
+  <path d="M20 30 H200 V60 L150 78 L200 96 V126 H20 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M176 20 V136" fill="none" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" />
+  <path d="M150 78 H214" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  {l.be && <><path d="M206.5 57.7 A60 60 0 0 1 206.5 98.3" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" marker-start="url(#ah)" /></>}
+  {l.x && <><path d="M150 82 V160 M176 130 V160" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="151" y1="152" x2="175" y2="152" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M20 176 H150 L200 196 V230 H20 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  {l.th && <><path d="M150 176 H214" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" /><path d="M206 176 A56 56 0 0 1 202 196.8" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M250 30 H420 V58 H370 A20 20 0 0 0 370 98 H420 V126 H250 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M396 20 V136" fill="none" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" />
+  {l.b && <><path d="M424 58 H440 M424 98 H440" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="434" y1="59" x2="434" y2="97" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M250 176 H350 V200 H420 V230 H250 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  {l.h && <><path d="M346 176 H424" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" /><line x1="410" y1="177" x2="410" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.be} x={218} y={70} /><Sym s={l.x} x={184} y={158} /><Sym s={l.th} x={212} y={194} /><Sym s={l.b} x={430} y={84} anchor="end" /><Sym s={l.h} x={404} y={194} anchor="end" /></g>
+  <g class="note"><text x="70" y="82" text-anchor="middle">V notch</text><text x="290" y="82" text-anchor="middle">U notch</text></g>
+</svg>

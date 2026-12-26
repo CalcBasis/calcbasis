@@ -1,0 +1,23 @@
+---
+/** Thickness of a tubesheet made up of its parts. Slots: d, de, Cs, Ct, dn. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A cut through a tubesheet with its corrosion allowances on both faces and one tube in its hole.">
+  <Defs />
+  <rect x="150" y="40" width="120" height="140" fill="url(#hatch)" stroke="#14232b" stroke-width="2" />
+  <rect x="150" y="40" width="16" height="140" fill="#f3c9b8" stroke="#14232b" stroke-width="1" />
+  <rect x="254" y="40" width="16" height="140" fill="#f3c9b8" stroke="#14232b" stroke-width="1" />
+  <rect x="150" y="94" width="230" height="34" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="150" y="101" width="230" height="20" fill="#ffffff" stroke="#14232b" stroke-width="1.4" />
+  <rect x="150" y="40" width="120" height="140" fill="none" stroke="#14232b" stroke-width="2" />
+  {l.d && <><path d="M384 94 H412 M384 128 H412" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="404" y1="95" x2="404" y2="127" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Ct && <><path d="M166 36 V20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="126" y1="28" x2="149" y2="28" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="190" y1="28" x2="167" y2="28" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><path d="M150 36 V20" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.Cs && <><path d="M254 36 V20 M270 36 V20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="230" y1="28" x2="253" y2="28" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="294" y1="28" x2="271" y2="28" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.de && <><path d="M166 184 V206 M254 184 V206" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="167" y1="198" x2="253" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dn && <><path d="M150 184 V234 M270 184 V234" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="151" y1="226" x2="269" y2="226" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={410} y={116} /><Sym s={l.Ct} x={120} y={34} anchor="end" /><Sym s={l.Cs} x={300} y={34} /><Sym s={l.de} x={210} y={192} anchor="middle" /><Sym s={l.dn} x={210} y={220} anchor="middle" /></g>
+  <g class="note"><text x="90" y="170" text-anchor="middle">tube side</text><text x="330" y="170" text-anchor="middle">shell side</text></g>
+</svg>

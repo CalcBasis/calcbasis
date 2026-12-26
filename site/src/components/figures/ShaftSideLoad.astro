@@ -1,0 +1,33 @@
+---
+/** Gear or pulley on a pump shaft. Slots: d, L, Ft, Fr, T, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A gear on the end of a pump shaft. The force of the teeth bends the shaft at the flange.">
+  <Defs />
+  <rect x="40" y="50" width="110" height="120" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="150" y="34" width="16" height="152" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="166" y="98" width="150" height="24" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="250" y="50" width="40" height="120" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M250 60 H290" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M250 70 H290" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M250 80 H290" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M250 90 H290" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M250 100 H290" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M250 110 H290" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M250 120 H290" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M250 130 H290" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M250 140 H290" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M250 150 H290" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M250 160 H290" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M130 110 H350" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <line x1="270" y1="6" x2="270" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.L && <><path d="M166 126 V214 M270 174 V214" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="167" y1="206" x2="269" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M294 56 H350 M294 164 H350" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="342" y1="57" x2="342" y2="163" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.T && <><path d="M386 86 A14 26 0 1 1 384 134" fill="none" stroke="#b93a0a" stroke-width="2.4" marker-end="url(#af)" /></>}
+  {l.M && <></>}
+  <g class="sym halo"><Sym s={l.L} x={218} y={200} anchor="middle" /><Sym s={l.d} x={348} y={100} /></g>
+  <g class="sym load halo"><Sym s={l.Fr} x={278} y={26} /><Sym s={l.T} x={408} y={116} /></g>
+</svg>

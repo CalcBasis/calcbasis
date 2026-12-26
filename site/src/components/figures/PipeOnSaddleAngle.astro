@@ -1,0 +1,22 @@
+---
+/** Pipe on a saddle. Slots: D, t, be, L, fa, fr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="A pipe in a curved saddle, in section. Two lines from the centre mark the angle of the saddle. Right, the pipe on two saddles.">
+  <Defs />
+  <circle cx="130" cy="110" r="74" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="130" cy="110" r="65" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <path d="M54 230 V146 L66 147 A74 74 0 0 0 194 147 L206 146 V230 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M130 110 L62 149 M130 110 L198 149" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <path d="M101.2 128 A34 34 0 0 0 158.2 129" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" marker-start="url(#ah)" />
+  {l.D && <><path d="M56 104 V16 M204 104 V16" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="57" y1="24" x2="203" y2="24" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="228" y1="62" x2="196" y2="74" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <rect x="270" y="96" width="160" height="30" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="284" y="126" width="16" height="40" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <rect x="400" y="126" width="16" height="40" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  {l.L && <><path d="M292 170 V206 M408 170 V206" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="293" y1="198" x2="407" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.be} x={130} y={164} anchor="middle" /><Sym s={l.D} x={130} y={20} anchor="middle" /><Sym s={l.t} x={232} y={64} /><Sym s={l.L} x={350} y={192} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,23 @@
+---
+/** Bolt head pulled through a plate. Slots: F, t, dm. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 230" role="img" aria-label="A bolt with its head on a plate, in section. The bolt is pulled downwards and dashed lines show the ring of plate that the head pushes out.">
+  <Defs />
+  <rect x="60" y="86" width="130" height="34" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="230" y="86" width="130" height="34" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="196" y="86" width="28" height="124" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <rect x="174" y="54" width="72" height="32" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M210 40 V222" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <path d="M174 86 V120" fill="none" stroke="#b93a0a" stroke-width="2.4" stroke-dasharray="6 4" />
+  <path d="M246 86 V120" fill="none" stroke="#b93a0a" stroke-width="2.4" stroke-dasharray="6 4" />
+  <line x1="262" y1="150" x2="262" y2="204" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.dm && <><path d="M174 50 V20 M246 50 V20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="175" y1="28" x2="245" y2="28" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M364 86 H398 M364 120 H398" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="390" y1="87" x2="390" y2="119" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.dm} x={254} y={33} /><Sym s={l.t} x={396} y={108} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={270} y={186} /></g>
+</svg>

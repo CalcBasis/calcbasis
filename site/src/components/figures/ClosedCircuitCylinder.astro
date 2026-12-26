@@ -1,0 +1,28 @@
+---
+/** Pump that drives a single-rod cylinder in a closed circuit. Slots: D, d, v, F, p1, p2, Q, QK, pL. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="A pump joined to both sides of a cylinder. A charge line takes up or gives the difference of the flows.">
+  <Defs />
+  <rect x="90" y="42" width="100" height="76" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" /><rect x="210" y="42" width="120" height="76" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" /><rect x="76" y="33" width="268" height="9" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="76" y="118" width="268" height="9" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="76" y="42" width="14" height="76" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="330" y="42" width="14" height="24" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="330" y="94" width="14" height="24" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="210" y="66" width="210" height="28" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" /><rect x="190" y="43" width="20" height="74" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" />
+  <path d="M100 128 V200 H192 M320 128 V200 H228" fill="none" stroke="#14232b" stroke-width="2.4" />
+  <circle cx="210" cy="200" r="18" fill="#ffffff" stroke="#14232b" stroke-width="1.9" />
+  <path d="M194 200 L204 193 L204 207 Z" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M226 200 L216 193 L216 207 Z" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <line x1="100" y1="196" x2="100" y2="146" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="320" y1="146" x2="320" y2="190" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <path d="M320 200 V240 H386" fill="none" stroke="#14232b" stroke-width="2" />
+  <line x1="376" y1="240" x2="336" y2="240" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <circle cx="400" cy="240" r="14" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M386 240 L394 234 L394 246 Z" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.pL && <></>}
+  {l.D && <><line x1="112" y1="43" x2="112" y2="117" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="300" y1="67" x2="300" y2="93" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.v && <><line x1="360" y1="42" x2="400" y2="42" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.F && <><line x1="456" y1="80" x2="424" y2="80" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={110} y={176} /><Sym s={l.QK} x={346} y={228} /><Sym s={l.D} x={118} y={70} /><Sym s={l.d} x={306} y={86} /><Sym s={l.v} x={408} y={48} /></g>
+  <g class="sym load halo"><Sym s={l.p1} x={150} y={86} anchor="middle" /><Sym s={l.p2} x={270} y={62} anchor="middle" /><Sym s={l.pL} x={334} y={268} anchor="middle" /><Sym s={l.F} x={440} y={72} anchor="middle" /></g>
+</svg>

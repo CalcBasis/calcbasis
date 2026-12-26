@@ -1,0 +1,24 @@
+---
+/** Cylinder pressed from outside or along its axis. Slots: Do, L, t, p, s, R. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 445 250" role="img" aria-label="A cylinder between two stiff ends with its load, and beside it the shape in which it buckles.">
+  <Defs />
+  <rect x="60" y="60" width="230" height="100" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="50" y="50" width="10" height="120" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="290" y="50" width="10" height="120" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <path d="M40 110 H310" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.p && <><line x1="90" y1="24" x2="90" y2="56" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="130" y1="24" x2="130" y2="56" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="175" y1="24" x2="175" y2="56" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="220" y1="24" x2="220" y2="56" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="260" y1="24" x2="260" y2="56" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="90" y1="196" x2="90" y2="164" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="130" y1="196" x2="130" y2="164" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="175" y1="196" x2="175" y2="164" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="220" y1="196" x2="220" y2="164" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="260" y1="196" x2="260" y2="164" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /></>}
+  {l.s && <><line x1="6" y1="74" x2="46" y2="74" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="6" y1="110" x2="46" y2="110" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="6" y1="146" x2="46" y2="146" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="344" y1="74" x2="304" y2="74" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="344" y1="110" x2="304" y2="110" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="344" y1="146" x2="304" y2="146" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /></>}
+  {l.L && <><path d="M60 174 V236 M290 174 V236" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="61" y1="228" x2="289" y2="228" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Do && <><line x1="110" y1="61" x2="110" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.R && <><line x1="240" y1="110" x2="240" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><path d="M152 160 V190" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.p && <><path d="M392 74 C410 60 426 74 420 92 C416 104 428 116 420 130 C410 150 394 140 386 132 C376 124 362 140 350 128 C340 116 352 104 350 92 C346 74 364 66 374 76 C380 82 386 80 392 74 Z" fill="#f6dfd5" stroke="#b93a0a" stroke-width="2.2" /><circle cx="385" cy="106" r="36" fill="none" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 3" /></>}
+  {l.s && <><path d="M366 62 Q380 76 366 90 Q352 104 366 118 Q380 132 366 146 M422 62 Q408 76 422 90 Q436 104 422 118 Q408 132 422 146" fill="none" stroke="#b93a0a" stroke-width="2.2" /></>}
+  <g class="sym halo"><Sym s={l.L} x={175} y={222} anchor="middle" /><Sym s={l.Do} x={116} y={102} /><Sym s={l.R} x={246} y={140} /><Sym s={l.t} x={157} y={186} /></g>
+  <g class="sym load halo"><Sym s={l.p} x={186} y={40} /><Sym s={l.s} x={26} y={60} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,29 @@
+---
+/** Cylinder that swings an arm around a pivot. Slots: a, c, th, h, W, F, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="An arm on a pivot is pushed up by a cylinder that stands on a second pivot.">
+  <Defs />
+  <path d="M70 190 L340 76" fill="none" stroke="#14232b" stroke-width="16" />
+  <path d="M70 190 L340 76" fill="none" stroke="#c6d0d4" stroke-width="12.4" />
+  <circle cx="70" cy="190" r="8" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M190 250 L208 199" fill="none" stroke="#14232b" stroke-width="18" />
+  <path d="M190 250 L208 199" fill="none" stroke="#dfe5e7" stroke-width="14.5" />
+  <path d="M208 199 L236 122" fill="none" stroke="#14232b" stroke-width="7" />
+  <circle cx="190" cy="250" r="7" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="236.5" cy="120" r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M166 257 H214" fill="none" stroke="#14232b" stroke-width="2" /><rect x="166" y="257" width="48" height="8" fill="url(#hatch)" />
+  <path d="M46 198 H94" fill="none" stroke="#14232b" stroke-width="2" /><rect x="46" y="198" width="48" height="8" fill="url(#hatch)" />
+  {l.a && <><path d="M70 190 L190 250" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" /></>}
+  {l.c && <><path d="M64 176 L50 142 M230 106 L216 72" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="52" y1="147" x2="218" y2="77" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.th && <><path d="M120.1 215.1 A56 56 0 0 0 121.6 168.2" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.W && <><line x1="330" y1="84" x2="330" y2="140" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.F && <><line x1="240" y1="110" x2="258" y2="60" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.h && <><path d="M70 190 L197.6 236.1" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="2 3" /></>}
+  {l.L && <><path d="M204 255 L236 267 M250 125 L282 137" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="229" y1="264" x2="275" y2="134" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={122} y={238} anchor="end" /><Sym s={l.c} x={128} y={106} anchor="end" /><Sym s={l.th} x={134} y={192} /><Sym s={l.h} x={166} y={214} /><Sym s={l.L} x={262} y={210} /></g>
+  <g class="sym load halo"><Sym s={l.W} x={338} y={134} /><Sym s={l.F} x={264} y={74} /></g>
+</svg>

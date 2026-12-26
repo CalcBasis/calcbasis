@@ -1,0 +1,23 @@
+---
+/** Rows of holes along a shell. Slots: d, S1, S3, th. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A plate with two rows of holes that are shifted against each other. The axis of the shell runs from left to right.">
+  <Defs />
+  <rect x="30" y="30" width="380" height="160" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="80" cy="75" r="16" fill="#ffffff" stroke="#14232b" stroke-width="1.7" />
+  <circle cx="190" cy="75" r="16" fill="#ffffff" stroke="#14232b" stroke-width="1.7" />
+  <circle cx="300" cy="75" r="16" fill="#ffffff" stroke="#14232b" stroke-width="1.7" />
+  <circle cx="135" cy="145" r="16" fill="#ffffff" stroke="#14232b" stroke-width="1.7" />
+  <circle cx="245" cy="145" r="16" fill="#ffffff" stroke="#14232b" stroke-width="1.7" />
+  <circle cx="355" cy="145" r="16" fill="#ffffff" stroke="#14232b" stroke-width="1.7" />
+  <path d="M20 110 H430" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.S1 && <><path d="M80 55 V14 M190 55 V14" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="81" y1="22" x2="189" y2="22" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.S3 && <><line x1="190" y1="75" x2="245" y2="145" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.th && <><path d="M210 75 H262" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" /><path d="M252 75 A62 62 0 0 1 228.3 123.7" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M366 157 L392 206" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.S1} x={198} y={27} /><Sym s={l.S3} x={196} y={122} anchor="end" /><Sym s={l.th} x={256} y={104} /><Sym s={l.d} x={398} y={216} /></g>
+</svg>

@@ -1,0 +1,32 @@
+---
+/** Cylinder barrel in section, with its pressure and its growth. Slots: D, t, p, sh, dD, g. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A round barrel cut across with pressure inside. The hoop stress pulls along the wall.">
+  <Defs />
+  <circle cx="130" cy="115" r="96" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="130" cy="115" r="76" fill="#fbeee7" stroke="#14232b" stroke-width="2" />
+  <line x1="167.6" y1="128.7" x2="197.7" y2="139.6" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="150" y1="149.6" x2="166" y2="177.4" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="123.1" y1="154.4" x2="117.5" y2="185.9" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="99.4" y1="140.7" x2="74.8" y2="161.3" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="90" y1="115" x2="58" y2="115" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="99.4" y1="89.3" x2="74.8" y2="68.7" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="123.1" y1="75.6" x2="117.5" y2="44.1" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="150" y1="80.4" x2="166" y2="52.6" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="167.6" y1="101.3" x2="197.7" y2="90.4" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <path d="M302 40 h34 v150 h-34 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M240 115 H420" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <line x1="262" y1="60" x2="299" y2="60" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="262" y1="170" x2="299" y2="170" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  {l.D && <><path d="M54 118 V226 M206 118 V226" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="55" y1="219" x2="205" y2="219" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><path d="M302 186 V222 M336 186 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="303" y1="214" x2="335" y2="214" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.sh && <><line x1="319" y1="38" x2="319" y2="8" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.dD && <><path d="M342 44 V186" fill="none" stroke="#b93a0a" stroke-width="1.4" stroke-dasharray="5 4" /></>}
+  {l.g && <></>}
+  <g class="sym halo"><Sym s={l.D} x={130} y={213} anchor="middle" /><Sym s={l.t} x={344} y={220} /><Sym s={l.dD} x={352} y={96} /></g>
+  <g class="sym load halo"><Sym s={l.p} x={130} y={121} anchor="middle" /><Sym s={l.sh} x={328} y={20} /></g>
+</svg>

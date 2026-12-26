@@ -1,0 +1,24 @@
+---
+/** Short fins that are set off against each other between two plates. Slots: s, h, t, l, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 250" role="img" aria-label="Rows of short upright strips between two plates. Each row is shifted by half a gap against the row before it.">
+  <Defs />
+  <path d="M40 190 L260 190 L400 120 L180 120 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M70 190 L70 110 L112 89 L112 169 Z" fill="#a9c8d8" stroke="#14232b" stroke-width="1.4" />
+  <path d="M130 190 L130 110 L172 89 L172 169 Z" fill="#a9c8d8" stroke="#14232b" stroke-width="1.4" />
+  <path d="M190 190 L190 110 L232 89 L232 169 Z" fill="#a9c8d8" stroke="#14232b" stroke-width="1.4" />
+  <path d="M250 190 L250 110 L292 89 L292 169 Z" fill="#a9c8d8" stroke="#14232b" stroke-width="1.4" />
+  <path d="M142 169 L142 89 L184 68 L184 148 Z" fill="#d5e4ec" stroke="#14232b" stroke-width="1.4" />
+  <path d="M202 169 L202 89 L244 68 L244 148 Z" fill="#d5e4ec" stroke="#14232b" stroke-width="1.4" />
+  <path d="M262 169 L262 89 L304 68 L304 148 Z" fill="#d5e4ec" stroke="#14232b" stroke-width="1.4" />
+  <line x1="60" y1="240" x2="104" y2="218" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" />
+  {l.s && <><path d="M130 194 V232 M190 194 V232" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="224" x2="189" y2="224" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M66 110 H22 M36 190 H22" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="28" y1="111" x2="28" y2="189" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l && <><line x1="252" y1="196" x2="292" y2="176" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><path d="M70 106 L58 72" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.s} x={198} y={232} /><Sym s={l.h} x={20} y={156} anchor="end" /><Sym s={l.l} x={282} y={204} /><Sym s={l.t} x={54} y={66} anchor="middle" /></g>
+</svg>

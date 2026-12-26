@@ -10,7 +10,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
-  | 'i-section' | 'box-section' | 'column-buckling' | 'braced-column' | 'rounded-stress-strain' | 'tube-in-torsion' | 'bolt-holes-along-force' | 'tube-under-point-load' | 'fire-curves' | 'fire-protected-section' | 'hot-bar-elongation' | 'hot-member' | 'hot-composite-beam' | 'hot-steel-factors' | 'fire-room' | 'bowed-beam-column' | 'moment-line-shapes' | 'beam-column-forces' | 'stress-at-a-point' | 'tube-end-moments' | 'thin-web-beam-column' | 'truss-joint-moment' | 'tee-brace-end' | 'notional-loads-frame' | 'pitched-portal-sway' | 'plane-frame-nodes' | 'torsional-brace' | 'bracing-truss-from-above' | 'splice-kink-force' | 'hinge-side-support' | 'sheeting-holds-beam' | 'bracing-panel-forces' | 'girder-pair-buckling' | 'deck-overhang-bracket' | 'girder-pressed-web' | 'flange-size-change' | 'fly-brace' | 'tapered-pressed-member' | 'filled-tube-column' | 'encased-column' | 'column-load-entry' | 'girder-over-pier' | 'girder-stages' | 'curved-stud-girder' | 'deck-cast-stages' | 'deck-bars-over-pier' | 'plate-filled-wall' | 'coupling-beam-walls' | 'coupled-walls' | 'wall-element-forces' | 'missile-on-wall' | 'composite-beam-plates' | 'composite-beam-hogging' | 'composite-floor-width' | 'slab-shear-planes' | 'stud-in-rib' | 'studs-along-beam' | 'stud-row-pitch' | 'composite-force-pair' | 'composite-deck-beam' | 'wet-concrete-beam' | 'deck-slab-section' | 'deck-slab-test' | 'slab-local-load' | 'composite-beam-opening' | 'crane-stepped-column' | 'tie-with-holes' | 'tie-length' | 'part-joined-section' | 'threaded-rod' | 'sagging-rod' | 'tie-plates-member' | 'one-leg-angle-strut' | 'slender-round-column' | 'double-angle-strut' | 'short-pressed-column' | 'twisting-column' | 'effective-h-column' | 'truss-member-lengths' | 'crossed-diagonals' | 'laced-column' | 'laced-column-section' | 'battened-column' | 'lattice-beam-column' | 'leaning-columns' | 'self-loaded-column' | 'mid-braced-column' | 'driven-h-pile' | 'blast-side-column' | 'cable-strand' | 'hanging-cable' | 'stay-cable' | 'channel-section-dims' | 'i-and-channel-dims' | 'angle-section-dims' | 'tee-section-dims' | 'plate-built-section' | 'principal-axes' | 'thin-wall-torsion' | 'warping-shapes' | 'shear-centre-axes' | 'unequal-i-section' | 'cover-plated-i' | 'tapered-i-member' | 'section-kern-force' | 'bar-grating-parts' | 'painted-outline' | 'plate-parts' | 'long-beam-on-soil' | 'simple-beam-results' | 'continuous-beam-results' | 'wheels-on-span' | 'influence-line' | 'stepped-beam' | 'shear-deflection' | 'semi-rigid-beam' | 'arc-beam' | 'beam-collapse' | 'portal-collapse' | 'hinge-segment' | 'beam-seat-plate' | 'sloped-purlin' | 'box-with-overhangs' | 'tub-shear-flow' | 'flange-net-holes' | 'king-post' | 'blast-beam' | 'inclined-blast' | 'beam-chord-rotation' | 'brick-lintel' | 'runway-wheel-forces' | 'runway-girder-section' | 'surge-girder' | 'trolley-on-flange' | 'rail-clips' | 'beam-between-braces' | 'strength-over-length' | 'flange-ripple' | 'weak-axis-bending' | 'tee-in-bending' | 'bar-in-bending' | 'unsymmetrical-bending' | 'moment-quarter-points' | 'section-stress-blocks' | 'moment-with-shear' | 'two-way-bending' | 'web-shear-flow' | 'bottom-flange-support' | 'beam-brace-plan' | 'cantilever-sideways' | 'fork-beam' | 'fork-beam-tapered' | 'haunch-restraint' | 'leg-in-shear' | 'tube-in-shear' | 'i-section-shear-torsion' | 'twisted-beam' | 'flange-into-web' | 'open-stiffener-twist' | 'girder-proportions' | 'girder-cover-plate' | 'tub-stiffened-flange' | 'beam-web-opening' | 'cellular-beam' | 'corrugated-web-girder' | 'tub-pier-diaphragm' | 'tub-distortion' | 'orthotropic-deck-ribs' | 'curved-flange-cutting' | 'growing-crack' | 'blast-door-plate' | 'door-plate-stiffener' | 'fragment-on-plate' | 'gate-skin-plate' | 'wall-panel-pressure' | 'girder-local-load' | 'rail-wheel-local-load' | 'beam-opposed-forces' | 'web-sidesway' | 'beam-end-bearing' | 'flange-pulled' | 'bearing-stiffeners' | 'rigid-end-post' | 'compressed-plate-panel' | 'girder-web-panel' | 'girder-web-tension' | 'girder-web-stiffened' | 'tapered-web-panel' | 'effective-i-section' | 'hybrid-girder' | 'shear-lag-flange' | 'deck-diaphragm' | 'deck-diaphragm-perforated' | 'deck-diaphragm-cellular' | 'deck-diaphragm-fill' | 'deck-cover-plate' | 'double-skin-panel' | 'deck-edge-load' | 'stressed-skin-roof' | 'floor-diaphragm' | 'sheeting-spans' | 'purlin-overlaps' | 'sag-rods' | 'roof-purlin' | 'wall-girt' | 'purlin-under-sheet' | 'purlin-roof-anchor' | 'stud-wall-wind' | 'veneer-stud-wall' | 'box-header' | 'l-header' | 'sheathed-shear-wall' | 'shear-wall-openings' | 'strap-braced-wall' | 'strap-wall-column' | 'strap-end-connection' | 'strap-wall-anchor' | 'joist-floor-comfort' | 'sway-frame-load' | 'bolted-moment-frame' | 'truss-web-eccentric' | 'thin-gusset-plate' | 'coped-heel' | 'effective-lipped-channel' | 'thin-column' | 'thin-beam-sideways' | 'web-crippling' | 'web-crippling-hole' | 'thin-web-shear' | 'sheet-screw' | 'sheet-to-wood' | 'sheet-over-insulation' | 'sheet-bolt-pattern' | 'staggered-tear' | 'arc-spot-weld' | 'deck-side-lap' | 'thin-sheet-welds' | 'bent-corner' | 'flange-curling' | 'thin-tube' | 'stud-in-track' | 'joist-bearing-stiffener' | 'built-up-i' | 'brace-forces' | 'lipped-channel-section' | 'distortional-buckling' | 'thin-section-modes' | 'holed-member-modes' | 'effective-width-inner' | 'effective-width-gradient' | 'effective-width-outer' | 'effective-width-hole' | 'flange-lip-spring' | 'intermediate-stiffener' | 'stiffened-flange' | 'stiffened-lipped-flange' | 'trapezoidal-flange' | 'eyebar' | 'chord-gusset-splice' | 'gusset-shear-plane' | 'elastomeric-bearing' | 'pot-bearing' | 'spherical-bearing' | 'disc-bearing' | 'bearing-anchor-rods' | 'bridge-bolted-joint' | 'flange-web-weld' | 'crack-splice-plates' | 'connection-angle-bend' | 'double-nut-base' | 'lost-column-joint' | 'double-tee-joint' | 'slotted-web-joint' | 'cast-bracket-joint' | 'flange-holes-hinge' | 'semi-rigid-joint' | 'flange-angle-joint' | 'hole-fatigue' | 'gusset-fold' | 'strut-splice' | 'beam-splice' | 'column-splice-storey' | 'partial-weld-splice' | 'seated-beam' | 'base-shear' | 'shear-lug' | 'base-rotation' | 'embedded-base' | 'roller-bearing' | 'cube-stresses' | 'plate-net-bending' | 'ribbed-tube-flange' | 'tube-end-plate' | 'plate-on-hss' | 'tube-k-joint' | 'tube-t-joint' | 'moment-rotation' | 'joint-springs' | 'panel-zone' | 'column-flange-force' | 'flange-couple' | 'bolted-flange-plates' | 'welded-moment-joint' | 'extended-end-plate' | 'dog-bone' | 'frame-end-plate' | 'haunched-joint' | 'uniform-force' | 'whitmore-section' | 'truss-gusset' | 'shear-lag' | 'floor-frame-steel' | 'floor-bay-beams' | 'beam-lateral-braces' | 'truss-sag' | 'masonry-triangle' | 'silo-wall-pressure' | 'pipe-rack-loads' | 'stepped-bent-crane' | 'tapered-frame' | 'tapered-member' | 'frame-member-tolerances' | 'tower-sway-accel' | 'falsework-overturning' | 'joint-restrainers' | 'column-steel-jacket' | 'ductile-end-frame' | 'crack-stop-hole' | 'buried-steel-pipe' | 'high-mast' | 'tunnel-rib' | 'blast-frame' | 'open-web-joist' | 'building-ties' | 'guide-rail' | 'utility-pole' | 'miter-gate' | 'cantilever-column' | 'bridge-wind-section' | 'girder-bridge-section' | 'truck-on-span' | 'bridge-wind' | 'curved-girders-plan' | 'truck-in-curve' | 'curved-single-girder' | 'tub-girder-lateral' | 'cross-frame' | 'curved-girder-lift' | 'bearing-movement' | 'deck-joint' | 'skewed-support' | 'damaged-member' | 'vee-heat' | 'jacked-column' | 'flange-jacking' | 'falsework-beam' | 'steel-post-section' | 'chevron-beam' | 'ebf-link' | 'steel-plate-wall' | 'truss-moment-frame' | 'buckling-restrained-brace' | 'beam-end-hinges' | 'strong-column-joint' | 'lead-rubber-bearing' | 'friction-pendulum' | 'temperature-block' | 'beam-deflection-parts' | 'gable-drift' | 'ponding-roof' | 'truss-panels' | 'brace-eccentricity' | 'vierendeel-girder' | 'space-grid' | 'portal-moments' | 'substitute-frame' | 'portal-method' | 'linked-columns' | 'storey-racking' | 'floor-plate-panel' | 'industrial-stairs' | 'fixed-ladder' | 'steel-platform' | 'lifting-spreader' | 'pinned-plate' | 'two-leg-sling' | 'lift-points-plan' | 'beam-two-slings' | 'steel-stack' | 'lattice-tower-panel' | 'vortex-shedding' | 'equipment-legs' | 'sign-on-post' | 'solar-table' | 'scaffold-upright' | 'pallet-rack-sway' | 'suspension-cable' | 'section-tolerances' | 'bent-member' | 'guyed-column' | 'transport-size' | 'frame-end-column' | 'holed-flange' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
+  | 'i-section' | 'box-section' | 'column-buckling' | 'braced-column' | 'air-line-fittings' | 'air-tube-straight' | 'vacuum-line-to-cup' | 'air-ring-main' | 'air-pressure-regulator' | 'pilot-line' | 'booster-and-tank' | 'suction-cup-pattern' | 'bernoulli-gripper' | 'air-cylinder' | 'spring-return-cylinder' | 'rodless-cylinder-load' | 'air-with-oil-brake' | 'air-muscle' | 'heater-in-oil' | 'pipe-flow-profile' | 'pump-suction-line' | 'bent-hydraulic-tube' | 'tube-between-clamps' | 'hose-with-bend' | 'hose-bows-out' | 'hose-end-fittings' | 'burst-hose' | 'oil-tank-level' | 'oil-tank-wall' | 'oil-line-wave' | 'axis-stops-beside' | 'closed-circuit-cylinder' | 'load-pulls-ahead' | 'ramp-and-swing' | 'press-prefill' | 'pump-to-cylinder' | 'load-cycle' | 'two-pistons-pascal' | 'pipe-that-stretches' | 'line-with-accumulator' | 'gas-suspension' | 'accumulator-outflow' | 'swash-plate-pump' | 'piston-on-swash-plate' | 'slipper-oil-film' | 'bent-axis-pump' | 'radial-piston-pump' | 'eccentric-screw-pump' | 'winch-drum' | 'hand-pump-lifts' | 'case-drain' | 'shaft-side-load' | 'sound-of-several-pumps' | 'gear-pump' | 'vane-pump' | 'servo-valve-cylinder' | 'three-way-valve-cylinder' | 'open-centre-valve' | 'nozzle-flapper' | 'cartridge-valve' | 'manifold-passages' | 'crossing-bores' | 'direct-relief-valve' | 'pilot-relief-valve' | 'flow-control-valve' | 'cylinders-run-apart' | 'jet-at-spool-edge' | 'spool-with-solenoid' | 'narrow-bore-flow' | 'short-hole-flow' | 'flat-gap-flow' | 'gap-around-spool' | 'oil-between-round-plates' | 'tapered-spool' | 'spool-opening' | 'spool-notches' | 'poppet-openings' | 'cylinder-pin-loads' | 'cushion-with-orifice' | 'cushion-with-gap' | 'cylinder-on-arm' | 'scissor-lift' | 'lifting-arm-pivots' | 'cylinders-in-series' | 'rod-with-thread' | 'piston-on-rod' | 'trunnion-mount' | 'rod-side-load' | 'cylinder-ports' | 'cylinder-buckles' | 'rod-pushed-off-centre' | 'stop-tube' | 'barrel-wall-stress' | 'barrel-grows' | 'head-with-flange' | 'tie-rod-cylinder' | 'head-screwed-in' | 'head-held-by-ring' | 'head-held-by-wire' | 'plunger-and-double-rod' | 'tandem-cylinder' | 'pressure-booster' | 'cylinder-friction' | 'cylinder-sinks' | 'cylinder-volumes' | 'liquid-sloshes' | 'vessel-raised' | 'vessel-lifted-level' | 'weld-offset-and-peak' | 'stress-in-shells' | 'clad-plate' | 'vessel-on-two-saddles' | 'saddle-pushed-sideways' | 'skirt-below-vessel' | 'base-ring-and-bolts' | 'cone-skirt' | 'vessel-on-legs' | 'column-in-wind' | 'vortices-behind-column' | 'strakes-on-column' | 'tray-on-beam' | 'jacket-closed-at-end' | 'jacket-around-nozzle' | 'half-pipe-on-shell' | 'jacketed-pipe-moves' | 'ribbon-wound-shell' | 'double-cone-ring' | 'threaded-end-cover' | 'split-ring-closure' | 'neighbour-openings' | 'holes-in-slanted-rows' | 'nozzle-with-reinforcement' | 'box-vessel-ribs' | 'head-and-shell-joint' | 'shell-grows' | 'cap-welded-to-shell' | 'dome-bolted-cover' | 'slanted-cone' | 'cone-cut-from-plate' | 'forged-neck-closure' | 'flange-turned-inward' | 'flat-cover-with-nozzle' | 'oval-cover' | 'plate-held-at-edges' | 'cover-with-ribs' | 'box-vessel-section' | 'stays-in-plate' | 'cylinder-wall-pressure' | 'vessel-side-view' | 'thickness-made-up' | 'head-pressed-from-plate' | 'dished-head-heights' | 'vessel-centre-of-gravity' | 'shell-joint-errors' | 'plate-is-rolled' | 'sphere-pressed-from-outside' | 'head-pressed-from-outside' | 'cylinder-pressed' | 'cone-pressed-from-outside' | 'ring-on-shell' | 'taper-between-plates' | 'floating-head-cover' | 'split-backing-ring' | 'tube-pulled-from-sheet' | 'fouled-tube-wall' | 'tube-that-vibrates' | 'sound-in-tube-bank' | 'finned-tube-bank' | 'flow-across-tubes' | 'segmental-baffle-face' | 'shell-side-streams' | 'exchanger-nozzle-losses' | 'film-on-cold-surface' | 'boiling-tube-bundle' | 'air-cooled-bundle' | 'chevron-plate' | 'offset-strip-fins' | 'plate-fin-passage' | 'annulus-of-double-pipe' | 'stirred-heated-vessel' | 'warm-tank-losses' | 'immersion-heater-legs' | 'tube-in-baffles' | 'shell-with-fixed-tubes' | 'tubesheet-under-pressure' | 'tubesheet-allowances' | 'tube-bundle-circle' | 'tube-hole-ligament' | 'baffle-gaps' | 'tie-rod-with-spacers' | 'partition-in-channel' | 'nozzle-with-impingement' | 'channel-cover-bends' | 'miter-bend-cut' | 'branch-with-pad' | 'branch-pressure-area' | 'closed-pipe-heated' | 'corroded-wall-profile' | 'wall-loss-over-years' | 'column-starts-to-flow' | 'surge-tank' | 'relief-outlet-pipe' | 'flare-heat' | 'bellows-pushes-anchors' | 'machine-nozzle-loads' | 'wind-on-pipe' | 'letdown-noise' | 'pipe-support-share' | 'pipe-shoe-slides' | 'guides-beside-bellows' | 'riser-on-supports' | 'pipe-on-saddle-angle' | 'bend-thrust-block' | 'restrained-bend-length' | 'pipe-in-soil' | 'buried-pipe-moves' | 'pipe-lifts-out' | 'pipe-pulled-underground' | 'control-valve-reducers' | 'orifice-plate-flow' | 'venturi-meter-flow' | 'gas-pipeline-pack' | 'two-phase-pipe' | 'two-phase-slope' | 'slug-hits-bend' | 'buried-warm-pipe' | 'bare-parts-of-line' | 'pipe-tee-flows' | 'system-and-pump' | 'system-curve-only' | 'equal-pumps-together' | 'duct-and-annulus' | 'tank-drains-by-pipe' | 'coiled-pipe' | 'leak-through-hole' | 'affinity-of-pump' | 'impeller-kinds' | 'pump-intake-depth' | 'bolt-head-punching' | 'long-bolted-joint' | 'bolts-pulled-and-bent' | 'clevis-pin' | 'lug-with-pin' | 'hub-flange-section' | 'column-base-moment' | 'double-fillet-tee' | 'fillets-along-and-across' | 'butt-weld-shrinks' | 'nozzle-weld-areas' | 'rounded-stress-strain' | 'tube-in-torsion' | 'bolt-holes-along-force' | 'tube-under-point-load' | 'fire-curves' | 'fire-protected-section' | 'hot-bar-elongation' | 'hot-member' | 'hot-composite-beam' | 'hot-steel-factors' | 'fire-room' | 'bowed-beam-column' | 'moment-line-shapes' | 'beam-column-forces' | 'stress-at-a-point' | 'tube-end-moments' | 'thin-web-beam-column' | 'truss-joint-moment' | 'tee-brace-end' | 'notional-loads-frame' | 'pitched-portal-sway' | 'plane-frame-nodes' | 'torsional-brace' | 'bracing-truss-from-above' | 'splice-kink-force' | 'hinge-side-support' | 'sheeting-holds-beam' | 'bracing-panel-forces' | 'girder-pair-buckling' | 'deck-overhang-bracket' | 'girder-pressed-web' | 'flange-size-change' | 'fly-brace' | 'tapered-pressed-member' | 'filled-tube-column' | 'encased-column' | 'column-load-entry' | 'girder-over-pier' | 'girder-stages' | 'curved-stud-girder' | 'deck-cast-stages' | 'deck-bars-over-pier' | 'plate-filled-wall' | 'coupling-beam-walls' | 'coupled-walls' | 'wall-element-forces' | 'missile-on-wall' | 'composite-beam-plates' | 'composite-beam-hogging' | 'composite-floor-width' | 'slab-shear-planes' | 'stud-in-rib' | 'studs-along-beam' | 'stud-row-pitch' | 'composite-force-pair' | 'composite-deck-beam' | 'wet-concrete-beam' | 'deck-slab-section' | 'deck-slab-test' | 'slab-local-load' | 'composite-beam-opening' | 'crane-stepped-column' | 'tie-with-holes' | 'tie-length' | 'part-joined-section' | 'threaded-rod' | 'sagging-rod' | 'tie-plates-member' | 'one-leg-angle-strut' | 'slender-round-column' | 'double-angle-strut' | 'short-pressed-column' | 'twisting-column' | 'effective-h-column' | 'truss-member-lengths' | 'crossed-diagonals' | 'laced-column' | 'laced-column-section' | 'battened-column' | 'lattice-beam-column' | 'leaning-columns' | 'self-loaded-column' | 'mid-braced-column' | 'driven-h-pile' | 'blast-side-column' | 'cable-strand' | 'hanging-cable' | 'stay-cable' | 'channel-section-dims' | 'i-and-channel-dims' | 'angle-section-dims' | 'tee-section-dims' | 'plate-built-section' | 'principal-axes' | 'thin-wall-torsion' | 'warping-shapes' | 'shear-centre-axes' | 'unequal-i-section' | 'cover-plated-i' | 'tapered-i-member' | 'section-kern-force' | 'bar-grating-parts' | 'painted-outline' | 'plate-parts' | 'long-beam-on-soil' | 'simple-beam-results' | 'continuous-beam-results' | 'wheels-on-span' | 'influence-line' | 'stepped-beam' | 'shear-deflection' | 'semi-rigid-beam' | 'arc-beam' | 'beam-collapse' | 'portal-collapse' | 'hinge-segment' | 'beam-seat-plate' | 'sloped-purlin' | 'box-with-overhangs' | 'tub-shear-flow' | 'flange-net-holes' | 'king-post' | 'blast-beam' | 'inclined-blast' | 'beam-chord-rotation' | 'brick-lintel' | 'runway-wheel-forces' | 'runway-girder-section' | 'surge-girder' | 'trolley-on-flange' | 'rail-clips' | 'beam-between-braces' | 'strength-over-length' | 'flange-ripple' | 'weak-axis-bending' | 'tee-in-bending' | 'bar-in-bending' | 'unsymmetrical-bending' | 'moment-quarter-points' | 'section-stress-blocks' | 'moment-with-shear' | 'two-way-bending' | 'web-shear-flow' | 'bottom-flange-support' | 'beam-brace-plan' | 'cantilever-sideways' | 'fork-beam' | 'fork-beam-tapered' | 'haunch-restraint' | 'leg-in-shear' | 'tube-in-shear' | 'i-section-shear-torsion' | 'twisted-beam' | 'flange-into-web' | 'open-stiffener-twist' | 'girder-proportions' | 'girder-cover-plate' | 'tub-stiffened-flange' | 'beam-web-opening' | 'cellular-beam' | 'corrugated-web-girder' | 'tub-pier-diaphragm' | 'tub-distortion' | 'orthotropic-deck-ribs' | 'curved-flange-cutting' | 'growing-crack' | 'blast-door-plate' | 'door-plate-stiffener' | 'fragment-on-plate' | 'gate-skin-plate' | 'wall-panel-pressure' | 'girder-local-load' | 'rail-wheel-local-load' | 'beam-opposed-forces' | 'web-sidesway' | 'beam-end-bearing' | 'flange-pulled' | 'bearing-stiffeners' | 'rigid-end-post' | 'compressed-plate-panel' | 'girder-web-panel' | 'girder-web-tension' | 'girder-web-stiffened' | 'tapered-web-panel' | 'effective-i-section' | 'hybrid-girder' | 'shear-lag-flange' | 'deck-diaphragm' | 'deck-diaphragm-perforated' | 'deck-diaphragm-cellular' | 'deck-diaphragm-fill' | 'deck-cover-plate' | 'double-skin-panel' | 'deck-edge-load' | 'stressed-skin-roof' | 'floor-diaphragm' | 'sheeting-spans' | 'purlin-overlaps' | 'sag-rods' | 'roof-purlin' | 'wall-girt' | 'purlin-under-sheet' | 'purlin-roof-anchor' | 'stud-wall-wind' | 'veneer-stud-wall' | 'box-header' | 'l-header' | 'sheathed-shear-wall' | 'shear-wall-openings' | 'strap-braced-wall' | 'strap-wall-column' | 'strap-end-connection' | 'strap-wall-anchor' | 'joist-floor-comfort' | 'sway-frame-load' | 'bolted-moment-frame' | 'truss-web-eccentric' | 'thin-gusset-plate' | 'coped-heel' | 'effective-lipped-channel' | 'thin-column' | 'thin-beam-sideways' | 'web-crippling' | 'web-crippling-hole' | 'thin-web-shear' | 'sheet-screw' | 'sheet-to-wood' | 'sheet-over-insulation' | 'sheet-bolt-pattern' | 'staggered-tear' | 'arc-spot-weld' | 'deck-side-lap' | 'thin-sheet-welds' | 'bent-corner' | 'flange-curling' | 'thin-tube' | 'stud-in-track' | 'joist-bearing-stiffener' | 'built-up-i' | 'brace-forces' | 'lipped-channel-section' | 'distortional-buckling' | 'thin-section-modes' | 'holed-member-modes' | 'effective-width-inner' | 'effective-width-gradient' | 'effective-width-outer' | 'effective-width-hole' | 'flange-lip-spring' | 'intermediate-stiffener' | 'stiffened-flange' | 'stiffened-lipped-flange' | 'trapezoidal-flange' | 'eyebar' | 'chord-gusset-splice' | 'gusset-shear-plane' | 'elastomeric-bearing' | 'pot-bearing' | 'spherical-bearing' | 'disc-bearing' | 'bearing-anchor-rods' | 'bridge-bolted-joint' | 'flange-web-weld' | 'crack-splice-plates' | 'connection-angle-bend' | 'double-nut-base' | 'lost-column-joint' | 'double-tee-joint' | 'slotted-web-joint' | 'cast-bracket-joint' | 'flange-holes-hinge' | 'semi-rigid-joint' | 'flange-angle-joint' | 'hole-fatigue' | 'gusset-fold' | 'strut-splice' | 'beam-splice' | 'column-splice-storey' | 'partial-weld-splice' | 'seated-beam' | 'base-shear' | 'shear-lug' | 'base-rotation' | 'embedded-base' | 'roller-bearing' | 'cube-stresses' | 'plate-net-bending' | 'ribbed-tube-flange' | 'tube-end-plate' | 'plate-on-hss' | 'tube-k-joint' | 'tube-t-joint' | 'moment-rotation' | 'joint-springs' | 'panel-zone' | 'column-flange-force' | 'flange-couple' | 'bolted-flange-plates' | 'welded-moment-joint' | 'extended-end-plate' | 'dog-bone' | 'frame-end-plate' | 'haunched-joint' | 'uniform-force' | 'whitmore-section' | 'truss-gusset' | 'shear-lag' | 'floor-frame-steel' | 'floor-bay-beams' | 'beam-lateral-braces' | 'truss-sag' | 'masonry-triangle' | 'silo-wall-pressure' | 'pipe-rack-loads' | 'stepped-bent-crane' | 'tapered-frame' | 'tapered-member' | 'frame-member-tolerances' | 'tower-sway-accel' | 'falsework-overturning' | 'joint-restrainers' | 'column-steel-jacket' | 'ductile-end-frame' | 'crack-stop-hole' | 'buried-steel-pipe' | 'high-mast' | 'tunnel-rib' | 'blast-frame' | 'open-web-joist' | 'building-ties' | 'guide-rail' | 'utility-pole' | 'miter-gate' | 'cantilever-column' | 'bridge-wind-section' | 'girder-bridge-section' | 'truck-on-span' | 'bridge-wind' | 'curved-girders-plan' | 'truck-in-curve' | 'curved-single-girder' | 'tub-girder-lateral' | 'cross-frame' | 'curved-girder-lift' | 'bearing-movement' | 'deck-joint' | 'skewed-support' | 'damaged-member' | 'vee-heat' | 'jacked-column' | 'flange-jacking' | 'falsework-beam' | 'steel-post-section' | 'chevron-beam' | 'ebf-link' | 'steel-plate-wall' | 'truss-moment-frame' | 'buckling-restrained-brace' | 'beam-end-hinges' | 'strong-column-joint' | 'lead-rubber-bearing' | 'friction-pendulum' | 'temperature-block' | 'beam-deflection-parts' | 'gable-drift' | 'ponding-roof' | 'truss-panels' | 'brace-eccentricity' | 'vierendeel-girder' | 'space-grid' | 'portal-moments' | 'substitute-frame' | 'portal-method' | 'linked-columns' | 'storey-racking' | 'floor-plate-panel' | 'industrial-stairs' | 'fixed-ladder' | 'steel-platform' | 'lifting-spreader' | 'pinned-plate' | 'two-leg-sling' | 'lift-points-plan' | 'beam-two-slings' | 'steel-stack' | 'lattice-tower-panel' | 'vortex-shedding' | 'equipment-legs' | 'sign-on-post' | 'solar-table' | 'scaffold-upright' | 'pallet-rack-sway' | 'suspension-cable' | 'section-tolerances' | 'bent-member' | 'guyed-column' | 'transport-size' | 'frame-end-column' | 'holed-flange' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
   | 'con-storey-shortening' | 'con-span-bars' | 'con-equivalent-column' | 'con-chord-floor' | 'con-boundary-wall' | 'con-joint-pull' | 'con-standard-hooks' | 'con-tension-area' | 'con-weak-floor' | 'con-fibre-crack' | 'con-fibre-cube' | 'con-load-test' | 'con-old-storey' | 'con-shear-keys' | 'con-sleeve-row' | 'con-tendon-column' | 'con-tendon-joint' | 'con-rocking-joint' | 'con-tower-section' | 'con-warm-wall' | 'con-pipe-rack' | 'con-dome-load' | 'con-external-tee' | 'con-mesh-lap' | 'con-flat-moments' | 'con-flat-frame' | 'con-load-width' | 'con-stud-rings' | 'con-twist-strip' | 'con-long-building' | 'con-prestress-end' | 'con-cut-bars' | 'con-headed-bar' | 'con-age-steps' | 'con-facade-panel' | 'con-box-frame' | 'con-core-batch' | 'con-void-slab' | 'con-tube-panel' | 'con-tube-bending' | 'con-void-panel' | 'con-shaped-column' | 'con-shaped-shear' | 'con-shaped-kinds' | 'con-shaped-joint' | 'con-silo-wall' | 'con-cone-hopper' | 'con-silo' | 'con-dome' | 'con-ribbed-shell' | 'con-ring-columns' | 'con-lost-column' | 'con-removed-column' | 'con-wall-brace' | 'con-jacketed-beam' | 'con-angle-column' | 'con-glued-bar' | 'con-external-tendon' | 'con-wrapped-column' | 'con-top-sway' | 'con-performance' | 'con-tower-tips' | 'con-shored-floors' | 'con-storey-frame' | 'con-frame-drift' | 'con-yield-fan' | 'con-hillerborg-strips' | 'con-stepped-bent' | 'con-hollow-core' | 'con-ribbed-slab' | 'con-fire-zones' | 'con-fire-moments' | 'con-near-load' | 'con-beam-cross' | 'con-crack-points' | 'con-bar-ends' | 'con-fatigue-curve' | 'con-head-punching' | 'con-braced-building' | 'con-half-joint' | 'con-strut-tie-beam' | 'con-staggered-laps' | 'con-bar-bend' | 'con-bearing-length' | 'con-tee-fatigue' | 'con-stair-beams' | 'con-folded-stair' | 'con-slab-opening' | 'con-floor-shares' | 'con-i-column' | 'con-lap-bundle' | 'con-bent-anchors' | 'con-batch-tension' | 'con-curved-tendon' | 'con-least-steel' | 'con-web-stress' | 'con-transfer-floor' | 'con-floor-beam' | 'con-transfer-column' | 'con-short-legs' | 'con-coupled-walls' | 'con-flat-slab-walls' | 'con-core-frame' | 'con-transfer-beam' | 'con-transfer-ratio' | 'con-flat-beam-joint' | 'con-hidden-beam' | 'con-cantilever-bars' | 'con-bar-cut-off' | 'con-deep-mesh' | 'con-deep-hangers' | 'con-flat-beam' | 'con-canopy-beam' | 'con-edge-top-bars' | 'con-web-bars' | 'con-two-way-shear' | 'con-wall-bending' | 'con-lowered-moments' | 'con-diagonal-bars' | 'con-wall-hole' | 'con-falling-curve' | 'con-confined-core' | 'con-strain-parts' | 'con-held-shrinkage' | 'con-outer-cover' | 'con-chloride-depth' | 'con-floor-shortens' | 'con-ring-section' | 'con-bent-up-bars' | 'con-kinked-beam' | 'con-box-torsion' | 'con-workshop-bent' | 'con-prestress-tee' | 'con-prestress-tee-height' | 'con-fire-column' | 'con-hot-factors' | 'con-hot-heat' | 'con-isotherm' | 'con-tank-crack' | 'con-restrained-wall' | 'con-mix-parts' | 'con-mix-aggregate' | 'con-cube-results' | 'con-enlarged-beam' | 'con-jacketed-column' | 'con-glued-plate' | 'con-fibre-beam' | 'con-fibre-strips' | 'con-round-tank' | 'con-flat-tank-wall' | 'con-formwork-ties' | 'con-shoring-post' | 'con-drift-limit' | 'con-tall-weight' | 'con-soft-storey' | 'con-weak-storey' | 'con-tower-twist' | 'con-tower-base' | 'con-topped-beam' | 'con-topping-joint' | 'con-mould-lift' | 'con-lift-points' | 'con-handling-stress' | 'con-slab-bar-spacing' | 'con-two-way-slab' | 'con-flat-slab-strips' | 'con-punching-perimeter-en' | 'con-punching-links' | 'con-integrity-bars' | 'con-grid-beams' | 'con-stair-slab' | 'con-cantilever-slab' | 'con-prestress-bending' | 'con-unbonded-beam' | 'con-prestress-shear' | 'con-anchor-spiral' | 'con-end-splitting' | 'con-net-stress' | 'con-prestress-crack' | 'con-camber' | 'con-tendon-count' | 'con-tendon-jack' | 'con-slip-line' | 'con-duct-friction' | 'con-loss-time' | 'con-shortening' | 'con-loss-stack' | 'con-tendon-stretch' | 'con-tendon-profile' | 'con-transfer' | 'con-secondary-moment' | 'con-prestress-section' | 'con-lifting' | 'con-span-moments' | 'con-flat-strips' | 'con-mean-curve' | 'con-design-curves' | 'con-strength-age' | 'con-creep' | 'con-shrinkage' | 'con-floor-ties' | 'con-lean-column' | 'con-biaxial' | 'con-flange-shear' | 'con-tension-shift' | 'con-cracked-section' | 'con-span-depth' | 'con-corbel-strut' | 'con-node-kinds' | 'con-bottle-strut' | 'con-bond-length' | 'con-interface' | 'con-joint' | 'con-joint-plan' | 'con-joint-ties' | 'con-joint-bars' | 'con-corbel' | 'con-lap-zone' | 'con-bar-row' | 'con-bar-swap' | 'con-wall-section' | 'con-wall-shear' | 'con-wall-joint' | 'con-wall-buckle' | 'con-wall-zone' | 'con-wall-ends' | 'con-wall-bars' | 'con-coupling-beam' | 'con-wall-openings' | 'con-dual-system' | 'con-wall-plan' | 'con-tied-column' | 'con-spiral-column' | 'con-column-length' | 'con-column-area' | 'con-column-bow' | 'con-storey-sway' | 'con-eccentric' | 'con-force-moment' | 'con-tension-member' | 'con-column-shear' | 'con-frame-joint' | 'con-quake-column' | 'con-dense-ties' | 'con-stress-curve' | 'con-redistribution' | 'con-deep-beam' | 'con-floor-swing' | 'con-quake-beam' | 'con-dense-stirrups' | 'con-slab-ways' | 'con-slab-bars' | 'con-yield-lines' | 'con-slab-share' | 'con-column-head' | 'con-punching' | 'con-punch-moment'
   | 'con-tee-slab' | 'con-tee-stress' | 'con-strains' | 'con-bar-gaps' | 'con-side-bars' | 'con-web-crush' | 'con-stirrups' | 'con-hanger' | 'con-torsion-parts' | 'con-torsion-cage' | 'con-torsion-bars' | 'con-crack-width' | 'con-stiffness' | 'con-deflection'
   | 'alu-screw-chase' | 'alu-angle-beam' | 'alu-beam-brace'
@@ -5345,6 +5345,1836 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'fire-room', title: 'Room on fire',
     labels: { H: 'H', Af: 'A_f', av: 'α_v', q: 'q_f,d' },
     caption: 'How hot a real fire gets depends on its fuel, on the openings that let air in and on the walls. The result is the time in a standard fire that heats a member just as much.',
+  },
+  'mechanical/B-300': {
+    figure: 'bolted-joint', title: 'Bolt and the clamped parts',
+    labels: { d: 'd', d_w: 'd_W', d_h: 'd_h' },
+    caption: 'The bolt is a soft spring and the clamped parts are a stiff one. The softer the bolt is next to the parts, the less of a working load it feels.',
+  },
+  'mechanical/B-400': {
+    figure: 't-stub', title: 'T-stub pulled away from its support',
+    labels: { T: 'F_T,Ed', a: 'e_min', b: 'm', t: 't_f', q: 'Q' },
+    caption: 'A thin flange bends and its edges press on the support, which adds the prying force Q to the bolts. A thick flange stays flat, and then the bolts fail first.',
+  },
+  'mechanical/B-401': {
+    figure: 'bolt-head-punching', title: 'Bolt head that punches through the plate',
+    labels: { F: 'F_t,Ed', t: 't_p', dm: 'd_m' },
+    caption: 'Under a strong pull the head can cut a ring out of a thin plate (dashed). The cut has the mean head width d_m and runs through the thickness t_p.',
+  },
+  'mechanical/B-402': {
+    figure: 'long-bolted-joint', title: 'Long row of bolts',
+    labels: { Lj: 'L_j' },
+    caption: 'The plates stretch, so the bolts at the ends carry more than those in the middle. In a long joint the strength of each bolt is therefore lowered.',
+  },
+  'mechanical/B-600': {
+    figure: 'long-bolted-joint', title: 'Long row of bolts',
+    labels: { Lj: 'l_1' },
+    caption: 'The plates stretch, so the bolts at the ends carry more than those in the middle. In a long joint the strength of each bolt is therefore lowered.',
+  },
+  'mechanical/B-403': {
+    figure: 'hole-pattern', title: 'Distances of bolt holes',
+    labels: { e1: 'e_1,min', e2: 'e_2,min', p1: 'p_1,min', p2: 'p_2,min', d0: 'd_0' },
+    caption: 'Holes too close to the edge or to each other tear out or cannot be tightened. Holes too far apart let the plates gape or buckle between the bolts.',
+  },
+  'mechanical/B-601': {
+    figure: 'hole-pattern', title: 'Distances of bolt holes',
+    labels: { e1: 'e_1,min', e2: 'e_2,min', p1: 's_min', d0: 'd_0' },
+    caption: 'Holes too close to the edge or to each other tear out or cannot be tightened. Holes too far apart let the plates gape or buckle between the bolts.',
+  },
+  'mechanical/B-404': {
+    figure: 'staggered-tear', title: 'Plate with holes in a zigzag',
+    labels: { W: 'b', s: 's', g: 'p', d: 'd_0' },
+    caption: 'The plate tears along the line with the least metal. A zigzag line goes through more holes but is longer, so both the straight and the zigzag line are checked.',
+  },
+  'mechanical/B-701': {
+    figure: 'bolt-group', title: 'Bolt group with a force beside its centre',
+    labels: { Fx: 'F_x', Fy: 'F_y', Mz: 'M_z' },
+    caption: 'Each bolt takes an equal share of the force. The moment adds a force across the line to the centre, larger the farther out the bolt is.',
+  },
+  'mechanical/B-702': {
+    figure: 'bolts-pulled-and-bent', title: 'Bolts under pull and bending',
+    labels: { F: 'F_z', M: 'M_x', Fmax: 'F_max', Fmin: 'F_min' },
+    caption: 'The plate is taken as stiff, so the bolt forces lie on a straight line. The pull is shared evenly, and the moment adds force on one side and takes it away on the other.',
+  },
+  'mechanical/B-704': {
+    figure: 'clevis-pin', title: 'Pin in a clevis',
+    labels: { F: 'F', d: 'd', a: 'a', b: 'b', g: 'g' },
+    caption: 'The pin is cut in two planes, bent like a short beam and pressed against the holes. A gap g between lug and clevis makes the bending larger.',
+  },
+  'mechanical/B-705': {
+    figure: 'lug-with-pin', title: 'Lug with a pin',
+    labels: { P: 'P', w: 'w', D: 'D', d: 'd', t: 't', e: 'e' },
+    caption: 'The lug can tear beside the hole, the pin can shear out the metal in front of it, or it can crush the edge of the hole. Dashed lines show the first two.',
+  },
+  'mechanical/B-706': {
+    figure: 'bolt-circle', title: 'Bolts of a flange coupling',
+    labels: { D: 'D_b', T: 'T' },
+    caption: 'The bolts press the flanges together, and friction carries the torque. When the flanges slip, fitted bolts carry it by shear, each with the force F_t along the bolt circle.',
+  },
+  'mechanical/B-800': {
+    figure: 'hub-flange-section', title: 'Flange with a hub',
+    labels: { A: 'A', B: 'B', C: 'C', G: 'G', t: 't', g0: 'g_0', g1: 'g_1', P: 'P', W: 'W' },
+    caption: 'The bolts pull outside and the gasket pushes back further in, so the flange ring tilts and bends the hub. A thick ring keeps the gasket tight. Diameters are drawn from the centre line.',
+  },
+  'mechanical/B-801': {
+    figure: 'gasket-flange', title: 'Flange joint with a gasket',
+    labels: { Go: 'G_OD', Gi: 'G_ID', P: 'P', W: 'F' },
+    caption: 'The bolts must press the gasket enough to seal, also after it has settled and when pressure pushes the flanges apart. Too much bolt force crushes the gasket or bends the flanges.',
+  },
+  'mechanical/B-950': {
+    figure: 'column-base-moment', title: 'Column base with a moment',
+    labels: { P: 'P', M: 'M', N: 'N', f: 'f', T: 'T', Y: 'Y', fp: 'f_p' },
+    caption: 'The moment presses one side of the plate into the concrete over the length Y. When this pressure is not enough to balance it, the anchor rods on the other side are pulled.',
+  },
+  'mechanical/W-101': {
+    figure: 'groove-prep', title: 'Prepared edges of a butt weld',
+    labels: { t: 't', g: 'g', c: 'f' },
+    caption: 'The weld metal has to fill the space between the edges (shaded) and a small cap on top. A larger angle or gap needs much more metal.',
+  },
+  'mechanical/W-200': {
+    figure: 'double-fillet-tee', title: 'T-joint with two fillet welds',
+    labels: { t: 't', z: 'z_req', a: 'a_req' },
+    caption: 'Two fillets must be as strong as the plate that they join. The weld breaks through its throat a, so both throats together need about the thickness of the plate.',
+  },
+  'mechanical/W-603': {
+    figure: 'double-fillet-tee', title: 'T-joint with two fillet welds',
+    labels: { t: 't', a: 'a', F: 'Δ σ_w' },
+    caption: 'Between the two welds the plates only touch. A crack can start at this root inside, where nobody sees it, or at the weld toe on the plate. The smaller the throat a, the earlier the root cracks.',
+  },
+  'mechanical/W-400': {
+    figure: 'fillets-along-and-across', title: 'Welds along and across the force',
+    labels: { Rl: 'R_nwl', Rt: 'R_nwt' },
+    caption: 'A weld across the force (blue) is stronger but breaks after less movement than one along it (red). So they cannot simply be added, and two rules are compared.',
+  },
+  'mechanical/W-600': {
+    figure: 'sn-curve', title: 'Fatigue line of a welded joint',
+    labels: { n: 'N', m: 'm', threshold: 'S_0' },
+    caption: 'The line shows how many load cycles a welded detail survives. Each stress range of the load uses up a part of the life, and these parts are added to the damage sum D.',
+  },
+  'mechanical/W-601': {
+    figure: 'sn-curve', title: 'Fatigue line of a welded detail',
+    labels: { n: 'N', m: 'm₁', threshold: 'Δ σ_knee' },
+    caption: 'The line shows how many load cycles a welded detail survives. Each stress range of the load uses up a part of the life, and these parts are added to the damage sum D.',
+  },
+  'mechanical/W-800': {
+    figure: 'butt-weld-shrinks', title: 'Butt weld that shrinks',
+    labels: { t: 't', d: 'd', A: 'A_w', S: 'S_t' },
+    caption: 'The weld metal shrinks as it cools and pulls the plates together by S_t. The more weld metal there is for the thickness, the larger the shrinkage.',
+  },
+  'mechanical/W-900': {
+    figure: 'nozzle-weld-areas', title: 'Nozzle welded into a vessel wall',
+    labels: { do: 'd_o', tn: 't_n', t: 't', A1: 'A_1', A2: 'A_2', A3: 'A_3', A5: 'A_5' },
+    caption: 'Metal around the opening replaces what was cut out. Its force has to pass through the welds (dark), so every way along which nozzle and pad could tear off is checked.',
+  },
+  'mechanical/P-410': {
+    figure: 'pipe-run', title: 'Gas flowing through a pipe',
+    labels: { d: 'd', L: 'L', Q: 'Q_n', dp: 'Δ p' },
+    caption: 'Friction along the pipe uses up pressure. At low pressure the gas hardly expands on the way, so simple formulas are enough.',
+  },
+  'mechanical/P-411': {
+    figure: 'pipe-run', title: 'Compressed air pipe',
+    labels: { d: 'd', L: 'l', v: 'v', dp: 'Δ p' },
+    caption: 'Friction along the pipe uses up pressure. A pipe that is too narrow wastes compressor power. The drop falls with about the fifth power of the bore.',
+  },
+  'mechanical/P-414': {
+    figure: 'pipe-run', title: 'Steam pipe',
+    labels: { d: 'D', L: 'L', v: 'v', dp: 'Δ p' },
+    caption: 'Friction along the pipe uses up pressure. The pipe is sized so that the steam is not too fast, which would cause noise and wear, and the pressure drop stays small.',
+  },
+  'mechanical/P-412': {
+    figure: 'control-valve-reducers', title: 'Control valve for gas',
+    labels: { D1: 'D_1', D2: 'D_2', d: 'd', p1: 'p_1', p2: 'p_2' },
+    caption: 'The gas speeds up in the narrow valve. When the pressure behind it is low enough, it reaches the speed of sound there and the flow no longer grows.',
+  },
+  'mechanical/P-315': {
+    figure: 'control-valve-reducers', title: 'Control valve for liquid',
+    labels: { D1: 'D_1', D2: 'D_2', d: 'd', p1: 'p_1', p2: 'p_2', Q: 'Q' },
+    caption: 'The pressure is lowest inside the valve. When it falls below the vapour pressure, bubbles form there and the flow no longer grows.',
+  },
+  'mechanical/P-413': {
+    figure: 'orifice-plate-flow', title: 'Gas through an orifice plate',
+    labels: { d: 'd', do: 'd_o', dp: 'Δ p' },
+    caption: 'The gas speeds up in the hole and its pressure falls. The difference Δ p tells the flow. Behind the plate only a part of the pressure comes back.',
+  },
+  'mechanical/P-316': {
+    figure: 'orifice-plate-flow', title: 'Plate with a hole that uses up pressure',
+    labels: { d: 'd', do: 'd_o', dp: 'Δ p', Q: 'Q' },
+    caption: 'The liquid speeds up in the hole and then swirls, which uses up pressure for good. The hole is sized for the drop that is wanted.',
+  },
+  'mechanical/P-317': {
+    figure: 'orifice-plate-flow', title: 'Flow meter with an orifice plate',
+    labels: { d: 'd', do: 'd_o', dp: 'Δ p', Q: 'Q' },
+    caption: 'The liquid speeds up in the hole and its pressure falls. The difference Δ p tells the flow. Behind the plate only a part of the pressure comes back.',
+  },
+  'mechanical/P-318': {
+    figure: 'venturi-meter-flow', title: 'Venturi tube',
+    labels: { dp: 'Δ p', Q: 'Q' },
+    caption: 'The liquid speeds up in the throat and its pressure falls. The difference Δ p tells the flow. Because the tube widens slowly, most of the pressure comes back.',
+  },
+  'mechanical/P-420': {
+    figure: 'gas-pipeline-pack', title: 'Gas stored in a pipeline',
+    labels: { p1: 'p_1', p2: 'p_2', pa: 'p_avg', L: 'L', d: 'd' },
+    caption: 'The gas is packed more tightly near the inlet. The average pressure p_avg gives the amount of gas in the pipe, which works as a store for some hours.',
+  },
+  'mechanical/P-424': {
+    figure: 'two-phase-pipe', title: 'Gas and liquid in one pipe',
+    labels: { d: 'd', L: 'L', dp: 'Δ p_f', g: 'ρ_g', l: 'ρ_l' },
+    caption: 'Gas and liquid rub on the wall and on each other. The pressure drop is much larger than for one of them alone, and it is found from tests.',
+  },
+  'mechanical/P-425': {
+    figure: 'two-phase-pipe', title: 'Gas and liquid in one pipe',
+    labels: { d: 'd', L: 'L', dp: 'Δ p_f', g: 'ρ_g', l: 'ρ_l' },
+    caption: 'Gas and liquid rub on the wall and on each other. The pressure drop is much larger than for one of them alone, and it is found from tests.',
+  },
+  'mechanical/P-426': {
+    figure: 'two-phase-slope', title: 'Gas and liquid in a sloping pipe',
+    labels: { L: 'L', th: 'θ', HL: 'H_L' },
+    caption: 'The liquid is slower than the gas, so it fills a larger part H_L of the pipe. On the way up its weight adds to the friction.',
+  },
+  'mechanical/P-431': {
+    figure: 'slug-hits-bend', title: 'Slug of liquid at a bend',
+    labels: { v: 'v', d: 'd', Ls: 'L_s', F: 'F_d', Fl: 'F_leg' },
+    caption: 'Gas drives a plug of liquid through the pipe. When the heavy plug turns in the bend, it pushes on it with a sudden force, and the supports must hold it.',
+  },
+  'mechanical/P-809': {
+    figure: 'insulated-pipe', title: 'Liquid that stands still in a pipe',
+    labels: { D: 'D', s: 's', Tp: 'T_i', Ta: 'T_a' },
+    caption: 'When the flow stops, the liquid cools down and may freeze. Insulation only slows this down. A large pipe holds more heat and lasts longer.',
+  },
+  'mechanical/P-812': {
+    figure: 'buried-warm-pipe', title: 'Warm pipe in the ground',
+    labels: { H: 'H', D: 'D', s: 's', Tp: 'T_p', Tg: 'T_g', q: 'q' },
+    caption: 'The heat flows through the soil up to the surface. The soil itself insulates: the deeper the pipe and the drier the soil, the less heat is lost.',
+  },
+  'mechanical/P-814': {
+    figure: 'bare-parts-of-line', title: 'Pipeline with bare valves and flanges',
+    labels: { q: 'q_l', L: 'L', v: 'Δ L_v', f: 'Δ L_f' },
+    caption: 'A bare valve loses as much heat as several metres of insulated pipe. The calculation adds this as an extra length Δ L for each valve and flange pair.',
+  },
+  'mechanical/P-313': {
+    figure: 'pipe-tee-flows', title: 'Pipe with a branch',
+    labels: { dr: 'd_run', db: 'd_br', Qr: 'Q_run', Qb: 'Q_br' },
+    caption: 'The flow divides or comes together in the tee, and swirls there use up pressure. A branch that leaves at a small angle loses less than one at a right angle.',
+  },
+  'mechanical/P-322': {
+    figure: 'system-curve-only', title: 'Head that the system needs',
+    labels: { Hs: 'H_s', H: 'H', Q: 'Q', hf: 'h_f' },
+    caption: 'The static head H_s is needed even without flow. The friction part h_f grows about with the square of the flow.',
+  },
+  'mechanical/P-341': {
+    figure: 'system-and-pump', title: 'Pump and pipe system together',
+    labels: { Hs: 'H_s', H: 'H', Q: 'Q', hf: 'h_f' },
+    caption: 'The pump settles where its curve crosses the curve of the pipe system. A slower pump or a throttled valve moves this point.',
+  },
+  'mechanical/P-342': {
+    figure: 'equal-pumps-together', title: 'Several equal pumps',
+    labels: { Hs: 'H_s' },
+    caption: 'Pumps side by side add their flows, pumps in a row add their heads. The working point lies where the system curve (blue) crosses the new curve, so two pumps never give twice the flow.',
+  },
+  'mechanical/P-324': {
+    figure: 'duct-and-annulus', title: 'Ducts that are not round',
+    labels: { a: 'a', b: 'b', Do: 'D_o', Di: 'D_i' },
+    caption: 'The hydraulic diameter compares the open area (shaded) with the wall that the flow rubs on. With it, the formulas for round pipes can be used.',
+  },
+  'mechanical/P-331': {
+    figure: 'tank-drains-by-pipe', title: 'Tank that empties by itself',
+    labels: { D: 'D_t', d: 'd', h1: 'h_1', h2: 'h_2', z: 'z', Q: 'Q_1' },
+    caption: 'The liquid column drives the flow. As the level falls from h_1 to h_2 the flow gets slower. The drop z of the pipe helps to the end.',
+  },
+  'mechanical/P-332': {
+    figure: 'coiled-pipe', title: 'Pipe wound to a coil',
+    labels: { d: 'd', Dc: 'D_c', Q: 'Q' },
+    caption: 'In the curve the liquid is pushed outwards and swirls. This costs more pressure than a straight pipe of the same length, but it also keeps the flow smooth up to higher speeds.',
+  },
+  'mechanical/P-335': {
+    figure: 'leak-through-hole', title: 'Liquid that leaks through a hole',
+    labels: { p: 'Δ p', h: 'h', d: 'd', v: 'v', Q: 'Q' },
+    caption: 'The pressure and the liquid above the hole drive the jet. The jet is narrower than the hole, which the coefficient C_d covers.',
+  },
+  'mechanical/P-339': {
+    figure: 'affinity-of-pump', title: 'Pump at two speeds',
+    labels: { Q1: 'Q_1', H1: 'H_1', Q2: 'Q_2', H2: 'H_2', N1: 'N_1', N2: 'N_2' },
+    caption: 'At a lower speed the whole curve shrinks. The flow falls with the speed, the head with its square and the power with its cube.',
+  },
+  'mechanical/P-340': {
+    figure: 'impeller-kinds', title: 'Impellers for different duties',
+    labels: {  },
+    caption: 'The specific speed joins speed, flow and head to one number. A low number calls for a flat impeller that throws the liquid outwards, a high one for a propeller.',
+  },
+  'mechanical/P-346': {
+    figure: 'pump-intake-depth', title: 'Suction bell of a pump',
+    labels: { D: 'D', S: 'S_a', Q: 'Q' },
+    caption: 'When the bell hangs too close to the surface, a funnel forms and the pump sucks in air. The needed depth S grows with the speed of the water at the bell.',
+  },
+  'mechanical/P-617': {
+    figure: 'bellows-pushes-anchors', title: 'Expansion joint and its anchors',
+    labels: { dm: 'd_m', p: 'p', x: 'x', F: 'F' },
+    caption: 'A pipe with a bellows cannot hold its own pressure force. The pressure pushes the two pipe ends apart, and the anchors must hold this thrust together with the spring force of the bellows.',
+  },
+  'mechanical/P-622': {
+    figure: 'machine-nozzle-loads', title: 'Pipe loads on a machine',
+    labels: { D: 'D', FR: 'F_R', MR: 'M_R', Mc: 'M_c' },
+    caption: 'When a hot pipe pushes on the nozzle, it moves the casing and the shaft runs out of line. So the force and the moment on each nozzle, and those of all nozzles together, are limited.',
+  },
+  'mechanical/P-626': {
+    figure: 'wind-on-pipe', title: 'Wind on a pipe',
+    labels: { V: 'V', D: 'D', w: 'w', wg: 'w_g', L: 'L' },
+    caption: 'The wind pushes the pipe sideways with an even load. The supports must hold it sideways, not only carry its weight.',
+  },
+  'mechanical/P-630': {
+    figure: 'letdown-noise', title: 'Noise behind a valve',
+    labels: { p1: 'p_1', p2: 'p_2', D: 'D', L: 'L' },
+    caption: 'When gas loses much pressure at once, the sound in the pipe can be so strong that thin walls crack at welded branches. The level fades slowly along the pipe.',
+  },
+  'mechanical/P-704': {
+    figure: 'pipe-support-share', title: 'Load on a pipe support',
+    labels: { w: 'w', L1: 'L_1', L2: 'L_2', P1: 'P_1', a1: 'a_1', P2: 'P_2', a2: 'a_2', R: 'R' },
+    caption: 'The support carries about half of the pipe on each side. A valve or flange (dark) adds its weight, more when it is close to the support.',
+  },
+  'mechanical/P-707': {
+    figure: 'pipe-shoe-slides', title: 'Pipe that slides on its support',
+    labels: { N: 'N', h: 'h', Da: 'Δ_a', F: 'F_a' },
+    caption: 'When the pipe expands, its shoe slides and friction holds against it. The force acts below the pipe, at the height h, so it also turns the shoe.',
+  },
+  'mechanical/P-708': {
+    figure: 'guides-beside-bellows', title: 'Guides beside an expansion joint',
+    labels: { L1: 'L_1', L2: 'L_2', Lm: 'L_max', D: 'D' },
+    caption: 'The pressure thrust of the bellows presses the pipe like a long column. Guides (dark) keep it from buckling sideways. The first two must be close to the bellows.',
+  },
+  'mechanical/P-709': {
+    figure: 'riser-on-supports', title: 'Upright pipe on supports',
+    labels: { H: 'H', F: 'F_s', W: 'W', D: 'D' },
+    caption: 'The whole weight of the upright run hangs on its supports. When one of several supports lifts off, the others must take its share.',
+  },
+  'mechanical/P-710': {
+    figure: 'pipe-on-saddle-angle', title: 'Pipe on saddles',
+    labels: { D: 'D', t: 't', be: 'β', L: 'L' },
+    caption: 'At the upper tips of the saddle (dark) the pipe wall bends locally. A wider angle β spreads the load and lowers this stress.',
+  },
+  'mechanical/P-711': {
+    figure: 'bend-thrust-block', title: 'Thrust block at a bend',
+    labels: { T: 'T', th: 'θ', p: 'p', b: 'b', D: 'D' },
+    caption: 'The pressure pushes the bend outwards with the force T. Joints that only plug together would come apart, so a concrete block passes the force to the soil over its face b.',
+  },
+  'mechanical/P-712': {
+    figure: 'restrained-bend-length', title: 'Bend with locked joints',
+    labels: { L: 'L', th: 'Δ', F: 'F', f: 'f' },
+    caption: 'The joints near the bend are locked, so a longer piece of pipe (blue) has to move with it. The friction of the soil along the length L then holds the thrust.',
+  },
+  'mechanical/P-713': {
+    figure: 'pipe-in-soil', title: 'Soil on a buried pipe',
+    labels: { H: 'H', D: 'D', Bd: 'B_d', W: 'W_d' },
+    caption: 'The deeper the pipe, the more soil rests on it. In a narrow trench the filling hangs a little on the trench walls, so the load on the pipe is smaller than the full weight of the soil.',
+  },
+  'mechanical/P-714': {
+    figure: 'pipe-in-soil', title: 'Wheel above a buried pipe',
+    labels: { H: 'H', D: 'D', P: 'P', r: 'r', pL: 'p_L' },
+    caption: 'The load of a wheel spreads in the soil. At the pipe the pressure falls quickly with the depth H and with the distance r to the side.',
+  },
+  'mechanical/P-715': {
+    figure: 'pipe-in-soil', title: 'Buried pipe that gets oval',
+    labels: { W: 'p_s', D: 'D', dx: 'Δ x' },
+    caption: 'A thin pipe is pressed flat by the soil above (dashed). It gets wider by Δ x and leans on the soil at its sides, which holds it more than its own wall does.',
+  },
+  'mechanical/P-716': {
+    figure: 'pipe-in-soil', title: 'Buried pipe pressed from outside',
+    labels: { H: 'H', D: 'D', hw: 'h_w', q: 'q' },
+    caption: 'Soil, ground water and a vacuum inside press on the pipe from all sides. A thin wall can buckle inwards. The soil around it helps to hold its shape.',
+  },
+  'mechanical/P-719': {
+    figure: 'pipe-in-soil', title: 'Buried pipe in ground water',
+    labels: { H: 'H', D: 'D', Fb: 'F_b', wp: 'w_p' },
+    caption: 'Below the ground water the pipe wants to float. Its weight and the soil above it must hold it down, above all while it is empty.',
+  },
+  'mechanical/P-717': {
+    figure: 'buried-pipe-moves', title: 'Buried pipe that expands',
+    labels: { H: 'H', L: 'L_a', F: 'F', f: 'f', de: 'δ' },
+    caption: 'The soil rubs on the pipe when it gets warm. Far from the end the pipe cannot move at all and is pressed by the full force F. Only the last length L_a slides.',
+  },
+  'mechanical/P-720': {
+    figure: 'pipe-lifts-out', title: 'Buried pipeline that can lift out',
+    labels: { H: 'H', de: 'δ', L: 'L_t', R: 'R' },
+    caption: 'A warm pipeline cannot get longer, so it is pressed along its axis. At a hump this force pushes it upwards, and the soil above must hold it down.',
+  },
+  'mechanical/P-721': {
+    figure: 'pipe-pulled-underground', title: 'Pipe pulled under a river',
+    labels: { t1: 'θ_1', t2: 'θ_2', L: 'L', T: 'T_exit' },
+    caption: 'The pull grows along the way: the pipe rubs on the wall of the hole, the mud drags on it, and in the curves it is pressed against the wall. The pull must stay below what the pipe can bear.',
+  },
+  'mechanical/P-210': {
+    figure: 'pipe-section', title: 'Thick pipe in section',
+    labels: { D: 'D', t: 'T' },
+    caption: 'In a pipe for very high pressure the wall is thick, and the stress is much higher at its inside than at its outside.',
+  },
+  'mechanical/P-234': {
+    figure: 'pipe-section', title: 'Plastic pipe in section',
+    labels: { D: 'D', t: 't' },
+    caption: 'The ratio of the outside diameter to the thinnest wall decides the pressure rating. A warm plastic pipe creeps, so its rating falls with the temperature.',
+  },
+  'mechanical/P-235': {
+    figure: 'pipe-section', title: 'Copper tube in section',
+    labels: { D: 'D', t: 't' },
+    caption: 'The pressure stretches the wall of the tube around its circumference.',
+  },
+  'mechanical/P-242': {
+    figure: 'pipe-section', title: 'Steel cylinder in section',
+    labels: { d: 'D', t: 't' },
+    caption: 'A wide pipe with a thin wall loses its round shape under its own weight when it is lifted or laid down. So the wall needs a least thickness for handling.',
+  },
+  'mechanical/P-212': {
+    figure: 'tube-bend-section', title: 'Pipe bend cut along its plane',
+    labels: { D: 'D', t: 'T', to: 't_ext', ti: 't_int', R: 'R' },
+    caption: 'Bending stretches the outer side of the pipe and makes it thinner. The inner side is pressed together and gets thicker.',
+  },
+  'mechanical/P-213': {
+    figure: 'miter-bend-cut', title: 'Pipe bend made of cut pieces',
+    labels: { D: 'D', T: 'T', th: 'θ' },
+    caption: 'At each slanted weld (red) the pull in the wall must turn a corner, which bends the wall there. A larger cut angle θ allows less pressure.',
+  },
+  'mechanical/P-214': {
+    figure: 'branch-with-pad', title: 'Branch with a reinforcing pad',
+    labels: { Dh: 'D_h', Th: 'T_h', Db: 'D_b', Tb: 'T_b', Tr: 'T_r', Dr: 'D_r', P: 'P' },
+    caption: 'The hole for the branch takes metal out of the header wall. Spare thickness in both pipes, the welds and the pad (light red) must replace this area.',
+  },
+  'mechanical/P-216': {
+    figure: 'branch-pressure-area', title: 'Pressure area at a branch',
+    labels: { es: 'e_s', eb: 'e_b', lp: 'l_pl', epl: 'e_pl', ls: 'l_s,av', lb: 'l_b,av', p: 'p' },
+    caption: 'The pressure on the shaded area must be carried by the metal of the pipe, the branch and the pad near the corner. Only the lengths marked here may be counted.',
+  },
+  'mechanical/P-218': {
+    figure: 'flat-cover', title: 'Bolted flat cover',
+    labels: { d: 'd', t: 't_m', P: 'P', W: 'W', hG: 'h_G' },
+    caption: 'The pressure bends the flat cover like a plate. The bolts outside the gasket pull at the edge and bend it more.',
+  },
+  'mechanical/P-219': {
+    figure: 'vessel-head', title: 'Formed head on a pipe',
+    labels: { D: 'D', L: 'L', r: 'r', t: 't_m', P: 'P' },
+    caption: 'A curved head carries the pressure mainly by tension. At the small knuckle radius the wall is bent, so a small radius needs more thickness.',
+  },
+  'mechanical/P-225': {
+    figure: 'gasket-flange', title: 'Flange joint with a gasket',
+    labels: { W: 'F' },
+    caption: 'Tightening the nuts stretches the bolts. Their force presses the gasket, and it must stay high enough after the gasket has settled.',
+  },
+  'mechanical/P-226': {
+    figure: 'gasket-flange', title: 'Flange joint with a gasket',
+    labels: { Go: 'G_o', Gi: 'G_i', P: 'P', W: 'W_m1' },
+    caption: 'The bolts must first press the gasket into its faces. In service they must hold the pressure and still keep the gasket tight.',
+  },
+  'mechanical/P-230': {
+    figure: 'closed-pipe-heated', title: 'Closed pipe that gets warm',
+    labels: { d: 'd', e: 'e', dT: 'Δ T' },
+    caption: 'The liquid in a closed pipe expands more than the steel. When the sun warms the pipe during a test, the pressure rises, and at night it falls, without any leak.',
+  },
+  'mechanical/P-232': {
+    figure: 'closed-pipe-heated', title: 'Trapped liquid that gets warm',
+    labels: { d: 'd', e: 'e', dT: 'Δ T' },
+    caption: 'Between two closed valves the liquid has no room to expand. A few degrees raise the pressure so much that a small relief valve is needed.',
+  },
+  'mechanical/P-237': {
+    figure: 'corroded-wall-profile', title: 'Corroded pipe wall',
+    labels: { t: 't', d: 'd', x: 'x', Le: 'L_e' },
+    caption: 'The depth d is measured at many points x along the pipe. The check looks for the stretch that is weakest; a short deep pit can be safer than a long shallow one.',
+  },
+  'mechanical/P-239': {
+    figure: 'wall-loss-over-years', title: 'Pipe wall that gets thinner',
+    labels: { ti: 't_init', ta: 't_act', tr: 't_req', RL: 'RL' },
+    caption: 'The measured loss gives a rate. Going on with this rate, the wall reaches its least thickness after the remaining life.',
+  },
+  'mechanical/P-503': {
+    figure: 'surge-line', title: 'Valve that closes slowly',
+    labels: { L: 'L', a: 'a', dv: 'v_0', dp: 'Δ p' },
+    caption: 'The pressure wave runs to the reservoir and back. If the valve needs longer than this to close, the returning wave takes a part of the pressure away.',
+  },
+  'mechanical/P-504': {
+    figure: 'surge-line', title: 'Valve that must close slowly enough',
+    labels: { L: 'L', a: 'a', dv: 'v_0', dp: 'Δ p_allow' },
+    caption: 'The longer the pipe and the faster the flow, the more time the valve needs to keep the pressure rise within the limit.',
+  },
+  'mechanical/P-508': {
+    figure: 'surge-line', title: 'Wave in a pipe with a closing valve',
+    labels: { L: 'L', a: 'a', dv: 'v_0', dp: 'Δ H' },
+    caption: 'The calculation follows the pressure wave step by step as it runs between the reservoir and the closing valve.',
+  },
+  'mechanical/P-506': {
+    figure: 'column-starts-to-flow', title: 'Liquid that starts to flow',
+    labels: { H: 'H', L: 'L', v: 'v_f' },
+    caption: 'After the valve opens, the head H first has to speed up all the liquid in the pipe. The velocity rises quickly and then comes close to its final value v_f.',
+  },
+  'mechanical/P-509': {
+    figure: 'surge-tank', title: 'Surge tank before a valve',
+    labels: { L: 'L', d: 'd', A: 'A_s', zu: 'z_max', zd: 'z_min', v: 'v_0' },
+    caption: 'When the valve closes, the moving liquid runs into the tank instead of being stopped at once. The level swings up and down around the level of the reservoir.',
+  },
+  'mechanical/P-914': {
+    figure: 'relief-outlet-pipe', title: 'Outlet pipe of a relief valve',
+    labels: { p1: 'p_1', p2: 'p_2', pa: 'p_a', L: 'L', D: 'D' },
+    caption: 'Friction in the outlet pipe holds a back pressure at the valve. If the gas reaches the speed of sound at the open end, the pressure there stays above the air pressure.',
+  },
+  'mechanical/P-919': {
+    figure: 'flare-heat', title: 'Heat from a flare',
+    labels: { H: 'H', R: 'R', xc: 'x_c', yc: 'y_c', D: 'D', hr: 'h_r' },
+    caption: 'The heat spreads from the middle of the flame in all directions. A taller stack and a larger distance on the ground both make the way D longer.',
+  },
+  'mechanical/V-8007': {
+    figure: 'tube-in-baffles', title: 'Tubes between tubesheets and baffles',
+    labels: { l1: 'a', l: 'c', L: 'L', d: 'd' },
+    caption: 'A tube pressed along its axis can buckle between two supports. The spans next to the tubesheets are held better than the ones between two baffles.',
+  },
+  'mechanical/V-8302': {
+    figure: 'tube-in-baffles', title: 'Baffles in a shell',
+    labels: { Ds: 'DN', lu: 'L', tb: 'δ_min' },
+    caption: 'The baffles hold the tubes and lead the fluid to and fro across them. A larger shell and a longer free tube span (red) both ask for thicker baffles.',
+  },
+  'mechanical/V-8303': {
+    figure: 'tube-in-baffles', title: 'Free span of the tubes',
+    labels: { B: 'B', lu: 'L_max', d: 'd' },
+    caption: 'A tube in the open window of a baffle is held only by every second baffle. This longest free span (red) must stay below a limit, so that the tube does not sag or shake.',
+  },
+  'mechanical/V-8408': {
+    figure: 'tube-in-baffles', title: 'Tube between its supports',
+    labels: { l1: 'l_1', l: 'l', l2: 'l_2', tb: 't_b', V: 'V', d: 'd_o' },
+    caption: 'The flow across the tubes can make them vibrate. The longer the span between two supports, the lower the natural frequency and the greater the danger.',
+  },
+  'mechanical/V-9013': {
+    figure: 'tube-in-baffles', title: 'Tubes that pass on the heat',
+    labels: { L: 'L', d: 'd_o' },
+    caption: 'The heat passes through the outside surface of all tubes. This area grows with the number, the diameter and the length of the tubes.',
+  },
+  'mechanical/V-9201': {
+    figure: 'tube-in-baffles', title: 'Flow outside the tubes',
+    labels: { Ds: 'D_s', B: 'B', d: 'd_o', V: 'G_s' },
+    caption: 'The baffles hold the tubes and lead the fluid to and fro across them. The gap between two baffles and the free space between the tubes set the velocity on the shell side.',
+  },
+  'mechanical/V-9202': {
+    figure: 'tube-in-baffles', title: 'Flow outside the tubes',
+    labels: { Ds: 'D_s', B: 'B', d: 'd_o', V: 'G_s' },
+    caption: 'The baffles hold the tubes and lead the fluid to and fro across them. With every baffle the fluid crosses the bundle once more, and each crossing costs pressure.',
+  },
+  'mechanical/V-8008': {
+    figure: 'shell-with-fixed-tubes', title: 'Fixed tubes in a shell',
+    labels: { Do: 'D_o', ts: 't_s', d: 'd_o', F: 'F', Ts: 'T_s', Tt: 'T_t', De: 'Δ' },
+    caption: 'Tubes and shell are fixed to the same tubesheets. When the tubes get warmer they want to grow by Δ, but the shell holds them back. So the tubes are pressed and the shell is pulled.',
+  },
+  'mechanical/V-8319': {
+    figure: 'shell-with-fixed-tubes', title: 'Shell and tubes that are weighed',
+    labels: { Do: 'D_o', ts: 't', d: 'd_o', L: 'L' },
+    caption: 'The mass is made up of the shell, the tubes and an allowance for all other parts. In use, or in the water test, the liquid inside comes on top.',
+  },
+  'mechanical/V-8105': {
+    figure: 'tubesheet-under-pressure', title: 'Tubesheet with U-tubes',
+    labels: { ps: 'p_s', pt: 'p_t', de: 'δ', S: 'S', d: 'd', DG: 'D_G' },
+    caption: 'The plate is bent like a flat cover, but the tubes weaken it with their holes and U-tubes do not support it. So this plate must be thicker than one with fixed tubes.',
+  },
+  'mechanical/V-8105-floating': {
+    figure: 'tubesheet-under-pressure', title: 'Tubesheet with straight tubes',
+    labels: { ps: 'p_s', pt: 'p_t', de: 'δ_e', S: 'S', d: 'd', DG: 'D_G' },
+    caption: 'The plate is bent like a flat cover, but the tubes weaken it with their holes and at the same time support it like many springs. Each tube is pulled or pressed along its axis.',
+  },
+  'mechanical/V-8106': {
+    figure: 'tubesheet-under-pressure', title: 'Fixed tubesheet',
+    labels: { ps: 'p_s', pt: 'p_t', de: 'δ', S: 'S', d: 'd', Di: 'D_i' },
+    caption: 'The plate is bent like a flat cover, but the tubes weaken it with their holes and at the same time support it like many springs. The shell, which gets warmer or colder than the tubes, pulls at the edge.',
+  },
+  'mechanical/V-8111': {
+    figure: 'tubesheet-allowances', title: 'Thickness of a tubesheet',
+    labels: { d: 'd', de: 'δ', Cs: 'C_s', Ct: 'C_t', dn: 'δ_n' },
+    caption: 'Corrosion takes metal from both faces, so its allowance is added on each side. The plate must also be thick enough to hold the expanded tube ends.',
+  },
+  'mechanical/V-8112': {
+    figure: 'tube-bundle-circle', title: 'Tubes that fit in a shell',
+    labels: { Db: 'D_b', Ds: 'D_s', d: 'd_o', Pt: 'P_t', c: 'c' },
+    caption: 'The tubes fill a circle. Around it a gap stays free, so that the bundle can be pushed into the shell. The space between the tubes is given by the pitch.',
+  },
+  'mechanical/V-8113': {
+    figure: 'tube-hole-ligament', title: 'Tube holes in a tubesheet',
+    labels: { S: 'S', d: 'd', dh: 'd_h', B: 'B_0' },
+    caption: 'The hole is a little wider than the tube, so that the tube can be pushed in and then expanded. The strip of metal between two holes must not get too narrow.',
+  },
+  'mechanical/V-8304': {
+    figure: 'baffle-gaps', title: 'Gaps at a baffle',
+    labels: { DN: 'DN', Db: 'D_b', d: 'd', dh: 'd_h', cs: 'c_s,max', ct: 'c_t,max' },
+    caption: 'The baffle and its holes need small gaps, or the bundle could not be put together. Gaps that are too large let fluid slip past the tubes and let the tubes rattle.',
+  },
+  'mechanical/V-8305': {
+    figure: 'tie-rod-with-spacers', title: 'Tie rods between the baffles',
+    labels: { d0: 'd_0', La: 'L_a' },
+    caption: 'Tie rods with pieces of tube around them hold the baffles at their places. A larger shell needs more or thicker rods.',
+  },
+  'mechanical/V-8306': {
+    figure: 'partition-in-channel', title: 'Partition plate in the channel',
+    labels: { b: 'b', dp: 'Δ p', de: 'δ' },
+    caption: 'The plate parts the inlet from the outlet. The pressure loss in the tubes acts on it as a load and bends it.',
+  },
+  'mechanical/V-8317': {
+    figure: 'partition-in-channel', title: 'Partition plate in the channel',
+    labels: { b: 'b', dp: 'Δ p', de: 'δ' },
+    caption: 'The plate parts the inlet from the outlet. The pressure loss in the tubes acts on it as a load and bends it.',
+  },
+  'mechanical/V-8307': {
+    figure: 'nozzle-with-impingement', title: 'Inlet nozzle over the bundle',
+    labels: { di: 'd_i', Lp: 'L_p', h1: 'h_1', Di: 'D_i', DL: 'D_L' },
+    caption: 'A fast jet from the nozzle would wear out the first tubes. A plate under the nozzle turns it aside, and there must be enough free space around the plate.',
+  },
+  'mechanical/V-8308': {
+    figure: 'channel-cover-bends', title: 'Channel cover over a partition',
+    labels: { DG: 'D_G', Db: 'D_b', de: 'δ_p', p: 'p_c', Y: 'y', W: 'W_p' },
+    caption: 'The pressure bends the cover upwards. In the middle a gap y opens between the cover and the partition plate, and fluid can leak from one pass to the other.',
+  },
+  'mechanical/V-8309': {
+    figure: 'floating-head-cover', title: 'Cover of a floating head',
+    labels: { Dfi: 'D_fi', Dfo: 'D_fo', Ri: 'R_i', de: 'δ_e', df: 'δ_f', pt: 'p_t' },
+    caption: 'The dome is thin because it is curved, but it pulls inwards at its edge and turns the flange. The flange must be thick enough for this and for the bolts.',
+  },
+  'mechanical/V-8310': {
+    figure: 'split-backing-ring', title: 'Split ring that holds the floating head',
+    labels: { W: 'W_p', dg: 'δ_g', Db: 'D_b' },
+    caption: 'The ring grips behind the edge of the tubesheet and takes the pull of the bolts, which bends it. It is split, so that it can be taken off and the bundle pulled out.',
+  },
+  'mechanical/V-8312': {
+    figure: 'pipe-section', title: 'Exchanger tube in section',
+    labels: { D: 'D_o', t: 't_n' },
+    caption: 'The pressure inside pulls at the wall, and the pressure outside can make the tube cave in. Only the wall left after tolerance and corrosion counts.',
+  },
+  'mechanical/V-8313': {
+    figure: 'tube-bend-section', title: 'Tube bent to a U',
+    labels: { D: 'd_o', t: 't_0', to: 't_b', R: 'R' },
+    caption: 'Bending stretches the wall at the outside and makes it thinner. The rows with the smallest radius lose most, so they may need a thicker tube.',
+  },
+  'mechanical/V-8314': {
+    figure: 'pipe-section', title: 'Tube in section',
+    labels: { D: 'd_o', d: 'd_i', t: 's' },
+    caption: 'The surfaces, the mass and the stiffness of a tube all follow from its outside diameter and its wall.',
+  },
+  'mechanical/V-8315': {
+    figure: 'tube-pulled-from-sheet', title: 'Tube held in the tubesheet',
+    labels: { q: 'q', l: 'l', d: 'd', dt: 'δ_t', pt: 'p_t', ps: 'p_s' },
+    caption: 'The tube is rolled or welded into its hole. The red face must hold the axial force of the tube, or the tube is pulled out.',
+  },
+  'mechanical/V-8316': {
+    figure: 'fouled-tube-wall', title: 'Temperature through a tube wall',
+    labels: { ho: 'h_o', hi: 'h_i', Rfo: 'R_fo', Rfi: 'R_fi', Rw: 'R_w', Tm: 'T_tm' },
+    caption: 'The temperature falls at each film, at the dirt and in the metal. The mean metal temperatures tell how much more the shell or the tubes want to grow.',
+  },
+  'mechanical/V-8401': {
+    figure: 'tube-that-vibrates', title: 'Tube that swings between two supports',
+    labels: { L: 'L', d: 'd_o', F: 'F', f1: 'f_n' },
+    caption: 'The tube swings like a string or a bar. A longer span lowers its natural frequency strongly; a pull along the tube raises it a little.',
+  },
+  'mechanical/V-8402': {
+    figure: 'tube-that-vibrates', title: 'Swinging tube that is damped',
+    labels: { d: 'd_o', tb: 't_b', f1: 'f_1', L: 'l_m' },
+    caption: 'Each swing loses energy in the fluid and by rubbing in the baffle holes. This damping keeps the vibration small.',
+  },
+  'mechanical/V-8406': {
+    figure: 'tube-that-vibrates', title: 'Tube shaken by a turbulent flow',
+    labels: { V: 'V', d: 'd_o', f1: 'f_1', y: 'y_t' },
+    caption: 'Whirls in the flow push at the tube at random. The tube answers with its own frequency and swings by the amplitude y_t.',
+  },
+  'mechanical/V-8407': {
+    figure: 'sound-in-tube-bank', title: 'Sound wave across a tube bank',
+    labels: { w: 'w', d: 'd', p: 'p' },
+    caption: 'Whirls behind the tubes make a tone. If it meets the frequency of a sound wave that just fits between the walls, the duct can roar loudly.',
+  },
+  'mechanical/V-8504': {
+    figure: 'finned-tube-bank', title: 'Finned tubes of a bundle',
+    labels: { dr: 'd_r', df: 'd_f', t: 't', ST: 'S_T', L: 'L' },
+    caption: 'Fins make the outside surface many times larger than that of the bare tube. The air passes through the free gaps between the fins and the tubes.',
+  },
+  'mechanical/V-9403': {
+    figure: 'finned-tube-bank', title: 'Air between finned tubes',
+    labels: { dr: 'd_r', hf: 'h_f', t: 't_f', s: 'p_f', ST: 'P_t', SL: 'P_l', V: 'V_f' },
+    caption: 'Air carries heat away badly, so the tubes have fins. The air is fastest in the narrow gaps, and this velocity sets the film coefficient.',
+  },
+  'mechanical/V-9404': {
+    figure: 'finned-tube-bank', title: 'Air between finned tubes',
+    labels: { dr: 'd_r', hf: 'h_f', t: 't_f', s: 'p_f', ST: 'P_t', SL: 'P_l', V: 'V_f' },
+    caption: 'The air is squeezed through the gaps between fins and tubes. Each further row costs the fan more pressure.',
+  },
+  'mechanical/V-9203': {
+    figure: 'flow-across-tubes', title: 'Flow across a tube bank',
+    labels: { V: 'V', ST: 'S_T', SL: 'S_L', d: 'd_o', Vmax: 'V_max' },
+    caption: 'Between two tubes the fluid must speed up. This largest velocity decides the film coefficient; the first rows are a little less effective than the later ones.',
+  },
+  'mechanical/V-9204': {
+    figure: 'flow-across-tubes', title: 'Flow across a tube bank',
+    labels: { V: 'V', ST: 'S_T', SL: 'S_L', d: 'd_o', Vmax: 'V_max' },
+    caption: 'Each row narrows the flow and lets it widen again. This costs pressure, and it grows with the square of the largest velocity.',
+  },
+  'mechanical/V-9205': {
+    figure: 'segmental-baffle-face', title: 'Baffle with its window',
+    labels: { Ds: 'D_s', Dotl: 'D_otl', Bc: 'B_c', Lsb: 'L_sb', Dt: 'D_t' },
+    caption: 'The fluid passes from one side of the baffle to the other through the window at the top. A part leaks through the gaps at the shell and around the tubes.',
+  },
+  'mechanical/V-9207': {
+    figure: 'shell-side-streams', title: 'Main flow and leaks on the shell side',
+    labels: { Sm: 'S_m', Ssb: 'S_sb', Stb: 'S_tb', Li: 'L_bi', Lc: 'L_bc', Lo: 'L_bo' },
+    caption: 'Not all of the fluid crosses the tubes as it should. A part slips through the gaps at the shell and at the tube holes (red). Factors lower the ideal film coefficient for this.',
+  },
+  'mechanical/V-9208': {
+    figure: 'shell-side-streams', title: 'Main flow and leaks on the shell side',
+    labels: { Sm: 'S_m', Sw: 'S_w', Ssb: 'S_sb', Stb: 'S_tb', Li: 'L_bi', Lc: 'L_bc', Lo: 'L_bo' },
+    caption: 'Not all of the fluid crosses the tubes as it should. The leaks (red) lower the pressure drop. It is added up from the crossings, the windows and the two end sections.',
+  },
+  'mechanical/V-9211': {
+    figure: 'exchanger-nozzle-losses', title: 'Nozzles of an exchanger',
+    labels: { di: 'd_in', do: 'd_out', pi: 'Δ P_in', po: 'Δ P_out' },
+    caption: 'At the inlet the jet spreads and loses its velocity head. At the outlet the fluid must speed up again. Larger nozzles make both losses smaller.',
+  },
+  'mechanical/V-9301': {
+    figure: 'film-on-cold-surface', title: 'Vapour that condenses on a cold surface',
+    labels: { L: 'L', d: 'd_o', Ts: 'T_sat', Tw: 'T_w' },
+    caption: 'The condensate runs down as a film, and the heat has to pass through it. The film gets thicker on its way down, on a wall as well as from tube to tube.',
+  },
+  'mechanical/V-9305': {
+    figure: 'boiling-tube-bundle', title: 'Tubes in a boiling liquid',
+    labels: { Db: 'D_b', d: 'D_o', q: 'q' },
+    caption: 'If the heat flux gets too high, the vapour forms a closed skin around the tubes and the liquid cannot reach them. In a large bundle this happens earlier, because the vapour from below is in the way.',
+  },
+  'mechanical/V-9309': {
+    figure: 'film-tubes', title: 'Liquid film that runs down in tubes',
+    labels: { F: 'm', di: 'd_i', nt: 'N' },
+    caption: 'The liquid runs down the inside of the tubes as a thin film. If too little is fed, the film tears and dry spots burn on.',
+  },
+  'mechanical/V-9401': {
+    figure: 'air-cooled-bundle', title: 'Air cooler',
+    labels: { Th1: 'T_h1', Th2: 'T_h2', t1: 't_1', t2: 't_2', V: 'V_f', L: 'L' },
+    caption: 'A fan blows air through a flat bundle of finned tubes. The hotter the day, the smaller the temperature difference and the larger the surface that is needed.',
+  },
+  'mechanical/V-9402': {
+    figure: 'straight-fin', title: 'Fin on a wall',
+    labels: { L: 'L', d: 't', h: 'h' },
+    caption: 'Along the fin the temperature falls, so its tip passes on less heat than its root. The efficiency compares this with a fin that is as warm as its root everywhere.',
+  },
+  'mechanical/V-9501': {
+    figure: 'chevron-plate', title: 'Corrugated plates',
+    labels: { w: 'w', be: 'φ', la: 'Λ', b: 'b' },
+    caption: 'The herringbone pattern stirs the flow in the narrow gap between two plates. This gives a high film coefficient even at a low velocity.',
+  },
+  'mechanical/V-9502': {
+    figure: 'chevron-plate', title: 'Corrugated plates',
+    labels: { w: 'w', be: 'φ', la: 'Λ', b: 'b', L: 'L', Dp: 'D_p' },
+    caption: 'The herringbone pattern stirs the flow and costs pressure. The ports in the corners add their own loss.',
+  },
+  'mechanical/V-9504': {
+    figure: 'offset-strip-fins', title: 'Short fins set off against each other',
+    labels: { s: 's', h: 'h', t: 't', l: 'l' },
+    caption: 'The fins are cut into short strips. On each strip the boundary layer starts anew and stays thin, so more heat passes than on long fins, at the price of more friction.',
+  },
+  'mechanical/V-9505': {
+    figure: 'plate-fin-passage', title: 'Fins between two plates',
+    labels: { p: 'p', b: 'b', t: 't' },
+    caption: 'The folded sheet carries heat from the plates into the flow. The fins are fed from both ends, so their middle is the least effective place.',
+  },
+  'mechanical/V-9601': {
+    figure: 'annulus-of-double-pipe', title: 'Double-pipe exchanger',
+    labels: { D1: 'D_1', D2: 'D_2', L: 'L', v: 'v' },
+    caption: 'The second fluid flows in the ring between the two pipes (shaded). The bends that lead it back add their own pressure loss.',
+  },
+  'mechanical/V-9603': {
+    figure: 'stirred-heated-vessel', title: 'Stirred vessel with a heated wall',
+    labels: { Da: 'D_a', DT: 'D_T', n: 'N', h: 'h' },
+    caption: 'The stirrer moves the liquid along the wall. The faster it turns, the thinner the film at the wall and the more heat passes.',
+  },
+  'mechanical/V-9604': {
+    figure: 'stirred-heated-vessel', title: 'Vessel with a heating jacket',
+    labels: { Dt: 'D_t', Dj: 'D_j', Hj: 'H', din: 'd_in' },
+    caption: 'The heating liquid flows in the narrow space between the vessel and its jacket. Its velocity, and so the heat passed on, depends on the inlet and on the width of this space.',
+  },
+  'mechanical/V-9605': {
+    figure: 'stirred-heated-vessel', title: 'Stirred vessel with a coil',
+    labels: { Da: 'D_a', DT: 'D_T', n: 'N', Dc: 'D_c', dc: 'd_i' },
+    caption: 'One fluid flows through the coil, and the stirrer moves the other one along its outside. The bend of the coil makes the flow inside it more lively.',
+  },
+  'mechanical/V-9607': {
+    figure: 'warm-tank-losses', title: 'Heat loss of a tank',
+    labels: { D: 'D', H: 'H', Qw: 'Q_w', Qr: 'Q_r', Qb: 'Q_b', T: 'T', Ta: 'T_a', Tg: 'T_g', v: 'v', sr: 's_r' },
+    caption: 'The tank loses heat through its roof, its wall and its bottom. Wind makes the loss of a bare tank much larger; insulation hides most of this effect.',
+  },
+  'mechanical/V-9608': {
+    figure: 'immersion-heater-legs', title: 'Electric heater in a liquid',
+    labels: { L: 'L', d: 'd', q: 'q', Ts: 'T_s', Tf: 'T_f' },
+    caption: 'All the power must leave through the surface of the rods. If the load per area is too high, the rods get too hot, and the liquid burns on or the rod fails.',
+  },
+  'mechanical/V-2005': {
+    figure: 'cylinder-wall-pressure', title: 'Shell under pressure inside',
+    labels: { D: 'D', t: 't', P: 'P' },
+    caption: 'The pressure pulls around the circumference and wants to tear the shell open along its length. The wall must be thick enough for this pull, and the corrosion allowance is added to it.',
+  },
+  'mechanical/V-2006': {
+    figure: 'cylinder-wall-pressure', title: 'Shell under pressure inside',
+    labels: { D: 'D', t: 't', P: 'P' },
+    caption: 'The pressure pulls around the circumference and wants to tear the shell open along its length. The wall must be thick enough for this pull, and the corrosion allowance is added to it.',
+  },
+  'mechanical/V-2007': {
+    figure: 'cylinder-wall-pressure', title: 'Shell under pressure inside',
+    labels: { D: 'D', t: 't', P: 'P' },
+    caption: 'The pressure pulls around the circumference and wants to tear the shell open along its length. The wall must be thick enough for this pull, and the corrosion allowance is added to it.',
+  },
+  'mechanical/V-2008': {
+    figure: 'cylinder-wall-pressure', title: 'Shell under pressure inside',
+    labels: { D: 'D', t: 't', P: 'P' },
+    caption: 'The pressure pulls around the circumference and wants to tear the shell open along its length. The wall must be thick enough for this pull, and the corrosion allowance is added to it.',
+  },
+  'mechanical/V-2009': {
+    figure: 'cylinder-wall-pressure', title: 'Shell under pressure inside',
+    labels: { D: 'D', t: 't', P: 'P' },
+    caption: 'The pressure pulls around the circumference and wants to tear the shell open along its length. The wall must be thick enough for this pull, and the corrosion allowance is added to it.',
+  },
+  'mechanical/V-2010': {
+    figure: 'cylinder-wall-pressure', title: 'Shell under pressure inside',
+    labels: { D: 'D', P: 'P' },
+    caption: 'The pressure pulls around the circumference and wants to tear the shell open along its length. Six codes give slightly different wall thicknesses for the same vessel.',
+  },
+  'mechanical/V-2011': {
+    figure: 'cylinder-wall-pressure', title: 'Shell with pressure, axial force and moment',
+    labels: { D: 'D', t: 't', P: 'P', W: 'W', M: 'M' },
+    caption: 'The pressure pulls along the axis, the weight pushes, and the moment pulls on one side and pushes on the other. The checks look at the side with the most tension and the side with the most compression.',
+  },
+  'mechanical/V-1309': {
+    figure: 'cylinder-wall-pressure', title: 'Shell under pressure inside',
+    labels: { D: 'D', t: 't_n', P: 'P_a' },
+    caption: 'The question is turned around: the wall is known, and the highest pressure it can carry is found. The weight of the liquid above is taken off for the pressure at the top.',
+  },
+  'mechanical/V-1310': {
+    figure: 'cylinder-wall-pressure', title: 'Shell under pressure inside',
+    labels: { D: 'D', t: 't_n', P: 'P_a' },
+    caption: 'The new and cold vessel has its full wall without corrosion. So it can carry more than later in service.',
+  },
+  'mechanical/V-1015': {
+    figure: 'vessel-side-view', title: 'Vessel made of a shell and two heads',
+    labels: { D: 'D', L: 'L', h: 'h', t: 't' },
+    caption: 'The mass of each part is its surface times its wall and the density of the metal. A head or a cone is unrolled in thought to a flat plate.',
+  },
+  'mechanical/V-1018': {
+    figure: 'vessel-side-view', title: 'Vessel with its insulation',
+    labels: { D: 'D', L: 'L', s: 's' },
+    caption: 'Insulation (yellow), cladding, platforms and ladders add to the weight that the supports have to carry.',
+  },
+  'mechanical/V-3001': {
+    figure: 'vessel-side-view', title: 'Length that can buckle',
+    labels: { D: 'D_o', L: 'L_s', h1: 'h_1', h2: 'h_2', t: 't', Lu: 'L' },
+    caption: 'Under pressure from outside the length between two stiff lines matters. A head counts as stiff at one third of its depth, so this part is added to the cylinder.',
+  },
+  'mechanical/V-1003': {
+    figure: 'thickness-made-up', title: 'Thickness and its allowances',
+    labels: { tr: 'δ', c2: 'C_2', c1: 'C_1', tn: 'δ_n' },
+    caption: 'The plate must still carry the pressure (hatched) after corrosion (red) and with the thinnest plate that the mill may deliver. So all allowances are added, and the next thicker plate is ordered.',
+  },
+  'mechanical/V-1004': {
+    figure: 'thickness-made-up', title: 'Thickness and its allowances',
+    labels: { tr: 't_r', c2: 'c', c1: 'c_1', tn: 't_n' },
+    caption: 'The plate must still carry the pressure (hatched) after corrosion (red) and with the thinnest plate that the mill may deliver. Forming a head makes the plate thinner still.',
+  },
+  'mechanical/V-2012': {
+    figure: 'thickness-made-up', title: 'Pipe wall and its allowances',
+    labels: { tr: 't_r', c2: 'c', tn: 't_nom' },
+    caption: 'The plate must still carry the pressure (hatched) after corrosion (red) and with the thinnest plate that the mill may deliver. For pipe this shortfall (yellow) can be one eighth of the wall.',
+  },
+  'mechanical/V-2113': {
+    figure: 'head-pressed-from-plate', title: 'Head pressed from a plate',
+    labels: { D: 'D', s: 'δ_s', f: 'δ_f' },
+    caption: 'When the plate is pressed or spun, it stretches at the bend and gets thinner. So the plate must be thicker than the finished head.',
+  },
+  'mechanical/V-1014': {
+    figure: 'vessel-level', title: 'Liquid in a vessel',
+    labels: { D: 'D', hl: 'h_l' },
+    caption: 'In the cylinder the volume grows evenly with the level. In the curved head below it grows slowly at first.',
+  },
+  'mechanical/V-1016': {
+    figure: 'dished-head-heights', title: 'Heights of a dished head',
+    labels: { Da: 'D_a', s: 's', h1: 'h_1', h2: 'h_2', h3: 'h_3', H: 'H' },
+    caption: 'The head has a short straight edge for welding, a small bend and a flat dome. The standard gives the heights from the diameter and the wall.',
+  },
+  'mechanical/V-1017': {
+    figure: 'vessel-centre-of-gravity', title: 'Centre of gravity of a vessel',
+    labels: { We: 'W_e', Wo: 'W_o', ze: 'z_e', zo: 'z_o' },
+    caption: 'The empty vessel has its centre of gravity (black) at another height than the filled one (red). Lifting, wind and earthquake each need their own value.',
+  },
+  'mechanical/V-1019': {
+    figure: 'shell-joint-errors', title: 'Errors of shape of a shell',
+    labels: { ds: 'δ_s', b: 'b', E: 'E' },
+    caption: 'Rolled plates never meet perfectly. Each error bends the wall when the pressure comes on, so the code limits the offset, the peak at the weld and the difference between the widest and the narrowest diameter.',
+  },
+  'mechanical/V-1020': {
+    figure: 'plate-is-rolled', title: 'Plate bent to a shell',
+    labels: { t: 't', Rf: 'R_f' },
+    caption: 'Bending stretches the outer face (red) and presses the inner one (blue). A thick plate bent to a small radius is strained so much that it may need heat treatment.',
+  },
+  'mechanical/V-1314': {
+    figure: 'wall-loss-over-years', title: 'Wall that gets thinner over the years',
+    labels: { ti: 't_0', ta: 't_a', tr: 't_r', RL: 'RL' },
+    caption: 'The measured loss gives a rate. With it the wall reaches its required thickness after the remaining life, and the next inspection must come well before that.',
+  },
+  'mechanical/V-3003': {
+    figure: 'sphere-pressed-from-outside', title: 'Sphere under pressure from outside',
+    labels: { Ro: 'R_o', t: 't', p: 'P_a' },
+    caption: 'A sphere pressed from outside can suddenly cave in at one spot. Small dents lower the pressure it can bear a great deal.',
+  },
+  'mechanical/V-3010': {
+    figure: 'sphere-pressed-from-outside', title: 'Sphere under pressure from outside',
+    labels: { Ro: 'R_o', t: 'δ_e', p: 'p_c' },
+    caption: 'A sphere pressed from outside can suddenly cave in at one spot. Small dents lower the pressure it can bear a great deal.',
+  },
+  'mechanical/V-3101': {
+    figure: 'head-pressed-from-outside', title: 'Head under pressure from outside',
+    labels: { Do: 'D_o', ho: 'h_o', t: 't', p: 'P_a' },
+    caption: 'Pressed from outside, the dome can snap inwards. It is checked like a sphere with the radius that fits its middle part.',
+  },
+  'mechanical/V-3105': {
+    figure: 'head-pressed-from-outside', title: 'Head under pressure from outside',
+    labels: { Do: 'D_o', t: 'δ_e', p: 'p_c' },
+    caption: 'Pressed from outside, the dome can snap inwards. It is checked like a sphere with the radius that fits its middle part.',
+  },
+  'mechanical/V-3009': {
+    figure: 'cylinder-pressed', title: 'Cylinder under pressure from outside',
+    labels: { Do: 'D_o', L: 'L', t: 'δ_e', p: 'p_c' },
+    caption: 'Pressed from outside, a thin cylinder does not break but buckles into waves (right). A short distance between two stiff lines and a thick wall prevent this.',
+  },
+  'mechanical/V-3301': {
+    figure: 'cylinder-pressed', title: 'Cylinder pressed along its axis',
+    labels: { R: 'R_o', t: 't', s: 'σ_c' },
+    caption: 'Pressed along its axis, a thin shell gets folds or dents (right) long before the metal yields.',
+  },
+  'mechanical/V-3304': {
+    figure: 'cylinder-pressed', title: 'Cylinder pressed along its axis',
+    labels: { Do: 'D_o', L: 'L', t: 'δ_e', s: '[σ]_cr^t' },
+    caption: 'Pressed along its axis, a thin shell gets folds or dents (right) long before the metal yields.',
+  },
+  'mechanical/V-3305': {
+    figure: 'cylinder-pressed', title: 'Cylinder pressed along its axis',
+    labels: { R: 'r', L: 'L', t: 't', s: 'σ_x' },
+    caption: 'Pressed along its axis, a thin shell gets folds or dents (right). Real shells have small dents from the start, so only a part of the ideal buckling stress counts.',
+  },
+  'mechanical/V-3106': {
+    figure: 'cone-pressed-from-outside', title: 'Cone under pressure from outside',
+    labels: { DL: 'D_L', Ds: 'D_s', Lx: 'L_x', al: 'α', t: 'δ_nc', p: 'p_c' },
+    caption: 'The cone is checked like a cylinder of the same strength. Where it meets the cylinders the wall is bent and may need a ring or more thickness.',
+  },
+  'mechanical/V-3201': {
+    figure: 'ring-on-shell', title: 'Stiffening ring on the shell',
+    labels: { h: 'h', b: 'b', t: 't', Le: 'L_e', Ls: 'L_s', Do: 'D_o' },
+    caption: 'A ring keeps the shell round under pressure from outside. A strip of the shell (red) helps the ring and counts with its section.',
+  },
+  'mechanical/V-3206': {
+    figure: 'ring-on-shell', title: 'Stiffening ring on the shell',
+    labels: { t: 'δ_e', Ls: 'L_s', Do: 'D_o', p: 'p_c', Le: 'b_e' },
+    caption: 'A ring keeps the shell round under pressure from outside. Each ring carries the pressure of half the distance to its neighbours. A strip of the shell (red) helps it.',
+  },
+  'mechanical/V-5001': {
+    figure: 'hub-flange-section', title: 'Flange with a hub, in section',
+    labels: { A: 'D_o', B: 'D_i', C: 'D_b', G: 'D_G', t: 'δ_f', g0: 'δ_0', g1: 'δ_1', P: 'p_c' },
+    caption: 'The bolts pull at the bolt circle and the gasket pushes back further inside. This pair of forces turns the flange ring and bends the hub.',
+  },
+  'mechanical/V-2013': {
+    figure: 'taper-between-plates', title: 'Slope between two thicknesses',
+    labels: { t1: 't_1', t2: 't_2', L: 'L' },
+    caption: 'A sudden step would gather the stress at the weld. A slope that is several times longer than the step leads the force smoothly from one plate to the other.',
+  },
+  'mechanical/V-2014': {
+    figure: 'head-and-shell-joint', title: 'Joint of a head and a shell',
+    labels: { P: 'P', R: 'R', t: 't', t2: 't_2', Q0: 'Q_0', M0: 'M_0' },
+    caption: 'Under pressure the cylinder wants to grow more than the head. To stay together, both bend at the joint, and the moment and shear there die out over a short distance.',
+  },
+  'mechanical/V-7108': {
+    figure: 'head-and-shell-joint', title: 'Joint of two shells',
+    labels: { P: 'p', R: 'a', t: 'h_c', Q0: 'H_0', M0: 'M_0' },
+    caption: 'Under pressure the cylinder wants to grow more than the head. To stay together, both bend at the joint, and the moment and shear there die out over a short distance.',
+  },
+  'mechanical/V-2015': {
+    figure: 'shell-grows', title: 'Shell that grows under pressure',
+    labels: { P: 'P', R: 'R', L: 'L', de: 'δ' },
+    caption: 'Under pressure the shell gets a little wider and longer (drawn much too large). The extra volume tells how much water must be pumped in for a test.',
+  },
+  'mechanical/V-2108': {
+    figure: 'vessel-head', title: 'Dished head on a shell',
+    labels: { D: 'D_i', L: 'R_i', r: 'r', t: 'δ_h', P: 'p_c' },
+    caption: 'The large radius of the dome carries the pressure by tension. At the small knuckle the wall is bent, and a thin one can even fold there.',
+  },
+  'mechanical/V-2109': {
+    figure: 'cap-welded-to-shell', title: 'Shallow dome on a shell',
+    labels: { Di: 'D_i', Ri: 'R_i', dr: 'δ_r', dh: 'δ_h', p: 'p_c', Lm: 'L_min' },
+    caption: 'Without a rounded knuckle the dome pulls the shell inwards at the sharp corner. Both parts are made thicker there (red) over a short length.',
+  },
+  'mechanical/V-2112': {
+    figure: 'dome-bolted-cover', title: 'Dished cover with a flange',
+    labels: { Do: 'D_o', Di: 'D_i', Ri: 'R_i', dh: 'δ_h', df: 'δ_f', p: 'p_c' },
+    caption: 'The dome is thin because it is curved, but it pulls inwards at its edge and turns the flange. The flange must be thick enough for this and for the bolts.',
+  },
+  'mechanical/V-2207': {
+    figure: 'vessel-cone', title: 'Cone between two shells',
+    labels: { D: 'D_iL', alpha: 'α', t: 'δ_c', P: 'p_c' },
+    caption: 'The cone carries the pressure like a cylinder of the same width. Where it meets the shells the wall is bent, so a thicker piece may be needed there.',
+  },
+  'mechanical/V-2211': {
+    figure: 'slanted-cone', title: 'Cone with shifted ends',
+    labels: { DL: 'D_iL', Ds: 'D_is', L: 'L', H: 'H', a1: 'α_1', a2: 'α_2' },
+    caption: 'On one side the wall slopes more than on the other. The side with the largest angle decides the thickness.',
+  },
+  'mechanical/V-2212': {
+    figure: 'cone-cut-from-plate', title: 'Cone rolled from a flat plate',
+    labels: { D1: 'D_1', D2: 'D_2', H: 'H', s: 's', R1: 'R_1', R2: 'R_2', th: 'θ' },
+    caption: 'Unrolled, the cone is a piece of a ring. Its radii and its angle follow from the diameters and the height at the middle of the wall.',
+  },
+  'mechanical/V-2208': {
+    figure: 'forged-neck-closure', title: 'Forged end with a neck',
+    labels: { Di: 'D_i', de: 'δ_e', Db: 'D_b', H: 'H', p: 'p_c' },
+    caption: 'The thick end is forged in one piece. Pressure and bolt load bend its cross-section, which is checked along the length and around the ring.',
+  },
+  'mechanical/V-5002': {
+    figure: 'flange-turned-inward', title: 'Flange that points inwards',
+    labels: { Do: 'D_o', Db: 'D_b', Df: 'D_f', Di: 'D_i', df: 'δ_f', d0: 'δ_0', h: 'h', p: 'p_c' },
+    caption: 'The ring of the flange lies inside the shell and leaves only a small opening. Bolts and pressure turn it the other way than a normal flange.',
+  },
+  'mechanical/V-2305': {
+    figure: 'flat-cover-with-nozzle', title: 'Flat end with a nozzle',
+    labels: { Di: 'D_i', dop: 'd_op', dp: 'δ_p', ds: 'δ_0s', dn: 'δ_0n', p: 'p_c' },
+    caption: 'The hole weakens the flat plate just where it is bent most. The nozzle and the shell are joined to it in one piece and help to hold it.',
+  },
+  'mechanical/V-2308': {
+    figure: 'oval-cover', title: 'Cover that is not round',
+    labels: { a: 'a', b: 'b', LG: 'L_G' },
+    caption: 'An oblong cover bends mostly across its short side a. It must be thicker than a round one of the same width. The bolts bend it at the edge.',
+  },
+  'mechanical/V-2312': {
+    figure: 'plate-held-at-edges', title: 'Flat plate under an even load',
+    labels: { a: 'a', b: 'b', q: 'q', w: 'w_max' },
+    caption: 'The plate sags like a cushion. It carries the load mostly across its short side, so the stress is highest in the middle and across the short span.',
+  },
+  'mechanical/V-2313': {
+    figure: 'cover-with-ribs', title: 'Flat cover with ribs',
+    labels: { Dc: 'D_c', d2: 'd_2', h: 'h', de: 'δ_e', p: 'p_c' },
+    caption: 'The ribs carry the pressure to the edge like beams. The plate only has to span the fields between them (red circle), so it can be thinner.',
+  },
+  'mechanical/V-2405': {
+    figure: 'box-vessel-section', title: 'Vessel with a rectangular section',
+    labels: { H: 'H', h: 'h', p: 'p_c' },
+    caption: 'The flat walls are bent like beams, most at the corners and in the middle of the long side. So such a vessel needs much thicker walls than a round one.',
+  },
+  'mechanical/V-2405-stayed': {
+    figure: 'box-vessel-section', title: 'Rectangular vessel with a stay plate',
+    labels: { H: 'H', h: 'h', p: 'p_c', t3: 'δ_3' },
+    caption: 'The flat walls are bent like beams, most at the corners and in the middle of the long side. A plate in the middle ties the two long walls together and halves their span.',
+  },
+  'mechanical/V-2405-stiffened': {
+    figure: 'box-vessel-ribs', title: 'Rectangular vessel with stiffeners',
+    labels: { H: 'H', h: 'h', p: 'p_c', ps: 'p_s' },
+    caption: 'The flat walls are bent like beams, most at the corners and in the middle of the long side. Ribs welded around the outside carry a strip of the wall each and make it stiffer.',
+  },
+  'mechanical/V-2406': {
+    figure: 'stays-in-plate', title: 'Flat plate held by stays',
+    labels: { L1: 'p', t: 't', p: 'P' },
+    caption: 'Many stays tie the flat plate to the other wall. It then only has to span the small field between them, and each stay carries the pressure on one field.',
+  },
+  'mechanical/V-2407': {
+    figure: 'stays-in-plate', title: 'Flat plate held by stays',
+    labels: { L1: 'L_1', L2: 'L_2', L3: 'L_3', dc: 'd_c', d: 'd', t: 'δ_p', p: 'p_c' },
+    caption: 'Many stays tie the flat plate to the other wall. It then only has to span the small field between them (red circle), and each stay carries the pressure on one field.',
+  },
+  'mechanical/V-2505': {
+    figure: 'stays-in-plate', title: 'Jacket held by stays',
+    labels: { L1: 'L_1', L2: 'L_2', L3: 'L_3', d: 'd_o', t: 't_j', p: 'p_c2' },
+    caption: 'The jacket is tied to the vessel wall by many stays. Both walls then only have to span the small field between them, and thin plates are enough.',
+  },
+  'mechanical/V-2502': {
+    figure: 'jacket-closed-at-end', title: 'End of a jacket',
+    labels: { Rs: 'R_s', j: 'j', ts: 't_s', tj: 't_j', tc: 't_c', P: 'P_2' },
+    caption: 'The closing piece carries the jacket pressure to the vessel wall and is bent by it. The wider the gap j, the thicker it must be.',
+  },
+  'mechanical/V-2503': {
+    figure: 'jacket-around-nozzle', title: 'Jacket closed around a nozzle',
+    labels: { Rp: 'R_p', tj: 't_j', tc: 't_c', r: 'r', P: 'P_2' },
+    caption: 'The closing piece carries the jacket pressure to the vessel wall and is bent by it. A curved piece also gives way a little when jacket and vessel grow by different amounts.',
+  },
+  'mechanical/V-2506': {
+    figure: 'half-pipe-on-shell', title: 'Half-pipe jacket',
+    labels: { Di: 'D_i', te: 't_e', rj: 'r_j', P1: 'P_1', P2: 'P_2' },
+    caption: 'The half pipes guide the heating fluid around the vessel and make its wall stiffer. Their pressure pulls at the welds and bends the vessel wall between them.',
+  },
+  'mechanical/V-2508': {
+    figure: 'jacketed-pipe-moves', title: 'Pipe in a jacket',
+    labels: { Di: 'D_i', Do: 'D_o', L: 'L', F: '|F|', Ti: 'T_i', To: 'T_o' },
+    caption: 'The two pipes are joined at their ends. If one gets warmer, it wants to grow more than the other. Then one is pressed and the other is pulled by the same force F.',
+  },
+  'mechanical/V-2606': {
+    figure: 'ribbon-wound-shell', title: 'Vessel wound from ribbons',
+    labels: { al: 'α', ji: 'j', dn: 'δ_n', dr: 'δ_r', p: 'p_c' },
+    caption: 'Many layers of steel ribbon are wound to and fro around a thin inner shell. The slant lets the ribbons carry a part of the pull along the axis too.',
+  },
+  'mechanical/V-2607': {
+    figure: 'double-cone-ring', title: 'Double-cone seal',
+    labels: { A: 'A', C: 'C', g: 'g', p: 'p_c' },
+    caption: 'The ring (red) seals on two slanted faces. The pressure in the vessel pushes it outwards, so it seals better when the pressure rises.',
+  },
+  'mechanical/V-2607-casale': {
+    figure: 'threaded-end-cover', title: 'Closure with a threaded cover',
+    labels: { dp: 'δ_p', H: 'H', DG: 'D_G', p: 'p_c' },
+    caption: 'The thread in the vessel end carries the whole pressure force. Small bolts only press the gasket (red) through a ring, so they can be thin.',
+  },
+  'mechanical/V-2607-wood': {
+    figure: 'split-ring-closure', title: 'Closure with a ring of segments',
+    labels: { d1: 'δ_1', h1: 'h_1', al: 'α', p: 'p_c' },
+    caption: 'The pressure lifts the cover and presses the wedge-shaped gasket (red) harder into its seat. The ring in the groove carries the whole force to the vessel wall.',
+  },
+  'mechanical/V-4001': {
+    figure: 'neighbour-openings', title: 'Two openings side by side',
+    labels: { d1: 'd', d2: 'd_2', S: 'L' },
+    caption: 'A small opening needs no extra metal. If two lie close together, the strip between them (red) has to carry more, so a least distance is asked for.',
+  },
+  'mechanical/V-4013': {
+    figure: 'neighbour-openings', title: 'Two openings side by side',
+    labels: { d1: 'd_1', d2: 'd_2', S: 'S' },
+    caption: 'If the reinforcing areas of two openings overlap, the same metal must not be counted twice. The strip between them (red) must hold half of what both need.',
+  },
+  'mechanical/V-4201': {
+    figure: 'holes-in-slanted-rows', title: 'Rows of holes in a shell',
+    labels: { d: 'd_op', S1: 'S_1', S3: 'S_3', th: 'θ' },
+    caption: 'The holes take metal away, and the strips between them must carry the pull. The strip along the axis counts most, because the pull around the shell is twice as large.',
+  },
+  'mechanical/V-4002': {
+    figure: 'nozzle-with-reinforcement', title: 'Nozzle with a reinforcing plate',
+    labels: { d: 'd', t: 't', tn: 't_n', te: 't_e', Dp: 'D_p', h: 'h' },
+    caption: 'The opening cuts away metal that carried the pressure. Spare thickness in the wall and in the nozzle, the plate (red) and the welds must replace it, and only metal close to the opening counts.',
+  },
+  'mechanical/V-4004': {
+    figure: 'nozzle-with-reinforcement', title: 'Nozzle with a reinforcing plate',
+    labels: { d: 'd', t: 't', tn: 't_n', te: 't_e', Dp: 'D_p', h: 'h' },
+    caption: 'The opening cuts away metal that carried the pressure. Spare thickness in the wall and in the nozzle, the plate (red) and the welds must replace it, and only metal close to the opening counts.',
+  },
+  'mechanical/V-4006': {
+    figure: 'nozzle-with-reinforcement', title: 'Neck of a nozzle',
+    labels: { tn: 't_n', t: 't_re' },
+    caption: 'The neck must hold the pressure, but it must not be much weaker than the wall it is welded to, because pipes also pull at it.',
+  },
+  'mechanical/V-4012': {
+    figure: 'nozzle-with-reinforcement', title: 'Nozzle in a shell',
+    labels: { d: 'd_op', t: 'δ_n', tn: 'δ_nt', Di: 'D_i', h: 'h_2a' },
+    caption: 'The opening cuts away metal that carried the pressure. Spare thickness in the wall and in the nozzle and the welds must replace it. If that is not enough, a plate is added.',
+  },
+  'mechanical/V-4014': {
+    figure: 'nozzle-with-reinforcement', title: 'Nozzle in a shell',
+    labels: { t: 'δ_n', tn: 'δ_nt', Di: 'D_i' },
+    caption: 'The opening cuts away metal that carried the pressure. At the corner between nozzle and shell the stress is several times larger than in the plain wall.',
+  },
+  'mechanical/V-6001': {
+    figure: 'vessel-on-two-saddles', title: 'Lying vessel on two saddles',
+    labels: { A: 'A', D: 'D', H: 'H', Q: 'Q', M1: 'M_1', M2: 'M_2' },
+    caption: 'Between the saddles the vessel sags, over the saddles it bends the other way. Each saddle carries half of the weight Q.',
+  },
+  'mechanical/V-6002': {
+    figure: 'vessel-on-two-saddles', title: 'Best place for the saddles',
+    labels: { A: 'A_b', D: 'D', H: 'H', M1: 'M_1', M2: 'M_2' },
+    caption: 'Between the saddles the vessel sags, over the saddles it bends the other way. At one distance both moments are equal, and the largest one is then as small as possible.',
+  },
+  'mechanical/V-6010': {
+    figure: 'vessel-on-two-saddles', title: 'Vessel that grows on its saddles',
+    labels: { Ls: 'L_s', Q: 'Q', dL: 'Δ L' },
+    caption: 'One saddle is fixed, the other one slides when the vessel gets warm. Friction holds against this movement and loads both saddles and their anchor bolts.',
+  },
+  'mechanical/V-6011': {
+    figure: 'saddle-pushed-sideways', title: 'Vessel pushed by wind or earthquake',
+    labels: { F: 'F_t', Fl: 'F_l', b: 'b', h: 'h', L: 'L' },
+    caption: 'The push acts at the height h above the ground. It loads one side of the saddle more, or one saddle more than the other.',
+  },
+  'mechanical/V-6604': {
+    figure: 'saddle-pushed-sideways', title: 'Vessel on its way on a truck or ship',
+    labels: { F: 'F_t', Fl: 'F_l', b: 'b', h: 'h', L: 'L' },
+    caption: 'Braking and swaying push the vessel along and across. It must not tip over or slide off its saddles, so it is lashed down.',
+  },
+  'mechanical/V-6101': {
+    figure: 'skirt-below-vessel', title: 'Skirt of an upright vessel',
+    labels: { Do: 'D_o', t: 't', M: 'M' },
+    caption: 'The weight presses the skirt, and the wind moment presses one side more and pulls at the other. The pressed side must not buckle, the pulled side loads the weld.',
+  },
+  'mechanical/V-6105': {
+    figure: 'base-ring-and-bolts', title: 'Base ring with its anchor bolts',
+    labels: { d: 'd', b: 'b', W: 'W', M: 'M', Fb: 'F_b', fc: 'f_c' },
+    caption: 'The moment pulls at the bolts on one side and presses the concrete on the other. Together they work like a round section of concrete with steel.',
+  },
+  'mechanical/V-6107': {
+    figure: 'base-ring-and-bolts', title: 'Base ring on the concrete',
+    labels: { Do: 'D_o', Di: 'D_i', M: 'M', fc: 'f_c', l: 'l', tb: 't_b' },
+    caption: 'The concrete pushes from below at the part of the ring that sticks out, and bends it upwards. This decides the thickness of the ring.',
+  },
+  'mechanical/V-6108': {
+    figure: 'cone-skirt', title: 'Skirt that widens downwards',
+    labels: { D: 'D', t: 't', al: 'α', W: 'W', M: 'M', H: 'H' },
+    caption: 'A wider foot lowers the load on the bolts. But at the top the slanted wall pushes outwards by H, and a ring or the vessel must hold this.',
+  },
+  'mechanical/V-6201': {
+    figure: 'vessel-on-legs', title: 'Vessel on legs',
+    labels: { D: 'D', L: 'L', H: 'H', F: 'F', Q1: 'Q_max', Q2: 'Q_min' },
+    caption: 'The push from wind or earthquake presses the legs on one side more and takes load off the others. It also bends every leg.',
+  },
+  'mechanical/V-6301': {
+    figure: 'column-in-wind', title: 'Wind over the height',
+    labels: { V: 'V', z: 'z', q: 'q_z' },
+    caption: 'The wind gets faster with the height above the ground, and its pressure grows with the square of the speed.',
+  },
+  'mechanical/V-6303': {
+    figure: 'column-in-wind', title: 'Wind on a round column',
+    labels: { b: 'b', l: 'ℓ', ls: 'ℓ_s', q: 'q_p', F: 'F_w' },
+    caption: 'The column is cut into sections in thought, and the force on each one is found (red). A round, smooth and slender column catches less wind than a flat or rough one.',
+  },
+  'mechanical/V-6307': {
+    figure: 'vortices-behind-column', title: 'Column that swings across the wind',
+    labels: { b: 'b', v: 'v_crit', l: 'ℓ', y: 'y_F,max' },
+    caption: 'Whirls leave the column on one side and then on the other. At one wind speed their rhythm meets the natural frequency, and the column swings across the wind.',
+  },
+  'mechanical/V-6309': {
+    figure: 'strakes-on-column', title: 'Helical strakes on a column',
+    labels: { D: 'D', H: 'H', h: 'h', p: 'p', Lc: 'L_c' },
+    caption: 'The plates break up the whirls, so they no longer push in one rhythm. The price is a larger wind force on the column.',
+  },
+  'mechanical/V-6405': {
+    figure: 'liquid-sloshes', title: 'Liquid that sloshes in an earthquake',
+    labels: { h: 'h', d: 'd_max', m0: 'm_0', m1: 'm_1', P0: 'P_0', P1: 'P_1' },
+    caption: 'The lower part of the liquid moves with the wall. The upper part swings to and fro as if it hung on springs. The wave needs free space above the level.',
+  },
+  'mechanical/V-6504': {
+    figure: 'tray-on-beam', title: 'Tray on beams and a ring',
+    labels: { L: 'L', b: 'b', p: 'p', tr: 't_r' },
+    caption: 'Each beam carries a strip of the tray with the width b. At the wall the tray rests on a ring that is bent by the load on its edge.',
+  },
+  'mechanical/V-6602': {
+    figure: 'vessel-raised', title: 'Vessel raised to its upright position',
+    labels: { th: 'θ', T: 'T', P: 'P', W: 'W', LG: 'L_G', LT: 'L_T' },
+    caption: 'Two hooks share the weight. While the vessel is raised, the share changes with the angle, and at the end the top hook carries all of it.',
+  },
+  'mechanical/V-6603': {
+    figure: 'vessel-lifted-level', title: 'Vessel hanging on two slings',
+    labels: { L: 'L', a: 'a', b: 'b', R1: 'R_1', R2: 'R_2', Do: 'D_o' },
+    caption: 'The vessel sags between the slings and droops outside them. Good places for the slings make both bending moments about equal.',
+  },
+  'mechanical/V-7014': {
+    figure: 'weld-offset-and-peak', title: 'Plates that do not meet exactly',
+    labels: { t: 't', e: 'e', al: 'α', l: 'l', s: 'σ_m' },
+    caption: 'If the middles of the plates are offset, or the plates meet at an angle, the pull does not run straight through the joint and bends it.',
+  },
+  'mechanical/V-7109': {
+    figure: 'stress-in-shells', title: 'Stresses in a thin shell',
+    labels: { a: 'a', b: 'b', sp: 'σ_φ', st: 'σ_θ', P: 'P' },
+    caption: 'The inner pressure stretches a thin shell in two directions, along its curve and around it. The drawing shows an ellipsoidal head. Near its rim the stress around it can turn into compression.',
+  },
+  'mechanical/V-7110': {
+    figure: 'clad-plate', title: 'Clad plate that gets warm',
+    labels: { tc: 't_c', tb: 't_b', sc: 'σ_c', sb: 'σ_b' },
+    caption: 'The two metals grow by different amounts when they get warm, but they are joined. If the layer wants to grow more, it is pressed and the base is pulled a little.',
+  },
+  'mechanical/F-3010': {
+    figure: 'plunger-and-double-rod', title: 'Plunger and double-rod cylinder',
+    labels: { d: 'd', D: 'D', p: 'p', pb: 'p_b', F: 'F', v: 'v' },
+    caption: 'In a plunger cylinder (above) the oil pushes on the full plunger, so its own diameter counts. A piston with a rod on both sides (below) has the same area both ways.',
+  },
+  'mechanical/F-3012': {
+    figure: 'tandem-cylinder', title: 'Tandem cylinder',
+    labels: { D: 'D', d: 'd', p: 'p', F1: 'F_1' },
+    caption: 'Two or more pistons sit on one rod, each in its own chamber. Their forces add up, so a slim cylinder can push hard. For the same flow it moves more slowly.',
+  },
+  'mechanical/F-3013': {
+    figure: 'pressure-booster', title: 'Pressure booster',
+    labels: { D1: 'D_1', D2: 'D_2', p1: 'p_1', p2: 'p_2', Q1: 'Q_1', Q2: 'Q_2', s: 's' },
+    caption: 'The force of the large piston is pressed on the small area of the plunger. The pressure rises by the ratio of the areas, and the volume falls by the same ratio.',
+  },
+  'mechanical/F-3014': {
+    figure: 'cylinder-friction', title: 'Friction of a cylinder',
+    labels: { D: 'D', d: 'd', p1: 'p_1', p2: 'p_2', FR: 'F_R', F: 'F', v: 'v' },
+    caption: 'The seals of the piston and of the rod rub and hold against the movement. So the rod pushes with less than the force of the oil.',
+  },
+  'mechanical/F-3015': {
+    figure: 'cylinder-sinks', title: 'Load that sinks by leakage',
+    labels: { D: 'D', d: 'd', s: 's', Q: 'Q_L' },
+    caption: 'The valve is closed, but a little oil still gets past its spool and the seals. The volume that is lost lets the load sink.',
+  },
+  'mechanical/F-3016': {
+    figure: 'cylinder-volumes', title: 'Oil and steel of a cylinder',
+    labels: { D: 'D', d: 'd', Da: 'D_a', LB: 'L_B', LK: 'L_K', V1: 'V_1', V2: 'V_2' },
+    caption: 'The oil on the rod side is less by the volume of the rod. So the tank must take the oil of the rod when the cylinder goes in.',
+  },
+  'mechanical/F-3102': {
+    figure: 'barrel-wall-stress', title: 'Wall of a cylinder barrel',
+    labels: { D: 'D', t: 't', p: 'p', sh: 'σ_h' },
+    caption: 'The pressure pushes the wall outwards, and the wall is pulled around the bore. The stress is highest at the inner side.',
+  },
+  'mechanical/F-3105': {
+    figure: 'barrel-grows', title: 'Barrel that grows under pressure',
+    labels: { D: 'D', t: 't', p: 'p', g: 'g' },
+    caption: 'The pressure stretches the barrel (red, drawn far too large). The gap beside the piston gets wider, and the seal could be pressed into it.',
+  },
+  'mechanical/F-3107': {
+    figure: 'head-with-flange', title: 'Bolted head of a cylinder',
+    labels: { Ds: 'D_s', Da: 'D_a', DL: 'D_L', h: 'h', p: 'p', FB: 'F_B' },
+    caption: 'The pressure lifts the head. The bolts hold it, but they sit outside the wall, so the flange is bent between the bolts and the seal.',
+  },
+  'mechanical/F-3108': {
+    figure: 'tie-rod-cylinder', title: 'Tie-rod cylinder',
+    labels: { D: 'D', LB: 'L_B', LS: 'L_S', p: 'p', FS: 'F_S' },
+    caption: 'Long rods clamp the heads on the tube. The pressure pushes the heads apart. If the rods are not tight enough, the heads lift and the cylinder leaks.',
+  },
+  'mechanical/F-3109': {
+    figure: 'head-screwed-in', title: 'Head screwed into the barrel',
+    labels: { D: 'D', DG: 'D_G', lG: 'l_G', p: 'p', F: 'F', sz: 'σ_z' },
+    caption: 'The pressure pushes the head out. The thread turns this force into a pull in the barrel, which is thinner where the thread is cut.',
+  },
+  'mechanical/F-3111': {
+    figure: 'head-held-by-ring', title: 'Head held by a split ring',
+    labels: { D: 'D', Dn: 'D_n', b: 'b', a: 'a', p: 'p', F: 'F' },
+    caption: 'The head pushes on a ring of segments (red) that sits in a groove. The ring is sheared, and the last bit of barrel behind the groove must not break out.',
+  },
+  'mechanical/F-3112': {
+    figure: 'head-held-by-wire', title: 'Head held by a wire ring',
+    labels: { D: 'D', Da: 'D_a', dw: 'd_w', l: 'l', p: 'p', F: 'F' },
+    caption: 'A round wire lies half in the barrel and half in the head. It is sheared along its middle and presses on the sides of its groove.',
+  },
+  'mechanical/F-3113': {
+    figure: 'rod-with-thread', title: 'Piston rod with its thread',
+    labels: { d: 'd', di: 'd_i', dt: 'd_t', F: 'F', sr: 'σ_r', st: 'σ_t' },
+    caption: 'The rod is pulled and pushed. The weakest place is mostly the thread at its end, where less steel is left.',
+  },
+  'mechanical/F-3114': {
+    figure: 'piston-on-rod', title: 'Piston held on its rod',
+    labels: { D: 'D', d: 'd', dZ: 'd_Z', lG: 'l_G', p1: 'p_1', p2: 'p_2' },
+    caption: 'The nut clamps the piston against the shoulder of the rod. When the oil pulls the rod in, the piston pushes on the nut. When it pushes the rod out, the piston presses on the shoulder.',
+  },
+  'mechanical/F-3115': {
+    figure: 'trunnion-mount', title: 'Trunnion mount',
+    labels: { F: 'F', FT: 'F_T', dT: 'd_T', b: 'b' },
+    caption: 'The force goes into two short pins beside the barrel. Each pin is sheared and bent like a short arm, and it presses on its bearing.',
+  },
+  'mechanical/F-3118': {
+    figure: 'rod-side-load', title: 'Side load on a piston rod',
+    labels: { d: 'd', L: 'L', a: 'a', Fs: 'F_s', Fa: 'F_a', R1: 'R_1', R2: 'R_2' },
+    caption: 'The force from the side bends the rod like a beam that sticks out. The rod bearing and the piston hold it, and the bearing wears.',
+  },
+  'mechanical/F-3119': {
+    figure: 'cylinder-ports', title: 'Ports of a cylinder',
+    labels: { D: 'D', d: 'd', dc: 'd_c', dr: 'd_r', Q: 'Q', vc: 'v_c', vr: 'v_r', v1: 'v_1' },
+    caption: 'The oil must pass the port without going too fast. On the rod side less oil moves when the rod goes out, but much more leaves the large side when it goes in.',
+  },
+  'mechanical/F-3204': {
+    figure: 'cylinder-buckles', title: 'Rod that buckles',
+    labels: { F: 'F', L: 'L', d: 'd' },
+    caption: 'A long thin rod under a push bends out sideways long before the steel is crushed. The mounts at the two ends decide how easily.',
+  },
+  'mechanical/F-3208': {
+    figure: 'cylinder-buckles', title: 'Cylinder that buckles',
+    labels: { F: 'F', D: 'D', d: 'd', L1: 'L_1', L2: 'L_2' },
+    caption: 'The tube is much stiffer than the rod. So the cylinder is stronger than a plain rod of the same length, but weaker than a plain tube.',
+  },
+  'mechanical/F-3205': {
+    figure: 'rod-pushed-off-centre', title: 'Push beside the middle of the rod',
+    labels: { F: 'F', e: 'e', lK: 'l_K', d: 'd', y: 'y' },
+    caption: 'The push acts a little beside the middle line, and no rod is quite straight. So it bends from the start, and the bend grows faster than the push.',
+  },
+  'mechanical/F-3206': {
+    figure: 'stop-tube', title: 'Stop tube of a long cylinder',
+    labels: { l: 'l', lc: 'l_c', Fq: 'F_q', FB: 'F_B', FK: 'F_K' },
+    caption: 'The tube on the rod (red) stops the piston before it reaches the bearing. The longer distance l between piston and bearing makes both forces smaller.',
+  },
+  'mechanical/F-3207': {
+    figure: 'cylinder-pin-loads', title: 'Long cylinder between two pins',
+    labels: { be: 'β', L1: 'L_1', L2: 'L_2', D: 'D', d: 'd', F: 'F' },
+    caption: 'The own weight, the play at the piston and pins that are not in line bend the cylinder a little. The push makes this bend larger until the rod yields.',
+  },
+  'mechanical/F-3304': {
+    figure: 'cushion-with-orifice', title: 'End cushion with an orifice',
+    labels: { v0: 'v_0', A: 'A', s: 's', d0: 'd_0', F: 'F', p: 'p' },
+    caption: 'At the end of the stroke the plunger closes the wide port. The oil can only leave through a small hole, so its pressure rises and brakes the piston.',
+  },
+  'mechanical/F-3305': {
+    figure: 'cushion-with-gap', title: 'End cushion with a narrow gap',
+    labels: { dK: 'd_K', h: 'h', s: 's', v0: 'v_0', F: 'F', p: 'p_max' },
+    caption: 'The plunger enters a bore with only a thin gap around it. The oil is squeezed through this gap. Cold, thick oil brakes much harder than warm oil.',
+  },
+  'mechanical/F-3401': {
+    figure: 'cylinder-on-arm', title: 'Cylinder on a swinging arm',
+    labels: { a: 'a', c: 'c', th: 'θ_1', h: 'h_1', F: 'F_1', L: 'L_1' },
+    caption: 'The force of the cylinder works with the lever arm h around the pivot. This arm changes while the arm swings, so the force needed changes too.',
+  },
+  'mechanical/F-3403': {
+    figure: 'scissor-lift', title: 'Scissor lift',
+    labels: { W: 'm', h: 'h', th: 'θ', F: 'F' },
+    caption: 'When the table is low the arms lie almost flat. The cylinder must then push very hard for a small lift, so the lowest position decides its size.',
+  },
+  'mechanical/F-3407': {
+    figure: 'lifting-arm-pivots', title: 'Pivots of a lifting cylinder',
+    labels: { W: 'W', R: 'R', f1: 'φ_1', f2: 'φ_2', x: 'x', y: 'y', r: 'r' },
+    caption: 'The arm swings between two angles. Where the two pivots of the cylinder sit decides its lever arm over the whole way, and so its largest force.',
+  },
+  'mechanical/F-8106': {
+    figure: 'cylinders-in-series', title: 'Two cylinders in series',
+    labels: { F1: 'F_1', F2: 'F_2', D1: 'D_1', d1: 'd_1', D2: 'D_2', d2: 'd_2', p1: 'p_1', p2: 'p_2', p3: 'p_3', Q: 'Q' },
+    caption: 'The oil that leaves the first cylinder drives the second one. If the ring area of the first equals the full area of the second, both move at the same speed.',
+  },
+  'mechanical/F-1403': {
+    figure: 'narrow-bore-flow', title: 'Flow through a long narrow bore',
+    labels: { d: 'd', L: 'L', dp: 'Δ p', Q: 'Q', v: 'v' },
+    caption: 'In a long thin bore the oil flows in smooth layers, fast in the middle and still at the wall. The flow grows with the fourth power of the diameter.',
+  },
+  'mechanical/F-1404': {
+    figure: 'short-hole-flow', title: 'Flow through a short hole',
+    labels: { d: 'd', L: 'L', dp: 'Δ p', Q: 'Q' },
+    caption: 'Behind the sharp edge the jet gets narrower, then it fills the hole again. In cold, thick oil the wall holds the flow back as well.',
+  },
+  'mechanical/F-1405': {
+    figure: 'flat-gap-flow', title: 'Leakage through a flat gap',
+    labels: { b: 'b', h: 'h', L: 'L', U: 'U', Q: 'Q', dp: 'Δ p' },
+    caption: 'The pressure pushes the oil through, and a moving wall drags it along. The leakage grows with the third power of the gap height, so a gap twice as high leaks eight times as much.',
+  },
+  'mechanical/F-1406': {
+    figure: 'gap-around-spool', title: 'Leakage around a spool or piston',
+    labels: { D: 'D', c: 'c', L: 'L', dp: 'Δ p', Q: 'Q' },
+    caption: 'Oil leaks along the thin ring between spool and bore. If the spool touches one side, up to two and a half times as much gets through.',
+  },
+  'mechanical/F-1410': {
+    figure: 'gap-around-spool', title: 'Friction and leakage of a thin oil gap',
+    labels: { D: 'd', c: 'h', L: 'l', dp: 'Δ p' },
+    caption: 'A thin gap leaks little but rubs a lot. A wide gap turns easily but leaks. In between there is a gap with the smallest loss.',
+  },
+  'mechanical/F-1408': {
+    figure: 'oil-between-round-plates', title: 'Oil film between two round faces',
+    labels: { d1: 'd_1', d2: 'd_2', h: 'h', dp: 'Δ p', Q: 'Q', F: 'F' },
+    caption: 'The oil enters in the middle and flows out all around. Its pressure falls on the way and pushes the plates apart with the force F.',
+  },
+  'mechanical/F-1409': {
+    figure: 'tapered-spool', title: 'Hydraulic lock',
+    labels: { d: 'd', l: 'l', ch: 'c_h', cn: 'c_n', dp: 'Δ p', Fr: 'F_r' },
+    caption: 'If the spool is thicker at the end with the high pressure, the pressure falls faster on the side with the narrow gap. The oil then presses the spool against the bore, and it sticks.',
+  },
+  'mechanical/F-4006': {
+    figure: 'spool-opening', title: 'Opening of a spool valve',
+    labels: { y: 'y', D: 'D', b: 'b', d: 'd' },
+    caption: 'The spool moves and its edge frees a part of the port. A full ring opens evenly, slots open a smaller area, and round holes open slowly at first.',
+  },
+  'mechanical/F-4007': {
+    figure: 'spool-notches', title: 'Notches for fine control',
+    labels: { x: 'x', be: 'β', th: 'θ', b: 'b', h: 'h' },
+    caption: 'Small notches in the edge let only a little oil through at first, so a slow movement can be set finely. The red line is the edge of the port.',
+  },
+  'mechanical/F-4008': {
+    figure: 'poppet-openings', title: 'Opening of a poppet valve',
+    labels: { d: 'd', h: 'h', al: '2 α', db: 'd_b', Q: 'Q' },
+    caption: 'A lifted poppet frees a narrow ring. For a cone and a ball this ring is smaller than the lift times the edge, because the oil flows out at a slant.',
+  },
+  'mechanical/F-4101': {
+    figure: 'direct-relief-valve', title: 'Direct-acting relief valve',
+    labels: { ds: 'd_s', c: 'c', po: 'p_o', pb: 'p_b' },
+    caption: 'The spring presses the cone on its seat. When the pressure in front is high enough, the cone lifts and oil flows off. The more flows, the more the spring is pressed together, so the pressure rises above the opening pressure.',
+  },
+  'mechanical/F-4113': {
+    figure: 'direct-relief-valve', title: 'Relief valve that chatters',
+    labels: { ds: 'd', c: 'c', po: 'p_o', Q: 'Q' },
+    caption: 'The spring presses the cone on its seat. When the pressure in front is high enough, the cone lifts and oil flows off. Cone, spring and the oil in front form something that can swing. Without enough damping the valve hammers on its seat.',
+  },
+  'mechanical/F-4302': {
+    figure: 'direct-relief-valve', title: 'Check valve',
+    labels: { ds: 'd', c: 'c', po: 'p_1', pb: 'p_2', Q: 'Q' },
+    caption: 'Oil from the left lifts the cone against a weak spring. Oil from the other side presses the cone on its seat, so nothing flows back.',
+  },
+  'mechanical/F-4102': {
+    figure: 'pilot-relief-valve', title: 'Pilot-operated relief valve',
+    labels: { p: 'p', Q: 'Q', dD: 'd_D', Fx: 'F_x', Qx: 'Q_x' },
+    caption: 'The small cone opens first. Then a little oil flows through the narrow hole in the main poppet, the pressure above it falls, and the main poppet lifts. So the pressure hardly rises with the flow.',
+  },
+  'mechanical/F-4206': {
+    figure: 'flow-control-valve', title: 'Flow control valve with compensator',
+    labels: { p1: 'p_1', p2: 'p_2', dK: 'd_K', F0: 'F_0', c: 'c', Am: 'A_m', Q: 'Q' },
+    caption: 'The spool opens or closes until the spring balances the pressure drop over the metering orifice. So the drop stays the same and the flow does not change with the load.',
+  },
+  'mechanical/F-4207': {
+    figure: 'cylinders-run-apart', title: 'Two cylinders that run apart',
+    labels: { b: 'b', de: 'δ', D: 'D', Q: 'Q' },
+    caption: 'The divider does not split the flow quite evenly. One cylinder falls behind, a little more with every bit of stroke, and the platform tilts.',
+  },
+  'mechanical/F-4303': {
+    figure: 'jet-at-spool-edge', title: 'Flow force on a spool',
+    labels: { x: 'x', th: 'θ', F: 'F', Q: 'Q', dp: 'Δ p' },
+    caption: 'The jet leaves the narrow opening at a slant and takes momentum along the axis with it. The reaction pushes the spool towards closing.',
+  },
+  'mechanical/F-4305': {
+    figure: 'spool-with-solenoid', title: 'Forces on a valve spool',
+    labels: { FM: 'F_M', F0: 'F_0', FR: 'F_R', FS: 'F_S', c: 'c', s: 's' },
+    caption: 'The solenoid must push harder than the spring, the friction and the flow force together. Otherwise the spool stays where it is.',
+  },
+  'mechanical/F-4404': {
+    figure: 'servo-valve-cylinder', title: 'Servo valve with its load',
+    labels: { x: 'x', ps: 'p_s', QL: 'Q_L' },
+    caption: 'The spool moves by x and opens two edges. The flow to the load grows with the travel, and it falls when the load needs more pressure.',
+  },
+  'mechanical/F-4405': {
+    figure: 'servo-valve-cylinder', title: 'Cylinder on a proportional valve',
+    labels: { ps: 'p_S', p1: 'p_1a', p2: 'p_2a', D: 'D', d: 'd', FL: 'F_L', v: 'v_a' },
+    caption: 'The two sides of the cylinder need different flows through two equal edges. So the pressures jump when the movement turns round.',
+  },
+  'mechanical/F-4408': {
+    figure: 'three-way-valve-cylinder', title: 'Cylinder on a three-way valve',
+    labels: { pS: 'p_S', pT: 'p_T', pC: 'p_C', D: 'D', d: 'd', F: 'F' },
+    caption: 'The rod side always has the supply pressure. The valve only sets the pressure on the larger piston side, and that decides which way the piston goes.',
+  },
+  'mechanical/F-4409': {
+    figure: 'open-centre-valve', title: 'Servo valve with an open centre',
+    labels: { U: 'U', pS: 'p_S', QS: 'Q_S', x: 'x' },
+    caption: 'In the middle position all edges stay open by U. Oil always flows through and is lost, but the valve answers at once to a small movement.',
+  },
+  'mechanical/F-4413': {
+    figure: 'nozzle-flapper', title: 'Nozzle and flapper stage',
+    labels: { ps: 'p_s', Do: 'D_o', Dn: 'D_n', x0: 'x_0', p1: 'p_1', p2: 'p_2' },
+    caption: 'When the flapper comes nearer to one nozzle, the pressure behind this nozzle rises and the other one falls. This difference moves the main spool.',
+  },
+  'mechanical/F-4502': {
+    figure: 'cartridge-valve', title: 'Two-way cartridge valve',
+    labels: { AX: 'A_X', d: 'd', pp: 'p_p', pc: 'p_c' },
+    caption: 'The pilot oil flows through a small orifice into the space above the poppet and pushes it down. A smaller orifice makes the valve switch more slowly and softly.',
+  },
+  'mechanical/F-4503': {
+    figure: 'manifold-passages', title: 'Drilled passages in a manifold',
+    labels: { d: 'd', L: 'L', Q: 'Q', dp: 'Δ p', Kb: 'K_b' },
+    caption: 'The holes meet at sharp corners, and every turn costs pressure. In a short block the corners often cost more than the straight holes.',
+  },
+  'mechanical/F-4505': {
+    figure: 'crossing-bores', title: 'Bores that cross',
+    labels: { d: 'd', dc: 'd_c', w: 'w', po: 'p_o', sc: 'σ_c' },
+    caption: 'Where the bores meet, the pull around both adds up at the sharp corner (red). With every pressure cycle a crack may start there.',
+  },
+  'mechanical/F-2017': {
+    figure: 'hand-pump-lifts', title: 'Hand pump with a lifting cylinder',
+    labels: { Fh: 'F_h', d: 'd', D: 'D', F: 'F', p: 'p' },
+    caption: 'The lever and the small piston turn a light push of the hand into a high pressure. On the large piston this pressure lifts a heavy load, a little with every stroke.',
+  },
+  'mechanical/F-2018': {
+    figure: 'case-drain', title: 'Drain line of a pump case',
+    labels: { QL: 'Q_L', QD: 'Q_D', d: 'd', pT: 'p_T', pC: 'p_C', n: 'n' },
+    caption: 'A little oil always leaks past the pistons into the case and runs back to the tank. If the drain line is too thin, the pressure in the case rises and the shaft seal fails.',
+  },
+  'mechanical/F-2020': {
+    figure: 'shaft-side-load', title: 'Side force on a pump shaft',
+    labels: { d: 'd', L: 'L', Fr: 'F_r', T: 'T' },
+    caption: 'A gear or belt pulls the shaft to the side. The farther out the wheel sits and the smaller it is, the harder it loads the bearing of the pump.',
+  },
+  'mechanical/F-2021': {
+    figure: 'sound-of-several-pumps', title: 'Noise of several pumps',
+    labels: { L1: 'L_i', L2: 'L_2', r2: 'r_2' },
+    caption: 'Two pumps that are equally loud together sound only 3 dB louder than one. Farther away the sound gets weaker.',
+  },
+  'mechanical/F-2101': {
+    figure: 'gear-pump', title: 'External gear pump',
+    labels: { Do: 'D_o', Di: 'D_i', Q: 'Q' },
+    caption: 'The gears turn, and the oil travels around the outside in the spaces between the teeth. In the middle the teeth mesh and let nothing back.',
+  },
+  'mechanical/F-2109': {
+    figure: 'gear-pump', title: 'Side force on the gears of a pump',
+    labels: { Do: 'd_a', a: 'a', F1: 'F_1', F2: 'F_2', dp: 'Δ p' },
+    caption: 'The pressure acts on one side of the gears only. It pushes both against their bearings, away from the outlet.',
+  },
+  'mechanical/F-2103': {
+    figure: 'vane-pump', title: 'Vane pumps',
+    labels: { D: 'D', e: 'e', R: 'R', r: 'r' },
+    caption: 'The vanes slide out against the ring, and the space between two of them grows and shrinks. In a round ring this happens once per turn, in an oval ring twice, and the side forces cancel out.',
+  },
+  'mechanical/F-2104': {
+    figure: 'swash-plate-pump', title: 'Axial piston pump with a swash plate',
+    labels: { d: 'd', D: 'D', al: 'α', h: 'h', n: 'n' },
+    caption: 'The block with the pistons turns, the plate stands still. Once per turn each piston goes in and out by h. A steeper plate gives more oil.',
+  },
+  'mechanical/F-2110': {
+    figure: 'swash-plate-pump', title: 'Pressed surfaces in an axial piston pump',
+    labels: { d: 'd', D: 'D', al: 'α', n: 'n', p: 'p' },
+    caption: 'The pressure pushes each piston and its slipper on the slanted plate while they slide. Pressure times speed decides whether the surfaces last.',
+  },
+  'mechanical/F-2111': {
+    figure: 'swash-plate-pump', title: 'Moment on the swash plate',
+    labels: { d: 'd_p', al: 'α', n: 'n', p: 'p_h' },
+    caption: 'The pistons push on the plate from one side and try to tilt it. The control piston must hold against this moment, which changes with every piston that passes.',
+  },
+  'mechanical/F-2108': {
+    figure: 'piston-on-swash-plate', title: 'Piston on the swash plate',
+    labels: { d: 'd', al: 'α', FK: 'F_K', FN: 'F_N', FQ: 'F_Q', v: 'v' },
+    caption: 'The plate can only push at right angles to its face. So a part of its force acts across the piston and presses it against the bore.',
+  },
+  'mechanical/F-2112': {
+    figure: 'slipper-oil-film', title: 'Slipper on its oil film',
+    labels: { dp: 'd_p', d: 'd', D: 'D', p: 'p', d0: 'd_0', h: 'h', Q: 'Q' },
+    caption: 'A little oil flows through the thin bore into the pocket and out all around. It carries most of the load, so the slipper glides on a thin film.',
+  },
+  'mechanical/F-2105': {
+    figure: 'bent-axis-pump', title: 'Bent-axis piston machine',
+    labels: { d: 'd', Df: 'D_f', be: 'β', n: 'n' },
+    caption: 'The block with the pistons is bent away from the drive shaft. While both turn, the rods pull the pistons in and out. A larger angle gives a longer stroke.',
+  },
+  'mechanical/F-2106': {
+    figure: 'radial-piston-pump', title: 'Radial piston machine',
+    labels: { d: 'd', e: 'e' },
+    caption: 'The eccentric on the shaft pushes one piston after the other outwards. Each stroke is twice the eccentricity.',
+  },
+  'mechanical/F-2107': {
+    figure: 'eccentric-screw-pump', title: 'Progressing cavity pump',
+    labels: { e: 'e', d: 'd', Ps: 'P_s', L: 'L' },
+    caption: 'The rotor rolls in the double thread of the rubber stator. Closed rooms of liquid move along with it, one stator pitch per turn.',
+  },
+  'mechanical/F-2211': {
+    figure: 'winch-drum', title: 'Hydraulic winch',
+    labels: { D: 'D', d: 'd', TD: 'T_D' },
+    caption: 'With every layer the rope leaves the drum farther out. The same motor then pulls with less force, but the rope runs faster.',
+  },
+  'mechanical/F-1002': {
+    figure: 'two-pistons-pascal', title: 'Two connected pistons',
+    labels: { d1: 'd_1', d2: 'd_2', F1: 'F_E', F2: 'F_L', h: 'h', p1: 'p_1', p2: 'p_2' },
+    caption: 'The pressure is the same everywhere in the oil, apart from the height h. So the large piston carries much more, but it moves much less.',
+  },
+  'mechanical/F-1205': {
+    figure: 'pipe-that-stretches', title: 'Pipe that stretches',
+    labels: { Di: 'D_i', t: 't' },
+    caption: 'Under pressure the oil is squeezed a little and the wall moves outwards (red, drawn far too large). Both together let more oil in, so the system feels softer.',
+  },
+  'mechanical/F-5109': {
+    figure: 'pipe-that-stretches', title: 'Hose that stretches',
+    labels: { Di: 'd', l: 'l', p: 'p' },
+    caption: 'A hose widens far more than a steel pipe. More oil must flow in before the pressure rises, and the cylinder answers later and softer.',
+  },
+  'mechanical/F-6109': {
+    figure: 'line-with-accumulator', title: 'Accumulator against a pressure shock',
+    labels: { l: 'l', d: 'd', Q: 'Q', p1: 'p_1', p2: 'p_2', V0: 'V_0' },
+    caption: 'When the valve shuts, the moving oil in the line has to stop. The accumulator takes it in and presses its gas together, so the shock stays small.',
+  },
+  'mechanical/F-6113': {
+    figure: 'gas-suspension', title: 'Suspension on oil and gas',
+    labels: { m: 'm', D: 'D', V0: 'V_s', ps: 'p_s', s: 's' },
+    caption: 'The mass rests on oil, and the oil presses on a cushion of gas. The gas is the spring: the more it is pressed together, the stiffer it gets.',
+  },
+  'mechanical/F-6116': {
+    figure: 'accumulator-outflow', title: 'Oil that leaves an accumulator',
+    labels: { D: 'D', d: 'd', Q: 'Q_a', va: 'v_a' },
+    caption: 'An accumulator can give off its oil very fast, but the valve at the port and the seals of the piston set a limit.',
+  },
+  'mechanical/F-8201': {
+    figure: 'oil-line-wave', title: 'Oil line with a closing valve',
+    labels: { L: 'L', d: 'd', Q: 'Q', p2: 'p_max' },
+    caption: 'When the valve shuts, the oil in front of it stops first. A wave of higher pressure (red) runs back through the line. If the valve closes slowly enough, the rise stays small.',
+  },
+  'mechanical/F-1413': {
+    figure: 'oil-line-wave', title: 'Hydraulic line as a system that can swing',
+    labels: { L: 'l', d: 'd', Q: 'Q', c: 'c' },
+    caption: 'The line holds the oil back, takes some up like a spring, and its oil has mass. So pressure waves run through it, and it has natural frequencies.',
+  },
+  'mechanical/F-8314': {
+    figure: 'oil-line-wave', title: 'Pressure waves in a long line',
+    labels: { L: 'L', d: 'd', p2: 'p_2', c: 'c' },
+    caption: 'The pump pushes the oil in small beats. At some lengths the waves add up in the line, and the pressure at the end swings more than at the start.',
+  },
+  'mechanical/F-4410': {
+    figure: 'axis-stops-beside', title: 'Axis that stops beside its place',
+    labels: { e: 'e_max', v: 'v_m' },
+    caption: 'The valve does not answer to very small signals. So the axis stands still a little beside the wanted place, and many small faults of the valve add up there.',
+  },
+  'mechanical/F-8105': {
+    figure: 'cylinders-run-apart', title: 'Two cylinders that do not run evenly',
+    labels: { b: 'b', de: 'Δ s', D: 'D', Q: 'Q' },
+    caption: 'Unequal flows, unequal leakage and the squeezed oil let one cylinder fall behind. The part between them tilts.',
+  },
+  'mechanical/F-8111': {
+    figure: 'closed-circuit-cylinder', title: 'Cylinder driven by a pump in a closed circuit',
+    labels: { D: 'D', d: 'd', v: 'v', F: 'F', p1: 'p_1', p2: 'p_2', Q: 'Q', QK: 'Q_K' },
+    caption: 'The rod takes up room on one side only. So more oil goes into one side than comes out of the other, and a small charge pump makes up the difference.',
+  },
+  'mechanical/F-8204': {
+    figure: 'load-pulls-ahead', title: 'Load that runs ahead',
+    labels: { F: 'F', v: 'v', pe: 'p_e', pa: 'p_a', QP: 'Q_P' },
+    caption: 'The load pulls the piston faster than the pump can follow. Then the pressure behind the piston falls, and bubbles form in the oil. A throttle in the return line holds the load back.',
+  },
+  'mechanical/F-8307': {
+    figure: 'ramp-and-swing', title: 'Ramp of a hydraulic axis',
+    labels: { v: 'v', tr: 't_r', f: 'f_0' },
+    caption: 'The oil on both sides holds the mass like springs. If the speed rises too suddenly, the mass swings behind it. The softer the oil springs, the longer the ramp must be.',
+  },
+  'mechanical/F-8313': {
+    figure: 'servo-valve-cylinder', title: 'Servo cylinder that follows a step',
+    labels: { ps: 'p_s', D: 'D', d: 'd', FL: 'F_L' },
+    caption: 'The valve opens as long as the rod is not at the wanted place. The oil, the mass and the valve all take time, so the rod follows late and may swing.',
+  },
+  'mechanical/F-8112': {
+    figure: 'press-prefill', title: 'Press with a prefill valve',
+    labels: { D: 'D', h: 'h', v: 'v', pK: 'p_K', QF: 'Q_F', QP: 'Q_P' },
+    caption: 'The ram drops by its own weight, faster than the pump can fill it. A large valve lets the missing oil fall in from the tank. If it is too small, the ram draws a vacuum.',
+  },
+  'mechanical/F-8004': {
+    figure: 'pump-to-cylinder', title: 'Pressure from the pump to the cylinder',
+    labels: { F: 'F', dp1: 'Δ p_1', dp2: 'Δ p_2', pP: 'p_P', pset: 'p_set' },
+    caption: 'The pump must give the pressure for the load and for all losses on the way there and back. The relief valve is set a little higher, so it stays shut while the cylinder works.',
+  },
+  'mechanical/F-8005': {
+    figure: 'load-cycle', title: 'Load cycle of a cylinder',
+    labels: { F: 'F_i', Q: 'Q_max', t: 't_i' },
+    caption: 'Each phase needs its own force and speed, so its own pressure and flow. The highest pressure and the largest flow seldom come together, so the mean power is much smaller than it looks.',
+  },
+  'mechanical/F-7208': {
+    figure: 'heater-in-oil', title: 'Heating rods in oil',
+    labels: { d: 'd', l: 'l', q: 'q', To: 'T_o' },
+    caption: 'The heat must leave over the surface of the rods. If too much power sits on a small surface, the oil at the rod gets too hot and burns.',
+  },
+  'mechanical/F-1311': {
+    figure: 'pipe-flow-profile', title: 'Flushing of a pipe',
+    labels: { Q: 'Q_f', d: 'd', L: 'L', SK: 'Σ K', dp: 'Δ p', v: 'v' },
+    caption: 'When a pipe is flushed the oil must whirl, so that it takes the dirt along. This needs much more flow than in service, or warmer and thinner oil.',
+  },
+  'mechanical/F-5003': {
+    figure: 'pipe-flow-profile', title: 'Oil line with fittings',
+    labels: { Q: 'Q', d: 'd', L: 'L', SK: 'Σ K', dp: 'Δ p', v: 'v' },
+    caption: 'The straight pipe and every bend and fitting cost pressure. This loss turns into heat in the oil.',
+  },
+  'mechanical/F-2007': {
+    figure: 'pump-suction-line', title: 'Suction line of a pump',
+    labels: { h: 'h', d: 'd', ps: 'p_s', Q: 'Q', pt: 'p_t' },
+    caption: 'The oil level pushes the oil to the pump, and the friction in the line eats this up. If the pressure at the pump gets too low, bubbles form and damage it.',
+  },
+  'mechanical/F-5007': {
+    figure: 'bent-hydraulic-tube', title: 'Steel tube with a bend',
+    labels: { Da: 'D_a', t: 't', R: 'R', p: 'p', tb: 't_b' },
+    caption: 'In a bend the outer wall is stretched and gets thinner, and the tube is never quite as thick as ordered. The thinnest place decides the pressure it can hold.',
+  },
+  'mechanical/F-5011': {
+    figure: 'tube-between-clamps', title: 'Tube between two clamps',
+    labels: { L: 'L', D: 'D' },
+    caption: 'Between its clamps the tube can swing like a string. If the pump shakes it at its own frequency, it cracks. Clamps closer together raise this frequency.',
+  },
+  'mechanical/F-5106': {
+    figure: 'hose-with-bend', title: 'Hose with a bend',
+    labels: { l1: 'l_1', l2: 'l_2', R: 'R', T: 'T' },
+    caption: 'The hose must stay straight just behind its fittings, and it must not bend tighter than its maker allows. If one end moves, it needs more length.',
+  },
+  'mechanical/F-5107': {
+    figure: 'hose-bows-out', title: 'Hose that gets shorter and longer',
+    labels: { a: 'a', h0: 'h_0', Lh: 'L_h' },
+    caption: 'Under pressure a hose gets a little shorter or longer. Fitted straight and tight it would pull on its ends, so it must hang in a slight bow.',
+  },
+  'mechanical/F-5108': {
+    figure: 'hose-end-fittings', title: 'Hose with narrow ends',
+    labels: { d: 'd', di: 'd_i', L: 'L', li: 'l_i', Q: 'Q', dp: 'Δ p' },
+    caption: 'The bore of the fittings is narrower than the hose. In a short hose these two narrow places often cost more pressure than the hose itself.',
+  },
+  'mechanical/F-5112': {
+    figure: 'burst-hose', title: 'Hose that bursts',
+    labels: { p: 'p', d: 'd', v: 'v_1', F: 'F_1' },
+    caption: 'The jet pushes the free end of the torn hose backwards, and it whips around. A restraint must hold this force.',
+  },
+  'mechanical/F-7002': {
+    figure: 'oil-tank-level', title: 'Oil tank of a hydraulic system',
+    labels: { V: 'V_T', dh: 'Δ h', Q: 'Q' },
+    caption: 'The tank takes the oil that comes back when the rods go in, and gives it back again. Above the highest level some air must stay.',
+  },
+  'mechanical/F-7003': {
+    figure: 'oil-tank-level', title: 'Bubbles in the oil tank',
+    labels: { V: 'V', h: 'h', Q: 'Q' },
+    caption: 'The baffle sends the oil on a long way, so the bubbles have time to rise. If it stays too briefly, the pump draws them in again.',
+  },
+  'mechanical/F-7005': {
+    figure: 'oil-tank-level', title: 'Oil level that rises and falls',
+    labels: { V: 'V', dh: 'Δ h', l: 'l' },
+    caption: 'When the rods go in and when the oil gets warm, the level rises. Air goes in and out through the breather filter on the way.',
+  },
+  'mechanical/F-7007': {
+    figure: 'oil-tank-wall', title: 'Wall panel of an oil tank',
+    labels: { a: 'a', b: 'b', t: 't', h0: 'h_0', w: 'w', pu: 'p_u' },
+    caption: 'The oil presses harder the deeper it stands. The flat wall bulges out between its edges, and ribs make the panels smaller and stiffer.',
+  },
+  'mechanical/F-9102': {
+    figure: 'air-cylinder', title: 'Air cylinder with its load',
+    labels: { D: 'D', d: 'd', F: 'F', p1: 'p' },
+    caption: 'The air presses on the piston, but friction and the air on the other side take a part away. So the bore must be larger than the load alone asks for.',
+  },
+  'mechanical/F-9118': {
+    figure: 'air-cylinder', title: 'Air cylinder that fills and empties',
+    labels: { D: 'D', d: 'd', F: 'F_L', ps: 'p_s', C: 'C_1', C2: 'C_2', s: 's' },
+    caption: 'One side fills through the valve while the other side empties. The piston starts late, runs, and is braked at the end by the air that is left.',
+  },
+  'mechanical/F-9205': {
+    figure: 'air-cylinder', title: 'Valve for an air cylinder',
+    labels: { D: 'D', d: 'd', s: 'H', v: 'v', ps: 'p', C: 'C' },
+    caption: 'The valve must let through as much air as the cylinder takes up during its stroke. If it is too small, the stroke takes too long.',
+  },
+  'mechanical/F-9213': {
+    figure: 'air-cylinder', title: 'Air cylinder that starts late',
+    labels: { D: 'D', d: 'd', F: 'F', ps: 'p_1', C: 'C_1', L: 'l' },
+    caption: 'After the signal the valve switches, a wave runs through the tube, and the pressure has to build up. Only then does the piston start.',
+  },
+  'mechanical/F-9215': {
+    figure: 'air-cylinder', title: 'Air cylinder with a throttle in the exhaust',
+    labels: { D: 'D', d: 'd', F: 'F', p1: 'p_1', p2: 'p_2', v: 'v', C2: 'C' },
+    caption: 'The throttle lets the air on the exhaust side out slowly. The pressure there holds the piston back, so it moves evenly.',
+  },
+  'mechanical/F-9117': {
+    figure: 'air-cylinder', title: 'Air cylinder as a spring',
+    labels: { D: 'D', d: 'd', p1: 'p_1', p2: 'p_2', F: 'Δ F' },
+    caption: 'The air on both sides gives way like two springs. A changed load moves the piston, and a mass on the rod can swing.',
+  },
+  'mechanical/F-9111': {
+    figure: 'spring-return-cylinder', title: 'Air cylinder with a spring',
+    labels: { D: 'D', d: 'd', p: 'p', Fs: 'F_L', c: 'c', s: 's' },
+    caption: 'The air pushes the rod out against the spring, and the spring brings it back. At the end of the stroke the spring takes the most from the force.',
+  },
+  'mechanical/F-9109': {
+    figure: 'rodless-cylinder-load', title: 'Load on a rodless cylinder',
+    labels: { m: 'm', X: 'X', Z: 'Z', va: 'v_a', M1: 'M_1E' },
+    caption: 'The load sits off the middle of the slide. Its weight, and even more the stop at the end of the stroke, try to tilt the slide on its guide.',
+  },
+  'mechanical/F-9113': {
+    figure: 'air-with-oil-brake', title: 'Air cylinder with an oil brake',
+    labels: { D: 'D', p: 'p', pb: 'p_b', F: 'F', DO: 'D_O', dD: 'd_D', v: 'v', pO: 'p_O' },
+    caption: 'Air gives way like a spring, so an air cylinder alone moves in jerks. The oil beside it must flow through a throttle and keeps the speed even.',
+  },
+  'mechanical/F-9116': {
+    figure: 'air-muscle', title: 'Air muscle',
+    labels: { L0: 'L_0', d0: 'd_0', p: 'p', s: 's', D: 'D', F: 'F' },
+    caption: 'The air makes the tube thicker, and the crossed threads then pull it shorter. It pulls hardest at its full length and stops pulling at the greatest contraction.',
+  },
+  'mechanical/F-9403': {
+    figure: 'air-line-fittings', title: 'Compressed air line with bends and tees',
+    labels: { d: 'd', L: 'L', k1: 'n_1', k3: 'n_3', dp: 'Δ p' },
+    caption: 'Every bend and tee costs as much pressure as some metres of straight pipe. These metres are added to the real length.',
+  },
+  'mechanical/F-9208': {
+    figure: 'air-tube-straight', title: 'Air tube',
+    labels: { d: 'd', L: 'L', p1: 'p_1', p2: 'p_2', Q: 'Q' },
+    caption: 'A long thin tube lets less air through than the valve in front of it. The bore counts far more than the length.',
+  },
+  'mechanical/F-9509': {
+    figure: 'vacuum-line-to-cup', title: 'Vacuum line',
+    labels: { d: 'd', L: 'L', pP: 'p_P', pC: 'p_C', Q: 'Q_n', dp: 'Δ p' },
+    caption: 'The air that leaks in at the cup must flow to the pump through the line. The line takes some of the vacuum away, so less is left at the cup.',
+  },
+  'mechanical/F-9404': {
+    figure: 'bent-hydraulic-tube', title: 'Plastic air tube',
+    labels: { Da: 'D', R: 'R', p: 'p' },
+    caption: 'The tube holds less pressure when it is warm. If it is bent too tightly it kinks and closes.',
+  },
+  'mechanical/F-9406': {
+    figure: 'air-ring-main', title: 'Ring main for compressed air',
+    labels: { p1: 'p_1', Qa: 'Q_a', Qb: 'Q_b', Qi: 'Q_i', pmin: 'p_min' },
+    caption: 'In a ring the air reaches every consumer from both sides. Where the two streams meet, the pressure is lowest.',
+  },
+  'mechanical/F-9407': {
+    figure: 'air-pressure-regulator', title: 'Pressure regulator',
+    labels: { p1: 'p_1', p2: 'p_2', ds: 'd_s', F: 'F' },
+    caption: 'The spring opens the poppet and the outlet pressure closes it. The inlet pressure also pushes on the poppet, so the outlet moves a little when the inlet falls or the flow grows.',
+  },
+  'mechanical/F-9408': {
+    figure: 'pilot-line', title: 'Tube that carries an air signal',
+    labels: { L: 'L', d: 'd', p1: 'p_1', C: 'C', Ve: 'V_e' },
+    caption: 'The signal runs through the tube at about the speed of sound. Then the tube and the space at its end must fill before the valve switches.',
+  },
+  'mechanical/F-9409': {
+    figure: 'booster-and-tank', title: 'Booster with an air tank',
+    labels: { p2: 'p_2', VT: 'V_T', D: 'D', s: 's', Qb: 'Q_b', lt: 'l_t' },
+    caption: 'The cylinder takes much air in a short time and the booster gives little, but all the time. The tank covers the difference between them.',
+  },
+  'mechanical/F-9507': {
+    figure: 'suction-cup-pattern', title: 'Part held by several suction cups',
+    labels: { sx: 's_x', sy: 's_y', ex: 'e_x', ey: 'e_y', m: 'm', d: 'd' },
+    caption: 'If the centre of gravity is not in the middle of the cups, they do not share the weight equally. The cup nearest to it carries the most.',
+  },
+  'mechanical/F-9513': {
+    figure: 'bernoulli-gripper', title: 'Gripper that holds without touching',
+    labels: { D: 'D', d: 'd', h: 'h', Q: 'Q_N', F: 'F', m: 'm' },
+    caption: 'The air rushes out through the thin gap and its pressure falls there. The air below pushes the part up, but the stream keeps it from touching.',
   },
   'mechanical/G-4401': {
     figure: 'braced-column', title: 'Column held by a brace',

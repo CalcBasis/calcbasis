@@ -1,0 +1,27 @@
+---
+/** Upright vessel on legs with a push from the side. Slots: D, L, H, F, Q1, Q2, V, m. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="An upright vessel that stands on legs. A horizontal force acts above.">
+  <Defs />
+  <path d="M150 60 Q150 24 220 24 Q290 24 290 60 V170 Q290 206 220 206 Q150 206 150 170 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="138" y="130" width="12" height="138" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="290" y="130" width="12" height="138" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="214" y="204" width="12" height="64" fill="#c6d0d4" stroke="#14232b" stroke-width="1.4" />
+  <rect x="128" y="268" width="32" height="8" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="280" y="268" width="32" height="8" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="204" y="268" width="32" height="8" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M60 276 H400" fill="none" stroke="#14232b" stroke-width="2" /><rect x="60" y="276" width="340" height="8" fill="url(#hatch)" />
+  <line x1="84" y1="100" x2="146" y2="100" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <circle cx="220" cy="100" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.H && <><path d="M226 100 H372" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="364" y1="101" x2="364" y2="275" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M306 206 H340" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="332" y1="207" x2="332" y2="275" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><line x1="145" y1="232" x2="295" y2="232" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Q1 && <><line x1="296" y1="150" x2="296" y2="192" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Q2 && <><line x1="144" y1="150" x2="144" y2="176" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.H} x={370} y={194} /><Sym s={l.L} x={338} y={246} /><Sym s={l.D} x={250} y={226} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={100} y={90} anchor="middle" /><Sym s={l.Q1} x={306} y={176} /><Sym s={l.Q2} x={130} y={176} anchor="end" /></g>
+</svg>

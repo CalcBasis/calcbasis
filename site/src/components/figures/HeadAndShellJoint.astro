@@ -1,0 +1,24 @@
+---
+/** Joint of a head and a cylinder with the forces inside the wall. Slots: P, R, t, t2, M0, Q0, w0, al. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="A cylinder closed by a dished head. At the joint both parts would grow by different amounts, so forces act between them.">
+  <Defs />
+  <path d="M40 60 H230 C320 62 370 90 372 140" fill="none" stroke="#14232b" stroke-width="14" />
+  <path d="M40 60 H230 C320 62 370 90 372 140" fill="none" stroke="#dfe5e7" stroke-width="10.5" />
+  <path d="M30 200 H420" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <path d="M230 48 V74" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="80" y1="110" x2="80" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="130" y1="110" x2="130" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  {l.R && <><line x1="180" y1="66" x2="180" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="60" y1="30" x2="60" y2="53" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="60" y1="92" x2="60" y2="68" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.t2 && <><path d="M332 86 L356 60" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.Q0 && <><line x1="222" y1="112" x2="222" y2="72" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.M0 && <><path d="M207.5 47 A26 26 0 0 1 252.5 47" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.w0 && <></>}
+  <g class="sym halo"><Sym s={l.R} x={186} y={150} /><Sym s={l.t} x={68} y={42} /><Sym s={l.t2} x={360} y={58} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={142} y={104} /><Sym s={l.Q0} x={228} y={122} /><Sym s={l.M0} x={230} y={24} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,26 @@
+---
+/** Vessel with liquid whose surface swings in an earthquake. Slots: h, d, m0, m1, P0, P1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 445 262" role="img" aria-label="A vessel on the ground shaken from side to side. The liquid surface is tilted. The lower part of the liquid moves with the wall, the upper part swings.">
+  <Defs />
+  <path d="M100 60 C180 60 250 108 340 108 V210 H100 Z" fill="#cfe3ee" stroke="#14232b" stroke-width="0.1" />
+  <path d="M100 60 C180 60 250 108 340 108" fill="none" stroke="#2f6f8f" stroke-width="2.2" />
+  <path d="M100 84 H340" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <path d="M100 24 V210 H340 V24" fill="none" stroke="#14232b" stroke-width="4" />
+  <rect x="150" y="156" width="140" height="42" fill="#8fb6cc" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="200" cy="128" r="13" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <path d="M102 128 h10 l6 -6 l10 12 l10 -12 l10 12 l6 -6 H187 M213 128 H286 l6 -6 l10 12 l10 -12 l10 12 l6 -6 H338" fill="none" stroke="#14232b" stroke-width="1.4" />
+  {l.P0 && <><line x1="344" y1="177" x2="388" y2="177" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.P1 && <><line x1="344" y1="128" x2="388" y2="128" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.d && <><path d="M96 60 H56 M96 84 H56" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="64" y1="38" x2="64" y2="59" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="64" y1="106" x2="64" y2="85" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M346 84 H436 M346 210 H436" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="428" y1="85" x2="428" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M60 214 H400" fill="none" stroke="#14232b" stroke-width="2" /><rect x="60" y="214" width="340" height="8" fill="url(#hatch)" />
+  <line x1="196" y1="240" x2="150" y2="240" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="244" y1="240" x2="290" y2="240" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.m0} x={220} y={183} anchor="middle" /><Sym s={l.m1} x={222} y={120} /><Sym s={l.d} x={50} y={78} anchor="end" /><Sym s={l.h} x={422} y={112} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.P0} x={394} y={183} /><Sym s={l.P1} x={394} y={134} /></g>
+</svg>

@@ -1,0 +1,28 @@
+---
+/** Oil tank with its levels. Slots: xa, dh, V, l, b, At, Q, h, tv, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="An oil tank with a baffle. The return line is on one side and the suction line on the other. The level goes up and down.">
+  <Defs />
+  <rect x="60" y="90" width="320" height="130" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" /><path d="M60 30 V220 H380 V30" fill="none" stroke="#14232b" stroke-width="2.2" /><path d="M60 90 H380" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M60 66 H380" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <path d="M60 30 H380" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M220 220 V120" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M100 10 V190" fill="none" stroke="#14232b" stroke-width="10" />
+  <path d="M100 8 V192" fill="none" stroke="#d6e6ef" stroke-width="6.8" />
+  <path d="M340 10 V190" fill="none" stroke="#14232b" stroke-width="10" />
+  <path d="M340 192 V8" fill="none" stroke="#d6e6ef" stroke-width="6.8" />
+  <line x1="100" y1="130" x2="100" y2="176" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="340" y1="176" x2="340" y2="120" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <circle cx="130" cy="150" r="3" fill="#ffffff" stroke="#14232b" stroke-width="1.1" />
+  <circle cx="142" cy="124" r="4" fill="#ffffff" stroke="#14232b" stroke-width="1.1" />
+  <circle cx="154" cy="104" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.1" />
+  <circle cx="170" cy="140" r="3" fill="#ffffff" stroke="#14232b" stroke-width="1.1" />
+  {l.dh && <><path d="M384 66 H424 M384 90 H424" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="416" y1="46" x2="416" y2="65" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="416" y1="110" x2="416" y2="91" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M60 224 V252 M380 224 V252" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="61" y1="244" x2="379" y2="244" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><line x1="40" y1="91" x2="40" y2="219" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M56 90 H32 M56 220 H32" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={116} y={24} /><Sym s={l.dh} x={420} y={40} anchor="middle" /><Sym s={l.V} x={280} y={170} anchor="middle" /><Sym s={l.l} x={220} y={238} anchor="middle" /><Sym s={l.h} x={34} y={160} anchor="end" /></g>
+</svg>

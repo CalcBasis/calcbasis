@@ -1,0 +1,20 @@
+---
+/** Butt weld that pulls the plates together as it cools. Slots: t, d, A, S. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 220" role="img" aria-label="Two plates with a filled groove between them in section. Dashed lines show where the plate ends were before the weld cooled.">
+  <Defs />
+  <path d="M60 80 L180 80 L206 140 L60 140 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M380 80 L260 80 L234 140 L380 140 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M180 80 L260 80 L234 140 L206 140 Z" fill="#f6dfd5" stroke="#14232b" stroke-width="1.8" />
+  <path d="M44 74 V146 M396 74 V146" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  {l.t && <><line x1="100" y1="81" x2="100" y2="139" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M206 146 V178 M234 146 V178" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="186" y1="170" x2="205" y2="170" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="254" y1="170" x2="235" y2="170" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <line x1="130" y1="52" x2="170" y2="52" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="310" y1="52" x2="270" y2="52" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.A} x={220} y={116} anchor="middle" /><Sym s={l.t} x={108} y={115} /><Sym s={l.d} x={260} y={175} /></g>
+  <g class="sym load halo"><Sym s={l.S} x={220} y={56} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,18 @@
+---
+/** Pipe wall with corrosion of changing depth. Slots: t, d, x, Le, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A cut along the pipe wall. The corroded surface has hollows of different depth, measured at points along the pipe.">
+  <Defs />
+  <path d="M30 90 H110 C130 92 140 120 165 112 C190 104 205 140 235 138 C265 136 270 104 295 100 C315 96 325 90 340 90 H410 V160 H30 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" />
+  <path d="M110 90 H340" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  {l.t && <><line x1="60" y1="91" x2="60" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M235 90 V137" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="235" y1="91" x2="235" y2="137" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.x && <><path d="M110 86 V40 M235 86 V40" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="111" y1="48" x2="234" y2="48" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Le && <><path d="M145 164 V206 M280 164 V206" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="146" y1="198" x2="279" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.t} x={66} y={130} /><Sym s={l.d} x={242} y={116} /><Sym s={l.x} x={172} y={42} anchor="middle" /><Sym s={l.Le} x={212} y={192} anchor="middle" /></g>
+  <g class="note"><text x="380" y="80" text-anchor="middle">outside</text><text x="380" y="180" text-anchor="middle">inside</text></g>
+</svg>

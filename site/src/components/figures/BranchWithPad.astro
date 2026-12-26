@@ -1,0 +1,30 @@
+---
+/** Branch on a pipe with a reinforcing pad, cut along the pipe. Slots: Dh, Th, Db, Tb, Tr, Dr, be, P, ls, lb, lp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 300" role="img" aria-label="A branch pipe welded on a larger pipe with a plate around it.">
+  <Defs />
+  <rect x="30" y="130" width="130" height="16" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="260" y="130" width="140" height="16" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M30 244 H400" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="30" y="244" width="370" height="14" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="160" y="30" width="14" height="116" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="246" y="30" width="14" height="116" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="108" y="116" width="52" height="14" fill="#f2c9b8" stroke="#14232b" stroke-width="1.6" /><rect x="260" y="116" width="52" height="14" fill="#f2c9b8" stroke="#14232b" stroke-width="1.6" />
+  <path d="M160 116 L160 104 L148 116 Z" fill="#5f6f76" stroke="#14232b" stroke-width="1" />
+  <path d="M260 116 L260 104 L272 116 Z" fill="#5f6f76" stroke="#14232b" stroke-width="1" />
+  <path d="M108 130 L108 118 L96 130 Z" fill="#5f6f76" stroke="#14232b" stroke-width="1" />
+  <path d="M312 130 L312 118 L324 130 Z" fill="#5f6f76" stroke="#14232b" stroke-width="1" />
+  {l.Db && <><path d="M160 26 V6 M260 26 V6" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="161" y1="14" x2="259" y2="14" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Tb && <><line x1="140" y1="52" x2="159" y2="52" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="196" y1="52" x2="175" y2="52" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Dh && <><path d="M404 130 H436 M404 258 H436" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="428" y1="131" x2="428" y2="257" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Th && <><line x1="56" y1="104" x2="56" y2="129" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="56" y1="172" x2="56" y2="147" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Tr && <><path d="M316 116 H352" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="344" y1="92" x2="344" y2="115" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="344" y1="156" x2="344" y2="131" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Dr && <><path d="M108 134 V286 M312 134 V286" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="109" y1="278" x2="311" y2="278" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.lb && <><line x1="282" y1="31" x2="282" y2="103" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M264 30 H290" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.Db} x={210} y={30} anchor="middle" /><Sym s={l.Tb} x={134} y={57} anchor="end" /><Sym s={l.Dh} x={422} y={200} anchor="end" /><Sym s={l.Th} x={64} y={168} /><Sym s={l.Tr} x={352} y={108} /><Sym s={l.Dr} x={210} y={274} anchor="middle" /><Sym s={l.lb} x={290} y={70} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={210} y={200} anchor="middle" /></g>
+</svg>

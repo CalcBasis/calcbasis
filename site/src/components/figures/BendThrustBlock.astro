@@ -1,0 +1,19 @@
+---
+/** Buried pipe bend held by a concrete block, from above. Slots: T, th, p, b, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A pipe bend from above. The pressure pushes it outwards against a concrete block with a wide face.">
+  <Defs />
+  <path d="M30 116 H176 L270 40 M30 156 H192 L296 72" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M30 136 H330 M184 136 L300 42" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.th && <><path d="M280 136 A96 96 0 0 0 258.6 75.6" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M176 162 L214 150 L292 196 L212 252 Z" fill="#eceae3" stroke="#14232b" stroke-width="1.8" />
+  <line x1="186" y1="140" x2="214" y2="196" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="300" y1="204" x2="220" y2="260" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.D && <><line x1="120" y1="117" x2="120" y2="155" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.th} x={290} y={112} /><Sym s={l.b} x={268} y={248} /><Sym s={l.D} x={126} y={150} /></g>
+  <g class="sym load halo"><Sym s={l.T} x={198} y={190} anchor="end" /><Sym s={l.p} x={80} y={130} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,24 @@
+---
+/** Relief valve with an outlet pipe to the open air. Slots: p1, p2, pa, L, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 240" role="img" aria-label="A relief valve blows into a pipe. The pressure falls along the pipe to the open end.">
+  <Defs />
+  <path d="M56 190 V160 H96 V190" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="46" y="190" width="60" height="12" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M56 160 L96 160 L86 140 L66 140 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <rect x="60" y="60" width="32" height="80" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="68" y="30" width="16" height="30" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M92 84 L112 74 H384 M92 116 L112 126 H384" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <line x1="76" y1="186" x2="76" y2="166" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="130" y1="100" x2="190" y2="100" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="330" y1="100" x2="380" y2="100" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.L && <><path d="M112 132 V172 M384 132 V172" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="113" y1="164" x2="383" y2="164" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><line x1="250" y1="75" x2="250" y2="125" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={248} y={158} anchor="middle" /><Sym s={l.D} x={256} y={105} /></g>
+  <g class="sym load halo"><Sym s={l.p1} x={120} y={64} anchor="middle" /><Sym s={l.p2} x={366} y={64} anchor="middle" /><Sym s={l.pa} x={408} y={105} /></g>
+  <g class="note"><text x="384" y="40" text-anchor="middle">to the open air</text></g>
+</svg>

@@ -1,0 +1,21 @@
+---
+/** Pipe bend made of straight pieces cut at an angle. Slots: D, T, th, R1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A bend of three straight pipe pieces welded together at slanted cuts. The angle of a cut is measured from the square cut.">
+  <Defs />
+  <path d="M40 170 H163.6 L238.8 138.8 L270 63.6 V14 H190 V47.7 L170.6 94.6 L147.7 90 H40 Z" fill="none" stroke="none" stroke-width="0" />
+  <path d="M40 235 H167 L263.7 195 L304 98 V20 M40 165 H153 L210.3 141 L234 84 V20" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M167 235 L153 165 M263.7 195 L210.3 141 M304 98 L234 84" fill="none" stroke="#b93a0a" stroke-width="2.4" />
+  <path d="M40 200 H160 L237 168 L269 91 V20" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <path d="M160 200 V120" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <path d="M160 165 V96" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M153 165 L139.5 97.5" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <path d="M160 104 A61 61 0 0 0 141 105.5" fill="none" stroke="#3a4a52" stroke-width="1.2" />
+  {l.D && <><line x1="80" y1="166" x2="80" y2="234" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.T && <><line x1="100" y1="264" x2="100" y2="236" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.th} x={148} y={90} anchor="middle" /><Sym s={l.D} x={86} y={192} /><Sym s={l.T} x={108} y={262} /></g>
+</svg>

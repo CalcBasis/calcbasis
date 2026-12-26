@@ -1,0 +1,27 @@
+---
+/** Split ring behind the floating tubesheet, in section. Slots: Dfi, Dfo, Db, De, dg, W, d1, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 270" role="img" aria-label="A section through one side of a bolted joint: the flange of the cover, the edge of the tubesheet and the ring that grips behind it.">
+  <Defs />
+  <rect x="90" y="60" width="170" height="34" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M182 100 H400 V150 H210 V136 H182 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M90 142 H206 V156 H250 V196 H90 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="182" y="94" width="40" height="6" fill="#5f6f76" stroke="#14232b" stroke-width="1" />
+  <line x1="130" y1="44" x2="130" y2="212" stroke="#14232b" stroke-width="7" />
+  <rect x="116" y="48" width="28" height="12" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="116" y="196" width="28" height="12" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="300" y="150" width="14" height="70" fill="#a9c8d8" stroke="#14232b" stroke-width="1.3" />
+  <rect x="340" y="150" width="14" height="70" fill="#a9c8d8" stroke="#14232b" stroke-width="1.3" />
+  <rect x="380" y="150" width="14" height="70" fill="#a9c8d8" stroke="#14232b" stroke-width="1.3" />
+  {l.W && <><line x1="130" y1="250" x2="130" y2="216" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="130" y1="8" x2="130" y2="42" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.dg && <><path d="M86 142 H46 M86 196 H46" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="54" y1="143" x2="54" y2="195" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Db && <><path d="M130 214 V232" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="414" y1="230" x2="133" y2="230" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Dfo && <></>}
+  <g class="sym halo"><Sym s={l.dg} x={48} y={174} anchor="end" /><Sym s={l.Db} x={360} y={246} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.W} x={142} y={30} /></g>
+  <g class="note"><text x="320" y="80" text-anchor="middle">cover flange</text></g>
+</svg>

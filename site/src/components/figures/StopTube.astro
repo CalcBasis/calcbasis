@@ -1,0 +1,20 @@
+---
+/** Cylinder with a stop tube between piston and rod bearing. Slots: s, l, lc, a, Fq, FB, FK. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A cylinder with its rod out. A tube on the rod keeps the piston away from the rod bearing.">
+  <Defs />
+  <rect x="40" y="50" width="80" height="80" fill="#ffffff" stroke="#14232b" stroke-width="0.1" /><rect x="140" y="50" width="110" height="80" fill="#ffffff" stroke="#14232b" stroke-width="0.1" /><rect x="26" y="41" width="238" height="9" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="26" y="130" width="238" height="9" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="26" y="50" width="14" height="80" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="250" y="50" width="14" height="27" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="250" y="103" width="14" height="27" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="140" y="77" width="270" height="26" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" /><rect x="120" y="51" width="20" height="78" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" />
+  <rect x="140" y="70" width="66" height="40" fill="#f3c9b8" stroke="#14232b" stroke-width="1.7" />
+  <line x1="406" y1="36" x2="406" y2="72" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.FB && <><line x1="256" y1="176" x2="256" y2="140" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.FK && <><line x1="130" y1="14" x2="130" y2="42" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.lc && <><path d="M140 142 V170 M206 142 V170" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="141" y1="162" x2="205" y2="162" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M130 142 V222 M256 180 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="214" x2="255" y2="214" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.s && <><path d="M406 108 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="257" y1="214" x2="405" y2="214" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.lc} x={173} y={156} anchor="middle" /><Sym s={l.l} x={193} y={208} anchor="middle" /><Sym s={l.s} x={331} y={208} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.Fq} x={398} y={52} anchor="end" /><Sym s={l.FB} x={264} y={172} /><Sym s={l.FK} x={138} y={24} /></g>
+</svg>

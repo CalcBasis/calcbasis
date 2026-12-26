@@ -1,0 +1,36 @@
+---
+/** Shell and tube exchanger cut along its axis, with one tube marked. Slots: L, l1, l, l2, B, lu, tb, d, Ds, V, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A shell with a tubesheet at each end and four baffles, cut alternately at the top and at the bottom. One tube is marked.">
+  <Defs />
+  <rect x="56" y="60" width="328" height="6" fill="#dfe5e7" stroke="#14232b" stroke-width="1.4" />
+  <rect x="56" y="174" width="328" height="6" fill="#dfe5e7" stroke="#14232b" stroke-width="1.4" />
+  <rect x="42" y="48" width="14" height="144" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="384" y="48" width="14" height="144" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="126.5" y="66" width="7" height="81" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <rect x="186.5" y="93" width="7" height="81" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <rect x="246.5" y="66" width="7" height="81" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <rect x="306.5" y="93" width="7" height="81" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <path d="M56 92 H384" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M56 146 H384" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M56 160 H384" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="36" y="116" width="368" height="9" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="36" y="74" width="368" height="8" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  {l.lu && <><rect x="133.5" y="74" width="113" height="8" fill="#b93a0a" stroke="#14232b" stroke-width="1.2" /><path d="M130 56 V26 M250 56 V26" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="34" x2="249" y2="34" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.V && <><line x1="160" y1="166" x2="160" y2="130" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" /><line x1="220" y1="76" x2="220" y2="110" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" /><line x1="280" y1="166" x2="280" y2="130" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" /></>}
+  {l.l1 && <><path d="M56 196 V224 M130 178 V224" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="57" y1="216" x2="129" y2="216" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M190 178 V224 M250 178 V224" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="191" y1="216" x2="249" y2="216" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l2 && <><path d="M310 178 V224 M384 196 V224" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="311" y1="216" x2="383" y2="216" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.B && <><path d="M190 178 V224 M250 178 V224" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="191" y1="216" x2="249" y2="216" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M56 226 V260 M384 226 V260" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="57" y1="252" x2="383" y2="252" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.tb && <><line x1="288" y1="42" x2="306" y2="42" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="332" y1="42" x2="314" y2="42" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><path d="M306.5 86 V36 M313.5 86 V36" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.d && <><line x1="362" y1="98" x2="362" y2="115" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="362" y1="143" x2="362" y2="126" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Ds && <><line x1="74" y1="67" x2="74" y2="173" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.F && <><line x1="406" y1="120" x2="436" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="34" y1="120" x2="4" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.lu} x={190} y={28} anchor="middle" /><Sym s={l.V} x={287} y={146} /><Sym s={l.l1} x={93} y={210} anchor="middle" /><Sym s={l.l} x={220} y={210} anchor="middle" /><Sym s={l.l2} x={347} y={210} anchor="middle" /><Sym s={l.B} x={220} y={210} anchor="middle" /><Sym s={l.L} x={220} y={246} anchor="middle" /><Sym s={l.tb} x={338} y={46} /><Sym s={l.d} x={368} y={108} /><Sym s={l.Ds} x={80} y={142} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={420} y={108} anchor="middle" /></g>
+</svg>
