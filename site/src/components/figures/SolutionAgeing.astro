@@ -1,0 +1,14 @@
+---
+/** Temperature over time in solution treatment and ageing. Slots: T1, T2 (solution range), ts (soak), td (delay), ta (first step), tb (second step). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 276" role="img" aria-label="Solution treatment, a quick quench and ageing in one or two steps.">
+  <Defs />
+  <path d="M50 24 V220 H435" fill="none" stroke="#14232b" stroke-width="2" /><path d="M50 52 H180 M50 72 H180" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><path d="M50 214 C64 100 74 63 92 62 H166 L176 68 C180 130 184 190 190 212 H226 C234 186 238 172 246 170 H312 C318 144 322 134 330 132 H400 C408 160 414 190 422 208" fill="none" stroke="#b93a0a" stroke-width="2.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M92 68 V252 M166 68 V252 M246 176 V252 M312 176 V252" stroke-dasharray="4 4" /><line x1="94" y1="244" x2="164" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="248" y1="244" x2="310" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" /></g>{l.tb && <g stroke="#3a4a52" fill="none"><path d="M330 138 V252 M400 138 V252" stroke-dasharray="4 4" /><line x1="332" y1="244" x2="398" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}<g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M196 40 L174 62" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.T1} x={42} y={78} anchor="end" /><Sym s={l.T2} x={42} y={54} anchor="end" /><Sym s={l.ts} x={129} y={264} anchor="middle" /><Sym s={l.td} x={200} y={40} /><Sym s={l.ta} x={279} y={264} anchor="middle" /><Sym s={l.tb} x={365} y={264} anchor="middle" /></g>
+  <g class="note"><text x="200" y="130">quench</text><text x="279" y="160" text-anchor="middle">ageing</text></g>
+</svg>
