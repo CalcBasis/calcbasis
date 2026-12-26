@@ -1,0 +1,212 @@
+calculation: mechanical/Z-4401
+cases:
+- id: Z-4401-V1
+  title: Fast belt, 12 deg up
+  kind: cross_check
+  source: Flight by numerical integration of the motion under gravity.
+  inputs:
+    speed: 3.15 m/s
+    pulley_diameter: 800 mm
+    belt_thickness: 15 mm
+    slope: 12 deg
+    load_depth: 200 mm
+    drop: 2 m
+  expect:
+    no_warnings: true
+    results:
+      separation_angle:
+        value: -12.0
+        unit: deg
+        rel_tol: 1.0e-06
+      distance:
+        value: 2.28757133
+        unit: m
+        rel_tol: 1.0e-06
+      impact_speed:
+        value: 7.55716557
+        unit: m/s
+        rel_tol: 1.0e-06
+      impact_angle:
+        value: 65.9386647
+        unit: deg
+        rel_tol: 1.0e-06
+      flight_time:
+        value: 0.770440636
+        unit: s
+        rel_tol: 1.0e-06
+      upper_separation_angle:
+        value: -12.0
+        unit: deg
+        rel_tol: 1.0e-06
+      upper_distance:
+        value: 3.68052262
+        unit: m
+        rel_tol: 1.0e-06
+      upper_impact_speed:
+        value: 8.53323449
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 2.43810461
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-4401-V2
+  title: Slow belt
+  kind: cross_check
+  source: The point where the belt pressure becomes zero is found numerically.
+  inputs:
+    speed: 1.25 m/s
+    pulley_diameter: 630 mm
+    belt_thickness: 12 mm
+    slope: 0 deg
+    load_depth: 100 mm
+    drop: 1.5 m
+  expect:
+    no_warnings: true
+    results:
+      separation_angle:
+        value: 60.8400267
+        unit: deg
+        rel_tol: 1.0e-06
+      distance:
+        value: 0.578499359
+        unit: m
+        rel_tol: 1.0e-06
+      impact_speed:
+        value: 5.84015839
+        unit: m/s
+        rel_tol: 1.0e-06
+      impact_angle:
+        value: 84.0138166
+        unit: deg
+        rel_tol: 1.0e-06
+      flight_time:
+        value: 0.480973021
+        unit: s
+        rel_tol: 1.0e-06
+      upper_separation_angle:
+        value: 50.4868166
+        unit: deg
+        rel_tol: 1.0e-06
+      upper_distance:
+        value: 0.834414968
+        unit: m
+        rel_tol: 1.0e-06
+      upper_impact_speed:
+        value: 6.11660016
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 0.48724972
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-4401-V3
+  title: Ordinates of the code
+  kind: published
+  source: 'IS 11592:2000 (Bureau of Indian Standards), annex J: after ten steps of 0.05 m per 1 m/s along the tangent
+    the stream has fallen 1.226 m. At 3 m/s from a radius of 0.5 m that is 1.5 m in front.'
+  inputs:
+    speed: 3 m/s
+    pulley_diameter: 960 mm
+    belt_thickness: 20 mm
+    slope: 0 deg
+    load_depth: 0 mm
+    drop: 0.726 m
+  expect:
+    no_warnings: true
+    results:
+      distance:
+        value: 1.5
+        unit: m
+        rel_tol: 0.001
+      flight_time:
+        value: 0.5
+        unit: s
+        rel_tol: 0.001
+      separation_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-06
+- id: Z-4401-V4
+  title: Downhill belt
+  kind: cross_check
+  source: The belt leaves the pulley past the top and throws down.
+  inputs:
+    speed: 3 m/s
+    pulley_diameter: 630 mm
+    belt_thickness: 12 mm
+    slope: -10 deg
+    load_depth: 0 mm
+    drop: 1 m
+  expect:
+    no_warnings: true
+    results:
+      separation_angle:
+        value: 10.0
+        unit: deg
+        rel_tol: 1.0e-06
+      distance:
+        value: 1.44192783
+        unit: m
+        rel_tol: 1.0e-06
+      impact_speed:
+        value: 5.91011107
+        unit: m/s
+        rel_tol: 1.0e-06
+      impact_angle:
+        value: 60.0070776
+        unit: deg
+        rel_tol: 1.0e-06
+      flight_time:
+        value: 0.468837655
+        unit: s
+        rel_tol: 1.0e-06
+      upper_separation_angle:
+        value: 10.0
+        unit: deg
+        rel_tol: 1.0e-06
+      upper_distance:
+        value: 1.44192783
+        unit: m
+        rel_tol: 1.0e-06
+      upper_impact_speed:
+        value: 5.91011107
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 2.80655838
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-4401-B1
+  title: Speed at the limit
+  kind: boundary
+  source: At V² = g·r the material leaves at the top of the pulley.
+  inputs:
+    speed: 2.21434527569663 m/s
+    pulley_diameter: 1000 mm
+    belt_thickness: 0 mm
+    drop: 0.5 m
+  expect:
+    no_warnings: true
+    results:
+      speed_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      distance:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-05
+      impact_speed:
+        value: 4.95142656
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-4401-R1
+  title: Belt at rest
+  kind: reject
+  source: Nothing is thrown.
+  inputs:
+    speed: 0 m/s
+    pulley_diameter: 1000 mm
+    drop: 1 m
+  expect_error: out_of_scope

@@ -1,0 +1,117 @@
+calculation: mechanical/Z-1101
+cases:
+- id: Z-1101-V1
+  title: Coal, 500 t/h on a belt at 2.5 m/s
+  kind: hand_calculation
+  source: 500/3.6 = 138.889 kg/s, over 2.5 m/s 55.556 kg/m; 200 m take 80 s.
+  inputs:
+    mass_flow: 500 t/h
+    bulk_density: 850 kg/m**3
+    speed: 2.5 m/s
+    length: 200 m
+  expect:
+    no_warnings: true
+    results:
+      conveyed_mass:
+        value: 500.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      conveyed_volume:
+        value: 588.235294
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      load_per_length:
+        value: 55.5555556
+        unit: kg/m
+        rel_tol: 1.0e-06
+      stream_area:
+        value: 0.0653594771
+        unit: m**2
+        rel_tol: 1.0e-06
+      transit_time:
+        value: 80.0
+        unit: s
+        rel_tol: 1.0e-06
+      material_on_conveyor:
+        value: 11111.1111
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Z-1101-V2
+  title: From the cross section
+  kind: hand_calculation
+  source: 0.1 m² at 2 m/s are 720 m³/h, 1152 t/h of a material of 1.6 t/m³.
+  inputs:
+    stream_section: 0.1 m**2
+    bulk_density: 1.6 t/m**3
+    speed: 2 m/s
+  expect:
+    no_warnings: true
+    results:
+      conveyed_volume:
+        value: 720.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      conveyed_mass:
+        value: 1152.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      load_per_length:
+        value: 160.0
+        unit: kg/m
+        rel_tol: 1.0e-06
+- id: Z-1101-V3
+  title: From the load per metre and back from the volume
+  kind: cross_check
+  source: The volume flow of 160 kg/m must give the same mass flow.
+  inputs:
+    volume_flow: 720 m**3/h
+    bulk_density: 1600 kg/m**3
+    speed: 2 m/s
+  expect:
+    no_warnings: true
+    results:
+      load_per_length:
+        value: 160.0
+        unit: kg/m
+        rel_tol: 1.0e-06
+      conveyed_mass:
+        value: 1152.0
+        unit: t/h
+        rel_tol: 1.0e-06
+- id: Z-1101-B1
+  title: 3.6 t/h at 1 m/s
+  kind: boundary
+  source: One kilogram per second at 1 m/s is exactly 1 kg/m.
+  inputs:
+    line_load: 1 kg/m
+    bulk_density: 1000 kg/m**3
+    speed: 1 m/s
+  expect:
+    no_warnings: true
+    results:
+      conveyed_mass:
+        value: 3.6
+        unit: t/h
+        rel_tol: 1.0e-06
+      stream_area:
+        value: 0.001
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: Z-1101-R1
+  title: Two flows
+  kind: reject
+  source: Only one flow may be given.
+  inputs:
+    mass_flow: 10 t/h
+    line_load: 1 kg/m
+    bulk_density: 1000 kg/m**3
+    speed: 1 m/s
+  expect_error: invalid_value
+- id: Z-1101-R2
+  title: No flow
+  kind: reject
+  source: One flow is needed.
+  inputs:
+    bulk_density: 1000 kg/m**3
+    speed: 1 m/s
+  expect_error: missing_input

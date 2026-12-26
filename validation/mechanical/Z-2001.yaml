@@ -1,0 +1,178 @@
+calculation: mechanical/Z-2001
+cases:
+- id: Z-2001-V1
+  title: Belt of 1000 mm at 35 deg
+  kind: cross_check
+  source: Area by numerical integration of the height between belt and arc over the width.
+  inputs:
+    belt_width: 1000 mm
+    idler_set: three_roll
+    trough_angle: 35 deg
+    surcharge_angle: 20 deg
+    centre_roll_length: 390 mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 0.111078574
+        unit: m**2
+        rel_tol: 1.0e-06
+      lower_area:
+        value: 0.0763046762
+        unit: m**2
+        rel_tol: 1.0e-06
+      upper_area:
+        value: 0.0347738977
+        unit: m**2
+        rel_tol: 1.0e-06
+      used_width:
+        value: 850.0
+        unit: mm
+        rel_tol: 1.0e-06
+      surface_width:
+        value: 766.80994
+        unit: mm
+        rel_tol: 1.0e-06
+      load_depth:
+        value: 199.527221
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_margin:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-2001-V2
+  title: Three rollers, 1000 mm, 30 deg, surcharge 20 deg
+  kind: published
+  source: 'IS 11592:2000 (Bureau of Indian Standards), table 7: 0.104 m² at 1 m/s.'
+  inputs:
+    belt_width: 1000 mm
+    trough_angle: 30 deg
+    surcharge_angle: 20 deg
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 0.104
+        unit: m**2
+        rel_tol: 0.01
+- id: Z-2001-V3
+  title: Two rollers, 1000 mm, 20 deg, surcharge 20 deg
+  kind: published
+  source: 'IS 11592:2000 (Bureau of Indian Standards), table 8: 0.0956 m² at 1 m/s.'
+  inputs:
+    belt_width: 1000 mm
+    idler_set: two_roll
+    trough_angle: 20 deg
+    surcharge_angle: 20 deg
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 0.0956
+        unit: m**2
+        rel_tol: 0.01
+- id: Z-2001-V4
+  title: Flat belt, 1000 mm, surcharge 20 deg
+  kind: published
+  source: 'IS 11592:2000 (Bureau of Indian Standards), table of flat belts: 0.0427 m² at 1 m/s.'
+  inputs:
+    belt_width: 1000 mm
+    idler_set: flat
+    surcharge_angle: 20 deg
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 0.0427
+        unit: m**2
+        rel_tol: 0.01
+      lower_area:
+        value: 0.0
+        unit: m**2
+        abs_tol: 1.0e-06
+- id: Z-2001-V5
+  title: Belt of 2400 mm at 45 deg
+  kind: cross_check
+  source: Above 2 m the free edge is 125 mm; area by numerical integration.
+  inputs:
+    belt_width: 2400 mm
+    trough_angle: 45 deg
+    surcharge_angle: 15 deg
+    centre_roll_length: 910 mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 0.731743049
+        unit: m**2
+        rel_tol: 1.0e-06
+      used_width:
+        value: 2150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_margin:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-2001-B1
+  title: Flat belt with a material that flows like water
+  kind: boundary
+  source: Without trough and surcharge nothing stays on the belt.
+  inputs:
+    belt_width: 1000 mm
+    idler_set: flat
+    surcharge_angle: 0 deg
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 0.0
+        unit: m**2
+        abs_tol: 1.0e-06
+      load_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Z-2001-B2
+  title: Width of 2 m
+  kind: boundary
+  source: Both rules of the code give 1750 mm at 2000 mm.
+  inputs:
+    belt_width: 2000 mm
+    idler_set: flat
+    surcharge_angle: 0 deg
+  expect:
+    no_warnings: true
+    results:
+      used_width:
+        value: 1750.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-2001-R1
+  title: Trough angle missing
+  kind: reject
+  source: A troughed belt needs its angle.
+  inputs:
+    belt_width: 1000 mm
+    surcharge_angle: 20 deg
+  expect_error: missing_input
+- id: Z-2001-R2
+  title: Flat belt with a trough angle
+  kind: reject
+  source: The two contradict each other.
+  inputs:
+    belt_width: 1000 mm
+    idler_set: flat
+    trough_angle: 20 deg
+    surcharge_angle: 20 deg
+  expect_error: invalid_value
+- id: Z-2001-R3
+  title: Width without a known roller
+  kind: reject
+  source: Of 900 mm the roller length is not known.
+  inputs:
+    belt_width: 900 mm
+    trough_angle: 35 deg
+    surcharge_angle: 20 deg
+  expect_error: missing_input
