@@ -1212,8 +1212,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 5,698 open calculations. The closed-source ones are only in the hosted service.
-The local server runs the 5,704 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,710 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
