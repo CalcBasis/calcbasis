@@ -662,10 +662,11 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 | [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 25 |
 | [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 18 |
 
-Properties: vapour pressure and heat of vaporization from the critical point, liquid density at another temperature,
-density and viscosity of a liquid mixture, diffusivity in gases and liquids at any state, Peng-Robinson and
+Properties: vapour pressure and heat of vaporization from the critical point, the Wagner equation, acentric factor,
+liquid density at another temperature, density and viscosity of a liquid mixture, surface tension of liquids and
+mixtures, diffusivity in gases, gas mixtures and liquids at any state, second virial coefficient, Peng-Robinson and
 Soave-Redlich-Kwong. Vapour-liquid equilibrium: Antoine constants, vapour pressure from two or three boiling points,
-activity coefficients by Margules, van Laar, Wilson and NRTL, constants from infinite dilution, a consistency test of
+activity coefficients by Margules, van Laar, Wilson, NRTL and UNIQUAC, constants from infinite dilution, a consistency test of
 data, boiling curves with x-y data, binary azeotropes, bubble and dew points, also with free water, flashes with and
 without heat, Henry's law and its units. Distillation: balances and feed condition, several feeds and side draws,
 partial condenser and cold reflux, actual trays with the Murphree efficiency, least reflux with a tangent pinch, stages
