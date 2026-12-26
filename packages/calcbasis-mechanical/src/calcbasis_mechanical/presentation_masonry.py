@@ -343,6 +343,89 @@ MASONRY_SYMBOLS = {
     "r_m": r"r_m",
     "N_u": r"N_u",
     "f_y": r"f_y",
+    "f_c": r"f_c",
+    "v_c": r"v_c",
+    "k_c": r"k_c",
+    "f_cm": r"f_{cm}",
+    "ε_m": r"\varepsilon_m",
+    "E_lt": r"E_{lt}",
+    "u_L": r"u_L",
+    "ε_σ": r"\varepsilon_{\sigma}",
+    "φ_min": r"\varphi_{min}",
+    "φ_max": r"\varphi_{max}",
+    "ε_min": r"\varepsilon_{min}",
+    "ε_max": r"\varepsilon_{max}",
+    "α_min": r"\alpha_{min}",
+    "α_max": r"\alpha_{max}",
+    "E_1": r"E_1",
+    "E_2": r"E_2",
+    "E_3": r"E_3",
+    "t_2": r"t_2",
+    "t_3": r"t_3",
+    "t_4": r"t_4",
+    "l_3": r"l_3",
+    "l_4": r"l_4",
+    "w_3": r"w_3",
+    "w_4": r"w_4",
+    "M_d": r"M_d",
+    "k_m": r"k_m",
+    "l_a": r"l_a",
+    "d_a": r"d_a",
+    "q_lat": r"q_{lat}",
+    "N_ad": r"N_{ad}",
+    "N_md": r"N_{md}",
+    "M_md": r"M_{md}",
+    "M_w": r"M_w",
+    "h_ef": r"h_{ef}",
+    "t_ef": r"t_{ef}",
+    "n_st": r"n_{st}",
+    "h_s": r"h_s",
+    "h_tot": r"h_{tot}",
+    "b_min": r"b_{min}",
+    "l_f": r"l_f",
+    "l_r": r"l_r",
+    "a_b": r"a_b",
+    "w_Ek": r"w_{Ek}",
+    "l_by": r"l_{by}",
+    "l_w": r"l_w",
+    "c_A": r"c_A",
+    "u_s": r"u_s",
+    "S_w": r"S_w",
+    "S_req": r"S_{req}",
+    "c_t": r"c_t",
+    "V_s": r"V_s",
+    "V_lim": r"V_{lim}",
+    "e_Ed": r"e_{Ed}",
+    "u_N": r"u_N",
+    "F_k": r"F_k",
+    "s_v": r"s_v",
+    "n_t": r"n_t",
+    "n_W": r"n_W",
+    "F_Ed": r"F_{Ed}",
+    "F_d": r"F_d",
+    "s_h": r"s_h",
+    "h_max": r"h_{max}",
+    "h/t": r"h/t",
+    "l/t": r"l/t",
+    "l_a/t": r"l_a/t",
+    "e/t": r"e/t",
+    "q_Ed": r"q_{Ed}",
+    "l_cl": r"l_{cl}",
+    "l_ef": r"l_{ef}",
+    "h_cr": r"h_{cr}",
+    "t_r": r"t_r",
+    "A_req": r"A_{req}",
+    "M_tot": r"M_{tot}",
+    "b_ef": r"b_{ef}",
+    "f_vd": r"f_{vd}",
+    "f_vd0": r"f_{vd0}",
+    "a_v": r"a_v",
+    "a_x": r"a_x",
+    "A_sw": r"A_{sw}",
+    "V_Rd1": r"V_{Rd1}",
+    "V_Rd2": r"V_{Rd2}",
+    "a_s": r"a_s",
+    "f_yd": r"f_{yd}",
 }
 
 MASONRY = {
@@ -1657,6 +1740,230 @@ MASONRY = {
             r"x \text{ from the moments about the force, with } e_N = e + e_a + \frac{h}{2} - a",
             r"e_a = \frac{\beta^2 h}{2200} (1 - 0.022 \beta), \quad \beta = \frac{H_0}{h}, \; e \ge 0.05 h",
             r"N \le N_u = \min(N_e, N_0), \quad N_0 \text{ as in J-3204}",
+        ],
+    },
+    "mechanical/J-1102": {
+        "group": "masonry-material",
+        "slug": "j-1102-normalised-unit-strength",
+        "featured_case": "J-1102-V1",
+        "guidance": (
+            "Low, wide units look strong in a test because the plates of the press hold them; the shape "
+            "factor removes this effect. Take both factors from EN 772-1. The result goes into "
+            "mechanical/J-1101."
+        ),
+        "formulas_latex": [
+            r"f_b = k_c \delta f_{cm}",
+            r"f_{cm} = f_c, \; \text{or } \frac{f_c}{1 - 1.645 v_c} \text{ (characteristic)}",
+        ],
+    },
+    "mechanical/J-1106": {
+        "group": "masonry-material",
+        "slug": "j-1106-masonry-stiffness-creep-movement",
+        "featured_case": "J-1106-V1",
+        "guidance": (
+            "Use it to choose the distance between movement joints or to compare two leaves of different "
+            "masonry: clay grows with moisture, concrete and calcium silicate shrink. Run it once with "
+            "the high and once with the low end of each range."
+        ),
+        "formulas_latex": [
+            r"E = K_E f_k, \quad G = 0.4 E",
+            r"E_{lt} = \frac{E}{1 + \varphi}",
+            r"\varepsilon_{\sigma} = \frac{\sigma}{E_{lt}}",
+            r"u_L = L \left(\varepsilon_m + \alpha_t \Delta T - \varepsilon_{\sigma}\right)",
+        ],
+    },
+    "mechanical/J-1307": {
+        "group": "masonry-eurocode",
+        "slug": "j-1307-floor-wall-joint-moment",
+        "featured_case": "J-1307-V1",
+        "guidance": (
+            "Check the top and the bottom of a wall one after the other: at the top the other wall stands "
+            "above the floor, at the bottom below it. The top storey is often critical, because the load "
+            "is small and there is no wall above to share the moment. The moment goes into "
+            "mechanical/J-2401."
+        ),
+        "formulas_latex": [
+            r"K_i = \frac{n_i E_i I_i}{L_i}, \quad I_i = \frac{t_i^3}{12}, \quad n = 4, \; \text{hinged } 3",
+            r"m_i = \frac{w_i l_i^2}{4 (n_i - 1)}",
+            r"M_1 = \frac{K_1}{K_1 + K_2 + K_3 + K_4} |m_3 - m_4|",
+            r"k_m = \frac{K_3 + K_4}{K_1 + K_2} \le 2, \quad \eta = 1 - \frac{k_m}{4}",
+            r"e = \frac{\eta M_1}{N_{Ed}}, \quad M_d = N_{Ed} e",
+            r"e > 0.45 t: \; e = \frac{1}{2} \left(t - \frac{N_{Ed}}{f_d}\right) \; \text{for } \frac{N_{Ed}}{f_d} \le 0.1 t",
+        ],
+    },
+    "mechanical/J-2306": {
+        "group": "masonry-eurocode",
+        "slug": "j-2306-arching-wall-lateral",
+        "featured_case": "J-2306-V1",
+        "guidance": (
+            "For infill walls in a stiff frame, where bending alone gives too little. Use the strength in "
+            "the direction of the thrust: along the wall it is often much lower than from floor to floor."
+        ),
+        "formulas_latex": [
+            r"r = 0.9 t - d_a",
+            r"N_{ad} = 1.5 f_d \frac{t}{10}",
+            r"q_{lat} = f_d \left(\frac{t}{l_a}\right)^2 \frac{r}{0.9 t}",
+            r"u = \frac{W_{Ed}}{q_{lat}}",
+        ],
+    },
+    "mechanical/J-2406": {
+        "group": "masonry-eurocode",
+        "slug": "j-2406-wall-vertical-and-wind",
+        "featured_case": "J-2406-V1",
+        "guidance": (
+            "A light load is often worse than a heavy one, because the wind then gives a larger "
+            "eccentricity: check the smallest vertical load with full wind too. Side supports help only "
+            "as far as the wall is short."
+        ),
+        "formulas_latex": [
+            r"k = 8 \mu \alpha \frac{l^2}{h^2} \le 1",
+            r"M_w = \frac{k W_{Ed} h^2}{8}",
+            r"e_m = \frac{M_{md} + M_w}{N_{md}} + \frac{h_{ef}}{450}",
+            r"e_{mk} = e_m + 0.002 \varphi \lambda \sqrt{t e_m} \ge 0.05 t, \quad \text{creep for } \lambda > 15",
+            r"\Phi_m = \left(1 - \frac{2 e_{mk}}{t}\right) e^{-u_{\lambda}^2/2}",
+            r"u_{\lambda} = \frac{\lambda/\sqrt{K_E} - 0.063}{0.73 - 1.17 e_{mk}/t}",
+            r"N_{Rd} = \Phi_m t f_d",
+        ],
+    },
+    "mechanical/J-2408": {
+        "group": "masonry-eurocode",
+        "slug": "j-2408-masonry-building-three-storeys",
+        "featured_case": "J-2408-V1",
+        "guidance": (
+            "For houses: one factor replaces the check of eccentricity. The refusal names each condition "
+            "that the building breaks. The strength steps down at a slenderness of 18, so a slightly "
+            "thicker wall can help a lot."
+        ),
+        "formulas_latex": [
+            r"N_{Rd} = c_A f_d t",
+            r"c_A = 0.50 \; (\lambda \le 18), \; 0.36 \; (18 < \lambda \le 21), \quad \lambda = \frac{h_{ef}}{t_{ef}}",
+            r"S_w = \sum t_w l_w^2, \quad l_w > 0.2 h_{tot}",
+            r"S_{req} = c_t c_i w_{Ek} l_{by} h_{tot}^2",
+            r"c_i = 1.0 \text{ (rectangular)}, \; 0.67 \text{ (with flanges)}",
+            r"u_s = \frac{S_{req}}{S_w}",
+        ],
+    },
+    "mechanical/J-2409": {
+        "group": "masonry-eurocode",
+        "slug": "j-2409-shear-wall-simplified",
+        "featured_case": "J-2409-V1",
+        "guidance": (
+            "It gives the same result as mechanical/J-2403 with less input about the compressed part. Use "
+            "the load case with the smallest vertical force: friction and the compressed length both fall "
+            "with it."
+        ),
+        "formulas_latex": [
+            r"V_{Rd} = \min(V_s, V_{lim})",
+            r"V_s = c_v \left(\frac{l}{2} - e_{Ed}\right) t \frac{f_{vk0}}{\gamma_M} + 0.4 \frac{N_{Ed}}{\gamma_M}",
+            r"V_{lim} = 3 \left(\frac{l}{2} - e_{Ed}\right) t \frac{f_{vlt}}{\gamma_M}",
+            r"\text{filled: } c_v = 3, \, f_{vlt} = 0.065 f_b; \quad \text{unfilled: } 1.5, \, 0.045 f_b",
+            r"e_{Ed} = \frac{M_{Ed}}{N_{Ed}} \ge \frac{l}{6}",
+            r"u_N = \frac{N_{Ed}}{0.5 l t f_d} \le 1",
+        ],
+    },
+    "mechanical/J-2410": {
+        "group": "masonry-eurocode",
+        "slug": "j-2410-cavity-wall-ties",
+        "featured_case": "J-2410-V1",
+        "guidance": (
+            "The least number governs in most low buildings. If the inner leaf is much stiffer than the "
+            "outer one, the ties at the top and at openings take more than their share, so stay clear of "
+            "the limit."
+        ),
+        "formulas_latex": [
+            r"F_d = \frac{F_k}{\gamma_M}",
+            r"n_t = \max\left(\frac{W_{Ed}}{F_d}, n_{min}\right)",
+            r"F_{Ed} = \frac{W_{Ed}}{n_t}",
+            r"s_h = \frac{1}{n_t s_v}",
+        ],
+    },
+    "mechanical/J-2411": {
+        "group": "masonry-eurocode",
+        "slug": "j-2411-wall-height-length-limits",
+        "featured_case": "J-2411-V1",
+        "guidance": (
+            "A quick first check for infill walls and partitions. If the wall is too high, hold a free "
+            "edge or divide the length with posts before you make it thicker."
+        ),
+        "formulas_latex": [
+            r"h \le h_{max} = r_h t",
+            r"\text{four edges: } r_h = 80 \; (l/t \le 30), \; 70 \text{ to } 50 \; (30 \text{ to } 40), \; 50 \text{ to } 30 \; (40 \text{ to } 120)",
+            r"\text{one side free: } r_h = 70 \; (l/t \le 20), \; 70 \text{ to } 30 \; (20 \text{ to } 60), \; 30 \; (> 60)",
+            r"\text{top free: } r_h = 80 \; (l/t \le 40), \; 60 \text{ to } 20 \; (40 \text{ to } 55), \; 20 \text{ to } 15 \; (55 \text{ to } 120)",
+            r"\text{top and bottom: } r_h = 30",
+        ],
+    },
+    "mechanical/J-3101": {
+        "group": "masonry-lintels",
+        "slug": "j-3101-eurocode-composite-lintel",
+        "featured_case": "J-3101-V1",
+        "guidance": (
+            "The masonry above works as the compressed part, so it needs full joints and must harden "
+            "before the props go. Enter only the height that is really solid, up to a sill or an opening "
+            "above."
+        ),
+        "formulas_latex": [
+            r"l_{ef} = 1.15 l_{cl}, \quad M_{Ed} = \frac{q_{Ed} l_{ef}^2}{8}",
+            r"z = \min(0.7 l_{ef}, \; 0.4 h + 0.2 l_{ef}), \quad d = 1.3 z",
+            r"M_{Rd} = A_s f_{yd} z \le M_{max}",
+            r"M_{max} = 0.4 f_d b d^2 \text{ (Group 1)}, \quad 0.3 f_d b d^2 \text{ (other)}",
+            r"V_{Ed} = \frac{q_{Ed} l_{cl}}{2} \le V_{Rd} = f_{vd} b d",
+            r"h_{cr} = 0.5 \min(l_{ef}, d)",
+        ],
+    },
+    "mechanical/J-3401": {
+        "group": "masonry-reinforced",
+        "slug": "j-3401-reinforced-masonry-bending",
+        "featured_case": "J-3401-V1",
+        "guidance": (
+            "Start with a guess for the bars and read the area that is needed. If the masonry limit "
+            "governs, more bars do not help: make the section deeper or the masonry stronger."
+        ),
+        "formulas_latex": [
+            r"M_{Rd} = A_s f_{yd} z \le M_{max}",
+            r"z = d \left(1 - 0.5 \frac{A_s f_{yd}}{b_{ef} d f_d}\right) \le 0.95 d",
+            r"\text{rectangle: } M_{max} = 0.4 f_d b d^2 \text{ (Group 1)}, \; 0.3 f_d b d^2 \text{ (other)}",
+            r"\text{flange: } M_{max} = f_d b_{ef} t_f (d - 0.5 t_f)",
+            r"\text{T: } b_{ef} = \min(b, \; t_r + 12 t_f, \; h/3)",
+            r"\text{L: } b_{ef} = \min(b, \; t_r + 6 t_f, \; h/6)",
+            r"M_{tot} = M_{Ed} + \frac{N_{Ed} h_{ef}^2}{2000 t} \; \text{for } \frac{h_{ef}}{t} > 12",
+        ],
+    },
+    "mechanical/J-3403": {
+        "group": "masonry-reinforced",
+        "slug": "j-3403-reinforced-masonry-shear",
+        "featured_case": "J-3403-V1",
+        "guidance": (
+            "For a pocket wall that holds earth choose beam, with the distance of the pockets as width "
+            "and Annex J for the strength. Links that are weaker than the least area count for nothing, "
+            "so either leave them out or use enough."
+        ),
+        "formulas_latex": [
+            r"V_{Rd} = V_{Rd1} + V_{Rd2} \le V_{max}, \quad V_{Rd1} = f_{vd} b d",
+            r"\text{wall: } V_{Rd2} = 0.9 A_{sw} f_{yd}, \quad V_{max} = 2.0\,\text{MPa} \cdot b d",
+            r"\text{beam: } V_{Rd2} = 0.9 d \frac{A_{sw}}{s} f_{yd} (1 + \cot \alpha) \sin \alpha",
+            r"\text{beam: } V_{max} = 0.25 f_d b d",
+            r"\text{Annex J: } f_{vd} = \chi \frac{0.35 + 17.5 \rho}{\gamma_M}, \quad \le \frac{0.7}{\gamma_M} \text{ before } \chi, \; \le \frac{1.75}{\gamma_M} \text{ after}",
+            r"\rho = \frac{A_s}{b d}, \quad \chi = 2.5 - 0.25 \frac{a_v}{d} \; (a_v \le 6 d)",
+            r"\text{beam: } f_{vd} = f_{vd0} \min\left(\frac{2 d}{a_x}, 4\right) \le 0.3\,\text{MPa}, \; \ge f_{vd0}",
+            r"A_{min} = 0.0005 b d",
+        ],
+    },
+    "mechanical/J-3407": {
+        "group": "masonry-reinforced",
+        "slug": "j-3407-eurocode-confined-masonry",
+        "featured_case": "J-3407-V1",
+        "guidance": (
+            "For walls with tie columns in earthquake or wind regions. A larger vertical force raises "
+            "both results as long as the bars still yield, so check the load case with the smallest one."
+        ),
+        "formulas_latex": [
+            r"y = \frac{N_{Ed} + A_s f_{yd}}{f_d t}",
+            r"M_{Rd} = A_s f_{yd} \left(\frac{L}{2} - a_s\right) + f_d t y \frac{L - y}{2}",
+            r"\varepsilon_s = \varepsilon_{mu} \frac{L - a_s - x}{x} \ge \frac{f_{yd}}{E_s}, \quad x = \frac{y}{0.8}",
+            r"V_{Rd} = \frac{f_{vk}}{\gamma_M} t l_c + V_c",
+            r"f_{vk} = f_{vk0} + 0.4 \frac{N_{Ed}}{t L} \le 0.065 f_b",
+            r"\text{unfilled upright joints: } 0.5 f_{vk0} \text{ and } 0.045 f_b",
         ],
     },
 }

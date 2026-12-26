@@ -1,0 +1,235 @@
+calculation: mechanical/J-1307
+cases:
+- id: J-1307-V1
+  title: Outer wall between two storeys, floor on one side
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, Annex C, as
+    one joint that turns until the end moments balance
+  inputs:
+    wall_thickness: 150 mm
+    wall_height: 2.55 m
+    wall_modulus: 5100 MPa
+    other_wall_thickness: 150 mm
+    other_wall_height: 2.55 m
+    floor_thickness: 100 mm
+    floor_span: 3.4 m
+    floor_modulus: 30500 MPa
+    floor_load: 6 kPa
+    vertical_force: 65.75 kN/m
+    strength: 2.2 MPa
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 1.44783704
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 22.0203352
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_eccentricity:
+        value: 0.146802235
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_moment:
+        value: 1.73626963
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.833877996
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 0.664488017
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1307-inner
+  title: Inner wall between floors of 5 m and 3 m, thinner wall above, hinged ends
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, Annex C, as
+    one joint that turns until the end moments balance
+  inputs:
+    wall_thickness: 240 mm
+    wall_height: 2.7 m
+    wall_modulus: 6000 MPa
+    other_wall_thickness: 175 mm
+    other_wall_height: 2.6 m
+    other_wall_modulus: 4500 MPa
+    other_wall_end: hinged
+    floor_thickness: 180 mm
+    floor_span: 5 m
+    floor_modulus: 30000 MPa
+    floor_load: 10 kPa
+    floor_end: hinged
+    opposite_floor_thickness: 180 mm
+    opposite_floor_span: 3 m
+    opposite_floor_load: 6 kPa
+    vertical_force: 250 kN/m
+    strength: 2.5 MPa
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 3.36123232
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 13.4449293
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_eccentricity:
+        value: 0.0560205387
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_moment:
+        value: 6.72246464
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1307-house
+  title: 'Wall D of a four-storey house: moment 1.20 kN·m per metre, eccentricity 18.25 mm'
+  kind: published
+  source: 'Eurocodes: Background and Applications, JRC workshop on EN 1996, https://eurocodes.jrc.ec.europa.eu,
+    Haseltine, four-storey house: end moment of the floor 4.8 kN·m, M_1 = 1.439 kN·m, k_m = 0.667, reduced 1.20
+    kN·m, e = 18.25 mm'
+  inputs:
+    wall_thickness: 150 mm
+    wall_height: 2.55 m
+    wall_modulus: 5100 MPa
+    other_wall_thickness: 150 mm
+    other_wall_height: 2.55 m
+    floor_thickness: 100 mm
+    floor_span: 3.4 m
+    floor_modulus: 30500 MPa
+    floor_load: 4.982699 kPa
+    vertical_force: 65.75 kN/m
+    strength: 2.2 MPa
+  expect:
+    no_warnings: true
+    results:
+      full_moment:
+        value: 1.439
+        unit: kN
+        rel_tol: 0.004
+      moment:
+        value: 1.2
+        unit: kN
+        rel_tol: 0.005
+      eccentricity:
+        value: 18.25
+        unit: mm
+        rel_tol: 0.005
+      stiffness_ratio:
+        value: 0.667
+        unit: '1'
+        rel_tol: 0.005
+- id: J-1307-roof
+  title: 'Roof slab on a light wall: strip at the face of the wall'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, Annex C, as
+    one joint that turns until the end moments balance
+  inputs:
+    wall_thickness: 150 mm
+    wall_height: 2.55 m
+    wall_modulus: 5100 MPa
+    floor_thickness: 160 mm
+    floor_span: 5 m
+    floor_modulus: 30500 MPa
+    floor_load: 8 kPa
+    vertical_force: 20 kN/m
+    strength: 2.2 MPa
+  expect:
+    warnings:
+    - edge_bearing
+    results:
+      moment:
+        value: 1.40909091
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 70.4545455
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_eccentricity:
+        value: 0.46969697
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_moment:
+        value: 3.54491486
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1307-weak
+  title: 'The same with a heavier load and weak masonry: joint does not work'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, Annex C, as
+    one joint that turns until the end moments balance
+  inputs:
+    wall_thickness: 150 mm
+    wall_height: 2.55 m
+    wall_modulus: 5100 MPa
+    floor_thickness: 160 mm
+    floor_span: 5 m
+    floor_modulus: 30500 MPa
+    floor_load: 12 kPa
+    vertical_force: 22 kN/m
+    strength: 1 MPa
+  expect:
+    warnings:
+    - large_eccentricity
+    results:
+      moment:
+        value: 2.65868614
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 120.84937
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_eccentricity:
+        value: 0.805662468
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_moment:
+        value: 5.31737229
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1307-half
+  title: Other wall without its height
+  kind: reject
+  source: ''
+  inputs:
+    wall_thickness: 150 mm
+    wall_height: 2.55 m
+    wall_modulus: 5100 MPa
+    other_wall_thickness: 150 mm
+    floor_thickness: 100 mm
+    floor_span: 3.4 m
+    floor_modulus: 30500 MPa
+    floor_load: 6 kPa
+    vertical_force: 65.75 kN/m
+    strength: 2.2 MPa
+  expect_error: missing_input

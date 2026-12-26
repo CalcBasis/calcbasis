@@ -47,6 +47,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'impeller-disc-stress' | 'reference-fan'
   | 'mason-grout' | 'mason-plan' | 'mason-wind' | 'mason-beam-end' | 'mason-pilaster' | 'mason-slender' | 'mason-stiffened' | 'mason-stepped' | 'mason-eccentric' | 'mason-patch' | 'mason-beam-bearing' | 'mason-pad' | 'mason-spreader' | 'mason-bending' | 'mason-shear'
   | 'mason-unit-mortar' | 'mason-grout-wall' | 'mason-cavity-wall' | 'mason-biaxial' | 'mason-round-tank' | 'mason-wall-beam' | 'mason-wall-arch' | 'mason-wall-beam-shear' | 'mason-wall-beam-flange' | 'mason-mesh' | 'mason-composite-brick' | 'mason-tie-eccentric'
+  | 'mason-shear-simple' | 'mason-wall-size' | 'mason-unit-press' | 'mason-movement' | 'mason-floor-joint' | 'mason-thrust-arch' | 'mason-load-wind' | 'mason-house-plan' | 'mason-tie-wind' | 'mason-deep-lintel' | 'mason-rc-bending' | 'mason-rc-links' | 'mason-confined'
   | 'mason-overlay-section' | 'mason-overlay-wall' | 'mason-steel-cage' | 'mason-struts' | 'mason-fibre-wall' | 'mason-rope-wall' | 'mason-added-pilaster' | 'mason-storey-layers' | 'mason-outer-columns'
   | 'mason-storeys' | 'mason-pier' | 'mason-pier-share' | 'mason-step-crack' | 'mason-seismic-wall' | 'mason-block-cores' | 'mason-bricks'
   | 'mason-is-height' | 'mason-is-load' | 'mason-free-wall'
@@ -8056,6 +8057,71 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'timber-sheathing-nail', title: 'Nail between sheathing and stud',
     labels: { t: 't', d: 'd' },
     caption: 'A slender nail bends back and forth and absorbs energy. A thick one splits the wood.',
+  },
+  'mechanical/J-1102': {
+    figure: 'mason-unit-press', title: 'Unit in the press',
+    labels: { fc: 'f_c' },
+    caption: 'A low, wide unit fails later than a tall one, so its test value is corrected.',
+  },
+  'mechanical/J-1106': {
+    figure: 'mason-movement', title: 'Wall that changes its length',
+    labels: { L: 'L', uL: 'u_L', s: 'σ' },
+    caption: 'Moisture and warmth make a clay wall longer; load and creep make it shorter.',
+  },
+  'mechanical/J-1307': {
+    figure: 'mason-floor-joint', title: 'Joint of a wall and a floor',
+    labels: { N: 'N_Ed', w3: 'w_3', h2: 'h_2', h1: 'h_1', l3: 'l_3', t: 't', t3: 't_3', M: 'M_1' },
+    caption: 'The end moment of the floor goes into the walls by their stiffness.',
+  },
+  'mechanical/J-2306': {
+    figure: 'mason-thrust-arch', title: 'Arch inside the wall',
+    labels: { W: 'W_Ed', Nad: 'N_ad', la: 'l_a', t: 't', r: 'r' },
+    caption: 'Seen from above; the arch can also stand between two floors.',
+  },
+  'mechanical/J-2406': {
+    figure: 'mason-load-wind', title: 'Load from above and wind',
+    labels: { N: 'N_md', W: 'W_Ed', h: 'h', t: 't', e: 'e_mk' },
+    caption: 'The wind moves the load off the axis at mid height.',
+  },
+  'mechanical/J-2408': {
+    figure: 'mason-house-plan', title: 'House in section and shear walls in plan',
+    labels: { htot: 'h_tot', lf: 'l_f', lby: 'l_by', lw: 'l_w', tw: 't_w', w: 'w_Ek' },
+    caption: 'The webs along the wind stiffen the house.',
+  },
+  'mechanical/J-2409': {
+    figure: 'mason-shear-simple', title: 'Shear wall with its load off centre',
+    labels: { N: 'N_Ed', V: 'V_Ed', l: 'l', e: 'e_Ed' },
+    caption: 'The farther the load stands off centre, the shorter the part in compression.',
+  },
+  'mechanical/J-2411': {
+    figure: 'mason-wall-size', title: 'Wall held at its edges',
+    labels: { h: 'h', l: 'l', t: 't' },
+    caption: 'Here all four edges are held.',
+  },
+  'mechanical/J-2410': {
+    figure: 'mason-tie-wind', title: 'Ties in a cavity wall',
+    labels: { W: 'W_Ed', F: 'F_Ed', sv: 's_v' },
+    caption: 'The ties pass the wind on to the inner leaf.',
+  },
+  'mechanical/J-3101': {
+    figure: 'mason-deep-lintel', title: 'Lintel with the masonry above it',
+    labels: { q: 'q_Ed', lcl: 'l_cl', h: 'h', z: 'z', ab: 'a_b', As: 'A_s' },
+    caption: 'The masonry works as an arch and the bars as its tie.',
+  },
+  'mechanical/J-3401': {
+    figure: 'mason-rc-bending', title: 'Reinforced section and its forces',
+    labels: { b: 'b', d: 'd', z: 'z', As: 'A_s' },
+    caption: 'The masonry presses at the top, and the bars pull at the bottom.',
+  },
+  'mechanical/J-3403': {
+    figure: 'mason-rc-links', title: 'Beam with links',
+    labels: { V: 'V_Ed', d: 'd', s: 's', ax: 'a_x', Asw: 'A_sw', As: 'A_s' },
+    caption: 'Links cross the slanting crack near the support.',
+  },
+  'mechanical/J-3407': {
+    figure: 'mason-confined', title: 'Wall between tie columns',
+    labels: { N: 'N_Ed', V: 'V_Ed', L: 'L', lc: 'l_c', As: 'A_s', y: 'y' },
+    caption: 'The bars at one end pull while the other end is pressed.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

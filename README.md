@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,686** in total: 5,011 open source, 675 closed source in the hosted service |
-| **Verification cases** | **34,894**: 2,458 from published literature, 13,387 hand calculations, 2,617 cross-checks, 7,321 boundary and 9,111 reject cases |
+| **Calculations** | **5,699** in total: 5,024 open source, 675 closed source in the hosted service |
+| **Verification cases** | **34,981**: 2,466 from published literature, 13,422 hand calculations, 2,618 cross-checks, 7,341 boundary and 9,134 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -897,18 +897,18 @@ compression from test data or in small steps with an equation of state, and the 
 </details>
 
 <details>
-<summary><b>🧱 Masonry and timber structures</b> · 210 open, more being added</summary>
+<summary><b>🧱 Masonry and timber structures</b> · 223 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Strength and stiffness of masonry](https://calcbasis.com/calculations/mechanical/masonry-material/) | 13 |
+| [Strength and stiffness of masonry](https://calcbasis.com/calculations/mechanical/masonry-material/) | 15 |
 | [Masonry buildings: scheme and slenderness](https://calcbasis.com/calculations/mechanical/masonry-buildings/) | 10 |
 | [Strength checks of plain masonry](https://calcbasis.com/calculations/mechanical/masonry-strength-checks/) | 11 |
-| [Lintels, cantilevers and canopies in masonry](https://calcbasis.com/calculations/mechanical/masonry-lintels/) | 9 |
-| [Composite and reinforced masonry](https://calcbasis.com/calculations/mechanical/masonry-reinforced/) | 8 |
-| [Masonry walls to Eurocode 6](https://calcbasis.com/calculations/mechanical/masonry-eurocode/) | 6 |
+| [Lintels, cantilevers and canopies in masonry](https://calcbasis.com/calculations/mechanical/masonry-lintels/) | 10 |
+| [Composite and reinforced masonry](https://calcbasis.com/calculations/mechanical/masonry-reinforced/) | 11 |
+| [Masonry walls to Eurocode 6](https://calcbasis.com/calculations/mechanical/masonry-eurocode/) | 13 |
 | [Masonry walls to IS 1905](https://calcbasis.com/calculations/mechanical/masonry-india/) | 2 |
 | [Masonry buildings in earthquakes (GB/T 50011)](https://calcbasis.com/calculations/mechanical/masonry-seismic/) | 6 |
 | [Strengthening of masonry (GB 50702)](https://calcbasis.com/calculations/mechanical/masonry-strengthening/) | 11 |
@@ -1145,7 +1145,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 5,011 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,024 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

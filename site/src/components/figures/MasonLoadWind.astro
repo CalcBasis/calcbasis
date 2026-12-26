@@ -1,0 +1,15 @@
+---
+/** Wall in section with a load from above and wind. Slots: N (load), W (wind), h (height), t (thickness), e (eccentricity at mid height). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 284" role="img" aria-label="Section of a wall between two floors. A load presses from above, wind blows from the left, and the wall bends to the right.">
+  <Defs />
+  <rect x="150" y="32" width="120" height="16" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="150" y="218" width="120" height="16" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="190" y="48" width="40" height="170" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M190 64 H230 M190 80 H230 M190 96 H230 M190 112 H230 M190 128 H230 M190 144 H230 M190 160 H230 M190 176 H230 M190 192 H230 M190 208 H230" fill="none" stroke="#c9a48e" stroke-width="1" /><path d="M210 48 Q250 133 210 218" fill="none" stroke="#b3402a" stroke-width="2.5" stroke-dasharray="7 4" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="210" y1="2" x2="210" y2="30" marker-end="url(#ah)" /><line x1="142" y1="62.0" x2="186" y2="62.0" marker-end="url(#ah)" /><line x1="142" y1="90.4" x2="186" y2="90.4" marker-end="url(#ah)" /><line x1="142" y1="118.8" x2="186" y2="118.8" marker-end="url(#ah)" /><line x1="142" y1="147.2" x2="186" y2="147.2" marker-end="url(#ah)" /><line x1="142" y1="175.6" x2="186" y2="175.6" marker-end="url(#ah)" /><line x1="142" y1="204.0" x2="186" y2="204.0" marker-end="url(#ah)" /><path d="M142 62 V204" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="76" y1="48" x2="76" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="190" y1="256" x2="230" y2="256" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="210" y1="133" x2="230" y2="133" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M70 48 H146 M70 218 H146 M190 238 V262 M230 238 V262 M232 133 H258" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.N} x={220} y={16} /><Sym s={l.W} x={134} y={138} anchor="end" /><Sym s={l.h} x={68} y={138} anchor="end" /><Sym s={l.t} x={210} y={274} anchor="middle" /><Sym s={l.e} x={262} y={138} /></g>
+  <g class="note"></g>
+</svg>

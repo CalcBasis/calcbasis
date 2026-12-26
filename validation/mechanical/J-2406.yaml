@@ -1,0 +1,211 @@
+calculation: mechanical/J-2406
+cases:
+- id: J-2406-V1
+  title: Wall of 190 mm held on four edges
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.1.2.2, Annexes
+    G and I
+  inputs:
+    vertical_force: 60 kN/m
+    wind_load: 1.0 kPa
+    wall_thickness: 190 mm
+    height: 2.8 m
+    length: 4 m
+    bending_coefficient: '0.04'
+    strength_ratio: '0.5'
+    effective_height: 2.1 m
+    strength: 2.4 MPa
+    creep_coefficient: '1.0'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.161208837
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 372.188033
+        unit: kN/m
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.326530612
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_moment:
+        value: 0.32
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.816201826
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 11.0526316
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2406-cavity
+  title: Slender leaf of a cavity wall with creep and a moment from above
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.1.2.2, Annexes
+    G and I
+  inputs:
+    vertical_force: 50 kN/m
+    wind_load: 0.4 kPa
+    wall_thickness: 140 mm
+    height: 3 m
+    length: 3.5 m
+    bending_coefficient: '0.05'
+    strength_ratio: '0.6'
+    effective_height: 3 m
+    effective_thickness: 170 mm
+    strength: 3 MPa
+    vertical_moment: 0.3 kN
+    creep_coefficient: '1.5'
+    modulus_ratio: '800'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.256665264
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 194.806259
+        unit: kN/m
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.326666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_moment:
+        value: 0.147
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 18.0813104
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.463824427
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 17.6470588
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2406-long
+  title: 'Long wall: all the wind goes from floor to floor, too slender and overloaded'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.1.2.2, Annexes
+    G and I
+  inputs:
+    vertical_force: 70 kN/m
+    wind_load: 0.5 kPa
+    wall_thickness: 100 mm
+    height: 3 m
+    length: 12 m
+    bending_coefficient: '0.1'
+    strength_ratio: '0.5'
+    effective_height: 3 m
+    strength: 2 MPa
+    creep_coefficient: '1'
+  expect:
+    warnings:
+    - too_slender
+    - overloaded
+    results:
+      utilization:
+        value: 2.13076027
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 32.8521236
+        unit: kN/m
+        rel_tol: 1.0e-06
+      reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_moment:
+        value: 0.5625
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 17.003002
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.164260618
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2406-still
+  title: 'No wind and a low, thick wall: least eccentricity'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.1.2.2, Annexes
+    G and I
+  inputs:
+    vertical_force: 100 kN/m
+    wind_load: 0 kPa
+    wall_thickness: 300 mm
+    height: 2.5 m
+    length: 4 m
+    bending_coefficient: '0.04'
+    strength_ratio: '0.5'
+    effective_height: 2.5 m
+    strength: 2 MPa
+    creep_coefficient: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.193628852
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 516.451959
+        unit: kN/m
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.4096
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_moment:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      eccentricity:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.860753266
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2406-light
+  title: 'Light wall in strong wind: the load leaves the wall'
+  kind: reject
+  source: ''
+  inputs:
+    vertical_force: 3 kN/m
+    wind_load: 1.0 kPa
+    wall_thickness: 190 mm
+    height: 2.8 m
+    length: 4 m
+    bending_coefficient: '0.04'
+    strength_ratio: '0.5'
+    effective_height: 2.1 m
+    strength: 2.4 MPa
+    creep_coefficient: '1.0'
+  expect_error: out_of_scope

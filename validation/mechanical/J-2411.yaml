@@ -1,0 +1,320 @@
+calculation: mechanical/J-2411
+cases:
+- id: J-2411-V1
+  title: Wall of 100 mm held on four edges, 6 m long
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, Annex F
+  inputs:
+    use: serviceability
+    supports: four
+    height: 3.5 m
+    wall_thickness: 100 mm
+    length: 6 m
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 45.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 4.5
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.777777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 35.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2411-steep
+  title: Between 30 and 40 thicknesses long
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, Annex F
+  inputs:
+    use: serviceability
+    supports: four
+    height: 3.5 m
+    wall_thickness: 100 mm
+    length: 3.5 m
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.583333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 35.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 35.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2411-side
+  title: Inner wall of 70 mm with one free side
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-3:2006, Annex B
+  inputs:
+    use: inner_wall
+    supports: one_side_free
+    height: 2.6 m
+    wall_thickness: 70 mm
+    length: 2.8 m
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 3.5
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.742857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 37.1428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2411-top
+  title: Free top, 47.5 thicknesses long
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, Annex F
+  inputs:
+    use: serviceability
+    supports: top_free
+    height: 3 m
+    wall_thickness: 100 mm
+    length: 4.75 m
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 47.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2411-topfar
+  title: Free top, 87.5 thicknesses long
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, Annex F
+  inputs:
+    use: serviceability
+    supports: top_free
+    height: 1.5 m
+    wall_thickness: 100 mm
+    length: 8.75 m
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 17.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 1.75
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.857142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 87.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2411-strip
+  title: No side supports
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, Annex F
+  inputs:
+    use: serviceability
+    supports: top_and_bottom
+    height: 2.8 m
+    wall_thickness: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.933333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 28.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2411-panel
+  title: 'Panel of 4.15 m by 4.15 m and 190 mm with a free top: allowed'
+  kind: published
+  source: 'Eurocodes: Background and Applications, JRC workshop on EN 1996, https://eurocodes.jrc.ec.europa.eu,
+    Roberts, lateral load, design example L1: h/t = l/t = 21.8, inside Figure F.3'
+  inputs:
+    use: serviceability
+    supports: top_free
+    height: 4.15 m
+    wall_thickness: 190 mm
+    length: 4.15 m
+  expect:
+    no_warnings: true
+    results:
+      height_ratio:
+        value: 21.8
+        unit: '1'
+        rel_tol: 0.003
+      length_ratio:
+        value: 21.8
+        unit: '1'
+        rel_tol: 0.003
+      limit:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2411-plateau
+  title: Exactly 30 thicknesses long, too high
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, Annex F
+  inputs:
+    use: serviceability
+    supports: four
+    height: 8.1 m
+    wall_thickness: 100 mm
+    length: 3 m
+  expect:
+    warnings:
+    - too_high
+    results:
+      limit:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0125
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 81.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2411-verylong
+  title: Longer than the figure
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, Annex F
+  inputs:
+    use: serviceability
+    supports: one_side_free
+    height: 3 m
+    wall_thickness: 100 mm
+    length: 13 m
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 130.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2411-thin
+  title: Leaf below 100 mm
+  kind: reject
+  source: ''
+  inputs:
+    use: serviceability
+    supports: four
+    height: 3 m
+    wall_thickness: 90 mm
+    length: 3 m
+  expect_error: out_of_scope
+- id: J-2411-huge
+  title: Inner wall higher than 6 m
+  kind: reject
+  source: ''
+  inputs:
+    use: inner_wall
+    supports: four
+    height: 6.5 m
+    wall_thickness: 150 mm
+    length: 5 m
+  expect_error: out_of_scope
+- id: J-2411-nolength
+  title: Side supports without a length
+  kind: reject
+  source: ''
+  inputs:
+    use: serviceability
+    supports: four
+    height: 3 m
+    wall_thickness: 100 mm
+  expect_error: missing_input

@@ -438,3 +438,42 @@ def test_composite_section_obeys_the_second_equation_of_the_code():
     concrete = 9.6 * 250.0 * 120.0 * (useful - 60.0)
     arm = 500.0 + out["extra_eccentricity"] + 310.0 - 35.0
     assert 1000.0 * out["capacity"] * arm == pytest.approx(masonry + concrete + 270.0 * 763.0 * 550.0, rel=1e-9)
+
+
+def test_simplified_shear_wall_agrees_with_the_general_check():
+    shared = dict(
+        shear_force="40 kN",
+        vertical_force="260 kN",
+        wall_length="3.2 m",
+        wall_thickness="200 mm",
+        initial_strength="0.15 MPa",
+        unit_strength="10 MPa",
+        material_factor="2.2",
+    )
+    for moment in ("0 kN*m", "120 kN*m", "300 kN*m"):
+        simple = _run("J-2409", moment=moment, strength="2.5 MPa", **shared)
+        general = _run("J-2403", moment=moment, **shared)
+        assert simple["capacity"] == pytest.approx(general["capacity"], rel=1e-12)
+
+
+def test_wall_with_wind_and_load_agrees_with_the_wall_under_vertical_load():
+    shared = dict(wall_thickness="150 mm", effective_height="2.6 m", strength="3 MPa", creep_coefficient="1.2")
+    wind = _run(
+        "J-2406",
+        vertical_force="60 kN/m",
+        wind_load="0.5 kPa",
+        height="2.8 m",
+        length="3 m",
+        bending_coefficient="0.05",
+        strength_ratio="0.7",
+        **shared,
+    )
+    plain = _run(
+        "J-2401",
+        end_force="60 kN/m",
+        end_moment="0 kN",
+        middle_force="60 kN/m",
+        middle_moment=f"{wind['wind_moment']} kN",
+        **shared,
+    )
+    assert wind["capacity"] == pytest.approx(plain["middle_capacity"], rel=1e-12)
