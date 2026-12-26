@@ -9929,6 +9929,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "minimum vapour multicomponent column",
         "Underwood 多根 求解",
         "非相邻 关键组分",
+        "component boils between light and heavy key",
+        "轻重关键组分之间 还有组分",
     ),
     "mechanical/X-2103": (
         "Gilliland chart equation",
@@ -9936,6 +9938,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "Fenske Underwood Gilliland last step",
         "吉利兰图 公式",
         "简捷法 理论板",
+        "stages at a given reflux",
+        "stages from minimum stages and minimum reflux",
     ),
     "mechanical/X-3001": (
         "system limit distillation column",
@@ -9943,6 +9947,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "revamp tray capacity ceiling",
         "塔板 极限能力",
         "塔 扩能 极限",
+        "塔板改造 气速最高",
+        "塔板 气速 上限",
     ),
     "mechanical/X-3103": (
         "froth height on tray",
@@ -9964,6 +9970,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "packed scrubber height EPA method",
         "拉西环 传质单元高度",
         "弧鞍 传质单元高度",
+        "2 inch Raschig rings transfer unit",
+        "how tall is a transfer unit",
     ),
     "mechanical/X-5104": (
         "Sherwood number correlation",
@@ -9971,6 +9979,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "evaporation from a flat surface mass transfer",
         "舍伍德数 关联",
         "圆管 传质系数",
+        "air flowing over a flat plate mass transfer",
     ),
     "mechanical/X-6104": (
         "FGD parasitic power",
@@ -9992,6 +10001,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "column dynamics holdup",
         "精馏塔 稳定时间",
         "塔 响应 时间",
+        "time a distillation column needs to settle",
+        "how long does a column settle after a change",
     ),
     "mechanical/X-7203": (
         "RGA LV DV configuration",
@@ -9999,6 +10010,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "two-point control interaction",
         "精馏 控制方案 选择",
         "塔 增益矩阵",
+        "control both ends of a column",
+        "reflux and boilup control",
     ),
     "mechanical/S-1001": ("dust falling in air", "粉尘下落速度", "颗粒下沉多快", "水滴在气体里"),
     "mechanical/S-1003": ("wire mesh mist eliminator", "丝网除沫器", "捕雾器"),

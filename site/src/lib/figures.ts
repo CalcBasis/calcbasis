@@ -15492,6 +15492,31 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { y1: 'y_1', y2: 'y_2', t2: 't_2', tv: 't_v', tK: 't_K', t1: 't_1', Q: 'Q_K', k: 'k_u' },
     caption: 'Cold liquid takes up more. Too high in the tower there is little heat to remove, too low the cooling comes too late.',
   },
+  'mechanical/X-2102': {
+    figure: 'tray-column', title: 'Component between the keys',
+    labels: { Dd: 'D', R: 'R_m' },
+    caption: 'A component that boils between the keys goes partly over the top and partly down. Its split is a result.',
+  },
+  'mechanical/X-2103': {
+    figure: 'tray-column', title: 'Stages at the chosen reflux',
+    labels: { R: 'R', N: 'N_2' },
+    caption: 'More reflux needs fewer stages.',
+  },
+  'mechanical/X-3001': {
+    figure: 'tray-column', title: 'Column at the system limit',
+    labels: { D: 'D', v: 'u_u' },
+    caption: 'Above this velocity the vapour carries the liquid away, whatever the trays look like.',
+  },
+  'mechanical/X-4106': {
+    figure: 'packed-tower', title: 'Packed scrubber',
+    labels: { H: 'Z', ug: 'G', B: 'L' },
+    caption: 'The bed is as high as the number of transfer units times the height of one unit.',
+  },
+  'mechanical/X-6104': {
+    figure: 'scrubber-loop', title: 'Where the power goes',
+    labels: { G: 'P_g' },
+    caption: 'Fans for the flue gas and pumps for the slurry take most of the power.',
+  },
   'mechanical/X-3103': {
     figure: 'froth-tray', title: 'Froth on a sieve tray',
     labels: { V: 'Q_v', L: 'Q_l', hF: 'h_F', hw: 'h_w', Ht: 'H_t' },

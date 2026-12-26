@@ -582,7 +582,7 @@ complete circuits follow.
 </details>
 
 <details>
-<summary><b>🧪 Process vessel sizing</b> · 121 open, 9 hosted, more being added</summary>
+<summary><b>🧪 Process vessel sizing</b> · 125 open, 9 hosted, more being added</summary>
 
 <br>
 
@@ -595,8 +595,8 @@ complete circuits follow.
 | [Cyclones](https://calcbasis.com/calculations/mechanical/cyclones/) | 4 | – |
 | [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 6 | – |
 | [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 8 | – |
-| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 20 | 1 |
-| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 20 | 1 |
+| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 23 | 1 |
+| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 21 | 1 |
 | [Distillation and absorption stages](https://calcbasis.com/calculations/mechanical/distillation-absorption/) | 4 | – |
 | [Settling, centrifuges and filters](https://calcbasis.com/calculations/mechanical/settling-filtration/) | 6 | – |
 
@@ -650,17 +650,17 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🗼 Distillation and absorption</b> · 140 open, more being added</summary>
+<summary><b>🗼 Distillation and absorption</b> · 147 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 30 |
-| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 37 |
-| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 27 |
-| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 26 |
-| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 20 |
+| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 39 |
+| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 28 |
+| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 27 |
+| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 23 |
 
 Properties: vapour pressure and heat of vaporization from the critical point, the Wagner equation, acentric factor,
 liquid density at another temperature, density and viscosity of a liquid mixture, surface tension of liquids and
@@ -1205,7 +1205,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 5,479 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,490 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
