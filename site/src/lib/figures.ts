@@ -104,6 +104,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'two-layer-pipe' | 'cold-sphere' | 'line-with-branches' | 'stopped-pipe' | 'layers-and-joints' | 'dew-surface' | 'jacketed-layer' | 'thickness-cost'
   | 'reactive-column' | 'wiped-film' | 'gamma-scan'
   | 'tray-losses' | 'seal-pan' | 'thermosiphon-reboiler'
   | 'hollow-fiber'
@@ -11111,6 +11112,91 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'loop-against-frost', title: 'Water kept moving',
     labels: { t1: 't_1', t2: 't_2', ta: 't_a', m: 'm_n', Q: 'Q', L: 'L' },
     caption: 'When the pump stops, the coldest water at the end freezes first.',
+  },
+  'mechanical/H-3007': {
+    figure: 'cross-flow-cylinder', title: 'Wind across a pipe',
+    labels: { v: 'W', tf: 't_a', ts: 't_s', D: 'D' },
+    caption: 'Measured coefficients scatter as much as the equations differ.',
+  },
+  'mechanical/H-5001': {
+    figure: 'thickness-cost', title: 'Where the sum of the costs is lowest',
+    labels: { CE: 'C_E', CT: 'C_T', de: 'δ_e', dQ: 'δ_Q' },
+    caption: 'Where the loss is limited, the limit may ask for more than the least cost.',
+  },
+  'mechanical/H-5002': {
+    figure: 'thickness-cost', title: 'Where the sum of the costs is lowest',
+    labels: { CE: 'C_E', CT: 'C_T', de: 'δ_e', dQ: 'δ_Q' },
+    caption: 'On a flat wall the cost of the insulation rises in a straight line with its thickness.',
+  },
+  'mechanical/H-5003': {
+    figure: 'insulated-pipe', title: 'Insulated pipe',
+    labels: { D: 'D_0', s: 'δ', Tp: 'T_0', Ts: 'T_s', Ta: 'T_a', q: 'q', Do: 'D_1' },
+    caption: 'On a pipe the outer diameter grows with the thickness, so it is found by trial.',
+  },
+  'mechanical/H-5004': {
+    figure: 'two-layer-pipe', title: 'Two materials on one pipe',
+    labels: { D0: 'D_0', s1: 'δ_1', s2: 'δ_2', T0: 'T_0', T1: 'T_1', Ts: 'T_s', Ta: 'T_a', q: 'q', k1: 'λ_1', k2: 'λ_2' },
+    caption: 'The temperature between the layers decides if the outer material lasts.',
+  },
+  'mechanical/H-5005': {
+    figure: 'dew-surface', title: 'The surface above the dew point',
+    labels: { D0: 'D_0', s: 'δ', T0: 'T_0', Ta: 'T_a', Ts: 'T_sd', Td: 'T_d', dT: 'Δ T_d', Q: 'Q' },
+    caption: 'On a cold pipe the heat flows inwards and the surface is colder than the air.',
+  },
+  'mechanical/H-5006': {
+    figure: 'two-layer-pipe', title: 'Two layers on a cold pipe',
+    labels: { D0: 'D_0', s1: 'δ_1', s2: 'δ_2', T0: 'T_0', T1: 'T_1', Ts: 'T_s', Ta: 'T_a', k1: 'λ_1', k2: 'λ_2' },
+    caption: 'On a cold pipe the heat flows the other way, from the air to the pipe.',
+  },
+  'mechanical/H-5007': {
+    figure: 'insulated-pipe', title: 'Insulated pipe',
+    labels: { D: 'D_0', s: 'δ', Tp: 'T_0', Ts: 'T_sd', Ta: 'T_a', q: 'q', Do: 'D_1' },
+    caption: 'A surface at 60 °C or below does not burn the hand that touches it for a moment.',
+  },
+  'mechanical/H-5008': {
+    figure: 'stopped-pipe', title: 'Liquid at rest in the cold',
+    labels: { T0: 'T_0', Tfr: 'T_fr', Ta: 'T_a', tf: 't_fr', tb: 't_b', D0: 'D_0', D: 'D', s: 'δ' },
+    caption: 'Small pipes hold little heat and freeze first.',
+  },
+  'mechanical/H-5009': {
+    figure: 'line-with-branches', title: 'Cooling along a pipe',
+    labels: { TA: 'T_A', T1: 'T_C1', T2: 'T_C2', T3: 'T_C3', T4: 'T_C4', TB: 'T_B', q: 'q_m1', QL: 'Q_L', Ta: 'T_a', s: 'δ' },
+    caption: 'Without branches the same line falls evenly from A to B.',
+  },
+  'mechanical/H-5010': {
+    figure: 'cold-sphere', title: 'Cold sphere in humid air',
+    labels: { D0: 'D_0', s: 'δ', T0: 'T_0', Ts: 'T_s', Ta: 'T_a', Td: 'T_d', Q: 'Q_1' },
+    caption: 'The surface has to stay above the dew point.',
+  },
+  'mechanical/H-5011': {
+    figure: 'dew-surface', title: 'What the air allows',
+    labels: { Ta: 'T_a', Ts: 'T_s', Td: 'T_dw', dT: 'Δ T_s', Q: 'Q_m' },
+    caption: 'The drier the air, the more cold may be lost before the surface gets wet.',
+  },
+  'mechanical/H-5012': {
+    figure: 'two-layer-pipe', title: 'Heat through two layers',
+    labels: { D0: 'D_0', s1: 'δ_1', s2: 'δ_2', T0: 'T_0', T1: 'T_1', Ts: 'T_s', Ta: 'T_a', q: 'q', k1: 'λ_1', k2: 'λ_2' },
+    caption: 'For one layer the outer part is left out.',
+  },
+  'mechanical/H-5013': {
+    figure: 'surface-exchange', title: 'Two ways to lose heat',
+    labels: { ts: 'T_s', tf: 'T_a', e: 'ε', hc: 'α_c', hr: 'α_r' },
+    caption: 'A bright jacket radiates little, so its surface gets hotter.',
+  },
+  'mechanical/H-5014': {
+    figure: 'jacketed-layer', title: 'What finished insulation costs',
+    labels: { D0: 'D_0', s: 'δ', Pi: 'P_i', P9: 'P_9', PT: 'P_T', PJ: 'P_J' },
+    caption: 'Around a small pipe there is much jacket to little insulation.',
+  },
+  'mechanical/H-5015': {
+    figure: 'dew-surface', title: 'Margins of a cold design',
+    labels: { Ta: 'T_a', Ts: 'T_sd', Td: 'T_dw', K: 'K' },
+    caption: 'The thickness from the sum is multiplied by the factor for ageing and moisture.',
+  },
+  'mechanical/H-5106': {
+    figure: 'layers-and-joints', title: 'Layers and expansion joints',
+    labels: { d: 'δ_r', di: 'δ_i', do: 'δ_o', L: 'L', bj: 'b_j', T0: 'T_0', dL0: 'Δ L_0', dLo: 'Δ L_o', T1: 'T_1', Ts: 'T_s' },
+    caption: 'The hot pipe grows more than the insulation, which would crack without joints.',
   },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',

@@ -1,0 +1,14 @@
+---
+/** A cold spherical vessel with insulation in humid air. Slots: D0, s, T0, Ts, Ta, Td, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="On a sphere the area grows faster with the thickness than on a pipe, so the surface warms up sooner.">
+  <Defs />
+
+  <path d="M130 204 L106 262 M270 204 L294 262 M84 262 H316" stroke="#14232b" stroke-width="2" fill="none" /><circle cx="200" cy="130" r="108" fill="#f0dfa8" stroke="#14232b" stroke-width="2" /><circle cx="200" cy="130" r="80" fill="#cfe4ee" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="366" y1="130" x2="314" y2="130" marker-end="url(#af)" /><line x1="60" y1="48" x2="106" y2="74" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="122" y1="130" x2="278" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="200" y1="48" x2="200" y2="24" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="278" y1="55" x2="340" y2="36"  /></g>
+  <g class="sym"><Sym s={l.D0} x={200} y={122} anchor="middle" /><Sym s={l.s} x={208} y={41} /><Sym s={l.T0} x={200} y={160} anchor="middle" /><Sym s={l.Ts} x={346} y={38} /><Sym s={l.Ta} x={400} y={190} anchor="middle" /><Sym s={l.Td} x={400} y={216} anchor="middle" /><Sym s={l.Q} x={376} y={135} /></g>
+</svg>

@@ -1,0 +1,253 @@
+calculation: mechanical/H-5001
+cases:
+- id: H-5001-V1
+  title: Steam pipe DN 200 at 250 °C
+  kind: hand_calculation
+  source: Root of D·ln(D/D_0) by bracketing; 3.795·10⁻³ is 2·√(3.6·10⁻⁶), from the least of energy and capital cost. Loss
+    from resistances per metre.
+  inputs:
+    pipe_diameter: 219 mm
+    medium_temperature: 250 degC
+    ambient_temperature: 15 degC
+    conductivity: 0.055 W/(m*K)
+    surface_coefficient: 12 W/(m**2*K)
+    energy_price: 60 1/GJ
+    insulation_price: 1500 1/m**3
+    interest_rate: 0.08
+    years: 10
+  expect:
+    no_warnings: true
+    results:
+      annual_share:
+        value: 0.149029489
+        unit: '1'
+        rel_tol: 1.0e-06
+      economic_thickness:
+        value: 195.037796
+        unit: mm
+        rel_tol: 0.0002
+      thickness:
+        value: 195.037796
+        unit: mm
+        rel_tol: 0.0002
+      rounded_thickness:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 39.627278
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 18.3022732
+        unit: degC
+        rel_tol: 1.0e-06
+      line_loss:
+        value: 77.0610217
+        unit: W/m
+        rel_tol: 1.0e-06
+      energy_cost:
+        value: 133.161446
+        unit: 1/m
+        rel_tol: 1.0e-06
+      capital_cost:
+        value: 58.8514763
+        unit: 1/m
+        rel_tol: 1.0e-06
+- id: H-5001-V2
+  title: Least cost found by search
+  kind: cross_check
+  source: With a very large surface coefficient the economic thickness is the least of energy plus capital cost, found here
+    by a direct search.
+  inputs:
+    pipe_diameter: 108 mm
+    medium_temperature: 400 degC
+    ambient_temperature: 20 degC
+    conductivity: 0.06 W/(m*K)
+    surface_coefficient: 1e7 W/(m**2*K)
+    energy_price: 90 1/GJ
+    insulation_price: 2000 1/m**3
+    interest_rate: 0.06
+    years: 15
+    operating_hours: 7000 h
+  expect:
+    no_warnings: true
+    results:
+      economic_thickness:
+        value: 241.075412
+        unit: mm
+        rel_tol: 0.0002
+- id: H-5001-V3
+  title: 'Cheap heat: the permitted loss governs'
+  kind: hand_calculation
+  source: The economic thickness loses more than 70 W/m², so 90 % of the limit sets the thickness.
+  inputs:
+    pipe_diameter: 219 mm
+    medium_temperature: 250 degC
+    ambient_temperature: 15 degC
+    conductivity: 0.055 W/(m*K)
+    surface_coefficient: 12 W/(m**2*K)
+    energy_price: 10 1/GJ
+    insulation_price: 3000 1/m**3
+    interest_rate: 0.08
+    years: 10
+    flux_limit: 70 W/m**2
+  expect:
+    warnings:
+    - limit_governs
+    results:
+      economic_thickness:
+        value: 68.6210904
+        unit: mm
+        rel_tol: 0.0002
+      limit_thickness:
+        value: 137.30687
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness:
+        value: 137.30687
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 61.5314575
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-5001-V4
+  title: Brine line at -20 °C
+  kind: hand_calculation
+  source: 'Cold insulation: the loss is negative.'
+  inputs:
+    pipe_diameter: 159 mm
+    medium_temperature: -20 degC
+    ambient_temperature: 15 degC
+    conductivity: 0.035 W/(m*K)
+    surface_coefficient: 14 W/(m**2*K)
+    energy_price: 150 1/GJ
+    insulation_price: 3500 1/m**3
+    interest_rate: 0.05
+    years: 15
+  expect:
+    no_warnings: true
+    results:
+      economic_thickness:
+        value: 86.8232552
+        unit: mm
+        rel_tol: 0.0002
+      line_loss:
+        value: -9.97208031
+        unit: W/m
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: -9.36345649
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 14.3311817
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5001-B1
+  title: No interest
+  kind: boundary
+  source: The share is one tenth per year.
+  inputs:
+    pipe_diameter: 219 mm
+    medium_temperature: 250 degC
+    ambient_temperature: 15 degC
+    conductivity: 0.055 W/(m*K)
+    surface_coefficient: 12 W/(m**2*K)
+    energy_price: 60 1/GJ
+    insulation_price: 1500 1/m**3
+    interest_rate: 0
+    years: 10
+  expect:
+    results:
+      annual_share:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      economic_thickness:
+        value: 228.650468
+        unit: mm
+        rel_tol: 0.0002
+- id: H-5001-B2
+  title: Insulation does not pay
+  kind: boundary
+  source: 'Warm water with nearly free heat: the thickness is 0.'
+  inputs:
+    pipe_diameter: 219 mm
+    medium_temperature: 30 degC
+    ambient_temperature: 15 degC
+    conductivity: 0.055 W/(m*K)
+    surface_coefficient: 12 W/(m**2*K)
+    energy_price: 0.05 1/GJ
+    insulation_price: 1500 1/m**3
+    interest_rate: 0.08
+    years: 10
+  expect:
+    warnings:
+    - not_worthwhile
+    results:
+      economic_thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      rounded_thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      capital_cost:
+        value: 0.0
+        unit: 1/m
+        abs_tol: 1.0e-09
+      line_loss:
+        value: 123.841582
+        unit: W/m
+        rel_tol: 1.0e-06
+- id: H-5001-P1
+  title: Poor insulation runs hot
+  kind: hand_calculation
+  source: '40 mm at 600 °C: the surface is above 50 °C.'
+  inputs:
+    pipe_diameter: 219 mm
+    medium_temperature: 600 degC
+    ambient_temperature: 15 degC
+    conductivity: 0.055 W/(m*K)
+    surface_coefficient: 12 W/(m**2*K)
+    energy_price: 1 1/GJ
+    insulation_price: 6000 1/m**3
+    interest_rate: 0.08
+    years: 10
+  expect:
+    warnings:
+    - hot_surface
+    results: {}
+- id: H-5001-R1
+  title: Medium as warm as the air
+  kind: reject
+  source: No heat flows.
+  inputs:
+    pipe_diameter: 219 mm
+    medium_temperature: 15 degC
+    ambient_temperature: 15 degC
+    conductivity: 0.055 W/(m*K)
+    surface_coefficient: 12 W/(m**2*K)
+    energy_price: 60 1/GJ
+    insulation_price: 1500 1/m**3
+    interest_rate: 0.08
+    years: 10
+  expect_error: out_of_scope
+- id: H-5001-R2
+  title: Percent entered as a number
+  kind: reject
+  source: 8 is not a fraction.
+  inputs:
+    pipe_diameter: 219 mm
+    medium_temperature: 250 degC
+    ambient_temperature: 15 degC
+    conductivity: 0.055 W/(m*K)
+    surface_coefficient: 12 W/(m**2*K)
+    energy_price: 60 1/GJ
+    insulation_price: 1500 1/m**3
+    interest_rate: 8
+    years: 10
+  expect_error: out_of_scope
