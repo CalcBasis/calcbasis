@@ -1,0 +1,192 @@
+calculation: mechanical/J-6410
+cases:
+- id: J-6410-V1
+  title: Square notch in solid timber
+  kind: hand_calculation
+  source: 'α = 2/3, x/h = 0.2: 5/(17.32·(0.4714 + 0.16·1.0274)).'
+  inputs:
+    shear_force: 10 kN
+    width: 100 mm
+    depth: 300 mm
+    remaining_depth: 200 mm
+    support_distance: 60 mm
+    timber: solid
+    shear_strength: 2.5 MPa
+  expect:
+    no_warnings: true
+    results:
+      notch_factor:
+        value: 0.45404243
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.11940299
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.986165971
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 10.1402809
+        unit: kN
+        rel_tol: 1.0e-06
+      depth_ratio:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6410-V2
+  title: Swedish Wood, Design of timber structures, volume 3 (2022), Example 3.3, beam and notch
+  kind: published
+  source: GL30c, 90 by 315 mm, 200 mm left, x = 150 mm. The book works with α = 0.63, k_n = 6.5 and k_cr = 0.67;
+    the capacity is worked out here.
+  inputs:
+    shear_force: 10 kN
+    width: 90 mm
+    depth: 315 mm
+    remaining_depth: 200 mm
+    support_distance: 150 mm
+    timber: glulam
+    shear_strength: 2.24 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      depth_ratio:
+        value: 0.63
+        unit: '1'
+        rel_tol: 0.008
+      notch_factor:
+        value: 0.409727935
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 7.37903621
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6410-V3
+  title: Tapered notch
+  kind: hand_calculation
+  source: 'Slope 4: the factor grows by 1 + 1.1·8/17.32.'
+  inputs:
+    shear_force: 10 kN
+    width: 100 mm
+    depth: 300 mm
+    remaining_depth: 200 mm
+    support_distance: 60 mm
+    timber: solid
+    shear_strength: 2.5 MPa
+    slope: 4
+  expect:
+    no_warnings: true
+    results:
+      notch_factor:
+        value: 0.684726967
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6410-V4
+  title: Notch on top
+  kind: hand_calculation
+  source: k_v = 1.
+  inputs:
+    shear_force: 10 kN
+    width: 100 mm
+    depth: 300 mm
+    remaining_depth: 200 mm
+    support_distance: 60 mm
+    timber: solid
+    shear_strength: 2.5 MPa
+    notch_side: opposite
+  expect:
+    no_warnings: true
+    results:
+      notch_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.447761194
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6410-V5
+  title: LVL without cracks
+  kind: hand_calculation
+  source: k_n = 4.5 and k_cr = 1.
+  inputs:
+    shear_force: 10 kN
+    width: 100 mm
+    depth: 300 mm
+    remaining_depth: 200 mm
+    support_distance: 60 mm
+    timber: lvl
+    shear_strength: 2.5 MPa
+    crack_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      notch_factor:
+        value: 0.408638187
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.75
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6410-B1
+  title: Flat taper
+  kind: boundary
+  source: The factor is cut to 1.
+  inputs:
+    shear_force: 10 kN
+    width: 100 mm
+    depth: 300 mm
+    remaining_depth: 200 mm
+    support_distance: 60 mm
+    timber: solid
+    shear_strength: 2.5 MPa
+    slope: 10
+  expect:
+    no_warnings: true
+    results:
+      notch_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6410-B2
+  title: Deep notch
+  kind: boundary
+  source: 120 mm left.
+  inputs:
+    shear_force: 10 kN
+    width: 100 mm
+    depth: 300 mm
+    remaining_depth: 120 mm
+    support_distance: 60 mm
+    timber: solid
+    shear_strength: 2.5 MPa
+  expect:
+    warnings:
+    - deep_notch
+    - overloaded
+    results:
+      notch_factor:
+        value: 0.392941927
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.89918307
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6410-R1
+  title: No notch
+  kind: reject
+  source: The remaining depth equals the depth.
+  inputs:
+    shear_force: 10 kN
+    width: 100 mm
+    depth: 300 mm
+    remaining_depth: 300 mm
+    support_distance: 60 mm
+    timber: solid
+    shear_strength: 2.5 MPa
+  expect_error: out_of_scope

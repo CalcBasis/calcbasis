@@ -1,0 +1,158 @@
+calculation: mechanical/J-2403
+cases:
+- id: J-2403-V1
+  title: Whole length in compression
+  kind: hand_calculation
+  source: e = 0.5 m is below 4/6 m; σ_d = 0.375 MPa, f_vk = 0.35 MPa.
+  inputs:
+    shear_force: 60 kN
+    vertical_force: 300 kN
+    moment: 150 kN*m
+    wall_length: 4 m
+    wall_thickness: 200 mm
+    initial_strength: 0.2 MPa
+    unit_strength: 10 MPa
+    material_factor: 2.0
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 140.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.428571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressed_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      mean_stress:
+        value: 0.375
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.35
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 0.65625
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-2403-V2
+  title: Part of the length opens
+  kind: hand_calculation
+  source: 'e = 1.2 m: l_c = 2.4 m, σ_d = 0.625 MPa, f_vk = 0.45 MPa.'
+  inputs:
+    shear_force: 60 kN
+    vertical_force: 300 kN
+    moment: 360 kN*m
+    wall_length: 4 m
+    wall_thickness: 200 mm
+    initial_strength: 0.2 MPa
+    unit_strength: 10 MPa
+    material_factor: 2.0
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 108.0
+        unit: kN
+        rel_tol: 1.0e-06
+      compressed_length:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 1.25
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-2403-V3
+  title: Upright joints without mortar, overloaded
+  kind: hand_calculation
+  source: f_vk = 0.1 + 0.15 = 0.25 MPa.
+  inputs:
+    shear_force: 120 kN
+    vertical_force: 300 kN
+    moment: 150 kN*m
+    wall_length: 4 m
+    wall_thickness: 200 mm
+    initial_strength: 0.2 MPa
+    unit_strength: 10 MPa
+    material_factor: 2.0
+    perpend_joints: unfilled
+  expect:
+    warnings:
+    - overloaded
+    results:
+      capacity:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2403-B1
+  title: Limit from the units
+  kind: boundary
+  source: '2 MPa units: 0.13 MPa.'
+  inputs:
+    shear_force: 50 kN
+    vertical_force: 300 kN
+    moment: 150 kN*m
+    wall_length: 4 m
+    wall_thickness: 200 mm
+    initial_strength: 0.2 MPa
+    unit_strength: 2 MPa
+    material_factor: 2.0
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 0.13
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 52.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2403-B2
+  title: Load at the edge of the middle third
+  kind: boundary
+  source: 'e = l/6: the whole length just stays closed.'
+  inputs:
+    shear_force: 60 kN
+    vertical_force: 300 kN
+    moment: 200 kN*m
+    wall_length: 4 m
+    wall_thickness: 200 mm
+    initial_strength: 0.2 MPa
+    unit_strength: 10 MPa
+    material_factor: 2.0
+  expect:
+    no_warnings: true
+    results:
+      compressed_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 0.75
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-2403-R1
+  title: Wall tips over
+  kind: reject
+  source: e = 2.5 m on a wall of 4 m.
+  inputs:
+    shear_force: 60 kN
+    vertical_force: 300 kN
+    moment: 750 kN*m
+    wall_length: 4 m
+    wall_thickness: 200 mm
+    initial_strength: 0.2 MPa
+    unit_strength: 10 MPa
+    material_factor: 2.0
+  expect_error: out_of_scope

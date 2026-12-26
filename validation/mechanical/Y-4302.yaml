@@ -1,0 +1,79 @@
+calculation: mechanical/Y-4302
+cases:
+- id: Y-4302-V1
+  title: 7 MPa through two holes of 1.5 mm
+  kind: hand_calculation
+  source: 0.9·118.3 = 106.5 m/s.
+  inputs:
+    pressure: 7 MPa
+    speed_factor: '0.9'
+    nozzle_diameter: 1.5 mm
+    nozzles: '2'
+    pump_efficiency: 80 percent
+  expect:
+    no_warnings: true
+    results:
+      speed:
+        value: 106.489436
+        unit: m/s
+        rel_tol: 1.0e-06
+      flow:
+        value: 22.581884
+        unit: L/min
+        rel_tol: 1.0e-06
+      jet_force:
+        value: 40.0788683
+        unit: N
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 3.29319142
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-4302-V2
+  title: Jet as fast as a grinding wheel
+  kind: hand_calculation
+  source: 35 m/s and 40 L/min.
+  inputs:
+    jet_speed: 35 m/s
+    speed_factor: '0.95'
+    contraction: '0.9'
+    wanted_flow: 40 L/min
+  expect:
+    no_warnings: true
+    results:
+      nozzle_pressure:
+        value: 0.67867036
+        unit: MPa
+        rel_tol: 1.0e-06
+      diameter:
+        value: 5.19103734
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-4302-B1
+  title: Ideal nozzle
+  kind: boundary
+  source: 20 m/s at 0.2 MPa.
+  inputs:
+    pressure: 0.2 MPa
+    speed_factor: '1'
+    nozzle_diameter: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      speed:
+        value: 20.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      flow:
+        value: 94.2477796
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: Y-4302-R1
+  title: Faster than Bernoulli
+  kind: reject
+  source: Speed factor 1.1.
+  inputs:
+    pressure: 0.2 MPa
+    speed_factor: '1.1'
+    nozzle_diameter: 10 mm
+  expect_error: out_of_scope

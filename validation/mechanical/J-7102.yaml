@@ -1,0 +1,215 @@
+calculation: mechanical/J-7102
+cases:
+- id: J-7102-V1
+  title: Plate of 125 mm on a chord of 140 mm
+  kind: hand_calculation
+  source: 200·125 = 25 kN.
+  inputs:
+    force: 15 kN
+    tensile_strength: 200 N/mm
+    plate_width: 125 mm
+    chord_depth: 140 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_width:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7102-V2
+  title: Plate of 150 mm on a chord of 90 mm, filler
+  kind: hand_calculation
+  source: x = 60 mm, k = 0.962 - 0.288·60/90 = 0.77.
+  inputs:
+    force: 15 kN
+    tensile_strength: 200 N/mm
+    plate_width: 150 mm
+    chord_depth: 90 mm
+    filler: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.649350649
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 23.1
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_width:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.77
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7102-V3
+  title: Chord of 235 mm between two rows, filler
+  kind: hand_calculation
+  source: Half-way between 185 and 285 mm.
+  inputs:
+    force: 15 kN
+    tensile_strength: 200 N/mm
+    plate_width: 285 mm
+    chord_depth: 235 mm
+    filler: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.283894256
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 52.8365745
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_width:
+        value: 285.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.926957447
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7102-B1
+  title: No filler
+  kind: boundary
+  source: Only 13 mm of the 60 mm count.
+  inputs:
+    force: 15 kN
+    tensile_strength: 200 N/mm
+    plate_width: 150 mm
+    chord_depth: 90 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.72815534
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 20.6
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_width:
+        value: 103.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7102-B2
+  title: Filler and 25 mm
+  kind: boundary
+  source: k stays at 1.
+  inputs:
+    force: 15 kN
+    tensile_strength: 200 N/mm
+    plate_width: 115 mm
+    chord_depth: 90 mm
+    filler: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.652173913
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 23.0
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_width:
+        value: 115.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7102-B3
+  title: Filler and more than 89 mm
+  kind: boundary
+  source: x = 89 mm.
+  inputs:
+    force: 15 kN
+    tensile_strength: 200 N/mm
+    plate_width: 240 mm
+    chord_depth: 140 mm
+    filler: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.420471062
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 35.6742743
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_width:
+        value: 229.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.778914286
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7102-B4
+  title: Narrow plate
+  kind: boundary
+  source: 75 mm on 140 mm, and too weak.
+  inputs:
+    force: 20 kN
+    tensile_strength: 200 N/mm
+    plate_width: 75 mm
+    chord_depth: 140 mm
+  expect:
+    warnings:
+    - narrow_plate
+    - overloaded
+    results:
+      utilization:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_width:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7102-R1
+  title: Chord below the table
+  kind: reject
+  source: 40 mm with a filler.
+  inputs:
+    force: 15 kN
+    tensile_strength: 200 N/mm
+    plate_width: 125 mm
+    chord_depth: 40 mm
+    filler: 'yes'
+  expect_error: out_of_scope

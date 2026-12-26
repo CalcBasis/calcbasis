@@ -1,0 +1,392 @@
+calculation: mechanical/J-7208
+cases:
+- id: J-7208-V1
+  title: Screw of 8 mm with a thread of 80 mm
+  kind: hand_calculation
+  source: 0.52·8^-0.5·80^-0.1·350^0.8.
+  inputs:
+    diameter: 8 mm
+    root_diameter: 5.3 mm
+    thread_length: 80 mm
+    density: 350 kg/m**3
+    modification_factor: 0.8
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 5.06676073
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 8.23348618
+        unit: kN
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_used:
+        value: 12.8648222
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_diameter:
+        value: 5.83
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7208-V2
+  title: Six screws
+  kind: hand_calculation
+  source: 6^0.9 = 5.02.
+  inputs:
+    diameter: 8 mm
+    root_diameter: 5.3 mm
+    thread_length: 80 mm
+    density: 350 kg/m**3
+    modification_factor: 0.8
+    screws: 6
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 25.4136194
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 41.2971315
+        unit: kN
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 5.01575281
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_used:
+        value: 12.8648222
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_diameter:
+        value: 5.83
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7208-V3
+  title: Screws at 45 degrees
+  kind: hand_calculation
+  source: Divided by 1.1.
+  inputs:
+    diameter: 8 mm
+    root_diameter: 5.3 mm
+    thread_length: 80 mm
+    density: 350 kg/m**3
+    modification_factor: 0.8
+    angle: 45 deg
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 4.60614612
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 7.48498744
+        unit: kN
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_used:
+        value: 12.8648222
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_diameter:
+        value: 5.83
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7208-V4
+  title: Screw of 6 mm
+  kind: hand_calculation
+  source: k_d = 0.75.
+  inputs:
+    diameter: 6 mm
+    root_diameter: 4 mm
+    thread_length: 60 mm
+    density: 350 kg/m**3
+    modification_factor: 0.8
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 2.54025566
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 4.12791545
+        unit: kN
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_used:
+        value: 15.2885757
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_diameter:
+        value: 4.4
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7208-V5
+  title: Declared strength in denser timber
+  kind: hand_calculation
+  source: 11·(385/350)^0.8.
+  inputs:
+    diameter: 8 mm
+    root_diameter: 5.3 mm
+    thread_length: 80 mm
+    density: 385 kg/m**3
+    modification_factor: 0.8
+    withdrawal_strength: 11 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 4.67555793
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 7.59778163
+        unit: kN
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_used:
+        value: 11.8715338
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_diameter:
+        value: 5.83
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7208-V6
+  title: The head governs
+  kind: hand_calculation
+  source: 10·15² N.
+  inputs:
+    diameter: 8 mm
+    root_diameter: 5.3 mm
+    thread_length: 80 mm
+    density: 350 kg/m**3
+    modification_factor: 0.8
+    head_diameter: 15 mm
+    head_strength: 10 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 1.38461538
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 8.23348618
+        unit: kN
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_used:
+        value: 12.8648222
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_diameter:
+        value: 5.83
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7208-V7
+  title: The steel governs
+  kind: hand_calculation
+  source: 4 kN over 1.25.
+  inputs:
+    diameter: 8 mm
+    root_diameter: 5.3 mm
+    thread_length: 80 mm
+    density: 350 kg/m**3
+    modification_factor: 0.8
+    tension_capacity: 4 kN
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 3.2
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 8.23348618
+        unit: kN
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_used:
+        value: 12.8648222
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_diameter:
+        value: 5.83
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7208-V8
+  title: Pull and shear
+  kind: hand_calculation
+  source: A sum of squares.
+  inputs:
+    diameter: 8 mm
+    root_diameter: 5.3 mm
+    thread_length: 80 mm
+    density: 350 kg/m**3
+    modification_factor: 0.8
+    axial_force: 2 kN
+    lateral_force: 1.2 kN
+    lateral_capacity: 2.4 kN
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 5.06676073
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 8.23348618
+        unit: kN
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_used:
+        value: 12.8648222
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_diameter:
+        value: 5.83
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.405811389
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7208-B1
+  title: Too much pull
+  kind: boundary
+  source: 8 kN.
+  inputs:
+    diameter: 8 mm
+    root_diameter: 5.3 mm
+    thread_length: 80 mm
+    density: 350 kg/m**3
+    modification_factor: 0.8
+    axial_force: 8 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      design_capacity:
+        value: 5.06676073
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 8.23348618
+        unit: kN
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_used:
+        value: 12.8648222
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_diameter:
+        value: 5.83
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.49298223
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7208-R1
+  title: Thread shorter than 6 diameters
+  kind: reject
+  source: 40 mm.
+  inputs:
+    diameter: 8 mm
+    root_diameter: 5.3 mm
+    thread_length: 40 mm
+    density: 350 kg/m**3
+    modification_factor: 0.8
+  expect_error: out_of_scope
+- id: J-7208-R2
+  title: Thin screw without a declared strength
+  kind: reject
+  source: 5 mm is outside equation 8.39.
+  inputs:
+    diameter: 5 mm
+    root_diameter: 3.3 mm
+    thread_length: 80 mm
+    density: 350 kg/m**3
+    modification_factor: 0.8
+  expect_error: out_of_scope
+- id: J-7208-R3
+  title: Screw at 20 degrees to the grain
+  kind: reject
+  source: At least 30 degrees.
+  inputs:
+    diameter: 8 mm
+    root_diameter: 5.3 mm
+    thread_length: 80 mm
+    density: 350 kg/m**3
+    modification_factor: 0.8
+    angle: 20 deg
+  expect_error: out_of_scope
+- id: J-7208-R4
+  title: Head without a strength
+  kind: reject
+  source: It comes from tests.
+  inputs:
+    diameter: 8 mm
+    root_diameter: 5.3 mm
+    thread_length: 80 mm
+    density: 350 kg/m**3
+    modification_factor: 0.8
+    head_diameter: 15 mm
+  expect_error: missing_input

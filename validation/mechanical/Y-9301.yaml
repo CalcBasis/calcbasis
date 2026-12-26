@@ -1,0 +1,125 @@
+calculation: mechanical/Y-9301
+cases:
+- id: Y-9301-V1
+  title: Range chart, five pieces
+  kind: hand_calculation
+  source: A₂ = 0.577, D₄ = 2.115; range 0.05.
+  inputs:
+    spread: range
+    subgroup_size: 5
+    grand_mean: 25.01
+    mean_spread: 0.05
+  expect:
+    no_warnings: true
+    results:
+      upper_mean:
+        value: 25.03885
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_mean:
+        value: 24.98115
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_spread:
+        value: 0.10575
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_spread:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      process_deviation:
+        value: 0.0214961307
+        unit: '1'
+        rel_tol: 0.001
+- id: Y-9301-V2
+  title: Deviation chart, six pieces
+  kind: cross_check
+  source: c₄ as the mean of the chi distribution, integrated.
+  inputs:
+    spread: deviation
+    subgroup_size: 6
+    grand_mean: 100
+    mean_spread: 2
+    sample_mean: 103
+    sample_spread: 3
+  expect:
+    warnings:
+    - out_of_control
+    results:
+      upper_mean:
+        value: 102.574257
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_spread:
+        value: 3.93927358
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_spread:
+        value: 0.060726419
+        unit: '1'
+        rel_tol: 1.0e-06
+      process_deviation:
+        value: 2.10187171
+        unit: '1'
+        rel_tol: 1.0e-06
+      signal:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9301-V3
+  title: New subgroup inside
+  kind: hand_calculation
+  source: Seven pieces with a lower range limit of 0.076.
+  inputs:
+    spread: range
+    subgroup_size: 7
+    grand_mean: 0
+    mean_spread: 10
+    sample_mean: 4
+    sample_spread: 1
+  expect:
+    no_warnings: true
+    results:
+      lower_spread:
+        value: 0.76
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_mean:
+        value: 4.19
+        unit: '1'
+        rel_tol: 1.0e-06
+      signal:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Y-9301-B1
+  title: Pairs
+  kind: boundary
+  source: Smallest subgroup.
+  inputs:
+    spread: range
+    subgroup_size: 2
+    grand_mean: 10
+    mean_spread: 1
+  expect:
+    no_warnings: true
+    results:
+      upper_mean:
+        value: 11.88
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_spread:
+        value: 3.267
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9301-R1
+  title: Range of 12 pieces
+  kind: reject
+  source: Use the deviation.
+  inputs:
+    spread: range
+    subgroup_size: 12
+    grand_mean: 10
+    mean_spread: 1
+  expect_error: out_of_scope

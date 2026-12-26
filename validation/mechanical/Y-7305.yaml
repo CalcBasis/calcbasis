@@ -1,0 +1,135 @@
+calculation: mechanical/Y-7305
+cases:
+- id: Y-7305-V1
+  title: 100 cm³ pressed to 3 mm at 1 mm/s
+  kind: cross_check
+  source: The pressure over the radius is integrated.
+  inputs:
+    charge_volume: 100 cm**3
+    start_height: 20 mm
+    final_height: 3 mm
+    viscosity: 10000 Pa*s
+    closing_speed: 1 mm/s
+  expect:
+    no_warnings: true
+    results:
+      end_force:
+        value: 196.487584
+        unit: kN
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 11.789255
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 5.89462752
+        unit: MPa
+        rel_tol: 1.0e-06
+      final_diameter:
+        value: 206.012908
+        unit: mm
+        rel_tol: 1.0e-06
+      closing_time:
+        value: 17.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-7305-V2
+  title: Constant force of 50 kN
+  kind: cross_check
+  source: dt = dh/v with the speed that belongs to the force at each height.
+  inputs:
+    charge_volume: 100 cm**3
+    start_height: 20 mm
+    final_height: 3 mm
+    viscosity: 10000 Pa*s
+    force: 50 kN
+  expect:
+    no_warnings: true
+    results:
+      closing_time:
+        value: 2.94582168
+        unit: s
+        rel_tol: 1.0e-06
+      end_speed:
+        value: 0.254469005
+        unit: mm/s
+        rel_tol: 1.0e-06
+      end_force:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-7305-V3
+  title: Half the height
+  kind: hand_calculation
+  source: 32 times the force at the same speed.
+  inputs:
+    charge_volume: 100 cm**3
+    start_height: 20 mm
+    final_height: 1.5 mm
+    viscosity: 10000 Pa*s
+    closing_speed: 1 mm/s
+  expect:
+    no_warnings: true
+    results:
+      end_force:
+        value: 6287.60269
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-7305-B1
+  title: Disc exactly ten times as wide as high
+  kind: boundary
+  source: No remark on its shape.
+  inputs:
+    charge_volume: 78.53981641828 cm**3
+    start_height: 20 mm
+    final_height: 10 mm
+    viscosity: 10000 Pa*s
+    closing_speed: 1 mm/s
+  expect:
+    no_warnings: true
+    results:
+      final_diameter:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7305-V4
+  title: Thick disc
+  kind: cross_check
+  source: 100 cm³ at 15 mm.
+  inputs:
+    charge_volume: 100 cm**3
+    start_height: 20 mm
+    final_height: 15 mm
+    viscosity: 10000 Pa*s
+    closing_speed: 1 mm/s
+  expect:
+    warnings:
+    - thick_disc
+    results:
+      end_force:
+        value: 0.0628760269
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-7305-R1
+  title: Pressed higher
+  kind: reject
+  source: 3 to 5 mm.
+  inputs:
+    charge_volume: 100 cm**3
+    start_height: 3 mm
+    final_height: 5 mm
+    viscosity: 10000 Pa*s
+    force: 50 kN
+  expect_error: out_of_scope
+- id: Y-7305-R2
+  title: Speed and force
+  kind: reject
+  source: Only one can be given.
+  inputs:
+    charge_volume: 100 cm**3
+    start_height: 20 mm
+    final_height: 3 mm
+    viscosity: 10000 Pa*s
+    closing_speed: 1 mm/s
+    force: 50 kN
+  expect_error: invalid_value

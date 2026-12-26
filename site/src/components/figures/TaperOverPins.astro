@@ -1,0 +1,17 @@
+---
+/** An outer taper with rollers and a dovetail with pins. Slots: D, d, M1, M2, H (taper), M, W, th (dovetail). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="Left: rollers touch a taper at two heights. Right: pins lie in the corners of a dovetail.">
+  <Defs />
+  <path d="M20 220 H450" stroke="#14232b" stroke-width="2" /><path d="M89 220 H181 L207.4 70 H62.6 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  <circle cx="73.5" cy="207" r="13" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><circle cx="57.6" cy="117" r="13" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><circle cx="196.5" cy="207" r="13" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><circle cx="212.4" cy="117" r="13" fill="#dde3e6" stroke="#14232b" stroke-width="2" />
+  {l.M1 && <g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M61 207 V252 M209 207 V252" /><line x1="63" y1="246" x2="207" y2="246" marker-start="url(#ah)" marker-end="url(#ah)" /></g></g>}{l.M2 && <g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M45 117 V44 M225 117 V44" /><line x1="47" y1="50" x2="223" y2="50" marker-start="url(#ah)" marker-end="url(#ah)" /></g></g>}{l.H && <g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M20 207 H46 M20 117 H34" stroke="none" /><line x1="18" y1="117" x2="18" y2="207" marker-start="url(#ah)" marker-end="url(#ah)" /></g></g>}
+  <path d="M300 220 H400 L430 168 H270 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><circle cx="279.2" cy="208" r="12" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><circle cx="420.8" cy="208" r="12" fill="#dde3e6" stroke="#14232b" stroke-width="2" />
+  {l.M && <g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M267 212 V252 M433 212 V252" /><line x1="269" y1="246" x2="431" y2="246" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="302" y1="212" x2="398" y2="212" marker-start="url(#ah)" marker-end="url(#ah)" /></g></g>}
+  <g class="sym"><Sym s={l.M1} x={135} y={262} anchor="middle" /><Sym s={l.M2} x={135} y={42} anchor="middle" /><Sym s={l.D} x={135} y={212} anchor="middle" /><Sym s={l.H} x={26} y={166} /><Sym s={l.d} x={213.49279670372474} y={196} /><Sym s={l.M} x={350} y={262} anchor="middle" /><Sym s={l.W} x={350} y={202} anchor="middle" /><Sym s={l.th} x={404} y={196} anchor="end" /></g>
+  <g class="note"><text x="135" y="150" text-anchor="middle">taper</text><text x="350" y="158" text-anchor="middle">dovetail</text></g>
+</svg>

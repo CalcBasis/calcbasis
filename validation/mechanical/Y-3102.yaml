@@ -1,0 +1,98 @@
+calculation: mechanical/Y-3102
+cases:
+- id: Y-3102-V1
+  title: Factor from a trial
+  kind: hand_calculation
+  source: '6 µm in 10 min at 20 kPa and 30 m/min; now 40 kPa and 60 m/min: four times as fast.'
+  inputs:
+    force: 200 N
+    area: 50 cm**2
+    speed: 60 m/min
+    trial_removed: 6 um
+    trial_time: 10 min
+    trial_pressure: 20 kPa
+    trial_speed: 30 m/min
+    depth: 12 um
+    density: 7.8 g/cm**3
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 1.0e-12
+        unit: 1/Pa
+        abs_tol: 1.0e-06
+      pressure:
+        value: 40.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      removal_rate:
+        value: 2.4
+        unit: um/min
+        rel_tol: 1.0e-06
+      time:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      distance:
+        value: 300.0
+        unit: m
+        rel_tol: 1.0e-06
+      mass:
+        value: 0.468
+        unit: g
+        rel_tol: 1.0e-06
+- id: Y-3102-V2
+  title: Known factor
+  kind: hand_calculation
+  source: '10⁻¹³ per pascal, 30 kPa, 1 m/s: 3 nm/s.'
+  inputs:
+    force: 300 N
+    area: 100 cm**2
+    speed: 60 m/min
+    preston_factor: 1e-13 1/Pa
+    depth: 0.5 um
+  expect:
+    no_warnings: true
+    results:
+      removal_rate:
+        value: 0.18
+        unit: um/min
+        rel_tol: 1.0e-06
+      time:
+        value: 2.77777778
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-3102-B1
+  title: The trial itself
+  kind: boundary
+  source: 'Same pressure and speed: the time of the trial comes back.'
+  inputs:
+    force: 100 N
+    area: 50 cm**2
+    speed: 30 m/min
+    trial_removed: 6 um
+    trial_time: 10 min
+    trial_pressure: 20 kPa
+    trial_speed: 30 m/min
+    depth: 6 um
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 10.0
+        unit: min
+        rel_tol: 1.0e-06
+      removal_rate:
+        value: 0.6
+        unit: um/min
+        rel_tol: 1.0e-06
+- id: Y-3102-R1
+  title: No factor and no trial
+  kind: reject
+  source: Nothing to scale from.
+  inputs:
+    force: 100 N
+    area: 50 cm**2
+    speed: 30 m/min
+    depth: 6 um
+  expect_error: missing_input

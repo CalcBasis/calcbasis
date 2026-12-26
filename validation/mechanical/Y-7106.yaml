@@ -1,0 +1,154 @@
+calculation: mechanical/Y-7106
+cases:
+- id: Y-7106-V1
+  title: 2 kg of aluminium
+  kind: hand_calculation
+  source: 2·(300 + 390) = 1380 kJ; the channels take 8000·π·0.012·1.5·70 W.
+  inputs:
+    shot_mass: 2 kg
+    specific_heat: 1.0 kJ/(kg*K)
+    latent_heat: 390 kJ/kg
+    pouring_temperature: 650 degC
+    ejection_temperature: 350 degC
+    channel_diameter: 12 mm
+    channel_length: 1.5 m
+    transfer_coefficient: 8000 W/(m**2*K)
+    wall_temperature: 100 degC
+    coolant_temperature: 30 degC
+  expect:
+    no_warnings: true
+    results:
+      shot_heat:
+        value: 1380.0
+        unit: kJ
+        rel_tol: 1.0e-06
+      channel_flow:
+        value: 31.6672539
+        unit: kW
+        rel_tol: 1.0e-06
+      shortest_cycle:
+        value: 43.5781392
+        unit: s
+        rel_tol: 1.0e-06
+      shots_per_hour:
+        value: 82.6102277
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      cooling_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-7106-V2
+  title: Spray and losses, longer cycle
+  kind: hand_calculation
+  source: '180 kJ spray, 5 kW to the air, 60 s wanted: 20 kW less 5 kW for the channels.'
+  inputs:
+    shot_mass: 2 kg
+    specific_heat: 1.0 kJ/(kg*K)
+    latent_heat: 390 kJ/kg
+    pouring_temperature: 650 degC
+    ejection_temperature: 350 degC
+    channel_diameter: 12 mm
+    channel_length: 1.5 m
+    transfer_coefficient: 8000 W/(m**2*K)
+    wall_temperature: 100 degC
+    coolant_temperature: 30 degC
+    spray_heat: 180 kJ
+    surface_loss: 5 kW
+    cycle_time: 60 s
+  expect:
+    no_warnings: true
+    results:
+      shortest_cycle:
+        value: 32.7267486
+        unit: s
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 710.513139
+        unit: mm
+        rel_tol: 1.0e-06
+      cooling_share:
+        value: 75.0990041
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-7106-V3
+  title: Cycle too short
+  kind: hand_calculation
+  source: 20 s would need more channel.
+  inputs:
+    shot_mass: 2 kg
+    specific_heat: 1.0 kJ/(kg*K)
+    latent_heat: 390 kJ/kg
+    pouring_temperature: 650 degC
+    ejection_temperature: 350 degC
+    channel_diameter: 12 mm
+    channel_length: 1.5 m
+    transfer_coefficient: 8000 W/(m**2*K)
+    wall_temperature: 100 degC
+    coolant_temperature: 30 degC
+    cycle_time: 20 s
+  expect:
+    warnings:
+    - die_gets_hotter
+    results:
+      needed_length:
+        value: 3268.36044
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7106-B1
+  title: Losses alone carry the heat
+  kind: boundary
+  source: 'At 1380 s one kilowatt is enough: no channel needed.'
+  inputs:
+    shot_mass: 2 kg
+    specific_heat: 1.0 kJ/(kg*K)
+    latent_heat: 390 kJ/kg
+    pouring_temperature: 650 degC
+    ejection_temperature: 350 degC
+    channel_diameter: 12 mm
+    channel_length: 1.5 m
+    transfer_coefficient: 8000 W/(m**2*K)
+    wall_temperature: 100 degC
+    coolant_temperature: 30 degC
+    surface_loss: 1 kW
+    cycle_time: 1380 s
+  expect:
+    no_warnings: true
+    results:
+      needed_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-7106-R1
+  title: Metal colder than the part
+  kind: reject
+  source: Temperatures exchanged.
+  inputs:
+    shot_mass: 2 kg
+    specific_heat: 1.0 kJ/(kg*K)
+    latent_heat: 390 kJ/kg
+    pouring_temperature: 300 degC
+    ejection_temperature: 350 degC
+    channel_diameter: 12 mm
+    channel_length: 1.5 m
+    transfer_coefficient: 8000 W/(m**2*K)
+    wall_temperature: 100 degC
+    coolant_temperature: 30 degC
+  expect_error: out_of_scope
+- id: Y-7106-R2
+  title: Spray takes more than the shot brings
+  kind: reject
+  source: 2000 kJ.
+  inputs:
+    shot_mass: 2 kg
+    specific_heat: 1.0 kJ/(kg*K)
+    latent_heat: 390 kJ/kg
+    pouring_temperature: 650 degC
+    ejection_temperature: 350 degC
+    channel_diameter: 12 mm
+    channel_length: 1.5 m
+    transfer_coefficient: 8000 W/(m**2*K)
+    wall_temperature: 100 degC
+    coolant_temperature: 30 degC
+    spray_heat: 2000 kJ
+  expect_error: out_of_scope

@@ -1,0 +1,16 @@
+---
+/** Slender beam that buckles sideways. Slots: M (moment), l (span), b (width), h (depth). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 220" role="img" aria-label="On the left the beam between its supports with end moments; on the right its section, upright and tipped to the side.">
+  <Defs />
+  <rect x="50" y="80" width="210" height="50" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M54 94 H256 M54 108 H256 M54 122 H256" fill="none" stroke="#c39a5b" stroke-width="1" /><path d="M60 130 l-10.0 18 h20 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M250 130 l-10.0 18 h20 Z" fill="#fff" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M34 84 a24 24 0 0 0 0 42" /><line x1="32" y1="122" x2="36" y2="128" marker-end="url(#ah)" /><path d="M276 84 a24 24 0 0 1 0 42" /><line x1="278" y1="122" x2="274" y2="128" marker-end="url(#ah)" /></g>
+  <rect x="340" y="56" width="22" height="110" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><g transform="rotate(14 351 166)"><rect x="352" y="50" width="22" height="110" fill="none" stroke="#b3402a" stroke-width="2" stroke-dasharray="6 4" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="172" x2="250" y2="172" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="340" y1="190" x2="362" y2="190" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="322" y1="56" x2="322" y2="166" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M60 152 V178 M250 152 V178 M340 170 V196 M362 170 V196 M316 56 H336 M316 166 H336" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.M} x={22} y={74} anchor="middle" /><Sym s={l.l} x={155} y={190} anchor="middle" /><Sym s={l.b} x={351} y={210} anchor="middle" /><Sym s={l.h} x={314} y={115} anchor="end" /></g>
+  <g class="note"></g>
+</svg>

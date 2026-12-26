@@ -1,0 +1,13 @@
+---
+/** Depth of stable cuts over spindle speed. Slots: nb, n2 (stable speeds), n (present speed), nx (highest speed). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="Between the lobes of chatter lie narrow ranges of speed that allow deep cuts.">
+  <Defs />
+  <path d="M50 24 V220 H435" fill="none" stroke="#14232b" stroke-width="2" /><path d="M56 186 L66 178 L76 186 L90 170 L106 186 L128 160 L150 186 Q176 182 186 132 Q200 184 236 186 Q286 180 300 66 Q316 184 400 186 L430 184" fill="none" stroke="#2f6f8f" stroke-width="2.5" /><path d="M56 186 L66 178 L76 186 L90 170 L106 186 L128 160 L150 186 Q176 182 186 132 Q200 184 236 186 Q286 180 300 66 Q316 184 400 186 L430 184 V220 H50 Z" fill="#cfe3ee" /><path d="M186 132 V220 M300 66 V220" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" />{l.n && <g><path d="M250 150 V220" stroke="#b93a0a" stroke-width="1.5" /></g>}
+  <g class="sym"><Sym s={l.n2} x={186} y={240} anchor="middle" /><Sym s={l.nb} x={300} y={240} anchor="middle" /><Sym s={l.n} x={250} y={240} anchor="middle" /></g>
+  <g class="note"><text x="430" y="240" text-anchor="end">speed</text><text x="58" y="34">depth of cut</text><text x="400" y="150" text-anchor="middle">chatter</text><text x="380" y="208" text-anchor="middle">stable</text></g>
+</svg>

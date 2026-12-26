@@ -1,0 +1,140 @@
+calculation: mechanical/J-3001
+cases:
+- id: J-3001-V1
+  title: Window of 1.8 m in a high brick wall
+  kind: hand_calculation
+  source: The wall counts over 1.8/3 = 0.6 m; 2 m of masonry below the floor is more than the span, so the floor
+    does not count.
+  inputs:
+    clear_span: 1.8 m
+    wall_height: 2 m
+    masonry: brick
+    wall_weight: 5.24 kN/m**2
+    floor_load: 20 kN/m
+    own_weight: 1.5 kN/m
+  expect:
+    no_warnings: true
+    results:
+      line_load:
+        value: 6.0372
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_height:
+        value: 0.6
+        unit: m
+        rel_tol: 1.0e-06
+      counted_floor_load:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-06
+      moment:
+        value: 2.69568526
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 5.43348
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3001-V2
+  title: The same with the floor close above
+  kind: hand_calculation
+  source: 0.9 m of masonry is less than the span of 2.4 m, and more than 2.4/3 = 0.8 m.
+  inputs:
+    clear_span: 2.4 m
+    wall_height: 0.9 m
+    masonry: brick
+    wall_weight: 5.24 kN/m**2
+    floor_load: 20 kN/m
+    design_span: 2.64 m
+  expect:
+    no_warnings: true
+    results:
+      line_load:
+        value: 25.4496
+        unit: kN/m
+        rel_tol: 1.0e-06
+      wall_load:
+        value: 5.4496
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_floor_load:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      moment:
+        value: 22.1716915
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-3001-V3
+  title: Block wall
+  kind: hand_calculation
+  source: 'Half the span counts for blocks: 0.75 m.'
+  inputs:
+    clear_span: 1.5 m
+    wall_height: 1.6 m
+    masonry: block
+    wall_weight: 3 kN/m**2
+    load_factor: 1.35
+  expect:
+    no_warnings: true
+    results:
+      line_load:
+        value: 3.0375
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_height:
+        value: 0.75
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-3001-B1
+  title: Masonry exactly as high as the span
+  kind: boundary
+  source: The floor no longer counts.
+  inputs:
+    clear_span: 1.5 m
+    wall_height: 1.5 m
+    masonry: block
+    wall_weight: 3 kN/m**2
+    floor_load: 10 kN/m
+  expect:
+    no_warnings: true
+    results:
+      counted_floor_load:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-06
+      counted_height:
+        value: 0.75
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-3001-B2
+  title: Floor directly on the lintel
+  kind: boundary
+  source: No masonry, the whole floor load.
+  inputs:
+    clear_span: 1.5 m
+    wall_height: 0 m
+    masonry: brick
+    wall_weight: 5 kN/m**2
+    floor_load: 10 kN/m
+  expect:
+    no_warnings: true
+    results:
+      line_load:
+        value: 10.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 7.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3001-R1
+  title: No opening
+  kind: reject
+  source: A width of zero.
+  inputs:
+    clear_span: 0 m
+    wall_height: 1 m
+    masonry: brick
+    wall_weight: 5 kN/m**2
+  expect_error: out_of_scope

@@ -1,0 +1,105 @@
+calculation: mechanical/Y-9201
+cases:
+- id: Y-9201-V1
+  title: Three stations, 10 pieces
+  kind: hand_calculation
+  source: Rates 15, 12 and 8 an hour; T₀ = 21.5 min.
+  inputs:
+    stations: &id001
+    - process_time: 4 min
+    - process_time: 10 min
+      machines: 2
+    - process_time: 6 min
+      availability: 80 percent
+    work_in_progress: 10
+  expect:
+    no_warnings: true
+    results:
+      bottleneck_rate:
+        value: 8.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      bottleneck:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      raw_time:
+        value: 21.5
+        unit: min
+        rel_tol: 1.0e-06
+      critical_wip:
+        value: 2.86666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      throughput:
+        value: 8.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      lead_time:
+        value: 75.0
+        unit: min
+        rel_tol: 1.0e-06
+      waiting_share:
+        value: 71.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-9201-V2
+  title: Two pieces only
+  kind: hand_calculation
+  source: 'The line starves: 2 in 21.5 min.'
+  inputs:
+    stations: *id001
+    work_in_progress: 2
+  expect:
+    no_warnings: true
+    results:
+      throughput:
+        value: 5.58139535
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      lead_time:
+        value: 21.5
+        unit: min
+        rel_tol: 1.0e-06
+      waiting_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-06
+- id: Y-9201-B1
+  title: Critical work in progress
+  kind: boundary
+  source: 'Two equal stations with two pieces: no waiting at full rate.'
+  inputs:
+    stations:
+    - &id002
+      process_time: 5 min
+    - *id002
+    work_in_progress: 2
+  expect:
+    no_warnings: true
+    results:
+      critical_wip:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      throughput:
+        value: 12.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      lead_time:
+        value: 10.0
+        unit: min
+        rel_tol: 1.0e-06
+      waiting_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-06
+- id: Y-9201-R1
+  title: No machine
+  kind: reject
+  source: Zero machines at a station.
+  inputs:
+    stations:
+    - process_time: 5 min
+      machines: 0
+  expect_error: out_of_scope

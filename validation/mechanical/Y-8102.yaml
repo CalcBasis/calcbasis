@@ -1,0 +1,121 @@
+calculation: mechanical/Y-8102
+cases:
+- id: Y-8102-V1
+  title: SAE 9310 at 1725 °F
+  kind: published
+  source: The article calculates k = 0.0166 in/√h.
+  inputs:
+    surface_carbon: 1.0 percent
+    core_carbon: 0.1 percent
+    limit_carbon: 0.33 percent
+    temperature: 1725 degF
+    case_depth: 1.5 mm
+  expect:
+    no_warnings: true
+    results:
+      depth_factor:
+        value: 0.42164
+        unit: mm/hour**0.5
+        rel_tol: 0.005
+      depth:
+        value: 1.5
+        unit: mm
+        rel_tol: 1.0e-06
+      time:
+        value: 12.6560712
+        unit: hour
+        rel_tol: 0.01
+- id: Y-8102-V2
+  title: Hold at 1500 °F
+  kind: published
+  source: 'Table 2 of the article: ratio 0.208 against 1725 °F.'
+  inputs:
+    surface_carbon: 1.0 percent
+    core_carbon: 0.1 percent
+    limit_carbon: 0.33 percent
+    temperature: 1725 degF
+    carburizing_time: 8 hour
+    hold_temperature: 1500 degF
+    hold_time: 1 hour
+  expect:
+    no_warnings: true
+    results:
+      hold_ratio:
+        value: 0.208
+        unit: '1'
+        rel_tol: 0.005
+      depth:
+        value: 1.20798204
+        unit: mm
+        rel_tol: 0.005
+      total_time:
+        value: 9.0
+        unit: hour
+        rel_tol: 1.0e-06
+- id: Y-8102-V3
+  title: 0.2 % steel, 1 mm
+  kind: hand_calculation
+  source: Factor with scipy's inverse error function.
+  inputs:
+    case_depth: 1 mm
+    surface_carbon: 1 percent
+    core_carbon: 0.2 percent
+    temperature: 930 degC
+  expect:
+    no_warnings: true
+    results:
+      depth_factor:
+        value: 0.459318963
+        unit: mm/hour**0.5
+        rel_tol: 1.0e-06
+      time:
+        value: 4.73992259
+        unit: hour
+        rel_tol: 1.0e-06
+- id: Y-8102-B1
+  title: Only the hold
+  kind: boundary
+  source: No time at the carburising temperature.
+  inputs:
+    surface_carbon: 1.0 percent
+    core_carbon: 0.1 percent
+    limit_carbon: 0.33 percent
+    temperature: 1725 degF
+    carburizing_time: 0 hour
+    hold_temperature: 1725 degF
+    hold_time: 4 hour
+  expect:
+    no_warnings: true
+    results:
+      hold_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth:
+        value: 0.84328
+        unit: mm
+        rel_tol: 0.005
+- id: Y-8102-R1
+  title: Limit above the surface carbon
+  kind: reject
+  source: 0.33 % limit at 0.3 %.
+  inputs:
+    surface_carbon: 0.3 percent
+    core_carbon: 0.1 percent
+    limit_carbon: 0.33 percent
+    temperature: 1725 degF
+    case_depth: 1 mm
+  expect_error: out_of_scope
+- id: Y-8102-R2
+  title: Hold gives more than the depth
+  kind: reject
+  source: 0.2 mm with 10 h at 1700 °F.
+  inputs:
+    surface_carbon: 1.0 percent
+    core_carbon: 0.1 percent
+    limit_carbon: 0.33 percent
+    temperature: 1725 degF
+    case_depth: 0.2 mm
+    hold_temperature: 1700 degF
+    hold_time: 10 hour
+  expect_error: out_of_scope

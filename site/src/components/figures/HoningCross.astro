@@ -1,0 +1,14 @@
+---
+/** Honing marks in a bore cut open. Slots: al (angle), L (bore), ls (stones), lu (overrun), lh (stroke), D (diameter). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 258" role="img" aria-label="The stones turn and move up and down. Their marks cross in the bore.">
+  <Defs />
+  <rect x="80" y="60" width="300" height="130" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M80 60 L200 190 M200 60 L80 190 M116 60 L236 190 M236 60 L116 190 M152 60 L272 190 M272 60 L152 190 M188 60 L308 190 M308 60 L188 190 M224 60 L344 190 M344 60 L224 190 M260 60 L380 190 M380 60 L260 190 " stroke="#7fa9bd" fill="none" /><rect x="50" y="96" width="110" height="58" fill="#dde3e6" fill-opacity="0.92" stroke="#14232b" stroke-width="2" /><path d="M160 125 H440" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="170" y1="125" x2="230" y2="125" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M80 56 V20 M380 56 V20" /><line x1="82" y1="28" x2="378" y2="28" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M50 158 V236 M160 158 V212 M80 194 V212" /><line x1="52" y1="205" x2="78" y2="205" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M160 208 V236" /><line x1="52" y1="229" x2="158" y2="229" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.L} x={230} y={20} anchor="middle" /><Sym s={l.ls} x={105} y={248} anchor="middle" /><Sym s={l.lu} x={44} y={210} anchor="end" /><Sym s={l.al} x={330} y={130} anchor="middle" /></g>
+  <g class="note"><text x="105" y="130" text-anchor="middle">stone</text><text x="300" y="212" text-anchor="middle">bore wall</text></g>
+</svg>

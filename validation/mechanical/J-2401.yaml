@@ -1,0 +1,287 @@
+calculation: mechanical/J-2401
+cases:
+- id: J-2401-V1
+  title: Outer wall of 240 mm
+  kind: hand_calculation
+  source: Slenderness 8.6, no creep; the floor moment decides at the top.
+  inputs:
+    wall_thickness: 240 mm
+    effective_height: 2.0625 m
+    strength: 2.5 MPa
+    end_force: 150 kN/m
+    end_moment: 4.5 kN
+    middle_force: 156 kN/m
+    middle_moment: 1.5 kN
+    creep_coefficient: 1.0
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.351219512
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_capacity:
+        value: 427.083333
+        unit: kN/m
+        rel_tol: 1.0e-06
+      middle_capacity:
+        value: 503.2544
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_factor:
+        value: 0.711805556
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_factor:
+        value: 0.838757333
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_eccentricity:
+        value: 34.5833333
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_eccentricity:
+        value: 14.1987179
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.59375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2401-V2
+  title: Slender wall with creep and wind
+  kind: hand_calculation
+  source: Slenderness 20 with a creep coefficient of 1.5.
+  inputs:
+    wall_thickness: 150 mm
+    effective_height: 3 m
+    strength: 3 MPa
+    end_force: 100 kN/m
+    end_moment: 1 kN
+    middle_force: 104 kN/m
+    middle_moment: 0.5 kN
+    creep_coefficient: 1.5
+    middle_wind_eccentricity: 8 mm
+    end_wind_eccentricity: 3 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.563570287
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_capacity:
+        value: 332.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      middle_capacity:
+        value: 184.537763
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_factor:
+        value: 0.737777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_factor:
+        value: 0.410083918
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_eccentricity:
+        value: 19.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_eccentricity:
+        value: 22.717221
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2401-V3
+  title: Short pier, softer masonry
+  kind: hand_calculation
+  source: 0.3 m of 200 mm is 0.06 m², so 0.88 of the strength; E = 700·f_k.
+  inputs:
+    wall_thickness: 200 mm
+    effective_height: 2.7 m
+    strength: 2 MPa
+    end_force: 90 kN/m
+    end_moment: 0.5 kN
+    middle_force: 95 kN/m
+    middle_moment: 0 kN
+    creep_coefficient: 1.0
+    modulus_ratio: 700
+    loaded_length: 0.3 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.374342922
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_capacity:
+        value: 311.324444
+        unit: kN/m
+        rel_tol: 1.0e-06
+      middle_capacity:
+        value: 253.778006
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_factor:
+        value: 0.884444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_factor:
+        value: 0.720960243
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_eccentricity:
+        value: 11.5555556
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_eccentricity:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 13.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2401-V4
+  title: Printed equation for E = 1000·f_k
+  kind: published
+  source: Annex G gives u = (λ − 2)/(23 − 37·e/t) with rounded numbers. For λ = 18 and e = 0.05·t that is 0.7565
+    and Φ_m = 0.676.
+  inputs:
+    wall_thickness: 300 mm
+    effective_height: 5.4 m
+    strength: 1 MPa
+    end_force: 10 kN/m
+    end_moment: 0 kN
+    middle_force: 10 kN/m
+    middle_moment: 0 kN
+    creep_coefficient: 0
+  expect:
+    no_warnings: true
+    results:
+      middle_factor:
+        value: 0.676036957
+        unit: '1'
+        rel_tol: 0.005
+      middle_eccentricity:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2401-B1
+  title: Smallest eccentricity
+  kind: boundary
+  source: A stocky wall without moments keeps e = 0.05·t and Φ_i = 0.9.
+  inputs:
+    wall_thickness: 300 mm
+    effective_height: 1.5 m
+    strength: 2 MPa
+    end_force: 100 kN/m
+    end_moment: 0 kN
+    middle_force: 100 kN/m
+    middle_moment: 0 kN
+    creep_coefficient: 1.0
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.187052219
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_capacity:
+        value: 540.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      middle_capacity:
+        value: 534.610071
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_factor:
+        value: 0.891016785
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_eccentricity:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_eccentricity:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2401-B2
+  title: Overloaded and too slender
+  kind: boundary
+  source: Slenderness 30.
+  inputs:
+    wall_thickness: 100 mm
+    effective_height: 3 m
+    strength: 2 MPa
+    end_force: 150 kN/m
+    end_moment: 0 kN
+    middle_force: 150 kN/m
+    middle_moment: 0 kN
+    creep_coefficient: 1.0
+  expect:
+    warnings:
+    - overloaded
+    - too_slender
+    results:
+      utilization:
+        value: 2.38210085
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_capacity:
+        value: 173.333333
+        unit: kN/m
+        rel_tol: 1.0e-06
+      middle_capacity:
+        value: 62.9696261
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_factor:
+        value: 0.866666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_factor:
+        value: 0.31484813
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_eccentricity:
+        value: 6.66666667
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_eccentricity:
+        value: 8.21586001
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2401-R1
+  title: Load outside the wall
+  kind: reject
+  source: 20 kN over 100 kN/m is 200 mm.
+  inputs:
+    wall_thickness: 240 mm
+    effective_height: 2 m
+    strength: 2.5 MPa
+    end_force: 100 kN/m
+    end_moment: 20 kN
+    middle_force: 100 kN/m
+    middle_moment: 0 kN
+    creep_coefficient: 1.0
+  expect_error: out_of_scope

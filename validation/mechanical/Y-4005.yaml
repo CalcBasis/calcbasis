@@ -1,0 +1,107 @@
+calculation: mechanical/Y-4005
+cases:
+- id: Y-4005-V1
+  title: 1200 Hz, four teeth, 15000 rpm
+  kind: hand_calculation
+  source: '60·1200/4 = 18000: 9000 and 6000 rpm; at 8000 rpm 2.25 waves.'
+  inputs:
+    frequency: 1200 Hz
+    teeth: '4'
+    highest_speed: 15000 rpm
+    present_speed: 8000 rpm
+  expect:
+    no_warnings: true
+    results:
+      best_speed:
+        value: 9000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      best_waves:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      next_speed:
+        value: 6000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      tooth_frequency:
+        value: 533.333333
+        unit: Hz
+        rel_tol: 1.0e-06
+      waves:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      phase:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-06
+      faster_speed:
+        value: 9000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      slower_speed:
+        value: 6000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Y-4005-V2
+  title: Slow machine
+  kind: hand_calculation
+  source: '800 Hz, 6 teeth, 600 rpm: 14 waves.'
+  inputs:
+    frequency: 800 Hz
+    teeth: '6'
+    highest_speed: 600 rpm
+  expect:
+    warnings:
+    - many_waves
+    results:
+      best_speed:
+        value: 571.428571
+        unit: rpm
+        rel_tol: 1.0e-06
+      best_waves:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      next_speed:
+        value: 533.333333
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Y-4005-B1
+  title: Present speed is stable
+  kind: boundary
+  source: One wave per tooth, at the limit of the spindle.
+  inputs:
+    frequency: 500 Hz
+    teeth: '2'
+    highest_speed: 15000 rpm
+    present_speed: 15000 rpm
+  expect:
+    no_warnings: true
+    results:
+      best_speed:
+        value: 15000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      best_waves:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      phase:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-06
+      slower_speed:
+        value: 15000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Y-4005-R1
+  title: No teeth
+  kind: reject
+  source: Zero.
+  inputs:
+    frequency: 500 Hz
+    teeth: '0'
+    highest_speed: 15000 rpm
+  expect_error: out_of_scope

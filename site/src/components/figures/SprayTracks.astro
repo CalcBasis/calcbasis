@@ -1,0 +1,14 @@
+---
+/** A gun sprays overlapping tracks. Slots: mf (feed), v (speed), a (step), s1 (one pass), s (thickness). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 235" role="img" aria-label="A gun moves over the surface in parallel tracks. Several passes build the coating.">
+  <Defs />
+  <rect x="30" y="180" width="400" height="44" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><rect x="30" y="166" width="400" height="14" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="30" y="152" width="400" height="14" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="30" y="138" width="400" height="14" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><path d="M206 30 H254 V66 H242 V78 H218 V66 H206 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M218 80 L190 136 H270 L242 80 Z" fill="#f3b69b" opacity="0.7" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="130" y1="44" x2="202" y2="44" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="268" y1="54" x2="330" y2="54" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M320 134 V104 M380 134 V104" /><line x1="322" y1="110" x2="378" y2="110" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="60" y1="139" x2="60" y2="179" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.mf} x={166} y={36} anchor="middle" /><Sym s={l.v} x={300} y={46} anchor="middle" /><Sym s={l.a} x={350} y={102} anchor="middle" /><Sym s={l.s} x={70} y={163} /><Sym s={l.s1} x={444} y={178} anchor="end" /></g>
+  <g class="note"><text x="230" y="208" text-anchor="middle">part</text></g>
+</svg>

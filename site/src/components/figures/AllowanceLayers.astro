@@ -1,0 +1,14 @@
+---
+/** Layers of stock on a shaft from the blank to the finished size. Slots: Lb (blank), L1 (before the last cut), L0 (finished). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 224" role="img" aria-label="Each operation takes one layer off the blank until the finished size is left.">
+  <Defs />
+  <rect x="60" y="30" width="300" height="180" fill="#f3c9b5" stroke="#14232b" stroke-width="2" /><rect x="60" y="56" width="300" height="128" fill="#8fbcd2" stroke="#2f6f8f" /><rect x="60" y="70" width="300" height="100" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M40 120 H440" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="110" y1="71" x2="110" y2="169" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="200" y1="57" x2="200" y2="183" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="290" y1="31" x2="290" y2="209" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.L0} x={118} y={112} /><Sym s={l.L1} x={208} y={112} /><Sym s={l.Lb} x={298} y={112} /></g>
+  <g class="note"><text x="368" y="48">roughing</text><text x="368" y="67">finishing</text><text x="368" y="100">part</text></g>
+</svg>

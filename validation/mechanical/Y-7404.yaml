@@ -1,0 +1,118 @@
+calculation: mechanical/Y-7404
+cases:
+- id: Y-7404-V1
+  title: Nozzle at 60 mm/s
+  kind: cross_check
+  source: The width of the bead is integrated over its height.
+  inputs:
+    bead_width: 0.45 mm
+    layer_height: 0.2 mm
+    print_speed: 60 mm/s
+    filament_diameter: 1.75 mm
+    shell_volume: 20 cm**3
+    density: 1.24 g/cm**3
+  expect:
+    no_warnings: true
+    results:
+      bead_area:
+        value: 0.0814159265
+        unit: mm**2
+        rel_tol: 1.0e-06
+      flow:
+        value: 4.88495559
+        unit: mm**3/s
+        rel_tol: 1.0e-06
+      filament_feed:
+        value: 2.03092853
+        unit: mm/s
+        rel_tol: 1.0e-06
+      print_time:
+        value: 1.13727862
+        unit: hour
+        rel_tol: 1.0e-06
+      filament_length:
+        value: 8.31503376
+        unit: m
+        rel_tol: 1.0e-06
+      mass:
+        value: 24.8
+        unit: g
+        rel_tol: 1.0e-06
+- id: Y-7404-V2
+  title: Hot end limits
+  kind: hand_calculation
+  source: 4 mm³/s and a part with 15 % infill in 40 cm³, 20 % travel.
+  inputs:
+    bead_width: 0.45 mm
+    layer_height: 0.2 mm
+    print_speed: 60 mm/s
+    filament_diameter: 1.75 mm
+    shell_volume: 20 cm**3
+    density: 1.24 g/cm**3
+    largest_flow: 4 mm**3/s
+    inner_volume: 40 cm**3
+    infill: 15 percent
+    travel_share: 20 percent
+  expect:
+    warnings:
+    - hot_end_too_slow
+    results:
+      flow:
+        value: 4.0
+        unit: mm**3/s
+        rel_tol: 1.0e-06
+      speed_limit:
+        value: 49.1304364
+        unit: mm/s
+        rel_tol: 1.0e-06
+      print_time:
+        value: 2.16666667
+        unit: hour
+        rel_tol: 1.0e-06
+      mass:
+        value: 32.24
+        unit: g
+        rel_tol: 1.0e-06
+- id: Y-7404-B1
+  title: Bead as high as wide
+  kind: boundary
+  source: A round thread.
+  inputs:
+    bead_width: 0.4 mm
+    layer_height: 0.4 mm
+    print_speed: 60 mm/s
+    filament_diameter: 1.75 mm
+    shell_volume: 20 cm**3
+    density: 1.24 g/cm**3
+  expect:
+    no_warnings: true
+    results:
+      bead_area:
+        value: 0.125663706
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: Y-7404-R1
+  title: Bead higher than wide
+  kind: reject
+  source: 0.5 on 0.45 mm.
+  inputs:
+    bead_width: 0.45 mm
+    layer_height: 0.5 mm
+    print_speed: 60 mm/s
+    filament_diameter: 1.75 mm
+    shell_volume: 20 cm**3
+    density: 1.24 g/cm**3
+  expect_error: out_of_scope
+- id: Y-7404-R2
+  title: More than full
+  kind: reject
+  source: 120 % infill.
+  inputs:
+    bead_width: 0.45 mm
+    layer_height: 0.2 mm
+    print_speed: 60 mm/s
+    filament_diameter: 1.75 mm
+    shell_volume: 20 cm**3
+    density: 1.24 g/cm**3
+    infill: 120 percent
+  expect_error: out_of_scope

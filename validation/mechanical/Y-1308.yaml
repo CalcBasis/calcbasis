@@ -1,0 +1,192 @@
+calculation: mechanical/Y-1308
+cases:
+- id: Y-1308-V1
+  title: Three speeds
+  kind: hand_calculation
+  source: 'C = 400, n = 0.25: lives of 16, 6.55 and 50.6 min.'
+  inputs:
+    stages:
+    - cutting_speed: 200 m/min
+      cutting_time: 2 min
+    - cutting_speed: 250 m/min
+      cutting_time: 1 min
+    - cutting_speed: 150 m/min
+      cutting_time: 3 min
+    taylor_exponent: '0.25'
+    taylor_constant: 400 m/min
+  expect:
+    no_warnings: true
+    results:
+      wear_per_part:
+        value: 33.6914062
+        unit: percent
+        rel_tol: 1.0e-06
+      parts_per_edge:
+        value: 2.96811594
+        unit: '1'
+        rel_tol: 1.0e-06
+      whole_parts:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_speed:
+        value: 194.716145
+        unit: m/min
+        rel_tol: 1.0e-06
+      worst_stage:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      worst_share:
+        value: 45.2898551
+        unit: percent
+        rel_tol: 1.0e-06
+      total_time:
+        value: 6.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-1308-V2
+  title: Facing at constant spindle speed
+  kind: cross_check
+  source: Speed falls evenly from 300 to 100 m/min in 40 steps; within 0.1 % of the integral.
+  inputs:
+    stages:
+    - cutting_speed: 297.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 292.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 287.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 282.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 277.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 272.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 267.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 262.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 257.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 252.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 247.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 242.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 237.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 232.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 227.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 222.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 217.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 212.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 207.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 202.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 197.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 192.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 187.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 182.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 177.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 172.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 167.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 162.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 157.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 152.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 147.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 142.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 137.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 132.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 127.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 122.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 117.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 112.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 107.5 m/min
+      cutting_time: 0.25 min
+    - cutting_speed: 102.5 m/min
+      cutting_time: 0.25 min
+    taylor_exponent: '0.25'
+    taylor_constant: 400 m/min
+    usable_share: 80 percent
+  expect:
+    warnings:
+    - edge_does_not_last
+    results:
+      wear_per_part:
+        value: 94.53125
+        unit: percent
+        rel_tol: 0.001
+      parts_per_edge:
+        value: 0.846280992
+        unit: '1'
+        rel_tol: 0.001
+      worst_stage:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1308-B1
+  title: One minute at the constant
+  kind: boundary
+  source: The edge lasts exactly one part.
+  inputs:
+    stages:
+    - cutting_speed: 300 m/min
+      cutting_time: 1 min
+    taylor_exponent: '0.3'
+    taylor_constant: 300 m/min
+  expect:
+    no_warnings: true
+    results:
+      wear_per_part:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      parts_per_edge:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      whole_parts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_speed:
+        value: 300.0
+        unit: m/min
+        rel_tol: 1.0e-06
+- id: Y-1308-R1
+  title: No time in the cut
+  kind: reject
+  source: All times zero.
+  inputs:
+    stages:
+    - cutting_speed: 300 m/min
+      cutting_time: 0 min
+    taylor_exponent: '0.3'
+    taylor_constant: 300 m/min
+  expect_error: out_of_scope

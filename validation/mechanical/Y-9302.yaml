@@ -1,0 +1,117 @@
+calculation: mechanical/Y-9302
+cases:
+- id: Y-9302-V1
+  title: Thirty wafers of 50 chips
+  kind: published
+  source: Mean of the 30 shares printed by the handbook, limits by its formula.
+  inputs:
+    sample_size: 50
+    defectives: 347
+    samples: 30
+    found: 24
+  expect:
+    warnings:
+    - out_of_control
+    results:
+      centre:
+        value: 23.1333333
+        unit: percent
+        rel_tol: 1.0e-06
+      upper_share:
+        value: 41.0239119
+        unit: percent
+        rel_tol: 1.0e-06
+      lower_share:
+        value: 5.24275481
+        unit: percent
+        rel_tol: 1.0e-06
+      signal:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9302-V2
+  title: Known share of 4 %
+  kind: hand_calculation
+  source: 'n = 400: 16 ± 3·3.919.'
+  inputs:
+    sample_size: 400
+    mean_share: 4 percent
+    found: 10
+  expect:
+    no_warnings: true
+    results:
+      centre_number:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_number:
+        value: 27.7575508
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_number:
+        value: 4.24244923
+        unit: '1'
+        rel_tol: 1.0e-06
+      signal:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      size_for_lower_limit:
+        value: 216.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9302-B1
+  title: Sample size at which the lower limit starts
+  kind: boundary
+  source: n = 9·0.9/0.1 = 81.
+  inputs:
+    sample_size: 81
+    mean_share: 10 percent
+  expect:
+    no_warnings: true
+    results:
+      lower_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-06
+      upper_share:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-9302-V3
+  title: Rare defects
+  kind: hand_calculation
+  source: '1 % of 100: no lower limit.'
+  inputs:
+    sample_size: 100
+    mean_share: 1 percent
+  expect:
+    warnings:
+    - few_defectives
+    results:
+      lower_number:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      upper_number:
+        value: 3.98496231
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9302-R1
+  title: No defectives at all
+  kind: reject
+  source: The limits collapse.
+  inputs:
+    sample_size: 50
+    defectives: 0
+    samples: 20
+  expect_error: out_of_scope
+- id: Y-9302-R2
+  title: More bad than all
+  kind: reject
+  source: 60 of 50.
+  inputs:
+    sample_size: 50
+    mean_share: 10 percent
+    found: 60
+  expect_error: out_of_scope

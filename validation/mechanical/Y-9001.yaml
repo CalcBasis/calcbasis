@@ -1,0 +1,89 @@
+calculation: mechanical/Y-9001
+cases:
+- id: Y-9001-V1
+  title: Turned part
+  kind: hand_calculation
+  source: '4 + 2 min and 1 min of change per 20 min of cutting: 6.2 min; 10 % allowance; 60 min setup on 50 parts.'
+  inputs:
+    cutting_time: 4 min
+    idle_time: 2 min
+    tool_change_time: 1 min
+    tool_life: 20 min
+    allowance: 10 percent
+    setup_time: 60 min
+    batch_size: 50
+    shift_time: 480 min
+  expect:
+    no_warnings: true
+    results:
+      piece_time:
+        value: 6.82
+        unit: min
+        rel_tol: 1.0e-06
+      change_time:
+        value: 0.2
+        unit: min
+        rel_tol: 1.0e-06
+      unit_time:
+        value: 8.02
+        unit: min
+        rel_tol: 1.0e-06
+      batch_time:
+        value: 401.0
+        unit: min
+        rel_tol: 1.0e-06
+      pieces_per_shift:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cutting_share:
+        value: 49.8753117
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-9001-V2
+  title: Single piece
+  kind: hand_calculation
+  source: The setup falls on one part.
+  inputs:
+    cutting_time: 30 min
+    idle_time: 15 min
+    setup_time: 45 min
+  expect:
+    no_warnings: true
+    results:
+      unit_time:
+        value: 90.0
+        unit: min
+        rel_tol: 1.0e-06
+      batch_time:
+        value: 90.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-9001-B1
+  title: Only cutting
+  kind: boundary
+  source: 'No handling: 100 % cutting.'
+  inputs:
+    cutting_time: 5 min
+    idle_time: 0 min
+    shift_time: 50 min
+  expect:
+    no_warnings: true
+    results:
+      cutting_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      pieces_per_shift:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9001-R1
+  title: Tool change without tool life
+  kind: reject
+  source: The number of changes is unknown.
+  inputs:
+    cutting_time: 5 min
+    idle_time: 1 min
+    tool_change_time: 1 min
+  expect_error: missing_input

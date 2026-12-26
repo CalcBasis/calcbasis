@@ -1,0 +1,223 @@
+calculation: mechanical/J-9001
+cases:
+- id: J-9001-V1
+  title: Beam 200 x 400, one hour, three sides
+  kind: hand_calculation
+  source: 'd_ef = 1.2 · 38 = 45.6 mm: 108.8 x 354.4 mm are left.'
+  inputs:
+    time: 1 h
+    width: 200 mm
+    depth: 400 mm
+    exposure: three
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 45.6
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 108.8
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 354.4
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_area:
+        value: 38558.72
+        unit: mm**2
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 2277535.06
+        unit: mm**3
+        rel_tol: 1.0e-06
+      residual_inertia:
+        value: 403579213.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 0.481984
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9001-column
+  title: Column on four sides, half an hour
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 10.1.4
+  inputs:
+    time: 0.5 h
+    width: 200 mm
+    depth: 200 mm
+    exposure: four
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 25.9553839
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 148.089232
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 148.089232
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_area:
+        value: 21930.4207
+        unit: mm**2
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 541276.528
+        unit: mm**3
+        rel_tol: 1.0e-06
+      residual_inertia:
+        value: 40078612.7
+        unit: mm**4
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 0.548260518
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9001-two-hours
+  title: Two hours, the longest time
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 10.1.4
+  inputs:
+    time: 2 h
+    width: 300 mm
+    depth: 600 mm
+    exposure: corner
+    charring_rate: 40 mm/h
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 84.329325
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 215.670675
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 515.670675
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_area:
+        value: 111215.043
+        unit: mm**2
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 9558389.35
+        unit: mm**3
+        rel_tol: 1.0e-06
+      residual_inertia:
+        value: 2464490540.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 0.617861348
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9001-slab
+  title: Slab from below, 45 minutes
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 10.1.4
+  inputs:
+    time: 0.75 h
+    width: 1000 mm
+    depth: 160 mm
+    exposure: bottom
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 36.09023
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 123.90977
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_area:
+        value: 123909.77
+        unit: mm**2
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 2558938.52
+        unit: mm**3
+        rel_tol: 1.0e-06
+      residual_inertia:
+        value: 158538742.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 0.774436062
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9001-deck
+  title: Planks with square edges
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 10.1.4
+  inputs:
+    time: 0.5 h
+    width: 140 mm
+    depth: 90 mm
+    exposure: deck
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 25.9553839
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 122.696411
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 64.0446161
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_area:
+        value: 7858.04453
+        unit: mm**2
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 83877.5742
+        unit: mm**3
+        rel_tol: 1.0e-06
+      residual_inertia:
+        value: 2685953.52
+        unit: mm**4
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 0.623654328
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9001-gone
+  title: Nothing is left
+  kind: reject
+  source: 90 - 2 · 45.6 is negative.
+  inputs:
+    time: 1 h
+    width: 90 mm
+    depth: 300 mm
+    exposure: three
+  expect_error: out_of_scope
+- id: J-9001-too-long
+  title: Three hours
+  kind: reject
+  source: 10.1.1 stops at 2 h.
+  inputs:
+    time: 3 h
+    width: 500 mm
+    depth: 900 mm
+    exposure: three
+  expect_error: out_of_scope

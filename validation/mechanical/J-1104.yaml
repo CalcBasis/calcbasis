@@ -1,0 +1,124 @@
+calculation: mechanical/J-1104
+cases:
+- id: J-1104-V1
+  title: Clay bricks in M5
+  kind: hand_calculation
+  source: 'Tables: 0.10 and 0.40 MPa.'
+  inputs:
+    unit_material: clay
+    mortar: general
+    mortar_strength: 5 MPa
+  expect:
+    no_warnings: true
+    results:
+      strength_bed:
+        value: 0.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_across:
+        value: 0.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      orthogonal_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1104-V2
+  title: Aerated concrete, by the equations
+  kind: hand_calculation
+  source: 0.035·4 and 0.025·4.
+  inputs:
+    unit_material: aerated_concrete
+    mortar: thin_layer
+    unit_strength: 4 MPa
+    perpend_joints: unfilled
+  expect:
+    no_warnings: true
+    results:
+      strength_bed:
+        value: 0.14
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_across:
+        value: 0.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      orthogonal_ratio:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1104-V3
+  title: Light aerated concrete, by the tables
+  kind: hand_calculation
+  source: '350 kg/m³: 0.15 and 0.20 MPa.'
+  inputs:
+    unit_material: aerated_concrete
+    mortar: thin_layer
+    unit_density: 350 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      strength_bed:
+        value: 0.15
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_across:
+        value: 0.2
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1104-V4
+  title: Weak units
+  kind: hand_calculation
+  source: The units bend at 0.3 MPa, below the 0.40 MPa of the table.
+  inputs:
+    unit_material: aggregate_concrete
+    mortar: general
+    mortar_strength: 10 MPa
+    unit_flexural_strength: 0.3 MPa
+  expect:
+    no_warnings: true
+    results:
+      strength_across:
+        value: 0.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      orthogonal_ratio:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1104-B1
+  title: Mortar just below 5 MPa
+  kind: boundary
+  source: 'The lower column: 0.05 and 0.20 MPa.'
+  inputs:
+    unit_material: calcium_silicate
+    mortar: general
+    mortar_strength: 4.9 MPa
+  expect:
+    no_warnings: true
+    results:
+      strength_bed:
+        value: 0.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_across:
+        value: 0.2
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1104-R1
+  title: Combination not used
+  kind: reject
+  source: Natural stone in lightweight mortar.
+  inputs:
+    unit_material: natural_stone
+    mortar: lightweight
+  expect_error: out_of_scope
+- id: J-1104-R2
+  title: Density missing
+  kind: reject
+  source: Aerated concrete needs its density.
+  inputs:
+    unit_material: aerated_concrete
+    mortar: general
+    mortar_strength: 5 MPa
+  expect_error: missing_input

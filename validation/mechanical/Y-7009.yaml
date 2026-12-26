@@ -1,0 +1,114 @@
+calculation: mechanical/Y-7009
+cases:
+- id: Y-7009-V1
+  title: Flat casting
+  kind: hand_calculation
+  source: 'The lift is the weight of 0.15 m² times 0.2 m of metal, 210 kg, times 1.4: 294 kg; with 1.5 it is 441
+    kg, less the cope.'
+  inputs:
+    projected_area: 1500 cm**2
+    head: 200 mm
+    metal_density: 7000 kg/m**3
+    impact_factor: 1.4
+    cope_mass: 80 kg
+    safety: 1.5
+    clamps: 4
+  expect:
+    no_warnings: true
+    results:
+      lift:
+        value: 2.8831551
+        unit: kN
+        rel_tol: 1.0e-06
+      holding_force:
+        value: 4.32473265
+        unit: kN
+        rel_tol: 1.0e-06
+      weight_mass:
+        value: 361.0
+        unit: kg
+        rel_tol: 1.0e-06
+      clamp_force:
+        value: 0.885050162
+        unit: kN
+        rel_tol: 1.0e-06
+      pressure:
+        value: 13.72931
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Y-7009-V2
+  title: With a core
+  kind: hand_calculation
+  source: 0.5 kN more.
+  inputs:
+    projected_area: 1500 cm**2
+    head: 200 mm
+    metal_density: 7000 kg/m**3
+    impact_factor: 1.4
+    cope_mass: 80 kg
+    safety: 1.5
+    core_buoyancy: 0.5 kN
+  expect:
+    no_warnings: true
+    results:
+      lift:
+        value: 3.3831551
+        unit: kN
+        rel_tol: 1.0e-06
+      weight_mass:
+        value: 437.478716
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Y-7009-B1
+  title: Factors of 1 and no cope
+  kind: boundary
+  source: The weight is that of the metal displaced.
+  inputs:
+    projected_area: 1500 cm**2
+    head: 200 mm
+    metal_density: 7000 kg/m**3
+    impact_factor: 1
+    cope_mass: 0 kg
+    safety: 1
+  expect:
+    no_warnings: true
+    results:
+      weight_mass:
+        value: 210.0
+        unit: kg
+        rel_tol: 1.0e-06
+      closing_force:
+        value: 2.0593965
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-7009-V3
+  title: Heavy cope
+  kind: hand_calculation
+  source: 500 kg are more than 441 kg.
+  inputs:
+    projected_area: 1500 cm**2
+    head: 200 mm
+    metal_density: 7000 kg/m**3
+    impact_factor: 1.4
+    cope_mass: 500 kg
+    safety: 1.5
+  expect:
+    warnings:
+    - cope_is_enough
+    results:
+      weight_mass:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-06
+- id: Y-7009-R1
+  title: Safety below 1
+  kind: reject
+  source: 0.8.
+  inputs:
+    projected_area: 1500 cm**2
+    head: 200 mm
+    metal_density: 7000 kg/m**3
+    impact_factor: 1.4
+    cope_mass: 80 kg
+    safety: 0.8
+  expect_error: out_of_scope

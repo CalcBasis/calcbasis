@@ -1,0 +1,124 @@
+calculation: mechanical/Y-1006
+cases:
+- id: Y-1006-V1
+  title: Bore of 60 mm with a 20 mm tool
+  kind: hand_calculation
+  source: 'Centre on 20 of 30 mm radius: two thirds of the feed.'
+  inputs:
+    side: inside
+    wall_radius: 30 mm
+    tool_diameter: 20 mm
+    edge_feed: 600 mm/min
+  expect:
+    no_warnings: true
+    results:
+      centre_feed:
+        value: 400.0
+        unit: mm/min
+        rel_tol: 1.0e-06
+      feed_ratio:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      path_radius:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      path_length:
+        value: 125.663706
+        unit: mm
+        rel_tol: 1.0e-06
+      time:
+        value: 18.8495559
+        unit: s
+        rel_tol: 1.0e-06
+      helix_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-06
+- id: Y-1006-V2
+  title: Boss, quarter turn
+  kind: hand_calculation
+  source: '40 mm radius with a 16 mm tool: 48 mm.'
+  inputs:
+    side: outside
+    wall_radius: 40 mm
+    tool_diameter: 16 mm
+    edge_feed: 500 mm/min
+    arc_angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      centre_feed:
+        value: 600.0
+        unit: mm/min
+        rel_tol: 1.0e-06
+      path_length:
+        value: 75.3982237
+        unit: mm
+        rel_tol: 1.0e-06
+      time:
+        value: 7.53982237
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-1006-V3
+  title: Three turns of a helix
+  kind: cross_check
+  source: 'Length of the curve integrated numerically: 12 mm radius, 3 mm pitch.'
+  inputs:
+    side: inside
+    wall_radius: 20 mm
+    tool_diameter: 16 mm
+    edge_feed: 300 mm/min
+    arc_angle: 1080 deg
+    pitch: 3 mm
+  expect:
+    no_warnings: true
+    results:
+      path_length:
+        value: 226.37365
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_feed:
+        value: 180.0
+        unit: mm/min
+        rel_tol: 1.0e-06
+      time:
+        value: 75.4578832
+        unit: s
+        rel_tol: 1.0e-06
+      helix_angle:
+        value: 2.27852473
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-1006-B1
+  title: Tool nearly as large as the bore
+  kind: boundary
+  source: '9.9 of 10 mm radius: a hundredth of the feed.'
+  inputs:
+    side: inside
+    wall_radius: 10 mm
+    tool_diameter: 19.8 mm
+    edge_feed: 100 mm/min
+  expect:
+    warnings:
+    - large_contact
+    results:
+      centre_feed:
+        value: 1.0
+        unit: mm/min
+        rel_tol: 1.0e-06
+      feed_ratio:
+        value: 0.01
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1006-R1
+  title: Tool as large as the bore
+  kind: reject
+  source: No room for the centre.
+  inputs:
+    side: inside
+    wall_radius: 10 mm
+    tool_diameter: 20 mm
+    edge_feed: 100 mm/min
+  expect_error: out_of_scope

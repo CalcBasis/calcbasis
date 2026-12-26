@@ -1,0 +1,94 @@
+calculation: mechanical/Y-8203
+cases:
+- id: Y-8203-V1
+  title: 30 min at 1.5 A/dm²
+  kind: hand_calculation
+  source: Moles of oxide and of metal in SI units.
+  inputs:
+    current_density: 1.5 A/dm**2
+    coating_density: 2.6 g/cm**3
+    oxide_share: 70 percent
+    time: 30 min
+  expect:
+    no_warnings: true
+    results:
+      layer_thickness:
+        value: 12.8028229
+        unit: um
+        rel_tol: 1.0e-06
+      metal_loss:
+        value: 9.32093318
+        unit: um
+        rel_tol: 1.0e-06
+      surface_growth:
+        value: 3.48188968
+        unit: um
+        rel_tol: 1.0e-06
+      growth_rate:
+        value: 0.426760762
+        unit: um/min
+        rel_tol: 1.0e-06
+- id: Y-8203-V2
+  title: 50 µm hard coat
+  kind: hand_calculation
+  source: Time from the growth at 3 A/dm².
+  inputs:
+    current_density: 3 A/dm**2
+    coating_density: 2.8 g/cm**3
+    oxide_share: 85 percent
+    thickness: 50 um
+  expect:
+    no_warnings: true
+    results:
+      anodizing_time:
+        value: 51.95404
+        unit: min
+        rel_tol: 1.0e-06
+      inward_share:
+        value: 64.568018
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-8203-B1
+  title: All charge makes dense oxide
+  kind: boundary
+  source: 'Volume ratio of oxide to metal: 101.96/3.95 over 2·26.98/2.7.'
+  inputs:
+    current_density: 1 A/dm**2
+    coating_density: 3.95 g/cm**3
+    oxide_share: 100 percent
+    time: 10 min
+  expect:
+    no_warnings: true
+    results:
+      inward_share:
+        value: 77.4239716
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-8203-V3
+  title: Warm bath that dissolves half
+  kind: hand_calculation
+  source: The part gets smaller.
+  inputs:
+    current_density: 1.5 A/dm**2
+    coating_density: 2.6 g/cm**3
+    oxide_share: 40 percent
+    time: 30 min
+  expect:
+    warnings:
+    - part_shrinks
+    results:
+      surface_growth:
+        value: -2.0050344
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-8203-R1
+  title: Thickness and time
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    current_density: 1.5 A/dm**2
+    coating_density: 2.6 g/cm**3
+    oxide_share: 70 percent
+    time: 30 min
+    thickness: 10 um
+  expect_error: invalid_value

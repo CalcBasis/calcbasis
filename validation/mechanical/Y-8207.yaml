@@ -1,0 +1,94 @@
+calculation: mechanical/Y-8207
+cases:
+- id: Y-8207-V1
+  title: 200 µm on 10 dm²
+  kind: hand_calculation
+  source: '20 g/min on 0.25 m²/min at 8 g/cm³: 10 µm per pass.'
+  inputs:
+    feed_rate: 40 g/min
+    deposition_efficiency: 50 percent
+    coating_density: 8 g/cm**3
+    gun_speed: 50 m/min
+    step: 5 mm
+    coating_thickness: 200 um
+    area: 10 dm**2
+    off_part: 20 percent
+  expect:
+    no_warnings: true
+    results:
+      pass_thickness:
+        value: 10.0
+        unit: um
+        rel_tol: 1.0e-06
+      passes:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spray_time:
+        value: 10.0
+        unit: min
+        rel_tol: 1.0e-06
+      powder_mass:
+        value: 400.0
+        unit: g
+        rel_tol: 1.0e-06
+      target_efficiency:
+        value: 40.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-8207-V2
+  title: Passes rounded up
+  kind: hand_calculation
+  source: 205 µm need 21 passes.
+  inputs:
+    feed_rate: 40 g/min
+    deposition_efficiency: 50 percent
+    coating_density: 8 g/cm**3
+    gun_speed: 50 m/min
+    step: 5 mm
+    coating_thickness: 205 um
+  expect:
+    no_warnings: true
+    results:
+      passes:
+        value: 21.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_thickness:
+        value: 210.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-8207-B1
+  title: Less than one pass
+  kind: boundary
+  source: One pass is the least.
+  inputs:
+    feed_rate: 40 g/min
+    deposition_efficiency: 50 percent
+    coating_density: 8 g/cm**3
+    gun_speed: 50 m/min
+    step: 5 mm
+    coating_thickness: 1 um
+  expect:
+    no_warnings: true
+    results:
+      passes:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_thickness:
+        value: 10.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-8207-R1
+  title: Hardly any powder
+  kind: reject
+  source: 1 mg/min.
+  inputs:
+    feed_rate: 0.00001 g/min
+    deposition_efficiency: 50 percent
+    coating_density: 8 g/cm**3
+    gun_speed: 50 m/min
+    step: 5 mm
+    coating_thickness: 200 um
+  expect_error: out_of_scope

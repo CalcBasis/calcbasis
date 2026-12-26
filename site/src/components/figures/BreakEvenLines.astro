@@ -1,0 +1,13 @@
+---
+/** Total cost of two processes over the number of parts. Slots: F1, F2 (fixed), Ne (break-even), N (planned). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 246" role="img" aria-label="The process with the higher fixed cost wins above the number of parts where the lines cross.">
+  <Defs />
+  <path d="M50 24 V220 H435" fill="none" stroke="#14232b" stroke-width="2" /><path d="M50 130 L430 80" fill="none" stroke="#2f6f8f" stroke-width="2.5" /><path d="M50 200 L430 34" fill="none" stroke="#b93a0a" stroke-width="2.5" /><path d="M279 100 V220" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><circle cx="279" cy="100" r="4" fill="#14232b" />
+  <g class="sym"><Sym s={l.F1} x={42} y={134} anchor="end" /><Sym s={l.F2} x={42} y={204} anchor="end" /><Sym s={l.Ne} x={279} y={240} anchor="middle" /></g>
+  <g class="note"><text x="430" y="238" text-anchor="end">parts</text><text x="58" y="34">total cost</text><text x="400" y="102" text-anchor="middle">first</text><text x="356" y="46" text-anchor="end">second</text></g>
+</svg>

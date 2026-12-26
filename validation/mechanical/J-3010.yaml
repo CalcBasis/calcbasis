@@ -1,0 +1,130 @@
+calculation: mechanical/J-3010
+cases:
+- id: J-3010-V1
+  title: Balcony beam of 240 by 300 mm in a straight wall
+  kind: hand_calculation
+  source: R = 5 + 12·1.5 = 23 kN; A_l = 1.2·240·300 = 86400 mm².
+  inputs:
+    projection: 1.5 m
+    embedment: 2 m
+    beam_depth: 300 mm
+    line_load: 12 kN/m
+    tip_load: 5 kN
+    beam_width: 240 mm
+    strength: 1.5 MPa
+    wall_shape: straight
+  expect:
+    no_warnings: true
+    results:
+      bearing_force:
+        value: 46.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 113.4
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.405643739
+        unit: '1'
+        rel_tol: 1.0e-06
+      maximum_moment:
+        value: 23.07
+        unit: kN*m
+        rel_tol: 1.0e-06
+      maximum_shear:
+        value: 23.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3010-V2
+  title: Cross wall at the face, weak masonry
+  kind: hand_calculation
+  source: 1.5 in place of 1.25.
+  inputs:
+    projection: 2 m
+    embedment: 3 m
+    beam_depth: 350 mm
+    line_load: 20 kN/m
+    tip_load: 10 kN
+    beam_width: 240 mm
+    strength: 0.9 MPa
+    wall_shape: tee
+  expect:
+    warnings:
+    - overloaded
+    results:
+      bearing_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 95.256
+        unit: kN
+        rel_tol: 1.0e-06
+      maximum_moment:
+        value: 65.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.04980264
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3010-B1
+  title: Short tail
+  kind: boundary
+  source: 'Below 2.2·h_b: x_0 = 0.13·600 = 78 mm.'
+  inputs:
+    projection: 0.5 m
+    embedment: 0.6 m
+    beam_depth: 300 mm
+    line_load: 10 kN/m
+    beam_width: 240 mm
+    strength: 1.5 MPa
+    wall_shape: straight
+  expect:
+    no_warnings: true
+    results:
+      tipping_distance:
+        value: 78.0
+        unit: mm
+        rel_tol: 1.0e-06
+      maximum_moment:
+        value: 1.64
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-3010-B2
+  title: Limit 0.13·l_1 for a deep beam
+  kind: boundary
+  source: 2.2·400 = 880 mm; 0.3·400 = 120 mm is cut to 0.13·900 = 117 mm.
+  inputs:
+    projection: 0.5 m
+    embedment: 0.9 m
+    beam_depth: 400 mm
+    line_load: 10 kN/m
+    beam_width: 240 mm
+    strength: 1.5 MPa
+    wall_shape: straight
+  expect:
+    no_warnings: true
+    results:
+      tipping_distance:
+        value: 117.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3010-R1
+  title: No width
+  kind: reject
+  source: A beam without width.
+  inputs:
+    projection: 0.5 m
+    embedment: 0.9 m
+    beam_depth: 400 mm
+    line_load: 10 kN/m
+    beam_width: 0 mm
+    strength: 1.5 MPa
+    wall_shape: straight
+  expect_error: out_of_scope

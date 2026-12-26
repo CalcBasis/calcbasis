@@ -1,0 +1,279 @@
+calculation: mechanical/J-8301
+cases:
+- id: J-8301-V1
+  title: Three layers of 40 mm
+  kind: hand_calculation
+  source: EI = 10 000 · 1000 · (120³ - 40³)/12 = 1386.7 kN·m²; σ = 10 · 60 · 10 000/1.38667e12 · 1e6 = 4.33 MPa.
+  inputs:
+    layers:
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 0
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    width: 1000 mm
+    moment: 10 kN*m
+    bending_strength: 13 MPa
+    boards: 1
+    span: 4 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.324722182
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 1386.66667
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      stress:
+        value: 4.32692308
+        unit: MPa
+        rel_tol: 1.0e-06
+      board_factor:
+        value: 1.025
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 30.7955556
+        unit: kN*m
+        rel_tol: 1.0e-06
+      panel_depth:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8301-five-layers
+  title: Five layers of two grades, seven boards
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 Annex G
+  inputs:
+    layers:
+    - thickness: 35 mm
+      along: 1
+      modulus: 11000 MPa
+    - thickness: 30 mm
+      along: 0
+      modulus: 8000 MPa
+    - thickness: 35 mm
+      along: 1
+      modulus: 9000 MPa
+    - thickness: 30 mm
+      along: 0
+      modulus: 8000 MPa
+    - thickness: 35 mm
+      along: 1
+      modulus: 11000 MPa
+    width: 1000 mm
+    moment: 25 kN*m
+    bending_strength: 14 MPa
+    boards: 7
+    span: 6 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.409980696
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 3364.01042
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      stress:
+        value: 6.74418245
+        unit: MPa
+        rel_tol: 1.0e-06
+      board_factor:
+        value: 1.175
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 60.9784808
+        unit: kN*m
+        rel_tol: 1.0e-06
+      panel_depth:
+        value: 165.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8301-many-boards
+  title: 'Twelve boards: the factor stops at 1.2'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 Annex G
+  inputs:
+    layers:
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 0
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    width: 1500 mm
+    moment: 10 kN*m
+    bending_strength: 13 MPa
+    boards: 12
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.184911243
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 2080.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.88461538
+        unit: MPa
+        rel_tol: 1.0e-06
+      board_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 54.08
+        unit: kN*m
+        rel_tol: 1.0e-06
+      panel_depth:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8301-short
+  title: Span of 10 depths
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 Annex G
+  inputs:
+    layers:
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 0
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    width: 1000 mm
+    moment: 5 kN*m
+    bending_strength: 13 MPa
+    boards: 1
+    span: 1.2 m
+  expect:
+    warnings:
+    - short_span
+    results:
+      utilization:
+        value: 0.162361091
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 1386.66667
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.16346154
+        unit: MPa
+        rel_tol: 1.0e-06
+      board_factor:
+        value: 1.025
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 30.7955556
+        unit: kN*m
+        rel_tol: 1.0e-06
+      panel_depth:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8301-weak
+  title: Overstressed panel
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 Annex G
+  inputs:
+    layers:
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 0
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    width: 1000 mm
+    moment: 40 kN*m
+    bending_strength: 13 MPa
+    boards: 1
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.29888873
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 1386.66667
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      stress:
+        value: 17.3076923
+        unit: MPa
+        rel_tol: 1.0e-06
+      board_factor:
+        value: 1.025
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 30.7955556
+        unit: kN*m
+        rel_tol: 1.0e-06
+      panel_depth:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8301-lopsided
+  title: Layers that differ from face to face
+  kind: reject
+  source: Annex G is for symmetrical panels here.
+  inputs:
+    layers:
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    - thickness: 30 mm
+      along: 0
+      modulus: 10000 MPa
+    - thickness: 30 mm
+      along: 1
+      modulus: 10000 MPa
+    moment: 5 kN*m
+    bending_strength: 13 MPa
+  expect_error: out_of_scope
+- id: J-8301-turned
+  title: Outer layers across the span
+  kind: reject
+  source: The panel is turned.
+  inputs:
+    layers:
+    - thickness: 40 mm
+      along: 0
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 0
+      modulus: 10000 MPa
+    moment: 5 kN*m
+    bending_strength: 13 MPa
+  expect_error: out_of_scope

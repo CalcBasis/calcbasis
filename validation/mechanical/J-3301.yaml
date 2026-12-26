@@ -1,0 +1,90 @@
+calculation: mechanical/J-3301
+cases:
+- id: J-3301-V1
+  title: Wall of 190 mm, strip of 1 m
+  kind: hand_calculation
+  source: φ = 1/(1 + 0.001·15.79²) = 0.800; 0.8·360·565 N from the bars.
+  inputs:
+    force: 800 kN
+    width: 1000 mm
+    thickness: 190 mm
+    height: 3 m
+    strength: 5.66 MPa
+    bar_area: 565 mm**2
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 991.045055
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.800443459
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 15.7894737
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.807228688
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3301-V2
+  title: The same without ties, overloaded
+  kind: hand_calculation
+  source: The bars do not count.
+  inputs:
+    force: 900 kN
+    width: 1000 mm
+    thickness: 190 mm
+    height: 3 m
+    strength: 5.66 MPa
+    bar_area: 565 mm**2
+    ties: 'no'
+  expect:
+    warnings:
+    - overloaded
+    results:
+      capacity:
+        value: 860.796896
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-3301-B1
+  title: No bars
+  kind: boundary
+  source: 'Only the masonry: β = 10, φ = 1/1.1.'
+  inputs:
+    force: 1000 kN
+    width: 590 mm
+    thickness: 390 mm
+    height: 3.9 m
+    strength: 6 MPa
+    bar_area: 0 mm**2
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 1255.09091
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3301-R1
+  title: No thickness
+  kind: reject
+  source: A thickness of zero.
+  inputs:
+    force: 1000 kN
+    width: 590 mm
+    thickness: 0 mm
+    height: 3.9 m
+    strength: 6 MPa
+    bar_area: 0 mm**2
+  expect_error: out_of_scope

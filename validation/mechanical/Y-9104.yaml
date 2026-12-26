@@ -1,0 +1,125 @@
+calculation: mechanical/Y-9104
+cases:
+- id: Y-9104-V1
+  title: Blanking and four holes
+  kind: published
+  source: The solution gives 130, 24 and 8.4 hours and 1102 in all with rounded steps.
+  inputs:
+    blank_length: 10 cm
+    blank_width: 2.5 cm
+    tool_rate: 30
+    die: blank_punch
+    punches: 4
+    punch_sizes: 1
+  expect:
+    no_warnings: true
+    results:
+      die_cost:
+        value: 1102.0
+        unit: '1'
+        rel_tol: 0.008
+      set_cost:
+        value: 129.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_hours:
+        value: 23.75
+        unit: hour
+        rel_tol: 1.0e-06
+      feature_hours:
+        value: 8.4
+        unit: hour
+        rel_tol: 1.0e-06
+- id: Y-9104-V2
+  title: V die for one bend
+  kind: published
+  source: The solution gives 19 and 7.5 hours and 925 in all.
+  inputs:
+    blank_length: 10 cm
+    blank_width: 2.5 cm
+    tool_rate: 30
+    die: bend
+    bends: 1
+    bend_length: 2.5 cm
+    form_depth: 5 cm
+  expect:
+    no_warnings: true
+    results:
+      die_cost:
+        value: 925.0
+        unit: '1'
+        rel_tol: 0.015
+      base_hours:
+        value: 19.0
+        unit: hour
+        rel_tol: 0.025
+      feature_hours:
+        value: 7.5
+        unit: hour
+        rel_tol: 1.0e-06
+- id: Y-9104-V3
+  title: Prices doubled
+  kind: hand_calculation
+  source: Only the die set follows the index.
+  inputs:
+    blank_length: 10 cm
+    blank_width: 2.5 cm
+    tool_rate: 30
+    die: blank_punch
+    punches: 4
+    punch_sizes: 1
+    price_index: 2
+  expect:
+    no_warnings: true
+    results:
+      set_cost:
+        value: 258.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      die_cost:
+        value: 1222.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9104-B1
+  title: Blanking only
+  kind: boundary
+  source: No punches.
+  inputs:
+    blank_length: 10 cm
+    blank_width: 2.5 cm
+    tool_rate: 30
+    die: blank_punch
+  expect:
+    no_warnings: true
+    results:
+      feature_hours:
+        value: 0.0
+        unit: hour
+        abs_tol: 1.0e-06
+      die_cost:
+        value: 841.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9104-R1
+  title: More sizes than punches
+  kind: reject
+  source: 2 punches of 3 sizes.
+  inputs:
+    blank_length: 10 cm
+    blank_width: 2.5 cm
+    tool_rate: 30
+    die: blank_punch
+    punches: 2
+    punch_sizes: 3
+  expect_error: out_of_scope
+- id: Y-9104-R2
+  title: Bend without length
+  kind: reject
+  source: Data missing.
+  inputs:
+    blank_length: 10 cm
+    blank_width: 2.5 cm
+    tool_rate: 30
+    die: bend
+    bends: 1
+  expect_error: missing_input

@@ -1,0 +1,14 @@
+---
+/** Finished part, raw casting and pattern. Slots: L (finished), Lc (casting), Lp (pattern), z (allowance), ph (draft), h (height). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 262" role="img" aria-label="The pattern is larger than the casting and the casting larger than the finished part.">
+  <Defs />
+  <path d="M70 60 H390 L404 200 H56 Z" fill="none" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="6 4" /><rect x="88" y="72" width="284" height="116" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><rect x="112" y="92" width="236" height="96" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M70 56 V24 M390 56 V24" /><line x1="72" y1="30" x2="388" y2="30" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="114" y1="130" x2="346" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M88 192 V236 M372 192 V236" /><line x1="90" y1="230" x2="370" y2="230" marker-start="url(#ah)" marker-end="url(#ah)" />{l.z && <line x1="230" y1="73" x2="230" y2="91" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.h && <path d="M408 60 H440 M408 200 H440" />}{l.h && <line x1="430" y1="62" x2="430" y2="198" marker-start="url(#ah)" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.Lp} x={230} y={22} anchor="middle" /><Sym s={l.L} x={230} y={122} anchor="middle" /><Sym s={l.Lc} x={230} y={248} anchor="middle" /><Sym s={l.z} x={240} y={87} /><Sym s={l.h} x={422} y={134} anchor="end" /><Sym s={l.ph} x={50} y={130} anchor="end" /></g>
+  <g class="note"><text x="230" y="170" text-anchor="middle">part</text></g>
+</svg>

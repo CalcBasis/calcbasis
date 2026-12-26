@@ -1,0 +1,305 @@
+calculation: mechanical/J-3009
+cases:
+- id: J-3009-V1
+  title: Balcony beam in a wall without openings
+  kind: hand_calculation
+  source: x_0 = 0.3·300 = 90 mm; the masonry spreads 2 m past the end, less than its height of 2.8 m. Weight and
+    lever arm summed over thin strips.
+  inputs:
+    projection: 1.5 m
+    embedment: 2 m
+    beam_depth: 300 mm
+    line_load: 12 kN/m
+    tip_load: 5 kN
+    wall_weight: 5.24 kN/m**2
+    wall_height: 2.8 m
+    tail_load: 10 kN/m
+  expect:
+    no_warnings: true
+    results:
+      overturning_moment:
+        value: 23.07
+        unit: kN*m
+        rel_tol: 1.0e-06
+      resisting_moment:
+        value: 77.0431573
+        unit: kN*m
+        rel_tol: 0.0001
+      utilization:
+        value: 0.299442557
+        unit: '1'
+        rel_tol: 0.0001
+      wall_force:
+        value: 48.208
+        unit: kN
+        rel_tol: 0.0001
+      tipping_distance:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_distance:
+        value: 1.71014493
+        unit: m
+        rel_tol: 0.0001
+- id: J-3009-V2
+  title: 'Long tail: the spread ends at the floor'
+  kind: hand_calculation
+  source: The 45° line meets the floor above after 2.6 m, before the length of the tail of 3 m.
+  inputs:
+    projection: 1.5 m
+    embedment: 3 m
+    beam_depth: 300 mm
+    line_load: 12 kN/m
+    tip_load: 5 kN
+    wall_weight: 5.24 kN/m**2
+    wall_height: 2.6 m
+    tail_load: 10 kN/m
+  expect:
+    no_warnings: true
+    results:
+      overturning_moment:
+        value: 23.07
+        unit: kN*m
+        rel_tol: 1.0e-06
+      resisting_moment:
+        value: 133.455055
+        unit: kN*m
+        rel_tol: 0.0001
+      utilization:
+        value: 0.172867187
+        unit: '1'
+        rel_tol: 0.0001
+      wall_force:
+        value: 58.5832
+        unit: kN
+        rel_tol: 0.0001
+      tipping_distance:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_distance:
+        value: 2.21550388
+        unit: m
+        rel_tol: 0.0001
+- id: J-3009-V3
+  title: Door above the tail, near its end
+  kind: hand_calculation
+  source: Only 0.3 m of masonry stands between the door and the end, so nothing past the end counts.
+  inputs:
+    projection: 1.5 m
+    embedment: 2.5 m
+    beam_depth: 300 mm
+    line_load: 12 kN/m
+    tip_load: 5 kN
+    wall_weight: 5.24 kN/m**2
+    wall_height: 2.8 m
+    tail_load: 10 kN/m
+    opening_width: 0.9 m
+    opening_height: 2.1 m
+    opening_distance: 1.3 m
+  expect:
+    no_warnings: true
+    results:
+      overturning_moment:
+        value: 23.07
+        unit: kN*m
+        rel_tol: 1.0e-06
+      resisting_moment:
+        value: 44.0870592
+        unit: kN*m
+        rel_tol: 0.0001
+      utilization:
+        value: 0.523282805
+        unit: '1'
+        rel_tol: 0.0001
+      wall_force:
+        value: 26.7764
+        unit: kN
+        rel_tol: 0.0001
+      tipping_distance:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 1.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_distance:
+        value: 1.06506849
+        unit: m
+        rel_tol: 0.0001
+- id: J-3009-V4
+  title: Door with 0.5 m of masonry behind it, floors above count too
+  kind: hand_calculation
+  source: The spread past the end counts again.
+  inputs:
+    projection: 1.5 m
+    embedment: 2.4 m
+    beam_depth: 300 mm
+    line_load: 12 kN/m
+    tip_load: 5 kN
+    wall_weight: 5.24 kN/m**2
+    wall_height: 2.8 m
+    tail_load: 10 kN/m
+    opening_width: 0.9 m
+    opening_height: 2.1 m
+    opening_distance: 1 m
+    extra_load: 20 kN
+    extra_distance: 1.2 m
+  expect:
+    no_warnings: true
+    results:
+      overturning_moment:
+        value: 23.07
+        unit: kN*m
+        rel_tol: 1.0e-06
+      resisting_moment:
+        value: 111.238055
+        unit: kN*m
+        rel_tol: 0.0001
+      utilization:
+        value: 0.207393054
+        unit: '1'
+        rel_tol: 0.0001
+      wall_force:
+        value: 45.4308
+        unit: kN
+        rel_tol: 0.0001
+      tipping_distance:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_distance:
+        value: 2.07560379
+        unit: m
+        rel_tol: 0.0001
+- id: J-3009-B1
+  title: Tail of exactly 2.2 times the depth, on a post
+  kind: boundary
+  source: 0.13·660 = 85.8 mm is below 0.3·300; the post halves it. The tail is too short.
+  inputs:
+    projection: 0.8 m
+    embedment: 0.66 m
+    beam_depth: 300 mm
+    line_load: 10 kN/m
+    support: post
+    wall_weight: 5 kN/m**2
+    wall_height: 3 m
+    wall_beyond: 0 m
+  expect:
+    warnings:
+    - short_tail
+    - overloaded
+    results:
+      overturning_moment:
+        value: 3.5432
+        unit: kN*m
+        rel_tol: 1.0e-06
+      resisting_moment:
+        value: 2.273832
+        unit: kN*m
+        rel_tol: 0.0001
+      utilization:
+        value: 1.55825057
+        unit: '1'
+        rel_tol: 0.0001
+      wall_force:
+        value: 9.9
+        unit: kN
+        rel_tol: 0.0001
+      tipping_distance:
+        value: 42.9
+        unit: mm
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 0.825
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_distance:
+        value: 0.33
+        unit: m
+        rel_tol: 0.0001
+- id: J-3009-B2
+  title: No masonry on the tail
+  kind: boundary
+  source: The beam of the roof is held by the roof slab alone; the ratio has to be above 2.
+  inputs:
+    projection: 1.2 m
+    embedment: 3 m
+    beam_depth: 300 mm
+    line_load: 8 kN/m
+    wall_weight: 5 kN/m**2
+    wall_height: 0 m
+    tail_load: 12 kN/m
+  expect:
+    no_warnings: true
+    results:
+      overturning_moment:
+        value: 6.624
+        unit: kN*m
+        rel_tol: 1.0e-06
+      resisting_moment:
+        value: 40.608
+        unit: kN*m
+        rel_tol: 0.0001
+      utilization:
+        value: 0.163120567
+        unit: '1'
+        rel_tol: 0.0001
+      wall_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      tipping_distance:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3009-R1
+  title: Nothing on the tail
+  kind: reject
+  source: No wall and no floor.
+  inputs:
+    projection: 1.2 m
+    embedment: 3 m
+    beam_depth: 300 mm
+    line_load: 8 kN/m
+    wall_weight: 5 kN/m**2
+    wall_height: 0 m
+  expect_error: invalid_value
+- id: J-3009-R2
+  title: Door past the end of the beam
+  kind: reject
+  source: It belongs into wall_beyond.
+  inputs:
+    projection: 1.5 m
+    embedment: 2 m
+    beam_depth: 300 mm
+    line_load: 12 kN/m
+    tip_load: 5 kN
+    wall_weight: 5.24 kN/m**2
+    wall_height: 2.8 m
+    tail_load: 10 kN/m
+    opening_width: 0.9 m
+    opening_height: 2.1 m
+    opening_distance: 1.5 m
+  expect_error: invalid_value

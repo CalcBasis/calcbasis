@@ -1,0 +1,127 @@
+calculation: mechanical/Y-8206
+cases:
+- id: Y-8206-V1
+  title: Washers 24 x 13 x 2.5 mm
+  kind: hand_calculation
+  source: Faces 2·319.7, edges 290.6 mm².
+  inputs:
+    shape: ring
+    diameter: 24 mm
+    bore: 13 mm
+    length: 2.5 mm
+    load_mass: 100 kg
+    current_density: 0.8 A/dm**2
+  expect:
+    no_warnings: true
+    results:
+      piece_area:
+        value: 9.29911425
+        unit: cm**2
+        rel_tol: 1.0e-06
+      piece_mass:
+        value: 6.27326966
+        unit: g
+        rel_tol: 1.0e-06
+      area_per_mass:
+        value: 14.8233932
+        unit: dm**2/kg
+        rel_tol: 1.0e-06
+      load_pieces:
+        value: 15940.6506
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_area:
+        value: 1482.33932
+        unit: dm**2
+        rel_tol: 1.0e-06
+      load_current:
+        value: 1185.87145
+        unit: A
+        rel_tol: 1.0e-06
+- id: Y-8206-V2
+  title: Threaded rods
+  kind: hand_calculation
+  source: 1.5 times the plain surface of 10 x 100 mm.
+  inputs:
+    shape: rod
+    diameter: 10 mm
+    length: 100 mm
+    area_factor: 1.5
+    pieces: 200
+  expect:
+    no_warnings: true
+    results:
+      piece_area:
+        value: 49.4800843
+        unit: cm**2
+        rel_tol: 1.0e-06
+      load_area:
+        value: 98.9601686
+        unit: dm**2
+        rel_tol: 1.0e-06
+- id: Y-8206-V3
+  title: Aluminium plates
+  kind: hand_calculation
+  source: '100 x 50 x 2 mm: 106 cm² and 27 g.'
+  inputs:
+    shape: plate
+    length: 100 mm
+    width: 50 mm
+    thickness: 2 mm
+    density: 2.7 g/cm**3
+  expect:
+    no_warnings: true
+    results:
+      piece_area:
+        value: 106.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      piece_mass:
+        value: 27.0
+        unit: g
+        rel_tol: 1.0e-06
+      area_per_mass:
+        value: 39.2592593
+        unit: dm**2/kg
+        rel_tol: 1.0e-06
+- id: Y-8206-B1
+  title: One cube
+  kind: boundary
+  source: '10 mm: 6 cm² and 7.85 g.'
+  inputs:
+    shape: plate
+    length: 10 mm
+    width: 10 mm
+    thickness: 10 mm
+    pieces: 1
+  expect:
+    no_warnings: true
+    results:
+      piece_area:
+        value: 6.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      load_area:
+        value: 0.06
+        unit: dm**2
+        rel_tol: 1.0e-06
+- id: Y-8206-R1
+  title: Bore as large as the ring
+  kind: reject
+  source: No metal left.
+  inputs:
+    shape: ring
+    diameter: 10 mm
+    bore: 10 mm
+    length: 5 mm
+  expect_error: out_of_scope
+- id: Y-8206-R2
+  title: Current without a load
+  kind: reject
+  source: Neither mass nor pieces.
+  inputs:
+    shape: rod
+    diameter: 10 mm
+    length: 50 mm
+    current_density: 1 A/dm**2
+  expect_error: missing_input

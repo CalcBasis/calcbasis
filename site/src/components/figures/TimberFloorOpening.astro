@@ -1,0 +1,16 @@
+---
+/** Floor in plan with an opening. Slots: q (load), L (length), B (width), N (edge member force), lo bo (opening), ao (to the edge), co (to the end). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="A floor seen from above with a rectangular opening near one edge; an even load acts on the long edge and the edge members carry tension and compression.">
+  <Defs />
+  <rect x="80" y="60" width="290" height="130" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><rect x="150" y="126" width="70" height="34" fill="#ffffff" stroke="#14232b" stroke-width="2" /><path d="M150 126 L220 160 M150 160 L220 126" stroke="#14232b" stroke-width="1" />
+  <path d="M80 60 H370 M80 190 H370" stroke="#8a5a1f" stroke-width="6" /><rect x="66" y="54" width="12" height="142" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="372" y="54" width="12" height="142" fill="#e4e9eb" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="90" y1="28" x2="90" y2="54" marker-end="url(#ah)" /><line x1="135" y1="28" x2="135" y2="54" marker-end="url(#ah)" /><line x1="180" y1="28" x2="180" y2="54" marker-end="url(#ah)" /><line x1="225" y1="28" x2="225" y2="54" marker-end="url(#ah)" /><line x1="270" y1="28" x2="270" y2="54" marker-end="url(#ah)" /><line x1="315" y1="28" x2="315" y2="54" marker-end="url(#ah)" /><line x1="360" y1="28" x2="360" y2="54" marker-end="url(#ah)" /><path d="M90 28 H360" /><line x1="270" y1="206" x2="330" y2="206" marker-end="url(#ah)" /><line x1="250" y1="206" x2="190" y2="206" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="80" y1="234" x2="370" y2="234" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="412" y1="60" x2="412" y2="190" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="150" y1="112" x2="220" y2="112" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="236" y1="126" x2="236" y2="160" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="180" y1="160" x2="180" y2="190" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="80" y1="143" x2="150" y2="143" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M80 200 V240 M370 200 V240 M388 60 H418 M388 190 H418 M150 106 V126 M220 106 V126 M220 126 H242 M220 160 H242" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.q} x={225} y={20} anchor="middle" /><Sym s={l.L} x={225} y={254} anchor="middle" /><Sym s={l.B} x={420} y={130} /><Sym s={l.N} x={340} y={211} /><Sym s={l.lo} x={185} y={104} anchor="middle" /><Sym s={l.bo} x={244} y={148} /><Sym s={l.ao} x={188} y={180} /><Sym s={l.co} x={115} y={135} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

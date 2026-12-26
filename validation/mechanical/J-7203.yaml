@@ -1,0 +1,310 @@
+calculation: mechanical/J-7203
+cases:
+- id: J-7203-V1
+  title: Smooth nail of 4 mm in C24
+  kind: hand_calculation
+  source: 0.082·350·4^-0.3 and max(28, 22·350/400).
+  inputs:
+    diameter: 4 mm
+    wire_strength: 600 MPa
+    density: 350 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 18.9349385
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 6616.50252
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_exponent:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7203-V2
+  title: 'Swedish Wood, Design of timber structures, volume 3 (2022), Example 4.4: grooved nail of 4 mm in glulam'
+  kind: published
+  source: The book prints 21.1 MPa and 9925 N·mm.
+  inputs:
+    diameter: 4 mm
+    wire_strength: 600 MPa
+    density: 390 kg/m**3
+    nail: square
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 21.1
+        unit: MPa
+        rel_tol: 0.003
+      yield_moment:
+        value: 9925.0
+        unit: N*mm
+        rel_tol: 0.003
+- id: J-7203-V3
+  title: Predrilled
+  kind: hand_calculation
+  source: 0.082·0.96·350.
+  inputs:
+    diameter: 4 mm
+    wire_strength: 600 MPa
+    density: 350 kg/m**3
+    predrilled: 'yes'
+    nails_in_row: 5
+    spacing: 16 mm
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 27.552
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 6616.50252
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 2.23606798
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_exponent:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7203-V4
+  title: Row of six nails at 10 diameters
+  kind: hand_calculation
+  source: 6^0.85.
+  inputs:
+    diameter: 4 mm
+    wire_strength: 600 MPa
+    density: 350 kg/m**3
+    nails_in_row: 6
+    spacing: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 18.9349385
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 6616.50252
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 4.58594205
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_exponent:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7203-V5
+  title: Row at 8.5 diameters
+  kind: hand_calculation
+  source: Halfway between 0.7 and 0.85.
+  inputs:
+    diameter: 4 mm
+    wire_strength: 600 MPa
+    density: 350 kg/m**3
+    nails_in_row: 6
+    spacing: 34 mm
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 18.9349385
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 6616.50252
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 4.00928768
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_exponent:
+        value: 0.775
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7203-V6
+  title: Plywood
+  kind: hand_calculation
+  source: 0.11·600·3^-0.3.
+  inputs:
+    diameter: 3 mm
+    wire_strength: 600 MPa
+    density: 600 kg/m**3
+    member: plywood
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 47.4687242
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 3131.75491
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_exponent:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-7203-V7
+  title: OSB of 11 mm
+  kind: hand_calculation
+  source: 65·3^-0.7·11^0.1.
+  inputs:
+    diameter: 3 mm
+    wire_strength: 600 MPa
+    member: particleboard
+    board_thickness: 11 mm
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 38.2884466
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 3131.75491
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_exponent:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-7203-V8
+  title: Hardboard of 6 mm
+  kind: hand_calculation
+  source: 30·3^-0.3·6^0.6.
+  inputs:
+    diameter: 3 mm
+    wire_strength: 600 MPa
+    member: hardboard
+    board_thickness: 6 mm
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 63.223077
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 3131.75491
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_exponent:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-7203-B1
+  title: Thick nail without a hole
+  kind: boundary
+  source: Above 6 mm; t_min = (13·7 - 30)·350/400 = 53.4 mm.
+  inputs:
+    diameter: 7 mm
+    wire_strength: 600 MPa
+    density: 350 kg/m**3
+  expect:
+    warnings:
+    - must_predrill
+    results:
+      embedment_strength:
+        value: 16.008568
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 28348.3254
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_exponent:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 53.375
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7203-R1
+  title: Row at 5 diameters without holes
+  kind: reject
+  source: Only with predrilled holes.
+  inputs:
+    diameter: 4 mm
+    wire_strength: 600 MPa
+    density: 350 kg/m**3
+    nails_in_row: 3
+    spacing: 20 mm
+  expect_error: out_of_scope
+- id: J-7203-R2
+  title: Soft wire
+  kind: reject
+  source: 500 MPa.
+  inputs:
+    diameter: 4 mm
+    wire_strength: 500 MPa
+    density: 350 kg/m**3
+  expect_error: out_of_scope
+- id: J-7203-R3
+  title: Plywood without a density
+  kind: reject
+  source: It sets the strength.
+  inputs:
+    diameter: 4 mm
+    wire_strength: 600 MPa
+    member: plywood
+  expect_error: missing_input

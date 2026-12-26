@@ -1,0 +1,117 @@
+calculation: mechanical/Y-2406
+cases:
+- id: Y-2406-V1
+  title: 200 mm wide stock at 80 cm²/min
+  kind: hand_calculation
+  source: 40 mm/min; 5.3 µm per tooth of 8 mm pitch at 60 m/min.
+  inputs:
+    cutting_rate: 80 cm**2/min
+    width: 200 mm
+    band_speed: 60 m/min
+    tooth_pitch: 8 mm
+    kerf: 1.6 mm
+    unit_cutting_force: 1700 MPa
+    thickness_exponent: '0.25'
+    gullet_area: 12 mm**2
+  expect:
+    no_warnings: true
+    results:
+      feed_rate:
+        value: 40.0
+        unit: mm/min
+        rel_tol: 1.0e-06
+      chip_thickness:
+        value: 0.00533333333
+        unit: mm
+        rel_tol: 1.0e-06
+      teeth_in_cut:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      force:
+        value: 1342.01682
+        unit: N
+        rel_tol: 1.0e-06
+      power:
+        value: 1.34201682
+        unit: kW
+        rel_tol: 1.0e-06
+      gullet_ratio:
+        value: 11.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2406-V2
+  title: Thin plate, coarse blade
+  kind: hand_calculation
+  source: Less than two teeth in 20 mm... 15 mm pitch; gullet too small.
+  inputs:
+    cutting_rate: 300 cm**2/min
+    width: 20 mm
+    band_speed: 40 m/min
+    tooth_pitch: 15 mm
+    kerf: 2 mm
+    unit_cutting_force: 800 MPa
+    thickness_exponent: '0.2'
+    force_factor: '1.3'
+    gullet_area: 10 mm**2
+  expect:
+    warnings:
+    - few_teeth
+    - gullet_full
+    results:
+      chip_thickness:
+        value: 0.5625
+        unit: mm
+        rel_tol: 1.0e-06
+      gullet_ratio:
+        value: 0.888888889
+        unit: '1'
+        rel_tol: 1.0e-06
+      force:
+        value: 1750.25003
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-2406-B1
+  title: Exactly two teeth, chip of 1 mm
+  kind: boundary
+  source: The specific force is its base value.
+  inputs:
+    cutting_rate: 200 cm**2/min
+    width: 20 mm
+    band_speed: 10 m/min
+    tooth_pitch: 10 mm
+    kerf: 2 mm
+    unit_cutting_force: 1000 MPa
+    thickness_exponent: '0.25'
+  expect:
+    no_warnings: true
+    results:
+      teeth_in_cut:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      chip_thickness:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      force:
+        value: 4000.0
+        unit: N
+        rel_tol: 1.0e-06
+      power:
+        value: 0.666666667
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-2406-R1
+  title: No feed
+  kind: reject
+  source: Cutting rate of zero.
+  inputs:
+    cutting_rate: 0 cm**2/min
+    width: 20 mm
+    band_speed: 10 m/min
+    tooth_pitch: 10 mm
+    kerf: 2 mm
+    unit_cutting_force: 1000 MPa
+    thickness_exponent: '0.25'
+  expect_error: out_of_scope

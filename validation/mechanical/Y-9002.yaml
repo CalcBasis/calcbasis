@@ -1,0 +1,100 @@
+calculation: mechanical/Y-9002
+cases:
+- id: Y-9002-V1
+  title: Light part
+  kind: hand_calculation
+  source: '2000·2·1.06 = 4240 a year at 1 kg: medium batch.'
+  inputs:
+    products: 2000
+    parts_per_product: 2
+    spare_share: 4 percent
+    reject_share: 2 percent
+    part_mass: 1 kg
+  expect:
+    no_warnings: true
+    results:
+      programme:
+        value: 4240.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      parts_per_day:
+        value: 16.96
+        unit: '1'
+        rel_tol: 1.0e-06
+      production_type:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      next_limit:
+        value: 5000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9002-V2
+  title: The same as a heavy part
+  kind: hand_calculation
+  source: '50 kg: mass production.'
+  inputs:
+    products: 2000
+    parts_per_product: 2
+    spare_share: 4 percent
+    reject_share: 2 percent
+    part_mass: 50 kg
+  expect:
+    no_warnings: true
+    results:
+      production_type:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      next_limit:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Y-9002-B1
+  title: Exactly at a limit
+  kind: boundary
+  source: 150 parts of 4 kg are still a small batch.
+  inputs:
+    products: 150
+    part_mass: 4 kg
+  expect:
+    no_warnings: true
+    results:
+      programme:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      production_type:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      next_limit:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9002-B2
+  title: 30 kg is a medium part
+  kind: boundary
+  source: '10 a year: single production.'
+  inputs:
+    products: 10
+    part_mass: 30 kg
+  expect:
+    no_warnings: true
+    results:
+      production_type:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      next_limit:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9002-R1
+  title: Part without products
+  kind: reject
+  source: Zero.
+  inputs:
+    products: 0
+    part_mass: 1 kg
+  expect_error: out_of_scope

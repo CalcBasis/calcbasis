@@ -1,0 +1,522 @@
+calculation: mechanical/J-9005
+cases:
+- id: J-9005-V1
+  title: Bare glulam, 60 minutes
+  kind: hand_calculation
+  source: 0.7 · 60 = 42 mm.
+  inputs:
+    time: 60 min
+    wood: glulam
+    density: 385 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 42.0
+        unit: mm
+        rel_tol: 1.0e-06
+      charring_rate:
+        value: 0.7
+        unit: mm/min
+        rel_tol: 1.0e-06
+      char_start:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+      fall_time:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+      rate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9005-solid-flat
+  title: Wide flat softwood, 30 minutes
+  kind: hand_calculation
+  source: 0.65 · 30 = 19.5 mm; b_min = 2 · 19.5 + 80 = 119 mm.
+  inputs:
+    time: 30 min
+    wood: softwood
+    density: 350 kg/m**3
+    charring: one_dimensional
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 19.5
+        unit: mm
+        rel_tol: 1.0e-06
+      charring_rate:
+        value: 0.65
+        unit: mm/min
+        rel_tol: 1.0e-06
+      char_start:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+      fall_time:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+      rate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_width:
+        value: 119.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-9005-oak
+  title: Hardwood of 370 kg/m³ on the line
+  kind: hand_calculation
+  source: 'Halfway between 290 and 450: 0.625 mm/min.'
+  inputs:
+    time: 40 min
+    wood: hardwood
+    density: 370 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      charring_rate:
+        value: 0.625
+        unit: mm/min
+        rel_tol: 1.0e-06
+      char_start:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+      fall_time:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+      rate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9005-thin-flat
+  title: Little char on a flat surface
+  kind: boundary
+  source: 8.15 · 9.75 = 79.4625 mm.
+  inputs:
+    time: 15 min
+    wood: lvl
+    density: 500 kg/m**3
+    charring: one_dimensional
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 9.75
+        unit: mm
+        rel_tol: 1.0e-06
+      charring_rate:
+        value: 0.65
+        unit: mm/min
+        rel_tol: 1.0e-06
+      char_start:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+      fall_time:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+      rate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_width:
+        value: 79.4625
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-9005-oak-heavy
+  title: Hardwood above 450 kg/m³
+  kind: boundary
+  source: 0.55 mm/min from there on.
+  inputs:
+    time: 40 min
+    wood: hardwood
+    density: 650 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 22.0
+        unit: mm
+        rel_tol: 1.0e-06
+      charring_rate:
+        value: 0.55
+        unit: mm/min
+        rel_tol: 1.0e-06
+      char_start:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+      fall_time:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+      rate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9005-gypsum-a
+  title: One board of 12.5 mm type A, 60 minutes
+  kind: hand_calculation
+  source: Rates and times of EN 1995-1-2 3.4, the depth summed in small steps of time apart from the engine. t_ch
+    = 2.8 · 12.5 - 14 = 21 min.
+  inputs:
+    time: 60 min
+    wood: softwood
+    density: 350 kg/m**3
+    protection: gypsum_a
+    board_thickness: 12.5 mm
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 43.69992
+        unit: mm
+        rel_tol: 3.0e-05
+      charring_rate:
+        value: 0.8
+        unit: mm/min
+        rel_tol: 1.0e-06
+      char_start:
+        value: 21.0
+        unit: min
+        rel_tol: 1.0e-06
+      fall_time:
+        value: 21.0
+        unit: min
+        rel_tol: 1.0e-06
+      rate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9005-gypsum-gap
+  title: The same beside an open joint
+  kind: hand_calculation
+  source: Rates and times of EN 1995-1-2 3.4, the depth summed in small steps of time apart from the engine. t_ch
+    = 2.8 · 12.5 - 23 = 12 min.
+  inputs:
+    time: 60 min
+    wood: softwood
+    density: 350 kg/m**3
+    protection: gypsum_a
+    board_thickness: 12.5 mm
+    open_joints: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 48.0
+        unit: mm
+        rel_tol: 3.0e-05
+      charring_rate:
+        value: 0.8
+        unit: mm/min
+        rel_tol: 1.0e-06
+      char_start:
+        value: 12.0
+        unit: min
+        rel_tol: 1.0e-06
+      fall_time:
+        value: 12.0
+        unit: min
+        rel_tol: 1.0e-06
+      rate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9005-gypsum-two
+  title: Two boards of type A
+  kind: hand_calculation
+  source: Rates and times of EN 1995-1-2 3.4, the depth summed in small steps of time apart from the engine. h_p
+    = 12.5 + 6.25 = 18.75 mm, t_ch = 38.5 min.
+  inputs:
+    time: 60 min
+    wood: glulam
+    density: 385 kg/m**3
+    protection: gypsum_a
+    board_thickness: 12.5 mm
+    inner_board: 12.5 mm
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 27.5499
+        unit: mm
+        rel_tol: 3.0e-05
+      charring_rate:
+        value: 0.7
+        unit: mm/min
+        rel_tol: 1.0e-06
+      char_start:
+        value: 38.5
+        unit: min
+        rel_tol: 1.0e-06
+      fall_time:
+        value: 38.5
+        unit: min
+        rel_tol: 1.0e-06
+      rate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9005-gypsum-f
+  title: Board of 15 mm type F that falls at 45 minutes
+  kind: hand_calculation
+  source: Rates and times of EN 1995-1-2 3.4, the depth summed in small steps of time apart from the engine. t_ch
+    = 28 min, k_2 = 0.73.
+  inputs:
+    time: 90 min
+    wood: glulam
+    density: 385 kg/m**3
+    protection: gypsum_f
+    board_thickness: 15 mm
+    failure_time: 45 min
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 48.3435036
+        unit: mm
+        rel_tol: 3.0e-05
+      charring_rate:
+        value: 0.7
+        unit: mm/min
+        rel_tol: 1.0e-06
+      char_start:
+        value: 28.0
+        unit: min
+        rel_tol: 1.0e-06
+      fall_time:
+        value: 45.0
+        unit: min
+        rel_tol: 1.0e-06
+      rate_factor:
+        value: 0.73
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9005-gypsum-f-two
+  title: Two boards of type F, still up
+  kind: hand_calculation
+  source: Rates and times of EN 1995-1-2 3.4, the depth summed in small steps of time apart from the engine. h_p
+    = 15 + 12 = 27 mm, t_ch = 61.6 min.
+  inputs:
+    time: 90 min
+    wood: glulam
+    density: 385 kg/m**3
+    protection: gypsum_f
+    board_thickness: 15 mm
+    inner_board: 15 mm
+    failure_time: 100 min
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 14.5123744
+        unit: mm
+        rel_tol: 3.0e-05
+      charring_rate:
+        value: 0.7
+        unit: mm/min
+        rel_tol: 1.0e-06
+      char_start:
+        value: 61.6
+        unit: min
+        rel_tol: 1.0e-06
+      fall_time:
+        value: 100.0
+        unit: min
+        rel_tol: 1.0e-06
+      rate_factor:
+        value: 0.73
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9005-panel
+  title: Particleboard of 22 mm
+  kind: hand_calculation
+  source: Rates and times of EN 1995-1-2 3.4, the depth summed in small steps of time apart from the engine. t_ch
+    = 22/0.9.
+  inputs:
+    time: 45 min
+    wood: softwood
+    density: 350 kg/m**3
+    protection: wood_panel
+    board_thickness: 22 mm
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 28.94436
+        unit: mm
+        rel_tol: 3.0e-05
+      charring_rate:
+        value: 0.8
+        unit: mm/min
+        rel_tol: 1.0e-06
+      char_start:
+        value: 24.4444444
+        unit: min
+        rel_tol: 1.0e-06
+      fall_time:
+        value: 24.4444444
+        unit: min
+        rel_tol: 1.0e-06
+      rate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9005-plywood
+  title: Thin plywood of 500 kg/m³
+  kind: hand_calculation
+  source: Rates and times of EN 1995-1-2 3.4, the depth summed in small steps of time apart from the engine.
+  inputs:
+    time: 30 min
+    wood: softwood
+    density: 350 kg/m**3
+    protection: plywood
+    board_thickness: 12 mm
+    protection_density: 500 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 24.00006
+        unit: mm
+        rel_tol: 3.0e-05
+      charring_rate:
+        value: 0.8
+        unit: mm/min
+        rel_tol: 1.0e-06
+      char_start:
+        value: 9.79795897
+        unit: min
+        rel_tol: 1.0e-06
+      fall_time:
+        value: 9.79795897
+        unit: min
+        rel_tol: 1.0e-06
+      rate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9005-rock-wool
+  title: Rock wool of 40 mm that stays to 60 minutes
+  kind: hand_calculation
+  source: Rates and times of EN 1995-1-2 3.4, the depth summed in small steps of time apart from the engine. t_ch
+    = 0.07 · 20 · √30, k_2 = 1 - 0.4 · 20/25 = 0.68.
+  inputs:
+    time: 80 min
+    wood: glulam
+    density: 385 kg/m**3
+    protection: rock_wool
+    board_thickness: 40 mm
+    protection_density: 30 kg/m**3
+    failure_time: 60 min
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 38.9548768
+        unit: mm
+        rel_tol: 3.0e-05
+      charring_rate:
+        value: 0.7
+        unit: mm/min
+        rel_tol: 1.0e-06
+      char_start:
+        value: 7.66811581
+        unit: min
+        rel_tol: 1.0e-06
+      fall_time:
+        value: 60.0
+        unit: min
+        rel_tol: 1.0e-06
+      rate_factor:
+        value: 0.68
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9005-before
+  title: Before charring starts
+  kind: boundary
+  source: No char before 21 min.
+  inputs:
+    time: 15 min
+    wood: softwood
+    density: 350 kg/m**3
+    protection: gypsum_a
+    board_thickness: 12.5 mm
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      charring_rate:
+        value: 0.8
+        unit: mm/min
+        rel_tol: 1.0e-06
+      char_start:
+        value: 21.0
+        unit: min
+        rel_tol: 1.0e-06
+      fall_time:
+        value: 21.0
+        unit: min
+        rel_tol: 1.0e-06
+      rate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9005-light
+  title: Timber below 290 kg/m³
+  kind: reject
+  source: Table 3.1 starts at 290 kg/m³.
+  inputs:
+    time: 30 min
+    wood: glulam
+    density: 250 kg/m**3
+  expect_error: out_of_scope
+- id: J-9005-no-failure
+  title: Type F without a failure time
+  kind: reject
+  source: 3.4.3.4 asks for tests.
+  inputs:
+    time: 30 min
+    wood: glulam
+    density: 385 kg/m**3
+    protection: gypsum_f
+    board_thickness: 15 mm
+  expect_error: missing_input
+- id: J-9005-no-board
+  title: Protection without a thickness
+  kind: reject
+  source: The thickness is needed.
+  inputs:
+    time: 30 min
+    wood: glulam
+    density: 385 kg/m**3
+    protection: gypsum_a
+  expect_error: missing_input
+- id: J-9005-light-wool
+  title: Rock wool below 26 kg/m³
+  kind: reject
+  source: 3.4.3.4 covers 26 kg/m³ and more.
+  inputs:
+    time: 30 min
+    wood: glulam
+    density: 385 kg/m**3
+    protection: rock_wool
+    board_thickness: 40 mm
+    protection_density: 20 kg/m**3
+    failure_time: 20 min
+  expect_error: out_of_scope

@@ -1,0 +1,144 @@
+calculation: mechanical/J-2405
+cases:
+- id: J-2405-V1
+  title: Basement wall of 300 mm
+  kind: hand_calculation
+  source: 19·2.5·4/(20·0.3) = 31.7 kN/m; 300·2/3 = 200 kN/m.
+  inputs:
+    height: 2.5 m
+    fill_height: 2 m
+    wall_thickness: 300 mm
+    soil_weight: 19 kN/m**3
+    strength: 2 MPa
+    largest_force: 150 kN/m
+    smallest_force: 40 kN/m
+  expect:
+    no_warnings: true
+    results:
+      force_needed:
+        value: 31.6666667
+        unit: kN/m
+        rel_tol: 1.0e-06
+      force_allowed:
+        value: 200.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      needed_ratio:
+        value: 0.791666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.791666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2405-V2
+  title: Cross walls at 1.5 times the height
+  kind: hand_calculation
+  source: β = 60 − 30 = 30.
+  inputs:
+    height: 2.5 m
+    fill_height: 2 m
+    wall_thickness: 300 mm
+    soil_weight: 19 kN/m**3
+    strength: 2 MPa
+    largest_force: 150 kN/m
+    smallest_force: 40 kN/m
+    cross_wall_distance: 3.75 m
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_needed:
+        value: 21.1111111
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2405-V3
+  title: Too little load above a terrace
+  kind: hand_calculation
+  source: 20 kN/m is less than 31.7.
+  inputs:
+    height: 2.5 m
+    fill_height: 2 m
+    wall_thickness: 300 mm
+    soil_weight: 19 kN/m**3
+    strength: 2 MPa
+    largest_force: 150 kN/m
+    smallest_force: 20 kN/m
+  expect:
+    warnings:
+    - too_little_load
+    results:
+      utilization:
+        value: 1.58333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2405-B1
+  title: Close cross walls, ground to the top, overloaded
+  kind: boundary
+  source: β = 40; the fill is as high as the wall.
+  inputs:
+    height: 2.5 m
+    fill_height: 2.5 m
+    wall_thickness: 300 mm
+    soil_weight: 19 kN/m**3
+    strength: 2 MPa
+    largest_force: 250 kN/m
+    smallest_force: 40 kN/m
+    cross_wall_distance: 2 m
+  expect:
+    warnings:
+    - overloaded
+    results:
+      factor:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_needed:
+        value: 24.7395833
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2405-R1
+  title: Wall too high
+  kind: reject
+  source: 2.8 m is above 2.6 m.
+  inputs:
+    height: 2.8 m
+    fill_height: 2 m
+    wall_thickness: 300 mm
+    soil_weight: 19 kN/m**3
+    strength: 2 MPa
+    largest_force: 150 kN/m
+    smallest_force: 40 kN/m
+  expect_error: out_of_scope
+- id: J-2405-R2
+  title: Fill above the wall
+  kind: reject
+  source: 2.6 m of earth on 2.5 m.
+  inputs:
+    height: 2.5 m
+    fill_height: 2.6 m
+    wall_thickness: 300 mm
+    soil_weight: 19 kN/m**3
+    strength: 2 MPa
+    largest_force: 150 kN/m
+    smallest_force: 40 kN/m
+  expect_error: out_of_scope

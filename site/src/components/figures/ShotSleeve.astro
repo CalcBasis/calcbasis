@@ -1,0 +1,14 @@
+---
+/** A shot sleeve partly filled with metal. Slots: D (sleeve), L (length), h0 (metal depth), v (plunger speed), Dp (plunger), Ag (gate). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="A plunger pushes metal along a round sleeve. A wave runs in front of it.">
+  <Defs />
+  <path d="M20 86 H400 V100 H20 Z M20 180 H400 V194 H20 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><rect x="60" y="100" width="40" height="80" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><rect x="20" y="130" width="40" height="20" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M100 104 C140 106 160 146 200 146 H400 V180 H100 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><path d="M400 40 H440 V240 H400 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="110" y1="60" x2="170" y2="60" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none">{l.L && <path d="M100 198 V230 M400 198 V230" />}{l.L && <line x1="102" y1="224" x2="398" y2="224" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.D && <line x1="370" y1="101" x2="370" y2="179" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.h0 && <line x1="290" y1="147" x2="290" y2="179" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.Dp && <line x1="80" y1="101" x2="80" y2="179" marker-start="url(#ah)" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.v} x={140} y={52} anchor="middle" /><Sym s={l.L} x={250} y={216} anchor="middle" /><Sym s={l.D} x={362} y={128} anchor="end" /><Sym s={l.h0} x={282} y={170} anchor="end" /><Sym s={l.Dp} x={54} y={122} anchor="end" /></g>
+  <g class="note"><text x="60" y="118" text-anchor="middle"></text><text x="216" y="122" text-anchor="middle">air</text></g>
+</svg>
