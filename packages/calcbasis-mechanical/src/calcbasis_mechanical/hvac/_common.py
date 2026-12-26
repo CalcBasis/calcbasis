@@ -419,6 +419,210 @@ JGJ_142_PIPES = _chinese(
 )
 
 
+NPTEL_COMPRESSOR = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 18: reciprocating compressors, ideal cycle",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 18.12 to 18.24, questions 6 to 8",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2018.pdf",
+    note="Read for the displacement, the clearance volumetric efficiency, the limiting pressure ratio and the examples, which are used as verification cases.",
+)
+NPTEL_COMPRESSOR_ACTUAL = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 19: performance of reciprocating compressors",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 19.9 and 19.10, question 3",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2019.pdf",
+    note="Read for the isentropic efficiency, the actual volumetric efficiency with superheat and leakage, and the example.",
+)
+NPTEL_CONDENSER = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 22: condensers",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 22.1 to 22.10, question 8",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2022.pdf",
+    note="Read for the heat rejection ratio, the mean temperature difference and the example, which is used as a verification case.",
+)
+GB_50736_COLD = _chinese(
+    "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings (民用建筑供暖通风与空气调节设计规范)",
+    2012,
+    "Clauses 8.3.1 and 8.3.2 with the explanation, annex J",
+    "nuantong/908efaf8.html",
+    "Read for the output of air source heat pumps in winter with its corrections for temperature and defrosting, and for the size of ice storage.",
+)
+GB_50189_COLD = _chinese(
+    "GB 50189-2015 Design standard for energy efficiency of public buildings (公共建筑节能设计标准)",
+    2015,
+    "Clauses 2.0.11, 4.2.12 and 4.2.13 with their explanations",
+    "nuantong/d45dbcfa.html",
+    "Read for the definition of SCOP and what counts in it, and for the weights and conditions of the IPLV.",
+)
+JGJ_158 = _chinese(
+    "JGJ 158-2018 Technical standard for cool storage air conditioning (蓄能空调工程技术标准)",
+    2018,
+    "Clauses 3.3.1 and 3.3.11 with their explanations",
+    "nuantong/b33c4226.html",
+    "Read for the storage loss of ice systems and the volume of water storage.",
+)
+GB_50072_OLD = _chinese(
+    "GB 50072-2010 Code for design of cold store (冷库设计规范)",
+    2010,
+    "Clauses 6.1.1 to 6.1.9",
+    "nuantong/a95f01fa.html",
+    "Read for the sum of the heat flows of cold rooms and its factors. The edition of 2021 replaces it and was not read.",
+)
+GB_50073 = _chinese(
+    "GB 50073-2013 Code for design of clean room (洁净厂房设计规范)",
+    2013,
+    "Clauses 3.0.1 and 6.2.1 to 6.2.4 with their explanations",
+    "jianzhu/8cbc75eb.html",
+    "Read for the formula of the classes, the pressure steps and the two ways to find the air flow that keeps the pressure.",
+)
+GBT_50050 = _chinese(
+    "GB/T 50050-2017 Code for design of industrial recirculating cooling water treatment (工业循环冷却水处理设计规范)",
+    2017,
+    "Clauses 5.0.6 and 5.0.7",
+    "jipaishui/557337c8.html",
+    "Read for the balance of make-up water and the factor of evaporation by air temperature. The factors were compared with table 4.8.6 of XJJ 070-2020, a standard of Xinjiang.",
+)
+
+
+NPTEL_COMPRESSOR = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 18: reciprocating compressors, ideal cycle",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 18.12 to 18.24, questions 6 to 8",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2018.pdf",
+    note="Read for the displacement, the clearance volumetric efficiency, the limiting pressure ratio and the examples, which are used as verification cases.",
+)
+NPTEL_COMPRESSOR_ACTUAL = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 19: performance of reciprocating compressors",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 19.9 and 19.10, question 3",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2019.pdf",
+    note="Read for the isentropic efficiency, the actual volumetric efficiency with superheat and leakage, and the example.",
+)
+NPTEL_CONDENSER = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 22: condensers",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 22.1 to 22.10, question 8",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2022.pdf",
+    note="Read for the heat rejection ratio, the mean temperature difference and the example, which is used as a verification case.",
+)
+GB_50736_COLD = _chinese(
+    "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings (民用建筑供暖通风与空气调节设计规范)",
+    2012,
+    "Clauses 8.3.1 and 8.3.2 with the explanation, annex J",
+    "nuantong/908efaf8.html",
+    "Read for the output of air source heat pumps in winter with its corrections for temperature and defrosting, and for the size of ice storage.",
+)
+GB_50189_COLD = _chinese(
+    "GB 50189-2015 Design standard for energy efficiency of public buildings (公共建筑节能设计标准)",
+    2015,
+    "Clauses 2.0.11, 4.2.12 and 4.2.13 with their explanations",
+    "nuantong/d45dbcfa.html",
+    "Read for the definition of SCOP and what counts in it, and for the weights and conditions of the IPLV.",
+)
+JGJ_158 = _chinese(
+    "JGJ 158-2018 Technical standard for cool storage air conditioning (蓄能空调工程技术标准)",
+    2018,
+    "Clauses 3.3.1 and 3.3.11 with their explanations",
+    "nuantong/b33c4226.html",
+    "Read for the storage loss of ice systems and the volume of water storage.",
+)
+GB_50072_OLD = _chinese(
+    "GB 50072-2010 Code for design of cold store (冷库设计规范)",
+    2010,
+    "Clauses 6.1.1 to 6.1.9",
+    "nuantong/a95f01fa.html",
+    "Read for the sum of the heat flows of cold rooms and its factors. The edition of 2021 replaces it and was not read.",
+)
+GB_50073 = _chinese(
+    "GB 50073-2013 Code for design of clean room (洁净厂房设计规范)",
+    2013,
+    "Clauses 3.0.1 and 6.2.1 to 6.2.4 with their explanations",
+    "jianzhu/8cbc75eb.html",
+    "Read for the formula of the classes, the pressure steps and the two ways to find the air flow that keeps the pressure.",
+)
+GBT_50050 = _chinese(
+    "GB/T 50050-2017 Code for design of industrial recirculating cooling water treatment (工业循环冷却水处理设计规范)",
+    2017,
+    "Clauses 5.0.6 and 5.0.7",
+    "jipaishui/557337c8.html",
+    "Read for the balance of make-up water and the factor of evaporation by air temperature. The factors were compared with table 4.8.6 of XJJ 070-2020, a standard of Xinjiang.",
+)
+
+
+NPTEL_COMPRESSOR = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 18: reciprocating compressors, ideal cycle",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 18.12 to 18.24, questions 6 to 8",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2018.pdf",
+    note="Read for the displacement, the clearance volumetric efficiency, the limiting pressure ratio and the examples, which are used as verification cases.",
+)
+NPTEL_COMPRESSOR_ACTUAL = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 19: performance of reciprocating compressors",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 19.9 and 19.10, question 3",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2019.pdf",
+    note="Read for the isentropic efficiency, the actual volumetric efficiency with superheat and leakage, and the example.",
+)
+NPTEL_CONDENSER = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 22: condensers",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 22.1 to 22.10, question 8",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2022.pdf",
+    note="Read for the heat rejection ratio, the mean temperature difference and the example, which is used as a verification case.",
+)
+GB_50736_COLD = _chinese(
+    "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings (民用建筑供暖通风与空气调节设计规范)",
+    2012,
+    "Clauses 8.3.1 and 8.3.2 with the explanation, annex J",
+    "nuantong/908efaf8.html",
+    "Read for the output of air source heat pumps in winter with its corrections for temperature and defrosting, and for the size of ice storage.",
+)
+GB_50189_COLD = _chinese(
+    "GB 50189-2015 Design standard for energy efficiency of public buildings (公共建筑节能设计标准)",
+    2015,
+    "Clauses 2.0.11, 4.2.12 and 4.2.13 with their explanations",
+    "nuantong/d45dbcfa.html",
+    "Read for the definition of SCOP and what counts in it, and for the weights and conditions of the IPLV.",
+)
+JGJ_158 = _chinese(
+    "JGJ 158-2018 Technical standard for cool storage air conditioning (蓄能空调工程技术标准)",
+    2018,
+    "Clauses 3.3.1 and 3.3.11 with their explanations",
+    "nuantong/b33c4226.html",
+    "Read for the storage loss of ice systems and the volume of water storage.",
+)
+GB_50072_OLD = _chinese(
+    "GB 50072-2010 Code for design of cold store (冷库设计规范)",
+    2010,
+    "Clauses 6.1.1 to 6.1.9",
+    "nuantong/a95f01fa.html",
+    "Read for the sum of the heat flows of cold rooms and its factors. The edition of 2021 replaces it and was not read.",
+)
+GB_50073 = _chinese(
+    "GB 50073-2013 Code for design of clean room (洁净厂房设计规范)",
+    2013,
+    "Clauses 3.0.1 and 6.2.1 to 6.2.4 with their explanations",
+    "jianzhu/8cbc75eb.html",
+    "Read for the formula of the classes, the pressure steps and the two ways to find the air flow that keeps the pressure.",
+)
+GBT_50050 = _chinese(
+    "GB/T 50050-2017 Code for design of industrial recirculating cooling water treatment (工业循环冷却水处理设计规范)",
+    2017,
+    "Clauses 5.0.6 and 5.0.7",
+    "jipaishui/557337c8.html",
+    "Read for the balance of make-up water and the factor of evaporation by air temperature. The factors were compared with table 4.8.6 of XJJ 070-2020, a standard of Xinjiang.",
+)
+
+
 def _tower(lecture: int, section: str, note: str) -> Source:
     return Source(
         title=f"NPTEL course 103103035, Mass Transfer Operation 1, module 6, lecture {lecture}: cooling towers",

@@ -69,7 +69,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/N-3202` 1.0.0 · added · First release.
 - `mechanical/N-3203` 1.0.0 · added · First release.
 - `mechanical/N-3204` 1.0.0 · added · First release.
+- `mechanical/N-3301` 1.0.0 · added · First release.
 - `mechanical/N-3302` 1.0.0 · added · First release.
+- `mechanical/N-3304` 1.0.0 · added · First release.
 - `mechanical/N-3401` 1.0.0 · added · First release.
 - `mechanical/N-4001` 1.0.0 · added · First release.
 - `mechanical/N-4002` 1.0.0 · added · First release.
@@ -153,6 +155,22 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/N-7113` 1.0.0 · added · First release.
 - `mechanical/N-7202` 1.0.0 · added · First release.
 - `mechanical/N-7204` 1.0.0 · added · First release.
+- `mechanical/N-8001` 1.0.0 · added · First release.
+- `mechanical/N-8002` 1.0.0 · added · First release.
+- `mechanical/N-8006` 1.0.0 · added · First release.
+- `mechanical/N-8101` 1.0.0 · added · First release.
+- `mechanical/N-8109` 1.0.0 · added · First release.
+- `mechanical/N-8204` 1.0.0 · added · First release.
+- `mechanical/N-8205` 1.0.0 · added · First release.
+- `mechanical/N-8208` 1.0.0 · added · First release.
+- `mechanical/N-8301` 1.0.0 · added · First release.
+- `mechanical/N-8309` 1.0.0 · added · First release.
+- `mechanical/N-8310` 1.0.0 · added · First release.
+- `mechanical/N-8401` 1.0.0 · added · First release.
+- `mechanical/N-8402` 1.0.0 · added · First release.
+- `mechanical/N-8501` 1.0.0 · added · First release.
+- `mechanical/N-8504` 1.0.0 · added · First release.
+- `mechanical/N-8505` 1.0.0 · added · First release.
 - `mechanical/N-9001` 1.0.0 · added · First release.
 - `mechanical/N-9002` 1.0.0 · added · First release.
 - `mechanical/N-9003` 1.0.0 · added · First release.
@@ -160,6 +178,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/N-9005` 1.0.0 · added · First release.
 - `mechanical/N-9101` 1.0.0 · added · First release.
 - `mechanical/N-9102` 1.0.0 · added · First release.
+- `mechanical/N-9104` 1.0.0 · added · First release.
 - `mechanical/U-1001` 1.0.0 · added · First release. ([#634](https://github.com/CalcBasis/calcbasis/pull/634))
 - `mechanical/U-1002` 1.0.0 · added · First release. ([#634](https://github.com/CalcBasis/calcbasis/pull/634))
 - `mechanical/U-1003` 1.0.0 · added · First release. ([#634](https://github.com/CalcBasis/calcbasis/pull/634))

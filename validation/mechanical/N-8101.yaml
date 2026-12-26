@@ -1,0 +1,164 @@
+calculation: mechanical/N-8101
+cases:
+- id: N-8101-V1
+  title: Water-cooled condenser of 55 kW
+  kind: published
+  source: 'NPTEL lecture 22, question 8: ratio 1.2, 66 kW, 34.93 °C, mean difference 8.148 K, condensing at 40.86 °C.'
+  inputs:
+    cooling_load: 55 kW
+    cop: 5
+    coolant_flow: 3.2 kg/s
+    coolant_heat: 4.18 kJ/(kg*K)
+    inlet_temperature: 30 degC
+    conductance: 8.1 kW/K
+  expect:
+    no_warnings: true
+    results:
+      heat_rejected:
+        value: 66.0
+        unit: kW
+        rel_tol: 1.0e-06
+      rejection_ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 34.93
+        unit: degC
+        rel_tol: 0.0002
+      mean_difference:
+        value: 8.148
+        unit: delta_degC
+        rel_tol: 0.001
+      condensing_temperature:
+        value: 40.86
+        unit: degC
+        rel_tol: 0.0005
+- id: N-8101-V2
+  title: Flow from the temperature rise
+  kind: hand_calculation
+  source: 200 + 0.95·50 = 247.5 kW; 247.5/(4.187·5) = 11.82 kg/s.
+  inputs:
+    cooling_load: 200 kW
+    power: 50 kW
+    lost_share: 0.05
+    coolant_rise: 5 delta_degC
+    inlet_temperature: 32 degC
+    conductance: 40 kW/K
+  expect:
+    no_warnings: true
+    results:
+      heat_rejected:
+        value: 247.5
+        unit: kW
+        rel_tol: 1.0e-06
+      coolant_flow:
+        value: 11.8223071
+        unit: kg/s
+        rel_tol: 1.0e-06
+      rise:
+        value: 5.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 37.0
+        unit: degC
+        rel_tol: 1.0e-06
+      condensing_temperature:
+        value: 41.020592
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-8101-V3
+  title: Air-cooled condenser
+  kind: cross_check
+  source: Effectiveness 1 - exp(-UA/C) for air with 1.006 kJ/(kg·K).
+  inputs:
+    cooling_load: 20 kW
+    cop: 3
+    coolant_flow: 3 kg/s
+    coolant_heat: 1.006 kJ/(kg*K)
+    inlet_temperature: 35 degC
+    conductance: 3.5 kW/K
+  expect:
+    no_warnings: true
+    results:
+      condensing_temperature:
+        value: 47.8723562
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-8101-B1
+  title: Ratio only
+  kind: boundary
+  source: HRR = 1 + 1/COP.
+  inputs:
+    cooling_load: 100 kW
+    cop: 4
+  expect:
+    results:
+      rejection_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_rejected:
+        value: 125.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8101-R1
+  title: Coolant missing
+  kind: reject
+  source: A conductance without coolant.
+  inputs:
+    cooling_load: 100 kW
+    cop: 4
+    conductance: 8 kW/K
+  expect_error: missing_input
+- id: N-8101-R2
+  title: Coolant given twice
+  kind: reject
+  source: Flow and rise.
+  inputs:
+    cooling_load: 55 kW
+    cop: 5
+    coolant_flow: 3.2 kg/s
+    coolant_heat: 4.18 kJ/(kg*K)
+    inlet_temperature: 30 degC
+    conductance: 8.1 kW/K
+    coolant_rise: 5 delta_degC
+  expect_error: out_of_scope
+- id: N-8101-R3
+  title: Too little coolant
+  kind: reject
+  source: The water would boil.
+  inputs:
+    cooling_load: 55 kW
+    cop: 5
+    coolant_flow: 0.1 kg/s
+    coolant_heat: 4.18 kJ/(kg*K)
+    inlet_temperature: 30 degC
+    conductance: 8.1 kW/K
+  expect_error: out_of_scope
+- id: N-8101-R4
+  title: Condenser too small
+  kind: reject
+  source: 0.2 kW/K for 66 kW.
+  inputs:
+    cooling_load: 55 kW
+    cop: 5
+    coolant_flow: 3.2 kg/s
+    coolant_heat: 4.18 kJ/(kg*K)
+    inlet_temperature: 30 degC
+    conductance: 0.2 kW/K
+  expect_error: out_of_scope
+- id: N-8101-R5
+  title: Power given twice
+  kind: reject
+  source: cop and power.
+  inputs:
+    cooling_load: 55 kW
+    cop: 5
+    coolant_flow: 3.2 kg/s
+    coolant_heat: 4.18 kJ/(kg*K)
+    inlet_temperature: 30 degC
+    conductance: 8.1 kW/K
+    power: 11 kW
+  expect_error: invalid_value

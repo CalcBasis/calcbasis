@@ -1272,6 +1272,11 @@
       "name_zh": "空调与供暖水系统",
       "description": "Water flow of loads, pipe size and friction, gravity head, index loop with direct and reverse return, balance of loops, balancing and control valves, electricity of the pumps, make-up water and buffer tanks."
     },
+    "refrigeration-heat-pumps": {
+      "name": "Refrigeration, heat pumps and thermal storage",
+      "name_zh": "制冷、热泵与蓄能",
+      "description": "Single-stage refrigeration cycle, Carnot limit, compressor and condenser, refrigerant lines, air and water source heat pumps, IPLV and SCOP of chiller plants, ice and water storage, and the loads of cold stores."
+    },
     "cooling-towers": {
       "name": "Cooling towers",
       "name_zh": "冷却塔",
@@ -1279,7 +1284,7 @@
     }
   },
   "counts": {
-    "available": 4707,
+    "available": 4726,
     "hosted": 675,
     "planned": 0
   },
@@ -1004520,6 +1004525,203 @@
       "featured_case": "N-3204-V1"
     },
     {
+      "id": "mechanical/N-3301",
+      "name": "Clean room class: limit of airborne particles (GB 50073-2013, ISO 14644-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest number of airborne particles per cubic metre of a clean room class for a particle size, and the class that a measured concentration belongs to, by the formula of GB 50073-2013.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "room_class",
+          "description": "Class number, in steps of 0.1. ISO 5 was class 100 in the old American standard.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 9.0,
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "particle_size",
+          "description": "Particle size: all particles of this size and larger are counted.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "um"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "measured",
+          "description": "Measured concentration of particles of this size and larger.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_m",
+          "unit": "1/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m**3"
+          },
+          "symbol_latex": "C_m"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "limit",
+          "description": "Largest concentration of the class.",
+          "unit": "1/m**3",
+          "symbol": "C_n",
+          "symbol_latex": "C_n"
+        },
+        {
+          "name": "rounded_limit",
+          "description": "The same with three digits, as in the table of the code.",
+          "unit": "1/m**3",
+          "symbol": "C_r",
+          "symbol_latex": "C_r"
+        },
+        {
+          "name": "limit_per_litre",
+          "description": "Largest concentration per litre.",
+          "unit": "1/L",
+          "symbol": "C_l",
+          "symbol_latex": "C_l"
+        },
+        {
+          "name": "measured_class",
+          "description": "Class number that belongs to the measured concentration.",
+          "unit": "1",
+          "symbol": "N_m",
+          "symbol_latex": "N_{m}"
+        },
+        {
+          "name": "reached_class",
+          "description": "Lowest class in steps of 0.1 that the measured concentration meets.",
+          "unit": "1",
+          "symbol": "N_r",
+          "symbol_latex": "N_r"
+        },
+        {
+          "name": "utilization",
+          "description": "Measured concentration over the limit.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "C_n = 10^N·(0.1/D)^2.08",
+          "latex": "C_n = 10^N \\left( \\frac{0.1}{D} \\right)^{2.08}"
+        },
+        {
+          "text": "C_r = C_n with three digits",
+          "latex": "C_r = C_n \\ \\text{(three digits)}"
+        },
+        {
+          "text": "C_l = C_n/1000",
+          "latex": "C_l = \\frac{C_n}{1000}"
+        },
+        {
+          "text": "N_m = lg[C_m/(0.1/D)^2.08]",
+          "latex": "N_m = \\lg \\frac{C_m}{(0.1/D)^{2.08}}"
+        },
+        {
+          "text": "N_r = N_m, rounded up to 0.1",
+          "latex": "N_r = \\frac{\\lceil 10 \\, N_m \\rceil}{10}"
+        },
+        {
+          "text": "u = C_m/C_n",
+          "latex": "u = \\frac{C_m}{C_n}"
+        }
+      ],
+      "assumptions": [
+        "0.1 in the formula is in µm. The formula is for sizes of 0.1 to 5 µm.",
+        "The class is for a stated state: as built, at rest or in operation."
+      ],
+      "limitations": [
+        "A class is always stated with the particle sizes and the state. When two sizes are checked, the larger is at least 1.5 times the smaller.",
+        "For few particles the measurement needs a large sample. The number of points and the sample volume follow annex A of the code.",
+        "The table of the code leaves out sizes that make no sense for a class, such as 5 µm for the cleanest classes.",
+        "For the air flow of the room use mechanical/N-3302."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50073-2013 Code for design of clean room (洁净厂房设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2013,
+          "section": "Clauses 3.0.1 and 6.2.1 to 6.2.4 with their explanations",
+          "url": "https://www.yuanlin8.com/guifan/jianzhu/8cbc75eb.html",
+          "note": "Read for the formula of the classes, the pressure steps and the two ways to find the air flow that keeps the pressure."
+        }
+      ],
+      "related": [
+        "mechanical/N-3302",
+        "mechanical/N-3304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 4
+        },
+        "file": "validation/mechanical/N-3301.yaml"
+      },
+      "name_zh": "洁净度等级的粒子浓度限值（GB 50073、ISO 14644-1）",
+      "keywords": [
+        "clean room class",
+        "ISO 14644-1",
+        "airborne particle concentration",
+        "cleanliness class",
+        "particle limit",
+        "洁净度等级",
+        "洁净室",
+        "粒子最大允许浓度",
+        "悬浮粒子",
+        "ISO 5级",
+        "百级",
+        "ISO 14644-1 class limits",
+        "class 100 clean room particles",
+        "百级万级洁净室粒子数",
+        "悬浮粒子最大允许浓度"
+      ],
+      "group": "ventilation",
+      "slug": "n-3301-clean-room-class",
+      "guidance": "Use this to find the limit of a clean room class, or the class of a measured concentration. For the air flow of the room use mechanical/N-3302.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-3301-V1"
+    },
+    {
       "id": "mechanical/N-3302",
       "name": "Clean room: air changes from the particle balance, and unidirectional flow",
       "version": "1.0.0",
@@ -1004909,6 +1005111,298 @@
         }
       ],
       "featured_case": "N-3302-V1"
+    },
+    {
+      "id": "mechanical/N-3304",
+      "name": "Clean room: air flow that keeps the room under pressure (GB 50073-2013)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Air flow that a clean room must get above its exhaust to stay under pressure, by the gaps of doors and windows and by air changes after GB 50073-2013, with the check of the pressure steps.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pressure",
+          "description": "Pressure of the room above its neighbour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "neighbour",
+          "description": "Room next to it: another class of cleanliness, a room that is not clean, or outdoors.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "other_class",
+            "not_clean",
+            "outdoors"
+          ],
+          "default": {
+            "value": "not_clean",
+            "reason": "usual case"
+          }
+        },
+        {
+          "name": "gaps",
+          "description": "Gaps of doors, windows, hatches and panels.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "length",
+              "description": "Length of the gaps of this kind.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "L_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              },
+              "symbol_latex": "L_{i}"
+            },
+            {
+              "name": "leakage",
+              "description": "Leakage per metre of gap at this pressure.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "q_i",
+              "unit": "m**3/(h*m)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m**3/(h*m)"
+              },
+              "symbol_latex": "q_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 30
+        },
+        {
+          "name": "safety",
+          "description": "Safety factor of the gap method.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "soft_min": 1.1,
+            "soft_max": 1.2,
+            "unit": "1",
+            "reason": "GB 50073-2013 gives 1.1 to 1.2"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "upper value of GB 50073-2013",
+            "unit": "1"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "room_volume",
+          "description": "Volume of the room, for the method of air changes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "air_changes",
+          "description": "Air changes for the pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/h"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "exhaust",
+          "description": "Exhaust air of the room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_e",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no exhaust",
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V_{e}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_flow",
+          "description": "Air flow that keeps the pressure.",
+          "unit": "m**3/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "fresh_flow",
+          "description": "Fresh air for pressure and exhaust.",
+          "unit": "m**3/h",
+          "symbol": "V_f",
+          "symbol_latex": "V_f"
+        },
+        {
+          "name": "gap_flow",
+          "description": "Air flow by the gap method.",
+          "unit": "m**3/h",
+          "symbol": "Q_g",
+          "symbol_latex": "Q_{g}"
+        },
+        {
+          "name": "change_flow",
+          "description": "Air flow by air changes.",
+          "unit": "m**3/h",
+          "symbol": "Q_n",
+          "symbol_latex": "Q_n"
+        },
+        {
+          "name": "least_pressure",
+          "description": "Least pressure of the code.",
+          "unit": "Pa",
+          "symbol": "Δp_r",
+          "symbol_latex": "\\Delta p_r"
+        },
+        {
+          "name": "equivalent_changes",
+          "description": "Air changes that belong to the air flow.",
+          "unit": "1/h",
+          "symbol": "n_e",
+          "symbol_latex": "n_{e}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_g = a·Σ q_i·L_i",
+          "latex": "Q_g = a \\sum q_i L_i"
+        },
+        {
+          "text": "Q_n = n·V",
+          "latex": "Q_n = n V"
+        },
+        {
+          "text": "Q = Q_g, or Q_n if there are no gaps",
+          "latex": "Q = Q_g \\ \\text{or} \\ Q_n"
+        },
+        {
+          "text": "V_f = Q + V_e",
+          "latex": "V_f = Q + V_e"
+        },
+        {
+          "text": "Δp_r = 5 Pa (other class, not clean), 10 Pa (outdoors)",
+          "latex": "\\Delta p_r = 5 \\ \\text{Pa}, \\ 10 \\ \\text{Pa (outdoors)}"
+        },
+        {
+          "text": "n_e = Q/V",
+          "latex": "n_e = \\frac{Q}{V}"
+        }
+      ],
+      "assumptions": [
+        "The leakage per metre belongs to this pressure.",
+        "All air for the pressure leaves through the gaps and is made up by fresh air."
+      ],
+      "limitations": [
+        "The code prefers the gap method. Its table of leakage by kind of door and window is not given here.",
+        "Usual air changes are 1 to 2 per hour at 5 Pa and 2 to 4 per hour at 10 Pa.",
+        "Above 50 Pa doors are hard to open or whistle.",
+        "The fresh air must also be enough for the persons: 40 m³/h each. See mechanical/N-3302.",
+        "Rooms with dangerous substances are kept below the pressure of their neighbours."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50073-2013 Code for design of clean room (洁净厂房设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2013,
+          "section": "Clauses 3.0.1 and 6.2.1 to 6.2.4 with their explanations",
+          "url": "https://www.yuanlin8.com/guifan/jianzhu/8cbc75eb.html",
+          "note": "Read for the formula of the classes, the pressure steps and the two ways to find the air flow that keeps the pressure."
+        }
+      ],
+      "related": [
+        "mechanical/N-3301",
+        "mechanical/N-3302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-3304.yaml"
+      },
+      "name_zh": "洁净室压差风量（缝隙法与换气次数法）",
+      "keywords": [
+        "clean room pressurization",
+        "positive pressure air",
+        "gap method",
+        "air change method",
+        "pressure difference between rooms",
+        "leakage air of clean rooms",
+        "洁净室压差",
+        "压差风量",
+        "缝隙法",
+        "换气次数法",
+        "正压风量",
+        "静压差",
+        "room pressurization leakage air",
+        "positive pressure air changes",
+        "维持正压风量",
+        "压差风量换气次数法"
+      ],
+      "group": "ventilation",
+      "slug": "n-3304-pressure-air",
+      "guidance": "Use this for the air that keeps a clean room under pressure. The whole supply air of the room is in mechanical/N-3302.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-3304-V1"
     },
     {
       "id": "mechanical/N-3401",
@@ -1014916,7 +1015410,7 @@
       "group": "air-conditioning-processes",
       "slug": "n-5008-several-zones-fresh-air",
       "guidance": "Use this for one air handler with return air that serves zones with different needs, such as offices and a meeting room. For one room use mechanical/N-1201.",
-      "updated": "2026-12-26T03:35:21+00:00",
+      "updated": "2026-12-26T03:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1015764,7 +1016258,7 @@
       "group": "air-conditioning-processes",
       "slug": "n-5114-air-handler-pressure",
       "guidance": "Use this to order an air handling unit: it gives the external pressure and the total pressure of the fan. Find the losses of the ducts with mechanical/Q-6105.",
-      "updated": "2026-12-26T03:35:21+00:00",
+      "updated": "2026-12-26T03:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1016105,7 +1016599,7 @@
       "group": "air-conditioning-processes",
       "slug": "n-5116-condensate-pipe",
       "guidance": "Use this to size the drain pipe of cooling coils. Give the air before and after the coil, or only the cooling load. For the trap at the drain pan use mechanical/N-5117.",
-      "updated": "2026-12-26T03:35:21+00:00",
+      "updated": "2026-12-26T03:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1017737,7 +1018231,7 @@
       "group": "air-conditioning-processes",
       "slug": "n-5208-vav-terminal",
       "guidance": "Use this to choose a terminal and its set points. Give the fresh air need to see whether it rules the smallest flow, and the heat loss for the reheat coil.",
-      "updated": "2026-12-26T03:35:21+00:00",
+      "updated": "2026-12-26T03:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1024864,7 +1025358,7 @@
       "group": "hydronic-systems",
       "slug": "n-7009-plastic-pipe-friction",
       "guidance": "Use this for floor heating loops and other small heating pipes. For the length of the loops use mechanical/N-7008, for steel pipes of chilled water mechanical/N-7102.",
-      "updated": "2026-12-26T03:35:21+00:00",
+      "updated": "2026-12-26T03:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1025407,7 +1025901,7 @@
       "group": "hydronic-systems",
       "slug": "n-7101-water-flow",
       "guidance": "Use this for each pipe section of a chilled or heating water system. Then find the pipe with mechanical/N-7102.",
-      "updated": "2026-12-26T03:35:21+00:00",
+      "updated": "2026-12-26T03:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1025657,7 +1026151,7 @@
       "group": "hydronic-systems",
       "slug": "n-7102-water-pipe-size",
       "guidance": "Use this for steel pipes of chilled and cooling water. Take the water flow from mechanical/N-7101 and check the loops with mechanical/N-7106.",
-      "updated": "2026-12-26T03:35:21+00:00",
+      "updated": "2026-12-26T03:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1025852,7 +1026346,7 @@
       "group": "hydronic-systems",
       "slug": "n-7103-gravity-head",
       "guidance": "Use this for two-pipe systems over several storeys, and for natural circulation. Then compare the loops with mechanical/N-7104.",
-      "updated": "2026-12-26T03:35:21+00:00",
+      "updated": "2026-12-26T03:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1026055,7 +1026549,7 @@
       "group": "hydronic-systems",
       "slug": "n-7104-loop-balance",
       "guidance": "Use this after the pressure losses of the loops are known. mechanical/N-7106 finds them from the pipe sections; mechanical/N-7107 gives the balancing valve.",
-      "updated": "2026-12-26T03:35:21+00:00",
+      "updated": "2026-12-26T03:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1026325,7 +1026819,7 @@
       "group": "hydronic-systems",
       "slug": "n-7106-index-loop",
       "guidance": "Use this for a main with several branches. Give the loss of each section at design flow, in the order in which the supply water reaches the branches.",
-      "updated": "2026-12-26T03:35:21+00:00",
+      "updated": "2026-12-26T03:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1026545,7 +1027039,7 @@
       "group": "hydronic-systems",
       "slug": "n-7107-balancing-valve",
       "guidance": "Use this for a static balancing valve that takes the excess pressure found by mechanical/N-7104. For a control valve use mechanical/N-7109.",
-      "updated": "2026-12-26T03:35:21+00:00",
+      "updated": "2026-12-26T03:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1026826,7 +1027320,7 @@
       "group": "hydronic-systems",
       "slug": "n-7109-control-valve-authority",
       "guidance": "Use this for the control valve of an air handler, fan coil unit or heat exchanger. For a valve behind a pump with its curve use mechanical/Q-2008.",
-      "updated": "2026-12-26T03:35:21+00:00",
+      "updated": "2026-12-26T03:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1027116,7 +1027610,7 @@
       "group": "hydronic-systems",
       "slug": "n-7112-heating-pump-electricity",
       "guidance": "Use this for the circulating pumps of radiator and floor heating. For chilled water and hot water of air conditioning use mechanical/N-7113.",
-      "updated": "2026-12-26T03:35:21+00:00",
+      "updated": "2026-12-26T03:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1027467,7 +1027961,7 @@
       "group": "hydronic-systems",
       "slug": "n-7113-chilled-water-pump-electricity",
       "guidance": "Use this for chilled water pumps and for hot water pumps of air conditioning. For radiator and floor heating use mechanical/N-7112.",
-      "updated": "2026-12-26T03:35:21+00:00",
+      "updated": "2026-12-26T03:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1027839,7 +1028333,7 @@
       "group": "hydronic-systems",
       "slug": "n-7202-make-up-water",
       "guidance": "Use this for closed chilled and heating water systems. For the expansion tank use mechanical/S-7002 or mechanical/S-7003.",
-      "updated": "2026-12-26T03:35:21+00:00",
+      "updated": "2026-12-26T03:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1028067,7 +1028561,7 @@
       "group": "hydronic-systems",
       "slug": "n-7204-buffer-tank",
       "guidance": "Use this when the lowest stage of a chiller or heat pump gives more than the load. For storage over hours use another method.",
-      "updated": "2026-12-26T03:35:21+00:00",
+      "updated": "2026-12-26T03:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1028078,6 +1028572,4903 @@
         }
       ],
       "featured_case": "N-7204-V1"
+    },
+    {
+      "id": "mechanical/N-8001",
+      "name": "Single-stage vapour compression cycle from its enthalpies",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Refrigerant flow, compressor power, heat rejected and coefficient of performance of a single-stage refrigeration or heat pump cycle with superheat, subcooling and the isentropic efficiency of the compressor, from the enthalpies of the refrigerant.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "cooling_load",
+          "description": "Refrigeration capacity, taken up in the evaporator.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_e",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_{e}"
+        },
+        {
+          "name": "evaporator_enthalpy",
+          "description": "Enthalpy of the vapour that leaves the evaporator.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_e",
+          "unit": "kJ/kg",
+          "symbol_latex": "h_{e}"
+        },
+        {
+          "name": "suction_enthalpy",
+          "description": "Enthalpy at the inlet of the compressor, if the suction line adds superheat that does not cool.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_1",
+          "unit": "kJ/kg",
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "isentropic_enthalpy",
+          "description": "Enthalpy at the discharge pressure with the entropy of the compressor inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_2s",
+          "unit": "kJ/kg",
+          "symbol_latex": "h_{\\mathrm{2s}}"
+        },
+        {
+          "name": "liquid_enthalpy",
+          "description": "Enthalpy of the liquid before the expansion valve, with its subcooling.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_3",
+          "unit": "kJ/kg",
+          "symbol_latex": "h_3"
+        },
+        {
+          "name": "isentropic_efficiency",
+          "description": "Isentropic efficiency of the compressor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal compression",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_s"
+        },
+        {
+          "name": "drive_efficiency",
+          "description": "Efficiency of motor and drive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "power at the shaft",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_m"
+        },
+        {
+          "name": "suction_volume",
+          "description": "Specific volume at the inlet of the compressor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_1",
+          "unit": "m**3/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/kg"
+          },
+          "symbol_latex": "v_1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mass_flow",
+          "description": "Flow of the refrigerant.",
+          "unit": "kg/s",
+          "symbol": "m_r",
+          "symbol_latex": "m_r"
+        },
+        {
+          "name": "power",
+          "description": "Power at the shaft of the compressor.",
+          "unit": "kW",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "input_power",
+          "description": "Electric power.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "heat_rejected",
+          "description": "Heat given off by the condenser and the discharge line.",
+          "unit": "kW",
+          "symbol": "Q_c",
+          "symbol_latex": "Q_{c}"
+        },
+        {
+          "name": "cop",
+          "description": "Coefficient of performance for cooling, on electric power.",
+          "unit": "1",
+          "symbol": "COP",
+          "symbol_latex": "\\mathrm{COP}"
+        },
+        {
+          "name": "heating_cop",
+          "description": "Coefficient of performance for heating, on electric power.",
+          "unit": "1",
+          "symbol": "COP_h",
+          "symbol_latex": "\\mathrm{COP}_{h}"
+        },
+        {
+          "name": "effect",
+          "description": "Refrigeration effect per kg.",
+          "unit": "kJ/kg",
+          "symbol": "q_e",
+          "symbol_latex": "q_{e}"
+        },
+        {
+          "name": "work",
+          "description": "Work of the compressor per kg.",
+          "unit": "kJ/kg",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "discharge_enthalpy",
+          "description": "Enthalpy at the outlet of the compressor.",
+          "unit": "kJ/kg",
+          "symbol": "h_2",
+          "symbol_latex": "h_2"
+        },
+        {
+          "name": "suction_flow",
+          "description": "Volume flow at the inlet of the compressor.",
+          "unit": "m**3/s",
+          "symbol": "V_1",
+          "symbol_latex": "V_{1}"
+        },
+        {
+          "name": "volumetric_effect",
+          "description": "Refrigeration capacity per volume drawn in.",
+          "unit": "kJ/m**3",
+          "symbol": "q_v",
+          "symbol_latex": "q_{v}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q_e = h_e − h_3",
+          "latex": "q_e = h_e - h_3"
+        },
+        {
+          "text": "m_r = Q_e/q_e",
+          "latex": "m_r = \\frac{Q_e}{q_e}"
+        },
+        {
+          "text": "w = (h_2s − h_1)/η_s",
+          "latex": "w = \\frac{h_{2s} - h_1}{\\eta_s}"
+        },
+        {
+          "text": "h_2 = h_1 + w",
+          "latex": "h_2 = h_1 + w"
+        },
+        {
+          "text": "W = m_r·w, P = W/η_m",
+          "latex": "W = m_r w, \\quad P = \\frac{W}{\\eta_m}"
+        },
+        {
+          "text": "Q_c = m_r·(h_2 − h_3)",
+          "latex": "Q_c = m_r (h_2 - h_3)"
+        },
+        {
+          "text": "COP = Q_e/P, COP_h = Q_c/P",
+          "latex": "COP = \\frac{Q_e}{P}, \\quad COP_h = \\frac{Q_c}{P}"
+        },
+        {
+          "text": "V_1 = m_r·v_1",
+          "latex": "V_1 = m_r v_1"
+        },
+        {
+          "text": "q_v = q_e/v_1",
+          "latex": "q_v = \\frac{q_e}{v_1}"
+        }
+      ],
+      "assumptions": [
+        "Steady flow. The compressor gives off no heat, so all its work goes into the refrigerant.",
+        "The expansion valve keeps the enthalpy.",
+        "Without h_1 the vapour enters the compressor as it leaves the evaporator."
+      ],
+      "limitations": [
+        "All enthalpies must come from the same table or program, because the zero point differs from one to the other.",
+        "Pressure losses of evaporator, condenser and lines must be in the states that you read.",
+        "Fans and pumps are not in the coefficients of performance.",
+        "For the size of the compressor use mechanical/N-8006, or mechanical/Q-7111 from its displacement."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 18: reciprocating compressors, ideal cycle",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Equations 18.12 to 18.24, questions 6 to 8",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2018.pdf",
+          "note": "Read for the displacement, the clearance volumetric efficiency, the limiting pressure ratio and the examples, which are used as verification cases."
+        },
+        {
+          "title": "NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 19: performance of reciprocating compressors",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Equations 19.9 and 19.10, question 3",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2019.pdf",
+          "note": "Read for the isentropic efficiency, the actual volumetric efficiency with superheat and leakage, and the example."
+        }
+      ],
+      "related": [
+        "mechanical/N-8002",
+        "mechanical/N-8006",
+        "mechanical/N-8101",
+        "mechanical/Q-7111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-8001.yaml"
+      },
+      "name_zh": "单级蒸气压缩制冷循环",
+      "keywords": [
+        "vapour compression cycle",
+        "refrigerant mass flow",
+        "isentropic efficiency",
+        "refrigeration effect",
+        "pressure enthalpy diagram",
+        "superheat and subcooling",
+        "volumetric refrigeration effect",
+        "蒸气压缩循环",
+        "制冷剂质量流量",
+        "单位质量制冷量",
+        "等熵效率",
+        "过热过冷",
+        "压焓图",
+        "refrigeration cycle superheat subcooling isentropic efficiency",
+        "pressure enthalpy diagram cycle",
+        "制冷循环热力计算",
+        "制冷剂循环量计算"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8001-vapour-compression-cycle",
+      "guidance": "Use this when you have the enthalpies of the refrigerant from a table or a pressure-enthalpy diagram and know the cooling load. From the displacement of a compressor use mechanical/Q-7111.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8001-V1"
+    },
+    {
+      "id": "mechanical/N-8002",
+      "name": "Carnot coefficient of performance and second-law efficiency of refrigeration machines and heat pumps",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Highest coefficient of performance between two temperatures, the share of it that a real refrigeration machine or heat pump reaches, and an estimate for other temperatures with the same share.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mode",
+          "description": "cooling: the useful heat is taken up at the low temperature. heating: it is given off at the high temperature.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "cooling",
+            "heating"
+          ],
+          "default": {
+            "value": "cooling",
+            "reason": "refrigeration machine"
+          }
+        },
+        {
+          "name": "low_temperature",
+          "description": "Temperature at which the machine takes up heat.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_L",
+          "unit": "degC",
+          "range": {
+            "hard_min": -200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{L}"
+        },
+        {
+          "name": "high_temperature",
+          "description": "Temperature at which it gives off heat.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_H",
+          "unit": "degC",
+          "range": {
+            "hard_min": -150.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{H}"
+        },
+        {
+          "name": "cop",
+          "description": "Coefficient of performance of the real machine in this mode.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "COP",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{COP}"
+        },
+        {
+          "name": "new_low_temperature",
+          "description": "Low temperature of another point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_L2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{L2}"
+        },
+        {
+          "name": "new_high_temperature",
+          "description": "High temperature of another point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_H2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -150.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{H2}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "carnot_cop",
+          "description": "Carnot coefficient of performance in this mode.",
+          "unit": "1",
+          "symbol": "COP_C",
+          "symbol_latex": "\\mathrm{COP}_C"
+        },
+        {
+          "name": "lift",
+          "description": "Temperature lift.",
+          "unit": "delta_degC",
+          "symbol": "Δt_L",
+          "symbol_latex": "\\Delta t_L"
+        },
+        {
+          "name": "second_law_efficiency",
+          "description": "Share of the Carnot value that the machine reaches.",
+          "unit": "1",
+          "symbol": "η_II",
+          "symbol_latex": "η_{\\mathrm{II}}"
+        },
+        {
+          "name": "least_power_share",
+          "description": "Least power per useful heat.",
+          "unit": "1",
+          "symbol": "w_min",
+          "symbol_latex": "w_{min}"
+        },
+        {
+          "name": "new_carnot_cop",
+          "description": "Carnot coefficient of performance at the other point.",
+          "unit": "1",
+          "symbol": "COP_C2",
+          "symbol_latex": "COP_{C2}"
+        },
+        {
+          "name": "new_cop",
+          "description": "Estimated coefficient of performance at the other point.",
+          "unit": "1",
+          "symbol": "COP_2",
+          "symbol_latex": "COP_2"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Δt_L = t_H − t_L, T = t + 273.15",
+          "latex": "\\Delta t_L = t_H - t_L, \\quad T = t + 273.15"
+        },
+        {
+          "text": "COP_C = T_L/Δt_L (cooling), T_H/Δt_L (heating)",
+          "latex": "COP_C = \\frac{T_L}{\\Delta t_L} \\ \\text{(cooling)}, \\ \\frac{T_H}{\\Delta t_L} \\ \\text{(heating)}"
+        },
+        {
+          "text": "η_II = COP/COP_C",
+          "latex": "\\eta_{II} = \\frac{COP}{COP_C}"
+        },
+        {
+          "text": "w_min = 1/COP_C",
+          "latex": "w_{min} = \\frac{1}{COP_C}"
+        },
+        {
+          "text": "COP_C2 = T_L2/(t_H2 − t_L2) (cooling), T_H2/(t_H2 − t_L2) (heating)",
+          "latex": "COP_{C2} = \\frac{T_{L2}}{t_{H2} - t_{L2}} \\ \\text{(cooling)}, \\ \\frac{T_{H2}}{t_{H2} - t_{L2}} \\ \\text{(heating)}"
+        },
+        {
+          "text": "COP_2 = η_II·COP_C2",
+          "latex": "COP_2 = \\eta_{II} \\, COP_{C2}"
+        }
+      ],
+      "assumptions": [
+        "The two heat flows are at constant temperatures.",
+        "For the estimate the share η_II stays the same."
+      ],
+      "limitations": [
+        "With evaporating and condensing temperatures the value is for the refrigerant cycle. With room and outdoor air temperatures it is higher or lower and cannot be compared.",
+        "The share changes with the lift and the load. The estimate is good for small changes only."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 18: reciprocating compressors, ideal cycle",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Equations 18.12 to 18.24, questions 6 to 8",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2018.pdf",
+          "note": "Read for the displacement, the clearance volumetric efficiency, the limiting pressure ratio and the examples, which are used as verification cases."
+        },
+        {
+          "title": "Carnot cycle",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Energy balance and equal entropy flows at both temperatures: Q_H/T_H = Q_L/T_L."
+        }
+      ],
+      "related": [
+        "mechanical/N-8001",
+        "mechanical/N-8205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-8002.yaml"
+      },
+      "name_zh": "逆卡诺循环性能系数与热力完善度",
+      "keywords": [
+        "Carnot COP",
+        "second law efficiency",
+        "exergetic efficiency",
+        "reversed Carnot cycle",
+        "heat pump COP temperature",
+        "ideal coefficient of performance",
+        "卡诺性能系数",
+        "逆卡诺循环",
+        "热力完善度",
+        "卡诺效率",
+        "理论最大COP",
+        "second law efficiency of a chiller",
+        "ideal COP refrigeration",
+        "逆卡诺循环COP",
+        "热泵COP随温度变化"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8002-carnot-cop",
+      "guidance": "Use this for the limit between two temperatures and to judge a machine or estimate it at other temperatures. For a cycle with its refrigerant use mechanical/N-8001.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8002-V1"
+    },
+    {
+      "id": "mechanical/N-8006",
+      "name": "Reciprocating refrigeration compressor: clearance and actual volumetric efficiency, displacement",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Volumetric efficiency of a reciprocating refrigeration compressor from its clearance, with the losses by superheat in the cylinder and leakage, the highest pressure ratio, and the displacement or the flow that belongs to it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "suction_pressure",
+          "description": "Pressure in the cylinder during suction, absolute.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_e",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_e"
+        },
+        {
+          "name": "discharge_pressure",
+          "description": "Pressure in the cylinder during discharge, absolute.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_c"
+        },
+        {
+          "name": "clearance",
+          "description": "Clearance volume as a share of the swept volume.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.3,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "exponent",
+          "description": "Exponent of the expansion of the gas left in the clearance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.7,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "suction_temperature",
+          "description": "Temperature of the vapour at the suction flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "cylinder_temperature",
+          "description": "Temperature of the vapour in the cylinder at the start of compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_sc",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{sc}"
+        },
+        {
+          "name": "leakage",
+          "description": "Share of the displacement lost by leakage.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ξ_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no leakage",
+            "unit": "1"
+          },
+          "symbol_latex": "ξ_{L}"
+        },
+        {
+          "name": "bore",
+          "description": "Diameter of the cylinders.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "stroke",
+          "description": "Stroke of the pistons.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "cylinders",
+          "description": "Number of cylinders.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 32.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "one cylinder",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "wanted_flow",
+          "description": "Volume flow at the suction flange that the compressor must draw in.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_w",
+          "unit": "m**3/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/s"
+          },
+          "symbol_latex": "V_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "clearance_efficiency",
+          "description": "Volumetric efficiency with clearance only.",
+          "unit": "1",
+          "symbol": "η_cl",
+          "symbol_latex": "\\eta_{cl}"
+        },
+        {
+          "name": "efficiency",
+          "description": "Actual volumetric efficiency.",
+          "unit": "1",
+          "symbol": "η_v",
+          "symbol_latex": "\\eta_v"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Pressure ratio.",
+          "unit": "1",
+          "symbol": "r_p",
+          "symbol_latex": "r_{p}"
+        },
+        {
+          "name": "limiting_ratio",
+          "description": "Pressure ratio at which nothing is delivered any more.",
+          "unit": "1",
+          "symbol": "r_max",
+          "symbol_latex": "r_{\\max}"
+        },
+        {
+          "name": "displacement",
+          "description": "Displacement of the compressor.",
+          "unit": "m**3/s",
+          "symbol": "V_sw",
+          "symbol_latex": "V_{sw}"
+        },
+        {
+          "name": "suction_flow",
+          "description": "Volume flow drawn in at the suction flange.",
+          "unit": "m**3/s",
+          "symbol": "V_e",
+          "symbol_latex": "V_{e}"
+        },
+        {
+          "name": "needed_displacement",
+          "description": "Displacement needed for the wanted flow.",
+          "unit": "m**3/s",
+          "symbol": "V_sn",
+          "symbol_latex": "V_{sn}"
+        },
+        {
+          "name": "needed_bore",
+          "description": "Bore for the wanted flow with this ratio of stroke to bore, or with equal bore and stroke.",
+          "unit": "mm",
+          "symbol": "D_n",
+          "symbol_latex": "D_{n}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "r_p = p_c/p_e",
+          "latex": "r_p = \\frac{p_c}{p_e}"
+        },
+        {
+          "text": "η_cl = 1 − ε·(r_p^(1/γ) − 1)",
+          "latex": "\\eta_{cl} = 1 - \\varepsilon \\left( r_p^{1/\\gamma} - 1 \\right)"
+        },
+        {
+          "text": "η_v = η_cl·(t_s + 273.15)/(t_sc + 273.15) − ξ_L",
+          "latex": "\\eta_v = \\eta_{cl} \\frac{t_s + 273.15}{t_{sc} + 273.15} - \\xi_L"
+        },
+        {
+          "text": "r_max = (1 + 1/ε)^γ",
+          "latex": "r_{max} = \\left( 1 + \\frac{1}{\\varepsilon} \\right)^{\\gamma}"
+        },
+        {
+          "text": "V_sw = π·D²/4·L·n·N/60",
+          "latex": "V_{sw} = \\frac{\\pi D^2}{4} L \\, n \\, \\frac{N}{60}"
+        },
+        {
+          "text": "V_e = η_v·V_sw",
+          "latex": "V_e = \\eta_v V_{sw}"
+        },
+        {
+          "text": "V_sn = V_w/η_v",
+          "latex": "V_{sn} = \\frac{V_w}{\\eta_v}"
+        },
+        {
+          "text": "D_n = [4·60·V_sn/(π·θ·n·N)]^(1/3), θ = L/D or 1",
+          "latex": "D_n = \\left( \\frac{4 \\cdot 60 \\, V_{sn}}{\\pi \\theta n N} \\right)^{1/3}, \\quad \\theta = \\frac{L}{D} \\ \\text{or} \\ 1"
+        }
+      ],
+      "assumptions": [
+        "The gas left in the clearance expands along p·v^γ. Compression and expansion have the same exponent.",
+        "The valves open without pressure loss, unless you give the pressures inside the cylinder."
+      ],
+      "limitations": [
+        "For scroll, screw and centrifugal compressors use data of the maker.",
+        "Real compressors draw in less than the clearance alone allows: superheat, leakage and valves lower the flow. Give them, or use data of the maker.",
+        "For air and process gases use the calculations of reciprocating compressors, such as mechanical/Q-8002."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 18: reciprocating compressors, ideal cycle",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Equations 18.12 to 18.24, questions 6 to 8",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2018.pdf",
+          "note": "Read for the displacement, the clearance volumetric efficiency, the limiting pressure ratio and the examples, which are used as verification cases."
+        },
+        {
+          "title": "NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 19: performance of reciprocating compressors",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Equations 19.9 and 19.10, question 3",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2019.pdf",
+          "note": "Read for the isentropic efficiency, the actual volumetric efficiency with superheat and leakage, and the example."
+        }
+      ],
+      "related": [
+        "mechanical/N-8001",
+        "mechanical/Q-7111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 4
+        },
+        "file": "validation/mechanical/N-8006.yaml"
+      },
+      "name_zh": "活塞式制冷压缩机的容积效率与余隙",
+      "keywords": [
+        "clearance volumetric efficiency",
+        "reciprocating refrigeration compressor",
+        "swept volume",
+        "piston displacement",
+        "limiting pressure ratio",
+        "clearance ratio",
+        "容积效率",
+        "余隙容积",
+        "活塞式制冷压缩机",
+        "输气系数",
+        "极限压力比",
+        "理论输气量",
+        "clearance ratio reciprocating refrigerant compressor",
+        "limiting pressure ratio refrigeration",
+        "活塞制冷压缩机排气量",
+        "制冷压缩机气缸直径"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8006-volumetric-efficiency",
+      "guidance": "Use this to size a reciprocating refrigeration compressor or to see how clearance and pressure ratio lower its flow. The flow that must be drawn in comes from mechanical/N-8001.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8006-V1"
+    },
+    {
+      "id": "mechanical/N-8101",
+      "name": "Condenser: heat rejection ratio, coolant and condensing temperature",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat that the condenser of a refrigeration machine gives off, its ratio to the refrigeration capacity, the outlet temperature or the flow of the cooling water, and the condensing temperature from the thermal conductance of the condenser.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "cooling_load",
+          "description": "Refrigeration capacity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_e",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_{e}"
+        },
+        {
+          "name": "cop",
+          "description": "Coefficient of performance for cooling, instead of the power.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "COP",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{COP}"
+        },
+        {
+          "name": "power",
+          "description": "Power that goes into the refrigerant, instead of the coefficient of performance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "lost_share",
+          "description": "Share of the power that leaves the compressor by other ways than the condenser, such as oil cooler and casing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_l",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "all power goes to the condenser",
+            "unit": "1"
+          },
+          "symbol_latex": "f_l"
+        },
+        {
+          "name": "coolant_flow",
+          "description": "Flow of the cooling water or air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_w",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m_w"
+        },
+        {
+          "name": "coolant_rise",
+          "description": "Temperature rise of the coolant, instead of its flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_w",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t_w"
+        },
+        {
+          "name": "coolant_heat",
+          "description": "Specific heat of the coolant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_w",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 4.187,
+            "reason": "water",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_w"
+        },
+        {
+          "name": "inlet_temperature",
+          "description": "Temperature of the coolant at the inlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "conductance",
+          "description": "Thermal conductance of the condenser: heat transfer coefficient times area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "UA",
+          "unit": "kW/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW/K"
+          },
+          "symbol_latex": "UA"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_rejected",
+          "description": "Heat given off by the condenser.",
+          "unit": "kW",
+          "symbol": "Q_c",
+          "symbol_latex": "Q_{c}"
+        },
+        {
+          "name": "rejection_ratio",
+          "description": "Heat rejection ratio.",
+          "unit": "1",
+          "symbol": "HRR",
+          "symbol_latex": "HRR"
+        },
+        {
+          "name": "compressor_power",
+          "description": "Power that goes into the refrigerant.",
+          "unit": "kW",
+          "symbol": "W_c",
+          "symbol_latex": "W_{c}"
+        },
+        {
+          "name": "coolant_flow",
+          "description": "Flow of the coolant.",
+          "unit": "kg/s",
+          "symbol": "m_c",
+          "symbol_latex": "m_c"
+        },
+        {
+          "name": "rise",
+          "description": "Temperature rise of the coolant.",
+          "unit": "delta_degC",
+          "symbol": "Δt_c",
+          "symbol_latex": "\\Delta t_c"
+        },
+        {
+          "name": "outlet_temperature",
+          "description": "Temperature of the coolant at the outlet.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "condensing_temperature",
+          "description": "Condensing temperature.",
+          "unit": "degC",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "mean_difference",
+          "description": "Logarithmic mean temperature difference.",
+          "unit": "delta_degC",
+          "symbol": "Δt_m",
+          "symbol_latex": "\\Delta t_m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "W_c = W or Q_e/COP",
+          "latex": "W_c = W \\ \\text{or} \\ \\frac{Q_e}{COP}"
+        },
+        {
+          "text": "Q_c = Q_e + (1 − f_l)·W_c",
+          "latex": "Q_c = Q_e + (1 - f_l) W_c"
+        },
+        {
+          "text": "HRR = Q_c/Q_e",
+          "latex": "HRR = \\frac{Q_c}{Q_e}"
+        },
+        {
+          "text": "m_c = m_w or Q_c/(c_w·Δt_w)",
+          "latex": "m_c = m_w \\ \\text{or} \\ \\frac{Q_c}{c_w \\Delta t_w}"
+        },
+        {
+          "text": "Δt_c = Q_c/(m_c·c_w)",
+          "latex": "\\Delta t_c = \\frac{Q_c}{m_c c_w}"
+        },
+        {
+          "text": "t_2 = t_1 + Δt_c",
+          "latex": "t_2 = t_1 + \\Delta t_c"
+        },
+        {
+          "text": "t_c = t_2 + Δt_c/[exp(UA/(m_c·c_w)) − 1]",
+          "latex": "t_c = t_2 + \\frac{\\Delta t_c}{\\exp \\left( \\frac{UA}{m_c c_w} \\right) - 1}"
+        },
+        {
+          "text": "Δt_m = Q_c/UA",
+          "latex": "\\Delta t_m = \\frac{Q_c}{UA}"
+        }
+      ],
+      "assumptions": [
+        "The refrigerant condenses at one temperature along the whole condenser. The superheat of the discharge gas and the subcooling are counted in the heat, not in the temperatures.",
+        "The conductance is constant."
+      ],
+      "limitations": [
+        "The conductance must include fouling.",
+        "For the capacity of the cooling tower add the heat of the cooling water pump.",
+        "An open compressor gives the loss of its motor to the machine room; a hermetic one gives it to the refrigerant, so take its electric power."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 22: condensers",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Equations 22.1 to 22.10, question 8",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2022.pdf",
+          "note": "Read for the heat rejection ratio, the mean temperature difference and the example, which is used as a verification case."
+        }
+      ],
+      "related": [
+        "mechanical/N-8001",
+        "mechanical/N-9001",
+        "mechanical/N-7101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 5
+        },
+        "file": "validation/mechanical/N-8101.yaml"
+      },
+      "name_zh": "冷凝器散热比、散热量与冷凝温度",
+      "keywords": [
+        "heat rejection ratio",
+        "condenser heat load",
+        "condensing temperature",
+        "cooling water flow of a chiller",
+        "condenser UA",
+        "logarithmic mean temperature difference",
+        "冷凝器散热量",
+        "冷凝热",
+        "散热比",
+        "冷凝温度",
+        "冷凝负荷系数",
+        "冷却水量",
+        "condenser duty of a chiller",
+        "condensing temperature from UA",
+        "冷凝负荷计算",
+        "冷凝热回收热量"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8101-heat-rejection",
+      "guidance": "Use this for the heat that cooling water, tower or air must take from a refrigeration machine. Then use mechanical/N-9001 for the tower.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8101-V1"
+    },
+    {
+      "id": "mechanical/N-8109",
+      "name": "Refrigerant line: pressure loss and loss of saturation temperature",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure loss of a suction, discharge or liquid line with one phase, and the change of the saturation temperature that it means for the refrigeration cycle.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Flow of the refrigerant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_r",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m_r"
+        },
+        {
+          "name": "inner_diameter",
+          "description": "Inner diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length",
+          "description": "Length of the line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "fitting_length",
+          "description": "Equivalent length of bends, valves and fittings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_f",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no fittings counted",
+            "unit": "m"
+          },
+          "symbol_latex": "l_f"
+        },
+        {
+          "name": "density",
+          "description": "Density of the refrigerant in the line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "viscosity",
+          "description": "Dynamic viscosity of the refrigerant in the line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "Pa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "roughness",
+          "description": "Roughness of the pipe wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0015,
+            "reason": "drawn copper tube; steel pipe has about 0.05 mm",
+            "unit": "mm"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "saturation_slope",
+          "description": "Change of the saturation pressure per kelvin at this pressure, from a table of the refrigerant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_s",
+          "unit": "kPa/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa/K"
+          },
+          "symbol_latex": "\\beta_{s}"
+        },
+        {
+          "name": "saturation_temperature",
+          "description": "Saturation temperature at this pressure, to find the slope from the evaporation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_e",
+          "unit": "degC",
+          "range": {
+            "hard_min": -150.0,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Heat of evaporation at this pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_e",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "r_{e}"
+        },
+        {
+          "name": "volume_change",
+          "description": "Specific volume of the vapour less that of the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δv_e",
+          "unit": "m**3/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/kg"
+          },
+          "symbol_latex": "\\Delta v_e"
+        },
+        {
+          "name": "rise",
+          "description": "Height of the end of the line above its start; negative if it is lower.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "default": {
+            "value": 0.0,
+            "reason": "level line",
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "allowed_loss",
+          "description": "Allowed loss of saturation temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_a",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "common target for suction lines; 0.5 K for discharge lines",
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_loss",
+          "description": "Pressure difference between the ends, with the height.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "temperature_loss",
+          "description": "Loss of saturation temperature.",
+          "unit": "delta_degC",
+          "symbol": "Δt_s",
+          "symbol_latex": "\\Delta t_s"
+        },
+        {
+          "name": "utilization",
+          "description": "Loss over the allowed loss.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "reynolds",
+          "description": "Reynolds number.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "Re"
+        },
+        {
+          "name": "friction_factor",
+          "description": "Friction factor.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "unit_loss",
+          "description": "Friction loss per metre.",
+          "unit": "Pa/m",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "slope",
+          "description": "Slope of the saturation curve that was used.",
+          "unit": "kPa/K",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v = 4·m_r/(π·d²·ρ)",
+          "latex": "v = \\frac{4 m_r}{\\pi d^2 \\rho}"
+        },
+        {
+          "text": "Re = v·d·ρ/μ",
+          "latex": "Re = \\frac{v d \\rho}{\\mu}"
+        },
+        {
+          "text": "λ = 64/Re for Re ≤ 2300, else 1/√λ = −2·lg[k/(3.7·d) + 2.51/(Re·√λ)]",
+          "latex": "\\lambda = \\frac{64}{Re} \\ (Re \\le 2300), \\quad \\frac{1}{\\sqrt{\\lambda}} = -2 \\lg \\left( \\frac{k}{3.7 d} + \\frac{2.51}{Re \\sqrt{\\lambda}} \\right)"
+        },
+        {
+          "text": "R = λ/d·ρ·v²/2",
+          "latex": "R = \\frac{\\lambda}{d} \\frac{\\rho v^2}{2}"
+        },
+        {
+          "text": "Δp = R·(l + l_f) + ρ·g·H",
+          "latex": "\\Delta p = R (l + l_f) + \\rho g H"
+        },
+        {
+          "text": "β = β_s or r_e/[(t_e + 273.15)·Δv_e]",
+          "latex": "\\beta = \\beta_s \\ \\text{or} \\ \\frac{r_e}{(t_e + 273.15) \\, \\Delta v_e}"
+        },
+        {
+          "text": "Δt_s = Δp/β",
+          "latex": "\\Delta t_s = \\frac{\\Delta p}{\\beta}"
+        },
+        {
+          "text": "u = Δt_s/Δt_a",
+          "latex": "u = \\frac{\\Delta t_s}{\\Delta t_a}"
+        }
+      ],
+      "assumptions": [
+        "One phase: only vapour or only liquid. The density does not change much along the line.",
+        "The slope of the saturation curve is constant over the small pressure loss (equation of Clausius and Clapeyron)."
+      ],
+      "limitations": [
+        "Do not use this for wet return lines and for the line behind the expansion valve, which carry liquid and vapour.",
+        "In rising suction and discharge lines the gas must be fast enough to carry the oil. That is not checked here.",
+        "For a liquid line compare the loss of saturation temperature with the subcooling: if it is larger, the liquid boils before the valve."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Friction in a pipe and the slope of the saturation curve",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Equations of Darcy and Weisbach and of Colebrook and White, and dp/dT = r/(T·Δv)."
+        }
+      ],
+      "related": [
+        "mechanical/N-8001",
+        "mechanical/N-8006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 4
+        },
+        "file": "validation/mechanical/N-8109.yaml"
+      },
+      "name_zh": "制冷剂管路压降与饱和温度损失",
+      "keywords": [
+        "suction line sizing",
+        "refrigerant pipe pressure drop",
+        "saturation temperature loss",
+        "discharge line",
+        "liquid line",
+        "equivalent temperature drop",
+        "制冷剂管道",
+        "吸气管压降",
+        "饱和温度降",
+        "排气管",
+        "回气管管径",
+        "制冷管道水力计算",
+        "suction line sizing 1 K",
+        "refrigerant piping pressure loss",
+        "制冷剂管径计算",
+        "回气管压力降"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8109-refrigerant-line",
+      "guidance": "Use this for suction, discharge and liquid lines with one phase. Take density, viscosity and the slope of the saturation curve from a table of the refrigerant.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8109-V1"
+    },
+    {
+      "id": "mechanical/N-8204",
+      "name": "Air source heat pump: heating capacity in winter (GB 50736)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heating capacity of an air source heat pump at the outdoor design temperature, corrected for temperature and defrosting after GB 50736, with the number of units and the coefficient of performance that the code asks for.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rated_capacity",
+          "description": "Heating capacity of one unit at 7 °C dry bulb and 6 °C wet bulb.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "temperature_factor",
+          "description": "Capacity at the outdoor design temperature over the rated one, from the data of the maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "k_1"
+        },
+        {
+          "name": "defrosting",
+          "description": "Defrosting in winter: none, once per hour, twice per hour, or a factor of the maker.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "once_per_hour",
+            "twice_per_hour",
+            "factor"
+          ],
+          "default": {
+            "value": "once_per_hour",
+            "reason": "one defrost per hour"
+          }
+        },
+        {
+          "name": "defrost_factor",
+          "description": "Factor of the maker for defrosting.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{d}"
+        },
+        {
+          "name": "heat_load",
+          "description": "Heat load at the outdoor design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_h",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_{h}"
+        },
+        {
+          "name": "power",
+          "description": "Electric power of one unit at the outdoor design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "unit_kind",
+          "description": "water: the unit heats water. direct: it heats the air of the rooms.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "water",
+            "direct"
+          ],
+          "default": {
+            "value": "water",
+            "reason": "unit that heats water"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "capacity",
+          "description": "Heating capacity of one unit at the design temperature.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "defrost_factor",
+          "description": "Factor for defrosting.",
+          "unit": "1",
+          "symbol": "k_2",
+          "symbol_latex": "k_{2}"
+        },
+        {
+          "name": "units",
+          "description": "Units needed.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "total_capacity",
+          "description": "Capacity of these units.",
+          "unit": "kW",
+          "symbol": "Q_n",
+          "symbol_latex": "Q_n"
+        },
+        {
+          "name": "reserve",
+          "description": "Capacity over the heat load.",
+          "unit": "1",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "cop",
+          "description": "Coefficient of performance at the design temperature.",
+          "unit": "1",
+          "symbol": "COP",
+          "symbol_latex": "\\mathrm{COP}"
+        },
+        {
+          "name": "required_cop",
+          "description": "Least coefficient of performance of the code.",
+          "unit": "1",
+          "symbol": "COP_r",
+          "symbol_latex": "COP_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q = q·k_1·k_2",
+          "latex": "Q = q k_1 k_2"
+        },
+        {
+          "text": "k_2 = 1.0 (none), 0.9 (one defrost per hour), 0.8 (two), or k_d",
+          "latex": "k_2 = 1.0, \\ 0.9, \\ 0.8 \\ \\text{or} \\ k_d"
+        },
+        {
+          "text": "n = Q_h/Q, rounded up",
+          "latex": "n = \\left\\lceil \\frac{Q_h}{Q} \\right\\rceil"
+        },
+        {
+          "text": "Q_n = n·Q",
+          "latex": "Q_n = n Q"
+        },
+        {
+          "text": "s = Q_n/Q_h",
+          "latex": "s = \\frac{Q_n}{Q_h}"
+        },
+        {
+          "text": "COP = Q/P",
+          "latex": "COP = \\frac{Q}{P}"
+        },
+        {
+          "text": "COP_r = 2.00 (water), 1.80 (direct)",
+          "latex": "COP_r = 2.00 \\ \\text{(water)}, \\ 1.80 \\ \\text{(direct)}"
+        }
+      ],
+      "assumptions": [
+        "The temperature factor is for the water or room temperature of the design.",
+        "All units are equal."
+      ],
+      "limitations": [
+        "Defrosting takes most heat at 0 to 5 °C in humid air, not in the coldest hour. Check that range too.",
+        "The code allows at most 20 % of the running time for defrosting.",
+        "The code advises other heat sources where the coefficient of performance at the design temperature is below the limit.",
+        "For the temperature at which the units just meet the load use mechanical/N-8205."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings (民用建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2012,
+          "section": "Clauses 8.3.1 and 8.3.2 with the explanation, annex J",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/908efaf8.html",
+          "note": "Read for the output of air source heat pumps in winter with its corrections for temperature and defrosting, and for the size of ice storage."
+        }
+      ],
+      "related": [
+        "mechanical/N-8205",
+        "mechanical/N-8002",
+        "mechanical/N-7204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-8204.yaml"
+      },
+      "name_zh": "空气源热泵冬季制热量修正与台数（GB 50736）",
+      "keywords": [
+        "air source heat pump",
+        "defrost correction",
+        "heating capacity in winter",
+        "winter design temperature",
+        "heat pump derating",
+        "空气源热泵",
+        "融霜修正系数",
+        "温度修正系数",
+        "有效制热量",
+        "冬季设计工况",
+        "热泵台数",
+        "heat pump winter derating",
+        "defrost factor heating capacity",
+        "空气源热泵选型台数",
+        "风冷热泵冬季制热量"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8204-air-source-heat-pump",
+      "guidance": "Use this to choose the number of air source heat pumps for the winter design temperature. For the temperature at which they just meet the load use mechanical/N-8205.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8204-V1"
+    },
+    {
+      "id": "mechanical/N-8205",
+      "name": "Heat pump: balance point temperature and auxiliary heat",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Outdoor temperature at which the capacity of an air source heat pump equals the heat load of the building, and the auxiliary heat needed at the design temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_load",
+          "description": "Heat load of the building at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_d",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_{d}"
+        },
+        {
+          "name": "design_temperature",
+          "description": "Outdoor design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_d",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "no_load_temperature",
+          "description": "Outdoor temperature at which the building needs no heat.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 16.0,
+            "reason": "room at 20 °C with some heat from persons and equipment",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "low_point",
+          "description": "Colder outdoor temperature for which the capacity is known.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 25.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "low_capacity",
+          "description": "Heating capacity at the colder temperature, with defrosting.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_a",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_{a}"
+        },
+        {
+          "name": "high_point",
+          "description": "Warmer outdoor temperature for which the capacity is known.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "degC",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "high_capacity",
+          "description": "Heating capacity at the warmer temperature, with defrosting.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_b",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "balance_temperature",
+          "description": "Balance point temperature.",
+          "unit": "degC",
+          "symbol": "t_bp",
+          "symbol_latex": "t_{bp}"
+        },
+        {
+          "name": "balance_load",
+          "description": "Heat load at the balance point.",
+          "unit": "kW",
+          "symbol": "Q_bp",
+          "symbol_latex": "Q_{bp}"
+        },
+        {
+          "name": "design_capacity",
+          "description": "Capacity of the heat pump at the design temperature.",
+          "unit": "kW",
+          "symbol": "Q_hp",
+          "symbol_latex": "Q_{hp}"
+        },
+        {
+          "name": "auxiliary_heat",
+          "description": "Auxiliary heat at the design temperature.",
+          "unit": "kW",
+          "symbol": "Q_x",
+          "symbol_latex": "Q_x"
+        },
+        {
+          "name": "covered_share",
+          "description": "Share of the design load that the heat pump covers.",
+          "unit": "1",
+          "symbol": "s_h",
+          "symbol_latex": "s_{h}"
+        },
+        {
+          "name": "load_slope",
+          "description": "Heat load per kelvin.",
+          "unit": "kW/K",
+          "symbol": "K_b",
+          "symbol_latex": "K_{b}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "K_b = Q_d/(t_0 − t_d)",
+          "latex": "K_b = \\frac{Q_d}{t_0 - t_d}"
+        },
+        {
+          "text": "k_c = (Q_b − Q_a)/(t_b − t_a)",
+          "latex": "k_c = \\frac{Q_b - Q_a}{t_b - t_a}"
+        },
+        {
+          "text": "t_bp = (K_b·t_0 − Q_a + k_c·t_a)/(K_b + k_c)",
+          "latex": "t_{bp} = \\frac{K_b t_0 - Q_a + k_c t_a}{K_b + k_c}"
+        },
+        {
+          "text": "Q_bp = K_b·(t_0 − t_bp)",
+          "latex": "Q_{bp} = K_b (t_0 - t_{bp})"
+        },
+        {
+          "text": "Q_hp = Q_a + k_c·(t_d − t_a)",
+          "latex": "Q_{hp} = Q_a + k_c (t_d - t_a)"
+        },
+        {
+          "text": "Q_x = max(Q_d − Q_hp, 0)",
+          "latex": "Q_x = \\max(Q_d - Q_{hp}, \\ 0)"
+        },
+        {
+          "text": "s_h = min(Q_hp/Q_d, 1)",
+          "latex": "s_h = \\min \\left( \\frac{Q_{hp}}{Q_d}, \\ 1 \\right)"
+        }
+      ],
+      "assumptions": [
+        "The heat load falls in a straight line to zero at t_0.",
+        "The capacity follows a straight line through the two points."
+      ],
+      "limitations": [
+        "Below the lowest outdoor temperature of the heat pump all heat must come from another source.",
+        "Between 0 and 5 °C frost can press the capacity below the straight line.",
+        "The auxiliary heat over the winter needs the hours of each temperature; this calculation gives the peak only."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Crossing of the load line and the capacity line",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Two straight lines over the outdoor temperature."
+        }
+      ],
+      "related": [
+        "mechanical/N-8204",
+        "mechanical/N-8002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 4
+        },
+        "file": "validation/mechanical/N-8205.yaml"
+      },
+      "name_zh": "热泵平衡点温度与辅助加热量",
+      "keywords": [
+        "balance point temperature",
+        "auxiliary heat",
+        "supplementary heating",
+        "bivalent heat pump",
+        "heat pump capacity line",
+        "building load line",
+        "平衡点温度",
+        "辅助加热量",
+        "辅助热源",
+        "热泵平衡点",
+        "双能源运行",
+        "bivalent temperature heat pump",
+        "supplementary heater sizing",
+        "双能源热泵平衡点",
+        "辅助电加热容量"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8205-balance-point",
+      "guidance": "Use this for a heat pump with a second heat source. Correct its capacities for defrosting first with mechanical/N-8204.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8205-V1"
+    },
+    {
+      "id": "mechanical/N-8208",
+      "name": "Water source heat pump: flow of source water",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow of ground, river, lake or loop water that a water source heat pump needs for heating or cooling, from its capacity, its coefficient of performance and the temperature change of the water.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mode",
+          "description": "heating: the machine takes heat from the water. cooling: it gives heat to the water.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "heating",
+            "cooling"
+          ],
+          "default": {
+            "value": "heating",
+            "reason": "the case that cools the water"
+          }
+        },
+        {
+          "name": "capacity",
+          "description": "Heating or cooling capacity to the building.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "cop",
+          "description": "Coefficient of performance in this mode.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "COP",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{COP}"
+        },
+        {
+          "name": "water_change",
+          "description": "Temperature change of the water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δt",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 40.0,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "intake_temperature",
+          "description": "Temperature of the water at the intake.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "lowest_outlet",
+          "description": "Lowest temperature at which the water may leave.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "some distance to freezing; ask the maker",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "available_flow",
+          "description": "Water that is available.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_a",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "G_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "water_flow",
+          "description": "Water flow.",
+          "unit": "m**3/h",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "source_heat",
+          "description": "Heat taken from or given to the water.",
+          "unit": "kW",
+          "symbol": "Q_w",
+          "symbol_latex": "Q_w"
+        },
+        {
+          "name": "power",
+          "description": "Power of the machine.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "outlet_temperature",
+          "description": "Temperature of the water at the outlet.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "utilization",
+          "description": "Share of the available water.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "largest_capacity",
+          "description": "Capacity that the available water allows.",
+          "unit": "kW",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P = Q/COP",
+          "latex": "P = \\frac{Q}{COP}"
+        },
+        {
+          "text": "Q_w = Q − P (heating), Q + P (cooling)",
+          "latex": "Q_w = Q - P \\ \\text{(heating)}, \\ Q + P \\ \\text{(cooling)}"
+        },
+        {
+          "text": "G = Q_w/(1.163·Δt)",
+          "latex": "G = \\frac{Q_w}{1.163 \\, \\Delta t}"
+        },
+        {
+          "text": "t_2 = t_1 − Δt (heating), t_1 + Δt (cooling)",
+          "latex": "t_2 = t_1 - \\Delta t \\ \\text{(heating)}, \\ t_1 + \\Delta t \\ \\text{(cooling)}"
+        },
+        {
+          "text": "u = G/G_a",
+          "latex": "u = \\frac{G}{G_a}"
+        },
+        {
+          "text": "Q_max = Q/u",
+          "latex": "Q_{max} = \\frac{Q}{u}"
+        }
+      ],
+      "assumptions": [
+        "Water has 1000 kg/m³ and 4.1868 kJ/(kg·K), so 1 m³/h changes by 1 K with 1.163 kW.",
+        "All power of the machine goes into the heat."
+      ],
+      "limitations": [
+        "The well, the river or the lake must be able to give and take this water. Permits for ground water may limit the flow and the temperature change.",
+        "Pumps of the water are not in the power.",
+        "Water with antifreeze has another specific heat."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of the machine",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Heat to the building is the heat from the water plus the power, and the other way round for cooling."
+        }
+      ],
+      "related": [
+        "mechanical/N-7101",
+        "mechanical/N-8101",
+        "mechanical/N-8002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-8208.yaml"
+      },
+      "name_zh": "水源热泵所需水量",
+      "keywords": [
+        "ground water heat pump",
+        "source water flow",
+        "water source heat pump",
+        "water loop heat pump",
+        "heat extracted from water",
+        "surface water heat pump",
+        "水源热泵",
+        "地下水量",
+        "水源侧流量",
+        "地表水源热泵",
+        "取热量",
+        "ground water flow heat pump",
+        "source side flow",
+        "地下水源热泵井水量",
+        "水源侧水流量计算"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8208-source-water",
+      "guidance": "Use this for ground, river, lake or loop water of a heat pump. For the water on the side of the building use mechanical/N-7101.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8208-V1"
+    },
+    {
+      "id": "mechanical/N-8301",
+      "name": "Integrated part load value (IPLV) of chillers (GB 50189-2015)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Integrated part load value of an electric chiller from its coefficients of performance at 100, 75, 50 and 25 % load with the weights of GB 50189-2015.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "cop_100",
+          "description": "Coefficient of performance at 100 % load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "COP_A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "symbol_latex": "COP_A"
+        },
+        {
+          "name": "cop_75",
+          "description": "Coefficient of performance at 75 % load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "COP_B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "symbol_latex": "COP_B"
+        },
+        {
+          "name": "cop_50",
+          "description": "Coefficient of performance at 50 % load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "COP_C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{COP}_C"
+        },
+        {
+          "name": "cop_25",
+          "description": "Coefficient of performance at 25 % load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "COP_D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "symbol_latex": "COP_D"
+        },
+        {
+          "name": "required_iplv",
+          "description": "Least value asked for by a code or a contract.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "IPLV_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "symbol_latex": "IPLV_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "iplv",
+          "description": "Integrated part load value.",
+          "unit": "1",
+          "symbol": "IPLV",
+          "symbol_latex": "IPLV"
+        },
+        {
+          "name": "ratio_to_full",
+          "description": "Integrated value over the value at full load.",
+          "unit": "1",
+          "symbol": "r_A",
+          "symbol_latex": "r_A"
+        },
+        {
+          "name": "middle_share",
+          "description": "Share of the points at 75 and 50 % load in the result.",
+          "unit": "1",
+          "symbol": "s_BC",
+          "symbol_latex": "s_{BC}"
+        },
+        {
+          "name": "utilization",
+          "description": "Value asked for over the value reached.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "IPLV = 0.012·COP_A + 0.328·COP_B + 0.397·COP_C + 0.263·COP_D",
+          "latex": "IPLV = 0.012 \\, COP_A + 0.328 \\, COP_B + 0.397 \\, COP_C + 0.263 \\, COP_D"
+        },
+        {
+          "text": "r_A = IPLV/COP_A",
+          "latex": "r_A = \\frac{IPLV}{COP_A}"
+        },
+        {
+          "text": "s_BC = (0.328·COP_B + 0.397·COP_C)/IPLV",
+          "latex": "s_{BC} = \\frac{0.328 \\, COP_B + 0.397 \\, COP_C}{IPLV}"
+        },
+        {
+          "text": "u = IPLV_r/IPLV",
+          "latex": "u = \\frac{IPLV_r}{IPLV}"
+        }
+      ],
+      "assumptions": [
+        "Cooling water enters the condenser at 30, 26, 23 and 19 °C at 100, 75, 50 and 25 % load. For air-cooled chillers the dry bulb is 35, 31.5, 28 and 24.5 °C.",
+        "The coefficients are for these conditions, with 7 °C chilled water."
+      ],
+      "limitations": [
+        "The value is for one chiller. It does not give the energy use of a plant with several chillers, which run at higher load.",
+        "The older weights 2.3, 41.5, 46.1 and 10.1 % of the 2005 edition give another value. The weights of the American standard differ too. Compare only values with the same weights.",
+        "The limits of the code depend on type, size and climate zone and are not given here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50189-2015 Design standard for energy efficiency of public buildings (公共建筑节能设计标准)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2015,
+          "section": "Clauses 2.0.11, 4.2.12 and 4.2.13 with their explanations",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/d45dbcfa.html",
+          "note": "Read for the definition of SCOP and what counts in it, and for the weights and conditions of the IPLV."
+        }
+      ],
+      "related": [
+        "mechanical/N-8309",
+        "mechanical/N-8310"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-8301.yaml"
+      },
+      "name_zh": "冷水机组综合部分负荷性能系数 IPLV（GB 50189-2015）",
+      "keywords": [
+        "IPLV",
+        "integrated part load value",
+        "chiller part load efficiency",
+        "part load COP",
+        "NPLV",
+        "综合部分负荷性能系数",
+        "部分负荷性能",
+        "冷水机组能效",
+        "IPLV计算公式",
+        "integrated part load value GB 50189",
+        "NPLV chiller",
+        "综合部分负荷性能系数公式",
+        "IPLV加权系数"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8301-iplv-chiller",
+      "guidance": "Use this for one electric chiller with its four part load values. For the whole plant at rated conditions use mechanical/N-8309.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8301-V1"
+    },
+    {
+      "id": "mechanical/N-8309",
+      "name": "System coefficient of refrigeration performance (SCOP) of a chiller plant (GB 50189-2015)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Refrigeration capacity of a chiller plant over the electric power of its chillers, cooling water pumps and cooling towers at rated conditions, as defined in GB 50189-2015.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "chillers",
+          "description": "Chillers that run at design load, one row for each kind.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "number",
+              "description": "Number of these chillers.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 50.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "symbol_latex": "n_{i}"
+            },
+            {
+              "name": "capacity",
+              "description": "Rated refrigeration capacity of one chiller.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Q_i",
+              "unit": "kW",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kW"
+              },
+              "symbol_latex": "Q_i"
+            },
+            {
+              "name": "power",
+              "description": "Rated electric power of one chiller; for an air-cooled one with its fans.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "P_i",
+              "unit": "kW",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kW"
+              },
+              "symbol_latex": "P_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        },
+        {
+          "name": "pumps",
+          "description": "Cooling water pumps that run, one row for each kind.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "number",
+              "description": "Number of these pumps.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n_p",
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 50.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "symbol_latex": "n_p"
+            },
+            {
+              "name": "flow",
+              "description": "Design flow of one pump.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "G_p",
+              "unit": "m**3/h",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m**3/h"
+              },
+              "symbol_latex": "G_{p}"
+            },
+            {
+              "name": "head",
+              "description": "Design head of the pump.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "H_p",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "H_{p}"
+            },
+            {
+              "name": "efficiency",
+              "description": "Efficiency of pump, motor and drive together.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "η_p",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.1,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "\\eta_p"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        },
+        {
+          "name": "towers",
+          "description": "Cooling towers that run, one row for each kind.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "number",
+              "description": "Number of these towers.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n_t",
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "symbol_latex": "n_{t}"
+            },
+            {
+              "name": "fan_power",
+              "description": "Electric power of the fans of one tower.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "P_t",
+              "unit": "kW",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kW"
+              },
+              "symbol_latex": "P_t"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        },
+        {
+          "name": "required_scop",
+          "description": "Least value of the code for this type, size and climate zone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "SCOP_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "symbol_latex": "SCOP_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "scop",
+          "description": "System coefficient of refrigeration performance.",
+          "unit": "1",
+          "symbol": "SCOP",
+          "symbol_latex": "SCOP"
+        },
+        {
+          "name": "capacity",
+          "description": "Refrigeration capacity.",
+          "unit": "kW",
+          "symbol": "Q_c",
+          "symbol_latex": "Q_{c}"
+        },
+        {
+          "name": "power",
+          "description": "Electric power of the cold source.",
+          "unit": "kW",
+          "symbol": "E_e",
+          "symbol_latex": "E_{e}"
+        },
+        {
+          "name": "chiller_cop",
+          "description": "Coefficient of performance of the chillers alone.",
+          "unit": "1",
+          "symbol": "COP",
+          "symbol_latex": "\\mathrm{COP}"
+        },
+        {
+          "name": "pump_power",
+          "description": "Electric power of the cooling water pumps.",
+          "unit": "kW",
+          "symbol": "E_p",
+          "symbol_latex": "E_{p}"
+        },
+        {
+          "name": "tower_power",
+          "description": "Electric power of the tower fans.",
+          "unit": "kW",
+          "symbol": "E_t",
+          "symbol_latex": "E_t"
+        },
+        {
+          "name": "auxiliary_share",
+          "description": "Share of pumps and towers in the power.",
+          "unit": "1",
+          "symbol": "s_x",
+          "symbol_latex": "s_{x}"
+        },
+        {
+          "name": "utilization",
+          "description": "Value asked for over the value reached.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_c = Σ n_i·Q_i",
+          "latex": "Q_c = \\sum n_i Q_i"
+        },
+        {
+          "text": "E_p = Σ n_p·ρ·g·G_p·H_p/(3.6·10^6·η_p), ρ = 1000 kg/m³",
+          "latex": "E_p = \\sum \\frac{n_p \\rho g G_p H_p}{3.6 \\cdot 10^6 \\, \\eta_p}, \\quad \\rho = 1000 \\ \\text{kg/m}^3"
+        },
+        {
+          "text": "E_t = Σ n_t·P_t",
+          "latex": "E_t = \\sum n_t P_t"
+        },
+        {
+          "text": "E_e = Σ n_i·P_i + E_p + E_t",
+          "latex": "E_e = \\sum n_i P_i + E_p + E_t"
+        },
+        {
+          "text": "SCOP = Q_c/E_e",
+          "latex": "SCOP = \\frac{Q_c}{E_e}"
+        },
+        {
+          "text": "COP = Q_c/Σ n_i·P_i",
+          "latex": "COP = \\frac{Q_c}{\\sum n_i P_i}"
+        },
+        {
+          "text": "s_x = (E_p + E_t)/E_e",
+          "latex": "s_x = \\frac{E_p + E_t}{E_e}"
+        },
+        {
+          "text": "u = SCOP_r/SCOP",
+          "latex": "u = \\frac{SCOP_r}{SCOP}"
+        }
+      ],
+      "assumptions": [
+        "All values are for rated conditions. A tower is rated at 28 °C wet bulb with water from 37 to 32 °C.",
+        "Pumps and towers are those that run together with the chillers, without stand-by units."
+      ],
+      "limitations": [
+        "Chilled water pumps do not count: the code limits them by the ratio of mechanical/N-7113.",
+        "The definition is not meant for plants that reach the ground, river or lake water through a heat exchanger.",
+        "The limits of the code depend on type, size and climate zone, weighted by capacity for a mixed plant. They are not given here.",
+        "A high value at rated conditions does not prove a low use of energy over the year."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50189-2015 Design standard for energy efficiency of public buildings (公共建筑节能设计标准)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2015,
+          "section": "Clauses 2.0.11, 4.2.12 and 4.2.13 with their explanations",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/d45dbcfa.html",
+          "note": "Read for the definition of SCOP and what counts in it, and for the weights and conditions of the IPLV."
+        }
+      ],
+      "related": [
+        "mechanical/N-8301",
+        "mechanical/N-7113",
+        "mechanical/N-8310"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-8309.yaml"
+      },
+      "name_zh": "电冷源综合制冷性能系数 SCOP（GB 50189-2015）",
+      "keywords": [
+        "SCOP",
+        "chiller plant efficiency",
+        "system coefficient of refrigeration performance",
+        "kW per ton of plant",
+        "cooling water pump power",
+        "cooling tower fan power",
+        "电冷源综合制冷性能系数",
+        "冷源系统能效",
+        "冷却水泵耗电",
+        "冷却塔风机功率",
+        "冷水机房能效",
+        "chiller plant kW per ton with pumps",
+        "cold source efficiency GB 50189",
+        "电冷源综合制冷性能系数计算",
+        "制冷机房能效比"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8309-plant-scop",
+      "guidance": "Use this for a chiller plant with its cooling water pumps and towers. The chilled water pumps are checked with mechanical/N-7113.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8309-V1"
+    },
+    {
+      "id": "mechanical/N-8310",
+      "name": "Conversion of refrigeration efficiencies: COP, EER, kW per ton",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Converts the efficiency of refrigeration machines and heat pumps between the coefficient of performance, the American EER in Btu per watt hour, kilowatt per ton of refrigeration and kilocalories per watt hour, with the power for a capacity.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "cop",
+          "description": "Coefficient of performance, kW per kW. The Chinese EER is this ratio too.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "COP",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{COP}"
+        },
+        {
+          "name": "eer",
+          "description": "American EER, in Btu per watt hour. Give the number without a unit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "EER",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "symbol_latex": "EER"
+        },
+        {
+          "name": "kw_per_ton",
+          "description": "Electric power per ton of refrigeration, in kW per ton. Give the number without a unit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "symbol_latex": "e_{t}"
+        },
+        {
+          "name": "kcal_per_wh",
+          "description": "Kilocalories per watt hour. Give the number without a unit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "symbol_latex": "e_k"
+        },
+        {
+          "name": "capacity",
+          "description": "Capacity, to find the power.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cop_result",
+          "description": "Coefficient of performance.",
+          "unit": "1",
+          "symbol": "COP_1",
+          "symbol_latex": "COP_1"
+        },
+        {
+          "name": "eer_result",
+          "description": "American EER, in Btu per watt hour.",
+          "unit": "1",
+          "symbol": "EER_1",
+          "symbol_latex": "EER_1"
+        },
+        {
+          "name": "kw_per_ton_result",
+          "description": "Power per ton of refrigeration, in kW per ton.",
+          "unit": "1",
+          "symbol": "e_t1",
+          "symbol_latex": "e_{t1}"
+        },
+        {
+          "name": "kcal_result",
+          "description": "Kilocalories per watt hour.",
+          "unit": "1",
+          "symbol": "e_k1",
+          "symbol_latex": "e_{k1}"
+        },
+        {
+          "name": "power",
+          "description": "Electric power.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "tons",
+          "description": "Capacity in tons of refrigeration of 12 000 Btu/h.",
+          "unit": "1",
+          "symbol": "Q_t",
+          "symbol_latex": "Q_t"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "EER_1 = 3.412142·COP_1",
+          "latex": "EER_1 = 3.412142 \\, COP_1"
+        },
+        {
+          "text": "e_t1 = 3.516853/COP_1",
+          "latex": "e_{t1} = \\frac{3.516853}{COP_1}"
+        },
+        {
+          "text": "e_k1 = COP_1/1.163",
+          "latex": "e_{k1} = \\frac{COP_1}{1.163}"
+        },
+        {
+          "text": "P = Q/COP_1",
+          "latex": "P = \\frac{Q}{COP_1}"
+        },
+        {
+          "text": "Q_t = Q/3.516853",
+          "latex": "Q_t = \\frac{Q}{3.516853}"
+        }
+      ],
+      "assumptions": [
+        "1 Btu = 1055.05585 J and 1 kcal = 4186.8 J (International Table values). A ton of refrigeration is 12 000 Btu/h."
+      ],
+      "limitations": [
+        "Seasonal values such as SEER, HSPF, IPLV and SCOP convert their units in the same way, but they cannot be turned into a value at full load.",
+        "Compare machines only at the same temperatures and with the same parts counted, such as fans.",
+        "The Japanese ton of refrigeration is 3.861 kW and is not used here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Definitions of the units",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Ratio of the energy units Btu, kcal and kWh."
+        }
+      ],
+      "related": [
+        "mechanical/N-8002",
+        "mechanical/N-8301",
+        "mechanical/N-8309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-8310.yaml"
+      },
+      "name_zh": "制冷能效单位换算（COP、EER、kW/冷吨）",
+      "keywords": [
+        "COP to EER",
+        "kW per ton",
+        "Btu per watt hour",
+        "energy efficiency ratio conversion",
+        "ton of refrigeration",
+        "HSPF to COP",
+        "能效比换算",
+        "冷吨换算",
+        "千瓦每冷吨",
+        "EER与COP换算",
+        "美国冷吨",
+        "EER to COP conversion",
+        "Btu per watt hour to COP",
+        "能效比单位换算",
+        "kW/RT换算COP"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8310-efficiency-units",
+      "guidance": "Use this to compare data sheets in different units. It does not turn a seasonal value into one at full load.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8310-V1"
+    },
+    {
+      "id": "mechanical/N-8401",
+      "name": "Ice storage: storage and chiller capacity for full and partial storage (GB 50736)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Capacity of the ice store and of the chiller of an air conditioning plant with ice storage, for full storage or for partial storage with the chiller running day and night, with the check of the discharge rate.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "hours_of_day",
+          "description": "Cooling load of each hour in which the building is cooled, one row per hour.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "load",
+              "description": "Mean load of the hour.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "q_i",
+              "unit": "kW",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kW"
+              },
+              "symbol_latex": "q_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 24
+        },
+        {
+          "name": "strategy",
+          "description": "partial: the chiller also runs by day, evenly. full: the store carries the whole day.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "partial",
+            "full"
+          ],
+          "default": {
+            "value": "partial",
+            "reason": "smallest plant"
+          }
+        },
+        {
+          "name": "ice_hours",
+          "description": "Hours of ice making in the night.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_1",
+          "unit": "h",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 16.0,
+            "unit": "h"
+          },
+          "symbol_latex": "n_1"
+        },
+        {
+          "name": "day_hours",
+          "description": "Hours in which the chiller runs by day at air conditioning conditions, for partial storage.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_2",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 23.0,
+            "unit": "h"
+          },
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "ice_factor",
+          "description": "Capacity of the chiller when it makes ice over that at air conditioning conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "soft_min": 0.6,
+            "soft_max": 0.8,
+            "unit": "1",
+            "reason": "annex J of GB 50736: 0.60 to 0.65 for piston, 0.64 to 0.70 for screw, 0.62 to 0.66 and 0.72 to 0.80 for centrifugal chillers"
+          },
+          "default": {
+            "value": 0.65,
+            "reason": "screw chiller, annex J of GB 50736",
+            "unit": "1"
+          },
+          "symbol_latex": "c_f"
+        },
+        {
+          "name": "loss_factor",
+          "description": "Nominal over useful capacity of the store.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.05,
+            "reason": "JGJ 158 gives 1.03 to 1.05",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "discharge_rate",
+          "description": "Largest share of the useful capacity that the store can give in one hour.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_max",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.02,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_{max}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "storage",
+          "description": "Useful capacity of the store.",
+          "unit": "kWh",
+          "symbol": "Q_s",
+          "symbol_latex": "Q_s"
+        },
+        {
+          "name": "nominal_storage",
+          "description": "Nominal capacity of the store.",
+          "unit": "kWh",
+          "symbol": "Q_so",
+          "symbol_latex": "Q_{so}"
+        },
+        {
+          "name": "chiller_capacity",
+          "description": "Capacity of the chiller at air conditioning conditions.",
+          "unit": "kW",
+          "symbol": "q_c",
+          "symbol_latex": "q_c"
+        },
+        {
+          "name": "ice_capacity",
+          "description": "Capacity of the chiller when it makes ice.",
+          "unit": "kW",
+          "symbol": "q_ice",
+          "symbol_latex": "q_{ice}"
+        },
+        {
+          "name": "daily_load",
+          "description": "Cooling load of the day.",
+          "unit": "kWh",
+          "symbol": "Q_day",
+          "symbol_latex": "Q_{day}"
+        },
+        {
+          "name": "peak_load",
+          "description": "Largest load of an hour.",
+          "unit": "kW",
+          "symbol": "q_p",
+          "symbol_latex": "q_{p}"
+        },
+        {
+          "name": "chiller_share",
+          "description": "Chiller over the peak load.",
+          "unit": "1",
+          "symbol": "s_c",
+          "symbol_latex": "s_c"
+        },
+        {
+          "name": "storage_share",
+          "description": "Share of the store in the load of the day.",
+          "unit": "1",
+          "symbol": "s_s",
+          "symbol_latex": "s_{s}"
+        },
+        {
+          "name": "largest_discharge",
+          "description": "Largest output that the store must give.",
+          "unit": "kW",
+          "symbol": "q_d",
+          "symbol_latex": "q_{d}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_day = Σ q_i·1 h, q_p = max q_i",
+          "latex": "Q_{day} = \\sum q_i, \\quad q_p = \\max q_i"
+        },
+        {
+          "text": "full: q_c = Q_day/(n_1·c_f), q_d = q_p",
+          "latex": "\\text{full:} \\ q_c = \\frac{Q_{day}}{n_1 c_f}, \\quad q_d = q_p"
+        },
+        {
+          "text": "partial: q_c = Q_day/(n_2 + n_1·c_f), q_d = q_p − q_c",
+          "latex": "\\text{partial:} \\ q_c = \\frac{Q_{day}}{n_2 + n_1 c_f}, \\quad q_d = q_p - q_c"
+        },
+        {
+          "text": "Q_s = n_1·c_f·q_c",
+          "latex": "Q_s = n_1 c_f q_c"
+        },
+        {
+          "text": "if η_max·Q_s < q_d·1 h: Q_s = q_d·1 h/η_max, q_c = Q_s/(n_1·c_f)",
+          "latex": "\\eta_{max} Q_s < q_d: \\ Q_s = \\frac{q_d}{\\eta_{max}}, \\quad q_c = \\frac{Q_s}{n_1 c_f}"
+        },
+        {
+          "text": "Q_so = ε·Q_s",
+          "latex": "Q_{so} = \\varepsilon Q_s"
+        },
+        {
+          "text": "q_ice = c_f·q_c",
+          "latex": "q_{ice} = c_f q_c"
+        },
+        {
+          "text": "s_c = q_c/q_p",
+          "latex": "s_c = \\frac{q_c}{q_p}"
+        },
+        {
+          "text": "s_s = min(Q_s/Q_day, 1)",
+          "latex": "s_s = \\min \\left( \\frac{Q_s}{Q_{day}}, \\ 1 \\right)"
+        }
+      ],
+      "assumptions": [
+        "The store is filled each night and used each day.",
+        "For partial storage the chiller gives its full capacity in all n_2 hours.",
+        "When the discharge rate rules, the output q_d is that before the store was enlarged, as in the code. It is on the safe side."
+      ],
+      "limitations": [
+        "Hours of the day with less load than the chiller gives are pointed out, because the chiller cannot run fully then and the store gets too small.",
+        "A load in the night, while ice is made, needs its own chiller or more capacity.",
+        "Pumps, tanks and heat exchangers are not sized. The loss of stores in the open can be larger.",
+        "The factor c_f falls with the evaporating temperature. Take it from the data of the maker."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings (民用建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2012,
+          "section": "Clauses 8.3.1 and 8.3.2 with the explanation, annex J",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/908efaf8.html",
+          "note": "Read for the output of air source heat pumps in winter with its corrections for temperature and defrosting, and for the size of ice storage."
+        },
+        {
+          "title": "JGJ 158-2018 Technical standard for cool storage air conditioning (蓄能空调工程技术标准)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2018,
+          "section": "Clauses 3.3.1 and 3.3.11 with their explanations",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/b33c4226.html",
+          "note": "Read for the storage loss of ice systems and the volume of water storage."
+        }
+      ],
+      "related": [
+        "mechanical/N-8402",
+        "mechanical/N-8309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-8401.yaml"
+      },
+      "name_zh": "蓄冰装置容量与制冷机容量（GB 50736）",
+      "keywords": [
+        "ice storage",
+        "thermal energy storage",
+        "partial storage",
+        "full storage",
+        "dual duty chiller",
+        "load leveling",
+        "冰蓄冷",
+        "蓄冰装置容量",
+        "双工况制冷机",
+        "部分负荷蓄冰",
+        "全负荷蓄冰",
+        "融冰速率",
+        "thermal energy storage chiller sizing",
+        "ice storage full storage",
+        "蓄冰槽容量计算",
+        "双工况主机容量"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8401-ice-storage",
+      "guidance": "Use this to size a plant with ice storage from the hourly loads of the design day. For water storage use mechanical/N-8402.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8401-V1"
+    },
+    {
+      "id": "mechanical/N-8402",
+      "name": "Chilled or hot water storage: volume of the tank (JGJ 158-2018)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Useful volume of a tank that stores chilled or hot water for a given amount of energy after JGJ 158-2018, with the size of a round tank and the capacity of the machine that fills it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "energy",
+          "description": "Energy that the tank must give in one cycle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kWh",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kWh"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "temperature_difference",
+          "description": "Temperature difference between supply and return water of the tank.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δt",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "performance",
+          "description": "Energy that the tank gives over the energy that its water could give.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "soft_min": 0.85,
+            "soft_max": 0.9,
+            "unit": "1",
+            "reason": "clause 3.3.11 of JGJ 158-2018 gives 0.85 to 0.90"
+          },
+          "default": {
+            "value": 0.85,
+            "reason": "lower value of clause 3.3.11 of JGJ 158-2018",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "density",
+          "description": "Density of the water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 900.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1100.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1000.0,
+            "reason": "cold water; about 972 at 80 °C",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 3.5,
+            "hard_min_exclusive": false,
+            "hard_max": 4.5,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 4.187,
+            "reason": "water",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "water_depth",
+          "description": "Depth of the water in a round tank.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "charging_hours",
+          "description": "Hours in which the tank is filled with energy.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_1",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 24.0,
+            "unit": "h"
+          },
+          "symbol_latex": "n_1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "volume",
+          "description": "Useful volume of the tank.",
+          "unit": "m**3",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "unit_storage",
+          "description": "Energy per volume.",
+          "unit": "kWh/m**3",
+          "symbol": "q_L",
+          "symbol_latex": "q_{L}"
+        },
+        {
+          "name": "ideal_volume",
+          "description": "Volume without any loss by mixing and heat gain.",
+          "unit": "m**3",
+          "symbol": "L_0",
+          "symbol_latex": "L_0"
+        },
+        {
+          "name": "diameter",
+          "description": "Inner diameter of the round tank.",
+          "unit": "m",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "slenderness",
+          "description": "Depth over diameter.",
+          "unit": "1",
+          "symbol": "r_H",
+          "symbol_latex": "r_{H}"
+        },
+        {
+          "name": "charging_capacity",
+          "description": "Mean capacity to fill the tank.",
+          "unit": "kW",
+          "symbol": "q_1",
+          "symbol_latex": "q_{1}"
+        },
+        {
+          "name": "charging_flow",
+          "description": "Mean water flow to fill the tank.",
+          "unit": "m**3/h",
+          "symbol": "G_1",
+          "symbol_latex": "G_1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L = 3600·Q/(K·ρ·c·Δt)",
+          "latex": "L = \\frac{3600 \\, Q}{K \\rho c \\, \\Delta t}"
+        },
+        {
+          "text": "L_0 = K·L",
+          "latex": "L_0 = K L"
+        },
+        {
+          "text": "q_L = Q/L",
+          "latex": "q_L = \\frac{Q}{L}"
+        },
+        {
+          "text": "D = √(4·L/(π·H))",
+          "latex": "D = \\sqrt{\\frac{4L}{\\pi H}}"
+        },
+        {
+          "text": "r_H = H/D",
+          "latex": "r_H = \\frac{H}{D}"
+        },
+        {
+          "text": "q_1 = Q/(K·n_1)",
+          "latex": "q_1 = \\frac{Q}{K n_1}"
+        },
+        {
+          "text": "G_1 = L/n_1",
+          "latex": "G_1 = \\frac{L}{n_1}"
+        }
+      ],
+      "assumptions": [
+        "The tank is emptied and filled once per cycle.",
+        "The energy that the tank does not give back counts for the machine that fills it."
+      ],
+      "limitations": [
+        "The volume is that of the water that takes part. Add the space above and below the diffusers.",
+        "The standard asks for a Froude number below 2 and a Reynolds number of 240 to 850 at the diffusers. They are not checked here.",
+        "A tall tank mixes less. Water above 100 °C or under pressure is a pressure vessel."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 158-2018 Technical standard for cool storage air conditioning (蓄能空调工程技术标准)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2018,
+          "section": "Clauses 3.3.1 and 3.3.11 with their explanations",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/b33c4226.html",
+          "note": "Read for the storage loss of ice systems and the volume of water storage."
+        }
+      ],
+      "related": [
+        "mechanical/N-8401",
+        "mechanical/N-7204",
+        "mechanical/N-7101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-8402.yaml"
+      },
+      "name_zh": "水蓄冷（热）槽有效容积（JGJ 158-2018）",
+      "keywords": [
+        "chilled water storage tank",
+        "hot water storage tank",
+        "thermal energy storage volume",
+        "stratified tank",
+        "figure of merit",
+        "水蓄冷",
+        "水蓄热",
+        "蓄冷水槽容积",
+        "蓄热水箱",
+        "分层水槽",
+        "完善度",
+        "hot water storage volume heating",
+        "stratified storage tank size",
+        "水蓄热水箱容积",
+        "蓄冷罐容积计算"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8402-water-storage",
+      "guidance": "Use this for a tank that stores chilled or hot water over hours. For a buffer tank against short cycling use mechanical/N-7204.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8402-V1"
+    },
+    {
+      "id": "mechanical/N-8501",
+      "name": "Cold store: load of the cooling equipment and of the compressors (GB 50072-2010)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Load of the air coolers of cold rooms and the load of the compressors for one evaporating temperature, from the five heat flows of each room with the factors of GB 50072-2010, an old edition.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rooms",
+          "description": "Cold rooms that work at this evaporating temperature.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "envelope",
+              "description": "Heat through walls, floor and roof.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Q_1",
+              "unit": "kW",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kW"
+              },
+              "symbol_latex": "Q_1"
+            },
+            {
+              "name": "goods",
+              "description": "Heat of the goods.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Q_2",
+              "unit": "kW",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kW"
+              },
+              "symbol_latex": "Q_2"
+            },
+            {
+              "name": "ventilation",
+              "description": "Heat of the ventilation air.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Q_3",
+              "unit": "kW",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kW"
+              },
+              "symbol_latex": "Q_3"
+            },
+            {
+              "name": "motors",
+              "description": "Heat of motors in the room.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Q_4",
+              "unit": "kW",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kW"
+              },
+              "symbol_latex": "Q_{4}"
+            },
+            {
+              "name": "operation",
+              "description": "Heat of persons, light and open doors; 0 for cooling and freezing rooms.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Q_5",
+              "unit": "kW",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kW"
+              },
+              "symbol_latex": "Q_{5}"
+            },
+            {
+              "name": "goods_factor",
+              "description": "1.3 for cooling and freezing rooms and for warm goods put directly into a store room, else 1.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "p",
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.3,
+                "unit": "1"
+              },
+              "symbol_latex": "p"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60
+        },
+        {
+          "name": "envelope_factor",
+          "description": "Correction of the heat through the envelope for the season, table 6.1.2 of the code.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n_1"
+        },
+        {
+          "name": "goods_share",
+          "description": "Goods that are handled at the same time: 0.3 to 0.6 for cooled stores, 0.5 to 0.8 for frozen stores, 1 for processing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "ventilation_share",
+          "description": "Ventilation at the same time: 0.5 to 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_3",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "all rooms are ventilated at the same time",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{3}"
+        },
+        {
+          "name": "motor_share",
+          "description": "Motors that run at the same time, table 6.1.4 of the code.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_4",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "all motors run at the same time",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{4}"
+        },
+        {
+          "name": "operation_share",
+          "description": "Rooms that are open at the same time, table 6.1.4 of the code.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_5",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "all rooms are open at the same time",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{5}"
+        },
+        {
+          "name": "system",
+          "description": "direct: refrigerant in the air coolers. indirect: brine or another coolant.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "direct",
+            "indirect"
+          ],
+          "default": {
+            "value": "direct",
+            "reason": "refrigerant in the coolers"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "compressor_load",
+          "description": "Load of the compressors.",
+          "unit": "kW",
+          "symbol": "Q_j",
+          "symbol_latex": "Q_{j}"
+        },
+        {
+          "name": "equipment_load",
+          "description": "Load of the cooling equipment of all rooms.",
+          "unit": "kW",
+          "symbol": "Q_S",
+          "symbol_latex": "Q_{S}"
+        },
+        {
+          "name": "largest_room",
+          "description": "Load of the cooling equipment of the largest room.",
+          "unit": "kW",
+          "symbol": "Q_Sm",
+          "symbol_latex": "Q_{Sm}"
+        },
+        {
+          "name": "loss_factor",
+          "description": "Factor for the cold lost in pipes and equipment.",
+          "unit": "1",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "envelope_sum",
+          "description": "Heat through the envelopes, all rooms.",
+          "unit": "kW",
+          "symbol": "S_1",
+          "symbol_latex": "S_1"
+        },
+        {
+          "name": "goods_sum",
+          "description": "Heat of the goods, all rooms.",
+          "unit": "kW",
+          "symbol": "S_2",
+          "symbol_latex": "S_2"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_S = Σ (Q_1 + p·Q_2 + Q_3 + Q_4 + Q_5)",
+          "latex": "Q_S = \\sum (Q_1 + p Q_2 + Q_3 + Q_4 + Q_5)"
+        },
+        {
+          "text": "Q_Sm = max (Q_1 + p·Q_2 + Q_3 + Q_4 + Q_5)",
+          "latex": "Q_{Sm} = \\max(Q_1 + p Q_2 + Q_3 + Q_4 + Q_5)"
+        },
+        {
+          "text": "S_1 = Σ Q_1, S_2 = Σ Q_2, S_3 = Σ Q_3, S_4 = Σ Q_4, S_5 = Σ Q_5",
+          "latex": "S_1 = \\sum Q_1, \\ S_2 = \\sum Q_2, \\ S_3 = \\sum Q_3, \\ S_4 = \\sum Q_4, \\ S_5 = \\sum Q_5"
+        },
+        {
+          "text": "Q_j = (n_1·S_1 + n_2·S_2 + n_3·S_3 + n_4·S_4 + n_5·S_5)·R",
+          "latex": "Q_j = (n_1 S_1 + n_2 S_2 + n_3 S_3 + n_4 S_4 + n_5 S_5) R"
+        },
+        {
+          "text": "R = 1.07 (direct), 1.12 (indirect)",
+          "latex": "R = 1.07 \\ \\text{(direct)}, \\ 1.12 \\ \\text{(indirect)}"
+        }
+      ],
+      "assumptions": [
+        "All rooms have the same evaporating temperature. Do the calculation once for each temperature."
+      ],
+      "limitations": [
+        "This follows the edition of 2010, which was replaced in 2021. The new edition was not read. Use the result for reference only.",
+        "For small stores the old edition uses the load of the day with 12 to 16 running hours. That way is not included.",
+        "The tables for n_1, n_4 and n_5 are not given here. The defaults of 1 are on the safe side.",
+        "Find the heat of goods with mechanical/N-8504 and that of air with mechanical/N-8505."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50072-2010 Code for design of cold store (冷库设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2010,
+          "section": "Clauses 6.1.1 to 6.1.9",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/a95f01fa.html",
+          "note": "Read for the sum of the heat flows of cold rooms and its factors. The edition of 2021 replaces it and was not read."
+        }
+      ],
+      "related": [
+        "mechanical/N-8504",
+        "mechanical/N-8505",
+        "mechanical/N-8001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-8501.yaml"
+      },
+      "name_zh": "冷库冷间冷却设备负荷与机械负荷（GB 50072-2010，旧版）",
+      "keywords": [
+        "cold store load",
+        "cold room refrigeration load",
+        "evaporator load",
+        "compressor load",
+        "cooling equipment load",
+        "freezing room",
+        "冷库",
+        "冷间冷却设备负荷",
+        "机械负荷",
+        "冷库冷负荷",
+        "冷藏间",
+        "冻结间",
+        "cold storage evaporator load",
+        "冷库制冷负荷计算",
+        "冷库压缩机负荷"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8501-cold-room-loads",
+      "guidance": "This follows an old edition of the code: use it for reference only. Find the heat of goods with mechanical/N-8504 and of air with mechanical/N-8505.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8501-V1"
+    },
+    {
+      "id": "mechanical/N-8504",
+      "name": "Heat to cool or freeze goods in a cold store",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat that must be taken from food or other goods to cool or freeze them, with the packing and the respiration, and the mean refrigeration capacity over the cooling time.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass",
+          "description": "Mass of the goods of one batch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "cooling_time",
+          "description": "Time in which the batch is cooled.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "start_temperature",
+          "description": "Mean temperature of the goods at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 120.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "end_temperature",
+          "description": "Mean temperature of the goods at the end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "freezing_temperature",
+          "description": "Temperature at which the goods start to freeze.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_f",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": -1.0,
+            "reason": "usual for food: a little below 0 °C",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "heat_above",
+          "description": "Specific heat before freezing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_1",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_1"
+        },
+        {
+          "name": "heat_below",
+          "description": "Specific heat of the frozen goods.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_2",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_{2}"
+        },
+        {
+          "name": "water_share",
+          "description": "Water content of the goods, by mass.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "frozen_share",
+          "description": "Share of the water that is frozen at the end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ω",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "all water freezes, on the safe side",
+            "unit": "1"
+          },
+          "symbol_latex": "\\omega"
+        },
+        {
+          "name": "packing_mass",
+          "description": "Mass of packing, trays and racks that are cooled too.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_p",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no packing",
+            "unit": "kg"
+          },
+          "symbol_latex": "m_p"
+        },
+        {
+          "name": "packing_heat",
+          "description": "Specific heat of the packing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_p",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "wood and cardboard have about 1.5 to 2.5, steel 0.46",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_p"
+        },
+        {
+          "name": "respiration",
+          "description": "Heat of respiration of fresh fruit and vegetables.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_r",
+          "unit": "W/t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W/t"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "goods that do not breathe",
+            "unit": "W/t"
+          },
+          "symbol_latex": "q_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "capacity",
+          "description": "Mean refrigeration capacity over the cooling time.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "heat",
+          "description": "Heat of the batch.",
+          "unit": "kWh",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "unit_heat",
+          "description": "Heat per kg of goods, without packing and respiration.",
+          "unit": "kJ/kg",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "sensible_above",
+          "description": "Part before freezing.",
+          "unit": "kJ/kg",
+          "symbol": "q_1",
+          "symbol_latex": "q_{1}"
+        },
+        {
+          "name": "latent",
+          "description": "Part of the freezing.",
+          "unit": "kJ/kg",
+          "symbol": "q_f",
+          "symbol_latex": "q_f"
+        },
+        {
+          "name": "sensible_below",
+          "description": "Part after freezing.",
+          "unit": "kJ/kg",
+          "symbol": "q_2",
+          "symbol_latex": "q_{2}"
+        },
+        {
+          "name": "packing",
+          "description": "Heat of the packing.",
+          "unit": "kWh",
+          "symbol": "E_p",
+          "symbol_latex": "E_{p}"
+        },
+        {
+          "name": "respiration_heat",
+          "description": "Heat of respiration.",
+          "unit": "kWh",
+          "symbol": "E_r",
+          "symbol_latex": "E_{r}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q_1 = c_1·(t_1 − max(t_2, t_f))",
+          "latex": "q_1 = c_1 [t_1 - \\max(t_2, t_f)]"
+        },
+        {
+          "text": "q_f = 333.55·w·ω for t_2 < t_f",
+          "latex": "q_f = 333.55 \\, w \\, \\omega \\quad (t_2 < t_f)"
+        },
+        {
+          "text": "q_2 = c_2·(t_f − t_2) for t_2 < t_f",
+          "latex": "q_2 = c_2 (t_f - t_2) \\quad (t_2 < t_f)"
+        },
+        {
+          "text": "q = q_1 + q_f + q_2",
+          "latex": "q = q_1 + q_f + q_2"
+        },
+        {
+          "text": "E_p = m_p·c_p·(t_1 − t_2)/3600",
+          "latex": "E_p = \\frac{m_p c_p (t_1 - t_2)}{3600}"
+        },
+        {
+          "text": "E_r = q_r·m·τ/10^6 for t_2 ≥ t_f",
+          "latex": "E_r = \\frac{q_r m \\tau}{10^6} \\quad (t_2 \\ge t_f)"
+        },
+        {
+          "text": "E = m·q/3600 + E_p + E_r",
+          "latex": "E = \\frac{m q}{3600} + E_p + E_r"
+        },
+        {
+          "text": "Q = E/τ",
+          "latex": "Q = \\frac{E}{\\tau}"
+        }
+      ],
+      "assumptions": [
+        "The heat of fusion of ice at 0 °C, 333.55 kJ/kg, holds for the water in the goods.",
+        "All water that freezes does so at t_f.",
+        "The respiration is constant over the cooling time."
+      ],
+      "limitations": [
+        "At the start of cooling the heat flow is much higher than its mean. Codes therefore raise it, for example by the factor 1.3 of mechanical/N-8501.",
+        "Some water stays liquid far below 0 °C. The share depends on the goods and the temperature.",
+        "Whether the goods cool that fast depends on their thickness, the air and the packing. This is not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of the goods",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Sensible heat above and below freezing and the latent heat of the water; the heat of fusion of ice is 333.55 kJ/kg at 0 °C."
+        }
+      ],
+      "related": [
+        "mechanical/N-8501",
+        "mechanical/N-8505"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-8504.yaml"
+      },
+      "name_zh": "货物冷却与冻结热量",
+      "keywords": [
+        "product load",
+        "freezing load",
+        "cooling of food",
+        "latent heat of freezing",
+        "cold storage goods",
+        "respiration heat",
+        "货物热量",
+        "冻结热量",
+        "食品冷却",
+        "冷加工",
+        "潜热",
+        "呼吸热",
+        "product load freezing food",
+        "cooling fruit refrigeration capacity",
+        "食品冻结耗冷量",
+        "货物冷却热流量"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8504-goods-cooling",
+      "guidance": "Use this for the heat of goods in a cold store. Then sum the loads of the rooms with mechanical/N-8501.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8504-V1"
+    },
+    {
+      "id": "mechanical/N-8505",
+      "name": "Cold room: heat of ventilation air and of open doors",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat and moisture that fresh air and air through an open door bring into a cold room, from the state of the air on both sides, the air changes and the time that the door is open.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "room_temperature",
+          "description": "Temperature of the cold room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 25.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "room_humidity",
+          "description": "Relative humidity in the room. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "usual in cold rooms",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_r"
+        },
+        {
+          "name": "outside_temperature",
+          "description": "Temperature of the air outside the door.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_o",
+          "unit": "degC",
+          "range": {
+            "hard_min": -30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "outside_humidity",
+          "description": "Relative humidity outside the door. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{o}"
+        },
+        {
+          "name": "room_volume",
+          "description": "Volume of the room, for the ventilation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_r",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "air_changes",
+          "description": "Fresh air of the room, in room volumes per day.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_a",
+          "unit": "1/day",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/day"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no ventilation",
+            "unit": "1/day"
+          },
+          "symbol_latex": "n_{a}"
+        },
+        {
+          "name": "door_width",
+          "description": "Width of the door.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "door_height",
+          "description": "Height of the door.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "open_share",
+          "description": "Share of the time in which the door is open.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "door closed",
+            "unit": "1"
+          },
+          "symbol_latex": "D_t"
+        },
+        {
+          "name": "protection",
+          "description": "Share of the exchange that an air curtain or strip curtain keeps back.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.98,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no protection",
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "discharge",
+          "description": "Discharge coefficient of the doorway.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.65,
+            "reason": "usual for openings with sharp edges",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{d}"
+        },
+        {
+          "name": "absolute_pressure",
+          "description": "Absolute pressure of the air. Leave it out for sea level, or give the altitude instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "kPa",
+            "reason": "the relations treat humid air as an ideal gas"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "altitude",
+          "description": "Height above sea level, for the pressure of the standard atmosphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "m",
+          "range": {
+            "hard_min": -5000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 11000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat",
+          "description": "Mean heat of ventilation and door.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "ventilation_heat",
+          "description": "Heat of the ventilation air.",
+          "unit": "kW",
+          "symbol": "Q_v",
+          "symbol_latex": "Q_v"
+        },
+        {
+          "name": "door_heat",
+          "description": "Mean heat through the door.",
+          "unit": "kW",
+          "symbol": "Q_d",
+          "symbol_latex": "Q_{d}"
+        },
+        {
+          "name": "open_door_heat",
+          "description": "Heat while the door is open.",
+          "unit": "kW",
+          "symbol": "Q_o",
+          "symbol_latex": "Q_{o}"
+        },
+        {
+          "name": "door_flow",
+          "description": "Air that enters while the door is open.",
+          "unit": "m**3/s",
+          "symbol": "V_d",
+          "symbol_latex": "V_d"
+        },
+        {
+          "name": "water",
+          "description": "Water that the air leaves in the room.",
+          "unit": "kg/day",
+          "symbol": "M_w",
+          "symbol_latex": "M_w"
+        },
+        {
+          "name": "enthalpy_difference",
+          "description": "Enthalpy of the outside air less that of the room air.",
+          "unit": "kJ/kg",
+          "symbol": "Δh",
+          "symbol_latex": "\\Delta h"
+        },
+        {
+          "name": "density_difference",
+          "description": "Density of the room air less that of the outside air.",
+          "unit": "kg/m**3",
+          "symbol": "Δρ",
+          "symbol_latex": "\\Delta \\rho"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Δh = h_o − h_r",
+          "latex": "\\Delta h = h_o - h_r"
+        },
+        {
+          "text": "V_d = (1 − E)·C_d/3·W·H·√(g·H·Δρ/ρ_m), ρ_m = (ρ_o + ρ_r)/2",
+          "latex": "V_d = (1 - E) \\frac{C_d}{3} W H \\sqrt{\\frac{g H \\, \\Delta \\rho}{\\rho_m}}, \\quad \\rho_m = \\frac{\\rho_o + \\rho_r}{2}"
+        },
+        {
+          "text": "G_o = V_d/v_o",
+          "latex": "G_o = \\frac{V_d}{v_o}"
+        },
+        {
+          "text": "Q_o = G_o·Δh",
+          "latex": "Q_o = G_o \\, \\Delta h"
+        },
+        {
+          "text": "Q_d = D_t·Q_o",
+          "latex": "Q_d = D_t Q_o"
+        },
+        {
+          "text": "Q_v = n_a·V_r·Δh/(86400·v_o)",
+          "latex": "Q_v = \\frac{n_a V_r \\, \\Delta h}{86400 \\, v_o}"
+        },
+        {
+          "text": "Q = Q_v + Q_d",
+          "latex": "Q = Q_v + Q_d"
+        },
+        {
+          "text": "M_w = 86400·(Q/Δh)·(w_o − w_r)",
+          "latex": "M_w = 86400 \\, \\frac{Q}{\\Delta h} (w_o - w_r)"
+        }
+      ],
+      "assumptions": [
+        "The air on both sides is at rest. Cold air flows out below and warm air flows in above, with the neutral level at half height.",
+        "The room stays at its temperature, and the air that comes in is replaced in full.",
+        "v is the volume per kg of dry air. The pressure is that of the site."
+      ],
+      "limitations": [
+        "When a door is open only for seconds, or when a truck stands in it, less air is exchanged. A long opening warms a small room, which lowers the flow.",
+        "A difference of pressure, wind or a second open door can bring much more air than the difference in density.",
+        "The water leaves as frost below 0 °C. Its heat of fusion, 334 kJ per kg of water, is not in the heat.",
+        "The heat of the fan in the ventilation system and that of defrosting come on top."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "PsychroLib 2.5.0, functions after ASHRAE Handbook, Fundamentals (2017), chapter 1",
+          "license_status": "open_license",
+          "publisher": "D. Thevenard and D. Meyer (open source, MIT licence)",
+          "year": 2020,
+          "section": "GetSatVapPres, GetHumRatioFromTWetBulb, GetMoistAirEnthalpy, GetMoistAirVolume, GetStandardAtmPressure",
+          "url": "https://github.com/psychrometrics/psychrolib",
+          "note": "Read in the source code for all constants. The handbook of 2017 itself was not read."
+        },
+        {
+          "title": "Exchange through a doorway by the difference in density",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Velocity C_d·√(2·g·y·Δρ/ρ) at the distance y from the neutral level, integrated over the upper half of the door."
+        }
+      ],
+      "related": [
+        "mechanical/N-8501",
+        "mechanical/N-8504"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 4
+        },
+        "file": "validation/mechanical/N-8505.yaml"
+      },
+      "name_zh": "冷库通风换气与开门热量",
+      "keywords": [
+        "cold room infiltration",
+        "door opening load",
+        "air exchange through a doorway",
+        "cold store ventilation",
+        "air curtain",
+        "frost on evaporators",
+        "冷库开门热量",
+        "冷库通风换气",
+        "开门冷负荷",
+        "门洞换气",
+        "空气幕",
+        "结霜量",
+        "air exchange cold store doorway",
+        "strip curtain cold room saving",
+        "冷库门冷风渗透",
+        "冷库通风换气热流量"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8505-cold-room-air",
+      "guidance": "Use this for the air that comes into a cold room. Then sum the loads of the rooms with mechanical/N-8501.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8505-V1"
     },
     {
       "id": "mechanical/N-9001",
@@ -1030305,6 +1035696,267 @@
         }
       ],
       "featured_case": "N-9102-V1"
+    },
+    {
+      "id": "mechanical/N-9104",
+      "name": "Open cooling water system: evaporation, blowdown and make-up (GB/T 50050-2017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Evaporation, blowdown and make-up water of an open recirculating cooling water system from the circulating flow, the cooling range and the design air temperature after GB/T 50050-2017.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "circulating_flow",
+          "description": "Circulating water flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_r",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_r"
+        },
+        {
+          "name": "range",
+          "description": "Temperature drop of the water in the tower.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δt",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 40.0,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "air_temperature",
+          "description": "Design dry bulb temperature of the air that enters the tower.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "cycles",
+          "description": "Cycles of concentration.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "drift_share",
+          "description": "Water carried away by the wind, as a share of the circulating flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.05,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "counted in the blowdown",
+            "unit": "1"
+          },
+          "symbol_latex": "w_{d}"
+        },
+        {
+          "name": "running_hours",
+          "description": "Running hours per year.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_a",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "makeup",
+          "description": "Make-up water.",
+          "unit": "m**3/h",
+          "symbol": "Q_m",
+          "symbol_latex": "Q_m"
+        },
+        {
+          "name": "evaporation",
+          "description": "Evaporation.",
+          "unit": "m**3/h",
+          "symbol": "Q_e",
+          "symbol_latex": "Q_{e}"
+        },
+        {
+          "name": "blowdown",
+          "description": "Blowdown.",
+          "unit": "m**3/h",
+          "symbol": "Q_b",
+          "symbol_latex": "Q_b"
+        },
+        {
+          "name": "drift",
+          "description": "Water carried away by the wind.",
+          "unit": "m**3/h",
+          "symbol": "Q_w",
+          "symbol_latex": "Q_w"
+        },
+        {
+          "name": "evaporation_factor",
+          "description": "Factor of evaporation.",
+          "unit": "1/K",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "makeup_share",
+          "description": "Make-up over the circulating flow.",
+          "unit": "1",
+          "symbol": "s_m",
+          "symbol_latex": "s_m"
+        },
+        {
+          "name": "yearly_makeup",
+          "description": "Make-up water of a year.",
+          "unit": "m**3",
+          "symbol": "V_a",
+          "symbol_latex": "V_a"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "k = 0.0008, 0.0010, 0.0012 at −10, 0, 10 °C",
+          "latex": "k = 0.0008, \\ 0.0010, \\ 0.0012 \\ \\text{at} \\ -10, \\ 0, \\ 10 \\ °\\text{C}"
+        },
+        {
+          "text": "k = 0.0014, 0.0015, 0.0016 at 20, 30, 40 °C, linear between",
+          "latex": "k = 0.0014, \\ 0.0015, \\ 0.0016 \\ \\text{at} \\ 20, \\ 30, \\ 40 \\ °\\text{C}"
+        },
+        {
+          "text": "Q_e = k·Δt·Q_r",
+          "latex": "Q_e = k \\, \\Delta t \\, Q_r"
+        },
+        {
+          "text": "Q_w = w_d·Q_r",
+          "latex": "Q_w = w_d Q_r"
+        },
+        {
+          "text": "Q_b = Q_e/(N − 1) − Q_w ≥ 0",
+          "latex": "Q_b = \\frac{Q_e}{N - 1} - Q_w \\ge 0"
+        },
+        {
+          "text": "Q_m = Q_e + Q_b + Q_w",
+          "latex": "Q_m = Q_e + Q_b + Q_w"
+        },
+        {
+          "text": "s_m = Q_m/Q_r",
+          "latex": "s_m = \\frac{Q_m}{Q_r}"
+        },
+        {
+          "text": "V_a = Q_m·τ_a",
+          "latex": "V_a = Q_m \\tau_a"
+        }
+      ],
+      "assumptions": [
+        "The salts of the make-up water leave only with blowdown and drift.",
+        "Leaks and water drawn off for other uses are zero."
+      ],
+      "limitations": [
+        "The factor takes the cooling by warming of the air into account only through the temperature. For a tower with known air states use mechanical/N-9101.",
+        "The cycles must follow from the quality of the make-up water and the treatment. The code asks for at least 5 as a rule and at least 3 in all cases for indirect open systems.",
+        "Side filters that are backwashed count as blowdown."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50050-2017 Code for design of industrial recirculating cooling water treatment (工业循环冷却水处理设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2017,
+          "section": "Clauses 5.0.6 and 5.0.7",
+          "url": "https://www.yuanlin8.com/guifan/jipaishui/557337c8.html",
+          "note": "Read for the balance of make-up water and the factor of evaporation by air temperature. The factors were compared with table 4.8.6 of XJJ 070-2020, a standard of Xinjiang."
+        }
+      ],
+      "related": [
+        "mechanical/N-9101",
+        "mechanical/N-9102",
+        "mechanical/N-9001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-9104.yaml"
+      },
+      "name_zh": "开式循环冷却水系统的补充水量与排污量（GB/T 50050-2017）",
+      "keywords": [
+        "cooling water make-up",
+        "GB/T 50050",
+        "blowdown of cooling water",
+        "concentration cycles",
+        "evaporation loss factor",
+        "open recirculating system",
+        "循环冷却水补充水量",
+        "排污水量",
+        "蒸发损失系数",
+        "浓缩倍数",
+        "开式系统",
+        "风吹损失",
+        "cooling water blowdown GB 50050",
+        "evaporation loss factor k",
+        "开式系统补水量计算",
+        "冷却塔蒸发损失系数"
+      ],
+      "group": "cooling-towers",
+      "slug": "n-9104-open-system-makeup",
+      "guidance": "Use this for the water balance after the Chinese code. mechanical/N-9102 does it from a known evaporation, and mechanical/N-9101 finds the evaporation from the air.",
+      "updated": "2026-12-26T04:02:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-9104-V1"
     },
     {
       "id": "mechanical/P-101",
