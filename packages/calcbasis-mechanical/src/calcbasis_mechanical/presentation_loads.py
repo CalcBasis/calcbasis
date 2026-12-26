@@ -42,7 +42,7 @@ LOAD_GROUPS = {
         "name_zh": "地震作用（美标 ASCE 7-02）",
         "description": "Site class, design spectrum, design category, base shear, vertical distribution, "
         "irregularities, drift, anchorage and "
-        "component forces of the 2002 edition of ASCE 7. Check the edition that your building code adopts.",
+        "component forces of the 2002 edition of ASCE 7, and parts of the 2015 NEHRP Provisions. Check the edition that your building code adopts.",
     },
     "seismic-eurocode": {
         "name": "Seismic actions to EN 1998-1",
@@ -97,6 +97,25 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "GC_r,v": r"GC_{r,v}",
+    "S_DS": r"S_{DS}",
+    "S_D1": r"S_{D1}",
+    "S_av": r"S_{av}",
+    "S_aMv": r"S_{aMv}",
+    "S_av0": r"S_{av,0}",
+    "S_a/2": r"S_a/2",
+    "PGA_M": r"PGA_M",
+    "F_PGA": r"F_{PGA}",
+    "h_x/h_n": r"h_x/h_n",
+    "w_px": r"w_{px}",
+    "F_px": r"F_{px}",
+    "F_col": r"F_{col}",
+    "C_px": r"C_{px}",
+    "C_p0": r"C_{p0}",
+    "C_pn": r"C_{pn}",
+    "C_s2": r"C_{s2}",
+    "Γ_m1": r"\Gamma_{m1}",
+    "Γ_m2": r"\Gamma_{m2}",
     "τ'": r"\tau'",
     "T_0'": r"T_0'",
     "V'": r"V'",
@@ -470,7 +489,6 @@ LOAD_SYMBOLS = {
     "C_s": r"C_{s}",
     "C_s,min": r"C_{s,min}",
     "C_s1": r"C_{s1}",
-    "C_s2": r"C_{s2}",
     "C_u": r"C_{u}",
     "C_u T_a": r"C_{u} T_{a}",
     "C_vx": r"C_{vx}",
@@ -489,7 +507,6 @@ LOAD_SYMBOLS = {
     "F_p/W_p": r"F_{p}/W_{p}",
     "F_p0": r"F_{p0}",
     "F_pv": r"F_{pv}",
-    "F_px": r"F_{px}",
     "F_px,max": r"F_{px,max}",
     "F_px,min": r"F_{px,min}",
     "F_px0": r"F_{px0}",
@@ -512,8 +529,6 @@ LOAD_SYMBOLS = {
     "SDC_s": r"\text{SDC}_{s}",
     "SUG": r"\text{SUG}",
     "S_1": r"S_{1}",
-    "S_D1": r"S_{D1}",
-    "S_DS": r"S_{DS}",
     "S_M1": r"S_{M1}",
     "S_MS": r"S_{MS}",
     "S_S": r"S_{S}",
@@ -539,7 +554,6 @@ LOAD_SYMBOLS = {
     "v_s": r"v_{s}",
     "v_si": r"v_{si}",
     "w_i": r"w_{i}",
-    "w_px": r"w_{px}",
     "Δ/h_sx": r"\Delta/h_{sx}",
     "Δ/Δ_a": r"\Delta/\Delta_{a}",
     "Δ_2": r"\Delta_{2}",
@@ -2458,6 +2472,20 @@ LOADS = {
             r"F = q_z G C_f (A_{flat} + k_r A_{round}), \quad F_d = k_d F",
         ],
     },
+    "mechanical/L-2305": {
+        "group": "wind-asce",
+        "slug": "l-2305-rooftop-equipment-wind",
+        "featured_case": "L-2305-V1",
+        "guidance": (
+            "Use this for air handlers, chillers, fans and screens on a roof, to size the anchors. Take the "
+            "velocity pressure at the mean roof height from mechanical/L-2007."
+        ),
+        "formulas_latex": [
+            r"F_h = q_h (GC_r) A_f, \quad GC_r = 1.9",
+            r"F_v = q_h (GC_r) A_r, \quad GC_r = 1.5",
+            r"M = F_h e",
+        ],
+    },
     "mechanical/L-2404": {
         "group": "wind-asce",
         "slug": "l-2404-asce-along-wind-acceleration",
@@ -4006,6 +4034,22 @@ LOADS = {
             r"T > T_S\text{: } S_a = \dfrac{S_{D1}}{T}",
         ],
     },
+    "mechanical/L-6007": {
+        "group": "seismic-asce",
+        "slug": "l-6007-vertical-spectrum",
+        "featured_case": "L-6007-V1",
+        "guidance": (
+            "Use this for tanks, long spans, cantilevers and equipment that respond to vertical motion. For "
+            "ordinary buildings the vertical effect in the load combinations is enough: see "
+            "mechanical/L-6201."
+        ),
+        "formulas_latex": [
+            r"S_{av} = 0.3 C_v S_{DS} \ (T_v \le 0.025), \quad 20 C_v S_{DS} (T_v - 0.025) + 0.3 C_v S_{DS} \ (T_v \le 0.05)",
+            r"S_{av} = 0.8 C_v S_{DS} \ (T_v \le 0.15), \quad 0.8 C_v S_{DS} \left(\dfrac{0.15}{T_v}\right)^{0.75} \ (T_v \le 2.0)",
+            r"S_{av} \ge \dfrac{S_a}{2}",
+            r"S_{aMv} = 1.5 S_{av}",
+        ],
+    },
     "mechanical/L-6008": {
         "group": "seismic-asce",
         "slug": "l-6008-asce-seismic-design-category",
@@ -4017,6 +4061,18 @@ LOADS = {
             r"\text{Seismic Use Group III: C in place of B, D in place of C}",
             r"S_1 \ge 0.75\text{: E (groups I, II), F (group III)}",
             r"I = 1.0,\ 1.25,\ 1.5\ \text{(groups I, II, III)}",
+        ],
+    },
+    "mechanical/L-6010": {
+        "group": "seismic-asce",
+        "slug": "l-6010-pga-liquefaction",
+        "featured_case": "L-6010-V1",
+        "guidance": (
+            "Use this to get the ground acceleration for a liquefaction check. Take the mapped value from "
+            "the maps of the edition in force."
+        ),
+        "formulas_latex": [
+            r"PGA_M = F_{PGA} \, PGA",
         ],
     },
     "mechanical/L-6012": {
@@ -4214,6 +4270,22 @@ LOADS = {
             r"F_{px} = \dfrac{\sum_{i \ge x} F_i}{\sum_{i \ge x} w_i} w_{px}",
             r"0.2 S_{DS} I w_{px} \le F_{px} \le 0.4 S_{DS} I w_{px}",
             r"\text{plus the transfer force } F_{tr}",
+        ],
+    },
+    "mechanical/L-6209": {
+        "group": "seismic-asce",
+        "slug": "l-6209-diaphragm-forces-rs",
+        "featured_case": "L-6209-V1",
+        "guidance": (
+            "Use this for precast concrete diaphragms, and where you want the other method for cast-in-place "
+            "concrete or wood. The usual method is in mechanical/L-6208. Run it once for each level."
+        ),
+        "formulas_latex": [
+            r"F_{px} = \dfrac{C_{px}}{R_s} w_{px} \ge 0.2 S_{DS} I_e w_{px}, \quad F_{col} = 1.5 F_{px}",
+            r"C_{p0} = 0.4 S_{DS} I_e, \quad C_{pn} = \sqrt{(\Gamma_{m1} \Omega_0 C_s)^2 + (\Gamma_{m2} C_{s2})^2}",
+            r"C_{s2} = \min\left[(0.15 n + 0.25) I_e S_{DS},\ I_e S_{DS},\ \dfrac{I_e S_{D1}}{0.03 (n - 1)}\right], \quad C_{s2} = 0 \ (n = 1)",
+            r"\Gamma_{m1} = 1 + \dfrac{z_s}{2}\left(1 - \dfrac{1}{n}\right), \quad \Gamma_{m2} = 0.9 z_s \left(1 - \dfrac{1}{n}\right)^2",
+            r"C_{px} = C_{p0} + (C_{pn} - C_{p0}) \dfrac{h_x}{h_n} \ (n \le 2), \quad C_{p0} \ (h_x \le 0.8 h_n) \text{ then linear to } C_{pn} \ (n \ge 3)",
         ],
     },
     "mechanical/L-6210": {

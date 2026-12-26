@@ -174,6 +174,13 @@ EDITIONS: tuple[Edition, ...] = (
         "https://cdn.standards.iteh.ai/samples/72443/2fb2033c3f844304b66281607516ec58/ISO-12494-2017.pdf",
         "2026-12-26",
     ),
+    Edition(
+        "NEHRP Provisions 2015",
+        r"\bNEHRP Recommended Seismic Provisions\b.*\b2015 edition\b",
+        "NEHRP Provisions 2020 (FEMA P-2082-1)",
+        "https://nibs.org/wp-content/uploads/2025/04/fema_2020-nehrp-provisions_part-1-and-part-2.pdf",
+        "2026-12-26",
+    ),
     # United States
     Edition(
         "ANSI/AGMA 6014-A06",

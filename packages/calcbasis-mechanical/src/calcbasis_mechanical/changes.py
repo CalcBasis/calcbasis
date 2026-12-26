@@ -17686,6 +17686,9 @@ CATALOG_CHANGES = {
     "mechanical/L-2304": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 501},
     ],
+    "mechanical/L-2305": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 677},
+    ],
     "mechanical/L-2404": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
     ],
@@ -18017,8 +18020,14 @@ CATALOG_CHANGES = {
     "mechanical/L-6005": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 501},
     ],
+    "mechanical/L-6007": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 677},
+    ],
     "mechanical/L-6008": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 501},
+    ],
+    "mechanical/L-6010": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 677},
     ],
     "mechanical/L-6012": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 501},
@@ -18067,6 +18076,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-6208": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 501},
+    ],
+    "mechanical/L-6209": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 677},
     ],
     "mechanical/L-6210": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 501},
