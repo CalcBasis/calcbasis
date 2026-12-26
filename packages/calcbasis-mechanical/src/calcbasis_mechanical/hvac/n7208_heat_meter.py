@@ -13,7 +13,11 @@ def _formula(v, ctx):
     supply, back = v["supply_temperature"], v["return_temperature"]
     difference = supply - back
     if difference == 0.0:
-        raise CalcError("out_of_scope", "The two temperatures are the same, so the meter reads no heat.")
+        raise CalcError(
+            "out_of_scope",
+            "The two temperatures are the same, so the meter reads no heat.",
+            hint="Give a return temperature that differs from the supply temperature.",
+        )
     difference = abs(difference)
     capacity = v["density"] * v["specific_heat"]
     flow = 3600.0 * v["load"] / (capacity * difference)

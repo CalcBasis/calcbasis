@@ -21,13 +21,19 @@ def _formula(v, ctx):
     difference = v["entering_water"] - v["entering_air"]
     if difference == 0.0:
         raise CalcError(
-            "out_of_scope", "The water and the air go in at the same temperature, so the coil carries nothing."
+            "out_of_scope",
+            "The water and the air go in at the same temperature, so the coil carries nothing.",
+            hint="Give entering temperatures that differ, as they do at the design point of the coil.",
         )
     design_water = v["design_flow"] * 4186.8 / 3600.0
     design_min, design_max = min(design_water, air_capacity), max(design_water, air_capacity)
     design_effectiveness = v["design_output"] / (design_min * abs(difference))
     if design_effectiveness >= 1.0:
-        raise CalcError("out_of_scope", "The coil would have to be more than fully effective at its design point.")
+        raise CalcError(
+            "out_of_scope",
+            "The coil would have to be more than fully effective at its design point.",
+            hint="Check the design output against the flows and the entering temperatures: the heat cannot pass what the smaller stream carries over the whole difference.",
+        )
     ratio = design_min / design_max
     if abs(1.0 - ratio) < 1e-9:
         design_ntu = design_effectiveness / (1.0 - design_effectiveness)

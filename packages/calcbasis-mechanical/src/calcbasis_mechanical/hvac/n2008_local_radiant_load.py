@@ -12,7 +12,11 @@ CALC_ID = "mechanical/N-2008"
 def _formula(v, ctx):
     ratio = v["heated_area"] / v["room_area"]
     if ratio > 1.0:
-        raise CalcError("out_of_scope", "The heated floor is larger than the room.")
+        raise CalcError(
+            "out_of_scope",
+            "The heated floor is larger than the room.",
+            hint="Give the heated area as a part of the floor area of the room.",
+        )
     points = ((0.20, 0.30), (0.25, 0.38), (0.40, 0.54), (0.55, 0.72), (0.75, 1.0))
     if ratio <= points[0][0]:
         factor = points[0][1]

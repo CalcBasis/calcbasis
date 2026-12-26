@@ -15,10 +15,16 @@ def _formula(v, ctx):
     medium, entering = v["medium_temperature"], v["entering_temperature"]
     if medium <= entering:
         raise CalcError(
-            "out_of_scope", "The medium is not warmer than the air going in, so the heater gives nothing off."
+            "out_of_scope",
+            "The medium is not warmer than the air going in, so the heater gives nothing off.",
+            hint="Give a mean medium temperature above the air that reaches the heater.",
         )
     if medium <= 15.0:
-        raise CalcError("out_of_scope", "The medium is not warmer than the 15 °C the rating is taken at.")
+        raise CalcError(
+            "out_of_scope",
+            "The medium is not warmer than the 15 °C the rating is taken at.",
+            hint="The correction of clause 2.8.10 holds only for a medium warmer than 15 °C.",
+        )
     correction = (medium - entering) / (medium - 15.0)
     output = correction * v["rated_output"]
     flow = v["unit_flow"]

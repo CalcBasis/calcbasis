@@ -12,11 +12,16 @@ CALC_ID = "mechanical/N-7206"
 def _formula(v, ctx):
     primary, supply, back = v["primary_temperature"], v["secondary_supply"], v["secondary_return"]
     if supply <= back:
-        raise CalcError("out_of_scope", "The circuit is not fed warmer than it comes back.")
+        raise CalcError(
+            "out_of_scope",
+            "The circuit is not fed warmer than it comes back.",
+            hint="Give a secondary return below the secondary supply.",
+        )
     if primary <= supply:
         raise CalcError(
             "out_of_scope",
             "The hot side is not warmer than the circuit is to be fed, so mixing cannot reach that temperature.",
+            hint="Mixing can only lower the temperature; give a primary temperature above the secondary supply.",
         )
     ratio = (primary - supply) / (supply - back)
     secondary = v["load"] / (1.163 * (supply - back))

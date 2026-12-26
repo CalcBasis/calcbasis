@@ -49,8 +49,7 @@ register(
     Calculation(
         id=CALC_ID,
         name=(
-            "Glycol in a water system: the flow, the pressure drop, the pump and the coil against the same system "
-            "on water"
+            "Glycol in a water system: the flow, the friction, the pump and the coil against the same system on water"
         ),
         version="1.0.0",
         summary=(
@@ -62,7 +61,7 @@ register(
         keywords=(
             "glycol correction",
             "antifreeze solution flow",
-            "pressure drop of glycol",
+            "friction of a glycol solution",
             "pump power with glycol",
             "heat transfer of a glycol solution",
             "乙二醇溶液",

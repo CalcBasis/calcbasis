@@ -14,7 +14,11 @@ CALC_ID = "mechanical/N-7110"
 def _formula(v, ctx):
     inlet, outlet = v["inlet_pressure"] * 1000.0, v["outlet_pressure"] * 1000.0
     if outlet >= inlet:
-        raise CalcError("out_of_scope", "The pressure behind the valve is not lower than the pressure in front of it.")
+        raise CalcError(
+            "out_of_scope",
+            "The pressure behind the valve is not lower than the pressure in front of it.",
+            hint="Give both pressures as absolute pressures, with the one behind the valve the lower of the two.",
+        )
     temperature = v["steam_temperature"] + 273.15
     ratio = outlet / inlet
     critical = ratio <= 0.5

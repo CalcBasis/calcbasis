@@ -14,7 +14,11 @@ def _formula(v, ctx):
     total = sum(row["load"] for row in rows)
     supply, back = v["supply_temperature"], v["return_temperature"]
     if supply <= back:
-        raise CalcError("out_of_scope", "The water does not cool down in the riser.")
+        raise CalcError(
+            "out_of_scope",
+            "The water does not cool down in the riser.",
+            hint="Give a return temperature below the supply temperature.",
+        )
     capacity = total / (supply - back)
     flow = capacity / 1000.0
     rated, exponent = v["rated_difference"], v["exponent"]
@@ -27,6 +31,7 @@ def _formula(v, ctx):
             raise CalcError(
                 "out_of_scope",
                 "The water reaching a radiator is no warmer than its room, so that radiator gives nothing off.",
+                hint="Raise the supply temperature, lower the loads on the riser, or put fewer radiators on it.",
             )
         differences.append(difference)
         factors.append((rated / difference) ** (1.0 + exponent))

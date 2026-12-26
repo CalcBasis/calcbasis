@@ -16,15 +16,25 @@ def _formula(v, ctx):
     constant = capacity / loss / 3600.0
     design, setback, outdoor = v["design_temperature"], v["setback_temperature"], v["outdoor_temperature"]
     if design <= setback:
-        raise CalcError("out_of_scope", "The room is already at or above the design temperature.")
+        raise CalcError(
+            "out_of_scope",
+            "The room is already at or above the design temperature.",
+            hint="Give a setback temperature below the design temperature of the room.",
+        )
     if setback < outdoor:
         raise CalcError(
-            "out_of_scope", "The room has fallen below the temperature outdoors, which this model cannot reach."
+            "out_of_scope",
+            "The room has fallen below the temperature outdoors, which this model cannot reach.",
+            hint="Give a setback temperature at or above the temperature outdoors.",
         )
     steady = loss * (design - outdoor)
     power, time = v["power"], v["time"]
     if power is None and time is None:
-        raise CalcError("missing_input", "Give the power of the plant, or the time the preheating may take.")
+        raise CalcError(
+            "missing_input",
+            "Give the power of the plant, or the time the preheating may take.",
+            hint="With the power you get the time it takes; with the time you get the power it needs.",
+        )
     out = {"steady_load": steady, "time_constant": constant}
     if power is not None:
         lift = power / loss
@@ -32,6 +42,7 @@ def _formula(v, ctx):
             raise CalcError(
                 "out_of_scope",
                 f"This power only holds the room at {outdoor + lift:.1f} °C, so it never reaches the design temperature.",
+                hint="Give a power over the steady load, which is the loss coefficient times the difference between the room and outdoors.",
             )
         out["steady_temperature"] = outdoor + lift
         found = constant * math.log((lift + outdoor - setback) / (lift + outdoor - design))

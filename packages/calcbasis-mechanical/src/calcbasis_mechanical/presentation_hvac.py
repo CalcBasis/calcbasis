@@ -337,7 +337,6 @@ HVAC_SYMBOLS = {
     "ΔP_w": r"\Delta P_w",
     "t_gd": r"t_{gd}",
     "t_hd": r"t_{hd}",
-    "Q̄": r"Q̄",
     "ΔP_p": r"\Delta P_p",
 }
 

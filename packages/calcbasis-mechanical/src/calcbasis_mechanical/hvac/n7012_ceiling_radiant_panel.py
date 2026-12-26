@@ -15,7 +15,11 @@ def _formula(v, ctx):
     tilt = v["tilt"]
     points = ((0.0, 1.0), (10.0, 1.022), (20.0, 1.043), (30.0, 1.066), (40.0, 1.088))
     if tilt > 40.0:
-        raise CalcError("out_of_scope", "Table 5.4.14 of the code stops at 40°.")
+        raise CalcError(
+            "out_of_scope",
+            "Table 5.4.14 of the code stops at 40°.",
+            hint="Give an angle of 40 degrees or less, or ask the maker for the output at a steeper angle.",
+        )
     factor = points[-1][1]
     for index in range(len(points) - 1):
         (x0, y0), (x1, y1) = points[index], points[index + 1]
@@ -28,7 +32,11 @@ def _formula(v, ctx):
     count = math.ceil(v["heat_load"] / effective)
     supply, back = v["supply_temperature"], v["return_temperature"]
     if supply <= back:
-        raise CalcError("out_of_scope", "The water does not cool down in the panels.")
+        raise CalcError(
+            "out_of_scope",
+            "The water does not cool down in the panels.",
+            hint="Give a return temperature below the supply temperature.",
+        )
     height = v["mounting_height"]
     if height < 3.0 or height > 30.0:
         ctx.warn("height_outside", "Clause 5.4.11 covers buildings of 3 m to 30 m.")

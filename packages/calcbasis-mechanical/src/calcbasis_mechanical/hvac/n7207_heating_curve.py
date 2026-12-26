@@ -12,10 +12,18 @@ CALC_ID = "mechanical/N-7207"
 def _formula(v, ctx):
     room, design_out, outdoor = v["indoor_temperature"], v["design_outdoor"], v["outdoor_temperature"]
     if room <= design_out:
-        raise CalcError("out_of_scope", "The design temperature outdoors is not below the room temperature.")
+        raise CalcError(
+            "out_of_scope",
+            "The design temperature outdoors is not below the room temperature.",
+            hint="Give the outdoor design temperature of the heating season, which is below the room temperature.",
+        )
     load = (room - outdoor) / (room - design_out)
     if load <= 0.0:
-        raise CalcError("out_of_scope", "It is as warm outdoors as in the rooms, so the system carries no load.")
+        raise CalcError(
+            "out_of_scope",
+            "It is as warm outdoors as in the rooms, so the system carries no load.",
+            hint="Give a temperature outdoors below the room temperature.",
+        )
     if load > 1.0:
         ctx.warn(
             "over_design",
@@ -23,10 +31,18 @@ def _formula(v, ctx):
         )
     supply_design, return_design = v["design_supply"], v["design_return"]
     if supply_design <= return_design:
-        raise CalcError("out_of_scope", "The design supply is not warmer than the design return.")
+        raise CalcError(
+            "out_of_scope",
+            "The design supply is not warmer than the design return.",
+            hint="Give a design return below the design supply.",
+        )
     design_difference = 0.5 * (supply_design + return_design) - room
     if design_difference <= 0.0:
-        raise CalcError("out_of_scope", "The design water is not warmer than the rooms.")
+        raise CalcError(
+            "out_of_scope",
+            "The design water is not warmer than the rooms.",
+            hint="The mean of the design supply and return has to lie above the room temperature.",
+        )
     difference = design_difference * load ** (1.0 / (1.0 + v["exponent"]))
     span = supply_design - return_design
     control = v["control"]
@@ -54,7 +70,9 @@ def _formula(v, ctx):
     back = room + difference - half_span
     if back >= supply:
         raise CalcError(
-            "out_of_scope", "The relative flow is so small that the return would be warmer than the supply."
+            "out_of_scope",
+            "The relative flow is so small that the return would be warmer than the supply.",
+            hint="Raise the relative flow, or run the same load with control by temperature.",
         )
     if flow < 0.3:
         ctx.warn(
@@ -168,7 +186,7 @@ register(
                 "relative_flow",
                 "Flow now over the design flow, for control by a given flow.",
                 unit="1",
-                symbol="Ḡ",
+                symbol="G_r",
                 hard_min=0.0,
                 hard_min_exclusive=True,
                 hard_max=2.0,
@@ -177,8 +195,8 @@ register(
             ),
         ),
         outputs=(
-            Output("relative_load", "Load now over the design load.", "1", "Q̄"),
-            Output("relative_flow_used", "Relative flow the result was worked out with.", "1", "Ḡ"),
+            Output("relative_load", "Load now over the design load.", "1", "Q_r"),
+            Output("relative_flow_used", "Relative flow the result was worked out with.", "1", "G_r"),
             Output("supply_temperature", "Temperature the water has to go out at.", "degC", "t_g"),
             Output("return_temperature", "Temperature it comes back at.", "degC", "t_h"),
             Output("mean_temperature", "Mean temperature of the water in the radiators.", "degC", "t_pj"),
@@ -187,11 +205,11 @@ register(
             Output("design_difference", "Difference between the design mean and the room.", "K", "Δt_d"),
         ),
         formulas=(
-            "Q̄ = (t_n − t_w)/(t_n − t_wd)",
-            "Δt = Δt_d·Q̄^(1/(1 + b))",
-            "t_g = t_n + Δt + 0.5·(t_gd − t_hd)·Q̄/Ḡ",
-            "t_h = t_n + Δt − 0.5·(t_gd − t_hd)·Q̄/Ḡ",
-            "control by flow: t_g is held and Ḡ follows from the same two equations",
+            "Q_r = (t_n − t_w)/(t_n − t_wd)",
+            "Δt = Δt_d·Q_r^(1/(1 + b))",
+            "t_g = t_n + Δt + 0.5·(t_gd − t_hd)·Q_r/G_r",
+            "t_h = t_n + Δt − 0.5·(t_gd − t_hd)·Q_r/G_r",
+            "control by flow: t_g is held and G_r follows from the same two equations",
         ),
         assumptions=(
             (

@@ -16,6 +16,7 @@ def _formula(v, ctx):
             raise CalcError(
                 "missing_input",
                 "Give the mean transfer coefficient, or the depth of a room that has one outside wall.",
+                hint="Table 2.2.7-1 holds only for a room with one outside wall; for any other room read the coefficient from table 2.2.7-2 and give it.",
             )
         depth = v["depth"]
         if depth < 3.0:
@@ -28,7 +29,11 @@ def _formula(v, ctx):
         )
     difference = v["indoor_temperature"] - v["outdoor_temperature"]
     if difference <= 0.0:
-        raise CalcError("out_of_scope", "The room is not warmer than outdoors, so the floor loses no heat.")
+        raise CalcError(
+            "out_of_scope",
+            "The room is not warmer than outdoors, so the floor loses no heat.",
+            hint="Use the outdoor design temperature of the heating season, which is below the room temperature.",
+        )
     basic = v["floor_area"] * coefficient * difference
     height = v["height"]
     addition = min(0.02 * (height - 4.0), 0.15) if height > 4.0 else 0.0
