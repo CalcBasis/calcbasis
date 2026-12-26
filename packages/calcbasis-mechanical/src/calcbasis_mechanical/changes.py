@@ -9452,7 +9452,7 @@ CATALOG_CHANGES = {
     "mechanical/B-02-short": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 3},
         {"version": "1.0.0", "date": "2026-12-14", "kind": "verification", "summary": "Added a verification case from a published source.", "pr": 11},
-        {"version": "1.0.1", "date": "2026-12-26", "kind": "change", "summary": "Warns that a nut factor gives the nominal preload only, with the scatter NASA-STD-5020 allows for and where to calculate the lowest and highest preload.", "reason": "The scatter stood only among the assumptions, so a result could be passed on without it.", "effect_on_results": "None. Only the warning is new.", "issue": 678, "pr": 679},
+        {"version": "1.0.1", "date": "2026-12-26", "kind": "change", "summary": "Warns that a nut factor gives the nominal preload only, with the scatter NASA-STD-5020 allows for and where to calculate the lowest and highest preload.", "reason": "The scatter stood only among the assumptions, so a result could be passed on without it.", "effect_on_results": "None. Only the warning is new.", "issue": 678, "pr": 680},
     ],
     "mechanical/B-03": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 6},

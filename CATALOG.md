@@ -28738,7 +28738,7 @@ Related: `mechanical/B-02-long`, `mechanical/B-05`, `mechanical/B-03`, `mechanic
 
 **History**
 
-- 2026-12-26 · 1.0.1 · change · Warns that a nut factor gives the nominal preload only, with the scatter NASA-STD-5020 allows for and where to calculate the lowest and highest preload. ([#678](https://github.com/CalcBasis/calcbasis/issues/678), [#679](https://github.com/CalcBasis/calcbasis/pull/679))
+- 2026-12-26 · 1.0.1 · change · Warns that a nut factor gives the nominal preload only, with the scatter NASA-STD-5020 allows for and where to calculate the lowest and highest preload. ([#678](https://github.com/CalcBasis/calcbasis/issues/678), [#680](https://github.com/CalcBasis/calcbasis/pull/680))
 - 2026-12-14 · 1.0.0 · verification · Added a verification case from a published source. ([#11](https://github.com/CalcBasis/calcbasis/pull/11))
 - 2026-12-14 · 1.0.0 · added · First release. ([#3](https://github.com/CalcBasis/calcbasis/pull/3))
 

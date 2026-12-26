@@ -183,7 +183,7 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "that calculation. The example inputs of run_calculation now belong to the example id.",
         "reason": "The tool description showed a nut factor next to mechanical/B-02-long, which does not take one.",
         "issue": 678,
-        "pr": 679,
+        "pr": 680,
     },
 ]
 
