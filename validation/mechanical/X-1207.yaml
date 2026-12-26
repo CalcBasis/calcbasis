@@ -1,0 +1,94 @@
+calculation: mechanical/X-1207
+cases:
+- id: X-1207-V1
+  title: Azeotrope of ethanol and water
+  kind: cross_check
+  source: Both constants found by a solver from the numerically differentiated Gibbs energy.
+  inputs:
+    liquid_fraction: 0.894
+    pressure: 101.325 kPa
+    vapor_pressure_1: 100.6 kPa
+    vapor_pressure_2: 43.9 kPa
+  expect:
+    no_warnings: true
+    results:
+      gamma_1:
+        value: 1.00720676
+        unit: '1'
+        rel_tol: 1.0e-06
+      gamma_2:
+        value: 2.30808656
+        unit: '1'
+        rel_tol: 1.0e-06
+      van_laar_12:
+        value: 1.57516037
+        unit: '1'
+        rel_tol: 1.0e-05
+      van_laar_21:
+        value: 0.96193128
+        unit: '1'
+        rel_tol: 1.0e-05
+      margules_12:
+        value: 1.36757321
+        unit: '1'
+        rel_tol: 1.0e-05
+      margules_21:
+        value: 0.960149079
+        unit: '1'
+        rel_tol: 1.0e-05
+      van_laar_gamma_1:
+        value: 4.83151638
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-1207-V2
+  title: A point made with known constants
+  kind: cross_check
+  source: Liquid and vapour made with A_12 = 1.1 and A_21 = 0.7; the constants come back.
+  inputs:
+    liquid_fraction: 0.35
+    vapor_fraction: 0.490531218213
+    pressure: 88.6766810309 kPa
+    vapor_pressure_1: 90 kPa
+    vapor_pressure_2: 60 kPa
+  expect:
+    no_warnings: true
+    results:
+      van_laar_12:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      van_laar_21:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-1207-B1
+  title: One coefficient below 1
+  kind: boundary
+  source: Only Margules can take it.
+  inputs:
+    liquid_fraction: 0.4
+    pressure: 100 kPa
+    vapor_pressure_1: 120 kPa
+    vapor_pressure_2: 80 kPa
+  expect:
+    warnings:
+    - no_van_laar
+    results:
+      margules_12:
+        value: 1.014428
+        unit: '1'
+        rel_tol: 1.0e-05
+      margules_21:
+        value: -0.886667962
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-1207-R1
+  title: Pure component
+  kind: reject
+  source: A mole fraction of 1 is no mixture.
+  inputs:
+    liquid_fraction: 1
+    pressure: 101.325 kPa
+    vapor_pressure_1: 100.6 kPa
+    vapor_pressure_2: 43.9 kPa
+  expect_error: out_of_scope

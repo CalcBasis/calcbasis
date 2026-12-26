@@ -1,0 +1,14 @@
+---
+/** Hot film and cold wall close together in a vacuum. Slots: t, p (vapour pressure), P, s (gap), lam (mean free path), j, A. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="A molecule should reach the cold wall before it hits another one.">
+  <Defs />
+
+  <rect x="70" y="36" width="26" height="210" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><rect x="96" y="36" width="10" height="210" fill="#eaa58c" /><rect x="334" y="36" width="26" height="210" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><rect x="324" y="36" width="10" height="210" fill="#9cc3d8" /><circle cx="127" cy="58" r="4" fill="#b93a0a" /><circle cx="123" cy="80" r="4" fill="#b93a0a" /><circle cx="132" cy="102" r="4" fill="#b93a0a" /><circle cx="125" cy="124" r="4" fill="#b93a0a" /><circle cx="122" cy="146" r="4" fill="#b93a0a" /><circle cx="132" cy="168" r="4" fill="#b93a0a" /><circle cx="148" cy="190" r="4" fill="#b93a0a" /><circle cx="144" cy="212" r="4" fill="#b93a0a" /><circle cx="143" cy="234" r="4" fill="#b93a0a" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="150" y1="80" x2="318" y2="66" marker-end="url(#af)" /><line x1="150" y1="124" x2="318" y2="134" marker-end="url(#af)" /><line x1="150" y1="190" x2="318" y2="182" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="106" y1="250" x2="106" y2="276"  /><line x1="324" y1="250" x2="324" y2="276"  /><line x1="108" y1="268" x2="322" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="130" y1="220" x2="300" y2="220" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.t} x={60} y={120} anchor="end" /><Sym s={l.p} x={60} y={144} anchor="end" /><Sym s={l.s} x={215} y={288} anchor="middle" /><Sym s={l.lam} x={215} y={212} anchor="middle" /><Sym s={l.P} x={215} y={106} anchor="middle" /><Sym s={l.j} x={215} y={160} anchor="middle" /></g><g class="note"><text x="84" y="24" text-anchor="middle">hot film</text><text x="346" y="24" text-anchor="middle">cold wall</text></g>
+</svg>

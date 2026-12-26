@@ -1,0 +1,98 @@
+calculation: mechanical/X-7301
+cases:
+- id: X-7301-V1
+  title: Packing tested with a narrow mixture
+  kind: cross_check
+  source: Stage by stage from the top at total reflux.
+  inputs:
+    top_fraction: 0.95
+    bottom_fraction: 0.08
+    top_volatility: 1.25
+    bottom_volatility: 1.32
+    packed_height: 6 m
+  expect:
+    no_warnings: true
+    results:
+      stages:
+        value: 21.5137853
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_stages:
+        value: 20.5137853
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_volatility:
+        value: 1.28452326
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_height:
+        value: 0.292486243
+        unit: m
+        rel_tol: 1.0e-06
+      stages_per_metre:
+        value: 3.41896422
+        unit: 1/m
+        rel_tol: 1.0e-06
+      volatility_error:
+        value: -0.0382208199
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-7301-V2
+  title: Ten trays, sample from the lowest tray
+  kind: cross_check
+  source: The same count; the reboiler is not in it.
+  inputs:
+    top_fraction: 0.97
+    bottom_fraction: 0.1
+    top_volatility: 2.4
+    reboiler_stage: 'no'
+    trays: 10
+  expect:
+    no_warnings: true
+    results:
+      stages:
+        value: 6.48032651
+        unit: '1'
+        rel_tol: 1.0e-06
+      tray_efficiency:
+        value: 0.648032651
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7301-B1
+  title: Very pure top
+  kind: boundary
+  source: A warning about the analysis.
+  inputs:
+    top_fraction: 0.999
+    bottom_fraction: 0.08
+    top_volatility: 1.25
+    bottom_volatility: 1.32
+    packed_height: 6 m
+  expect:
+    warnings:
+    - very_pure
+    results:
+      stages:
+        value: 37.3385111
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7301-R1
+  title: Top poorer than the bottom
+  kind: reject
+  source: The samples are exchanged.
+  inputs:
+    top_fraction: 0.05
+    bottom_fraction: 0.08
+    top_volatility: 1.25
+    bottom_volatility: 1.32
+    packed_height: 6 m
+  expect_error: invalid_value
+- id: X-7301-R2
+  title: Only the still
+  kind: reject
+  source: One stage is enough for this, and the still is one.
+  inputs:
+    top_fraction: 0.5
+    bottom_fraction: 0.4
+    top_volatility: 2.4
+  expect_error: out_of_scope

@@ -1,0 +1,194 @@
+calculation: mechanical/X-5007
+cases:
+- id: X-5007-V1
+  title: Loop with given factors
+  kind: cross_check
+  source: Balances by hand; stages by summing the stage factors one by one.
+  inputs:
+    gas_flow: 500 kmol/h
+    gas_inlet: 0.05
+    gas_outlet: 0.002
+    absorber_slope: 0.8
+    stripper_slope: 6
+    lean_content: 0.001
+    absorption_factor: 1.4
+    stripping_factor: 1.6
+  expect:
+    no_warnings: true
+    results:
+      solvent_flow:
+        value: 560.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      minimum_solvent:
+        value: 390.243902
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      rich_content:
+        value: 0.0438571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      absorber_stages:
+        value: 7.48946776
+        unit: '1'
+        rel_tol: 1.0e-06
+      stripping_gas:
+        value: 149.333333
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      minimum_stripping_gas:
+        value: 91.2052117
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      stripper_stages:
+        value: 6.0369879
+        unit: '1'
+        rel_tol: 1.0e-06
+      stripper_outlet:
+        value: 0.160714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      solute_flow:
+        value: 24.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      highest_lean:
+        value: 0.0025
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5007-V2
+  title: Usual factors of 1.5
+  kind: cross_check
+  source: Balances by hand; stages by summing the stage factors one by one.
+  inputs:
+    gas_flow: 500 kmol/h
+    gas_inlet: 0.05
+    gas_outlet: 0.002
+    absorber_slope: 0.8
+    stripper_slope: 6
+    lean_content: 0.0005
+  expect:
+    no_warnings: true
+    results:
+      solvent_flow:
+        value: 600.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      minimum_solvent:
+        value: 387.096774
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      rich_content:
+        value: 0.0405
+        unit: '1'
+        rel_tol: 1.0e-06
+      absorber_stages:
+        value: 5.91393741
+        unit: '1'
+        rel_tol: 1.0e-06
+      stripping_gas:
+        value: 150.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      minimum_stripping_gas:
+        value: 98.7654321
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      stripper_stages:
+        value: 8.1886906
+        unit: '1'
+        rel_tol: 1.0e-06
+      stripper_outlet:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-06
+      solute_flow:
+        value: 24.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      highest_lean:
+        value: 0.0025
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5007-B1
+  title: Absorption factor of 1
+  kind: boundary
+  source: 'Equal steps: N = (Y_1 − Y_2)/(Y_2 − m·X_2) = 40.'
+  inputs:
+    gas_flow: 500 kmol/h
+    gas_inlet: 0.05
+    gas_outlet: 0.002
+    absorber_slope: 0.8
+    stripper_slope: 6
+    lean_content: 0.001
+    absorption_factor: 1
+    stripping_factor: 1.6
+  expect:
+    results:
+      absorber_stages:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5007-B2
+  title: Stripper as cold as the absorber
+  kind: boundary
+  source: A warning.
+  inputs:
+    gas_flow: 500 kmol/h
+    gas_inlet: 0.05
+    gas_outlet: 0.002
+    absorber_slope: 0.8
+    stripper_slope: 0.8
+    lean_content: 0.001
+    absorption_factor: 1.4
+    stripping_factor: 1.6
+  expect:
+    warnings:
+    - no_swing
+    results:
+      stripping_gas:
+        value: 1120.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: X-5007-R1
+  title: Lean solvent holds too much
+  kind: reject
+  source: 0.8·0.003 is above 0.002.
+  inputs:
+    gas_flow: 500 kmol/h
+    gas_inlet: 0.05
+    gas_outlet: 0.002
+    absorber_slope: 0.8
+    stripper_slope: 6
+    lean_content: 0.003
+    absorption_factor: 1.4
+    stripping_factor: 1.6
+  expect_error: out_of_scope
+- id: X-5007-R2
+  title: Solvent without any solute
+  kind: reject
+  source: A stripper cannot reach zero.
+  inputs:
+    gas_flow: 500 kmol/h
+    gas_inlet: 0.05
+    gas_outlet: 0.002
+    absorber_slope: 0.8
+    stripper_slope: 6
+    lean_content: 0
+    absorption_factor: 1.4
+    stripping_factor: 1.6
+  expect_error: out_of_scope
+- id: X-5007-R3
+  title: Absorption factor too small
+  kind: reject
+  source: With 0.8 the outlet cannot be reached.
+  inputs:
+    gas_flow: 500 kmol/h
+    gas_inlet: 0.05
+    gas_outlet: 0.002
+    absorber_slope: 0.8
+    stripper_slope: 6
+    lean_content: 0.001
+    absorption_factor: 0.8
+    stripping_factor: 1.6
+  expect_error: out_of_scope

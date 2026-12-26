@@ -1,0 +1,171 @@
+calculation: mechanical/X-2307
+cases:
+- id: X-2307-V1
+  title: High boiler at 1 atm
+  kind: cross_check
+  source: Sum of the two vapour pressures, water from IAPWS-97, by Brent's method.
+  inputs:
+    antoine_a: 7.0
+    antoine_b: 1800.0
+    antoine_c: 200.0
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    molar_mass: 150 g/mol
+    charge: 200 kg
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 99.6102576
+        unit: degC
+        rel_tol: 0.0001
+      product_pressure:
+        value: 1.30947747
+        unit: kPa
+        rel_tol: 0.0003
+      vapor_fraction:
+        value: 0.0129235379
+        unit: '1'
+        rel_tol: 0.0003
+      steam_ratio:
+        value: 9.17302092
+        unit: '1'
+        rel_tol: 0.0003
+      own_boiling_point:
+        value: 236.979496
+        unit: degC
+        rel_tol: 1.0e-06
+      steam_mass:
+        value: 1834.60418
+        unit: kg
+        rel_tol: 0.0001
+- id: X-2307-V2
+  title: Under vacuum, product fraction 0.7 and saturation 0.8
+  kind: cross_check
+  source: The same with the reduced partial pressure.
+  inputs:
+    antoine_a: 7.0
+    antoine_b: 1800.0
+    antoine_c: 200.0
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    molar_mass: 150 g/mol
+    pressure: 20 kPa
+    product_fraction: 0.7
+    saturation: 0.8
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 59.9623566
+        unit: degC
+        rel_tol: 0.0001
+      product_pressure:
+        value: 0.0889224951
+        unit: kPa
+        rel_tol: 0.0003
+      vapor_fraction:
+        value: 0.00444612475
+        unit: '1'
+        rel_tol: 0.0003
+      steam_ratio:
+        value: 26.8921875
+        unit: '1'
+        rel_tol: 0.0003
+      own_boiling_point:
+        value: 173.14415
+        unit: degC
+        rel_tol: 1.0e-06
+- id: X-2307-V3
+  title: Superheated steam at 150 °C
+  kind: hand_calculation
+  source: 'No liquid water: the steam fills up the total pressure.'
+  inputs:
+    antoine_a: 7.0
+    antoine_b: 1800.0
+    antoine_c: 200.0
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    molar_mass: 150 g/mol
+    still_temperature: 150 degC
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 150.0
+        unit: degC
+        rel_tol: 1.0e-06
+      product_pressure:
+        value: 9.59501984
+        unit: kPa
+        rel_tol: 1.0e-06
+      steam_ratio:
+        value: 1.14817591
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2307-B1
+  title: Product that boils below the still
+  kind: boundary
+  source: 'Benzene with water at 1 atm: 69 °C, still below its own 80 °C; no warning.'
+  inputs:
+    antoine_a: 6.90565
+    antoine_b: 1211.033
+    antoine_c: 220.79
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    molar_mass: 78.11 g/mol
+  expect:
+    results:
+      temperature:
+        value: 69.1095203
+        unit: degC
+        rel_tol: 0.0001
+      product_pressure:
+        value: 71.3066046
+        unit: kPa
+        rel_tol: 0.0003
+      vapor_fraction:
+        value: 0.703741472
+        unit: '1'
+        rel_tol: 0.0003
+      steam_ratio:
+        value: 0.0970924243
+        unit: '1'
+        rel_tol: 0.0003
+      own_boiling_point:
+        value: 80.0999934
+        unit: degC
+        rel_tol: 1.0e-06
+- id: X-2307-R1
+  title: Too cold for steam alone
+  kind: reject
+  source: At 80 °C steam of this pressure condenses.
+  inputs:
+    antoine_a: 7.0
+    antoine_b: 1800.0
+    antoine_c: 200.0
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    molar_mass: 150 g/mol
+    still_temperature: 80 degC
+  expect_error: out_of_scope
+- id: X-2307-R2
+  title: Too hot
+  kind: reject
+  source: The product boils by itself.
+  inputs:
+    antoine_a: 7.0
+    antoine_b: 1800.0
+    antoine_c: 200.0
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    molar_mass: 150 g/mol
+    still_temperature: 190 degC
+    pressure: 20 kPa
+  expect_error: out_of_scope

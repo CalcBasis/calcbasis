@@ -1,0 +1,157 @@
+calculation: mechanical/X-5005
+cases:
+- id: X-5005-V1
+  title: A tenth of the fresh liquid pumped round
+  kind: cross_check
+  source: Transfer units integrated over the column; the limit by root finding.
+  inputs:
+    gas_flow: 100 kmol/h
+    gas_in: 0.02
+    gas_out: 0.002
+    slope: 0.5
+    fresh_liquid: 80 kmol/h
+    recirculation: 0.1
+  expect:
+    no_warnings: true
+    results:
+      tower_liquid:
+        value: 88.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      liquid_out:
+        value: 0.0225
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_in:
+        value: 0.00204545455
+        unit: '1'
+        rel_tol: 1.0e-06
+      transfer_units:
+        value: 5.07631061
+        unit: '1'
+        rel_tol: 1.0e-07
+      once_through:
+        value: 3.93575072
+        unit: '1'
+        rel_tol: 1.0e-07
+      height_ratio:
+        value: 1.28979475
+        unit: '1'
+        rel_tol: 1.0e-07
+      absorption_factor:
+        value: 1.76
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_recirculation:
+        value: 0.216216216
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-5005-V2
+  title: Very soluble gas, eight times round
+  kind: cross_check
+  source: The same integral. Recirculation costs little here and has no limit.
+  inputs:
+    gas_flow: 100 kmol/h
+    gas_in: 0.02
+    gas_out: 0.002
+    slope: 0.02
+    fresh_liquid: 80 kmol/h
+    fresh_content: 0.001
+    recirculation: 8
+  expect:
+    no_warnings: true
+    results:
+      transfer_units:
+        value: 2.52153115
+        unit: '1'
+        rel_tol: 1.0e-07
+      once_through:
+        value: 2.34754349
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_in:
+        value: 0.021
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5005-B1
+  title: No recirculation
+  kind: boundary
+  source: Both numbers agree.
+  inputs:
+    gas_flow: 100 kmol/h
+    gas_in: 0.02
+    gas_out: 0.002
+    slope: 0.5
+    fresh_liquid: 80 kmol/h
+    recirculation: 0
+  expect:
+    results:
+      height_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_in:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tower_liquid:
+        value: 80.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: X-5005-B2
+  title: Absorption factor of 1
+  kind: boundary
+  source: 'With L = m·G the driving force is constant: N = (y_1 − y_2)/(y_2 − m·x_2).'
+  inputs:
+    gas_flow: 100 kmol/h
+    gas_in: 0.02
+    gas_out: 0.002
+    slope: 0.5
+    fresh_liquid: 50 kmol/h
+    recirculation: 0
+  expect:
+    results:
+      transfer_units:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      absorption_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5005-R1
+  title: Too much recirculation
+  kind: reject
+  source: The liquid at the top is too rich.
+  inputs:
+    gas_flow: 100 kmol/h
+    gas_in: 0.02
+    gas_out: 0.002
+    slope: 0.5
+    fresh_liquid: 80 kmol/h
+    recirculation: 0.5
+  expect_error: out_of_scope
+- id: X-5005-R2
+  title: Too little fresh liquid
+  kind: reject
+  source: The liquid would leave richer than equilibrium allows.
+  inputs:
+    gas_flow: 100 kmol/h
+    gas_in: 0.02
+    gas_out: 0.002
+    slope: 0.5
+    fresh_liquid: 40 kmol/h
+    recirculation: 0
+  expect_error: out_of_scope
+- id: X-5005-R3
+  title: Gas leaves richer
+  kind: reject
+  source: The fractions are exchanged.
+  inputs:
+    gas_flow: 100 kmol/h
+    gas_in: 0.02
+    gas_out: 0.03
+    slope: 0.5
+    fresh_liquid: 80 kmol/h
+    recirculation: 0
+  expect_error: invalid_value

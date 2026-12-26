@@ -1,0 +1,130 @@
+calculation: mechanical/X-3208
+cases:
+- id: X-3208-V1
+  title: Tray with 70 % efficiency for the vapour
+  kind: cross_check
+  source: The sample was made with E = 0.7; the slope by differences.
+  inputs:
+    vapor_in: 0.55
+    vapor_out: 0.6159202453988
+    liquid_out: 0.42
+    relative_volatility: 2.5
+    liquid_in: 0.52
+    vapor_liquid_ratio: 1.3
+  expect:
+    no_warnings: true
+    results:
+      vapor_efficiency:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_efficiency:
+        value: 0.773890032
+        unit: '1'
+        rel_tol: 1.0e-06
+      equilibrium_vapor:
+        value: 0.644171779
+        unit: '1'
+        rel_tol: 1.0e-06
+      equilibrium_liquid:
+        value: 0.390782675
+        unit: '1'
+        rel_tol: 1.0e-06
+      stripping_factor:
+        value: 1.22323008
+        unit: '1'
+        rel_tol: 1.0e-07
+      section_efficiency:
+        value: 0.720571706
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-3208-V2
+  title: Section of ten such trays
+  kind: cross_check
+  source: Ten trays of 60 % calculated one after the other; ideal stages for the same separation after Kremser.
+  inputs:
+    vapor_in: 0.05
+    vapor_out: 0.03
+    liquid_out: 0.020833333333333336
+    equilibrium_slope: 0.8
+    vapor_liquid_ratio: 0.9
+  expect:
+    no_warnings: true
+    results:
+      vapor_efficiency:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_efficiency:
+        value: 0.559879943
+        unit: '1'
+        rel_tol: 1.0e-06
+      stripping_factor:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-06
+      equilibrium_vapor:
+        value: 0.0166666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3208-B1
+  title: Ideal tray with parallel lines
+  kind: boundary
+  source: All efficiencies are 1.
+  inputs:
+    vapor_in: 0.05
+    vapor_out: 0.03
+    liquid_out: 0.03
+    equilibrium_slope: 1
+    vapor_liquid_ratio: 1
+  expect:
+    results:
+      vapor_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equilibrium_liquid:
+        value: 0.03
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3208-B2
+  title: More than equilibrium with the outlet
+  kind: boundary
+  source: Possible with crossflow of the liquid on a large tray.
+  inputs:
+    vapor_in: 0.55
+    vapor_out: 0.66
+    liquid_out: 0.42
+    relative_volatility: 2.5
+  expect:
+    warnings:
+    - above_one
+    results:
+      vapor_efficiency:
+        value: 1.16807818
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3208-R1
+  title: Vapour gets poorer
+  kind: reject
+  source: The samples are exchanged.
+  inputs:
+    vapor_in: 0.55
+    vapor_out: 0.5
+    liquid_out: 0.42
+    relative_volatility: 2.5
+  expect_error: invalid_value
+- id: X-3208-R2
+  title: Vapour in equilibrium already
+  kind: reject
+  source: No step is left to measure.
+  inputs:
+    vapor_in: 0.03
+    vapor_out: 0.03
+    liquid_out: 0.03
+    equilibrium_slope: 1
+  expect_error: out_of_scope

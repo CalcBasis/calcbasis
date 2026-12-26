@@ -1,0 +1,157 @@
+calculation: mechanical/X-1410
+cases:
+- id: X-1410-V1
+  title: Cold liquid feed at 20 °C
+  kind: hand_calculation
+  source: q = 1 + 160·72/32000 = 1.36.
+  inputs:
+    heat_of_vaporization: 32 kJ/mol
+    bubble_temperature: 92 degC
+    dew_temperature: 99 degC
+    liquid_heat_capacity: 160 J/(mol*K)
+    vapor_heat_capacity: 110 J/(mol*K)
+    feed: 100 kmol/h
+    feed_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      feed_quality:
+        value: 1.36
+        unit: '1'
+        rel_tol: 1.0e-06
+      q_line_slope:
+        value: 3.77777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_change:
+        value: 136.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      vapor_change:
+        value: -36.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      heat_to_boiling:
+        value: 320.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-1410-V2
+  title: Superheated vapour
+  kind: hand_calculation
+  source: q = −110·31/32000.
+  inputs:
+    heat_of_vaporization: 32 kJ/mol
+    bubble_temperature: 92 degC
+    dew_temperature: 99 degC
+    liquid_heat_capacity: 160 J/(mol*K)
+    vapor_heat_capacity: 110 J/(mol*K)
+    feed: 100 kmol/h
+    feed_temperature: 130 degC
+  expect:
+    no_warnings: true
+    results:
+      feed_quality:
+        value: -0.1065625
+        unit: '1'
+        rel_tol: 1.0e-06
+      q_line_slope:
+        value: 0.0963004801
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_change:
+        value: -10.65625
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      heat_to_boiling:
+        value: -983.611111
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-1410-V3
+  title: Two phases
+  kind: hand_calculation
+  source: '40 % vapour: q = 0.6, slope −1.5.'
+  inputs:
+    heat_of_vaporization: 32 kJ/mol
+    vapor_share: 0.4
+  expect:
+    no_warnings: true
+    results:
+      feed_quality:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      q_line_slope:
+        value: -1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1410-B1
+  title: At the bubble point
+  kind: boundary
+  source: q = 1, and the q line is vertical.
+  inputs:
+    heat_of_vaporization: 32 kJ/mol
+    feed_temperature: 92 degC
+    bubble_temperature: 92 degC
+    feed: 50 kmol/h
+  expect:
+    results:
+      feed_quality:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_change:
+        value: 50.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      vapor_change:
+        value: 0.0
+        unit: kmol/h
+        abs_tol: 1.0e-09
+      heat_to_boiling:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+- id: X-1410-B2
+  title: At the dew point
+  kind: boundary
+  source: q = 0, and the q line is level.
+  inputs:
+    heat_of_vaporization: 32 kJ/mol
+    feed_temperature: 99 degC
+    dew_temperature: 99 degC
+  expect:
+    results:
+      feed_quality:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      q_line_slope:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: X-1410-R1
+  title: Between bubble and dew point
+  kind: reject
+  source: The temperature alone does not tell the share of vapour.
+  inputs:
+    heat_of_vaporization: 32 kJ/mol
+    bubble_temperature: 92 degC
+    dew_temperature: 99 degC
+    liquid_heat_capacity: 160 J/(mol*K)
+    vapor_heat_capacity: 110 J/(mol*K)
+    feed: 100 kmol/h
+    feed_temperature: 95 degC
+  expect_error: missing_input
+- id: X-1410-R2
+  title: Dew point below the bubble point
+  kind: reject
+  source: The two are exchanged.
+  inputs:
+    heat_of_vaporization: 32 kJ/mol
+    bubble_temperature: 92 degC
+    dew_temperature: 80 degC
+    liquid_heat_capacity: 160 J/(mol*K)
+    vapor_heat_capacity: 110 J/(mol*K)
+    feed: 100 kmol/h
+    feed_temperature: 20 degC
+  expect_error: invalid_value
