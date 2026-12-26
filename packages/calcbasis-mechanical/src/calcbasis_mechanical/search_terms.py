@@ -11134,6 +11134,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "钻床能力",
         "drill a hole in cast iron",
     ),
+    "mechanical/Y-2203": ("effect of drill point geometry on thrust", "coated drill torque", "横刃 轴向力"),
     "mechanical/Y-2204": (
         "motor power to drill holes in steel",
         "power needed to drill",
@@ -11631,6 +11632,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/Y-6003": ("axisymmetric upsetting", "compression of a disc between platens", "圆饼镦粗力"),
     "mechanical/Y-6004": ("upset length to diameter ratio", "冷镦料长", "rivet head allowance"),
     "mechanical/Y-6005": ("hot forging press size", "锻造吨位", "coining force"),
+    "mechanical/Y-6007": ("flash gutter design", "forging flash weight", "飞边槽设计"),
     "mechanical/Y-6008": ("forging material yield", "锻造下料", "slug length for forging"),
     "mechanical/Y-6009": (
         "drop forging energy",
@@ -11703,6 +11705,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/Y-7005": ("feeder design", "冒口设计"),
     "mechanical/Y-7006": ("downsprue design", "sprue base area", "sprue diameter at the bottom"),
     "mechanical/Y-7007": ("gating system design", "浇注系统设计", "ingate area sand casting"),
+    "mechanical/Y-7008": ("optimum pouring time", "mould filling time cast iron", "浇注时间计算"),
     "mechanical/Y-7009": ("mold lift force", "mould flask weights"),
     "mechanical/Y-7010": ("core floats in the mould", "砂芯上浮"),
     "mechanical/Y-7011": (
@@ -11804,6 +11807,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "time until austenite has transformed",
         "austenite transformed percent",
     ),
+    "mechanical/Y-8009": (
+        "austenitizing temperature 4140",
+        "normalizing temperature 4340",
+        "annealing temperature 304",
+        "淬火加热温度",
+    ),
     "mechanical/Y-8010": (
         "how much quench oil",
         "quench oil volume per kg",
@@ -11811,6 +11820,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "淬火油槽容积",
         "how much quench oil",
         "淬火油槽多大",
+    ),
+    "mechanical/Y-8011": (
+        "A356 T6 heat treatment",
+        "7075 T6 aging temperature",
+        "quench delay aluminium",
+        "铝合金 T6 热处理工艺",
     ),
     "mechanical/Y-8101": ("carbon content versus depth", "Fick second law carburizing"),
     "mechanical/Y-8102": (

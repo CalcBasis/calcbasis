@@ -70,6 +70,31 @@ EDITIONS: tuple[Edition, ...] = (
         "https://link.springer.com/book/9783031576669",
         "2026-12-24",
     ),
+    # United States military specifications
+    Edition(
+        "MIL-H-6875H (1989)",
+        r"MIL-H-6875H\b",
+        "SAE AMS-H-6875",
+        "https://everyspec.com/MIL-SPECS/MIL-SPECS-MIL-H/MIL-H-6875H_NOTICE-1_21378/",
+        "2026-12-26",
+        note="The notice of 2 February 1999 cancels the specification.",
+    ),
+    Edition(
+        "MIL-H-6088G (1991)",
+        r"MIL-H-6088G\b",
+        "SAE AMS-H-6088",
+        "https://everyspec.com/MIL-SPECS/MIL-SPECS-MIL-H/MIL-H-6088_NOTICE-1_17474/",
+        "2026-12-26",
+        note="The notice of 26 September 1997 cancels the specification.",
+    ),
+    Edition(
+        "MIL-STD-105E (1989)",
+        r"MIL-STD-105E\b",
+        "ANSI/ASQ Z1.4-2003 (R2018)",
+        "https://everyspec.com/MIL-STD/MIL-STD-0100-0299/MIL-STD-105E_NOTICE-3_11673/",
+        "2026-12-26",
+        note="The notice of 6 February 2008 cancels the standard. ISO 2859-1 and GB/T 2828.1 cover the same plans.",
+    ),
     # Australia
     Edition(
         "EN 13000:2004",
