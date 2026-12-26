@@ -1,0 +1,30 @@
+---
+/** Short belt below a bin that weighs the material on it. Slots: Q, b, h, Lw, v, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 500 240" role="img" aria-label="Left, a bin over a short belt with a scale in the middle. Right, the layer in section between two skirts.">
+  <Defs />
+  <path d="M50 10 H150 L128 76 H72 Z" fill="#eef2f3" stroke="#14232b" stroke-width="2" />
+  <path d="M54 14 H146 L126 74 H74 Z" fill="#e3d3b4" stroke="none" stroke-width="0" />
+  <path d="M74 104 V76 H126 V84 H296 V104 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.2" />
+  <path d="M56 108 H300 A22 22 0 0 1 300 152 H56 A22 22 0 0 1 56 108" fill="none" stroke="#14232b" stroke-width="4"  stroke-linejoin="round" />
+  <circle cx="56" cy="130" r="20" fill="#cfd6d9" stroke="#14232b" stroke-width="1.6" /><circle cx="56" cy="130" r="3" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="300" cy="130" r="20" fill="#cfd6d9" stroke="#14232b" stroke-width="1.6" /><circle cx="300" cy="130" r="3" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="150" cy="112" r="4" fill="#cfd6d9" stroke="#14232b" stroke-width="1.3" /><circle cx="200" cy="112" r="4" fill="#cfd6d9" stroke="#14232b" stroke-width="1.3" /><circle cx="250" cy="112" r="4" fill="#cfd6d9" stroke="#14232b" stroke-width="1.3" />
+  <path d="M164 118 H236 V130 H164 Z M200 130 V170" fill="#8fa0a8" stroke="#14232b" stroke-width="2" />
+  <rect x="182" y="170" width="36" height="16" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  {l.Lw && <><path d="M150 80 V44 M250 80 V44" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="151" y1="52" x2="249" y2="52" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.v && <><line x1="262" y1="68" x2="320" y2="68" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M300 108 H346 M300 152 H346" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="338" y1="109" x2="338" y2="151" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Q && <><line x1="312" y1="166" x2="312" y2="204" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <rect x="392" y="108" width="60" height="34" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.2" />
+  <path d="M390 84 V142 M454 84 V142" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M376 146 H468" fill="none" stroke="#14232b" stroke-width="4" />
+  {l.b && <><path d="M392 150 V180 M452 150 V180" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="393" y1="174" x2="451" y2="174" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M458 108 H482 M458 142 H482" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="476" y1="109" x2="476" y2="141" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Lw} x={200} y={46} anchor="middle" /><Sym s={l.v} x={326} y={73} /><Sym s={l.D} x={345} y={136} /><Sym s={l.b} x={422} y={192} anchor="middle" /><Sym s={l.h} x={481} y={130} /></g>
+  <g class="sym load halo"><Sym s={l.Q} x={320} y={196} /></g>
+</svg>

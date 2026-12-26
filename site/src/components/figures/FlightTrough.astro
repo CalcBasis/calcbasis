@@ -1,0 +1,28 @@
+---
+/** Flight conveyor from the side and in section. Slots: B, h, v, a. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 490 200" role="img" aria-label="Left, flights on a chain push heaps along a trough. Right, the trough in section with material between its walls.">
+  <Defs />
+  <path d="M20 150 H300" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M40 148 L40 96 Q70 98 96 148 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.2" />
+  <path d="M120 148 L120 96 Q150 98 176 148 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.2" />
+  <path d="M200 148 L200 96 Q230 98 256 148 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.2" />
+  <path d="M20 84 H300" fill="none" stroke="#4d5b61" stroke-width="3" />
+  <rect x="34" y="84" width="6" height="62" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="114" y="84" width="6" height="62" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="194" y="84" width="6" height="62" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="274" y="84" width="6" height="62" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  {l.v && <><line x1="120" y1="60" x2="190" y2="60" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" /></>}
+  <rect x="352" y="96" width="84" height="52" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.2" />
+  <path d="M350 60 V150 H438 V60" fill="none" stroke="#14232b" stroke-width="4" />
+  {l.B && <><path d="M352 154 V182 M436 154 V182" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="353" y1="176" x2="435" y2="176" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M442 96 H470 M442 148 H470" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="462" y1="97" x2="462" y2="147" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M372 130 l8 -6 9 5 -3 9 -11 1 Z" fill="#c9b48a" stroke="#7a6844" stroke-width="1.2" />
+  <path d="M396 118 l8 -6 9 5 -3 9 -11 1 Z" fill="#c9b48a" stroke="#7a6844" stroke-width="1.2" />
+  <path d="M412 136 l8 -6 9 5 -3 9 -11 1 Z" fill="#c9b48a" stroke="#7a6844" stroke-width="1.2" />
+  <g class="sym halo"><Sym s={l.v} x={155} y={50} anchor="middle" /><Sym s={l.B} x={394} y={170} anchor="middle" /><Sym s={l.h} x={468} y={128} /></g>
+</svg>

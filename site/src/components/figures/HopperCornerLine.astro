@@ -1,0 +1,20 @@
+---
+/** Hopper from the side and from above, with the line in which two walls meet. Slots: a1, a2, be. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 240" role="img" aria-label="Left, a hopper with two different wall slopes. Right, the hopper from above; the corner lines are drawn in red.">
+  <Defs />
+  <path d="M30 50 H230 L150 190 H120 Z" fill="#dfe6e9" stroke="#14232b" stroke-width="2" />
+  <path d="M30 30 V50 M230 30 V50" fill="none" stroke="#14232b" stroke-width="2" />
+  {l.a1 && <><path d="M84 190 H120" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M86 190 A34 34 0 0 1 101.5 161.5" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.a2 && <><path d="M150 190 H190" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M184 190 A34 34 0 0 0 167 160.6" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <rect x="290" y="50" width="150" height="130" fill="#eef2f3" stroke="#14232b" stroke-width="2" />
+  <rect x="350" y="102" width="34" height="28" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <path d="M290 50 L350 102 M440 50 L384 102 M290 180 L350 130 M440 180 L384 130" fill="none" stroke="#b93a0a" stroke-width="3" />
+  <g class="sym halo"><Sym s={l.a1} x={78} y={172} anchor="end" /><Sym s={l.a2} x={190} y={172} /></g>
+  <g class="sym load halo"><Sym s={l.be} x={330} y={74} /></g>
+  <g class="note"><text x="130" y="222" text-anchor="middle">from the side</text><text x="365" y="206" text-anchor="middle">from above</text></g>
+</svg>

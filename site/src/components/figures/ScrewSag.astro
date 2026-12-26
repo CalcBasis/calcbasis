@@ -1,0 +1,21 @@
+---
+/** Screw on a pipe that sags between its bearings. Slots: L, d, y, t, th. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 210" role="img" aria-label="A pipe with a screw flight hangs down a little between two bearings. A section shows the pipe wall.">
+  <Defs />
+  <path d="M46 60 Q190 100 334 60 L334 82 Q190 122 46 82 Z" fill="#cfd6d9" stroke="#14232b" stroke-width="2" />
+  <path d="M66 43 l14 60 M94 49 l14 60 M122 54 l14 60 M150 56 l14 60 M178 58 l14 60 M206 58 l14 60 M234 56 l14 60 M262 53 l14 60 M290 48 l14 60" fill="none" stroke="#4d5b61" stroke-width="2.4" />
+  <path d="M46 71 H334" fill="none" stroke="#14232b" stroke-width="1.2" stroke-dasharray="6 4" />
+  <path d="M46 84 l-10 18 h20 Z M334 84 l-10 18 h20 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  {l.y && <><line x1="190" y1="72" x2="190" y2="90" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M46 106 V176 M334 106 V176" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="47" y1="168" x2="333" y2="168" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <circle cx="410" cy="80" r="34" fill="#cfd6d9" stroke="#14232b" stroke-width="2" />
+  <circle cx="410" cy="80" r="25" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  {l.d && <><path d="M376 84 V146 M444 84 V146" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="377" y1="138" x2="443" y2="138" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><path d="M435 80 H444" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="420" y1="80" x2="435" y2="80" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="464" y1="80" x2="444" y2="80" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.y} x={197} y={87} /><Sym s={l.L} x={190} y={162} anchor="middle" /><Sym s={l.d} x={410} y={132} anchor="middle" /><Sym s={l.t} x={460} y={72} anchor="middle" /></g>
+</svg>

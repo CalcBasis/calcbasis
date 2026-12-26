@@ -1,0 +1,22 @@
+---
+/** Hot screw in its trough. Slots: L, us, ut, h, f, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 220" role="img" aria-label="A screw in a trough with a fixed bearing at the left. The right ends of the screw and of the trough move out by different amounts.">
+  <Defs />
+  <path d="M50 40 V140 H360 V40" fill="#f3e4dd" stroke="#14232b" stroke-width="2.6" />
+  <path d="M360 140 H374 V40" fill="none" stroke="#14232b" stroke-width="1.6" stroke-dasharray="5 4" />
+  <rect x="30" y="84" width="350" height="14" fill="#cfd6d9" stroke="#14232b" stroke-width="1.8" />
+  <path d="M380 84 H408 V98 H380" fill="none" stroke="#14232b" stroke-width="1.6" stroke-dasharray="5 4" />
+  <path d="M74 128 l14 -74 M104 128 l14 -74 M134 128 l14 -74 M164 128 l14 -74 M194 128 l14 -74 M224 128 l14 -74 M254 128 l14 -74 M284 128 l14 -74 M314 128 l14 -74" fill="none" stroke="#4d5b61" stroke-width="2.6" />
+  <path d="M22 70 H50 V112 H22 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  {l.us && <><path d="M380 80 V22 M408 80 V22" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="381" y1="30" x2="407" y2="30" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ut && <><path d="M360 144 V170 M374 144 V170" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="342" y1="162" x2="360" y2="162" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="392" y1="162" x2="374" y2="162" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M50 144 V206 M360 172 V206" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="51" y1="198" x2="359" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><line x1="200" y1="41" x2="200" y2="139" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.us} x={412} y={28} /><Sym s={l.ut} x={394} y={176} /><Sym s={l.L} x={205} y={192} anchor="middle" /><Sym s={l.h} x={207} y={74} /></g>
+  <g class="note"><text x="12" y="58">fixed</text></g>
+</svg>

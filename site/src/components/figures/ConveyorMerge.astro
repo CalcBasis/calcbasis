@@ -1,0 +1,26 @@
+---
+/** Two feeding lines that join a main line, from above. Slots: qi, li, sq, s, v, q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 490 260" role="img" aria-label="Two sloping lines with waiting boxes end at a main conveyor. Boxes with small gaps move away to the right.">
+  <Defs />
+  <rect x="30" y="170" width="420" height="50" fill="#e8ecee" stroke="#14232b" stroke-width="2" />
+  <path d="M60 20 L140 170 H200 L120 20 M240 20 L320 170 H380 L300 20" fill="#e8ecee" stroke="#14232b" stroke-width="2" />
+  <path d="M74 26 l36 0 l19 36 l-36 0 Z" fill="#e6d8bd" stroke="#14232b" stroke-width="1.8" />
+  <path d="M98 71 l36 0 l19 36 l-36 0 Z" fill="#e6d8bd" stroke="#14232b" stroke-width="1.8" />
+  <path d="M122 116 l36 0 l19 36 l-36 0 Z" fill="#e6d8bd" stroke="#14232b" stroke-width="1.8" />
+  <path d="M254 26 l36 0 l19 36 l-36 0 Z" fill="#e6d8bd" stroke="#14232b" stroke-width="1.8" />
+  <path d="M278 71 l36 0 l19 36 l-36 0 Z" fill="#e6d8bd" stroke="#14232b" stroke-width="1.8" />
+  <path d="M302 116 l36 0 l19 36 l-36 0 Z" fill="#e6d8bd" stroke="#14232b" stroke-width="1.8" />
+  <rect x="210" y="180" width="40" height="30" fill="#e6d8bd" stroke="#14232b" stroke-width="1.8" />
+  <rect x="262" y="180" width="40" height="30" fill="#e6d8bd" stroke="#14232b" stroke-width="1.8" />
+  <rect x="392" y="180" width="40" height="30" fill="#e6d8bd" stroke="#14232b" stroke-width="1.8" />
+  <line x1="150" y1="195" x2="196" y2="195" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" />
+  {l.s && <><path d="M250 214 V244 M262 214 V244" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="234" y1="238" x2="250" y2="238" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="278" y1="238" x2="262" y2="238" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.sq && <></>}
+  <g class="sym halo"><Sym s={l.v} x={172} y={188} anchor="middle" /><Sym s={l.s} x={256} y={256} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.qi} x={40} y={60} /><Sym s={l.q} x={466} y={200} /></g>
+</svg>

@@ -1,0 +1,24 @@
+---
+/** Belt from above with idlers that are tilted forward and skirt plates. Slots: i, V, B, lsk, b1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 250" role="img" aria-label="A belt from above that moves to the right. The side rollers below it are turned a little forward. Two skirt plates stand over a part of it.">
+  <Defs />
+  <rect x="30" y="60" width="400" height="110" fill="#e8ecee" stroke="#14232b" stroke-width="2" />
+  <rect x="30" y="86" width="400" height="58" fill="#e3d3b4" stroke="none" stroke-width="0" />
+  <path d="M70 98 V132" fill="none" stroke="#9aa7ac" stroke-width="9" /><path d="M72 92 l12 -40 M72 138 l12 40" fill="none" stroke="#9aa7ac" stroke-width="9" />
+  <path d="M150 98 V132" fill="none" stroke="#9aa7ac" stroke-width="9" /><path d="M152 92 l12 -40 M152 138 l12 40" fill="none" stroke="#9aa7ac" stroke-width="9" />
+  <path d="M230 98 V132" fill="none" stroke="#9aa7ac" stroke-width="9" /><path d="M232 92 l12 -40 M232 138 l12 40" fill="none" stroke="#9aa7ac" stroke-width="9" />
+  <path d="M310 98 V132" fill="none" stroke="#9aa7ac" stroke-width="9" /><path d="M312 92 l12 -40 M312 138 l12 40" fill="none" stroke="#9aa7ac" stroke-width="9" />
+  <path d="M390 98 V132" fill="none" stroke="#9aa7ac" stroke-width="9" /><path d="M392 92 l12 -40 M392 138 l12 40" fill="none" stroke="#9aa7ac" stroke-width="9" />
+  <path d="M190 80 H370 M190 150 H370" fill="none" stroke="#14232b" stroke-width="5" />
+  {l.i && <><path d="M152 92 V26" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M152 92 L172 26" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.V && <><line x1="20" y1="40" x2="90" y2="40" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" /></>}
+  {l.lsk && <><path d="M190 156 V226 M370 156 V226" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="191" y1="218" x2="369" y2="218" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b1 && <><line x1="340" y1="83" x2="340" y2="147" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.B && <><path d="M434 60 H468 M434 170 H468" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="460" y1="61" x2="460" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.i} x={170} y={22} /><Sym s={l.V} x={54} y={32} anchor="middle" /><Sym s={l.lsk} x={280} y={212} anchor="middle" /><Sym s={l.b1} x={347} y={120} /><Sym s={l.B} x={454} y={120} anchor="end" /></g>
+</svg>

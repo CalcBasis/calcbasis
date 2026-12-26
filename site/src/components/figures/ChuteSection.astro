@@ -1,0 +1,22 @@
+---
+/** Chute with a stream of lumps and its section. Slots: b, d, a, v. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 490 230" role="img" aria-label="Left, a stream of lumps slides down a sloping chute. Right, the chute in section, less than half full.">
+  <Defs />
+  <path d="M20 60 L230 190 M52 8 L262 138" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M27 60 L232 186 L252 154 L47 28 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.2" />
+  <line x1="110" y1="92" x2="170" y2="129" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" />
+  <rect x="310" y="122" width="110" height="58" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.2" />
+  <path d="M308 60 V182 H422 V60 Z" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M330 156 l9 -8 12 5 -2 12 -13 3 Z" fill="#c9b48a" stroke="#7a6844" stroke-width="1.3" />
+  <path d="M366 144 l9 -8 12 5 -2 12 -13 3 Z" fill="#c9b48a" stroke="#7a6844" stroke-width="1.3" />
+  <path d="M388 166 l9 -8 12 5 -2 12 -13 3 Z" fill="#c9b48a" stroke="#7a6844" stroke-width="1.3" />
+  {l.a && <><path d="M366 132 V108 M387 132 V108" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="350" y1="114" x2="366" y2="114" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="403" y1="114" x2="387" y2="114" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M310 188 V214 M420 188 V214" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="311" y1="208" x2="419" y2="208" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M428 62 H462 M428 180 H462" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="454" y1="63" x2="454" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.v} x={150} y={102} /><Sym s={l.a} x={376} y={104} anchor="middle" /><Sym s={l.b} x={365} y={202} anchor="middle" /><Sym s={l.d} x={460} y={126} /></g>
+</svg>

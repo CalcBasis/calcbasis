@@ -1,0 +1,19 @@
+---
+/** Level pipe with grains that fly in the left part and settle in the right part. Slots: D, v, Qs, dp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 170" role="img" aria-label="A level pipe. On the left the grains fly in the air; on the right the air is slower and a layer lies on the bottom.">
+  <Defs />
+  <rect x="50" y="50" width="350" height="64" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <path d="M230 113 Q270 96 320 94 H399 V113 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.2" />
+  <circle cx="70" cy="66" r="3" fill="#c9b48a" stroke="#7a6844" stroke-width="1" /><circle cx="92" cy="92" r="3" fill="#c9b48a" stroke="#7a6844" stroke-width="1" /><circle cx="110" cy="72" r="3" fill="#c9b48a" stroke="#7a6844" stroke-width="1" /><circle cx="134" cy="100" r="3" fill="#c9b48a" stroke="#7a6844" stroke-width="1" /><circle cx="150" cy="62" r="3" fill="#c9b48a" stroke="#7a6844" stroke-width="1" /><circle cx="172" cy="84" r="3" fill="#c9b48a" stroke="#7a6844" stroke-width="1" /><circle cx="190" cy="102" r="3" fill="#c9b48a" stroke="#7a6844" stroke-width="1" /><circle cx="206" cy="70" r="3" fill="#c9b48a" stroke="#7a6844" stroke-width="1" /><circle cx="232" cy="88" r="3" fill="#c9b48a" stroke="#7a6844" stroke-width="1" /><circle cx="258" cy="76" r="3" fill="#c9b48a" stroke="#7a6844" stroke-width="1" /><circle cx="300" cy="82" r="3" fill="#c9b48a" stroke="#7a6844" stroke-width="1" /><circle cx="350" cy="86" r="3" fill="#c9b48a" stroke="#7a6844" stroke-width="1" />
+  <path d="M50 50 H400 M50 114 H400" fill="none" stroke="#14232b" stroke-width="3" />
+  {l.v && <><line x1="8" y1="82" x2="46" y2="82" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M404 50 H440 M404 114 H440" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="432" y1="51" x2="432" y2="113" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dp && <><path d="M134 100 L112 140" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.v} x={24} y={72} anchor="middle" /><Sym s={l.D} x={438} y={87} /><Sym s={l.dp} x={98} y={152} /></g>
+  <g class="note"><text x="130" y="38" text-anchor="middle">grains fly</text><text x="330" y="38" text-anchor="middle">grains settle</text></g>
+</svg>
