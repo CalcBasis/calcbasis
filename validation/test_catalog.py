@@ -6135,7 +6135,7 @@ def test_published_slugs_never_change():
         "mechanical/X-7202": "x-7202-column-time-constants",
         "mechanical/X-7203": "x-7203-column-gains-rga",
         "mechanical/X-1215": "x-1215-regular-solution",
-        "mechanical/X-1307": "x-1307-poynting",
+        "mechanical/X-1307": "x-1307-poynting-correction",
         "mechanical/X-1308": "x-1308-acid-dimers",
         "mechanical/X-1506": "x-1506-henry-mixed-solvent",
         "mechanical/X-3307": "x-3307-tray-revamp",

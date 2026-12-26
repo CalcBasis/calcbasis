@@ -10082,6 +10082,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "heat stable salt purge rate",
         "胺液 年损耗",
         "热稳定盐 置换 净化",
+        "胺法脱硫装置 一年 补充多少胺",
     ),
     "mechanical/S-1001": ("dust falling in air", "粉尘下落速度", "颗粒下沉多快", "水滴在气体里"),
     "mechanical/S-1003": ("wire mesh mist eliminator", "丝网除沫器", "捕雾器"),

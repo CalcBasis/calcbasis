@@ -870,7 +870,7 @@
     "vapor-liquid-equilibrium": {
       "name": "Vapour-liquid equilibrium",
       "name_zh": "汽液平衡与物性",
-      "description": "Vapour pressure and boiling point from Antoine constants, a few measured points, the critical point or Wagner constants, acentric factor, heat of vaporization, enthalpy of streams, density, viscosity and surface tension of liquids and their mixtures, equilibrium curves, activity coefficients by Margules, van Laar, Wilson, NRTL and UNIQUAC, azeotropes, bubble and dew points, flashes with and without heat, also for a given share of vapour, the equations of state of Peng-Robinson and Soave, the second virial coefficient, Henry's law with its many units, constants from infinite dilution, and a consistency test of measured data."
+      "description": "Vapour pressure and boiling point from Antoine constants, a few measured points, the critical point or Wagner constants, acentric factor, heat of vaporization, enthalpy of streams, density, viscosity and surface tension of liquids and their mixtures, equilibrium curves, activity coefficients by Margules, van Laar, Wilson, NRTL and UNIQUAC or from solubility parameters, azeotropes, bubble and dew points, flashes with and without heat, also for a given share of vapour, the equations of state of Peng-Robinson and Soave, the second virial coefficient, liquids at high pressure, acids that form pairs in the vapour, Henry's law with its many units and in mixed solvents, constants from infinite dilution, and a consistency test of measured data."
     },
     "distillation-methods": {
       "name": "Distillation methods",
@@ -880,12 +880,12 @@
     "absorption-stripping": {
       "name": "Absorption and stripping",
       "name_zh": "吸收与解吸",
-      "description": "The loop of absorber and stripper with its solvent and stages, solvents compared, parallel flow, two towers in series, gases with several components, concentrated gases with a curved equilibrium, the warming of the liquid by the heat of absorption, intercoolers, cooled falling film absorbers, recirculation over an absorber, solvent lost with the gas, diffusion coefficients in gases, gas mixtures and liquids, diffusion through a stagnant film, the two-film, penetration and surface renewal theories, the analogy with heat transfer, the forms of a mass transfer coefficient, coefficients at plates, cylinders and wetted tubes, the height of a transfer unit from a column test, bubble columns and spray towers, and absorption with a chemical reaction in the liquid, also as the height of a bed for carbon dioxide in caustic soda."
+      "description": "The loop of absorber and stripper with its solvent and stages, solvents compared, parallel flow, two towers in series, gases with several components, concentrated gases with a curved equilibrium, the warming of the liquid by the heat of absorption, intercoolers, cooled falling film absorbers, recirculation over an absorber, solvent lost with the gas, diffusion coefficients in gases, gas mixtures and liquids, diffusion of one or two gases through a stagnant one, the two-film, penetration and surface renewal theories, the analogy with heat transfer, the forms of a mass transfer coefficient, coefficients at plates, cylinders and wetted tubes, the height of a transfer unit from a column test, bubble columns, spray towers and hollow fibre membranes, and absorption with a chemical reaction of any order in the liquid, also as the height of a bed for carbon dioxide in caustic soda."
     },
     "gas-treating": {
       "name": "Gas treating and water stripping",
       "name_zh": "气体净化与水的吹脱",
-      "description": "Circulation, strength and loading of amine solutions for carbon dioxide and hydrogen sulfide, the exchanger between lean and rich solution, physical solvents with flash stages, the water in natural gas and its removal with triethylene glycol, the heat to regenerate amine and glycol, alkali and waste water of acid gas scrubbers, scrubbers with ammonia, soda or limestone with their salts, oxidation air, tower and slurry tank, hot gas in a wet scrubber, absorption of organic vapours, air stripping of volatile substances and ammonia from water with its off-gas, steam stripping, and oxygen out of water by vacuum or nitrogen."
+      "description": "Circulation, strength, loading and losses of amine solutions for carbon dioxide and hydrogen sulfide, hot potassium carbonate, the exchanger between lean and rich solution, physical solvents with flash stages, the water in natural gas and its removal with triethylene glycol, the heat to regenerate amine and glycol, alkali and waste water of acid gas scrubbers, scrubbers with ammonia, soda or limestone with their salts, oxidation air, tower and slurry tank, hot gas in a wet scrubber, absorption of organic vapours, air stripping of volatile substances and ammonia from water with its off-gas, steam stripping, and oxygen out of water by vacuum or nitrogen."
     },
     "column-energy": {
       "name": "Column tests and energy",
@@ -1484,7 +1484,7 @@
     }
   },
   "counts": {
-    "available": 5490,
+    "available": 5500,
     "hosted": 718,
     "planned": 0
   },
@@ -1584324,6 +1584324,246 @@
       "featured_case": "X-1213-V1"
     },
     {
+      "id": "mechanical/X-1215",
+      "name": "Activity coefficients from solubility parameters: regular solution of two liquids",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Activity coefficients of two nonpolar liquids from their solubility parameters and molar volumes alone, with the limits at infinite dilution and the temperature below which the liquid splits.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "light_fraction",
+          "description": "Mole fraction of component 1 in the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "volume_1",
+          "description": "Molar volume of liquid 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_1",
+          "unit": "cm**3/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3/mol"
+          },
+          "symbol_latex": "V_1"
+        },
+        {
+          "name": "volume_2",
+          "description": "Molar volume of liquid 2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_2",
+          "unit": "cm**3/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3/mol"
+          },
+          "symbol_latex": "V_2"
+        },
+        {
+          "name": "parameter_1",
+          "description": "Solubility parameter of component 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_1",
+          "unit": "MPa**0.5",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "MPa**0.5"
+          },
+          "symbol_latex": "\\delta_1"
+        },
+        {
+          "name": "parameter_2",
+          "description": "Solubility parameter of component 2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_2",
+          "unit": "MPa**0.5",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "MPa**0.5"
+          },
+          "symbol_latex": "\\delta_2"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "activity_1",
+          "description": "Activity coefficient of component 1.",
+          "unit": "1",
+          "symbol": "γ_1",
+          "symbol_latex": "\\gamma_1"
+        },
+        {
+          "name": "activity_2",
+          "description": "Activity coefficient of component 2.",
+          "unit": "1",
+          "symbol": "γ_2",
+          "symbol_latex": "\\gamma_2"
+        },
+        {
+          "name": "dilute_1",
+          "description": "Activity coefficient of a trace of component 1 in component 2.",
+          "unit": "1",
+          "symbol": "γ_A",
+          "symbol_latex": "\\gamma_{A}"
+        },
+        {
+          "name": "dilute_2",
+          "description": "Activity coefficient of a trace of component 2 in component 1.",
+          "unit": "1",
+          "symbol": "γ_B",
+          "symbol_latex": "\\gamma_{B}"
+        },
+        {
+          "name": "mixture_parameter",
+          "description": "Solubility parameter of the mixture.",
+          "unit": "MPa**0.5",
+          "symbol": "δ_m",
+          "symbol_latex": "\\delta_{m}"
+        },
+        {
+          "name": "critical_temperature",
+          "description": "Highest temperature at which this theory lets the liquid split.",
+          "unit": "K",
+          "symbol": "T_c",
+          "symbol_latex": "T_{c}"
+        },
+        {
+          "name": "critical_fraction",
+          "description": "Mole fraction of component 1 at this point.",
+          "unit": "1",
+          "symbol": "x_c",
+          "symbol_latex": "x_{c}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "φ_1 = x_1·V_1/(x_1·V_1 + x_2·V_2), δ_m = φ_1·δ_1 + φ_2·δ_2",
+          "latex": "\\varphi_1 = \\frac{x_1 V_1}{x_1 V_1 + x_2 V_2}, \\quad \\delta_m = \\varphi_1 \\delta_1 + \\varphi_2 \\delta_2"
+        },
+        {
+          "text": "ln γ_i = V_i·(δ_i − δ_m)²/(R·T)",
+          "latex": "\\ln \\gamma_i = \\frac{V_i (\\delta_i - \\delta_m)^2}{R T}"
+        },
+        {
+          "text": "ln γ_A = V_1·(δ_1 − δ_2)²/(R·T), ln γ_B = V_2·(δ_1 − δ_2)²/(R·T)",
+          "latex": "\\ln \\gamma_A = \\frac{V_1 (\\delta_1 - \\delta_2)^2}{R T}, \\quad \\ln \\gamma_B = \\frac{V_2 (\\delta_1 - \\delta_2)^2}{R T}"
+        },
+        {
+          "text": "x_c = V_2/(V_1 + √(V_1² − V_1·V_2 + V_2²))",
+          "latex": "x_c = \\frac{V_2}{V_1 + \\sqrt{V_1^2 - V_1 V_2 + V_2^2}}"
+        },
+        {
+          "text": "T_c = 2·x_c·(1 − x_c)·V_1²·V_2²·(δ_1 − δ_2)²/[R·(x_c·V_1 + (1 − x_c)·V_2)³]",
+          "latex": "T_c = \\frac{2 x_c (1 - x_c) V_1^2 V_2^2 (\\delta_1 - \\delta_2)^2}{R \\left[ x_c V_1 + (1 - x_c) V_2 \\right]^3}"
+        }
+      ],
+      "assumptions": [
+        "The molecules mix at random and without change of volume. The attraction between unlike molecules is the geometric mean of the two pure ones.",
+        "The solubility parameters may be those for 25 °C at any temperature: their difference changes little."
+      ],
+      "limitations": [
+        "For nonpolar liquids such as hydrocarbons only. With water, alcohols, acids or amines the result is wrong.",
+        "The theory gives only coefficients above 1. For design take measured data and fit them, for instance with mechanical/X-1207."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Regular solution theory of Hildebrand and Scatchard",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The excess energy V·φ_1·φ_2·(δ_1 − δ_2)² gives the coefficients; its curvature gives the split."
+        }
+      ],
+      "related": [
+        "mechanical/X-1203",
+        "mechanical/X-1207",
+        "mechanical/X-1204",
+        "mechanical/X-1210"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-1215.yaml"
+      },
+      "name_zh": "由溶解度参数估算活度系数（正规溶液理论）",
+      "keywords": [
+        "regular solution theory",
+        "Scatchard-Hildebrand",
+        "solubility parameter",
+        "Hildebrand parameter",
+        "activity coefficient without data",
+        "正规溶液",
+        "溶解度参数",
+        "活度系数 估算",
+        "非极性 混合物",
+        "Hildebrand",
+        "Scatchard Hildebrand equation",
+        "Hildebrand solubility parameter mixture",
+        "nonpolar mixture activity estimate",
+        "溶解度参数 估算",
+        "希尔德布兰德"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1215-regular-solution",
+      "guidance": "Use this when no equilibrium data exist for two nonpolar liquids. With data, mechanical/X-1207 fits a model that is far more exact.",
+      "updated": "2026-12-26T10:19:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-1215-V1"
+    },
+    {
       "id": "mechanical/X-1301",
       "name": "Peng-Robinson and Soave-Redlich-Kwong: density, fugacity coefficients and residual enthalpy of a gas or liquid",
       "version": "1.0.0",
@@ -1585067,6 +1585307,518 @@
         }
       ],
       "featured_case": "X-1305-V1"
+    },
+    {
+      "id": "mechanical/X-1307",
+      "name": "Liquid fugacity at high pressure: Poynting correction of the equilibrium constant",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fugacity of a liquid far above its vapour pressure, with the equilibrium constant that follows from it and the error of Raoult's law at this pressure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "temperature",
+          "description": "Temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure of the liquid (absolute).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "vapor_pressure",
+          "description": "Vapour pressure of the pure component at this temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_s",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "molar_volume",
+          "description": "Molar volume of the saturated liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_1",
+          "unit": "cm**3/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3/mol"
+          },
+          "symbol_latex": "V_1"
+        },
+        {
+          "name": "compressibility",
+          "description": "Isothermal compressibility of the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "κ",
+          "unit": "1/MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1/MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "liquid does not yield",
+            "unit": "1/MPa"
+          },
+          "symbol_latex": "\\kappa"
+        },
+        {
+          "name": "saturated_fugacity_coefficient",
+          "description": "Fugacity coefficient of the pure vapour at its vapour pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas at saturation",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_s"
+        },
+        {
+          "name": "vapor_fugacity_coefficient",
+          "description": "Fugacity coefficient of the component in the vapour at the pressure P.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{v}"
+        },
+        {
+          "name": "activity_coefficient",
+          "description": "Activity coefficient in the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal liquid",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "poynting_factor",
+          "description": "Factor by which the pressure raises the fugacity.",
+          "unit": "1",
+          "symbol": "F_P",
+          "symbol_latex": "F_{P}"
+        },
+        {
+          "name": "liquid_fugacity",
+          "description": "Fugacity of the pure liquid at the pressure P.",
+          "unit": "kPa",
+          "symbol": "f_L",
+          "symbol_latex": "f_{L}"
+        },
+        {
+          "name": "k_value",
+          "description": "Equilibrium constant y/x with all corrections.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "ideal_k_value",
+          "description": "Equilibrium constant after Raoult.",
+          "unit": "1",
+          "symbol": "K_R",
+          "symbol_latex": "K_{R}"
+        },
+        {
+          "name": "deviation",
+          "description": "Deviation of the corrected value from Raoult.",
+          "unit": "%",
+          "symbol": "δ_K",
+          "symbol_latex": "\\delta_K"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_P = exp{V_1·[1 − e^(−κ·(P − p_s))]/(κ·R·T)}; for κ = 0: F_P = exp[V_1·(P − p_s)/(R·T)]",
+          "latex": "\\begin{gathered} F_P = \\exp \\left[ \\frac{V_1 \\left( 1 - e^{-\\kappa (P - p_s)} \\right)}{\\kappa R T} \\right] \\\\ \\kappa = 0: \\quad F_P = \\exp \\left[ \\frac{V_1 (P - p_s)}{R T} \\right] \\end{gathered}"
+        },
+        {
+          "text": "f_L = p_s·φ_s·F_P",
+          "latex": "f_L = p_s \\varphi_s F_P"
+        },
+        {
+          "text": "K = γ·f_L/(φ_v·P), K_R = p_s/P",
+          "latex": "K = \\frac{\\gamma f_L}{\\varphi_v P}, \\quad K_R = \\frac{p_s}{P}"
+        },
+        {
+          "text": "δ_K = 100·(K/K_R − 1)",
+          "latex": "\\delta_K = 100 \\left( \\frac{K}{K_R} - 1 \\right)"
+        }
+      ],
+      "assumptions": [
+        "The compressibility is constant between the vapour pressure and P."
+      ],
+      "limitations": [
+        "Not close to the critical point of the component, where the liquid yields strongly. Take an equation of state there: mechanical/X-1301.",
+        "The fugacity coefficients come from elsewhere, for instance from mechanical/X-1301. Without them the vapour counts as an ideal gas, which is rarely right at pressures where the Poynting factor matters."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Change of the fugacity of a liquid with pressure",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Integral of V·dP/(R·T) from the vapour pressure to P with V = V_1·e^(−κ·(P − p_s))."
+        }
+      ],
+      "related": [
+        "mechanical/X-1301",
+        "mechanical/X-1001",
+        "mechanical/X-1401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-1307.yaml"
+      },
+      "name_zh": "高压下液相逸度与 Poynting 修正",
+      "keywords": [
+        "Poynting correction",
+        "liquid fugacity high pressure",
+        "K-value high pressure",
+        "fugacity of compressed liquid",
+        "Poynting factor",
+        "Poynting 修正",
+        "高压 液相逸度",
+        "逸度 校正",
+        "高压 平衡常数",
+        "压力 对逸度的影响",
+        "compressed liquid fugacity",
+        "high pressure Raoult correction",
+        "坡印廷 修正因子",
+        "高压 相平衡 修正"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1307-poynting-correction",
+      "guidance": "Use this for equilibrium constants above some 10 bar. The fugacity coefficients of the vapour come from mechanical/X-1301.",
+      "updated": "2026-12-26T10:19:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-1307-V1"
+    },
+    {
+      "id": "mechanical/X-1308",
+      "name": "Pairs of acid molecules in the vapour: effect on the equilibrium of carboxylic acids",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Carboxylic acids such as acetic acid form pairs in the vapour even at low pressure. This gives the share of pairs, the fugacity coefficients of the acid and of the other vapour, and the corrected equilibrium constant.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pressure",
+          "description": "Pressure of the vapour (absolute).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "acid_fraction",
+          "description": "Mole fraction of the acid in the vapour, counted as single molecules.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_1"
+        },
+        {
+          "name": "dimer_constant",
+          "description": "Equilibrium constant of the pairs p_D/p_M² at the temperature of the vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_D",
+          "unit": "1/kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000000.0,
+            "unit": "1/kPa"
+          },
+          "symbol_latex": "K_{D}"
+        },
+        {
+          "name": "vapor_pressure",
+          "description": "Vapour pressure of the pure acid at this temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_s",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "activity_coefficient",
+          "description": "Activity coefficient of the acid in the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal liquid",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "monomer_pressure",
+          "description": "Partial pressure of the single acid molecules.",
+          "unit": "kPa",
+          "symbol": "p_M",
+          "symbol_latex": "p_{M}"
+        },
+        {
+          "name": "dimer_pressure",
+          "description": "Partial pressure of the pairs.",
+          "unit": "kPa",
+          "symbol": "p_D",
+          "symbol_latex": "p_{D}"
+        },
+        {
+          "name": "paired_share",
+          "description": "Share of the acid molecules that are bound in pairs.",
+          "unit": "%",
+          "symbol": "η_D",
+          "symbol_latex": "η_{D}"
+        },
+        {
+          "name": "acid_fugacity_coefficient",
+          "description": "Fugacity coefficient of the acid.",
+          "unit": "1",
+          "symbol": "φ_1",
+          "symbol_latex": "\\varphi_1"
+        },
+        {
+          "name": "other_fugacity_coefficient",
+          "description": "Fugacity coefficient of the other components.",
+          "unit": "1",
+          "symbol": "φ_2",
+          "symbol_latex": "\\varphi_2"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Volume over the volume of an ideal gas without pairs.",
+          "unit": "1",
+          "symbol": "Z",
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "k_value",
+          "description": "Equilibrium constant y/x of the acid with the pairs.",
+          "unit": "1",
+          "symbol": "K_1",
+          "symbol_latex": "K_1"
+        },
+        {
+          "name": "deviation",
+          "description": "Deviation of this constant from Raoult with the same activity coefficient.",
+          "unit": "%",
+          "symbol": "δ_K",
+          "symbol_latex": "\\delta_K"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "p_M = 2·y_1·P/{1 + √[1 + 4·K_D·(2 − y_1)·y_1·P]}",
+          "latex": "p_M = \\frac{2 y_1 P}{1 + \\sqrt{1 + 4 K_D (2 - y_1) y_1 P}}"
+        },
+        {
+          "text": "p_D = K_D·p_M²",
+          "latex": "p_D = K_D p_M^2"
+        },
+        {
+          "text": "η_D = 100·2·p_D/(p_M + 2·p_D)",
+          "latex": "\\eta_D = 100 \\frac{2 p_D}{p_M + 2 p_D}"
+        },
+        {
+          "text": "φ_1 = p_M/(y_1·P), φ_2 = (P − p_M − p_D)/[(1 − y_1)·P]",
+          "latex": "\\varphi_1 = \\frac{p_M}{y_1 P}, \\quad \\varphi_2 = \\frac{P - p_M - p_D}{(1 - y_1) P}"
+        },
+        {
+          "text": "Z = P/(P + p_D)",
+          "latex": "Z = \\frac{P}{P + p_D}"
+        },
+        {
+          "text": "φ_s = 2/[1 + √(1 + 4·K_D·p_s)], K_1 = γ_1·p_s·φ_s/(φ_1·P)",
+          "latex": "\\varphi_s = \\frac{2}{1 + \\sqrt{1 + 4 K_D p_s}}, \\quad K_1 = \\frac{\\gamma_1 p_s \\varphi_s}{\\varphi_1 P}"
+        },
+        {
+          "text": "δ_K = 100·(φ_s/φ_1 − 1)",
+          "latex": "\\delta_K = 100 \\left( \\frac{\\varphi_s}{\\varphi_1} - 1 \\right)"
+        }
+      ],
+      "assumptions": [
+        "Single molecules, pairs and the other components are ideal gases.",
+        "Only pairs form, no larger groups, and the other components do not join them."
+      ],
+      "limitations": [
+        "The constant K_D depends strongly on temperature and must come from a data source for the acid.",
+        "For moderate pressure. Water or alcohols can also bind to the acid, which is left out."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Chemical theory of the vapour of carboxylic acids",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Balance of the acid over single molecules and pairs together with the sum of the partial pressures."
+        }
+      ],
+      "related": [
+        "mechanical/X-1301",
+        "mechanical/X-1203",
+        "mechanical/X-1401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-1308.yaml"
+      },
+      "name_zh": "羧酸气相缔合（二聚）对汽液平衡的影响",
+      "keywords": [
+        "acetic acid dimerization",
+        "vapour phase association",
+        "carboxylic acid vapour liquid equilibrium",
+        "chemical theory fugacity",
+        "dimer vapour",
+        "羧酸 缔合",
+        "乙酸 二聚",
+        "气相缔合",
+        "二聚体",
+        "醋酸 汽液平衡",
+        "dimerization of carboxylic acids",
+        "associating vapour fugacity",
+        "acetic acid K-value",
+        "羧酸 二聚 逸度系数",
+        "醋酸 缔合 修正"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1308-acid-dimers",
+      "guidance": "Use this for acetic, formic or propionic acid at low pressure. The activity coefficients follow with mechanical/X-1203.",
+      "updated": "2026-12-26T10:19:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-1308-V1"
     },
     {
       "id": "mechanical/X-1401",
@@ -1588093,6 +1588845,199 @@
         }
       ],
       "featured_case": "X-1502-V1"
+    },
+    {
+      "id": "mechanical/X-1506",
+      "name": "Gas solubility in a mixture of solvents: Henry constant from the pure solvents",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Henry constant of a gas in a mixture of solvents from the constants in the pure ones, with the gas that dissolves at a given partial pressure and the solvent that holds back the most.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "solvents",
+          "description": "The solvents without the gas.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "fraction",
+              "description": "Mole fraction of the solvent, counted without the gas.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x_j",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "x_{j}"
+            },
+            {
+              "name": "henry_constant",
+              "description": "Henry constant p/x of the gas in this pure solvent.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "H_j",
+              "unit": "kPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kPa"
+              },
+              "symbol_latex": "H_{j}"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 6
+        },
+        {
+          "name": "partial_pressure",
+          "description": "Partial pressure of the gas above the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "interaction",
+          "description": "Correction from a measurement for the first two solvents: ln H gets b·x_1·x_2 added.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "1",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "solvents mix as an ideal liquid",
+            "unit": "1"
+          },
+          "symbol_latex": "b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "henry_constant",
+          "description": "Henry constant p/x of the gas in the mixture.",
+          "unit": "kPa",
+          "symbol": "H_m",
+          "symbol_latex": "H_{m}"
+        },
+        {
+          "name": "linear_constant",
+          "description": "Constant from a plain average, for comparison.",
+          "unit": "kPa",
+          "symbol": "H_a",
+          "symbol_latex": "H_a"
+        },
+        {
+          "name": "dissolved_fraction",
+          "description": "Mole fraction of the gas in the liquid.",
+          "unit": "1",
+          "symbol": "x_g",
+          "symbol_latex": "x_{g}"
+        },
+        {
+          "name": "dissolved_ratio",
+          "description": "Dissolved gas for each mole of solvent.",
+          "unit": "1",
+          "symbol": "X_g",
+          "symbol_latex": "X_g"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ln H_m = Σ x_j·ln H_j + b·x_1·x_2",
+          "latex": "\\ln H_m = \\sum_j x_j \\ln H_j + b x_1 x_2"
+        },
+        {
+          "text": "H_a = Σ x_j·H_j",
+          "latex": "H_a = \\sum_j x_j H_j"
+        },
+        {
+          "text": "x_g = p/H_m, X_g = x_g/(1 − x_g)",
+          "latex": "x_g = \\frac{p}{H_m}, \\quad X_g = \\frac{x_g}{1 - x_g}"
+        }
+      ],
+      "assumptions": [
+        "The gas is dilute in the liquid. The solvents form an ideal mixture with each other; the number b carries what differs from it."
+      ],
+      "limitations": [
+        "Water with alcohols and other strongly unequal pairs can differ by a factor of two or more. Measure one mixture and enter b.",
+        "Not for gases that react with a solvent."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Henry constant in a mixture of solvents",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The excess chemical potential of the dilute gas is taken as linear in the composition of the solvent."
+        }
+      ],
+      "related": [
+        "mechanical/X-1502",
+        "mechanical/X-1501",
+        "mechanical/X-5009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-1506.yaml"
+      },
+      "name_zh": "混合溶剂中气体的亨利常数",
+      "keywords": [
+        "Henry constant mixed solvent",
+        "gas solubility solvent mixture",
+        "Henry law solvent blend",
+        "logarithmic mixing rule Henry",
+        "混合溶剂 亨利常数",
+        "混合溶剂 气体溶解度",
+        "亨利系数 混合",
+        "溶剂 掺混",
+        "对数 混合规则",
+        "Henry coefficient of a blend",
+        "gas dissolved in solvent mixture",
+        "solvent blend gas solubility",
+        "混合溶剂 溶解气体",
+        "亨利常数 混合规则"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1506-henry-mixed-solvent",
+      "guidance": "Use this for a gas over a blend of solvents. The units of the constants are converted with mechanical/X-1502.",
+      "updated": "2026-12-26T10:19:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-1506-V1"
     },
     {
       "id": "mechanical/X-1507",
@@ -1604332,6 +1605277,321 @@
       "featured_case": "X-3305-V1"
     },
     {
+      "id": "mechanical/X-3307",
+      "name": "Tray revamp: capacity gained with new trays in an existing column",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Feed that an existing column can take with better trays, from the capacity factors and the free areas, with the check of the downcomers for the larger liquid flow.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "feed",
+          "description": "Feed at present.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "old_capacity_factor",
+          "description": "Capacity factor of the present trays at flooding.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_1",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "C_1"
+        },
+        {
+          "name": "new_capacity_factor",
+          "description": "Capacity factor of the new trays at flooding, at the same flow parameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_2",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "C_2"
+        },
+        {
+          "name": "old_net_area",
+          "description": "Net area for the vapour with the present trays.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_1",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_1"
+        },
+        {
+          "name": "new_net_area",
+          "description": "Net area for the vapour with the new trays.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_2",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_2"
+        },
+        {
+          "name": "present_flooding",
+          "description": "Vapour load at present over the flooding load of the present trays.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_1",
+          "unit": "%",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 150.0,
+            "unit": "%"
+          },
+          "symbol_latex": "\\eta_1"
+        },
+        {
+          "name": "target_flooding",
+          "description": "Vapour load planned over the flooding load of the new trays.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_2",
+          "unit": "%",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "%"
+          },
+          "default": {
+            "value": 82.0,
+            "reason": "usual design value",
+            "unit": "%"
+          },
+          "symbol_latex": "\\eta_2"
+        },
+        {
+          "name": "vapor_ratio",
+          "description": "Vapour for each unit of feed after the revamp over that at present.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_V",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "same reflux",
+            "unit": "1"
+          },
+          "symbol_latex": "r_V"
+        },
+        {
+          "name": "liquid_flow",
+          "description": "Liquid flow over the trays at present.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_l",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "downcomer_area",
+          "description": "Entrance area of the new downcomers.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_d",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_d"
+        },
+        {
+          "name": "downcomer_velocity",
+          "description": "Largest velocity of clear liquid allowed at this entrance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u_d",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "u_{d}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vapor_gain",
+          "description": "Vapour load after the revamp over that at present, as the trays allow.",
+          "unit": "1",
+          "symbol": "r_T",
+          "symbol_latex": "r_{T}"
+        },
+        {
+          "name": "downcomer_gain",
+          "description": "Liquid load after the revamp over that at present, as the downcomers allow.",
+          "unit": "1",
+          "symbol": "r_D",
+          "symbol_latex": "r_{D}"
+        },
+        {
+          "name": "new_feed",
+          "description": "Feed after the revamp.",
+          "unit": "kg/h",
+          "symbol": "F_2",
+          "symbol_latex": "F_2"
+        },
+        {
+          "name": "feed_gain",
+          "description": "More feed than at present.",
+          "unit": "%",
+          "symbol": "δ_F",
+          "symbol_latex": "\\delta_{F}"
+        },
+        {
+          "name": "downcomer_limit",
+          "description": "1 if the downcomers set the limit, 0 if the trays do.",
+          "unit": "1",
+          "symbol": "i_D",
+          "symbol_latex": "i_{D}"
+        },
+        {
+          "name": "same_trays_gain",
+          "description": "More feed that the present trays would allow at the planned load.",
+          "unit": "%",
+          "symbol": "δ_1",
+          "symbol_latex": "\\delta_1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "r_T = C_2·A_2·η_2/(C_1·A_1·η_1)",
+          "latex": "r_T = \\frac{C_2 A_2 \\eta_2}{C_1 A_1 \\eta_1}"
+        },
+        {
+          "text": "r_D = 3600·u_d·A_d/Q_l",
+          "latex": "r_D = \\frac{3600 u_d A_d}{Q_l}"
+        },
+        {
+          "text": "F_2 = F·min(r_T, r_D)/r_V",
+          "latex": "F_2 = F \\frac{\\min (r_T, r_D)}{r_V}"
+        },
+        {
+          "text": "δ_F = 100·(F_2/F − 1)",
+          "latex": "\\delta_F = 100 \\left( \\frac{F_2}{F} - 1 \\right)"
+        },
+        {
+          "text": "δ_1 = 100·(η_2/η_1 − 1)",
+          "latex": "\\delta_1 = 100 \\left( \\frac{\\eta_2}{\\eta_1} - 1 \\right)"
+        }
+      ],
+      "assumptions": [
+        "Pressure, densities and surface tension stay, so the vapour load follows the capacity factor and the area alone.",
+        "The liquid load over the trays grows in step with the vapour load."
+      ],
+      "limitations": [
+        "Reboiler, condenser, pumps, nozzles and piping must also take the new load. They are not checked here.",
+        "The capacity factor of new trays comes from the maker or from mechanical/S-4001 with the new tray spacing. No tray goes beyond the limit of mechanical/X-3001."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Capacity after a revamp",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Ratio of the vapour loads at flooding of both kinds of trays."
+        }
+      ],
+      "related": [
+        "mechanical/S-4001",
+        "mechanical/X-3001",
+        "mechanical/X-3004",
+        "mechanical/X-7205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-3307.yaml"
+      },
+      "name_zh": "塔板改造后的增产幅度",
+      "keywords": [
+        "tray revamp",
+        "column revamp capacity",
+        "retray",
+        "high capacity trays gain",
+        "debottleneck column",
+        "塔板改造",
+        "扩能改造",
+        "高效塔板 增产",
+        "更换塔板",
+        "塔 扩能",
+        "replace trays in existing column",
+        "column debottlenecking",
+        "retray more throughput",
+        "换塔板 处理量",
+        "塔板 改造 扩能"
+      ],
+      "group": "tray-columns",
+      "slug": "x-3307-tray-revamp",
+      "guidance": "Use this for a first look at a revamp. The capacity factors come from mechanical/S-4001 or from the maker of the trays.",
+      "updated": "2026-12-26T10:19:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-3307-V1"
+    },
+    {
       "id": "mechanical/X-4001",
       "name": "Liquid hold-up of a packed bed (Billet and Schultes)",
       "version": "1.0.0",
@@ -1613618,6 +1614878,285 @@
       "featured_case": "X-5106-V1"
     },
     {
+      "id": "mechanical/X-5107",
+      "name": "Two gases that diffuse through a resting third gas (Maxwell-Stefan)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fluxes of two gases or vapours through a layer of a third gas that rests, with the coupling between them that Fick's law leaves out. The usual case is a mixture evaporating into air.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "temperature",
+          "description": "Temperature of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure (absolute).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "length",
+          "description": "Length of the diffusion path.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "start_1",
+          "description": "Mole fraction of gas 1 at the start of the path.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_1"
+        },
+        {
+          "name": "start_2",
+          "description": "Mole fraction of gas 2 at the start of the path.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{2}"
+        },
+        {
+          "name": "end_1",
+          "description": "Mole fraction of gas 1 at the end of the path.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{A}"
+        },
+        {
+          "name": "end_2",
+          "description": "Mole fraction of gas 2 at the end of the path.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{B}"
+        },
+        {
+          "name": "diffusivity_12",
+          "description": "Diffusion coefficient of the pair 1 and 2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_1",
+          "unit": "cm**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2/s"
+          },
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "diffusivity_13",
+          "description": "Diffusion coefficient of gas 1 in the resting gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_2",
+          "unit": "cm**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2/s"
+          },
+          "symbol_latex": "D_{2}"
+        },
+        {
+          "name": "diffusivity_23",
+          "description": "Diffusion coefficient of gas 2 in the resting gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_3",
+          "unit": "cm**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2/s"
+          },
+          "symbol_latex": "D_3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flux_1",
+          "description": "Molar flux of gas 1 towards the end of the path.",
+          "unit": "mol/(m**2*s)",
+          "symbol": "N_1",
+          "symbol_latex": "N_1"
+        },
+        {
+          "name": "flux_2",
+          "description": "Molar flux of gas 2 towards the end of the path.",
+          "unit": "mol/(m**2*s)",
+          "symbol": "N_2",
+          "symbol_latex": "N_2"
+        },
+        {
+          "name": "alone_1",
+          "description": "Flux of gas 1 if gas 2 were not there.",
+          "unit": "mol/(m**2*s)",
+          "symbol": "N_A",
+          "symbol_latex": "N_{A}"
+        },
+        {
+          "name": "alone_2",
+          "description": "Flux of gas 2 if gas 1 were not there.",
+          "unit": "mol/(m**2*s)",
+          "symbol": "N_B",
+          "symbol_latex": "N_{B}"
+        },
+        {
+          "name": "concentration",
+          "description": "Molar concentration of the gas.",
+          "unit": "mol/m**3",
+          "symbol": "c_t",
+          "symbol_latex": "c_t"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "c_t = P/(R·T)",
+          "latex": "c_t = \\frac{P}{R T}"
+        },
+        {
+          "text": "c_t·dy_i/dz = Σ_j (y_i·N_j − y_j·N_i)/D_ij, N_3 = 0",
+          "latex": "c_t \\frac{dy_i}{dz} = \\sum_j \\frac{y_i N_j - y_j N_i}{D_{\\mathrm{ij}}}, \\quad N_3 = 0"
+        },
+        {
+          "text": "N_1/D_2 + N_2/D_3 = (c_t/L)·ln[(1 − y_A − y_B)/(1 − y_1 − y_2)]",
+          "latex": "\\frac{N_1}{D_2} + \\frac{N_2}{D_3} = \\frac{c_t}{L} \\ln \\frac{1 - y_A - y_B}{1 - y_1 - y_2}"
+        },
+        {
+          "text": "N_A = (c_t·D_2/L)·ln[(1 − y_A)/(1 − y_1)], N_B = (c_t·D_3/L)·ln[(1 − y_B)/(1 − y_2)]",
+          "latex": "N_A = \\frac{c_t D_2}{L} \\ln \\frac{1 - y_A}{1 - y_1}, \\quad N_B = \\frac{c_t D_3}{L} \\ln \\frac{1 - y_B}{1 - y_2}"
+        }
+      ],
+      "assumptions": [
+        "Ideal gas at constant temperature and pressure, steady state, diffusion in one direction without currents.",
+        "The third gas does not move because it cannot enter the liquid or the surface at one end."
+      ],
+      "limitations": [
+        "The resting gas must be present at both ends.",
+        "For a gas with more components take the effective coefficient of mechanical/X-1108."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Maxwell-Stefan equations for two gases in a resting third one",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The sum of the equations gives the resting gas; the first equation is then linear and solved in closed form."
+        }
+      ],
+      "related": [
+        "mechanical/X-1101",
+        "mechanical/X-1108",
+        "mechanical/X-5101",
+        "mechanical/X-5102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-5107.yaml"
+      },
+      "name_zh": "两种气体通过静止第三种气体的扩散（Maxwell-Stefan）",
+      "keywords": [
+        "Maxwell-Stefan",
+        "multicomponent diffusion",
+        "ternary diffusion",
+        "Stefan tube",
+        "diffusion of two vapours in air",
+        "多组分扩散",
+        "麦克斯韦 斯蒂芬",
+        "三元 扩散",
+        "斯蒂芬管",
+        "双组分 蒸发 扩散",
+        "Stefan tube two components",
+        "coupled diffusion of two vapours",
+        "multicomponent diffusion flux",
+        "双组分 蒸气 扩散通量",
+        "斯特藩管 三元"
+      ],
+      "group": "absorption-stripping",
+      "slug": "x-5107-maxwell-stefan",
+      "guidance": "Use this when two vapours leave a liquid together. For one gas mechanical/X-1101 gives the coefficient and mechanical/X-5101 the transfer through both films.",
+      "updated": "2026-12-26T10:19:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-5107-V1"
+    },
+    {
       "id": "mechanical/X-5108",
       "name": "Chilton-Colburn analogy: mass transfer from heat transfer or friction and back",
       "version": "1.0.0",
@@ -1613889,6 +1615428,355 @@
         }
       ],
       "featured_case": "X-5108-V1"
+    },
+    {
+      "id": "mechanical/X-5109",
+      "name": "Hollow fibre membrane contactor: mass transfer and gas removed from a liquid",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Module with hollow fibres whose pores hold gas: the resistances of the liquid in the fibres, of the wall and of the gas outside, and the share of a dissolved gas that a sweep gas or vacuum removes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "liquid_flow",
+          "description": "Liquid flow through the module, inside the fibres.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_l",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "fibers",
+          "description": "Number of fibres.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "inner_diameter",
+          "description": "Inside diameter of a fibre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_i"
+        },
+        {
+          "name": "outer_diameter",
+          "description": "Outside diameter of a fibre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "length",
+          "description": "Length of the fibres that takes part.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "liquid_diffusivity",
+          "description": "Diffusion coefficient of the gas in the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_l",
+          "unit": "m**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2/s"
+          },
+          "symbol_latex": "D_{l}"
+        },
+        {
+          "name": "gas_diffusivity",
+          "description": "Diffusion coefficient of the gas in the pores.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_g",
+          "unit": "m**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2/s"
+          },
+          "symbol_latex": "D_{g}"
+        },
+        {
+          "name": "porosity",
+          "description": "Porosity of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "tortuosity",
+          "description": "Tortuosity of the pores.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "partition",
+          "description": "Concentration in the gas over that in the liquid at equilibrium (Henry constant without dimension).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "H_c"
+        },
+        {
+          "name": "gas_coefficient",
+          "description": "Mass transfer coefficient of the gas outside the fibres; without it this resistance is left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_g",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "k_g"
+        },
+        {
+          "name": "kinematic_viscosity",
+          "description": "Kinematic viscosity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν",
+          "unit": "m**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2/s"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "liquid_coefficient",
+          "description": "Mass transfer coefficient of the liquid in the fibres.",
+          "unit": "m/s",
+          "symbol": "k_l",
+          "symbol_latex": "k_{l}"
+        },
+        {
+          "name": "wall_coefficient",
+          "description": "Mass transfer coefficient of the pores, for the gas.",
+          "unit": "m/s",
+          "symbol": "k_m",
+          "symbol_latex": "k_m"
+        },
+        {
+          "name": "overall_coefficient",
+          "description": "Overall coefficient for the liquid and the inner surface.",
+          "unit": "m/s",
+          "symbol": "K_l",
+          "symbol_latex": "K_{l}"
+        },
+        {
+          "name": "inner_area",
+          "description": "Inner surface of all fibres.",
+          "unit": "m**2",
+          "symbol": "A_i",
+          "symbol_latex": "A_i"
+        },
+        {
+          "name": "transfer_units",
+          "description": "Transfer units of the module.",
+          "unit": "1",
+          "symbol": "N_l",
+          "symbol_latex": "N_l"
+        },
+        {
+          "name": "removal",
+          "description": "Dissolved gas removed when the gas outside stays free of it.",
+          "unit": "%",
+          "symbol": "η_R",
+          "symbol_latex": "η_{R}"
+        },
+        {
+          "name": "liquid_share",
+          "description": "Share of the liquid in the whole resistance.",
+          "unit": "%",
+          "symbol": "r_L",
+          "symbol_latex": "r_{L}"
+        },
+        {
+          "name": "reynolds",
+          "description": "Reynolds number in the fibres.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "Re"
+        },
+        {
+          "name": "graetz",
+          "description": "Peclet number times diameter over length.",
+          "unit": "1",
+          "symbol": "Gz",
+          "symbol_latex": "\\mathrm{Gz}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "u = 4·Q_l/(n·π·d_i²), Re = u·d_i/ν, Gz = u·d_i²/(D_l·l)",
+          "latex": "u = \\frac{4 Q_l}{n \\pi d_i^2}, \\quad \\mathrm{Re} = \\frac{u d_i}{\\nu}, \\quad \\mathrm{Gz} = \\frac{u d_i^2}{D_l l}"
+        },
+        {
+          "text": "k_l = 1.62·Gz^(1/3)·D_l/d_i",
+          "latex": "k_l = 1.62\\, \\mathrm{Gz}^{1/3} \\frac{D_l}{d_i}"
+        },
+        {
+          "text": "k_m = 2·D_g·ε/[τ·(d_o − d_i)]",
+          "latex": "k_m = \\frac{2 D_g \\varepsilon}{\\tau (d_o - d_i)}"
+        },
+        {
+          "text": "1/K_l = 1/k_l + d_i/(H_c·d_m·k_m) + d_i/(H_c·d_o·k_g), d_m = (d_o − d_i)/ln(d_o/d_i)",
+          "latex": "\\frac{1}{K_l} = \\frac{1}{k_l} + \\frac{d_i}{H_c d_m k_m} + \\frac{d_i}{H_c d_o k_g}, \\quad d_m = \\frac{d_o - d_i}{\\ln (d_o / d_i)}"
+        },
+        {
+          "text": "A_i = n·π·d_i·l, N_l = K_l·A_i/Q_l",
+          "latex": "A_i = n \\pi d_i l, \\quad N_l = \\frac{K_l A_i}{Q_l}"
+        },
+        {
+          "text": "η_R = 100·(1 − e^(−N_l)), r_L = 100·K_l/k_l",
+          "latex": "\\eta_R = 100 \\left( 1 - e^{-N_l} \\right), \\quad r_L = 100 \\frac{K_l}{k_l}"
+        }
+      ],
+      "assumptions": [
+        "The pores hold gas only, and all fibres take the same flow.",
+        "The gas outside carries the removed gas away: its content there is near zero."
+      ],
+      "limitations": [
+        "For laminar flow in the fibres up to a Reynolds number of 2100. Below Gz = 20 the equation for the liquid gives too little and errs to the safe side.",
+        "Liquid in the pores, which comes with fouling or surfactants, raises the resistance of the wall many times."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Mass Transfer Operation 1, module 3, lecture 4: mass transfer coefficient correlations",
+          "license_status": "method_cited",
+          "publisher": "National Programme on Technology Enhanced Learning (NPTEL)",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103035/module3/lec4.pdf",
+          "note": "Equation 3.50: liquid in the fibres, Sh = 1.62·(Pe·d/L)^(1/3) for Re below 2100."
+        },
+        {
+          "title": "Resistances of a hollow fibre and balance of the module",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Liquid, wall and gas in series, each with its own surface; exponential decay along the fibres."
+        }
+      ],
+      "related": [
+        "mechanical/X-5104",
+        "mechanical/X-5102",
+        "mechanical/X-6301",
+        "mechanical/X-6303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-5109.yaml"
+      },
+      "name_zh": "中空纤维膜接触器的传质与脱气率",
+      "keywords": [
+        "membrane contactor",
+        "hollow fiber module",
+        "degassing membrane",
+        "membrane stripping",
+        "Leveque equation",
+        "中空纤维 膜接触器",
+        "膜脱气",
+        "膜吸收",
+        "疏水膜 传质",
+        "中空纤维 传质系数",
+        "membrane degasser sizing",
+        "Leveque lumen side mass transfer",
+        "hydrophobic membrane gas transfer",
+        "脱气膜 选型",
+        "疏水 中空纤维膜 脱氧"
+      ],
+      "group": "absorption-stripping",
+      "slug": "x-5109-membrane-contactor",
+      "guidance": "Use this to size a degassing module. Steam or vacuum towers for the same task are mechanical/X-6301 and mechanical/X-6303.",
+      "updated": "2026-12-26T10:19:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-5109-V1"
     },
     {
       "id": "mechanical/X-5110",
@@ -1614785,6 +1616673,250 @@
         }
       ],
       "featured_case": "X-5203-V1"
+    },
+    {
+      "id": "mechanical/X-5204",
+      "name": "Absorption with a reaction of any order: Hatta number, enhancement and rate",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Rate at which a gas is absorbed when it reacts in the liquid film with an order other than one, with the enhancement over plain absorption and the error of the usual short equation.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "order",
+          "description": "Order of the reaction in the dissolved gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "interface_rate",
+          "description": "Reaction rate at the concentration of the interface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_i",
+          "unit": "mol/(m**3*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mol/(m**3*s)"
+          },
+          "symbol_latex": "r_{i}"
+        },
+        {
+          "name": "interface_concentration",
+          "description": "Concentration of the dissolved gas at the interface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_i",
+          "unit": "mol/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mol/m**3"
+          },
+          "symbol_latex": "c_i"
+        },
+        {
+          "name": "diffusivity",
+          "description": "Diffusion coefficient of the gas in the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_l",
+          "unit": "m**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2/s"
+          },
+          "symbol_latex": "D_{l}"
+        },
+        {
+          "name": "liquid_coefficient",
+          "description": "Mass transfer coefficient of the liquid without reaction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_L",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "k_L"
+        },
+        {
+          "name": "area",
+          "description": "Interfacial area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hatta",
+          "description": "Hatta number for the order m.",
+          "unit": "1",
+          "symbol": "Ha",
+          "symbol_latex": "\\mathrm{Ha}"
+        },
+        {
+          "name": "enhancement",
+          "description": "Enhancement factor from the film theory.",
+          "unit": "1",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "flux",
+          "description": "Gas absorbed per area.",
+          "unit": "mol/(m**2*s)",
+          "symbol": "N_g",
+          "symbol_latex": "N_{g}"
+        },
+        {
+          "name": "plain_flux",
+          "description": "Gas absorbed per area without reaction.",
+          "unit": "mol/(m**2*s)",
+          "symbol": "N_p",
+          "symbol_latex": "N_p"
+        },
+        {
+          "name": "fast_flux",
+          "description": "Rate of the short equation for a fast reaction.",
+          "unit": "mol/(m**2*s)",
+          "symbol": "N_f",
+          "symbol_latex": "N_f"
+        },
+        {
+          "name": "fast_error",
+          "description": "Error of the short equation.",
+          "unit": "%",
+          "symbol": "δ_f",
+          "symbol_latex": "\\delta_f"
+        },
+        {
+          "name": "absorbed",
+          "description": "Gas absorbed over the whole area.",
+          "unit": "mol/s",
+          "symbol": "n_g",
+          "symbol_latex": "n_{g}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Ha = √[2/(m + 1)·D_l·r_i/c_i]/k_L",
+          "latex": "\\mathrm{Ha} = \\frac{1}{k_L} \\sqrt{\\frac{2}{m + 1} \\cdot \\frac{D_l r_i}{c_i}}"
+        },
+        {
+          "text": "D_l·c″ = r_i·(c/c_i)^m, c = c_i at the interface, c = 0 at the depth D_l/k_L",
+          "latex": "D_l \\frac{d^2 c}{dz^2} = r_i \\left( \\frac{c}{c_i} \\right)^m, \\quad c(0) = c_i, \\ c(D_l / k_L) = 0"
+        },
+        {
+          "text": "∫₀¹ du/√(Ha²·u^(m + 1) + E² − Ha²) = 1",
+          "latex": "\\int_0^1 \\frac{du}{\\sqrt{\\mathrm{Ha}^2 u^{m+1} + E^2 - \\mathrm{Ha}^2}} = 1"
+        },
+        {
+          "text": "N_p = k_L·c_i, N_g = E·N_p, N_f = Ha·N_p",
+          "latex": "N_p = k_L c_i, \\quad N_g = E N_p, \\quad N_f = \\mathrm{Ha}\\, N_p"
+        },
+        {
+          "text": "δ_f = 100·(N_f/N_g − 1), n_g = N_g·A",
+          "latex": "\\delta_f = 100 \\left( \\frac{N_f}{N_g} - 1 \\right), \\quad n_g = N_g A"
+        }
+      ],
+      "assumptions": [
+        "Only the dissolved gas sets the rate: the other reactant is in excess up to the interface.",
+        "The liquid behind the film holds no dissolved gas."
+      ],
+      "limitations": [
+        "If the other reactant runs short near the interface the enhancement stays below the value for an instantaneous reaction: check with mechanical/X-5203.",
+        "The rate at the interface is the rate constant times the concentration to the power m, in the units of the source of the constant."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Mass Transfer Operation 1, module 4, lecture 7: absorption with chemical reaction",
+          "license_status": "method_cited",
+          "publisher": "National Programme on Technology Enhanced Learning (NPTEL)",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103035/module4/lec7.pdf",
+          "note": "Equations 4.60 to 4.62: rate for an irreversible reaction of order m after Hikita and Asai."
+        },
+        {
+          "title": "Film with a reaction of order m",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "First integral of the diffusion equation; the second integral fixes the gradient at the bottom of the film."
+        }
+      ],
+      "related": [
+        "mechanical/X-5201",
+        "mechanical/X-5203",
+        "mechanical/X-5206",
+        "mechanical/X-5102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-5204.yaml"
+      },
+      "name_zh": "任意级数反应的化学吸收速率与增强因子",
+      "keywords": [
+        "absorption reaction order m",
+        "mth order reaction absorption",
+        "Hatta number order n",
+        "second order in gas absorption",
+        "enhancement factor order",
+        "m 级反应 吸收",
+        "反应级数 吸收速率",
+        "哈塔数 m 级",
+        "化学吸收 级数",
+        "亚硫酸盐 氧化",
+        "sulfite oxidation absorption rate",
+        "nth order reaction in liquid film",
+        "Hikita Asai enhancement",
+        "二级反应 吸收 增强因子",
+        "亚硫酸钠 氧化 吸收速率"
+      ],
+      "group": "absorption-stripping",
+      "slug": "x-5204-order-m-reaction",
+      "guidance": "Use this for reactions such as the oxidation of sulphite. First order with gas left in the bulk is mechanical/X-5201; a second reactant that runs short is mechanical/X-5203.",
+      "updated": "2026-12-26T10:19:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-5204-V1"
     },
     {
       "id": "mechanical/X-5206",
@@ -1617825,6 +1619957,672 @@
         }
       ],
       "featured_case": "X-6009-V1"
+    },
+    {
+      "id": "mechanical/X-6010",
+      "name": "Circulation of a hot potassium carbonate solution for carbon dioxide removal",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Solution flow of a hot carbonate unit from the carbon dioxide to remove and the conversion of the carbonate before and after the absorber, with the loading, the water it binds and the heat for the stripper.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas to the absorber.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "inlet_fraction",
+          "description": "Mole fraction of carbon dioxide in this gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "y_1"
+        },
+        {
+          "name": "outlet_fraction",
+          "description": "Mole fraction of carbon dioxide in the cleaned gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{2}"
+        },
+        {
+          "name": "carbonate_share",
+          "description": "Mass fraction of potassium carbonate in the solution, counted without conversion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "density",
+          "description": "Density of the solution, counted for the same state.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "lean_conversion",
+          "description": "Share of the carbonate turned into bicarbonate in the lean solution.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "X_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "X_1"
+        },
+        {
+          "name": "rich_conversion",
+          "description": "Share of the carbonate turned into bicarbonate in the rich solution.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "X_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "X_2"
+        },
+        {
+          "name": "specific_heat_duty",
+          "description": "Heat of the stripper for each kilogram of carbon dioxide.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_R",
+          "unit": "MJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MJ/kg"
+          },
+          "symbol_latex": "q_{R}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "co2_removed",
+          "description": "Carbon dioxide removed.",
+          "unit": "kmol/h",
+          "symbol": "n_C",
+          "symbol_latex": "n_{C}"
+        },
+        {
+          "name": "removal",
+          "description": "Share of the carbon dioxide removed.",
+          "unit": "%",
+          "symbol": "η_C",
+          "symbol_latex": "\\eta_C"
+        },
+        {
+          "name": "circulation",
+          "description": "Flow of the solution.",
+          "unit": "m**3/h",
+          "symbol": "Q_l",
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "solution_mass",
+          "description": "Mass flow of the solution.",
+          "unit": "kg/h",
+          "symbol": "m_l",
+          "symbol_latex": "m_l"
+        },
+        {
+          "name": "loading",
+          "description": "Carbon dioxide taken up as gas at 0 °C and 101.325 kPa for each volume of solution.",
+          "unit": "m**3/m**3",
+          "symbol": "V_C",
+          "symbol_latex": "V_{C}"
+        },
+        {
+          "name": "water_bound",
+          "description": "Water bound by the reaction.",
+          "unit": "kg/h",
+          "symbol": "m_w",
+          "symbol_latex": "m_w"
+        },
+        {
+          "name": "bicarbonate_share",
+          "description": "Mass fraction of potassium bicarbonate in the rich solution.",
+          "unit": "1",
+          "symbol": "w_B",
+          "symbol_latex": "w_{B}"
+        },
+        {
+          "name": "reboiler_duty",
+          "description": "Heat for the stripper.",
+          "unit": "kW",
+          "symbol": "Q_R",
+          "symbol_latex": "Q_R"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "CO2 + K2CO3 + H2O = 2 KHCO3",
+          "latex": "\\mathrm{CO_2 + K_2CO_3 + H_2O = 2\\, KHCO_3}"
+        },
+        {
+          "text": "n_C = G·(y_1 − y_2)/(1 − y_2), η_C = 100·n_C/(G·y_1)",
+          "latex": "n_C = G \\frac{y_1 - y_2}{1 - y_2}, \\quad \\eta_C = 100 \\frac{n_C}{G y_1}"
+        },
+        {
+          "text": "m_l = 138.205·n_C/[w·(X_2 − X_1)], Q_l = m_l/ρ_l",
+          "latex": "m_l = \\frac{138.205\\, n_C}{w (X_2 - X_1)}, \\quad Q_l = \\frac{m_l}{\\rho_l}"
+        },
+        {
+          "text": "V_C = 22.414·n_C/Q_l, m_w = 18.015·n_C",
+          "latex": "V_C = 22.414 \\frac{n_C}{Q_l}, \\quad m_w = 18.015\\, n_C"
+        },
+        {
+          "text": "w_B = 2·100.115·w·X_2/(138.205 + 44.010·w·X_2)",
+          "latex": "w_B = \\frac{2 \\cdot 100.115\\, w X_2}{138.205 + 44.010\\, w X_2}"
+        },
+        {
+          "text": "Q_R = q_R·44.010·n_C/3.6",
+          "latex": "Q_R = \\frac{q_R \\cdot 44.010\\, n_C}{3.6}"
+        }
+      ],
+      "assumptions": [
+        "Only carbon dioxide leaves the gas. The other gases do not dissolve.",
+        "The solution is counted as if all bicarbonate were still carbonate; the rich solution is heavier by the carbon dioxide taken up."
+      ],
+      "limitations": [
+        "The conversions must come from the equilibrium and the rate at the pressure of the plant. This balance does not show if they can be reached.",
+        "Too strong a solution lets bicarbonate crystallise when it cools. Check its share against solubility data."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of a carbonate unit",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "One mole of carbon dioxide turns one mole of carbonate into two of bicarbonate; molar masses of the elements."
+        }
+      ],
+      "related": [
+        "mechanical/X-6001",
+        "mechanical/X-6003",
+        "mechanical/X-5203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-6010.yaml"
+      },
+      "name_zh": "热碳酸钾法脱碳的溶液循环量",
+      "keywords": [
+        "hot potassium carbonate",
+        "Benfield process",
+        "carbonate conversion",
+        "CO2 removal carbonate circulation",
+        "potash solution",
+        "热碳酸钾",
+        "热钾碱法",
+        "脱碳 循环量",
+        "本菲尔 脱碳",
+        "碳酸氢钾 转化率",
+        "Benfield circulation rate",
+        "carbonate CO2 loading",
+        "potassium carbonate scrubbing",
+        "热钾碱 溶液",
+        "碳酸钾 吸收二氧化碳"
+      ],
+      "group": "gas-treating",
+      "slug": "x-6010-hot-carbonate",
+      "guidance": "Use this for a first balance of a hot carbonate unit. Amine units are mechanical/X-6001.",
+      "updated": "2026-12-26T10:19:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-6010-V1"
+    },
+    {
+      "id": "mechanical/X-6011",
+      "name": "Amine make-up: losses by evaporation, droplets, breakdown and heat-stable salts",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fresh amine that a gas treating unit needs in a year from its single losses, and the purge or cleaning flow that holds the heat-stable salts at a limit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inventory",
+          "description": "Solution in the whole unit.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "amine_concentration",
+          "description": "Mass of amine for each volume of solution.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_A",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1200.0,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "c_A"
+        },
+        {
+          "name": "gas_flow",
+          "description": "Treated gas at 0 °C and 101.325 kPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_g",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{g}"
+        },
+        {
+          "name": "vapor_content",
+          "description": "Amine vapour in the treated gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_V",
+          "unit": "mg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mg/m**3"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "left out",
+            "unit": "mg/m**3"
+          },
+          "symbol_latex": "c_V"
+        },
+        {
+          "name": "droplet_content",
+          "description": "Solution carried along as droplets in the treated gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_D",
+          "unit": "mg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mg/m**3"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "left out",
+            "unit": "mg/m**3"
+          },
+          "symbol_latex": "c_{D}"
+        },
+        {
+          "name": "density",
+          "description": "Density of the solution.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1020.0,
+            "reason": "usual for amine solutions",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "leakage",
+          "description": "Solution lost at seals, filters and drains.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_L",
+          "unit": "m**3/year",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3/year"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "left out",
+            "unit": "m**3/year"
+          },
+          "symbol_latex": "V_L"
+        },
+        {
+          "name": "breakdown",
+          "description": "Amine broken down by heat and carbon dioxide.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_B",
+          "unit": "kg/day",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/day"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "left out",
+            "unit": "kg/day"
+          },
+          "symbol_latex": "m_{B}"
+        },
+        {
+          "name": "salt_formation",
+          "description": "Amine bound as heat-stable salts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_S",
+          "unit": "kg/day",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/day"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "left out",
+            "unit": "kg/day"
+          },
+          "symbol_latex": "m_{S}"
+        },
+        {
+          "name": "salt_limit",
+          "description": "Share of the amine that may be bound in salts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.1,
+            "reason": "usual upper limit for bound amine",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{S}"
+        },
+        {
+          "name": "recovery",
+          "description": "Share of the bound amine that the cleaning gives back; 0 for a plain purge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "plain purge",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_S"
+        },
+        {
+          "name": "operating_hours",
+          "description": "Operating hours in a year.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_a",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 8784.0,
+            "unit": "h"
+          },
+          "default": {
+            "value": 8000.0,
+            "reason": "continuous plant",
+            "unit": "h"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "amine_price",
+          "description": "Price of the amine for each kilogram, in any currency.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_e",
+          "unit": "1/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/kg"
+          },
+          "symbol_latex": "c_e"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "makeup",
+          "description": "Fresh amine in a year.",
+          "unit": "kg/year",
+          "symbol": "m_A",
+          "symbol_latex": "m_{A}"
+        },
+        {
+          "name": "gas_loss",
+          "description": "Amine lost with the gas in a year.",
+          "unit": "kg/year",
+          "symbol": "m_G",
+          "symbol_latex": "m_{G}"
+        },
+        {
+          "name": "purge_flow",
+          "description": "Solution to purge or clean in a day to hold the limit.",
+          "unit": "m**3/day",
+          "symbol": "Q_P",
+          "symbol_latex": "Q_{P}"
+        },
+        {
+          "name": "purge_loss",
+          "description": "Amine lost in a year with this purge, salts included.",
+          "unit": "kg/year",
+          "symbol": "m_P",
+          "symbol_latex": "m_{P}"
+        },
+        {
+          "name": "salt_time",
+          "description": "Time in which the salts reach the limit from a clean solution without purge.",
+          "unit": "day",
+          "symbol": "t_S",
+          "symbol_latex": "t_{S}"
+        },
+        {
+          "name": "turnover",
+          "description": "Share of the inventory replaced in a year.",
+          "unit": "%",
+          "symbol": "r_A",
+          "symbol_latex": "r_A"
+        },
+        {
+          "name": "yearly_cost",
+          "description": "Cost of the fresh amine in a year.",
+          "unit": "1",
+          "symbol": "C_a",
+          "symbol_latex": "C_a"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "m_G = Q_g·t_a·(c_V + c_D·c_A/ρ_l)/10⁶",
+          "latex": "m_G = \\frac{Q_g t_a}{10^6} \\left( c_V + \\frac{c_D c_A}{\\rho_l} \\right)"
+        },
+        {
+          "text": "Q_P = m_S/(x_S·c_A)",
+          "latex": "Q_P = \\frac{m_S}{x_S c_A}"
+        },
+        {
+          "text": "m_P = Q_P·c_A·(1 − η_S·x_S − η_F·(1 − x_S))·t_a/24, η_F = 1 with cleaning, 0 with a plain purge",
+          "latex": "m_P = Q_P c_A \\left[ 1 - \\eta_S x_S - \\eta_F (1 - x_S) \\right] \\frac{t_a}{24}, \\quad \\eta_F = 1 \\text{ with cleaning, else } 0"
+        },
+        {
+          "text": "m_A = m_G + V_L·c_A + m_B·t_a/24 + m_P",
+          "latex": "m_A = m_G + V_L c_A + m_B \\frac{t_a}{24} + m_P"
+        },
+        {
+          "text": "t_S = x_S·c_A·V/m_S",
+          "latex": "t_S = \\frac{x_S c_A V}{m_S}"
+        },
+        {
+          "text": "r_A = 100·m_A/(V·c_A), C_a = m_A·c_e",
+          "latex": "r_A = 100 \\frac{m_A}{V c_A}, \\quad C_a = m_A c_e"
+        }
+      ],
+      "assumptions": [
+        "The solution is well mixed, so the purge carries salts at the limit.",
+        "A cleaning by ion exchange or electrodialysis gives the free amine back and the share η_S of the bound amine. A plain purge loses both."
+      ],
+      "limitations": [
+        "The rates of breakdown and of salts come from analyses of the solution in the plant.",
+        "Salts of strong acids also raise the corrosion. The limit depends on the amine and the steel."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Yearly balance of the amine",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Single losses added up; the salts leave with the purge as fast as they form."
+        }
+      ],
+      "related": [
+        "mechanical/X-6001",
+        "mechanical/X-6002",
+        "mechanical/X-5010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-6011.yaml"
+      },
+      "name_zh": "胺液补充量、降解损失与热稳定盐",
+      "keywords": [
+        "amine makeup",
+        "amine losses",
+        "heat stable salts",
+        "amine degradation",
+        "amine reclaiming",
+        "胺液损耗",
+        "胺液 补充量",
+        "热稳定盐",
+        "胺液 降解",
+        "胺液 净化",
+        "amine loss budget",
+        "amine reclaimer purge",
+        "heat stable salt purge rate",
+        "胺液 年损耗",
+        "热稳定盐 置换 净化",
+        "胺法脱硫装置 一年 补充多少胺"
+      ],
+      "group": "gas-treating",
+      "slug": "x-6011-amine-makeup",
+      "guidance": "Use this for the yearly budget of an amine unit and to size the cleaning of the solution. The circulation follows with mechanical/X-6001.",
+      "updated": "2026-12-26T10:19:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "X-6011-V1"
     },
     {
       "id": "mechanical/X-6101",

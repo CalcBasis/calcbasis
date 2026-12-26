@@ -3247,7 +3247,7 @@ COLUMNS = {
     },
     "mechanical/X-1307": {
         "group": "vapor-liquid-equilibrium",
-        "slug": "x-1307-poynting",
+        "slug": "x-1307-poynting-correction",
         "featured_case": "X-1307-V1",
         "guidance": (
             "Use this for equilibrium constants above some 10 bar. The fugacity coefficients of the "
