@@ -72,10 +72,7 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name=(
-            "Supply face of a clean operating room: the share the clean stream covers and the evenness of its "
-            "velocity (GB 50333 clause 8.2.3)"
-        ),
+        name=("Supply face of a clean operating room: coverage and evenness of velocity (GB 50333 clause 8.2.3)"),
         version="1.0.0",
         summary=(
             "Supply face of a clean operating room, after clause 8.2.3 of GB 50333: the clean stream has to come "

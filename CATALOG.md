@@ -4020,7 +4020,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-2207`](#mechanicaln-2207) | Cooling capacity from room load and fresh air with the bypass of the coil | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-2210`](#mechanicaln-2210) | Free swing of the room temperature: one node with a heat capacity | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-2303`](#mechanicaln-2303) | Yearly energy from equivalent full load hours | `open` | available | 1.0.0 | 6 |
-| [`mechanical/N-2304`](#mechanicaln-2304) | Moisture a swimming pool hall gives off, from the people, the wet deck, the water surface and the fresh air (CJJ 122 clause 9.5.2) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/N-2304`](#mechanicaln-2304) | Moisture a swimming pool hall gives off, from people, deck, water surface and fresh air (CJJ 122 clause 9.5.2) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-2305`](#mechanicaln-2305) | Heat a swimming pool loses by evaporation and needs for its make-up water (CJJ 122 clauses 7.2.1 to 7.2.4) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-2306`](#mechanicaln-2306) | Kitchen: heat of the equipment, exhaust of the hoods and make-up air | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-2307`](#mechanicaln-2307) | Energy use of a nearly zero energy building, its renewable share and its two saving rates (GB/T 51350) | `open` | available | 1.0.0 | 6 |
@@ -4039,7 +4039,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-3106`](#mechanicaln-3106) | Air a spray booth has to exhaust, by solvent dilution and by the velocity into its openings (29 CFR 1910.94) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/N-3109`](#mechanicaln-3109) | Dilution air for the vapour of a solvent, down to its threshold limit value (IS 3103) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-3110`](#mechanicaln-3110) | Ventilation that keeps a flammable gas or vapour below its lower explosive limit | `open` | available | 1.0.0 | 6 |
-| [`mechanical/N-3111`](#mechanicaln-3111) | Air shower over a work place: the width of the stream, the velocity and the temperature at the outlet (GB 50019 annex J) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/N-3111`](#mechanicaln-3111) | Air shower over a work place: stream width, velocity and temperature at the outlet (GB 50019 annex J) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-3112`](#mechanicaln-3112) | Exhaust, make-up air and the pressure a room reaches | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-3113`](#mechanicaln-3113) | Emergency ventilation of a room with dangerous gas (GB 50736, GB 50019) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-3201`](#mechanicaln-3201) | Refrigeration plant room: daily and emergency ventilation (GB 50736) | `open` | available | 1.0.0 | 7 |
@@ -4059,7 +4059,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-3304`](#mechanicaln-3304) | Clean room: air flow that keeps the room under pressure (GB 50073-2013) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-3305`](#mechanicaln-3305) | Sampling points and sample volume for the particle count of a clean room (GB 50073 clause A.3.5) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-3306`](#mechanicaln-3306) | Judging the particle counts of a clean room test with the upper confidence limit of the mean (GB 50073 clause A.5) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/N-3308`](#mechanicaln-3308) | Supply face of a clean operating room: the share the clean stream covers and the evenness of its velocity (GB 50333 clause 8.2.3) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/N-3308`](#mechanicaln-3308) | Supply face of a clean operating room: coverage and evenness of velocity (GB 50333 clause 8.2.3) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-3309`](#mechanicaln-3309) | Negative pressure isolation room: the offset of the exhaust, the leakage and the time to clear the air | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-3401`](#mechanicaln-3401) | Blower door test: air changes at 50 Pa and leakage | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-3402`](#mechanicaln-3402) | Effective leakage area and normalised leakage of a house from a pressurisation test | `open` | available | 1.0.0 | 6 |
@@ -257354,7 +257354,7 @@ Related: `mechanical/N-1007`, `mechanical/N-8206`, `mechanical/N-8211`, `mechani
 
 ## mechanical/N-2304
 
-**Moisture a swimming pool hall gives off, from the people, the wet deck, the water surface and the fresh air (CJJ 122 clause 9.5.2)**
+**Moisture a swimming pool hall gives off, from people, deck, water surface and fresh air (CJJ 122 clause 9.5.2)**
 
 Tier `open` · version 1.0.0 · verified by test cases, open to community checking
 
@@ -258696,7 +258696,7 @@ Related: `mechanical/N-3001`, `mechanical/N-3004`, `mechanical/N-3207`, `mechani
 
 ## mechanical/N-3111
 
-**Air shower over a work place: the width of the stream, the velocity and the temperature at the outlet (GB 50019 annex J)**
+**Air shower over a work place: stream width, velocity and temperature at the outlet (GB 50019 annex J)**
 
 Tier `open` · version 1.0.0 · verified by test cases, open to community checking
 
@@ -260064,7 +260064,7 @@ Related: `mechanical/N-3305`, `mechanical/N-3308`, `mechanical/N-3304`, `mechani
 
 ## mechanical/N-3308
 
-**Supply face of a clean operating room: the share the clean stream covers and the evenness of its velocity (GB 50333 clause 8.2.3)**
+**Supply face of a clean operating room: coverage and evenness of velocity (GB 50333 clause 8.2.3)**
 
 Tier `open` · version 1.0.0 · verified by test cases, open to community checking
 

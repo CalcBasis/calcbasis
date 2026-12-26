@@ -58,8 +58,8 @@ register(
     Calculation(
         id=CALC_ID,
         name=(
-            "Moisture a swimming pool hall gives off, from the people, the wet deck, the water surface and the "
-            "fresh air (CJJ 122 clause 9.5.2)"
+            "Moisture a swimming pool hall gives off, from people, deck, water surface and fresh air "
+            "(CJJ 122 clause 9.5.2)"
         ),
         version="1.0.0",
         summary=(

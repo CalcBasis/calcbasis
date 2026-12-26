@@ -57,10 +57,7 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name=(
-            "Air shower over a work place: the width of the stream, the velocity and the temperature at the "
-            "outlet (GB 50019 annex J)"
-        ),
+        name=("Air shower over a work place: stream width, velocity and temperature at the outlet (GB 50019 annex J)"),
         version="1.0.0",
         summary=(
             "Air shower over a work place, after annex J of GB 50019: the stream widens as it travels, so the "
