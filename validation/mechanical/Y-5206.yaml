@@ -1,0 +1,140 @@
+calculation: mechanical/Y-5206
+cases:
+- id: Y-5206-V1
+  title: Cup of mild steel
+  kind: published
+  source: 'Shanghai Jiao Tong University: blank 90 mm, cup 25 mm, m = 0.28; four draws, product 0.26.'
+  inputs: &id001
+    blank_diameter: 90 mm
+    cup_diameter: 25 mm
+    first_limit: 0.53
+    second_limit: 0.76
+    third_limit: 0.79
+    later_limit: 0.81
+  expect:
+    no_warnings: true
+    results:
+      total_coefficient:
+        value: 0.28
+        unit: '1'
+        rel_tol: 0.01
+      draws:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_product:
+        value: 0.26
+        unit: '1'
+        rel_tol: 0.01
+- id: Y-5206-V2
+  title: Diameters of the same cup
+  kind: cross_check
+  source: All coefficients are raised by the fourth root of 0.27778/0.25775; the last draw must end at 25 mm.
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      reserve:
+        value: 1.01888222
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_diameter:
+        value: 48.6006817
+        unit: mm
+        rel_tol: 1.0e-06
+      second_diameter:
+        value: 37.6339614
+        unit: mm
+        rel_tol: 1.0e-06
+      third_diameter:
+        value: 30.2922134
+        unit: mm
+        rel_tol: 1.0e-06
+      before_last_diameter:
+        value: 30.2922134
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5206-V3
+  title: One draw is enough
+  kind: hand_calculation
+  source: m = 0.6 against 0.55.
+  inputs:
+    blank_diameter: 100 mm
+    cup_diameter: 60 mm
+    first_limit: 0.55
+    second_limit: 0.78
+  expect:
+    no_warnings: true
+    results:
+      draws:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reserve:
+        value: 1.09090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_diameter:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      before_last_diameter:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5206-B1
+  title: Exactly at the limit of two draws
+  kind: boundary
+  source: 0.5·0.8 = 0.4 is also the coefficient of the cup.
+  inputs:
+    blank_diameter: 100 mm
+    cup_diameter: 40 mm
+    first_limit: 0.5
+    second_limit: 0.8
+  expect:
+    no_warnings: true
+    results:
+      draws:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reserve:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_diameter:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5206-V4
+  title: Second draw hardly needed
+  kind: hand_calculation
+  source: m = 0.545, just below the first limit of 0.55; the second limit is 0.95.
+  inputs:
+    blank_diameter: 100 mm
+    cup_diameter: 54.5 mm
+    first_limit: 0.55
+    second_limit: 0.5
+  expect:
+    no_warnings: true
+    results:
+      draws:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reserve:
+        value: 1.40777064
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5206-R1
+  title: Cup as wide as the blank
+  kind: reject
+  source: m = 1.
+  inputs:
+    blank_diameter: 90 mm
+    cup_diameter: 90 mm
+    first_limit: 0.53
+    second_limit: 0.76
+    third_limit: 0.79
+    later_limit: 0.81
+  expect_error: out_of_scope

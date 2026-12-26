@@ -1,0 +1,94 @@
+calculation: mechanical/Z-5309
+cases:
+- id: Z-5309-V1
+  title: Roller of 50 mm with a taper of 3.6 deg
+  kind: cross_check
+  source: The tip of the cone lies in the centre of the bend; a point of the load and of the roller have the same
+    speed at both ends.
+  inputs:
+    small_diameter: 50 mm
+    roller_length: 500 mm
+    taper: 3.6 deg
+    speed: 0.5 m/s
+  expect:
+    no_warnings: true
+    results:
+      bend_radius:
+        value: 795.90563
+        unit: mm
+        rel_tol: 1.0e-06
+      large_diameter:
+        value: 81.4107591
+        unit: mm
+        rel_tol: 1.0e-06
+      roller_speed:
+        value: 145.33508
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Z-5309-V2
+  title: Tapered roller of 38 x 57 mm
+  kind: published
+  source: 'IS 5895:1985 (Bureau of Indian Standards), clause 3.2.10.5: rollers of 38 x 57 mm for a radius of 800
+    mm; the ratio 1.5 belongs to a length of 400 mm.'
+  inputs:
+    small_diameter: 38 mm
+    roller_length: 400 mm
+    inner_radius: 800 mm
+    inner_pitch: 75 mm
+  expect:
+    no_warnings: true
+    results:
+      large_diameter:
+        value: 57.0
+        unit: mm
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      rollers:
+        value: 17.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_pitch:
+        value: 110.879741
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5309-B1
+  title: Almost no taper
+  kind: boundary
+  source: A bend of 10 km needs a cylinder.
+  inputs:
+    small_diameter: 50 mm
+    roller_length: 500 mm
+    inner_radius: 10000 m
+  expect:
+    no_warnings: true
+    results:
+      large_diameter:
+        value: 50.0
+        unit: mm
+        rel_tol: 0.0001
+      speed_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.0001
+- id: Z-5309-R1
+  title: Radius and taper together
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    small_diameter: 50 mm
+    roller_length: 500 mm
+    inner_radius: 800 mm
+    taper: 3.6 deg
+  expect_error: invalid_value
+- id: Z-5309-R2
+  title: Bend tighter than the roller
+  kind: reject
+  source: No such cone exists.
+  inputs:
+    small_diameter: 50 mm
+    roller_length: 500 mm
+    inner_radius: 40 mm
+  expect_error: out_of_scope

@@ -1,0 +1,122 @@
+calculation: mechanical/Y-2110
+cases:
+- id: Y-2110-V1
+  title: 6 mm cutter of high speed steel, 4 flutes
+  kind: published
+  source: 'Kivanc and Budak, table 1: 0.248844 mm from the beam model and 0.251768 mm by finite elements at 50 N;
+    the simplified equation lies within 5 %. E = 200 GPa is taken here.'
+  inputs:
+    flutes: 4
+    force: 50 N
+    diameter: 6 mm
+    shank_diameter: 6 mm
+    flute_length: 13 mm
+    overhang: 57 mm
+    elastic_modulus: 200 GPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.248844
+        unit: mm
+        rel_tol: 0.05
+      stiffness:
+        value: 201.0
+        unit: N/mm
+        rel_tol: 0.05
+- id: Y-2110-V2
+  title: 10 mm cutter with 13 mm shank, 3 flutes
+  kind: published
+  source: 'Kivanc and Budak, table 1: 0.025169 mm from the beam model at 50 N.'
+  inputs:
+    flutes: 3
+    force: 50 N
+    diameter: 10 mm
+    shank_diameter: 13 mm
+    flute_length: 22 mm
+    overhang: 72 mm
+    elastic_modulus: 200 GPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.025169
+        unit: mm
+        rel_tol: 0.05
+- id: Y-2110-V3
+  title: Carbide, 2 flutes, force for 0.01 mm
+  kind: hand_calculation
+  source: The equation evaluated by hand; the force is proportional to the deflection.
+  inputs:
+    flutes: 2
+    force: 120 N
+    diameter: 16 mm
+    shank_diameter: 16 mm
+    flute_length: 32 mm
+    overhang: 92 mm
+    elastic_modulus: 600 GPa
+    greatest_deflection: 0.01 mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.0176701307
+        unit: mm
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 6791.12124
+        unit: N/mm
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 67.9112124
+        unit: N
+        rel_tol: 1.0e-06
+      solid_ratio:
+        value: 1.09500819
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2110-B1
+  title: Fluted over the whole overhang
+  kind: boundary
+  source: Only the first term is left.
+  inputs:
+    flutes: 4
+    force: 100 N
+    diameter: 12 mm
+    shank_diameter: 20 mm
+    flute_length: 40 mm
+    overhang: 40 mm
+    elastic_modulus: 600 GPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.00440027247
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2110-R1
+  title: Flutes longer than the overhang
+  kind: reject
+  source: 50 mm of flutes on 40 mm.
+  inputs:
+    flutes: 4
+    force: 100 N
+    diameter: 12 mm
+    shank_diameter: 12 mm
+    flute_length: 50 mm
+    overhang: 40 mm
+    elastic_modulus: 600 GPa
+  expect_error: out_of_scope
+- id: Y-2110-R2
+  title: Six flutes
+  kind: reject
+  source: The constants cover 2 to 4 flutes.
+  inputs:
+    flutes: 6
+    force: 100 N
+    diameter: 12 mm
+    shank_diameter: 12 mm
+    flute_length: 30 mm
+    overhang: 40 mm
+    elastic_modulus: 600 GPa
+  expect_error: out_of_scope

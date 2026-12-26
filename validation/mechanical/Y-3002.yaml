@@ -1,0 +1,136 @@
+calculation: mechanical/Y-3002
+cases:
+- id: Y-3002-V1
+  title: Plate of 300 by 100 mm
+  kind: hand_calculation
+  source: 0.2 mm in 10 passes and 2 to spark out; (300 + 40)·(100 + 50)/(1000·15·10) = 0.34 min each.
+  inputs:
+    process: surface
+    stock: 0.2 mm
+    infeed: 0.02 mm
+    spark_out_passes: 2
+    length: 300 mm
+    overtravel: 40 mm
+    width: 100 mm
+    wheel_width: 50 mm
+    cross_feed: 10 mm
+    table_speed: 15 m/min
+    handling_time: 3 min
+  expect:
+    no_warnings: true
+    results:
+      passes:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_per_pass:
+        value: 0.34
+        unit: min
+        rel_tol: 1.0e-06
+      grinding_time:
+        value: 4.08
+        unit: min
+        rel_tol: 1.0e-06
+      total_time:
+        value: 7.08
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-3002-V2
+  title: Shaft, traverse grinding
+  kind: hand_calculation
+  source: 0.15 mm on the radius at 0.02 mm needs 8 passes, 3 more to spark out; 250 mm at 100 rpm·20 mm.
+  inputs:
+    process: traverse
+    stock: 0.15 mm
+    infeed: 0.02 mm
+    spark_out_passes: 3
+    length: 240 mm
+    overtravel: 10 mm
+    work_rpm: 100 rpm
+    traverse_feed: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      passes:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_per_pass:
+        value: 0.125
+        unit: min
+        rel_tol: 1.0e-06
+      grinding_time:
+        value: 1.375
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-3002-V3
+  title: Plunge grinding
+  kind: hand_calculation
+  source: 0.2 mm at 0.8 mm/min and 6 s dwell.
+  inputs:
+    process: plunge
+    stock: 0.2 mm
+    plunge_rate: 0.8 mm/min
+    dwell: 6 s
+  expect:
+    no_warnings: true
+    results:
+      grinding_time:
+        value: 0.35
+        unit: min
+        rel_tol: 1.0e-06
+      total_time:
+        value: 0.35
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-3002-B1
+  title: Stock equal to the infeed
+  kind: boundary
+  source: One pass and no spark-out.
+  inputs:
+    process: traverse
+    stock: 0.02 mm
+    infeed: 0.02 mm
+    length: 100 mm
+    work_rpm: 100 rpm
+    traverse_feed: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      passes:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      grinding_time:
+        value: 0.1
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-3002-R1
+  title: Cross feed wider than the wheel
+  kind: reject
+  source: Ridges would stay.
+  inputs:
+    process: surface
+    stock: 0.2 mm
+    infeed: 0.02 mm
+    length: 300 mm
+    width: 100 mm
+    wheel_width: 20 mm
+    cross_feed: 25 mm
+    table_speed: 15 m/min
+  expect_error: out_of_scope
+- id: Y-3002-R2
+  title: Dwell in surface grinding
+  kind: reject
+  source: Only plunge grinding has a dwell.
+  inputs:
+    process: surface
+    stock: 0.2 mm
+    infeed: 0.02 mm
+    length: 300 mm
+    width: 100 mm
+    wheel_width: 50 mm
+    cross_feed: 10 mm
+    table_speed: 15 m/min
+    dwell: 5 s
+  expect_error: invalid_value

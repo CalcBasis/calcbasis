@@ -1,0 +1,101 @@
+calculation: mechanical/Z-6009
+cases:
+- id: Z-6009-V1
+  title: 300 mm flight on a 76 mm pipe
+  kind: cross_check
+  source: The radius at which both arcs of one angle have the lengths of the helices is found numerically.
+  inputs:
+    screw_diameter: 300 mm
+    shaft_diameter: 76 mm
+    pitch: 300 mm
+    thickness: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      blank_inner_diameter:
+        value: 141.804324
+        unit: mm
+        rel_tol: 1.0e-06
+      blank_outer_diameter:
+        value: 365.804324
+        unit: mm
+        rel_tol: 1.0e-06
+      blank_angle:
+        value: 309.836028
+        unit: deg
+        rel_tol: 1.0e-06
+      cut_out_angle:
+        value: 50.1639719
+        unit: deg
+        rel_tol: 1.0e-06
+      outer_edge:
+        value: 989.072493
+        unit: mm
+        rel_tol: 1.0e-06
+      inner_edge:
+        value: 383.414704
+        unit: mm
+        rel_tol: 1.0e-06
+      turns_per_ring:
+        value: 1.1619049
+        unit: '1'
+        rel_tol: 1.0e-06
+      flight_mass:
+        value: 3.01672686
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Z-6009-V2
+  title: 500 mm flight on a 114.3 mm pipe
+  kind: cross_check
+  source: The same with other sizes.
+  inputs:
+    screw_diameter: 500 mm
+    shaft_diameter: 114.3 mm
+    pitch: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      blank_inner_diameter:
+        value: 191.36756
+        unit: mm
+        rel_tol: 1.0e-06
+      blank_outer_diameter:
+        value: 577.06756
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-6009-B1
+  title: Pitch almost zero
+  kind: boundary
+  source: Without a pitch the flight is a flat ring of its own diameters.
+  inputs:
+    screw_diameter: 300 mm
+    shaft_diameter: 100 mm
+    pitch: 0.001 mm
+  expect:
+    no_warnings: true
+    results:
+      blank_inner_diameter:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      blank_outer_diameter:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      blank_angle:
+        value: 360.0
+        unit: deg
+        rel_tol: 1.0e-06
+      turns_per_ring:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-6009-R1
+  title: Pipe wider than the flight
+  kind: reject
+  source: There is no flight.
+  inputs:
+    screw_diameter: 100 mm
+    shaft_diameter: 114 mm
+    pitch: 100 mm
+  expect_error: invalid_value

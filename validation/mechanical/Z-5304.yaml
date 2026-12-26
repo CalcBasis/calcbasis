@@ -1,0 +1,97 @@
+calculation: mechanical/Z-5304
+cases:
+- id: Z-5304-V1
+  title: 20 kg box on a slope of 3 deg
+  kind: cross_check
+  source: The equation of motion, with the loss at every roller spread along the way, is integrated numerically.
+  inputs:
+    load_mass: 20 kg
+    slope: 3 deg
+    resistance: 0.02
+    roller_rim_mass: 0.9 kg
+    pitch: 100 mm
+    length: 6 m
+  expect:
+    no_warnings: true
+    results:
+      least_slope:
+        value: 1.14576284
+        unit: deg
+        rel_tol: 1.0e-06
+      end_speed:
+        value: 0.837911084
+        unit: m/s
+        rel_tol: 1.0e-06
+      travel_time:
+        value: 8.97562032
+        unit: s
+        rel_tol: 1.0e-06
+      final_speed:
+        value: 0.839809765
+        unit: m/s
+        rel_tol: 1.0e-06
+      end_energy:
+        value: 7.02094985
+        unit: J
+        rel_tol: 1.0e-06
+- id: Z-5304-V2
+  title: Light box pushed on at 1.5 m/s
+  kind: cross_check
+  source: The same; the box slows down towards its final speed.
+  inputs:
+    load_mass: 5 kg
+    slope: 2 deg
+    resistance: 0.015
+    roller_rim_mass: 1.2 kg
+    pitch: 75 mm
+    length: 3 m
+    start_speed: 1.5 m/s
+  expect:
+    no_warnings: true
+    results:
+      end_speed:
+        value: 0.247005213
+        unit: m/s
+        rel_tol: 1.0e-06
+      travel_time:
+        value: 10.5474735
+        unit: s
+        rel_tol: 1.0e-06
+      final_speed:
+        value: 0.247005193
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-5304-B1
+  title: Rollers without mass
+  kind: boundary
+  source: 'Free sliding on a plane of 5 deg: v² = 2·a·L.'
+  inputs:
+    load_mass: 1000 kg
+    slope: 5 deg
+    resistance: 0
+    roller_rim_mass: 1e-9 kg
+    pitch: 100 mm
+    length: 2 m
+  expect:
+    no_warnings: true
+    results:
+      end_speed:
+        value: 1.84900607
+        unit: m/s
+        rel_tol: 1.0e-06
+      travel_time:
+        value: 2.16332443
+        unit: s
+        rel_tol: 1.0e-06
+- id: Z-5304-R1
+  title: Slope below the friction angle
+  kind: reject
+  source: A resistance of 0.04 needs 2.3 deg.
+  inputs:
+    load_mass: 20 kg
+    slope: 2 deg
+    resistance: 0.04
+    roller_rim_mass: 0.9 kg
+    pitch: 100 mm
+    length: 6 m
+  expect_error: out_of_scope

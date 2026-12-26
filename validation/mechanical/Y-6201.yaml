@@ -1,0 +1,135 @@
+calculation: mechanical/Y-6201
+cases:
+- id: Y-6201-V1
+  title: Sliding in the container
+  kind: cross_check
+  source: The balance of the slices is followed step by step through die and container.
+  inputs:
+    billet_diameter: 100 mm
+    extruded_area: 785.398163397448 mm**2
+    flow_stress: 50 MPa
+    die_angle: 45 deg
+    friction: 0.1
+    container_friction: 0.05
+    billet_length: 300 mm
+    ram_speed: 5 mm/s
+  expect:
+    no_warnings: true
+    results:
+      extrusion_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strain:
+        value: 2.30258509
+        unit: '1'
+        rel_tol: 1.0e-06
+      ideal_pressure:
+        value: 115.129255
+        unit: MPa
+        rel_tol: 1.0e-06
+      die_pressure:
+        value: 142.408976
+        unit: MPa
+        rel_tol: 1.0e-06
+      ram_pressure:
+        value: 259.486073
+        unit: MPa
+        rel_tol: 1.0e-06
+      force:
+        value: 2037.99885
+        unit: kN
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.443681825
+        unit: '1'
+        rel_tol: 1.0e-06
+      exit_speed:
+        value: 3.0
+        unit: m/min
+        rel_tol: 1.0e-06
+      power:
+        value: 10.1899943
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-6201-V2
+  title: Sticking near the ram
+  kind: cross_check
+  source: Friction 0.15 reaches the shear strength inside the billet.
+  inputs:
+    billet_diameter: 100 mm
+    extruded_area: 785.398163397448 mm**2
+    flow_stress: 50 MPa
+    die_angle: 30 deg
+    friction: 0.05
+    container_friction: 0.15
+    billet_length: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      die_pressure:
+        value: 138.444912
+        unit: MPa
+        rel_tol: 1.0e-06
+      ram_pressure:
+        value: 590.944107
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-6201-B1
+  title: No friction at all
+  kind: boundary
+  source: The pressure is σ_f·ln 10.
+  inputs:
+    billet_diameter: 100 mm
+    extruded_area: 785.398163397448 mm**2
+    flow_stress: 50 MPa
+    die_angle: 45 deg
+  expect:
+    no_warnings: true
+    results:
+      die_pressure:
+        value: 115.129255
+        unit: MPa
+        rel_tol: 1.0e-06
+      ram_pressure:
+        value: 115.129255
+        unit: MPa
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6201-V3
+  title: Flat die
+  kind: hand_calculation
+  source: At 90° the die adds nothing in this theory; sticking adds 4·L/(√3·D) times the flow stress.
+  inputs:
+    billet_diameter: 100 mm
+    extruded_area: 785.398163397448 mm**2
+    flow_stress: 50 MPa
+    die_angle: 90 deg
+    friction: 0.1
+    container_friction: 1
+    billet_length: 200 mm
+  expect:
+    warnings:
+    - dead_zone
+    results:
+      die_pressure:
+        value: 115.129255
+        unit: MPa
+        rel_tol: 1.0e-06
+      ram_pressure:
+        value: 346.069362
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-6201-R1
+  title: Bar thicker than the billet
+  kind: reject
+  source: Section above that of the billet.
+  inputs:
+    billet_diameter: 100 mm
+    extruded_area: 9000 mm**2
+    flow_stress: 50 MPa
+    die_angle: 45 deg
+  expect_error: out_of_scope

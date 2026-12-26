@@ -1,0 +1,16 @@
+---
+/** A twist drill going through a plate. Slots: D (diameter), L (depth of the hole), p (length of the point), U (overrun), A (approach), s (point angle). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A drill starts above the plate and has to go on below it until the whole width of the point has come out.">
+  <Defs />
+  <rect x="70" y="92" width="270" height="110" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><rect x="180" y="93" width="60" height="108" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M180 20 V56 L210 74 L240 56 V20" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M180 222 L210 240 L240 222" fill="none" stroke="#2f6f8f" stroke-width="2" stroke-dasharray="5 4" /><path d="M180 202 V222 M240 202 V222" stroke="#2f6f8f" stroke-width="2" stroke-dasharray="5 4" />
+  <path d="M210 14 V262" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="150" y1="24" x2="150" y2="66" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M240 56 H300 M214 74 H400 M340 92 H400 M340 202 H400 M242 222 H400 M214 240 H300" /><line x1="182" y1="34" x2="238" y2="34" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="384" y1="94" x2="384" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="290" y1="38" x2="290" y2="55" marker-end="url(#ah)" /><line x1="290" y1="92" x2="290" y2="75" marker-end="url(#ah)" /><path d="M290 55 V75 M390 74 V92 M390 202 V222" /><line x1="390" y1="56" x2="390" y2="73" marker-end="url(#ah)" /><line x1="390" y1="240" x2="390" y2="223" marker-end="url(#ah)" /><path d="M187.7 60.6 L188.7 59.1 L189.8 57.7 L190.9 56.3 L192.2 55.1 L193.5 53.9 L194.9 52.8 L196.4 51.8 L198.0 50.9 L199.6 50.2 L201.2 49.5 L202.9 49.0 L204.7 48.5 L206.4 48.2 L208.2 48.1 L210.0 48.0 L211.8 48.1 L213.6 48.2 L215.3 48.5 L217.1 49.0 L218.8 49.5 L220.4 50.2 L222.0 50.9 L223.6 51.8 L225.1 52.8 L226.5 53.9 L227.8 55.1 L229.1 56.3 L230.2 57.7 L231.3 59.1 L232.3 60.6" /></g>
+  <g class="sym"><Sym s={l.D} x={246} y={38} /><Sym s={l.L} x={376} y={152} anchor="end" /><Sym s={l.p} x={300} y={70} /><Sym s={l.U} x={400} y={216} /><Sym s={l.A} x={400} y={86} /><Sym s={l.s} x={204} y={46} anchor="end" /></g>
+  <g class="note"><text x="142" y="48" text-anchor="end">feed</text><text x="120" y="152" text-anchor="middle">work</text></g>
+</svg>

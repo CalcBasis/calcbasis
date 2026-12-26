@@ -1,0 +1,162 @@
+calculation: mechanical/Z-5306
+cases:
+- id: Z-5306-P1
+  title: Allowed pull of chain 06B
+  kind: published
+  source: 'Interroll, Rollers, planning basics (01/2026), page 189: breaking load 9100 N, F_max 1300 N'
+  inputs:
+    load_mass: 3000 kg
+    cycle_time: 30 s
+    speed: 0.2 m/s
+    chain: 06B
+  expect:
+    no_warnings: true
+    results:
+      working_load:
+        value: 1300.0
+        unit: N
+        rel_tol: 0.0002
+      longest_length:
+        value: 2.65126215
+        unit: m
+        rel_tol: 1.0e-06
+      power:
+        value: 260.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: Z-5306-P2
+  title: Allowed pull of chain 08B
+  kind: published
+  source: 'Interroll, Rollers, planning basics (01/2026), page 189: breaking load 18200 N, F_max 2600 N'
+  inputs:
+    load_mass: 3000 kg
+    cycle_time: 30 s
+    speed: 0.2 m/s
+    chain: 08B
+  expect:
+    no_warnings: true
+    results:
+      working_load:
+        value: 2600.0
+        unit: N
+        rel_tol: 0.0002
+      longest_length:
+        value: 5.30252431
+        unit: m
+        rel_tol: 1.0e-06
+      power:
+        value: 520.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: Z-5306-P3
+  title: Allowed pull of chain 10B
+  kind: published
+  source: 'Interroll, Rollers, planning basics (01/2026), page 189: breaking load 22700 N, F_max 3243 N'
+  inputs:
+    load_mass: 3000 kg
+    cycle_time: 30 s
+    speed: 0.2 m/s
+    chain: 10B
+  expect:
+    no_warnings: true
+    results:
+      working_load:
+        value: 3243.0
+        unit: N
+        rel_tol: 0.0002
+      longest_length:
+        value: 6.61358801
+        unit: m
+        rel_tol: 1.0e-06
+      power:
+        value: 648.571429
+        unit: W
+        rel_tol: 1.0e-06
+- id: Z-5306-V1
+  title: 12 m of pallets of 800 kg every 20 s
+  kind: cross_check
+  source: Loads stand 5 m apart, so 1569 N/m; a tenth of that times 12 m is the pull, times 0.25 m/s the power.
+  inputs:
+    load_mass: 800 kg
+    cycle_time: 20 s
+    speed: 0.25 m/s
+    chain: 10B
+    length: 12 m
+    efficiency: 0.8
+  expect:
+    no_warnings: true
+    results:
+      chain_pull:
+        value: 1882.8768
+        unit: N
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.580622802
+        unit: '1'
+        rel_tol: 1.0e-06
+      loads_on_conveyor:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_distance:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      power:
+        value: 588.399
+        unit: W
+        rel_tol: 1.0e-06
+- id: Z-5306-B1
+  title: Length at the limit with the drive in the middle
+  kind: boundary
+  source: Each half carries half the pull; the drive length is 12 m each way.
+  inputs:
+    load_mass: 1325.63107687 kg
+    cycle_time: 30 s
+    speed: 0.2 m/s
+    chain: 08B
+    length: 24 m
+    drive_in_middle: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_length:
+        value: 24.0
+        unit: m
+        rel_tol: 1.0e-06
+      chain_pull:
+        value: 2600.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5306-B2
+  title: Chain above 0.5 m/s
+  kind: boundary
+  source: The guide does not recommend it.
+  inputs:
+    load_mass: 1000 kg
+    cycle_time: 30 s
+    speed: 0.6 m/s
+    chain: 06B
+    length: 5 m
+  expect:
+    warnings:
+    - fast_chain
+    results:
+      chain_pull:
+        value: 272.406944
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5306-R1
+  title: Other chain without a breaking load
+  kind: reject
+  source: It is needed.
+  inputs:
+    load_mass: 1000 kg
+    cycle_time: 30 s
+    speed: 0.2 m/s
+    chain: other
+  expect_error: missing_input

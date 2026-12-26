@@ -1,0 +1,191 @@
+calculation: mechanical/Y-5501
+cases:
+- id: Y-5501-V1
+  title: Travel of 30 mm, geometry only
+  kind: cross_check
+  source: The side roll is moved until it touches a ring of the same radius; 336.7 mm. The finite element model
+    of the source gives 219 mm for this travel and calls the geometry 34 % off.
+  inputs:
+    thickness: 10 mm
+    top_roll: 189 mm
+    side_roll: 189 mm
+    roll_spacing: 320 mm
+    down_travel: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      loaded_radius:
+        value: 337.166667
+        unit: mm
+        rel_tol: 1.0e-06
+      final_radius:
+        value: 337.166667
+        unit: mm
+        rel_tol: 1.0e-06
+      springback_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_angle:
+        value: 21.2393106
+        unit: deg
+        rel_tol: 1.0e-06
+      fibre_strain:
+        value: 1.46127618
+        unit: percent
+        rel_tol: 1.0e-06
+      travel:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5501-V2
+  title: Error of the geometry in the source
+  kind: published
+  source: 'PMC7961704: 218.6 mm by finite elements, geometry 34 % larger if the error refers to its own value.'
+  inputs:
+    thickness: 10 mm
+    top_roll: 189 mm
+    side_roll: 189 mm
+    roll_spacing: 320 mm
+    down_travel: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      loaded_radius:
+        value: 331.212121
+        unit: mm
+        rel_tol: 0.025
+- id: Y-5501-V3
+  title: Shell of 1000 mm inside radius with springback
+  kind: cross_check
+  source: The moment is integrated over the section and taken off elastically; the radius under load is found by
+    trial.
+  inputs:
+    thickness: 20 mm
+    top_roll: 360 mm
+    side_roll: 300 mm
+    roll_spacing: 500 mm
+    yield_strength: 355 MPa
+    finished_radius: 1000 mm
+  expect:
+    no_warnings: true
+    results:
+      loaded_radius:
+        value: 791.957782
+        unit: mm
+        rel_tol: 1.0e-06
+      travel:
+        value: 33.0537103
+        unit: mm
+        rel_tol: 1.0e-06
+      springback_ratio:
+        value: 0.794017606
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_radius:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      elastic_radius:
+        value: 5802.8169
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5501-V4
+  title: The other way round
+  kind: cross_check
+  source: Travel of 60 mm; same integration.
+  inputs:
+    thickness: 20 mm
+    top_roll: 360 mm
+    side_roll: 300 mm
+    roll_spacing: 500 mm
+    yield_strength: 355 MPa
+    down_travel: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      loaded_radius:
+        value: 380.833333
+        unit: mm
+        rel_tol: 1.0e-06
+      final_radius:
+        value: 424.682231
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5501-B1
+  title: Plate lies on the top roll
+  kind: boundary
+  source: Radius under load equal to that of the roll, 94.5 mm.
+  inputs:
+    thickness: 10 mm
+    top_roll: 189 mm
+    side_roll: 189 mm
+    roll_spacing: 320 mm
+    finished_radius: 94.5 mm
+  expect:
+    no_warnings: true
+    results:
+      travel:
+        value: 80.6741786
+        unit: mm
+        rel_tol: 1.0e-06
+      springback_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5501-V5
+  title: High strength sheet that springs back strongly
+  kind: cross_check
+  source: 690 MPa, 6 mm, radius 1500 mm.
+  inputs:
+    thickness: 6 mm
+    top_roll: 200 mm
+    side_roll: 180 mm
+    roll_spacing: 300 mm
+    yield_strength: 690 MPa
+    finished_radius: 1500 mm
+  expect:
+    warnings:
+    - much_springback
+    results:
+      loaded_radius:
+        value: 452.424421
+        unit: mm
+        rel_tol: 1.0e-06
+      springback_ratio:
+        value: 0.30301026
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5501-R1
+  title: Smaller than the top roll
+  kind: reject
+  source: 80 mm inside a roll of 94.5 mm radius.
+  inputs:
+    thickness: 10 mm
+    top_roll: 189 mm
+    side_roll: 189 mm
+    roll_spacing: 320 mm
+    finished_radius: 80 mm
+  expect_error: out_of_scope
+- id: Y-5501-R2
+  title: Neither radius nor travel
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    thickness: 10 mm
+    top_roll: 189 mm
+    side_roll: 189 mm
+    roll_spacing: 320 mm
+  expect_error: invalid_value
+- id: Y-5501-R3
+  title: Plate stays elastic
+  kind: reject
+  source: 0.5 mm of travel.
+  inputs:
+    thickness: 20 mm
+    top_roll: 360 mm
+    side_roll: 300 mm
+    roll_spacing: 500 mm
+    yield_strength: 355 MPa
+    down_travel: 0.5 mm
+  expect_error: out_of_scope

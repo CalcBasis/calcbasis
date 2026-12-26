@@ -1,0 +1,14 @@
+---
+/** A wire is pulled through a conical die. Slots: D0, D1 (diameters), al (die half angle), F (draw force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A wire is pulled through a die with a conical hole and gets thinner.">
+  <Defs />
+  <path d="M170 40 H290 V112 H270 L170 80 Z M170 240 H290 V168 H270 L170 200 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M20 90 H201.3 L270 112 H380 V168 H270 L201.3 190 H20 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><path d="M20 140 H400" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" />
+  {l.F && <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="382" y1="140" x2="430" y2="140" marker-end="url(#af)" /></g>}<g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="70" y1="92" x2="70" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="330" y1="114" x2="330" y2="166" marker-start="url(#ah)" marker-end="url(#ah)" />{l.al && <><path d="M201.3 90 H262" stroke-dasharray="4 3" /><path d="M251.3 90.0 L251.3 90.5 L251.3 91.0 L251.3 91.5 L251.3 92.1 L251.2 92.6 L251.2 93.1 L251.2 93.6 L251.1 94.1 L251.1 94.6 L251.0 95.2 L251.0 95.7 L250.9 96.2 L250.8 96.7 L250.8 97.2 L250.7 97.7 L250.6 98.2 L250.5 98.7 L250.4 99.2 L250.3 99.8 L250.2 100.3 L250.1 100.8 L250.0 101.3 L249.9 101.8 L249.8 102.3 L249.6 102.8 L249.5 103.3 L249.4 103.8 L249.2 104.3 L249.1 104.8 L248.9 105.2" /></>}</g>
+  <g class="sym"><Sym s={l.D0} x={78} y={132} /><Sym s={l.D1} x={322} y={136} anchor="end" /><Sym s={l.al} x={258} y={102} /><Sym s={l.F} x={410} y={130} anchor="middle" /></g>
+  <g class="note"><text x="230" y="62" text-anchor="middle">die</text></g>
+</svg>

@@ -1,0 +1,14 @@
+---
+/** A head formed at the end of a bar. Slots: d (bar), l (length of bar used), D (head), H (height of the head). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 265" role="img" aria-label="The free end of a bar is pressed into a wider head. A dashed line shows the bar before.">
+  <Defs />
+  <path d="M40 60 H220 V104 H40 Z M40 156 H220 V200 H40 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><rect x="30" y="104" width="190" height="52" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><rect x="220" y="76" width="46" height="108" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><path d="M266 104 H410 V156 H266" fill="none" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="6 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="100" y1="106" x2="100" y2="154" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M220 206 V256 M410 160 V256 M220 72 V30 M266 72 V30 M270 76 H330 M270 184 H330" /><line x1="222" y1="250" x2="408" y2="250" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="196" y1="36" x2="219" y2="36" marker-end="url(#ah)" /><line x1="290" y1="36" x2="267" y2="36" marker-end="url(#ah)" /><line x1="320" y1="78" x2="320" y2="102" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M320 102 V182" /><line x1="320" y1="160" x2="320" y2="182" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.d} x={108} y={136} /><Sym s={l.l} x={315} y={241} anchor="middle" /><Sym s={l.H} x={243} y={24} anchor="middle" /><Sym s={l.D} x={330} y={176} /></g>
+  <g class="note"><text x="120" y="86" text-anchor="middle">die</text><text x="364" y="134" text-anchor="middle">before</text></g>
+</svg>

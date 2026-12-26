@@ -1,0 +1,14 @@
+---
+/** Belt around head and tail pulley with a gravity take-up. Slots: C (centre distance), D1 (head), D2 (tail), h (drop), Db (bend pulleys), Dt (take-up pulley). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="A belt runs over the head pulley, back below, down around a weighted pulley and on to the tail pulley.">
+  <Defs />
+  <path d="M60 34 H380 A24 24 0 0 1 380 82 H262 A12 12 0 0 0 250 94 V150 A16 16 0 0 1 218 150 V94 A12 12 0 0 0 206 82 L62 74 A20 20 0 0 1 60 34" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" /><circle cx="380.0" cy="58.0" r="21" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="61.0" cy="54.0" r="17" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="262.0" cy="94.0" r="9" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="206.0" cy="94.0" r="9" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="234.0" cy="150.0" r="13" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><path d="M234 163 V178 M218 178 H250 V198 H218 Z" fill="#14232b" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="190" y1="20" x2="250" y2="20" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="61" y1="222" x2="380" y2="222" marker-start="url(#ah)" marker-end="url(#ah)" />{l.h && <line x1="300" y1="94" x2="300" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" />}</g><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M61 54 V228 M380 58 V228 M272 94 H306 M250 150 H306" /></g>
+  <g class="sym"><Sym s={l.D1} x={410} y={62} /><Sym s={l.D2} x={61} y={58} anchor="middle" /><Sym s={l.h} x={308} y={126} /><Sym s={l.C} x={330} y={216} anchor="middle" /><Sym s={l.Db} x={194} y={112} anchor="end" /><Sym s={l.Dt} x={262} y={170} /></g>
+  <g class="note"></g>
+</svg>

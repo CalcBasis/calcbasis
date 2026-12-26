@@ -1,0 +1,94 @@
+calculation: mechanical/Y-5009
+cases:
+- id: Y-5009-V1
+  title: Three staggered rows
+  kind: cross_check
+  source: The centres are placed so that neighbours are 52 mm apart and the width is measured.
+  inputs:
+    diameter: 50 mm
+    bridge: 2 mm
+    edge_bridge: 3 mm
+    rows: 3
+  expect:
+    no_warnings: true
+    results:
+      pitch:
+        value: 52.0
+        unit: mm
+        rel_tol: 1.0e-06
+      row_distance:
+        value: 45.033321
+        unit: mm
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 146.066642
+        unit: mm
+        rel_tol: 1.0e-06
+      use:
+        value: 0.775526703
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_row_use:
+        value: 0.674277269
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.130555702
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 0.838479736
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5009-V2
+  title: Two rows, strip too narrow
+  kind: hand_calculation
+  source: 56 + 45.03 = 101.03 mm on a strip of 100 mm.
+  inputs:
+    diameter: 50 mm
+    bridge: 2 mm
+    edge_bridge: 3 mm
+    rows: 2
+    largest_width: 100 mm
+  expect:
+    warnings:
+    - strip_too_narrow
+    results:
+      strip_width:
+        value: 101.033321
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5009-B1
+  title: One row without bridges
+  kind: boundary
+  source: π/4 of the strip is used and nothing is saved.
+  inputs:
+    diameter: 50 mm
+    bridge: 0 mm
+    edge_bridge: 0 mm
+    rows: 1
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.785398163
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      limit_use:
+        value: 0.906899682
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5009-R1
+  title: One and a half rows
+  kind: reject
+  source: The number must be whole.
+  inputs:
+    diameter: 50 mm
+    bridge: 2 mm
+    edge_bridge: 3 mm
+    rows: 1.5
+  expect_error: out_of_scope

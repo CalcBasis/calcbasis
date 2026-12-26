@@ -1,0 +1,110 @@
+calculation: mechanical/Y-2305
+cases:
+- id: Y-2305-V1
+  title: 1.6 mm deep in 16 passes
+  kind: hand_calculation
+  source: First pass 0.4 mm; depth after four passes 0.8 mm; last 1.6·(1 − √(15/16)).
+  inputs:
+    thread_depth: 1.6 mm
+    passes: 16
+    pass_number: 4
+  expect:
+    no_warnings: true
+    results:
+      passes:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_infeed:
+        value: 0.4
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_after_pass:
+        value: 0.8
+        unit: mm
+        rel_tol: 1.0e-06
+      infeed:
+        value: 0.107179677
+        unit: mm
+        rel_tol: 1.0e-06
+      last_infeed:
+        value: 0.0508066615
+        unit: mm
+        rel_tol: 1.0e-06
+      area_per_pass:
+        value: 0.0923760431
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: Y-2305-V2
+  title: First pass of at most 0.35 mm, with time
+  kind: hand_calculation
+  source: (1.534/0.35)² = 19.2, so 20 passes and 2 spring passes; 40 mm at 2.5 mm and 500 rpm take 0.032 min, the
+    return 0.02 min.
+  inputs:
+    thread_depth: 1.534 mm
+    first_infeed: 0.35 mm
+    spring_passes: 2
+    length: 40 mm
+    lead: 2.5 mm
+    spindle_speed: 500 rpm
+    return_time: 0.02 min
+  expect:
+    no_warnings: true
+    results:
+      passes:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_infeed:
+        value: 0.343012828
+        unit: mm
+        rel_tol: 1.0e-06
+      time:
+        value: 1.144
+        unit: min
+        rel_tol: 1.0e-06
+      infeed:
+        value: 0.142080565
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2305-B1
+  title: One pass
+  kind: boundary
+  source: The whole depth at once.
+  inputs:
+    thread_depth: 0.3 mm
+    passes: 1
+  expect:
+    no_warnings: true
+    results:
+      first_infeed:
+        value: 0.3
+        unit: mm
+        rel_tol: 1.0e-06
+      last_infeed:
+        value: 0.3
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_after_pass:
+        value: 0.3
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2305-R1
+  title: Pass that does not exist
+  kind: reject
+  source: Pass 9 of 8.
+  inputs:
+    thread_depth: 1.6 mm
+    passes: 8
+    pass_number: 9
+  expect_error: out_of_scope
+- id: Y-2305-R2
+  title: Time without a speed
+  kind: reject
+  source: The spindle speed is missing.
+  inputs:
+    thread_depth: 1.6 mm
+    passes: 8
+    length: 40 mm
+    lead: 2.5 mm
+  expect_error: missing_input

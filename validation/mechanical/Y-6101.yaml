@@ -1,0 +1,159 @@
+calculation: mechanical/Y-6101
+cases:
+- id: Y-6101-V1
+  title: Strip of example 1
+  kind: published
+  source: 'University of Basrah: draft 3 mm, greatest draft 3.6 mm, contact 27.4 mm, strain 0.128.'
+  inputs:
+    entry_thickness: 25 mm
+    exit_thickness: 22 mm
+    roll_radius: 250 mm
+    friction: 0.12
+  expect:
+    no_warnings: true
+    results:
+      draft:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+      rule_draft:
+        value: 3.6
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_length:
+        value: 27.4
+        unit: mm
+        rel_tol: 0.001
+      strain:
+        value: 0.128
+        unit: '1'
+        rel_tol: 0.002
+- id: Y-6101-V2
+  title: Bite angle and exact draft
+  kind: cross_check
+  source: The friction angle is set equal to the bite angle and solved for the draft. Three passes to 15 mm; the
+    strip leaves 4 % faster.
+  inputs:
+    entry_thickness: 25 mm
+    exit_thickness: 22 mm
+    roll_radius: 250 mm
+    friction: 0.12
+    target_thickness: 15 mm
+    roll_speed: 60 m/min
+    exit_speed: 62.4 m/min
+  expect:
+    no_warnings: true
+    results:
+      bite_angle:
+        value: 6.27958064
+        unit: deg
+        rel_tol: 1.0e-06
+      needed_friction:
+        value: 0.110040313
+        unit: '1'
+        rel_tol: 1.0e-06
+      max_draft:
+        value: 3.56158076
+        unit: mm
+        rel_tol: 1.0e-06
+      passes:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 12.0
+        unit: percent
+        rel_tol: 1.0e-06
+      forward_slip:
+        value: 4.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6101-V3
+  title: NPTEL quiz
+  kind: published
+  source: 'SASTRA, module 4: radius 300 mm, friction 0.15, greatest draft 6.75 mm.'
+  inputs:
+    entry_thickness: 30 mm
+    exit_thickness: 25 mm
+    roll_radius: 300 mm
+    friction: 0.15
+  expect:
+    no_warnings: true
+    results:
+      rule_draft:
+        value: 6.75
+        unit: mm
+        rel_tol: 1.0e-06
+      strain:
+        value: 0.182
+        unit: '1'
+        rel_tol: 0.002
+- id: Y-6101-B1
+  title: Draft at the limit of the bite
+  kind: boundary
+  source: Built from tan α = 0.12.
+  inputs:
+    entry_thickness: 25 mm
+    exit_thickness: 21.438419243461 mm
+    roll_radius: 250 mm
+    friction: 0.12
+  expect:
+    no_warnings: true
+    results:
+      needed_friction:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      max_draft:
+        value: 3.56158076
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-6101-V4
+  title: Too much draft, rolls skid
+  kind: hand_calculation
+  source: 5 mm with friction 0.1; exit slower than the rolls.
+  inputs:
+    entry_thickness: 25 mm
+    exit_thickness: 20 mm
+    roll_radius: 250 mm
+    friction: 0.1
+    roll_speed: 60 m/min
+    exit_speed: 57 m/min
+  expect:
+    warnings:
+    - no_bite
+    - skidding
+    results:
+      draft:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      rule_draft:
+        value: 2.5
+        unit: mm
+        rel_tol: 1.0e-06
+      forward_slip:
+        value: -5.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6101-R1
+  title: Thicker after the pass
+  kind: reject
+  source: 22 mm to 25 mm.
+  inputs:
+    entry_thickness: 22 mm
+    exit_thickness: 25 mm
+    roll_radius: 250 mm
+    friction: 0.12
+  expect_error: out_of_scope
+- id: Y-6101-R2
+  title: Speed of the rolls alone
+  kind: reject
+  source: The exit speed is missing.
+  inputs:
+    entry_thickness: 25 mm
+    exit_thickness: 22 mm
+    roll_radius: 250 mm
+    friction: 0.12
+    roll_speed: 60 m/min
+  expect_error: missing_input

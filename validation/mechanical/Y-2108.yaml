@@ -1,0 +1,120 @@
+calculation: mechanical/Y-2108
+cases:
+- id: Y-2108-V1
+  title: Slab milling of 100 mm
+  kind: published
+  source: 'NPTEL lesson 25, example of plain milling: 60 mm cutter, 5 mm approach and 5 mm overrun, 120 mm/min give
+    140 mm and 1.17 min. The lesson takes half the diameter as run-in, which is exact for a depth of 30 mm.'
+  inputs:
+    engagement: side
+    length: 100 mm
+    diameter: 60 mm
+    width_of_cut: 30 mm
+    feed_rate: 120 mm/min
+    run_out: end_of_cut
+    clearance: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      run_in:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      travel:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      time_per_pass:
+        value: 1.17
+        unit: min
+        rel_tol: 0.003
+- id: Y-2108-V2
+  title: Face milling, cutter centred
+  kind: cross_check
+  source: 'The leading edge of a 100 mm cutter is laid over a strip of 80 mm: the strip is done when the edge has
+    passed at its sides.'
+  inputs:
+    engagement: centred
+    length: 300 mm
+    diameter: 100 mm
+    width_of_cut: 80 mm
+    feed_rate: 400 mm/min
+    run_out: end_of_cut
+    passes: 3
+    time_between: 0.2 min
+  expect:
+    no_warnings: true
+    results:
+      run_in:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      total_time:
+        value: 3.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-2108-V3
+  title: Side cut, cutter leaves the work
+  kind: hand_calculation
+  source: '√(2·18) = 6 mm before and after: 112 mm at 224 mm/min take 0.5 min.'
+  inputs:
+    engagement: side
+    length: 100 mm
+    diameter: 20 mm
+    width_of_cut: 2 mm
+    feed_rate: 224 mm/min
+  expect:
+    no_warnings: true
+    results:
+      run_in:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      travel:
+        value: 112.0
+        unit: mm
+        rel_tol: 1.0e-06
+      time_per_pass:
+        value: 0.5
+        unit: min
+        rel_tol: 1.0e-06
+      cutting_share:
+        value: 0.892857143
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2108-B1
+  title: Slot as wide as the cutter
+  kind: boundary
+  source: Run-in is half the diameter; to leave the slot the cutter travels its full diameter.
+  inputs:
+    engagement: centred
+    length: 50 mm
+    diameter: 10 mm
+    width_of_cut: 10 mm
+    feed_rate: 100 mm/min
+  expect:
+    no_warnings: true
+    results:
+      run_in:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      travel:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      total_time:
+        value: 0.6
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-2108-R1
+  title: Wider than the cutter
+  kind: reject
+  source: 120 mm with a cutter of 100 mm.
+  inputs:
+    engagement: centred
+    length: 300 mm
+    diameter: 100 mm
+    width_of_cut: 120 mm
+    feed_rate: 400 mm/min
+  expect_error: out_of_scope

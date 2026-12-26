@@ -1,0 +1,105 @@
+calculation: mechanical/Y-2310
+cases:
+- id: Y-2310-V1
+  title: M20 × 2.5 with the best wire
+  kind: published
+  source: 'Red Seal machinist formulas: best wire 0.57735·P; over the wires pitch diameter − 0.866025·P + 3·W.'
+  inputs:
+    pitch: 2.5 mm
+    pitch_diameter: 18.376 mm
+  expect:
+    no_warnings: true
+    results:
+      best_wire:
+        value: 1.443375
+        unit: mm
+        rel_tol: 2.0e-06
+      measurement:
+        value: 20.5410625
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_offset:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      lead_angle:
+        value: 2.4796508
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-2310-V2
+  title: Whitworth angle, wire not of the best size
+  kind: cross_check
+  source: The centre of the wire is found from its distance to the flank.
+  inputs:
+    pitch: 2 mm
+    thread_angle: 55 deg
+    wire_diameter: 1.2 mm
+    pitch_diameter: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      measurement:
+        value: 21.8778346
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_offset:
+        value: 0.0618681107
+        unit: mm
+        rel_tol: 1.0e-06
+      wire_used:
+        value: 1.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2310-V3
+  title: Trapezoidal thread with two starts, from the measurement
+  kind: cross_check
+  source: The measurement of the construction is put in; the lead angle is 6.6°.
+  inputs:
+    pitch: 4 mm
+    thread_angle: 30 deg
+    wire_diameter: 2.1 mm
+    measurement: 24.7496753257 mm
+    starts: 2
+  expect:
+    warnings:
+    - steep_thread
+    results:
+      pitch_diameter:
+        value: 22.0
+        unit: mm
+        rel_tol: 1.0e-06
+      lead_angle:
+        value: 6.60254999
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-2310-B1
+  title: Thickest wire
+  kind: boundary
+  source: It touches the flanks at the crest, 3/8 of the sharp height above the pitch line.
+  inputs:
+    pitch: 2 mm
+    wire_diameter: 2.020725941962 mm
+    pitch_diameter: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      contact_offset:
+        value: 0.649519053
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2310-R1
+  title: Wire far too thick
+  kind: reject
+  source: 3 mm on a pitch of 2 mm rides on the crests.
+  inputs:
+    pitch: 2 mm
+    wire_diameter: 3 mm
+    pitch_diameter: 20 mm
+  expect_error: out_of_scope
+- id: Y-2310-R2
+  title: Nothing measured
+  kind: reject
+  source: Pitch diameter or measurement is needed.
+  inputs:
+    pitch: 2 mm
+  expect_error: missing_input

@@ -1,0 +1,126 @@
+calculation: mechanical/Y-5005
+cases:
+- id: Y-5005-V1
+  title: Blank 40 0/−0.25
+  kind: hand_calculation
+  source: The die starts at the smallest blank, 39.75 mm; the punch is 0.24 mm smaller.
+  inputs:
+    nominal: 40 mm
+    thickness: 2 mm
+    least_clearance: 0.06
+    operation: blank
+    upper_deviation: 0 mm
+    lower_deviation: -0.25 mm
+    greatest_clearance: 0.1
+    punch_tolerance: 0.02 mm
+    die_tolerance: 0.03 mm
+  expect:
+    no_warnings: true
+    results:
+      die_size:
+        value: 39.75
+        unit: mm
+        rel_tol: 1.0e-06
+      punch_size:
+        value: 39.51
+        unit: mm
+        rel_tol: 1.0e-06
+      clearance_side:
+        value: 0.12
+        unit: mm
+        rel_tol: 1.0e-06
+      clearance_total:
+        value: 0.24
+        unit: mm
+        rel_tol: 1.0e-06
+      wear_reserve:
+        value: 0.25
+        unit: mm
+        rel_tol: 1.0e-06
+      tolerance_room:
+        value: 0.16
+        unit: mm
+        rel_tol: 1.0e-06
+      tolerance_use:
+        value: 0.3125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5005-V2
+  title: Hole 40 +0.25/0 with three quarters for wear
+  kind: hand_calculation
+  source: Punch 40.1875 mm, die 40.4275 mm; the tools together have 0.18 mm of tolerance for 0.16 mm of room.
+  inputs:
+    nominal: 40 mm
+    thickness: 2 mm
+    least_clearance: 0.06
+    operation: hole
+    upper_deviation: 0.25 mm
+    lower_deviation: 0 mm
+    wear_share: 0.75
+    greatest_clearance: 0.1
+    punch_tolerance: 0.09 mm
+    die_tolerance: 0.09 mm
+  expect:
+    warnings:
+    - tools_too_coarse
+    results:
+      punch_size:
+        value: 40.1875
+        unit: mm
+        rel_tol: 1.0e-06
+      die_size:
+        value: 40.4275
+        unit: mm
+        rel_tol: 1.0e-06
+      tolerance_use:
+        value: 1.125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5005-B1
+  title: No clearance and no reserve
+  kind: boundary
+  source: Die and punch have the largest size of the blank.
+  inputs:
+    nominal: 40 mm
+    thickness: 2 mm
+    least_clearance: 0
+    operation: blank
+    upper_deviation: 0 mm
+    lower_deviation: -0.25 mm
+    wear_share: 0
+  expect:
+    no_warnings: true
+    results:
+      die_size:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      punch_size:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5005-R1
+  title: Deviations swapped
+  kind: reject
+  source: The upper one is the smaller.
+  inputs:
+    nominal: 40 mm
+    thickness: 2 mm
+    least_clearance: 0.06
+    operation: blank
+    upper_deviation: -0.25 mm
+    lower_deviation: 0 mm
+  expect_error: out_of_scope
+- id: Y-5005-R2
+  title: Tool tolerances without the largest clearance
+  kind: reject
+  source: There is nothing to compare them with.
+  inputs:
+    nominal: 40 mm
+    thickness: 2 mm
+    least_clearance: 0.06
+    operation: blank
+    upper_deviation: 0 mm
+    lower_deviation: -0.25 mm
+    die_tolerance: 0.02 mm
+  expect_error: missing_input

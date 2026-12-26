@@ -1,0 +1,16 @@
+---
+/** Voltage and current of a spark erosion generator. Slots: U (gap voltage), I (current), ton (on time), toff (off time), tc (cycle time). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 296" role="img" aria-label="Voltage and current over time. In each on time a spark passes. In the off time the gap is flushed.">
+  <Defs />
+  <path d="M60 20 V126 H440 M60 150 V250 H440" fill="none" stroke="#3a4a52" stroke-width="1.5" />
+  <path d="M60 126 H80 V46 H96 V84 H180 V126 H260 V46 H276 V84 H360 V126 H430" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M96 250 V188 H180 V250 Z M276 250 V188 H360 V250 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M60 84 H96 M60 188 H96 M80 126 V274 M180 126 V274 M260 126 V274" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="82" y1="264" x2="178" y2="264" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="182" y1="264" x2="258" y2="264" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="82" y1="138" x2="258" y2="138" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.U} x={52} y={88} anchor="end" /><Sym s={l.I} x={52} y={192} anchor="end" /><Sym s={l.ton} x={130} y={284} anchor="middle" /><Sym s={l.toff} x={220} y={284} anchor="middle" /><Sym s={l.tc} x={222} y={154} anchor="middle" /></g>
+  <g class="note"><text x="446" y="122" text-anchor="end">time</text><text x="446" y="246" text-anchor="end">time</text><text x="138" y="224" text-anchor="middle">energy</text></g>
+</svg>

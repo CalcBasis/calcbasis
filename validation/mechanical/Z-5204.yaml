@@ -1,0 +1,137 @@
+calculation: mechanical/Z-5204
+cases:
+- id: Z-5204-P1
+  title: Worked example of the guide
+  kind: published
+  source: 'Forbo Siegling, Prolink recommendations for machine design, ref. no. 206-2, page 15: 30 m and 1 m of
+    polypropylene from 20 to 90 °C grow by 315 mm and 10.5 mm'
+  inputs:
+    belt_length: 30 m
+    belt_width: 1000 mm
+    start_temperature: 20 degC
+    operating_temperature: 90 degC
+    material: PP
+  expect:
+    no_warnings: true
+    results:
+      length_change:
+        value: 315.0
+        unit: mm
+        rel_tol: 1.0e-06
+      width_change:
+        value: 10.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5204-V1
+  title: The same belt with a free span of 1.5 m
+  kind: cross_check
+  source: The catenary is solved by trial for the sag of 50 mm and again for the longer belt.
+  inputs:
+    belt_length: 30 m
+    belt_width: 1000 mm
+    start_temperature: 20 degC
+    operating_temperature: 90 degC
+    material: PP
+    sag_span: 1.5 m
+    start_sag: 50 mm
+    belt_line_mass: 8 kg/m
+  expect:
+    no_warnings: true
+    results:
+      length_change:
+        value: 315.0
+        unit: mm
+        rel_tol: 1.0e-06
+      new_sag:
+        value: 454.282665
+        unit: mm
+        rel_tol: 1.0e-06
+      start_tension:
+        value: 445.874144
+        unit: N
+        rel_tol: 1.0e-06
+      back_tension:
+        value: 89.2807403
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5204-V2
+  title: Acetal belt that shrinks by 72 mm in a freezer
+  kind: cross_check
+  source: 10 m · 0.12 mm/(m·K) · 60 K; the rest of the sag from the catenary.
+  inputs:
+    belt_length: 10 m
+    belt_width: 600 mm
+    start_temperature: 20 degC
+    operating_temperature: -40 degC
+    material: POM
+    sag_span: 2 m
+    start_sag: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      length_change:
+        value: -72.0
+        unit: mm
+        rel_tol: 1.0e-06
+      width_change:
+        value: -4.32
+        unit: mm
+        rel_tol: 1.0e-06
+      new_sag:
+        value: 181.670163
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5204-B1
+  title: No change in temperature
+  kind: boundary
+  source: The sag stays as it is.
+  inputs:
+    belt_length: 30 m
+    belt_width: 1000 mm
+    start_temperature: 20 degC
+    operating_temperature: 20 degC
+    material: PP
+    sag_span: 2 m
+    start_sag: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      length_change:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      new_sag:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5204-B2
+  title: Belt that gets tight
+  kind: boundary
+  source: A tight belt cannot shrink.
+  inputs:
+    belt_length: 30 m
+    belt_width: 1000 mm
+    start_temperature: 20 degC
+    operating_temperature: 0 degC
+    material: PP
+    sag_span: 2 m
+    start_sag: 0 mm
+  expect:
+    warnings:
+    - no_slack
+    results:
+      length_change:
+        value: -90.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5204-R1
+  title: Other material without a coefficient
+  kind: reject
+  source: The coefficient is missing.
+  inputs:
+    belt_length: 30 m
+    belt_width: 1000 mm
+    start_temperature: 20 degC
+    operating_temperature: 90 degC
+    material: other
+  expect_error: missing_input

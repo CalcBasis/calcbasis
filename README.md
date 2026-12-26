@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,144** in total: 4,469 open source, 675 closed source in the hosted service |
-| **Verification cases** | **31,163**: 2,163 from published literature, 12,037 hand calculations, 2,267 cross-checks, 6,533 boundary and 8,163 reject cases |
+| **Calculations** | **5,277** in total: 4,602 open source, 675 closed source in the hosted service |
+| **Verification cases** | **31,859**: 2,231 from published literature, 12,202 hand calculations, 2,406 cross-checks, 6,678 boundary and 8,342 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -873,7 +873,7 @@ Timber follows.
 </details>
 
 <details>
-<summary><b>🛠️ Machining and manufacturing</b> · 25 open, more being added</summary>
+<summary><b>🛠️ Machining and manufacturing</b> · 114 open, more being added</summary>
 
 <br>
 
@@ -881,33 +881,71 @@ Timber follows.
 | --- | ---: |
 | [Cutting speed, force and power](https://calcbasis.com/calculations/mechanical/cutting-basics/) | 10 |
 | [Tool life and cutting economics](https://calcbasis.com/calculations/mechanical/tool-life/) | 5 |
-| [Turning and boring](https://calcbasis.com/calculations/mechanical/turning-boring/) | 6 |
-| [Milling](https://calcbasis.com/calculations/mechanical/milling/) | 4 |
+| [Turning and boring](https://calcbasis.com/calculations/mechanical/turning-boring/) | 7 |
+| [Milling](https://calcbasis.com/calculations/mechanical/milling/) | 7 |
+| [Drilling, tapping and threading](https://calcbasis.com/calculations/mechanical/drilling-threading/) | 9 |
+| [Gear cutting, broaching and sawing](https://calcbasis.com/calculations/mechanical/gear-cutting-sawing/) | 4 |
+| [Grinding](https://calcbasis.com/calculations/mechanical/grinding/) | 6 |
+| [Spark, electrochemical, jet and laser cutting](https://calcbasis.com/calculations/mechanical/nontraditional-machining/) | 6 |
+| [Machine tools, locating and clamping](https://calcbasis.com/calculations/mechanical/machine-tools-fixtures/) | 12 |
+| [Blanking, punching and shearing](https://calcbasis.com/calculations/mechanical/blanking-punching/) | 9 |
+| [Sheet metal bending](https://calcbasis.com/calculations/mechanical/sheet-bending/) | 6 |
+| [Deep drawing and hole flanging](https://calcbasis.com/calculations/mechanical/deep-drawing/) | 7 |
+| [Sheet metal strain and forming limits](https://calcbasis.com/calculations/mechanical/sheet-strain-limits/) | 4 |
+| [Plate rolling and tube bending](https://calcbasis.com/calculations/mechanical/plate-rolling-tube-bending/) | 5 |
+| [Forging and upsetting](https://calcbasis.com/calculations/mechanical/forging/) | 7 |
+| [Rolling, extrusion and wire drawing](https://calcbasis.com/calculations/mechanical/rolling-extrusion-drawing/) | 6 |
+| [Powder metallurgy](https://calcbasis.com/calculations/mechanical/powder-metallurgy/) | 4 |
 
 Spindle speed, feed and removal rate, torque and power against the limits of a spindle. Chip ratio and shear angle,
 Merchant's circle, cutting force from shear strength or hardness and from the specific cutting force. Cutting
 temperature, Taylor tool life from tests, the cheapest and the fastest cutting speed, tool cost per piece. Turning:
 three forces, time with several passes, facing at constant surface speed, bending of the work, the tool holder and the
-boring bar. Milling: chip thinning, power and torque, ball nose cutters and scallop height.
+boring bar, tapers. Milling: chip thinning, power and torque, time, ball nose cutters, scallop height, deflection of end
+mills. Drilling torque, thrust and time, tap drills, thread infeed, measurement over wires. Broaching, sawing, hobbing
+and dividing heads. Grinding: chip thickness, time, power, bursting speed. Spark erosion, electrochemical machining,
+water jets, laser cutting and profile cutting. Tool tip stiffness, chatter limit, feed axis torque, locating errors,
+clamping force of chucks and fixtures. Blanking and shearing force, clearance, strip layout, punch strength. Press brake
+force, K-factor, flat length, springback, minimum bend radius. Blank size, force and number of draws in deep drawing,
+hole flanging, forming limits, three-roll plate bending, tube bending. Upsetting and die forging force, hammer blows, flat
+rolling, extrusion, wire drawing. Powder compaction, sintering shrinkage, porosity.
 
 </details>
 
 <details>
-<summary><b>⛏️ Conveyors</b> · 13 open, more being added</summary>
+<summary><b>⛏️ Conveyors</b> · 86 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Bulk flow and conveyor capacity planning](https://calcbasis.com/calculations/mechanical/bulk-handling-basics/) | 2 |
+| [Bulk flow and conveyor capacity planning](https://calcbasis.com/calculations/mechanical/bulk-handling-basics/) | 3 |
 | [Belt conveyor capacity, resistance and power](https://calcbasis.com/calculations/mechanical/belt-conveyor-power/) | 9 |
 | [Belt conveyor tensions](https://calcbasis.com/calculations/mechanical/belt-conveyor-tension/) | 1 |
-| [Belt conveyor parts and transfer points](https://calcbasis.com/calculations/mechanical/belt-conveyor-parts/) | 1 |
+| [Belt conveyor starting, stopping and vertical curves](https://calcbasis.com/calculations/mechanical/belt-conveyor-motion/) | 9 |
+| [Belt conveyor parts and transfer points](https://calcbasis.com/calculations/mechanical/belt-conveyor-parts/) | 10 |
+| [Screw conveyors](https://calcbasis.com/calculations/mechanical/screw-conveyors/) | 5 |
+| [Flight conveyors, apron conveyors and bucket elevators](https://calcbasis.com/calculations/mechanical/chain-conveyors-elevators/) | 8 |
+| [Roller conveyors](https://calcbasis.com/calculations/mechanical/roller-conveyors/) | 7 |
+| [Modular belts and flat top chains](https://calcbasis.com/calculations/mechanical/modular-belts-chains/) | 5 |
+| [Flow and handling of unit loads](https://calcbasis.com/calculations/mechanical/unit-load-flow/) | 9 |
+| [Chutes and stockpiles](https://calcbasis.com/calculations/mechanical/chutes-stockpiles/) | 6 |
+| [Vibrating conveyors and feeders](https://calcbasis.com/calculations/mechanical/vibrating-conveyors-feeders/) | 8 |
+| [Pneumatic conveying](https://calcbasis.com/calculations/mechanical/pneumatic-conveying/) | 6 |
 
 Flow, load per metre and transit time of bulk material, the design flow from the yearly tonnage. Belt conveyors: cross
 section and capacity of flat and troughed belts, belt width for a flow and lump size, highest belt speed, resistance and
 drive force after the method of ISO 5048, loading point, pulleys, tilted idlers, skirts and cleaners, motor power uphill
-and downhill, belt tensions against slip and sag, belt strength, and the discharge trajectory.
+and downhill, belt tensions against slip and sag, belt strength, and the discharge trajectory. Moving masses, starting and
+coasting times, brakes and holdbacks, grip of the material, vertical curves, transitions, idler loads and take-up weights.
+Screw conveyors: capacity, flight blanks, sag and thermal growth. Flight and apron conveyors: capacity, lump size, chain
+pull. Bucket elevators: capacity, tension, power, holdback and discharge.
+Roller conveyors and unit loads: roller spacing and bending, gravity slopes, bends, throughput, gaps, merging, sorting,
+accumulation, transfers and stops.
+Chutes, stockpiles and feeders: sliding speed in a chute, corner lines, blocking, size and live capacity of piles, vibrating
+conveyors, rotary valves, belt feeders and the load of a hopper on them. Pneumatic conveying: air flow, saltation speed,
+pressure drop, stepped pipes and blow tanks. Modular plastic belts and flat top chains: pull, strength, shafts, sag and
+curves. Belt parts: idler speed, impact of lumps, pulley face and pressure, splices, belt rolls and belt length.
 
 </details>
 
@@ -1043,7 +1081,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,469 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,602 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

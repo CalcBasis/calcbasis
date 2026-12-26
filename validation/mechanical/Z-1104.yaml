@@ -1,0 +1,89 @@
+calculation: mechanical/Z-1104
+cases:
+- id: Z-1104-V1
+  title: 500 t/h up 30 m over 200 m
+  kind: hand_calculation
+  source: Work in one hour in joules, divided by 3.6 MJ per kWh.
+  inputs:
+    flow: 500 t/h
+    lift: 30 m
+    distance: 200 m
+    friction: 0.03
+    measured_power: 60 kW
+  expect:
+    no_warnings: true
+    results:
+      lifting_power:
+        value: 40.8610417
+        unit: kW
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 8.17220833
+        unit: kW
+        rel_tol: 1.0e-06
+      least_power:
+        value: 49.03325
+        unit: kW
+        rel_tol: 1.0e-06
+      energy_per_tonne:
+        value: 0.0980665
+        unit: kWh/t
+        rel_tol: 1.0e-06
+      energy_per_tonne_km:
+        value: 0.4903325
+        unit: kWh/(t*km)
+        rel_tol: 1.0e-06
+      overall_efficiency:
+        value: 0.817220833
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-1104-V2
+  title: Lift only
+  kind: hand_calculation
+  source: One tonne raised by 367.098 m takes 1 kWh.
+  inputs:
+    flow: 1 t/h
+    lift: 367.0978 m
+  expect:
+    no_warnings: true
+    results:
+      least_power:
+        value: 1.0
+        unit: kW
+        rel_tol: 1.0e-06
+      energy_per_tonne:
+        value: 1.0
+        unit: kWh/t
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-06
+- id: Z-1104-B1
+  title: Friction and fall cancel
+  kind: boundary
+  source: A slope of 2 % down with a friction factor of 0.02 needs no power.
+  inputs:
+    flow: 800 t/h
+    lift: -20 m
+    distance: 1000 m
+    friction: 0.02
+  expect:
+    no_warnings: true
+    results:
+      least_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-06
+      energy_per_tonne:
+        value: 0.0
+        unit: kWh/t
+        abs_tol: 1.0e-06
+- id: Z-1104-R1
+  title: No flow
+  kind: reject
+  source: Nothing is moved.
+  inputs:
+    flow: 0 t/h
+    lift: 10 m
+  expect_error: out_of_scope

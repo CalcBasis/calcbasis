@@ -1,0 +1,131 @@
+calculation: mechanical/Y-5002
+cases:
+- id: Y-5002-V1
+  title: Spring stripper, blanks pushed down
+  kind: hand_calculation
+  source: 'n = 6/2 = 3: 8 kN and 3·0.055·200 = 33 kN.'
+  inputs:
+    blanking_force: 200 kN
+    stripping_factor: 0.04
+    die_build: spring_stripper_push_down
+    pushing_factor: 0.055
+    die_land: 6 mm
+    thickness: 2 mm
+    press_capacity: 250 kN
+  expect:
+    no_warnings: true
+    results:
+      blanks_in_die:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stripping_force:
+        value: 8.0
+        unit: kN
+        rel_tol: 1.0e-06
+      pushing_force:
+        value: 33.0
+        unit: kN
+        rel_tol: 1.0e-06
+      total_force:
+        value: 241.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_use:
+        value: 0.964
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5002-V2
+  title: Fixed stripper
+  kind: hand_calculation
+  source: The stripping force is not part of the total; 7 mm of land hold a fourth blank.
+  inputs:
+    blanking_force: 200 kN
+    stripping_factor: 0.04
+    die_build: fixed_stripper_push_down
+    pushing_factor: 0.055
+    die_land: 7 mm
+    thickness: 2 mm
+    press_capacity: 240 kN
+  expect:
+    warnings:
+    - press_too_small
+    results:
+      blanks_in_die:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_force:
+        value: 244.0
+        unit: kN
+        rel_tol: 1.0e-06
+      stripping_force:
+        value: 8.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5002-V3
+  title: Ejector upwards
+  kind: hand_calculation
+  source: 200 + 8 + 12 kN.
+  inputs:
+    blanking_force: 200 kN
+    stripping_factor: 0.04
+    die_build: spring_stripper_eject_up
+    ejecting_factor: 0.06
+  expect:
+    no_warnings: true
+    results:
+      ejecting_force:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+      total_force:
+        value: 220.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5002-B1
+  title: Land as high as the sheet
+  kind: boundary
+  source: One blank in the die and no stripping force.
+  inputs:
+    blanking_force: 200 kN
+    stripping_factor: 0
+    die_build: fixed_stripper_push_down
+    pushing_factor: 0.05
+    die_land: 2 mm
+    thickness: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      blanks_in_die:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_force:
+        value: 210.0
+        unit: kN
+        rel_tol: 1.0e-06
+      stripping_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: Y-5002-R1
+  title: Ejector without its factor
+  kind: reject
+  source: The ejecting factor is missing.
+  inputs:
+    blanking_force: 200 kN
+    stripping_factor: 0.04
+    die_build: spring_stripper_eject_up
+  expect_error: missing_input
+- id: Y-5002-R2
+  title: Pushing factor with an ejector
+  kind: reject
+  source: The blanks do not go down.
+  inputs:
+    blanking_force: 200 kN
+    stripping_factor: 0.04
+    die_build: spring_stripper_eject_up
+    ejecting_factor: 0.06
+    pushing_factor: 0.05
+  expect_error: invalid_value

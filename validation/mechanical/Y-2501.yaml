@@ -1,0 +1,191 @@
+calculation: mechanical/Y-2501
+cases:
+- id: Y-2501-V1
+  title: Transmission gear in two cuts
+  kind: published
+  source: 'Endoy, example 1: approach 1.108 and 0.562 in, overrun 0.061 in, 190 and 240 rpm (rounded), second travel
+    3.313 in, 10.495 min for two gears. The source left the clearance out of the first travel.'
+  inputs:
+    teeth: 61
+    outside_diameter: 8.9875 in
+    tooth_depth: 0.323 in
+    addendum: 0.137 in
+    face_width: 1.215 in
+    gears: 2
+    spacer: 0.26 in
+    hob_diameter: 4.6 in
+    hob_lead_angle: 3.25 deg
+    clearance: 0.04 in
+    cutting_speed: 230 ft/min
+    feed: 0.177 in
+    finishing_depth: 0.06 in
+    finishing_speed: 290 ft/min
+    finishing_feed: 0.236 in
+  expect:
+    no_warnings: true
+    results:
+      approach:
+        value: 1.108
+        unit: in
+        rel_tol: 0.001
+      overrun:
+        value: 0.061
+        unit: in
+        rel_tol: 0.01
+      hob_speed:
+        value: 190.0
+        unit: rpm
+        rel_tol: 0.006
+      finishing_hob_speed:
+        value: 240.0
+        unit: rpm
+        rel_tol: 0.005
+      finishing_travel:
+        value: 3.313
+        unit: in
+        rel_tol: 0.001
+      cycle_time:
+        value: 10.495
+        unit: min
+        rel_tol: 0.01
+      time_per_gear:
+        value: 5.247
+        unit: min
+        rel_tol: 0.01
+- id: Y-2501-V2
+  title: Helical gear, one cut
+  kind: hand_calculation
+  source: 'β = 20°, hob 3° of the same hand: swivel 17°.'
+  inputs:
+    teeth: 23
+    outside_diameter: 100 mm
+    tooth_depth: 9 mm
+    addendum: 4 mm
+    helix_angle: 20 deg
+    face_width: 30 mm
+    hob_diameter: 80 mm
+    hob_lead_angle: 3 deg
+    clearance: 2 mm
+    cutting_speed: 100 m/min
+    feed: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      approach:
+        value: 31.0323612
+        unit: mm
+        rel_tol: 1.0e-06
+      overrun:
+        value: 5.15732264
+        unit: mm
+        rel_tol: 1.0e-06
+      travel:
+        value: 66.1896838
+        unit: mm
+        rel_tol: 1.0e-06
+      gear_speed:
+        value: 17.2994503
+        unit: rpm
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 1.91305742
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-2501-V3
+  title: Two-start hob and an even number of teeth
+  kind: cross_check
+  source: The approach is where the circle of the hob meets the surface of the blank. 40 teeth can be divided by
+    2.
+  inputs:
+    teeth: 40
+    starts: 2
+    outside_diameter: 100 mm
+    tooth_depth: 9 mm
+    addendum: 4 mm
+    face_width: 30 mm
+    hob_diameter: 80 mm
+    hob_lead_angle: 5 deg
+    hands: opposite
+    clearance: 0 mm
+    cutting_speed: 100 m/min
+    feed: 2 mm
+  expect:
+    warnings:
+    - common_factor
+    results:
+      approach:
+        value: 25.2784493
+        unit: mm
+        rel_tol: 1.0e-06
+      overrun:
+        value: 0.96149251
+        unit: mm
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 1.4134639
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-2501-B1
+  title: Hob lead equal to the helix
+  kind: boundary
+  source: With the same hand the swivel and the overrun vanish.
+  inputs:
+    teeth: 23
+    outside_diameter: 100 mm
+    tooth_depth: 9 mm
+    addendum: 4 mm
+    helix_angle: 5 deg
+    face_width: 30 mm
+    hob_diameter: 80 mm
+    hob_lead_angle: 5 deg
+    clearance: 0 mm
+    cutting_speed: 100 m/min
+    feed: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      overrun:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-2501-R1
+  title: Second cut not complete
+  kind: reject
+  source: Its feed is missing.
+  inputs:
+    teeth: 61
+    outside_diameter: 8.9875 in
+    tooth_depth: 0.323 in
+    addendum: 0.137 in
+    face_width: 1.215 in
+    gears: 2
+    spacer: 0.26 in
+    hob_diameter: 4.6 in
+    hob_lead_angle: 3.25 deg
+    clearance: 0.04 in
+    cutting_speed: 230 ft/min
+    feed: 0.177 in
+    finishing_depth: 0.06 in
+    finishing_speed: 290 ft/min
+  expect_error: missing_input
+- id: Y-2501-R2
+  title: Second cut as deep as the teeth
+  kind: reject
+  source: Nothing is left for the first cut.
+  inputs:
+    teeth: 61
+    outside_diameter: 8.9875 in
+    tooth_depth: 0.323 in
+    addendum: 0.137 in
+    face_width: 1.215 in
+    gears: 2
+    spacer: 0.26 in
+    hob_diameter: 4.6 in
+    hob_lead_angle: 3.25 deg
+    clearance: 0.04 in
+    cutting_speed: 230 ft/min
+    feed: 0.177 in
+    finishing_depth: 0.33 in
+    finishing_speed: 290 ft/min
+    finishing_feed: 0.236 in
+  expect_error: out_of_scope
