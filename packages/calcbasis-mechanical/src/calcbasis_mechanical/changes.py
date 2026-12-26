@@ -7435,7 +7435,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/X-2109": [
-        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 670},
     ],
     "mechanical/X-2209": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -7447,7 +7447,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 635},
     ],
     "mechanical/X-2305": [
-        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 670},
     ],
     "mechanical/X-2307": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 635},
@@ -7456,7 +7456,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/X-3009": [
-        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 670},
     ],
     "mechanical/X-3301": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 635},
@@ -8488,7 +8488,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 667},
     ],
     "mechanical/X-4005": [
-        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 670},
     ],
     "mechanical/S-4104": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},

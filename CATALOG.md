@@ -382403,7 +382403,7 @@ Related: `mechanical/X-4002`, `mechanical/X-4009`, `mechanical/X-4011`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#670](https://github.com/CalcBasis/calcbasis/pull/670))
 
 ## mechanical/X-4009
 
