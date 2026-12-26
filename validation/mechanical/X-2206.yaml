@@ -1,0 +1,153 @@
+calculation: mechanical/X-2206
+cases:
+- id: X-2206-V1
+  title: 500 kW with losses and a heavy vessel
+  kind: hand_calculation
+  source: Heat for charge, vessel and vapour over 475 kW of useful heat.
+  inputs:
+    charge: 50 kmol
+    heat_capacity: 150 J/(mol*K)
+    start_temperature: 20 degC
+    boiling_temperature: 85 degC
+    vapor: 100 kmol
+    heat_of_vaporization: 32 kJ/mol
+    heating_duty: 500 kW
+    vessel_heat: 4000 kJ/K
+    loss_share: 0.05
+    idle_time: 2 h
+    distillate: 22 kmol
+  expect:
+    warnings:
+    - idle_column
+    results:
+      warming_heat:
+        value: 747.5
+        unit: MJ
+        rel_tol: 1.0e-06
+      vapor_heat:
+        value: 3200.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      total_heat:
+        value: 4155.26316
+        unit: MJ
+        rel_tol: 1.0e-06
+      duty:
+        value: 500.0
+        unit: kW
+        rel_tol: 1.0e-06
+      warming_time:
+        value: 0.437134503
+        unit: h
+        rel_tol: 1.0e-06
+      distilling_time:
+        value: 1.87134503
+        unit: h
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 4.30847953
+        unit: h
+        rel_tol: 1.0e-06
+      batches_per_day:
+        value: 5.57041059
+        unit: 1/day
+        rel_tol: 1.0e-06
+      daily_distillate:
+        value: 122.549033
+        unit: kmol/day
+        rel_tol: 1.0e-06
+      share_distilling:
+        value: 0.434340007
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2206-V2
+  title: Vapour rate set by the column
+  kind: hand_calculation
+  source: 20 kmol/h need 177.8 kW; 100 kmol take 5 h.
+  inputs:
+    charge: 50 kmol
+    heat_capacity: 150 J/(mol*K)
+    start_temperature: 20 degC
+    boiling_temperature: 85 degC
+    vapor: 100 kmol
+    heat_of_vaporization: 32 kJ/mol
+    vapor_rate: 20 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      duty:
+        value: 177.777778
+        unit: kW
+        rel_tol: 1.0e-06
+      distilling_time:
+        value: 5.0
+        unit: h
+        rel_tol: 1.0e-06
+      warming_time:
+        value: 0.76171875
+        unit: h
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 5.76171875
+        unit: h
+        rel_tol: 1.0e-06
+- id: X-2206-B1
+  title: Charge at its boiling point
+  kind: boundary
+  source: No warming; two batches a day with 7 h idle.
+  inputs:
+    charge: 50 kmol
+    heat_capacity: 150 J/(mol*K)
+    start_temperature: 85 degC
+    boiling_temperature: 85 degC
+    vapor: 100 kmol
+    heat_of_vaporization: 32 kJ/mol
+    vapor_rate: 20 kmol/h
+    idle_time: 7 h
+  expect:
+    warnings:
+    - idle_column
+    results:
+      warming_heat:
+        value: 0.0
+        unit: MJ
+        abs_tol: 1.0e-09
+      warming_time:
+        value: 0.0
+        unit: h
+        abs_tol: 1.0e-09
+      batches_per_day:
+        value: 2.0
+        unit: 1/day
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 12.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: X-2206-R1
+  title: Hotter than its boiling point
+  kind: reject
+  source: The temperatures were exchanged.
+  inputs:
+    charge: 50 kmol
+    heat_capacity: 150 J/(mol*K)
+    start_temperature: 95 degC
+    boiling_temperature: 85 degC
+    vapor: 100 kmol
+    heat_of_vaporization: 32 kJ/mol
+    vapor_rate: 20 kmol/h
+  expect_error: invalid_value
+- id: X-2206-R2
+  title: Duty and vapour rate
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    charge: 50 kmol
+    heat_capacity: 150 J/(mol*K)
+    start_temperature: 20 degC
+    boiling_temperature: 85 degC
+    vapor: 100 kmol
+    heat_of_vaporization: 32 kJ/mol
+    vapor_rate: 20 kmol/h
+    heating_duty: 200 kW
+  expect_error: invalid_value

@@ -1,5 +1,7 @@
 """Laws that the distillation and absorption calculations must keep, beyond the single verification cases."""
 
+import math
+
 import calcbasis_mechanical  # noqa: F401
 import pytest
 from calcbasis import api
@@ -202,3 +204,51 @@ def test_one_substance_in_a_mixture_keeps_its_density():
         for f, m in ((0.4, 92.14), (0.6, 78.11))
     ]
     assert _run("X-1101", basis="mass", components=parts)["density"] == pytest.approx(870)
+
+
+def test_two_equal_feeds_count_like_one():
+    base = {"relative_volatility": 2.5, "top_fraction": 0.95, "bottom_fraction": 0.05, "reflux_ratio": 1.8}
+    whole = _run("X-2004", **base, streams=[{"flow": "100 kmol/h", "fraction": 0.5}])
+    feed = {"fraction": 0.5, "flow": "50 kmol/h"}
+    cold = _run("X-2004", **base, streams=[{**feed, "quality": 1.001}, feed])
+    assert whole["minimum_reflux"] == pytest.approx((0.95 / 0.5 - 2.5 * 0.05 / 0.5) / 1.5)
+    assert cold["stages"] == pytest.approx(whole["stages"], rel=1e-3)
+
+
+def test_reflux_far_above_the_least_gives_the_stages_of_total_reflux():
+    column = _run(
+        "X-2004",
+        relative_volatility=2.5,
+        streams=[{"flow": "100 kmol/h", "fraction": 0.5}],
+        top_fraction=0.95,
+        bottom_fraction=0.05,
+        reflux_ratio=5000,
+    )
+    fewest = math.log((0.95 / 0.05) ** 2) / math.log(2.5)
+    assert fewest <= column["stages"] < fewest + 0.2
+
+
+def test_batch_still_from_a_table_agrees_with_a_constant_volatility():
+    table = [{"liquid": i / 25, "vapor": 2.4 * i / 25 / (1 + 1.4 * i / 25)} for i in range(26)]
+    data = _run("X-2202", equilibrium=table, initial_fraction=0.5, final_fraction=0.3)
+    formula = _run("X-2201", relative_volatility=2.4, initial_fraction=0.5, final_fraction=0.3)
+    for name in ("distilled", "average_distillate"):
+        assert data[name] == pytest.approx(formula[name], rel=2e-3)
+
+
+def test_warm_absorber_never_needs_less_solvent():
+    base = {"gas_in": 0.05, "removal": 0.95, "slope": 0.8, "excess": 1.4, "liquid_temperature": "20 degC"}
+    last = 0.0
+    for heat in (1, 10, 20, 35, 50):
+        out = _run("X-5301", **base, heat_of_absorption=f"{heat} kJ/mol", heat_capacity="75.4 J/(mol*K)")
+        assert out["minimum_ratio"] >= out["isothermal_minimum"]
+        assert out["minimum_ratio"] > last
+        last = out["minimum_ratio"]
+
+
+def test_direct_sequence_wins_when_the_lightest_dominates():
+    names = ("flow", "volatility")
+    many_light = [dict(zip(names, (f"{f} kmol/h", a), strict=True)) for f, a in ((80, 4), (10, 2), (10, 1))]
+    many_heavy = [dict(zip(names, (f"{f} kmol/h", a), strict=True)) for f, a in ((5, 4), (5, 2), (90, 1))]
+    assert _run("X-2110", components=many_light)["best_first_cut"] == 1
+    assert _run("X-2110", components=many_heavy)["best_first_cut"] == 2

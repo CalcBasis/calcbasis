@@ -51,6 +51,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'column-streams' | 'condenser-reflux' | 'column-orders' | 'batch-cycle' | 'pressure-profile' | 'absorber-lines' | 'bubble-shift' | 'loss-over-load' | 'stefan-tube' | 'cubic-isotherm' | 'equilibrium-curve' | 'towards-critical'
   | 'equilibrium-drum' | 'feed-lines' | 'column-flows' | 'batch-still' | 'short-path' | 'downcomer-gap' | 'tray-samples' | 'recycle-absorber' | 'vent-cooler' | 'lean-rich-profile' | 'quench-tower' | 'heat-pump-column'
   | 'vapor-curve' | 'azeotrope-lens' | 'boiling-lens' | 'gas-over-water' | 'live-steam-column' | 'pressure-swing' | 'solvent-swap' | 'steam-still' | 'sieve-pattern' | 'tray-plan' | 'nozzle-cones' | 'absorber-stripper' | 'two-films' | 'separation-work'
   | 'reactor-balance' | 'limiting-bars' | 'mole-change' | 'reactor-loop' | 'yield-chain' | 'arrhenius-hill' | 'arrhenius-plot' | 'decay-halves' | 'two-way-rates' | 'catalyst-hours' | 'batch-reactor' | 'semi-batch-dosing' | 'series-reaction' | 'stirred-flow' | 'stirred-row' | 'plug-flow-tube' | 'swelling-flow' | 'inverse-rate' | 'rate-table' | 'tube-bundle-reactor' | 'pressure-bed' | 'tracer-pulse' | 'tracer-step' | 'ideal-ages' | 'tank-model' | 'axial-spread' | 'taylor-tube'
@@ -12788,6 +12789,71 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'two-films', title: 'Reaction in film and bulk',
     labels: { re: 'E', ci: 'c_i', kl: 'k_L', N: 'N_A' },
     caption: 'A fast reaction uses the gas up inside the film. A slow one lets most of it through to the bulk.',
+  },
+  'mechanical/X-2004': {
+    figure: 'column-streams', title: 'Column with several streams',
+    labels: { n1: 'n_1', n2: 'n_2', n3: 'n_3', V1: 'V_1', R: 'R', Vb: 'V_b', W: 'W' },
+    caption: 'Every stream changes the flows below it. Number the streams from the top to the bottom.',
+  },
+  'mechanical/X-2007': {
+    figure: 'condenser-reflux', title: 'Top of the column',
+    labels: { V1: 'V_1', V2: 'V_2', Ri: 'R_i', tR: 't_R', R: 'R', D: 'D', Qc: 'Q_c' },
+    caption: 'The cold reflux condenses vapour on the top stage, so more liquid runs down than was pumped back.',
+  },
+  'mechanical/X-2110': {
+    figure: 'column-orders', title: 'Two orders for three substances',
+    labels: { Vd: 'V_d', Vh: 'V_h' },
+    caption: 'With each substance more, the number of orders grows: 2, 5, 14.',
+  },
+  'mechanical/X-2202': {
+    figure: 'batch-still', title: 'Still and its distillate',
+    labels: { W0: 'W_0', x0: 'x_0', xW: 'x_e', D: 'D', xD: 'x_D' },
+    caption: 'The light component boils off first, so the still gets poorer all the time.',
+  },
+  'mechanical/X-2206': {
+    figure: 'batch-cycle', title: 'Temperature over one batch',
+    labels: { t1: 'τ_1', t2: 'τ_2', ti: 'τ_i', tc: 'τ_c', T0: 't_0', Tb: 't_b', Q1: 'Q_1', Q2: 'Q_2' },
+    caption: 'Only the middle part makes distillate. A larger charge spreads the other times over more product.',
+  },
+  'mechanical/X-2309': {
+    figure: 'vapor-curve', title: 'Boiling point at three pressures',
+    labels: { p1: 'P_T', t1: 't_T', p2: 'P_B', t2: 't_B', p3: 'P_m', t3: 't_m' },
+    caption: 'Low on the curve a small pressure loss already means many degrees.',
+  },
+  'mechanical/X-3110': {
+    figure: 'pressure-profile', title: 'Pressure along the column',
+    labels: { P1: 'P_1', P2: 'P_2', dp: 'Δ p', p1: 'p_1', p2: 'p_2', p3: 'p_3' },
+    caption: 'Every section adds its loss. Drawn for a demister, trays and a packing.',
+  },
+  'mechanical/X-5001': {
+    figure: 'absorber-lines', title: 'Operating line and equilibrium',
+    labels: { y1: 'y_1', y2: 'y_2', x1: 'x_1', x2: 'x_2', lu: 'l_u', lm: 'l_m' },
+    caption: 'Drawn in mole ratios, in which the operating line is straight. The dashed line just touches the equilibrium.',
+  },
+  'mechanical/X-5003': {
+    figure: 'absorber-lines', title: 'Driving force in the tower',
+    labels: { y1: 'y_1', y2: 'y_2', x1: 'x_1', x2: 'x_2', lu: 'l_u', lm: 'l_m' },
+    caption: 'The closer the lines, the more transfer units a piece of the tower needs.',
+  },
+  'mechanical/X-5301': {
+    figure: 'absorber-lines', title: 'Equilibrium of a liquid that warms up',
+    labels: { y1: 'y_1', y2: 'y_2', x1: 'x_1', x2: 'x_2', lu: 'l_u', lm: 'l_m' },
+    caption: 'The liquid gets warmer to the right, and its equilibrium bends upwards. That asks for more solvent.',
+  },
+  'mechanical/X-7006': {
+    figure: 'column-flows', title: 'What enters and leaves',
+    labels: { F: 'F', D: 'D', B: 'W', QC: 'Q_C', QR: 'Q_R' },
+    caption: 'Heat enters with the feed and in the reboiler and leaves with the products and in the condenser.',
+  },
+  'mechanical/X-7205': {
+    figure: 'bubble-shift', title: 'Boiling curves at two pressures',
+    labels: { t: 't', tc: 't_c', x: 'x', P: 'P', P0: 'P_0', xa: 'x_a' },
+    caption: 'Drawn for a pressure above the reference. Read on the wrong curve, the tray seems poorer than it is.',
+  },
+  'mechanical/X-7303': {
+    figure: 'loss-over-load', title: 'Pressure loss over load',
+    labels: { F0: 'F_0', dp0: 'Δ p_0', F1: 'F_1', dp1: 'Δ p_1', dpe: 'Δ p_e' },
+    caption: 'A blocked column lies above the clean curve at every load. Near flooding the loss shoots up.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',

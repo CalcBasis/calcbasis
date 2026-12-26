@@ -1,0 +1,247 @@
+calculation: mechanical/X-2202
+cases:
+- id: X-2202-P1
+  title: Isopropanol and water, 70 % distilled
+  kind: published
+  source: 'NPTEL Mass Transfer Operation 1, module 5, lecture 2, example 5.1: x = 0.067 and an average distillate of 0.543.
+    The lecture reads the integral from a graph; straight lines between the points give 0.062 and 0.545.'
+  inputs:
+    equilibrium:
+    - liquid: 0.012
+      vapor: 0.22
+    - liquid: 0.084
+      vapor: 0.462
+    - liquid: 0.198
+      vapor: 0.524
+    - liquid: 0.35
+      vapor: 0.569
+    - liquid: 0.453
+      vapor: 0.593
+    - liquid: 0.679
+      vapor: 0.682
+    - liquid: 0.769
+      vapor: 0.742
+    initial_fraction: 0.4
+    distilled_share: 0.7
+  expect:
+    no_warnings: true
+    results:
+      final_still:
+        value: 0.067
+        unit: '1'
+        rel_tol: 0.08
+      average_distillate:
+        value: 0.543
+        unit: '1'
+        rel_tol: 0.005
+- id: X-2202-V1
+  title: The same mixture down to 10 %
+  kind: cross_check
+  source: Integrated with scipy between the points of the table.
+  inputs:
+    equilibrium:
+    - liquid: 0.012
+      vapor: 0.22
+    - liquid: 0.084
+      vapor: 0.462
+    - liquid: 0.198
+      vapor: 0.524
+    - liquid: 0.35
+      vapor: 0.569
+    - liquid: 0.453
+      vapor: 0.593
+    - liquid: 0.679
+      vapor: 0.682
+    - liquid: 0.769
+      vapor: 0.742
+    initial_fraction: 0.45
+    final_fraction: 0.1
+    charge: 20 kmol
+  expect:
+    no_warnings: true
+    results:
+      final_still:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-07
+      distilled:
+        value: 0.755600444
+        unit: '1'
+        rel_tol: 1.0e-07
+      average_distillate:
+        value: 0.563207774
+        unit: '1'
+        rel_tol: 1.0e-07
+      light_recovery:
+        value: 0.945688988
+        unit: '1'
+        rel_tol: 1.0e-07
+      integral:
+        value: 1.40895087
+        unit: '1'
+        rel_tol: 1.0e-07
+      distillate:
+        value: 15.1120089
+        unit: kmol
+        rel_tol: 1.0e-07
+      residue:
+        value: 4.88799111
+        unit: kmol
+        rel_tol: 1.0e-07
+- id: X-2202-V2
+  title: Table of a constant volatility
+  kind: cross_check
+  source: Integrated with scipy; mechanical/X-2201 gives 0.6100 and 0.6279 for the smooth curve.
+  inputs:
+    equilibrium:
+    - liquid: 0.0
+      vapor: 0.0
+    - liquid: 0.034483
+      vapor: 0.07894789560232311
+    - liquid: 0.068966
+      vapor: 0.15094435979530024
+    - liquid: 0.103448
+      vapor: 0.21686696472620495
+    - liquid: 0.137931
+      vapor: 0.2774565892612493
+    - liquid: 0.172414
+      vapor: 0.33333365555548045
+    - liquid: 0.206897
+      vapor: 0.3850273848262459
+    - liquid: 0.241379
+      vapor: 0.43298927463053766
+    - liquid: 0.275862
+      vapor: 0.4776118541620197
+    - liquid: 0.310345
+      vapor: 0.5192309703217117
+    - liquid: 0.344828
+      vapor: 0.558139986587168
+    - liquid: 0.37931
+      vapor: 0.5945942415387248
+    - liquid: 0.413793
+      vapor: 0.6288208611582449
+    - liquid: 0.448276
+      vapor: 0.6610170741166183
+    - liquid: 0.482759
+      vapor: 0.6913583488288361
+    - liquid: 0.517241
+      vapor: 0.7199996937599056
+    - liquid: 0.551724
+      vapor: 0.7470816066859338
+    - liquid: 0.586207
+      vapor: 0.7727273476239609
+    - liquid: 0.62069
+      vapor: 0.7970482074045221
+    - liquid: 0.655172
+      vapor: 0.8201436147196534
+    - liquid: 0.689655
+      vapor: 0.8421051560480017
+    - liquid: 0.724138
+      vapor: 0.8630137394445467
+    - liquid: 0.758621
+      vapor: 0.882943318978498
+    - liquid: 0.793103
+      vapor: 0.9019605427398999
+    - liquid: 0.827586
+      vapor: 0.9201276889628207
+    - liquid: 0.862069
+      vapor: 0.9375000169921871
+    - liquid: 0.896552
+      vapor: 0.954128570546789
+    - liquid: 0.931034
+      vapor: 0.970059661873793
+    - liquid: 0.965517
+      vapor: 0.9853371386554833
+    - liquid: 1.0
+      vapor: 1.0
+    initial_fraction: 0.5
+    final_fraction: 0.3
+  expect:
+    no_warnings: true
+    results:
+      final_still:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-07
+      distilled:
+        value: 0.610332172
+        unit: '1'
+        rel_tol: 1.0e-07
+      average_distillate:
+        value: 0.62769041
+        unit: '1'
+        rel_tol: 1.0e-07
+      light_recovery:
+        value: 0.766199303
+        unit: '1'
+        rel_tol: 1.0e-07
+      integral:
+        value: 0.942460626
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-2202-B1
+  title: Two points only
+  kind: boundary
+  source: A straight curve from (0, 0) to (1, 1) through one point; warned as coarse.
+  inputs:
+    equilibrium:
+    - liquid: 0.3
+      vapor: 0.6
+    - liquid: 1
+      vapor: 1
+    initial_fraction: 0.29
+    final_fraction: 0.1
+  expect:
+    warnings:
+    - few_points
+    results:
+      integral:
+        value: 1.06471074
+        unit: '1'
+        rel_tol: 1.0e-06
+      distilled:
+        value: 0.655172414
+        unit: '1'
+        rel_tol: 1.0e-06
+      average_distillate:
+        value: 0.39
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2202-R1
+  title: Across the azeotrope
+  kind: reject
+  source: Above 0.68 the vapour is poorer than the liquid.
+  inputs:
+    equilibrium:
+    - liquid: 0.012
+      vapor: 0.22
+    - liquid: 0.084
+      vapor: 0.462
+    - liquid: 0.198
+      vapor: 0.524
+    - liquid: 0.35
+      vapor: 0.569
+    - liquid: 0.453
+      vapor: 0.593
+    - liquid: 0.679
+      vapor: 0.682
+    - liquid: 0.769
+      vapor: 0.742
+    - liquid: 0.944
+      vapor: 0.916
+    initial_fraction: 0.9
+    final_fraction: 0.5
+  expect_error: out_of_scope
+- id: X-2202-R2
+  title: Unsorted table
+  kind: reject
+  source: Liquid fractions must rise.
+  inputs:
+    equilibrium:
+    - liquid: 0.5
+      vapor: 0.7
+    - liquid: 0.2
+      vapor: 0.4
+    initial_fraction: 0.4
+    final_fraction: 0.3
+  expect_error: invalid_value
