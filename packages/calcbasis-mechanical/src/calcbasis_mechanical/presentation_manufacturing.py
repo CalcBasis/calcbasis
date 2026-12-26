@@ -1490,10 +1490,10 @@ MANUFACTURING = {
             "where feeding deeper does not make up for the wear."
         ),
         "formulas_latex": [
-            r"\delta_k = \vartheta^k h",
-            r"i = \left\lceil \frac{\ln(\delta/h)}{\ln \vartheta} \right\rceil",
-            r"l_v = \vartheta h \frac{1 - \vartheta^i}{1 - \vartheta}",
-            r"t = \frac{A h (1 - \vartheta^i)}{Q}",
+            r"\delta_k = w^k h",
+            r"i = \left\lceil \frac{\ln(\delta/h)}{\ln w} \right\rceil",
+            r"l_v = w h \frac{1 - w^i}{1 - w}",
+            r"t = \frac{A h (1 - w^i)}{Q}",
         ],
     },
     "mechanical/Y-3205": {

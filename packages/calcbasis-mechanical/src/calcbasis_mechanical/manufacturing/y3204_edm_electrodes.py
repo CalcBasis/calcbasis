@@ -58,7 +58,7 @@ register(
                 "relative_wear",
                 "Length worn off the electrode over the depth it cuts.",
                 unit="percent",
-                symbol="ϑ",
+                symbol="w",
                 hard_min=0.0,
                 hard_min_exclusive=True,
                 hard_max=99.0,
@@ -99,10 +99,10 @@ register(
             Output("time", "Time to remove the metal.", "min", "t"),
         ),
         formulas=(
-            "δ_k = ϑ^k·h",
-            "i = ⌈ln(δ/h)/ln ϑ⌉",
-            "l_v = ϑ·h·(1 − ϑ^i)/(1 − ϑ)",
-            "t = A·h·(1 − ϑ^i)/Q",
+            "δ_k = w^k·h",
+            "i = ⌈ln(δ/h)/ln w⌉",
+            "l_v = w·h·(1 − w^i)/(1 − w)",
+            "t = A·h·(1 − w^i)/Q",
         ),
         assumptions=(
             "Each electrode is fed to the full depth, and the front wears evenly.",

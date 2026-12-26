@@ -354386,10 +354386,10 @@ When to use: Use this to plan roughing and finishing electrodes for a cavity wit
 
 **Formulas**
 
-- `δ_k = ϑ^k·h`
-- `i = ⌈ln(δ/h)/ln ϑ⌉`
-- `l_v = ϑ·h·(1 − ϑ^i)/(1 − ϑ)`
-- `t = A·h·(1 − ϑ^i)/Q`
+- `δ_k = w^k·h`
+- `i = ⌈ln(δ/h)/ln w⌉`
+- `l_v = w·h·(1 − w^i)/(1 − w)`
+- `t = A·h·(1 − w^i)/Q`
 
 **Assumptions**
 
