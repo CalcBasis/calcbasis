@@ -306,3 +306,48 @@ def test_sulfur_balance_of_the_limestone_scrubber():
     gas = out["removed"] + out["limestone"] + out["oxidation_air"] * 0.2314 + out["makeup_water"] - 20000
     solid = out["byproduct"] + out["carbon_dioxide"]
     assert gas == pytest.approx(solid, rel=1e-4)
+
+
+def test_saturated_gas_and_dew_point_are_inverse():
+    for t in (20, 45, 90):
+        wet = _run("X-6201", pressure="6000 kPa", temperature=f"{t} degC")["saturated_content"]
+        back = _run("X-6201", pressure="6000 kPa", water_content=f"{wet} mg/m**3")
+        assert back["dew_point"] == pytest.approx(t, abs=1e-6)
+
+
+def test_glycol_strength_and_dew_point_are_inverse():
+    base = {"temperature": "38 degC", "activity_coefficient": 0.55}
+    dew = _run("X-6203", **base, glycol_fraction=0.985)["real_dew_point"]
+    back = _run("X-6203", **base, wanted_dew_point=f"{dew} degC")
+    assert back["glycol_fraction_used"] == pytest.approx(0.985)
+
+
+def test_onda_gives_the_same_tower_in_both_calculations():
+    packing = {"packing_area": "157 1/m", "packing_material": "polyethylene", "packing_size": "50.8 mm"}
+    fluid = {
+        "gas_density": "1.2 kg/m**3",
+        "gas_viscosity": "0.018 mPa*s",
+        "liquid_density": "1000 kg/m**3",
+        "liquid_viscosity": "1 mPa*s",
+        "surface_tension": "72.8 mN/m",
+        "gas_diffusivity": "9e-6 m**2/s",
+        "liquid_diffusivity": "9e-10 m**2/s",
+        "column_diameter": "1000 mm",
+        "henry_constant": 0.3,
+    }
+    part = _run("X-4101", **packing, **fluid, gas_flow="1200 kg/h", liquid_flow="50000 kg/h")
+    contents = {"inlet_concentration": "1 mg/L", "outlet_concentration": "0.05 mg/L"}
+    tower = _run("X-6301", **packing, **fluid, **contents, air_flow="1000 m**3/h", water_flow="50 m**3/h")
+    assert tower["transfer_unit"] == pytest.approx(part["transfer_unit"])
+    ratio = _run("X-6303", **contents, henry_constant=0.3, air_flow="1000 m**3/h", water_flow="50 m**3/h")
+    assert tower["transfer_units"] == pytest.approx(ratio["transfer_units"])
+
+
+def test_least_vapor_agrees_with_the_least_reflux_of_the_pinch():
+    top = 0.95
+    feed, share = 0.4, 0.9  # recovery of the light component
+    heavy = share * feed * (1 - top) / top / (1 - feed)
+    out = _run("X-7107", relative_volatility=2.2, feed_fraction=feed, light_recovery=share, heavy_recovery=heavy)
+    y = 2.2 * feed / (1 + 1.2 * feed)
+    assert out["distillate_fraction"] == pytest.approx(top)
+    assert out["minimum_reflux"] == pytest.approx((top - y) / (y - feed))
