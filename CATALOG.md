@@ -206799,7 +206799,7 @@ Related: `mechanical/L-1107`, `mechanical/L-1206`
 
 **History**
 
-- 2026-12-26 · 1.0.1 · change · Warns when a reported moment is larger with a permanent load factor of 1.0 than with the factor given, and says in the limitations that one factor acts on every span. ([#668](https://github.com/CalcBasis/calcbasis/pull/668))
+- 2026-12-26 · 1.0.1 · change · Warns when a reported moment is larger with a permanent load factor of 1.0 than with the factor given, and says in the limitations that one factor acts on every span. ([#669](https://github.com/CalcBasis/calcbasis/pull/669))
 - 2026-12-22 · 1.0.0 · added · First release. ([#483](https://github.com/CalcBasis/calcbasis/pull/483))
 
 ## mechanical/L-1219
