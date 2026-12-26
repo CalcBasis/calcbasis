@@ -1,0 +1,119 @@
+calculation: mechanical/J-1303
+cases:
+- id: J-1303-V1
+  title: Window axis of 3.6 m, storey of 3.3 m
+  kind: hand_calculation
+  source: w = 0.75·3.6 = 2.7 kN/m; M = 2.7·3.3²/12.
+  inputs:
+    wind_pressure: 0.75 kN/m**2
+    strip_width: 3.6 m
+    storey_height: 3.3 m
+    basic_pressure: 0.45 kN/m**2
+    total_height: 20 m
+    opening_share: 0.5
+    roof_weight: 4 kN/m**2
+  expect:
+    no_warnings: true
+    results:
+      line_load:
+        value: 2.7
+        unit: kN/m
+        rel_tol: 1.0e-06
+      moment:
+        value: 2.45025
+        unit: kN*m
+        rel_tol: 1.0e-06
+      may_leave_out:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      storey_limit:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      total_limit:
+        value: 24.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-1303-V2
+  title: Block wall
+  kind: hand_calculation
+  source: Storey of 3.0 m is above 2.8 m.
+  inputs:
+    wind_pressure: 0.8 kN/m**2
+    storey_height: 3 m
+    basic_pressure: 0.5 kN/m**2
+    total_height: 18 m
+    opening_share: 0.4
+    roof_weight: 3 kN/m**2
+    block_thickness: 190 mm
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 0.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      may_leave_out:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      total_limit:
+        value: 19.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-1303-B1
+  title: All limits met exactly
+  kind: boundary
+  source: w_0 = 0.7, 3.5 m, 18 m, 2/3 and 0.8 kN/m².
+  inputs:
+    wind_pressure: 1 kN/m**2
+    storey_height: 3.5 m
+    basic_pressure: 0.7 kN/m**2
+    total_height: 18 m
+    opening_share: 0.6666666666666666
+    roof_weight: 0.8 kN/m**2
+  expect:
+    no_warnings: true
+    results:
+      may_leave_out:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      storey_limit:
+        value: 3.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-1303-B2
+  title: Wind above the table
+  kind: boundary
+  source: At 0.75 kN/m² the wind always counts.
+  inputs:
+    wind_pressure: 1 kN/m**2
+    storey_height: 3 m
+    basic_pressure: 0.75 kN/m**2
+    total_height: 6 m
+    opening_share: 0.3
+    roof_weight: 4 kN/m**2
+  expect:
+    no_warnings: true
+    results:
+      may_leave_out:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      total_limit:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+- id: J-1303-R1
+  title: Half of the exemption
+  kind: reject
+  source: The roof weight is missing.
+  inputs:
+    wind_pressure: 1 kN/m**2
+    storey_height: 3 m
+    basic_pressure: 0.4 kN/m**2
+    total_height: 6 m
+    opening_share: 0.3
+  expect_error: missing_input

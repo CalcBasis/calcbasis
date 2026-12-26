@@ -1,0 +1,15 @@
+---
+/** Beam cast along a wall that spreads a point load. Slots: Nl (load), hb (height of the beam), bb (width), L0 (length of the pressure), f (strength). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="A low concrete beam on top of a wall. The pressure below it is highest under the load and falls to zero on both sides.">
+  <Defs />
+  <rect x="40" y="120" width="380" height="130" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M40 136 H420 M40 152 H420 M40 168 H420 M40 184 H420 M40 200 H420 M40 216 H420 M40 232 H420 M40 248 H420" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="40" y="90" width="380" height="30" fill="#e4e9eb" stroke="#14232b" stroke-width="2" />
+  <path d="M110 120 H350 L230 196 Z" fill="#e9b8a8" stroke="#b3402a" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="230" y1="20" x2="230" y2="88" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="110" y1="270" x2="350" y2="270" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M110 122 V276 M350 122 V276" stroke-width="1" /><line x1="434" y1="90" x2="434" y2="120" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Nl} x={238} y={40} /><Sym s={l.L0} x={230} y={290} anchor="middle" /><Sym s={l.hb} x={426} y={82} /></g>
+  <g class="note"><text x="230" y="146" text-anchor="middle">pressure</text></g>
+</svg>

@@ -1,0 +1,121 @@
+calculation: mechanical/J-1301
+cases:
+- id: J-1301-V1
+  title: Concrete floors, cross walls at 24 m
+  kind: hand_calculation
+  source: 'Below 32 m: rigid.'
+  inputs:
+    floor: concrete
+    wall_spacing: 24 m
+    cross_wall_thickness: 240 mm
+    cross_wall_length: 12 m
+    cross_wall_height: 18 m
+    opening_share: 0.2
+    storeys: several
+  expect:
+    no_warnings: true
+    results:
+      scheme:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rigid_limit:
+        value: 32.0
+        unit: m
+        rel_tol: 1.0e-06
+      elastic_limit:
+        value: 72.0
+        unit: m
+        rel_tol: 1.0e-06
+      wall_length_ratio:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1301-V2
+  title: Hall with a purlin roof at 30 m
+  kind: hand_calculation
+  source: 'Between 28 m (0.54) and 32 m (0.61): 0.575.'
+  inputs:
+    floor: purlin
+    wall_spacing: 30 m
+  expect:
+    no_warnings: true
+    results:
+      scheme:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      space_factor:
+        value: 0.575
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1301-V3
+  title: Tiled roof at 40 m, thin cross wall
+  kind: hand_calculation
+  source: 'Above 36 m: elastic.'
+  inputs:
+    floor: tiles
+    wall_spacing: 40 m
+    cross_wall_thickness: 120 mm
+  expect:
+    no_warnings: true
+    results:
+      scheme:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      elastic_limit:
+        value: 36.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-1301-B1
+  title: Exactly 32 m and 72 m belong to the semi-rigid scheme
+  kind: boundary
+  source: First column of Table 4.2.4.
+  inputs:
+    floor: concrete
+    wall_spacing: 32 m
+  expect:
+    no_warnings: true
+    results:
+      scheme:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      space_factor:
+        value: 0.33
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1301-B2
+  title: Upper end of the semi-rigid scheme
+  kind: boundary
+  source: Last column of Table 4.2.4.
+  inputs:
+    floor: concrete
+    wall_spacing: 72 m
+    cross_wall_length: 5 m
+    cross_wall_height: 6 m
+  expect:
+    warnings:
+    - cross_wall_weak
+    results:
+      scheme:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      space_factor:
+        value: 0.77
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_length_ratio:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1301-R1
+  title: No spacing
+  kind: reject
+  source: A spacing of zero has no meaning.
+  inputs:
+    floor: tiles
+    wall_spacing: 0 m
+  expect_error: out_of_scope
