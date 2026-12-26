@@ -7126,6 +7126,7 @@ FOUNDATIONS = {
             r"M_k = P_x\,h_r + M_0",
             r"p_{max},\ p_{min} = \frac{G_k}{b\,l} \pm \frac{6\,M_k}{l\,b^2} \text{ as long as } e = \frac{M_k}{G_k} \le \frac{b}{6}",
             r"p_{max} = \frac{2\,G_k}{3\,l\left(\frac{b}{2} - e\right)} \text{ if } e > \frac{b}{6}",
+            r"\eta = \max\left(\frac{p_k}{f},\ \frac{p_{max}}{1.2\,f}\right),\quad f = \alpha_f\,f_a",
         ],
     },
     "mechanical/C-8403": {

@@ -28,6 +28,11 @@ def _formula(v, ctx):
     given = (v["limit_instantaneous"], v["limit_net"], v["limit_final"])
     limits = [own or usual for own, usual in zip(given, _LIMITS[v["beam"]], strict=True)]
     use = max(w * n / span for w, n in zip((now, net, final), limits, strict=True))
+    if v["shear_modulus"] is None:
+        ctx.warn(
+            "no_shear_deflection",
+            "Without shear_modulus the deflection is that of bending alone. Shear adds a few percent, more for short and deep beams.",
+        )
     if use > 1.0 + 1e-9:
         ctx.warn("too_soft", "A deflection is above its limit.")
     return {
@@ -45,7 +50,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Instantaneous and final deflection of a timber beam (Eurocode 5)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Deflection of a timber beam or cantilever under uniform load at once and after creep, with shear deflection and precamber, against the limits.",
         keywords=(
             "deflection",

@@ -72,7 +72,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Crack width of a T- or I-beam with mixed bars (GB/T 50010)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Largest crack width of a rectangular, T-, inverted T- or I-shaped beam in bending with bars of several diameters under the quasi-permanent load, to GB/T 50010, 7.1.2 and 7.1.4.",
         keywords=(
             "crack width",
@@ -171,6 +171,7 @@ register(
             "ψ = 1.1 − 0.65·f_tk/(ρ_te·σ_sq), 0.2 ≤ ψ ≤ 1, ψ = 1 for repeated load",
             "ρ_te = A_s/A_te ≥ 0.01, A_te = 0.5·b·h + (b_f − b)·h_f",
             "d_eq = Σ n_i·d_i²/(ν·Σ n_i·d_i), ν = 1.0 ribbed, 0.7 plain, 0.8 epoxy",
+            "E_s = 200 000 MPa, 210 000 MPa for plain bars (HPB300)",
             "k_r = 0.85 for a crane beam, 0.7 with a mesh, the product for both, else 1; η = w_max/w_lim",
         ),
         assumptions=(

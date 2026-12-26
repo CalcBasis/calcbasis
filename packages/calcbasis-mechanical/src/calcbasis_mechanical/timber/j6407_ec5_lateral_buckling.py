@@ -56,7 +56,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Lateral buckling of a timber beam (Eurocode 5)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Critical bending stress and factor k_crit of a slender rectangular timber beam, with a compressive force if there is one.",
         keywords=(
             "lateral torsional buckling",
@@ -151,7 +151,7 @@ register(
             "general: σ_m,crit = π·√(E_0,05·I_z·G_0,05·I_tor)/(l_ef·W_y)",
             "k_crit = 1 (λ_rel,m ≤ 0.75), 1.56 - 0.75·λ_rel,m (≤ 1.4), 1/λ_rel,m² (above)",
             "l_ef = r·l + 2·h (load on the compression edge), - 0.5·h (tension edge); r from Table 6.1",
-            "with compression: (σ_m,d/(k_crit·f_m,y,d))² + U_c ≤ 1",
+            "with compression: U = max(σ_m,d/(k_crit·f_m,y,d), (σ_m,d/(k_crit·f_m,y,d))² + U_c) ≤ 1",
         ),
         assumptions=(
             "The supports hold the beam against tipping.",

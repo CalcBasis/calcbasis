@@ -17,6 +17,11 @@ def _formula(v, ctx):
         raise wrong(CALC_ID, "the openings are as wide as the wall.", "Check opening_width and wall_spacing.")
     if spacing is not None and spacing <= height:
         effective = 0.6 * spacing
+        if v["top"] == "free":
+            ctx.warn(
+                "free_top",
+                "The top is free, and H_0 = 0.6·S counts on cross walls or columns that hold both ends of the wall over its full height. Without them the wall is a cantilever with H_0 = 2·H: leave wall_spacing out.",
+            )
     elif v["top"] == "free":
         effective = 2.0 * height
     elif spacing is not None and spacing <= 2.0 * height:
@@ -47,7 +52,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Slenderness check of walls of aerated concrete blocks (JGJ/T 17)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Ratio of effective height to thickness of a wall of aerated concrete blocks against the permitted value, with the factors for walls that carry only themselves and for openings.",
         keywords=(
             "autoclaved aerated concrete",

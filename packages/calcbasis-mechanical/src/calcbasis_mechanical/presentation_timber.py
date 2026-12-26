@@ -1458,7 +1458,7 @@ TIMBER = {
             r"\text{general:} \quad \sigma_{m,crit} = \frac{\pi \sqrt{E_{0,05} I_z G_{0,05} I_{tor}}}{l_{ef} W_y}",
             r"k_{crit} = 1 \;(\lambda_{rel,m} \le 0.75), \quad 1.56 - 0.75\lambda_{rel,m} \;(\le 1.4), \quad \frac{1}{\lambda_{rel,m}^2} \text{ (above)}",
             r"l_{ef} = r l + 2h \text{ (load on the compression edge)}, \; -0.5h \text{ (tension edge)}; \quad r \text{ from Table 6.1}",
-            r"\text{with compression:} \quad \left(\frac{\sigma_{m,d}}{k_{crit} f_{m,y,d}}\right)^2 + U_c \le 1",
+            r"\text{with compression:} \quad u = \frac{\sigma_{m,d}}{k_{crit} f_{m,y,d}}, \quad U = \max(u,\, u^2 + U_c) \le 1",
         ],
     },
     "mechanical/J-6410": {
@@ -3910,7 +3910,7 @@ TIMBER = {
         ),
         "formulas_latex": [
             r"\frac{N_c}{A K_B K_{Zcp}} \le f_{c,90}",
-            r"A = b L_1, \text{ or } \frac{b (L_1 + L_2)}{2} \le 1.5 b L_1 \text{ for loads on both sides}",
+            r"A = b L_1 \text{ (one side, or both sides with nail plates)}, \quad \frac{b (L_1 + L_2)}{2} \le 1.5 b L_1 \text{ (both sides without plates)}",
             r"K_B \text{ from } 1.75 \text{ (12.5 mm) to } 1.00 \text{ (150 mm)}",
             r"K_{Zcp} = 1.00 \text{ for } b/h \le 1 \text{ to } 1.15 \text{ for } b/h \ge 2",
         ],

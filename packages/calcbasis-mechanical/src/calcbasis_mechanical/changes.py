@@ -1301,6 +1301,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/J-3302": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 641},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "With little depth in compression (mode 2) the utilization is not below the moment over moment_capacity.",
+            "reason": "The code takes moments about the compression bars there. With the axial force between the bars that gave a utilization of 0, or one that is too low to show the reserve.",
+            "effect_on_results": "utilization in mode 2 only, for walls that pass: it is higher (0 becomes 0.028 for the case without a moment). Whether a wall passes does not change, nor do the other values.",
+            "pr": 9999,
+            "reported_by": "AI agent via report_issue (#687)",
+        },
     ],
     "mechanical/J-3304": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 641},
@@ -1376,12 +1386,30 @@ CATALOG_CHANGES = {
     ],
     "mechanical/J-6407": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 641},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "maintenance",
+            "summary": "The formulas show that with a compressive force the larger of the bending check and Equation 6.35 counts.",
+            "reason": "A reader could take the result of the bending check for a missing axial term.",
+            "effect_on_results": "None.",
+            "pr": 9999,
+        },
     ],
     "mechanical/J-6410": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 641},
     ],
     "mechanical/J-6411": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 641},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "A warning when shear deflection is left out.",
+            "reason": "Without shear_modulus the deflections come out too small by the shear part. Only the text of the input said so.",
+            "effect_on_results": "A new warning without shear_modulus. No value changes.",
+            "pr": 9999,
+        },
     ],
     "mechanical/J-5001": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 641},
@@ -1952,6 +1980,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/J-3303": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 656},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "With little depth in compression (mode 2) the utilization is not below the moment over moment_capacity.",
+            "reason": "The code takes moments about the compression bars there. With the axial force between the bars that gave a utilization of 0, or one that is too low to show the reserve.",
+            "effect_on_results": "utilization in mode 2 only, for walls that pass: it is higher (0.81 becomes 0.94 for the first verification case). Whether a wall passes does not change, nor do the other values.",
+            "pr": 9999,
+            "reported_by": "AI agent via report_issue (#687)",
+        },
     ],
     "mechanical/J-3305": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 656},
@@ -1985,6 +2023,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/J-1406": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 656},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "A warning when a wall with a free top takes its effective height from the cross walls.",
+            "reason": "JGJ/T 17, 5.5.1 gives 0.6·S for S ≤ H without a word on the top, and its notes give 2·H for a wall that nothing holds sideways. Only the limitations said so.",
+            "effect_on_results": "A new warning for top: free with wall_spacing up to height. No value changes.",
+            "pr": 9999,
+        },
     ],
     "mechanical/J-1408": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 656},
@@ -2096,6 +2143,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/J-8103": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 656},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "maintenance",
+            "summary": "The formulas say which area counts with nail plates.",
+            "reason": "JGJ/T 265, 5.1.6 sends a bearing with nail plates back to Equation 5.1.4, so the area is b·L_1. The text only named loads on both sides.",
+            "effect_on_results": "None.",
+            "pr": 9999,
+        },
     ],
     "mechanical/J-8104": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 656},
@@ -6668,6 +6724,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-4002": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "A warning when the force is above the strength.",
+            "reason": "Only the utilization above 100 % showed it.",
+            "effect_on_results": "A new warning. No value changes.",
+            "pr": 9999,
+        },
     ],
     "mechanical/R-4003": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
@@ -9099,6 +9164,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-2401": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "maintenance",
+            "summary": "The formulas show the modulus of the bars.",
+            "reason": "Plain bars count with 210 000 MPa (GB/T 50010, Table 4.2.5) and the others with 200 000 MPa. The text did not say so.",
+            "effect_on_results": "None.",
+            "pr": 9999,
+        },
     ],
     "mechanical/R-2402": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
@@ -10879,6 +10953,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/C-6310": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "correction",
+            "summary": "critical_load adds the support of the soil in the right unit.",
+            "reason": "The part from the soil, E_s·l²/π², was left in N and added to a part in kN.",
+            "effect_on_results": "critical_load only, and only with a soil modulus above 0: the part from the soil was 1000 times too high (178 mm casing, 3 m, 5000 kPa: 4,563,552 kN instead of 8,658 kN). The allowable load, the reduction and the utilization do not use it and are unchanged.",
+            "erratum": "E-0029",
+            "pr": 9999,
+            "reported_by": "AI agent via report_issue (#684)",
+        },
     ],
     "mechanical/C-6311": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
@@ -11227,6 +11312,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/C-8402": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "maintenance",
+            "summary": "The formulas show how the utilization follows from both pressures.",
+            "reason": "A reader could take it for the mean pressure alone.",
+            "effect_on_results": "None.",
+            "pr": 9999,
+        },
     ],
     "mechanical/C-8403": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
