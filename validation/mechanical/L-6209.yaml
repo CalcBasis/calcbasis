@@ -1,0 +1,225 @@
+calculation: mechanical/L-6209
+cases:
+- id: L-6209-V1
+  title: Roof of a five-story building, precast, basic option
+  kind: hand_calculation
+  source: NEHRP 2015, 12.10.3, Γ_m1 = 1.4, Γ_m2 = 0.576, C_s2 = min(1.0, 1.0, 5) = 1.0; C_pn = √(0.7² + 0.576²).
+  inputs:
+    sds: 1.0
+    sd1: 0.6
+    weight: 5000 kN
+    stories: 5
+    height_ratio: 1.0
+    cs: 0.2
+    overstrength: 2.5
+    system: other
+    diaphragm: precast_basic
+  expect:
+    warnings: []
+    results:
+      diaphragm_force:
+        value: 4532.59308
+        unit: kN
+        rel_tol: 2.0e-06
+      collector_force:
+        value: 6798.88962
+        unit: kN
+        rel_tol: 2.0e-06
+      coefficient_top:
+        value: 0.906518615
+        unit: '1'
+        rel_tol: 2.0e-06
+      coefficient_base:
+        value: 0.4
+        unit: '1'
+        rel_tol: 2.0e-06
+      first_mode_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 2.0e-06
+      higher_mode_factor:
+        value: 0.576
+        unit: '1'
+        rel_tol: 2.0e-06
+      higher_mode_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6209-V2
+  title: Floor at 0.9 of the height, moment frame
+  kind: hand_calculation
+  source: NEHRP 2015, 12.10.3, Halfway between C_p0 and C_pn.
+  inputs:
+    stories: 8
+    height_ratio: 0.9
+    weight: 4000 kN
+    sds: 0.9
+    sd1: 0.5
+    cs: 0.08
+    overstrength: 3
+    system: moment_frame
+    diaphragm: cast_in_place_concrete
+    control: flexure
+  expect:
+    warnings: []
+    results:
+      acceleration_coefficient:
+        value: 0.447737371
+        unit: '1'
+        rel_tol: 2.0e-06
+      reduction_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      diaphragm_force:
+        value: 895.474742
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-6209-V3
+  title: Two stories, wood, light-frame walls
+  kind: hand_calculation
+  source: NEHRP 2015, 12.10.3, Linear from the base; no factor 1.5.
+  inputs:
+    sds: 1.0
+    sd1: 0.6
+    weight: 5000 kN
+    stories: 2
+    height_ratio: 0.5
+    cs: 0.15
+    overstrength: 2.5
+    system: other
+    diaphragm: wood_sheathed
+    light_frame_shear_walls: 'yes'
+  expect:
+    warnings:
+    - least_force
+    results:
+      acceleration_coefficient:
+        value: 0.442404943
+        unit: '1'
+        rel_tol: 2.0e-06
+      diaphragm_force:
+        value: 1000.0
+        unit: kN
+        rel_tol: 2.0e-06
+      collector_force:
+        value: 1000.0
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-6209-V4
+  title: 'Tall building: third limit of the higher modes'
+  kind: hand_calculation
+  source: 'NEHRP 2015, 12.10.3, (12.10-10a): 0.3/(0.03·29).'
+  inputs:
+    stories: 30
+    height_ratio: 1.0
+    weight: 1 MN
+    sds: 0.8
+    sd1: 0.3
+    cs: 0.05
+    overstrength: 2.5
+    system: dual_system
+    diaphragm: cast_in_place_concrete
+    importance: 1.25
+  expect:
+    warnings: []
+    results:
+      higher_mode_coefficient:
+        value: 0.431034483
+        unit: '1'
+        rel_tol: 2.0e-06
+      diaphragm_force:
+        value: 236.682448
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-6209-V5
+  title: Buckling-restrained braces, elastic precast option
+  kind: hand_calculation
+  source: NEHRP 2015, 12.10.3, z_s = 0.3, R_s = 0.7.
+  inputs:
+    sds: 1.0
+    sd1: 0.6
+    weight: 5000 kN
+    stories: 4
+    height_ratio: 1.0
+    cs: 0.125
+    overstrength: 2.5
+    system: buckling_restrained_brace
+    diaphragm: precast_elastic
+  expect:
+    warnings: []
+    results:
+      diaphragm_force:
+        value: 2648.93186
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-6209-B1
+  title: Level at exactly 0.8 of the height
+  kind: boundary
+  source: NEHRP 2015, 12.10.3, C_px = C_p0; 0.4/1.5.
+  inputs:
+    sds: 1.0
+    sd1: 0.6
+    weight: 5000 kN
+    stories: 3
+    height_ratio: 0.8
+    cs: 0.2
+    overstrength: 2.5
+    system: other
+    diaphragm: cast_in_place_concrete
+  expect:
+    warnings: []
+    results:
+      acceleration_coefficient:
+        value: 0.4
+        unit: '1'
+        rel_tol: 2.0e-06
+      diaphragm_force:
+        value: 1333.33333
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-6209-B2
+  title: One story
+  kind: boundary
+  source: 'NEHRP 2015, 12.10.3, Γ_m1 = 1, C_s2 = 0: C_pn = 2.5·0.2.'
+  inputs:
+    sds: 1.0
+    sd1: 0.6
+    weight: 5000 kN
+    stories: 1
+    height_ratio: 1.0
+    cs: 0.2
+    overstrength: 2.5
+    system: other
+    diaphragm: precast_reduced
+  expect:
+    warnings: []
+    results:
+      coefficient_top:
+        value: 0.5
+        unit: '1'
+        rel_tol: 2.0e-06
+      higher_mode_coefficient:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      diaphragm_force:
+        value: 1785.71429
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-6209-R1
+  title: Flexure-controlled wood diaphragm
+  kind: reject
+  source: 'NEHRP 2015, 12.10.3, Table 12.10-1: not applicable.'
+  inputs:
+    sds: 1.0
+    sd1: 0.6
+    weight: 5000 kN
+    stories: 2
+    height_ratio: 1.0
+    cs: 0.15
+    overstrength: 2.5
+    system: other
+    diaphragm: wood_sheathed
+    control: flexure
+  expect_error: conflicting_inputs
