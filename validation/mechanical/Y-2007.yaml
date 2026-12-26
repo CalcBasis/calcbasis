@@ -1,0 +1,117 @@
+calculation: mechanical/Y-2007
+cases:
+- id: Y-2007-V1
+  title: Steel bar of 25 mm, 5 diameters
+  kind: cross_check
+  source: The frequency solves 1 + cos x·cosh x = 0 of a clamped beam.
+  inputs:
+    diameter: 25 mm
+    overhang: 125 mm
+    elastic_modulus: 210 GPa
+    density: 7850 kg/m**3
+    cutting_force: 400 N
+    passive_force: 150 N
+  expect:
+    no_warnings: true
+    results:
+      stiffness:
+        value: 6185.01054
+        unit: N/mm
+        rel_tol: 1.0e-06
+      radial_deflection:
+        value: 0.0242521818
+        unit: mm
+        rel_tol: 1.0e-06
+      diameter_error:
+        value: 0.0485043636
+        unit: mm
+        rel_tol: 1.0e-06
+      tangential_deflection:
+        value: 0.0646724848
+        unit: mm
+        rel_tol: 1.0e-06
+      stress:
+        value: 34.811403
+        unit: MPa
+        rel_tol: 1.0e-06
+      overhang_ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_mass:
+        value: 0.481669967
+        unit: kg
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 1157.72575
+        unit: Hz
+        rel_tol: 0.0001
+- id: Y-2007-V2
+  title: Carbide bar with a head
+  kind: cross_check
+  source: 40 mm bar with a 10 mm bore and a head of 0.6 kg; characteristic equation of a beam with a mass at the
+    end, met within 1 %.
+  inputs:
+    diameter: 40 mm
+    bore: 10 mm
+    overhang: 280 mm
+    elastic_modulus: 600 GPa
+    density: 14500 kg/m**3
+    cutting_force: 500 N
+    passive_force: 200 N
+    head_mass: 0.6 kg
+  expect:
+    no_warnings: true
+    results:
+      natural_frequency:
+        value: 385.534019
+        unit: Hz
+        rel_tol: 0.01
+      radial_deflection:
+        value: 0.0194859465
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_mass:
+        value: 4.78307482
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Y-2007-B1
+  title: Short bar without load
+  kind: boundary
+  source: 'Two diameters: a warning; no force, no deflection.'
+  inputs:
+    diameter: 20 mm
+    overhang: 40 mm
+    elastic_modulus: 210 GPa
+    density: 7850 kg/m**3
+    cutting_force: 0 N
+    passive_force: 0 N
+  expect:
+    warnings:
+    - short_bar
+    results:
+      radial_deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      stiffness:
+        value: 77312.6317
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: Y-2007-R1
+  title: Bore larger than the bar
+  kind: reject
+  source: No bar is left.
+  inputs:
+    diameter: 20 mm
+    bore: 25 mm
+    overhang: 100 mm
+    elastic_modulus: 210 GPa
+    density: 7850 kg/m**3
+    cutting_force: 0 N
+    passive_force: 0 N
+  expect_error: out_of_scope

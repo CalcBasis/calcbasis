@@ -1,0 +1,85 @@
+calculation: mechanical/Y-1002
+cases:
+- id: Y-1002-V1
+  title: Face mill with 12 teeth
+  kind: published
+  source: 'ISCAR, Cutting forces and power in machining: 12 teeth, 0.25 mm per tooth and 153 rpm give 459 mm/min.'
+  inputs:
+    teeth: 12
+    spindle_speed: 153 rpm
+    feed_per_tooth: 0.25 mm/tooth
+  expect:
+    no_warnings: true
+    results:
+      feed_rate:
+        value: 459.0
+        unit: mm/min
+        rel_tol: 1.0e-06
+      feed_per_turn:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-1002-V2
+  title: Back from the feed rate
+  kind: hand_calculation
+  source: 600 mm/min over 3000 rpm is 0.2 mm per turn, over 4 teeth 0.05 mm; 150 mm take 15 s.
+  inputs:
+    teeth: 4
+    spindle_speed: 3000 rpm
+    feed_rate: 600 mm/min
+    path: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      feed_per_turn:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+      feed_per_tooth:
+        value: 0.05
+        unit: mm
+        rel_tol: 1.0e-06
+      time:
+        value: 15.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-1002-B1
+  title: One tooth
+  kind: boundary
+  source: Feed per tooth and per turn are the same.
+  inputs:
+    teeth: 1
+    spindle_speed: 1000 rpm
+    feed_per_turn: 0.006 in/rev
+  expect:
+    no_warnings: true
+    results:
+      feed_per_tooth:
+        value: 0.1524
+        unit: mm
+        rel_tol: 1.0e-06
+      feed_per_turn:
+        value: 0.1524
+        unit: mm
+        rel_tol: 1.0e-06
+      feed_rate:
+        value: 152.4
+        unit: mm/min
+        rel_tol: 1.0e-06
+- id: Y-1002-R1
+  title: Half a tooth
+  kind: reject
+  source: The number of teeth must be whole.
+  inputs:
+    teeth: 2.5
+    spindle_speed: 1000 rpm
+    feed_per_turn: 0.2 mm
+  expect_error: out_of_scope
+- id: Y-1002-R2
+  title: No feed
+  kind: reject
+  source: One feed is needed.
+  inputs:
+    teeth: 2
+    spindle_speed: 1000 rpm
+  expect_error: missing_input

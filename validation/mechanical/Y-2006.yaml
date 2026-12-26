@@ -1,0 +1,124 @@
+calculation: mechanical/Y-2006
+cases:
+- id: Y-2006-V1
+  title: Holder 25 x 25 mm
+  kind: hand_calculation
+  source: 'M = 3000·40 = 120 N·m, W = 2604.2 mm³: 46.08 MPa; I = 32552 mm⁴; feed force 1000 N adds a third.'
+  inputs:
+    cutting_force: 3000 N
+    feed_force: 1000 N
+    overhang: 40 mm
+    width: 25 mm
+    height: 25 mm
+    elastic_modulus: 210 GPa
+    allowed_stress: 200 MPa
+    allowed_deflection: 0.05 mm
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 61.44
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.00936228571
+        unit: mm
+        rel_tol: 1.0e-06
+      side_deflection:
+        value: 0.0031207619
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.3072
+        unit: '1'
+        rel_tol: 1.0e-06
+      overhang_for_stress:
+        value: 130.208333
+        unit: mm
+        rel_tol: 1.0e-06
+      overhang_for_deflection:
+        value: 69.9180589
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2006-V2
+  title: Holder 20 x 32 mm
+  kind: cross_check
+  source: Beam elements for the deflection.
+  inputs:
+    cutting_force: 2000 N
+    overhang: 60 mm
+    width: 20 mm
+    height: 32 mm
+    elastic_modulus: 210 GPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.0125558036
+        unit: mm
+        rel_tol: 1.0e-06
+      stress:
+        value: 35.15625
+        unit: MPa
+        rel_tol: 1.0e-06
+      side_deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-2006-B1
+  title: At the allowed stress
+  kind: boundary
+  source: 6·1000·50/(10·20²) = 75 MPa.
+  inputs:
+    cutting_force: 1000 N
+    overhang: 50 mm
+    width: 10 mm
+    height: 20 mm
+    elastic_modulus: 210 GPa
+    allowed_stress: 75 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      overhang_for_stress:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2006-B2
+  title: Short and overloaded
+  kind: boundary
+  source: Overhang below the height, stress above the allowed one.
+  inputs:
+    cutting_force: 20000 N
+    overhang: 18 mm
+    width: 10 mm
+    height: 20 mm
+    elastic_modulus: 210 GPa
+    allowed_stress: 300 MPa
+  expect:
+    warnings:
+    - short_overhang
+    - overstressed
+    results:
+      stress:
+        value: 540.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2006-R1
+  title: No overhang
+  kind: reject
+  source: It must be positive.
+  inputs:
+    cutting_force: 1000 N
+    overhang: 0 mm
+    width: 10 mm
+    height: 20 mm
+    elastic_modulus: 210 GPa
+  expect_error: out_of_scope

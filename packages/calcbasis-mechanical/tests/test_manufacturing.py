@@ -1,0 +1,93 @@
+"""Relations between the machining calculations that single verification cases do not show."""
+
+import math
+
+import calcbasis_mechanical  # noqa: F401  (registers the pack)
+import pytest
+from calcbasis import api
+
+
+def run(calc_id, **inputs):
+    result = api.run_calculation(f"mechanical/{calc_id}", inputs)
+    assert "error" not in result, result
+    return {name: item["value"] for name, item in result["results"].items()}
+
+
+def test_forces_from_the_shear_strength_give_back_friction_and_shear_angle():
+    for relation in ("merchant", "lee_shaffer"):
+        forward = run(
+            "Y-1103",
+            depth_of_cut="2 mm",
+            feed_per_turn="0.25 mm/rev",
+            rake_angle="8 deg",
+            shear_strength="420 MPa",
+            friction_coefficient=0.55,
+            relation=relation,
+        )
+        phi, rake = math.radians(forward["shear_angle"]), math.radians(8)
+        back = run(
+            "Y-1102",
+            cutting_force=f"{forward['cutting_force']!r} N",
+            thrust_force=f"{forward['thrust_force']!r} N",
+            rake_angle="8 deg",
+            compression=math.cos(phi - rake) / math.sin(phi),
+            uncut_thickness="0.25 mm",
+            cut_width="2 mm",
+        )
+        assert back["friction_coefficient"] == pytest.approx(0.55, rel=1e-9)
+        assert back["shear_angle"] == pytest.approx(forward["shear_angle"], rel=1e-9)
+        assert back["shear_stress"] == pytest.approx(420, rel=1e-9)
+
+
+@pytest.mark.parametrize("surface, radius", [("flat", None), ("convex", "30 mm"), ("concave", "30 mm")])
+@pytest.mark.parametrize("height", [1e-4, 0.01, 0.5, 2.5])
+def test_step_over_and_scallop_height_are_inverse(surface, radius, height):
+    shape = {"corner_radius": "4 mm", "surface": surface, **({"surface_radius": radius} if radius else {})}
+    step = run("Y-2107", **shape, scallop_height=f"{height} mm")["step_over"]
+    assert run("Y-2107", **shape, step_over=f"{step!r} mm")["scallop_height"] == pytest.approx(height, rel=1e-8)
+
+
+def test_side_and_centred_milling_agree_in_a_full_slot():
+    cut = {"diameter": "20 mm", "width_of_cut": "20 mm", "teeth": 4, "feed_per_tooth": "0.1 mm/tooth"}
+    side, centred = (run("Y-2101", **cut, position=p) for p in ("side", "centred"))
+    assert side == pytest.approx(centred)
+
+
+def test_facing_with_an_unlimited_spindle_takes_half_the_time():
+    times = run(
+        "Y-2003",
+        start_diameter="100 mm",
+        feed_per_turn="0.2 mm",
+        cutting_speed="100 m/min",
+        highest_speed="1000000 rpm",
+    )
+    assert times["saving"] == pytest.approx(0.5, abs=1e-3)
+
+
+def test_turning_and_milling_use_the_same_removal_rate_as_the_rate_itself():
+    mill = run(
+        "Y-2103",
+        unit_cutting_force="1700 MPa",
+        thickness_exponent=0.25,
+        diameter="50 mm",
+        teeth=5,
+        depth_of_cut="4 mm",
+        width_of_cut="30 mm",
+        position="centred",
+        feed_per_tooth="0.15 mm",
+        cutting_speed="180 m/min",
+    )
+    rate = run(
+        "Y-1003",
+        process="milling",
+        depth_of_cut="4 mm",
+        width_of_cut="30 mm",
+        feed_rate=f"{mill['feed_rate']!r} mm/min",
+    )
+    power = run(
+        "Y-1205",
+        removal_rate=f"{rate['removal_rate']!r} cm**3/min",
+        specific_force=f"{mill['specific_force']!r} MPa",
+        efficiency=1,
+    )
+    assert power["cutting_power"] == pytest.approx(mill["power"], rel=1e-9)

@@ -1,0 +1,94 @@
+calculation: mechanical/Y-1001
+cases:
+- id: Y-1001-V1
+  title: Face mill of 250 mm at 120 m/min
+  kind: published
+  source: 'ISCAR, Cutting forces and power in machining: 153 rpm (rounded).'
+  inputs:
+    diameter: 250 mm
+    cutting_speed: 120 m/min
+  expect:
+    no_warnings: true
+    results:
+      spindle_speed:
+        value: 153.0
+        unit: rpm
+        rel_tol: 0.002
+      cutting_speed:
+        value: 120.0
+        unit: m/min
+        rel_tol: 1.0e-06
+      time_per_turn:
+        value: 0.392699082
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-1001-V2
+  title: Speed from the spindle
+  kind: hand_calculation
+  source: 'Workpiece of 2.5 in at 1000 rpm: π·2.5/12·1000 = 654.5 ft/min.'
+  inputs:
+    diameter: 2.5 in
+    spindle_speed: 1000 rpm
+  expect:
+    no_warnings: true
+    results:
+      cutting_speed:
+        value: 654.498469
+        unit: ft/min
+        rel_tol: 1.0e-06
+      spindle_speed:
+        value: 1000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Y-1001-V3
+  title: Limited by the machine
+  kind: hand_calculation
+  source: 6 mm cutter at 400 m/min wants 21221 rpm; the machine has 12000 rpm, which leaves 226.2 m/min.
+  inputs:
+    diameter: 6 mm
+    cutting_speed: 400 m/min
+    highest_speed: 12000 rpm
+  expect:
+    warnings:
+    - speed_limited
+    results:
+      spindle_speed:
+        value: 12000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      cutting_speed:
+        value: 226.194671
+        unit: m/min
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 10.6103295
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-1001-B1
+  title: Exactly the highest speed
+  kind: boundary
+  source: The smallest diameter equals the diameter given.
+  inputs:
+    diameter: 10 mm
+    spindle_speed: 8000 rpm
+    highest_speed: 8000 rpm
+  expect:
+    no_warnings: true
+    results:
+      least_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spindle_speed:
+        value: 8000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Y-1001-R1
+  title: Both speeds
+  kind: reject
+  source: Only one speed may be given.
+  inputs:
+    diameter: 10 mm
+    spindle_speed: 8000 rpm
+    cutting_speed: 100 m/min
+  expect_error: invalid_value
