@@ -1,0 +1,281 @@
+calculation: mechanical/N-6109
+cases:
+- id: N-6109-V1
+  title: Loading door 4 m by 3 m, winter
+  kind: cross_check
+  source: The stack difference is worked out from the two densities over the height with the neutral plane at the floor,
+    and the force on each metre by integrating it; the jet is set against it one for one.
+  inputs:
+    opening_height: 4 m
+    opening_width: 3 m
+    indoor_temperature: 18 degC
+    outdoor_temperature: -10 degC
+    nozzle_width: 0.1 m
+    jet_velocity: 10 m/s
+  expect:
+    no_warnings: true
+    results:
+      pressure_force:
+        value: 10.1209955
+        unit: N/m
+        rel_tol: 0.0002
+      stack_difference:
+        value: 5.06049774
+        unit: Pa
+        rel_tol: 1.0e-06
+      required_velocity:
+        value: 9.13655893
+        unit: m/s
+        rel_tol: 0.0002
+      required_flow:
+        value: 9867.48365
+        unit: m**3/h
+        rel_tol: 0.0002
+      jet_density:
+        value: 1.21243345
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      jet_momentum:
+        value: 12.1243345
+        unit: N/m
+        rel_tol: 1.0e-06
+      jet_flow:
+        value: 10800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      momentum_margin:
+        value: 1.19793894
+        unit: '1'
+        rel_tol: 0.0002
+- id: N-6109-V2
+  title: Neutral plane in the middle of the door
+  kind: cross_check
+  source: Half the door is pushed one way and half the other, so the force is a quarter of what it is from the floor.
+  inputs:
+    opening_height: 4 m
+    opening_width: 3 m
+    indoor_temperature: 18 degC
+    outdoor_temperature: -10 degC
+    neutral_height: 2 m
+    nozzle_width: 0.1 m
+    jet_velocity: 10 m/s
+  expect:
+    no_warnings: true
+    results:
+      pressure_force:
+        value: 5.06049774
+        unit: N/m
+        rel_tol: 0.0002
+      stack_difference:
+        value: 2.53024887
+        unit: Pa
+        rel_tol: 1.0e-06
+      required_velocity:
+        value: 6.46052278
+        unit: m/s
+        rel_tol: 0.0002
+      required_flow:
+        value: 6977.3646
+        unit: m**3/h
+        rel_tol: 0.0002
+      jet_density:
+        value: 1.21243345
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      jet_momentum:
+        value: 12.1243345
+        unit: N/m
+        rel_tol: 1.0e-06
+      jet_flow:
+        value: 10800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      momentum_margin:
+        value: 2.39587787
+        unit: '1'
+        rel_tol: 0.0002
+- id: N-6109-V3
+  title: Wind on the door as well
+  kind: cross_check
+  source: 5 Pa of wind over the whole height on top of the stack difference.
+  inputs:
+    opening_height: 3 m
+    opening_width: 2.5 m
+    indoor_temperature: 20 degC
+    outdoor_temperature: 0 degC
+    wind_pressure: 5 Pa
+    nozzle_width: 0.08 m
+    jet_velocity: 12 m/s
+  expect:
+    warnings:
+    - jet_too_weak
+    results:
+      pressure_force:
+        value: 18.8908706
+        unit: N/m
+        rel_tol: 0.0002
+      stack_difference:
+        value: 7.59391373
+        unit: Pa
+        rel_tol: 1.0e-06
+      required_velocity:
+        value: 14.0035643
+        unit: m/s
+        rel_tol: 0.0002
+      required_flow:
+        value: 10082.5663
+        unit: m**3/h
+        rel_tol: 0.0002
+      jet_density:
+        value: 1.20416169
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      jet_momentum:
+        value: 13.8719427
+        unit: N/m
+        rel_tol: 1.0e-06
+      jet_flow:
+        value: 8640.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      momentum_margin:
+        value: 0.734319926
+        unit: '1'
+        rel_tol: 0.0002
+- id: N-6109-V4
+  title: A curtain asked to carry twenty times the force
+  kind: cross_check
+  source: The velocity goes with the root of the multiple.
+  inputs:
+    opening_height: 4 m
+    opening_width: 3 m
+    indoor_temperature: 18 degC
+    outdoor_temperature: -10 degC
+    nozzle_width: 0.1 m
+    momentum_ratio: 20.0
+  expect:
+    no_warnings: true
+    results:
+      pressure_force:
+        value: 10.1209955
+        unit: N/m
+        rel_tol: 0.0002
+      stack_difference:
+        value: 5.06049774
+        unit: Pa
+        rel_tol: 1.0e-06
+      required_velocity:
+        value: 40.8599337
+        unit: m/s
+        rel_tol: 0.0002
+      required_flow:
+        value: 44128.7284
+        unit: m**3/h
+        rel_tol: 0.0002
+      jet_density:
+        value: 1.21243345
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: N-6109-V5
+  title: Warm air blown by the curtain
+  kind: cross_check
+  source: Air at 30 °C is lighter, so the same nozzle needs a higher velocity.
+  inputs:
+    opening_height: 4 m
+    opening_width: 3 m
+    indoor_temperature: 18 degC
+    outdoor_temperature: -10 degC
+    nozzle_width: 0.1 m
+    jet_temperature: 30 degC
+    jet_velocity: 10 m/s
+  expect:
+    no_warnings: true
+    results:
+      pressure_force:
+        value: 10.1209955
+        unit: N/m
+        rel_tol: 0.0002
+      stack_difference:
+        value: 5.06049774
+        unit: Pa
+        rel_tol: 1.0e-06
+      required_velocity:
+        value: 9.32294343
+        unit: m/s
+        rel_tol: 0.0002
+      required_flow:
+        value: 10068.7789
+        unit: m**3/h
+        rel_tol: 0.0002
+      jet_density:
+        value: 1.16444005
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      jet_momentum:
+        value: 11.6444005
+        unit: N/m
+        rel_tol: 1.0e-06
+      jet_flow:
+        value: 10800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      momentum_margin:
+        value: 1.15051928
+        unit: '1'
+        rel_tol: 0.0002
+- id: N-6109-B1
+  title: Air the same on both sides and no wind
+  kind: boundary
+  source: Nothing crosses the door, so the balance asks for no jet.
+  inputs:
+    opening_height: 3 m
+    opening_width: 2 m
+    indoor_temperature: 20 degC
+    outdoor_temperature: 20 degC
+    nozzle_width: 0.1 m
+  expect:
+    warnings:
+    - nothing_to_stand_against
+    results:
+      pressure_force:
+        value: 0.0
+        unit: N/m
+        abs_tol: 1.0e-09
+      required_velocity:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+      required_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+- id: N-6109-P1
+  title: Jet far too weak for the door
+  kind: hand_calculation
+  source: At 2 m/s the jet carries much less than the force.
+  inputs:
+    opening_height: 4 m
+    opening_width: 3 m
+    indoor_temperature: 18 degC
+    outdoor_temperature: -10 degC
+    nozzle_width: 0.1 m
+    jet_velocity: 2 m/s
+  expect:
+    warnings:
+    - jet_too_weak
+    results:
+      momentum_margin:
+        value: 0.0479175574
+        unit: '1'
+        rel_tol: 0.0002
+- id: N-6109-R1
+  title: Nozzle of no thickness
+  kind: reject
+  source: A jet of no thickness carries no momentum.
+  inputs:
+    opening_height: 4 m
+    opening_width: 3 m
+    indoor_temperature: 18 degC
+    outdoor_temperature: -10 degC
+    nozzle_width: 0 m
+  expect_error: out_of_scope

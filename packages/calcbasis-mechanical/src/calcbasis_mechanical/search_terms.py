@@ -265,6 +265,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "自然通风室内温度限值",
         "无空调建筑过热",
     ),
+    "mechanical/N-1107": (
+        "adaptive predicted mean vote",
+        "free running building comfort",
+        "预计适应性平均热感觉指数",
+        "自适应系数",
+    ),
     "mechanical/N-1108": (
         "draft risk",
         "draft at the neck",
@@ -615,6 +621,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "掩蔽人员 二氧化碳容许浓度",
     ),
     "mechanical/N-3211": ("filtered ventilation shelter", "overpressure leakage shelter", "滤毒通风量", "超压排风量"),
+    "mechanical/N-3212": (
+        "metro station fresh air",
+        "underground station ventilation",
+        "地铁车站新风量",
+        "闭式运行 开式运行",
+    ),
     "mechanical/N-3301": (
         "ISO 14644-1 class limits",
         "class 100 clean room particles",
@@ -657,6 +669,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "airborne infection isolation air",
         "负压病房 排风余量",
         "隔离病房自净时间",
+    ),
+    "mechanical/N-3310": (
+        "filter leak scan laboratory",
+        "hepa penetration photometer",
+        "高效过滤器检漏",
+        "过滤效率 扫描检测",
     ),
     "mechanical/N-3401": (
         "house air leakage test",
@@ -1088,6 +1106,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "架空地板静压箱温升",
         "地板送风回风温度",
     ),
+    "mechanical/N-6109": ("air curtain jet momentum", "doorway stack pressure curtain", "空气幕出口风速", "门洞热压差"),
     "mechanical/N-6110": (
         "downdraft from tall windows",
         "cold air flow along the floor",
@@ -1441,6 +1460,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "综合部分负荷性能系数公式",
         "IPLV加权系数",
     ),
+    "mechanical/N-8302": (
+        "integrated part load value",
+        "chiller part load efficiency",
+        "综合部分负荷性能系数",
+        "非标准部分负荷值",
+    ),
     "mechanical/N-8303": (
         "seasonal energy efficiency ratio bins",
         "heating seasonal performance factor",
@@ -1452,6 +1477,18 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "pump and tower power rate",
         "综合部分负荷性能",
         "水环热泵 能效",
+    ),
+    "mechanical/N-8306": (
+        "seasonal energy efficiency ratio room",
+        "cooling seasonal total load",
+        "制冷季节能效比",
+        "部分负荷系数",
+    ),
+    "mechanical/N-8307": (
+        "multi split capacity correction",
+        "variable refrigerant flow pipe",
+        "多联机容量修正",
+        "等效配管长度",
     ),
     "mechanical/N-8309": (
         "chiller plant kW per ton with pumps",
@@ -1588,6 +1625,19 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "湿空气体积流量",
         "冷却塔总功率估算",
     ),
+    "mechanical/N-9010": (
+        "cross flow cooling tower",
+        "two dimensional tower difference",
+        "横流塔热力计算",
+        "冷却塔差分法",
+    ),
+    "mechanical/N-9012": (
+        "closed circuit cooling tower",
+        "evaporative fluid cooler coil",
+        "闭式冷却塔",
+        "喷淋水膜温度",
+    ),
+    "mechanical/N-9013": ("natural draught cooling tower", "hyperbolic tower air flow", "冷却塔抽力", "自然通风塔阻力"),
     "mechanical/N-9101": (
         "cooling tower water loss",
         "evaporation of circulating water",
@@ -1595,11 +1645,29 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "循环水蒸发损失",
     ),
     "mechanical/N-9102": ("cooling tower make-up water", "cooling tower bleed", "冷却塔补水量", "循环水排污"),
+    "mechanical/N-9103": (
+        "cooling water make up blowdown",
+        "cycles of concentration tower",
+        "循环冷却水补充水量",
+        "旁流水处理量",
+    ),
     "mechanical/N-9104": (
         "cooling water blowdown GB 50050",
         "evaporation loss factor k",
         "开式系统补水量计算",
         "冷却塔蒸发损失系数",
+    ),
+    "mechanical/N-9105": (
+        "cooling system water volume",
+        "holding time circulating water",
+        "系统水容积",
+        "水的停留时间",
+    ),
+    "mechanical/N-9106": (
+        "cooling water dosing inhibitor",
+        "biocide sulphuric acid tower",
+        "阻垢缓蚀剂投加量",
+        "杀菌剂 加酸量",
     ),
     "mechanical/N-9108": (
         "cooling tower basin volume",
