@@ -1,0 +1,137 @@
+calculation: mechanical/Y-5502
+cases:
+- id: Y-5502-V1
+  title: Wide plate, with drive
+  kind: cross_check
+  source: Lever of the side force about the middle of the plate from coordinates; work per length of plate is moment
+    over radius.
+  inputs:
+    thickness: 20 mm
+    width: 2000 mm
+    flow_stress: 355 MPa
+    loaded_radius: 500 mm
+    side_roll: 300 mm
+    roll_spacing: 500 mm
+    rolling_speed: 5 m/min
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 81.9837382
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_force:
+        value: 430.816507
+        unit: kN
+        rel_tol: 1.0e-06
+      top_force:
+        value: 799.403576
+        unit: kN
+        rel_tol: 1.0e-06
+      contact_angle:
+        value: 21.9090498
+        unit: deg
+        rel_tol: 1.0e-06
+      pull:
+        value: 160.752428
+        unit: kN
+        rel_tol: 1.0e-06
+      power:
+        value: 16.7450446
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-5502-V2
+  title: Width factor 1 and bearing friction
+  kind: cross_check
+  source: As the source takes the yield strength. The bearings add 0.01 of all roll loads.
+  inputs:
+    thickness: 10 mm
+    width: 1000 mm
+    flow_stress: 235 MPa
+    loaded_radius: 300 mm
+    side_roll: 189 mm
+    roll_spacing: 320 mm
+    width_factor: 1
+    bearing_friction: 0.01
+    rolling_speed: 6 m/min
+    efficiency: 0.75
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 5.875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_force:
+        value: 48.6974898
+        unit: kN
+        rel_tol: 1.0e-06
+      top_force:
+        value: 89.4518753
+        unit: kN
+        rel_tol: 1.0e-06
+      contact_angle:
+        value: 23.3002844
+        unit: deg
+        rel_tol: 1.0e-06
+      pull:
+        value: 21.1307636
+        unit: kN
+        rel_tol: 1.0e-06
+      power:
+        value: 2.81743515
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-5502-B1
+  title: Almost flat plate
+  kind: boundary
+  source: 'At a radius of 1000 km the rolls act like supports: F = 4·M/L.'
+  inputs:
+    thickness: 20 mm
+    width: 2000 mm
+    flow_stress: 355 MPa
+    loaded_radius: 1000000000 mm
+    side_roll: 300 mm
+    roll_spacing: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      top_force:
+        value: 655.869906
+        unit: kN
+        rel_tol: 1.0e-06
+      side_force:
+        value: 327.934953
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5502-V3
+  title: Narrow bar
+  kind: hand_calculation
+  source: '100 mm wide, 20 mm thick: a twentieth of V1.'
+  inputs:
+    thickness: 20 mm
+    width: 100 mm
+    flow_stress: 355 MPa
+    loaded_radius: 500 mm
+    side_roll: 300 mm
+    roll_spacing: 500 mm
+  expect:
+    warnings:
+    - narrow_plate
+    results:
+      top_force:
+        value: 39.9701788
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5502-R1
+  title: Rolls too far apart
+  kind: reject
+  source: 2 m between the side rolls for a radius of 500 mm.
+  inputs:
+    thickness: 20 mm
+    width: 2000 mm
+    flow_stress: 355 MPa
+    loaded_radius: 500 mm
+    side_roll: 300 mm
+    roll_spacing: 2000 mm
+  expect_error: out_of_scope

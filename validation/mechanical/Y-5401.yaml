@@ -1,0 +1,111 @@
+calculation: mechanical/Y-5401
+cases:
+- id: Y-5401-V1
+  title: Hot rolled steel SPHC
+  kind: published
+  source: 'Table A1 of the paper: 2 mm, n = 0.195, Keeler 0.389.'
+  inputs:
+    thickness: 2 mm
+    hardening_exponent: 0.195
+  expect:
+    no_warnings: true
+    results:
+      limit_true:
+        value: 0.389
+        unit: '1'
+        rel_tol: 0.006
+- id: Y-5401-V2
+  title: Hot rolled steel SAPH440
+  kind: published
+  source: 'Table A1 of the paper: 2.3 mm, n = 0.148, Keeler 0.330.'
+  inputs:
+    thickness: 2.3 mm
+    hardening_exponent: 0.148
+  expect:
+    no_warnings: true
+    results:
+      limit_true:
+        value: 0.33
+        unit: '1'
+        rel_tol: 0.006
+- id: Y-5401-V3
+  title: Plate of S355MC, outside the range
+  kind: published
+  source: 'Table A1 of the paper: 6 mm, n = 0.143, Keeler 0.550, measured 0.41.'
+  inputs:
+    thickness: 6 mm
+    hardening_exponent: 0.143
+  expect:
+    warnings:
+    - too_thick
+    results:
+      limit_true:
+        value: 0.55
+        unit: '1'
+        rel_tol: 0.004
+- id: Y-5401-V4
+  title: Margin of a measured strain
+  kind: hand_calculation
+  source: '1 mm, n = 0.21: 37.43 %. A strain of 30 % leaves 7.43 points.'
+  inputs:
+    thickness: 1 mm
+    hardening_exponent: 0.21
+    major_strain: 30 percent
+  expect:
+    warnings:
+    - small_margin
+    results:
+      limit_engineering:
+        value: 37.43
+        unit: percent
+        rel_tol: 1.0e-06
+      margin:
+        value: 7.43
+        unit: percent
+        rel_tol: 1.0e-06
+      strain_use:
+        value: 0.801496126
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_true:
+        value: 0.317944511
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5401-B1
+  title: Thickness of exactly 3 mm
+  kind: boundary
+  source: The end of the range.
+  inputs:
+    thickness: 3 mm
+    hardening_exponent: 0.1
+  expect:
+    no_warnings: true
+    results:
+      limit_engineering:
+        value: 31.2809524
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5401-V5
+  title: Strain over the limit
+  kind: hand_calculation
+  source: 45 % against 37.43 %.
+  inputs:
+    thickness: 1 mm
+    hardening_exponent: 0.21
+    major_strain: 45 percent
+  expect:
+    warnings:
+    - over_limit
+    results:
+      margin:
+        value: -7.57
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5401-R1
+  title: No hardening
+  kind: reject
+  source: n = 0.
+  inputs:
+    thickness: 1 mm
+    hardening_exponent: 0
+  expect_error: out_of_scope

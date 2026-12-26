@@ -1,0 +1,178 @@
+calculation: mechanical/Y-6003
+cases:
+- id: Y-6003-V1
+  title: Disc of the NPTEL example
+  kind: published
+  source: 'SASTRA, part b: radius 23.9 mm, height 28 mm, 551.41 MPa, friction 0.22; mean pressure 620.44 MPa by
+    the short formula. The force there, 1.11 MN, uses the short formula too.'
+  inputs:
+    diameter: 47.8 mm
+    height: 28 mm
+    flow_stress: 551.41 MPa
+    friction: 0.22
+  expect:
+    no_warnings: true
+    results:
+      approximate_pressure:
+        value: 620.44
+        unit: MPa
+        rel_tol: 0.0001
+      edge_pressure:
+        value: 551.41
+        unit: MPa
+        rel_tol: 1.0e-06
+      sticking_diameter:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-6003-V2
+  title: Thin disc with sticking
+  kind: cross_check
+  source: The pressure is followed from the edge to the middle in 40000 steps with friction min(μ·p; k).
+  inputs:
+    diameter: 120 mm
+    height: 10 mm
+    flow_stress: 80 MPa
+    friction: 0.2
+  expect:
+    no_warnings: true
+    results:
+      edge_pressure:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 540.369421
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 197.309147
+        unit: MPa
+        rel_tol: 1.0e-06
+      force:
+        value: 2231.51388
+        unit: kN
+        rel_tol: 1.0e-06
+      approximate_pressure:
+        value: 144.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      sticking_diameter:
+        value: 66.9934116
+        unit: mm
+        rel_tol: 1.0e-05
+- id: Y-6003-V3
+  title: Sliding all over
+  kind: cross_check
+  source: The pressure is followed from the edge to the middle in 40000 steps with friction min(μ·p; k).
+  inputs:
+    diameter: 60 mm
+    height: 15 mm
+    flow_stress: 100 MPa
+    friction: 0.1
+  expect:
+    no_warnings: true
+    results:
+      edge_pressure:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 149.18247
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 114.780872
+        unit: MPa
+        rel_tol: 1.0e-06
+      force:
+        value: 324.53527
+        unit: kN
+        rel_tol: 1.0e-06
+      approximate_pressure:
+        value: 113.333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      sticking_diameter:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-6003-B1
+  title: No friction
+  kind: boundary
+  source: The flow stress everywhere.
+  inputs:
+    diameter: 60 mm
+    height: 60 mm
+    flow_stress: 100 MPa
+    friction: 0
+  expect:
+    no_warnings: true
+    results:
+      mean_pressure:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      force:
+        value: 282.743339
+        unit: kN
+        rel_tol: 1.0e-06
+      sticking_diameter:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-6003-V4
+  title: Sticking all over
+  kind: hand_calculation
+  source: 'μ = 0.7: a cone, mean 1 + D/(3·√3·h) times the flow stress.'
+  inputs:
+    diameter: 90 mm
+    height: 10 mm
+    flow_stress: 100 MPa
+    friction: 0.7
+  expect:
+    no_warnings: true
+    results:
+      mean_pressure:
+        value: 273.205081
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 619.615242
+        unit: MPa
+        rel_tol: 1.0e-06
+      sticking_diameter:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-6003-V5
+  title: High piece
+  kind: hand_calculation
+  source: Higher than wide.
+  inputs:
+    diameter: 50 mm
+    height: 60 mm
+    flow_stress: 100 MPa
+    friction: 0
+  expect:
+    warnings:
+    - high_block
+    results:
+      mean_pressure:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-6003-R1
+  title: Friction above 1
+  kind: reject
+  source: Not a coefficient of friction.
+  inputs:
+    diameter: 50 mm
+    height: 10 mm
+    flow_stress: 100 MPa
+    friction: 1.5
+  expect_error: out_of_scope

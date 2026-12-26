@@ -1,0 +1,175 @@
+calculation: mechanical/X-3302
+cases:
+- id: X-3302-V1
+  title: One pass, 10 % downcomer
+  kind: cross_check
+  source: Areas of segment and strip by numerical integration of the circle.
+  inputs:
+    column_diameter: 2 m
+    downcomer_share: 0.1
+    liquid_flow: 60 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      column_area:
+        value: 3.14159265
+        unit: m**2
+        rel_tol: 1.0e-06
+      downcomer_area:
+        value: 0.314159265
+        unit: m**2
+        rel_tol: 1.0e-06
+      weir_length:
+        value: 1.4532225
+        unit: m
+        rel_tol: 1.0e-06
+      side_width:
+        value: 0.312951174
+        unit: m
+        rel_tol: 1.0e-06
+      active_area:
+        value: 2.51327412
+        unit: m**2
+        rel_tol: 1.0e-06
+      net_area:
+        value: 2.82743339
+        unit: m**2
+        rel_tol: 1.0e-06
+      path_length:
+        value: 1.37409765
+        unit: m
+        rel_tol: 1.0e-06
+      side_weir_load:
+        value: 41.2875522
+        unit: m**3/(m*hour)
+        rel_tol: 1.0e-06
+- id: X-3302-V2
+  title: Two passes in a column of 4 m
+  kind: cross_check
+  source: Areas of segment and strip by numerical integration of the circle.
+  inputs:
+    column_diameter: 4 m
+    downcomer_share: 0.1
+    liquid_flow: 300 m**3/h
+    passes: '2'
+  expect:
+    no_warnings: true
+    results:
+      column_area:
+        value: 12.5663706
+        unit: m**2
+        rel_tol: 1.0e-06
+      downcomer_area:
+        value: 1.25663706
+        unit: m**2
+        rel_tol: 1.0e-06
+      weir_length:
+        value: 2.37101564
+        unit: m
+        rel_tol: 1.0e-06
+      side_width:
+        value: 0.389232727
+        unit: m
+        rel_tol: 1.0e-06
+      active_area:
+        value: 10.0530965
+        unit: m**2
+        rel_tol: 1.0e-06
+      net_area:
+        value: 11.3097336
+        unit: m**2
+        rel_tol: 1.0e-06
+      centre_width:
+        value: 0.31448355
+        unit: m
+        rel_tol: 1.0e-06
+      centre_weir_length:
+        value: 3.98761835
+        unit: m
+        rel_tol: 1.0e-06
+      path_length:
+        value: 1.4535255
+        unit: m
+        rel_tol: 1.0e-06
+      side_weir_load:
+        value: 63.2640281
+        unit: m**3/(m*hour)
+        rel_tol: 1.0e-06
+      centre_weir_load:
+        value: 37.6164384
+        unit: m**3/(m*hour)
+        rel_tol: 1.0e-06
+- id: X-3302-V3
+  title: Weir of 0.7 diameters
+  kind: hand_calculation
+  source: The well-known share of 8.8 %.
+  inputs:
+    column_diameter: 2 m
+    liquid_flow: 60 m**3/h
+    weir_ratio: 0.7
+  expect:
+    no_warnings: true
+    results:
+      downcomer_ratio:
+        value: 0.08769358
+        unit: '1'
+        rel_tol: 1.0e-06
+      weir_length:
+        value: 1.4
+        unit: m
+        rel_tol: 1.0e-06
+      side_width:
+        value: 0.285857157
+        unit: m
+        rel_tol: 1.0e-06
+- id: X-3302-B1
+  title: Weir load just at the limit
+  kind: boundary
+  source: No warning.
+  inputs:
+    column_diameter: 2 m
+    downcomer_share: 0.1
+    liquid_flow: 60 m**3/h
+    weir_load_limit: 41.2875522454 m**3/(m*hour)
+  expect:
+    results:
+      side_weir_load:
+        value: 41.2875522
+        unit: m**3/(m*hour)
+        rel_tol: 1.0e-06
+- id: X-3302-B2
+  title: Weir load above the limit
+  kind: boundary
+  source: A warning.
+  inputs:
+    column_diameter: 2 m
+    downcomer_share: 0.1
+    liquid_flow: 60 m**3/h
+    weir_load_limit: 30 m**3/(m*hour)
+  expect:
+    warnings:
+    - weir_load
+    results:
+      weir_length:
+        value: 1.4532225
+        unit: m
+        rel_tol: 1.0e-06
+- id: X-3302-R1
+  title: Downcomers of half the area
+  kind: reject
+  source: Nothing is left for the trays.
+  inputs:
+    column_diameter: 2 m
+    downcomer_share: 0.5
+    liquid_flow: 60 m**3/h
+  expect_error: out_of_scope
+- id: X-3302-R2
+  title: Share and weir
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    column_diameter: 2 m
+    downcomer_share: 0.1
+    liquid_flow: 60 m**3/h
+    weir_ratio: 0.7
+  expect_error: invalid_value

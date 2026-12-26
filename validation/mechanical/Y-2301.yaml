@@ -1,0 +1,121 @@
+calculation: mechanical/Y-2301
+cases:
+- id: Y-2301-V1
+  title: M10, diameter less pitch
+  kind: published
+  source: 'Red Seal machinist formulas: tap drill = major diameter less pitch, 8.5 mm.'
+  inputs:
+    major_diameter: 10 mm
+    pitch: 1.5 mm
+  expect:
+    no_warnings: true
+    results:
+      drill_diameter:
+        value: 8.5
+        unit: mm
+        rel_tol: 1.0e-06
+      simple_drill:
+        value: 8.5
+        unit: mm
+        rel_tol: 1.0e-06
+      engagement_iso:
+        value: 0.923760431
+        unit: '1'
+        rel_tol: 1.0e-06
+      engagement_american:
+        value: 0.769800359
+        unit: '1'
+        rel_tol: 1.0e-06
+      minor_diameter:
+        value: 8.37620237
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2301-V2
+  title: 1/2-13 with a 27/64 drill
+  kind: cross_check
+  source: 'The usual table gives 78 % of thread: (0.5 − 0.421875)·13/1.299.'
+  inputs:
+    major_diameter: 0.5 in
+    pitch: 0.0769230769231 in
+    drill_diameter: 0.421875 in
+  expect:
+    no_warnings: true
+    results:
+      engagement_american:
+        value: 0.781828487
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2301-V3
+  title: 65 % of an American thread
+  kind: hand_calculation
+  source: 'M6: 6 − 0.65·1.299·1 mm.'
+  inputs:
+    major_diameter: 6 mm
+    pitch: 1 mm
+    engagement: 0.65
+    basis: american
+  expect:
+    no_warnings: true
+    results:
+      drill_diameter:
+        value: 5.15562523
+        unit: mm
+        rel_tol: 1.0e-06
+      engagement_iso:
+        value: 0.78
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2301-B1
+  title: Full ISO height
+  kind: boundary
+  source: 100 % gives the basic minor diameter, for M8 6.6468 mm.
+  inputs:
+    major_diameter: 8 mm
+    pitch: 1.25 mm
+    engagement: 1
+  expect:
+    no_warnings: true
+    results:
+      drill_diameter:
+        value: 6.6468
+        unit: mm
+        rel_tol: 1.0e-05
+      minor_diameter:
+        value: 6.6468
+        unit: mm
+        rel_tol: 1.0e-05
+- id: Y-2301-B2
+  title: Hole below the minor diameter
+  kind: boundary
+  source: 6.5 mm for M8.
+  inputs:
+    major_diameter: 8 mm
+    pitch: 1.25 mm
+    drill_diameter: 6.5 mm
+  expect:
+    warnings:
+    - hole_too_small
+    results:
+      engagement_iso:
+        value: 1.10851252
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2301-R1
+  title: Hole as wide as the thread
+  kind: reject
+  source: No thread is left.
+  inputs:
+    major_diameter: 8 mm
+    pitch: 1.25 mm
+    drill_diameter: 8 mm
+  expect_error: out_of_scope
+- id: Y-2301-R2
+  title: Drill and engagement given
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    major_diameter: 8 mm
+    pitch: 1.25 mm
+    drill_diameter: 7 mm
+    engagement: 0.7
+  expect_error: invalid_value

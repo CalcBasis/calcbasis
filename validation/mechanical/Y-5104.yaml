@@ -1,0 +1,111 @@
+calculation: mechanical/Y-5104
+cases:
+- id: Y-5104-V1
+  title: Rule for air forming
+  kind: published
+  source: 'The Fabricator: radius 0.093 in, thickness 0.062 in give 0.386.'
+  inputs:
+    thickness: 0.062 in
+    inside_radius: 0.093 in
+  expect:
+    no_warnings: true
+    results:
+      k_factor:
+        value: 0.386
+        unit: '1'
+        rel_tol: 0.002
+      radius_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5104-V2
+  title: Test bend
+  kind: hand_calculation
+  source: 'A strip built with K = 0.42: flanges 50 and 30 mm, radius 3 mm, thickness 2 mm.'
+  inputs:
+    thickness: 2 mm
+    inside_radius: 3 mm
+    flat_length: 76.0318578948924 mm
+    flange_a: 50 mm
+    flange_b: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      k_factor:
+        value: 0.42
+        unit: '1'
+        rel_tol: 1.0e-06
+      bend_allowance:
+        value: 6.03185789
+        unit: mm
+        rel_tol: 1.0e-06
+      bend_deduction:
+        value: 3.96814211
+        unit: mm
+        rel_tol: 1.0e-06
+      neutral_radius:
+        value: 3.84
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5104-V3
+  title: Test bend far from the rule
+  kind: hand_calculation
+  source: The strip gives K = 0.2, the rule 0.386.
+  inputs:
+    thickness: 2 mm
+    inside_radius: 3 mm
+    flat_length: 75.3407075111027 mm
+    flange_a: 50 mm
+    flange_b: 30 mm
+  expect:
+    warnings:
+    - far_from_rule
+    results:
+      k_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5104-B1
+  title: Radius of three times the thickness
+  kind: boundary
+  source: From here on the neutral line lies in the middle.
+  inputs:
+    thickness: 2 mm
+    inside_radius: 6 mm
+    bend_angle: 60 deg
+  expect:
+    no_warnings: true
+    results:
+      k_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      bend_allowance:
+        value: 7.33038286
+        unit: mm
+        rel_tol: 1.0e-06
+      bend_deduction:
+        value: 1.90722145
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5104-R1
+  title: Measured to the wrong side
+  kind: reject
+  source: The flat length is as long as both flanges.
+  inputs:
+    thickness: 2 mm
+    inside_radius: 3 mm
+    flat_length: 80 mm
+    flange_a: 50 mm
+    flange_b: 30 mm
+  expect_error: out_of_scope
+- id: Y-5104-R2
+  title: Half a test bend
+  kind: reject
+  source: One flange is missing.
+  inputs:
+    thickness: 2 mm
+    inside_radius: 3 mm
+    flat_length: 78 mm
+    flange_a: 50 mm
+  expect_error: missing_input

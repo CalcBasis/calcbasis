@@ -1,0 +1,15 @@
+---
+/** A plate shear with an inclined upper blade, seen from the front. Slots: ph (angle), t (thickness), ba (length in the cut), b (length of the cut). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The upper blade is inclined, so it cuts only a short part of the plate at any moment.">
+  <Defs />
+  <rect x="60" y="142" width="340" height="34" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M60 176 L225.1 142 H60 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="30" y="176" width="400" height="34" fill="url(#hatch)" stroke="#14232b" stroke-width="2" />
+  <path d="M30 182.2 L430 99.8 V40 H30 Z" fill="#dde3e6" fill-opacity="0.75" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="230" y1="14" x2="230" y2="60" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M60 178 V272 M400 178 V272 M225.1 144 V246" /><line x1="62" y1="266" x2="398" y2="266" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="62" y1="240" x2="223.14285714285714" y2="240" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="414" y1="144" x2="414" y2="174" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M400 142 H424" /><path d="M342.7 117.8 L342.8 118.6 L343.0 119.4 L343.1 120.2 L343.3 121.0 L343.4 121.8 L343.6 122.6 L343.7 123.4 L343.8 124.2 L343.9 125.0 L344.0 125.8 L344.2 126.6 L344.3 127.4 L344.3 128.2 L344.4 129.0 L344.5 129.8 L344.6 130.6 L344.7 131.5 L344.7 132.3 L344.8 133.1 L344.9 133.9 L344.9 134.7 L345.0 135.5 L345.0 136.3 L345.0 137.1 L345.1 137.9 L345.1 138.8 L345.1 139.6 L345.1 140.4 L345.1 141.2 L345.1 142.0" /></g>
+  <g class="sym"><Sym s={l.F} x={240} y={34} /><Sym s={l.b} x={300} y={260} anchor="middle" /><Sym s={l.ba} x={142.57142857142856} y={232} anchor="middle" /><Sym s={l.t} x={422} y={164} /><Sym s={l.ph} x={353.1428571428571} y={132} /></g>
+  <g class="note"><text x="120" y="80" text-anchor="middle">upper blade</text></g>
+</svg>

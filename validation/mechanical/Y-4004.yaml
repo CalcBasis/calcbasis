@@ -1,0 +1,142 @@
+calculation: mechanical/Y-4004
+cases:
+- id: Y-4004-V1
+  title: Safe width of a boring bar
+  kind: hand_calculation
+  source: 2·40000·0.03·1.03/2000 = 1.236 mm at 150·√1.06 Hz.
+  inputs:
+    natural_frequency: 150 Hz
+    stiffness: 40 N/um
+    damping_ratio: 0.03
+    specific_force: 2000 MPa
+  expect:
+    no_warnings: true
+    results:
+      safe_width:
+        value: 1.236
+        unit: mm
+        rel_tol: 1.0e-06
+      safe_frequency:
+        value: 154.434452
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: Y-4004-V2
+  title: One speed, characteristic equation
+  kind: cross_check
+  source: The equation 1 + K·b·(1 − e^(−iωT))·G = 0 is scanned over the frequency for a real positive width.
+  inputs:
+    natural_frequency: 150 Hz
+    stiffness: 40 N/um
+    damping_ratio: 0.03
+    specific_force: 2000 MPa
+    spindle_speed: 2500 rpm
+    chip_width: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      limit_width:
+        value: 1.25541118
+        unit: mm
+        rel_tol: 1.0e-06
+      chatter_frequency:
+        value: 155.292103
+        unit: Hz
+        rel_tol: 1.0e-06
+      lobe:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_use:
+        value: 0.796551772
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4004-V3
+  title: Inclined direction and a high speed
+  kind: cross_check
+  source: Same check with a direction factor of 0.7.
+  inputs:
+    natural_frequency: 400 Hz
+    stiffness: 15 N/um
+    damping_ratio: 0.04
+    specific_force: 1800 MPa
+    direction_factor: 0.7
+    spindle_speed: 6100 rpm
+    chip_width: 3 mm
+  expect:
+    warnings:
+    - chatter
+    results:
+      limit_width:
+        value: 2.26394411
+        unit: mm
+        rel_tol: 1.0e-06
+      chatter_frequency:
+        value: 465.783336
+        unit: Hz
+        rel_tol: 1.0e-06
+      lobe:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_use:
+        value: 1.32512105
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4004-B1
+  title: Speed at the bottom of a lobe
+  kind: boundary
+  source: At this speed the limit is the safe width; it is built from the phase at r² = 1 + 2·ζ and three whole
+    waves.
+  inputs:
+    natural_frequency: 100 Hz
+    stiffness: 20 N/um
+    damping_ratio: 0.05
+    specific_force: 2000 MPa
+    spindle_speed: 1674.70826584511 rpm
+  expect:
+    no_warnings: true
+    results:
+      safe_width:
+        value: 1.05
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_width:
+        value: 1.05
+        unit: mm
+        rel_tol: 1.0e-06
+      lobe:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4004-V4
+  title: Low speed, lobes close together
+  kind: cross_check
+  source: '18 waves in a turn: the limit is hardly above the safe width.'
+  inputs:
+    natural_frequency: 150 Hz
+    stiffness: 40 N/um
+    damping_ratio: 0.03
+    specific_force: 2000 MPa
+    spindle_speed: 500 rpm
+  expect:
+    warnings:
+    - many_waves
+    results:
+      limit_width:
+        value: 1.28792552
+        unit: mm
+        rel_tol: 1.0e-06
+      lobe:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4004-R1
+  title: No damping
+  kind: reject
+  source: Without damping there is no limit to compute.
+  inputs:
+    natural_frequency: 150 Hz
+    stiffness: 40 N/um
+    damping_ratio: 0
+    specific_force: 2000 MPa
+  expect_error: out_of_scope

@@ -1,0 +1,15 @@
+---
+/** A sheet bent over a V die. Slots: V (die opening), t (thickness), R (inside radius), F (force), A (shortest flange). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A punch presses a sheet into a V-shaped die. The sheet touches the punch and the two shoulders only.">
+  <Defs />
+  <path d="M75.0 169.6 H145.0 L220 225.9 L295.0 169.6 H365.0 V268 H75.0 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" />
+  <path d="M72.5 92.7 L206.5 197.3 L208.5 198.7 L210.6 199.9 L212.8 200.8 L215.2 201.5 L217.6 201.9 L220.0 202.0 L222.4 201.9 L224.8 201.5 L227.2 200.8 L229.4 199.9 L231.5 198.7 L233.5 197.3 L367.5 92.7 L377.4 105.3 L243.4 209.9 L239.9 212.3 L236.3 214.3 L232.4 215.9 L228.3 217.1 L224.2 217.8 L220.0 218.0 L215.8 217.8 L211.7 217.1 L207.6 215.9 L203.7 214.3 L200.1 212.3 L196.6 209.9 L62.6 105.3 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M211 16 H229 V166 L226 199 Q220 205 214 199 L211 166 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" />
+  {l.F && <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="260" y1="20" x2="260" y2="70" marker-end="url(#af)" /></g>}<g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M145.0 169.6 V262 M295.0 169.6 V262" stroke="#14232b" stroke-dasharray="4 3" /><g stroke="#b93a0a"><line x1="147.0" y1="256" x2="293.0" y2="256" marker-start="url(#ah)" marker-end="url(#ah)" /></g><line x1="328.1058428899711" y1="123.4568595402689" x2="337.95642649518163" y2="136.06503159797643" marker-start="url(#ah)" marker-end="url(#ah)" />{l.R && <path d="M211 198 L184 128" />}</g>
+  <g class="sym"><Sym s={l.F} x={270} y={48} /><Sym s={l.V} x={220} y={250} anchor="middle" /><Sym s={l.t} x={345.95642649518163} y={152.06503159797643} /><Sym s={l.R} x={182} y={124} anchor="end" /></g>
+  <g class="note"><text x="331.0" y="256" text-anchor="middle">die</text><text x="198" y="40" text-anchor="end">punch</text></g>
+</svg>

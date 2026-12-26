@@ -1,0 +1,16 @@
+---
+/** A thread groove cut in five passes of equal area. Slots: h (full depth), a1 (first infeed), an (last infeed), al (thread angle). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A pointed groove is cut in steps. Each step takes the same area, so the infeed gets smaller from pass to pass.">
+  <Defs />
+  <path d="M40 80 H154.9 L230 210 L305.1 80 H420 V250 H40 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M154.9 80 L230 210 L305.1 80 Z" fill="#cfe3ee" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M196.4 80 L230 138.1 L263.6 80" /><path d="M182.5 80 L230 162.2 L277.5 80" /><path d="M171.9 80 L230 180.7 L288.1 80" /><path d="M162.9 80 L230 196.3 L297.1 80" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M230 138.1 H354 M230 196.3 H354 M230 210 H404" /><line x1="346" y1="82" x2="346" y2="136.13776741499453" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="396" y1="82" x2="396" y2="208" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="346" y1="174.27553482998906" x2="346" y2="195.27553482998906" marker-end="url(#ah)" /><line x1="346" y1="232" x2="346" y2="211" marker-end="url(#ah)" />
+  <path d="M154.9 80 L129.5 36 M305.1 80 L330.5 36" /><path d="M146.0 64.5 L151.1 61.7 L156.4 59.0 L161.7 56.5 L167.1 54.2 L172.5 52.1 L178.1 50.2 L183.7 48.5 L189.4 47.0 L195.1 45.7 L200.8 44.6 L206.6 43.6 L212.4 42.9 L218.3 42.4 L224.1 42.1 L230.0 42.0 L235.9 42.1 L241.7 42.4 L247.6 42.9 L253.4 43.6 L259.2 44.6 L264.9 45.7 L270.6 47.0 L276.3 48.5 L281.9 50.2 L287.5 52.1 L292.9 54.2 L298.3 56.5 L303.6 59.0 L308.9 61.7 L314.0 64.5" /></g>
+  <g class="sym"><Sym s={l.h} x={404} y={150} /><Sym s={l.a1} x={338} y={114} anchor="end" /><Sym s={l.an} x={338} y={230} anchor="end" /><Sym s={l.al} x={230} y={34} anchor="middle" /></g>
+  <g class="note"><text x="80" y="232" text-anchor="middle">work</text></g>
+</svg>

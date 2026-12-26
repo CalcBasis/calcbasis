@@ -1,0 +1,107 @@
+calculation: mechanical/Y-2204
+cases:
+- id: Y-2204-V1
+  title: 20 mm drill, force integrated along the edges
+  kind: cross_check
+  source: k_c·(f/2)·r integrated over both edges from the centre to 10 mm.
+  inputs:
+    diameter: 20 mm
+    feed: 0.25 mm
+    cutting_speed: 80 m/min
+    unit_cutting_force: 1500 MPa
+    thickness_exponent: 0.25
+    efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      chip_thickness:
+        value: 0.107145913
+        unit: mm
+        rel_tol: 1.0e-06
+      specific_force:
+        value: 2621.78671
+        unit: MPa
+        rel_tol: 1.0e-06
+      torque:
+        value: 32.7723338
+        unit: N*m
+        rel_tol: 1.0e-06
+      power:
+        value: 4.36964451
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 5.14075825
+        unit: kW
+        rel_tol: 1.0e-06
+      removal_rate:
+        value: 100.0
+        unit: cm**3/min
+        rel_tol: 1.0e-06
+- id: Y-2204-V2
+  title: Core drill with three edges
+  kind: cross_check
+  source: Pilot hole of 20 mm opened to 30 mm, 90° point, wear factor 1.3.
+  inputs:
+    diameter: 30 mm
+    pilot_diameter: 20 mm
+    feed: 0.6 mm
+    edges: 3
+    point_angle: 90 deg
+    cutting_speed: 30 m/min
+    unit_cutting_force: 2000 MPa
+    thickness_exponent: 0.2
+    force_factor: 1.3
+  expect:
+    no_warnings: true
+    results:
+      torque:
+        value: 144.17887
+        unit: N*m
+        rel_tol: 1.0e-06
+      power:
+        value: 4.80596232
+        unit: kW
+        rel_tol: 1.0e-06
+      removal_rate:
+        value: 75.0
+        unit: cm**3/min
+        rel_tol: 1.0e-06
+- id: Y-2204-B1
+  title: Flat bottom drill
+  kind: boundary
+  source: 'At 180° the chip is f/2 thick; exponent 0 leaves the table value: 2000·0.2·100/8 N·mm.'
+  inputs:
+    diameter: 10 mm
+    feed: 0.2 mm
+    point_angle: 180 deg
+    cutting_speed: 40 m/min
+    unit_cutting_force: 2000 MPa
+    thickness_exponent: 0
+  expect:
+    no_warnings: true
+    results:
+      chip_thickness:
+        value: 0.1
+        unit: mm
+        rel_tol: 1.0e-06
+      specific_force:
+        value: 2000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      torque:
+        value: 5.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Y-2204-R1
+  title: Hole wider than the drill
+  kind: reject
+  source: Nothing is left to cut.
+  inputs:
+    diameter: 10 mm
+    pilot_diameter: 10 mm
+    feed: 0.2 mm
+    cutting_speed: 40 m/min
+    unit_cutting_force: 2000 MPa
+    thickness_exponent: 0.25
+  expect_error: out_of_scope

@@ -1,0 +1,89 @@
+calculation: mechanical/Y-4202
+cases:
+- id: Y-4202-V1
+  title: The manual example read backwards
+  kind: published
+  source: 69947 N at standstill allow 1200 rpm with a working force of 4500 N.
+  inputs:
+    standstill_force: 69947 N
+    jaw_moment: 0.889333333333333 kg*m
+    working_force: 4500 N
+  expect:
+    no_warnings: true
+    results:
+      grip_speed:
+        value: 1200.0
+        unit: rpm
+        rel_tol: 0.0001
+      permissible_speed:
+        value: 1200.0
+        unit: rpm
+        rel_tol: 0.0001
+      limit_speed:
+        value: 1265.61151
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Y-4202-V2
+  title: Planned speed too high
+  kind: cross_check
+  source: The speed at which the centrifugal force eats up the reserve is solved for.
+  inputs:
+    standstill_force: 60 kN
+    jaw_moment: 0.4 kg*m
+    working_force: 20 kN
+    speed: 1500 rpm
+    marked_speed: 2500 rpm
+  expect:
+    warnings:
+    - too_fast
+    results:
+      grip_speed:
+        value: 1232.80889
+        unit: rpm
+        rel_tol: 1.0e-06
+      permissible_speed:
+        value: 1232.80889
+        unit: rpm
+        rel_tol: 1.0e-06
+      centrifugal_force:
+        value: 29608.8132
+        unit: N
+        rel_tol: 1.0e-06
+      remaining_force:
+        value: 30391.1868
+        unit: N
+        rel_tol: 1.0e-06
+      speed_use:
+        value: 1.2167336
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4202-B1
+  title: No working force and factor 1
+  kind: boundary
+  source: The 67 % limit governs.
+  inputs:
+    standstill_force: 50 kN
+    jaw_moment: 0.4 kg*m
+    working_force: 0 N
+    clamping_safety: 1
+  expect:
+    warnings:
+    - low_safety
+    results:
+      limit_speed:
+        value: 1595.52334
+        unit: rpm
+        rel_tol: 1.0e-06
+      permissible_speed:
+        value: 1595.52334
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Y-4202-R1
+  title: Grip too small
+  kind: reject
+  source: 30 kN over 1.5 leaves nothing above 20 kN.
+  inputs:
+    standstill_force: 30 kN
+    jaw_moment: 0.4 kg*m
+    working_force: 20 kN
+  expect_error: out_of_scope

@@ -1,0 +1,141 @@
+calculation: mechanical/X-1502
+cases:
+- id: X-1502-V1
+  title: Oxygen from air in water of 10 °C
+  kind: cross_check
+  source: Sum by hand with the vapour pressure of water from IAPWS-97.
+  inputs:
+    henry_solubility: 1.3e-5 mol/(m**3*Pa)
+    temperature_constant: 1700 K
+    temperature: 10 degC
+    gas_fraction: 0.2095
+    molar_mass: 31.998 g/mol
+  expect:
+    no_warnings: true
+    results:
+      solubility_constant:
+        value: 1.7584297e-05
+        unit: mol/(m**3*Pa)
+        rel_tol: 1.0e-06
+      volatility_constant:
+        value: 3147.41045
+        unit: MPa
+        rel_tol: 1.0e-06
+      dimensionless_constant:
+        value: 24.1559565
+        unit: '1'
+        rel_tol: 1.0e-06
+      partial_pressure:
+        value: 20.970283
+        unit: kPa
+        rel_tol: 3.0e-05
+      concentration:
+        value: 0.368747683
+        unit: mol/m**3
+        rel_tol: 3.0e-05
+      mole_fraction:
+        value: 6.66270997e-06
+        unit: '1'
+        rel_tol: 3.0e-05
+      mass_concentration:
+        value: 11.7991884
+        unit: mg/L
+        rel_tol: 3.0e-05
+      slope:
+        value: 31062.526
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1502-V2
+  title: Carbon dioxide at 5 bar without water vapour
+  kind: hand_calculation
+  source: Sum by hand.
+  inputs:
+    henry_solubility: 3.4e-4 mol/(m**3*Pa)
+    temperature_constant: 2400 K
+    temperature: 5 degC
+    gas_fraction: 1
+    pressure: 500 kPa
+    gas_moisture: dry
+    molar_mass: 44.01 g/mol
+  expect:
+    no_warnings: true
+    results:
+      solubility_constant:
+        value: 0.00060652386
+        unit: mol/(m**3*Pa)
+        rel_tol: 1.0e-06
+      volatility_constant:
+        value: 91.2495018
+        unit: MPa
+        rel_tol: 1.0e-06
+      dimensionless_constant:
+        value: 0.712916819
+        unit: '1'
+        rel_tol: 1.0e-06
+      partial_pressure:
+        value: 500.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      concentration:
+        value: 303.26193
+        unit: mol/m**3
+        rel_tol: 1.0e-06
+      mole_fraction:
+        value: 0.00547948197
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_concentration:
+        value: 13346.5575
+        unit: mg/L
+        rel_tol: 1.0e-06
+      slope:
+        value: 182.499004
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1502-B1
+  title: At the reference temperature
+  kind: boundary
+  source: The constant stays.
+  inputs:
+    henry_solubility: 1.3e-5 mol/(m**3*Pa)
+    temperature_constant: 1700 K
+    temperature: 25 degC
+    gas_fraction: 0.2095
+    molar_mass: 31.998 g/mol
+  expect:
+    results:
+      solubility_constant:
+        value: 1.3e-05
+        unit: mol/(m**3*Pa)
+        rel_tol: 1.0e-06
+- id: X-1502-B2
+  title: Gas that dissolves well
+  kind: boundary
+  source: More than 2 % in the liquid gives a warning.
+  inputs:
+    henry_solubility: 0.1 mol/(m**3*Pa)
+    temperature_constant: 1700 K
+    temperature: 25 degC
+    gas_fraction: 0.2095
+    molar_mass: 31.998 g/mol
+    gas_moisture: dry
+  expect:
+    warnings:
+    - concentrated
+    results:
+      mole_fraction:
+        value: 0.038355023
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1502-R1
+  title: Water that boils
+  kind: reject
+  source: At 100 °C and 90 kPa there is only steam.
+  inputs:
+    henry_solubility: 1.3e-5 mol/(m**3*Pa)
+    temperature_constant: 1700 K
+    temperature: 100 degC
+    gas_fraction: 0.2095
+    molar_mass: 31.998 g/mol
+    pressure: 90 kPa
+  expect_error: out_of_scope

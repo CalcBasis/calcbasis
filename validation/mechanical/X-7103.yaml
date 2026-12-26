@@ -1,0 +1,235 @@
+calculation: mechanical/X-7103
+cases:
+- id: X-7103-V1
+  title: Benzene over the top, 28 K to bridge
+  kind: cross_check
+  source: Work as the integral of v·dp along the isentrope.
+  inputs:
+    antoine_a: 6.90565
+    antoine_b: 1211.033
+    antoine_c: 220.79
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    vapor_flow: 150 kmol/h
+    top_temperature: 80 degC
+    reboiler_temperature: 100 degC
+    reboiler_difference: 8 K
+    heat_of_vaporization: 30.8 kJ/mol
+    liquid_heat_capacity: 150 J/(mol*K)
+    isentropic_exponent: 1.1
+    isentropic_efficiency: 0.75
+    reboiler_duty: 1200 kW
+  expect:
+    no_warnings: true
+    results:
+      pressure_ratio:
+        value: 2.20227727
+        unit: '1'
+        rel_tol: 1.0e-06
+      suction_pressure:
+        value: 101.013327
+        unit: kPa
+        rel_tol: 1.0e-06
+      discharge_pressure:
+        value: 222.459353
+        unit: kPa
+        rel_tol: 1.0e-06
+      condensing_temperature:
+        value: 108.0
+        unit: degC
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 115.037351
+        unit: degC
+        rel_tol: 1.0e-06
+      power:
+        value: 133.520176
+        unit: kW
+        rel_tol: 1.0e-07
+      heat_delivered:
+        value: 1241.85351
+        unit: kW
+        rel_tol: 1.0e-06
+      performance:
+        value: 9.30086784
+        unit: '1'
+        rel_tol: 1.0e-07
+      carnot_performance:
+        value: 13.6125
+        unit: '1'
+        rel_tol: 1.0e-06
+      flash_share:
+        value: 0.136363636
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_missing:
+        value: -41.8535091
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-7103-V2
+  title: Steam over the top
+  kind: cross_check
+  source: The same integral, with the losses of the drive.
+  inputs:
+    antoine_a: 8.07131
+    antoine_b: 1730.63
+    antoine_c: 233.426
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    vapor_flow: 100 kmol/h
+    top_temperature: 100 degC
+    reboiler_temperature: 110 degC
+    reboiler_difference: 5 K
+    heat_of_vaporization: 40.65 kJ/mol
+    liquid_heat_capacity: 75.9 J/(mol*K)
+    isentropic_exponent: 1.32
+    isentropic_efficiency: 0.72
+    drive_efficiency: 0.94
+  expect:
+    no_warnings: true
+    results:
+      pressure_ratio:
+        value: 1.67283316
+        unit: '1'
+        rel_tol: 1.0e-06
+      suction_pressure:
+        value: 101.336529
+        unit: kPa
+        rel_tol: 1.0e-06
+      discharge_pressure:
+        value: 169.519107
+        unit: kPa
+        rel_tol: 1.0e-06
+      condensing_temperature:
+        value: 115.0
+        unit: degC
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 168.848553
+        unit: degC
+        rel_tol: 1.0e-06
+      power:
+        value: 69.7786561
+        unit: kW
+        rel_tol: 1.0e-07
+      heat_delivered:
+        value: 1163.1336
+        unit: kW
+        rel_tol: 1.0e-06
+      performance:
+        value: 16.6689023
+        unit: '1'
+        rel_tol: 1.0e-07
+      carnot_performance:
+        value: 25.8766667
+        unit: '1'
+        rel_tol: 1.0e-06
+      flash_share:
+        value: 0.0280073801
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7103-B1
+  title: Heavy vapour in an ideal compressor
+  kind: boundary
+  source: 'The vapour ends colder than it condenses: it gets wet.'
+  inputs:
+    antoine_a: 6.90565
+    antoine_b: 1211.033
+    antoine_c: 220.79
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    vapor_flow: 150 kmol/h
+    top_temperature: 80 degC
+    reboiler_temperature: 100 degC
+    reboiler_difference: 8 K
+    heat_of_vaporization: 30.8 kJ/mol
+    liquid_heat_capacity: 150 J/(mol*K)
+    isentropic_exponent: 1.05
+    isentropic_efficiency: 1
+  expect:
+    warnings:
+    - wet_vapor
+    results:
+      pressure_ratio:
+        value: 2.20227727
+        unit: '1'
+        rel_tol: 1.0e-06
+      suction_pressure:
+        value: 101.013327
+        unit: kPa
+        rel_tol: 1.0e-06
+      discharge_pressure:
+        value: 222.459353
+        unit: kPa
+        rel_tol: 1.0e-06
+      condensing_temperature:
+        value: 108.0
+        unit: degC
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 93.5293463
+        unit: degC
+        rel_tol: 1.0e-06
+      power:
+        value: 98.4280887
+        unit: kW
+        rel_tol: 1.0e-07
+      heat_delivered:
+        value: 1206.76142
+        unit: kW
+        rel_tol: 1.0e-06
+      performance:
+        value: 12.2603358
+        unit: '1'
+        rel_tol: 1.0e-07
+      carnot_performance:
+        value: 13.6125
+        unit: '1'
+        rel_tol: 1.0e-06
+      flash_share:
+        value: 0.136363636
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7103-R1
+  title: Top hotter than the reboiler needs
+  kind: reject
+  source: No compressor is needed.
+  inputs:
+    antoine_a: 6.90565
+    antoine_b: 1211.033
+    antoine_c: 220.79
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    vapor_flow: 150 kmol/h
+    top_temperature: 80 degC
+    reboiler_temperature: 60 degC
+    reboiler_difference: 8 K
+    heat_of_vaporization: 30.8 kJ/mol
+    liquid_heat_capacity: 150 J/(mol*K)
+    isentropic_exponent: 1.1
+    isentropic_efficiency: 0.75
+  expect_error: out_of_scope
+- id: X-7103-R2
+  title: Condensate that evaporates completely
+  kind: reject
+  source: The heat capacity is far too large.
+  inputs:
+    antoine_a: 6.90565
+    antoine_b: 1211.033
+    antoine_c: 220.79
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    vapor_flow: 150 kmol/h
+    top_temperature: 80 degC
+    reboiler_temperature: 100 degC
+    reboiler_difference: 8 K
+    heat_of_vaporization: 30.8 kJ/mol
+    liquid_heat_capacity: 1500 J/(mol*K)
+    isentropic_exponent: 1.1
+    isentropic_efficiency: 0.75
+  expect_error: out_of_scope

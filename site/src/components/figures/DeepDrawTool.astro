@@ -1,0 +1,17 @@
+---
+/** A punch draws a sheet through a die. Slots: F (punch), Fh (blank holder), Db (blank), Dp (punch), Dd (die), Rd (die radius), z (clearance). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 285" role="img" aria-label="A punch pushes a sheet into a round die. A blank holder presses on the edge of the sheet.">
+  <Defs />
+  <path d="M30 128 H112 Q134 128 134 150 V236 H30 Z M410 128 H328 Q306 128 306 150 V236 H410 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M30 82 H142 V112 H30 Z M298 82 H410 V112 H298 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M66 120 H118 Q146 120 146 148 V160 Q146 176 162 176 H278 Q294 176 294 160 V148 Q294 120 322 120 H374" fill="none" stroke="#14232b" stroke-width="14" /><path d="M66 120 H118 Q146 120 146 148 V160 Q146 176 162 176 H278 Q294 176 294 160 V148 Q294 120 322 120 H374" fill="none" stroke="#eef4f7" stroke-width="10" />
+  <path d="M154 24 H286 V158 Q286 169 275 169 H165 Q154 169 154 158 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M66 114 H40 V126 H66 M374 114 H400 V126 H374" fill="none" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="6 4" />
+  {l.F && <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="220" y1="2" x2="220" y2="30" marker-end="url(#af)" /></g>}{l.Fh && <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="70" y1="46" x2="70" y2="80" marker-end="url(#af)" /><line x1="370" y1="46" x2="370" y2="80" marker-end="url(#af)" /></g>}
+  {l.Db && <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M40 128 V270 M400 128 V270" /><line x1="42" y1="264" x2="398" y2="264" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.Dp && <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="156" y1="90" x2="284" y2="90" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.Dd && <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="136" y1="212" x2="304" y2="212" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+  {l.Rd && <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M126 134 L96 164" /></g>}{l.z && <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M286 172 V200 M306 150 V200" /><line x1="262" y1="194" x2="285" y2="194" marker-end="url(#ah)" /><line x1="332" y1="194" x2="307" y2="194" marker-end="url(#ah)" /></g>}
+  <g class="sym"><Sym s={l.F} x={230} y={18} /><Sym s={l.Fh} x={80} y={62} /><Sym s={l.Db} x={220} y={255} anchor="middle" /><Sym s={l.Dp} x={220} y={81} anchor="middle" /><Sym s={l.Dd} x={220} y={203} anchor="middle" /><Sym s={l.Rd} x={92} y={178} anchor="end" /><Sym s={l.z} x={336} y={190} /></g>
+  <g class="note"><text x="220" y="130" text-anchor="middle">punch</text><text x="60" y="220" text-anchor="middle">die</text><text x="120" y="102" text-anchor="end">holder</text></g>
+</svg>

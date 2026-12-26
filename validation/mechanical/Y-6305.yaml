@@ -1,0 +1,129 @@
+calculation: mechanical/Y-6305
+cases:
+- id: Y-6305-V1
+  title: Iron, copper and graphite
+  kind: hand_calculation
+  source: 100 g take up 97.2/7.86 + 2/8.96 + 0.8/2.26 cm³.
+  inputs:
+    components:
+    - mass_share: 97.2
+      density: 7.86 g/cm**3
+    - mass_share: 2
+      density: 8.96 g/cm**3
+    - mass_share: 0.8
+      density: 2.26 g/cm**3
+    part_density: 6.7 g/cm**3
+  expect:
+    no_warnings: true
+    results:
+      theoretical_density:
+        value: 7.72582064
+        unit: g/cm**3
+        rel_tol: 1.0e-06
+      relative_density:
+        value: 86.722179
+        unit: percent
+        rel_tol: 1.0e-06
+      porosity:
+        value: 13.277821
+        unit: percent
+        rel_tol: 1.0e-06
+      first_volume_share:
+        value: 95.5406827
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6305-V2
+  title: Bronze bearing with open pores
+  kind: hand_calculation
+  source: 100 g at 6 g/cm³ take up 16.67 cm³; 4.5 g of oil at 0.9 g/cm³ fill 5 cm³ of it.
+  inputs:
+    components:
+    - mass_share: 1
+      density: 8.9 g/cm**3
+    part_density: 6 g/cm**3
+    dry_mass: 100 g
+    soaked_mass: 104.5 g
+    liquid_density: 0.9 g/cm**3
+  expect:
+    no_warnings: true
+    results:
+      porosity:
+        value: 32.5842697
+        unit: percent
+        rel_tol: 1.0e-06
+      open_porosity:
+        value: 30.0
+        unit: percent
+        rel_tol: 1.0e-06
+      closed_porosity:
+        value: 2.58426966
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6305-B1
+  title: Part without pores
+  kind: boundary
+  source: The density of the mixture itself.
+  inputs:
+    components:
+    - mass_share: 1
+      density: 8 g/cm**3
+    - mass_share: 1
+      density: 8 g/cm**3
+    part_density: 8 g/cm**3
+  expect:
+    no_warnings: true
+    results:
+      relative_density:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      porosity:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-06
+      first_volume_share:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6305-V3
+  title: Mixture alone
+  kind: hand_calculation
+  source: 'Equal masses of 2 and 6 g/cm³: 2/(1/2 + 1/6) = 3 g/cm³.'
+  inputs:
+    components:
+    - mass_share: 1
+      density: 2 g/cm**3
+    - mass_share: 1
+      density: 6 g/cm**3
+  expect:
+    no_warnings: true
+    results:
+      theoretical_density:
+        value: 3.0
+        unit: g/cm**3
+        rel_tol: 1.0e-06
+      first_volume_share:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6305-R1
+  title: Denser than the solid
+  kind: reject
+  source: 8.5 g/cm³ from iron.
+  inputs:
+    components:
+    - mass_share: 1
+      density: 7.86 g/cm**3
+    part_density: 8.5 g/cm**3
+  expect_error: out_of_scope
+- id: Y-6305-R2
+  title: Soaked mass missing
+  kind: reject
+  source: Only the dry mass is given.
+  inputs:
+    components:
+    - mass_share: 1
+      density: 7.86 g/cm**3
+    part_density: 6 g/cm**3
+    dry_mass: 100 g
+  expect_error: missing_input

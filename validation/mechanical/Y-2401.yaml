@@ -1,0 +1,156 @@
+calculation: mechanical/Y-2401
+cases:
+- id: Y-2401-V1
+  title: Broach over 45 mm with a pitch of 10 mm
+  kind: cross_check
+  source: 'A comb of teeth is slid over the work: at most five are in the cut. 1 mm of stock needs 20 teeth, 4 more
+    finish.'
+  inputs:
+    rise_per_tooth: 0.05 mm
+    edge_width: 60 mm
+    cut_length: 45 mm
+    tooth_pitch: 10 mm
+    unit_cutting_force: 1800 MPa
+    thickness_exponent: 0.24
+    cutting_speed: 6 m/min
+    stock: 1 mm
+    finishing_teeth: 4
+    smallest_section: 700 mm**2
+    allowed_stress: 350 MPa
+    machine_force: 100 kN
+  expect:
+    no_warnings: true
+    results:
+      teeth_in_cut:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      specific_force:
+        value: 3694.19405
+        unit: MPa
+        rel_tol: 1.0e-06
+      force:
+        value: 55412.9107
+        unit: N
+        rel_tol: 1.0e-06
+      power:
+        value: 5.54129107
+        unit: kW
+        rel_tol: 1.0e-06
+      cutting_teeth:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      toothed_length:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      time:
+        value: 0.0475
+        unit: min
+        rel_tol: 1.0e-06
+      stress:
+        value: 79.161301
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_use:
+        value: 0.226175146
+        unit: '1'
+        rel_tol: 1.0e-06
+      machine_use:
+        value: 0.554129107
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2401-V2
+  title: Overloaded broach and machine
+  kind: hand_calculation
+  source: The same cut with 100 mm² and a machine of 40 kN.
+  inputs:
+    rise_per_tooth: 0.05 mm
+    edge_width: 60 mm
+    cut_length: 45 mm
+    tooth_pitch: 10 mm
+    unit_cutting_force: 1800 MPa
+    thickness_exponent: 0.24
+    cutting_speed: 6 m/min
+    smallest_section: 100 mm**2
+    allowed_stress: 350 MPa
+    machine_force: 40 kN
+  expect:
+    warnings:
+    - broach_overloaded
+    - machine_too_weak
+    results:
+      stress:
+        value: 554.129107
+        unit: MPa
+        rel_tol: 1.0e-06
+      machine_use:
+        value: 1.38532277
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2401-B1
+  title: Cut exactly four pitches long
+  kind: boundary
+  source: '40 mm: when one tooth enters, another leaves, so four cut.'
+  inputs:
+    rise_per_tooth: 0.05 mm
+    edge_width: 60 mm
+    cut_length: 40 mm
+    tooth_pitch: 10 mm
+    unit_cutting_force: 1800 MPa
+    thickness_exponent: 0.24
+    cutting_speed: 6 m/min
+  expect:
+    no_warnings: true
+    results:
+      teeth_in_cut:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      force:
+        value: 44330.3286
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-2401-B2
+  title: Fewer cutting teeth than places
+  kind: boundary
+  source: 0.1 mm of stock takes two teeth, so only two cut at once.
+  inputs:
+    rise_per_tooth: 0.05 mm
+    edge_width: 60 mm
+    cut_length: 45 mm
+    tooth_pitch: 10 mm
+    unit_cutting_force: 1800 MPa
+    thickness_exponent: 0.24
+    cutting_speed: 6 m/min
+    stock: 0.1 mm
+  expect:
+    no_warnings: true
+    results:
+      cutting_teeth:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      teeth_in_cut:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      force:
+        value: 22165.1643
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-2401-R1
+  title: Stress limit without a section
+  kind: reject
+  source: The section is missing.
+  inputs:
+    rise_per_tooth: 0.05 mm
+    edge_width: 60 mm
+    cut_length: 45 mm
+    tooth_pitch: 10 mm
+    unit_cutting_force: 1800 MPa
+    thickness_exponent: 0.24
+    cutting_speed: 6 m/min
+    allowed_stress: 350 MPa
+  expect_error: missing_input

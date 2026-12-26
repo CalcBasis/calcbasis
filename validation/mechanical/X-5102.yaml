@@ -1,0 +1,125 @@
+calculation: mechanical/X-5102
+cases:
+- id: X-5102-V1
+  title: Gas film, from velocity to all forms
+  kind: cross_check
+  source: Definitions; the drift factor by integrating the film.
+  inputs:
+    velocity_coefficient: 0.02 m/s
+    solute_bulk: 0.2
+    solute_interface: 0.05
+  expect:
+    no_warnings: true
+    results:
+      k_velocity:
+        value: 0.02
+        unit: m/s
+        rel_tol: 1.0e-06
+      k_fraction:
+        value: 0.81748089
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      k_pressure:
+        value: 8.06790911e-06
+        unit: mol/(m**2*s*Pa)
+        rel_tol: 1.0e-06
+      gas_concentration:
+        value: 40.8740445
+        unit: mol/m**3
+        rel_tol: 1.0e-06
+      drift_factor:
+        value: 1.14566838
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_counter:
+        value: 0.713540589
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+- id: X-5102-V2
+  title: From partial pressure at 2 bar and 80 °C
+  kind: hand_calculation
+  source: k_y = k_G·P, k_c = k_G·R·T.
+  inputs:
+    pressure_coefficient: 1e-6 mol/(m**2*s*Pa)
+    pressure: 200 kPa
+    temperature: 80 degC
+  expect:
+    no_warnings: true
+    results:
+      k_fraction:
+        value: 0.2
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      k_velocity:
+        value: 0.00293625247
+        unit: m/s
+        rel_tol: 1.0e-06
+      k_pressure:
+        value: 1.0e-06
+        unit: mol/(m**2*s*Pa)
+        rel_tol: 1.0e-06
+- id: X-5102-V3
+  title: Liquid film
+  kind: hand_calculation
+  source: k_x = k_L·55345.
+  inputs:
+    liquid_velocity_coefficient: 1e-4 m/s
+  expect:
+    no_warnings: true
+    results:
+      k_fraction:
+        value: 5.5345
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      k_velocity:
+        value: 0.0001
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: X-5102-V4
+  title: Liquid film, from mole fraction
+  kind: hand_calculation
+  source: The other way round.
+  inputs:
+    liquid_fraction_coefficient: 2 mol/(m**2*s)
+    liquid_concentration: 12000 mol/m**3
+  expect:
+    no_warnings: true
+    results:
+      k_velocity:
+        value: 0.000166666667
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: X-5102-B1
+  title: Same content in bulk and at the interface
+  kind: boundary
+  source: The drift factor tends to 1/(1 − y).
+  inputs:
+    fraction_coefficient: 1 mol/(m**2*s)
+    solute_bulk: 0.2
+    solute_interface: 0.2
+  expect:
+    results:
+      drift_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_counter:
+        value: 0.8
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+- id: X-5102-R1
+  title: Two coefficients
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    velocity_coefficient: 0.02 m/s
+    fraction_coefficient: 1 mol/(m**2*s)
+  expect_error: invalid_value
+- id: X-5102-R2
+  title: Only the bulk
+  kind: reject
+  source: The drift needs both.
+  inputs:
+    velocity_coefficient: 0.02 m/s
+    solute_bulk: 0.2
+  expect_error: missing_input

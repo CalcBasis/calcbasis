@@ -1,0 +1,127 @@
+calculation: mechanical/Y-5207
+cases:
+- id: Y-5207-V1
+  title: Inside size, defaults
+  kind: hand_calculation
+  source: '1 mm sheet: 1.1 mm per side, die radius 8 mm, punch radius 5.6 to 8 mm.'
+  inputs:
+    thickness: 1 mm
+    size_given: inside
+    cup_diameter: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      clearance:
+        value: 1.1
+        unit: mm
+        rel_tol: 1.0e-06
+      punch_diameter:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      die_diameter:
+        value: 62.2
+        unit: mm
+        rel_tol: 1.0e-06
+      die_radius:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      die_radius_min:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      die_radius_max:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      punch_radius_min:
+        value: 5.6
+        unit: mm
+        rel_tol: 1.0e-06
+      punch_radius_max:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5207-V2
+  title: Outside size
+  kind: hand_calculation
+  source: 2 mm sheet, 1.05 per side, the die carries the size.
+  inputs:
+    thickness: 2 mm
+    size_given: outside
+    cup_diameter: 120 mm
+    clearance_factor: 1.05
+    die_radius_factor: 6
+  expect:
+    no_warnings: true
+    results:
+      die_diameter:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      punch_diameter:
+        value: 115.8
+        unit: mm
+        rel_tol: 1.0e-06
+      die_radius:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      punch_radius_min:
+        value: 8.4
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5207-B1
+  title: Ends of both ranges
+  kind: boundary
+  source: 1.2 per side and a radius of 10 times the thickness pass without remark.
+  inputs:
+    thickness: 1.5 mm
+    size_given: inside
+    cup_diameter: 50 mm
+    clearance_factor: 1.2
+    die_radius_factor: 10
+  expect:
+    no_warnings: true
+    results:
+      die_diameter:
+        value: 53.6
+        unit: mm
+        rel_tol: 1.0e-06
+      die_radius:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5207-V3
+  title: Outside both ranges
+  kind: hand_calculation
+  source: 1.3 per side and 3 times the thickness.
+  inputs:
+    thickness: 1 mm
+    size_given: inside
+    cup_diameter: 50 mm
+    clearance_factor: 1.3
+    die_radius_factor: 3
+  expect:
+    warnings:
+    - wide_clearance
+    - unusual_radius
+    results:
+      die_diameter:
+        value: 52.6
+        unit: mm
+        rel_tol: 1.0e-06
+      die_radius:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5207-R1
+  title: Cup of two walls
+  kind: reject
+  source: Outside 2 mm with 1 mm sheet.
+  inputs:
+    thickness: 1 mm
+    size_given: outside
+    cup_diameter: 2 mm
+  expect_error: out_of_scope

@@ -1,0 +1,118 @@
+calculation: mechanical/Y-5105
+cases:
+- id: Y-5105-V1
+  title: U channel of 2 mm sheet
+  kind: cross_check
+  source: 'Straight parts and neutral arcs are added: 36 + 92 + 36 mm and two quarter circles.'
+  inputs:
+    thickness: 2 mm
+    flanges:
+    - outer_length: 40 mm
+    - outer_length: 100 mm
+    - outer_length: 40 mm
+    bends:
+    - bend_angle: 90 deg
+      inside_radius: 2 mm
+    - bend_angle: 90 deg
+      inside_radius: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      flat_length:
+        value: 172.474926
+        unit: mm
+        rel_tol: 1.0e-06
+      sum_outer:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      sum_allowance:
+        value: 8.47492599
+        unit: mm
+        rel_tol: 1.0e-06
+      sum_deduction:
+        value: 7.52507401
+        unit: mm
+        rel_tol: 1.0e-06
+      shortest_straight:
+        value: 36.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5105-V2
+  title: Two different bends, own K
+  kind: cross_check
+  source: 45° with 4 mm and 120° with 3 mm at K = 0.4.
+  inputs:
+    thickness: 2 mm
+    flanges:
+    - outer_length: 30 mm
+    - outer_length: 60 mm
+    - outer_length: 25 mm
+    bends:
+    - bend_angle: 45 deg
+      inside_radius: 4 mm
+    - bend_angle: 120 deg
+      inside_radius: 3 mm
+    k_factor: 0.4
+  expect:
+    no_warnings: true
+    results:
+      flat_length:
+        value: 104.437542
+        unit: mm
+        rel_tol: 1.0e-06
+      shortest_straight:
+        value: 16.339746
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5105-B1
+  title: Flanges that end at the bend
+  kind: boundary
+  source: 'No straight part is left: only the arc remains.'
+  inputs:
+    thickness: 2 mm
+    flanges:
+    - outer_length: 5 mm
+    - outer_length: 5 mm
+    bends:
+    - bend_angle: 90 deg
+      inside_radius: 3 mm
+    k_factor: 0.5
+  expect:
+    no_warnings: true
+    results:
+      flat_length:
+        value: 6.28318531
+        unit: mm
+        rel_tol: 1.0e-06
+      shortest_straight:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-5105-R1
+  title: Bend missing
+  kind: reject
+  source: Three flanges and one bend.
+  inputs:
+    thickness: 2 mm
+    flanges:
+    - outer_length: 40 mm
+    - outer_length: 100 mm
+    - outer_length: 40 mm
+    bends:
+    - bend_angle: 90 deg
+      inside_radius: 2 mm
+  expect_error: out_of_scope
+- id: Y-5105-R2
+  title: Flange shorter than its bend
+  kind: reject
+  source: 3 mm with a setback of 5 mm.
+  inputs:
+    thickness: 2 mm
+    flanges:
+    - outer_length: 3 mm
+    - outer_length: 50 mm
+    bends:
+    - bend_angle: 90 deg
+      inside_radius: 3 mm
+  expect_error: out_of_scope

@@ -1,0 +1,112 @@
+calculation: mechanical/X-4202
+cases:
+- id: X-4202-V1
+  title: Nozzles of 90° at 0.6 m
+  kind: hand_calculation
+  source: Circles of 1.2 m; 1.21·(3/1.2)² = 7.56, so 8 nozzles.
+  inputs:
+    column_diameter: 3 m
+    spray_angle: 90 deg
+    height: 0.6 m
+    liquid_flow: 140 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      circle_diameter:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      needed_nozzles:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      actual_coverage:
+        value: 1.28
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_height:
+        value: 0.583363094
+        unit: m
+        rel_tol: 1.0e-06
+      nozzle_flow:
+        value: 17.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      liquid_load:
+        value: 19.8059485
+        unit: m**3/(m**2*hour)
+        rel_tol: 1.0e-06
+- id: X-4202-V2
+  title: Spray tower with double coverage and 120°
+  kind: hand_calculation
+  source: Sum by hand.
+  inputs:
+    column_diameter: 6 m
+    spray_angle: 120 deg
+    height: 0.5 m
+    liquid_flow: 140 m**3/h
+    coverage: 2
+  expect:
+    no_warnings: true
+    results:
+      circle_diameter:
+        value: 1.73205081
+        unit: m
+        rel_tol: 1.0e-06
+      needed_nozzles:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-4202-B1
+  title: One nozzle wide enough for the column
+  kind: boundary
+  source: The circle reaches the wall.
+  inputs:
+    column_diameter: 3 m
+    spray_angle: 90 deg
+    height: 2 m
+    liquid_flow: 140 m**3/h
+  expect:
+    warnings:
+    - wall
+    results:
+      circle_diameter:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      needed_nozzles:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-4202-B2
+  title: Too few nozzles
+  kind: boundary
+  source: The height that five need is above 0.6 m.
+  inputs:
+    column_diameter: 3 m
+    spray_angle: 90 deg
+    height: 0.6 m
+    liquid_flow: 140 m**3/h
+    nozzles: 5
+  expect:
+    warnings:
+    - gaps
+    results:
+      needed_height:
+        value: 0.737902433
+        unit: m
+        rel_tol: 1.0e-06
+      actual_coverage:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-4202-R1
+  title: Flat spray
+  kind: reject
+  source: 180° is no cone.
+  inputs:
+    column_diameter: 3 m
+    spray_angle: 180 deg
+    height: 0.6 m
+    liquid_flow: 140 m**3/h
+  expect_error: out_of_scope

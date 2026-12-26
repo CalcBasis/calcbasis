@@ -1,0 +1,127 @@
+calculation: mechanical/Y-5203
+cases:
+- id: Y-5203-V1
+  title: Cup of example 24
+  kind: published
+  source: 'University of Basrah: ratio 1.84, reduction 0.457, thickness ratio 0.0174, force 193.4 kN.'
+  inputs:
+    blank_diameter: 138 mm
+    punch_diameter: 75 mm
+    thickness: 2.4 mm
+    tensile_strength: 300 MPa
+  expect:
+    warnings:
+    - wall_tears
+    results:
+      draw_ratio:
+        value: 1.84
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 45.7
+        unit: percent
+        rel_tol: 0.002
+      relative_thickness:
+        value: 1.74
+        unit: percent
+        rel_tol: 0.002
+      force:
+        value: 193.4
+        unit: kN
+        rel_tol: 0.0005
+- id: Y-5203-V2
+  title: Smaller ratio, with holding force and work
+  kind: hand_calculation
+  source: π·100·1·350·(1.6 − 0.7) = 98.96 kN; tearing π·101·1·350 = 111.06 kN; 30 kN to hold, 40 mm deep.
+  inputs:
+    blank_diameter: 160 mm
+    punch_diameter: 100 mm
+    thickness: 1.6 mm
+    tensile_strength: 350 MPa
+    holding_force: 30 kN
+    height: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 158.33627
+        unit: kN
+        rel_tol: 1.0e-06
+      tearing_force:
+        value: 178.744056
+        unit: kN
+        rel_tol: 1.0e-06
+      tearing_use:
+        value: 0.885826772
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_force:
+        value: 188.33627
+        unit: kN
+        rel_tol: 1.0e-06
+      work_limit:
+        value: 7.53345079
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: Y-5203-V3
+  title: Too deep for one draw
+  kind: hand_calculation
+  source: 225 mm blank on a 100 mm punch, 2 mm thick, as in example 26.
+  inputs:
+    blank_diameter: 225 mm
+    punch_diameter: 100 mm
+    thickness: 2 mm
+    tensile_strength: 300 MPa
+  expect:
+    warnings:
+    - ratio_too_large
+    - thin_sheet
+    - wall_tears
+    results:
+      draw_ratio:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 55.5555556
+        unit: percent
+        rel_tol: 1.0e-06
+      relative_thickness:
+        value: 0.888888889
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5203-B1
+  title: Ratio of exactly 2, thickness of exactly 1 %
+  kind: boundary
+  source: Neither check speaks up; without the constant for friction 1 the force is π·D·t·σ_b.
+  inputs:
+    blank_diameter: 200 mm
+    punch_diameter: 100 mm
+    thickness: 2 mm
+    tensile_strength: 300 MPa
+    friction_constant: 1
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 188.495559
+        unit: kN
+        rel_tol: 1.0e-06
+      draw_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_thickness:
+        value: 1.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5203-R1
+  title: Blank as small as the punch
+  kind: reject
+  source: Blank 80 mm, punch 78 mm.
+  inputs:
+    blank_diameter: 80 mm
+    punch_diameter: 78 mm
+    thickness: 2.4 mm
+    tensile_strength: 300 MPa
+  expect_error: out_of_scope

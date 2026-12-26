@@ -1,0 +1,144 @@
+calculation: mechanical/X-6003
+cases:
+- id: X-6003-V1
+  title: Regeneration of MEA after flue gas
+  kind: cross_check
+  source: Three sums by hand; heat of vaporization from IAPWS-97.
+  inputs:
+    acid_gas: 100 kmol/h
+    heat_of_reaction: 85 kJ/mol
+    solution_flow: 80 t/h
+    solution_heat: 3.8 kJ/(kg*K)
+    feed_temperature: 105 degC
+    reboiler_temperature: 120 degC
+    reflux_ratio: 0.8
+    steam_heat: 2160 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      reboiler_duty:
+        value: 4631.76289
+        unit: kW
+        rel_tol: 0.0002
+      reaction_heat:
+        value: 2361.11111
+        unit: kW
+        rel_tol: 1.0e-06
+      sensible_heat:
+        value: 1266.66667
+        unit: kW
+        rel_tol: 1.0e-06
+      stripping_heat:
+        value: 1003.98511
+        unit: kW
+        rel_tol: 0.001
+      specific_duty:
+        value: 3.7887631
+        unit: GJ/t
+        rel_tol: 0.0002
+      condenser_duty:
+        value: 1003.98511
+        unit: kW
+        rel_tol: 0.001
+      steam_flow:
+        value: 7.71960481
+        unit: t/h
+        rel_tol: 0.0002
+- id: X-6003-V2
+  title: Hydrogen sulfide from MDEA at a cooler top
+  kind: cross_check
+  source: The same sums.
+  inputs:
+    acid_gas: 60 kmol/h
+    heat_of_reaction: 40 kJ/mol
+    solution_flow: 55 t/h
+    solution_heat: 3.6 kJ/(kg*K)
+    feed_temperature: 95 degC
+    reboiler_temperature: 122 degC
+    reflux_ratio: 1.5
+    top_temperature: 95 degC
+    reflux_temperature: 45 degC
+    acid_molar_mass: 34.08 g/mol
+  expect:
+    no_warnings: true
+    results:
+      reboiler_duty:
+        value: 3268.18926
+        unit: kW
+        rel_tol: 0.0002
+      reaction_heat:
+        value: 666.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      sensible_heat:
+        value: 1485.0
+        unit: kW
+        rel_tol: 1.0e-06
+      stripping_heat:
+        value: 1116.5226
+        unit: kW
+        rel_tol: 0.001
+      specific_duty:
+        value: 5.75385433
+        unit: GJ/t
+        rel_tol: 0.0002
+      condenser_duty:
+        value: 1116.5226
+        unit: kW
+        rel_tol: 0.001
+- id: X-6003-B1
+  title: No reflux and a feed as hot as the reboiler
+  kind: boundary
+  source: Only the reaction is left.
+  inputs:
+    acid_gas: 100 kmol/h
+    heat_of_reaction: 85 kJ/mol
+    solution_flow: 80 t/h
+    solution_heat: 3.8 kJ/(kg*K)
+    feed_temperature: 120 degC
+    reboiler_temperature: 120 degC
+    reflux_ratio: 0
+    steam_heat: 2160 kJ/kg
+  expect:
+    results:
+      reboiler_duty:
+        value: 2361.11111
+        unit: kW
+        rel_tol: 1.0e-06
+      sensible_heat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      stripping_heat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+- id: X-6003-R1
+  title: Reboiler colder than the feed
+  kind: reject
+  source: It would have to cool.
+  inputs:
+    acid_gas: 100 kmol/h
+    heat_of_reaction: 85 kJ/mol
+    solution_flow: 80 t/h
+    solution_heat: 3.8 kJ/(kg*K)
+    feed_temperature: 125 degC
+    reboiler_temperature: 120 degC
+    reflux_ratio: 0.8
+    steam_heat: 2160 kJ/kg
+  expect_error: invalid_value
+- id: X-6003-R2
+  title: Reflux hotter than the top
+  kind: reject
+  source: Not possible.
+  inputs:
+    acid_gas: 100 kmol/h
+    heat_of_reaction: 85 kJ/mol
+    solution_flow: 80 t/h
+    solution_heat: 3.8 kJ/(kg*K)
+    feed_temperature: 105 degC
+    reboiler_temperature: 120 degC
+    reflux_ratio: 0.8
+    steam_heat: 2160 kJ/kg
+    reflux_temperature: 110 degC
+  expect_error: invalid_value
