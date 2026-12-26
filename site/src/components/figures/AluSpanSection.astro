@@ -1,0 +1,26 @@
+---
+/** Simply supported beam under even load with its section. Slots: L, W, w, N, h, b, tf, tw. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 250" role="img" aria-label="Left, a beam on two supports under an even load, with its sag as a dashed line. Right, its I-section.">
+  <Defs />
+  <path d="M50 40 H270" fill="none" stroke="#b93a0a" stroke-width="1.5" /><line x1="50" y1="40" x2="50" y2="80" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="86.7" y1="40" x2="86.7" y2="80" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="123.3" y1="40" x2="123.3" y2="80" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="160" y1="40" x2="160" y2="80" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="196.7" y1="40" x2="196.7" y2="80" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="233.3" y1="40" x2="233.3" y2="80" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="270" y1="40" x2="270" y2="80" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <rect x="40" y="84" width="240" height="16" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <path d="M50 102 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M270 102 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M50 100 Q160 146 270 100" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  {l.w && <><line x1="160" y1="102" x2="160" y2="121" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.N && <><line x1="4" y1="92" x2="37" y2="92" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="316" y1="92" x2="283" y2="92" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <path d="M50 122 V178 M270 122 V178" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="51" y1="170" x2="269" y2="170" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M347 70 H421 V82 H388.5 V168 H421 V180 H347 V168 H379.5 V82 H347 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  {l.b && <><path d="M347 185 V212 M421 185 V212" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="348" y1="204" x2="420" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M426 70 H455 M426 180 H455" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="447" y1="71" x2="447" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.tf && <><line x1="359" y1="46" x2="359" y2="69" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="359" y1="106" x2="359" y2="83" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tw && <><line x1="351.5" y1="138.2" x2="378.5" y2="138.2" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="416.5" y1="138.2" x2="389.5" y2="138.2" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.w} x={168} y={138} /><Sym s={l.L} x={160} y={164} anchor="middle" /><Sym s={l.b} x={384} y={224} anchor="middle" /><Sym s={l.h} x={453} y={130} /><Sym s={l.tf} x={365} y={58} /><Sym s={l.tw} x={347.5} y={143.2} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.N} x={296} y={78} /><Sym s={l.W} x={280} y={44} /></g>
+</svg>

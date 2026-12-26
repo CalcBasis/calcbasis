@@ -1,0 +1,19 @@
+---
+/** Even stress from the force and sloping stress from the moment. Slots: fa, fb, N, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="Left, a short piece of a member pressed and bent. Right, the even stress from the force and the sloping stress from the moment.">
+  <Defs />
+  <rect x="60" y="60" width="70" height="110" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <line x1="95" y1="12" x2="95" y2="58" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="95" y1="222" x2="95" y2="172" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.M && <><path d="M134.6 37.6 A66 66 0 0 1 138.1 117.9" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <path d="M200 170 H270 M330 170 H400" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M200 170 V130 H270 V170 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.6" />
+  <path d="M330 170 V110 L400 230 V170 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.6" />
+  <g class="sym load halo"><Sym s={l.N} x={103} y={30} /><Sym s={l.M} x={160} y={84} /><Sym s={l.fa} x={235} y={122} anchor="middle" /><Sym s={l.fb} x={338} y={100} /></g>
+  <g class="note"><text x="300" y="152" text-anchor="middle">+</text></g>
+</svg>

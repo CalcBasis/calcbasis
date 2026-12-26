@@ -1,0 +1,19 @@
+---
+/** Angle, tee and channel. Slots: b, h, t, c, R. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 240" role="img" aria-label="Three open sections: an angle, a tee and a channel with lips. Arrows show that they twist easily.">
+  <Defs />
+  <path d="M40 50 H52 V158 Q52 168 62 168 H110 V180 H40 Z" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <path d="M180 50 H270 V62 H238 Q231 62 231 69 V180 H219 V69 Q219 62 212 62 H180 Z" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <path d="M340 50 H420 V84 H408 V62 H352 V168 H408 V146 H420 V180 H340 Z" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  {l.h && <><path d="M334 50 H304 M334 180 H304" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="312" y1="51" x2="312" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M340 184 V212 M420 184 V212" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="341" y1="204" x2="419" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="16" y1="110" x2="39" y2="110" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="76" y1="110" x2="53" y2="110" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.c && <><path d="M424 50 H450 M424 84 H450" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="442" y1="51" x2="442" y2="83" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.R && <><line x1="84" y1="136" x2="57" y2="164" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.h} x={306} y={120} anchor="end" /><Sym s={l.b} x={380} y={226} anchor="middle" /><Sym s={l.t} x={80} y={115} /><Sym s={l.c} x={448} y={72} /><Sym s={l.R} x={88} y={136} /></g>
+</svg>

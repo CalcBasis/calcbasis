@@ -1,0 +1,21 @@
+---
+/** Beam with even load and a point load, and its sag. Slots: L, q, P, d, a. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 220" role="img" aria-label="A beam on two supports under an even load and one load in the middle. A dashed line shows its sag.">
+  <Defs />
+  {l.q && <><path d="M60 46 H380" fill="none" stroke="#b93a0a" stroke-width="1.5" /><line x1="60" y1="46" x2="60" y2="78" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="100" y1="46" x2="100" y2="78" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="140" y1="46" x2="140" y2="78" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="180" y1="46" x2="180" y2="78" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="220" y1="46" x2="220" y2="78" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="260" y1="46" x2="260" y2="78" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="300" y1="46" x2="300" y2="78" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="340" y1="46" x2="340" y2="78" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="380" y1="46" x2="380" y2="78" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /></>}
+  {l.P && <><line x1="220" y1="14" x2="220" y2="78" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <rect x="48" y="82" width="344" height="16" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <path d="M60 100 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M380 100 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M60 98 Q220 170 380 98" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="6 4" />
+  <line x1="220" y1="100" x2="220" y2="132" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M60 120 V196 M380 120 V196" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="61" y1="188" x2="379" y2="188" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.d} x={234} y={150} /><Sym s={l.L} x={220} y={182} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.q} x={390} y={54} /><Sym s={l.P} x={228} y={24} /></g>
+</svg>

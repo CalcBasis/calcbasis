@@ -1,0 +1,22 @@
+---
+/** Pressed strut that twists. Slots: N, L, ys, zs. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Left, a strut of cross shape that twists between its ends under pressure. Right, a channel with its centroid and its shear centre.">
+  <Defs />
+  <line x1="110" y1="6" x2="110" y2="38" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="110" y1="254" x2="110" y2="222" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M80 44 C80 90 134 90 134 130 S80 176 80 216 H140 C140 176 86 170 86 130 S140 90 140 44 Z" fill="#d6e2ea" stroke="#14232b" stroke-width="1.8" />
+  <path d="M110 44 V216" fill="none" stroke="#14232b" stroke-width="1.4" />
+  {l.L && <><path d="M74 44 H36 M74 216 H36" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="44" y1="45" x2="44" y2="215" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M310 60 H390 V74 H324 V176 H390 V190 H310 Z" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <circle cx="334" cy="125" r="4" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="286" cy="125" r="4" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  {l.ys && <><path d="M286 132 V222 M334 132 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="287" y1="214" x2="333" y2="214" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={38} y={136} anchor="end" /><Sym s={l.ys} x={310} y={234} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.N} x={118} y={26} /></g>
+  <g class="note"><text x="342" y="122">centroid</text><text x="276" y="120" text-anchor="end">shear centre</text></g>
+</svg>

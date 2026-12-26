@@ -1,0 +1,25 @@
+---
+/** Two-span box beam with one load in each span and its moments. Slots: L1, L2, F, M1, M2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 270" role="img" aria-label="A beam on three supports with a load in each span. Below it the moments: down in the spans and up over the middle support. Right, the box section.">
+  <Defs />
+  <rect x="30" y="84" width="300" height="16" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <path d="M40 102 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M180 102 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M320 102 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <line x1="96" y1="30" x2="96" y2="82" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="264" y1="30" x2="264" y2="82" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M40 78 V56 M96 78 V56 M180 78 V56" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="41" y1="66" x2="95" y2="66" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="97" y1="66" x2="179" y2="66" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M40 190 L96 228 L180 156 L264 228 L320 190 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.6" />
+  <path d="M34 190 H326" fill="none" stroke="#14232b" stroke-width="1.2" />
+  <rect x="376" y="84" width="56" height="90" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <rect x="384" y="92" width="40" height="74" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <g class="sym halo"><Sym s={l.L1} x={68} y={60} anchor="middle" /><Sym s={l.L2} x={140} y={60} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={88} y={38} anchor="end" /><Sym s={l.F} x={272} y={44} /><Sym s={l.M1} x={96} y={246} anchor="middle" /><Sym s={l.M2} x={190} y={158} /></g>
+</svg>

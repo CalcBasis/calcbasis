@@ -1,0 +1,19 @@
+---
+/** Perforated sheet and a web with a perforated strip. Slots: d, a, sw, sper. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="Left, a sheet with holes in a triangular pattern. Right, a panel web with a band of holes in its middle.">
+  <Defs />
+  <rect x="30" y="40" width="180" height="150" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <circle cx="50" cy="62" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="90" cy="62" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="130" cy="62" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="170" cy="62" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="70" cy="96.6" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="110" cy="96.6" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="150" cy="96.6" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="190" cy="96.6" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="50" cy="131.2" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="90" cy="131.2" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="130" cy="131.2" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="170" cy="131.2" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="70" cy="165.8" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="110" cy="165.8" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="150" cy="165.8" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="190" cy="165.8" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  {l.a && <><line x1="91" y1="62" x2="129" y2="62" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M100 165.8 V214 M120 165.8 V214" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="82" y1="206" x2="99" y2="206" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="138" y1="206" x2="121" y2="206" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M260 50 H300 L360 180 H410" fill="none" stroke="#14232b" stroke-width="5" />
+  <circle cx="321.6" cy="96.8" r="4.5" fill="#ffffff" stroke="#14232b" stroke-width="1.6" /><circle cx="327" cy="108.5" r="4.5" fill="#ffffff" stroke="#14232b" stroke-width="1.6" /><circle cx="332.4" cy="120.2" r="4.5" fill="#ffffff" stroke="#14232b" stroke-width="1.6" /><circle cx="337.8" cy="131.9" r="4.5" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  {l.sw && <><path d="M306 47 L346 28 M366 177 L406 158" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="338" y1="33" x2="396" y2="160" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.sper && <><path d="M318 101 L286 116 M341 151 L309 166" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="294" y1="113" x2="315" y2="161" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={110} y={55} anchor="middle" /><Sym s={l.d} x={142} y={211} /><Sym s={l.sw} x={376} y={92} /><Sym s={l.sper} x={298} y={150} anchor="end" /></g>
+</svg>

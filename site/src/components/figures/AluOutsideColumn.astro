@@ -1,0 +1,26 @@
+---
+/** Plan of a room with windows and a column outside, and the wall in section with a flame. Slots: s, d1, d2, W1, W2, a, w, h, H. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 270" role="img" aria-label="Left, a burning room from above with three windows and a column in front of the wall. Right, a section: flames leave the window and rise along the column.">
+  <Defs />
+  <path d="M30 40 H210 V160 H190 M160 160 H135 M105 160 H80 M50 160 H30 V40" fill="none" stroke="#14232b" stroke-width="5" />
+  <rect x="112" y="192" width="16" height="16" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M56 164 q-4 14 10 24 q12 -12 8 -24 Z" fill="#f3b89a" stroke="#b93a0a" stroke-width="1.2" /><path d="M111 164 q-4 14 10 24 q12 -12 8 -24 Z" fill="#f3b89a" stroke="#b93a0a" stroke-width="1.2" /><path d="M166 164 q-4 14 10 24 q12 -12 8 -24 Z" fill="#f3b89a" stroke="#b93a0a" stroke-width="1.2" />
+  {l.W1 && <><path d="M30 34 V14 M210 34 V14" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="31" y1="20" x2="209" y2="20" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.W2 && <><line x1="48" y1="43" x2="48" y2="157" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.a && <><path d="M120 156 V120 M175 156 V120" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="128" x2="174" y2="128" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.s && <><path d="M132 200 H238 M214 160 H238" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="230" y1="161" x2="230" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d1 && <><path d="M108 192 H70 M108 208 H70" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="78" y1="176" x2="78" y2="191" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="78" y1="226" x2="78" y2="209" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M280 250 H400 M280 70 H400" fill="none" stroke="#14232b" stroke-width="5" />
+  <path d="M400 72 V110 M400 190 V250" fill="none" stroke="#14232b" stroke-width="5" />
+  <rect x="434" y="20" width="16" height="230" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M396 252 H470" fill="none" stroke="#14232b" stroke-width="2" /><rect x="396" y="252" width="74" height="8" fill="url(#hatch)" />
+  <path d="M400 184 Q414 150 412 112 Q420 70 424 34 Q408 58 402 94 L398 116 Q380 140 372 184 Z" fill="#f3b89a" stroke="#b93a0a" stroke-width="1.4" />
+  {l.h && <><path d="M396 110 H338 M396 190 H338" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="346" y1="111" x2="346" y2="189" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.H && <><line x1="300" y1="73" x2="300" y2="247" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.W1} x={216} y={24} /><Sym s={l.W2} x={55} y={104} /><Sym s={l.a} x={147} y={122} anchor="middle" /><Sym s={l.s} x={236} y={186} /><Sym s={l.d1} x={72} y={226} anchor="end" /><Sym s={l.h} x={340} y={156} anchor="end" /><Sym s={l.H} x={307} y={220} /></g>
+</svg>

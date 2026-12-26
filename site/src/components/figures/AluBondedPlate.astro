@@ -1,0 +1,29 @@
+---
+/** Beam with a plate glued below it, and its section. Slots: L, a, q, yb, yt, bp, tp, tg. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 500 260" role="img" aria-label="Left, a beam on two supports with a thin plate glued to its lower face, ending short of the supports. Right, the section with the plate and the glue.">
+  <Defs />
+  <path d="M50 40 H290" fill="none" stroke="#b93a0a" stroke-width="1.5" /><line x1="50" y1="40" x2="50" y2="76" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="90" y1="40" x2="90" y2="76" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="130" y1="40" x2="130" y2="76" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="170" y1="40" x2="170" y2="76" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="210" y1="40" x2="210" y2="76" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="250" y1="40" x2="250" y2="76" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="290" y1="40" x2="290" y2="76" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <rect x="40" y="80" width="260" height="18" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <rect x="86" y="98" width="168" height="5" fill="#14232b" stroke="#14232b" stroke-width="0.5" />
+  <path d="M50 100 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M290 100 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M50 120 V206 M290 120 V206 M86 108 V174" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="51" y1="198" x2="289" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="51" y1="166" x2="85" y2="166" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M358 44 H442 V56 H405 V152 H442 V164 H358 V152 H395 V56 H358 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="368" y="164" width="64" height="4" fill="#e9cf9f" stroke="#14232b" stroke-width="1" />
+  <rect x="368" y="168" width="64" height="9" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M348 110 H452" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  {l.yt && <><path d="M446 44 H472" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="464" y1="45" x2="464" y2="109" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.yb && <><path d="M446 164 H472" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="464" y1="111" x2="464" y2="163" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.bp && <><path d="M368 180 V212 M432 180 V212" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="369" y1="204" x2="431" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.tp && <><line x1="352" y1="196" x2="367" y2="174" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tg && <><line x1="344" y1="156" x2="367" y2="165" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={170} y={192} anchor="middle" /><Sym s={l.a} x={68} y={160} anchor="middle" /><Sym s={l.yt} x={470} y={82} /><Sym s={l.yb} x={470} y={142} /><Sym s={l.bp} x={400} y={224} anchor="middle" /><Sym s={l.tp} x={350} y={206} anchor="end" /><Sym s={l.tg} x={342} y={158} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.q} x={300} y={48} /></g>
+</svg>
