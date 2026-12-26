@@ -106,3 +106,22 @@ cases:
       value: 20
       unit: m
   expect_error: out_of_scope
+- id: L-5106-V4
+  title: Arch higher than a half circle
+  kind: hand_calculation
+  source: 'h = 12 m, b = 20 m: R = (100 + 144)/24 = 10.1667 m, β_e = 2·atan(1.2) = 100.389°, l_s = 2R·sin 60° = 17.6092 m.'
+  inputs:
+    rise:
+      value: 12
+      unit: m
+    span:
+      value: 20
+      unit: m
+  expect:
+    warnings:
+    - steep_edges
+    results:
+      edge_slope:
+        value: 100.389
+        unit: deg
+        rel_tol: 1.0e-05

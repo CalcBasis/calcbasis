@@ -179,6 +179,14 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
     },
     {
         "date": "2026-12-26",
+        "summary": "An input that a calculation does not have, but a related one does, is now answered with the id of "
+        "that calculation. The example inputs of run_calculation now belong to the example id.",
+        "reason": "The tool description showed a nut factor next to mechanical/B-02-long, which does not take one.",
+        "issue": 678,
+        "pr": 680,
+    },
+    {
+        "date": "2026-12-26",
         "summary": "search_calculations puts a calculation higher when its name or one of its keywords says what the "
         "query says as a whole, not only when the words occur somewhere in its texts, and long queries are answered "
         "faster. describe_calculation and run_calculation accept an id without its pack and in any case (b-02-long "

@@ -5897,6 +5897,17 @@ def test_long_form_round_trip_and_torque_shares_add_up():
     assert forward["thread_torque"] == pytest.approx(forward["torque_pitch"] + forward["torque_thread_friction"])
 
 
+def test_nut_factor_in_the_long_form_points_to_the_short_form():
+    refused = api.run_calculation(
+        "mechanical/B-02-long", {"nominal_diameter": "12 mm", "nut_factor": 0.2, "preload": "40 kN"}
+    )
+    assert refused["error"]["code"] == "unknown_input"
+    assert "mechanical/B-02-short" in refused["error"]["hint"]
+    # A misspelt name is still answered with the right name, not with another calculation.
+    refused = api.run_calculation("mechanical/B-02-long", {**LONG, "preloads": "40 kN"})
+    assert 'Did you mean "preload"' in refused["error"]["hint"] and "B-02-short" not in refused["error"]["hint"]
+
+
 def test_long_and_short_forms_agree_through_the_equivalent_nut_factor():
     long = _values(api.run_calculation("mechanical/B-02-long", {**LONG, "preload": "40 kN"}))
     short = _values(

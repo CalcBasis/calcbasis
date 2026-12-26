@@ -9647,6 +9647,7 @@ CATALOG_CHANGES = {
     "mechanical/B-02-short": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 3},
         {"version": "1.0.0", "date": "2026-12-14", "kind": "verification", "summary": "Added a verification case from a published source.", "pr": 11},
+        {"version": "1.0.1", "date": "2026-12-26", "kind": "change", "summary": "Warns that a nut factor gives the nominal preload only, with the scatter NASA-STD-5020 allows for and where to calculate the lowest and highest preload.", "reason": "The scatter stood only among the assumptions, so a result could be passed on without it.", "effect_on_results": "None. Only the warning is new.", "issue": 678, "pr": 680},
     ],
     "mechanical/B-03": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 6},
@@ -13879,6 +13880,16 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-1307': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "correction",
+            "summary": "The warping constant of IPN shapes is taken from the second moment of the sloped flanges, I_z·(h − t_f)²/4, instead of flanges of constant thickness.",
+            "reason": "A sloped flange is thinner at the toes, where the thickness counts most. The old value was above the printed tables.",
+            "effect_on_results": "warping_constant only: IPN shapes were 15 to 18 % too high (IPN 300: 106,184 instead of 90,513 cm⁶), which is not on the safe side for lateral-torsional buckling. IPE shapes are unchanged. All other values are unchanged.",
+            "erratum": "E-0025",
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     'mechanical/G-1308': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -13942,6 +13953,16 @@ CATALOG_CHANGES = {
             "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
             "effect_on_results": "None. The web area of a rolled shape, overall depth times web thickness, is the same in both editions.",
         },
+        {
+            "version": "1.1.1",
+            "date": "2026-12-26",
+            "kind": "correction",
+            "summary": "The warping constant of S shapes is taken from the second moment of the sloped flanges, I_z·(h − t_f)²/4, instead of flanges of constant thickness.",
+            "reason": "A sloped flange is thinner at the toes, where the thickness counts most. The old value was above the printed tables.",
+            "effect_on_results": "warping_constant only: it was 14 to 24 % too high (S12X31.8: 99,870 instead of 81,827 cm⁶), which is not on the safe side for lateral-torsional buckling. All other values are unchanged.",
+            "erratum": "E-0023",
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     'mechanical/G-1303': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -13956,6 +13977,16 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-1304': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "correction",
+            "summary": "area_pair is given in cm², as its unit says.",
+            "reason": "The area of the pair was left in mm² and labelled cm².",
+            "effect_on_results": "area_pair only: it was 100 times too high (L6X4X1/2: 6129 instead of 61.29 cm²). All other values are unchanged.",
+            "erratum": "E-0024",
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     'mechanical/G-1305': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -13973,6 +14004,16 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-1314': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "correction",
+            "summary": "The warping constant of I-beams is taken from the second moment of the sloped flanges, I_z·(h − t_f)²/4, instead of flanges of constant thickness.",
+            "reason": "A sloped flange is thinner at the toes, where the thickness counts most. The old value was above the printed tables.",
+            "effect_on_results": "warping_constant only: I-beams were 16 to 22 % too high (I20a: 16,896 instead of 14,044 cm⁶), which is not on the safe side for lateral-torsional buckling. Channels never had this value, which the limitations now say. All other values are unchanged.",
+            "erratum": "E-0026",
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     'mechanical/G-1321': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -15158,6 +15199,15 @@ CATALOG_CHANGES = {
     "mechanical/G-4203": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 265},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory.", "pr": 313},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "A warning appears when a closed section is given a φ_b other than 1.0.",
+            "reason": "Clause 8.2.1 takes φ_b = 1.0 for closed sections.",
+            "effect_on_results": "The numbers are unchanged. New warning closed_section_factor.",
+            "pr": 680,
+        },
     ],
     "mechanical/G-4204": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 265},
@@ -15168,6 +15218,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-3207": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 375},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "maintenance",
+            "summary": "The assumptions say that the public copy of the standard prints ε_k in formula C.0.1-1, and why ε_k² is used.",
+            "reason": "Readers who compare with that copy find a difference for grades above Q235.",
+            "effect_on_results": "None.",
+            "pr": 680,
+        },
     ],
     "mechanical/G-3209": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 375},
@@ -15191,6 +15250,15 @@ CATALOG_CHANGES = {
     "mechanical/G-1409": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 377},
         {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows tables B4.1a and B4.1b and section F8 (the AISC part) of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The limits are the same.", "pr": 596},
+        {
+            "version": "1.1.1",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "A wall thickness of half the diameter or more is refused.",
+            "reason": "Such a tube has no bore, so no class applies to it.",
+            "effect_on_results": "Results for real tubes are unchanged. For 2·t ≥ D there is an out_of_scope error instead of a class.",
+            "pr": 680,
+        },
     ],
     "mechanical/G-5210": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 377},
@@ -15418,6 +15486,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-3306": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 480},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "maintenance",
+            "summary": "The input text says that the load levels top_flange and bottom_flange are the mid-planes of the flanges.",
+            "reason": "The text did not say where in the flange the load acts.",
+            "effect_on_results": "None.",
+            "pr": 680,
+        },
     ],
     "mechanical/G-7304": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 397},
@@ -15478,6 +15555,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-8004": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 404},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "New member type wall_plaster_finish: walls with plaster or stucco finishes, S or W l/360.",
+            "reason": "The table has this row in its later editions.",
+            "effect_on_results": "None for the member types that existed before.",
+            "pr": 680,
+        },
     ],
     "mechanical/G-9207": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 404},
@@ -16519,9 +16605,27 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7699": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 530},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
+            "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
+            "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
+            "pr": 680,
+        },
     ],
     "mechanical/G-7700": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 530},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
+            "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
+            "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
+            "pr": 680,
+        },
     ],
     "mechanical/G-7696": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 530},
@@ -16531,18 +16635,63 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7698": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 530},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
+            "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
+            "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
+            "pr": 680,
+        },
     ],
     "mechanical/G-7690": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 530},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
+            "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
+            "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
+            "pr": 680,
+        },
     ],
     "mechanical/G-7691": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 530},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
+            "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
+            "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
+            "pr": 680,
+        },
     ],
     "mechanical/G-7692": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 530},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
+            "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
+            "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
+            "pr": 680,
+        },
     ],
     "mechanical/G-7693": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 530},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
+            "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
+            "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
+            "pr": 680,
+        },
     ],
     "mechanical/G-7694": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 530},
@@ -17159,6 +17308,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-4313": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-26",
+            "kind": "correction",
+            "summary": "eaves_moment is now the moment at the eaves where the horizontal force acts, the larger of the two; far_eaves_moment gives the other.",
+            "reason": "The value was the mean of the two eaves. In a pitched frame a force at one eaves also squeezes the frame and lifts the apex, so the moments differ.",
+            "effect_on_results": "eaves_moment of pitched frames was too low, which is not on the safe side: by 13 % for a pinned frame of 24 m span with 2.5 m rise, by 29 % for a fixed frame of 18 m span with 2 m rise. Flat frames, the sway and the critical load factor are unchanged.",
+            "erratum": "E-0027",
+            "pr": 680,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/G-8102": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 503},
@@ -17213,9 +17373,27 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-1001": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 503},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "A warning says that only one wind direction was considered when wind_effect_reverse is left out.",
+            "reason": "The smallest combination, for uplift or overturning, often comes from the other wind direction.",
+            "effect_on_results": "The numbers are unchanged. New warning one_wind_direction.",
+            "pr": 680,
+        },
     ],
     "mechanical/G-1002": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 503},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "change",
+            "summary": "A warning says that only one wind direction was considered when wind_effect_reverse is left out.",
+            "reason": "The smallest combination, for uplift or overturning, often comes from the other wind direction.",
+            "effect_on_results": "The numbers are unchanged. New warning one_wind_direction.",
+            "pr": 680,
+        },
     ],
     "mechanical/G-1005": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 503},
@@ -18121,6 +18299,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-5106": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 485},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-26",
+            "kind": "correction",
+            "summary": "edge_slope is right for arches higher than half their span, and a warning says that μ3 is 0 where the roof is steeper than 60°.",
+            "reason": "The slope at the springings came from an arc sine, which never gives more than 90°.",
+            "effect_on_results": "edge_slope only, for a rise above half of the span: 79.6° instead of 100.4° for a rise of 12 m on 20 m. μ3 and the width l_s are unchanged. New warning steep_edges.",
+            "erratum": "E-0028",
+            "pr": 680,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/L-5107": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 485},

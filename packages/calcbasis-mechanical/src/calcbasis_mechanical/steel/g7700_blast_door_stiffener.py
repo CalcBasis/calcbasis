@@ -119,7 +119,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Stiffener of a built-up steel blast door, acting with the door plate",
-        version="1.0.0",
+        version="1.0.1",
         summary="Section values, peak movement, end rotation, support shear and weld shear flow of a flat bar, angle or tee that is welded to the plate of a blast door, under a triangular blast pulse.",
         keywords=(
             "built-up blast door stiffener",

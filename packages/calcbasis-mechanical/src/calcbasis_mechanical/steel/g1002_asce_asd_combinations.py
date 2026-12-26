@@ -51,7 +51,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="ASD load combinations (ASCE 7-02)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Largest and smallest effect on a member and the governing combination, from the eight allowable stress design "
             "combinations of ASCE 7-02 section 2.4, with the factor 0.75 on simultaneous variable loads, and those with "

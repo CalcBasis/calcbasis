@@ -7512,7 +7512,7 @@ STEEL = {
         ),
         "formulas_latex": [
             r"\text{floor: } \Delta_L \le l/360, \quad \Delta_{D+L} \le l/240",
-            r"\text{walls: } \Delta_W \le l/240\ (\text{brittle}),\ l/120\ (\text{flexible}); \quad \text{metal roofing } l/60",
+            r"\text{walls: } \Delta_W \le l/360\ (\text{plaster}),\ l/240\ (\text{brittle}),\ l/120\ (\text{flexible}); \quad \text{metal roofing } l/60",
             r"\text{steel: } \Delta_D = 0, \quad \text{cantilever: } l = 2 \times \text{length}",
         ],
     },
@@ -8613,6 +8613,7 @@ STEEL = {
             r"\delta = \frac{H h^3}{6 E I_c} \left(1 + \frac{3}{\rho}\right) \text{ (pinned)}",
             r"\delta = \frac{H h^3}{24 E I_c} \cdot \frac{\rho + 4}{\rho + 1} \text{ (fixed)}",
             r"\alpha_s = \frac{H h}{V \delta}",
+            r"M_e = M_a + M_s, \quad M_{e2} = |M_a - M_s|",
         ],
     },
     "mechanical/G-1311": {

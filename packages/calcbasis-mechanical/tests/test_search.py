@@ -189,6 +189,15 @@ def test_size_implies_subject() -> None:
     assert {"mechanical/B-02-short", "mechanical/B-02-long"} <= {c["id"] for c in found["calculations"]}
 
 
+def test_bolt_torque_in_everyday_words() -> None:
+    found = api.search_calculations("bolt torque for preload M12 class 8.8", limit=5)
+    assert found["strong_matches"] >= 1 and found["calculations"][0]["id"] == "mechanical/B-202"
+    assert "mechanical/B-02-short" in {c["id"] for c in found["calculations"]}
+    for query in ("nut factor", "bolt torque", "K factor bolt torque", "torque preload"):
+        found = api.search_calculations(query, limit=5)
+        assert found["strong_matches"] and "mechanical/B-02-short" in {c["id"] for c in found["calculations"]}, query
+
+
 def test_standard_not_in_catalog_is_reported() -> None:
     found = api.search_calculations("DIN 18800 fillet weld")
     assert found["standards_not_found"] == ["DIN18800"]

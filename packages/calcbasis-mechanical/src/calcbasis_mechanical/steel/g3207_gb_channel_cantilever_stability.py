@@ -95,7 +95,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Beam stability factor φ_b of rolled channels and I-section cantilevers (GB 50017 C.0.3, C.0.4)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Overall stability factor φ_b of a simply supported rolled channel (C.0.3) or of a doubly symmetric "
             "I-section cantilever with β_b from table C.0.4 (C.0.4 with C.0.1-1), replaced by φ_b' when above 0.6, "
@@ -185,7 +185,8 @@ register(
             "φ_b > 0.6:   φ_b' = 1.07 − 0.282/φ_b ≤ 1.0;   check M_x/(φ_b·W_x·f) ≤ 1.0",
         ),
         assumptions=(
-            "ε_k² = 235/f_y. The cantilever is doubly symmetric, so η_b = 0 in C.0.1-1.",
+            "ε_k² = 235/f_y. The public copy of the standard that was read prints ε_k in formula C.0.1-1; ε_k² follows the "
+            "other formulas of the appendix and gives the lower φ_b for grades above Q235. The cantilever is doubly symmetric, so η_b = 0 in C.0.1-1.",
             "β_b rows: end load on the top flange 0.21 + 0.67ξ, 0.72 + 0.26ξ, 1.17 + 0.03ξ; on the bottom flange "
             "2.94 − 0.65ξ, 2.64 − 0.40ξ, 2.15 − 0.15ξ; uniform load on the top flange 0.62 + 0.82ξ, 1.25 + 0.31ξ, "
             "1.66 + 0.10ξ, for ξ up to 1.24, 1.96 and 3.10.",

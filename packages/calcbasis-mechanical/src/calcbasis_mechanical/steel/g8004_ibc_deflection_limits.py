@@ -13,6 +13,7 @@ LIMITS = {
     "roof_nonplaster_ceiling": (240, 240, 180),
     "roof_no_ceiling": (180, 180, 120),
     "floor": (360, None, 240),
+    "wall_plaster_finish": (None, 360, None),
     "wall_brittle_finish": (None, 240, None),
     "wall_flexible_finish": (None, 120, None),
     "farm_building": (None, None, 180),
@@ -36,6 +37,13 @@ IBC = Source(
     "factor in this edition; later IBC editions changed it, check the edition in force). Note g: for steel members "
     "the dead load is taken as zero. Note i: for cantilevers l is twice the cantilever length. Adopted building "
     "codes are law and free to read (Veeck v. SBCCI).",
+)
+
+NYC = Source(
+    title="New York City Building Code (based on the IBC), Table 1604.3 Deflection limits",
+    license_status="public_domain",
+    note="Read in the public online code library of the city. Exterior walls and interior partitions with plaster or "
+    "stucco finishes: S or W l/360. The text of 780 CMR above does not have this row.",
 )
 
 
@@ -78,7 +86,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="US deflection limits to IBC Table 1604.3 (L/360, L/240 and others)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Deflection limits of IBC Table 1604.3 for roof members, floor members, walls and partitions, farm "
             "buildings, greenhouses and formed metal roofing, with the cantilever rule and the steel dead load rule, "
@@ -166,7 +174,7 @@ register(
             "Glass supports (2403), aluminum members (note h), wood creep (note d) and ponding (note e) are not "
             "covered; ponding is checked by G-1009.",
         ),
-        sources=(IBC,),
+        sources=(IBC, NYC),
         related=("mechanical/G-8001", "mechanical/G-8006", "mechanical/G-1009"),
         formula=_formula,
     )

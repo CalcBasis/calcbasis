@@ -210,11 +210,11 @@ function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) 
 				"the edition_notice if there is one: the calculation then follows an old edition of a standard. " +
 				DISCLAIMER,
 			inputSchema: {
-				calculation_id: z.string().describe("Id from search_calculations, for example 'mechanical/B-02-long'."),
+				calculation_id: z.string().describe("Id from search_calculations, for example 'mechanical/B-02-short'."),
 				inputs: z
 					.record(z.string(), z.unknown())
 					.describe(
-						'Input values by name, for example {"nominal_diameter": {"value": 12, "unit": "mm"}, "nut_factor": 0.2}.',
+						'Input values by name, for example {"nominal_diameter": {"value": 12, "unit": "mm"}, "nut_factor": 0.2, "preload": {"value": 40, "unit": "kN"}} for mechanical/B-02-short.',
 					),
 				output_units: z
 					.record(z.string(), z.string())

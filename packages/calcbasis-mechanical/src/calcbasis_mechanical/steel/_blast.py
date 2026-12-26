@@ -117,10 +117,10 @@ def respond(calc_id: str, load_ratio: float, duration_ratio: float) -> dict:
 
 
 def average_factor(yield_strength: float, given: float | None) -> float:
-    """Average over minimum yield strength: 1.1 up to 50 ksi (345 MPa), 1.0 above."""
+    """Average over minimum yield strength: 1.1 up to 50 ksi (345 MPa, with room for rounding), 1.0 above."""
     if given is not None:
         return given
-    return 1.1 if yield_strength <= 345.0 else 1.0
+    return 1.1 if yield_strength < 345.5 else 1.0
 
 
 KSI = 6.894757293168361  # MPa

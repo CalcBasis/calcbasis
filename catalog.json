@@ -1528,6 +1528,23 @@
     },
     {
       "date": "2026-12-26",
+      "summary": "An input that a calculation does not have, but a related one does, is now answered with the id of that calculation. The example inputs of run_calculation now belong to the example id.",
+      "reason": "The tool description showed a nut factor next to mechanical/B-02-long, which does not take one.",
+      "references": [
+        {
+          "type": "issue",
+          "number": 678,
+          "url": "https://github.com/CalcBasis/calcbasis/issues/678"
+        },
+        {
+          "type": "pull_request",
+          "number": 680,
+          "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "summary": "A feed can be given per revolution or per tooth (mm/rev, mm/r, in/rev, mm/tooth) and means the length itself, and convert_units does the same: 1 mm/turn is 1 mm. ipr, ipt, ipm and sfm are understood. A length per turn was refused before, except mm/turn, which came out too small by the factor 2π in any length given that way.",
       "reason": "The unit library counts a turn as 2π.",
       "references": [
@@ -95265,7 +95282,7 @@
     },
     {
       "id": "mechanical/B-02-long",
-      "name": "Torque–preload, long form with separate thread and bearing friction",
+      "name": "Bolt torque–preload with separate thread and bearing friction (long form)",
       "version": "1.0.0",
       "tier": "open",
       "availability": "available",
@@ -95646,8 +95663,8 @@
     },
     {
       "id": "mechanical/B-02-short",
-      "name": "Torque–preload, nut-factor (short) form",
-      "version": "1.0.0",
+      "name": "Bolt torque–preload with a nut factor K (short form)",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Relates tightening torque and bolt preload with a single experimental nut factor K: T = K·F·d. Use when only an overall nut factor is known. Works in both directions (torque → preload or preload → torque). If thread and bearing friction coefficients are known separately, use mechanical/B-02-long instead.",
@@ -95762,6 +95779,14 @@
           "url": "https://ntrs.nasa.gov/citations/19900009424"
         },
         {
+          "title": "NASA-STD-5020B, Requirements for Threaded Fastening Systems in Spaceflight Hardware",
+          "license_status": "public_domain",
+          "publisher": "NASA",
+          "year": 2021,
+          "url": "https://standards.nasa.gov/standard/NASA/NASA-STD-5020",
+          "note": "Equations restated in our own words; the tables of preload variation and factors of safety are not reproduced."
+        },
+        {
           "title": "Standard machine-design theory of preloaded bolted joints (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners)",
           "license_status": "method_cited",
           "note": "Textbook method, restated in our own words."
@@ -95769,10 +95794,12 @@
       ],
       "related": [
         "mechanical/B-02-long",
-        "mechanical/B-05"
+        "mechanical/B-05",
+        "mechanical/B-03",
+        "mechanical/B-52"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 11,
@@ -95800,6 +95827,8 @@
         "how much torque for a bolt",
         "螺栓拧紧扭矩",
         "螺栓拧多大扭矩",
+        "K factor torque",
+        "torque coefficient",
         "preload from torque",
         "torque for a preload",
         "拧多大扭矩",
@@ -95808,8 +95837,28 @@
       "group": "bolted-joints",
       "slug": "b-02-short-nut-factor-torque",
       "guidance": "The quick estimate T = K·F·d, for when a nut factor is known from tests or from experience with the same fasteners and lubrication. It hides the friction in one number, so the result is only as good as K. Use mechanical/B-02-long when the friction coefficients are known or when the thread torque is needed.",
-      "updated": "2026-12-14",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "Warns that a nut factor gives the nominal preload only, with the scatter NASA-STD-5020 allows for and where to calculate the lowest and highest preload.",
+          "reason": "The scatter stood only among the assumptions, so a result could be passed on without it.",
+          "effect_on_results": "None. Only the warning is new.",
+          "references": [
+            {
+              "type": "issue",
+              "number": 678,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/678"
+            },
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-14",
@@ -100664,6 +100713,7 @@
         "how much torque for a bolt",
         "螺栓拧紧扭矩",
         "螺栓拧多大扭矩",
+        "property class",
         "recommended tightening torque",
         "torque table",
         "拧多大扭矩",
@@ -389630,7 +389680,7 @@
     {
       "id": "mechanical/G-1001",
       "name": "LRFD load combinations (ASCE 7-02)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Largest and smallest factored effect on a member and the governing combination, from the seven strength design combinations of ASCE 7-02 section 2.3 and those with flood or ice. Effects of one kind in any consistent unit.",
@@ -389692,7 +389742,7 @@
         },
         {
           "name": "wind_effect_reverse",
-          "description": "Effect of wind from the opposite side or of uplift.",
+          "description": "Effect of wind from the opposite side or of uplift. Left out, it is not considered.",
           "kind": "quantity",
           "required": false,
           "symbol": "W_2",
@@ -389884,12 +389934,12 @@
         "mechanical/G-1003"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 9,
+        "cases": 10,
         "by_kind": {
-          "boundary": 1,
+          "boundary": 2,
           "cross_check": 4,
           "hand_calculation": 3,
           "reject": 1
@@ -389911,8 +389961,23 @@
       "group": "load-basis",
       "slug": "g-1001-asce-lrfd-combinations",
       "guidance": "Use this to combine the effects of dead, live, roof, wind, earthquake and other loads on a member for strength design by ASCE 7-02. Enter each nominal effect with its sign, all of one kind such as moments, and it returns the largest and smallest factored effect and the number of the governing combination. Check which edition your building code adopts. Use G-1002 for allowable stress design.",
-      "updated": "2026-12-22",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "A warning says that only one wind direction was considered when wind_effect_reverse is left out.",
+          "reason": "The smallest combination, for uplift or overturning, often comes from the other wind direction.",
+          "effect_on_results": "The numbers are unchanged. New warning one_wind_direction.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -389932,7 +389997,7 @@
     {
       "id": "mechanical/G-1002",
       "name": "ASD load combinations (ASCE 7-02)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Largest and smallest effect on a member and the governing combination, from the eight allowable stress design combinations of ASCE 7-02 section 2.4, with the factor 0.75 on simultaneous variable loads, and those with flood or ice. Effects of one kind in any consistent unit.",
@@ -389994,7 +390059,7 @@
         },
         {
           "name": "wind_effect_reverse",
-          "description": "Effect of wind from the opposite side or of uplift.",
+          "description": "Effect of wind from the opposite side or of uplift. Left out, it is not considered.",
           "kind": "quantity",
           "required": false,
           "symbol": "W_2",
@@ -390176,7 +390241,7 @@
         "mechanical/G-1004"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 9,
@@ -390203,8 +390268,23 @@
       "group": "load-basis",
       "slug": "g-1002-asce-asd-combinations",
       "guidance": "Use this to combine nominal load effects on a member for allowable stress design by ASCE 7-02. It returns the largest and smallest effect and the number of the governing combination, with the factor 0.75 on variable loads that act together. Check which edition your building code adopts. Use G-1001 for strength design.",
-      "updated": "2026-12-22",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "A warning says that only one wind direction was considered when wind_effect_reverse is left out.",
+          "reason": "The smallest combination, for uplift or overturning, often comes from the other wind direction.",
+          "effect_on_results": "The numbers are unchanged. New warning one_wind_direction.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -398064,8 +398144,19 @@
       "group": "steel-sections",
       "slug": "g-1302-american-s-shapes",
       "guidance": "Use this to get the dimensions and section properties of an American S shape (standard I-beam with sloped flanges), named as in the trade, for example S12X31.8. It is part of the hosted service.",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.1.1",
+          "date": "2026-12-26",
+          "kind": "correction",
+          "summary": "The warping constant of S shapes is taken from the second moment of the sloped flanges, I_z·(h − t_f)²/4, instead of flanges of constant thickness.",
+          "reason": "A sloped flange is thinner at the toes, where the thickness counts most. The old value was above the printed tables.",
+          "effect_on_results": "warping_constant only: it was 14 to 24 % too high (S12X31.8: 99,870 instead of 81,827 cm⁶), which is not on the safe side for lateral-torsional buckling. All other values are unchanged.",
+          "erratum": "E-0023",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-25",
@@ -398165,8 +398256,19 @@
       "group": "steel-sections",
       "slug": "g-1304-american-angles",
       "guidance": "Use this to get the dimensions and section properties of an American angle, named as in the trade, for example L6X4X1/2, with the least radius of gyration r_z. Give the gap to get the radius of gyration of two angles back to back. It is part of the hosted service.",
-      "updated": "2026-12-22",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "correction",
+          "summary": "area_pair is given in cm², as its unit says.",
+          "reason": "The area of the pair was left in mm² and labelled cm².",
+          "effect_on_results": "area_pair only: it was 100 times too high (L6X4X1/2: 6129 instead of 61.29 cm²). All other values are unchanged.",
+          "erratum": "E-0024",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -398598,8 +398700,19 @@
       "group": "steel-sections",
       "slug": "g-1307-ipe-ipn-beams",
       "guidance": "Use this to get the dimensions and section properties of a European IPE or IPN beam: area, mass, second moments, elastic and plastic moduli, shear area, torsion and warping constants. The values feed the member checks of EN 1993-1-1. It is part of the hosted service.",
-      "updated": "2026-12-22",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "correction",
+          "summary": "The warping constant of IPN shapes is taken from the second moment of the sloped flanges, I_z·(h − t_f)²/4, instead of flanges of constant thickness.",
+          "reason": "A sloped flange is thinner at the toes, where the thickness counts most. The old value was above the printed tables.",
+          "effect_on_results": "warping_constant only: IPN shapes were 15 to 18 % too high (IPN 300: 106,184 instead of 90,513 cm⁶), which is not on the safe side for lateral-torsional buckling. IPE shapes are unchanged. All other values are unchanged.",
+          "erratum": "E-0025",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -399148,8 +399261,19 @@
       "group": "steel-sections",
       "slug": "g-1314-chinese-beams-channels",
       "guidance": "Use this to get the dimensions, weight and section properties of a Chinese hot-rolled I-beam or channel with sloped flanges, for example I20a or C20a. It is part of the hosted service.",
-      "updated": "2026-12-22",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "correction",
+          "summary": "The warping constant of I-beams is taken from the second moment of the sloped flanges, I_z·(h − t_f)²/4, instead of flanges of constant thickness.",
+          "reason": "A sloped flange is thinner at the toes, where the thickness counts most. The old value was above the printed tables.",
+          "effect_on_results": "warping_constant only: I-beams were 16 to 22 % too high (I20a: 16,896 instead of 14,044 cm⁶), which is not on the safe side for lateral-torsional buckling. Channels never had this value, which the limitations now say. All other values are unchanged.",
+          "erratum": "E-0026",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -401845,7 +401969,7 @@
     {
       "id": "mechanical/G-1409",
       "name": "Diameter-to-thickness limits of circular tubes: AISC 360, EN 1993-1-1 and GB 50017 compared",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "tier": "open",
       "availability": "available",
       "summary": "Puts the diameter-to-thickness limits of a circular hollow section from three codes side by side for one D/t and yield strength: AISC 360 table B4.1 (0.11·E/F_y for axial compression, 0.07 and 0.31·E/F_y for flexure, F8 only below 0.45·E/F_y), EN 1993-1-1 table 5.2 (50, 70 and 90·ε²) and GB 50017 table 3.5.1 and clause 7.3.1 (50 to 100·ε_k², and 100·ε_k² for compression members), with the class or grade each code gives.",
@@ -402085,14 +402209,14 @@
         "mechanical/G-3007"
       ],
       "available_versions": [
-        "1.1.0"
+        "1.1.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 5,
-          "reject": 1
+          "reject": 2
         },
         "file": "validation/mechanical/G-1409.yaml"
       },
@@ -402118,8 +402242,23 @@
       "group": "steel-sections",
       "slug": "g-1409-round-tube-slenderness",
       "guidance": "Use this to compare the diameter-to-thickness limits of a circular hollow section in AISC 360 (table B4.1), EN 1993-1-1 (table 5.2) and GB 50017 (table 3.5.1, clause 7.3.1) for one D/t and yield strength, with the class or grade each code gives.",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.1.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "A wall thickness of half the diameter or more is refused.",
+          "reason": "Such a tube has no bore, so no class applies to it.",
+          "effect_on_results": "Results for real tubes are unchanged. For 2·t ≥ D there is an out_of_scope error instead of a class.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-25",
@@ -424877,7 +425016,7 @@
     {
       "id": "mechanical/G-3207",
       "name": "Beam stability factor φ_b of rolled channels and I-section cantilevers (GB 50017 C.0.3, C.0.4)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Overall stability factor φ_b of a simply supported rolled channel (C.0.3) or of a doubly symmetric I-section cantilever with β_b from table C.0.4 (C.0.4 with C.0.1-1), replaced by φ_b' when above 0.6, and the check M_x/(φ_b·W_x·f) ≤ 1, to GB 50017 appendix C.",
@@ -425114,7 +425253,7 @@
         }
       ],
       "assumptions": [
-        "ε_k² = 235/f_y. The cantilever is doubly symmetric, so η_b = 0 in C.0.1-1.",
+        "ε_k² = 235/f_y. The public copy of the standard that was read prints ε_k in formula C.0.1-1; ε_k² follows the other formulas of the appendix and gives the lower φ_b for grades above Q235. The cantilever is doubly symmetric, so η_b = 0 in C.0.1-1.",
         "β_b rows: end load on the top flange 0.21 + 0.67ξ, 0.72 + 0.26ξ, 1.17 + 0.03ξ; on the bottom flange 2.94 − 0.65ξ, 2.64 − 0.40ξ, 2.15 − 0.15ξ; uniform load on the top flange 0.62 + 0.82ξ, 1.25 + 0.31ξ, 1.66 + 0.10ξ, for ξ up to 1.24, 1.96 and 3.10."
       ],
       "limitations": [
@@ -425133,7 +425272,7 @@
       ],
       "related": [],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 8,
@@ -425158,8 +425297,23 @@
       "group": "steel-beams",
       "slug": "g-3207-gb-channel-cantilever-stability",
       "guidance": "Use this to find the overall stability factor φ_b of a simply supported rolled channel beam (GB 50017 C.0.3) or of a doubly symmetric I-section cantilever with β_b from table C.0.4 (C.0.4), with the replacement φ_b' when above 0.6 and the check M_x/(φ_b W_x f) ≤ 1.",
-      "updated": "2026-12-19",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "maintenance",
+          "summary": "The assumptions say that the public copy of the standard prints ε_k in formula C.0.1-1, and why ε_k² is used.",
+          "reason": "Readers who compare with that copy find a difference for grades above Q235.",
+          "effect_on_results": "None.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-19",
@@ -427217,7 +427371,7 @@
     {
       "id": "mechanical/G-3306",
       "name": "Elastic critical moment of a monosymmetric I- or T-beam (energy method)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Elastic critical moment of a fork-supported I-beam with unequal flanges, or a tee, under any mix of end moments, a uniform load and a point load at the top flange, shear centre, centroid or bottom flange. Works out the shear centre, warping constant and monosymmetry constant β_y from the plate sizes and solves the buckling problem by the Rayleigh-Ritz energy method with the Wagner term.",
@@ -427365,7 +427519,7 @@
         },
         {
           "name": "uniform_load_level",
-          "description": "Where the uniform load acts.",
+          "description": "Where the uniform load acts. top_flange and bottom_flange are the mid-planes of the flanges.",
           "kind": "choice",
           "required": false,
           "choices": [
@@ -427404,7 +427558,7 @@
         },
         {
           "name": "point_load_level",
-          "description": "Where the point load acts.",
+          "description": "Where the point load acts. top_flange and bottom_flange are the mid-planes of the flanges.",
           "kind": "choice",
           "required": false,
           "choices": [
@@ -427591,7 +427745,7 @@
         "mechanical/G-3301"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 10,
@@ -427614,8 +427768,23 @@
       "group": "steel-beams",
       "slug": "g-3306-monosymmetric-critical-moment",
       "guidance": "Use this for a plate girder or crane beam with unequal flanges, or a tee, where the doubly symmetric M_cr formula does not apply: enter the plate sizes and the loads, and it works out the shear centre, warping constant and monosymmetry constant β_y and solves the buckling problem for your moment diagram, with each load at the top flange, shear centre, centroid or bottom flange. Fork supports at both ends.",
-      "updated": "2026-12-22",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "maintenance",
+          "summary": "The input text says that the load levels top_flange and bottom_flange are the mid-planes of the flanges.",
+          "reason": "The text did not say where in the flange the load acts.",
+          "effect_on_results": "None.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -439981,7 +440150,7 @@
     {
       "id": "mechanical/G-4203",
       "name": "Out-of-plane stability of beam-columns (GB 50017 8.2.1)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Stability check out of the plane of bending of a solid-web steel member under compression and bending about its x axis by GB 50017 clause 8.2.1: N/(φ_y·A·f) + η·β_tx·M_x/(φ_b·W_1x·f) ≤ 1.0. φ_y is the column stability factor about the y axis (G-2302), φ_b the beam overall stability factor (G-3205), β_tx the equivalent moment factor (G-4204) and η = 1.0 for open sections, 0.7 for closed sections.",
@@ -440181,12 +440350,12 @@
         "mechanical/G-3205"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
-          "boundary": 1,
+          "boundary": 2,
           "hand_calculation": 4,
           "reject": 1
         },
@@ -440209,8 +440378,23 @@
       "group": "steel-combined",
       "slug": "g-4203-gb-out-of-plane",
       "guidance": "Use this for the stability of a beam-column out of its plane of bending to GB 50017. Give the axial compression, the largest moment in the segment, the gross area, φ_y from G-2302, the beam overall stability factor φ_b from G-3205, the section modulus for the compression fibre, the design strength and whether the section is open or closed. β_tx defaults to 1.0, the safe value; G-4204 gives smaller values for end moments.",
-      "updated": "2026-12-18",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "A warning appears when a closed section is given a φ_b other than 1.0.",
+          "reason": "Clause 8.2.1 takes φ_b = 1.0 for closed sections.",
+          "effect_on_results": "The numbers are unchanged. New warning closed_section_factor.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-18",
@@ -444531,7 +444715,7 @@
     {
       "id": "mechanical/G-4313",
       "name": "Portal frame sway and critical load factor by hand",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Sway under a horizontal force at the eaves, elastic critical load factor and column buckling length of a single-span portal frame, flat or pitched, with pinned or fixed bases.",
@@ -444638,7 +444822,7 @@
         },
         {
           "name": "horizontal_force",
-          "description": "Whole horizontal force at eaves level.",
+          "description": "Whole horizontal force, acting at one eaves.",
           "kind": "quantity",
           "required": false,
           "symbol": "H",
@@ -444694,7 +444878,7 @@
         },
         {
           "name": "sway",
-          "description": "Sway at the eaves.",
+          "description": "Sway, the mean of the two eaves.",
           "unit": "mm",
           "symbol": "δ",
           "symbol_latex": "\\delta"
@@ -444708,10 +444892,17 @@
         },
         {
           "name": "eaves_moment",
-          "description": "Moment at each eaves from the horizontal force.",
+          "description": "Moment at the eaves where the horizontal force acts, the larger one.",
           "unit": "kN*m",
           "symbol": "M_e",
           "symbol_latex": "M_e"
+        },
+        {
+          "name": "far_eaves_moment",
+          "description": "Moment at the other eaves.",
+          "unit": "kN*m",
+          "symbol": "M_e2",
+          "symbol_latex": "M_{e2}"
         },
         {
           "name": "simple_critical_factor",
@@ -444775,6 +444966,10 @@
         {
           "text": "α_s = H·h/(V·δ)",
           "latex": "\\alpha_s = \\frac{H h}{V \\delta}"
+        },
+        {
+          "text": "M_e = M_a + M_s, M_e2 = |M_a − M_s|, M_a from H/2 at each eaves, M_s from H/2 inward at each eaves (0 for f = 0)",
+          "latex": "M_e = M_a + M_s, \\quad M_{e2} = |M_a - M_s|"
         }
       ],
       "assumptions": [
@@ -444809,13 +445004,13 @@
         "mechanical/G-9101"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
           "boundary": 1,
-          "cross_check": 2,
+          "cross_check": 3,
           "hand_calculation": 2,
           "reject": 1
         },
@@ -444835,8 +445030,25 @@
       "group": "steel-stability",
       "slug": "g-4313-portal-frame-sway-stability",
       "guidance": "Use this for a quick check of a single-span portal frame, flat or pitched. Enter the span, heights, the two second moments of area and the vertical load. It returns the critical load factor, the buckling length of the columns and, with a horizontal force, the sway. The rafter counts as free of axial force; for a long low pitched roof or a frame with several spans use mechanical/G-4314.",
-      "updated": "2026-12-22",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-26",
+          "kind": "correction",
+          "summary": "eaves_moment is now the moment at the eaves where the horizontal force acts, the larger of the two; far_eaves_moment gives the other.",
+          "reason": "The value was the mean of the two eaves. In a pitched frame a force at one eaves also squeezes the frame and lifts the apex, so the moments differ.",
+          "effect_on_results": "eaves_moment of pitched frames was too low, which is not on the safe side: by 13 % for a pinned frame of 24 m span with 2.5 m rise, by 29 % for a fixed frame of 18 m span with 2 m rise. Flat frames, the sway and the critical load factor are unchanged.",
+          "erratum": "E-0027",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -573127,7 +573339,7 @@
     {
       "id": "mechanical/G-7690",
       "name": "Steel beam under blast load: ductility, rotation and support shear",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Peak movement, ductility, end rotation, support shear and rebound of a purlin, girt or floor beam under a triangular blast pulse, with an elastic-plastic model of one degree of freedom.",
@@ -573578,7 +573790,7 @@
         "mechanical/L-9006"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -573603,8 +573815,23 @@
       "group": "steel-beams",
       "slug": "g-7690-blast-steel-beam",
       "guidance": "Enter the pressure on the surface and the width that loads the beam. Compare the strain rate in the results with the one behind your dynamic increase factor.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
+          "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
+          "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -573624,7 +573851,7 @@
     {
       "id": "mechanical/G-7691",
       "name": "Steel plate of a blast door: thickness check under a blast pulse",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Peak movement, ductility, edge rotation, edge shear and rebound load of a flat steel plate that covers an opening, held along two or four edges, under a triangular blast pulse.",
@@ -574038,7 +574265,7 @@
         "mechanical/G-7695"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 5,
@@ -574063,8 +574290,23 @@
       "group": "steel-plates",
       "slug": "g-7691-blast-door-plate",
       "guidance": "Enter the clear opening. The plate rests on the frame outside of it.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
+          "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
+          "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -574084,7 +574326,7 @@
     {
       "id": "mechanical/G-7692",
       "name": "Steel column under blast: axial load with bending about both axes",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Plastic interaction check of a steel column or frame girder for the dynamic axial force and moments of a blast analysis, with the dynamic yield strength.",
@@ -574534,7 +574776,7 @@
         "mechanical/G-7693"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 5,
@@ -574559,8 +574801,23 @@
       "group": "steel-combined",
       "slug": "g-7692-blast-beam-column",
       "guidance": "Take the axial force and the moments from a dynamic analysis of the frame. Do not multiply them by load factors of static design.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
+          "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
+          "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -574580,7 +574837,7 @@
     {
       "id": "mechanical/G-7693",
       "name": "Bracing distance and flange and web limits for a steel beam under blast",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Greatest distance between sideways braces of a plastically designed steel beam for a given ductility, with the thickness limits of flange and web and the bracing check for the rebound.",
@@ -574949,7 +575206,7 @@
         "mechanical/G-7692"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -574974,8 +575231,23 @@
       "group": "steel-stability",
       "slug": "g-7693-blast-beam-bracing",
       "guidance": "Take the ductility from the dynamic analysis, for example G-7690. For a ductility up to 3, enter the radius of gyration of the compression flange as well.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
+          "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
+          "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -576598,7 +576870,7 @@
     {
       "id": "mechanical/G-7698",
       "name": "I-beam under an inclined blast load: biaxial bending, ductility and rotation",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Inclined neutral axis, section moduli, peak movement, ductility and end rotation of a simply supported I-beam under a triangular blast pulse that acts at an angle to its web.",
@@ -577065,7 +577337,7 @@
         "mechanical/G-7693"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 5,
@@ -577090,8 +577362,23 @@
       "group": "steel-beams",
       "slug": "g-7698-inclined-blast-beam",
       "guidance": "For a purlin on a sloped roof, the angle is that between the normal of the roof and the web. A small angle already costs much strength.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
+          "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
+          "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -577111,7 +577398,7 @@
     {
       "id": "mechanical/G-7699",
       "name": "Open-web steel joist under blast: movement, chords and rebound",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Peak movement, ductility and end rotation of an open-web steel joist under a triangular blast pulse, from its table load, with the check of the top chord and of the bottom chord in the rebound.",
@@ -577646,12 +577933,12 @@
         "mechanical/G-7694"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
-          "boundary": 2,
+          "boundary": 3,
           "published": 2,
           "reject": 2
         },
@@ -577670,8 +577957,23 @@
       "group": "steel-systems",
       "slug": "g-7699-blast-steel-joist",
       "guidance": "Look first at what limits the table load of the joist. One that is limited by its end reaction must stay elastic.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
+          "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
+          "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -577691,7 +577993,7 @@
     {
       "id": "mechanical/G-7700",
       "name": "Stiffener of a built-up steel blast door, acting with the door plate",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Section values, peak movement, end rotation, support shear and weld shear flow of a flat bar, angle or tee that is welded to the plate of a blast door, under a triangular blast pulse.",
@@ -578156,7 +578458,7 @@
         "mechanical/G-7691"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -578181,8 +578483,23 @@
       "group": "steel-plates",
       "slug": "g-7700-blast-door-stiffener",
       "guidance": "Choose the plate thickness with G-7691 first. Then size the stiffeners and the edge members here.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units.",
+          "reason": "50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit.",
+          "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -611278,7 +611595,7 @@
     {
       "id": "mechanical/G-8004",
       "name": "US deflection limits to IBC Table 1604.3 (L/360, L/240 and others)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Deflection limits of IBC Table 1604.3 for roof members, floor members, walls and partitions, farm buildings, greenhouses and formed metal roofing, with the cantilever rule and the steel dead load rule, and the ratio of the computed deflections to them.",
@@ -611295,6 +611612,7 @@
             "roof_nonplaster_ceiling",
             "roof_no_ceiling",
             "floor",
+            "wall_plaster_finish",
             "wall_brittle_finish",
             "wall_flexible_finish",
             "farm_building",
@@ -611461,7 +611779,7 @@
         },
         {
           "text": "walls: Δ_W ≤ l/240 (brittle), l/120 (flexible);   metal roofing Δ_total ≤ l/60",
-          "latex": "\\text{walls: } \\Delta_W \\le l/240\\ (\\text{brittle}),\\ l/120\\ (\\text{flexible}); \\quad \\text{metal roofing } l/60"
+          "latex": "\\text{walls: } \\Delta_W \\le l/360\\ (\\text{plaster}),\\ l/240\\ (\\text{brittle}),\\ l/120\\ (\\text{flexible}); \\quad \\text{metal roofing } l/60"
         },
         {
           "text": "steel: Δ_D = 0 in D + L;   cantilever: l = 2 × length",
@@ -611480,6 +611798,11 @@
           "title": "International Building Code, Table 1604.3 Deflection limits, as adopted in 780 CMR (Massachusetts State Building Code) chapter 16",
           "license_status": "public_domain",
           "note": "Read on the published text of 780 CMR 1604.3, which reproduces the IBC table. L / S or W / D + L: roof members supporting plaster ceiling l/360, l/360, l/240; supporting nonplaster ceiling l/240, l/240, l/180; not supporting ceiling l/180, l/180, l/120; floor members l/360, –, l/240; exterior walls and interior partitions with brittle finishes –, l/240, –; with flexible finishes –, l/120, –; farm buildings D + L l/180; greenhouses l/120. Note a: formed metal roofing and siding: total load l/60; secondary roof members live l/150; secondary wall members wind l/90. Note f: wind load may be taken as 0.7 times the component and cladding loads (the factor in this edition; later IBC editions changed it, check the edition in force). Note g: for steel members the dead load is taken as zero. Note i: for cantilevers l is twice the cantilever length. Adopted building codes are law and free to read (Veeck v. SBCCI)."
+        },
+        {
+          "title": "New York City Building Code (based on the IBC), Table 1604.3 Deflection limits",
+          "license_status": "public_domain",
+          "note": "Read in the public online code library of the city. Exterior walls and interior partitions with plaster or stucco finishes: S or W l/360. The text of 780 CMR above does not have this row."
         }
       ],
       "related": [
@@ -611488,13 +611811,13 @@
         "mechanical/G-1009"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 11,
+        "cases": 12,
         "by_kind": {
           "boundary": 2,
-          "hand_calculation": 7,
+          "hand_calculation": 8,
           "reject": 2
         },
         "file": "validation/mechanical/G-8004.yaml"
@@ -611511,8 +611834,23 @@
       "group": "steel-systems",
       "slug": "g-8004-ibc-deflection-limits",
       "guidance": "Use this to check computed deflections against the US building code limits of IBC Table 1604.3, such as l/360 under live load for floors and roofs with plaster ceilings. It applies the cantilever rule and takes the dead load as zero for steel members.",
-      "updated": "2026-12-20",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "New member type wall_plaster_finish: walls with plaster or stucco finishes, S or W l/360.",
+          "reason": "The table has this row in its later editions.",
+          "effect_on_results": "None for the member types that existed before.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-20",
@@ -947949,7 +948287,7 @@
     {
       "id": "mechanical/L-5106",
       "name": "Snow shape coefficient, cylindrical roofs (EN 1991-1-3)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Cylindrical roof coefficient μ3 = 0.2 + 10h/b, at most 2.0 (recommended), for the drifted case (ii) of Figure 5.6 (0.5μ3 and μ3 over quarters of ls), the undrifted 0.8, and ls, the width of roof flatter than 60° on a circular arc (μ3 = 0 where the slope exceeds 60°).",
@@ -948006,14 +948344,14 @@
       "outputs": [
         {
           "name": "mu3",
-          "description": "Drifted coefficient μ3.",
+          "description": "Drifted coefficient μ3 on the leeward side, within l_s. Outside l_s it is 0.",
           "unit": "1",
           "symbol": "μ_3",
           "symbol_latex": "\\mu_3"
         },
         {
           "name": "mu3_half",
-          "description": "Coefficient on the windward side.",
+          "description": "Coefficient on the windward side, within l_s.",
           "unit": "1",
           "symbol": "0.5 μ_3",
           "symbol_latex": "0.5\\,\\mu_3"
@@ -948048,8 +948386,8 @@
           "latex": "\\mu_3 = 0.2 + 10h/b \\le 2.0\\ (\\beta \\le 60^\\circ)"
         },
         {
-          "text": "R = (b²/4 + h²)/(2h); l_s = 2R sin(min(60°, β_e))",
-          "latex": "R = \\dfrac{b^2/4 + h^2}{2h}, \\quad l_s = 2R\\sin(\\min(60^\\circ, \\beta_e))"
+          "text": "R = (b²/4 + h²)/(2h); β_e = 2 atan(2h/b); l_s = 2R sin(min(60°, β_e))",
+          "latex": "R = \\dfrac{b^2/4 + h^2}{2h}, \\quad \\beta_e = 2\\arctan(2h/b), \\quad l_s = 2R\\sin(\\min(60^\\circ, \\beta_e))"
         }
       ],
       "assumptions": [
@@ -948072,12 +948410,13 @@
         "mechanical/L-5104"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
           "boundary": 1,
+          "hand_calculation": 1,
           "published": 3,
           "reject": 1
         },
@@ -948096,8 +948435,25 @@
       "group": "snow-eurocode",
       "slug": "l-5106-en-cylindrical-roof-snow",
       "guidance": "Use this for barrel-vault and arched roofs: the drifted coefficient from the rise-to-span ratio and the width over which it acts.",
-      "updated": "2026-12-22",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "correction",
+          "summary": "edge_slope is right for arches higher than half their span, and a warning says that μ3 is 0 where the roof is steeper than 60°.",
+          "reason": "The slope at the springings came from an arc sine, which never gives more than 90°.",
+          "effect_on_results": "edge_slope only, for a rise above half of the span: 79.6° instead of 100.4° for a rise of 12 m on 20 m. μ3 and the width l_s are unchanged. New warning steep_edges.",
+          "erratum": "E-0028",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 680,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/680"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",

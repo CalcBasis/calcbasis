@@ -119,7 +119,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Steel plate of a blast door: thickness check under a blast pulse",
-        version="1.0.0",
+        version="1.0.1",
         summary="Peak movement, ductility, edge rotation, edge shear and rebound load of a flat steel plate that covers an opening, held along two or four edges, under a triangular blast pulse.",
         keywords=(
             "steel plate blast door design",

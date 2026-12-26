@@ -9,7 +9,7 @@ cases:
       nut_factor: 0.2
       preload: {value: 40, unit: kN}
     expect:
-      no_warnings: true
+      warnings: [preload_scatter]
       results:
         torque: {value: 96, unit: N*m, rel_tol: 1.0e-9}
   - id: B-02S-V2
@@ -45,7 +45,7 @@ cases:
       nut_factor: 0.08
       preload: {value: 10000, unit: N}
     expect:
-      no_warnings: true
+      warnings: [preload_scatter]
       results:
         torque: {value: 8, unit: N*m, rel_tol: 1.0e-9}
   - id: B-02S-V5
@@ -57,7 +57,7 @@ cases:
       nut_factor: 0.5
       preload: {value: 10000, unit: N}
     expect:
-      warnings: [outside_recommended_range]
+      warnings: [outside_recommended_range, preload_scatter]
       results:
         torque: {value: 50, unit: N*m, rel_tol: 1.0e-9}
   - id: B-02S-R1

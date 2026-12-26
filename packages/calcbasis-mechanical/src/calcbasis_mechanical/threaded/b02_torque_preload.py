@@ -8,6 +8,7 @@ from ._common import (
     ISO_68_1,
     MACHINE_DESIGN_TEXTS,
     NASA_RP_1228,
+    NASA_STD_5020,
     VDI_2230,
     pitch_diameter,
     pitch_plausible,
@@ -89,14 +90,20 @@ def _short(v, ctx):
     else:
         preload = v["preload"]
         torque = k * preload * d / 1000.0
+    ctx.warn(
+        "preload_scatter",
+        "A nut factor gives the nominal preload only. Under torque control the preload of single bolts scatters: "
+        "NASA-STD-5020 allows for ±25 % with lubricated and ±35 % with unlubricated or as-received fasteners. "
+        "For the lowest and highest preload use mechanical/B-52 or, from friction values, mechanical/B-03.",
+    )
     return {"torque": torque, "preload": preload}
 
 
 register(
     Calculation(
         id="mechanical/B-02-short",
-        name="Torque–preload, nut-factor (short) form",
-        version="1.0.0",
+        name="Bolt torque–preload with a nut factor K (short form)",
+        version="1.0.1",
         summary=(
             "Relates tightening torque and bolt preload with a single experimental nut factor K: T = K·F·d. "
             "Use when only an overall nut factor is known. Works in both directions (torque → preload or "
@@ -147,8 +154,8 @@ register(
             "Does not separate thread and bearing friction; cannot predict the effect of changing only one of them.",
             "Elastic tightening only; not valid for yield-controlled or angle-controlled tightening.",
         ),
-        sources=(NASA_RP_1228, MACHINE_DESIGN_TEXTS),
-        related=("mechanical/B-02-long", "mechanical/B-05"),
+        sources=(NASA_RP_1228, NASA_STD_5020, MACHINE_DESIGN_TEXTS),
+        related=("mechanical/B-02-long", "mechanical/B-05", "mechanical/B-03", "mechanical/B-52"),
         formula=_short,
     )
 )
@@ -200,7 +207,7 @@ _FRICTION_RANGE = dict(
 register(
     Calculation(
         id="mechanical/B-02-long",
-        name="Torque–preload, long form with separate thread and bearing friction",
+        name="Bolt torque–preload with separate thread and bearing friction (long form)",
         version="1.0.0",
         summary=(
             "Relates tightening torque and bolt preload for ISO metric threads using separate friction "

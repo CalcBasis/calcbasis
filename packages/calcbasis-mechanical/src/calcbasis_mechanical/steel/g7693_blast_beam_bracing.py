@@ -68,7 +68,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Bracing distance and flange and web limits for a steel beam under blast",
-        version="1.0.0",
+        version="1.0.1",
         summary="Greatest distance between sideways braces of a plastically designed steel beam for a given ductility, with the thickness limits of flange and web and the bracing check for the rebound.",
         keywords=(
             "lateral bracing spacing blast steel beam",

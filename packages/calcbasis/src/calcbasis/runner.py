@@ -40,7 +40,14 @@ def _range_text(param: Param, lo: float | None, hi: float | None, exclusive_lo: 
     return f"≤ {hi:g}{unit}"
 
 
-def _parse_inputs(calc: Calculation, raw_inputs: Mapping[str, Any], ctx: Context):
+def _related_taking(calc: Calculation, names: list[str], registry: Registry) -> list[Calculation]:
+    """Related calculations that do have all the inputs this one does not know."""
+    known = set(registry.ids())
+    related = [registry.get(calc_id) for calc_id in calc.related if calc_id in known]
+    return [other for other in related if set(names) <= {p.name for p in other.inputs}]
+
+
+def _parse_inputs(calc: Calculation, raw_inputs: Mapping[str, Any], ctx: Context, registry: Registry):
     if not isinstance(raw_inputs, Mapping):
         raise CalcError(
             errors.INVALID_VALUE,
@@ -53,6 +60,9 @@ def _parse_inputs(calc: Calculation, raw_inputs: Mapping[str, Any], ctx: Context
     unknown = [name for name in raw_inputs if name not in known]
     if unknown:
         suggestions = {name: difflib.get_close_matches(name, known, n=1) for name in unknown}
+        # Not a misspelling: the caller may have picked the sister calculation (nut factor or friction values).
+        foreign = [name for name in unknown if not suggestions[name]]
+        others = _related_taking(calc, foreign, registry) if foreign else []
         problems.append(
             CalcError(
                 errors.UNKNOWN_INPUT,
@@ -60,8 +70,18 @@ def _parse_inputs(calc: Calculation, raw_inputs: Mapping[str, Any], ctx: Context
                 hint="Valid inputs: "
                 + ", ".join(known)
                 + ". "
-                + " ".join(f'Did you mean "{s[0]}" instead of "{n}"?' for n, s in suggestions.items() if s),
-                details={"unknown": unknown, "valid_inputs": known},
+                + " ".join(f'Did you mean "{s[0]}" instead of "{n}"?' for n, s in suggestions.items() if s)
+                + (
+                    "If you have "
+                    + " and ".join(f'"{n}"' for n in foreign)
+                    + ", use a calculation that takes it: "
+                    + "; ".join(f"{o.id} ({o.name})" for o in others)
+                    + "."
+                    if others
+                    else ""
+                ),
+                details={"unknown": unknown, "valid_inputs": known}
+                | ({"related_calculations": [o.id for o in others]} if others else {}),
             )
         )
 
@@ -373,9 +393,10 @@ def run(
             hint="Omit engine_version to use the running engine, or self-host the pinned version.",
             details={"available_versions": [ENGINE_VERSION]},
         )
-    calc = (registry or default_registry).get(calc_id, calculation_version)
+    registry = registry or default_registry
+    calc = registry.get(calc_id, calculation_version)
     ctx = Context()
-    values, echo = _parse_inputs(calc, inputs or {}, ctx)
+    values, echo = _parse_inputs(calc, inputs or {}, ctx, registry)
     _check_ranges(calc, values, ctx)
 
     output_units = dict(output_units or {})
