@@ -1,0 +1,112 @@
+calculation: mechanical/N-6108
+cases:
+- id: N-6108-V1
+  title: Open office
+  kind: hand_calculation
+  source: 3.6·6000/(1.01·1.2·7) = 2546 m³/h; return 25 + 7·3000/6000 = 28.5 °C.
+  inputs:
+    zone_load: 6000 W
+    upper_load: 3000 W
+    zone_temperature: 25 degC
+    outlet_temperature: 18 degC
+    plenum_distance: 6 m
+    floor_area: 100 m**2
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 2545.96888
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      return_temperature:
+        value: 28.5
+        unit: degC
+        rel_tol: 1.0e-06
+      plenum_rise:
+        value: 1.8
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      plenum_temperature:
+        value: 16.2
+        unit: degC
+        rel_tol: 1.0e-06
+      specific_flow:
+        value: 25.4596888
+        unit: m**3/(h*m**2)
+        rel_tol: 1.0e-06
+- id: N-6108-V2
+  title: All heat in the occupied zone
+  kind: hand_calculation
+  source: The return air has the temperature of the zone.
+  inputs:
+    zone_load: 6000 W
+    zone_temperature: 25 degC
+    outlet_temperature: 18 degC
+    plenum_distance: 6 m
+    floor_area: 100 m**2
+  expect:
+    no_warnings: true
+    results:
+      return_temperature:
+        value: 25.0
+        unit: degC
+        rel_tol: 1.0e-06
+      flow:
+        value: 2545.96888
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-6108-V3
+  title: Long plenum
+  kind: hand_calculation
+  source: 20 m at 0.2 K/m.
+  inputs:
+    zone_load: 6000 W
+    upper_load: 3000 W
+    zone_temperature: 25 degC
+    outlet_temperature: 18 degC
+    plenum_distance: 20 m
+    floor_area: 100 m**2
+    rise_per_metre: 0.2 K/m
+  expect:
+    warnings:
+    - cold_plenum
+    - long_plenum
+    results:
+      plenum_rise:
+        value: 4.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      plenum_temperature:
+        value: 14.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-6108-B1
+  title: Longest way
+  kind: boundary
+  source: '18 m at 0.1 K/m from 18 °C: 16.2 °C.'
+  inputs:
+    zone_load: 6000 W
+    upper_load: 3000 W
+    zone_temperature: 25 degC
+    outlet_temperature: 18 degC
+    plenum_distance: 18 m
+    floor_area: 100 m**2
+    rise_per_metre: 0.1 K/m
+  expect:
+    results:
+      plenum_temperature:
+        value: 16.2
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-6108-R1
+  title: Supply as warm as the zone
+  kind: reject
+  source: It cannot cool.
+  inputs:
+    zone_load: 6000 W
+    upper_load: 3000 W
+    zone_temperature: 25 degC
+    outlet_temperature: 25 degC
+    plenum_distance: 6 m
+    floor_area: 100 m**2
+  expect_error: out_of_scope

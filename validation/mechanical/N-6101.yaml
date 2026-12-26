@@ -1,0 +1,133 @@
+calculation: mechanical/N-6101
+cases:
+- id: N-6101-V1
+  title: Slightly cool point
+  kind: hand_calculation
+  source: −1 − 8·0.05 = −1.4 K; highest velocity 0.15 + 0.7/8 = 0.2375 m/s.
+  inputs:
+    local_temperature: 23.5 degC
+    room_temperature: 24.5 degC
+    velocity: 0.2 m/s
+  expect:
+    no_warnings: true
+    results:
+      draft_temperature:
+        value: -1.4
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      velocity_part:
+        value: -0.4
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      comfortable:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_velocity:
+        value: 0.2375
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-6101-V2
+  title: Draught
+  kind: hand_calculation
+  source: −1 − 8·0.15 = −2.2 K.
+  inputs:
+    local_temperature: 23.5 degC
+    room_temperature: 24.5 degC
+    velocity: 0.3 m/s
+  expect:
+    warnings:
+    - too_cool
+    results:
+      draft_temperature:
+        value: -2.2
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      comfortable:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-6101-V3
+  title: Warm still air
+  kind: hand_calculation
+  source: +1 + 8·0.1 = 1.8 K; up to 0.35 m/s would be pleasant.
+  inputs:
+    local_temperature: 25.5 degC
+    room_temperature: 24.5 degC
+    velocity: 0.05 m/s
+  expect:
+    warnings:
+    - too_warm
+    results:
+      draft_temperature:
+        value: 1.8
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      comfortable:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      highest_velocity:
+        value: 0.35
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-6101-V4
+  title: In units of the first tests
+  kind: published
+  source: 'Hassani and Miller, ASHRAE SF-98-28-4, equation 2: θ = (t − t_c) − 0.07·(v − 30) in °F and ft/min; 76 °F at a
+    mean of 78 °F and 40 ft/min gives −2.7 °F.'
+  inputs:
+    local_temperature: 24.444444444 degC
+    room_temperature: 25.555555556 degC
+    velocity: 0.203200000 m/s
+  expect:
+    no_warnings: true
+    results:
+      draft_temperature:
+        value: -1.5
+        unit: delta_degC
+        rel_tol: 0.03
+- id: N-6101-B1
+  title: Neutral point
+  kind: boundary
+  source: 0.15 m/s at the mean temperature.
+  inputs:
+    local_temperature: 24 degC
+    room_temperature: 24 degC
+    velocity: 0.15 m/s
+  expect:
+    results:
+      draft_temperature:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      comfortable:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6101-B2
+  title: Edge of the cool side
+  kind: boundary
+  source: −1.7 K still counts as comfortable.
+  inputs:
+    local_temperature: 22.3 degC
+    room_temperature: 24 degC
+    velocity: 0.15 m/s
+  expect:
+    results:
+      draft_temperature:
+        value: -1.7
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      comfortable:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6101-R1
+  title: Velocity left out
+  kind: reject
+  source: It is needed.
+  inputs:
+    local_temperature: 23.5 degC
+    room_temperature: 24.5 degC
+  expect_error: missing_input

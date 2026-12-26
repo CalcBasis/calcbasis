@@ -1,0 +1,136 @@
+calculation: mechanical/N-6201
+cases:
+- id: N-6201-V1
+  title: Main duct of an office
+  kind: hand_calculation
+  source: 2.778/6.5 = 0.4274 m²; with 500 mm of height 855 mm wide.
+  inputs:
+    flow: 10000 m**3/h
+    height: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      good_area:
+        value: 0.427350427
+        unit: m**2
+        rel_tol: 1.0e-06
+      least_area:
+        value: 0.347222222
+        unit: m**2
+        rel_tol: 1.0e-06
+      round_diameter:
+        value: 0.737644537
+        unit: m
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 0.854700855
+        unit: m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 1.70940171
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6201-V2
+  title: Given duct
+  kind: hand_calculation
+  source: 2.778/(0.8·0.5) = 6.94 m/s, above 6.5 but below 8 m/s.
+  inputs:
+    flow: 10000 m**3/h
+    height: 500 mm
+    width: 800 mm
+  expect:
+    warnings:
+    - above_recommended
+    results:
+      velocity:
+        value: 6.94444444
+        unit: m/s
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6201-V3
+  title: Branch in a dwelling
+  kind: published
+  source: 'GB 50736, table 6.6.3: 3 m/s, up to 5 m/s.'
+  inputs:
+    building: residential
+    part: branch
+    flow: 200 m**3/h
+    diameter: 150 mm
+  expect:
+    warnings:
+    - above_recommended
+    results:
+      lowest_recommended:
+        value: 3.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      highest_recommended:
+        value: 3.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      limit:
+        value: 5.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity:
+        value: 3.14380135
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-6201-V4
+  title: Take-off too small and flat
+  kind: hand_calculation
+  source: 1500 m³/h through 500 × 100 mm.
+  inputs:
+    part: takeoff
+    flow: 1500 m**3/h
+    width: 500 mm
+    height: 100 mm
+  expect:
+    warnings:
+    - flat_duct
+    - too_fast
+    results:
+      velocity:
+        value: 8.33333333
+        unit: m/s
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6201-B1
+  title: Just the highest velocity
+  kind: boundary
+  source: 8 m/s is still allowed.
+  inputs:
+    flow: 11520 m**3/h
+    width: 800 mm
+    height: 500 mm
+  expect:
+    warnings:
+    - above_recommended
+    results:
+      velocity:
+        value: 8.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-6201-R1
+  title: Two shapes
+  kind: reject
+  source: Round and rectangular.
+  inputs:
+    flow: 1000 m**3/h
+    height: 300 mm
+    diameter: 300 mm
+  expect_error: out_of_scope
+- id: N-6201-R2
+  title: Width alone
+  kind: reject
+  source: The height is needed.
+  inputs:
+    flow: 1000 m**3/h
+    width: 300 mm
+  expect_error: missing_input

@@ -1,0 +1,135 @@
+calculation: mechanical/N-6111
+cases:
+- id: N-6111-V1
+  title: Computer standing free
+  kind: hand_calculation
+  source: 0.006·4.642·2.8^(5/3) = 0.1549 m³/s.
+  inputs:
+    convective_heat: 100 W
+    height: 2 m
+    source_width: 0.4 m
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 557.678374
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      origin:
+        value: 0.8
+        unit: m
+        rel_tol: 1.0e-06
+      excess_temperature:
+        value: 0.532618292
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-6111-V2
+  title: In a corner
+  kind: hand_calculation
+  source: 0.002 instead of 0.006.
+  inputs:
+    convective_heat: 100 W
+    height: 2 m
+    source_width: 0.4 m
+    place: corner
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 185.892791
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-6111-V3
+  title: Two merged plumes
+  kind: published
+  source: 'Heiselberg and Nielsen, section 2.2.2: only 26 % more air than one.'
+  inputs:
+    convective_heat: 100 W
+    height: 2 m
+    source_width: 0.4 m
+    sources: 2
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 702.674751
+        unit: m**3/h
+        rel_tol: 0.001
+- id: N-6111-V4
+  title: Warmer air above
+  kind: hand_calculation
+  source: '0.5 K/m: 100^(1/4) = 3.162, 0.5^(−3/8) = 1.297; the plume stops at 2.23 m.'
+  inputs:
+    convective_heat: 100 W
+    height: 2 m
+    source_width: 0.4 m
+    gradient: 0.5 K/m
+  expect:
+    no_warnings: true
+    results:
+      neutral_height:
+        value: 2.2347154
+        unit: m
+        rel_tol: 1.0e-06
+      greatest_height:
+        value: 3.21894742
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-6111-V5
+  title: At a wall with a known origin
+  kind: hand_calculation
+  source: 0.0032·4.642·3^(5/3).
+  inputs:
+    place: wall
+    convective_heat: 100 W
+    height: 2 m
+    virtual_origin: 1 m
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 333.673131
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-6111-B1
+  title: Two widths above the source
+  kind: boundary
+  source: The equation just holds.
+  inputs:
+    convective_heat: 100 W
+    height: 0.8 m
+    source_width: 0.4 m
+  expect:
+    results:
+      flow:
+        value: 219.442321
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-6111-R1
+  title: Origin left out
+  kind: reject
+  source: Width or virtual origin.
+  inputs:
+    convective_heat: 100 W
+    height: 2 m
+  expect_error: missing_input
+- id: N-6111-R2
+  title: A fire
+  kind: reject
+  source: 1 MW is not a warm object.
+  inputs:
+    convective_heat: 1 MW
+    height: 2 m
+    source_width: 0.4 m
+  expect_error: out_of_scope
+- id: N-6111-R3
+  title: Gradient in a corner
+  kind: reject
+  source: The height is known for a free source only.
+  inputs:
+    convective_heat: 100 W
+    height: 2 m
+    source_width: 0.4 m
+    place: corner
+    gradient: 0.5 K/m
+  expect_error: out_of_scope

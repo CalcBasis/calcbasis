@@ -1112,6 +1112,11 @@
       "name_zh": "通风与室内空气品质",
       "description": "Fresh air for persons, carbon dioxide and pollutants in a room, general and emergency ventilation, air balance of workshops, natural ventilation by wind and warm air, plant rooms, garages, kitchens, clean rooms and air tightness tests."
     },
+    "room-air-distribution": {
+      "name": "Room air distribution and ducts",
+      "name_zh": "气流组织与风管",
+      "description": "Air jets from grilles, slots, nozzles and diffusers, their throw and drop, draught and air diffusion indices, displacement and underfloor supply, return grilles, and the size and leakage of ducts."
+    },
     "smoke-control": {
       "name": "Smoke control in buildings",
       "name_zh": "建筑防烟与排烟",
@@ -1134,7 +1139,7 @@
     }
   },
   "counts": {
-    "available": 4468,
+    "available": 4486,
     "hosted": 675,
     "planned": 0
   },
@@ -1016694,6 +1016699,4973 @@
         }
       ],
       "featured_case": "N-5211-V1"
+    },
+    {
+      "id": "mechanical/N-6001",
+      "name": "Round air jet: velocity, air flow and throw",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Velocity of a free round air jet at a distance from its outlet and beside its axis, the room air that it draws in, and its throw up to an end velocity.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flow",
+          "description": "Air flow of one outlet; or give its velocity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "supply_velocity",
+          "description": "Air velocity in the effective area of the outlet, instead of the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_s",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "soft_max": 15.0,
+            "unit": "m/s",
+            "reason": "faster outlets are noisy"
+          },
+          "symbol_latex": "v_{s}"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of the outlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d_{0}"
+        },
+        {
+          "name": "outlet_area",
+          "description": "Area of the outlet, instead of its diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_0",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_0"
+        },
+        {
+          "name": "distance",
+          "description": "Distance from the outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "radius",
+          "description": "Distance from the axis of the jet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "on the axis",
+            "unit": "m"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "end_velocity",
+          "description": "Velocity at the end of the throw.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_e",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "default": {
+            "value": 0.25,
+            "reason": "usual end velocity",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_e"
+        },
+        {
+          "name": "wall_distance",
+          "description": "Distance from the outlet to the opposite wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outlet_velocity",
+          "description": "Velocity in the outlet.",
+          "unit": "m/s",
+          "symbol": "v_0",
+          "symbol_latex": "v_0"
+        },
+        {
+          "name": "axis_velocity",
+          "description": "Velocity on the axis at the distance.",
+          "unit": "m/s",
+          "symbol": "v_x",
+          "symbol_latex": "v_{x}"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity at the distance from the axis.",
+          "unit": "m/s",
+          "symbol": "v_r",
+          "symbol_latex": "v_{r}"
+        },
+        {
+          "name": "jet_flow",
+          "description": "Air that the jet carries at the distance.",
+          "unit": "m**3/h",
+          "symbol": "V_x",
+          "symbol_latex": "V_{x}"
+        },
+        {
+          "name": "flow_ratio",
+          "description": "Air in the jet over the air of the outlet.",
+          "unit": "1",
+          "symbol": "n_x",
+          "symbol_latex": "n_{x}"
+        },
+        {
+          "name": "throw",
+          "description": "Distance at which the axis has the end velocity.",
+          "unit": "m",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "throw_share",
+          "description": "Throw over the distance to the wall.",
+          "unit": "1",
+          "symbol": "s_X",
+          "symbol_latex": "s_{X}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_0 = π·d_0²/4",
+          "latex": "A_0 = \\frac{\\pi d_0^2}{4}"
+        },
+        {
+          "text": "v_0 = v_s, or V/(3600·A_0)",
+          "latex": "v_0 = v_s \\ \\text{or} \\ \\frac{V}{3600 A_0}"
+        },
+        {
+          "text": "v_x = 7.41·v_0·√A_0/x",
+          "latex": "v_x = \\frac{7.41 \\, v_0 \\sqrt{A_0}}{x}"
+        },
+        {
+          "text": "v_r = v_x/(1 + 57.5·r²/x²)²",
+          "latex": "v_r = \\frac{v_x}{(1 + 57.5 \\, r^2 / x^2)^2}"
+        },
+        {
+          "text": "n_x = 0.405·x/√A_0, V_x = 3600·n_x·v_0·A_0",
+          "latex": "n_x = \\frac{0.405 \\, x}{\\sqrt{A_0}}, \\quad V_x = 3600 \\, n_x v_0 A_0"
+        },
+        {
+          "text": "X = 7.41·v_0·√A_0/v_e",
+          "latex": "X = \\frac{7.41 \\, v_0 \\sqrt{A_0}}{v_e}"
+        },
+        {
+          "text": "s_X = X/L",
+          "latex": "s_X = \\frac{X}{L}"
+        }
+      ],
+      "assumptions": [
+        "The jet has the temperature of the room and spreads freely, away from walls and other jets.",
+        "A square or slightly oblong outlet counts as a round one of the same area."
+      ],
+      "limitations": [
+        "The equations hold beyond the core of the jet, from 7.41·√A_0 on.",
+        "A jet along a ceiling reaches about 1.4 times as far; vanes that spread the air shorten the throw.",
+        "The jet should not reach further than about three quarters of the way to the wall.",
+        "Real outlets differ: use the constants or the throw that the maker has measured."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 39: space air distribution",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (IIT Kharagpur)",
+          "section": "Equations 39.1 to 39.13, table 39.3, questions 10 to 12",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2039.pdf",
+          "note": "Read for round and slot jets, throw, outlets and the air diffusion performance index. Its factor for the effective draft temperature carries a slip of units (per minute for per second) and is not used."
+        }
+      ],
+      "related": [
+        "mechanical/N-6002",
+        "mechanical/N-6003",
+        "mechanical/N-6005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-6001.yaml"
+      },
+      "name_zh": "圆形自由射流的速度、流量与射程",
+      "keywords": [
+        "round air jet",
+        "circular jet",
+        "throw of an air outlet",
+        "jet entrainment",
+        "centerline velocity decay",
+        "grille throw",
+        "圆形射流",
+        "自由射流",
+        "送风射程",
+        "轴心速度",
+        "射流卷吸",
+        "circular free jet velocity decay",
+        "isothermal jet throw",
+        "圆形自由射流",
+        "等温射流轴心速度"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6001-round-jet",
+      "guidance": "Use this for a round or square outlet or a nozzle that blows into open space at room temperature. For cold or warm air see mechanical/N-6003, along a ceiling mechanical/N-6005.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6001-V1"
+    },
+    {
+      "id": "mechanical/N-6002",
+      "name": "Slot jet: velocity, air flow and throw",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Velocity of a flat air jet from a long slot at a distance from the outlet and beside its middle plane, the room air that it draws in, and its throw up to an end velocity.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "slot_width",
+          "description": "Effective width of the slot.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "linear_flow",
+          "description": "Air flow per metre of slot; or give the velocity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "m**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2/s"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "supply_velocity",
+          "description": "Air velocity in the slot, instead of the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_s",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_{s}"
+        },
+        {
+          "name": "distance",
+          "description": "Distance from the slot.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "offset",
+          "description": "Distance from the middle plane of the jet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "in the middle plane",
+            "unit": "m"
+          },
+          "symbol_latex": "y"
+        },
+        {
+          "name": "end_velocity",
+          "description": "Velocity at the end of the throw.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_e",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "default": {
+            "value": 0.25,
+            "reason": "usual end velocity",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_e"
+        },
+        {
+          "name": "wall_distance",
+          "description": "Distance from the slot to the opposite wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outlet_velocity",
+          "description": "Velocity in the slot.",
+          "unit": "m/s",
+          "symbol": "v_0",
+          "symbol_latex": "v_0"
+        },
+        {
+          "name": "axis_velocity",
+          "description": "Velocity in the middle plane at the distance.",
+          "unit": "m/s",
+          "symbol": "v_x",
+          "symbol_latex": "v_{x}"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity at the distance from the middle plane.",
+          "unit": "m/s",
+          "symbol": "v_y",
+          "symbol_latex": "v_{y}"
+        },
+        {
+          "name": "jet_flow",
+          "description": "Air that the jet carries per metre of slot.",
+          "unit": "m**2/s",
+          "symbol": "q_x",
+          "symbol_latex": "q_{x}"
+        },
+        {
+          "name": "flow_ratio",
+          "description": "Air in the jet over the air of the slot.",
+          "unit": "1",
+          "symbol": "n_x",
+          "symbol_latex": "n_{x}"
+        },
+        {
+          "name": "throw",
+          "description": "Distance at which the middle has the end velocity.",
+          "unit": "m",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "throw_share",
+          "description": "Throw over the distance to the wall.",
+          "unit": "1",
+          "symbol": "s_X",
+          "symbol_latex": "s_{X}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v_0 = v_s, or q/b",
+          "latex": "v_0 = v_s \\ \\text{or} \\ \\frac{q}{b}"
+        },
+        {
+          "text": "v_x = 2.40·v_0·√(b/x)",
+          "latex": "v_x = 2.40 \\, v_0 \\sqrt{\\frac{b}{x}}"
+        },
+        {
+          "text": "v_y = v_x·[1 − tanh²(7.67·y/x)]",
+          "latex": "v_y = v_x \\left[ 1 - \\tanh^2 \\left( 7.67 \\frac{y}{x} \\right) \\right]"
+        },
+        {
+          "text": "n_x = (2·2.40/7.67)·√(x/b), q_x = n_x·v_0·b",
+          "latex": "n_x = \\frac{2 \\cdot 2.40}{7.67} \\sqrt{\\frac{x}{b}}, \\quad q_x = n_x v_0 b"
+        },
+        {
+          "text": "X = b·(2.40·v_0/v_e)²",
+          "latex": "X = b \\left( \\frac{2.40 \\, v_0}{v_e} \\right)^2"
+        },
+        {
+          "text": "s_X = X/L",
+          "latex": "s_X = \\frac{X}{L}"
+        }
+      ],
+      "assumptions": [
+        "The jet has the temperature of the room and spreads freely.",
+        "The slot is long: its ends do not count. The flow follows from the profile by integration."
+      ],
+      "limitations": [
+        "The equations hold beyond the core of the jet, from 5.76·b on.",
+        "Far away, a slot of finite length acts like a compact outlet and its jet slows down faster.",
+        "The flow of slot diffusers is usually 0.023 to 0.062 m²/s (23 to 62 L/s per metre).",
+        "Real outlets differ: use the constants or the throw that the maker has measured."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 39: space air distribution",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (IIT Kharagpur)",
+          "section": "Equations 39.1 to 39.13, table 39.3, questions 10 to 12",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2039.pdf",
+          "note": "Read for round and slot jets, throw, outlets and the air diffusion performance index. Its factor for the effective draft temperature carries a slip of units (per minute for per second) and is not used."
+        }
+      ],
+      "related": [
+        "mechanical/N-6001",
+        "mechanical/N-6004",
+        "mechanical/N-6009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-6002.yaml"
+      },
+      "name_zh": "条缝（扁平）射流的速度、流量与射程",
+      "keywords": [
+        "slot jet",
+        "plane jet",
+        "linear diffuser",
+        "two-dimensional air jet",
+        "slot diffuser throw",
+        "jet entrainment",
+        "条缝射流",
+        "扁平射流",
+        "条形风口",
+        "平面射流",
+        "条缝风口射程",
+        "plane jet from a slot",
+        "linear slot diffuser jet",
+        "平面射流速度衰减",
+        "条缝风口射流"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6002-slot-jet",
+      "guidance": "Use this for long slots and linear diffusers that blow into open space. Give the flow per metre of slot or the velocity in the slot.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6002-V1"
+    },
+    {
+      "id": "mechanical/N-6003",
+      "name": "Path of a cold or warm air jet from a nozzle or grille: drop, rise and throw",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Path of the axis of an air jet that is colder or warmer than the room, blown level or at an angle, with the Archimedes number, the velocity and temperature at a distance, and the distance at which a cold jet comes down to the occupied zone.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flow",
+          "description": "Air flow of one outlet; or give its velocity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "supply_velocity",
+          "description": "Air velocity in the effective area of the outlet, instead of the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_s",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "soft_max": 15.0,
+            "unit": "m/s",
+            "reason": "faster outlets are noisy"
+          },
+          "symbol_latex": "v_{s}"
+        },
+        {
+          "name": "outlet_area",
+          "description": "Effective area of the outlet: its opening times the discharge coefficient (0.65 to 0.9).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_0",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_0"
+        },
+        {
+          "name": "velocity_constant",
+          "description": "Velocity constant of the outlet from its maker. Typical for free jets: compact 5.7, slot 2.2, radial 1.1; about 1.4 times as much along a ceiling.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_1"
+        },
+        {
+          "name": "temperature_constant",
+          "description": "Temperature constant of the outlet from its maker. The review has 3.4 for a compact jet with a velocity constant of 5.3 and 1.7 for a slot with 1.8.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_2"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature of the supply air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "room_temperature",
+          "description": "Temperature of the air in the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "distance",
+          "description": "Level distance from the outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "angle",
+          "description": "Angle of the outlet above the horizontal; negative downwards.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_0",
+          "unit": "deg",
+          "range": {
+            "hard_min": -45.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "level outlet",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha_0"
+        },
+        {
+          "name": "outlet_height",
+          "description": "Height of the outlet above the floor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_0"
+        },
+        {
+          "name": "zone_height",
+          "description": "Height of the occupied zone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 1.8,
+            "reason": "standing persons",
+            "unit": "m"
+          },
+          "symbol_latex": "h_{z}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rise",
+          "description": "Height of the axis above the outlet at the distance; negative below it.",
+          "unit": "m",
+          "symbol": "z",
+          "symbol_latex": "z"
+        },
+        {
+          "name": "archimedes",
+          "description": "Archimedes number of the outlet.",
+          "unit": "1",
+          "symbol": "Ar_0",
+          "symbol_latex": "Ar_0"
+        },
+        {
+          "name": "outlet_velocity",
+          "description": "Velocity in the outlet.",
+          "unit": "m/s",
+          "symbol": "v_0",
+          "symbol_latex": "v_0"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity on the axis.",
+          "unit": "m/s",
+          "symbol": "v_x",
+          "symbol_latex": "v_{x}"
+        },
+        {
+          "name": "jet_temperature",
+          "description": "Temperature on the axis.",
+          "unit": "degC",
+          "symbol": "t_x",
+          "symbol_latex": "t_{x}"
+        },
+        {
+          "name": "drop",
+          "description": "Part of the path that comes from the temperature, without its sign.",
+          "unit": "m",
+          "symbol": "z_b",
+          "symbol_latex": "z_{b}"
+        },
+        {
+          "name": "drop_koestel",
+          "description": "The same after the equation of Koestel for level jets.",
+          "unit": "m",
+          "symbol": "z_K",
+          "symbol_latex": "z_{K}"
+        },
+        {
+          "name": "height",
+          "description": "Height of the axis above the floor.",
+          "unit": "m",
+          "symbol": "h_x",
+          "symbol_latex": "h_{x}"
+        },
+        {
+          "name": "reach",
+          "description": "Distance at which a cold jet reaches the occupied zone.",
+          "unit": "m",
+          "symbol": "x_z",
+          "symbol_latex": "x_{z}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v_0 = v_s, or V/(3600·A_0)",
+          "latex": "v_0 = v_s \\ \\text{or} \\ \\frac{V}{3600 A_0}"
+        },
+        {
+          "text": "Ar_0 = g·|t_s − t_r|·√A_0/((t_r + 273.15)·v_0²)",
+          "latex": "Ar_0 = \\frac{g \\, |t_s - t_r| \\sqrt{A_0}}{(t_r + 273.15) \\, v_0^2}"
+        },
+        {
+          "text": "z_b = 0.47·(K_2/K_1²)·Ar_0·√A_0·(x/√A_0)³",
+          "latex": "z_b = 0.47 \\, \\frac{K_2}{K_1^2} \\, Ar_0 \\sqrt{A_0} \\left( \\frac{x}{\\sqrt{A_0}} \\right)^3"
+        },
+        {
+          "text": "z = x·tan α_0 − z_b for a cold jet, + z_b for a warm one",
+          "latex": "z = x \\tan \\alpha_0 \\mp z_b \\quad (\\text{cold} \\ -, \\ \\text{warm} \\ +)"
+        },
+        {
+          "text": "v_x = v_0·K_1·√A_0/x, not above v_0",
+          "latex": "v_x = \\frac{v_0 K_1 \\sqrt{A_0}}{x} \\le v_0"
+        },
+        {
+          "text": "t_x = t_r + (t_s − t_r)·K_2·√A_0/x, not beyond t_s",
+          "latex": "t_x = t_r + (t_s - t_r) \\frac{K_2 \\sqrt{A_0}}{x}"
+        },
+        {
+          "text": "z_K = 0.02·|t_s − t_r|·A_0/(√2·K_1·v_0²)·(x/√A_0)³",
+          "latex": "z_K = \\frac{0.02 \\, |t_s - t_r| \\, A_0}{\\sqrt{2} \\, K_1 v_0^2} \\left( \\frac{x}{\\sqrt{A_0}} \\right)^3"
+        },
+        {
+          "text": "h_x = h_0 + z",
+          "latex": "h_x = h_0 + z"
+        },
+        {
+          "text": "h_z = h_0 + x_z·tan α_0 − 0.47·(K_2/K_1²)·Ar_0·√A_0·(x_z/√A_0)³",
+          "latex": "h_z = h_0 + x_z \\tan \\alpha_0 - 0.47 \\, \\frac{K_2}{K_1^2} \\, Ar_0 \\sqrt{A_0} \\left( \\frac{x_z}{\\sqrt{A_0}} \\right)^3"
+        }
+      ],
+      "assumptions": [
+        "The jet is compact: from a round, square or slightly oblong outlet, or a nozzle.",
+        "It spreads freely in a room of one temperature, away from the ceiling and from other jets."
+      ],
+      "limitations": [
+        "The factor 0.47 of the path has a scatter of ±0.06. The equation of Koestel gives another drop; take the difference as the uncertainty.",
+        "The jet is wide: its lower edge comes down earlier than its axis.",
+        "In a high hall with warmer air near the roof a cold jet falls less than calculated.",
+        "For opposed nozzles GB 50736 takes 90 % of the way to the middle as the throw.",
+        "Real outlets differ: use the constants or the throw that the maker has measured."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Characteristics of diffuser air jets and airflow in the occupied regions of mechanically ventilated rooms: a literature review (CH-93-12-1)",
+          "license_status": "method_cited",
+          "publisher": "ASHRAE Transactions (Z. H. Li, J. S. Zhang, A. M. Zhivov and L. L. Christianson)",
+          "year": 1993,
+          "section": "Equations 1 to 18",
+          "url": "https://www.aivc.org/sites/default/files/airbase_6532.pdf",
+          "note": "Read for the decay, the path and the separation of jets that are warmer or colder than the room."
+        },
+        {
+          "title": "Flow element models, chapter 2.2 Boundary layer flow (Indoor Environmental Technology, paper 65)",
+          "license_status": "method_cited",
+          "publisher": "Aalborg University (P. Heiselberg and P. V. Nielsen)",
+          "year": 1996,
+          "section": "Equations 2.2.1 to 2.2.44",
+          "url": "https://www.aivc.org/sites/default/files/airbase_11197.pdf",
+          "note": "Read for wall jets, vertical jets, thermal plumes, cold air from walls and the flow in front of an exhaust opening."
+        }
+      ],
+      "related": [
+        "mechanical/N-6001",
+        "mechanical/N-6004",
+        "mechanical/N-6009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-6003.yaml"
+      },
+      "name_zh": "非等温射流的轨迹、落差与射程",
+      "keywords": [
+        "nonisothermal jet",
+        "jet trajectory",
+        "jet drop",
+        "nozzle throw and drop",
+        "Archimedes number",
+        "cold air jet",
+        "inclined jet",
+        "非等温射流",
+        "射流轨迹",
+        "射流落差",
+        "喷口送风",
+        "阿基米德数",
+        "nozzle supply air throw and drop",
+        "trajectory of a nonisothermal jet",
+        "非等温射流轨迹",
+        "喷口射程与落差"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6003-jet-trajectory",
+      "guidance": "Use this for nozzles and grilles that blow cold or warm air through a hall: how far it gets and how much it drops. Give the outlet height to find where a cold jet reaches the occupied zone.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6003-V1"
+    },
+    {
+      "id": "mechanical/N-6004",
+      "name": "Attached length of a cold air jet along the ceiling",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Distance over which a cold air jet clings to the ceiling before it separates and falls, its share of the room length, and the outlet velocity that keeps it attached for 60 % of the room.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "jet",
+          "description": "Form of the jet: compact (grille or part of a circle), linear (long slot) or radial (all round).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "compact",
+            "linear",
+            "radial"
+          ],
+          "default": {
+            "value": "compact",
+            "reason": "side wall grille"
+          }
+        },
+        {
+          "name": "flow",
+          "description": "Air flow of one outlet; or give its velocity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "supply_velocity",
+          "description": "Air velocity in the effective area of the outlet, instead of the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_s",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "soft_max": 15.0,
+            "unit": "m/s",
+            "reason": "faster outlets are noisy"
+          },
+          "symbol_latex": "v_{s}"
+        },
+        {
+          "name": "outlet_area",
+          "description": "Effective area of a compact or radial outlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_0",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_0"
+        },
+        {
+          "name": "slot_width",
+          "description": "Effective width of a slot, for a linear jet with its velocity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "velocity_constant",
+          "description": "Velocity constant of the outlet from its maker. Typical for free jets: compact 5.7, slot 2.2, radial 1.1; about 1.4 times as much along a ceiling.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_1"
+        },
+        {
+          "name": "temperature_constant",
+          "description": "Temperature constant of the outlet from its maker. The review has 3.4 for a compact jet with a velocity constant of 5.3 and 1.7 for a slot with 1.8.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_2"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature of the supply air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "room_temperature",
+          "description": "Temperature of the air in the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "room_length",
+          "description": "Length of the room in the direction of the jet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "attached_length",
+          "description": "Distance at which the jet leaves the ceiling.",
+          "unit": "m",
+          "symbol": "x_s",
+          "symbol_latex": "x_{s}"
+        },
+        {
+          "name": "archimedes",
+          "description": "Archimedes number of the outlet.",
+          "unit": "1",
+          "symbol": "Ar_0",
+          "symbol_latex": "Ar_0"
+        },
+        {
+          "name": "outlet_velocity",
+          "description": "Velocity in the outlet.",
+          "unit": "m/s",
+          "symbol": "v_0",
+          "symbol_latex": "v_0"
+        },
+        {
+          "name": "share",
+          "description": "Attached length over the length of the room.",
+          "unit": "1",
+          "symbol": "s_L",
+          "symbol_latex": "s_{L}"
+        },
+        {
+          "name": "needed_velocity",
+          "description": "Outlet velocity for an attached length of 60 % of the room.",
+          "unit": "m/s",
+          "symbol": "v_n",
+          "symbol_latex": "v_n"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v_0 = v_s, or V/(3600·A_0); a = √A_0, or b for a slot",
+          "latex": "v_0 = v_s \\ \\text{or} \\ \\frac{V}{3600 A_0}, \\quad a = \\sqrt{A_0} \\ \\text{or} \\ b"
+        },
+        {
+          "text": "Ar_0 = g·(t_r − t_s)·a/((t_r + 273.15)·v_0²)",
+          "latex": "Ar_0 = \\frac{g \\, |t_s - t_r| \\, a}{(t_r + 273.15) \\, v_0^2}"
+        },
+        {
+          "text": "compact: x_s = 0.55·K_1·√A_0/√(K_2·Ar_0)",
+          "latex": "\\text{compact:} \\ x_s = \\frac{0.55 \\, K_1 \\sqrt{A_0}}{\\sqrt{K_2 Ar_0}}"
+        },
+        {
+          "text": "radial: x_s = 0.45·K_1·√A_0/√(K_2·Ar_0)",
+          "latex": "\\text{radial:} \\ x_s = \\frac{0.45 \\, K_1 \\sqrt{A_0}}{\\sqrt{K_2 Ar_0}}"
+        },
+        {
+          "text": "linear: x_s = 0.4·K_1^(4/3)·b/(K_2·Ar_0)^(2/3)",
+          "latex": "\\text{linear:} \\ x_s = \\frac{0.4 \\, K_1^{4/3} \\, b}{(K_2 Ar_0)^{2/3}}"
+        },
+        {
+          "text": "s_L = x_s/L",
+          "latex": "s_L = \\frac{x_s}{L}"
+        },
+        {
+          "text": "v_n = v_0·(0.6/s_L), for a slot v_0·(0.6/s_L)^(3/4)",
+          "latex": "v_n = v_0 \\frac{0.6}{s_L} \\ \\ \\text{or} \\ \\ v_0 \\left( \\frac{0.6}{s_L} \\right)^{3/4} \\text{(slot)}"
+        }
+      ],
+      "assumptions": [
+        "The outlet lies at the ceiling and the jet clings to it from the start.",
+        "The ceiling is smooth; lamps and beams across the jet throw it off early."
+      ],
+      "limitations": [
+        "Take the constants of the jet along the ceiling, not of the free jet.",
+        "Other sources give factors that differ by up to a third. Use the result to compare outlets.",
+        "A jet that stays attached for about 60 % of the room was found enough to avoid cold draughts.",
+        "Real outlets differ: use the constants or the throw that the maker has measured."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Characteristics of diffuser air jets and airflow in the occupied regions of mechanically ventilated rooms: a literature review (CH-93-12-1)",
+          "license_status": "method_cited",
+          "publisher": "ASHRAE Transactions (Z. H. Li, J. S. Zhang, A. M. Zhivov and L. L. Christianson)",
+          "year": 1993,
+          "section": "Equations 1 to 18",
+          "url": "https://www.aivc.org/sites/default/files/airbase_6532.pdf",
+          "note": "Read for the decay, the path and the separation of jets that are warmer or colder than the room."
+        }
+      ],
+      "related": [
+        "mechanical/N-6003",
+        "mechanical/N-6005",
+        "mechanical/N-6104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-6004.yaml"
+      },
+      "name_zh": "贴附射流的贴附长度",
+      "keywords": [
+        "ceiling jet",
+        "wall jet separation",
+        "Coanda effect",
+        "attached jet length",
+        "cold air dumping",
+        "penetration length",
+        "贴附射流",
+        "贴附长度",
+        "贴附侧送",
+        "冷射流脱离",
+        "康达效应",
+        "separation of a cold jet from the ceiling",
+        "Coanda ceiling jet length",
+        "冷风贴附长度",
+        "贴附侧送射流脱离距离"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6004-attached-length",
+      "guidance": "Use this to see whether cold air stays at the ceiling long enough. Take the constants of the outlet along a ceiling from its maker. The jet should stay attached for about 60 % of the room.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6004-V1"
+    },
+    {
+      "id": "mechanical/N-6005",
+      "name": "Side wall outlets along the ceiling: number, throw and velocity in the occupied zone",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Velocity that side wall grilles near the ceiling cause at the far wall and in the occupied zone, their throw, the temperature difference that is left, and the least number of grilles for an allowed velocity.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "total_flow",
+          "description": "Supply air of the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "outlets",
+          "description": "Number of outlets.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "outlet_area",
+          "description": "Effective area of the outlet: its opening times the discharge coefficient (0.65 to 0.9).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_0",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_0"
+        },
+        {
+          "name": "wall_jet_constant",
+          "description": "Velocity constant of the jet along the ceiling, from the maker; 3 to 10 in the source.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "soft_min": 3.0,
+            "soft_max": 10.0,
+            "unit": "1",
+            "reason": "usual outlets"
+          },
+          "symbol_latex": "K_a"
+        },
+        {
+          "name": "room_length",
+          "description": "Distance from the outlets to the opposite wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "return_ratio",
+          "description": "Highest velocity in the occupied zone over that of the jet at the far wall: 0.3 for a narrow jet to 0.7 for jets as wide as the room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "jets side by side, safe side",
+            "unit": "1"
+          },
+          "symbol_latex": "k_r"
+        },
+        {
+          "name": "allowed_velocity",
+          "description": "Allowed velocity in the occupied zone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_a",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "default": {
+            "value": 0.25,
+            "reason": "usual limit when cooling",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_a"
+        },
+        {
+          "name": "end_velocity",
+          "description": "Velocity at the end of the throw.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_e",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "default": {
+            "value": 0.2,
+            "reason": "end velocity for wall jets in the source",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_e"
+        },
+        {
+          "name": "temperature_difference",
+          "description": "Room above supply air at the outlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_0",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t_0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "zone_velocity",
+          "description": "Highest velocity in the occupied zone.",
+          "unit": "m/s",
+          "symbol": "v_z",
+          "symbol_latex": "v_{z}"
+        },
+        {
+          "name": "outlet_velocity",
+          "description": "Velocity in the outlets.",
+          "unit": "m/s",
+          "symbol": "v_0",
+          "symbol_latex": "v_0"
+        },
+        {
+          "name": "wall_velocity",
+          "description": "Velocity that the jet would have at the far wall.",
+          "unit": "m/s",
+          "symbol": "v_L",
+          "symbol_latex": "v_{L}"
+        },
+        {
+          "name": "throw",
+          "description": "Distance at which the jet has the end velocity.",
+          "unit": "m",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "throw_share",
+          "description": "Throw over the length of the room.",
+          "unit": "1",
+          "symbol": "s_X",
+          "symbol_latex": "s_{X}"
+        },
+        {
+          "name": "least_number",
+          "description": "Least number of these outlets for the allowed velocity.",
+          "unit": "1",
+          "symbol": "n_m",
+          "symbol_latex": "n_{m}"
+        },
+        {
+          "name": "end_difference",
+          "description": "Temperature difference left in the jet at the far wall.",
+          "unit": "delta_degC",
+          "symbol": "Δt_L",
+          "symbol_latex": "\\Delta t_L"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v_0 = V/(3600·n·A_0)",
+          "latex": "v_0 = \\frac{V}{3600 \\, n A_0}"
+        },
+        {
+          "text": "v_L = K_a·v_0·√A_0/L",
+          "latex": "v_L = \\frac{K_a v_0 \\sqrt{A_0}}{L}"
+        },
+        {
+          "text": "v_z = k_r·v_L",
+          "latex": "v_z = k_r v_L"
+        },
+        {
+          "text": "X = K_a·v_0·√A_0/v_e, s_X = X/L",
+          "latex": "X = \\frac{K_a v_0 \\sqrt{A_0}}{v_e}, \\quad s_X = \\frac{X}{L}"
+        },
+        {
+          "text": "n_m = k_r·K_a·V/(3600·√A_0·L·v_a), rounded up",
+          "latex": "n_m = \\left\\lceil \\frac{k_r K_a V}{3600 \\sqrt{A_0} \\, L \\, v_a} \\right\\rceil"
+        },
+        {
+          "text": "Δt_L = Δt_0·v_L/v_0",
+          "latex": "\\Delta t_L = \\Delta t_0 \\frac{v_L}{v_0}"
+        }
+      ],
+      "assumptions": [
+        "The jets cling to the ceiling as far as the opposite wall: check with mechanical/N-6004.",
+        "The room is 2 to 4 times as long as high and the far wall is free.",
+        "The temperature in the jet falls like its velocity."
+      ],
+      "limitations": [
+        "A throw to 0.2 m/s equal to the length of the room gives about 0.15 m/s or less in the occupied zone.",
+        "In rooms higher than usual add the height above 1.8 m to the length.",
+        "Jets close together merge and slow down less.",
+        "Real outlets differ: use the constants or the throw that the maker has measured."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Flow element models, chapter 2.2 Boundary layer flow (Indoor Environmental Technology, paper 65)",
+          "license_status": "method_cited",
+          "publisher": "Aalborg University (P. Heiselberg and P. V. Nielsen)",
+          "year": 1996,
+          "section": "Equations 2.2.1 to 2.2.44",
+          "url": "https://www.aivc.org/sites/default/files/airbase_11197.pdf",
+          "note": "Read for wall jets, vertical jets, thermal plumes, cold air from walls and the flow in front of an exhaust opening."
+        },
+        {
+          "title": "Ventilation in commercial and residential buildings (Gul serie, no. 43)",
+          "license_status": "method_cited",
+          "publisher": "Aalborg University (P. V. Nielsen)",
+          "year": 1999,
+          "section": "Sections on air distribution, ventilation effectiveness and air exchange efficiency",
+          "url": "https://vbn.aau.dk/",
+          "note": "Read for the design of wall jets by their throw, the velocity in the occupied zone and the two indices."
+        }
+      ],
+      "related": [
+        "mechanical/N-6004",
+        "mechanical/N-6006",
+        "mechanical/N-6104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-6005.yaml"
+      },
+      "name_zh": "贴附侧送风口选型：数量、射程与工作区风速",
+      "keywords": [
+        "side wall grille",
+        "high side wall outlet",
+        "wall jet",
+        "occupied zone velocity",
+        "number of grilles",
+        "grille selection",
+        "侧送风口",
+        "贴附侧送风",
+        "侧送风口数量",
+        "回流区风速",
+        "工作区风速",
+        "side wall diffuser selection",
+        "velocity in the occupied zone from wall jets",
+        "侧送风口选型",
+        "回流区风速校核"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6005-side-wall-outlets",
+      "guidance": "Use this to choose the number of side wall grilles. Take the velocity constant along the ceiling from the maker. Then check with mechanical/N-6004 that the cold jet stays at the ceiling.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6005-V1"
+    },
+    {
+      "id": "mechanical/N-6006",
+      "name": "Ceiling diffusers: number, throw and velocity where the jet ends",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Velocity in ceiling diffusers, the velocity of their radial jets where they reach the occupied zone, the throw, the least number of diffusers for an allowed velocity, and a check of the air flow per floor area.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outlet",
+          "description": "Kind of outlet, for the check of the flow per floor area.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ceiling_diffuser",
+            "perforated_panel",
+            "slot_diffuser",
+            "grille"
+          ],
+          "default": {
+            "value": "ceiling_diffuser",
+            "reason": "most common"
+          }
+        },
+        {
+          "name": "total_flow",
+          "description": "Supply air of the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "outlets",
+          "description": "Number of diffusers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "outlet_area",
+          "description": "Effective area of the outlet: its opening times the discharge coefficient (0.65 to 0.9).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_0",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_0"
+        },
+        {
+          "name": "wall_jet_constant",
+          "description": "Velocity constant of the jet along the ceiling, from the maker; 1 to 2 for radial jets in the source.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "soft_min": 1.0,
+            "soft_max": 2.0,
+            "unit": "1",
+            "reason": "usual radial diffusers"
+          },
+          "symbol_latex": "K_{r}"
+        },
+        {
+          "name": "half_spacing",
+          "description": "Distance from a diffuser to the wall, or half the distance to the next one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "room_height",
+          "description": "Height of the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "zone_height",
+          "description": "Height of the occupied zone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 1.8,
+            "reason": "standing persons",
+            "unit": "m"
+          },
+          "symbol_latex": "h_{z}"
+        },
+        {
+          "name": "allowed_velocity",
+          "description": "Allowed velocity of the jet where it reaches the occupied zone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_a",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "default": {
+            "value": 0.25,
+            "reason": "usual end velocity",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_a"
+        },
+        {
+          "name": "floor_area",
+          "description": "Floor area of the room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_f",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "zone_velocity",
+          "description": "Velocity of the jet where it reaches the occupied zone.",
+          "unit": "m/s",
+          "symbol": "v_z",
+          "symbol_latex": "v_{z}"
+        },
+        {
+          "name": "outlet_velocity",
+          "description": "Velocity in the effective area.",
+          "unit": "m/s",
+          "symbol": "v_0",
+          "symbol_latex": "v_0"
+        },
+        {
+          "name": "path",
+          "description": "Way of the jet along the ceiling and down to the zone.",
+          "unit": "m",
+          "symbol": "x_z",
+          "symbol_latex": "x_{z}"
+        },
+        {
+          "name": "throw",
+          "description": "Distance at which the jet has the allowed velocity.",
+          "unit": "m",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "least_number",
+          "description": "Least number of these diffusers for the allowed velocity.",
+          "unit": "1",
+          "symbol": "n_m",
+          "symbol_latex": "n_{m}"
+        },
+        {
+          "name": "specific_flow",
+          "description": "Supply air per floor area.",
+          "unit": "L/(s*m**2)",
+          "symbol": "q_f",
+          "symbol_latex": "q_f"
+        },
+        {
+          "name": "air_changes",
+          "description": "Air changes per hour.",
+          "unit": "1/h",
+          "symbol": "N",
+          "symbol_latex": "N"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v_0 = V/(3600·n·A_0)",
+          "latex": "v_0 = \\frac{V}{3600 \\, n A_0}"
+        },
+        {
+          "text": "x_z = l + H − h_z",
+          "latex": "x_z = l + H - h_z"
+        },
+        {
+          "text": "v_z = K_r·v_0·√A_0/x_z",
+          "latex": "v_z = \\frac{K_r v_0 \\sqrt{A_0}}{x_z}"
+        },
+        {
+          "text": "X = K_r·v_0·√A_0/v_a",
+          "latex": "X = \\frac{K_r v_0 \\sqrt{A_0}}{v_a}"
+        },
+        {
+          "text": "n_m = K_r·V/(3600·√A_0·x_z·v_a), rounded up",
+          "latex": "n_m = \\left\\lceil \\frac{K_r V}{3600 \\sqrt{A_0} \\, x_z v_a} \\right\\rceil"
+        },
+        {
+          "text": "q_f = V/(3.6·A_f)",
+          "latex": "q_f = \\frac{V}{3.6 \\, A_f}"
+        },
+        {
+          "text": "N = V/(A_f·H)",
+          "latex": "N = \\frac{V}{A_f H}"
+        }
+      ],
+      "assumptions": [
+        "The jets spread all round along the ceiling and turn down where they meet the wall or the next jet.",
+        "The least number keeps the distance to the wall as given; with more diffusers they stand closer."
+      ],
+      "limitations": [
+        "The jet can leave the ceiling early when the air is very cold or slow: check with mechanical/N-6004.",
+        "The lecture gives these flows in L/(s·m²): grilles 3 to 6, slot diffusers 4 to 20, perforated panels 4.5 to 15, ceiling diffusers 4.5 to 25.",
+        "Real outlets differ: use the constants or the throw that the maker has measured."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 39: space air distribution",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (IIT Kharagpur)",
+          "section": "Equations 39.1 to 39.13, table 39.3, questions 10 to 12",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2039.pdf",
+          "note": "Read for round and slot jets, throw, outlets and the air diffusion performance index. Its factor for the effective draft temperature carries a slip of units (per minute for per second) and is not used."
+        },
+        {
+          "title": "Flow element models, chapter 2.2 Boundary layer flow (Indoor Environmental Technology, paper 65)",
+          "license_status": "method_cited",
+          "publisher": "Aalborg University (P. Heiselberg and P. V. Nielsen)",
+          "year": 1996,
+          "section": "Equations 2.2.1 to 2.2.44",
+          "url": "https://www.aivc.org/sites/default/files/airbase_11197.pdf",
+          "note": "Read for wall jets, vertical jets, thermal plumes, cold air from walls and the flow in front of an exhaust opening."
+        },
+        {
+          "title": "Ventilation in commercial and residential buildings (Gul serie, no. 43)",
+          "license_status": "method_cited",
+          "publisher": "Aalborg University (P. V. Nielsen)",
+          "year": 1999,
+          "section": "Sections on air distribution, ventilation effectiveness and air exchange efficiency",
+          "url": "https://vbn.aau.dk/",
+          "note": "Read for the design of wall jets by their throw, the velocity in the occupied zone and the two indices."
+        }
+      ],
+      "related": [
+        "mechanical/N-6004",
+        "mechanical/N-6005",
+        "mechanical/N-6104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-6006.yaml"
+      },
+      "name_zh": "散流器选型：数量、射程与末端风速",
+      "keywords": [
+        "ceiling diffuser",
+        "square diffuser",
+        "radial jet",
+        "diffuser throw",
+        "diffuser selection",
+        "air flow per floor area",
+        "number of diffusers",
+        "散流器",
+        "散流器选型",
+        "散流器射程",
+        "平送散流器",
+        "单位面积送风量",
+        "square ceiling diffuser selection",
+        "diffuser velocity at head height",
+        "方形散流器选型",
+        "散流器数量计算"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6006-ceiling-diffusers",
+      "guidance": "Use this to choose the number of ceiling diffusers. The jet goes along the ceiling and then down to the head height; its velocity there must be low enough.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6006-V1"
+    },
+    {
+      "id": "mechanical/N-6009",
+      "name": "Vertical jet of warm or cold air: velocity, temperature and reach",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Velocity and temperature on the axis of an air jet blown straight down or up that is warmer or colder than the room, and how far it gets when buoyancy works against it, for example warm air from the ceiling of a high hall.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "direction",
+          "description": "Direction of the jet.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "down",
+            "up"
+          ],
+          "default": {
+            "value": "down",
+            "reason": "outlet in the ceiling"
+          }
+        },
+        {
+          "name": "flow",
+          "description": "Air flow of one outlet; or give its velocity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "supply_velocity",
+          "description": "Air velocity in the effective area of the outlet, instead of the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_s",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "soft_max": 15.0,
+            "unit": "m/s",
+            "reason": "faster outlets are noisy"
+          },
+          "symbol_latex": "v_{s}"
+        },
+        {
+          "name": "outlet_area",
+          "description": "Effective area of a compact outlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_0",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_0"
+        },
+        {
+          "name": "slot_width",
+          "description": "Effective width of a long slot with its velocity, instead of the area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "velocity_constant",
+          "description": "Velocity constant of the outlet from its maker. Typical for free jets: compact 5.7, slot 2.2, radial 1.1; about 1.4 times as much along a ceiling.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_1"
+        },
+        {
+          "name": "temperature_constant",
+          "description": "Temperature constant of the outlet from its maker. The review has 3.4 for a compact jet with a velocity constant of 5.3 and 1.7 for a slot with 1.8.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_2"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature of the supply air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "room_temperature",
+          "description": "Temperature of the air in the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "distance",
+          "description": "Distance from the outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "velocity",
+          "description": "Velocity on the axis; 0 beyond the reach of the jet.",
+          "unit": "m/s",
+          "symbol": "v_y",
+          "symbol_latex": "v_{y}"
+        },
+        {
+          "name": "jet_temperature",
+          "description": "Temperature on the axis.",
+          "unit": "degC",
+          "symbol": "t_y",
+          "symbol_latex": "t_{y}"
+        },
+        {
+          "name": "archimedes",
+          "description": "Archimedes number of the outlet.",
+          "unit": "1",
+          "symbol": "Ar_0",
+          "symbol_latex": "Ar_0"
+        },
+        {
+          "name": "outlet_velocity",
+          "description": "Velocity in the outlet.",
+          "unit": "m/s",
+          "symbol": "v_0",
+          "symbol_latex": "v_0"
+        },
+        {
+          "name": "buoyancy_factor",
+          "description": "Velocity over that of a jet at room temperature.",
+          "unit": "1",
+          "symbol": "K_n",
+          "symbol_latex": "K_{n}"
+        },
+        {
+          "name": "reach",
+          "description": "Greatest distance that the jet gets against buoyancy.",
+          "unit": "m",
+          "symbol": "y_m",
+          "symbol_latex": "y_{m}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v_0 = v_s, or V/(3600·A_0); a = √A_0, or b for a slot",
+          "latex": "v_0 = v_s \\ \\text{or} \\ \\frac{V}{3600 A_0}, \\quad a = \\sqrt{A_0} \\ \\text{or} \\ b"
+        },
+        {
+          "text": "Ar_0 = g·|t_s − t_r|·a/((t_r + 273.15)·v_0²)",
+          "latex": "Ar_0 = \\frac{g \\, |t_s - t_r| \\, a}{(t_r + 273.15) \\, v_0^2}"
+        },
+        {
+          "text": "compact: K_n = [1 ± 2.5·(K_2/K_1²)·Ar_0·(y/√A_0)²]^(1/3)",
+          "latex": "\\text{compact:} \\ K_n = \\left[ 1 \\pm 2.5 \\, \\frac{K_2}{K_1^2} \\, Ar_0 \\left( \\frac{y}{\\sqrt{A_0}} \\right)^2 \\right]^{1/3}"
+        },
+        {
+          "text": "slot: K_n = [1 ± 1.8·(K_2/K_1²)·Ar_0·(y/b)^(3/2)]^(1/3)",
+          "latex": "\\text{slot:} \\ K_n = \\left[ 1 \\pm 1.8 \\, \\frac{K_2}{K_1^2} \\, Ar_0 \\left( \\frac{y}{b} \\right)^{3/2} \\right]^{1/3}"
+        },
+        {
+          "text": "v_y = v_0·K_1·K_n·√A_0/y, for a slot v_0·K_1·K_n·√(b/y)",
+          "latex": "v_y = \\frac{v_0 K_1 K_n \\sqrt{A_0}}{y} \\ \\ \\text{or} \\ \\ v_0 K_1 K_n \\sqrt{\\frac{b}{y}}"
+        },
+        {
+          "text": "t_y = t_r + (t_s − t_r)·K_2·√A_0/(K_n·y), for a slot with √(b/y), not beyond t_s",
+          "latex": "t_y = t_r + (t_s - t_r) \\frac{K_2 \\sqrt{A_0}}{K_n \\, y} \\ \\ \\text{or} \\ \\ t_r + (t_s - t_r) \\frac{K_2}{K_n} \\sqrt{\\frac{b}{y}}"
+        },
+        {
+          "text": "y_m = distance at which K_n = 0, with the minus sign",
+          "latex": "y_m = y(K_n = 0)"
+        }
+      ],
+      "assumptions": [
+        "Plus holds when buoyancy helps (cold air down, warm air up), minus when it works against the jet.",
+        "The jet spreads freely in a room of one temperature."
+      ],
+      "limitations": [
+        "Near its turning point the jet is wide and unsteady: aim for a reach well beyond the occupied zone.",
+        "Warm air under the roof lowers the buoyancy and lets a warm jet get further.",
+        "Real outlets differ: use the constants or the throw that the maker has measured."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Characteristics of diffuser air jets and airflow in the occupied regions of mechanically ventilated rooms: a literature review (CH-93-12-1)",
+          "license_status": "method_cited",
+          "publisher": "ASHRAE Transactions (Z. H. Li, J. S. Zhang, A. M. Zhivov and L. L. Christianson)",
+          "year": 1993,
+          "section": "Equations 1 to 18",
+          "url": "https://www.aivc.org/sites/default/files/airbase_6532.pdf",
+          "note": "Read for the decay, the path and the separation of jets that are warmer or colder than the room."
+        },
+        {
+          "title": "Flow element models, chapter 2.2 Boundary layer flow (Indoor Environmental Technology, paper 65)",
+          "license_status": "method_cited",
+          "publisher": "Aalborg University (P. Heiselberg and P. V. Nielsen)",
+          "year": 1996,
+          "section": "Equations 2.2.1 to 2.2.44",
+          "url": "https://www.aivc.org/sites/default/files/airbase_11197.pdf",
+          "note": "Read for wall jets, vertical jets, thermal plumes, cold air from walls and the flow in front of an exhaust opening."
+        }
+      ],
+      "related": [
+        "mechanical/N-6003",
+        "mechanical/N-6001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-6009.yaml"
+      },
+      "name_zh": "垂直非等温射流的速度与穿透深度",
+      "keywords": [
+        "vertical air jet",
+        "warm air downwards",
+        "heating from the ceiling",
+        "jet penetration depth",
+        "buoyant jet",
+        "high hall heating",
+        "垂直射流",
+        "热风下送",
+        "射流穿透深度",
+        "高大空间送热风",
+        "非等温垂直射流",
+        "downward warm air jet penetration",
+        "vertical buoyant jet",
+        "垂直下送热风",
+        "热射流穿透深度"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6009-vertical-jet",
+      "guidance": "Use this for warm air blown down in a high hall, or cold air blown up from the floor. The reach must go well past the height of people.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6009-V1"
+    },
+    {
+      "id": "mechanical/N-6101",
+      "name": "Effective draft temperature at a point in a room",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective draft temperature from the air temperature and velocity at a point and the mean temperature of the room, whether the point is comfortable, and the highest velocity that would still be so.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "local_temperature",
+          "description": "Air temperature at the point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_x",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{x}"
+        },
+        {
+          "name": "room_temperature",
+          "description": "Mean air temperature of the occupied zone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_c",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "velocity",
+          "description": "Air velocity at the point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_x",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_{x}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "draft_temperature",
+          "description": "Effective draft temperature.",
+          "unit": "delta_degC",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "comfortable",
+          "description": "1 when the point is comfortable, otherwise 0.",
+          "unit": "1",
+          "symbol": "c_x",
+          "symbol_latex": "c_x"
+        },
+        {
+          "name": "velocity_part",
+          "description": "Part of the draft temperature that comes from the velocity.",
+          "unit": "delta_degC",
+          "symbol": "θ_v",
+          "symbol_latex": "\\theta_v"
+        },
+        {
+          "name": "highest_velocity",
+          "description": "Highest velocity that is comfortable at this temperature.",
+          "unit": "m/s",
+          "symbol": "v_m",
+          "symbol_latex": "v_m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "θ_v = −8.0·(v_x − 0.15), v in m/s",
+          "latex": "\\theta_v = -8.0 \\, (v_x - 0.15)"
+        },
+        {
+          "text": "θ = (t_x − t_c) + θ_v",
+          "latex": "\\theta = (t_x - t_c) + \\theta_v"
+        },
+        {
+          "text": "c_x = 1 if −1.7 ≤ θ ≤ 1.1 K and v_x < 0.35 m/s, otherwise 0",
+          "latex": "c_x = 1 \\ \\text{if} \\ -1.7 \\le \\theta \\le 1.1 \\ \\text{K and} \\ v_x < 0.35 \\ \\text{m/s}"
+        },
+        {
+          "text": "v_m = 0.15 + (t_x − t_c + 1.7)/8.0, not above 0.35 m/s",
+          "latex": "v_m = 0.15 + \\frac{t_x - t_c + 1.7}{8.0} \\le 0.35 \\ \\text{m/s}"
+        }
+      ],
+      "assumptions": [
+        "Sitting persons with light work in an office.",
+        "A velocity of 0.15 m/s at the mean temperature of the room counts as neutral."
+      ],
+      "limitations": [
+        "For cooling. Radiation, clothing and turbulence are not included: see mechanical/N-1101 and mechanical/N-1106.",
+        "Lecture 39 of NPTEL prints the factor 0.1276 for m/s. That is the factor per minute; with it the velocity would hardly count.",
+        "The mean temperature should itself be comfortable: the index judges only differences."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Numerical simulation of the performance of building ventilation systems",
+          "license_status": "public_domain",
+          "publisher": "US National Institute of Standards and Technology (J. B. Fang and R. A. Grot)",
+          "section": "Equation 6",
+          "url": "https://www.aivc.org/sites/default/files/airbase_3440.pdf",
+          "note": "Read for the effective draft temperature in SI units and the limits of the air diffusion performance index."
+        },
+        {
+          "title": "NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 39: space air distribution",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (IIT Kharagpur)",
+          "section": "Equations 39.1 to 39.13, table 39.3, questions 10 to 12",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2039.pdf",
+          "note": "Read for round and slot jets, throw, outlets and the air diffusion performance index. Its factor for the effective draft temperature carries a slip of units (per minute for per second) and is not used."
+        }
+      ],
+      "related": [
+        "mechanical/N-6102",
+        "mechanical/N-1101",
+        "mechanical/N-1106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-6101.yaml"
+      },
+      "name_zh": "有效吹风温度（EDT）",
+      "keywords": [
+        "effective draft temperature",
+        "EDT",
+        "draught",
+        "air diffusion",
+        "cold draft check",
+        "ADPI",
+        "有效吹风温度",
+        "有效温度差",
+        "吹风感",
+        "冷风感",
+        "EDT",
+        "draft temperature of a point",
+        "EDT comfort check",
+        "吹风感温度",
+        "有效温度差 EDT"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6101-effective-draft-temperature",
+      "guidance": "Use this for one point: is it too cool, too warm or draughty? For a whole room with many points use mechanical/N-6102. For the share of persons bothered by draught use mechanical/N-1106.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6101-V1"
+    },
+    {
+      "id": "mechanical/N-6102",
+      "name": "Air diffusion performance index (ADPI) from measured points",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Share of the points in the occupied zone whose effective draft temperature and velocity are comfortable, from measured or simulated temperatures and velocities, with the points that are too cool, too warm or too fast.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "points",
+          "description": "Points in the occupied zone, spread evenly.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "temperature",
+              "description": "Air temperature.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_x",
+              "unit": "degC",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 50.0,
+                "unit": "degC"
+              },
+              "symbol_latex": "t_{x}"
+            },
+            {
+              "name": "velocity",
+              "description": "Air velocity.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "v_x",
+              "unit": "m/s",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 5.0,
+                "unit": "m/s"
+              },
+              "symbol_latex": "v_{x}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 500
+        },
+        {
+          "name": "room_temperature",
+          "description": "Mean temperature of the zone; the mean of the points if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "index",
+          "description": "Air diffusion performance index.",
+          "unit": "percent",
+          "symbol": "ADPI",
+          "symbol_latex": "ADPI"
+        },
+        {
+          "name": "comfortable_points",
+          "description": "Points that are comfortable.",
+          "unit": "1",
+          "symbol": "N_c",
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "total_points",
+          "description": "All points.",
+          "unit": "1",
+          "symbol": "N_t",
+          "symbol_latex": "N_t"
+        },
+        {
+          "name": "mean_temperature",
+          "description": "Mean temperature of the points.",
+          "unit": "degC",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "mean_velocity",
+          "description": "Mean velocity of the points.",
+          "unit": "m/s",
+          "symbol": "v_m",
+          "symbol_latex": "v_m"
+        },
+        {
+          "name": "cool_points",
+          "description": "Points below −1.7 K.",
+          "unit": "1",
+          "symbol": "N_l",
+          "symbol_latex": "N_l"
+        },
+        {
+          "name": "warm_points",
+          "description": "Points above 1.1 K.",
+          "unit": "1",
+          "symbol": "N_h",
+          "symbol_latex": "N_{h}"
+        },
+        {
+          "name": "fast_points",
+          "description": "Points with 0.35 m/s or more.",
+          "unit": "1",
+          "symbol": "N_v",
+          "symbol_latex": "N_{v}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "θ_i = (t_x − t_c) − 8.0·(v_x − 0.15), t_c = t_r or t_m",
+          "latex": "\\theta_i = (t_x - t_c) - 8.0 \\, (v_x - 0.15), \\quad t_c = t_r \\ \\text{or} \\ t_m"
+        },
+        {
+          "text": "comfortable: −1.7 ≤ θ_i ≤ 1.1 K and v_x < 0.35 m/s",
+          "latex": "-1.7 \\le \\theta_i \\le 1.1 \\ \\text{K and} \\ v_x < 0.35 \\ \\text{m/s}"
+        },
+        {
+          "text": "ADPI = 100·N_c/N_t",
+          "latex": "ADPI = 100 \\, \\frac{N_c}{N_t}"
+        },
+        {
+          "text": "t_m = Σ t_x/N_t, v_m = Σ v_x/N_t",
+          "latex": "t_m = \\frac{\\sum t_x}{N_t}, \\quad v_m = \\frac{\\sum v_x}{N_t}"
+        }
+      ],
+      "assumptions": [
+        "The points are spread evenly over the occupied zone, so that each stands for the same part of it.",
+        "Sitting persons with light work."
+      ],
+      "limitations": [
+        "Good outlets reach 80 % or more when cooling. A point can count as too cool and too fast at once.",
+        "Lecture 39 of NPTEL uses another factor for the velocity, which comes from a slip of units, so its example gives another share.",
+        "A few points say little: tests used more than 200."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Numerical simulation of the performance of building ventilation systems",
+          "license_status": "public_domain",
+          "publisher": "US National Institute of Standards and Technology (J. B. Fang and R. A. Grot)",
+          "section": "Equation 6",
+          "url": "https://www.aivc.org/sites/default/files/airbase_3440.pdf",
+          "note": "Read for the effective draft temperature in SI units and the limits of the air diffusion performance index."
+        },
+        {
+          "title": "NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 39: space air distribution",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (IIT Kharagpur)",
+          "section": "Equations 39.1 to 39.13, table 39.3, questions 10 to 12",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2039.pdf",
+          "note": "Read for round and slot jets, throw, outlets and the air diffusion performance index. Its factor for the effective draft temperature carries a slip of units (per minute for per second) and is not used."
+        }
+      ],
+      "related": [
+        "mechanical/N-6101",
+        "mechanical/N-6005",
+        "mechanical/N-6006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-6102.yaml"
+      },
+      "name_zh": "空气分布特性指标（ADPI）",
+      "keywords": [
+        "air diffusion performance index",
+        "ADPI",
+        "air distribution test",
+        "draught survey",
+        "room air measurement",
+        "effective draft temperature",
+        "空气分布特性指标",
+        "ADPI",
+        "气流组织测试",
+        "气流组织评价",
+        "不均匀系数",
+        "ADPI from measurements",
+        "room air distribution test",
+        "气流组织 ADPI 计算",
+        "空气扩散性能指标"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6102-air-diffusion-index",
+      "guidance": "Use this after measuring or simulating temperature and velocity at many points in the occupied zone. 80 % or more is good.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6102-V1"
+    },
+    {
+      "id": "mechanical/N-6103",
+      "name": "Ventilation effectiveness and air exchange efficiency of a room",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How well the air reaches people and carries off heat and pollutants: effectiveness from the concentrations or the temperatures in supply, exhaust and occupied zone, and the air exchange efficiency from the mean age of the air.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "supply_level",
+          "description": "Concentration in the supply air, in any unit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "c_0"
+        },
+        {
+          "name": "exhaust_level",
+          "description": "Concentration in the exhaust air, in the same unit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_R",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "c_{R}"
+        },
+        {
+          "name": "zone_level",
+          "description": "Mean concentration in the occupied zone or at a person, in the same unit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "c_{z}"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature of the supply air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "exhaust_temperature",
+          "description": "Temperature of the exhaust air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_e",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "zone_temperature",
+          "description": "Mean temperature of the occupied zone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_z",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{z}"
+        },
+        {
+          "name": "volume",
+          "description": "Volume of the room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_r",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "flow",
+          "description": "Supply air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "mean_age",
+          "description": "Mean age of the air in the room, from a tracer gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_m",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "\\tau_{m}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pollutant_effectiveness",
+          "description": "Effectiveness for the pollutant.",
+          "unit": "1",
+          "symbol": "ε_c",
+          "symbol_latex": "\\varepsilon_c"
+        },
+        {
+          "name": "temperature_effectiveness",
+          "description": "Effectiveness for heat.",
+          "unit": "1",
+          "symbol": "ε_t",
+          "symbol_latex": "\\varepsilon_t"
+        },
+        {
+          "name": "exchange_efficiency",
+          "description": "Air exchange efficiency.",
+          "unit": "1",
+          "symbol": "ε_a",
+          "symbol_latex": "\\varepsilon_a"
+        },
+        {
+          "name": "time_constant",
+          "description": "Shortest time in which the air could be changed.",
+          "unit": "min",
+          "symbol": "τ_n",
+          "symbol_latex": "\\tau_{n}"
+        },
+        {
+          "name": "air_changes",
+          "description": "Air changes per hour.",
+          "unit": "1/h",
+          "symbol": "N",
+          "symbol_latex": "N"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ε_c = (c_R − c_0)/(c_z − c_0)",
+          "latex": "\\varepsilon_c = \\frac{c_R - c_0}{c_z - c_0}"
+        },
+        {
+          "text": "ε_t = (t_e − t_s)/(t_z − t_s)",
+          "latex": "\\varepsilon_t = \\frac{t_e - t_s}{t_z - t_s}"
+        },
+        {
+          "text": "τ_n = 60·V_r/V, N = V/V_r",
+          "latex": "\\tau_n = \\frac{60 \\, V_r}{V}, \\quad N = \\frac{V}{V_r}"
+        },
+        {
+          "text": "ε_a = τ_n/(2·τ_m)",
+          "latex": "\\varepsilon_a = \\frac{\\tau_n}{2 \\tau_m}"
+        }
+      ],
+      "assumptions": [
+        "Steady state.",
+        "Full mixing gives 1 for both effectivenesses and 0.5 for the air exchange efficiency; piston flow gives an efficiency of 1."
+      ],
+      "limitations": [
+        "Below 1 the air short-circuits from supply to exhaust; displacement ventilation gives more than 1.",
+        "The effectiveness holds for this source and place of measurement only.",
+        "The mean age is that of the whole room, not of the exhaust air."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Ventilation in commercial and residential buildings (Gul serie, no. 43)",
+          "license_status": "method_cited",
+          "publisher": "Aalborg University (P. V. Nielsen)",
+          "year": 1999,
+          "section": "Sections on air distribution, ventilation effectiveness and air exchange efficiency",
+          "url": "https://vbn.aau.dk/",
+          "note": "Read for the design of wall jets by their throw, the velocity in the occupied zone and the two indices."
+        },
+        {
+          "title": "NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 39: space air distribution",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (IIT Kharagpur)",
+          "section": "Equations 39.1 to 39.13, table 39.3, questions 10 to 12",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2039.pdf",
+          "note": "Read for round and slot jets, throw, outlets and the air diffusion performance index. Its factor for the effective draft temperature carries a slip of units (per minute for per second) and is not used."
+        }
+      ],
+      "related": [
+        "mechanical/N-6107",
+        "mechanical/N-3201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-6103.yaml"
+      },
+      "name_zh": "通风效率、温度效率与换气效率",
+      "keywords": [
+        "ventilation effectiveness",
+        "contaminant removal effectiveness",
+        "air exchange efficiency",
+        "mean age of air",
+        "temperature effectiveness",
+        "spatial diffusion coefficient",
+        "通风效率",
+        "换气效率",
+        "空气龄",
+        "温度效率",
+        "排污效率",
+        "能量利用系数",
+        "mean age of air efficiency",
+        "空气龄与换气效率",
+        "排污效率计算"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6103-ventilation-effectiveness",
+      "guidance": "Use this to judge how well the air of a room is used. Give concentrations, temperatures or the age of the air; each group gives its own index.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6103-V1"
+    },
+    {
+      "id": "mechanical/N-6104",
+      "name": "Supply air temperature difference and air flow of an air conditioned room (GB 50736)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Supply air for the sensible cooling load of a room with outlets above, with the temperature difference that clause 7.4.10 of GB 50736 recommends for comfort or for a process, and the air changes that follow.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "purpose",
+          "description": "Purpose: comfort, or a process with the allowed swing of the room temperature (above ±1 °C, ±1, ±0.5, or ±0.1 to 0.2 °C).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "comfort",
+            "process_above_1",
+            "process_1",
+            "process_0_5",
+            "process_0_2"
+          ],
+          "default": {
+            "value": "comfort",
+            "reason": "rooms for people"
+          }
+        },
+        {
+          "name": "sensible_load",
+          "description": "Sensible cooling load of the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_s",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_s"
+        },
+        {
+          "name": "room_temperature",
+          "description": "Temperature of the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "outlet_height",
+          "description": "Height of the outlets above the floor, for comfort.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_0"
+        },
+        {
+          "name": "temperature_difference",
+          "description": "Room above supply air; the largest recommended value if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_g",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 30.0,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t_g"
+        },
+        {
+          "name": "volume",
+          "description": "Volume of the room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_r",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at 20 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flow",
+          "description": "Supply air.",
+          "unit": "m**3/h",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature of the supply air.",
+          "unit": "degC",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "difference",
+          "description": "Temperature difference used.",
+          "unit": "delta_degC",
+          "symbol": "Δt_s",
+          "symbol_latex": "\\Delta t_s"
+        },
+        {
+          "name": "least_difference",
+          "description": "Lower end of the recommended range.",
+          "unit": "delta_degC",
+          "symbol": "Δt_min",
+          "symbol_latex": "\\Delta t_{min}"
+        },
+        {
+          "name": "largest_difference",
+          "description": "Upper end of the recommended range.",
+          "unit": "delta_degC",
+          "symbol": "Δt_max",
+          "symbol_latex": "\\Delta t_{max}"
+        },
+        {
+          "name": "air_changes",
+          "description": "Air changes per hour.",
+          "unit": "1/h",
+          "symbol": "N",
+          "symbol_latex": "N"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Δt_min and Δt_max from clause 7.4.10",
+          "latex": "\\Delta t_{min}, \\ \\Delta t_{max} \\ \\text{(clause 7.4.10)}"
+        },
+        {
+          "text": "Δt_s = Δt_g, or Δt_max",
+          "latex": "\\Delta t_s = \\Delta t_g \\ \\text{or} \\ \\Delta t_{max}"
+        },
+        {
+          "text": "V = 3600·Q_s/(ρ·c_p·Δt_s), c_p = 1.01 kJ/(kg·K)",
+          "latex": "V = \\frac{3600 \\, Q_s}{\\rho c_p \\Delta t_s}, \\quad c_p = 1.01 \\ \\text{kJ/(kg·K)}"
+        },
+        {
+          "text": "t_s = t_n − Δt_s",
+          "latex": "t_s = t_n - \\Delta t_s"
+        },
+        {
+          "text": "N = V/V_r",
+          "latex": "N = \\frac{V}{V_r}"
+        }
+      ],
+      "assumptions": [
+        "Cooling with outlets above the occupied zone and mixed air.",
+        "The air also has to carry the moisture: see mechanical/N-5001 for the full state of the supply air."
+      ],
+      "limitations": [
+        "For comfort: 5 to 10 °C up to a height of 5 m, 10 to 15 °C above. For a process: up to 15 °C, 6 to 9 °C, 3 to 6 °C and 2 to 3 °C.",
+        "Displacement and underfloor supply need smaller differences: see mechanical/N-6107 and mechanical/N-6108.",
+        "Supply air below the dew point of the room makes the outlets drip."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings (民用建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2012,
+          "section": "Clauses 6.6.1, 6.6.3, 7.4.7, 7.4.8, 7.4.10 and 7.4.13, with their explanations",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/908efaf8.html",
+          "note": "Read for the speeds in ducts and at return grilles, the supply temperature difference and the rules of displacement and underfloor supply. The tables were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-5001",
+        "mechanical/N-6004",
+        "mechanical/N-6005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-6104.yaml"
+      },
+      "name_zh": "送风温差与送风量（GB 50736）",
+      "keywords": [
+        "supply air temperature difference",
+        "supply air flow",
+        "sensible cooling load",
+        "air changes",
+        "comfort air conditioning",
+        "process air conditioning",
+        "送风温差",
+        "送风量",
+        "换气次数",
+        "舒适性空调",
+        "工艺性空调",
+        "室温允许波动范围",
+        "recommended supply air temperature difference",
+        "air flow from sensible load",
+        "送风温差取值",
+        "舒适性空调送风温差"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6104-supply-temperature-difference",
+      "guidance": "Use this for the first estimate of the supply air of a room in China. Leave out the difference to use the largest recommended one. The full state of the supply air comes from mechanical/N-5001.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6104-V1"
+    },
+    {
+      "id": "mechanical/N-6105",
+      "name": "Return grille: size and air velocity in front of it (GB 50736)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Area of a return grille for the suction velocity of clause 7.4.13 of GB 50736, the velocity of a given grille, and how fast the air is at a distance in front of the opening.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "place",
+          "description": "Place of the grille: above the occupied zone, low and away from people, low and near people, or in a door or wall towards a corridor.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "upper",
+            "low_away",
+            "low_near",
+            "door"
+          ],
+          "default": {
+            "value": "upper",
+            "reason": "return at the ceiling"
+          }
+        },
+        {
+          "name": "flow",
+          "description": "Return air of the grille.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "grille_area",
+          "description": "Face area of the grille; the needed area if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "distance",
+          "description": "Distance in front of the grille.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "x"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "needed_area",
+          "description": "Least face area for the recommended velocity.",
+          "unit": "m**2",
+          "symbol": "A_n",
+          "symbol_latex": "A_n"
+        },
+        {
+          "name": "limit",
+          "description": "Highest velocity recommended for this place.",
+          "unit": "m/s",
+          "symbol": "v_max",
+          "symbol_latex": "v_{max}"
+        },
+        {
+          "name": "face_velocity",
+          "description": "Velocity in the face of the grille.",
+          "unit": "m/s",
+          "symbol": "v_g",
+          "symbol_latex": "v_{g}"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity at the distance in front.",
+          "unit": "m/s",
+          "symbol": "v_x",
+          "symbol_latex": "v_{x}"
+        },
+        {
+          "name": "calm_distance",
+          "description": "Distance beyond which the air is slower than 0.25 m/s.",
+          "unit": "m",
+          "symbol": "x_c",
+          "symbol_latex": "x_{c}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v_max from clause 7.4.13",
+          "latex": "v_{max} \\ \\text{(clause 7.4.13)}"
+        },
+        {
+          "text": "A_n = V/(3600·v_max)",
+          "latex": "A_n = \\frac{V}{3600 \\, v_{max}}"
+        },
+        {
+          "text": "v_g = V/(3600·A_g)",
+          "latex": "v_g = \\frac{V}{3600 \\, A_g}"
+        },
+        {
+          "text": "v_x = V/(3600·(A_g + 2·π·x²))",
+          "latex": "v_x = \\frac{V}{3600 \\, (A_g + 2 \\pi x^2)}"
+        },
+        {
+          "text": "x_c = √((V/(3600·0.25) − A_g)/(2·π))",
+          "latex": "x_c = \\sqrt{\\frac{V / (3600 \\cdot 0.25) - A_g}{2 \\pi}}"
+        }
+      ],
+      "assumptions": [
+        "The opening lies in a flat wall and draws air from the half space in front of it.",
+        "The air has one temperature. When the grille area is left out, the needed area is used."
+      ],
+      "limitations": [
+        "Highest velocities: 4.0 m/s above, 3.0 m/s low and away from people, 1.5 m/s low and near people and in doors.",
+        "The velocity counts for the whole face. Blades take part of it: mind the pressure loss and noise of the maker.",
+        "A return grille has little effect on the air movement in the room, which the supply outlets rule."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings (民用建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2012,
+          "section": "Clauses 6.6.1, 6.6.3, 7.4.7, 7.4.8, 7.4.10 and 7.4.13, with their explanations",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/908efaf8.html",
+          "note": "Read for the speeds in ducts and at return grilles, the supply temperature difference and the rules of displacement and underfloor supply. The tables were read from the pictures on that page."
+        },
+        {
+          "title": "Flow element models, chapter 2.2 Boundary layer flow (Indoor Environmental Technology, paper 65)",
+          "license_status": "method_cited",
+          "publisher": "Aalborg University (P. Heiselberg and P. V. Nielsen)",
+          "year": 1996,
+          "section": "Equations 2.2.1 to 2.2.44",
+          "url": "https://www.aivc.org/sites/default/files/airbase_11197.pdf",
+          "note": "Read for wall jets, vertical jets, thermal plumes, cold air from walls and the flow in front of an exhaust opening."
+        }
+      ],
+      "related": [
+        "mechanical/N-6005",
+        "mechanical/N-6201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-6105.yaml"
+      },
+      "name_zh": "回风口尺寸与吸风速度（GB 50736）",
+      "keywords": [
+        "return air grille",
+        "suction velocity",
+        "return inlet",
+        "exhaust opening",
+        "velocity in front of an opening",
+        "grille area",
+        "回风口",
+        "吸风速度",
+        "回风口面积",
+        "回风口风速",
+        "排风口吸入速度",
+        "return grille sizing",
+        "suction velocity at a grille",
+        "回风口面积计算",
+        "回风口吸风速度校核"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6105-return-grille",
+      "guidance": "Use this to size a return grille, or to check one. The velocity in front falls so fast that a return grille hardly moves the air of the room.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6105-V1"
+    },
+    {
+      "id": "mechanical/N-6107",
+      "name": "Displacement ventilation: air flow for a clean occupied zone",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Supply air that keeps the warm, used air above a chosen height in a room with displacement ventilation, from the thermal plumes of persons and machines, with the exhaust temperature and the checks of clause 7.4.7 of GB 50736.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sources",
+          "description": "Kinds of heat sources.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "number",
+              "description": "Number of these sources, standing apart.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n_j",
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1000.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "symbol_latex": "n_{j}"
+            },
+            {
+              "name": "convective_heat",
+              "description": "Heat that one source gives to the air.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Φ_j",
+              "unit": "W",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "W"
+              },
+              "symbol_latex": "\\Phi_{j}"
+            },
+            {
+              "name": "top_height",
+              "description": "Height of its top above the floor.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "h_j",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              },
+              "symbol_latex": "h_{j}"
+            },
+            {
+              "name": "virtual_origin",
+              "description": "Virtual origin below the top, about twice the width of the source.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "y_j",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              },
+              "symbol_latex": "y_{j}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 30
+        },
+        {
+          "name": "clean_height",
+          "description": "Height up to which the air shall stay clean: 1.1 m for sitting, 1.8 m for standing persons.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_s"
+        },
+        {
+          "name": "room_height",
+          "description": "Clear height of the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "floor_area",
+          "description": "Floor area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_f",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_f"
+        },
+        {
+          "name": "sensible_load",
+          "description": "Sensible cooling load of the room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_s",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_s"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature of the supply air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "vertical_difference",
+          "description": "Air at 1.1 m above that at 0.1 m.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_v",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 8.0,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t_v"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at 20 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flow",
+          "description": "Supply air.",
+          "unit": "m**3/h",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "specific_flow",
+          "description": "Supply air per floor area.",
+          "unit": "m**3/(h*m**2)",
+          "symbol": "q_f",
+          "symbol_latex": "q_f"
+        },
+        {
+          "name": "air_changes",
+          "description": "Air changes per hour.",
+          "unit": "1/h",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "specific_load",
+          "description": "Cooling load per floor area.",
+          "unit": "W/m**2",
+          "symbol": "q_s",
+          "symbol_latex": "q_s"
+        },
+        {
+          "name": "exhaust_temperature",
+          "description": "Temperature of the exhaust air.",
+          "unit": "degC",
+          "symbol": "t_e",
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "dissatisfied",
+          "description": "Persons dissatisfied with the vertical temperature difference.",
+          "unit": "percent",
+          "symbol": "PD",
+          "symbol_latex": "PD"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V = 3600·Σ n_j·0.006·Φ_j^(1/3)·(h_s − h_j + y_j)^(5/3), for sources with h_j < h_s",
+          "latex": "V = 3600 \\sum n_j \\cdot 0.006 \\, \\Phi_j^{1/3} (h_s - h_j + y_j)^{5/3}"
+        },
+        {
+          "text": "q_f = V/A_f",
+          "latex": "q_f = \\frac{V}{A_f}"
+        },
+        {
+          "text": "N = V/(A_f·H)",
+          "latex": "N = \\frac{V}{A_f H}"
+        },
+        {
+          "text": "q_s = 1000·Q_s/A_f",
+          "latex": "q_s = \\frac{1000 \\, Q_s}{A_f}"
+        },
+        {
+          "text": "t_e = t_s + 3600·Q_s/(ρ·c_p·V), c_p = 1.01 kJ/(kg·K)",
+          "latex": "t_e = t_s + \\frac{3600 \\, Q_s}{\\rho c_p V}, \\quad c_p = 1.01 \\ \\text{kJ/(kg·K)}"
+        },
+        {
+          "text": "PD = 100/(1 + exp(5.76 − 0.856·Δt_v))",
+          "latex": "PD = \\frac{100}{1 + \\exp(5.76 - 0.856 \\, \\Delta t_v)}"
+        }
+      ],
+      "assumptions": [
+        "The supply air enters slowly near the floor. The clean zone ends where the plumes carry as much air as is supplied.",
+        "The plumes rise freely and apart from each other in air of one temperature. Φ is in W and lengths in m."
+      ],
+      "limitations": [
+        "The clean height is a mean: cold walls and moving persons mix the zones.",
+        "Give the heat to the air only, not radiation. The source gives 40 to 60 % for small devices and 30 to 50 % for large machines.",
+        "The plume equation is valid from a height of 2 to 3 widths above the source.",
+        "Clause 7.4.7 also asks for pollutants that come from the warm sources and no other air streams in the room."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Flow element models, chapter 2.2 Boundary layer flow (Indoor Environmental Technology, paper 65)",
+          "license_status": "method_cited",
+          "publisher": "Aalborg University (P. Heiselberg and P. V. Nielsen)",
+          "year": 1996,
+          "section": "Equations 2.2.1 to 2.2.44",
+          "url": "https://www.aivc.org/sites/default/files/airbase_11197.pdf",
+          "note": "Read for wall jets, vertical jets, thermal plumes, cold air from walls and the flow in front of an exhaust opening."
+        },
+        {
+          "title": "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings (民用建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2012,
+          "section": "Clauses 6.6.1, 6.6.3, 7.4.7, 7.4.8, 7.4.10 and 7.4.13, with their explanations",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/908efaf8.html",
+          "note": "Read for the speeds in ducts and at return grilles, the supply temperature difference and the rules of displacement and underfloor supply. The tables were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-6111",
+        "mechanical/N-6103",
+        "mechanical/N-6108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-6107.yaml"
+      },
+      "name_zh": "置换通风的送风量与热分层高度",
+      "keywords": [
+        "displacement ventilation",
+        "stratification height",
+        "thermal plume",
+        "clean zone",
+        "vertical temperature difference",
+        "low velocity supply",
+        "置换通风",
+        "热分层高度",
+        "置换送风量",
+        "烟羽流量",
+        "垂直温差",
+        "displacement ventilation design",
+        "plume flow of occupants",
+        "置换通风计算",
+        "热力分层高度"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6107-displacement-ventilation",
+      "guidance": "Use this to find the supply air that keeps the zone of people clean. List persons and machines with the heat they give to the air. For one plume see mechanical/N-6111.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6107-V1"
+    },
+    {
+      "id": "mechanical/N-6108",
+      "name": "Underfloor air supply: air flow, plenum and return temperature",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Supply air of a room with floor outlets from the sensible load of the occupied zone, the temperature of the return air above it, and the temperature that must enter the floor plenum, after the Chinese technical measures of 2009.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "zone_load",
+          "description": "Sensible cooling load of the occupied zone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_z",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "Q_{z}"
+        },
+        {
+          "name": "upper_load",
+          "description": "Sensible cooling load above the occupied zone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_f",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "all heat in the occupied zone",
+            "unit": "W"
+          },
+          "symbol_latex": "Q_f"
+        },
+        {
+          "name": "zone_temperature",
+          "description": "Mean temperature of the occupied zone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 35.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "outlet_temperature",
+          "description": "Temperature of the air at the floor outlets.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_o",
+          "unit": "degC",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 17.0,
+            "reason": "lower end of 17 to 18 °C in the measures",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "plenum_distance",
+          "description": "Distance from the inlet of the plenum to the last outlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_p",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no warming in the plenum",
+            "unit": "m"
+          },
+          "symbol_latex": "l_p"
+        },
+        {
+          "name": "rise_per_metre",
+          "description": "Warming of the air in the plenum per metre: 0.1 to 0.3 K/m.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g_p",
+          "unit": "K/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "soft_min": 0.1,
+            "soft_max": 0.3,
+            "unit": "K/m",
+            "reason": "range of the measures"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "safe side",
+            "unit": "K/m"
+          },
+          "symbol_latex": "g_p"
+        },
+        {
+          "name": "floor_area",
+          "description": "Floor area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_f",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_f"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at 20 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flow",
+          "description": "Supply air.",
+          "unit": "m**3/h",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "return_temperature",
+          "description": "Temperature of the return air.",
+          "unit": "degC",
+          "symbol": "t_h",
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "plenum_temperature",
+          "description": "Temperature that must enter the plenum.",
+          "unit": "degC",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "plenum_rise",
+          "description": "Warming in the plenum.",
+          "unit": "delta_degC",
+          "symbol": "Δt_p",
+          "symbol_latex": "\\Delta t_p"
+        },
+        {
+          "name": "specific_flow",
+          "description": "Supply air per floor area.",
+          "unit": "m**3/(h*m**2)",
+          "symbol": "q_f",
+          "symbol_latex": "q_f"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V = 3.6·Q_z/(c_p·ρ·(t_n − t_o)), c_p = 1.01 kJ/(kg·K)",
+          "latex": "V = \\frac{3.6 \\, Q_z}{c_p \\rho (t_n - t_o)}, \\quad c_p = 1.01 \\ \\text{kJ/(kg·K)}"
+        },
+        {
+          "text": "t_h = t_n + 3.6·Q_f/(c_p·ρ·V)",
+          "latex": "t_h = t_n + \\frac{3.6 \\, Q_f}{c_p \\rho V}"
+        },
+        {
+          "text": "Δt_p = g_p·l_p",
+          "latex": "\\Delta t_p = g_p l_p"
+        },
+        {
+          "text": "t_p = t_o − Δt_p",
+          "latex": "t_p = t_o - \\Delta t_p"
+        },
+        {
+          "text": "q_f = V/A_f",
+          "latex": "q_f = \\frac{V}{A_f}"
+        }
+      ],
+      "assumptions": [
+        "Only the heat of the occupied zone counts for the supply air; the rest rises to the return air.",
+        "The last outlet, with the longest way in the plenum, sets the temperature."
+      ],
+      "limitations": [
+        "The way in the plenum should not be longer than 18 m.",
+        "The air should enter the plenum with 16 to 18 °C and leave the outlets with 17 to 18 °C; GB 50736 asks for at least 16 °C.",
+        "Outlets near the inlet blow colder air than the last one.",
+        "Keep the difference between head and feet within 3 °C."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning (全国民用建筑工程设计技术措施 暖通空调·动力)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2009,
+          "section": "Clauses 5.16.4 and 5.16.5",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/ae16f016.html",
+          "note": "Read for the air flow and return temperature of underfloor supply. Table 5.16.4 is not included."
+        },
+        {
+          "title": "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings (民用建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2012,
+          "section": "Clauses 6.6.1, 6.6.3, 7.4.7, 7.4.8, 7.4.10 and 7.4.13, with their explanations",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/908efaf8.html",
+          "note": "Read for the speeds in ducts and at return grilles, the supply temperature difference and the rules of displacement and underfloor supply. The tables were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-6107",
+        "mechanical/N-6104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-6108.yaml"
+      },
+      "name_zh": "地板送风的送风量、静压箱温升与回风温度",
+      "keywords": [
+        "underfloor air distribution",
+        "UFAD",
+        "raised floor supply",
+        "floor plenum",
+        "return air temperature",
+        "floor diffuser",
+        "地板送风",
+        "架空地板",
+        "地板静压箱",
+        "下送风",
+        "地板送风量",
+        "raised floor plenum temperature rise",
+        "UFAD air flow",
+        "架空地板静压箱温升",
+        "地板送风回风温度"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6108-underfloor-supply",
+      "guidance": "Use this for rooms with a raised floor as air plenum. Split the sensible load into the occupied zone and the space above it.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6108-V1"
+    },
+    {
+      "id": "mechanical/N-6110",
+      "name": "Cold air from a high window or wall: velocity and temperature along the floor",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Highest velocity and lowest temperature of the cold air that falls along a high glass wall and spreads over the floor, at a distance from the wall, and the highest wall that keeps to an allowed velocity.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "surface_height",
+          "description": "Height of the cold surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "surface_temperature",
+          "description": "Mean temperature of the inner surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "room_temperature",
+          "description": "Air temperature in the occupied zone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "distance",
+          "description": "Distance from the wall along the floor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 7.0,
+            "unit": "m"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "allowed_velocity",
+          "description": "Allowed velocity in the occupied zone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_a",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "default": {
+            "value": 0.2,
+            "reason": "common limit in winter",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "velocity",
+          "description": "Highest velocity near the floor.",
+          "unit": "m/s",
+          "symbol": "v_x",
+          "symbol_latex": "v_{x}"
+        },
+        {
+          "name": "air_temperature",
+          "description": "Lowest air temperature near the floor.",
+          "unit": "degC",
+          "symbol": "t_x",
+          "symbol_latex": "t_{x}"
+        },
+        {
+          "name": "difference",
+          "description": "Room above the surface.",
+          "unit": "delta_degC",
+          "symbol": "Δt_w",
+          "symbol_latex": "\\Delta t_w"
+        },
+        {
+          "name": "largest_height",
+          "description": "Highest surface that keeps to the allowed velocity here.",
+          "unit": "m",
+          "symbol": "H_m",
+          "symbol_latex": "H_{m}"
+        },
+        {
+          "name": "grashof",
+          "description": "Grashof number of the surface.",
+          "unit": "1",
+          "symbol": "Gr",
+          "symbol_latex": "\\mathrm{Gr}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Δt_w = t_r − t_w",
+          "latex": "\\Delta t_w = t_r - t_w"
+        },
+        {
+          "text": "x < 0.4 m: v_x = 0.055·√(H·Δt_w)",
+          "latex": "x < 0.4 \\ \\text{m:} \\ v_x = 0.055 \\sqrt{H \\Delta t_w}"
+        },
+        {
+          "text": "0.4 ≤ x ≤ 2 m: v_x = 0.095·√(H·Δt_w)/(x + 1.32)",
+          "latex": "0.4 \\le x \\le 2 \\ \\text{m:} \\ v_x = \\frac{0.095 \\sqrt{H \\Delta t_w}}{x + 1.32}"
+        },
+        {
+          "text": "x > 2 m: v_x = 0.028·√(H·Δt_w)",
+          "latex": "x > 2 \\ \\text{m:} \\ v_x = 0.028 \\sqrt{H \\Delta t_w}"
+        },
+        {
+          "text": "t_x = t_r − (0.30 − 0.034·x)·Δt_w",
+          "latex": "t_x = t_r - (0.30 - 0.034 \\, x) \\, \\Delta t_w"
+        },
+        {
+          "text": "H_m = H·(v_a/v_x)²",
+          "latex": "H_m = H \\left( \\frac{v_a}{v_x} \\right)^2"
+        },
+        {
+          "text": "Gr = g·Δt_w·H³/((t_r + 273.15)·ν²), ν = 15·10⁻⁶ m²/s",
+          "latex": "Gr = \\frac{g \\, \\Delta t_w H^3}{(t_r + 273.15) \\, \\nu^2}, \\ \\nu = 15 \\cdot 10^{-6} \\ \\text{m}^2/\\text{s}"
+        }
+      ],
+      "assumptions": [
+        "The surface is flat and wide, without ledges, and nothing warms the air at its foot.",
+        "The air in the room is otherwise still."
+      ],
+      "limitations": [
+        "Measured in a room 7 m deep, for Grashof numbers of 1.1·10¹⁰ to 3.9·10¹⁰. Higher walls lie outside the tests.",
+        "A ledge or beam 0.6 m wide at half height lowers the velocity near the wall to that of a wall half as high; beyond 2 m it does not help.",
+        "Heat or supply air at the foot of the glass changes the flow; then these equations do not hold."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Flow element models, chapter 2.2 Boundary layer flow (Indoor Environmental Technology, paper 65)",
+          "license_status": "method_cited",
+          "publisher": "Aalborg University (P. Heiselberg and P. V. Nielsen)",
+          "year": 1996,
+          "section": "Equations 2.2.1 to 2.2.44",
+          "url": "https://www.aivc.org/sites/default/files/airbase_11197.pdf",
+          "note": "Read for wall jets, vertical jets, thermal plumes, cold air from walls and the flow in front of an exhaust opening."
+        }
+      ],
+      "related": [
+        "mechanical/N-6101",
+        "mechanical/N-1106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-6110.yaml"
+      },
+      "name_zh": "玻璃幕墙、高窗冷气流下沉的风速与温度",
+      "keywords": [
+        "cold downdraught",
+        "downdraft at windows",
+        "glazed facade comfort",
+        "draught risk at glass walls",
+        "floor air velocity",
+        "cold window",
+        "冷风下沉",
+        "玻璃幕墙冷气流",
+        "下降冷气流",
+        "窗边吹风感",
+        "冷壁面",
+        "downdraft from tall windows",
+        "cold air flow along the floor",
+        "高窗冷风下沉",
+        "幕墙边吹风感"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6110-cold-downdraught",
+      "guidance": "Use this for high glass walls in winter: is it draughty near the floor, and how far from the glass? Take the surface temperature from mechanical/H-7202 or a window calculation.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6110-V1"
+    },
+    {
+      "id": "mechanical/N-6111",
+      "name": "Thermal plume above a warm object: air flow and height",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Air that rises above a person, a machine or another warm object at a height, standing free, at a wall, in a corner or among others, how much warmer it is than the room, and the height at which it stops when the air above is warmer.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "place",
+          "description": "Place of the source: free, at a wall or in a corner.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "free",
+            "wall",
+            "corner"
+          ],
+          "default": {
+            "value": "free",
+            "reason": "away from walls"
+          }
+        },
+        {
+          "name": "convective_heat",
+          "description": "Heat that one source gives to the air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Φ_k",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "\\Phi_k"
+        },
+        {
+          "name": "height",
+          "description": "Height above the top of the source.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "y"
+        },
+        {
+          "name": "source_width",
+          "description": "Width or hydraulic diameter of the source; its virtual origin is taken 2 widths below the top.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "virtual_origin",
+          "description": "Virtual origin below the top of the source, instead of the width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "y_0"
+        },
+        {
+          "name": "sources",
+          "description": "Number of equal sources so close together that their plumes merge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "one source",
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "gradient",
+          "description": "Rise of the room temperature with height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g_t",
+          "unit": "K/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "K/m"
+          },
+          "symbol_latex": "g_{t}"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at 20 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flow",
+          "description": "Air in the plume at the height.",
+          "unit": "m**3/h",
+          "symbol": "V_y",
+          "symbol_latex": "V_y"
+        },
+        {
+          "name": "excess_temperature",
+          "description": "Mean temperature of the plume above the room.",
+          "unit": "delta_degC",
+          "symbol": "Δt_m",
+          "symbol_latex": "\\Delta t_m"
+        },
+        {
+          "name": "origin",
+          "description": "Virtual origin below the top.",
+          "unit": "m",
+          "symbol": "y_v",
+          "symbol_latex": "y_{v}"
+        },
+        {
+          "name": "neutral_height",
+          "description": "Height at which the plume is no warmer than the room and spreads.",
+          "unit": "m",
+          "symbol": "y_t",
+          "symbol_latex": "y_{t}"
+        },
+        {
+          "name": "greatest_height",
+          "description": "Greatest height that the plume reaches.",
+          "unit": "m",
+          "symbol": "y_m",
+          "symbol_latex": "y_{m}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "y_v = y_0, or 2·d",
+          "latex": "y_v = y_0 \\ \\text{or} \\ 2d"
+        },
+        {
+          "text": "V_y = 3600·C·N^(1/3)·Φ_k^(1/3)·(y + y_v)^(5/3), C = 0.006 free, 0.0032 at a wall, 0.002 in a corner",
+          "latex": "V_y = 3600 \\, C N^{1/3} \\Phi_k^{1/3} (y + y_v)^{5/3}, \\quad C = 0.006, \\ 0.0032, \\ 0.002"
+        },
+        {
+          "text": "Δt_m = 3.6·N·Φ_k/(ρ·c_p·V_y), c_p = 1.01 kJ/(kg·K)",
+          "latex": "\\Delta t_m = \\frac{3.6 \\, N \\Phi_k}{\\rho c_p V_y}, \\quad c_p = 1.01 \\ \\text{kJ/(kg·K)}"
+        },
+        {
+          "text": "y_t = 0.74·Φ_k^(1/4)·g_t^(−3/8) − y_v",
+          "latex": "y_t = 0.74 \\, \\Phi_k^{1/4} g_t^{-3/8} - y_v"
+        },
+        {
+          "text": "y_m = 0.98·Φ_k^(1/4)·g_t^(−3/8) − y_v",
+          "latex": "y_m = 0.98 \\, \\Phi_k^{1/4} g_t^{-3/8} - y_v"
+        }
+      ],
+      "assumptions": [
+        "Φ_k is in W, lengths are in m and g_t in K/m.",
+        "The source is compact, such as a person or a machine. The room is otherwise still.",
+        "The flow does not count the effect of the temperature gradient, which is small below the neutral height."
+      ],
+      "limitations": [
+        "The factors come from tests by different authors; the one for a free plume is about 20 % higher than those at walls would suggest.",
+        "The plume equation is valid from a height of 2 to 3 widths above the source.",
+        "The two heights hold for one free source.",
+        "The virtual origin is uncertain, and with it the flow close to the source."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Flow element models, chapter 2.2 Boundary layer flow (Indoor Environmental Technology, paper 65)",
+          "license_status": "method_cited",
+          "publisher": "Aalborg University (P. Heiselberg and P. V. Nielsen)",
+          "year": 1996,
+          "section": "Equations 2.2.1 to 2.2.44",
+          "url": "https://www.aivc.org/sites/default/files/airbase_11197.pdf",
+          "note": "Read for wall jets, vertical jets, thermal plumes, cold air from walls and the flow in front of an exhaust opening."
+        }
+      ],
+      "related": [
+        "mechanical/N-6107",
+        "mechanical/N-4007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-6111.yaml"
+      },
+      "name_zh": "热源上方热羽流的风量与上升高度",
+      "keywords": [
+        "thermal plume",
+        "convective flow above a heat source",
+        "plume in a corner",
+        "plume at a wall",
+        "merged plumes",
+        "temperature gradient",
+        "plume height",
+        "热羽流",
+        "热源上升气流",
+        "靠墙热源",
+        "羽流流量",
+        "温度梯度",
+        "convective plume above equipment",
+        "plume at a wall or in a corner",
+        "热源上方对流气流",
+        "靠墙热羽流"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6111-thermal-plume",
+      "guidance": "Use this for the warm air above a person, a machine or a cooker, for example to size a hood or an air layer. For fires use mechanical/N-4007.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6111-V1"
+    },
+    {
+      "id": "mechanical/N-6201",
+      "name": "Duct size from the recommended air velocity (GB 50736)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Area and diameter of a duct for the air velocities of table 6.6.3 of GB 50736, for mains, branches, take-offs and fan connections in dwellings and public buildings, and a check of a given duct.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "building",
+          "description": "Kind of building.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "residential",
+            "public"
+          ],
+          "default": {
+            "value": "public",
+            "reason": "most air conditioning systems"
+          }
+        },
+        {
+          "name": "part",
+          "description": "Part of the duct system.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "main",
+            "branch",
+            "takeoff",
+            "fan_inlet",
+            "fan_outlet"
+          ],
+          "default": {
+            "value": "main",
+            "reason": "largest ducts first"
+          }
+        },
+        {
+          "name": "flow",
+          "description": "Air flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "width",
+          "description": "Width of a rectangular duct.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "height",
+          "description": "Height of a rectangular duct; alone to find the width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of a round duct.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "least_area",
+          "description": "Least area, for the highest velocity allowed.",
+          "unit": "m**2",
+          "symbol": "A_min",
+          "symbol_latex": "A_{min}"
+        },
+        {
+          "name": "good_area",
+          "description": "Area for the upper end of the recommended range.",
+          "unit": "m**2",
+          "symbol": "A_r",
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "round_diameter",
+          "description": "Diameter of a round duct with this area.",
+          "unit": "m",
+          "symbol": "D_r",
+          "symbol_latex": "D_{r}"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity in the given duct.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "needed_width",
+          "description": "Width for the given height and the recommended velocity.",
+          "unit": "m",
+          "symbol": "a_r",
+          "symbol_latex": "a_r"
+        },
+        {
+          "name": "aspect_ratio",
+          "description": "Longer side over shorter side.",
+          "unit": "1",
+          "symbol": "r_s",
+          "symbol_latex": "r_s"
+        },
+        {
+          "name": "lowest_recommended",
+          "description": "Lower end of the recommended range.",
+          "unit": "m/s",
+          "symbol": "v_l",
+          "symbol_latex": "v_{l}"
+        },
+        {
+          "name": "highest_recommended",
+          "description": "Upper end of the recommended range.",
+          "unit": "m/s",
+          "symbol": "v_h",
+          "symbol_latex": "v_h"
+        },
+        {
+          "name": "limit",
+          "description": "Highest velocity allowed.",
+          "unit": "m/s",
+          "symbol": "v_max",
+          "symbol_latex": "v_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v_l, v_h and v_max from table 6.6.3",
+          "latex": "v_l, \\ v_h, \\ v_{max} \\ \\text{(table 6.6.3)}"
+        },
+        {
+          "text": "A_min = V/(3600·v_max)",
+          "latex": "A_{min} = \\frac{V}{3600 \\, v_{max}}"
+        },
+        {
+          "text": "A_r = V/(3600·v_h), D_r = √(4·A_r/π)",
+          "latex": "A_r = \\frac{V}{3600 \\, v_h}, \\quad D_r = \\sqrt{\\frac{4 A_r}{\\pi}}"
+        },
+        {
+          "text": "v = V/(3600·a·b), or 4·V/(3600·π·D²)",
+          "latex": "v = \\frac{V}{3600 \\, a b} \\ \\ \\text{or} \\ \\ \\frac{4V}{3600 \\, \\pi D^2}"
+        },
+        {
+          "text": "a_r = A_r/b",
+          "latex": "a_r = \\frac{A_r}{b}"
+        },
+        {
+          "text": "r_s = longer side/shorter side",
+          "latex": "r_s = \\frac{\\max(a, b)}{\\min(a, b)}"
+        }
+      ],
+      "assumptions": [
+        "Low velocity systems for comfort; the velocities keep the noise of the air down."
+      ],
+      "limitations": [
+        "The sides should not differ by more than 4 to 1.",
+        "Kitchen exhaust and the mains of garages may be faster, and smoke exhaust has its own limits.",
+        "Then find the pressure loss with mechanical/Q-6105 and choose a standard size."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings (民用建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2012,
+          "section": "Clauses 6.6.1, 6.6.3, 7.4.7, 7.4.8, 7.4.10 and 7.4.13, with their explanations",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/908efaf8.html",
+          "note": "Read for the speeds in ducts and at return grilles, the supply temperature difference and the rules of displacement and underfloor supply. The tables were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/Q-6105",
+        "mechanical/Q-6102",
+        "mechanical/N-6202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-6201.yaml"
+      },
+      "name_zh": "按推荐风速初选风管断面（GB 50736）",
+      "keywords": [
+        "duct velocity",
+        "duct sizing",
+        "recommended air velocity",
+        "main duct",
+        "branch duct",
+        "low velocity duct",
+        "rectangular duct",
+        "风管风速",
+        "风管尺寸",
+        "推荐风速",
+        "干管风速",
+        "支管风速",
+        "风管断面",
+        "duct sizing by velocity",
+        "recommended duct air speed",
+        "风管断面初选",
+        "风管风速校核"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6201-duct-velocity",
+      "guidance": "Use this for the first size of a duct. Then find the pressure loss with mechanical/Q-6105 and go to a standard size.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6201-V1"
+    },
+    {
+      "id": "mechanical/N-6202",
+      "name": "Allowed air leakage of ducts (GB 51251, JGJ/T 440)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Air that a duct may leak at its working pressure after clause 6.3.3 of GB 51251, for low, medium and high pressure systems, metal or not, rectangular or round, with a check of a test and the share of the air flow.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "duct",
+          "description": "Kind of duct: rectangular of metal, round of metal, or not of metal.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rectangular_metal",
+            "round_metal",
+            "non_metal"
+          ],
+          "default": {
+            "value": "rectangular_metal",
+            "reason": "most common"
+          }
+        },
+        {
+          "name": "service",
+          "description": "Service: ordinary air or smoke exhaust, which counts as medium pressure.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "air",
+            "smoke_exhaust"
+          ],
+          "default": {
+            "value": "air",
+            "reason": "ordinary air"
+          }
+        },
+        {
+          "name": "pressure",
+          "description": "Working pressure of the duct system, above or below that around it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_w",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "Pa"
+          },
+          "symbol_latex": "p_{w}"
+        },
+        {
+          "name": "surface",
+          "description": "Surface of the ducts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_d",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_d"
+        },
+        {
+          "name": "measured_leakage",
+          "description": "Leakage measured at the working pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_m",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_m"
+        },
+        {
+          "name": "system_flow",
+          "description": "Air flow of the system.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowed_leakage",
+          "description": "Air that the ducts may leak.",
+          "unit": "m**3/h",
+          "symbol": "Q_a",
+          "symbol_latex": "Q_{a}"
+        },
+        {
+          "name": "specific_leakage",
+          "description": "Allowed leakage per surface.",
+          "unit": "m**3/(h*m**2)",
+          "symbol": "L_a",
+          "symbol_latex": "L_{a}"
+        },
+        {
+          "name": "coefficient",
+          "description": "Factor of the pressure class.",
+          "unit": "1",
+          "symbol": "C_L",
+          "symbol_latex": "C_L"
+        },
+        {
+          "name": "use",
+          "description": "Measured over allowed leakage.",
+          "unit": "1",
+          "symbol": "η_L",
+          "symbol_latex": "\\eta_L"
+        },
+        {
+          "name": "share",
+          "description": "Allowed leakage over the air flow.",
+          "unit": "1",
+          "symbol": "s_V",
+          "symbol_latex": "s_{V}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "C_L = 0.1056 up to 500 Pa, 0.0352 up to 1500 Pa and for smoke exhaust, 0.0117 above",
+          "latex": "C_L = 0.1056, \\ 0.0352, \\ 0.0117"
+        },
+        {
+          "text": "L_a = f·C_L·p_w^0.65, f = 1 for rectangular metal ducts, otherwise 0.5",
+          "latex": "L_a = f \\, C_L \\, p_w^{0.65}, \\quad f = 1 \\ \\text{or} \\ 0.5"
+        },
+        {
+          "text": "Q_a = L_a·A_d",
+          "latex": "Q_a = L_a A_d"
+        },
+        {
+          "text": "η_L = Q_m/Q_a",
+          "latex": "\\eta_L = \\frac{Q_m}{Q_a}"
+        },
+        {
+          "text": "s_V = Q_a/V",
+          "latex": "s_V = \\frac{Q_a}{V}"
+        }
+      ],
+      "assumptions": [
+        "The whole surface stands under the working pressure.",
+        "p_w is in Pa and L_a in m³/(h·m²)."
+      ],
+      "limitations": [
+        "A smoke exhaust duct above 1500 Pa is treated as high pressure here, the stricter side.",
+        "JGJ/T 440 has the same limit for the low pressure ducts of fresh air systems in dwellings.",
+        "Tests follow JGJ/T 141, which was not read. For European and American classes see mechanical/Q-6107."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 51251-2017 Technical standard for smoke management systems in buildings (建筑防烟排烟系统技术标准)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2017,
+          "section": "Clause 6.3.3",
+          "url": "https://www.yuanlin8.com/guifan/jianzhu/90dda13c.html",
+          "note": "Read in a scan of the printed standard for the leakage that ducts may have."
+        },
+        {
+          "title": "JGJ/T 440-2018 Technical standard for fresh air systems of residential buildings (住宅新风系统技术标准)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2018,
+          "section": "Clause 5.4.4",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/4e470d18.html",
+          "note": "Read for the same limit in low pressure ducts of fresh air systems."
+        }
+      ],
+      "related": [
+        "mechanical/Q-6107",
+        "mechanical/N-6201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-6202.yaml"
+      },
+      "name_zh": "风管允许漏风量（GB 51251、JGJ/T 440）",
+      "keywords": [
+        "duct leakage",
+        "air tightness of ducts",
+        "leakage test",
+        "low pressure duct",
+        "medium pressure duct",
+        "smoke exhaust duct",
+        "风管漏风量",
+        "允许漏风量",
+        "严密性检验",
+        "漏风量测试",
+        "中压风管",
+        "排烟风管",
+        "duct leakage limit China",
+        "smoke exhaust duct leakage",
+        "低压风管漏风量",
+        "风管严密性试验允许值"
+      ],
+      "group": "room-air-distribution",
+      "slug": "n-6202-duct-leakage-gb",
+      "guidance": "Use this for projects in China: how much may the ducts leak, and does the test pass? For European and American classes use mechanical/Q-6107.",
+      "updated": "2026-12-26T03:04:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-6202-V1"
     },
     {
       "id": "mechanical/N-7001",

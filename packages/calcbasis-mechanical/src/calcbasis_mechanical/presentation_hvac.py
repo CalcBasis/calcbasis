@@ -32,6 +32,15 @@ HVAC_GROUPS = {
             "rooms, garages, kitchens, clean rooms and air tightness tests."
         ),
     },
+    "room-air-distribution": {
+        "name": "Room air distribution and ducts",
+        "name_zh": "气流组织与风管",
+        "description": (
+            "Air jets from grilles, slots, nozzles and diffusers, their throw and drop, draught and air "
+            "diffusion indices, displacement and underfloor supply, return grilles, and the size and "
+            "leakage of ducts."
+        ),
+    },
     "smoke-control": {
         "name": "Smoke control in buildings",
         "name_zh": "建筑防烟与排烟",
@@ -144,6 +153,12 @@ HVAC_SYMBOLS = {
     "Δp_so": r"\Delta p_{so}",
     "C_in": r"C_{in}",
     "η_CD": r"\eta_{CD}",
+    "Ar_0": r"Ar_0",
+    "Δt_L": r"\Delta t_L",
+    "ADPI": r"ADPI",
+    "Δt_min": r"\Delta t_{min}",
+    "Δt_max": r"\Delta t_{max}",
+    "Φ_k": r"\Phi_k",
     "ΔT_N": r"\Delta T_N",
     "Q_Nn": r"Q_{Nn}",
     "t_ps": r"t_{ps}",
@@ -1458,6 +1473,314 @@ HVAC = {
             r"N_f = W_s V_a, \quad E_f = N_f n_h",
             r"P_l = 3600 \, \eta_{CD} \eta_F W_l",
             r"u_W = \frac{W_s}{W_l}",
+        ],
+    },
+    "mechanical/N-6001": {
+        "group": "room-air-distribution",
+        "slug": "n-6001-round-jet",
+        "featured_case": "N-6001-V1",
+        "guidance": (
+            "Use this for a round or square outlet or a nozzle that blows into open space at room "
+            "temperature. For cold or warm air see mechanical/N-6003, along a ceiling mechanical/N-6005."
+        ),
+        "formulas_latex": [
+            r"A_0 = \frac{\pi d_0^2}{4}",
+            r"v_0 = v_s \ \text{or} \ \frac{V}{3600 A_0}",
+            r"v_x = \frac{7.41 \, v_0 \sqrt{A_0}}{x}",
+            r"v_r = \frac{v_x}{(1 + 57.5 \, r^2 / x^2)^2}",
+            r"n_x = \frac{0.405 \, x}{\sqrt{A_0}}, \quad V_x = 3600 \, n_x v_0 A_0",
+            r"X = \frac{7.41 \, v_0 \sqrt{A_0}}{v_e}",
+            r"s_X = \frac{X}{L}",
+        ],
+    },
+    "mechanical/N-6002": {
+        "group": "room-air-distribution",
+        "slug": "n-6002-slot-jet",
+        "featured_case": "N-6002-V1",
+        "guidance": (
+            "Use this for long slots and linear diffusers that blow into open space. Give the flow per "
+            "metre of slot or the velocity in the slot."
+        ),
+        "formulas_latex": [
+            r"v_0 = v_s \ \text{or} \ \frac{q}{b}",
+            r"v_x = 2.40 \, v_0 \sqrt{\frac{b}{x}}",
+            r"v_y = v_x \left[ 1 - \tanh^2 \left( 7.67 \frac{y}{x} \right) \right]",
+            r"n_x = \frac{2 \cdot 2.40}{7.67} \sqrt{\frac{x}{b}}, \quad q_x = n_x v_0 b",
+            r"X = b \left( \frac{2.40 \, v_0}{v_e} \right)^2",
+            r"s_X = \frac{X}{L}",
+        ],
+    },
+    "mechanical/N-6003": {
+        "group": "room-air-distribution",
+        "slug": "n-6003-jet-trajectory",
+        "featured_case": "N-6003-V1",
+        "guidance": (
+            "Use this for nozzles and grilles that blow cold or warm air through a hall: how far it gets "
+            "and how much it drops. Give the outlet height to find where a cold jet reaches the occupied "
+            "zone."
+        ),
+        "formulas_latex": [
+            r"v_0 = v_s \ \text{or} \ \frac{V}{3600 A_0}",
+            r"Ar_0 = \frac{g \, |t_s - t_r| \sqrt{A_0}}{(t_r + 273.15) \, v_0^2}",
+            r"z_b = 0.47 \, \frac{K_2}{K_1^2} \, Ar_0 \sqrt{A_0} \left( \frac{x}{\sqrt{A_0}} \right)^3",
+            r"z = x \tan \alpha_0 \mp z_b \quad (\text{cold} \ -, \ \text{warm} \ +)",
+            r"v_x = \frac{v_0 K_1 \sqrt{A_0}}{x} \le v_0",
+            r"t_x = t_r + (t_s - t_r) \frac{K_2 \sqrt{A_0}}{x}",
+            r"z_K = \frac{0.02 \, |t_s - t_r| \, A_0}{\sqrt{2} \, K_1 v_0^2} \left( \frac{x}{\sqrt{A_0}} \right)^3",
+            r"h_x = h_0 + z",
+            r"h_z = h_0 + x_z \tan \alpha_0 - 0.47 \, \frac{K_2}{K_1^2} \, Ar_0 \sqrt{A_0} \left( \frac{x_z}{\sqrt{A_0}} \right)^3",
+        ],
+    },
+    "mechanical/N-6004": {
+        "group": "room-air-distribution",
+        "slug": "n-6004-attached-length",
+        "featured_case": "N-6004-V1",
+        "guidance": (
+            "Use this to see whether cold air stays at the ceiling long enough. Take the constants of the "
+            "outlet along a ceiling from its maker. The jet should stay attached for about 60 % of the "
+            "room."
+        ),
+        "formulas_latex": [
+            r"v_0 = v_s \ \text{or} \ \frac{V}{3600 A_0}, \quad a = \sqrt{A_0} \ \text{or} \ b",
+            r"Ar_0 = \frac{g \, |t_s - t_r| \, a}{(t_r + 273.15) \, v_0^2}",
+            r"\text{compact:} \ x_s = \frac{0.55 \, K_1 \sqrt{A_0}}{\sqrt{K_2 Ar_0}}",
+            r"\text{radial:} \ x_s = \frac{0.45 \, K_1 \sqrt{A_0}}{\sqrt{K_2 Ar_0}}",
+            r"\text{linear:} \ x_s = \frac{0.4 \, K_1^{4/3} \, b}{(K_2 Ar_0)^{2/3}}",
+            r"s_L = \frac{x_s}{L}",
+            r"v_n = v_0 \frac{0.6}{s_L} \ \ \text{or} \ \ v_0 \left( \frac{0.6}{s_L} \right)^{3/4} \text{(slot)}",
+        ],
+    },
+    "mechanical/N-6005": {
+        "group": "room-air-distribution",
+        "slug": "n-6005-side-wall-outlets",
+        "featured_case": "N-6005-V1",
+        "guidance": (
+            "Use this to choose the number of side wall grilles. Take the velocity constant along the "
+            "ceiling from the maker. Then check with mechanical/N-6004 that the cold jet stays at the "
+            "ceiling."
+        ),
+        "formulas_latex": [
+            r"v_0 = \frac{V}{3600 \, n A_0}",
+            r"v_L = \frac{K_a v_0 \sqrt{A_0}}{L}",
+            r"v_z = k_r v_L",
+            r"X = \frac{K_a v_0 \sqrt{A_0}}{v_e}, \quad s_X = \frac{X}{L}",
+            r"n_m = \left\lceil \frac{k_r K_a V}{3600 \sqrt{A_0} \, L \, v_a} \right\rceil",
+            r"\Delta t_L = \Delta t_0 \frac{v_L}{v_0}",
+        ],
+    },
+    "mechanical/N-6006": {
+        "group": "room-air-distribution",
+        "slug": "n-6006-ceiling-diffusers",
+        "featured_case": "N-6006-V1",
+        "guidance": (
+            "Use this to choose the number of ceiling diffusers. The jet goes along the ceiling and then "
+            "down to the head height; its velocity there must be low enough."
+        ),
+        "formulas_latex": [
+            r"v_0 = \frac{V}{3600 \, n A_0}",
+            r"x_z = l + H - h_z",
+            r"v_z = \frac{K_r v_0 \sqrt{A_0}}{x_z}",
+            r"X = \frac{K_r v_0 \sqrt{A_0}}{v_a}",
+            r"n_m = \left\lceil \frac{K_r V}{3600 \sqrt{A_0} \, x_z v_a} \right\rceil",
+            r"q_f = \frac{V}{3.6 \, A_f}",
+            r"N = \frac{V}{A_f H}",
+        ],
+    },
+    "mechanical/N-6009": {
+        "group": "room-air-distribution",
+        "slug": "n-6009-vertical-jet",
+        "featured_case": "N-6009-V1",
+        "guidance": (
+            "Use this for warm air blown down in a high hall, or cold air blown up from the floor. The "
+            "reach must go well past the height of people."
+        ),
+        "formulas_latex": [
+            r"v_0 = v_s \ \text{or} \ \frac{V}{3600 A_0}, \quad a = \sqrt{A_0} \ \text{or} \ b",
+            r"Ar_0 = \frac{g \, |t_s - t_r| \, a}{(t_r + 273.15) \, v_0^2}",
+            r"\text{compact:} \ K_n = \left[ 1 \pm 2.5 \, \frac{K_2}{K_1^2} \, Ar_0 \left( \frac{y}{\sqrt{A_0}} \right)^2 \right]^{1/3}",
+            r"\text{slot:} \ K_n = \left[ 1 \pm 1.8 \, \frac{K_2}{K_1^2} \, Ar_0 \left( \frac{y}{b} \right)^{3/2} \right]^{1/3}",
+            r"v_y = \frac{v_0 K_1 K_n \sqrt{A_0}}{y} \ \ \text{or} \ \ v_0 K_1 K_n \sqrt{\frac{b}{y}}",
+            r"t_y = t_r + (t_s - t_r) \frac{K_2 \sqrt{A_0}}{K_n \, y} \ \ \text{or} \ \ t_r + (t_s - t_r) \frac{K_2}{K_n} \sqrt{\frac{b}{y}}",
+            r"y_m = y(K_n = 0)",
+        ],
+    },
+    "mechanical/N-6101": {
+        "group": "room-air-distribution",
+        "slug": "n-6101-effective-draft-temperature",
+        "featured_case": "N-6101-V1",
+        "guidance": (
+            "Use this for one point: is it too cool, too warm or draughty? For a whole room with many "
+            "points use mechanical/N-6102. For the share of persons bothered by draught use "
+            "mechanical/N-1106."
+        ),
+        "formulas_latex": [
+            r"\theta_v = -8.0 \, (v_x - 0.15)",
+            r"\theta = (t_x - t_c) + \theta_v",
+            r"c_x = 1 \ \text{if} \ -1.7 \le \theta \le 1.1 \ \text{K and} \ v_x < 0.35 \ \text{m/s}",
+            r"v_m = 0.15 + \frac{t_x - t_c + 1.7}{8.0} \le 0.35 \ \text{m/s}",
+        ],
+    },
+    "mechanical/N-6102": {
+        "group": "room-air-distribution",
+        "slug": "n-6102-air-diffusion-index",
+        "featured_case": "N-6102-V1",
+        "guidance": (
+            "Use this after measuring or simulating temperature and velocity at many points in the "
+            "occupied zone. 80 % or more is good."
+        ),
+        "formulas_latex": [
+            r"\theta_i = (t_x - t_c) - 8.0 \, (v_x - 0.15), \quad t_c = t_r \ \text{or} \ t_m",
+            r"-1.7 \le \theta_i \le 1.1 \ \text{K and} \ v_x < 0.35 \ \text{m/s}",
+            r"ADPI = 100 \, \frac{N_c}{N_t}",
+            r"t_m = \frac{\sum t_x}{N_t}, \quad v_m = \frac{\sum v_x}{N_t}",
+        ],
+    },
+    "mechanical/N-6103": {
+        "group": "room-air-distribution",
+        "slug": "n-6103-ventilation-effectiveness",
+        "featured_case": "N-6103-V1",
+        "guidance": (
+            "Use this to judge how well the air of a room is used. Give concentrations, temperatures or "
+            "the age of the air; each group gives its own index."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_c = \frac{c_R - c_0}{c_z - c_0}",
+            r"\varepsilon_t = \frac{t_e - t_s}{t_z - t_s}",
+            r"\tau_n = \frac{60 \, V_r}{V}, \quad N = \frac{V}{V_r}",
+            r"\varepsilon_a = \frac{\tau_n}{2 \tau_m}",
+        ],
+    },
+    "mechanical/N-6104": {
+        "group": "room-air-distribution",
+        "slug": "n-6104-supply-temperature-difference",
+        "featured_case": "N-6104-V1",
+        "guidance": (
+            "Use this for the first estimate of the supply air of a room in China. Leave out the "
+            "difference to use the largest recommended one. The full state of the supply air comes from "
+            "mechanical/N-5001."
+        ),
+        "formulas_latex": [
+            r"\Delta t_{min}, \ \Delta t_{max} \ \text{(clause 7.4.10)}",
+            r"\Delta t_s = \Delta t_g \ \text{or} \ \Delta t_{max}",
+            r"V = \frac{3600 \, Q_s}{\rho c_p \Delta t_s}, \quad c_p = 1.01 \ \text{kJ/(kg·K)}",
+            r"t_s = t_n - \Delta t_s",
+            r"N = \frac{V}{V_r}",
+        ],
+    },
+    "mechanical/N-6105": {
+        "group": "room-air-distribution",
+        "slug": "n-6105-return-grille",
+        "featured_case": "N-6105-V1",
+        "guidance": (
+            "Use this to size a return grille, or to check one. The velocity in front falls so fast that "
+            "a return grille hardly moves the air of the room."
+        ),
+        "formulas_latex": [
+            r"v_{max} \ \text{(clause 7.4.13)}",
+            r"A_n = \frac{V}{3600 \, v_{max}}",
+            r"v_g = \frac{V}{3600 \, A_g}",
+            r"v_x = \frac{V}{3600 \, (A_g + 2 \pi x^2)}",
+            r"x_c = \sqrt{\frac{V / (3600 \cdot 0.25) - A_g}{2 \pi}}",
+        ],
+    },
+    "mechanical/N-6107": {
+        "group": "room-air-distribution",
+        "slug": "n-6107-displacement-ventilation",
+        "featured_case": "N-6107-V1",
+        "guidance": (
+            "Use this to find the supply air that keeps the zone of people clean. List persons and "
+            "machines with the heat they give to the air. For one plume see mechanical/N-6111."
+        ),
+        "formulas_latex": [
+            r"V = 3600 \sum n_j \cdot 0.006 \, \Phi_j^{1/3} (h_s - h_j + y_j)^{5/3}",
+            r"q_f = \frac{V}{A_f}",
+            r"N = \frac{V}{A_f H}",
+            r"q_s = \frac{1000 \, Q_s}{A_f}",
+            r"t_e = t_s + \frac{3600 \, Q_s}{\rho c_p V}, \quad c_p = 1.01 \ \text{kJ/(kg·K)}",
+            r"PD = \frac{100}{1 + \exp(5.76 - 0.856 \, \Delta t_v)}",
+        ],
+    },
+    "mechanical/N-6108": {
+        "group": "room-air-distribution",
+        "slug": "n-6108-underfloor-supply",
+        "featured_case": "N-6108-V1",
+        "guidance": (
+            "Use this for rooms with a raised floor as air plenum. Split the sensible load into the "
+            "occupied zone and the space above it."
+        ),
+        "formulas_latex": [
+            r"V = \frac{3.6 \, Q_z}{c_p \rho (t_n - t_o)}, \quad c_p = 1.01 \ \text{kJ/(kg·K)}",
+            r"t_h = t_n + \frac{3.6 \, Q_f}{c_p \rho V}",
+            r"\Delta t_p = g_p l_p",
+            r"t_p = t_o - \Delta t_p",
+            r"q_f = \frac{V}{A_f}",
+        ],
+    },
+    "mechanical/N-6110": {
+        "group": "room-air-distribution",
+        "slug": "n-6110-cold-downdraught",
+        "featured_case": "N-6110-V1",
+        "guidance": (
+            "Use this for high glass walls in winter: is it draughty near the floor, and how far from the "
+            "glass? Take the surface temperature from mechanical/H-7202 or a window calculation."
+        ),
+        "formulas_latex": [
+            r"\Delta t_w = t_r - t_w",
+            r"x < 0.4 \ \text{m:} \ v_x = 0.055 \sqrt{H \Delta t_w}",
+            r"0.4 \le x \le 2 \ \text{m:} \ v_x = \frac{0.095 \sqrt{H \Delta t_w}}{x + 1.32}",
+            r"x > 2 \ \text{m:} \ v_x = 0.028 \sqrt{H \Delta t_w}",
+            r"t_x = t_r - (0.30 - 0.034 \, x) \, \Delta t_w",
+            r"H_m = H \left( \frac{v_a}{v_x} \right)^2",
+            r"Gr = \frac{g \, \Delta t_w H^3}{(t_r + 273.15) \, \nu^2}, \ \nu = 15 \cdot 10^{-6} \ \text{m}^2/\text{s}",
+        ],
+    },
+    "mechanical/N-6111": {
+        "group": "room-air-distribution",
+        "slug": "n-6111-thermal-plume",
+        "featured_case": "N-6111-V1",
+        "guidance": (
+            "Use this for the warm air above a person, a machine or a cooker, for example to size a hood "
+            "or an air layer. For fires use mechanical/N-4007."
+        ),
+        "formulas_latex": [
+            r"y_v = y_0 \ \text{or} \ 2d",
+            r"V_y = 3600 \, C N^{1/3} \Phi_k^{1/3} (y + y_v)^{5/3}, \quad C = 0.006, \ 0.0032, \ 0.002",
+            r"\Delta t_m = \frac{3.6 \, N \Phi_k}{\rho c_p V_y}, \quad c_p = 1.01 \ \text{kJ/(kg·K)}",
+            r"y_t = 0.74 \, \Phi_k^{1/4} g_t^{-3/8} - y_v",
+            r"y_m = 0.98 \, \Phi_k^{1/4} g_t^{-3/8} - y_v",
+        ],
+    },
+    "mechanical/N-6201": {
+        "group": "room-air-distribution",
+        "slug": "n-6201-duct-velocity",
+        "featured_case": "N-6201-V1",
+        "guidance": (
+            "Use this for the first size of a duct. Then find the pressure loss with mechanical/Q-6105 "
+            "and go to a standard size."
+        ),
+        "formulas_latex": [
+            r"v_l, \ v_h, \ v_{max} \ \text{(table 6.6.3)}",
+            r"A_{min} = \frac{V}{3600 \, v_{max}}",
+            r"A_r = \frac{V}{3600 \, v_h}, \quad D_r = \sqrt{\frac{4 A_r}{\pi}}",
+            r"v = \frac{V}{3600 \, a b} \ \ \text{or} \ \ \frac{4V}{3600 \, \pi D^2}",
+            r"a_r = \frac{A_r}{b}",
+            r"r_s = \frac{\max(a, b)}{\min(a, b)}",
+        ],
+    },
+    "mechanical/N-6202": {
+        "group": "room-air-distribution",
+        "slug": "n-6202-duct-leakage-gb",
+        "featured_case": "N-6202-V1",
+        "guidance": (
+            "Use this for projects in China: how much may the ducts leak, and does the test pass? For "
+            "European and American classes use mechanical/Q-6107."
+        ),
+        "formulas_latex": [
+            r"C_L = 0.1056, \ 0.0352, \ 0.0117",
+            r"L_a = f \, C_L \, p_w^{0.65}, \quad f = 1 \ \text{or} \ 0.5",
+            r"Q_a = L_a A_d",
+            r"\eta_L = \frac{Q_m}{Q_a}",
+            r"s_V = \frac{Q_a}{V}",
         ],
     },
     "mechanical/N-7001": {

@@ -51,6 +51,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'free-air-jet' | 'bent-air-jet' | 'ceiling-air-jet' | 'diffuser-pair' | 'vertical-air-jet' | 'draft-chart' | 'return-opening' | 'displacement-room' | 'raised-floor' | 'cold-glass-flow' | 'warm-object-plume' | 'duct-shapes'
   | 'flame-plume' | 'smoke-vent-test' | 'smoke-inlet-pair' | 'hot-layer-plume' | 'smoke-backflow' | 'leaky-room' | 'gaps-in-series' | 'stack-effect-shaft' | 'fire-room-pressure' | 'smoke-zone-vent' | 'smoke-purge-curve' | 'elevator-piston'
   | 'smoke-layer-room' | 'atrium-spill-plume' | 'fire-growth-curve' | 'smoke-inlet-depth' | 'smoke-zones-system' | 'pressurised-stair' | 'door-against-pressure'
   | 'summer-day' | 'degree-day-year' | 'room-loads' | 'tall-house-gaps' | 'loads-by-hour'
@@ -3846,6 +3847,96 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'elevator-piston', title: 'A car that moves up, away from the floor on fire',
     labels: { v: 'v', As: 'A_s', Aa: 'A_a', Ars: 'A_rs', Air: 'A_ir', Aio: 'A_io', dpr: 'Δ p_ri', dps: 'Δ p_so' },
     caption: 'Without a lobby the shaft door is the only barrier between shaft and building.',
+  },
+  'mechanical/N-6001': {
+    figure: 'free-air-jet', title: 'Free jet from a round outlet',
+    labels: { V: 'V', v0: 'v_0', A: 'A_0', vx: 'v_x', vr: 'v_r', r: 'r', x: 'x', X: 'X', L: 'L', n: 'V_x' },
+    caption: 'The throw is measured to the point where the axis has the end velocity.',
+  },
+  'mechanical/N-6002': {
+    figure: 'free-air-jet', title: 'Free jet from a long slot, in section',
+    labels: { V: 'q', v0: 'v_0', A: 'b', vx: 'v_x', vr: 'v_y', r: 'y', x: 'x', X: 'X', L: 'L', n: 'q_x' },
+    caption: 'A flat jet slows down less than a round one.',
+  },
+  'mechanical/N-6003': {
+    figure: 'bent-air-jet', title: 'Cold jet from a nozzle',
+    labels: { v0: 'v_0', A: 'A_0', al: 'α_0', ts: 't_s', h0: 'h_0', hz: 'h_z', x: 'x', z: 'z', vx: 'v_x', tx: 't_x', tr: 't_r', xz: 'x_z' },
+    caption: 'A warm jet bends upwards in the same way.',
+  },
+  'mechanical/N-6004': {
+    figure: 'ceiling-air-jet', title: 'Cold jet along the ceiling',
+    labels: { v0: 'v_0', A: 'A_0', ts: 't_s', tr: 't_r', xs: 'x_s', L: 'L' },
+    caption: 'The attached length ends where the jet leaves the ceiling.',
+  },
+  'mechanical/N-6005': {
+    figure: 'ceiling-air-jet', title: 'Side wall grille and the occupied zone',
+    labels: { V: 'V', n: 'n', v0: 'v_0', A: 'A_0', X: 'X', L: 'L', vL: 'v_L', vz: 'v_z' },
+    caption: 'The air returns along the floor, through the zone where people are.',
+  },
+  'mechanical/N-6006': {
+    figure: 'diffuser-pair', title: 'Ceiling diffusers side by side',
+    labels: { V: 'V', v0: 'v_0', l: 'l', H: 'H', hz: 'h_z', vz: 'v_z', xz: 'x_z', Af: 'A_f', n: 'n' },
+    caption: 'The way of the jet runs along the ceiling and down to the occupied zone.',
+  },
+  'mechanical/N-6009': {
+    figure: 'vertical-air-jet', title: 'Warm air blown down',
+    labels: { v0: 'v_0', A: 'A_0', ts: 't_s', tr: 't_r', y: 'y', vy: 'v_y', ty: 't_y', ym: 'y_m', Kn: 'K_n' },
+    caption: 'Cold air blown down is drawn on by its weight instead and does not turn back.',
+  },
+  'mechanical/N-6101': {
+    figure: 'draft-chart', title: 'Comfortable field of the draft temperature',
+    labels: { dt: 't_x', v: 'v_x', th: 'θ' },
+    caption: 'To the left the air is cooler than the room, to the right warmer.',
+  },
+  'mechanical/N-6102': {
+    figure: 'draft-chart', title: 'Measured points and the comfortable field',
+    labels: { dt: 't_x', v: 'v_x', th: 'ADPI' },
+    caption: 'The index is the share of all points that lie in the green field.',
+  },
+  'mechanical/N-6103': {
+    figure: 'ventilated-room', title: 'Air that enters, reaches people and leaves',
+    labels: { fresh: 'c_0', C: 'c_z', V: 'V', ex: 'c_R', n: 'N' },
+    caption: 'If the exhaust is cleaner than the air around people, supply air is lost.',
+  },
+  'mechanical/N-6104': {
+    figure: 'ventilated-room', title: 'Supply air that carries the heat away',
+    labels: { fresh: 't_s', C: 't_n', V: 'V', n: 'N', src: 'Q_s' },
+    caption: 'A larger temperature difference needs less air.',
+  },
+  'mechanical/N-6105': {
+    figure: 'return-opening', title: 'Air in front of a return grille',
+    labels: { V: 'V', A: 'A_g', vg: 'v_g', x: 'x', vx: 'v_x' },
+    caption: 'The velocity falls with the square of the distance.',
+  },
+  'mechanical/N-6107': {
+    figure: 'displacement-room', title: 'Room with displacement ventilation',
+    labels: { V: 'V', ts: 't_s', te: 't_e', hs: 'h_s', H: 'H', F: 'Φ_j', Af: 'A_f', dtv: 'Δ t_v' },
+    caption: 'The border of the two layers lies where the plumes carry as much air as is supplied.',
+  },
+  'mechanical/N-6108': {
+    figure: 'raised-floor', title: 'Air supply through a raised floor',
+    labels: { V: 'V', tp: 't_p', to: 't_o', tn: 't_n', th: 't_h', l: 'l_p', Qz: 'Q_z', Qf: 'Q_f' },
+    caption: 'The green line is the top of the occupied zone.',
+  },
+  'mechanical/N-6110': {
+    figure: 'cold-glass-flow', title: 'Cold air in front of a glass wall',
+    labels: { H: 'H', tw: 't_w', tr: 't_r', x: 'x', vx: 'v_x', tx: 't_x' },
+    caption: 'Beyond 2 m the velocity hardly falls any more.',
+  },
+  'mechanical/N-6111': {
+    figure: 'warm-object-plume', title: 'Plume above a warm object',
+    labels: { Q: 'Φ_k', y: 'y', y0: 'y_v', V: 'V_y', yt: 'y_t', ym: 'y_m', dt: 'Δ t_m', d: 'd' },
+    caption: 'The plume grows as if it came from the virtual origin below the object.',
+  },
+  'mechanical/N-6201': {
+    figure: 'duct-shapes', title: 'Free section of a duct',
+    labels: { V: 'V', a: 'a', b: 'b', D: 'D', v: 'v' },
+    caption: 'A flat duct needs more sheet metal and loses more pressure than a square one.',
+  },
+  'mechanical/N-6202': {
+    figure: 'duct-shapes', title: 'Air that leaks from ducts',
+    labels: { p: 'p_w', Q: 'Q_a', A: 'A_d', V: 'V' },
+    caption: 'Ducts leak at their seams and joints.',
   },
   'mechanical/N-5001': {
     figure: 'supply-line', title: 'From supply air to room air',

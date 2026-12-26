@@ -304,6 +304,85 @@ SHANGHAI_88 = _chinese(
 )
 
 
+NPTEL_JETS = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 39: space air distribution",
+    publisher="NPTEL (IIT Kharagpur)",
+    license_status="method_cited",
+    section="Equations 39.1 to 39.13, table 39.3, questions 10 to 12",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2039.pdf",
+    note="Read for round and slot jets, throw, outlets and the air diffusion performance index. Its factor for the "
+    "effective draft temperature carries a slip of units (per minute for per second) and is not used.",
+)
+JET_REVIEW = Source(
+    title="Characteristics of diffuser air jets and airflow in the occupied regions of mechanically ventilated rooms: "
+    "a literature review (CH-93-12-1)",
+    publisher="ASHRAE Transactions (Z. H. Li, J. S. Zhang, A. M. Zhivov and L. L. Christianson)",
+    year=1993,
+    license_status="method_cited",
+    section="Equations 1 to 18",
+    url="https://www.aivc.org/sites/default/files/airbase_6532.pdf",
+    note="Read for the decay, the path and the separation of jets that are warmer or colder than the room.",
+)
+FLOW_ELEMENTS = Source(
+    title="Flow element models, chapter 2.2 Boundary layer flow (Indoor Environmental Technology, paper 65)",
+    publisher="Aalborg University (P. Heiselberg and P. V. Nielsen)",
+    year=1996,
+    license_status="method_cited",
+    section="Equations 2.2.1 to 2.2.44",
+    url="https://www.aivc.org/sites/default/files/airbase_11197.pdf",
+    note="Read for wall jets, vertical jets, thermal plumes, cold air from walls and the flow in front of an exhaust "
+    "opening.",
+)
+NIELSEN_1999 = Source(
+    title="Ventilation in commercial and residential buildings (Gul serie, no. 43)",
+    publisher="Aalborg University (P. V. Nielsen)",
+    year=1999,
+    license_status="method_cited",
+    section="Sections on air distribution, ventilation effectiveness and air exchange efficiency",
+    url="https://vbn.aau.dk/",
+    note="Read for the design of wall jets by their throw, the velocity in the occupied zone and the two indices.",
+)
+NIST_DRAFT = Source(
+    title="Numerical simulation of the performance of building ventilation systems",
+    publisher="US National Institute of Standards and Technology (J. B. Fang and R. A. Grot)",
+    license_status="public_domain",
+    section="Equation 6",
+    url="https://www.aivc.org/sites/default/files/airbase_3440.pdf",
+    note="Read for the effective draft temperature in SI units and the limits of the air diffusion performance index.",
+)
+GB_50736_AIR = _chinese(
+    "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings "
+    "(民用建筑供暖通风与空气调节设计规范)",
+    2012,
+    "Clauses 6.6.1, 6.6.3, 7.4.7, 7.4.8, 7.4.10 and 7.4.13, with their explanations",
+    "nuantong/908efaf8.html",
+    "Read for the speeds in ducts and at return grilles, the supply temperature difference and the rules of "
+    "displacement and underfloor supply. The tables were read from the pictures on that page.",
+)
+MEASURES_FLOOR = _chinese(
+    "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning "
+    "(全国民用建筑工程设计技术措施 暖通空调·动力)",
+    2009,
+    "Clauses 5.16.4 and 5.16.5",
+    "nuantong/ae16f016.html",
+    "Read for the air flow and return temperature of underfloor supply. Table 5.16.4 is not included.",
+)
+GB_51251_DUCTS = _chinese(
+    "GB 51251-2017 Technical standard for smoke management systems in buildings (建筑防烟排烟系统技术标准)",
+    2017,
+    "Clause 6.3.3",
+    "jianzhu/90dda13c.html",
+    "Read in a scan of the printed standard for the leakage that ducts may have.",
+)
+JGJ_440_DUCTS = _chinese(
+    "JGJ/T 440-2018 Technical standard for fresh air systems of residential buildings (住宅新风系统技术标准)",
+    2018,
+    "Clause 5.4.4",
+    "nuantong/4e470d18.html",
+    "Read for the same limit in low pressure ducts of fresh air systems.",
+)
+
+
 def _tower(lecture: int, section: str, note: str) -> Source:
     return Source(
         title=f"NPTEL course 103103035, Mass Transfer Operation 1, module 6, lecture {lecture}: cooling towers",
