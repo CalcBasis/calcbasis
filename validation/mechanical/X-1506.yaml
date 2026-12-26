@@ -1,0 +1,170 @@
+calculation: mechanical/X-1506
+cases:
+- id: X-1506-V1
+  title: Two solvents half and half
+  kind: cross_check
+  source: Product of the constants, each to the power of its share. Here the geometric mean, 2,000,000 kPa.
+  inputs:
+    solvents:
+    - fraction: 0.5
+      henry_constant: 4000000.0 kPa
+    - fraction: 0.5
+      henry_constant: 1000000.0 kPa
+    partial_pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      henry_constant:
+        value: 2000000.0
+        unit: kPa
+        rel_tol: 1.0e-07
+      linear_constant:
+        value: 2500000.0
+        unit: kPa
+        rel_tol: 1.0e-07
+      dissolved_fraction:
+        value: 5.06625e-05
+        unit: '1'
+        rel_tol: 1.0e-07
+      dissolved_ratio:
+        value: 5.06650668e-05
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-1506-V2
+  title: Three solvents
+  kind: cross_check
+  source: Product of the constants, each to the power of its share.
+  inputs:
+    solvents:
+    - fraction: 0.2
+      henry_constant: 4400000.0 kPa
+    - fraction: 0.5
+      henry_constant: 600000.0 kPa
+    - fraction: 0.3
+      henry_constant: 90000.0 kPa
+    partial_pressure: 500 kPa
+  expect:
+    no_warnings: true
+    results:
+      henry_constant:
+        value: 505869.987
+        unit: kPa
+        rel_tol: 1.0e-07
+      linear_constant:
+        value: 1207000.0
+        unit: kPa
+        rel_tol: 1.0e-07
+      dissolved_fraction:
+        value: 0.000988396255
+        unit: '1'
+        rel_tol: 1.0e-07
+      dissolved_ratio:
+        value: 0.000989374148
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-1506-V3
+  title: With a measured correction
+  kind: cross_check
+  source: Product of the constants, each to the power of its share.
+  inputs:
+    solvents:
+    - fraction: 0.6
+      henry_constant: 4400000.0 kPa
+    - fraction: 0.4
+      henry_constant: 600000.0 kPa
+    partial_pressure: 100 kPa
+    interaction: 1.1
+  expect:
+    no_warnings: true
+    results:
+      henry_constant:
+        value: 2582176.05
+        unit: kPa
+        rel_tol: 1.0e-07
+      linear_constant:
+        value: 2880000.0
+        unit: kPa
+        rel_tol: 1.0e-07
+      dissolved_fraction:
+        value: 3.87270263e-05
+        unit: '1'
+        rel_tol: 1.0e-07
+      dissolved_ratio:
+        value: 3.87285262e-05
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-1506-B1
+  title: One solvent only
+  kind: boundary
+  source: The constant of the pure solvent.
+  inputs:
+    solvents:
+    - fraction: 1.0
+      henry_constant: 4000000.0 kPa
+    - fraction: 0.0
+      henry_constant: 1000000.0 kPa
+    partial_pressure: 100 kPa
+  expect:
+    results:
+      henry_constant:
+        value: 4000000.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      linear_constant:
+        value: 4000000.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: X-1506-B2
+  title: Not dilute any more
+  kind: boundary
+  source: Product of the constants, each to the power of its share.
+  inputs:
+    solvents:
+    - fraction: 0.5
+      henry_constant: 1000 kPa
+    - fraction: 0.5
+      henry_constant: 1000 kPa
+    partial_pressure: 100 kPa
+  expect:
+    warnings:
+    - not_dilute
+    results:
+      henry_constant:
+        value: 1000.0
+        unit: kPa
+        rel_tol: 1.0e-07
+      linear_constant:
+        value: 1000.0
+        unit: kPa
+        rel_tol: 1.0e-07
+      dissolved_fraction:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-07
+      dissolved_ratio:
+        value: 0.111111111
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-1506-R1
+  title: Fractions do not add up
+  kind: reject
+  source: The shares must add up to 1.
+  inputs:
+    solvents:
+    - fraction: 0.5
+      henry_constant: 1000000.0 kPa
+    - fraction: 0.4
+      henry_constant: 2000000.0 kPa
+  expect_error: invalid_value
+- id: X-1506-R2
+  title: Half of the liquid would be gas
+  kind: reject
+  source: Outside Henry's law.
+  inputs:
+    solvents:
+    - fraction: 0.5
+      henry_constant: 1000 kPa
+    - fraction: 0.5
+      henry_constant: 1000 kPa
+    partial_pressure: 600 kPa
+  expect_error: out_of_scope

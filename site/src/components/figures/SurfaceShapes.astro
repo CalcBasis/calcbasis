@@ -1,0 +1,19 @@
+---
+/** Flow along a plate, across a cylinder and through a wetted tube. Slots: u, l1, l2, l3, c. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="A fluid flows along a flat plate, across a cylinder and through a tube.">
+  <Defs />
+
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="20" y1="70" x2="60" y2="70" marker-end="url(#af)" /><line x1="20" y1="90" x2="60" y2="90" marker-end="url(#af)" /><line x1="20" y1="110" x2="60" y2="110" marker-end="url(#af)" /></g>
+  <rect x="70" y="122" width="130" height="10" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M70 122 Q110 92 200 84" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" fill="none" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="250" y1="78" x2="290" y2="78" marker-end="url(#af)" /><line x1="250" y1="98" x2="290" y2="98" marker-end="url(#af)" /><line x1="250" y1="118" x2="290" y2="118" marker-end="url(#af)" /></g>
+  <circle cx="340" cy="98" r="30" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M296 50 Q340 44 384 66 Q410 76 440 74 M296 146 Q340 152 384 130 Q410 120 440 122" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" fill="none" />
+  <rect x="110" y="206" width="240" height="60" fill="#fff" stroke="none" /><rect x="110" y="206" width="240" height="7" fill="#8fb9cf" /><rect x="110" y="259" width="240" height="7" fill="#8fb9cf" /><path d="M110 206 H350 M110 266 H350" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="60" y1="224" x2="150" y2="224" marker-end="url(#af)" /><line x1="60" y1="236" x2="150" y2="236" marker-end="url(#af)" /><line x1="60" y1="248" x2="150" y2="248" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="72" y1="150" x2="198" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="70" y1="136" x2="70" y2="156"  /><line x1="200" y1="136" x2="200" y2="156"  /><line x1="340" y1="70" x2="340" y2="126" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="290" y1="208" x2="290" y2="264" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.u} x={40} y={60} anchor="middle" /><Sym s={l.l1} x={135} y={170} anchor="middle" /><Sym s={l.l2} x={348} y={102} /><Sym s={l.l3} x={298} y={241} /></g><g class="note"><text x="70" y="190">plate</text><text x="310" y="170">cylinder</text><text x="110" y="284">wetted tube</text></g>
+</svg>

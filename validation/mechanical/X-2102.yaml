@@ -1,0 +1,269 @@
+calculation: mechanical/X-2102
+cases:
+- id: X-2102-V1
+  title: One component between the keys
+  kind: cross_check
+  source: Roots of the feed equation as a polynomial (numpy), then all Underwood equations solved together.
+  inputs:
+    components:
+    - feed: 40 kmol/h
+      volatility: 4
+    - feed: 30 kmol/h
+      volatility: 2
+    - feed: 30 kmol/h
+      volatility: 1
+    light_key: 1
+    heavy_key: 3
+    light_recovery: 0.99
+    heavy_recovery: 0.99
+  expect:
+    no_warnings: true
+    results:
+      minimum_reflux:
+        value: 0.633333333
+        unit: '1'
+        rel_tol: 1.0e-07
+      minimum_vapor:
+        value: 81.6666667
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      distillate:
+        value: 50.0
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      root_1:
+        value: 2.61742383
+        unit: '1'
+        rel_tol: 1.0e-07
+      root_2:
+        value: 1.22257617
+        unit: '1'
+        rel_tol: 1.0e-07
+      distillate_1:
+        value: 39.6
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      distillate_2:
+        value: 10.1
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      distillate_3:
+        value: 0.3
+        unit: kmol/h
+        rel_tol: 1.0e-07
+- id: X-2102-V2
+  title: Two components between, partly vaporized feed
+  kind: cross_check
+  source: Roots of the feed equation as a polynomial (numpy), then all Underwood equations solved together.
+  inputs:
+    components:
+    - feed: 10 kmol/h
+      volatility: 9
+    - feed: 25 kmol/h
+      volatility: 5
+    - feed: 20 kmol/h
+      volatility: 3
+    - feed: 25 kmol/h
+      volatility: 2
+    - feed: 20 kmol/h
+      volatility: 1
+    light_key: 2
+    heavy_key: 5
+    light_recovery: 0.98
+    heavy_recovery: 0.97
+    feed_liquid: 0.6
+  expect:
+    no_warnings: true
+    results:
+      minimum_reflux:
+        value: 0.489677675
+        unit: '1'
+        rel_tol: 1.0e-07
+      minimum_vapor:
+        value: 84.5568646
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      distillate:
+        value: 56.7618526
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      root_1:
+        value: 3.94350178
+        unit: '1'
+        rel_tol: 1.0e-07
+      root_2:
+        value: 2.43550349
+        unit: '1'
+        rel_tol: 1.0e-07
+      root_3:
+        value: 1.1995615
+        unit: '1'
+        rel_tol: 1.0e-07
+      distillate_1:
+        value: 10.0
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      distillate_2:
+        value: 24.5
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      distillate_3:
+        value: 12.4132864
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      distillate_4:
+        value: 9.24856625
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      distillate_5:
+        value: 0.6
+        unit: kmol/h
+        rel_tol: 1.0e-07
+- id: X-2102-V3
+  title: Neighbouring keys, subcooled feed
+  kind: cross_check
+  source: Roots of the feed equation as a polynomial (numpy), then all Underwood equations solved together.
+  inputs:
+    components:
+    - feed: 20 kmol/h
+      volatility: 4
+    - feed: 40 kmol/h
+      volatility: 2.4
+    - feed: 30 kmol/h
+      volatility: 1.5
+    - feed: 10 kmol/h
+      volatility: 1
+    light_key: 2
+    heavy_key: 3
+    light_recovery: 0.95
+    heavy_recovery: 0.95
+    feed_liquid: 1.2
+  expect:
+    no_warnings: true
+    results:
+      minimum_reflux:
+        value: 1.76043802
+        unit: '1'
+        rel_tol: 1.0e-07
+      minimum_vapor:
+        value: 164.246062
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      distillate:
+        value: 59.5
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      root_1:
+        value: 1.74015529
+        unit: '1'
+        rel_tol: 1.0e-07
+      distillate_1:
+        value: 20.0
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      distillate_2:
+        value: 38.0
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      distillate_3:
+        value: 1.5
+        unit: kmol/h
+        rel_tol: 1.0e-07
+- id: X-2102-B1
+  title: Two components
+  kind: boundary
+  source: 'For two components the pinch lies at the feed: R_m = (x_D − y_F)/(y_F − x_F).'
+  inputs:
+    components:
+    - feed: 40 kmol/h
+      volatility: 3
+    - feed: 60 kmol/h
+      volatility: 1
+    light_key: 1
+    heavy_key: 2
+    light_recovery: 0.999
+    heavy_recovery: 0.999
+  expect:
+    results:
+      minimum_reflux:
+        value: 1.24437781
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-2102-B2
+  title: Low recovery
+  kind: boundary
+  source: Roots of the feed equation as a polynomial (numpy), then all Underwood equations solved together.
+  inputs:
+    components:
+    - feed: 40 kmol/h
+      volatility: 4
+    - feed: 30 kmol/h
+      volatility: 2
+    - feed: 30 kmol/h
+      volatility: 1
+    light_key: 1
+    heavy_key: 2
+    light_recovery: 0.85
+    heavy_recovery: 0.95
+  expect:
+    warnings:
+    - loose_split
+    results:
+      minimum_reflux:
+        value: 1.63403366
+        unit: '1'
+        rel_tol: 1.0e-07
+      minimum_vapor:
+        value: 93.5081951
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      distillate:
+        value: 35.5
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      root_1:
+        value: 2.61742383
+        unit: '1'
+        rel_tol: 1.0e-07
+      distillate_1:
+        value: 34.0
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      distillate_2:
+        value: 1.5
+        unit: kmol/h
+        rel_tol: 1.0e-07
+- id: X-2102-R1
+  title: Keys exchanged
+  kind: reject
+  source: The light key must stand above the heavy key.
+  inputs:
+    components:
+    - feed: 40 kmol/h
+      volatility: 4
+    - feed: 30 kmol/h
+      volatility: 2
+    - feed: 30 kmol/h
+      volatility: 1
+    light_key: 3
+    heavy_key: 1
+    light_recovery: 0.99
+    heavy_recovery: 0.99
+  expect_error: invalid_value
+- id: X-2102-R2
+  title: Table not sorted
+  kind: reject
+  source: The volatilities must fall.
+  inputs:
+    components:
+    - feed: 40 kmol/h
+      volatility: 2
+    - feed: 30 kmol/h
+      volatility: 4
+    - feed: 30 kmol/h
+      volatility: 1
+    light_key: 1
+    heavy_key: 3
+    light_recovery: 0.99
+    heavy_recovery: 0.99
+  expect_error: invalid_value

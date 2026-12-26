@@ -1,0 +1,158 @@
+calculation: mechanical/X-7201
+cases:
+- id: X-7201-V1
+  title: Column with 39 trays
+  kind: cross_check
+  source: Slope of the hold-up by differences; arrival times from the Erlang distribution of scipy.
+  inputs:
+    liquid_flow: 50 m**3/h
+    weir_length: 1.5 m
+    weir_height: 50 mm
+    active_area: 2.5 m**2
+    trays: 39
+  expect:
+    no_warnings: true
+    results:
+      tray_lag:
+        value: 3.96850263
+        unit: s
+        rel_tol: 1.0e-06
+      delay:
+        value: 2.57952671
+        unit: min
+        rel_tol: 1.0e-06
+      time_first:
+        value: 2.06635039
+        unit: min
+        rel_tol: 1.0e-06
+      time_most:
+        value: 3.12101289
+        unit: min
+        rel_tol: 1.0e-06
+      weir_crest:
+        value: 33.0708552
+        unit: mm
+        rel_tol: 1.0e-07
+      tray_holdup:
+        value: 0.145177138
+        unit: m**3
+        rel_tol: 1.0e-07
+      passage_time:
+        value: 6.79429006
+        unit: min
+        rel_tol: 1.0e-07
+- id: X-7201-V2
+  title: Small column
+  kind: cross_check
+  source: Slope of the hold-up by differences; arrival times from the Erlang distribution of scipy.
+  inputs:
+    liquid_flow: 8 m**3/h
+    weir_length: 0.7 m
+    weir_height: 25 mm
+    active_area: 0.5 m**2
+    trays: 12
+    froth_density: 0.3
+  expect:
+    no_warnings: true
+    results:
+      tray_lag:
+        value: 2.4300329
+        unit: s
+        rel_tol: 1.0e-06
+      delay:
+        value: 0.48600658
+        unit: min
+        rel_tol: 1.0e-06
+      time_first:
+        value: 0.317092645
+        unit: min
+        rel_tol: 1.0e-06
+      time_most:
+        value: 0.672233048
+        unit: min
+        rel_tol: 1.0e-06
+      weir_crest:
+        value: 16.2002193
+        unit: mm
+        rel_tol: 1.0e-07
+      tray_holdup:
+        value: 0.0118501097
+        unit: m**3
+        rel_tol: 1.0e-07
+      passage_time:
+        value: 1.06650987
+        unit: min
+        rel_tol: 1.0e-07
+- id: X-7201-V3
+  title: Large splitter
+  kind: cross_check
+  source: Slope of the hold-up by differences; arrival times from the Erlang distribution of scipy.
+  inputs:
+    liquid_flow: 400 m**3/h
+    weir_length: 3.5 m
+    weir_height: 50 mm
+    active_area: 12 m**2
+    trays: 100
+    froth_density: 0.25
+  expect:
+    no_warnings: true
+    results:
+      tray_lag:
+        value: 5.41402252
+        unit: s
+        rel_tol: 1.0e-06
+      delay:
+        value: 9.02337086
+        unit: min
+        rel_tol: 1.0e-06
+      time_first:
+        value: 7.88801754
+        unit: min
+        rel_tol: 1.0e-06
+      time_most:
+        value: 10.1973587
+        unit: min
+        rel_tol: 1.0e-06
+      weir_crest:
+        value: 75.1947571
+        unit: mm
+        rel_tol: 1.0e-07
+      tray_holdup:
+        value: 1.05233709
+        unit: m**3
+        rel_tol: 1.0e-07
+      passage_time:
+        value: 15.7850563
+        unit: min
+        rel_tol: 1.0e-07
+- id: X-7201-B1
+  title: One tray
+  kind: boundary
+  source: 'A single lag: 10 % after 0.10536 and 90 % after 2.30259 time constants.'
+  inputs:
+    liquid_flow: 20 m**3/h
+    weir_length: 1 m
+    weir_height: 40 mm
+    active_area: 1 m**2
+    trays: 1
+  expect:
+    results:
+      time_first:
+        value: 0.00495740207
+        unit: min
+        rel_tol: 1.0e-06
+      time_most:
+        value: 0.108340777
+        unit: min
+        rel_tol: 1.0e-06
+- id: X-7201-R1
+  title: No liquid
+  kind: reject
+  source: Without flow no lag is defined.
+  inputs:
+    liquid_flow: 0 m**3/h
+    weir_length: 1 m
+    weir_height: 40 mm
+    active_area: 1 m**2
+    trays: 10
+  expect_error: out_of_scope

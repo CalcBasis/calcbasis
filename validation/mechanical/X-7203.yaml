@@ -1,0 +1,222 @@
+calculation: mechanical/X-7203
+cases:
+- id: X-7203-V1
+  title: Column A of Skogestad
+  kind: published
+  source: 'S. Skogestad, Trans IChemE 75 A (1997) 539, equation 31: gains 0.8754, −0.8618, 1.0846 and −1.0982, relative
+    gain 35.94, from the shortcut 50.1.'
+  inputs:
+    relative_volatility: 1.5
+    stages: 40
+    feed_stage: 21
+    feed_fraction: 0.5
+    distillate_fraction: 0.99
+    bottoms_fraction: 0.01
+  expect:
+    warnings:
+    - strong_interaction
+    results:
+      relative_gain:
+        value: 35.94
+        unit: '1'
+        rel_tol: 0.001
+      top_reflux:
+        value: 0.8754
+        unit: '1'
+        rel_tol: 0.0001
+      top_boilup:
+        value: -0.8618
+        unit: '1'
+        rel_tol: 0.0001
+      bottom_reflux:
+        value: 1.0846
+        unit: '1'
+        rel_tol: 0.0001
+      bottom_boilup:
+        value: -1.0982
+        unit: '1'
+        rel_tol: 0.0001
+      estimate:
+        value: 50.1
+        unit: '1'
+        rel_tol: 0.002
+- id: X-7203-V2
+  title: Partly vaporized feed
+  kind: cross_check
+  source: All stage balances solved together by Newton's method; gains from the Jacobian, relative gains with the inverse
+    matrix.
+  inputs:
+    relative_volatility: 2.4
+    stages: 16
+    feed_stage: 8
+    feed_fraction: 0.4
+    distillate_fraction: 0.97
+    bottoms_fraction: 0.03
+    feed_liquid: 0.7
+  expect:
+    no_warnings: true
+    results:
+      relative_gain:
+        value: 5.36382984
+        unit: '1'
+        rel_tol: 0.0001
+      relative_gain_dv:
+        value: 0.5488203
+        unit: '1'
+        rel_tol: 0.0001
+      top_reflux:
+        value: 1.31064217
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_boilup:
+        value: -1.18783137
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottom_reflux:
+        value: 0.699407685
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottom_boilup:
+        value: -0.779126973
+        unit: '1'
+        rel_tol: 1.0e-05
+      estimate:
+        value: 8.0999971
+        unit: '1'
+        rel_tol: 1.0e-06
+      reflux_over_feed:
+        value: 0.981215482
+        unit: '1'
+        rel_tol: 1.0e-06
+      boilup_over_feed:
+        value: 1.0748325
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7203-V3
+  title: Easy separation
+  kind: cross_check
+  source: All stage balances solved together by Newton's method; gains from the Jacobian, relative gains with the inverse
+    matrix.
+  inputs:
+    relative_volatility: 4
+    stages: 8
+    feed_stage: 4
+    feed_fraction: 0.3
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.01
+  expect:
+    warnings:
+    - strong_interaction
+    results:
+      relative_gain:
+        value: 10.1877826
+        unit: '1'
+        rel_tol: 0.0001
+      relative_gain_dv:
+        value: 0.853346583
+        unit: '1'
+        rel_tol: 0.0001
+      top_reflux:
+        value: 2.60005879
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_boilup:
+        value: -2.55920924
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottom_reflux:
+        value: 0.199358404
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottom_boilup:
+        value: -0.217583588
+        unit: '1'
+        rel_tol: 1.0e-05
+      estimate:
+        value: 17.7846729
+        unit: '1'
+        rel_tol: 1.0e-06
+      reflux_over_feed:
+        value: 0.856196388
+        unit: '1'
+        rel_tol: 1.0e-06
+      boilup_over_feed:
+        value: 1.16470703
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7203-B1
+  title: Three stages
+  kind: boundary
+  source: All stage balances solved together by Newton's method; gains from the Jacobian, relative gains with the inverse
+    matrix.
+  inputs:
+    relative_volatility: 3
+    stages: 3
+    feed_stage: 2
+    feed_fraction: 0.5
+    distillate_fraction: 0.8
+    bottoms_fraction: 0.2
+  expect:
+    warnings:
+    - strong_interaction
+    results:
+      relative_gain:
+        value: 12.4116965
+        unit: '1'
+        rel_tol: 0.0001
+      relative_gain_dv:
+        value: 0.520643015
+        unit: '1'
+        rel_tol: 0.0001
+      top_reflux:
+        value: 0.624771613
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_boilup:
+        value: -0.599585566
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottom_reflux:
+        value: 0.575228387
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottom_boilup:
+        value: -0.600414434
+        unit: '1'
+        rel_tol: 1.0e-05
+      estimate:
+        value: 7.82827534
+        unit: '1'
+        rel_tol: 1.0e-06
+      reflux_over_feed:
+        value: 1.11198096
+        unit: '1'
+        rel_tol: 1.0e-06
+      boilup_over_feed:
+        value: 1.61198096
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7203-R1
+  title: Products beyond total reflux
+  kind: reject
+  source: Eight stages at α = 1.5 are too few.
+  inputs:
+    relative_volatility: 1.5
+    stages: 8
+    feed_stage: 4
+    feed_fraction: 0.5
+    distillate_fraction: 0.99
+    bottoms_fraction: 0.01
+  expect_error: out_of_scope
+- id: X-7203-R2
+  title: Feed leaner than the bottoms
+  kind: reject
+  source: The feed must lie between the products.
+  inputs:
+    relative_volatility: 1.5
+    stages: 40
+    feed_stage: 21
+    feed_fraction: 0.005
+    distillate_fraction: 0.99
+    bottoms_fraction: 0.01
+  expect_error: invalid_value

@@ -1,0 +1,235 @@
+calculation: mechanical/X-5107
+cases:
+- id: X-5107-V1
+  title: Two vapours over a mixture in a tube, still air
+  kind: cross_check
+  source: Profiles from the matrix exponential of the three equations (scipy expm), the fluxes searched with fsolve until
+    the fractions at the end fit.
+  inputs:
+    temperature: 55.35 degC
+    pressure: 99.4 kPa
+    length: 238 mm
+    start_1: 0.319
+    start_2: 0.528
+    end_1: 0
+    end_2: 0
+    diffusivity_12: 0.0848 cm**2/s
+    diffusivity_13: 0.1372 cm**2/s
+    diffusivity_23: 0.1991 cm**2/s
+  expect:
+    no_warnings: true
+    results:
+      flux_1:
+        value: 0.00178300554
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      flux_2:
+        value: 0.00312799153
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      concentration:
+        value: 36.3929135
+        unit: mol/m**3
+        rel_tol: 1.0e-07
+      alone_1:
+        value: 0.000806015506
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+      alone_2:
+        value: 0.0022857129
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+- id: X-5107-V2
+  title: Thin film, small fractions
+  kind: cross_check
+  source: Profiles from the matrix exponential of the three equations (scipy expm), the fluxes searched with fsolve until
+    the fractions at the end fit.
+  inputs:
+    temperature: 25 degC
+    pressure: 101.325 kPa
+    length: 2 mm
+    start_1: 0.05
+    start_2: 0.1
+    end_1: 0.01
+    end_2: 0.02
+    diffusivity_12: 0.09 cm**2/s
+    diffusivity_13: 0.25 cm**2/s
+    diffusivity_23: 0.12 cm**2/s
+  expect:
+    no_warnings: true
+    results:
+      flux_1:
+        value: 0.020682004
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      flux_2:
+        value: 0.0224595278
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      concentration:
+        value: 40.8740445
+        unit: mol/m**3
+        rel_tol: 1.0e-07
+      alone_1:
+        value: 0.0210720815
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+      alone_2:
+        value: 0.0208844643
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+- id: X-5107-V3
+  title: Gases that move in opposite directions
+  kind: cross_check
+  source: Profiles from the matrix exponential of the three equations (scipy expm), the fluxes searched with fsolve until
+    the fractions at the end fit.
+  inputs:
+    temperature: 40 degC
+    pressure: 200 kPa
+    length: 5 mm
+    start_1: 0.02
+    start_2: 0.5
+    end_1: 0.2
+    end_2: 0.1
+    diffusivity_12: 0.15 cm**2/s
+    diffusivity_13: 0.7 cm**2/s
+    diffusivity_23: 0.2 cm**2/s
+  expect:
+    no_warnings: true
+    results:
+      flux_1:
+        value: -0.0621317539
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      flux_2:
+        value: 0.13367865
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      concentration:
+        value: 76.814533
+        unit: mol/m**3
+        rel_tol: 1.0e-07
+      alone_1:
+        value: -0.218243286
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+      alone_2:
+        value: 0.180602233
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+- id: X-5107-V4
+  title: No difference of gas 1, yet it is dragged along
+  kind: cross_check
+  source: Profiles from the matrix exponential of the three equations (scipy expm), the fluxes searched with fsolve until
+    the fractions at the end fit.
+  inputs:
+    temperature: 25 degC
+    pressure: 101.325 kPa
+    length: 10 mm
+    start_1: 0.1
+    start_2: 0.6
+    end_1: 0.1
+    end_2: 0.05
+    diffusivity_12: 0.05 cm**2/s
+    diffusivity_13: 0.3 cm**2/s
+    diffusivity_23: 0.1 cm**2/s
+  expect:
+    no_warnings: true
+    results:
+      flux_1:
+        value: 0.00746157664
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      flux_2:
+        value: 0.0400812398
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      concentration:
+        value: 40.8740445
+        unit: mol/m**3
+        rel_tol: 1.0e-07
+      alone_2:
+        value: 0.0353559438
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+- id: X-5107-B1
+  title: Dragged against its own difference
+  kind: boundary
+  source: Profiles from the matrix exponential of the three equations (scipy expm), the fluxes searched with fsolve until
+    the fractions at the end fit.
+  inputs:
+    temperature: 25 degC
+    pressure: 101.325 kPa
+    length: 10 mm
+    start_1: 0.1
+    start_2: 0.6
+    end_1: 0.11
+    end_2: 0.05
+    diffusivity_12: 0.05 cm**2/s
+    diffusivity_13: 0.3 cm**2/s
+    diffusivity_23: 0.1 cm**2/s
+  expect:
+    warnings:
+    - against_gradient
+    results:
+      flux_1:
+        value: 0.00727325387
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      flux_2:
+        value: 0.0396602919
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      concentration:
+        value: 40.8740445
+        unit: mol/m**3
+        rel_tol: 1.0e-07
+      alone_1:
+        value: -0.00137009396
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+      alone_2:
+        value: 0.0353559438
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+- id: X-5107-B2
+  title: Gas 2 not there
+  kind: boundary
+  source: The classical equation for one gas through a resting one.
+  inputs:
+    temperature: 25 degC
+    pressure: 101.325 kPa
+    length: 10 mm
+    start_1: 0.2
+    start_2: 0
+    end_1: 0.05
+    end_2: 0
+    diffusivity_12: 0.1 cm**2/s
+    diffusivity_13: 0.2 cm**2/s
+    diffusivity_23: 0.15 cm**2/s
+  expect:
+    results:
+      flux_1:
+        value: 0.0140484301
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+      alone_1:
+        value: 0.0140484301
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+- id: X-5107-R1
+  title: No resting gas
+  kind: reject
+  source: The fractions leave no room for the third gas.
+  inputs:
+    temperature: 25 degC
+    pressure: 101.325 kPa
+    length: 10 mm
+    start_1: 0.4
+    start_2: 0.6
+    end_1: 0.1
+    end_2: 0.1
+    diffusivity_12: 0.1 cm**2/s
+    diffusivity_13: 0.2 cm**2/s
+    diffusivity_23: 0.3 cm**2/s
+  expect_error: invalid_value

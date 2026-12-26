@@ -1,0 +1,730 @@
+calculation: mechanical/X-2009
+cases:
+- id: X-2009-V1
+  title: Boiling feed, flows that fall to the top
+  kind: cross_check
+  source: Balances of substance and heat around the ends solved for the vapour flow of each stage (scipy brentq); pinch
+    at every composition from linear systems (numpy).
+  inputs:
+    data:
+    - liquid_fraction: 0.0
+      vapor_fraction: 0.0
+      liquid_enthalpy: 5.0 kJ/mol
+      vapor_enthalpy: 38.0 kJ/mol
+    - liquid_fraction: 0.05
+      vapor_fraction: 0.116279
+      liquid_enthalpy: 4.95 kJ/mol
+      vapor_enthalpy: 37.302326 kJ/mol
+    - liquid_fraction: 0.1
+      vapor_fraction: 0.217391
+      liquid_enthalpy: 4.9 kJ/mol
+      vapor_enthalpy: 36.695654 kJ/mol
+    - liquid_fraction: 0.15
+      vapor_fraction: 0.306122
+      liquid_enthalpy: 4.85 kJ/mol
+      vapor_enthalpy: 36.163268 kJ/mol
+    - liquid_fraction: 0.2
+      vapor_fraction: 0.384615
+      liquid_enthalpy: 4.8 kJ/mol
+      vapor_enthalpy: 35.69231 kJ/mol
+    - liquid_fraction: 0.25
+      vapor_fraction: 0.454545
+      liquid_enthalpy: 4.75 kJ/mol
+      vapor_enthalpy: 35.27273 kJ/mol
+    - liquid_fraction: 0.3
+      vapor_fraction: 0.517241
+      liquid_enthalpy: 4.7 kJ/mol
+      vapor_enthalpy: 34.896554 kJ/mol
+    - liquid_fraction: 0.35
+      vapor_fraction: 0.57377
+      liquid_enthalpy: 4.65 kJ/mol
+      vapor_enthalpy: 34.55738 kJ/mol
+    - liquid_fraction: 0.4
+      vapor_fraction: 0.625
+      liquid_enthalpy: 4.6 kJ/mol
+      vapor_enthalpy: 34.25 kJ/mol
+    - liquid_fraction: 0.45
+      vapor_fraction: 0.671642
+      liquid_enthalpy: 4.55 kJ/mol
+      vapor_enthalpy: 33.970148 kJ/mol
+    - liquid_fraction: 0.5
+      vapor_fraction: 0.714286
+      liquid_enthalpy: 4.5 kJ/mol
+      vapor_enthalpy: 33.714284 kJ/mol
+    - liquid_fraction: 0.55
+      vapor_fraction: 0.753425
+      liquid_enthalpy: 4.45 kJ/mol
+      vapor_enthalpy: 33.47945 kJ/mol
+    - liquid_fraction: 0.6
+      vapor_fraction: 0.789474
+      liquid_enthalpy: 4.4 kJ/mol
+      vapor_enthalpy: 33.263156 kJ/mol
+    - liquid_fraction: 0.65
+      vapor_fraction: 0.822785
+      liquid_enthalpy: 4.35 kJ/mol
+      vapor_enthalpy: 33.06329 kJ/mol
+    - liquid_fraction: 0.7
+      vapor_fraction: 0.853659
+      liquid_enthalpy: 4.3 kJ/mol
+      vapor_enthalpy: 32.878046 kJ/mol
+    - liquid_fraction: 0.75
+      vapor_fraction: 0.882353
+      liquid_enthalpy: 4.25 kJ/mol
+      vapor_enthalpy: 32.705882 kJ/mol
+    - liquid_fraction: 0.8
+      vapor_fraction: 0.909091
+      liquid_enthalpy: 4.2 kJ/mol
+      vapor_enthalpy: 32.545454 kJ/mol
+    - liquid_fraction: 0.85
+      vapor_fraction: 0.934066
+      liquid_enthalpy: 4.15 kJ/mol
+      vapor_enthalpy: 32.395604 kJ/mol
+    - liquid_fraction: 0.9
+      vapor_fraction: 0.957447
+      liquid_enthalpy: 4.1 kJ/mol
+      vapor_enthalpy: 32.255318 kJ/mol
+    - liquid_fraction: 0.95
+      vapor_fraction: 0.979381
+      liquid_enthalpy: 4.05 kJ/mol
+      vapor_enthalpy: 32.123714 kJ/mol
+    - liquid_fraction: 1.0
+      vapor_fraction: 1.0
+      liquid_enthalpy: 4.0 kJ/mol
+      vapor_enthalpy: 32.0 kJ/mol
+    feed_fraction: 0.5
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+    feed_enthalpy: 4.5 kJ/mol
+    reflux_factor: 1.3
+    feed: 100 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      minimum_reflux:
+        value: 1.1876076
+        unit: '1'
+        rel_tol: 1.0e-05
+      used_reflux:
+        value: 1.54388988
+        unit: '1'
+        rel_tol: 1.0e-05
+      stages:
+        value: 13.4480824
+        unit: '1'
+        rel_tol: 0.0001
+      feed_stage:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_stages:
+        value: 6.56578895
+        unit: '1'
+        rel_tol: 1.0e-06
+      condenser_heat:
+        value: 35.9324445
+        unit: kJ/mol
+        rel_tol: 1.0e-05
+      reboiler_heat:
+        value: 35.9324445
+        unit: kJ/mol
+        rel_tol: 1.0e-05
+      condenser_duty:
+        value: 998.123458
+        unit: kW
+        rel_tol: 1.0e-05
+      reboiler_duty:
+        value: 998.123458
+        unit: kW
+        rel_tol: 1.0e-05
+- id: X-2009-V2
+  title: Cold feed, curved enthalpy of the liquid
+  kind: cross_check
+  source: Balances of substance and heat around the ends solved for the vapour flow of each stage (scipy brentq); pinch
+    at every composition from linear systems (numpy).
+  inputs:
+    data:
+    - liquid_fraction: 0.0
+      vapor_fraction: 0.0
+      liquid_enthalpy: 8.0 kJ/mol
+      vapor_enthalpy: 50.0 kJ/mol
+    - liquid_fraction: 0.0625
+      vapor_fraction: 0.210526
+      liquid_enthalpy: 7.820312 kJ/mol
+      vapor_enthalpy: 47.473688 kJ/mol
+    - liquid_fraction: 0.125
+      vapor_fraction: 0.363636
+      liquid_enthalpy: 7.65625 kJ/mol
+      vapor_enthalpy: 45.636368 kJ/mol
+    - liquid_fraction: 0.1875
+      vapor_fraction: 0.48
+      liquid_enthalpy: 7.507812 kJ/mol
+      vapor_enthalpy: 44.24 kJ/mol
+    - liquid_fraction: 0.25
+      vapor_fraction: 0.571429
+      liquid_enthalpy: 7.375 kJ/mol
+      vapor_enthalpy: 43.142852 kJ/mol
+    - liquid_fraction: 0.3125
+      vapor_fraction: 0.645161
+      liquid_enthalpy: 7.257812 kJ/mol
+      vapor_enthalpy: 42.258068 kJ/mol
+    - liquid_fraction: 0.375
+      vapor_fraction: 0.705882
+      liquid_enthalpy: 7.15625 kJ/mol
+      vapor_enthalpy: 41.529416 kJ/mol
+    - liquid_fraction: 0.4375
+      vapor_fraction: 0.756757
+      liquid_enthalpy: 7.070312 kJ/mol
+      vapor_enthalpy: 40.918916 kJ/mol
+    - liquid_fraction: 0.5
+      vapor_fraction: 0.8
+      liquid_enthalpy: 7.0 kJ/mol
+      vapor_enthalpy: 40.4 kJ/mol
+    - liquid_fraction: 0.5625
+      vapor_fraction: 0.837209
+      liquid_enthalpy: 6.945312 kJ/mol
+      vapor_enthalpy: 39.953492 kJ/mol
+    - liquid_fraction: 0.625
+      vapor_fraction: 0.869565
+      liquid_enthalpy: 6.90625 kJ/mol
+      vapor_enthalpy: 39.56522 kJ/mol
+    - liquid_fraction: 0.6875
+      vapor_fraction: 0.897959
+      liquid_enthalpy: 6.882812 kJ/mol
+      vapor_enthalpy: 39.224492 kJ/mol
+    - liquid_fraction: 0.75
+      vapor_fraction: 0.923077
+      liquid_enthalpy: 6.875 kJ/mol
+      vapor_enthalpy: 38.923076 kJ/mol
+    - liquid_fraction: 0.8125
+      vapor_fraction: 0.945455
+      liquid_enthalpy: 6.882812 kJ/mol
+      vapor_enthalpy: 38.65454 kJ/mol
+    - liquid_fraction: 0.875
+      vapor_fraction: 0.965517
+      liquid_enthalpy: 6.90625 kJ/mol
+      vapor_enthalpy: 38.413796 kJ/mol
+    - liquid_fraction: 0.9375
+      vapor_fraction: 0.983607
+      liquid_enthalpy: 6.945312 kJ/mol
+      vapor_enthalpy: 38.196716 kJ/mol
+    - liquid_fraction: 1.0
+      vapor_fraction: 1.0
+      liquid_enthalpy: 7.0 kJ/mol
+      vapor_enthalpy: 38.0 kJ/mol
+    feed_fraction: 0.35
+    distillate_fraction: 0.96
+    bottoms_fraction: 0.03
+    feed_enthalpy: 3.0 kJ/mol
+    reflux_ratio: 1.2
+  expect:
+    no_warnings: true
+    results:
+      minimum_reflux:
+        value: 0.894371432
+        unit: '1'
+        rel_tol: 1.0e-05
+      used_reflux:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      stages:
+        value: 10.3104731
+        unit: '1'
+        rel_tol: 0.0001
+      feed_stage:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_stages:
+        value: 4.94440558
+        unit: '1'
+        rel_tol: 1.0e-06
+      condenser_heat:
+        value: 23.8565164
+        unit: kJ/mol
+        rel_tol: 1.0e-05
+      reboiler_heat:
+        value: 28.4438145
+        unit: kJ/mol
+        rel_tol: 1.0e-05
+- id: X-2009-V3
+  title: Partly evaporated feed
+  kind: cross_check
+  source: Balances of substance and heat around the ends solved for the vapour flow of each stage (scipy brentq); pinch
+    at every composition from linear systems (numpy).
+  inputs:
+    data:
+    - liquid_fraction: 0.0
+      vapor_fraction: 0.0
+      liquid_enthalpy: 5.0 kJ/mol
+      vapor_enthalpy: 38.0 kJ/mol
+    - liquid_fraction: 0.05
+      vapor_fraction: 0.116279
+      liquid_enthalpy: 4.95 kJ/mol
+      vapor_enthalpy: 37.302326 kJ/mol
+    - liquid_fraction: 0.1
+      vapor_fraction: 0.217391
+      liquid_enthalpy: 4.9 kJ/mol
+      vapor_enthalpy: 36.695654 kJ/mol
+    - liquid_fraction: 0.15
+      vapor_fraction: 0.306122
+      liquid_enthalpy: 4.85 kJ/mol
+      vapor_enthalpy: 36.163268 kJ/mol
+    - liquid_fraction: 0.2
+      vapor_fraction: 0.384615
+      liquid_enthalpy: 4.8 kJ/mol
+      vapor_enthalpy: 35.69231 kJ/mol
+    - liquid_fraction: 0.25
+      vapor_fraction: 0.454545
+      liquid_enthalpy: 4.75 kJ/mol
+      vapor_enthalpy: 35.27273 kJ/mol
+    - liquid_fraction: 0.3
+      vapor_fraction: 0.517241
+      liquid_enthalpy: 4.7 kJ/mol
+      vapor_enthalpy: 34.896554 kJ/mol
+    - liquid_fraction: 0.35
+      vapor_fraction: 0.57377
+      liquid_enthalpy: 4.65 kJ/mol
+      vapor_enthalpy: 34.55738 kJ/mol
+    - liquid_fraction: 0.4
+      vapor_fraction: 0.625
+      liquid_enthalpy: 4.6 kJ/mol
+      vapor_enthalpy: 34.25 kJ/mol
+    - liquid_fraction: 0.45
+      vapor_fraction: 0.671642
+      liquid_enthalpy: 4.55 kJ/mol
+      vapor_enthalpy: 33.970148 kJ/mol
+    - liquid_fraction: 0.5
+      vapor_fraction: 0.714286
+      liquid_enthalpy: 4.5 kJ/mol
+      vapor_enthalpy: 33.714284 kJ/mol
+    - liquid_fraction: 0.55
+      vapor_fraction: 0.753425
+      liquid_enthalpy: 4.45 kJ/mol
+      vapor_enthalpy: 33.47945 kJ/mol
+    - liquid_fraction: 0.6
+      vapor_fraction: 0.789474
+      liquid_enthalpy: 4.4 kJ/mol
+      vapor_enthalpy: 33.263156 kJ/mol
+    - liquid_fraction: 0.65
+      vapor_fraction: 0.822785
+      liquid_enthalpy: 4.35 kJ/mol
+      vapor_enthalpy: 33.06329 kJ/mol
+    - liquid_fraction: 0.7
+      vapor_fraction: 0.853659
+      liquid_enthalpy: 4.3 kJ/mol
+      vapor_enthalpy: 32.878046 kJ/mol
+    - liquid_fraction: 0.75
+      vapor_fraction: 0.882353
+      liquid_enthalpy: 4.25 kJ/mol
+      vapor_enthalpy: 32.705882 kJ/mol
+    - liquid_fraction: 0.8
+      vapor_fraction: 0.909091
+      liquid_enthalpy: 4.2 kJ/mol
+      vapor_enthalpy: 32.545454 kJ/mol
+    - liquid_fraction: 0.85
+      vapor_fraction: 0.934066
+      liquid_enthalpy: 4.15 kJ/mol
+      vapor_enthalpy: 32.395604 kJ/mol
+    - liquid_fraction: 0.9
+      vapor_fraction: 0.957447
+      liquid_enthalpy: 4.1 kJ/mol
+      vapor_enthalpy: 32.255318 kJ/mol
+    - liquid_fraction: 0.95
+      vapor_fraction: 0.979381
+      liquid_enthalpy: 4.05 kJ/mol
+      vapor_enthalpy: 32.123714 kJ/mol
+    - liquid_fraction: 1.0
+      vapor_fraction: 1.0
+      liquid_enthalpy: 4.0 kJ/mol
+      vapor_enthalpy: 32.0 kJ/mol
+    feed_fraction: 0.4
+    distillate_fraction: 0.9
+    bottoms_fraction: 0.08
+    feed_enthalpy: 20.0 kJ/mol
+    reflux_ratio: 3.5
+    feed: 50 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      minimum_reflux:
+        value: 2.02613776
+        unit: '1'
+        rel_tol: 1.0e-05
+      used_reflux:
+        value: 3.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      stages:
+        value: 7.75047043
+        unit: '1'
+        rel_tol: 0.0001
+      feed_stage:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_stages:
+        value: 5.11859215
+        unit: '1'
+        rel_tol: 1.0e-06
+      condenser_heat:
+        value: 50.0487805
+        unit: kJ/mol
+        rel_tol: 1.0e-05
+      reboiler_heat:
+        value: 34.6487805
+        unit: kJ/mol
+        rel_tol: 1.0e-05
+      condenser_duty:
+        value: 695.121951
+        unit: kW
+        rel_tol: 1.0e-05
+      reboiler_duty:
+        value: 481.233062
+        unit: kW
+        rel_tol: 1.0e-05
+- id: X-2009-B1
+  title: Constant heat of vaporization, few points
+  kind: boundary
+  source: With level enthalpy lines the least reflux of a boiling feed is that of constant flows, (x_D − y_F)/(y_F − x_F)
+    with y_F = 0.75 from the table. Reboiler and condenser duty are equal. Balances of substance and heat around the ends
+    solved for the vapour flow of each stage (scipy brentq); pinch at every composition from linear systems (numpy).
+  inputs:
+    data:
+    - liquid_fraction: 0.0
+      vapor_fraction: 0.0
+      liquid_enthalpy: 4 kJ/mol
+      vapor_enthalpy: 36 kJ/mol
+    - liquid_fraction: 0.2
+      vapor_fraction: 0.428571
+      liquid_enthalpy: 4 kJ/mol
+      vapor_enthalpy: 36 kJ/mol
+    - liquid_fraction: 0.4
+      vapor_fraction: 0.666667
+      liquid_enthalpy: 4 kJ/mol
+      vapor_enthalpy: 36 kJ/mol
+    - liquid_fraction: 0.6
+      vapor_fraction: 0.818182
+      liquid_enthalpy: 4 kJ/mol
+      vapor_enthalpy: 36 kJ/mol
+    - liquid_fraction: 0.8
+      vapor_fraction: 0.923077
+      liquid_enthalpy: 4 kJ/mol
+      vapor_enthalpy: 36 kJ/mol
+    - liquid_fraction: 1.0
+      vapor_fraction: 1.0
+      liquid_enthalpy: 4 kJ/mol
+      vapor_enthalpy: 36 kJ/mol
+    feed_fraction: 0.5
+    distillate_fraction: 0.9
+    bottoms_fraction: 0.1
+    feed_enthalpy: 4.0 kJ/mol
+    reflux_ratio: 2.0
+  expect:
+    warnings:
+    - few_points
+    results:
+      stages:
+        value: 5.83807409
+        unit: '1'
+        rel_tol: 0.0001
+      feed_stage:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_stages:
+        value: 4.4142414
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 0.649998247
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-2009-R1
+  title: Reflux below the least one
+  kind: reject
+  source: No finite number of stages.
+  inputs:
+    data:
+    - liquid_fraction: 0.0
+      vapor_fraction: 0.0
+      liquid_enthalpy: 5.0 kJ/mol
+      vapor_enthalpy: 38.0 kJ/mol
+    - liquid_fraction: 0.05
+      vapor_fraction: 0.116279
+      liquid_enthalpy: 4.95 kJ/mol
+      vapor_enthalpy: 37.302326 kJ/mol
+    - liquid_fraction: 0.1
+      vapor_fraction: 0.217391
+      liquid_enthalpy: 4.9 kJ/mol
+      vapor_enthalpy: 36.695654 kJ/mol
+    - liquid_fraction: 0.15
+      vapor_fraction: 0.306122
+      liquid_enthalpy: 4.85 kJ/mol
+      vapor_enthalpy: 36.163268 kJ/mol
+    - liquid_fraction: 0.2
+      vapor_fraction: 0.384615
+      liquid_enthalpy: 4.8 kJ/mol
+      vapor_enthalpy: 35.69231 kJ/mol
+    - liquid_fraction: 0.25
+      vapor_fraction: 0.454545
+      liquid_enthalpy: 4.75 kJ/mol
+      vapor_enthalpy: 35.27273 kJ/mol
+    - liquid_fraction: 0.3
+      vapor_fraction: 0.517241
+      liquid_enthalpy: 4.7 kJ/mol
+      vapor_enthalpy: 34.896554 kJ/mol
+    - liquid_fraction: 0.35
+      vapor_fraction: 0.57377
+      liquid_enthalpy: 4.65 kJ/mol
+      vapor_enthalpy: 34.55738 kJ/mol
+    - liquid_fraction: 0.4
+      vapor_fraction: 0.625
+      liquid_enthalpy: 4.6 kJ/mol
+      vapor_enthalpy: 34.25 kJ/mol
+    - liquid_fraction: 0.45
+      vapor_fraction: 0.671642
+      liquid_enthalpy: 4.55 kJ/mol
+      vapor_enthalpy: 33.970148 kJ/mol
+    - liquid_fraction: 0.5
+      vapor_fraction: 0.714286
+      liquid_enthalpy: 4.5 kJ/mol
+      vapor_enthalpy: 33.714284 kJ/mol
+    - liquid_fraction: 0.55
+      vapor_fraction: 0.753425
+      liquid_enthalpy: 4.45 kJ/mol
+      vapor_enthalpy: 33.47945 kJ/mol
+    - liquid_fraction: 0.6
+      vapor_fraction: 0.789474
+      liquid_enthalpy: 4.4 kJ/mol
+      vapor_enthalpy: 33.263156 kJ/mol
+    - liquid_fraction: 0.65
+      vapor_fraction: 0.822785
+      liquid_enthalpy: 4.35 kJ/mol
+      vapor_enthalpy: 33.06329 kJ/mol
+    - liquid_fraction: 0.7
+      vapor_fraction: 0.853659
+      liquid_enthalpy: 4.3 kJ/mol
+      vapor_enthalpy: 32.878046 kJ/mol
+    - liquid_fraction: 0.75
+      vapor_fraction: 0.882353
+      liquid_enthalpy: 4.25 kJ/mol
+      vapor_enthalpy: 32.705882 kJ/mol
+    - liquid_fraction: 0.8
+      vapor_fraction: 0.909091
+      liquid_enthalpy: 4.2 kJ/mol
+      vapor_enthalpy: 32.545454 kJ/mol
+    - liquid_fraction: 0.85
+      vapor_fraction: 0.934066
+      liquid_enthalpy: 4.15 kJ/mol
+      vapor_enthalpy: 32.395604 kJ/mol
+    - liquid_fraction: 0.9
+      vapor_fraction: 0.957447
+      liquid_enthalpy: 4.1 kJ/mol
+      vapor_enthalpy: 32.255318 kJ/mol
+    - liquid_fraction: 0.95
+      vapor_fraction: 0.979381
+      liquid_enthalpy: 4.05 kJ/mol
+      vapor_enthalpy: 32.123714 kJ/mol
+    - liquid_fraction: 1.0
+      vapor_fraction: 1.0
+      liquid_enthalpy: 4.0 kJ/mol
+      vapor_enthalpy: 32.0 kJ/mol
+    feed_fraction: 0.5
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+    feed_enthalpy: 4.5 kJ/mol
+    reflux_ratio: 0.8
+  expect_error: out_of_scope
+- id: X-2009-R2
+  title: Azeotrope in the table
+  kind: reject
+  source: At x = 0.75 the vapour is leaner than the liquid.
+  inputs:
+    data:
+    - liquid_fraction: 0.0
+      vapor_fraction: 0.0
+      liquid_enthalpy: 5.0 kJ/mol
+      vapor_enthalpy: 38.0 kJ/mol
+    - liquid_fraction: 0.05
+      vapor_fraction: 0.116279
+      liquid_enthalpy: 4.95 kJ/mol
+      vapor_enthalpy: 37.302326 kJ/mol
+    - liquid_fraction: 0.1
+      vapor_fraction: 0.217391
+      liquid_enthalpy: 4.9 kJ/mol
+      vapor_enthalpy: 36.695654 kJ/mol
+    - liquid_fraction: 0.15
+      vapor_fraction: 0.306122
+      liquid_enthalpy: 4.85 kJ/mol
+      vapor_enthalpy: 36.163268 kJ/mol
+    - liquid_fraction: 0.2
+      vapor_fraction: 0.384615
+      liquid_enthalpy: 4.8 kJ/mol
+      vapor_enthalpy: 35.69231 kJ/mol
+    - liquid_fraction: 0.25
+      vapor_fraction: 0.454545
+      liquid_enthalpy: 4.75 kJ/mol
+      vapor_enthalpy: 35.27273 kJ/mol
+    - liquid_fraction: 0.3
+      vapor_fraction: 0.517241
+      liquid_enthalpy: 4.7 kJ/mol
+      vapor_enthalpy: 34.896554 kJ/mol
+    - liquid_fraction: 0.35
+      vapor_fraction: 0.57377
+      liquid_enthalpy: 4.65 kJ/mol
+      vapor_enthalpy: 34.55738 kJ/mol
+    - liquid_fraction: 0.4
+      vapor_fraction: 0.625
+      liquid_enthalpy: 4.6 kJ/mol
+      vapor_enthalpy: 34.25 kJ/mol
+    - liquid_fraction: 0.45
+      vapor_fraction: 0.671642
+      liquid_enthalpy: 4.55 kJ/mol
+      vapor_enthalpy: 33.970148 kJ/mol
+    - liquid_fraction: 0.5
+      vapor_fraction: 0.714286
+      liquid_enthalpy: 4.5 kJ/mol
+      vapor_enthalpy: 33.714284 kJ/mol
+    - liquid_fraction: 0.55
+      vapor_fraction: 0.753425
+      liquid_enthalpy: 4.45 kJ/mol
+      vapor_enthalpy: 33.47945 kJ/mol
+    - liquid_fraction: 0.6
+      vapor_fraction: 0.789474
+      liquid_enthalpy: 4.4 kJ/mol
+      vapor_enthalpy: 33.263156 kJ/mol
+    - liquid_fraction: 0.65
+      vapor_fraction: 0.822785
+      liquid_enthalpy: 4.35 kJ/mol
+      vapor_enthalpy: 33.06329 kJ/mol
+    - liquid_fraction: 0.7
+      vapor_fraction: 0.853659
+      liquid_enthalpy: 4.3 kJ/mol
+      vapor_enthalpy: 32.878046 kJ/mol
+    - liquid_fraction: 0.75
+      vapor_fraction: 0.74
+      liquid_enthalpy: 4.25 kJ/mol
+      vapor_enthalpy: 32.705882 kJ/mol
+    - liquid_fraction: 0.8
+      vapor_fraction: 0.909091
+      liquid_enthalpy: 4.2 kJ/mol
+      vapor_enthalpy: 32.545454 kJ/mol
+    - liquid_fraction: 0.85
+      vapor_fraction: 0.934066
+      liquid_enthalpy: 4.15 kJ/mol
+      vapor_enthalpy: 32.395604 kJ/mol
+    - liquid_fraction: 0.9
+      vapor_fraction: 0.957447
+      liquid_enthalpy: 4.1 kJ/mol
+      vapor_enthalpy: 32.255318 kJ/mol
+    - liquid_fraction: 0.95
+      vapor_fraction: 0.979381
+      liquid_enthalpy: 4.05 kJ/mol
+      vapor_enthalpy: 32.123714 kJ/mol
+    - liquid_fraction: 1.0
+      vapor_fraction: 1.0
+      liquid_enthalpy: 4.0 kJ/mol
+      vapor_enthalpy: 32.0 kJ/mol
+    feed_fraction: 0.5
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+    feed_enthalpy: 4.5 kJ/mol
+    reflux_ratio: 2.0
+  expect_error: invalid_value
+- id: X-2009-R3
+  title: Feed outside the products
+  kind: reject
+  source: 0.97 in the feed.
+  inputs:
+    data:
+    - liquid_fraction: 0.0
+      vapor_fraction: 0.0
+      liquid_enthalpy: 5.0 kJ/mol
+      vapor_enthalpy: 38.0 kJ/mol
+    - liquid_fraction: 0.05
+      vapor_fraction: 0.116279
+      liquid_enthalpy: 4.95 kJ/mol
+      vapor_enthalpy: 37.302326 kJ/mol
+    - liquid_fraction: 0.1
+      vapor_fraction: 0.217391
+      liquid_enthalpy: 4.9 kJ/mol
+      vapor_enthalpy: 36.695654 kJ/mol
+    - liquid_fraction: 0.15
+      vapor_fraction: 0.306122
+      liquid_enthalpy: 4.85 kJ/mol
+      vapor_enthalpy: 36.163268 kJ/mol
+    - liquid_fraction: 0.2
+      vapor_fraction: 0.384615
+      liquid_enthalpy: 4.8 kJ/mol
+      vapor_enthalpy: 35.69231 kJ/mol
+    - liquid_fraction: 0.25
+      vapor_fraction: 0.454545
+      liquid_enthalpy: 4.75 kJ/mol
+      vapor_enthalpy: 35.27273 kJ/mol
+    - liquid_fraction: 0.3
+      vapor_fraction: 0.517241
+      liquid_enthalpy: 4.7 kJ/mol
+      vapor_enthalpy: 34.896554 kJ/mol
+    - liquid_fraction: 0.35
+      vapor_fraction: 0.57377
+      liquid_enthalpy: 4.65 kJ/mol
+      vapor_enthalpy: 34.55738 kJ/mol
+    - liquid_fraction: 0.4
+      vapor_fraction: 0.625
+      liquid_enthalpy: 4.6 kJ/mol
+      vapor_enthalpy: 34.25 kJ/mol
+    - liquid_fraction: 0.45
+      vapor_fraction: 0.671642
+      liquid_enthalpy: 4.55 kJ/mol
+      vapor_enthalpy: 33.970148 kJ/mol
+    - liquid_fraction: 0.5
+      vapor_fraction: 0.714286
+      liquid_enthalpy: 4.5 kJ/mol
+      vapor_enthalpy: 33.714284 kJ/mol
+    - liquid_fraction: 0.55
+      vapor_fraction: 0.753425
+      liquid_enthalpy: 4.45 kJ/mol
+      vapor_enthalpy: 33.47945 kJ/mol
+    - liquid_fraction: 0.6
+      vapor_fraction: 0.789474
+      liquid_enthalpy: 4.4 kJ/mol
+      vapor_enthalpy: 33.263156 kJ/mol
+    - liquid_fraction: 0.65
+      vapor_fraction: 0.822785
+      liquid_enthalpy: 4.35 kJ/mol
+      vapor_enthalpy: 33.06329 kJ/mol
+    - liquid_fraction: 0.7
+      vapor_fraction: 0.853659
+      liquid_enthalpy: 4.3 kJ/mol
+      vapor_enthalpy: 32.878046 kJ/mol
+    - liquid_fraction: 0.75
+      vapor_fraction: 0.882353
+      liquid_enthalpy: 4.25 kJ/mol
+      vapor_enthalpy: 32.705882 kJ/mol
+    - liquid_fraction: 0.8
+      vapor_fraction: 0.909091
+      liquid_enthalpy: 4.2 kJ/mol
+      vapor_enthalpy: 32.545454 kJ/mol
+    - liquid_fraction: 0.85
+      vapor_fraction: 0.934066
+      liquid_enthalpy: 4.15 kJ/mol
+      vapor_enthalpy: 32.395604 kJ/mol
+    - liquid_fraction: 0.9
+      vapor_fraction: 0.957447
+      liquid_enthalpy: 4.1 kJ/mol
+      vapor_enthalpy: 32.255318 kJ/mol
+    - liquid_fraction: 0.95
+      vapor_fraction: 0.979381
+      liquid_enthalpy: 4.05 kJ/mol
+      vapor_enthalpy: 32.123714 kJ/mol
+    - liquid_fraction: 1.0
+      vapor_fraction: 1.0
+      liquid_enthalpy: 4.0 kJ/mol
+      vapor_enthalpy: 32.0 kJ/mol
+    feed_fraction: 0.97
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+    feed_enthalpy: 4.5 kJ/mol
+    reflux_ratio: 2.0
+  expect_error: invalid_value
