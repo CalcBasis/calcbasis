@@ -92,7 +92,7 @@ export default {
         { icon: 'extrusion', title: 'Aluminium structures', text: 'Members, welds with their softened zones, bolts, sheeting, fatigue and fire.', idPrefix: 'A-' },
         { icon: 'beam', title: 'Concrete structures', text: 'Beams, slabs, columns, walls and joints, crack width, deflection and prestress.', idPrefix: 'R-' },
         { icon: 'foundation', title: 'Concrete foundations', text: 'Bearing capacity, settlement, footings, rafts, piles and anchors.', idPrefix: 'C-' },
-        { icon: 'brick', title: 'Masonry and timber structures', text: 'Strength of brickwork and timber, walls, slenderness and bearing.', idPrefix: 'J-', inProgress: true },
+        { icon: 'brick', title: 'Masonry structures', text: 'Strength of brick and block masonry, walls, slenderness and bearing of beams.', idPrefix: 'J-', inProgress: true },
       ] },
     ],
   },

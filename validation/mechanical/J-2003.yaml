@@ -1,0 +1,115 @@
+calculation: mechanical/J-2003
+cases:
+- id: J-2003-V1
+  title: Pier of a hall with a load on the pilaster side
+  kind: hand_calculation
+  source: Section of J-1305-V1, β = 5000/h_T, e = 60 mm.
+  inputs:
+    force: 400 kN
+    eccentricity: 60 mm
+    flange_width: 2000 mm
+    wall_thickness: 240 mm
+    pilaster_width: 370 mm
+    total_depth: 490 mm
+    effective_height: 5 m
+    strength: 1.69 MPa
+    masonry: fired_brick
+  expect:
+    no_warnings: true
+    results:
+      equivalent_thickness:
+        value: 399.020775
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.5306759
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.496908912
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 480.771795
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.831995563
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_distance:
+        value: 159.585153
+        unit: mm
+        rel_tol: 1.0e-06
+      eccentricity_limit:
+        value: 198.248908
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2003-B1
+  title: T section without a flange
+  kind: boundary
+  source: 'A square of 490 mm: the same as a rectangle with h_T = 1.0104·h.'
+  inputs:
+    force: 200 kN
+    eccentricity: 49 mm
+    flange_width: 490 mm
+    wall_thickness: 240 mm
+    pilaster_width: 490 mm
+    total_depth: 490 mm
+    effective_height: 4.9 m
+    strength: 2 MPa
+    masonry: fired_brick
+  expect:
+    warnings:
+    - small_section
+    results:
+      equivalent_thickness:
+        value: 495.077856
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 314.402433
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2003-V2
+  title: Load on the flange side
+  kind: hand_calculation
+  source: The limit is 0.6·y_1, smaller than on the other side.
+  inputs:
+    force: 300 kN
+    eccentricity: 80 mm
+    side: flange
+    flange_width: 2000 mm
+    wall_thickness: 240 mm
+    pilaster_width: 370 mm
+    total_depth: 490 mm
+    effective_height: 3 m
+    strength: 2.07 MPa
+    masonry: concrete_brick_or_block
+  expect:
+    no_warnings: true
+    results:
+      eccentricity_limit:
+        value: 95.7510917
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 583.817768
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2003-R1
+  title: Too far on the flange side
+  kind: reject
+  source: 120 mm is allowed towards the pilaster but not towards the flange.
+  inputs:
+    force: 300 kN
+    eccentricity: 120 mm
+    side: flange
+    flange_width: 2000 mm
+    wall_thickness: 240 mm
+    pilaster_width: 370 mm
+    total_depth: 490 mm
+    effective_height: 3 m
+    strength: 2.07 MPa
+    masonry: fired_brick
+  expect_error: out_of_scope

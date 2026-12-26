@@ -1,0 +1,209 @@
+calculation: mechanical/J-2102
+cases:
+- id: J-2102-V1
+  title: Beam of 200 by 500 mm on a wall of 240 mm
+  kind: hand_calculation
+  source: a_0 = 10·√(500/1.5) = 182.6 mm; A_0/A_l = 4.47, so the load above does not count.
+  inputs:
+    beam_reaction: 50 kN
+    beam_width: 200 mm
+    beam_height: 500 mm
+    bearing_length: 240 mm
+    wall_thickness: 240 mm
+    stress_above: 0.5 MPa
+    strength: 1.5 MPa
+    masonry: solid
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 182.574186
+        unit: mm
+        rel_tol: 1.0e-06
+      loaded_area:
+        value: 36514.8372
+        unit: mm**2
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 163200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 1.6519229
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      demand:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 63.3356805
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.789444427
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2102-V2
+  title: Beam on a narrow pier
+  kind: hand_calculation
+  source: The pier of 500 mm limits A_0.
+  inputs:
+    beam_reaction: 60 kN
+    beam_width: 250 mm
+    beam_height: 600 mm
+    bearing_length: 240 mm
+    wall_thickness: 370 mm
+    stress_above: 0.6 MPa
+    strength: 1.69 MPa
+    masonry: solid
+    pier_width: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 188.422288
+        unit: mm
+        rel_tol: 1.0e-06
+      loaded_area:
+        value: 47105.572
+        unit: mm**2
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 185000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 1.59883236
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      demand:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 89.096359
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.673428193
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2102-V3
+  title: Load from above counts in part
+  kind: hand_calculation
+  source: A_0/A_l below 3.
+  inputs:
+    beam_reaction: 30 kN
+    beam_width: 250 mm
+    beam_height: 400 mm
+    bearing_length: 240 mm
+    wall_thickness: 240 mm
+    stress_above: 0.6 MPa
+    strength: 1.5 MPa
+    masonry: solid
+    pier_width: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 163.299316
+        unit: mm
+        rel_tol: 1.0e-06
+      loaded_area:
+        value: 40824.829
+        unit: mm**2
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 96000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 1.40689064
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.324244923
+        unit: '1'
+        rel_tol: 1.0e-06
+      demand:
+        value: 37.9423461
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 60.3078734
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.629144156
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2102-B1
+  title: Lintel with a short bearing
+  kind: boundary
+  source: a_0 is cut to the real length of 120 mm, η = 1.0, γ to 2.0.
+  inputs:
+    beam_reaction: 30 kN
+    beam_width: 240 mm
+    beam_height: 240 mm
+    bearing_length: 120 mm
+    wall_thickness: 240 mm
+    strength: 1.5 MPa
+    masonry: solid
+    beam: lintel
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      loaded_area:
+        value: 28800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 172800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 1.78262379
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      demand:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 77.0093478
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.389563097
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2102-R1
+  title: Beam longer than the wall is thick
+  kind: reject
+  source: 370 mm on 240 mm.
+  inputs:
+    beam_reaction: 30 kN
+    beam_width: 240 mm
+    beam_height: 240 mm
+    bearing_length: 370 mm
+    wall_thickness: 240 mm
+    strength: 1.5 MPa
+    masonry: solid
+  expect_error: invalid_value

@@ -1,0 +1,18 @@
+---
+/** Floor beam on a wall. Slots: Nl (reaction of the beam), Nu (load above), a0 (effective length), h (wall), e (eccentricity below). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 330" role="img" aria-label="Section of a wall with the end of a floor beam. The reaction of the beam acts near the inner face of the wall.">
+  <Defs />
+  <rect x="160" y="40" width="110" height="70" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M160 56 H270 M160 72 H270 M160 88 H270 M160 104 H270" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="160" y="170" width="110" height="100" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M160 186 H270 M160 202 H270 M160 218 H270 M160 234 H270 M160 250 H270 M160 266 H270" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="160" y="110" width="20" height="60" fill="#f3e3d8" stroke="#14232b" stroke-width="2" />
+  <rect x="180" y="110" width="230" height="60" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><path d="M215 170 V270" stroke="none" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M215 26 V282" /></g>
+  <path d="M196 170 L196 176 Q240 182 270 200 V170 Z" fill="#e9b8a8" stroke="#b3402a" stroke-width="1" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="215" y1="4" x2="215" y2="38" marker-end="url(#ah)" /><line x1="240" y1="100" x2="240" y2="168" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="196" y1="220" x2="270" y2="220" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="160" y1="300" x2="270" y2="300" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Nu} x={224} y={20} /><Sym s={l.Nl} x={248} y={102} /><Sym s={l.a0} x={233} y={240} anchor="middle" /><Sym s={l.h} x={215} y={320} anchor="middle" /></g>
+  <g class="note"><text x="340" y="144" text-anchor="middle">beam</text></g>
+</svg>

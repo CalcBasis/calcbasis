@@ -1,0 +1,171 @@
+calculation: mechanical/J-1403
+cases:
+- id: J-1403-V1
+  title: Wall between cross walls
+  kind: hand_calculation
+  source: 'H = 3.6 m, s = 6 m: 0.4·6 + 0.2·3.6 = 3.12 m.'
+  inputs:
+    member: wall
+    height: 3.6 m
+    wall_spacing: 6 m
+  expect:
+    no_warnings: true
+    results:
+      effective_height:
+        value: 3.12
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-1403-V2
+  title: Stepped column of a crane hall, elastic, one bay
+  kind: hand_calculation
+  source: H_u/H = 0.4; μ = 1.3 − 0.3·0.2 = 1.24; H_0l = 1.24·1.5·9.
+  inputs:
+    member: column
+    height: 9 m
+    scheme: elastic
+    upper_height: 3.6 m
+    crane: 'yes'
+    upper_inertia: 2e9 mm**4
+    lower_inertia: 1e10 mm**4
+  expect:
+    no_warnings: true
+    results:
+      upper_effective_height:
+        value: 9.0
+        unit: m
+        rel_tol: 1.0e-06
+      lower_crane_height:
+        value: 5.4
+        unit: m
+        rel_tol: 1.0e-06
+      step_factor:
+        value: 1.24
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_effective_height:
+        value: 16.74
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-1403-V3
+  title: The same column across the frame without braces
+  kind: hand_calculation
+  source: 1.25·1.25·3.6, 1.25·0.8·5.4 and 1.24·1.25·9.
+  inputs:
+    member: column
+    height: 9 m
+    scheme: elastic
+    direction: across
+    upper_height: 3.6 m
+    crane: 'yes'
+    upper_inertia: 2e9 mm**4
+    lower_inertia: 1e10 mm**4
+  expect:
+    no_warnings: true
+    results:
+      upper_effective_height:
+        value: 5.625
+        unit: m
+        rel_tol: 1.0e-06
+      lower_crane_height:
+        value: 5.4
+        unit: m
+        rel_tol: 1.0e-06
+      lower_effective_height:
+        value: 13.95
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-1403-V4
+  title: Semi-rigid hall with two bays
+  kind: hand_calculation
+  source: 1.1·H.
+  inputs:
+    member: column
+    height: 5 m
+    scheme: semi_rigid
+    spans: several
+  expect:
+    no_warnings: true
+    results:
+      effective_height:
+        value: 5.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-1403-B1
+  title: Cross walls at exactly 2·H
+  kind: boundary
+  source: 0.4·2 + 0.2 = 1.0, the same as for longer walls.
+  inputs:
+    member: wall
+    height: 3 m
+    wall_spacing: 6 m
+  expect:
+    no_warnings: true
+    results:
+      effective_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-1403-B2
+  title: Cross walls at exactly H
+  kind: boundary
+  source: 0.4 + 0.2 = 0.6.
+  inputs:
+    member: wall
+    height: 3 m
+    wall_spacing: 3 m
+  expect:
+    no_warnings: true
+    results:
+      effective_height:
+        value: 1.8
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-1403-B3
+  title: Upper part of half the height
+  kind: boundary
+  source: No factor, but the upper section rules.
+  inputs:
+    member: column
+    height: 6 m
+    upper_height: 3 m
+    direction: across
+    bracing: 'yes'
+  expect:
+    warnings:
+    - use_upper_section
+    results:
+      step_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_effective_height:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      upper_effective_height:
+        value: 3.75
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-1403-B4
+  title: Free top
+  kind: boundary
+  source: Twice the height.
+  inputs:
+    member: wall
+    height: 1.2 m
+    free_top: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      effective_height:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-1403-R1
+  title: Cross walls unknown
+  kind: reject
+  source: The rigid scheme needs their spacing.
+  inputs:
+    member: wall
+    height: 3 m
+  expect_error: missing_input

@@ -1,0 +1,16 @@
+---
+/** Outer wall over three floors in the wind with its bending moments. Slots: w (line load), Hi (storey height), M (moment), H (total height). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Section of an outer wall over three floors. Wind pushes on it and bends it between the floors.">
+  <Defs />
+  <rect x="180" y="30" width="24" height="220" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M180 46 H204 M180 62 H204 M180 78 H204 M180 94 H204 M180 110 H204 M180 126 H204 M180 142 H204 M180 158 H204 M180 174 H204 M180 190 H204 M180 206 H204 M180 222 H204 M180 238 H204" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="180" y="30" width="120" height="10" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="180" y="100" width="120" height="10" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="180" y="170" width="120" height="10" fill="#e4e9eb" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="120" y1="50" x2="174" y2="50" marker-end="url(#ah)" /><line x1="120" y1="74" x2="174" y2="74" marker-end="url(#ah)" /><line x1="120" y1="98" x2="174" y2="98" marker-end="url(#ah)" /><line x1="120" y1="122" x2="174" y2="122" marker-end="url(#ah)" /><line x1="120" y1="146" x2="174" y2="146" marker-end="url(#ah)" /><line x1="120" y1="170" x2="174" y2="170" marker-end="url(#ah)" /><line x1="120" y1="194" x2="174" y2="194" marker-end="url(#ah)" /><line x1="120" y1="218" x2="174" y2="218" marker-end="url(#ah)" /><line x1="120" y1="242" x2="174" y2="242" marker-end="url(#ah)" /><path d="M120 42 V246" /></g>
+  <path d="M360 35 V245 M360 35 Q380 70 348 105 Q380 140 348 175 Q380 210 348 245 M360 105 H348 M360 175 H348 M360 245 H348" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="270" y1="110" x2="270" y2="170" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="90" y1="30" x2="90" y2="250" marker-start="url(#ah)" marker-end="url(#ah)" /></g><path d="M60 250 H410" stroke="#14232b" stroke-width="2" />
+  <g class="sym"><Sym s={l.w} x={140} y={24} /><Sym s={l.Hi} x={278} y={144} /><Sym s={l.M} x={384} y={146} /><Sym s={l.H} x={82} y={144} anchor="end" /></g>
+  <g class="note"><text x="360" y="268" text-anchor="middle">bending moments</text></g>
+</svg>
