@@ -89,7 +89,6 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 ## What it covers
 
 Twenty-two areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
-Twenty-two areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -636,7 +635,6 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 
 <details>
 <summary><b>🗼 Distillation and absorption</b> · 37 open, more being added</summary>
-<summary><b>⚗️ Chemical reactors</b> · 29 open, more being added</summary>
 
 <br>
 
@@ -656,16 +654,27 @@ pressure swing, steam distillation. Absorption: the loop of absorber and strippe
 losses, forms of the mass transfer coefficient, transfer units from a column test, the Hatta number and the
 enhancement factor. Amine circulation, lean and rich exchanger and reboiler duty, saturation of flue gas, air
 stripping of water, condenser and reboiler duties, column pressure from the coolant, vapour recompression, the least
-work of a separation and tests at total reflux. Tray and packing hydraulics are listed under process vessel sizing. |
-[Stoichiometry of reactors](https://calcbasis.com/calculations/mechanical/reaction-stoichiometry/) | 6 | | [Reaction
-rates and space velocity](https://calcbasis.com/calculations/mechanical/reaction-kinetics/) | 5 | | [Ideal
-reactors](https://calcbasis.com/calculations/mechanical/ideal-reactors/) | 11 | | [Residence time and real
-reactors](https://calcbasis.com/calculations/mechanical/residence-time/) | 7 | Stoichiometry: conversion, yield and
-selectivity, limiting reactant, composition with change of volume, several reactions at once, recycle with purge, raw
-material for a yearly output. Rates: Arrhenius equation, half-life, approach to equilibrium, space velocity. Reactors:
-batch, semi-batch, stirred tanks alone and in series, plug flow also for gases that swell, sizes from measured rates,
-tubes, packed beds with pressure drop, series reactions. Real reactors: tracer tests with a pulse or a step, residence
-time distribution, tanks in series, axial dispersion.
+work of a separation and tests at total reflux. Tray and packing hydraulics are listed under process vessel sizing.
+
+</details>
+
+<details>
+<summary><b>⚗️ Chemical reactors</b> · 29 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Stoichiometry of reactors](https://calcbasis.com/calculations/mechanical/reaction-stoichiometry/) | 6 |
+| [Reaction rates and space velocity](https://calcbasis.com/calculations/mechanical/reaction-kinetics/) | 5 |
+| [Ideal reactors](https://calcbasis.com/calculations/mechanical/ideal-reactors/) | 11 |
+| [Residence time and real reactors](https://calcbasis.com/calculations/mechanical/residence-time/) | 7 |
+
+Stoichiometry: conversion, yield and selectivity, limiting reactant, composition with change of volume, several
+reactions at once, recycle with purge, raw material for a yearly output. Rates: Arrhenius equation, half-life,
+approach to equilibrium, space velocity. Reactors: batch, semi-batch, stirred tanks alone and in series, plug flow
+also for gases that swell, sizes from measured rates, tubes, packed beds with pressure drop, series reactions. Real
+reactors: tracer tests with a pulse or a step, residence time distribution, tanks in series, axial dispersion.
 
 </details>
 
