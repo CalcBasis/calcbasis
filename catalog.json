@@ -155,7 +155,7 @@
     "seismic-asce": {
       "name": "Earthquake loads to ASCE 7-02",
       "name_zh": "地震作用（美标 ASCE 7-02）",
-      "description": "Site class, design spectrum, design category, base shear, vertical distribution, irregularities, drift, anchorage and component forces of the 2002 edition of ASCE 7. Check the edition that your building code adopts."
+      "description": "Site class, design spectrum, design category, base shear, vertical distribution, irregularities, drift, anchorage and component forces of the 2002 edition of ASCE 7, and parts of the 2015 NEHRP Provisions. Check the edition that your building code adopts."
     },
     "seismic-eurocode": {
       "name": "Seismic actions to EN 1998-1",
@@ -1504,7 +1504,7 @@
     }
   },
   "counts": {
-    "available": 5796,
+    "available": 5800,
     "hosted": 777,
     "planned": 0
   },
@@ -916155,6 +916155,242 @@
       "featured_case": "L-2304-V1"
     },
     {
+      "id": "mechanical/L-2305",
+      "name": "Wind force on rooftop equipment (ASCE 7-16)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Lateral force and uplift on units and other equipment on a roof from the velocity pressure at the mean roof height, with the coefficients GC_r of ASCE 7-16.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "velocity_pressure",
+          "description": "Velocity pressure at the mean roof height, strength level, with K_z, K_zt, K_d and K_e.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_h",
+          "unit": "lbf/ft^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "lbf/ft^2"
+          },
+          "symbol_latex": "q_{h}"
+        },
+        {
+          "name": "side_area",
+          "description": "Vertical area of the equipment projected on a plane normal to the wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_f",
+          "unit": "ft^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "ft^2"
+          },
+          "symbol_latex": "A_f"
+        },
+        {
+          "name": "plan_area",
+          "description": "Horizontal projected area of the equipment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_r",
+          "unit": "ft^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "ft^2"
+          },
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "lateral_coefficient",
+          "description": "Coefficient of the lateral force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "GC_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.9,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.9,
+            "reason": "Value for most equipment; the largest one.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{GC}_{r}"
+        },
+        {
+          "name": "uplift_coefficient",
+          "description": "Coefficient of the uplift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "GC_r,v",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "Value for most equipment; the largest one.",
+            "unit": "1"
+          },
+          "symbol_latex": "GC_{r,v}"
+        },
+        {
+          "name": "load_height",
+          "description": "Height of the middle of the side area above the plane of the anchors.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "ft",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "ft"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No overturning moment is asked for.",
+            "unit": "ft"
+          },
+          "symbol_latex": "e"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "lateral_force",
+          "description": "Lateral force, strength level.",
+          "unit": "lbf",
+          "symbol": "F_h",
+          "symbol_latex": "F_h"
+        },
+        {
+          "name": "uplift_force",
+          "description": "Uplift, strength level.",
+          "unit": "lbf",
+          "symbol": "F_v",
+          "symbol_latex": "F_v"
+        },
+        {
+          "name": "overturning_moment",
+          "description": "Moment of the lateral force at the anchors.",
+          "unit": "lbf*ft",
+          "symbol": "M",
+          "symbol_latex": "M"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "lateral_pressure",
+          "description": "Lateral pressure on the side area.",
+          "unit": "lbf/ft^2",
+          "symbol": "p_h",
+          "symbol_latex": "p_h"
+        },
+        {
+          "name": "uplift_pressure",
+          "description": "Uplift pressure on the plan area.",
+          "unit": "lbf/ft^2",
+          "symbol": "p_v",
+          "symbol_latex": "p_{v}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_h = q_h GC_r A_f, GC_r = 1.9",
+          "latex": "F_h = q_h (GC_r) A_f, \\quad GC_r = 1.9"
+        },
+        {
+          "text": "F_v = q_h GC_r,v A_r, GC_r,v = 1.5",
+          "latex": "F_v = q_h (GC_r) A_r, \\quad GC_r = 1.5"
+        },
+        {
+          "text": "M = F_h e",
+          "latex": "M = F_h e"
+        }
+      ],
+      "assumptions": [
+        "Lateral force and uplift act together."
+      ],
+      "limitations": [
+        "The standard lets the coefficients go down for equipment that is large next to the building. That rule was not found in a free source: the largest values are the default.",
+        "ASCE/SEI 7-22 replaced this edition."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Application Guide, Variable Air Volume for Rooftop Units: Wind and seismic, ASCE/SEI 7-16",
+          "license_status": "method_cited",
+          "publisher": "Johnson Controls",
+          "year": 2020,
+          "section": "Wind load equations for roof-mounted equipment",
+          "note": "Quotes q_h, the two force equations, 1.9 and 1.5 for most applications, and K_e."
+        },
+        {
+          "title": "Instructions for proper use of rooftop equipment wind pressure calculator (ASCE 7-16, 29.4-1)",
+          "license_status": "method_cited",
+          "publisher": "Engineering Express",
+          "section": "Coefficients",
+          "note": "Gives the same two values as the worst case."
+        }
+      ],
+      "related": [
+        "mechanical/L-2007",
+        "mechanical/L-2301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-2305.yaml"
+      },
+      "name_zh": "屋顶设备风荷载：水平力与上拔力（ASCE 7-16）",
+      "keywords": [
+        "rooftop equipment wind load",
+        "GCr 1.9 lateral 1.5 uplift",
+        "HVAC unit wind force on roof",
+        "rooftop unit anchorage wind",
+        "屋顶设备 风荷载 GCr",
+        "屋面空调机组 上拔力",
+        "屋顶设备 水平风力"
+      ],
+      "group": "wind-asce",
+      "slug": "l-2305-rooftop-equipment-wind",
+      "guidance": "Use this for air handlers, chillers, fans and screens on a roof, to size the anchors. Take the velocity pressure at the mean roof height from mechanical/L-2007.",
+      "updated": "2026-12-26T19:37:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 677,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/677"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-2305-V1"
+    },
+    {
       "id": "mechanical/L-2404",
       "name": "Along-wind displacement and acceleration of tall buildings (ASCE 7-02)",
       "version": "1.0.0",
@@ -946423,6 +946659,216 @@
       "featured_case": "L-6005-V1"
     },
     {
+      "id": "mechanical/L-6007",
+      "name": "Vertical design response spectrum (NEHRP 2015)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Vertical spectral acceleration of the design earthquake and of the MCE_R at a vertical period up to 2 s, from S_DS, S_D1, S_S and the site class, after chapter 23 of the 2015 NEHRP Provisions.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vertical_period",
+          "description": "Vertical period of vibration.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_v",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "s"
+          },
+          "symbol_latex": "T_{v}"
+        },
+        {
+          "name": "sds",
+          "description": "Design spectral acceleration at short periods, in g.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_DS",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{DS}"
+        },
+        {
+          "name": "sd1",
+          "description": "Design spectral acceleration at 1 s, in g.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_D1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{D1}"
+        },
+        {
+          "name": "ss",
+          "description": "Mapped MCE_R spectral acceleration at short periods, in g.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{S}"
+        },
+        {
+          "name": "site_class",
+          "description": "Site class.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_vertical_acceleration",
+          "description": "Design vertical spectral acceleration, in g.",
+          "unit": "1",
+          "symbol": "S_av",
+          "symbol_latex": "S_{av}"
+        },
+        {
+          "name": "mcer_vertical_acceleration",
+          "description": "Vertical spectral acceleration of the MCE_R, in g.",
+          "unit": "1",
+          "symbol": "S_aMv",
+          "symbol_latex": "S_{aMv}"
+        },
+        {
+          "name": "vertical_coefficient",
+          "description": "Vertical coefficient from Table 23.1-1.",
+          "unit": "1",
+          "symbol": "C_v",
+          "symbol_latex": "C_v"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "equation_acceleration",
+          "description": "Value of equations 23.1-1 to 23.1-4 before the lower limit, in g.",
+          "unit": "1",
+          "symbol": "S_av0",
+          "symbol_latex": "S_{av,0}"
+        },
+        {
+          "name": "half_horizontal_acceleration",
+          "description": "Lower limit: half of the horizontal design spectrum at the same period, in g.",
+          "unit": "1",
+          "symbol": "S_a/2",
+          "symbol_latex": "S_a/2"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_v ≤ 0.025 s: S_av = 0.3 C_v S_DS; to 0.05 s: 20 C_v S_DS (T_v - 0.025) + 0.3 C_v S_DS",
+          "latex": "S_{av} = 0.3 C_v S_{DS} \\ (T_v \\le 0.025), \\quad 20 C_v S_{DS} (T_v - 0.025) + 0.3 C_v S_{DS} \\ (T_v \\le 0.05)"
+        },
+        {
+          "text": "to 0.15 s: S_av = 0.8 C_v S_DS; to 2.0 s: S_av = 0.8 C_v S_DS (0.15 / T_v)^0.75",
+          "latex": "S_{av} = 0.8 C_v S_{DS} \\ (T_v \\le 0.15), \\quad 0.8 C_v S_{DS} \\left(\\dfrac{0.15}{T_v}\\right)^{0.75} \\ (T_v \\le 2.0)"
+        },
+        {
+          "text": "S_av ≥ S_a / 2, S_a from the horizontal design spectrum at T_v",
+          "latex": "S_{av} \\ge \\dfrac{S_a}{2}"
+        },
+        {
+          "text": "MCE_R: S_aMv = 1.5 S_av",
+          "latex": "S_{aMv} = 1.5 S_{av}"
+        }
+      ],
+      "assumptions": [
+        "Damping of 5 %.",
+        "The horizontal spectrum rises to T_0 = 0.2 S_D1/S_DS, is flat to T_s = S_D1/S_DS, then falls with 1/T; T_L is above 2 s."
+      ],
+      "limitations": [
+        "Vertical periods above 2 s need a site-specific study.",
+        "The usual vertical effect of 0.2 S_DS D in the load combinations is another, simpler rule.",
+        "The 2020 edition of the Provisions replaced this one."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NEHRP Recommended Seismic Provisions for New Buildings and Other Structures, 2015 edition (FEMA P-1050)",
+          "license_status": "public_domain",
+          "publisher": "Federal Emergency Management Agency; Building Seismic Safety Council",
+          "year": 2015,
+          "section": "Chapter 23A: 23.1, 23.2, Table 23.1-1",
+          "note": "Equations, coefficient and lower limit; the chapter was kept from the 2009 edition (FEMA P-750), where it reads the same."
+        }
+      ],
+      "related": [
+        "mechanical/L-6003",
+        "mechanical/L-6004",
+        "mechanical/L-6010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-6007.yaml"
+      },
+      "name_zh": "美标竖向地震设计反应谱（NEHRP 2015）",
+      "keywords": [
+        "vertical response spectrum",
+        "vertical ground motion coefficient Cv",
+        "vertical spectral acceleration Sav",
+        "vertical earthquake of tanks and long spans",
+        "NEHRP chapter 23",
+        "竖向地震反应谱",
+        "竖向地震动系数 Cv",
+        "美标竖向地震加速度"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6007-vertical-spectrum",
+      "guidance": "Use this for tanks, long spans, cantilevers and equipment that respond to vertical motion. For ordinary buildings the vertical effect in the load combinations is enough: see mechanical/L-6201.",
+      "updated": "2026-12-26T19:37:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 677,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/677"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6007-V1"
+    },
+    {
       "id": "mechanical/L-6008",
       "name": "Seismic design category and importance factor (ASCE 7-02)",
       "version": "1.0.0",
@@ -946615,6 +947061,136 @@
         }
       ],
       "featured_case": "L-6008-V1"
+    },
+    {
+      "id": "mechanical/L-6010",
+      "name": "Peak ground acceleration PGA_M for liquefaction (NEHRP 2015)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mapped geometric mean peak ground acceleration of the maximum considered earthquake adjusted for the site class, for liquefaction and loss of soil strength, after the 2015 NEHRP Provisions.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mapped_pga",
+          "description": "Mapped MCE_G peak ground acceleration, in g.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "PGA",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{PGA}"
+        },
+        {
+          "name": "site_class",
+          "description": "Site class. Take unknown where the soil is not known well enough. Class F needs a site-specific study.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "unknown"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "site_pga",
+          "description": "Peak ground acceleration adjusted for the site class, in g.",
+          "unit": "1",
+          "symbol": "PGA_M",
+          "symbol_latex": "PGA_M"
+        },
+        {
+          "name": "site_coefficient",
+          "description": "Site coefficient from Table 11.8-1.",
+          "unit": "1",
+          "symbol": "F_PGA",
+          "symbol_latex": "F_{PGA}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "PGA_M = F_PGA PGA, F_PGA from Table 11.8-1, linear in between",
+          "latex": "PGA_M = F_{PGA} \\, PGA"
+        }
+      ],
+      "assumptions": [
+        "The mapped value is for the maximum considered earthquake, geometric mean, on rock."
+      ],
+      "limitations": [
+        "This is the acceleration of the maximum considered earthquake. Earth pressures on walls use the design earthquake.",
+        "The maps are not included. Read the value from the map or from a hazard tool.",
+        "The 2020 edition of the Provisions replaced this one."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NEHRP Recommended Seismic Provisions for New Buildings and Other Structures, 2015 edition (FEMA P-1050)",
+          "license_status": "public_domain",
+          "publisher": "Federal Emergency Management Agency; Building Seismic Safety Council",
+          "year": 2015,
+          "section": "11.8.3, Eq. 11.8-1, Table 11.8-1",
+          "note": "Site coefficients of the 2015 edition; those of the 2009 edition (FEMA P-750) are different."
+        }
+      ],
+      "related": [
+        "mechanical/L-6003",
+        "mechanical/L-6004",
+        "mechanical/L-6007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6010.yaml"
+      },
+      "name_zh": "液化判别用峰值地面加速度 PGA_M（NEHRP 2015）",
+      "keywords": [
+        "PGAM",
+        "PGA_M peak ground acceleration site class",
+        "site coefficient FPGA",
+        "MCEG peak ground acceleration",
+        "liquefaction peak ground acceleration",
+        "液化 峰值地面加速度 PGAM",
+        "场地系数 FPGA",
+        "美标 峰值地面加速度"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6010-pga-liquefaction",
+      "guidance": "Use this to get the ground acceleration for a liquefaction check. Take the mapped value from the maps of the edition in force.",
+      "updated": "2026-12-26T19:37:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 677,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/677"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6010-V1"
     },
     {
       "id": "mechanical/L-6011",
@@ -950539,6 +951115,351 @@
         }
       ],
       "featured_case": "L-6208-V1"
+    },
+    {
+      "id": "mechanical/L-6209",
+      "name": "Seismic force on diaphragms with the factor R_s (NEHRP 2015)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design force of a floor or roof diaphragm and of its collectors after the alternative provisions of the 2015 NEHRP Provisions: first mode with overstrength, higher modes, and the diaphragm reduction factor R_s.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "stories",
+          "description": "Number of stories above the base.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 200,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "height_ratio",
+          "description": "Height of the diaphragm above the base divided by the structural height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_x/h_n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "h_x/h_n"
+        },
+        {
+          "name": "weight",
+          "description": "Weight tributary to the diaphragm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_px",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "w_{px}"
+        },
+        {
+          "name": "sds",
+          "description": "Design spectral acceleration at short periods, in g.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_DS",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{DS}"
+        },
+        {
+          "name": "sd1",
+          "description": "Design spectral acceleration at 1 s, in g.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_D1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{D1}"
+        },
+        {
+          "name": "cs",
+          "description": "Seismic response coefficient of the structure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C_s"
+        },
+        {
+          "name": "overstrength",
+          "description": "Overstrength factor of the seismic system.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Ω_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\Omega_0"
+        },
+        {
+          "name": "system",
+          "description": "Seismic system. dual_system: with special or intermediate moment frames for at least 25 % of the force.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "buckling_restrained_brace",
+            "moment_frame",
+            "dual_system",
+            "other"
+          ]
+        },
+        {
+          "name": "diaphragm",
+          "description": "Diaphragm. Precast: elastic, basic or reduced design option.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cast_in_place_concrete",
+            "precast_elastic",
+            "precast_basic",
+            "precast_reduced",
+            "wood_sheathed"
+          ]
+        },
+        {
+          "name": "control",
+          "description": "What limits the strength of the diaphragm.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "shear",
+            "flexure"
+          ],
+          "default": {
+            "value": "shear",
+            "reason": "Gives the larger force."
+          }
+        },
+        {
+          "name": "importance",
+          "description": "Importance factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Risk category I or II.",
+            "unit": "1"
+          },
+          "symbol_latex": "I_e"
+        },
+        {
+          "name": "light_frame_shear_walls",
+          "description": "Whether light-frame shear walls alone brace the structure.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Collectors then take 1.5 times the force."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "diaphragm_force",
+          "description": "In-plane design force of the diaphragm.",
+          "unit": "kN",
+          "symbol": "F_px",
+          "symbol_latex": "F_{px}"
+        },
+        {
+          "name": "collector_force",
+          "description": "Design force of the collectors in design categories C to F.",
+          "unit": "kN",
+          "symbol": "F_col",
+          "symbol_latex": "F_{col}"
+        },
+        {
+          "name": "acceleration_coefficient",
+          "description": "Design acceleration coefficient at the level.",
+          "unit": "1",
+          "symbol": "C_px",
+          "symbol_latex": "C_{px}"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "Diaphragm design force reduction factor.",
+          "unit": "1",
+          "symbol": "R_s",
+          "symbol_latex": "R_s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "coefficient_base",
+          "description": "Coefficient at the base.",
+          "unit": "1",
+          "symbol": "C_p0",
+          "symbol_latex": "C_{p0}"
+        },
+        {
+          "name": "coefficient_top",
+          "description": "Coefficient at the structural height.",
+          "unit": "1",
+          "symbol": "C_pn",
+          "symbol_latex": "C_{pn}"
+        },
+        {
+          "name": "higher_mode_coefficient",
+          "description": "Higher mode seismic response coefficient.",
+          "unit": "1",
+          "symbol": "C_s2",
+          "symbol_latex": "C_{s2}"
+        },
+        {
+          "name": "first_mode_factor",
+          "description": "Contribution factor of the first mode.",
+          "unit": "1",
+          "symbol": "Γ_m1",
+          "symbol_latex": "\\Gamma_{m1}"
+        },
+        {
+          "name": "higher_mode_factor",
+          "description": "Contribution factor of the higher modes.",
+          "unit": "1",
+          "symbol": "Γ_m2",
+          "symbol_latex": "\\Gamma_{m2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_px = C_px w_px / R_s ≥ 0.2 S_DS I_e w_px; collectors: 1.5 F_px",
+          "latex": "F_{px} = \\dfrac{C_{px}}{R_s} w_{px} \\ge 0.2 S_{DS} I_e w_{px}, \\quad F_{col} = 1.5 F_{px}"
+        },
+        {
+          "text": "C_p0 = 0.4 S_DS I_e; C_pn = √((Γ_m1 Ω_0 C_s)² + (Γ_m2 C_s2)²)",
+          "latex": "C_{p0} = 0.4 S_{DS} I_e, \\quad C_{pn} = \\sqrt{(\\Gamma_{m1} \\Omega_0 C_s)^2 + (\\Gamma_{m2} C_{s2})^2}"
+        },
+        {
+          "text": "C_s2 = min((0.15 n + 0.25) I_e S_DS, I_e S_DS, I_e S_D1 / (0.03 (n - 1))); 0 for n = 1",
+          "latex": "C_{s2} = \\min\\left[(0.15 n + 0.25) I_e S_{DS},\\ I_e S_{DS},\\ \\dfrac{I_e S_{D1}}{0.03 (n - 1)}\\right], \\quad C_{s2} = 0 \\ (n = 1)"
+        },
+        {
+          "text": "Γ_m1 = 1 + z_s/2 (1 - 1/n); Γ_m2 = 0.9 z_s (1 - 1/n)²",
+          "latex": "\\Gamma_{m1} = 1 + \\dfrac{z_s}{2}\\left(1 - \\dfrac{1}{n}\\right), \\quad \\Gamma_{m2} = 0.9 z_s \\left(1 - \\dfrac{1}{n}\\right)^2"
+        },
+        {
+          "text": "C_px linear from C_p0 at the base to C_pn at the top (n ≤ 2); C_p0 up to 0.8 h_n, then linear to C_pn (n ≥ 3)",
+          "latex": "C_{px} = C_{p0} + (C_{pn} - C_{p0}) \\dfrac{h_x}{h_n} \\ (n \\le 2), \\quad C_{p0} \\ (h_x \\le 0.8 h_n) \\text{ then linear to } C_{pn} \\ (n \\ge 3)"
+        }
+      ],
+      "assumptions": [
+        "The force acts in one of the two main directions; both must be checked."
+      ],
+      "limitations": [
+        "Forces of transfer diaphragms, times the overstrength factor, come on top.",
+        "The Provisions ask for this method for precast diaphragms in categories C to F, and allow it for cast-in-place concrete, wood, and precast in category B.",
+        "Each precast option has its own rules for connectors and detailing.",
+        "The 2020 edition of the Provisions replaced this one."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NEHRP Recommended Seismic Provisions for New Buildings and Other Structures, 2015 edition (FEMA P-1050)",
+          "license_status": "public_domain",
+          "publisher": "Federal Emergency Management Agency; Building Seismic Safety Council",
+          "year": 2015,
+          "section": "12.10, 12.10.3.1 to 12.10.3.5, Eq. 12.10-4 to 12.10-12, Table 12.10-1",
+          "note": "Forces, coefficients, collectors and reduction factors."
+        }
+      ],
+      "related": [
+        "mechanical/L-6104",
+        "mechanical/L-6004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6209.yaml"
+      },
+      "name_zh": "隔板地震力的替代方法与折减系数 Rs（NEHRP 2015）",
+      "keywords": [
+        "alternative diaphragm design force",
+        "diaphragm design force reduction factor Rs",
+        "precast concrete diaphragm seismic force",
+        "Cpx Cp0 Cpn",
+        "collector seismic force 1.5",
+        "隔板替代设计力法 Rs",
+        "楼板隔板地震力",
+        "预制楼盖 隔板 地震力"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6209-diaphragm-forces-rs",
+      "guidance": "Use this for precast concrete diaphragms, and where you want the other method for cast-in-place concrete or wood. The usual method is in mechanical/L-6208. Run it once for each level.",
+      "updated": "2026-12-26T19:37:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 677,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/677"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6209-V1"
     },
     {
       "id": "mechanical/L-6210",
