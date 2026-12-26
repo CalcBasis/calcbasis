@@ -1,0 +1,30 @@
+---
+/** Clean room from above with evenly spread sampling points, and a particle counter. Slots: A, N, q, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 210" role="img" aria-label="Left, a room from above, split into equal fields with one point in each. Right, a counter that draws in air.">
+  <Defs />
+  <rect x="40" y="30" width="220" height="150" fill="#f7f8f8" stroke="#14232b" stroke-width="2.4" />
+  <path d="M95 30 V180 M150 30 V180 M205 30 V180 M40 80 H260 M40 130 H260" fill="none" stroke="#14232b" stroke-width="1" stroke-dasharray="4 4" />
+  <circle cx="67.5" cy="55" r="5" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="67.5" cy="105" r="5" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="67.5" cy="155" r="5" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="122.5" cy="55" r="5" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="122.5" cy="105" r="5" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="122.5" cy="155" r="5" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="177.5" cy="55" r="5" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="177.5" cy="105" r="5" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="177.5" cy="155" r="5" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="232.5" cy="55" r="5" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="232.5" cy="105" r="5" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="232.5" cy="155" r="5" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <rect x="340" y="120" width="80" height="56" fill="#c9d1d4" stroke="#14232b" stroke-width="2" />
+  <path d="M380 120 V74" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M368 60 L380 74 L392 60 Z" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  {l.q && <><line x1="380" y1="24" x2="380" y2="54" stroke="#2f6f8f" stroke-width="2.6" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.A} x={48} y={48} /><Sym s={l.N} x={150} y={202} anchor="middle" /><Sym s={l.q} x={390} y={42} /><Sym s={l.V} x={380} y={154} anchor="middle" /></g>
+  <g class="note"><text x="380" y="196" text-anchor="middle">counter</text></g>
+</svg>

@@ -1,0 +1,22 @@
+---
+/** Doorway with a jet of air from above against the cold wind. Slots: H, y0, b, v0, tn, tw, pw, J. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="Section through a doorway. A device above it blows a thin jet down that bends inward and keeps the cold air out.">
+  <Defs />
+  <rect x="210" y="14" width="20" height="46" fill="#c9d1d4" stroke="#14232b" stroke-width="2" />
+  <path d="M20 226 H440" fill="none" stroke="#14232b" stroke-width="2.6" />
+  <rect x="240" y="30" width="70" height="30" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M268 60 V66 M282 60 V66" fill="none" stroke="#14232b" stroke-width="2.4" />
+  <path d="M268 66 Q304 150 268 226 H292 Q326 150 282 66 Z" fill="#f3c9b8" stroke="none" stroke-width="0" />
+  <path d="M275 66 Q316 150 280 222" fill="none" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  {l.b && <><line x1="248" y1="74" x2="267" y2="74" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="302" y1="74" x2="283" y2="74" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.H && <><path d="M206 60 H150" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="160" y1="61" x2="160" y2="225" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.y0 && <><path d="M170 160 H262" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" /><line x1="190" y1="161" x2="190" y2="225" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.pw && <><line x1="40" y1="130" x2="112" y2="130" stroke="#2f6f8f" stroke-width="2.6" marker-end="url(#ah)" /><line x1="40" y1="180" x2="130" y2="180" stroke="#2f6f8f" stroke-width="2.6" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={310} y={82} /><Sym s={l.H} x={153} y={112} anchor="end" /><Sym s={l.y0} x={197} y={200} /><Sym s={l.pw} x={76} y={120} anchor="middle" /><Sym s={l.tw} x={60} y={60} anchor="middle" /><Sym s={l.tn} x={390} y={120} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.v0} x={320} y={112} /><Sym s={l.J} x={326} y={170} /></g>
+</svg>

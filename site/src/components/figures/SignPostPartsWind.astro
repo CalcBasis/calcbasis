@@ -1,0 +1,23 @@
+---
+/** Post with an arm and a sign panel in the wind. Slots: z, d, L, F, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 260" role="img" aria-label="A sign panel stands on a post and the wind pushes on it. Beside it, the panel from the front with its sides.">
+  <Defs />
+  <rect x="146" y="60" width="12" height="190" fill="#c9d1d4" stroke="#14232b" stroke-width="2" />
+  <rect x="136" y="36" width="10" height="70" fill="#dcebf5" stroke="#14232b" stroke-width="2" />
+  <path d="M90 250 H250" fill="none" stroke="#14232b" stroke-width="2.4" />
+  {l.F && <><line x1="62" y1="71" x2="132" y2="71" stroke="#b93a0a" stroke-width="3" marker-end="url(#af)" /></>}
+  {l.z && <><path d="M150 71 H216" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="206" y1="72" x2="206" y2="249" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.M && <><path d="M128 238 Q152 214 178 236" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <rect x="300" y="60" width="120" height="70" fill="#dcebf5" stroke="#14232b" stroke-width="2" />
+  <rect x="354" y="130" width="12" height="120" fill="#c9d1d4" stroke="#14232b" stroke-width="2" />
+  <path d="M280 250 H440" fill="none" stroke="#14232b" stroke-width="2.4" />
+  {l.L && <><path d="M300 56 V24 M420 56 V24" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="301" y1="32" x2="419" y2="32" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M424 60 H452 M424 130 H452" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="444" y1="61" x2="444" y2="129" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.z} x={213} y={166} /><Sym s={l.L} x={360} y={24} anchor="middle" /><Sym s={l.d} x={451} y={100} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={90} y={61} anchor="middle" /><Sym s={l.M} x={186} y={238} /></g>
+</svg>

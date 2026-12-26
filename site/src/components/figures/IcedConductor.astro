@@ -1,0 +1,23 @@
+---
+/** Conductor with ice, its loads and the span between supports. Slots: d, t, wv, wt, wr, ph, Lw, Lv. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 490 250" role="img" aria-label="Left, a round wire with a coat of ice; its weight pulls down, the wind pushes sideways, and both add up. Right, a wire between poles.">
+  <Defs />
+  <circle cx="110" cy="90" r="48" fill="#dcebf5" stroke="#14232b" stroke-width="2" />
+  <circle cx="110" cy="90" r="24" fill="#c9d1d4" stroke="#14232b" stroke-width="2" />
+  {l.d && <><line x1="87" y1="90" x2="133" y2="90" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="110" y1="43" x2="110" y2="65" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.wt && <><line x1="160" y1="90" x2="230" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.wv && <><line x1="110" y1="140" x2="110" y2="226" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.wr && <><line x1="134" y1="132" x2="190" y2="216" stroke="#b93a0a" stroke-width="3" marker-end="url(#af)" /></>}
+  {l.ph && <><path d="M110 182 A92 92 0 0 0 158 169" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <path d="M300 60 V220 M440 80 V220" fill="none" stroke="#8a7440" stroke-width="5" />
+  <path d="M250 66 Q270 84 300 62 Q372 140 440 82 Q458 98 474 96" fill="none" stroke="#2f6f8f" stroke-width="2.4" />
+  <path d="M240 220 H480" fill="none" stroke="#14232b" stroke-width="2" />
+  <g class="sym halo"><Sym s={l.d} x={110} y={84} anchor="middle" /><Sym s={l.t} x={117} y={59} /><Sym s={l.ph} x={134} y={196} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.wt} x={212} y={80} anchor="middle" /><Sym s={l.wv} x={100} y={200} anchor="end" /><Sym s={l.wr} x={196} y={212} /></g>
+</svg>
