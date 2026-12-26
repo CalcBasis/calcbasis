@@ -1,0 +1,182 @@
+calculation: mechanical/L-4306
+cases:
+- id: L-4306-V1
+  title: Building of 15 m in terrain III, 34 m/s
+  kind: hand_calculation
+  source: Notice 1454 as amended in 2020 E_r = 1.7·(15/450)^0.20 = 0.8610; G_f = 2.5 - 0.4·5/30 = 2.4333.
+  inputs:
+    wind_speed: 34 m/s
+    height: 15 m
+    force_coefficient: 1.2
+    area: 50 m^2
+  expect:
+    warnings: []
+    results:
+      height_factor:
+        value: 0.861042663
+        unit: '1'
+        rel_tol: 2.0e-06
+      gust_factor:
+        value: 2.43333333
+        unit: '1'
+        rel_tol: 2.0e-06
+      velocity_pressure:
+        value: 1.25129593
+        unit: kPa
+        rel_tol: 2.0e-06
+      wind_pressure:
+        value: 1.50155511
+        unit: kPa
+        rel_tol: 2.0e-06
+      wind_force:
+        value: 75.0777556
+        unit: kN
+        rel_tol: 2.0e-06
+      cladding_pressure:
+        value: 0.514231203
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-4306-V2
+  title: Terrain II, 25 m
+  kind: hand_calculation
+  source: Notice 1454 as amended in 2020 G_f = 2.1 half way between 10 m and 40 m.
+  inputs:
+    wind_speed: 38 m/s
+    height: 25 m
+    terrain: II
+  expect:
+    warnings: []
+    results:
+      height_factor:
+        value: 1.14427317
+        unit: '1'
+        rel_tol: 2.0e-06
+      gust_factor:
+        value: 2.1
+        unit: '1'
+        rel_tol: 2.0e-06
+      velocity_pressure:
+        value: 2.38230395
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-4306-V3
+  title: Terrain IV with a known gust factor
+  kind: hand_calculation
+  source: Notice 1454 as amended in 2020 E_r = 1.7·(30/550)^0.27.
+  inputs:
+    wind_speed: 34 m/s
+    height: 30 m
+    terrain: IV
+    gust_factor: 2.6
+  expect:
+    warnings: []
+    results:
+      height_factor:
+        value: 0.775128551
+        unit: '1'
+        rel_tol: 2.0e-06
+      velocity_pressure:
+        value: 1.08350246
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-4306-V4
+  title: Terrain I on a hill
+  kind: hand_calculation
+  source: Notice 1454 as amended in 2020 Mean speed raised by 1.1.
+  inputs:
+    wind_speed: 40 m/s
+    height: 12 m
+    terrain: I
+    gust_factor: 2.0
+    terrain_speed_factor: 1.1
+  expect:
+    warnings: []
+    results:
+      height_factor:
+        value: 1.38027534
+        unit: '1'
+        rel_tol: 2.0e-06
+      exposure_factor:
+        value: 3.81032005
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4306-V5
+  title: Building above 40 m
+  kind: hand_calculation
+  source: Notice 1454 as amended in 2020 G_f = 2.1 from 40 m on.
+  inputs:
+    wind_speed: 36 m/s
+    height: 45 m
+  expect:
+    warnings: []
+    results:
+      gust_factor:
+        value: 2.1
+        unit: '1'
+        rel_tol: 2.0e-06
+      velocity_pressure:
+        value: 1.87876902
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-4306-B1
+  title: Height equal to Z_b
+  kind: boundary
+  source: Notice 1454 as amended in 2020 Both expressions for E_r agree at 5 m; G_f = 2.5 up to 10 m.
+  inputs:
+    wind_speed: 30 m/s
+    height: 5 m
+  expect:
+    warnings: []
+    results:
+      height_factor:
+        value: 0.691194732
+        unit: '1'
+        rel_tol: 2.0e-06
+      gust_factor:
+        value: 2.5
+        unit: '1'
+        rel_tol: 2.0e-06
+      velocity_pressure:
+        value: 0.644962713
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-4306-B2
+  title: Height below Z_b
+  kind: boundary
+  source: Notice 1454 as amended in 2020 E_r is constant below 5 m.
+  inputs:
+    wind_speed: 30 m/s
+    height: 3 m
+  expect:
+    warnings: []
+    results:
+      height_factor:
+        value: 0.691194732
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4306-R1
+  title: Terrain IV without a gust factor
+  kind: reject
+  source: Notice 1454 as amended in 2020 The table was read for terrain II and III.
+  inputs:
+    wind_speed: 34 m/s
+    height: 30 m
+    terrain: IV
+  expect_error: missing_input
+- id: L-4306-R2
+  title: Wind speed outside the range
+  kind: reject
+  source: 'Notice 1454 as amended in 2020 Article 87: 30 to 46 m/s.'
+  inputs:
+    wind_speed: 50 m/s
+    height: 10 m
+  expect_error: out_of_scope
+- id: L-4306-R3
+  title: Area without a coefficient
+  kind: reject
+  source: Notice 1454 as amended in 2020 Article 87.
+  inputs:
+    wind_speed: 34 m/s
+    height: 10 m
+    area: 10 m^2
+  expect_error: missing_input

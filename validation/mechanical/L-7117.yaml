@@ -1,0 +1,216 @@
+calculation: mechanical/L-7117
+cases:
+- id: L-7117-V1
+  title: Grain silo of 10 m, most loaded side
+  kind: hand_calculation
+  source: 'EN 1998-4:2006 3.3(8): r_s = min(20, 5) = 5 m; 0.3·8·min(5, 30) = 12 kPa.'
+  inputs:
+    acceleration_ratio: 0.3
+    bulk_weight: 8 kN/m^3
+    silo_height: 20 m
+    inside_dimension: 10 m
+    distance_from_bottom: 10 m
+    static_pressure: 25 kPa
+    contents_weight: 12000 kN
+  expect:
+    warnings: []
+    results:
+      active_length:
+        value: 5.0
+        unit: m
+        rel_tol: 2.0e-06
+      reference_pressure:
+        value: 12.0
+        unit: kPa
+        rel_tol: 2.0e-06
+      seismic_pressure:
+        value: 12.0
+        unit: kPa
+        rel_tol: 2.0e-06
+      total_pressure:
+        value: 37.0
+        unit: kPa
+        rel_tol: 2.0e-06
+      seismic_contents_weight:
+        value: 9600.0
+        unit: kN
+        rel_tol: 2.0e-06
+      horizontal_force:
+        value: 2880.0
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-7117-V2
+  title: Low point at 60 degrees
+  kind: hand_calculation
+  source: 'EN 1998-4:2006 3.3(8), (9): 3x = 3 m; 0.3·8·3·cos 60° = 3.6 kPa.'
+  inputs:
+    acceleration_ratio: 0.3
+    bulk_weight: 8 kN/m^3
+    silo_height: 20 m
+    inside_dimension: 10 m
+    distance_from_bottom: 1 m
+    angle: 60 deg
+  expect:
+    warnings: []
+    results:
+      active_length:
+        value: 3.0
+        unit: m
+        rel_tol: 2.0e-06
+      reference_pressure:
+        value: 7.2
+        unit: kPa
+        rel_tol: 2.0e-06
+      seismic_pressure:
+        value: 3.6
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-7117-V3
+  title: Hopper wall
+  kind: hand_calculation
+  source: 'EN 1998-4:2006 3.3(10): divided by cos 30°; x = 1.5 m.'
+  inputs:
+    acceleration_ratio: 0.3
+    bulk_weight: 8 kN/m^3
+    silo_height: 20 m
+    inside_dimension: 10 m
+    distance_from_bottom: 1.5 m
+    wall: hopper
+    hopper_angle: 30 deg
+  expect:
+    warnings: []
+    results:
+      reference_pressure:
+        value: 12.4707658
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-7117-V4
+  title: Windward wall of a rectangular bin
+  kind: hand_calculation
+  source: 'EN 1998-4:2006 3.3(11): -Δ_ph,so = -0.2·15·4 = -12 kPa; 20 - 12 = 8 kPa.'
+  inputs:
+    plan: rectangular
+    acceleration_ratio: 0.2
+    bulk_weight: 15 kN/m^3
+    silo_height: 12 m
+    inside_dimension: 8 m
+    distance_from_bottom: 6 m
+    angle: 180 deg
+    static_pressure: 20 kPa
+  expect:
+    warnings: []
+    results:
+      seismic_pressure:
+        value: -12.0
+        unit: kPa
+        rel_tol: 2.0e-06
+      total_pressure:
+        value: 8.0
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-7117-V5
+  title: 'Squat silo: the height governs'
+  kind: hand_calculation
+  source: 'EN 1998-4:2006 3.3(8): r_s = min(3, 10) = 3 m: 0.25·10·3 = 7.5 kPa.'
+  inputs:
+    acceleration_ratio: 0.25
+    bulk_weight: 10 kN/m^3
+    silo_height: 3 m
+    inside_dimension: 20 m
+    distance_from_bottom: 2 m
+    angle: 180 deg
+  expect:
+    warnings: []
+    results:
+      active_length:
+        value: 3.0
+        unit: m
+        rel_tol: 2.0e-06
+      seismic_pressure:
+        value: -7.5
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-7117-B1
+  title: Walls parallel to the earthquake
+  kind: boundary
+  source: 'EN 1998-4:2006 3.3(11): no additional pressure.'
+  inputs:
+    acceleration_ratio: 0.3
+    bulk_weight: 8 kN/m^3
+    silo_height: 20 m
+    inside_dimension: 10 m
+    distance_from_bottom: 10 m
+    plan: rectangular
+    angle: 90 deg
+    static_pressure: 25 kPa
+  expect:
+    warnings: []
+    results:
+      seismic_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      total_pressure:
+        value: 25.0
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-7117-B2
+  title: Suction on the far side
+  kind: boundary
+  source: 'EN 1998-4:2006 3.3(12): 5 - 12 is below zero.'
+  inputs:
+    acceleration_ratio: 0.3
+    bulk_weight: 8 kN/m^3
+    silo_height: 20 m
+    inside_dimension: 10 m
+    distance_from_bottom: 10 m
+    angle: 180 deg
+    static_pressure: 5 kPa
+  expect:
+    warnings:
+    - suction
+    results:
+      seismic_pressure:
+        value: -12.0
+        unit: kPa
+        rel_tol: 2.0e-06
+      total_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: L-7117-R1
+  title: Point above the stored solid
+  kind: reject
+  source: EN 1998-4:2006 3.3(6).
+  inputs:
+    acceleration_ratio: 0.3
+    bulk_weight: 8 kN/m^3
+    silo_height: 20 m
+    inside_dimension: 10 m
+    distance_from_bottom: 21 m
+  expect_error: invalid_value
+- id: L-7117-R2
+  title: Rectangular silo at 45 degrees
+  kind: reject
+  source: EN 1998-4:2006 3.3(11).
+  inputs:
+    acceleration_ratio: 0.3
+    bulk_weight: 8 kN/m^3
+    silo_height: 20 m
+    inside_dimension: 10 m
+    distance_from_bottom: 10 m
+    plan: rectangular
+    angle: 45 deg
+  expect_error: invalid_value
+- id: L-7117-R3
+  title: Hopper without its angle
+  kind: reject
+  source: EN 1998-4:2006 3.3(10).
+  inputs:
+    acceleration_ratio: 0.3
+    bulk_weight: 8 kN/m^3
+    silo_height: 20 m
+    inside_dimension: 10 m
+    distance_from_bottom: 10 m
+    wall: hopper
+  expect_error: missing_input

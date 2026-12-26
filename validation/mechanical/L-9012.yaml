@@ -1,0 +1,188 @@
+calculation: mechanical/L-9012
+cases:
+- id: L-9012-V1
+  title: Dancing on part of a 30 m ballroom floor in resonance
+  kind: published
+  source: 'NBC 2020 Commentary D Paragraph 17: floor 5 kPa, dancers 0.24 kPa over the span, damping 0.06: 24 % of g when the
+    floor meets the first harmonic.'
+  inputs:
+    floor_weight: 5 kPa
+    floor_frequency: 2.7 Hz
+    step_frequency: 2.7 Hz
+    activity: dancing
+    participant_weight: 0.24 kPa
+    acceleration_limit: 0.02
+  expect:
+    warnings:
+    - acceleration_too_large
+    - resonance
+    results:
+      peak_acceleration:
+        value: 0.24
+        unit: '1'
+        rel_tol: 0.05
+- id: L-9012-V2
+  title: Dancing on a heavy floor
+  kind: published
+  source: 'NBC 2020 Commentary D Table D-4: 6.5 Hz for 5 kPa and 2 % of g, rounded to half a hertz.'
+  inputs:
+    floor_weight: 5 kPa
+    floor_frequency: 8 Hz
+    step_frequency: 2.7 Hz
+    activity: dancing
+    acceleration_limit: 0.02
+  expect:
+    warnings: []
+    results:
+      least_floor_frequency:
+        value: 6.5
+        unit: Hz
+        rel_tol: 0.04
+- id: L-9012-V3
+  title: Dancing on a light floor
+  kind: published
+  source: 'NBC 2020 Commentary D Table D-4: 11.0 Hz for 1 kPa.'
+  inputs:
+    floor_weight: 1 kPa
+    floor_frequency: 12 Hz
+    step_frequency: 2.7 Hz
+    activity: dancing
+    acceleration_limit: 0.02
+  expect:
+    warnings: []
+    results:
+      least_floor_frequency:
+        value: 11.0
+        unit: Hz
+        rel_tol: 0.02
+- id: L-9012-V4
+  title: Concert with fixed seats
+  kind: published
+  source: 'NBC 2020 Commentary D Table D-4: 6.5 Hz for 2.5 kPa, 5 % of g and 5 Hz as second harmonic.'
+  inputs:
+    floor_weight: 2.5 kPa
+    floor_frequency: 8 Hz
+    step_frequency: 2.5 Hz
+    activity: concert_or_sports_seated
+  expect:
+    warnings: []
+    results:
+      least_floor_frequency:
+        value: 6.5
+        unit: Hz
+        rel_tol: 0.02
+- id: L-9012-V5
+  title: Aerobics in resonance with the second harmonic
+  kind: hand_calculation
+  source: 'NBC 2020 Commentary D (1), (4), (5): f_n = 5 Hz = 2·2.5 Hz; ρ_2 = 1/(2·0.06) = 8.333, so p_2 = 8.333·0.6·0.2 =
+    1.0 kPa.'
+  inputs:
+    activity: aerobics
+    floor_weight: 2.5 kPa
+    floor_frequency: 5 Hz
+    step_frequency: 2.5 Hz
+  expect:
+    warnings:
+    - acceleration_too_large
+    - resonance
+    results:
+      peak_acceleration:
+        value: 0.493665811
+        unit: '1'
+        rel_tol: 2.0e-06
+      equivalent_static_load:
+        value: 1.41456276
+        unit: kPa
+        rel_tol: 2.0e-06
+      total_load:
+        value: 4.11456276
+        unit: kPa
+        rel_tol: 2.0e-06
+      acceleration_1:
+        value: 0.0479948097
+        unit: '1'
+        rel_tol: 2.0e-06
+      acceleration_2:
+        value: 0.481481481
+        unit: '1'
+        rel_tol: 2.0e-06
+      acceleration_3:
+        value: 0.0171563688
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-9012-V6
+  title: Standing concert crowd on a stiff floor
+  kind: hand_calculation
+  source: 'NBC 2020 Commentary D (4) to (6), Table D-2 without fixed seats: α = 0.40 and 0.15.'
+  inputs:
+    activity: concert_without_seats
+    floor_weight: 4 kPa
+    floor_frequency: 9 Hz
+    step_frequency: 2 Hz
+  expect:
+    warnings: []
+    results:
+      peak_acceleration:
+        value: 0.0165278349
+        unit: '1'
+        rel_tol: 2.0e-06
+      least_floor_frequency:
+        value: 6.18502591
+        unit: Hz
+        rel_tol: 2.0e-06
+      participant_weight:
+        value: 1.5
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-9012-B1
+  title: Lowest step frequency of dancing
+  kind: boundary
+  source: 'NBC 2020 Commentary D Table D-2: 1.5 to 2.7 Hz.'
+  inputs:
+    floor_weight: 5 kPa
+    floor_frequency: 6 Hz
+    step_frequency: 1.5 Hz
+    activity: dancing
+  expect:
+    warnings: []
+    results:
+      peak_acceleration:
+        value: 0.0056742699
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-9012-B2
+  title: Step frequency below the range of aerobics
+  kind: boundary
+  source: 'NBC 2020 Commentary D Table D-2: 2 to 2.75 Hz.'
+  inputs:
+    floor_weight: 5 kPa
+    floor_frequency: 6.5 Hz
+    step_frequency: 1.8 Hz
+    activity: aerobics
+  expect:
+    warnings:
+    - step_frequency
+    results:
+      peak_acceleration:
+        value: 0.0212689992
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-9012-R1
+  title: Step frequency that no crowd reaches
+  kind: reject
+  source: NBC 2020 Commentary D Table D-2.
+  inputs:
+    floor_weight: 5 kPa
+    floor_frequency: 6 Hz
+    step_frequency: 6 Hz
+    activity: dancing
+  expect_error: out_of_scope
+- id: L-9012-R2
+  title: Weight of the floor left out
+  kind: reject
+  source: NBC 2020 Commentary D (4).
+  inputs:
+    activity: dancing
+    floor_frequency: 6 Hz
+    step_frequency: 2.7 Hz
+  expect_error: missing_input
