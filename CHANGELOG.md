@@ -100,10 +100,25 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/U-6011` 1.0.0 · added · First release. ([#639](https://github.com/CalcBasis/calcbasis/pull/639))
 - `mechanical/U-6012` 1.0.0 · added · First release. ([#639](https://github.com/CalcBasis/calcbasis/pull/639))
 - `mechanical/U-6101` 1.0.0 · added · First release. ([#639](https://github.com/CalcBasis/calcbasis/pull/639))
+- `mechanical/U-6301` 1.0.0 · added · First release.
+- `mechanical/U-7201` 1.0.0 · added · First release.
+- `mechanical/U-7202` 1.0.0 · added · First release.
 - `mechanical/U-8002` 1.0.0 · added · First release. ([#639](https://github.com/CalcBasis/calcbasis/pull/639))
+- `mechanical/U-8003` 1.0.0 · added · First release.
 - `mechanical/U-8101` 1.0.0 · added · First release. ([#639](https://github.com/CalcBasis/calcbasis/pull/639))
+- `mechanical/U-8103` 1.0.0 · added · First release.
+- `mechanical/U-8104` 1.0.0 · added · First release.
+- `mechanical/U-8105` 1.0.0 · added · First release.
 - `mechanical/U-8107` 1.0.0 · added · First release. ([#639](https://github.com/CalcBasis/calcbasis/pull/639))
 - `mechanical/U-8108` 1.0.0 · added · First release. ([#639](https://github.com/CalcBasis/calcbasis/pull/639))
+- `mechanical/U-9001` 1.0.0 · added · First release.
+- `mechanical/U-9004` 1.0.0 · added · First release.
+- `mechanical/U-9005` 1.0.0 · added · First release.
+- `mechanical/U-9007` 1.0.0 · added · First release.
+- `mechanical/U-9009` 1.0.0 · added · First release.
+- `mechanical/U-9101` 1.0.0 · added · First release.
+- `mechanical/U-9102` 1.0.0 · added · First release.
+- `mechanical/U-9105` 1.0.0 · added · First release.
 - `mechanical/U-9201` 1.0.0 · added · First release. ([#639](https://github.com/CalcBasis/calcbasis/pull/639))
 - `mechanical/U-9202` 1.0.0 · added · First release. ([#639](https://github.com/CalcBasis/calcbasis/pull/639))
 - `mechanical/U-9204` 1.0.0 · added · First release. ([#639](https://github.com/CalcBasis/calcbasis/pull/639))

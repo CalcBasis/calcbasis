@@ -1,0 +1,158 @@
+calculation: mechanical/U-6301
+cases:
+- id: U-6301-V1
+  title: Sphere, conversion 0.9, all three resistances
+  kind: cross_check
+  source: Flow of gas through film, layer and surface integrated over the radius of the core with scipy.
+  inputs:
+    size: 5 mm
+    solid_concentration: 20000 mol/m**3
+    gas_concentration: 10 mol/m**3
+    film_coefficient: 0.05 m/s
+    layer_diffusivity: 0.1 cm**2/s
+    reaction_constant: 0.01 m/s
+    conversion: 0.9
+  expect:
+    no_warnings: true
+    results:
+      time_result:
+        value: 17.6205407
+        unit: min
+        rel_tol: 1.0e-06
+      complete_time:
+        value: 31.6666667
+        unit: min
+        rel_tol: 1.0e-06
+      film_time:
+        value: 1.11111111
+        unit: min
+        rel_tol: 1.0e-06
+      layer_time:
+        value: 13.8888889
+        unit: min
+        rel_tol: 1.0e-06
+      reaction_time:
+        value: 16.6666667
+        unit: min
+        rel_tol: 1.0e-06
+      core_share:
+        value: 0.464158883
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6301-V2
+  title: Cylinder, time for conversion 0.7
+  kind: cross_check
+  source: The same integral for a cylinder, two moles of solid per mole of gas.
+  inputs:
+    size: 5 mm
+    solid_concentration: 20000 mol/m**3
+    gas_concentration: 10 mol/m**3
+    film_coefficient: 0.05 m/s
+    layer_diffusivity: 0.1 cm**2/s
+    reaction_constant: 0.01 m/s
+    shape: cylinder
+    solid_moles: 2
+    conversion: 0.7
+  expect:
+    no_warnings: true
+    results:
+      time_result:
+        value: 7.88156367
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-6301-V3
+  title: Plate, conversion after a time
+  kind: cross_check
+  source: The time was worked out by the integral for conversion 0.6.
+  inputs:
+    size: 5 mm
+    solid_concentration: 20000 mol/m**3
+    gas_concentration: 10 mol/m**3
+    film_coefficient: 0.05 m/s
+    layer_diffusivity: 0.1 cm**2/s
+    reaction_constant: 0.01 m/s
+    shape: plate
+    time: 27.0 min
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      core_share:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6301-V4
+  title: Gas by pressure, reaction control only
+  kind: hand_calculation
+  source: C = p·y/(R·T); θ = C_B·R·[1 − (1 − X)^(1/3)]/(k_s·C).
+  inputs:
+    size: 1 mm
+    solid_concentration: 15000 mol/m**3
+    pressure: 101325 Pa
+    gas_share: 0.08
+    temperature: 900 degC
+    reaction_constant: 0.02 m/s
+    conversion: 0.5
+  expect:
+    no_warnings: true
+    results:
+      gas_used:
+        value: 0.831034147
+        unit: mol/m**3
+        rel_tol: 1.0e-06
+      time_result:
+        value: 3.10305351
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-6301-B1
+  title: Time beyond the end
+  kind: boundary
+  source: All solid has reacted.
+  inputs:
+    size: 5 mm
+    solid_concentration: 20000 mol/m**3
+    gas_concentration: 10 mol/m**3
+    film_coefficient: 0.05 m/s
+    layer_diffusivity: 0.1 cm**2/s
+    reaction_constant: 0.01 m/s
+    time: 100 h
+  expect:
+    warnings:
+    - complete
+    results:
+      conversion_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_result:
+        value: 6000.0
+        unit: min
+        rel_tol: 1.0e-06
+      core_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-6301-R1
+  title: No resistance
+  kind: reject
+  source: At least one step must take time.
+  inputs:
+    size: 1 mm
+    solid_concentration: 15000 mol/m**3
+    gas_concentration: 1 mol/m**3
+    conversion: 0.5
+  expect_error: missing_input
+- id: U-6301-R2
+  title: Pressure without temperature
+  kind: reject
+  source: The concentration needs share and temperature.
+  inputs:
+    size: 1 mm
+    solid_concentration: 15000 mol/m**3
+    pressure: 1 bar
+    reaction_constant: 0.02 m/s
+    conversion: 0.5
+  expect_error: missing_input

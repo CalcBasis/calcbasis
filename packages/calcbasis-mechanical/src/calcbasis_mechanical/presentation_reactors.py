@@ -82,6 +82,31 @@ REACTOR_GROUPS = {
             "incinerators for organics, the explosive limit of waste gas, and disinfection contact tanks."
         ),
     },
+    "multiphase-reactors": {
+        "name": "Gas-solid and slurry reactors",
+        "name_zh": "气固与浆态反应器",
+        "description": (
+            "Shrinking core model for solids that react with a gas, resistances in series in a slurry "
+            "reactor, and hydrogen supply and time of a hydrogenation batch."
+        ),
+    },
+    "polymer-reactors": {
+        "name": "Polymerization",
+        "name_zh": "聚合反应",
+        "description": (
+            "Chain length by the Carothers equation, rate and chain length of free radical "
+            "polymerization, copolymer composition with its drift, and heat and cooling load of a "
+            "polymerization reactor."
+        ),
+    },
+    "electrochemical-reactors": {
+        "name": "Electrochemical reactors",
+        "name_zh": "电化学反应器",
+        "description": (
+            "Yield, current efficiency and energy by the law of Faraday, conversion at the limiting "
+            "current, and size of an electrolysis plant with its rectifier."
+        ),
+    },
 }
 
 REACTOR_SYMBOLS = {
@@ -139,6 +164,11 @@ REACTOR_SYMBOLS = {
     "Δ t_s": r"\Delta t_s",
     "Δ_24": r"\Delta_{24}",
     "Δ t_b": r"\Delta t_b",
+    "Δ p_b": r"\Delta p_b",
+    "t_ac": r"t_{ac}",
+    "t_nr": r"t_{nr}",
+    "Δ t_c": r"\Delta t_c",
+    "Δ t_o": r"\Delta t_o",
 }
 
 # The rate laws shared by the calculations of ideal reactors.
@@ -1324,6 +1354,228 @@ REACTORS = {
             r"K_a = C \, t_{10}, \quad r_K = \frac{K_a}{K_r}, \quad l_a = 3 \, r_K",
             r"K_r = 1.059 \left( 12.006 + e^{2.46 - 0.073 t + 0.125 C + 0.389 \, \mathrm{pH}} \right), \quad t < 12.5",
             r"K_r = 1.083 \left( -2.261 + e^{2.69 - 0.065 t + 0.111 C + 0.361 \, \mathrm{pH}} \right), \quad t \ge 12.5",
+        ],
+    },
+    "mechanical/U-6301": {
+        "group": "multiphase-reactors",
+        "slug": "u-6301-shrinking-core-gas",
+        "featured_case": "U-6301-V1",
+        "guidance": (
+            "Use this for roasting, reduction or sorbents that take up a gas. For leaching with a liquid "
+            "use D-6006."
+        ),
+        "formulas_latex": [
+            r"C_u = C_g \quad \text{or} \quad \frac{10^5 p \, y_g}{R_g T}",
+            r"\begin{gathered} \theta_f = \frac{C_B R}{s \, b k_g C_u}, \quad \theta_a = \frac{C_B R^2}{2 s \, b D_e C_u}, \quad \theta_r = \frac{C_B R}{b k_s C_u} \\ s = 1, 2, 3 \; \text{for plate, cylinder, sphere} \end{gathered}",
+            r"\theta = \theta_f X + \theta_a \, p(X) + \theta_r \left[ 1 - (1 - X)^{1/s} \right], \quad r_c = (1 - X)^{1/s}",
+            r"\begin{gathered} p = X^2 \; \text{(plate)}, \quad p = X + (1 - X) \ln (1 - X) \; \text{(cylinder)} \\ p = 1 - 3 (1 - X)^{2/3} + 2 (1 - X) \; \text{(sphere)} \end{gathered}",
+        ],
+    },
+    "mechanical/U-7201": {
+        "group": "multiphase-reactors",
+        "slug": "u-7201-slurry-reactor-resistances",
+        "featured_case": "U-7201-V1",
+        "guidance": (
+            "Use this to see what limits a hydrogenation. If the first share is large, more catalyst does "
+            "not help; better gassing does."
+        ),
+        "formulas_latex": [
+            r"a_s = \frac{6 m_s}{\rho_p d_p}, \quad k_u = k_c \quad \text{or} \quad \frac{2 D_L}{d_p}",
+            r"R_1 = \frac{1}{k_{La}}, \quad R_2 = \frac{1}{k_u a_s}, \quad R_3 = \frac{1}{\eta \, k_m m_s}",
+            r"r_V = \frac{C_e}{R_1 + R_2 + R_3}, \quad f_i = \frac{R_i}{\sum R}",
+            r"y_L = 1 - f_1, \quad f_c = \frac{1}{f_1 + (f_2 + f_3) / 2}",
+        ],
+    },
+    "mechanical/U-7202": {
+        "group": "multiphase-reactors",
+        "slug": "u-7202-hydrogenation-batch",
+        "featured_case": "U-7202-V1",
+        "guidance": (
+            "Use this to size the hydrogen supply and to see whether transfer or cooling sets the time."
+        ),
+        "formulas_latex": [
+            r"n_H = \frac{z_H X m_S}{M_S}, \quad V_H = 22.414 \, n_H, \quad m_H = 2.016 \, n_H",
+            r"\theta_t = \frac{n_H}{3.6 \, k_{La} C_e V}, \quad \theta_c = \frac{Q_t}{3.6 \, Q_c}, \quad Q_t = -\Delta H \, n_H, \quad \theta_m = \max(\theta_t, \theta_c)",
+            r"q_m = \frac{V_H}{\theta_m}, \quad q_w = \frac{V_H}{\theta_w}, \quad k_w = \frac{n_H}{3.6 \, C_e V \theta_w}, \quad Q_w = \frac{Q_t}{3.6 \, \theta_w}",
+            r"\Delta p_b = \frac{0.01 \, n_H R \, T_b}{V_b}",
+        ],
+    },
+    "mechanical/U-8003": {
+        "group": "reaction-safety",
+        "slug": "u-8003-dosed-accumulation",
+        "featured_case": "U-8003-V1",
+        "guidance": (
+            "Use this to find a safe dosing time. If the needed dosing time is too long, raise the "
+            "temperature: the faster reaction leaves less unreacted."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} \frac{dn}{d\theta} = \frac{k (n_A - n)(n_B - n)}{V}, \quad n_A = C_{A0} V_0 \\ n_B = \frac{e_B n_A \theta}{\theta_d}, \quad V = V_0 + \frac{n_B}{C_{Bf}} \end{gathered}",
+            r"t_s = \max_\theta \left[ t_p + \frac{1000 (-\Delta H) \min(n_A - n, \, n_B - n)}{\rho c_p V} \right]",
+            r"x_a = \frac{\min(n_A - n, \, n_B - n)}{\min(n_A, \, e_B n_A)}",
+            r"Q_m = \max \frac{-\Delta H}{0.06} \, \frac{dn}{d\theta}, \quad t_s(\theta_n) = t_l",
+        ],
+    },
+    "mechanical/U-8103": {
+        "group": "reaction-safety",
+        "slug": "u-8103-thermal-inertia-phi",
+        "featured_case": "U-8103-V1",
+        "guidance": (
+            "Use this for data from an adiabatic calorimeter before you take them over to a plant. Feed "
+            "the corrected heat release into U-8101."
+        ),
+        "formulas_latex": [
+            r"\varphi = 1 + \frac{m_b c_b}{m_s c_s}",
+            r"\Delta t_{ad} = \varphi \, \Delta t_m, \quad q_r = c_s \Delta t_{ad}, \quad t_f = t_m + \Delta t_{ad}",
+            r"w = \varphi \, w_m, \quad q_0 = \frac{1000 \, c_s w}{60}, \quad \theta = \frac{\theta_m}{\varphi}",
+            r"\frac{1}{T_o} = \frac{1}{T_m} + \frac{R}{E_a} \ln \varphi",
+        ],
+    },
+    "mechanical/U-8104": {
+        "group": "reaction-safety",
+        "slug": "u-8104-semenov-critical-temperature",
+        "featured_case": "U-8104-V1",
+        "guidance": (
+            "Use this for a stirred vessel, a tank or a drum of thin liquid. A larger vessel has less "
+            "surface per mass and thus a lower critical temperature."
+        ),
+        "formulas_latex": [
+            r"q(T) = q_0 \exp \left[ \frac{E_a}{R} \left( \frac{1}{T_0} - \frac{1}{T} \right) \right]",
+            r"\frac{m \, q(T_{nr}) \, E_a}{R \, T_{nr}^2} = U A_h",
+            r"\Delta t_c = \frac{R \, T_{nr}^2}{E_a}, \quad t_{ac} = t_{nr} - \Delta t_c",
+            r"m \, q(T_s) = U A_h (t_s - t_a)",
+        ],
+    },
+    "mechanical/U-8105": {
+        "group": "reaction-safety",
+        "slug": "u-8105-frank-kamenetskii-size",
+        "featured_case": "U-8105-V1",
+        "guidance": (
+            "Use this for bags, drums or heaps of a material that can decompose. For thin liquids, which "
+            "mix by themselves, use U-8104."
+        ),
+        "formulas_latex": [
+            r"q(T) = q_0 \exp \left[ \frac{E_a}{R} \left( \frac{1}{T_0} - \frac{1}{T} \right) \right]",
+            r"\delta = \frac{E_a \, \rho \, q(T_a) \, R^2}{\lambda R_g T_a^2}",
+            r"\delta = \delta_c, \quad \delta_c = 0.8785 \; \text{(slab)}, \; 2 \; \text{(cylinder)}, \; 3.3220 \; \text{(sphere)}",
+            r"\Delta t_o = \frac{y_o R_g T_a^2}{E_a}, \quad y_o = 1.1868, \; 1.3863, \; 1.6075",
+        ],
+    },
+    "mechanical/U-9001": {
+        "group": "polymer-reactors",
+        "slug": "u-9001-step-growth-carothers",
+        "featured_case": "U-9001-V1",
+        "guidance": (
+            "Use this for polyesters, polyamides or polyurethanes. A chain length of 100 needs 98 to 99 % "
+            "conversion and a very exact balance of the groups."
+        ),
+        "formulas_latex": [
+            r"r = r_e \quad \text{or} \quad \frac{1}{1 + n_c}",
+            r"X_n = \frac{1 + r}{1 + r - 2 r p}, \quad X_m = \frac{1 + r}{1 - r}",
+            r"M_n = X_n M_0 + M_e",
+            r"r = 1: \quad X_g = \frac{1 + p}{1 - p}, \quad D_M = 1 + p, \quad M_w = X_g M_0",
+        ],
+    },
+    "mechanical/U-9004": {
+        "group": "polymer-reactors",
+        "slug": "u-9004-free-radical-rate",
+        "featured_case": "U-9004-V1",
+        "guidance": (
+            "Use this for bulk, solution or suspension polymerization at low to medium conversion. If the "
+            "wanted conversion is above the limit, use more initiator or one that decays more slowly."
+        ),
+        "formulas_latex": [
+            r"R_i = 2 f k_d I_0, \quad C_r = \sqrt{\frac{R_i}{2 k_t}}, \quad R_p = k_p M_0 C_r",
+            r"-\ln (1 - X) = \frac{2 k_p C_r}{k_d} \left[ 1 - \exp \left( -\frac{k_d \theta}{2} \right) \right]",
+            r"X_m = 1 - \exp \left( -\frac{2 k_p C_r}{k_d} \right), \quad y_I = e^{-k_d \theta}, \quad \theta_h = \frac{\ln 2}{k_d}",
+        ],
+    },
+    "mechanical/U-9005": {
+        "group": "polymer-reactors",
+        "slug": "u-9005-radical-chain-length",
+        "featured_case": "U-9005-V1",
+        "guidance": (
+            "Use this to see how initiator and transfer agent set the molar mass. Four times the "
+            "initiator halves the chain length without transfer."
+        ),
+        "formulas_latex": [
+            r"R_i = 2 f k_d I_0, \quad C_r = \sqrt{\frac{R_i}{2 k_t}}, \quad \nu = \frac{k_p M_0 C_r}{R_i}",
+            r"\frac{1}{X_0} = \frac{1 - c_c / 2}{\nu}",
+            r"\frac{1}{X_n} = \frac{1}{X_0} + C_M + C_I \frac{I_0}{M_0} + C_S \frac{S_0}{M_0}",
+            r"M_n = X_n M_M, \quad y_t = 1 - \frac{X_n}{X_0}, \quad \theta_c = \frac{C_r}{R_i}, \quad S_w \; \text{from} \; X_n = X_w",
+        ],
+    },
+    "mechanical/U-9007": {
+        "group": "polymer-reactors",
+        "slug": "u-9007-copolymer-composition",
+        "featured_case": "U-9007-V1",
+        "guidance": (
+            "Use this to choose the feed of a copolymerization. Close to the azeotrope the composition "
+            "hardly drifts."
+        ),
+        "formulas_latex": [
+            r"F = \frac{r_1 f^2 + f g}{r_1 f^2 + 2 f g + r_2 g^2}, \quad g = 1 - f",
+            r"f_a = \frac{1 - r_2}{2 - r_1 - r_2}",
+            r"\frac{df}{d \ln (M / M_0)} = F - f, \quad \frac{M}{M_0}: 1 \rightarrow 1 - X",
+            r"F_m = \frac{f_0 - (1 - X) f_e}{X}, \quad X_A = \frac{X F_m}{f_0}",
+        ],
+    },
+    "mechanical/U-9009": {
+        "group": "polymer-reactors",
+        "slug": "u-9009-polymerization-heat",
+        "featured_case": "U-9009-V1",
+        "guidance": (
+            "Use this to check whether the jacket can cool a batch. If not, dose the monomer, cool by "
+            "reflux or make the batch longer."
+        ),
+        "formulas_latex": [
+            r"Q_t = \frac{-\Delta H \, X m_M}{M_M}, \quad Q_m = \frac{Q_t}{3.6 \, \theta_g}, \quad Q_p = f_p Q_m + P_s",
+            r"\Delta t_{ad} = \frac{1000 (-\Delta H) m_M}{M_M m_t c_p}",
+            r"Q_c = \frac{U A_h (t_p - t_c)}{1000}, \quad n_Q = \frac{Q_p}{Q_c}, \quad t_n = t_p - \frac{1000 \, Q_p}{U A_h}",
+            r"\theta_m = \frac{f_p Q_t}{3.6 (Q_c - P_s)}",
+        ],
+    },
+    "mechanical/U-9101": {
+        "group": "electrochemical-reactors",
+        "slug": "u-9101-electrolysis-faraday",
+        "featured_case": "U-9101-V1",
+        "guidance": (
+            "Use this for metals, chlorine, hydrogen or electrosynthesis. Give any three of current, "
+            "time, current efficiency and mass."
+        ),
+        "formulas_latex": [
+            r"m = \frac{3.6 \, N \eta M I \theta}{z F}, \quad F = 96485.33212 \; \mathrm{C/mol}",
+            r"Q = I \theta, \quad m_t = \frac{m}{\eta}, \quad w = \frac{m}{\theta}",
+            r"E_m = \frac{z F U_c}{3.6 \, M \eta}, \quad E = \frac{E_m m}{1000}, \quad \eta_E = \frac{\eta \, U_r}{U_c}",
+        ],
+    },
+    "mechanical/U-9102": {
+        "group": "electrochemical-reactors",
+        "slug": "u-9102-limiting-current-conversion",
+        "featured_case": "U-9102-V1",
+        "guidance": (
+            "Use this to strip metal ions or an organic compound from a liquid. Set the current along the "
+            "reactor below the limiting one to keep a high current efficiency."
+        ),
+        "formulas_latex": [
+            r"x = \frac{3600 \, k_e A_e \theta}{V} \; \text{(batch)}, \quad x = \frac{3600 \, k_e A_e}{q} \; \text{(flow)}",
+            r"X = 1 - e^{-x} \; \text{(batch, plug flow)}, \quad X = \frac{x}{1 + x} \; \text{(stirred)}, \quad C_e = C_0 (1 - X)",
+            r"j_0 = z F k_e C_0, \quad j_e = z F k_e C_e, \quad I = j A_e",
+            r"I_t = \frac{z F q C_0 X}{3600}, \quad Q = \frac{z F V C_0 X}{3600}",
+        ],
+    },
+    "mechanical/U-9105": {
+        "group": "electrochemical-reactors",
+        "slug": "u-9105-electrolyzer-size",
+        "featured_case": "U-9105-V1",
+        "guidance": (
+            "Use this for a first size of chlorine, hydrogen or metal electrolysis. More cells in series "
+            "need less current and a cheaper rectifier, up to a safe voltage."
+        ),
+        "formulas_latex": [
+            r"A_t = \frac{z F w}{3.6 \, M \eta \, j}",
+            r"N_s = \left\lceil \frac{A_t}{N_p A_c} \right\rceil, \quad N_c = N_s N_p, \quad j_w = \frac{j A_t}{N_c A_c}",
+            r"I_l = j_w A_c, \quad I_t = N_p I_l, \quad U_l = N_s U_c + U_b",
+            r"P_d = \frac{I_t U_l}{1000}, \quad P_g = \frac{P_d}{\eta_r}, \quad I_r = f_r I_t, \quad U_r = f_r U_l, \quad E_m = \frac{1000 \, P_g}{w}",
         ],
     },
 }

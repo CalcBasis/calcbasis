@@ -1022,6 +1022,21 @@
       "name_zh": "废气与水处理反应器",
       "description": "Catalytic and noncatalytic NOx removal with ammonia or urea, thermal and catalytic incinerators for organics, the explosive limit of waste gas, and disinfection contact tanks."
     },
+    "multiphase-reactors": {
+      "name": "Gas-solid and slurry reactors",
+      "name_zh": "气固与浆态反应器",
+      "description": "Shrinking core model for solids that react with a gas, resistances in series in a slurry reactor, and hydrogen supply and time of a hydrogenation batch."
+    },
+    "polymer-reactors": {
+      "name": "Polymerization",
+      "name_zh": "聚合反应",
+      "description": "Chain length by the Carothers equation, rate and chain length of free radical polymerization, copolymer composition with its drift, and heat and cooling load of a polymerization reactor."
+    },
+    "electrochemical-reactors": {
+      "name": "Electrochemical reactors",
+      "name_zh": "电化学反应器",
+      "description": "Yield, current efficiency and energy by the law of Faraday, conversion at the limiting current, and size of an electrolysis plant with its rectifier."
+    },
     "heat-conduction": {
       "name": "Heat conduction",
       "name_zh": "导热",
@@ -1124,7 +1139,7 @@
     }
   },
   "counts": {
-    "available": 4425,
+    "available": 4440,
     "hosted": 675,
     "planned": 0
   },
@@ -1361573,6 +1361588,1024 @@
       "featured_case": "U-6101-V1"
     },
     {
+      "id": "mechanical/U-6301",
+      "name": "Gas-solid reaction by the shrinking core model: time and conversion",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Time for a plate, long cylinder or sphere to react with a gas to a wanted conversion, or the conversion after a time, with gas film, ash layer and surface reaction in series, and the share of each.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Shape of the particle.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "sphere",
+            "cylinder",
+            "plate"
+          ],
+          "default": {
+            "value": "sphere",
+            "reason": "also fits grains"
+          }
+        },
+        {
+          "name": "size",
+          "description": "Radius of the sphere or long cylinder, half thickness of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "solid_concentration",
+          "description": "Moles of the reacting solid per volume of particle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_B",
+          "unit": "mol/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mol/m**3"
+          },
+          "symbol_latex": "C_{B}"
+        },
+        {
+          "name": "solid_moles",
+          "description": "Moles of solid that react with one mole of gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "one to one",
+            "unit": "1"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "gas_concentration",
+          "description": "Concentration of the reacting gas far from the particle. Give this, or pressure, gas_share and temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_g",
+          "unit": "mol/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mol/m**3"
+          },
+          "symbol_latex": "C_g"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure of the gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "gas_share",
+          "description": "Mole fraction of the reacting gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{g}"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "film_coefficient",
+          "description": "Mass transfer coefficient of the gas film (see U-6011).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_g",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "k_g"
+        },
+        {
+          "name": "layer_diffusivity",
+          "description": "Effective diffusivity of the gas in the layer of product (see U-6001).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_e",
+          "unit": "cm**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2/s"
+          },
+          "symbol_latex": "D_e"
+        },
+        {
+          "name": "reaction_constant",
+          "description": "First order rate constant per surface of the core.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_s",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "k_{s}"
+        },
+        {
+          "name": "conversion",
+          "description": "Wanted conversion of the solid. Give this or the time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "X_g"
+        },
+        {
+          "name": "time",
+          "description": "Time of reaction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_g",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "\\theta_g"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "time_result",
+          "description": "Time.",
+          "unit": "min",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "conversion_result",
+          "description": "Conversion of the solid.",
+          "unit": "1",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "complete_time",
+          "description": "Time for complete conversion.",
+          "unit": "min",
+          "symbol": "θ_1",
+          "symbol_latex": "\\theta_1"
+        },
+        {
+          "name": "film_time",
+          "description": "Part of the complete time due to the film.",
+          "unit": "min",
+          "symbol": "θ_f",
+          "symbol_latex": "\\theta_f"
+        },
+        {
+          "name": "layer_time",
+          "description": "Part of the complete time due to the layer.",
+          "unit": "min",
+          "symbol": "θ_a",
+          "symbol_latex": "\\theta_a"
+        },
+        {
+          "name": "reaction_time",
+          "description": "Part of the complete time due to the reaction.",
+          "unit": "min",
+          "symbol": "θ_r",
+          "symbol_latex": "\\theta_{r}"
+        },
+        {
+          "name": "core_share",
+          "description": "Size of the core over size of the particle.",
+          "unit": "1",
+          "symbol": "r_c",
+          "symbol_latex": "r_c"
+        },
+        {
+          "name": "gas_used",
+          "description": "Concentration of the gas.",
+          "unit": "mol/m**3",
+          "symbol": "C_u",
+          "symbol_latex": "C_{u}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "C_u = C_g, or 10⁵·p·y_g/(R_g·T)",
+          "latex": "C_u = C_g \\quad \\text{or} \\quad \\frac{10^5 p \\, y_g}{R_g T}"
+        },
+        {
+          "text": "θ_f = C_B·R/(s·b·k_g·C_u), θ_a = C_B·R²/(2·s·b·D_e·C_u), θ_r = C_B·R/(b·k_s·C_u), s = 1, 2, 3 for plate, cylinder, sphere",
+          "latex": "\\begin{gathered} \\theta_f = \\frac{C_B R}{s \\, b k_g C_u}, \\quad \\theta_a = \\frac{C_B R^2}{2 s \\, b D_e C_u}, \\quad \\theta_r = \\frac{C_B R}{b k_s C_u} \\\\ s = 1, 2, 3 \\; \\text{for plate, cylinder, sphere} \\end{gathered}"
+        },
+        {
+          "text": "θ = θ_f·X + θ_a·p(X) + θ_r·[1 − (1 − X)^(1/s)], r_c = (1 − X)^(1/s)",
+          "latex": "\\theta = \\theta_f X + \\theta_a \\, p(X) + \\theta_r \\left[ 1 - (1 - X)^{1/s} \\right], \\quad r_c = (1 - X)^{1/s}"
+        },
+        {
+          "text": "p(X) = X² (plate), X + (1 − X)·ln(1 − X) (cylinder), 1 − 3·(1 − X)^(2/3) + 2·(1 − X) (sphere)",
+          "latex": "\\begin{gathered} p = X^2 \\; \\text{(plate)}, \\quad p = X + (1 - X) \\ln (1 - X) \\; \\text{(cylinder)} \\\\ p = 1 - 3 (1 - X)^{2/3} + 2 (1 - X) \\; \\text{(sphere)} \\end{gathered}"
+        }
+      ],
+      "assumptions": [
+        "The size of the particle stays the same, the layer of product stays on it, and the reaction runs at a sharp front.",
+        "First order in the gas, irreversible, constant temperature and gas concentration, quasi-steady diffusion."
+      ],
+      "limitations": [
+        "Porous solids that react through their whole volume need another model.",
+        "For a mix of sizes work out each size and add up.",
+        "Strong heat of reaction makes the core hotter than the gas."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Shrinking core with three resistances in series",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Gas flow through film, layer and reacting surface set equal to the consumption of the solid, integrated in closed form for the three shapes."
+        }
+      ],
+      "related": [
+        "mechanical/D-6006",
+        "mechanical/U-6011",
+        "mechanical/U-6001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/U-6301.yaml"
+      },
+      "name_zh": "气固反应缩核模型：完全转化时间与三种阻力叠加",
+      "keywords": [
+        "shrinking core model",
+        "gas-solid reaction time",
+        "ash layer diffusion",
+        "roasting time",
+        "desulfurization sorbent",
+        "unreacted core",
+        "complete conversion time",
+        "缩核模型",
+        "气固反应",
+        "灰层扩散",
+        "焙烧时间",
+        "完全转化时间",
+        "脱硫剂",
+        "ore pellets in the roaster until reacted through",
+        "球团焙烧多久才能还原透"
+      ],
+      "group": "multiphase-reactors",
+      "slug": "u-6301-shrinking-core-gas",
+      "guidance": "Use this for roasting, reduction or sorbents that take up a gas. For leaching with a liquid use D-6006.",
+      "updated": "2026-12-26T02:26:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-6301-V1"
+    },
+    {
+      "id": "mechanical/U-7201",
+      "name": "Slurry reactor: gas-liquid, liquid-solid and reaction resistance in series",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Rate of a reaction of a dissolved gas on suspended catalyst from the three resistances in series, the share of each, and what twice the catalyst would bring.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "solubility",
+          "description": "Concentration of the gas in the liquid at equilibrium with the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_e",
+          "unit": "mol/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mol/m**3"
+          },
+          "symbol_latex": "C_{e}"
+        },
+        {
+          "name": "gas_liquid_transfer",
+          "description": "Gas-liquid transfer coefficient times surface per volume of slurry (see S-5008).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_La",
+          "unit": "1/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/s"
+          },
+          "symbol_latex": "k_{\\mathrm{La}}"
+        },
+        {
+          "name": "particle_diameter",
+          "description": "Diameter of the catalyst particles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_p",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d_p"
+        },
+        {
+          "name": "particle_density",
+          "description": "Density of the wet particles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_p",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_p"
+        },
+        {
+          "name": "catalyst_loading",
+          "description": "Mass of catalyst per volume of slurry.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_s",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "m_s"
+        },
+        {
+          "name": "liquid_solid_coefficient",
+          "description": "Transfer coefficient from the liquid to the particles.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_c",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "liquid_diffusivity",
+          "description": "Diffusivity of the gas in the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_L",
+          "unit": "cm**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2/s"
+          },
+          "symbol_latex": "D_L"
+        },
+        {
+          "name": "rate_constant",
+          "description": "First order rate constant per mass of catalyst.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_m",
+          "unit": "m**3/(kg*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/(kg*s)"
+          },
+          "symbol_latex": "k_{m}"
+        },
+        {
+          "name": "effectiveness",
+          "description": "Internal effectiveness factor (see U-6003).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "fine powder",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "volume",
+          "description": "Volume of the slurry.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rate",
+          "description": "Gas consumed per volume of slurry.",
+          "unit": "mol/(m**3*s)",
+          "symbol": "r_V",
+          "symbol_latex": "r_{V}"
+        },
+        {
+          "name": "gas_flow",
+          "description": "Gas consumed in the reactor.",
+          "unit": "kmol/h",
+          "symbol": "F_g",
+          "symbol_latex": "F_g"
+        },
+        {
+          "name": "share_gas_liquid",
+          "description": "Share of the gas-liquid transfer in the resistance.",
+          "unit": "1",
+          "symbol": "f_1",
+          "symbol_latex": "f_{1}"
+        },
+        {
+          "name": "share_liquid_solid",
+          "description": "Share of the liquid-solid transfer.",
+          "unit": "1",
+          "symbol": "f_2",
+          "symbol_latex": "f_2"
+        },
+        {
+          "name": "share_reaction",
+          "description": "Share of diffusion and reaction in the particle.",
+          "unit": "1",
+          "symbol": "f_3",
+          "symbol_latex": "f_{3}"
+        },
+        {
+          "name": "liquid_share",
+          "description": "Concentration in the liquid over that at equilibrium.",
+          "unit": "1",
+          "symbol": "y_L",
+          "symbol_latex": "y_{L}"
+        },
+        {
+          "name": "outer_surface",
+          "description": "Surface of the particles per volume of slurry.",
+          "unit": "m**2/m**3",
+          "symbol": "a_s",
+          "symbol_latex": "a_s"
+        },
+        {
+          "name": "transfer_used",
+          "description": "Transfer coefficient from the liquid to the particles.",
+          "unit": "m/s",
+          "symbol": "k_u",
+          "symbol_latex": "k_{u}"
+        },
+        {
+          "name": "double_catalyst",
+          "description": "Rate with twice the catalyst over the rate now.",
+          "unit": "1",
+          "symbol": "f_c",
+          "symbol_latex": "f_{c}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "a_s = 6·m_s/(ρ_p·d_p), k_u = k_c, or 2·D_L/d_p",
+          "latex": "a_s = \\frac{6 m_s}{\\rho_p d_p}, \\quad k_u = k_c \\quad \\text{or} \\quad \\frac{2 D_L}{d_p}"
+        },
+        {
+          "text": "R_1 = 1/k_La, R_2 = 1/(k_u·a_s), R_3 = 1/(η·k_m·m_s)",
+          "latex": "R_1 = \\frac{1}{k_{La}}, \\quad R_2 = \\frac{1}{k_u a_s}, \\quad R_3 = \\frac{1}{\\eta \\, k_m m_s}"
+        },
+        {
+          "text": "r_V = C_e/(R_1 + R_2 + R_3), f_i = R_i/ΣR",
+          "latex": "r_V = \\frac{C_e}{R_1 + R_2 + R_3}, \\quad f_i = \\frac{R_i}{\\sum R}"
+        },
+        {
+          "text": "y_L = 1 − f_1, f_c = 1/[f_1 + (f_2 + f_3)/2]",
+          "latex": "y_L = 1 - f_1, \\quad f_c = \\frac{1}{f_1 + (f_2 + f_3) / 2}"
+        }
+      ],
+      "assumptions": [
+        "First order in the dissolved gas; the other reactant is in excess. Pure gas, or a gas whose composition hardly changes.",
+        "Every volume of slurry has the same content of gas and catalyst."
+      ],
+      "limitations": [
+        "With a Sherwood number of 2 the particles hang still in the liquid; stirring makes the transfer several times faster, so this is on the safe side.",
+        "Very fast reactions in the film at the bubbles need an enhancement factor."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Three resistances in series",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The flow of the gas through both films and into the reaction is the same; the concentrations between them cancel."
+        }
+      ],
+      "related": [
+        "mechanical/S-5008",
+        "mechanical/U-7202",
+        "mechanical/U-6003",
+        "mechanical/U-6011"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/U-7201.yaml"
+      },
+      "name_zh": "浆态搅拌釜的气液、液固与反应阻力串联",
+      "keywords": [
+        "slurry reactor",
+        "three phase reactor rate",
+        "gas-liquid mass transfer resistance",
+        "suspended catalyst",
+        "hydrogenation rate limit",
+        "catalyst loading",
+        "浆态反应器",
+        "三相反应器",
+        "阻力串联",
+        "悬浮催化剂",
+        "催化剂用量",
+        "气液传质控制",
+        "more catalyst or better hydrogen transfer in a hydrogenation",
+        "加氢反应慢是催化剂不够还是氢气传质不够"
+      ],
+      "group": "multiphase-reactors",
+      "slug": "u-7201-slurry-reactor-resistances",
+      "guidance": "Use this to see what limits a hydrogenation. If the first share is large, more catalyst does not help; better gassing does.",
+      "updated": "2026-12-26T02:26:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-7201-V1"
+    },
+    {
+      "id": "mechanical/U-7202",
+      "name": "Hydrogenation batch: hydrogen consumption, supply and shortest time",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Hydrogen for a batch from the amount of substrate and its equivalents, the mean and the highest supply flow, the shortest time allowed by the gas-liquid transfer and by the cooling, and the transfer coefficient for a wanted time.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "substrate_mass",
+          "description": "Mass of the substrate in the batch, pure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_S",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{S}"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the substrate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_S",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M_{S}"
+        },
+        {
+          "name": "equivalents",
+          "description": "Moles of hydrogen taken up by one mole of substrate at complete conversion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_H",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_{H}"
+        },
+        {
+          "name": "conversion",
+          "description": "Conversion of the substrate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "complete",
+            "unit": "1"
+          },
+          "symbol_latex": "X"
+        },
+        {
+          "name": "volume",
+          "description": "Volume of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "solubility",
+          "description": "Concentration of hydrogen in the liquid at equilibrium with the gas at the working pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_e",
+          "unit": "mol/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mol/m**3"
+          },
+          "symbol_latex": "C_{e}"
+        },
+        {
+          "name": "gas_liquid_transfer",
+          "description": "Gas-liquid transfer coefficient times surface per volume of liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_La",
+          "unit": "1/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/s"
+          },
+          "symbol_latex": "k_{\\mathrm{La}}"
+        },
+        {
+          "name": "reaction_enthalpy",
+          "description": "Heat of reaction per mole of hydrogen: negative if heat is released.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ H",
+          "unit": "kJ/mol",
+          "range": {
+            "hard_min": -1000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.0,
+            "unit": "kJ/mol"
+          },
+          "symbol_latex": "\\Delta H"
+        },
+        {
+          "name": "cooling_power",
+          "description": "Heat that the cooling can take away.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_c",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_{c}"
+        },
+        {
+          "name": "wanted_time",
+          "description": "Wanted time of reaction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_w",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "\\theta_w"
+        },
+        {
+          "name": "vessel_volume",
+          "description": "Volume of a hydrogen buffer or of the gas space, for the drop of its pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_b",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "vessel_temperature",
+          "description": "Temperature of the hydrogen in the buffer.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_b",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "surroundings",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hydrogen_moles",
+          "description": "Hydrogen taken up.",
+          "unit": "kmol",
+          "symbol": "n_H",
+          "symbol_latex": "n_H"
+        },
+        {
+          "name": "hydrogen_mass",
+          "description": "Mass of the hydrogen.",
+          "unit": "kg",
+          "symbol": "m_H",
+          "symbol_latex": "m_{H}"
+        },
+        {
+          "name": "hydrogen_volume",
+          "description": "Volume of the hydrogen at 0 °C and 1 atm.",
+          "unit": "m**3",
+          "symbol": "V_H",
+          "symbol_latex": "V_H"
+        },
+        {
+          "name": "time_transfer",
+          "description": "Shortest time by the gas-liquid transfer.",
+          "unit": "h",
+          "symbol": "θ_t",
+          "symbol_latex": "\\theta_t"
+        },
+        {
+          "name": "time_cooling",
+          "description": "Shortest time by the cooling.",
+          "unit": "h",
+          "symbol": "θ_c",
+          "symbol_latex": "\\theta_c"
+        },
+        {
+          "name": "time_shortest",
+          "description": "Longer of both times.",
+          "unit": "h",
+          "symbol": "θ_m",
+          "symbol_latex": "\\theta_m"
+        },
+        {
+          "name": "supply_highest",
+          "description": "Hydrogen flow at 0 °C and 1 atm at the shortest time.",
+          "unit": "m**3/h",
+          "symbol": "q_m",
+          "symbol_latex": "q_{m}"
+        },
+        {
+          "name": "transfer_needed",
+          "description": "Transfer coefficient for the wanted time.",
+          "unit": "1/s",
+          "symbol": "k_w",
+          "symbol_latex": "k_w"
+        },
+        {
+          "name": "supply_wanted",
+          "description": "Mean hydrogen flow at 0 °C and 1 atm for the wanted time.",
+          "unit": "m**3/h",
+          "symbol": "q_w",
+          "symbol_latex": "q_{w}"
+        },
+        {
+          "name": "heat_total",
+          "description": "Heat released.",
+          "unit": "MJ",
+          "symbol": "Q_t",
+          "symbol_latex": "Q_t"
+        },
+        {
+          "name": "heat_wanted",
+          "description": "Mean heat flow for the wanted time.",
+          "unit": "kW",
+          "symbol": "Q_w",
+          "symbol_latex": "Q_w"
+        },
+        {
+          "name": "buffer_drop",
+          "description": "Drop of the pressure of the buffer.",
+          "unit": "bar",
+          "symbol": "Δ p_b",
+          "symbol_latex": "\\Delta p_b"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "n_H = z_H·X·m_S/M_S, V_H = 22.414·n_H, m_H = 2.016·n_H",
+          "latex": "n_H = \\frac{z_H X m_S}{M_S}, \\quad V_H = 22.414 \\, n_H, \\quad m_H = 2.016 \\, n_H"
+        },
+        {
+          "text": "θ_t = n_H/(3.6·k_La·C_e·V), θ_c = Q_t/(3.6·Q_c), Q_t = −ΔH·n_H, θ_m = max(θ_t, θ_c)",
+          "latex": "\\theta_t = \\frac{n_H}{3.6 \\, k_{La} C_e V}, \\quad \\theta_c = \\frac{Q_t}{3.6 \\, Q_c}, \\quad Q_t = -\\Delta H \\, n_H, \\quad \\theta_m = \\max(\\theta_t, \\theta_c)"
+        },
+        {
+          "text": "q_m = V_H/θ_m, q_w = V_H/θ_w, k_w = n_H/(3.6·C_e·V·θ_w), Q_w = Q_t/(3.6·θ_w)",
+          "latex": "q_m = \\frac{V_H}{\\theta_m}, \\quad q_w = \\frac{V_H}{\\theta_w}, \\quad k_w = \\frac{n_H}{3.6 \\, C_e V \\theta_w}, \\quad Q_w = \\frac{Q_t}{3.6 \\, \\theta_w}"
+        },
+        {
+          "text": "Δp_b = 0.01·n_H·R·T_b/V_b",
+          "latex": "\\Delta p_b = \\frac{0.01 \\, n_H R \\, T_b}{V_b}"
+        }
+      ],
+      "assumptions": [
+        "Constant pressure during the reaction. At the shortest time the catalyst uses up all the hydrogen that dissolves, so the liquid holds none.",
+        "Hydrogen as an ideal gas; at 100 bar this is off by about 6 %."
+      ],
+      "limitations": [
+        "Near the end the substrate gets scarce and the reaction slows down; add time for it.",
+        "Leaks, purging and hydrogen dissolved in the liquid come on top.",
+        "Hydrogen needs explosion protection and materials that resist it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Mole and heat balance of a hydrogenation",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Uptake by the stoichiometry, transfer with an empty liquid and heat by the uptake; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/U-7201",
+        "mechanical/S-5008",
+        "mechanical/U-5001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/U-7202.yaml"
+      },
+      "name_zh": "加氢釜的耗氢量、供氢量与反应时间",
+      "keywords": [
+        "hydrogenation",
+        "hydrogen consumption",
+        "hydrogenation time",
+        "hydrogen uptake batch",
+        "autoclave hydrogen supply",
+        "kLa needed",
+        "加氢釜",
+        "耗氢量",
+        "供氢",
+        "加氢反应时间",
+        "氢气用量",
+        "气液传质系数",
+        "hydrogen taken up by a hydrogenation batch",
+        "加氢一釜要用多少氢气"
+      ],
+      "group": "multiphase-reactors",
+      "slug": "u-7202-hydrogenation-batch",
+      "guidance": "Use this to size the hydrogen supply and to see whether transfer or cooling sets the time.",
+      "updated": "2026-12-26T02:26:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-7202-V1"
+    },
+    {
       "id": "mechanical/U-8002",
       "name": "Highest temperature of a reaction after loss of cooling (MTSR)",
       "version": "1.0.0",
@@ -1361866,6 +1362899,331 @@
       "featured_case": "U-8002-V1"
     },
     {
+      "id": "mechanical/U-8003",
+      "name": "Dosed reactor: accumulation and highest temperature after loss of cooling",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Worst moment for a loss of cooling in a semi-batch reactor with a second order reaction: accumulation of the dosed reactant, highest temperature by the wanted reaction, heat flow, and the dosing time that keeps below a limit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "concentration",
+          "description": "Concentration of A in the reactor before the dosing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_A0",
+          "unit": "mol/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mol/L"
+          },
+          "symbol_latex": "C_{A0}"
+        },
+        {
+          "name": "initial_volume",
+          "description": "Volume in the reactor before the dosing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_0",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_{0}"
+        },
+        {
+          "name": "feed_concentration",
+          "description": "Concentration of B in the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_Bf",
+          "unit": "mol/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mol/L"
+          },
+          "symbol_latex": "C_{Bf}"
+        },
+        {
+          "name": "equivalents",
+          "description": "Moles of B dosed in all per mole of A.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "stoichiometric amount",
+            "unit": "1"
+          },
+          "symbol_latex": "e_{B}"
+        },
+        {
+          "name": "rate_constant_second",
+          "description": "Second order rate constant at the process temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "L/(mol*min)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/(mol*min)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "dosing_time",
+          "description": "Time of the dosing at a constant flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_d",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "\\theta_{d}"
+        },
+        {
+          "name": "reaction_enthalpy",
+          "description": "Heat of reaction per mole of A: negative if heat is released.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δ H",
+          "unit": "kJ/mol",
+          "range": {
+            "hard_min": -10000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.0,
+            "unit": "kJ/mol"
+          },
+          "symbol_latex": "\\Delta H"
+        },
+        {
+          "name": "density",
+          "description": "Density of the mixture.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat capacity of the mixture.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_p",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_p"
+        },
+        {
+          "name": "process_temperature",
+          "description": "Temperature of the reactor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_p",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "limit_temperature",
+          "description": "Limit for the highest temperature, for the dosing time needed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_l",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_l"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "highest_temperature",
+          "description": "Highest temperature after a loss of cooling at the worst moment.",
+          "unit": "degC",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "worst_time",
+          "description": "Worst moment, from the start of the dosing.",
+          "unit": "h",
+          "symbol": "θ_w",
+          "symbol_latex": "\\theta_w"
+        },
+        {
+          "name": "accumulation",
+          "description": "Unreacted share at this moment: moles that can still react over moles of the whole reaction.",
+          "unit": "1",
+          "symbol": "x_a",
+          "symbol_latex": "x_{a}"
+        },
+        {
+          "name": "batch_temperature",
+          "description": "Highest temperature if everything were put in at once.",
+          "unit": "degC",
+          "symbol": "t_b",
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "heat_flow",
+          "description": "Highest heat flow of the reaction.",
+          "unit": "kW",
+          "symbol": "Q_m",
+          "symbol_latex": "Q_m"
+        },
+        {
+          "name": "conversion_end",
+          "description": "Conversion of A at the end of the dosing.",
+          "unit": "1",
+          "symbol": "X_e",
+          "symbol_latex": "X_{e}"
+        },
+        {
+          "name": "final_volume",
+          "description": "Volume after the dosing.",
+          "unit": "m**3",
+          "symbol": "V_e",
+          "symbol_latex": "V_{e}"
+        },
+        {
+          "name": "dosing_needed",
+          "description": "Dosing time that keeps to the limit.",
+          "unit": "h",
+          "symbol": "θ_n",
+          "symbol_latex": "\\theta_{n}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "dn/dθ = k·(n_A − n)·(n_B − n)/V, n_A = C_A0·V_0, n_B = e_B·n_A·θ/θ_d, V = V_0 + n_B/C_Bf",
+          "latex": "\\begin{gathered} \\frac{dn}{d\\theta} = \\frac{k (n_A - n)(n_B - n)}{V}, \\quad n_A = C_{A0} V_0 \\\\ n_B = \\frac{e_B n_A \\theta}{\\theta_d}, \\quad V = V_0 + \\frac{n_B}{C_{Bf}} \\end{gathered}"
+        },
+        {
+          "text": "t_s = max over θ of t_p + 1000·(−ΔH)·min(n_A − n, n_B − n)/(ρ·c_p·V)",
+          "latex": "t_s = \\max_\\theta \\left[ t_p + \\frac{1000 (-\\Delta H) \\min(n_A - n, \\, n_B - n)}{\\rho c_p V} \\right]"
+        },
+        {
+          "text": "x_a = min(n_A − n, n_B − n)/min(n_A, e_B·n_A) at the worst moment",
+          "latex": "x_a = \\frac{\\min(n_A - n, \\, n_B - n)}{\\min(n_A, \\, e_B n_A)}"
+        },
+        {
+          "text": "Q_m = max of −ΔH·dn/dθ/0.06, t_s(θ_n) = t_l",
+          "latex": "Q_m = \\max \\frac{-\\Delta H}{0.06} \\, \\frac{dn}{d\\theta}, \\quad t_s(\\theta_n) = t_l"
+        }
+      ],
+      "assumptions": [
+        "A + B gives products, first order in each. The process temperature is kept until the failure, and the dosing stops with it.",
+        "Constant density and heat capacity, volumes add up; the feed has the process temperature."
+      ],
+      "limitations": [
+        "A decomposition that starts at higher temperatures comes on top, see U-8101.",
+        "If the dosing goes on after the failure, the temperature gets much higher: the dosing must be locked to the cooling and the stirrer.",
+        "A reaction that starts late, or a wrong temperature, collects more than the calculation says.",
+        "Use measured heats and rates from calorimetry. A safety assessment needs a specialist and the local rules."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Elements of Chemical Reaction Engineering, web pages and lecture summaries of the author",
+          "license_status": "method_cited",
+          "publisher": "H. S. Fogler, University of Michigan",
+          "section": "Lecture 9",
+          "url": "https://public.websites.umich.edu/~elements/7e/powerpoints/2022lectures/Lecture%20Summaries_ChE%20344%20W2022.pdf",
+          "note": "Read for the balances of the semi-batch reactor."
+        },
+        {
+          "title": "Heat of the unreacted share",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Mole balance of the dosed reactor solved in steps; the reactants present at the failure react without cooling."
+        }
+      ],
+      "related": [
+        "mechanical/U-3005",
+        "mechanical/U-8002",
+        "mechanical/U-5009",
+        "mechanical/U-8107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/U-8003.yaml"
+      },
+      "name_zh": "半间歇反应的累积度与冷却失效后的最高温度",
+      "keywords": [
+        "semi-batch accumulation",
+        "MTSR dosed reactor",
+        "dosing time safety",
+        "worst case cooling failure",
+        "stoichiometric point accumulation",
+        "半间歇反应",
+        "累积度",
+        "滴加时间",
+        "加料时间",
+        "冷却失效",
+        "最大累积",
+        "dose slowly so that a cooling failure stays harmless",
+        "滴加多久才能保证断冷却时不超温"
+      ],
+      "group": "reaction-safety",
+      "slug": "u-8003-dosed-accumulation",
+      "guidance": "Use this to find a safe dosing time. If the needed dosing time is too long, raise the temperature: the faster reaction leaves less unreacted.",
+      "updated": "2026-12-26T02:26:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-8003-V1"
+    },
+    {
       "id": "mechanical/U-8101",
       "name": "Time to maximum rate under adiabatic conditions (TMRad) and TD24",
       "version": "1.0.0",
@@ -1362090,6 +1363448,790 @@
         }
       ],
       "featured_case": "U-8101-V1"
+    },
+    {
+      "id": "mechanical/U-8103",
+      "name": "Thermal inertia of an adiabatic test: phi factor and corrected values",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thermal inertia (phi factor) of an adiabatic calorimeter test from sample and container, with the temperature rise, the self-heat rate, the time to maximum rate and the onset temperature corrected to a large vessel.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sample_mass",
+          "description": "Mass of the sample.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_s",
+          "unit": "g",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g"
+          },
+          "symbol_latex": "m_s"
+        },
+        {
+          "name": "sample_heat",
+          "description": "Specific heat capacity of the sample.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_s",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_s"
+        },
+        {
+          "name": "container_mass",
+          "description": "Mass of the container.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_b",
+          "unit": "g",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g"
+          },
+          "symbol_latex": "m_b"
+        },
+        {
+          "name": "container_heat",
+          "description": "Specific heat capacity of the container.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_b",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "about steel; titanium has nearly the same",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_b"
+        },
+        {
+          "name": "measured_rise",
+          "description": "Temperature rise measured in the test.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ t_m",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t_m"
+        },
+        {
+          "name": "onset",
+          "description": "Temperature at which the self-heating was detected.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "measured_rate",
+          "description": "Self-heat rate measured at the onset.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_m",
+          "unit": "delta_degC/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC/min"
+          },
+          "symbol_latex": "w_{m}"
+        },
+        {
+          "name": "measured_time",
+          "description": "Time to the maximum rate measured from the onset.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_m",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "\\theta_m"
+        },
+        {
+          "name": "activation_energy",
+          "description": "Activation energy, for the corrected onset.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_a",
+          "unit": "kJ/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/mol"
+          },
+          "symbol_latex": "E_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "phi",
+          "description": "Thermal inertia.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "rise",
+          "description": "Adiabatic temperature rise of the sample alone.",
+          "unit": "delta_degC",
+          "symbol": "Δ t_ad",
+          "symbol_latex": "\\Delta t_{ad}"
+        },
+        {
+          "name": "reaction_heat",
+          "description": "Heat released per mass of sample.",
+          "unit": "kJ/kg",
+          "symbol": "q_r",
+          "symbol_latex": "q_{r}"
+        },
+        {
+          "name": "rate",
+          "description": "Self-heat rate of the sample alone at the same temperature.",
+          "unit": "delta_degC/min",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "heat_rate",
+          "description": "Heat released per mass at the onset.",
+          "unit": "W/kg",
+          "symbol": "q_0",
+          "symbol_latex": "q_0"
+        },
+        {
+          "name": "time",
+          "description": "Time to the maximum rate of the sample alone from the same temperature.",
+          "unit": "h",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "onset_corrected",
+          "description": "Temperature at which the sample alone would show the same self-heat rate.",
+          "unit": "degC",
+          "symbol": "t_o",
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "final_temperature",
+          "description": "End temperature of the sample alone from the measured onset.",
+          "unit": "degC",
+          "symbol": "t_f",
+          "symbol_latex": "t_f"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "φ = 1 + m_b·c_b/(m_s·c_s)",
+          "latex": "\\varphi = 1 + \\frac{m_b c_b}{m_s c_s}"
+        },
+        {
+          "text": "Δt_ad = φ·Δt_m, q_r = c_s·Δt_ad, t_f = t_m + Δt_ad",
+          "latex": "\\Delta t_{ad} = \\varphi \\, \\Delta t_m, \\quad q_r = c_s \\Delta t_{ad}, \\quad t_f = t_m + \\Delta t_{ad}"
+        },
+        {
+          "text": "w = φ·w_m, q_0 = 1000·c_s·w/60, θ = θ_m/φ",
+          "latex": "w = \\varphi \\, w_m, \\quad q_0 = \\frac{1000 \\, c_s w}{60}, \\quad \\theta = \\frac{\\theta_m}{\\varphi}"
+        },
+        {
+          "text": "1/T_o = 1/T_m + (R/E_a)·ln φ",
+          "latex": "\\frac{1}{T_o} = \\frac{1}{T_m} + \\frac{R}{E_a} \\ln \\varphi"
+        }
+      ],
+      "assumptions": [
+        "Sample and container have the same temperature, and no heat is lost.",
+        "For rate, time and onset the reactant is hardly used up, so the rate depends on the temperature alone."
+      ],
+      "limitations": [
+        "The correction gets uncertain for a thermal inertia above about 2: at the higher temperatures of a real vessel other reactions can start.",
+        "Vapour pressure and gas at the higher temperature are not part of the correction.",
+        "Use measured heats and rates from calorimetry. A safety assessment needs a specialist and the local rules."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of sample and container",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The heat of the reaction warms both; the factor is the ratio of both heat capacities to that of the sample."
+        }
+      ],
+      "related": [
+        "mechanical/U-8101",
+        "mechanical/U-8002",
+        "mechanical/U-2002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/U-8103.yaml"
+      },
+      "name_zh": "绝热量热的热惯量因子修正",
+      "keywords": [
+        "phi factor",
+        "thermal inertia",
+        "ARC test correction",
+        "adiabatic calorimetry",
+        "self-heat rate correction",
+        "onset temperature correction",
+        "热惯量",
+        "φ因子",
+        "绝热量热",
+        "修正绝热温升",
+        "起始温度修正",
+        "ARC数据",
+        "correct ARC data for the weight of the bomb",
+        "ARC测试结果怎么换算到大釜"
+      ],
+      "group": "reaction-safety",
+      "slug": "u-8103-thermal-inertia-phi",
+      "guidance": "Use this for data from an adiabatic calorimeter before you take them over to a plant. Feed the corrected heat release into U-8101.",
+      "updated": "2026-12-26T02:26:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-8103-V1"
+    },
+    {
+      "id": "mechanical/U-8104",
+      "name": "Critical temperature of a liquid content cooled through its wall (Semenov)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Highest temperature of the surroundings or coolant at which a self-heating liquid of uniform temperature stays under control, its temperature at this point, and the margin or steady temperature at the actual surroundings.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat_rate",
+          "description": "Heat released per mass at the reference temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_0",
+          "unit": "W/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/kg"
+          },
+          "symbol_latex": "q_0"
+        },
+        {
+          "name": "reference_temperature",
+          "description": "Temperature of the heat release.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "activation_energy",
+          "description": "Activation energy of the heat release.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_a",
+          "unit": "kJ/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/mol"
+          },
+          "symbol_latex": "E_{a}"
+        },
+        {
+          "name": "mass",
+          "description": "Mass of the content.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "heat_transfer",
+          "description": "Overall heat transfer coefficient to the surroundings or the coolant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "area",
+          "description": "Surface that gives off the heat.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_h",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_h"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Actual temperature of the surroundings or the coolant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_ambient",
+          "description": "Critical temperature of the surroundings or the coolant.",
+          "unit": "degC",
+          "symbol": "t_ac",
+          "symbol_latex": "t_{ac}"
+        },
+        {
+          "name": "no_return",
+          "description": "Temperature of the content at this point, beyond which it runs away.",
+          "unit": "degC",
+          "symbol": "t_nr",
+          "symbol_latex": "t_{nr}"
+        },
+        {
+          "name": "critical_difference",
+          "description": "Difference of both.",
+          "unit": "delta_degC",
+          "symbol": "Δ t_c",
+          "symbol_latex": "\\Delta t_c"
+        },
+        {
+          "name": "margin",
+          "description": "Critical less actual temperature of the surroundings.",
+          "unit": "delta_degC",
+          "symbol": "Δ_a",
+          "symbol_latex": "\\Delta_{a}"
+        },
+        {
+          "name": "steady_temperature",
+          "description": "Steady temperature of the content.",
+          "unit": "degC",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "unstable_temperature",
+          "description": "Temperature above which the content runs away at the actual surroundings.",
+          "unit": "degC",
+          "symbol": "t_u",
+          "symbol_latex": "t_{u}"
+        },
+        {
+          "name": "transfer_needed",
+          "description": "Least coefficient times area for the actual surroundings.",
+          "unit": "W/K",
+          "symbol": "U_A",
+          "symbol_latex": "U_{A}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q(T) = q_0·exp[(E_a/R)·(1/T_0 − 1/T)]",
+          "latex": "q(T) = q_0 \\exp \\left[ \\frac{E_a}{R} \\left( \\frac{1}{T_0} - \\frac{1}{T} \\right) \\right]"
+        },
+        {
+          "text": "m·q(T_nr)·E_a/(R·T_nr²) = U·A_h",
+          "latex": "\\frac{m \\, q(T_{nr}) \\, E_a}{R \\, T_{nr}^2} = U A_h"
+        },
+        {
+          "text": "Δt_c = R·T_nr²/E_a, t_ac = t_nr − Δt_c",
+          "latex": "\\Delta t_c = \\frac{R \\, T_{nr}^2}{E_a}, \\quad t_{ac} = t_{nr} - \\Delta t_c"
+        },
+        {
+          "text": "m·q(T_s) = U·A_h·(t_s − t_a)",
+          "latex": "m \\, q(T_s) = U A_h (t_s - t_a)"
+        }
+      ],
+      "assumptions": [
+        "The content has one temperature: stirred, or a thin liquid that moves by itself.",
+        "The reactant is not used up, which is on the safe side."
+      ],
+      "limitations": [
+        "Solids and thick liquids have a hot core; use U-8105.",
+        "This is not the self-accelerating decomposition temperature of the transport rules, which has its own test.",
+        "Autocatalytic decompositions are not covered.",
+        "Use measured heats and rates from calorimetry. A safety assessment needs a specialist and the local rules."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat released equal to heat given off, with equal slopes",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Both conditions together give the last steady state; the full equation of Arrhenius is used without expansion."
+        }
+      ],
+      "related": [
+        "mechanical/U-8105",
+        "mechanical/U-8101",
+        "mechanical/U-5004",
+        "mechanical/U-8107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/U-8104.yaml"
+      },
+      "name_zh": "谢苗诺夫临界温度（釜内液体，壁面散热控制）",
+      "keywords": [
+        "Semenov",
+        "critical ambient temperature",
+        "thermal explosion theory",
+        "self-heating liquid storage",
+        "temperature of no return",
+        "runaway tank",
+        "谢苗诺夫",
+        "临界温度",
+        "不归还温度",
+        "热爆炸",
+        "自加热",
+        "储罐失控温度",
+        "surroundings of a tank with a self-heating liquid",
+        "会自加热的液体储罐环境温度最高多少"
+      ],
+      "group": "reaction-safety",
+      "slug": "u-8104-semenov-critical-temperature",
+      "guidance": "Use this for a stirred vessel, a tank or a drum of thin liquid. A larger vessel has less surface per mass and thus a lower critical temperature.",
+      "updated": "2026-12-26T02:26:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-8104-V1"
+    },
+    {
+      "id": "mechanical/U-8105",
+      "name": "Critical size or temperature of a resting reactive material (Frank-Kamenetskii)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest thickness or diameter in which a self-heating solid or thick liquid can be stored at a temperature without running away, or the critical temperature for a given size, for a slab, a long cylinder or a sphere.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Shape of the material.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "slab",
+            "cylinder",
+            "sphere"
+          ],
+          "default": {
+            "value": "sphere",
+            "reason": "also for compact heaps and drums, on the unsafe side for flat ones"
+          }
+        },
+        {
+          "name": "heat_rate",
+          "description": "Heat released per mass at the reference temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_0",
+          "unit": "W/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/kg"
+          },
+          "symbol_latex": "q_0"
+        },
+        {
+          "name": "reference_temperature",
+          "description": "Temperature of the heat release.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "activation_energy",
+          "description": "Activation energy of the heat release.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_a",
+          "unit": "kJ/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/mol"
+          },
+          "symbol_latex": "E_{a}"
+        },
+        {
+          "name": "density",
+          "description": "Bulk density.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "surface_temperature",
+          "description": "Temperature of the surface, for the critical size.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "size",
+          "description": "Half thickness of the slab or radius, for the critical temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_size",
+          "description": "Critical half thickness or radius at the surface temperature.",
+          "unit": "mm",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "critical_temperature",
+          "description": "Critical surface temperature for the given size.",
+          "unit": "degC",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "parameter",
+          "description": "Parameter δ of the given size at the surface temperature.",
+          "unit": "1",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "critical_parameter",
+          "description": "Critical value of the parameter.",
+          "unit": "1",
+          "symbol": "δ_c",
+          "symbol_latex": "\\delta_c"
+        },
+        {
+          "name": "centre_rise",
+          "description": "Rise at the centre just before the runaway.",
+          "unit": "delta_degC",
+          "symbol": "Δ t_o",
+          "symbol_latex": "\\Delta t_o"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q(T) = q_0·exp[(E_a/R)·(1/T_0 − 1/T)]",
+          "latex": "q(T) = q_0 \\exp \\left[ \\frac{E_a}{R} \\left( \\frac{1}{T_0} - \\frac{1}{T} \\right) \\right]"
+        },
+        {
+          "text": "δ = E_a·ρ·q(T_a)·R²/(λ·R_g·T_a²)",
+          "latex": "\\delta = \\frac{E_a \\, \\rho \\, q(T_a) \\, R^2}{\\lambda R_g T_a^2}"
+        },
+        {
+          "text": "δ = δ_c; δ_c = 0.8785 (slab), 2 (cylinder), 3.3220 (sphere)",
+          "latex": "\\delta = \\delta_c, \\quad \\delta_c = 0.8785 \\; \\text{(slab)}, \\; 2 \\; \\text{(cylinder)}, \\; 3.3220 \\; \\text{(sphere)}"
+        },
+        {
+          "text": "Δt_o = y_o·R_g·T_a²/E_a; y_o = 1.1868 (slab), 1.3863 (cylinder), 1.6075 (sphere)",
+          "latex": "\\Delta t_o = \\frac{y_o R_g T_a^2}{E_a}, \\quad y_o = 1.1868, \\; 1.3863, \\; 1.6075"
+        }
+      ],
+      "assumptions": [
+        "Heat moves by conduction only, the surface has the temperature of the surroundings, and the reactant is not used up.",
+        "The exponent of the Arrhenius equation is expanded at the surface temperature, which is good for E_a/(R·T) above about 20."
+      ],
+      "limitations": [
+        "Resistance at the surface makes the critical size smaller. Add it if packages stand close together or in still air.",
+        "Solids that take up oxygen from the air depend on its supply too.",
+        "Moisture, melting and autocatalysis change the result.",
+        "Use measured heats and rates from calorimetry. A safety assessment needs a specialist and the local rules."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Steady conduction with a heat release that grows exponentially",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Solved for the three shapes; the critical value is the largest parameter with a steady solution."
+        }
+      ],
+      "related": [
+        "mechanical/U-8104",
+        "mechanical/U-8101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/U-8105.yaml"
+      },
+      "name_zh": "弗兰克-卡门涅茨基临界尺寸（静置物料，导热控制）",
+      "keywords": [
+        "Frank-Kamenetskii",
+        "critical size self-heating",
+        "spontaneous ignition storage",
+        "critical radius",
+        "hot core storage",
+        "bulk solid runaway",
+        "弗兰克-卡门涅茨基",
+        "临界尺寸",
+        "自燃",
+        "堆放尺寸",
+        "自热",
+        "临界半径",
+        "size of a heap of self-heating powder",
+        "会自热的粉料最多能堆多大"
+      ],
+      "group": "reaction-safety",
+      "slug": "u-8105-frank-kamenetskii-size",
+      "guidance": "Use this for bags, drums or heaps of a material that can decompose. For thin liquids, which mix by themselves, use U-8104.",
+      "updated": "2026-12-26T02:26:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-8105-V1"
     },
     {
       "id": "mechanical/U-8107",
@@ -1362767,6 +1364909,2477 @@
         }
       ],
       "featured_case": "U-8108-V1"
+    },
+    {
+      "id": "mechanical/U-9001",
+      "name": "Step-growth polymerization: chain length from conversion and stoichiometry",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mean degree of polymerization, molar masses and dispersity of a polycondensation or polyaddition from the conversion and the balance of the end groups, or the conversion needed for a wanted chain length.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "conversion",
+          "description": "Conversion of the end groups in short supply. Give this or the wanted degree of polymerization.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.999999,
+            "unit": "1"
+          },
+          "symbol_latex": "p_c"
+        },
+        {
+          "name": "wanted_degree",
+          "description": "Wanted number average degree of polymerization, counted in monomer units.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "X_{w}"
+        },
+        {
+          "name": "ratio",
+          "description": "End groups in short supply over the other end groups, for two monomers with two groups each.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "r_{e}"
+        },
+        {
+          "name": "end_capper",
+          "description": "Moles of a compound with one group per mole of the monomer that carries the opposite group, both monomers in equal moles.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "n_c"
+        },
+        {
+          "name": "unit_mass",
+          "description": "Mean molar mass of a monomer unit in the chain; for two monomers half the mass of the repeat unit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_0",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M_{0}"
+        },
+        {
+          "name": "end_mass",
+          "description": "Molar mass of the two ends of a chain, for example 18 for water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_e",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "g/mol"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "neglected",
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M_e"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "degree",
+          "description": "Number average degree of polymerization.",
+          "unit": "1",
+          "symbol": "X_n",
+          "symbol_latex": "X_{n}"
+        },
+        {
+          "name": "conversion_result",
+          "description": "Conversion of the end groups in short supply.",
+          "unit": "1",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "degree_highest",
+          "description": "Degree of polymerization at complete conversion, for unequal amounts.",
+          "unit": "1",
+          "symbol": "X_m",
+          "symbol_latex": "X_{m}"
+        },
+        {
+          "name": "ratio_used",
+          "description": "Ratio of the end groups.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "number_mass",
+          "description": "Number average molar mass.",
+          "unit": "g/mol",
+          "symbol": "M_n",
+          "symbol_latex": "M_n"
+        },
+        {
+          "name": "mass_degree",
+          "description": "Mass average degree of polymerization, for equal amounts.",
+          "unit": "1",
+          "symbol": "X_g",
+          "symbol_latex": "X_g"
+        },
+        {
+          "name": "dispersity",
+          "description": "Mass average over number average, for equal amounts.",
+          "unit": "1",
+          "symbol": "D_M",
+          "symbol_latex": "D_{M}"
+        },
+        {
+          "name": "mass_mass",
+          "description": "Mass average molar mass without the ends, for equal amounts.",
+          "unit": "g/mol",
+          "symbol": "M_w",
+          "symbol_latex": "M_w"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "r = r_e, or 1/(1 + n_c)",
+          "latex": "r = r_e \\quad \\text{or} \\quad \\frac{1}{1 + n_c}"
+        },
+        {
+          "text": "X_n = (1 + r)/(1 + r − 2·r·p), X_m = (1 + r)/(1 − r)",
+          "latex": "X_n = \\frac{1 + r}{1 + r - 2 r p}, \\quad X_m = \\frac{1 + r}{1 - r}"
+        },
+        {
+          "text": "M_n = X_n·M_0 + M_e",
+          "latex": "M_n = X_n M_0 + M_e"
+        },
+        {
+          "text": "For r = 1: X_g = (1 + p)/(1 − p), D_M = 1 + p, M_w = X_g·M_0",
+          "latex": "r = 1: \\quad X_g = \\frac{1 + p}{1 - p}, \\quad D_M = 1 + p, \\quad M_w = X_g M_0"
+        }
+      ],
+      "assumptions": [
+        "All groups of a kind react alike, whatever the length of their chain. Every molecule has two groups, apart from the end capper. No rings form.",
+        "A molecule of the end capper counts double in the ratio of the groups: it uses up a group and leaves a dead end."
+      ],
+      "limitations": [
+        "Monomers with three or more groups form a gel at a certain conversion; this calculation does not hold for them.",
+        "Side reactions and loss of a volatile monomer shift the ratio.",
+        "The balance at equilibrium can limit the conversion of a polycondensation unless the by-product is taken away."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "MATSE 202, Introduction to Polymer Materials, lesson 3",
+          "license_status": "method_cited",
+          "publisher": "Pennsylvania State University",
+          "url": "https://courses.ems.psu.edu/matse202/book/export/html/517",
+          "note": "Read for the Carothers equation with unequal amounts of the end groups and for the distribution of the chain lengths."
+        },
+        {
+          "title": "Count of the molecules and of the groups",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Every reaction of two groups takes away one molecule; the distribution for equal amounts follows from the chance p that a group has reacted."
+        }
+      ],
+      "related": [
+        "mechanical/U-1001",
+        "mechanical/U-9009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/U-9001.yaml"
+      },
+      "name_zh": "逐步聚合的聚合度、分子量与官能团配比（卡罗瑟斯方程）",
+      "keywords": [
+        "Carothers equation",
+        "step-growth polymerization",
+        "polycondensation",
+        "degree of polymerization",
+        "stoichiometric imbalance",
+        "end capping",
+        "dispersity",
+        "卡罗瑟斯方程",
+        "逐步聚合",
+        "缩聚",
+        "聚合度",
+        "官能团配比",
+        "分子量分布",
+        "封端剂",
+        "conversion a polyester needs for long chains",
+        "缩聚要反应到多少才能得到高分子量"
+      ],
+      "group": "polymer-reactors",
+      "slug": "u-9001-step-growth-carothers",
+      "guidance": "Use this for polyesters, polyamides or polyurethanes. A chain length of 100 needs 98 to 99 % conversion and a very exact balance of the groups.",
+      "updated": "2026-12-26T02:26:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-9001-V1"
+    },
+    {
+      "id": "mechanical/U-9004",
+      "name": "Free radical polymerization: rate, conversion and time",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Rate of a free radical polymerization at the start, conversion after a time or time for a conversion while the initiator decays, the highest conversion that the initiator allows, and the monomer turned over per volume.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "monomer",
+          "description": "Concentration of the monomer at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_0",
+          "unit": "mol/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mol/L"
+          },
+          "symbol_latex": "M_{0}"
+        },
+        {
+          "name": "initiator",
+          "description": "Concentration of the initiator at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_0",
+          "unit": "mol/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mol/L"
+          },
+          "symbol_latex": "I_0"
+        },
+        {
+          "name": "decomposition_constant",
+          "description": "Rate constant of the decomposition of the initiator.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_d",
+          "unit": "1/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/s"
+          },
+          "symbol_latex": "k_{d}"
+        },
+        {
+          "name": "efficiency",
+          "description": "Share of the radicals from the initiator that start a chain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "typical value of the lecture",
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "propagation_constant",
+          "description": "Rate constant of the propagation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_p",
+          "unit": "L/(mol*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/(mol*s)"
+          },
+          "symbol_latex": "k_p"
+        },
+        {
+          "name": "termination_constant",
+          "description": "Rate constant of the termination, with radicals vanishing at 2·k_t·[M·]².",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_t",
+          "unit": "L/(mol*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/(mol*s)"
+          },
+          "symbol_latex": "k_t"
+        },
+        {
+          "name": "conversion",
+          "description": "Wanted conversion of the monomer. Give this or the time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.9999,
+            "unit": "1"
+          },
+          "symbol_latex": "X_g"
+        },
+        {
+          "name": "time",
+          "description": "Time of polymerization.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_g",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "\\theta_g"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the monomer, for the mass flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M_{M}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rate",
+          "description": "Rate of polymerization at the start.",
+          "unit": "mol/(L*s)",
+          "symbol": "R_p",
+          "symbol_latex": "R_p"
+        },
+        {
+          "name": "initiation_rate",
+          "description": "Rate at which chains start.",
+          "unit": "mol/(L*s)",
+          "symbol": "R_i",
+          "symbol_latex": "R_i"
+        },
+        {
+          "name": "radical_concentration",
+          "description": "Concentration of the growing chains at the start.",
+          "unit": "mol/L",
+          "symbol": "C_r",
+          "symbol_latex": "C_r"
+        },
+        {
+          "name": "conversion_result",
+          "description": "Conversion of the monomer.",
+          "unit": "1",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "time_result",
+          "description": "Time.",
+          "unit": "h",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "conversion_limit",
+          "description": "Highest conversion, with all initiator used up.",
+          "unit": "1",
+          "symbol": "X_m",
+          "symbol_latex": "X_{m}"
+        },
+        {
+          "name": "initiator_left",
+          "description": "Share of the initiator left.",
+          "unit": "1",
+          "symbol": "y_I",
+          "symbol_latex": "y_{I}"
+        },
+        {
+          "name": "half_life",
+          "description": "Half-life of the initiator.",
+          "unit": "h",
+          "symbol": "θ_h",
+          "symbol_latex": "\\theta_h"
+        },
+        {
+          "name": "mass_rate",
+          "description": "Mass of polymer formed per volume and time at the start.",
+          "unit": "kg/(m**3*h)",
+          "symbol": "w_p",
+          "symbol_latex": "w_{p}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R_i = 2·f·k_d·I_0, C_r = √(R_i/(2·k_t)), R_p = k_p·M_0·C_r",
+          "latex": "R_i = 2 f k_d I_0, \\quad C_r = \\sqrt{\\frac{R_i}{2 k_t}}, \\quad R_p = k_p M_0 C_r"
+        },
+        {
+          "text": "−ln(1 − X) = (2·k_p·C_r/k_d)·[1 − exp(−k_d·θ/2)]",
+          "latex": "-\\ln (1 - X) = \\frac{2 k_p C_r}{k_d} \\left[ 1 - \\exp \\left( -\\frac{k_d \\theta}{2} \\right) \\right]"
+        },
+        {
+          "text": "X_m = 1 − exp(−2·k_p·C_r/k_d), y_I = exp(−k_d·θ), θ_h = ln 2/k_d",
+          "latex": "X_m = 1 - \\exp \\left( -\\frac{2 k_p C_r}{k_d} \\right), \\quad y_I = e^{-k_d \\theta}, \\quad \\theta_h = \\frac{\\ln 2}{k_d}"
+        }
+      ],
+      "assumptions": [
+        "The radicals are in a steady state, constants and volume do not change, and long chains use up nearly all the monomer.",
+        "Constant temperature, no inhibitor, no initiator added later."
+      ],
+      "limitations": [
+        "Above about 20 to 30 % conversion in bulk the termination slows down (gel effect) and the reaction runs faster than here.",
+        "Emulsion polymerization follows other laws.",
+        "Some tables count the termination as k_t·[M·]² without the 2: then put in half their value."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CHEMENG 160, Polymer Science and Engineering, lecture 6",
+          "license_status": "method_cited",
+          "publisher": "Stanford University",
+          "url": "https://web.stanford.edu/class/cheme160/lectures/lecture6.pdf",
+          "note": "Read as extracted text for the scheme of the radical polymerization and for the way in which the rates of initiation and termination are counted."
+        },
+        {
+          "title": "Balance of the radicals in a steady state",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Radicals form at 2·f·k_d·[I] and vanish at 2·k_t·[M·]², both rates counted in radicals. No empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/U-9005",
+        "mechanical/U-9009",
+        "mechanical/U-2101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/U-9004.yaml"
+      },
+      "name_zh": "自由基聚合的速率、转化率与时间",
+      "keywords": [
+        "free radical polymerization",
+        "polymerization rate",
+        "initiator",
+        "dead-end polymerization",
+        "radical concentration",
+        "conversion time batch",
+        "自由基聚合",
+        "聚合速率",
+        "引发剂",
+        "转化率",
+        "链引发",
+        "自由基浓度",
+        "死端聚合",
+        "hours for styrene to polymerize with an initiator",
+        "自由基聚合反应几小时能到多少转化率"
+      ],
+      "group": "polymer-reactors",
+      "slug": "u-9004-free-radical-rate",
+      "guidance": "Use this for bulk, solution or suspension polymerization at low to medium conversion. If the wanted conversion is above the limit, use more initiator or one that decays more slowly.",
+      "updated": "2026-12-26T02:26:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-9004-V1"
+    },
+    {
+      "id": "mechanical/U-9005",
+      "name": "Free radical polymerization: kinetic chain length and molar mass",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Kinetic chain length, mean degree of polymerization and molar mass of the polymer formed at the start of a free radical polymerization, with chain transfer to monomer, solvent or agent and initiator, and the transfer agent needed for a wanted chain length.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "monomer",
+          "description": "Concentration of the monomer at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_0",
+          "unit": "mol/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mol/L"
+          },
+          "symbol_latex": "M_{0}"
+        },
+        {
+          "name": "initiator",
+          "description": "Concentration of the initiator at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_0",
+          "unit": "mol/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mol/L"
+          },
+          "symbol_latex": "I_0"
+        },
+        {
+          "name": "decomposition_constant",
+          "description": "Rate constant of the decomposition of the initiator.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_d",
+          "unit": "1/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/s"
+          },
+          "symbol_latex": "k_{d}"
+        },
+        {
+          "name": "efficiency",
+          "description": "Share of the radicals from the initiator that start a chain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "typical value of the lecture",
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "propagation_constant",
+          "description": "Rate constant of the propagation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_p",
+          "unit": "L/(mol*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/(mol*s)"
+          },
+          "symbol_latex": "k_p"
+        },
+        {
+          "name": "termination_constant",
+          "description": "Rate constant of the termination, with radicals vanishing at 2·k_t·[M·]².",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_t",
+          "unit": "L/(mol*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/(mol*s)"
+          },
+          "symbol_latex": "k_t"
+        },
+        {
+          "name": "combination_share",
+          "description": "Share of the growing chains that end by joining in pairs; the others end by disproportionation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "c_c"
+        },
+        {
+          "name": "transfer_monomer",
+          "description": "Transfer constant to the monomer.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_M",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no transfer",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{M}"
+        },
+        {
+          "name": "transfer_initiator",
+          "description": "Transfer constant to the initiator.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_I",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no transfer",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{I}"
+        },
+        {
+          "name": "transfer_agent",
+          "description": "Transfer constant to the solvent or the transfer agent.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no transfer",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{S}"
+        },
+        {
+          "name": "agent",
+          "description": "Concentration of the solvent or the transfer agent.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_0",
+          "unit": "mol/L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mol/L"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "mol/L"
+          },
+          "symbol_latex": "S_0"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the monomer.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M_{M}"
+        },
+        {
+          "name": "wanted_degree",
+          "description": "Wanted mean degree of polymerization, for the transfer agent needed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "X_{w}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "kinetic_length",
+          "description": "Monomer units added per chain started.",
+          "unit": "1",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "degree",
+          "description": "Number average degree of polymerization.",
+          "unit": "1",
+          "symbol": "X_n",
+          "symbol_latex": "X_{n}"
+        },
+        {
+          "name": "degree_without_transfer",
+          "description": "Degree of polymerization without transfer.",
+          "unit": "1",
+          "symbol": "X_0",
+          "symbol_latex": "X_{0}"
+        },
+        {
+          "name": "number_mass",
+          "description": "Number average molar mass.",
+          "unit": "g/mol",
+          "symbol": "M_n",
+          "symbol_latex": "M_n"
+        },
+        {
+          "name": "agent_needed",
+          "description": "Concentration of the transfer agent for the wanted degree.",
+          "unit": "mol/L",
+          "symbol": "S_w",
+          "symbol_latex": "S_w"
+        },
+        {
+          "name": "transfer_share",
+          "description": "Share of the chains made by transfer.",
+          "unit": "1",
+          "symbol": "y_t",
+          "symbol_latex": "y_{t}"
+        },
+        {
+          "name": "chain_life",
+          "description": "Mean life of a growing chain until termination.",
+          "unit": "s",
+          "symbol": "θ_c",
+          "symbol_latex": "\\theta_c"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R_i = 2·f·k_d·I_0, C_r = √(R_i/(2·k_t)), ν = k_p·M_0·C_r/R_i",
+          "latex": "R_i = 2 f k_d I_0, \\quad C_r = \\sqrt{\\frac{R_i}{2 k_t}}, \\quad \\nu = \\frac{k_p M_0 C_r}{R_i}"
+        },
+        {
+          "text": "1/X_0 = (1 − c_c/2)/ν",
+          "latex": "\\frac{1}{X_0} = \\frac{1 - c_c / 2}{\\nu}"
+        },
+        {
+          "text": "1/X_n = 1/X_0 + C_M + C_I·I_0/M_0 + C_S·S_0/M_0",
+          "latex": "\\frac{1}{X_n} = \\frac{1}{X_0} + C_M + C_I \\frac{I_0}{M_0} + C_S \\frac{S_0}{M_0}"
+        },
+        {
+          "text": "M_n = X_n·M_M, y_t = 1 − X_n/X_0, θ_c = C_r/R_i, S_w from X_n = X_w",
+          "latex": "M_n = X_n M_M, \\quad y_t = 1 - \\frac{X_n}{X_0}, \\quad \\theta_c = \\frac{C_r}{R_i}, \\quad S_w \\; \\text{from} \\; X_n = X_w"
+        }
+      ],
+      "assumptions": [
+        "Steady state of the radicals, long chains. Every transfer ends one chain and starts another that grows as fast.",
+        "The result holds for the polymer formed at the start; monomer and initiator then change."
+      ],
+      "limitations": [
+        "With a transfer constant far from 1 the ratio of agent to monomer drifts, and so does the chain length.",
+        "The gel effect makes longer chains.",
+        "Some tables count the termination as k_t·[M·]² without the 2: then put in half their value."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CHEMENG 160, Polymer Science and Engineering, lecture 6",
+          "license_status": "method_cited",
+          "publisher": "Stanford University",
+          "url": "https://web.stanford.edu/class/cheme160/lectures/lecture6.pdf",
+          "note": "Read as extracted text for the scheme of the radical polymerization and for the way in which the rates of initiation and termination are counted."
+        },
+        {
+          "title": "Balance of the radicals in a steady state",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Radicals form at 2·f·k_d·[I] and vanish at 2·k_t·[M·]², both rates counted in radicals. No empirical constant is used."
+        },
+        {
+          "title": "Count of the chains",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Chains made by termination and by transfer, over the monomer units added in the same time."
+        }
+      ],
+      "related": [
+        "mechanical/U-9004",
+        "mechanical/U-9001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/U-9005.yaml"
+      },
+      "name_zh": "自由基聚合的动力学链长、聚合度与链转移剂用量",
+      "keywords": [
+        "kinetic chain length",
+        "Mayo equation",
+        "chain transfer agent",
+        "radical polymerization molecular weight",
+        "degree of polymerization",
+        "transfer constant",
+        "动力学链长",
+        "聚合度",
+        "链转移剂",
+        "分子量调节剂",
+        "链转移常数",
+        "自由基聚合分子量",
+        "chain transfer agent to lower the molecular weight",
+        "链转移剂用量怎么定分子量才合适"
+      ],
+      "group": "polymer-reactors",
+      "slug": "u-9005-radical-chain-length",
+      "guidance": "Use this to see how initiator and transfer agent set the molar mass. Four times the initiator halves the chain length without transfer.",
+      "updated": "2026-12-26T02:26:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-9005-V1"
+    },
+    {
+      "id": "mechanical/U-9007",
+      "name": "Copolymer composition, azeotrope and drift in a batch",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Composition of the copolymer formed from two monomers by their reactivity ratios, the azeotropic feed, the feed for a wanted copolymer, and the drift of the feed and the mean composition up to a conversion in a batch.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "feed",
+          "description": "Mole fraction of monomer A in the mixture of the monomers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.9999,
+            "unit": "1"
+          },
+          "symbol_latex": "f_{0}"
+        },
+        {
+          "name": "ratio_a",
+          "description": "Reactivity ratio of monomer A: rate constant with A over that with B, for a chain that ends in A.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.001,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "r_1"
+        },
+        {
+          "name": "ratio_b",
+          "description": "Reactivity ratio of monomer B.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.001,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "r_2"
+        },
+        {
+          "name": "conversion",
+          "description": "Conversion of both monomers together, in moles, for the drift in a batch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999,
+            "unit": "1"
+          },
+          "symbol_latex": "X"
+        },
+        {
+          "name": "wanted_share",
+          "description": "Wanted mole fraction of A in the copolymer, for the feed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.9999,
+            "unit": "1"
+          },
+          "symbol_latex": "F_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "share",
+          "description": "Mole fraction of A in the copolymer formed first.",
+          "unit": "1",
+          "symbol": "F_0",
+          "symbol_latex": "F_{0}"
+        },
+        {
+          "name": "azeotrope",
+          "description": "Feed at which copolymer and feed have the same composition.",
+          "unit": "1",
+          "symbol": "f_a",
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "feed_end",
+          "description": "Mole fraction of A in the monomers left.",
+          "unit": "1",
+          "symbol": "f_e",
+          "symbol_latex": "f_e"
+        },
+        {
+          "name": "share_end",
+          "description": "Mole fraction of A in the copolymer formed last.",
+          "unit": "1",
+          "symbol": "F_e",
+          "symbol_latex": "F_e"
+        },
+        {
+          "name": "share_mean",
+          "description": "Mean mole fraction of A in all the copolymer.",
+          "unit": "1",
+          "symbol": "F_m",
+          "symbol_latex": "F_{m}"
+        },
+        {
+          "name": "conversion_a",
+          "description": "Conversion of A.",
+          "unit": "1",
+          "symbol": "X_A",
+          "symbol_latex": "X_{A}"
+        },
+        {
+          "name": "conversion_b",
+          "description": "Conversion of B.",
+          "unit": "1",
+          "symbol": "X_B",
+          "symbol_latex": "X_{B}"
+        },
+        {
+          "name": "feed_wanted",
+          "description": "Feed that gives the wanted copolymer.",
+          "unit": "1",
+          "symbol": "f_w",
+          "symbol_latex": "f_w"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F = (r_1·f² + f·g)/(r_1·f² + 2·f·g + r_2·g²), g = 1 − f",
+          "latex": "F = \\frac{r_1 f^2 + f g}{r_1 f^2 + 2 f g + r_2 g^2}, \\quad g = 1 - f"
+        },
+        {
+          "text": "f_a = (1 − r_2)/(2 − r_1 − r_2), if both ratios are below 1 or both above 1",
+          "latex": "f_a = \\frac{1 - r_2}{2 - r_1 - r_2}"
+        },
+        {
+          "text": "df/dln(M/M_0) = F − f, from M/M_0 = 1 to 1 − X",
+          "latex": "\\frac{df}{d \\ln (M / M_0)} = F - f, \\quad \\frac{M}{M_0}: 1 \\rightarrow 1 - X"
+        },
+        {
+          "text": "F_m = [f_0 − (1 − X)·f_e]/X, X_A = X·F_m/f_0",
+          "latex": "F_m = \\frac{f_0 - (1 - X) f_e}{X}, \\quad X_A = \\frac{X F_m}{f_0}"
+        }
+      ],
+      "assumptions": [
+        "Only the last unit of the chain counts for its reactivity. Chains are long.",
+        "No monomer is added in the batch, and the monomers stay mixed in one phase."
+      ],
+      "limitations": [
+        "Reactivity ratios depend on the source, the solvent and the temperature: check the spread of the data.",
+        "In emulsions the monomers divide between water and particles.",
+        "To keep the composition, add the faster monomer as it is used up."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "MATSE 202, Introduction to Polymer Materials, lesson 8",
+          "license_status": "method_cited",
+          "publisher": "Pennsylvania State University",
+          "section": "Equations 8.7 to 8.9",
+          "url": "https://courses.ems.psu.edu/matse202/book/export/html/694",
+          "note": "Read for the copolymer composition equation, the azeotrope and the worked example, which is used as a verification case."
+        },
+        {
+          "title": "Balance of monomer A in a batch",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The monomer that leaves has the composition of the copolymer at this moment; integrated in steps."
+        }
+      ],
+      "related": [
+        "mechanical/U-9004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/U-9007.yaml"
+      },
+      "name_zh": "共聚物组成、恒比点与间歇共聚的组成漂移",
+      "keywords": [
+        "copolymer composition",
+        "reactivity ratio",
+        "Mayo-Lewis",
+        "azeotropic copolymerization",
+        "composition drift",
+        "copolymerization feed",
+        "共聚物组成",
+        "竞聚率",
+        "恒比点",
+        "组成漂移",
+        "共聚",
+        "单体配比",
+        "monomer feed for a wanted copolymer composition",
+        "单体按什么比例投料才能得到想要的共聚物"
+      ],
+      "group": "polymer-reactors",
+      "slug": "u-9007-copolymer-composition",
+      "guidance": "Use this to choose the feed of a copolymerization. Close to the azeotrope the composition hardly drifts.",
+      "updated": "2026-12-26T02:26:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-9007-V1"
+    },
+    {
+      "id": "mechanical/U-9009",
+      "name": "Polymerization reactor: heat released, cooling load and batch time",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat released by a polymerization, mean and peak cooling load, the adiabatic temperature rise if the cooling fails, the heat the jacket can take away and the shortest batch time with it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "monomer_mass",
+          "description": "Mass of the monomer in the batch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_M",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{M}"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the monomer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M_{M}"
+        },
+        {
+          "name": "polymerization_enthalpy",
+          "description": "Heat of polymerization per mole of monomer: negative, since heat is released.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δ H",
+          "unit": "kJ/mol",
+          "range": {
+            "hard_min": -1000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.0,
+            "unit": "kJ/mol"
+          },
+          "symbol_latex": "\\Delta H"
+        },
+        {
+          "name": "conversion",
+          "description": "Conversion of the monomer.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "complete",
+            "unit": "1"
+          },
+          "symbol_latex": "X"
+        },
+        {
+          "name": "time",
+          "description": "Time of the reaction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_g",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "\\theta_g"
+        },
+        {
+          "name": "peak_factor",
+          "description": "Highest heat flow over the mean one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "even release, as with a dosed monomer; a batch often has 1.5 to 3",
+            "unit": "1"
+          },
+          "symbol_latex": "f_p"
+        },
+        {
+          "name": "total_mass",
+          "description": "Mass of the whole content: monomer, polymer, water or solvent.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_t",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_t"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Mean specific heat capacity of the content.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_p",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_p"
+        },
+        {
+          "name": "stirrer_power",
+          "description": "Power of the stirrer that ends up in the content.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_s",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "neglected",
+            "unit": "kW"
+          },
+          "symbol_latex": "P_s"
+        },
+        {
+          "name": "heat_transfer",
+          "description": "Overall heat transfer coefficient of jacket or coil at the thickest state.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "area",
+          "description": "Cooling surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_h",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_h"
+        },
+        {
+          "name": "process_temperature",
+          "description": "Temperature of the content.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "coolant_temperature",
+          "description": "Mean temperature of the coolant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_c",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{c}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_total",
+          "description": "Heat released.",
+          "unit": "MJ",
+          "symbol": "Q_t",
+          "symbol_latex": "Q_t"
+        },
+        {
+          "name": "heat_mean",
+          "description": "Mean heat flow of the reaction.",
+          "unit": "kW",
+          "symbol": "Q_m",
+          "symbol_latex": "Q_m"
+        },
+        {
+          "name": "heat_peak",
+          "description": "Highest cooling load, with the stirrer.",
+          "unit": "kW",
+          "symbol": "Q_p",
+          "symbol_latex": "Q_{p}"
+        },
+        {
+          "name": "adiabatic_rise",
+          "description": "Temperature rise without cooling, for all the monomer converted.",
+          "unit": "delta_degC",
+          "symbol": "Δ t_ad",
+          "symbol_latex": "\\Delta t_{ad}"
+        },
+        {
+          "name": "cooling_capacity",
+          "description": "Heat that the surface can take away.",
+          "unit": "kW",
+          "symbol": "Q_c",
+          "symbol_latex": "Q_{c}"
+        },
+        {
+          "name": "use",
+          "description": "Highest load over the heat that can be taken away.",
+          "unit": "1",
+          "symbol": "n_Q",
+          "symbol_latex": "n_{Q}"
+        },
+        {
+          "name": "time_shortest",
+          "description": "Shortest time that the cooling allows.",
+          "unit": "h",
+          "symbol": "θ_m",
+          "symbol_latex": "\\theta_m"
+        },
+        {
+          "name": "coolant_needed",
+          "description": "Coolant temperature needed for the highest load.",
+          "unit": "degC",
+          "symbol": "t_n",
+          "symbol_latex": "t_n"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_t = −ΔH·X·m_M/M_M, Q_m = Q_t/(3.6·θ_g), Q_p = f_p·Q_m + P_s",
+          "latex": "Q_t = \\frac{-\\Delta H \\, X m_M}{M_M}, \\quad Q_m = \\frac{Q_t}{3.6 \\, \\theta_g}, \\quad Q_p = f_p Q_m + P_s"
+        },
+        {
+          "text": "Δt_ad = 1000·(−ΔH)·m_M/(M_M·m_t·c_p)",
+          "latex": "\\Delta t_{ad} = \\frac{1000 (-\\Delta H) m_M}{M_M m_t c_p}"
+        },
+        {
+          "text": "Q_c = U·A_h·(t_p − t_c)/1000, n_Q = Q_p/Q_c, t_n = t_p − 1000·Q_p/(U·A_h)",
+          "latex": "Q_c = \\frac{U A_h (t_p - t_c)}{1000}, \\quad n_Q = \\frac{Q_p}{Q_c}, \\quad t_n = t_p - \\frac{1000 \\, Q_p}{U A_h}"
+        },
+        {
+          "text": "θ_m = f_p·Q_t/[3.6·(Q_c − P_s)]",
+          "latex": "\\theta_m = \\frac{f_p Q_t}{3.6 (Q_c - P_s)}"
+        }
+      ],
+      "assumptions": [
+        "Constant temperature of the content; losses to the surroundings are neglected.",
+        "The adiabatic rise takes all the monomer as unreacted at the failure, the worst case."
+      ],
+      "limitations": [
+        "The heat transfer coefficient falls as the content gets thick. Use its value at the end.",
+        "The gel effect can make the peak much higher than the mean.",
+        "Heating the cold feed of a dosed reactor takes up heat, which is not counted here.",
+        "A safety assessment needs a specialist and the local rules."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of the reactor",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Heat released by the converted monomer against the heat taken away by the surface; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/U-9004",
+        "mechanical/U-5009",
+        "mechanical/U-8002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/U-9009.yaml"
+      },
+      "name_zh": "聚合釜的放热、冷却负荷与最短时间",
+      "keywords": [
+        "heat of polymerization",
+        "polymerization reactor cooling",
+        "adiabatic rise polymerization",
+        "jacket cooling polymerization",
+        "peak heat load",
+        "batch time polymerization",
+        "聚合热",
+        "聚合釜冷却",
+        "聚合反应放热",
+        "夹套冷却",
+        "冷却负荷",
+        "绝热温升",
+        "jacket to keep a polymerization batch cool",
+        "聚合釜夹套冷却够不够"
+      ],
+      "group": "polymer-reactors",
+      "slug": "u-9009-polymerization-heat",
+      "guidance": "Use this to check whether the jacket can cool a batch. If not, dose the monomer, cool by reflux or make the batch longer.",
+      "updated": "2026-12-26T02:26:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-9009-V1"
+    },
+    {
+      "id": "mechanical/U-9101",
+      "name": "Electrolysis: yield, current efficiency and energy (Faraday)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mass that an electrolysis makes in a time by the law of Faraday, or the current, the time or the current efficiency for a mass, with the electricity used per mass of product and the energy efficiency.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the product.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "electrons",
+          "description": "Moles of electrons per mole of product.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "current",
+          "description": "Current through one cell.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_g",
+          "unit": "A",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "A"
+          },
+          "symbol_latex": "I_g"
+        },
+        {
+          "name": "cells",
+          "description": "Number of cells in series that carry this current.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "single cell",
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "time",
+          "description": "Time of electrolysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_g",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "\\theta_g"
+        },
+        {
+          "name": "current_efficiency",
+          "description": "Share of the charge that makes the product.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_g"
+        },
+        {
+          "name": "mass",
+          "description": "Mass of the product. Give all but one of current, time, current_efficiency and mass.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_g",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{g}"
+        },
+        {
+          "name": "cell_voltage",
+          "description": "Voltage of one cell.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U_c",
+          "unit": "V",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "V"
+          },
+          "symbol_latex": "U_c"
+        },
+        {
+          "name": "reversible_voltage",
+          "description": "Least voltage by the thermodynamics, for the energy efficiency.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U_r",
+          "unit": "V",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "V"
+          },
+          "symbol_latex": "U_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mass_result",
+          "description": "Mass of the product.",
+          "unit": "kg",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "current_result",
+          "description": "Current.",
+          "unit": "A",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "time_result",
+          "description": "Time.",
+          "unit": "h",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "efficiency_result",
+          "description": "Current efficiency.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "charge",
+          "description": "Charge through one cell.",
+          "unit": "A*h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "mass_theory",
+          "description": "Mass at a current efficiency of 1.",
+          "unit": "kg",
+          "symbol": "m_t",
+          "symbol_latex": "m_t"
+        },
+        {
+          "name": "rate",
+          "description": "Mass of product per time.",
+          "unit": "kg/h",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "energy_specific",
+          "description": "Electricity per mass of product, direct current.",
+          "unit": "kW*h/t",
+          "symbol": "E_m",
+          "symbol_latex": "E_{m}"
+        },
+        {
+          "name": "energy",
+          "description": "Electricity used.",
+          "unit": "kW*h",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "energy_efficiency",
+          "description": "Energy efficiency.",
+          "unit": "1",
+          "symbol": "η_E",
+          "symbol_latex": "\\eta_E"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "m = N·η·M·I·θ·3.6/(z·F), F = 96485.33212 C/mol",
+          "latex": "m = \\frac{3.6 \\, N \\eta M I \\theta}{z F}, \\quad F = 96485.33212 \\; \\mathrm{C/mol}"
+        },
+        {
+          "text": "Q = I·θ, m_t = m/η, w = m/θ",
+          "latex": "Q = I \\theta, \\quad m_t = \\frac{m}{\\eta}, \\quad w = \\frac{m}{\\theta}"
+        },
+        {
+          "text": "E_m = z·F·U_c/(3.6·M·η), E = E_m·m/1000, η_E = η·U_r/U_c",
+          "latex": "E_m = \\frac{z F U_c}{3.6 \\, M \\eta}, \\quad E = \\frac{E_m m}{1000}, \\quad \\eta_E = \\frac{\\eta \\, U_r}{U_c}"
+        }
+      ],
+      "assumptions": [
+        "Current and current efficiency are means over the time.",
+        "The electricity is that of the cells; rectifier, busbars and pumps come on top."
+      ],
+      "limitations": [
+        "The energy efficiency holds for a reaction whose heat effect is not counted.",
+        "Product lost after the cell is not part of the current efficiency here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Law of Faraday",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Moles of product by the moles of electrons; the Faraday constant is exact in the SI of 2019 as the product of the elementary charge and the Avogadro constant."
+        }
+      ],
+      "related": [
+        "mechanical/U-9102",
+        "mechanical/U-9105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/U-9101.yaml"
+      },
+      "name_zh": "电解的产量、电流效率与电耗（法拉第定律）",
+      "keywords": [
+        "Faraday law",
+        "electrolysis yield",
+        "current efficiency",
+        "specific energy consumption",
+        "electrolysis energy per tonne",
+        "charge",
+        "法拉第定律",
+        "电解",
+        "电流效率",
+        "电耗",
+        "理论产量",
+        "吨产品电耗",
+        "电解产量",
+        "kWh per tonne of an electrolysis",
+        "电解一吨产品要多少度电"
+      ],
+      "group": "electrochemical-reactors",
+      "slug": "u-9101-electrolysis-faraday",
+      "guidance": "Use this for metals, chlorine, hydrogen or electrosynthesis. Give any three of current, time, current efficiency and mass.",
+      "updated": "2026-12-26T02:26:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-9101-V1"
+    },
+    {
+      "id": "mechanical/U-9102",
+      "name": "Electrochemical reactor at the limiting current: conversion",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Conversion in a batch, plug flow or stirred electrochemical reactor whose reaction is limited by the transport to the electrode, with the limiting current at the start and at the end, or the electrode area for a wanted conversion.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "reactor",
+          "description": "Kind of reactor.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "batch",
+            "plug_flow",
+            "stirred"
+          ],
+          "default": {
+            "value": "plug_flow",
+            "reason": "usual for a flow through the gap between plates"
+          }
+        },
+        {
+          "name": "electrons",
+          "description": "Moles of electrons per mole of the reactant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "concentration",
+          "description": "Concentration of the reactant at the start or the inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_0",
+          "unit": "mol/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mol/m**3"
+          },
+          "symbol_latex": "C_0"
+        },
+        {
+          "name": "mass_transfer",
+          "description": "Mass transfer coefficient at the electrode.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_e",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "k_{e}"
+        },
+        {
+          "name": "electrode_area",
+          "description": "Area of the electrode. Give this or the wanted conversion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "conversion",
+          "description": "Wanted conversion of the reactant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.9999,
+            "unit": "1"
+          },
+          "symbol_latex": "X_g"
+        },
+        {
+          "name": "flow",
+          "description": "Flow of the liquid, for the reactors with flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "volume",
+          "description": "Volume of the liquid, for the batch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "time",
+          "description": "Time of the batch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "\\theta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "conversion_result",
+          "description": "Conversion of the reactant.",
+          "unit": "1",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "area_result",
+          "description": "Area of the electrode.",
+          "unit": "m**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "concentration_end",
+          "description": "Concentration at the end or the outlet.",
+          "unit": "mol/m**3",
+          "symbol": "C_e",
+          "symbol_latex": "C_{e}"
+        },
+        {
+          "name": "current_start",
+          "description": "Limiting current at the concentration of the start or the inlet.",
+          "unit": "A",
+          "symbol": "I_0",
+          "symbol_latex": "I_0"
+        },
+        {
+          "name": "current_end",
+          "description": "Limiting current at the end; in the stirred reactor the working current.",
+          "unit": "A",
+          "symbol": "I_e",
+          "symbol_latex": "I_e"
+        },
+        {
+          "name": "density_start",
+          "description": "Limiting current density at the start or the inlet.",
+          "unit": "A/m**2",
+          "symbol": "j_0",
+          "symbol_latex": "j_{0}"
+        },
+        {
+          "name": "density_end",
+          "description": "Limiting current density at the end or the outlet.",
+          "unit": "A/m**2",
+          "symbol": "j_e",
+          "symbol_latex": "j_{e}"
+        },
+        {
+          "name": "charge",
+          "description": "Charge for the conversion, in a batch.",
+          "unit": "A*h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "current_total",
+          "description": "Total current, with flow.",
+          "unit": "A",
+          "symbol": "I_t",
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "transfer_units",
+          "description": "Number of transfer units.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "x = k_e·A_e·θ·3600/V (batch), 3600·k_e·A_e/q (flow)",
+          "latex": "x = \\frac{3600 \\, k_e A_e \\theta}{V} \\; \\text{(batch)}, \\quad x = \\frac{3600 \\, k_e A_e}{q} \\; \\text{(flow)}"
+        },
+        {
+          "text": "X = 1 − exp(−x) (batch, plug flow), x/(1 + x) (stirred), C_e = C_0·(1 − X)",
+          "latex": "X = 1 - e^{-x} \\; \\text{(batch, plug flow)}, \\quad X = \\frac{x}{1 + x} \\; \\text{(stirred)}, \\quad C_e = C_0 (1 - X)"
+        },
+        {
+          "text": "j_0 = z·F·k_e·C_0, j_e = z·F·k_e·C_e, I = j·A_e",
+          "latex": "j_0 = z F k_e C_0, \\quad j_e = z F k_e C_e, \\quad I = j A_e"
+        },
+        {
+          "text": "I_t = z·F·q·C_0·X/3600, Q = z·F·V·C_0·X/3600",
+          "latex": "I_t = \\frac{z F q C_0 X}{3600}, \\quad Q = \\frac{z F V C_0 X}{3600}"
+        }
+      ],
+      "assumptions": [
+        "Every molecule that reaches the electrode reacts: the potential holds the limiting current over the whole electrode.",
+        "Constant volume, constant transfer coefficient, one reaction of the reactant."
+      ],
+      "limitations": [
+        "With a constant current above the limiting one the rest goes into side reactions such as hydrogen; the current efficiency falls.",
+        "Take the transfer coefficient from tests or a correlation for the cell.",
+        "Gas bubbles and rough deposits change the transfer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Mass balance with transport to the electrode as the rate",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Integrated for the three ideal reactors."
+        },
+        {
+          "title": "Electrochemical reactors, International Journal of Engineering Education 14 (1998) no. 6",
+          "license_status": "method_cited",
+          "publisher": "International Journal of Engineering Education",
+          "url": "https://www.ijee.ie/articles/Vol14-6/ijee1045.pdf",
+          "note": "Read as extracted text for the conversion of the batch, plug flow and stirred reactor under control by mass transfer."
+        }
+      ],
+      "related": [
+        "mechanical/U-9101",
+        "mechanical/U-9105",
+        "mechanical/U-3101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/U-9102.yaml"
+      },
+      "name_zh": "极限电流下电化学反应器的转化率（间歇、流通、全混）",
+      "keywords": [
+        "limiting current",
+        "electrochemical reactor conversion",
+        "mass transfer controlled electrolysis",
+        "metal recovery electrolysis",
+        "electrode area",
+        "space velocity electrolysis",
+        "极限电流",
+        "电化学反应器",
+        "传质控制电解",
+        "电极面积",
+        "金属回收",
+        "电解转化率",
+        "electrode to remove copper from waste water",
+        "电解去除废水里的铜需要多大的电极"
+      ],
+      "group": "electrochemical-reactors",
+      "slug": "u-9102-limiting-current-conversion",
+      "guidance": "Use this to strip metal ions or an organic compound from a liquid. Set the current along the reactor below the limiting one to keep a high current efficiency.",
+      "updated": "2026-12-26T02:26:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-9102-V1"
+    },
+    {
+      "id": "mechanical/U-9105",
+      "name": "Electrolysis plant: electrode area, number of cells and rectifier",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Electrode area, number of cells in series and lines in parallel, current and voltage of the rectifier, and power from the grid for a wanted production.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "production",
+          "description": "Product wanted per time of operation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the product.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "electrons",
+          "description": "Moles of electrons per mole of product.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "current_efficiency",
+          "description": "Share of the charge that makes the product.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "current_density",
+          "description": "Current density on the electrode.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "j",
+          "unit": "A/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "A/m**2"
+          },
+          "symbol_latex": "j"
+        },
+        {
+          "name": "cell_area",
+          "description": "Electrode area of one cell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_c",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "cell_voltage",
+          "description": "Voltage of one cell at this current density.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U_c",
+          "unit": "V",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "V"
+          },
+          "symbol_latex": "U_c"
+        },
+        {
+          "name": "lines",
+          "description": "Lines of cells in parallel, each with its own share of the current.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "one line",
+            "unit": "1"
+          },
+          "symbol_latex": "N_p"
+        },
+        {
+          "name": "busbar_voltage",
+          "description": "Voltage lost in the busbars and connections of a line.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U_b",
+          "unit": "V",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "V"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "neglected",
+            "unit": "V"
+          },
+          "symbol_latex": "U_{b}"
+        },
+        {
+          "name": "reserve",
+          "description": "Reserve of the rectifier on current and on voltage.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "10 % each",
+            "unit": "1"
+          },
+          "symbol_latex": "f_r"
+        },
+        {
+          "name": "rectifier_efficiency",
+          "description": "Efficiency of rectifier and transformer.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.95,
+            "reason": "usual for large units; ask the maker",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "area_total",
+          "description": "Electrode area needed.",
+          "unit": "m**2",
+          "symbol": "A_t",
+          "symbol_latex": "A_t"
+        },
+        {
+          "name": "cells_line",
+          "description": "Cells in series in each line.",
+          "unit": "1",
+          "symbol": "N_s",
+          "symbol_latex": "N_s"
+        },
+        {
+          "name": "cells_total",
+          "description": "Number of cells.",
+          "unit": "1",
+          "symbol": "N_c",
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "density_working",
+          "description": "Current density with whole cells.",
+          "unit": "A/m**2",
+          "symbol": "j_w",
+          "symbol_latex": "j_{w}"
+        },
+        {
+          "name": "line_current",
+          "description": "Current of a line.",
+          "unit": "A",
+          "symbol": "I_l",
+          "symbol_latex": "I_{l}"
+        },
+        {
+          "name": "current_total",
+          "description": "Direct current of the plant.",
+          "unit": "A",
+          "symbol": "I_t",
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "line_voltage",
+          "description": "Voltage of a line.",
+          "unit": "V",
+          "symbol": "U_l",
+          "symbol_latex": "U_{l}"
+        },
+        {
+          "name": "power_direct",
+          "description": "Direct current power.",
+          "unit": "kW",
+          "symbol": "P_d",
+          "symbol_latex": "P_{d}"
+        },
+        {
+          "name": "power_grid",
+          "description": "Power from the grid.",
+          "unit": "kW",
+          "symbol": "P_g",
+          "symbol_latex": "P_{g}"
+        },
+        {
+          "name": "rectifier_current",
+          "description": "Rated current of the rectifier for all lines.",
+          "unit": "A",
+          "symbol": "I_r",
+          "symbol_latex": "I_{r}"
+        },
+        {
+          "name": "rectifier_voltage",
+          "description": "Rated voltage of the rectifier.",
+          "unit": "V",
+          "symbol": "U_r",
+          "symbol_latex": "U_{r}"
+        },
+        {
+          "name": "energy_specific",
+          "description": "Electricity from the grid per mass of product.",
+          "unit": "kW*h/t",
+          "symbol": "E_m",
+          "symbol_latex": "E_{m}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_t = z·F·w/(3.6·M·η·j)",
+          "latex": "A_t = \\frac{z F w}{3.6 \\, M \\eta \\, j}"
+        },
+        {
+          "text": "N_s = ⌈A_t/(N_p·A_c)⌉, N_c = N_s·N_p, j_w = j·A_t/(N_c·A_c)",
+          "latex": "N_s = \\left\\lceil \\frac{A_t}{N_p A_c} \\right\\rceil, \\quad N_c = N_s N_p, \\quad j_w = \\frac{j A_t}{N_c A_c}"
+        },
+        {
+          "text": "I_l = j_w·A_c, I_t = N_p·I_l, U_l = N_s·U_c + U_b",
+          "latex": "I_l = j_w A_c, \\quad I_t = N_p I_l, \\quad U_l = N_s U_c + U_b"
+        },
+        {
+          "text": "P_d = I_t·U_l/1000, P_g = P_d/η_r, I_r = f_r·I_t, U_r = f_r·U_l, E_m = 1000·P_g/w",
+          "latex": "P_d = \\frac{I_t U_l}{1000}, \\quad P_g = \\frac{P_d}{\\eta_r}, \\quad I_r = f_r I_t, \\quad U_r = f_r U_l, \\quad E_m = \\frac{1000 \\, P_g}{w}"
+        }
+      ],
+      "assumptions": [
+        "All cells work alike. The cell voltage is that of the given current density; the working density is a little lower, so the result is on the safe side.",
+        "Bipolar plates count as one cell for every gap."
+      ],
+      "limitations": [
+        "Leak currents through the common channels of bipolar stacks lower the current efficiency.",
+        "Voltages rise as electrodes and membranes age; choose the reserve for the end of their life.",
+        "High direct voltages need protection against contact and earth faults."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Law of Faraday and Kirchhoff",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Current by the production, cells in series carry the same current; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/U-9101",
+        "mechanical/U-9102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/U-9105.yaml"
+      },
+      "name_zh": "电解装置的电极面积、单元数与整流器容量",
+      "keywords": [
+        "electrolyzer sizing",
+        "number of cells",
+        "rectifier rating",
+        "electrode area",
+        "current density",
+        "electrolysis plant power",
+        "电解槽",
+        "单元数",
+        "整流器容量",
+        "电极面积",
+        "电流密度",
+        "电解装置选型",
+        "整流变压器",
+        "cells and rectifier for an electrolysis plant",
+        "电解装置要多少个单元、多大的整流器"
+      ],
+      "group": "electrochemical-reactors",
+      "slug": "u-9105-electrolyzer-size",
+      "guidance": "Use this for a first size of chlorine, hydrogen or metal electrolysis. More cells in series need less current and a cheaper rectifier, up to a safe voltage.",
+      "updated": "2026-12-26T02:26:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-9105-V1"
     },
     {
       "id": "mechanical/U-9201",
