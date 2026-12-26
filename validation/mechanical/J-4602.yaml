@@ -1,0 +1,229 @@
+calculation: mechanical/J-4602
+cases:
+- id: J-4602-V1
+  title: Hoops with four joints
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50051-2013, 6.3.1 and 6.4.1
+  inputs:
+    ties: hoops
+    inner_radius: 1500 mm
+    wall: 490 mm
+    temperature_drop: 180 delta_degC
+    inner_temperature: 220 degC
+    brick_modulus: 2700 MPa
+    joints: 4
+  expect:
+    no_warnings: true
+    results:
+      steel_area:
+        value: 161.512328
+        unit: mm**2
+        rel_tol: 1.0e-06
+      inner_strain:
+        value: 0.000332580927
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_strain:
+        value: 0.00125437242
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_modulus:
+        value: 852.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_modulus:
+        value: 157302.384
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4602-cool
+  title: Cooler wall, thin
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50051-2013, 6.3.1 and 6.4.1
+  inputs:
+    ties: hoops
+    inner_radius: 1200 mm
+    wall: 240 mm
+    temperature_drop: 150 delta_degC
+    inner_temperature: 180 degC
+    brick_modulus: 2400 MPa
+    joints: 2
+  expect:
+    no_warnings: true
+    results:
+      steel_area:
+        value: 43.1005728
+        unit: mm**2
+        rel_tol: 1.0e-06
+      inner_strain:
+        value: 0.000246654348
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_strain:
+        value: 0.00109696299
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_modulus:
+        value: 800.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_modulus:
+        value: 170526.316
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4602-bars
+  title: One ring bar in a joint
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50051-2013, 6.3.1 and 6.4.1
+  inputs:
+    ties: bars
+    inner_radius: 1500 mm
+    wall: 370 mm
+    temperature_drop: 160 delta_degC
+    inner_temperature: 200 degC
+    brick_modulus: 2700 MPa
+    steel_modulus: 200000.0 MPa
+    bar_strength: 210 MPa
+  expect:
+    no_warnings: true
+    results:
+      steel_area:
+        value: 124.16839
+        unit: mm**2
+        rel_tol: 1.0e-06
+      inner_strain:
+        value: 0.000383000745
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_strain:
+        value: 0.00101300074
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_modulus:
+        value: 900.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4602-two
+  title: Two ring bars in a hot wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50051-2013, 6.3.1 and 6.4.1
+  inputs:
+    ties: bars
+    inner_radius: 1800 mm
+    wall: 490 mm
+    temperature_drop: 260 delta_degC
+    inner_temperature: 300 degC
+    brick_modulus: 2700 MPa
+    steel_modulus: 200000.0 MPa
+    bar_strength: 210 MPa
+    bar_rows: two
+  expect:
+    no_warnings: true
+    results:
+      steel_area:
+        value: 278.172642
+        unit: mm**2
+        rel_tol: 1.0e-06
+      inner_strain:
+        value: 0.000722985271
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_strain:
+        value: 0.00163298527
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_modulus:
+        value: 660.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4602-very_hot
+  title: Beyond 350 °C the values stay
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB 50051-2013, 6.3.1 and 6.4.1
+  inputs:
+    ties: bars
+    inner_radius: 1800 mm
+    wall: 490 mm
+    temperature_drop: 330 delta_degC
+    inner_temperature: 400 degC
+    brick_modulus: 2700 MPa
+    steel_modulus: 200000.0 MPa
+    bar_strength: 210 MPa
+  expect:
+    no_warnings: true
+    results:
+      steel_area:
+        value: 349.491609
+        unit: mm**2
+        rel_tol: 1.0e-06
+      inner_strain:
+        value: 0.00101600236
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_strain:
+        value: 0.00206600236
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_modulus:
+        value: 540.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4602-little
+  title: Little heat asks for no steel
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB 50051-2013, 6.3.1 and 6.4.1
+  inputs:
+    ties: hoops
+    inner_radius: 1500 mm
+    wall: 240 mm
+    temperature_drop: 40 delta_degC
+    inner_temperature: 80 degC
+    brick_modulus: 2700 MPa
+    joints: 4
+  expect:
+    warnings:
+    - least_steel
+    results:
+      steel_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-06
+      inner_strain:
+        value: -0.000657641133
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_strain:
+        value: 0.000297385322
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_modulus:
+        value: 900.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_modulus:
+        value: 151828.255
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4602-joints
+  title: Hoops without the number of joints
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of GB 50051-2013, 6.3.1
+  inputs:
+    ties: hoops
+    inner_radius: 1500 mm
+    wall: 240 mm
+    temperature_drop: 100 delta_degC
+    inner_temperature: 150 degC
+    brick_modulus: 2700 MPa
+  expect_error: missing_input
+- id: J-4602-strength
+  title: Bars without their strength
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of GB 50051-2013, 6.4.1
+  inputs:
+    ties: bars
+    inner_radius: 1500 mm
+    wall: 240 mm
+    temperature_drop: 100 delta_degC
+    inner_temperature: 150 degC
+    brick_modulus: 2700 MPa
+  expect_error: missing_input

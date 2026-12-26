@@ -1,0 +1,268 @@
+calculation: mechanical/J-5008
+cases:
+- id: J-5008-V1
+  title: Twenty bending tests of laminated veneer lumber
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, F.0.7, with k
+    from the noncentral t distribution of SciPy
+  inputs:
+    strengths:
+    - strength: 41.2 MPa
+    - strength: 44.8 MPa
+    - strength: 39.6 MPa
+    - strength: 47.1 MPa
+    - strength: 43.3 MPa
+    - strength: 45.9 MPa
+    - strength: 38.4 MPa
+    - strength: 42.7 MPa
+    - strength: 46.6 MPa
+    - strength: 40.9 MPa
+    - strength: 44.1 MPa
+    - strength: 48.3 MPa
+    - strength: 42.0 MPa
+    - strength: 43.8 MPa
+    - strength: 37.9 MPa
+    - strength: 45.2 MPa
+    - strength: 41.7 MPa
+    - strength: 46.0 MPa
+    - strength: 43.0 MPa
+    - strength: 40.2 MPa
+    moduli:
+    - modulus: 12100 MPa
+    - modulus: 12600 MPa
+    - modulus: 11800 MPa
+    - modulus: 13050 MPa
+    - modulus: 12400 MPa
+  expect:
+    no_warnings: true
+    results:
+      characteristic:
+        value: 37.4949951
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean:
+        value: 43.135
+        unit: MPa
+        rel_tol: 1.0e-06
+      deviation:
+        value: 2.91931409
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.93196236
+        unit: '1'
+        rel_tol: 1.0e-06
+      scatter:
+        value: 0.0676785461
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest:
+        value: 37.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      pieces:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_modulus:
+        value: 12390.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5008-ten
+  title: Ten pieces, the least number
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, F.0.7, with k
+    from the noncentral t distribution of SciPy
+  inputs:
+    strengths:
+    - strength: 41.2 MPa
+    - strength: 44.8 MPa
+    - strength: 39.6 MPa
+    - strength: 47.1 MPa
+    - strength: 43.3 MPa
+    - strength: 45.9 MPa
+    - strength: 38.4 MPa
+    - strength: 42.7 MPa
+    - strength: 46.6 MPa
+    - strength: 40.9 MPa
+  expect:
+    no_warnings: true
+    results:
+      characteristic:
+        value: 36.7022899
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean:
+        value: 43.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      deviation:
+        value: 3.01744925
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 2.10366755
+        unit: '1'
+        rel_tol: 1.0e-06
+      scatter:
+        value: 0.0700917364
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest:
+        value: 38.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      pieces:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5008-wild
+  title: Results that do not belong together
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, F.0.7, with k
+    from the noncentral t distribution of SciPy
+  inputs:
+    strengths:
+    - strength: 5 MPa
+    - strength: 60 MPa
+    - strength: 4 MPa
+    - strength: 55 MPa
+    - strength: 6 MPa
+    - strength: 70 MPa
+    - strength: 5 MPa
+    - strength: 3 MPa
+    - strength: 80 MPa
+    - strength: 4 MPa
+  expect:
+    warnings:
+    - too_scattered
+    results:
+      characteristic:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      mean:
+        value: 29.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      deviation:
+        value: 32.5330601
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 2.10366755
+        unit: '1'
+        rel_tol: 1.0e-06
+      scatter:
+        value: 1.11414589
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      pieces:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5008-table
+  title: Fifty pieces against the printed factor 1.811 of Table F.0.8
+  kind: published
+  source: GB 50005-2017, Table F.0.8 (k = 1.811 for 50 pieces); mean 50 MPa and standard deviation 5 MPa by choice
+  inputs:
+    strengths:
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 45.05025253169417 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+    - strength: 54.94974746830583 MPa
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 1.811
+        unit: '1'
+        rel_tol: 0.0003
+      characteristic:
+        value: 40.945
+        unit: MPa
+        rel_tol: 0.0001
+- id: J-5008-few
+  title: Nine pieces only
+  kind: reject
+  source: ''
+  inputs:
+    strengths:
+    - strength: 41.2 MPa
+    - strength: 44.8 MPa
+    - strength: 39.6 MPa
+    - strength: 47.1 MPa
+    - strength: 43.3 MPa
+    - strength: 45.9 MPa
+    - strength: 38.4 MPa
+    - strength: 42.7 MPa
+    - strength: 46.6 MPa
+  expect_error: invalid_value
+- id: J-5008-unit
+  title: Strength without a unit
+  kind: reject
+  source: ''
+  inputs:
+    strengths:
+    - &id001
+      strength: 40
+    - *id001
+    - *id001
+    - *id001
+    - *id001
+    - *id001
+    - *id001
+    - *id001
+    - *id001
+    - *id001
+  expect_error: missing_unit

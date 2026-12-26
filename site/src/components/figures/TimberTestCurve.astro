@@ -1,0 +1,15 @@
+---
+/** Spread of test results. Slots: fk (low value), m (mean), ks (standard deviation). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 244" role="img" aria-label="A bell curve over the strength. A line in the middle marks the mean, and a line far left of it marks the low value.">
+  <Defs />
+  <path d="M60 190 L60 188 C150 186 170 60 230 60 S310 186 400 188 V190 Z" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M40 190 H430" fill="none" stroke="#14232b" stroke-width="2" /><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M230 60 V190 M130 172 V190" /></g><path d="M130 190 V120" stroke="#b3402a" stroke-width="2.5" />
+  <path d="M126 204 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" /><path d="M158 204 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" /><path d="M176 204 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" /><path d="M190 204 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" /><path d="M201 204 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" /><path d="M212 204 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" /><path d="M220 204 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" /><path d="M231 204 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" /><path d="M238 204 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" /><path d="M250 204 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" /><path d="M262 204 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" /><path d="M275 204 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" /><path d="M291 204 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" /><path d="M310 204 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" /><path d="M338 204 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="178" y1="34" x2="230" y2="34" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M178 28 V112 M230 28 V54" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.ks} x={204} y={24} anchor="middle" /><Sym s={l.m} x={230} y={234} anchor="middle" /><Sym s={l.fk} x={130} y={234} anchor="middle" /></g>
+  <g class="note"><text x="420" y="180" text-anchor="end">strength</text><text x="420" y="208" text-anchor="end">tests</text></g>
+</svg>

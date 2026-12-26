@@ -1,0 +1,262 @@
+calculation: mechanical/J-9403
+cases:
+- id: J-9403-V1
+  title: Post of 6.5 m on a straight line
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from plain statics, the inertia from the three boards
+  inputs:
+    top_force: 0.9 kN
+    force_height: 6.3 m
+    wind: 0.08 kN/m
+    height: 6.5 m
+    flange_width: 150 mm
+    flange_thickness: 50 mm
+    web_depth: 120 mm
+    web_thickness: 50 mm
+    bending_strength: 16 MPa
+    nail_load: 0.9 kN
+    nail_rows: 2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.426284751
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 7.36
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 6.82055602
+        unit: MPa
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 1079090.91
+        unit: mm**3
+        rel_tol: 1.0e-06
+      needed_modulus:
+        value: 460000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      shear:
+        value: 1.42
+        unit: kN
+        rel_tol: 1.0e-06
+      nail_spacing:
+        value: 236.023198
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-9403-angle
+  title: Post at an angle with a load from its stay
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from plain statics, the inertia from the three boards
+  inputs:
+    top_force: 0.6 kN
+    force_height: 6.3 m
+    wind: 0.08 kN/m
+    height: 6.5 m
+    flange_width: 150 mm
+    flange_thickness: 50 mm
+    web_depth: 120 mm
+    web_thickness: 50 mm
+    bending_strength: 16 MPa
+    nail_load: 0.9 kN
+    nail_rows: 2
+    axial_load: 8 kN
+    axial_strength: 5 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.393008084
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 5.47
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 5.06908172
+        unit: MPa
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 1079090.91
+        unit: mm**3
+        rel_tol: 1.0e-06
+      needed_modulus:
+        value: 341875.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 0.380952381
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 1.12
+        unit: kN
+        rel_tol: 1.0e-06
+      nail_spacing:
+        value: 299.243697
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-9403-limit
+  title: Boards of 45 mm and wires at the top
+  kind: boundary
+  source: Worked out in Python apart from the engine, from plain statics, the inertia from the three boards
+  inputs:
+    top_force: 0.5 kN
+    force_height: 6 m
+    wind: 0.06 kN/m
+    height: 6 m
+    flange_width: 140 mm
+    flange_thickness: 45 mm
+    web_depth: 110 mm
+    web_thickness: 45 mm
+    bending_strength: 16 MPa
+    nail_load: 0.8 kN
+    nail_rows: 2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.307984963
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 4.08
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 4.92775941
+        unit: MPa
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 827962.5
+        unit: mm**3
+        rel_tol: 1.0e-06
+      needed_modulus:
+        value: 255000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      shear:
+        value: 0.86
+        unit: kN
+        rel_tol: 1.0e-06
+      nail_spacing:
+        value: 315.493159
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-9403-thin
+  title: Thin boards and too much load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from plain statics, the inertia from the three boards
+  inputs:
+    top_force: 1.5 kN
+    force_height: 6.3 m
+    wind: 0.1 kN/m
+    height: 6.5 m
+    flange_width: 120 mm
+    flange_thickness: 38 mm
+    web_depth: 100 mm
+    web_thickness: 38 mm
+    bending_strength: 14 MPa
+    nail_load: 0.6 kN
+    nail_rows: 2
+  expect:
+    warnings:
+    - thin_boards
+    - overloaded
+    results:
+      utilization:
+        value: 1.52415739
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 11.5625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 21.3382035
+        unit: MPa
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 541868.485
+        unit: mm**3
+        rel_tol: 1.0e-06
+      needed_modulus:
+        value: 825892.857
+        unit: mm**3
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      shear:
+        value: 2.15
+        unit: kN
+        rel_tol: 1.0e-06
+      nail_spacing:
+        value: 84.5873497
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-9403-above
+  title: Wires above the post
+  kind: reject
+  source: ''
+  inputs:
+    top_force: 0.9 kN
+    force_height: 7 m
+    wind: 0.08 kN/m
+    height: 6.5 m
+    flange_width: 150 mm
+    flange_thickness: 50 mm
+    web_depth: 120 mm
+    web_thickness: 50 mm
+    bending_strength: 16 MPa
+    nail_load: 0.9 kN
+    nail_rows: 2
+  expect_error: out_of_scope
+- id: J-9403-web
+  title: Web thicker than the flange is wide
+  kind: reject
+  source: ''
+  inputs:
+    top_force: 0.9 kN
+    force_height: 6.3 m
+    wind: 0.08 kN/m
+    height: 6.5 m
+    flange_width: 150 mm
+    flange_thickness: 50 mm
+    web_depth: 120 mm
+    web_thickness: 160 mm
+    bending_strength: 16 MPa
+    nail_load: 0.9 kN
+    nail_rows: 2
+  expect_error: out_of_scope
+- id: J-9403-axial
+  title: Axial load without its strength
+  kind: reject
+  source: ''
+  inputs:
+    top_force: 0.9 kN
+    force_height: 6.3 m
+    wind: 0.08 kN/m
+    height: 6.5 m
+    flange_width: 150 mm
+    flange_thickness: 50 mm
+    web_depth: 120 mm
+    web_thickness: 50 mm
+    bending_strength: 16 MPa
+    nail_load: 0.9 kN
+    nail_rows: 2
+    axial_load: 5 kN
+  expect_error: missing_input

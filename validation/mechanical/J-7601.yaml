@@ -1,0 +1,300 @@
+calculation: mechanical/J-7601
+cases:
+- id: J-7601-V1
+  title: Dovetail with a pull of 5 kN
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from plain statics and GB 50005-2017, 4.3.3 and 5.2.8
+  inputs:
+    shape: dovetail
+    shear_force: 6 kN
+    pull: 5 kN
+    neck_width: 70 mm
+    end_width: 86 mm
+    length: 80 mm
+    height: 240 mm
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+    compressive_strength: 10 MPa
+    bearing_strength: 2.9 MPa
+    tensile_strength: 7 MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_use:
+        value: 0.446428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_use:
+        value: 0.0324675325
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_use:
+        value: 0.331564987
+        unit: '1'
+        rel_tol: 1.0e-06
+      flank_pull:
+        value: 11.7710927
+        unit: kN
+        rel_tol: 1.0e-06
+      ears_pull:
+        value: 46.08
+        unit: kN
+        rel_tol: 1.0e-06
+      neck_pull:
+        value: 117.6
+        unit: kN
+        rel_tol: 1.0e-06
+      flank_angle:
+        value: 5.71059314
+        unit: deg
+        rel_tol: 1.0e-06
+      pull_capacity:
+        value: 11.7710927
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_use:
+        value: 0.424769403
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.446428571
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7601-straight
+  title: Straight tenon cut from below
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from plain statics and GB 50005-2017, 4.3.3 and 5.2.8
+  inputs:
+    shape: straight
+    shear_force: 4 kN
+    neck_width: 60 mm
+    length: 100 mm
+    height: 180 mm
+    beam_depth: 240 mm
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+    compressive_strength: 10 MPa
+    bearing_strength: 2.9 MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_use:
+        value: 0.823045267
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_use:
+        value: 0.0561167228
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_use:
+        value: 0.229885057
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.823045267
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7601-edge
+  title: Tenon as high as the beam, no pull
+  kind: boundary
+  source: Worked out in Python apart from the engine, from plain statics and GB 50005-2017, 4.3.3 and 5.2.8
+  inputs:
+    shape: dovetail
+    shear_force: 10 kN
+    pull: 0 kN
+    neck_width: 70 mm
+    end_width: 90 mm
+    length: 80 mm
+    height: 240 mm
+    beam_depth: 240 mm
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+    compressive_strength: 10 MPa
+    bearing_strength: 2.9 MPa
+    tensile_strength: 7 MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_use:
+        value: 0.744047619
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_use:
+        value: 0.0541125541
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_use:
+        value: 0.538793103
+        unit: '1'
+        rel_tol: 1.0e-06
+      flank_pull:
+        value: 14.9392918
+        unit: kN
+        rel_tol: 1.0e-06
+      ears_pull:
+        value: 46.08
+        unit: kN
+        rel_tol: 1.0e-06
+      neck_pull:
+        value: 117.6
+        unit: kN
+        rel_tol: 1.0e-06
+      flank_angle:
+        value: 7.12501635
+        unit: deg
+        rel_tol: 1.0e-06
+      pull_capacity:
+        value: 14.9392918
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_use:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.744047619
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7601-weak
+  title: Dovetail with too much pull
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from plain statics and GB 50005-2017, 4.3.3 and 5.2.8
+  inputs:
+    shape: dovetail
+    shear_force: 6 kN
+    pull: 30 kN
+    neck_width: 60 mm
+    end_width: 72 mm
+    length: 60 mm
+    height: 200 mm
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+    compressive_strength: 10 MPa
+    bearing_strength: 2.9 MPa
+    tensile_strength: 7 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      shear_use:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_use:
+        value: 0.0409090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_use:
+        value: 0.52246604
+        unit: '1'
+        rel_tol: 1.0e-06
+      flank_pull:
+        value: 7.35693292
+        unit: kN
+        rel_tol: 1.0e-06
+      ears_pull:
+        value: 28.8
+        unit: kN
+        rel_tol: 1.0e-06
+      neck_pull:
+        value: 84.0
+        unit: kN
+        rel_tol: 1.0e-06
+      flank_angle:
+        value: 5.71059314
+        unit: deg
+        rel_tol: 1.0e-06
+      pull_capacity:
+        value: 7.35693292
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_use:
+        value: 4.07778627
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 4.07778627
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7601-no_end
+  title: Dovetail without its end width
+  kind: reject
+  source: ''
+  inputs:
+    shape: dovetail
+    shear_force: 6 kN
+    neck_width: 70 mm
+    length: 80 mm
+    height: 240 mm
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+    compressive_strength: 10 MPa
+    bearing_strength: 2.9 MPa
+  expect_error: missing_input
+- id: J-7601-narrow
+  title: Dovetail that narrows
+  kind: reject
+  source: ''
+  inputs:
+    shape: dovetail
+    shear_force: 6 kN
+    neck_width: 70 mm
+    end_width: 60 mm
+    length: 80 mm
+    height: 240 mm
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+    compressive_strength: 10 MPa
+    bearing_strength: 2.9 MPa
+  expect_error: out_of_scope
+- id: J-7601-straight_pull
+  title: Straight tenon with a pull
+  kind: reject
+  source: ''
+  inputs:
+    shape: straight
+    shear_force: 6 kN
+    neck_width: 70 mm
+    end_width: 86 mm
+    length: 80 mm
+    height: 240 mm
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+    compressive_strength: 10 MPa
+    bearing_strength: 2.9 MPa
+    pull: 3 kN
+  expect_error: out_of_scope
+- id: J-7601-high
+  title: Tenon higher than the beam
+  kind: reject
+  source: ''
+  inputs:
+    shape: dovetail
+    shear_force: 6 kN
+    neck_width: 70 mm
+    end_width: 86 mm
+    length: 80 mm
+    height: 240 mm
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+    compressive_strength: 10 MPa
+    bearing_strength: 2.9 MPa
+    beam_depth: 200 mm
+  expect_error: out_of_scope
+- id: J-7601-no_tension
+  title: Pull without a tensile strength
+  kind: reject
+  source: ''
+  inputs:
+    shape: dovetail
+    shear_force: 6 kN
+    neck_width: 70 mm
+    end_width: 86 mm
+    length: 80 mm
+    height: 240 mm
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+    compressive_strength: 10 MPa
+    bearing_strength: 2.9 MPa
+    pull: 3 kN
+  expect_error: missing_input

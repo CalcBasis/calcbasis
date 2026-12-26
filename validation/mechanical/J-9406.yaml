@@ -1,0 +1,274 @@
+calculation: mechanical/J-9406
+cases:
+- id: J-9406-V1
+  title: Garden wall of 1.2 m with a load behind it
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from plain statics, with the pressure added up by numerical
+    integration
+  inputs:
+    height: 1.2 m
+    soil_weight: 18 kN/m**3
+    pressure_coefficient: 0.33
+    surcharge: 5 kPa
+    post_spacing: 1.2 m
+    fixed_depth: 0.3 m
+    post_shape: round
+    post_depth: 200 mm
+    plank_thickness: 50 mm
+    bending_strength: 10 MPa
+    shear_strength: 1 MPa
+  expect:
+    no_warnings: true
+    results:
+      post_moment:
+        value: 5.730912
+        unit: kN*m
+        rel_tol: 1.0e-06
+      post_shear:
+        value: 7.50816
+        unit: kN
+        rel_tol: 1.0e-06
+      post_bending:
+        value: 7.29682379
+        unit: MPa
+        rel_tol: 1.0e-06
+      post_shear_stress:
+        value: 0.318656207
+        unit: MPa
+        rel_tol: 1.0e-06
+      plank_pressure:
+        value: 8.778
+        unit: kPa
+        rel_tol: 1.0e-06
+      plank_bending:
+        value: 3.792096
+        unit: MPa
+        rel_tol: 1.0e-06
+      plank_shear:
+        value: 0.158004
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 30.7899984
+        unit: mm
+        rel_tol: 1.0e-06
+      resultant_height:
+        value: 0.463291139
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.729682379
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9406-square
+  title: Rectangular posts with a factor on the load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from plain statics, with the pressure added up by numerical
+    integration
+  inputs:
+    height: 1.5 m
+    soil_weight: 19 kN/m**3
+    pressure_coefficient: 0.3
+    surcharge: 5 kPa
+    load_factor: 1.35
+    post_spacing: 1 m
+    fixed_depth: 0.4 m
+    post_shape: rectangle
+    post_depth: 200 mm
+    post_width: 150 mm
+    plank_thickness: 60 mm
+    bending_strength: 12 MPa
+    shear_strength: 1.2 MPa
+  expect:
+    no_warnings: true
+    results:
+      post_moment:
+        value: 11.2843125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      post_shear:
+        value: 11.694375
+        unit: kN
+        rel_tol: 1.0e-06
+      post_bending:
+        value: 11.2843125
+        unit: MPa
+        rel_tol: 1.0e-06
+      post_shear_stress:
+        value: 0.58471875
+        unit: MPa
+        rel_tol: 1.0e-06
+      plank_pressure:
+        value: 13.5675
+        unit: kPa
+        rel_tol: 1.0e-06
+      plank_bending:
+        value: 2.8265625
+        unit: MPa
+        rel_tol: 1.0e-06
+      plank_shear:
+        value: 0.16959375
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 29.119903
+        unit: mm
+        rel_tol: 1.0e-06
+      resultant_height:
+        value: 0.564935065
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.940359375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9406-no_load
+  title: No surcharge and moment at the ground
+  kind: boundary
+  source: Worked out in Python apart from the engine, from plain statics, with the pressure added up by numerical
+    integration
+  inputs:
+    height: 1 m
+    soil_weight: 18 kN/m**3
+    pressure_coefficient: 0.33
+    post_spacing: 1.5 m
+    post_shape: round
+    post_depth: 180 mm
+    plank_thickness: 50 mm
+    bending_strength: 10 MPa
+    shear_strength: 1 MPa
+  expect:
+    no_warnings: true
+    results:
+      post_moment:
+        value: 1.485
+        unit: kN*m
+        rel_tol: 1.0e-06
+      post_shear:
+        value: 4.455
+        unit: kN
+        rel_tol: 1.0e-06
+      post_bending:
+        value: 2.59363611
+        unit: MPa
+        rel_tol: 1.0e-06
+      post_shear_stress:
+        value: 0.23342725
+        unit: MPa
+        rel_tol: 1.0e-06
+      plank_pressure:
+        value: 5.94
+        unit: kPa
+        rel_tol: 1.0e-06
+      plank_bending:
+        value: 4.0095
+        unit: MPa
+        rel_tol: 1.0e-06
+      plank_shear:
+        value: 0.13365
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 31.6603064
+        unit: mm
+        rel_tol: 1.0e-06
+      resultant_height:
+        value: 0.333333333
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.40095
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9406-water
+  title: Water up to the top
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from plain statics, with the pressure added up by numerical
+    integration
+  inputs:
+    height: 1.5 m
+    soil_weight: 20 kN/m**3
+    pressure_coefficient: 0.33
+    surcharge: 5 kPa
+    post_spacing: 1.5 m
+    fixed_depth: 0.3 m
+    post_shape: round
+    post_depth: 180 mm
+    plank_thickness: 50 mm
+    bending_strength: 10 MPa
+    shear_strength: 1 MPa
+    water: standing
+  expect:
+    warnings:
+    - water
+    - overloaded
+    results:
+      post_moment:
+        value: 21.68127
+        unit: kN*m
+        rel_tol: 1.0e-06
+      post_shear:
+        value: 25.9414313
+        unit: kN
+        rel_tol: 1.0e-06
+      post_bending:
+        value: 37.8675588
+        unit: MPa
+        rel_tol: 1.0e-06
+      post_shear_stress:
+        value: 1.35924511
+        unit: MPa
+        rel_tol: 1.0e-06
+      plank_pressure:
+        value: 21.40905
+        unit: kPa
+        rel_tol: 1.0e-06
+      plank_bending:
+        value: 14.4511087
+        unit: MPa
+        rel_tol: 1.0e-06
+      plank_shear:
+        value: 0.481703625
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 60.1063823
+        unit: mm
+        rel_tol: 1.0e-06
+      resultant_height:
+        value: 0.53577771
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 3.78675588
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9406-light
+  title: Soil lighter than water, under water
+  kind: reject
+  source: ''
+  inputs:
+    height: 1.2 m
+    soil_weight: 9 kN/m**3
+    pressure_coefficient: 0.33
+    post_spacing: 1.2 m
+    post_depth: 200 mm
+    plank_thickness: 50 mm
+    bending_strength: 10 MPa
+    shear_strength: 1 MPa
+    water: standing
+  expect_error: invalid_value
+- id: J-9406-coefficient
+  title: Pressure coefficient above 1
+  kind: reject
+  source: ''
+  inputs:
+    height: 1.2 m
+    soil_weight: 18 kN/m**3
+    pressure_coefficient: 1.3
+    post_spacing: 1.2 m
+    post_depth: 200 mm
+    plank_thickness: 50 mm
+    bending_strength: 10 MPa
+    shear_strength: 1 MPa
+  expect_error: out_of_scope

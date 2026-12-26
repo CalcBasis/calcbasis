@@ -1,0 +1,205 @@
+calculation: mechanical/J-9404
+cases:
+- id: J-9404-V1
+  title: Corner pole with a stay at 45°
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 5978:1970, 8.8 with amendment
+    1, and the triangle of forces
+  inputs:
+    moment: 35 kN*m
+    stay_height: 7 m
+    stay_distance: 7 m
+    vertical_load: 1 kN
+    stay_strength: 30 kN
+    pole_length: 9 m
+    depth: 1.5 m
+    top_diameter: 150 mm
+    butt_diameter: 230 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.589255651
+        unit: '1'
+        rel_tol: 1.0e-06
+      stay_pull:
+        value: 7.07106781
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+      pole_load:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 198.761352
+        unit: kN
+        rel_tol: 1.0e-06
+      pole_safety:
+        value: 33.126892
+        unit: '1'
+        rel_tol: 1.0e-06
+      stay_safety:
+        value: 4.24264069
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 7.8
+        unit: m
+        rel_tol: 1.0e-06
+      effective_diameter:
+        value: 233.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      stay_angle:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: J-9404-steep
+  title: Steep stay on a slender pole
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 5978:1970, 8.8 with amendment
+    1, and the triangle of forces
+  inputs:
+    moment: 40 kN*m
+    stay_height: 7 m
+    stay_distance: 2.5 m
+    vertical_load: 3 kN
+    stay_strength: 30 kN
+    pole_length: 9 m
+    depth: 1.5 m
+    top_diameter: 130 mm
+    butt_diameter: 180 mm
+    safety: 3
+  expect:
+    warnings:
+    - too_weak
+    results:
+      utilization:
+        value: 1.69897929
+        unit: '1'
+        rel_tol: 1.0e-06
+      stay_pull:
+        value: 16.9897929
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 5.71428571
+        unit: kN
+        rel_tol: 1.0e-06
+      pole_load:
+        value: 19.0
+        unit: kN
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 73.7064649
+        unit: kN
+        rel_tol: 1.0e-06
+      pole_safety:
+        value: 3.87928762
+        unit: '1'
+        rel_tol: 1.0e-06
+      stay_safety:
+        value: 1.76576608
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 7.8
+        unit: m
+        rel_tol: 1.0e-06
+      effective_diameter:
+        value: 182.083333
+        unit: mm
+        rel_tol: 1.0e-06
+      stay_angle:
+        value: 70.3461759
+        unit: deg
+        rel_tol: 1.0e-06
+- id: J-9404-even
+  title: Even pole, stay at its very top
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 5978:1970, 8.8 with amendment
+    1, and the triangle of forces
+  inputs:
+    moment: 20 kN*m
+    stay_height: 7.5 m
+    stay_distance: 5 m
+    stay_strength: 35 kN
+    pole_length: 9 m
+    depth: 1.5 m
+    top_diameter: 180 mm
+    butt_diameter: 180 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.343385836
+        unit: '1'
+        rel_tol: 1.0e-06
+      stay_pull:
+        value: 4.8074017
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 2.66666667
+        unit: kN
+        rel_tol: 1.0e-06
+      pole_load:
+        value: 4.0
+        unit: kN
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 70.390625
+        unit: kN
+        rel_tol: 1.0e-06
+      pole_safety:
+        value: 17.5976562
+        unit: '1'
+        rel_tol: 1.0e-06
+      stay_safety:
+        value: 7.28044008
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 7.8
+        unit: m
+        rel_tol: 1.0e-06
+      effective_diameter:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stay_angle:
+        value: 56.3099325
+        unit: deg
+        rel_tol: 1.0e-06
+- id: J-9404-high
+  title: Stay above the top
+  kind: reject
+  source: ''
+  inputs:
+    moment: 35 kN*m
+    stay_height: 8 m
+    stay_distance: 7 m
+    stay_strength: 30 kN
+    pole_length: 9 m
+    depth: 1.5 m
+    top_diameter: 150 mm
+    butt_diameter: 230 mm
+  expect_error: out_of_scope
+- id: J-9404-upside
+  title: Pole thicker at the top
+  kind: reject
+  source: ''
+  inputs:
+    moment: 35 kN*m
+    stay_height: 7 m
+    stay_distance: 7 m
+    stay_strength: 30 kN
+    pole_length: 9 m
+    depth: 1.5 m
+    top_diameter: 250 mm
+    butt_diameter: 230 mm
+  expect_error: out_of_scope

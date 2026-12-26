@@ -1,0 +1,241 @@
+calculation: mechanical/J-9405
+cases:
+- id: J-9405-V1
+  title: Round props of 100 mm under a slab
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 5.1.2 to 5.1.4
+  inputs:
+    area_load: 8 kPa
+    spacing_x: 1 m
+    spacing_y: 1 m
+    shape: round
+    size: 100 mm
+    free_length: 3 m
+    compressive_strength: 10 MPa
+    wood: other_sawn
+    head_strength: 2.9 MPa
+    sole_area: 90000 mm**2
+    ground_pressure: 120 kPa
+  expect:
+    no_warnings: true
+    results:
+      load:
+        value: 8.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 15.3416473
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.19533592
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_use:
+        value: 0.351238495
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_area:
+        value: 1.91770591
+        unit: m**2
+        rel_tol: 1.0e-06
+      sole_use:
+        value: 0.740740741
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.740740741
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9405-braced
+  title: Rectangular props with bracing
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 5.1.2 to 5.1.4
+  inputs:
+    area_load: 12 kPa
+    spacing_x: 0.9 m
+    spacing_y: 1.2 m
+    shape: rectangle
+    size: 80 mm
+    other_side: 100 mm
+    free_length: 1.5 m
+    compressive_strength: 10 MPa
+    wood: strong
+    head_strength: 2.9 MPa
+  expect:
+    no_warnings: true
+    results:
+      load:
+        value: 12.96
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 48.1676151
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.602095189
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 64.9519053
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_use:
+        value: 0.55862069
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_area:
+        value: 1.93333333
+        unit: m**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.55862069
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9405-limit
+  title: Slenderness of exactly 150
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 5.1.2 to 5.1.4
+  inputs:
+    area_load: 2 kPa
+    spacing_x: 1 m
+    spacing_y: 1 m
+    shape: round
+    size: 80 mm
+    free_length: 3 m
+    compressive_strength: 10 MPa
+    wood: other_sawn
+    head_strength: 2.9 MPa
+  expect:
+    no_warnings: true
+    results:
+      load:
+        value: 2.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 6.28393874
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.125014989
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_use:
+        value: 0.137202537
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_area:
+        value: 3.14196937
+        unit: m**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.318271721
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9405-over
+  title: Props too far apart
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 5.1.2 to 5.1.4
+  inputs:
+    area_load: 10 kPa
+    spacing_x: 1.8 m
+    spacing_y: 1.8 m
+    shape: round
+    size: 90 mm
+    free_length: 3 m
+    compressive_strength: 10 MPa
+    wood: other_sawn
+    head_strength: 2.9 MPa
+    sole_area: 40000 mm**2
+    ground_pressure: 100 kPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      load:
+        value: 32.4
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 10.0656548
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.158222096
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 133.333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_use:
+        value: 1.75619248
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_area:
+        value: 1.00656548
+        unit: m**2
+        rel_tol: 1.0e-06
+      sole_use:
+        value: 8.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 8.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9405-slender
+  title: Slenderness of 160
+  kind: reject
+  source: ''
+  inputs:
+    area_load: 8 kPa
+    spacing_x: 1 m
+    spacing_y: 1 m
+    size: 100 mm
+    free_length: 4 m
+    compressive_strength: 10 MPa
+    wood: strong
+    head_strength: 2.9 MPa
+  expect_error: out_of_scope
+- id: J-9405-swapped
+  title: Sides swapped
+  kind: reject
+  source: ''
+  inputs:
+    area_load: 8 kPa
+    spacing_x: 1 m
+    spacing_y: 1 m
+    size: 100 mm
+    free_length: 3 m
+    compressive_strength: 10 MPa
+    wood: strong
+    head_strength: 2.9 MPa
+    shape: rectangle
+    other_side: 80 mm
+  expect_error: out_of_scope
+- id: J-9405-foot
+  title: Plate without the pressure of the ground
+  kind: reject
+  source: ''
+  inputs:
+    area_load: 8 kPa
+    spacing_x: 1 m
+    spacing_y: 1 m
+    size: 100 mm
+    free_length: 3 m
+    compressive_strength: 10 MPa
+    wood: strong
+    head_strength: 2.9 MPa
+    sole_area: 90000 mm**2
+  expect_error: missing_input

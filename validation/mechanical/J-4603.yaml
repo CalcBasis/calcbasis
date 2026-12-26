@@ -1,0 +1,240 @@
+calculation: mechanical/J-4603
+cases:
+- id: J-4603-V1
+  title: Middle of a 45 m chimney
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50051-2013, 6.5.1
+  inputs:
+    seismic_moment: 1500 kN*m
+    wind_moment: 900 kN*m
+    weight: 1500 kN
+    outer_diameter: 3.6 m
+    wall: 370 mm
+    height_above: 25 m
+    strength: 1.69 MPa
+    bar_strength: 300 MPa
+  expect:
+    no_warnings: true
+    results:
+      steel_area:
+        value: 76.1929254
+        unit: mm**2
+        rel_tol: 1.0e-06
+      moment:
+        value: 2202.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.11690076
+        unit: '1'
+        rel_tol: 1.0e-06
+      half_angle:
+        value: 46.1475109
+        unit: deg
+        rel_tol: 1.0e-06
+      section_ratio:
+        value: 0.308679113
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_weight:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.932541824
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4603-up
+  title: Upward earthquake force counted
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50051-2013, 6.5.1
+  inputs:
+    seismic_moment: 1500 kN*m
+    wind_moment: 900 kN*m
+    weight: 1500 kN
+    upward_force: 300 kN
+    outer_diameter: 3.6 m
+    wall: 370 mm
+    height_above: 25 m
+    strength: 1.69 MPa
+    bar_strength: 300 MPa
+  expect:
+    no_warnings: true
+    results:
+      steel_area:
+        value: 543.071284
+        unit: mm**2
+        rel_tol: 1.0e-06
+      moment:
+        value: 2202.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.1096131
+        unit: '1'
+        rel_tol: 1.0e-06
+      half_angle:
+        value: 44.7902548
+        unit: deg
+        rel_tol: 1.0e-06
+      section_ratio:
+        value: 0.298540987
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_weight:
+        value: 1350.0
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.932541824
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4603-top
+  title: Slender top, weak mortar
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50051-2013, 6.5.1
+  inputs:
+    seismic_moment: 420 kN*m
+    wind_moment: 150 kN*m
+    weight: 330 kN
+    upward_force: 40 kN
+    outer_diameter: 2.8 m
+    wall: 240 mm
+    height_above: 12 m
+    strength: 1.3 MPa
+    mortar: M2.5
+    bar_strength: 300 MPa
+  expect:
+    no_warnings: true
+    results:
+      steel_area:
+        value: 590.208431
+        unit: mm**2
+        rel_tol: 1.0e-06
+      moment:
+        value: 588.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.06027217
+        unit: '1'
+        rel_tol: 1.0e-06
+      half_angle:
+        value: 33.7534036
+        unit: deg
+        rel_tol: 1.0e-06
+      section_ratio:
+        value: 0.217677952
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_weight:
+        value: 310.0
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.964566929
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4603-strong
+  title: Strong wall, large moment
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50051-2013, 6.5.1
+  inputs:
+    seismic_moment: 2400 kN*m
+    wind_moment: 900 kN*m
+    weight: 1800 kN
+    outer_diameter: 4.0 m
+    wall: 490 mm
+    height_above: 30 m
+    strength: 1.89 MPa
+    bar_strength: 300 MPa
+  expect:
+    no_warnings: true
+    results:
+      steel_area:
+        value: 913.803242
+        unit: mm**2
+        rel_tol: 1.0e-06
+      moment:
+        value: 3372.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.07951287
+        unit: '1'
+        rel_tol: 1.0e-06
+      half_angle:
+        value: 38.5224325
+        unit: deg
+        rel_tol: 1.0e-06
+      section_ratio:
+        value: 0.252230902
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_weight:
+        value: 1800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.922190202
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4603-heavy
+  title: The weight keeps the joints closed
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB 50051-2013, 6.5.1
+  inputs:
+    seismic_moment: 300 kN*m
+    wind_moment: 200 kN*m
+    weight: 2500 kN
+    outer_diameter: 3.6 m
+    wall: 370 mm
+    height_above: 25 m
+    strength: 1.69 MPa
+    bar_strength: 300 MPa
+  expect:
+    warnings:
+    - least_steel
+    results:
+      steel_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-06
+      moment:
+        value: 446.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.00941969
+        unit: '1'
+        rel_tol: 1.0e-06
+      half_angle:
+        value: 13.5765821
+        unit: deg
+        rel_tol: 1.0e-06
+      section_ratio:
+        value: 0.0808172818
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_weight:
+        value: 2500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.932541824
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4603-weak
+  title: Brickwork too weak for the moment
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of GB 50051-2013, 6.5.1
+  inputs:
+    seismic_moment: 6000 kN*m
+    wind_moment: 900 kN*m
+    weight: 1500 kN
+    outer_diameter: 3.6 m
+    wall: 240 mm
+    height_above: 25 m
+    strength: 1.5 MPa
+    bar_strength: 300 MPa
+  expect_error: out_of_scope

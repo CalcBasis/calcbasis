@@ -716,3 +716,43 @@ def test_slice_factor_meets_the_values_of_its_table():
     for shear, factor in ((0.15, 0.35), (0.20, 0.75), (0.25, 0.86), (0.30, 1.0)):
         rows = [{"force": f"{shear * 1000 / 0.95} N", "area": "1000 mm**2"}] * 5
         assert _run("J-4509", method="slice", slices=rows)["weak_factor"] == pytest.approx(factor)
+
+
+def test_after_fire_strengths_start_from_the_design_tables():
+    # GB 50003-2011, Table 3.2.1-1: design strength of fired bricks before a fire
+    for brick, mortar, value in ((10, 5, 1.50), (10, 7.5, 1.69), (15, 7.5, 2.07), (20, 10, 2.67), (30, 15, 3.94)):
+        given = dict(brick_strength=f"{brick} MPa", mortar_strength=f"{mortar} MPa", brick_share=1, mortar_share=1)
+        assert _run("J-4305", **given)["strength"] == pytest.approx(value, abs=0.011)
+
+
+def test_chimney_bars_grow_with_the_moment_and_shrink_with_the_weight():
+    base = dict(outer_diameter="3.6 m", wall="370 mm", height_above="25 m", strength="1.69 MPa", bar_strength="300 MPa")
+
+    def steel(moment, weight):
+        return _run("J-4603", seismic_moment=f"{moment} kN*m", wind_moment="900 kN*m", weight=f"{weight} kN", **base)[
+            "steel_area"
+        ]
+
+    by_moment = [steel(m, 1500) for m in range(1600, 2600, 100)]
+    assert all(b > a for a, b in zip(by_moment, by_moment[1:], strict=False))
+    by_weight = [steel(1500, w) for w in range(400, 1500, 100)]
+    assert all(b < a for a, b in zip(by_weight, by_weight[1:], strict=False))
+
+
+def test_dome_ring_force_passes_zero_at_the_neutral_angle():
+    dome = dict(radius="8 m", thickness="370 mm", weight="7 kPa", snow="0.6 kPa", foot_angle="80 deg")
+    turn = _run("J-3705", angle="40 deg", **dome)["neutral_angle"]
+    assert _run("J-3705", angle=f"{turn} deg", **dome)["hoop_force"] == pytest.approx(0.0, abs=1e-6)
+
+
+def test_dam_stress_does_not_jump_where_the_joint_begins_to_open():
+    dam = dict(top_width="1 m", base_width="3.2 m", height="6 m", density="24 kN/m**3")
+    toes = [_run("J-3706", water_depth=f"{4.5 + 0.02 * k} m", **dam)["toe_stress"] for k in range(40)]
+    steps = [b - a for a, b in zip(toes, toes[1:], strict=False)]
+    assert all(0.0 < s < 0.02 for s in steps)
+
+
+def test_mortar_two_grades_short_leaves_no_years():
+    wall = dict(environment="II-D", unit_grade=20, age="20 yr", damage="none")
+    years = [_run("J-4505", mortar_grade=m, **wall)["remaining_life"] for m in (10, 7.5, 5)]
+    assert years == [40.0, 40.0, 0.0]

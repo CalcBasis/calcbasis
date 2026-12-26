@@ -1,0 +1,15 @@
+---
+/** Pole with a stay. Slots: F (level force), T (pull in the stay), N (load on the pole), hs (height), a (distance), b (angle), Dt (top). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 256" role="img" aria-label="A pole in the ground is pulled to the left at its top; a wire runs from the pole down to an anchor on the right.">
+  <Defs />
+  <rect x="40" y="210" width="380" height="40" fill="#d9cdb4" stroke="none" /><path d="M40 210 H420" fill="none" stroke="#14232b" stroke-width="2" /><path d="M142 20 H156 L165 244 H133 Z" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M156 46 L352 212" stroke="#5c686e" stroke-width="3" /><rect x="344" y="212" width="22" height="24" fill="#e4e9eb" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="136" y1="46" x2="76" y2="46" marker-end="url(#ah)" /><line x1="200" y1="83" x2="242" y2="119" marker-end="url(#ah)" /><line x1="149" y1="92" x2="149" y2="140" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="112" y1="46" x2="112" y2="210" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="150" y1="232" x2="354" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M106 46 H136" stroke-width="1" /><path d="M300 210 A52 52 0 0 1 315 180" fill="none" /></g>
+  <g class="sym"><Sym s={l.F} x={90} y={36} anchor="middle" /><Sym s={l.T} x={232} y={98} /><Sym s={l.N} x={168} y={124} /><Sym s={l.hs} x={104} y={150} anchor="end" /><Sym s={l.a} x={250} y={226} anchor="middle" /><Sym s={l.b} x={292} y={196} anchor="end" /><Sym s={l.Dt} x={166} y={22} /></g>
+  <g class="note"></g>
+</svg>
