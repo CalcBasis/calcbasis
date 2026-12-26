@@ -1,0 +1,120 @@
+calculation: mechanical/U-6110
+cases:
+- id: U-6110-V1
+  title: 500 kg of coke with 6 % hydrogen, 1 % oxygen
+  kind: hand_calculation
+  source: C + O2, H2 + ½ O2; heats of formation of the gases 393.52 and 241.83 kJ/mol.
+  inputs:
+    catalyst_mass: 10000 kg
+    coke_share: 0.05
+    hydrogen_share: 0.06
+    oxygen_share: 0.01
+    gas_temperature: 400 degC
+    gas_flow: 20000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      coke_mass:
+        value: 500.0
+        unit: kg
+        rel_tol: 1.0e-06
+      oxygen_needed:
+        value: 46.5726933
+        unit: kmol
+        rel_tol: 1.0e-06
+      gas_needed:
+        value: 104387.893
+        unit: m**3
+        rel_tol: 1.0e-06
+      time:
+        value: 5.21939464
+        unit: h
+        rel_tol: 1.0e-06
+      heat:
+        value: 18998.0294
+        unit: MJ
+        rel_tol: 0.001
+      heat_per_coke:
+        value: 37.9960589
+        unit: MJ/kg
+        rel_tol: 0.001
+- id: U-6110-V2
+  title: 30 % of the carbon to CO, half of the oxygen used
+  kind: hand_calculation
+  source: Oxygen 0.85·n_C + n_H2/2; heat with 110.53 kJ/mol for CO.
+  inputs:
+    catalyst_mass: 10000 kg
+    coke_share: 0.05
+    hydrogen_share: 0.06
+    oxygen_share: 0.01
+    gas_temperature: 400 degC
+    monoxide_share: 0.3
+    oxygen_use: 0.5
+  expect:
+    no_warnings: true
+    results:
+      oxygen_needed:
+        value: 40.7029271
+        unit: kmol
+        rel_tol: 1.0e-06
+      gas_needed:
+        value: 182462.834
+        unit: m**3
+        rel_tol: 1.0e-06
+      heat:
+        value: 15675.8005
+        unit: MJ
+        rel_tol: 0.001
+- id: U-6110-V3
+  title: Oxygen allowed for 550 °C
+  kind: cross_check
+  source: Heat balance solved with scipy, enthalpies from the NASA functions.
+  inputs:
+    catalyst_mass: 10000 kg
+    coke_share: 0.05
+    hydrogen_share: 0.06
+    oxygen_share: 0.01
+    gas_temperature: 400 degC
+    allowed_temperature: 550 degC
+  expect:
+    no_warnings: true
+    results:
+      gas_outlet:
+        value: 528.514476
+        unit: degC
+        rel_tol: 1.0e-05
+      oxygen_allowed:
+        value: 0.0117146335
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: U-6110-B1
+  title: 'Air: far too hot'
+  kind: boundary
+  source: The gas would go above 550 °C by far.
+  inputs:
+    catalyst_mass: 10000 kg
+    coke_share: 0.05
+    hydrogen_share: 0.06
+    oxygen_share: 0.05
+    gas_temperature: 400 degC
+    allowed_temperature: 550 degC
+  expect:
+    warnings:
+    - too_hot
+    results:
+      gas_outlet:
+        value: 995.210209
+        unit: degC
+        rel_tol: 1.0e-05
+- id: U-6110-R1
+  title: Allowed temperature below the gas
+  kind: reject
+  source: No oxygen would be allowed.
+  inputs:
+    catalyst_mass: 10000 kg
+    coke_share: 0.05
+    hydrogen_share: 0.06
+    oxygen_share: 0.01
+    gas_temperature: 400 degC
+    allowed_temperature: 390 degC
+  expect_error: out_of_scope

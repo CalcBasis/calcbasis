@@ -1,0 +1,13 @@
+---
+/** Conversion against temperature for three insulated beds with cooling in between: a staircase below the equilibrium curve. Slots: t0, tz, X1, X2, X3, X, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="Each bed heats the gas up to the equilibrium curve, and each cooler makes room for the next bed.">
+  <Defs />
+
+  <path d="M80 26 V210 H440" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M80.0 41.2 L85.8 41.4 L91.7 41.6 L97.5 41.9 L103.3 42.2 L109.2 42.5 L115.0 42.9 L120.8 43.4 L126.7 43.9 L132.5 44.5 L138.3 45.2 L144.2 46.0 L150.0 47.0 L155.8 48.1 L161.7 49.3 L167.5 50.7 L173.3 52.3 L179.2 54.1 L185.0 56.2 L190.8 58.5 L196.7 61.2 L202.5 64.1 L208.3 67.4 L214.2 71.0 L220.0 75.0 L225.8 79.4 L231.7 84.1 L237.5 89.1 L243.3 94.5 L249.2 100.2 L255.0 106.2 L260.8 112.3 L266.7 118.6 L272.5 125.0 L278.3 131.4 L284.2 137.7 L290.0 143.8 L295.8 149.8 L301.7 155.5 L307.5 160.9 L313.3 165.9 L319.2 170.6 L325.0 175.0 L330.8 179.0 L336.7 182.6 L342.5 185.9 L348.3 188.8 L354.2 191.5 L360.0 193.8 L365.8 195.9 L371.7 197.7 L377.5 199.3 L383.3 200.7 L389.2 201.9 L395.0 203.0 L400.8 204.0 L406.7 204.8 L412.5 205.5 L418.3 206.1 L424.2 206.6 L430.0 207.1" stroke="#2f6f8f" stroke-width="2.5" fill="none" /><path d="M115.0 210 L248.7 105.3" stroke="#b93a0a" stroke-width="2.5" fill="none" /><path d="M157.0 105.3 L201.1 70.7" stroke="#b93a0a" stroke-width="2.5" fill="none" /><path d="M157.0 70.7 L171.2 59.6" stroke="#b93a0a" stroke-width="2.5" fill="none" /><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="248.7" y1="105.3" x2="157.0" y2="105.3" marker-end="url(#ah)" /><line x1="201.1" y1="70.7" x2="157.0" y2="70.7" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="157.0" y1="105.3" x2="157.0" y2="210" stroke-dasharray="4 4" /></g>
+  <g class="sym"><Sym s={l.t0} x={115.0} y={230} anchor="middle" /><Sym s={l.tz} x={161.0} y={230} anchor="middle" /><Sym s={l.X1} x={258.7} y={111.3} /><Sym s={l.X2} x={211.1} y={70.7} /><Sym s={l.X} x={72} y={46} anchor="end" /></g><g class="note"><text x="88" y="24" text-anchor="start">conversion</text><text x="380" y="170" text-anchor="start">equilibrium</text><text x="440" y="248" text-anchor="end">temperature</text></g>
+</svg>

@@ -1,0 +1,174 @@
+calculation: mechanical/U-5003
+cases:
+- id: U-5003-V1
+  title: Tank at 80 °C with 90 % conversion
+  kind: cross_check
+  source: Heat balance by hand; slope of the conversion by numerical differentiation.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 20 degC
+    coolant_temperature: 30 degC
+    heat_transfer: 500 W/(m**2*K)
+    conversion: 0.9
+    temperature: 80 degC
+  expect:
+    no_warnings: true
+    results:
+      space_time:
+        value: 28.5845365
+        unit: min
+        rel_tol: 1.0e-06
+      volume:
+        value: 4.76408942
+        unit: m**3
+        rel_tol: 1.0e-06
+      area_result:
+        value: 10.3333333
+        unit: m**2
+        rel_tol: 1.0e-06
+      heat_released:
+        value: 675.0
+        unit: kW
+        rel_tol: 1.0e-06
+      heat_feed:
+        value: 416.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      heat_removal:
+        value: 258.333333
+        unit: kW
+        rel_tol: 1.0e-06
+      cooling_ratio:
+        value: 0.744
+        unit: '1'
+        rel_tol: 1.0e-06
+      slope_ratio:
+        value: 2.06723704
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: U-5003-V2
+  title: Temperature that 8 m² allow
+  kind: hand_calculation
+  source: 'κ = 0.576: T = (T_0 + 97.2 + κ·T_c)/(1 + κ).'
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 20 degC
+    coolant_temperature: 30 degC
+    heat_transfer: 500 W/(m**2*K)
+    conversion: 0.9
+    area: 8 m**2
+  expect:
+    no_warnings: true
+    results:
+      temperature_result:
+        value: 85.3299492
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_ratio:
+        value: 0.576
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume:
+        value: 3.02036214
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: U-5003-P1
+  title: Half conversion is unstable
+  kind: cross_check
+  source: Slope of the conversion by numerical differentiation.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 20 degC
+    coolant_temperature: 30 degC
+    heat_transfer: 500 W/(m**2*K)
+    conversion: 0.5
+    temperature: 70 degC
+  expect:
+    warnings:
+    - unstable
+    results:
+      area_result:
+        value: 1.38888889
+        unit: m**2
+        rel_tol: 1.0e-06
+      slope_ratio:
+        value: 0.443188654
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: U-5003-B1
+  title: No area
+  kind: boundary
+  source: Adiabatic tank.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 20 degC
+    coolant_temperature: 30 degC
+    heat_transfer: 500 W/(m**2*K)
+    conversion: 0.9
+    area: 0 m**2
+  expect:
+    results:
+      temperature_result:
+        value: 117.2
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_removal:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      cooling_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-5003-R1
+  title: Tank would need heat
+  kind: reject
+  source: 97.2 K of rise do not warm the feed to 130 °C, and the coolant is cold.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 20 degC
+    coolant_temperature: 30 degC
+    heat_transfer: 500 W/(m**2*K)
+    conversion: 0.9
+    temperature: 130 degC
+  expect_error: out_of_scope

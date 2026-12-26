@@ -1,0 +1,112 @@
+calculation: mechanical/U-6002
+cases:
+- id: U-6002-V1
+  title: Hydrazine in helium from 298 K to 750 K
+  kind: published
+  source: 'Elements of Chemical Reaction Engineering, example 11-3: 0.69e-4 m²/s at 298 K becomes 3.47e-4 m²/s at 750 K.'
+  inputs:
+    known_diffusivity: 0.69 cm**2/s
+    known_temperature: 24.85 degC
+    temperature: 476.85 degC
+  expect:
+    no_warnings: true
+    results:
+      diffusivity:
+        value: 3.47
+        unit: cm**2/s
+        rel_tol: 0.004
+      factor:
+        value: 5.02896657
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6002-V2
+  title: Gas at 10 bar
+  kind: hand_calculation
+  source: (1.01325/10)·(473.15/273.15)^1.75.
+  inputs:
+    known_diffusivity: 0.2 cm**2/s
+    known_temperature: 0 degC
+    temperature: 200 degC
+    pressure: 10 bar
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.265010134
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6002-V3
+  title: Liquid with falling viscosity
+  kind: hand_calculation
+  source: (1.0/0.5)·(328.15/293.15).
+  inputs:
+    kind: liquid
+    known_diffusivity: 0.00001 cm**2/s
+    known_temperature: 20 degC
+    temperature: 55 degC
+    known_viscosity: 1 mPa*s
+    viscosity: 0.5 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      diffusivity:
+        value: 2.2387856e-05
+        unit: cm**2/s
+        rel_tol: 1.0e-06
+- id: U-6002-V4
+  title: Knudsen diffusion
+  kind: hand_calculation
+  source: Root of 4.
+  inputs:
+    kind: knudsen
+    known_diffusivity: 0.01 cm**2/s
+    known_temperature: 26.85 degC
+    temperature: 926.85 degC
+  expect:
+    no_warnings: true
+    results:
+      diffusivity:
+        value: 0.02
+        unit: cm**2/s
+        rel_tol: 1.0e-06
+- id: U-6002-B1
+  title: Same conditions
+  kind: boundary
+  source: Factor 1.
+  inputs:
+    known_diffusivity: 0.2 cm**2/s
+    known_temperature: 20 degC
+    temperature: 20 degC
+  expect:
+    results:
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6002-B2
+  title: Pressure of 100 bar
+  kind: boundary
+  source: 'Warned: the relation is for moderate pressure.'
+  inputs:
+    known_diffusivity: 0.2 cm**2/s
+    known_temperature: 20 degC
+    temperature: 20 degC
+    pressure: 100 bar
+  expect:
+    warnings:
+    - high_pressure
+    results:
+      factor:
+        value: 0.0101325
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6002-R1
+  title: Liquid without viscosity
+  kind: reject
+  source: Both are needed.
+  inputs:
+    kind: liquid
+    known_diffusivity: 0.00001 cm**2/s
+    known_temperature: 20 degC
+    temperature: 55 degC
+  expect_error: missing_input

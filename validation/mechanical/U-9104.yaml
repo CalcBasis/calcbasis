@@ -1,0 +1,108 @@
+calculation: mechanical/U-9104
+cases:
+- id: U-9104-V1
+  title: Plug flow cell, 1 h
+  kind: cross_check
+  source: Balance of the tank integrated with scipy.
+  inputs:
+    concentration: 20 mol/m**3
+    mass_transfer: 2e-5 m/s
+    electrode_area: 10 m**2
+    flow: 1.8 m**3/h
+    volume: 0.5 m**3
+    time: 1 h
+    electrons: 2
+  expect:
+    no_warnings: true
+    results:
+      conversion_pass:
+        value: 0.329679954
+        unit: '1'
+        rel_tol: 1.0e-06
+      concentration_end:
+        value: 6.10363466
+        unit: mol/m**3
+        rel_tol: 1.0e-06
+      conversion_result:
+        value: 0.694818267
+        unit: '1'
+        rel_tol: 1.0e-06
+      passes:
+        value: 3.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 1.21329791
+        unit: '1'
+        rel_tol: 1.0e-06
+      current_start:
+        value: 636.185597
+        unit: A
+        rel_tol: 1.0e-06
+      current_end:
+        value: 194.152223
+        unit: A
+        rel_tol: 1.0e-06
+      charge:
+        value: 372.443174
+        unit: A*h
+        rel_tol: 1.0e-06
+- id: U-9104-V2
+  title: Mixed cell, time for 99 %
+  kind: hand_calculation
+  source: X_p = 0.4/1.4; θ = ln 100·0.5/(1.8·X_p).
+  inputs:
+    concentration: 20 mol/m**3
+    mass_transfer: 2e-5 m/s
+    electrode_area: 10 m**2
+    flow: 1.8 m**3/h
+    volume: 0.5 m**3
+    cell: stirred
+    conversion: 0.99
+  expect:
+    no_warnings: true
+    results:
+      conversion_pass:
+        value: 0.285714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_result:
+        value: 4.47724879
+        unit: h
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9104-B1
+  title: Very high flow
+  kind: boundary
+  source: The tank works like a batch reactor.
+  inputs:
+    concentration: 20 mol/m**3
+    mass_transfer: 2e-5 m/s
+    electrode_area: 10 m**2
+    flow: 1e6 m**3/h
+    volume: 0.5 m**3
+    conversion: 0.5
+  expect:
+    results:
+      time_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_result:
+        value: 0.481352209
+        unit: h
+        rel_tol: 1.0e-06
+- id: U-9104-R1
+  title: Nothing asked
+  kind: reject
+  source: Time or conversion is needed.
+  inputs:
+    concentration: 20 mol/m**3
+    mass_transfer: 2e-5 m/s
+    electrode_area: 10 m**2
+    flow: 1.8 m**3/h
+    volume: 0.5 m**3
+  expect_error: missing_input

@@ -1,0 +1,138 @@
+calculation: mechanical/U-3303
+cases:
+- id: U-3303-V1
+  title: Autocatalytic, best recycle
+  kind: cross_check
+  source: Space time minimized over the ratio with scipy.
+  inputs:
+    kinetics: autocatalytic
+    order: 1
+    rate_constant_second: 0.1 L/(mol*min)
+    concentration: 1 mol/L
+    conversion: 0.9
+    flow: 6 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      best_ratio:
+        value: 0.429944997
+        unit: '1'
+        rel_tol: 0.0001
+      space_best:
+        value: 45.5977856
+        unit: min
+        rel_tol: 1.0e-06
+      space_time:
+        value: 45.5977856
+        unit: min
+        rel_tol: 1.0e-06
+      inlet_conversion:
+        value: 0.270605162
+        unit: '1'
+        rel_tol: 0.0001
+      space_stirred:
+        value: 100.0
+        unit: min
+        rel_tol: 1.0e-06
+      volume:
+        value: 4.55977856
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: U-3303-V2
+  title: Autocatalytic, ratio 2, 5 % product in the feed
+  kind: cross_check
+  source: Integral with scipy.
+  inputs:
+    kinetics: autocatalytic
+    order: 1
+    rate_constant_second: 0.1 L/(mol*min)
+    concentration: 1 mol/L
+    conversion: 0.9
+    recycle_ratio: 2
+    product_ratio: 0.05
+  expect:
+    no_warnings: true
+    results:
+      space_time:
+        value: 50.4509709
+        unit: min
+        rel_tol: 1.0e-06
+      space_plug:
+        value: 49.9716578
+        unit: min
+        rel_tol: 1.0e-06
+      best_ratio:
+        value: 0.343309065
+        unit: '1'
+        rel_tol: 0.0001
+- id: U-3303-V3
+  title: Second order, ratio 1
+  kind: hand_calculation
+  source: 2·[1/(1 − 0.8) − 1/(1 − 0.4)]/0.1.
+  inputs:
+    order: 2
+    rate_constant_second: 0.1 L/(mol*min)
+    concentration: 1 mol/L
+    conversion: 0.8
+    recycle_ratio: 1
+  expect:
+    no_warnings: true
+    results:
+      space_time:
+        value: 66.6666667
+        unit: min
+        rel_tol: 1.0e-06
+      space_plug:
+        value: 40.0
+        unit: min
+        rel_tol: 1.0e-06
+      space_stirred:
+        value: 200.0
+        unit: min
+        rel_tol: 1.0e-06
+      inlet_conversion:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3303-B1
+  title: No recycle
+  kind: boundary
+  source: Plug flow.
+  inputs:
+    order: 1
+    rate_constant: 0.1 1/min
+    concentration: 1 mol/L
+    conversion: 0.9
+  expect:
+    results:
+      space_time:
+        value: 23.0258509
+        unit: min
+        rel_tol: 1.0e-06
+      ratio_used:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-3303-R1
+  title: Autocatalytic without product and recycle
+  kind: reject
+  source: The reaction never starts.
+  inputs:
+    kinetics: autocatalytic
+    order: 1
+    rate_constant_second: 0.1 L/(mol*min)
+    concentration: 1 mol/L
+    conversion: 0.9
+    recycle_ratio: 0
+  expect_error: out_of_scope
+- id: U-3303-R2
+  title: Autocatalytic with a first order constant
+  kind: reject
+  source: The constant must be of second order.
+  inputs:
+    kinetics: autocatalytic
+    order: 1
+    concentration: 1 mol/L
+    conversion: 0.9
+    rate_constant: 0.1 1/min
+  expect_error: missing_input

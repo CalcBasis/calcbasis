@@ -1,0 +1,172 @@
+calculation: mechanical/U-1105
+cases:
+- id: U-1105-V1
+  title: First bed of a sulphur dioxide converter
+  kind: cross_check
+  source: Heat capacity integrated numerically from 298.15 K, started from the enthalpy of formation and the entropy of
+    table B1. Root of the enthalpy balance.
+  inputs:
+    species_1: SO2
+    coefficient_1: -2
+    feed_1: 10 kmol/h
+    species_2: O2
+    coefficient_2: -1
+    feed_2: 11 kmol/h
+    species_3: SO3
+    coefficient_3: 2
+    species_4: N2
+    coefficient_4: 0
+    feed_4: 79 kmol/h
+    conversion: 0.65
+    inlet_temperature: 420 degC
+  expect:
+    no_warnings: true
+    results:
+      outlet_temperature:
+        value: 609.582771
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 189.582771
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      heat_released:
+        value: 178.540343
+        unit: kW
+        rel_tol: 1.0e-06
+      reaction_heat:
+        value: -98.8838825
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      flow_out:
+        value: 96.75
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: U-1105-V2
+  title: Methanation with 300 kW cooling, above 1000 K data
+  kind: cross_check
+  source: Heat capacity integrated numerically from 298.15 K, started from the enthalpy of formation and the entropy of
+    table B1.
+  inputs:
+    species_1: CO
+    coefficient_1: -1
+    feed_1: 20 kmol/h
+    species_2: H2
+    coefficient_2: -3
+    feed_2: 110 kmol/h
+    species_3: CH4
+    coefficient_3: 1
+    feed_3: 5 kmol/h
+    species_4: H2O
+    coefficient_4: 1
+    conversion: 0.8
+    inlet_temperature: 300 degC
+    heat_removed: 300 kW
+  expect:
+    no_warnings: true
+    results:
+      outlet_temperature:
+        value: 893.630943
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_released:
+        value: 963.382785
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-1105-V3
+  title: Reforming cools the gas
+  kind: cross_check
+  source: Heat capacity integrated numerically from 298.15 K, started from the enthalpy of formation and the entropy of
+    table B1.
+  inputs:
+    species_1: CH4
+    coefficient_1: -1
+    feed_1: 10 kmol/h
+    species_2: H2O
+    coefficient_2: -1
+    feed_2: 40 kmol/h
+    species_3: CO
+    coefficient_3: 1
+    species_4: H2
+    coefficient_4: 3
+    conversion: 0.2
+    inlet_temperature: 800 degC
+  expect:
+    no_warnings: true
+    results:
+      outlet_temperature:
+        value: 611.063126
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: -188.936874
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      conversion_max:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1105-B1
+  title: No conversion
+  kind: boundary
+  source: The gas leaves as it came.
+  inputs:
+    species_1: SO2
+    coefficient_1: -2
+    feed_1: 10 kmol/h
+    species_2: O2
+    coefficient_2: -1
+    feed_2: 11 kmol/h
+    species_3: SO3
+    coefficient_3: 2
+    species_4: N2
+    coefficient_4: 0
+    feed_4: 79 kmol/h
+    conversion: 0
+    inlet_temperature: 420 degC
+  expect:
+    results:
+      temperature_rise:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      heat_released:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      flow_out:
+        value: 100.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: U-1105-R1
+  title: Oxygen runs out
+  kind: reject
+  source: '10 SO2 need 5 O2, only 3 there: 60 %.'
+  inputs:
+    species_1: SO2
+    coefficient_1: -2
+    feed_1: 10 kmol/h
+    species_2: O2
+    coefficient_2: -1
+    feed_2: 3 kmol/h
+    species_3: SO3
+    coefficient_3: 2
+    conversion: 0.8
+    inlet_temperature: 420 degC
+  expect_error: invalid_value
+- id: U-1105-R2
+  title: Equation not balanced
+  kind: reject
+  source: Oxygen atoms do not add up.
+  inputs:
+    species_1: SO2
+    coefficient_1: -1
+    feed_1: 10 kmol/h
+    species_2: O2
+    coefficient_2: -1
+    feed_2: 30 kmol/h
+    species_3: SO3
+    coefficient_3: 1
+    conversion: 0.5
+    inlet_temperature: 420 degC
+  expect_error: invalid_value

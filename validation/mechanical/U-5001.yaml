@@ -1,0 +1,125 @@
+calculation: mechanical/U-5001
+cases:
+- id: U-5001-V1
+  title: Batch at its highest rate
+  kind: hand_calculation
+  source: 0.02·5000·100 kJ/min = 10 000 kJ/min = 166.67 kW; area over 60 K, coolant for 12 m².
+  inputs:
+    reaction_enthalpy: -100 kJ/mol
+    rate: 0.02 mol/(L*min)
+    volume: 5 m**3
+    temperature: 80 degC
+    heat_transfer: 400 W/(m**2*K)
+    area: 12 m**2
+    coolant_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_released:
+        value: 166.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      heat_removal:
+        value: 166.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      specific_release:
+        value: 33.3333333
+        unit: W/L
+        rel_tol: 1.0e-06
+      area_needed:
+        value: 6.94444444
+        unit: m**2
+        rel_tol: 1.0e-06
+      coolant_needed:
+        value: 45.2777778
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-5001-V2
+  title: Continuous tank with cold feed, stirrer and losses
+  kind: hand_calculation
+  source: 10 kmol/h·80/3.6 = 222.22; feed 5000·2·60/3600 = 166.67; + 5 − 3.
+  inputs:
+    reaction_enthalpy: -80 kJ/mol
+    reacted: 10 kmol/h
+    temperature: 80 degC
+    feed_mass_flow: 5000 kg/h
+    feed_specific_heat: 2 kJ/(kg*K)
+    feed_temperature: 20 degC
+    stirrer_power: 5 kW
+    heat_loss: 3 kW
+  expect:
+    no_warnings: true
+    results:
+      heat_released:
+        value: 222.222222
+        unit: kW
+        rel_tol: 1.0e-06
+      heat_feed:
+        value: 166.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      heat_removal:
+        value: 57.5555556
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-5001-V3
+  title: Reaction that needs heating
+  kind: hand_calculation
+  source: '−50 kW: steam at 130 °C on 0.5 kW/(m²·K).'
+  inputs:
+    reaction_enthalpy: 60 kJ/mol
+    reacted: 3 kmol/h
+    temperature: 90 degC
+    heat_transfer: 500 W/(m**2*K)
+    coolant_temperature: 130 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_removal:
+        value: -50.0
+        unit: kW
+        rel_tol: 1.0e-06
+      area_needed:
+        value: 2.5
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: U-5001-B1
+  title: Reaction without heat
+  kind: boundary
+  source: Only the stirrer.
+  inputs:
+    reaction_enthalpy: 0 kJ/mol
+    reacted: 3 kmol/h
+    temperature: 90 degC
+    stirrer_power: 4 kW
+  expect:
+    results:
+      heat_released:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      heat_removal:
+        value: 4.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-5001-R1
+  title: Coolant warmer than the reactor
+  kind: reject
+  source: It cannot cool.
+  inputs:
+    reaction_enthalpy: -60 kJ/mol
+    reacted: 3 kmol/h
+    temperature: 90 degC
+    heat_transfer: 500 W/(m**2*K)
+    coolant_temperature: 100 degC
+  expect_error: out_of_scope
+- id: U-5001-R2
+  title: Rate without volume
+  kind: reject
+  source: The heat flow is not known.
+  inputs:
+    reaction_enthalpy: -60 kJ/mol
+    rate: 0.02 mol/(L*min)
+    temperature: 90 degC
+  expect_error: missing_input

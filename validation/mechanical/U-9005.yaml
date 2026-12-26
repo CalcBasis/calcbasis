@@ -1,0 +1,123 @@
+calculation: mechanical/U-9005
+cases:
+- id: U-9005-V1
+  title: Nine of ten chains join
+  kind: hand_calculation
+  source: ν = R_p/R_i; a pair that joins gives one chain, so 0.55 chains per chain started.
+  inputs:
+    monomer: 8.7 mol/L
+    initiator: 0.02 mol/L
+    decomposition_constant: 1e-5 1/s
+    efficiency: 0.6
+    propagation_constant: 350 L/(mol*s)
+    termination_constant: 3e7 L/(mol*s)
+    combination_share: 0.9
+    molar_mass: 104.15 g/mol
+  expect:
+    no_warnings: true
+    results:
+      kinetic_length:
+        value: 802.427956
+        unit: '1'
+        rel_tol: 1.0e-06
+      degree:
+        value: 1458.95992
+        unit: '1'
+        rel_tol: 1.0e-06
+      degree_without_transfer:
+        value: 1458.95992
+        unit: '1'
+        rel_tol: 1.0e-06
+      number_mass:
+        value: 151950.676
+        unit: g/mol
+        rel_tol: 1.0e-06
+      transfer_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      chain_life:
+        value: 0.263523138
+        unit: s
+        rel_tol: 1.0e-06
+- id: U-9005-V2
+  title: Transfer to monomer, initiator and agent
+  kind: hand_calculation
+  source: Chains made per second by termination and the three transfers, set against the monomer used.
+  inputs:
+    monomer: 8.7 mol/L
+    initiator: 0.02 mol/L
+    decomposition_constant: 1e-5 1/s
+    efficiency: 0.6
+    propagation_constant: 350 L/(mol*s)
+    termination_constant: 3e7 L/(mol*s)
+    combination_share: 0.9
+    transfer_monomer: 6.0e-05
+    transfer_initiator: 0.05
+    transfer_agent: 15
+    agent: 0.001 mol/L
+    wanted_degree: 300
+  expect:
+    no_warnings: true
+    results:
+      degree:
+        value: 386.921998
+        unit: '1'
+        rel_tol: 1.0e-06
+      transfer_share:
+        value: 0.734796006
+        unit: '1'
+        rel_tol: 1.0e-06
+      agent_needed:
+        value: 0.00143432319
+        unit: mol/L
+        rel_tol: 1.0e-06
+- id: U-9005-B1
+  title: Only disproportionation, very short chains
+  kind: boundary
+  source: ν is small with a lot of initiator.
+  inputs:
+    monomer: 8.7 mol/L
+    initiator: 5 mol/L
+    decomposition_constant: 1e-3 1/s
+    efficiency: 0.6
+    propagation_constant: 350 L/(mol*s)
+    termination_constant: 3e7 L/(mol*s)
+    combination_share: 0
+  expect:
+    warnings:
+    - short_chains
+    results:
+      degree:
+        value: 5.075
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9005-R1
+  title: Wanted chains too long
+  kind: reject
+  source: 10,000 units are above the length without an agent.
+  inputs:
+    monomer: 8.7 mol/L
+    initiator: 0.02 mol/L
+    decomposition_constant: 1e-5 1/s
+    efficiency: 0.6
+    propagation_constant: 350 L/(mol*s)
+    termination_constant: 3e7 L/(mol*s)
+    combination_share: 0.9
+    transfer_agent: 15
+    wanted_degree: 10000
+  expect_error: out_of_scope
+- id: U-9005-R2
+  title: No transfer constant
+  kind: reject
+  source: The need depends on it.
+  inputs:
+    monomer: 8.7 mol/L
+    initiator: 0.02 mol/L
+    decomposition_constant: 1e-5 1/s
+    efficiency: 0.6
+    propagation_constant: 350 L/(mol*s)
+    termination_constant: 3e7 L/(mol*s)
+    combination_share: 0.9
+    wanted_degree: 100
+  expect_error: missing_input

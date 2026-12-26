@@ -1,0 +1,153 @@
+calculation: mechanical/U-9201
+cases:
+- id: U-9201-V1
+  title: Design example 1 of the cost manual
+  kind: published
+  source: 'EPA cost manual, 7th edition, Selective Catalytic Reduction, design example 1 (1200 MMBtu/h, 0.35 lb/MMBtu, sulphur
+    1 %, 650 °F, slip 2 ppm, outlet 0.05 lb/MMBtu): gas flow 555,766 acfm (556,766 in another line), catalyst 5,254 ft³.
+    The manual rounds its factors, so the volume agrees within 1 %.'
+  inputs: &id001
+    heat_input: 351.68528399999997 MW
+    nox_in: 150.47291524898895 mg/MJ
+    removal: 0.857
+    slip: 2
+    sulfur: 1
+    temperature: 343.3333333333333 degC
+  expect:
+    no_warnings: true
+    results:
+      volume:
+        value: 148.776712
+        unit: m**3
+        rel_tol: 0.01
+      gas_flow_used:
+        value: 944252.434
+        unit: m**3/h
+        rel_tol: 1.0e-05
+- id: U-9201-V2
+  title: The same example without rounding
+  kind: hand_calculation
+  source: All factors worked out with full figures.
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      volume:
+        value: 148.771083
+        unit: m**3
+        rel_tol: 1.0e-06
+      factor_removal:
+        value: 1.193606
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_slip:
+        value: 1.1701
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_nox:
+        value: 0.96468
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_sulfur:
+        value: 1.0091
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_temperature:
+        value: 1.146
+        unit: '1'
+        rel_tol: 1.0e-06
+      space_velocity:
+        value: 6347.01041
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: U-9201-V3
+  title: Two reactors with a given gas flow and activity
+  kind: hand_calculation
+  source: 'Volume from the activity: −q·ln(1 − 0.8/1.05)/(30·500).'
+  inputs:
+    heat_input: 293.07107 MW
+    nox_in: 200 mg/MJ
+    removal: 0.8
+    slip: 3
+    sulfur: 0.5
+    temperature: 370 degC
+    reactors: 2
+    gas_flow: 800000 m**3/h
+    activity: 30 m/h
+    specific_surface: 500 m**2/m**3
+  expect:
+    no_warnings: true
+    results:
+      volume:
+        value: 51.0420879
+        unit: m**3
+        rel_tol: 1.0e-06
+      gas_flow_used:
+        value: 800000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volume_theory:
+        value: 76.5378413
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: U-9201-B1
+  title: Smallest slip and no sulphur
+  kind: boundary
+  source: Slip 2 ppm and sulphur 0 are the ends of the ranges.
+  inputs:
+    heat_input: 351.68528399999997 MW
+    nox_in: 150.47291524898895 mg/MJ
+    removal: 0.5
+    slip: 2
+    sulfur: 0
+    temperature: 430 degC
+  expect:
+    results:
+      factor_sulfur:
+        value: 0.9636
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume:
+        value: 104.040475
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: U-9201-R1
+  title: Slip of 10 ppm
+  kind: reject
+  source: The factor covers 2 to 5 ppm.
+  inputs:
+    heat_input: 351.68528399999997 MW
+    nox_in: 150.47291524898895 mg/MJ
+    removal: 0.857
+    slip: 10
+    sulfur: 1
+    temperature: 343.3333333333333 degC
+  expect_error: out_of_scope
+- id: U-9201-R2
+  title: Activity without surface
+  kind: reject
+  source: The theoretical volume needs both.
+  inputs:
+    heat_input: 351.68528399999997 MW
+    nox_in: 150.47291524898895 mg/MJ
+    removal: 0.857
+    slip: 2
+    sulfur: 1
+    temperature: 343.3333333333333 degC
+    activity: 30 m/h
+  expect_error: missing_input
+- id: U-9201-R3
+  title: Too little reagent for the removal
+  kind: reject
+  source: 0.857 removed with 0.8 injected.
+  inputs:
+    heat_input: 351.68528399999997 MW
+    nox_in: 150.47291524898895 mg/MJ
+    removal: 0.857
+    slip: 2
+    sulfur: 1
+    temperature: 343.3333333333333 degC
+    activity: 30 m/h
+    specific_surface: 500 m**2/m**3
+    stoichiometric_ratio: 0.8
+  expect_error: out_of_scope

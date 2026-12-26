@@ -1,0 +1,113 @@
+calculation: mechanical/U-3004
+cases:
+- id: U-3004-V1
+  title: First order, 30 min idle, fixed cost worth 2 h
+  kind: hand_calculation
+  source: Root of e^(kt) − 1 = k·(t + t_i), found with scipy.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    concentration: 2 mol/L
+    idle_time: 30 min
+    batch_cost_time: 2 h
+    volume: 5 m**3
+  expect:
+    no_warnings: true
+    results:
+      time_output:
+        value: 26.947935
+        unit: min
+        rel_tol: 1.0e-06
+      conversion_output:
+        value: 0.740083993
+        unit: '1'
+        rel_tol: 1.0e-06
+      output_highest:
+        value: 0.0259916007
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      output_flow:
+        value: 7.7974802
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      time_cost:
+        value: 44.430846
+        unit: min
+        rel_tol: 1.0e-06
+      conversion_cost:
+        value: 0.89155827
+        unit: '1'
+        rel_tol: 1.0e-06
+      output_cost:
+        value: 0.0239566878
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+- id: U-3004-V2
+  title: Second order
+  kind: cross_check
+  source: Output maximized directly with scipy.
+  inputs:
+    order: 2
+    rate_constant_second: 0.02 L/(mol*min)
+    concentration: 2 mol/L
+    idle_time: 45 min
+  expect:
+    no_warnings: true
+    results:
+      conversion_output:
+        value: 0.572949017
+        unit: '1'
+        rel_tol: 1.0e-05
+      output_highest:
+        value: 0.0145898034
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+- id: U-3004-V3
+  title: Second order in closed form
+  kind: hand_calculation
+  source: 'X/(1 − X) = √(k·C·t_i) for the second order: √1.8.'
+  inputs:
+    order: 2
+    rate_constant_second: 0.02 L/(mol*min)
+    concentration: 2 mol/L
+    idle_time: 45 min
+  expect:
+    no_warnings: true
+    results:
+      time_output:
+        value: 33.5410197
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-3004-B1
+  title: Order 0 runs to the end
+  kind: boundary
+  source: 'The rate does not fall, so the batch runs until A is used up: 2/0.1 = 20 min.'
+  inputs:
+    order: 0
+    initial_rate: 0.1 mol/(L*min)
+    concentration: 2 mol/L
+    idle_time: 10 min
+  expect:
+    results:
+      time_output:
+        value: 20.0
+        unit: min
+        rel_tol: 1.0e-06
+      conversion_output:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      output_highest:
+        value: 0.0666666667
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+- id: U-3004-R1
+  title: No idle time
+  kind: reject
+  source: The best batch would be endlessly short.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    concentration: 2 mol/L
+    idle_time: 0 min
+  expect_error: out_of_scope

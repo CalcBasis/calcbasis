@@ -1,0 +1,13 @@
+---
+/** Laminar flow in a tube: fast in the middle, slow at the wall. Slots: q, Xc, X, tau. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 220" role="img" aria-label="The liquid in the middle leaves early and little converted.">
+  <Defs />
+
+  <rect x="50" y="50" width="350" height="110" fill="#cfe3ee" /><path d="M50 50 H400 M50 160 H400" stroke="#14232b" stroke-width="2" /><path d="M120 50 Q300 105 120 160" fill="none" stroke="#2f6f8f" stroke-width="2" /><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="120" y1="105" x2="206" y2="105" marker-end="url(#ah)" /><line x1="120" y1="83" x2="186" y2="83" marker-end="url(#ah)" /><line x1="120" y1="127" x2="186" y2="127" marker-end="url(#ah)" /><line x1="120" y1="64" x2="150" y2="64" marker-end="url(#ah)" /><line x1="120" y1="146" x2="150" y2="146" marker-end="url(#ah)" /></g><path d="M120 50 V160" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" fill="none" /><g stroke="#2f6f8f" stroke-width="2.5" fill="none"><line x1="10" y1="105" x2="46" y2="105" marker-end="url(#ah)" /><line x1="404" y1="105" x2="444" y2="105" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.q} x={28} y={94} anchor="middle" /><Sym s={l.Xc} x={250} y={111} anchor="middle" /><Sym s={l.X} x={424} y={94} anchor="middle" /><Sym s={l.tau} x={225} y={184} anchor="middle" /></g><g class="note"><text x="240" y="152" text-anchor="start">nearly at rest</text></g>
+</svg>

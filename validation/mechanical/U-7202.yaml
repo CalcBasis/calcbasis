@@ -1,0 +1,124 @@
+calculation: mechanical/U-7202
+cases:
+- id: U-7202-V1
+  title: Nitrobenzene to aniline
+  kind: hand_calculation
+  source: 'Three moles of hydrogen per mole: 3·500/123.11 kmol; transfer 0.2·25·2 mol/s; heat −ΔH·n.'
+  inputs:
+    substrate_mass: 500 kg
+    molar_mass: 123.11 g/mol
+    equivalents: 3
+    volume: 2 m**3
+    solubility: 25 mol/m**3
+    gas_liquid_transfer: 0.2 1/s
+    reaction_enthalpy: -180 kJ/mol
+    cooling_power: 300 kW
+    wanted_time: 4 h
+  expect:
+    no_warnings: true
+    results:
+      hydrogen_moles:
+        value: 12.1842255
+        unit: kmol
+        rel_tol: 1.0e-06
+      hydrogen_mass:
+        value: 24.5633986
+        unit: kg
+        rel_tol: 1.0e-06
+      hydrogen_volume:
+        value: 273.096859
+        unit: m**3
+        rel_tol: 1.0e-06
+      time_transfer:
+        value: 0.338450708
+        unit: h
+        rel_tol: 1.0e-06
+      time_cooling:
+        value: 2.03070425
+        unit: h
+        rel_tol: 1.0e-06
+      time_shortest:
+        value: 2.03070425
+        unit: h
+        rel_tol: 1.0e-06
+      supply_highest:
+        value: 134.483817
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      transfer_needed:
+        value: 0.0169225354
+        unit: 1/s
+        rel_tol: 1.0e-06
+      supply_wanted:
+        value: 68.2742148
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      heat_total:
+        value: 2193.16059
+        unit: MJ
+        rel_tol: 1.0e-06
+      heat_wanted:
+        value: 152.302819
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-7202-V2
+  title: Buffer of 5 m³ at 25 °C
+  kind: hand_calculation
+  source: Δp = n·R·T/V.
+  inputs:
+    substrate_mass: 500 kg
+    molar_mass: 123.11 g/mol
+    equivalents: 3
+    volume: 2 m**3
+    conversion: 0.98
+    vessel_volume: 5 m**3
+    vessel_temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      buffer_drop:
+        value: 59.200176
+        unit: bar
+        rel_tol: 1.0e-06
+- id: U-7202-B1
+  title: Wanted time too short
+  kind: boundary
+  source: One hour, but with 0.04 1/s the transfer needs 1.69 h.
+  inputs:
+    substrate_mass: 500 kg
+    molar_mass: 123.11 g/mol
+    equivalents: 3
+    volume: 2 m**3
+    solubility: 25 mol/m**3
+    gas_liquid_transfer: 0.04 1/s
+    wanted_time: 1 h
+  expect:
+    warnings:
+    - too_short
+    results:
+      time_transfer:
+        value: 1.69225354
+        unit: h
+        rel_tol: 1.0e-06
+- id: U-7202-R1
+  title: Cooling without heat of reaction
+  kind: reject
+  source: The time by the cooling needs the heat.
+  inputs:
+    substrate_mass: 500 kg
+    molar_mass: 123.11 g/mol
+    equivalents: 3
+    volume: 2 m**3
+    cooling_power: 300 kW
+  expect_error: missing_input
+- id: U-7202-R2
+  title: Transfer without solubility
+  kind: reject
+  source: The driving force is missing.
+  inputs:
+    substrate_mass: 500 kg
+    molar_mass: 123.11 g/mol
+    equivalents: 3
+    volume: 2 m**3
+    gas_liquid_transfer: 0.2 1/s
+  expect_error: missing_input
