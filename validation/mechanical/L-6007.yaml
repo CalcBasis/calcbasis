@@ -1,0 +1,198 @@
+calculation: mechanical/L-6007
+cases:
+- id: L-6007-V1
+  title: Plateau on site class D
+  kind: hand_calculation
+  source: 'NEHRP 2015, chapter 23A, Table 23.1-1: C_v = 1.4 between 1.3 and 1.5; 0.8·1.4.'
+  inputs:
+    sds: 1.0
+    sd1: 0.6
+    ss: 1.5
+    site_class: D
+    vertical_period: 0.1 s
+  expect:
+    warnings: []
+    results:
+      design_vertical_acceleration:
+        value: 1.12
+        unit: '1'
+        rel_tol: 2.0e-06
+      mcer_vertical_acceleration:
+        value: 1.68
+        unit: '1'
+        rel_tol: 2.0e-06
+      vertical_coefficient:
+        value: 1.4
+        unit: '1'
+        rel_tol: 2.0e-06
+      half_horizontal_acceleration:
+        value: 0.45
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6007-V2
+  title: Rising branch
+  kind: hand_calculation
+  source: 'NEHRP 2015, chapter 23A, (23.1-2): 20·1.4·0.015 + 0.42.'
+  inputs:
+    sds: 1.0
+    sd1: 0.6
+    ss: 1.5
+    site_class: D
+    vertical_period: 0.04 s
+  expect:
+    warnings: []
+    results:
+      design_vertical_acceleration:
+        value: 0.84
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6007-V3
+  title: Falling branch
+  kind: hand_calculation
+  source: 'NEHRP 2015, chapter 23A, (23.1-4): 1.12·(0.15/0.2)^0.75.'
+  inputs:
+    sds: 1.0
+    sd1: 0.6
+    ss: 1.5
+    site_class: D
+    vertical_period: 0.2 s
+  expect:
+    warnings: []
+    results:
+      design_vertical_acceleration:
+        value: 0.902638743
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6007-V6
+  title: Lower limit on the falling branch
+  kind: hand_calculation
+  source: NEHRP 2015, chapter 23A, 0.454 from (23.1-4) against half of the plateau, 0.5.
+  inputs:
+    sds: 1.0
+    sd1: 0.6
+    ss: 1.5
+    site_class: D
+    vertical_period: 0.5 s
+  expect:
+    warnings:
+    - half_horizontal
+    results:
+      design_vertical_acceleration:
+        value: 0.5
+        unit: '1'
+        rel_tol: 2.0e-06
+      equation_acceleration:
+        value: 0.454003252
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6007-V4
+  title: Half of the horizontal spectrum governs
+  kind: hand_calculation
+  source: 'NEHRP 2015, chapter 23A, Rock, low S_S: C_v = 0.7; at 0.3 s: 0.56·0.13·0.5^0.75 = 0.0433 against 0.065.'
+  inputs:
+    sds: 0.13
+    sd1: 0.05
+    ss: 0.2
+    site_class: B
+    vertical_period: 0.3 s
+  expect:
+    warnings:
+    - half_horizontal
+    results:
+      vertical_coefficient:
+        value: 0.7
+        unit: '1'
+        rel_tol: 2.0e-06
+      equation_acceleration:
+        value: 0.043287139
+        unit: '1'
+        rel_tol: 2.0e-06
+      design_vertical_acceleration:
+        value: 0.065
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6007-V5
+  title: Site class C between table columns
+  kind: hand_calculation
+  source: 'NEHRP 2015, chapter 23A, S_S = 0.8: C_v = 1.05.'
+  inputs:
+    sds: 0.6
+    sd1: 0.3
+    ss: 0.8
+    site_class: C
+    vertical_period: 0.1 s
+  expect:
+    warnings: []
+    results:
+      vertical_coefficient:
+        value: 1.05
+        unit: '1'
+        rel_tol: 2.0e-06
+      design_vertical_acceleration:
+        value: 0.504
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6007-B1
+  title: Zero period
+  kind: boundary
+  source: 'NEHRP 2015, chapter 23A, (23.1-1): 0.3·1.4.'
+  inputs:
+    sds: 1.0
+    sd1: 0.6
+    ss: 1.5
+    site_class: D
+    vertical_period: 0 s
+  expect:
+    warnings: []
+    results:
+      design_vertical_acceleration:
+        value: 0.42
+        unit: '1'
+        rel_tol: 2.0e-06
+      half_horizontal_acceleration:
+        value: 0.2
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6007-B2
+  title: Upper end of 2 s
+  kind: boundary
+  source: NEHRP 2015, chapter 23A, (23.1-4) at 2 s against 0.6/2/2.
+  inputs:
+    sds: 1.0
+    sd1: 0.6
+    ss: 1.5
+    site_class: D
+    vertical_period: 2 s
+  expect:
+    warnings: []
+    results:
+      design_vertical_acceleration:
+        value: 0.160514389
+        unit: '1'
+        rel_tol: 2.0e-06
+      half_horizontal_acceleration:
+        value: 0.15
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6007-R1
+  title: Period above 2 s
+  kind: reject
+  source: NEHRP 2015, chapter 23A, A site-specific study is needed.
+  inputs:
+    sds: 1.0
+    sd1: 0.6
+    ss: 1.5
+    site_class: D
+    vertical_period: 2.5 s
+  expect_error: out_of_scope
+- id: L-6007-R2
+  title: Values swapped
+  kind: reject
+  source: NEHRP 2015, chapter 23A, S_D1 above S_DS.
+  inputs:
+    sds: 0.3
+    sd1: 0.6
+    ss: 1.5
+    site_class: D
+    vertical_period: 0.1 s
+  expect_error: conflicting_inputs

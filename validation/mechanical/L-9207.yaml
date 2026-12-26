@@ -1,0 +1,221 @@
+calculation: mechanical/L-9207
+cases:
+- id: L-9207-V1
+  title: Vertical pier of 2 m in ice of 0.6 m
+  kind: hand_calculation
+  source: 'EM 1110-2-1612 6-6: C_a = √2.5; 1.5 MPa. (6-12): A = 1.2 m².'
+  inputs:
+    ice_thickness: 0.6 m
+    width: 2 m
+  expect:
+    warnings: []
+    results:
+      aspect_factor:
+        value: 1.58113883
+        unit: '1'
+        rel_tol: 2.0e-06
+      crushing_force:
+        value: 2846.04989
+        unit: kN
+        rel_tol: 2.0e-06
+      pier_force:
+        value: 2846.04989
+        unit: kN
+        rel_tol: 2.0e-06
+      area_pressure:
+        value: 7.39425453
+        unit: MPa
+        rel_tol: 2.0e-06
+      area_force:
+        value: 8873.10543
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-9207-V2
+  title: 'Sloping pier: bending governs, small stream'
+  kind: hand_calculation
+  source: 'EM 1110-2-1612 6-6: C_n = 0.5·tan 75°; half in a small stream.'
+  inputs:
+    ice_thickness: 0.6 m
+    width: 2 m
+    slope_angle: 60 deg
+    ice_condition: melting_sound_floes
+    small_stream: 'yes'
+  expect:
+    warnings: []
+    results:
+      crushing_force:
+        value: 2087.10326
+        unit: kN
+        rel_tol: 2.0e-06
+      pier_bending_force:
+        value: 738.94606
+        unit: kN
+        rel_tol: 2.0e-06
+      pier_force:
+        value: 369.47303
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-9207-V3
+  title: Wide wall at 45 degrees
+  kind: hand_calculation
+  source: 'EM 1110-2-1612 (6-14), (6-15): ride-up of 3 m, μ = 0.1; the crushing force applies to a pier wider than 6 h.'
+  inputs:
+    ice_thickness: 0.5 m
+    width: 20 m
+    slope_angle: 45 deg
+    flexural_strength: 0.5 MPa
+    ride_up_height: 3 m
+    friction: 0.1
+  expect:
+    warnings: []
+    results:
+      sloping_force:
+        value: 628.814116
+        unit: kN
+        rel_tol: 2.0e-06
+      sloping_vertical_force:
+        value: 342.796737
+        unit: kN
+        rel_tol: 2.0e-06
+      characteristic_length:
+        value: 7.73785286
+        unit: m
+        rel_tol: 2.0e-06
+      pier_force:
+        value: 15909.9026
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-9207-V4
+  title: 'Floe of 30 m: splitting and stopping depth'
+  kind: hand_calculation
+  source: 'EM 1110-2-1612 (6-20): 3.3·0.4·100·√30; (6-22): ½·M·v²/F_c.'
+  inputs:
+    ice_thickness: 0.4 m
+    width: 3 m
+    crushing_pressure: 1 MPa
+    floe_length: 30 m
+    fracture_toughness: 100
+    ice_speed: 1.5 m/s
+    added_mass: 0.2
+  expect:
+    warnings: []
+    results:
+      crushing_force:
+        value: 1549.19334
+        unit: kN
+        rel_tol: 2.0e-06
+      splitting_force:
+        value: 722.993776
+        unit: kN
+        rel_tol: 2.0e-06
+      kinetic_energy:
+        value: 445.662
+        unit: kJ
+        rel_tol: 2.0e-06
+      crushing_depth:
+        value: 0.287673584
+        unit: m
+        rel_tol: 2.0e-06
+- id: L-9207-V5
+  title: Small slow floe
+  kind: hand_calculation
+  source: 'EM 1110-2-1612 (6-22): the floe stops in a few millimetres.'
+  inputs:
+    ice_thickness: 0.4 m
+    width: 3 m
+    floe_length: 10 m
+    ice_speed: 0.3 m/s
+    pressure_level: mean_plus_3_sd
+  expect:
+    warnings:
+    - floe_stops
+    results:
+      crushing_depth:
+        value: 0.000710305146
+        unit: m
+        rel_tol: 2.0e-06
+      area_pressure:
+        value: 11.8673221
+        unit: MPa
+        rel_tol: 2.0e-06
+- id: L-9207-B1
+  title: Contact area above 29 m²
+  kind: boundary
+  source: 'EM 1110-2-1612 (6-12): 1.5 MPa.'
+  inputs:
+    ice_thickness: 1 m
+    width: 30 m
+  expect:
+    warnings: []
+    results:
+      area_pressure:
+        value: 1.5
+        unit: MPa
+        rel_tol: 2.0e-06
+      area_force:
+        value: 45000.0
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-9207-B2
+  title: Face of exactly 75 degrees
+  kind: boundary
+  source: 'EM 1110-2-1612 6-6: bending is for slopes below 75°.'
+  inputs:
+    ice_thickness: 0.6 m
+    width: 2 m
+    slope_angle: 75 deg
+  expect:
+    warnings:
+    - steep_face
+    results:
+      pier_force:
+        value: 2846.04989
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-9207-B3
+  title: Very small contact area
+  kind: boundary
+  source: EM 1110-2-1612 (6-12) starts at 0.1 m².
+  inputs:
+    ice_thickness: 0.1 m
+    width: 0.5 m
+  expect:
+    warnings:
+    - small_area
+    results:
+      area_pressure:
+        value: 25.614449
+        unit: MPa
+        rel_tol: 2.0e-06
+- id: L-9207-R1
+  title: Bending strength without a slope
+  kind: reject
+  source: EM 1110-2-1612 (6-14).
+  inputs:
+    ice_thickness: 0.5 m
+    width: 20 m
+    flexural_strength: 0.5 MPa
+    ride_up_height: 3 m
+  expect_error: missing_input
+- id: L-9207-R2
+  title: No ride-up height
+  kind: reject
+  source: EM 1110-2-1612 (6-14).
+  inputs:
+    ice_thickness: 0.5 m
+    width: 20 m
+    flexural_strength: 0.5 MPa
+    slope_angle: 45 deg
+  expect_error: missing_input
+- id: L-9207-R3
+  title: Slope and friction add to 90 degrees or more
+  kind: reject
+  source: EM 1110-2-1612 (6-15).
+  inputs:
+    ice_thickness: 0.5 m
+    width: 20 m
+    flexural_strength: 0.5 MPa
+    slope_angle: 70 deg
+    ride_up_height: 3 m
+    friction: 0.5
+  expect_error: out_of_scope
