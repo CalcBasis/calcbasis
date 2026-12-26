@@ -1,0 +1,261 @@
+calculation: mechanical/N-8005
+cases:
+- id: N-8005-V1
+  title: Suction line exchanger of a halocarbon plant
+  kind: hand_calculation
+  source: C_min is the vapour side, 0.225 kW/K; at an effectiveness of 0.6 it moves 6.075 kW.
+  inputs:
+    mass_flow: 0.25 kg/s
+    vapour_temperature: -10.0 degC
+    liquid_temperature: 35.0 degC
+    effect: 140.0 kJ/kg
+    work: 35.0 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 6.075
+        unit: kW
+        rel_tol: 1.0e-06
+      specific_heat_moved:
+        value: 24.3
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      vapour_outlet:
+        value: 17.0
+        unit: degC
+        rel_tol: 1.0e-06
+      liquid_outlet:
+        value: 17.6428571
+        unit: degC
+        rel_tol: 1.0e-06
+      superheat:
+        value: 27.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      subcooling:
+        value: 17.3571429
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest_heat:
+        value: 10.125
+        unit: kW
+        rel_tol: 1.0e-06
+      new_effect:
+        value: 164.3
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      effect_gain:
+        value: 0.173571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_cop:
+        value: 2.77065767
+        unit: '1'
+        rel_tol: 1.0e-06
+      cop_gain:
+        value: -0.307335582
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8005-V2
+  title: Effectiveness of 0.8 without the comparison
+  kind: hand_calculation
+  source: The same exchanger with a longer counterflow.
+  inputs:
+    mass_flow: 0.25 kg/s
+    vapour_temperature: -10.0 degC
+    liquid_temperature: 35.0 degC
+    effectiveness: 0.8
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 8.1
+        unit: kW
+        rel_tol: 1.0e-06
+      specific_heat_moved:
+        value: 32.4
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      vapour_outlet:
+        value: 26.0
+        unit: degC
+        rel_tol: 1.0e-06
+      liquid_outlet:
+        value: 11.8571429
+        unit: degC
+        rel_tol: 1.0e-06
+      superheat:
+        value: 36.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      subcooling:
+        value: 23.1428571
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest_heat:
+        value: 10.125
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8005-V3
+  title: Liquid side as the smaller capacity rate
+  kind: hand_calculation
+  source: With c_l = 0.8 and c_v = 1.1 the liquid carries the least.
+  inputs:
+    mass_flow: 0.4 kg/s
+    vapour_temperature: 0.0 degC
+    liquid_temperature: 30.0 degC
+    vapour_capacity: 1.1 kJ/(kg*K)
+    liquid_capacity: 0.8 kJ/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 5.76
+        unit: kW
+        rel_tol: 1.0e-06
+      specific_heat_moved:
+        value: 14.4
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      vapour_outlet:
+        value: 13.0909091
+        unit: degC
+        rel_tol: 1.0e-06
+      liquid_outlet:
+        value: 12.0
+        unit: degC
+        rel_tol: 1.0e-06
+      superheat:
+        value: 13.0909091
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      subcooling:
+        value: 18.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest_heat:
+        value: 9.6
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8005-B1
+  title: Effectiveness of 1
+  kind: boundary
+  source: The whole temperature difference is used.
+  inputs:
+    mass_flow: 0.25 kg/s
+    vapour_temperature: -10.0 degC
+    liquid_temperature: 35.0 degC
+    effect: 140.0 kJ/kg
+    work: 35.0 kJ/kg
+    effectiveness: 1.0
+  expect:
+    results:
+      heat:
+        value: 10.125
+        unit: kW
+        rel_tol: 1.0e-06
+      specific_heat_moved:
+        value: 40.5
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      vapour_outlet:
+        value: 35.0
+        unit: degC
+        rel_tol: 1.0e-06
+      liquid_outlet:
+        value: 6.07142857
+        unit: degC
+        rel_tol: 1.0e-06
+      superheat:
+        value: 45.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      subcooling:
+        value: 28.9285714
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest_heat:
+        value: 10.125
+        unit: kW
+        rel_tol: 1.0e-06
+      new_effect:
+        value: 180.5
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      effect_gain:
+        value: 0.289285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_cop:
+        value: 2.39072848
+        unit: '1'
+        rel_tol: 1.0e-06
+      cop_gain:
+        value: -0.402317881
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8005-V4
+  title: Vapour side much smaller than the liquid side
+  kind: hand_calculation
+  source: With c_v = 0.6 and c_l = 5.0 the vapour takes nearly the whole temperature difference as superheat.
+  inputs:
+    mass_flow: 0.2 kg/s
+    vapour_temperature: -20.0 degC
+    liquid_temperature: 30.0 degC
+    effectiveness: 0.95
+    vapour_capacity: 0.6 kJ/(kg*K)
+    liquid_capacity: 5.0 kJ/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 5.7
+        unit: kW
+        rel_tol: 1.0e-06
+      specific_heat_moved:
+        value: 28.5
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      vapour_outlet:
+        value: 27.5
+        unit: degC
+        rel_tol: 1.0e-06
+      liquid_outlet:
+        value: 24.3
+        unit: degC
+        rel_tol: 1.0e-06
+      superheat:
+        value: 47.5
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      subcooling:
+        value: 5.7
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest_heat:
+        value: 6.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8005-R1
+  title: Liquid colder than the vapour
+  kind: reject
+  source: The heat would go the wrong way.
+  inputs:
+    mass_flow: 0.25 kg/s
+    vapour_temperature: -10.0 degC
+    liquid_temperature: -20.0 degC
+    effect: 140.0 kJ/kg
+    work: 35.0 kJ/kg
+  expect_error: out_of_scope
+- id: N-8005-R2
+  title: Liquid as warm as the vapour
+  kind: reject
+  source: Nothing to move.
+  inputs:
+    mass_flow: 0.25 kg/s
+    vapour_temperature: 35.0 degC
+    liquid_temperature: 35.0 degC
+    effect: 140.0 kJ/kg
+    work: 35.0 kJ/kg
+  expect_error: out_of_scope

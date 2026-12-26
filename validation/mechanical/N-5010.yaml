@@ -1,0 +1,203 @@
+calculation: mechanical/N-5010
+cases:
+- id: N-5010-V1
+  title: Office zone checked against every criterion
+  kind: hand_calculation
+  source: The load asks for 3600·12/(1.2·1.02·10) = 3529 m³/h, the moisture for 2.5/(1.2·0.0015) = 1389 m³/h, the fresh
+    air for 900/0.3 = 3000 m³/h and the air changes for 1600 m³/h, so the load decides.
+  inputs:
+    sensible_load: 12 kW
+    room_temperature: 24 degC
+    supply_temperature: 14 degC
+    moisture_load: 2.5 kg/h
+    room_humidity: 0.0095 kg/kg
+    supply_humidity: 0.0080 kg/kg
+    fresh_air: 900 m**3/h
+    fresh_share: 0.3
+    volume: 400 m**3
+    minimum_changes: 4 1/h
+    exhaust: 300 m**3/h
+    leakage: 100 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      supply_difference:
+        value: 10.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      load_flow:
+        value: 3529.41176
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      moisture_flow:
+        value: 1388.88889
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fresh_flow:
+        value: 3000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      change_flow:
+        value: 1600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pressure_flow:
+        value: 400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      design_flow:
+        value: 3529.41176
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      margin:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reheat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      design_changes:
+        value: 8.82352941
+        unit: 1/h
+        rel_tol: 1.0e-06
+      fresh_at_design:
+        value: 0.255
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5010-V2
+  title: Fresh air decides and the rest has to be reheated
+  kind: hand_calculation
+  source: 2400/(0.9·1.0) = 2667 m³/h against 1176 m³/h for the load, so 1.5 kW have to be reheated.
+  inputs:
+    sensible_load: 4 kW
+    room_temperature: 26 degC
+    supply_temperature: 16 degC
+    fresh_air: 2400 m**3/h
+    volume: 300 m**3
+    effectiveness: 0.9
+  expect:
+    warnings:
+    - not_the_load
+    results:
+      supply_difference:
+        value: 10.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      load_flow:
+        value: 1176.47059
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fresh_flow:
+        value: 2666.66667
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      design_flow:
+        value: 2666.66667
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      margin:
+        value: 2.26666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      reheat:
+        value: 5.06666667
+        unit: kW
+        rel_tol: 1.0e-06
+      design_changes:
+        value: 8.88888889
+        unit: 1/h
+        rel_tol: 1.0e-06
+      fresh_at_design:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5010-V3
+  title: Air changes and the pressure alone
+  kind: hand_calculation
+  source: Six changes of 250 m³ are 1500 m³/h, against 500 m³/h of exhaust.
+  inputs:
+    room_temperature: 24 degC
+    supply_temperature: 15 degC
+    volume: 250 m**3
+    minimum_changes: 6 1/h
+    exhaust: 500 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      supply_difference:
+        value: 9.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      change_flow:
+        value: 1500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pressure_flow:
+        value: 500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      design_flow:
+        value: 1500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      design_changes:
+        value: 6.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-5010-B1
+  title: Fresh air exactly as large as the load asks for
+  kind: boundary
+  source: The margin is 1 and nothing has to be reheated.
+  inputs:
+    sensible_load: 12 kW
+    room_temperature: 24 degC
+    supply_temperature: 14 degC
+    fresh_air: 3529.411764705882 m**3/h
+  expect:
+    results:
+      supply_difference:
+        value: 10.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      load_flow:
+        value: 3529.41176
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fresh_flow:
+        value: 3529.41176
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      design_flow:
+        value: 3529.41176
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      margin:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reheat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      fresh_at_design:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5010-R1
+  title: Supply air as warm as the room
+  kind: reject
+  source: It carries no sensible load.
+  inputs:
+    sensible_load: 12 kW
+    room_temperature: 24 degC
+    supply_temperature: 24 degC
+  expect_error: out_of_scope
+- id: N-5010-R2
+  title: No criterion at all
+  kind: reject
+  source: Nothing was given to size the air from.
+  inputs:
+    room_temperature: 24 degC
+    supply_temperature: 14 degC
+  expect_error: missing_input

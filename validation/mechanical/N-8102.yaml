@@ -1,0 +1,249 @@
+calculation: mechanical/N-8102
+cases:
+- id: N-8102-V1
+  title: Air cooled machine of 100 kW at 35 °C
+  kind: hand_calculation
+  source: 130 kW with the power, 14.9 K of mean difference and 32 W/(m²·K) on the finned surface.
+  inputs:
+    cooling_load: 100.0 kW
+    compressor_power: 30.0 kW
+    condensing_temperature: 50.0 degC
+    air_temperature: 35.0 degC
+    air_rise: 8.0 delta_degC
+    overall_coefficient: 32 W/(m**2*K)
+    face_velocity: 2.5 m/s
+  expect:
+    no_warnings: true
+    results:
+      heat_rejected:
+        value: 130.0
+        unit: kW
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 48459.2445
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_outlet:
+        value: 43.0
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 10.4967584
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      area:
+        value: 387.024245
+        unit: m**2
+        rel_tol: 1.0e-06
+      rejection_ratio:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      approach:
+        value: 15.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      face_area:
+        value: 5.3843605
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-8102-V2
+  title: Heat rejection ratio instead of the power
+  kind: hand_calculation
+  source: HRR = 1.25 gives 125 kW.
+  inputs:
+    cooling_load: 100.0 kW
+    condensing_temperature: 50.0 degC
+    air_temperature: 35.0 degC
+    air_rise: 8.0 delta_degC
+    overall_coefficient: 32 W/(m**2*K)
+    face_velocity: 2.5 m/s
+    rejection_ratio: 1.25
+  expect:
+    no_warnings: true
+    results:
+      heat_rejected:
+        value: 125.0
+        unit: kW
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 46595.4274
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_outlet:
+        value: 43.0
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 10.4967584
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      area:
+        value: 372.138697
+        unit: m**2
+        rel_tol: 1.0e-06
+      rejection_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      approach:
+        value: 15.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      face_area:
+        value: 5.17726972
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-8102-V3
+  title: Condenser at altitude
+  kind: hand_calculation
+  source: With 0.95 kg/m³ the same heat needs more air by volume.
+  inputs:
+    cooling_load: 100.0 kW
+    compressor_power: 30.0 kW
+    condensing_temperature: 50.0 degC
+    air_temperature: 35.0 degC
+    air_rise: 8.0 delta_degC
+    overall_coefficient: 32 W/(m**2*K)
+    face_velocity: 2.5 m/s
+    air_density: 0.95 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      heat_rejected:
+        value: 130.0
+        unit: kW
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 61211.6773
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_outlet:
+        value: 43.0
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 10.4967584
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      area:
+        value: 387.024245
+        unit: m**2
+        rel_tol: 1.0e-06
+      rejection_ratio:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      approach:
+        value: 15.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      face_area:
+        value: 6.80129748
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-8102-B1
+  title: Approach of exactly 5 K
+  kind: boundary
+  source: Below 5 K the calculation warns; at 5 K it does not.
+  inputs:
+    cooling_load: 100.0 kW
+    compressor_power: 30.0 kW
+    condensing_temperature: 40.0 degC
+    air_temperature: 35.0 degC
+    air_rise: 4.0 delta_degC
+    overall_coefficient: 32 W/(m**2*K)
+    face_velocity: 2.5 m/s
+  expect:
+    results:
+      heat_rejected:
+        value: 130.0
+        unit: kW
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 96918.4891
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_outlet:
+        value: 39.0
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 2.48533974
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      area:
+        value: 1634.58538
+        unit: m**2
+        rel_tol: 1.0e-06
+      rejection_ratio:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      approach:
+        value: 5.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      face_area:
+        value: 10.768721
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-8102-P1
+  title: Approach of 3 K
+  kind: hand_calculation
+  source: A condensing temperature of 38 °C over air of 35 °C.
+  inputs:
+    cooling_load: 100.0 kW
+    compressor_power: 30.0 kW
+    condensing_temperature: 38.0 degC
+    air_temperature: 35.0 degC
+    air_rise: 2.0 delta_degC
+    overall_coefficient: 32 W/(m**2*K)
+    face_velocity: 2.5 m/s
+  expect:
+    warnings:
+    - small_approach
+    results:
+      approach:
+        value: 3.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-8102-R1
+  title: Air warmer than the condensing temperature
+  kind: reject
+  source: The air would leave above 50 °C.
+  inputs:
+    cooling_load: 100.0 kW
+    compressor_power: 30.0 kW
+    condensing_temperature: 50.0 degC
+    air_temperature: 35.0 degC
+    air_rise: 18.0 delta_degC
+    overall_coefficient: 32 W/(m**2*K)
+    face_velocity: 2.5 m/s
+  expect_error: out_of_scope
+- id: N-8102-R2
+  title: Power and ratio both given
+  kind: reject
+  source: Only one of the two is allowed.
+  inputs:
+    cooling_load: 100.0 kW
+    compressor_power: 30.0 kW
+    condensing_temperature: 50.0 degC
+    air_temperature: 35.0 degC
+    air_rise: 8.0 delta_degC
+    overall_coefficient: 32 W/(m**2*K)
+    face_velocity: 2.5 m/s
+    rejection_ratio: 1.25
+  expect_error: out_of_scope
+- id: N-8102-R3
+  title: Neither power nor ratio
+  kind: reject
+  source: The heat rejected is not known.
+  inputs:
+    cooling_load: 100.0 kW
+    condensing_temperature: 50.0 degC
+    air_temperature: 35.0 degC
+    air_rise: 8.0 delta_degC
+    overall_coefficient: 32 W/(m**2*K)
+    face_velocity: 2.5 m/s
+  expect_error: missing_input

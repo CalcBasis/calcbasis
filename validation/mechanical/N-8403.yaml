@@ -1,0 +1,246 @@
+calculation: mechanical/N-8403
+cases:
+- id: N-8403-V1
+  title: Partial store over a working day
+  kind: hand_calculation
+  source: The store holds 2000 of the 4550 kW·h of the cycle, so the storage rate is 2000/4550 and it covers 2000 of the
+    3000 kW·h of the peak hours.
+  inputs:
+    stored_capacity: 2000 kW*h
+    loads:
+    - load: 300.0 kW*h
+      peak: 0
+    - load: 400.0 kW*h
+      peak: 0
+    - load: 600.0 kW*h
+      peak: 1
+    - load: 800.0 kW*h
+      peak: 1
+    - load: 900.0 kW*h
+      peak: 1
+    - load: 700.0 kW*h
+      peak: 1
+    - load: 500.0 kW*h
+      peak: 0
+    - load: 350.0 kW*h
+      peak: 0
+    machine_capacity: 400 kW
+  expect:
+    no_warnings: true
+    results:
+      storage_rate:
+        value: 0.43956044
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_load:
+        value: 4550.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      peak_load:
+        value: 3000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      machine_load:
+        value: 2550.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      hours:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_hour:
+        value: 900.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      mean_hour:
+        value: 568.75
+        unit: kW*h
+        rel_tol: 1.0e-06
+      full_storage:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      peak_cover:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      shortfall:
+        value: 0.0
+        unit: kW*h
+        abs_tol: 1.0e-09
+- id: N-8403-V2
+  title: 'Full store: the machines stand still at peak'
+  kind: hand_calculation
+  source: 2200 kW·h against a cycle of 2200 kW·h, so the storage rate is 1 and the machines carry nothing.
+  inputs:
+    stored_capacity: 2200 kW*h
+    loads:
+    - load: 500.0 kW*h
+      peak: 1
+    - load: 600.0 kW*h
+      peak: 1
+    - load: 700.0 kW*h
+      peak: 1
+    - load: 400.0 kW*h
+      peak: 1
+    machine_capacity: 0.1 kW
+  expect:
+    no_warnings: true
+    results:
+      storage_rate:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_load:
+        value: 2200.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      peak_load:
+        value: 2200.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      machine_load:
+        value: 0.0
+        unit: kW*h
+        abs_tol: 1.0e-09
+      hours:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_hour:
+        value: 700.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      mean_hour:
+        value: 550.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      full_storage:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      peak_cover:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shortfall:
+        value: 0.0
+        unit: kW*h
+        abs_tol: 1.0e-09
+- id: N-8403-V3
+  title: Store larger than the whole cycle
+  kind: cross_check
+  source: The store holds more than the building needs, which the warning points out.
+  inputs:
+    stored_capacity: 5000 kW*h
+    loads:
+    - load: 300.0 kW*h
+      peak: 0
+    - load: 400.0 kW*h
+      peak: 0
+    - load: 600.0 kW*h
+      peak: 1
+    - load: 800.0 kW*h
+      peak: 1
+    - load: 900.0 kW*h
+      peak: 1
+    - load: 700.0 kW*h
+      peak: 1
+    - load: 500.0 kW*h
+      peak: 0
+    - load: 350.0 kW*h
+      peak: 0
+  expect:
+    warnings:
+    - larger_than_load
+    results:
+      storage_rate:
+        value: 1.0989011
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_load:
+        value: 4550.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      peak_load:
+        value: 3000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      machine_load:
+        value: 0.0
+        unit: kW*h
+        abs_tol: 1.0e-09
+      hours:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_hour:
+        value: 900.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      mean_hour:
+        value: 568.75
+        unit: kW*h
+        rel_tol: 1.0e-06
+      full_storage:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      peak_cover:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8403-B1
+  title: One hour, half of it stored
+  kind: boundary
+  source: 'A single hour of load with half of it in the store: the rate is 0.5 and so is the cover of the peak.'
+  inputs:
+    stored_capacity: 50 kW*h
+    loads:
+    - load: 100 kW*h
+      peak: 1
+  expect:
+    results:
+      storage_rate:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_load:
+        value: 100.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      peak_load:
+        value: 100.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      machine_load:
+        value: 50.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      hours:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_hour:
+        value: 100.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      mean_hour:
+        value: 100.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      full_storage:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      peak_cover:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8403-R1
+  title: Loads left out
+  kind: reject
+  source: The rate is the store over the load of the cycle.
+  inputs:
+    stored_capacity: 2000 kW*h
+  expect_error: missing_input

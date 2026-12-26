@@ -1,0 +1,250 @@
+calculation: mechanical/N-3405
+cases:
+- id: N-3405-V1
+  title: Door of a heated room to a cold hall
+  kind: hand_calculation
+  source: With no pressure the neutral plane sits in the middle, so F = (C_d/3)·W·√(ρ·Δρ·g·H³) each way.
+  inputs:
+    width: 0.9 m
+    height: 2.1 m
+    warm_temperature: 22 degC
+    cold_temperature: 2 degC
+  expect:
+    no_warnings: true
+    results:
+      neutral_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      two_way:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      warm_to_cold:
+        value: 1803.66813
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cold_to_warm:
+        value: 1741.48603
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exchange_flow:
+        value: 1803.66813
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      net_flow:
+        value: -64.4023894
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mass_warm_to_cold:
+        value: 0.599187631
+        unit: kg/s
+        rel_tol: 1.0e-06
+      mass_cold_to_warm:
+        value: 0.620582429
+        unit: kg/s
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 12055.6551
+        unit: W
+        rel_tol: 1.0e-06
+      density_difference:
+        value: 0.0869299015
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.530178756
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-3405-V2
+  title: Wide door with a small pressure on it
+  kind: hand_calculation
+  source: Y = ΔP₀/(g·Δρ) moves the neutral plane up, so the two halves no longer carry the same flow.
+  inputs:
+    width: 1.2 m
+    height: 2.4 m
+    warm_temperature: 30 degC
+    cold_temperature: 20 degC
+    pressure_difference: 1 Pa
+  expect:
+    warnings:
+    - one_way
+    results:
+      neutral_height:
+        value: 2.56729219
+        unit: m
+        rel_tol: 1.0e-06
+      two_way:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      warm_to_cold:
+        value: 8748.35117
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cold_to_warm:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      exchange_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      net_flow:
+        value: 8748.35117
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mass_warm_to_cold:
+        value: 2.82955168
+        unit: kg/s
+        rel_tol: 1.0e-06
+      mass_cold_to_warm:
+        value: 0.0
+        unit: kg/s
+        abs_tol: 1.0e-09
+      heat_flow:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      density_difference:
+        value: 0.0397195231
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      velocity:
+        value: 1.68756774
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-3405-V3
+  title: Pressure large enough to turn the whole opening
+  kind: hand_calculation
+  source: The neutral plane leaves the opening, so the air goes one way only and F = G·√ρ·|f_a − f_b|.
+  inputs:
+    width: 1 m
+    height: 2 m
+    warm_temperature: 24 degC
+    cold_temperature: 22 degC
+    pressure_difference: 3 Pa
+  expect:
+    warnings:
+    - one_way
+    results:
+      neutral_height:
+        value: 38.0047263
+        unit: m
+        rel_tol: 1.0e-06
+      two_way:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      warm_to_cold:
+        value: 10517.707
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cold_to_warm:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      exchange_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      net_flow:
+        value: 10517.707
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mass_warm_to_cold:
+        value: 3.47051822
+        unit: kg/s
+        rel_tol: 1.0e-06
+      mass_cold_to_warm:
+        value: 0.0
+        unit: kg/s
+        abs_tol: 1.0e-09
+      heat_flow:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      density_difference:
+        value: 0.00804939
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      velocity:
+        value: 2.92158527
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-3405-B1
+  title: Neutral plane exactly in the middle
+  kind: boundary
+  source: Without a pressure difference Y is zero and the two flows differ only by the densities they carry.
+  inputs:
+    width: 0.9 m
+    height: 2.1 m
+    warm_temperature: 22 degC
+    cold_temperature: 2 degC
+    pressure_difference: 0 Pa
+  expect:
+    results:
+      neutral_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      two_way:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      warm_to_cold:
+        value: 1803.66813
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cold_to_warm:
+        value: 1741.48603
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exchange_flow:
+        value: 1803.66813
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      net_flow:
+        value: -64.4023894
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mass_warm_to_cold:
+        value: 0.599187631
+        unit: kg/s
+        rel_tol: 1.0e-06
+      mass_cold_to_warm:
+        value: 0.620582429
+        unit: kg/s
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 12055.6551
+        unit: W
+        rel_tol: 1.0e-06
+      density_difference:
+        value: 0.0869299015
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.530178756
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-3405-R1
+  title: The warm room is the cooler one
+  kind: reject
+  source: The two temperatures are the wrong way round.
+  inputs:
+    width: 0.9 m
+    height: 2.1 m
+    warm_temperature: 2 degC
+    cold_temperature: 22 degC
+  expect_error: out_of_scope
+- id: N-3405-R2
+  title: No temperature difference and no pressure
+  kind: reject
+  source: Nothing drives the flow.
+  inputs:
+    width: 0.9 m
+    height: 2.1 m
+    warm_temperature: 20 degC
+    cold_temperature: 20 degC
+  expect_error: out_of_scope

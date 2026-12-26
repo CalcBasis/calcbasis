@@ -1,0 +1,197 @@
+calculation: mechanical/N-8404
+cases:
+- id: N-8404-V1
+  title: Two secondary pumps while the store is charged
+  kind: hand_calculation
+  source: Each pump takes 9.80665·40·22/(0.75·0.90·0.98) W, and the limit is A·B/(C_p·ΔT) with the 3.4 K of the charging
+    mode.
+  inputs:
+    pumps:
+    - flow: 40 kg/s
+      head: 22 m
+      efficiency: 0.75
+    - flow: 40 kg/s
+      head: 22 m
+      efficiency: 0.75
+    cold: 1200 kW
+    flow_coefficient: 12.63
+    resistance_coefficient: 28 m
+  expect:
+    no_warnings: true
+    results:
+      ecr:
+        value: 0.0217431393
+        unit: '1'
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 26.0917672
+        unit: kW
+        rel_tol: 1.0e-06
+      difference_used:
+        value: 3.4
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest_pump:
+        value: 13.0458836
+        unit: kW
+        rel_tol: 1.0e-06
+      total_flow:
+        value: 80.0
+        unit: kg/s
+        rel_tol: 1.0e-06
+      carried:
+        value: 952.0
+        unit: kW
+        rel_tol: 1.0e-06
+      limit:
+        value: 0.0297176471
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.731657499
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8404-V2
+  title: One pump while the store is released in series
+  kind: hand_calculation
+  source: The series mode carries 8 K, so the limit is about twice as easy to meet.
+  inputs:
+    pumps:
+    - flow: 60 kg/s
+      head: 30 m
+      efficiency: 0.78
+    cold: 1500 kW
+    mode: series_discharge
+    flow_coefficient: 12.63
+    resistance_coefficient: 40 m
+  expect:
+    no_warnings: true
+    results:
+      ecr:
+        value: 0.0171056166
+        unit: '1'
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 25.6584249
+        unit: kW
+        rel_tol: 1.0e-06
+      difference_used:
+        value: 8.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest_pump:
+        value: 25.6584249
+        unit: kW
+        rel_tol: 1.0e-06
+      total_flow:
+        value: 60.0
+        unit: kg/s
+        rel_tol: 1.0e-06
+      carried:
+        value: 1680.0
+        unit: kW
+        rel_tol: 1.0e-06
+      limit:
+        value: 0.0180428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.94805476
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8404-V3
+  title: Pump that passes the limit of the standard
+  kind: cross_check
+  source: A tall head and a poor efficiency put the ratio above A·B/(C_p·ΔT), which the warning points out.
+  inputs:
+    pumps:
+    - flow: 50 kg/s
+      head: 40 m
+      efficiency: 0.6
+    cold: 900 kW
+    mode: parallel_discharge
+    flow_coefficient: 12.63
+    resistance_coefficient: 20 m
+  expect:
+    warnings:
+    - over_limit
+    results:
+      ecr:
+        value: 0.0411801881
+        unit: '1'
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 37.0621693
+        unit: kW
+        rel_tol: 1.0e-06
+      difference_used:
+        value: 5.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest_pump:
+        value: 37.0621693
+        unit: kW
+        rel_tol: 1.0e-06
+      total_flow:
+        value: 50.0
+        unit: kg/s
+        rel_tol: 1.0e-06
+      carried:
+        value: 875.0
+        unit: kW
+        rel_tol: 1.0e-06
+      limit:
+        value: 0.0144342857
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.85294257
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8404-B1
+  title: Difference given as the one of the mode
+  kind: boundary
+  source: Writing 3.4 K out gives the same as leaving the charging mode to set it.
+  inputs:
+    pumps:
+    - flow: 40 kg/s
+      head: 22 m
+      efficiency: 0.75
+    cold: 1200 kW
+    temperature_difference: 3.4 delta_degC
+  expect:
+    results:
+      ecr:
+        value: 0.0108715697
+        unit: '1'
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 13.0458836
+        unit: kW
+        rel_tol: 1.0e-06
+      difference_used:
+        value: 3.4
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest_pump:
+        value: 13.0458836
+        unit: kW
+        rel_tol: 1.0e-06
+      total_flow:
+        value: 40.0
+        unit: kg/s
+        rel_tol: 1.0e-06
+      carried:
+        value: 476.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8404-R1
+  title: Cold left out
+  kind: reject
+  source: The ratio is the electricity over the cold the pumps carry.
+  inputs:
+    pumps:
+    - flow: 40 kg/s
+      head: 22 m
+      efficiency: 0.75
+  expect_error: missing_input

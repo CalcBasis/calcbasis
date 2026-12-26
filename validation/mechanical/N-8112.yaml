@@ -1,0 +1,194 @@
+calculation: mechanical/N-8112
+cases:
+- id: N-8112-V1
+  title: Flooded evaporator with 2.5 m of ammonia
+  kind: hand_calculation
+  source: 650·9.80665·2.5/1000 = 15.94 kPa, which at 8 kPa/K is 1.99 K.
+  inputs:
+    height: 2.5 m
+    liquid_density: 650 kg/m**3
+    saturation_slope: 8 kPa/K
+    evaporating_temperature: -10.0 degC
+  expect:
+    no_warnings: true
+    results:
+      static_pressure:
+        value: 15.9358062
+        unit: kPa
+        rel_tol: 1.0e-06
+      net_pressure:
+        value: 15.9358062
+        unit: kPa
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 1.99197578
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      bottom_temperature:
+        value: -8.00802422
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: -9.00401211
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-8112-V2
+  title: With the capacity that the rise costs
+  kind: hand_calculation
+  source: The mean rise over the column times 600 W/(m²·K) on 120 m².
+  inputs:
+    height: 2.5 m
+    liquid_density: 650 kg/m**3
+    saturation_slope: 8 kPa/K
+    evaporating_temperature: -10.0 degC
+    overall_coefficient: 600 W/(m**2*K)
+    area: 120 m**2
+  expect:
+    no_warnings: true
+    results:
+      static_pressure:
+        value: 15.9358062
+        unit: kPa
+        rel_tol: 1.0e-06
+      net_pressure:
+        value: 15.9358062
+        unit: kPa
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 1.99197578
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      bottom_temperature:
+        value: -8.00802422
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: -9.00401211
+        unit: degC
+        rel_tol: 1.0e-06
+      lost_capacity:
+        value: 71.7111281
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8112-V3
+  title: Riser with vapour in the column
+  kind: hand_calculation
+  source: With 70 % vapour the column weighs less, and 3 kPa of friction work against it.
+  inputs:
+    height: 6 m
+    liquid_density: 1200 kg/m**3
+    saturation_slope: 5 kPa/K
+    evaporating_temperature: -25.0 degC
+    void_fraction: 0.7
+    friction_drop: 3.0 kPa
+  expect:
+    warnings:
+    - large_rise
+    results:
+      static_pressure:
+        value: 21.182364
+        unit: kPa
+        rel_tol: 1.0e-06
+      net_pressure:
+        value: 18.182364
+        unit: kPa
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 3.6364728
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      bottom_temperature:
+        value: -21.3635272
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: -23.1817636
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-8112-B1
+  title: Friction just below the head
+  kind: boundary
+  source: 15.94 kPa of head against 15.9 kPa of friction leave very little.
+  inputs:
+    height: 2.5 m
+    liquid_density: 650 kg/m**3
+    saturation_slope: 8 kPa/K
+    evaporating_temperature: -10.0 degC
+    friction_drop: 15.9 kPa
+  expect:
+    results:
+      static_pressure:
+        value: 15.9358062
+        unit: kPa
+        rel_tol: 1.0e-06
+      net_pressure:
+        value: 0.03580625
+        unit: kPa
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 0.00447578125
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      bottom_temperature:
+        value: -9.99552422
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: -9.99776211
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-8112-P1
+  title: Rise above 2 K
+  kind: hand_calculation
+  source: A column of 3 m raises the evaporating temperature by 2.39 K.
+  inputs:
+    height: 3 m
+    liquid_density: 650 kg/m**3
+    saturation_slope: 8 kPa/K
+    evaporating_temperature: -10.0 degC
+  expect:
+    warnings:
+    - large_rise
+    results:
+      static_pressure:
+        value: 19.1229675
+        unit: kPa
+        rel_tol: 1.0e-06
+      net_pressure:
+        value: 19.1229675
+        unit: kPa
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 2.39037094
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      bottom_temperature:
+        value: -7.60962906
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: -8.80481453
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-8112-R1
+  title: Friction above the head
+  kind: reject
+  source: 20 kPa of friction against 15.94 kPa of head.
+  inputs:
+    height: 2.5 m
+    liquid_density: 650 kg/m**3
+    saturation_slope: 8 kPa/K
+    evaporating_temperature: -10.0 degC
+    friction_drop: 20.0 kPa
+  expect_error: out_of_scope
+- id: N-8112-R2
+  title: Evaporator half given
+  kind: reject
+  source: The coefficient without the area.
+  inputs:
+    height: 2.5 m
+    liquid_density: 650 kg/m**3
+    saturation_slope: 8 kPa/K
+    evaporating_temperature: -10.0 degC
+    overall_coefficient: 600 W/(m**2*K)
+  expect_error: missing_input

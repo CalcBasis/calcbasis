@@ -1,0 +1,263 @@
+calculation: mechanical/N-3404
+cases:
+- id: N-3404-V1
+  title: Two equal openings, wind only
+  kind: hand_calculation
+  source: Inside and outside are at one temperature and the two coefficients are opposite, so the zone settles at zero and
+    each opening carries C_b·(0.6·½ρV²)^0.65.
+  inputs:
+    openings:
+    - leakage_area: 200 cm**2
+      exponent: 0.65
+      height: 1 m
+      pressure_coefficient: 0.6
+    - leakage_area: 200 cm**2
+      exponent: 0.65
+      height: 1 m
+      pressure_coefficient: -0.6
+    outdoor_temperature: 20 degC
+    wind_speed: 5 m/s
+    volume: 300 m**3
+  expect:
+    no_warnings: true
+    results:
+      zone_pressure:
+        value: 0.0
+        unit: Pa
+        abs_tol: 1.0e-09
+      infiltration:
+        value: 315.084875
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exfiltration:
+        value: 315.084875
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      largest_inflow:
+        value: 315.084875
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      stack_pressure:
+        value: 0.0
+        unit: Pa
+        abs_tol: 1.0e-09
+      dynamic_pressure:
+        value: 15.0512168
+        unit: Pa
+        rel_tol: 1.0e-06
+      inflow_openings:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 1.05028292
+        unit: 1/h
+        rel_tol: 1.0e-06
+      total_air_changes:
+        value: 1.05028292
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3404-V2
+  title: Stack between a low and a high opening
+  kind: cross_check
+  source: The same balance solved with Brent's method instead of the bisection of the calculation.
+  inputs:
+    openings:
+    - leakage_area: 300 cm**2
+      exponent: 0.65
+      height: 0 m
+      pressure_coefficient: 0
+    - leakage_area: 300 cm**2
+      exponent: 0.65
+      height: 6 m
+      pressure_coefficient: 0
+    indoor_temperature: 22 degC
+    outdoor_temperature: -5 degC
+    volume: 400 m**3
+  expect:
+    no_warnings: true
+    results:
+      zone_pressure:
+        value: -3.41205499
+        unit: Pa
+        rel_tol: 1.0e-06
+      infiltration:
+        value: 240.106171
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exfiltration:
+        value: 264.28244
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      largest_inflow:
+        value: 240.106171
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      stack_pressure:
+        value: -7.0854363
+        unit: Pa
+        rel_tol: 1.0e-06
+      dynamic_pressure:
+        value: 0.0
+        unit: Pa
+        abs_tol: 1.0e-09
+      inflow_openings:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      neutral_height:
+        value: 2.88935347
+        unit: m
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 0.600265426
+        unit: 1/h
+        rel_tol: 1.0e-06
+      total_air_changes:
+        value: 0.600265426
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3404-V3
+  title: Three openings with an extract fan
+  kind: cross_check
+  source: Wind, stack and the fan solved together, the root by Brent's method.
+  inputs:
+    openings:
+    - leakage_area: 150 cm**2
+      exponent: 0.65
+      height: 0 m
+      pressure_coefficient: 0.6
+    - leakage_area: 150 cm**2
+      exponent: 0.65
+      height: 3 m
+      pressure_coefficient: -0.3
+    - leakage_area: 100 cm**2
+      exponent: 0.7
+      height: 5 m
+      pressure_coefficient: -0.5
+    indoor_temperature: 21 degC
+    outdoor_temperature: -2 degC
+    wind_speed: 4 m/s
+    exhaust: 300 m**3/h
+    volume: 500 m**3
+  expect:
+    no_warnings: true
+    results:
+      zone_pressure:
+        value: -7.12282331
+        unit: Pa
+        rel_tol: 1.0e-06
+      infiltration:
+        value: 347.825497
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exfiltration:
+        value: 77.3294112
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      largest_inflow:
+        value: 293.321841
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      stack_pressure:
+        value: -4.99104575
+        unit: Pa
+        rel_tol: 1.0e-06
+      dynamic_pressure:
+        value: 10.4143429
+        unit: Pa
+        rel_tol: 1.0e-06
+      inflow_openings:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      neutral_height:
+        value: 7.1356021
+        unit: m
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 0.695650993
+        unit: 1/h
+        rel_tol: 1.0e-06
+      total_air_changes:
+        value: 0.695650993
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3404-B1
+  title: Supply fan alone, still air
+  kind: boundary
+  source: Without wind and without a temperature difference the whole 200 m³/h of the fan leaves through the opening, so
+    nothing comes in.
+  inputs:
+    openings:
+    - leakage_area: 200 cm**2
+      exponent: 0.65
+      height: 1 m
+      pressure_coefficient: 0
+    outdoor_temperature: 20 degC
+    supply: 200 m**3/h
+    volume: 300 m**3
+  expect:
+    warnings:
+    - all_out
+    results:
+      zone_pressure:
+        value: 4.48780839
+        unit: Pa
+        rel_tol: 1.0e-06
+      infiltration:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      exfiltration:
+        value: 200.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      largest_inflow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      stack_pressure:
+        value: 0.0
+        unit: Pa
+        abs_tol: 1.0e-09
+      dynamic_pressure:
+        value: 0.0
+        unit: Pa
+        abs_tol: 1.0e-09
+      inflow_openings:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      air_changes:
+        value: 0.0
+        unit: 1/h
+        abs_tol: 1.0e-09
+      total_air_changes:
+        value: 0.666666667
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3404-R1
+  title: Outdoor temperature left out
+  kind: reject
+  source: The densities of the two sides come from the two temperatures.
+  inputs:
+    openings:
+    - leakage_area: 200 cm**2
+      exponent: 0.65
+      height: 1 m
+      pressure_coefficient: 0.6
+    wind_speed: 5 m/s
+  expect_error: missing_input
+- id: N-3404-R2
+  title: Exponent of a pipe
+  kind: reject
+  source: The power law exponent of an opening stays between 0.5 and 1.
+  inputs:
+    openings:
+    - leakage_area: 200 cm**2
+      exponent: 1.5
+      height: 1 m
+      pressure_coefficient: 0.6
+    outdoor_temperature: 0 degC
+  expect_error: out_of_scope

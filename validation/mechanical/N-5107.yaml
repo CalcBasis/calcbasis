@@ -1,0 +1,249 @@
+calculation: mechanical/N-5107
+cases:
+- id: N-5107-V1
+  title: Dry hot day, a pad of 85 % saturation efficiency
+  kind: cross_check
+  source: The wet bulb point of 40 °C at 20 % is 22.03 °C by PsychroLib, so the air leaves at 40 − 0.85·17.97 = 24.73 °C.
+  inputs:
+    outdoor_temperature: 40 degC
+    outdoor_relative_humidity: 0.2
+    effectiveness: 0.85
+    air_flow: 6000 m**3/h
+    room_temperature: 26 degC
+    room_relative_humidity: 0.5
+  expect:
+    no_warnings: true
+    results:
+      supply_temperature:
+        value: 24.7273727
+        unit: degC
+        rel_tol: 0.002
+      supply_humidity:
+        value: 0.0153330686
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_relative_humidity:
+        value: 0.781862751
+        unit: '1'
+        rel_tol: 0.002
+      wet_bulb:
+        value: 22.0322032
+        unit: degC
+        rel_tol: 0.002
+      drop:
+        value: 15.2726273
+        unit: delta_degC
+        rel_tol: 0.002
+      possible_drop:
+        value: 17.9677968
+        unit: delta_degC
+        rel_tol: 0.002
+      moisture_added:
+        value: 0.00613490364
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_enthalpy:
+        value: 63.928954
+        unit: kJ/kg
+        rel_tol: 0.002
+      room_enthalpy:
+        value: 52.9136785
+        unit: kJ/kg
+        rel_tol: 0.002
+      water:
+        value: 40.888563
+        unit: kg/h
+        rel_tol: 0.002
+      cooling:
+        value: 28.4448295
+        unit: kW
+        rel_tol: 0.002
+- id: N-5107-V2
+  title: A warmer and wetter day at 80 %
+  kind: cross_check
+  source: Wet bulb and enthalpy from PsychroLib; the supply humidity follows from the enthalpy that does not change.
+  inputs:
+    outdoor_temperature: 35 degC
+    outdoor_relative_humidity: 0.3
+    air_flow: 4000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      supply_temperature:
+        value: 24.2188382
+        unit: degC
+        rel_tol: 0.002
+      supply_humidity:
+        value: 0.0148817581
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_relative_humidity:
+        value: 0.782856884
+        unit: '1'
+        rel_tol: 0.002
+      wet_bulb:
+        value: 21.5235478
+        unit: degC
+        rel_tol: 0.002
+      drop:
+        value: 10.7811618
+        unit: delta_degC
+        rel_tol: 0.002
+      possible_drop:
+        value: 13.4764522
+        unit: delta_degC
+        rel_tol: 0.002
+      moisture_added:
+        value: 0.00434288299
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_enthalpy:
+        value: 62.2538073
+        unit: kJ/kg
+        rel_tol: 0.002
+      water:
+        value: 19.5681443
+        unit: kg/h
+        rel_tol: 0.002
+      cooling:
+        value: 13.5747723
+        unit: kW
+        rel_tol: 0.002
+- id: N-5107-V3
+  title: The same cooler at 1200 m above the sea
+  kind: cross_check
+  source: The pressure of 89.87 kPa raises the humidity ratio at the same relative humidity.
+  inputs:
+    outdoor_temperature: 38 degC
+    outdoor_relative_humidity: 0.18
+    effectiveness: 0.9
+    altitude: 1200 m
+  expect:
+    no_warnings: true
+    results:
+      supply_temperature:
+        value: 21.2117919
+        unit: degC
+        rel_tol: 0.002
+      supply_humidity:
+        value: 0.0153338879
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_relative_humidity:
+        value: 0.837447698
+        unit: '1'
+        rel_tol: 0.002
+      wet_bulb:
+        value: 19.3464354
+        unit: degC
+        rel_tol: 0.002
+      drop:
+        value: 16.7882081
+        unit: delta_degC
+        rel_tol: 0.002
+      possible_drop:
+        value: 18.6535646
+        unit: delta_degC
+        rel_tol: 0.002
+      moisture_added:
+        value: 0.00675346636
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_enthalpy:
+        value: 60.2940985
+        unit: kJ/kg
+        rel_tol: 0.002
+- id: N-5107-P1
+  title: Air that is already almost saturated
+  kind: cross_check
+  source: Within 2 K of its wet bulb point, so the cooler is of little use.
+  inputs:
+    outdoor_temperature: 30 degC
+    outdoor_relative_humidity: 0.85
+  expect:
+    no_warnings: true
+    results:
+      supply_temperature:
+        value: 28.2795007
+        unit: degC
+        rel_tol: 0.002
+      supply_humidity:
+        value: 0.0236780587
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_relative_humidity:
+        value: 0.966656341
+        unit: '1'
+        rel_tol: 0.002
+      wet_bulb:
+        value: 27.8493758
+        unit: degC
+        rel_tol: 0.002
+      drop:
+        value: 1.72049934
+        unit: delta_degC
+        rel_tol: 0.002
+      possible_drop:
+        value: 2.15062418
+        unit: delta_degC
+        rel_tol: 0.002
+      moisture_added:
+        value: 0.00070658447
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_enthalpy:
+        value: 88.9134653
+        unit: kJ/kg
+        rel_tol: 0.002
+- id: N-5107-B1
+  title: A pad that saturates the air fully
+  kind: boundary
+  source: At an efficiency of 1 the air leaves at its wet bulb point.
+  inputs:
+    outdoor_temperature: 40 degC
+    outdoor_relative_humidity: 0.2
+    effectiveness: 1.0
+  expect:
+    results:
+      supply_temperature:
+        value: 22.0322032
+        unit: degC
+        rel_tol: 0.002
+      supply_humidity:
+        value: 0.0164299323
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_relative_humidity:
+        value: 0.984098179
+        unit: '1'
+        rel_tol: 0.002
+      wet_bulb:
+        value: 22.0322032
+        unit: degC
+        rel_tol: 0.002
+      drop:
+        value: 17.9677968
+        unit: delta_degC
+        rel_tol: 0.002
+      possible_drop:
+        value: 17.9677968
+        unit: delta_degC
+        rel_tol: 0.002
+      moisture_added:
+        value: 0.00723176733
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_enthalpy:
+        value: 63.928954
+        unit: kJ/kg
+        rel_tol: 0.002
+- id: N-5107-R1
+  title: Pressure and altitude together
+  kind: reject
+  source: The altitude only serves to estimate the pressure.
+  inputs:
+    outdoor_temperature: 40 degC
+    outdoor_relative_humidity: 0.2
+    absolute_pressure: 101.325 kPa
+    altitude: 1200 m
+  expect_error: invalid_value

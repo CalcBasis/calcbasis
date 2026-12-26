@@ -1,0 +1,192 @@
+calculation: mechanical/N-3207
+cases:
+- id: N-3207-V1
+  title: Lead acid battery on boost charge
+  kind: hand_calculation
+  source: 5 A for an hour pass 18 000 C, which make 0.0933 mol and 2.282 L of hydrogen per cell at 25 °C.
+  inputs:
+    cells: 120
+    current: 5 A
+    volume: 60 m**3
+  expect:
+    no_warnings: true
+    results:
+      hydrogen:
+        value: 0.273851324
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hydrogen_per_cell:
+        value: 0.00228209437
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hydrogen_mass:
+        value: 0.022565917
+        unit: kg/h
+        rel_tol: 1.0e-06
+      oxygen:
+        value: 0.136925662
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      ideal_flow:
+        value: 27.1112811
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow:
+        value: 54.2225622
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 0.903709371
+        unit: 1/h
+        rel_tol: 1.0e-06
+      time_to_limit:
+        value: 2.19096987
+        unit: h
+        rel_tol: 1.0e-06
+      time_to_lel:
+        value: 8.76387947
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-3207-V2
+  title: Float charge, a fifth of the current making gas
+  kind: hand_calculation
+  source: Only a fifth of 12 A gasses, and the room is held at 1.5 % by volume.
+  inputs:
+    cells: 240
+    current: 12 A
+    gassing_share: 0.2
+    temperature: 30 degC
+    allowed_concentration: 0.015
+    mixing: 2.5
+    volume: 100 m**3
+  expect:
+    no_warnings: true
+    results:
+      hydrogen:
+        value: 0.26730608
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hydrogen_per_cell:
+        value: 0.00111377533
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hydrogen_mass:
+        value: 0.0216632804
+        unit: kg/h
+        rel_tol: 1.0e-06
+      oxygen:
+        value: 0.13365304
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      ideal_flow:
+        value: 17.5530993
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow:
+        value: 43.8827482
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 0.438827482
+        unit: 1/h
+        rel_tol: 1.0e-06
+      time_to_limit:
+        value: 5.61154463
+        unit: h
+        rel_tol: 1.0e-06
+      time_to_lel:
+        value: 14.964119
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-3207-P1
+  title: Hard charge in a cupboard
+  kind: cross_check
+  source: The cupboard reaches 1 % in under half an hour without any ventilation.
+  inputs:
+    cells: 60
+    current: 30 A
+    volume: 15 m**3
+  expect:
+    warnings:
+    - fast
+    results:
+      hydrogen:
+        value: 0.821553973
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hydrogen_per_cell:
+        value: 0.0136925662
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hydrogen_mass:
+        value: 0.0676977511
+        unit: kg/h
+        rel_tol: 1.0e-06
+      oxygen:
+        value: 0.410776987
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      ideal_flow:
+        value: 81.3338434
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow:
+        value: 162.667687
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 10.8445124
+        unit: 1/h
+        rel_tol: 1.0e-06
+      time_to_limit:
+        value: 0.182580822
+        unit: h
+        rel_tol: 1.0e-06
+      time_to_lel:
+        value: 0.730323289
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-3207-B1
+  title: One cell at 1 A and at the lower explosive limit
+  kind: boundary
+  source: At 0 °C and 4 % by volume, with perfect mixing.
+  inputs:
+    cells: 1
+    current: 1 A
+    temperature: 0 degC
+    allowed_concentration: 0.04
+    mixing: 1.0
+  expect:
+    results:
+      hydrogen:
+        value: 0.000418147964
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hydrogen_per_cell:
+        value: 0.000418147964
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hydrogen_mass:
+        value: 3.76098617e-05
+        unit: kg/h
+        rel_tol: 1.0e-06
+      oxygen:
+        value: 0.000209073982
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      ideal_flow:
+        value: 0.0100355511
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow:
+        value: 0.0100355511
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3207-R1
+  title: No current
+  kind: reject
+  source: Nothing is being charged.
+  inputs:
+    cells: 120
+    current: 0 A
+  expect_error: out_of_scope

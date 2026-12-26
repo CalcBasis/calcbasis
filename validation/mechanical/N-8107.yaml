@@ -1,0 +1,235 @@
+calculation: mechanical/N-8107
+cases:
+- id: N-8107-V1
+  title: Orifice of 2 mm in a 10 mm pipe
+  kind: hand_calculation
+  source: β = 0.2, so the factor of approach is 1.0008 and K = 0.6105; 700 kPa over the orifice.
+  inputs:
+    orifice_diameter: 2.0 mm
+    upstream_diameter: 10.0 mm
+    upstream_pressure: 1000.0 kPa
+    downstream_pressure: 300.0 kPa
+    upstream_density: 1150 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 277.040244
+        unit: kg/h
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 0.24090456
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      velocity:
+        value: 21.3006397
+        unit: m/s
+        rel_tol: 1.0e-06
+      approach_factor:
+        value: 1.00080096
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 0.610488586
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_difference:
+        value: 700.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      area:
+        value: 3.14159265
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: N-8107-V2
+  title: With the check against the capacity
+  kind: hand_calculation
+  source: A capacity of 10 kW at 150 kJ/kg asks for 240 kg/h.
+  inputs:
+    orifice_diameter: 2.0 mm
+    upstream_diameter: 10.0 mm
+    upstream_pressure: 1000.0 kPa
+    downstream_pressure: 300.0 kPa
+    upstream_density: 1150 kg/m**3
+    cooling_load: 10.0 kW
+    refrigeration_effect: 150.0 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 277.040244
+        unit: kg/h
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 0.24090456
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      velocity:
+        value: 21.3006397
+        unit: m/s
+        rel_tol: 1.0e-06
+      approach_factor:
+        value: 1.00080096
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 0.610488586
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_difference:
+        value: 700.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      area:
+        value: 3.14159265
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_flow:
+        value: 240.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.866300134
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8107-V3
+  title: Vapour through the orifice
+  kind: hand_calculation
+  source: With Y = 0.85 and a density of 20 kg/m³.
+  inputs:
+    orifice_diameter: 5.0 mm
+    upstream_pressure: 800.0 kPa
+    downstream_pressure: 500.0 kPa
+    upstream_density: 20 kg/m**3
+    expansion_factor: 0.85
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 126.961421
+        unit: kg/h
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 6.34807105
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      velocity:
+        value: 89.8068344
+        unit: m/s
+        rel_tol: 1.0e-06
+      approach_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 0.61
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_difference:
+        value: 300.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      area:
+        value: 19.6349541
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: N-8107-B1
+  title: Without the pipe before it
+  kind: boundary
+  source: Without d_1 the factor of approach is 1 and K is the discharge coefficient.
+  inputs:
+    orifice_diameter: 2.0 mm
+    upstream_pressure: 1000.0 kPa
+    downstream_pressure: 300.0 kPa
+    upstream_density: 1150 kg/m**3
+  expect:
+    results:
+      mass_flow:
+        value: 276.818523
+        unit: kg/h
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 0.240711759
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      velocity:
+        value: 21.2835924
+        unit: m/s
+        rel_tol: 1.0e-06
+      approach_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 0.61
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_difference:
+        value: 700.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      area:
+        value: 3.14159265
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: N-8107-P1
+  title: Orifice too small for the capacity
+  kind: hand_calculation
+  source: 30 kW at 150 kJ/kg ask for more than the orifice carries.
+  inputs:
+    orifice_diameter: 2.0 mm
+    upstream_diameter: 10.0 mm
+    upstream_pressure: 1000.0 kPa
+    downstream_pressure: 300.0 kPa
+    upstream_density: 1150 kg/m**3
+    cooling_load: 30.0 kW
+    refrigeration_effect: 150.0 kJ/kg
+  expect:
+    warnings:
+    - orifice_small
+    results:
+      utilization:
+        value: 2.5989004
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8107-P2
+  title: Wide orifice in a narrow pipe
+  kind: hand_calculation
+  source: β = 0.6 is at the edge of the simple form.
+  inputs:
+    orifice_diameter: 6.0 mm
+    upstream_diameter: 10.0 mm
+    upstream_pressure: 1000.0 kPa
+    downstream_pressure: 300.0 kPa
+    upstream_density: 1150 kg/m**3
+  expect:
+    warnings:
+    - beta_large
+    results:
+      approach_factor:
+        value: 1.07186616
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8107-R1
+  title: Pressure that does not fall
+  kind: reject
+  source: The same pressure on both sides.
+  inputs:
+    orifice_diameter: 2.0 mm
+    upstream_diameter: 10.0 mm
+    upstream_pressure: 1000.0 kPa
+    downstream_pressure: 1000.0 kPa
+    upstream_density: 1150 kg/m**3
+  expect_error: out_of_scope
+- id: N-8107-R2
+  title: Capacity without the refrigeration effect
+  kind: reject
+  source: Only one of the two is given.
+  inputs:
+    orifice_diameter: 2.0 mm
+    upstream_diameter: 10.0 mm
+    upstream_pressure: 1000.0 kPa
+    downstream_pressure: 300.0 kPa
+    upstream_density: 1150 kg/m**3
+    cooling_load: 10.0 kW
+  expect_error: missing_input

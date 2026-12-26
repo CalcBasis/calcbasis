@@ -1,0 +1,168 @@
+calculation: mechanical/N-5111
+cases:
+- id: N-5111-V1
+  title: Medium filter of an office system
+  kind: hand_calculation
+  source: D = 0.2·0.6·10000·2160/1000 g over a quarter of running, and 400 g last 400/1.2 h.
+  inputs:
+    concentration: 0.2 mg/m**3
+    efficiency: 0.6
+    flow: 10000 m**3/h
+    interval: 2160 h
+    capacity: 400 g
+  expect:
+    warnings:
+    - too_long
+    results:
+      rate:
+        value: 1.2
+        unit: g/h
+        rel_tol: 1.0e-06
+      caught:
+        value: 1200.0
+        unit: mg/h
+        rel_tol: 1.0e-06
+      passing:
+        value: 0.08
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      yearly_dust:
+        value: 10512.0
+        unit: g
+        rel_tol: 1.0e-06
+      dust_load:
+        value: 2592.0
+        unit: g
+        rel_tol: 1.0e-06
+      life:
+        value: 333.333333
+        unit: h
+        rel_tol: 1.0e-06
+      changes_per_year:
+        value: 26.28
+        unit: 1/a
+        rel_tol: 1.0e-06
+- id: N-5111-V2
+  title: Fine filter in dusty air
+  kind: hand_calculation
+  source: A fine filter in 0.35 mg/m³ of PM2.5 catches 0.9 of it.
+  inputs:
+    concentration: 0.35 mg/m**3
+    efficiency: 0.9
+    flow: 20000 m**3/h
+    interval: 4380 h
+  expect:
+    no_warnings: true
+    results:
+      rate:
+        value: 6.3
+        unit: g/h
+        rel_tol: 1.0e-06
+      caught:
+        value: 6300.0
+        unit: mg/h
+        rel_tol: 1.0e-06
+      passing:
+        value: 0.035
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      yearly_dust:
+        value: 55188.0
+        unit: g
+        rel_tol: 1.0e-06
+      dust_load:
+        value: 27594.0
+        unit: g
+        rel_tol: 1.0e-06
+- id: N-5111-V3
+  title: Changed once a year, which the capacity does not last
+  kind: cross_check
+  source: The interval is longer than the holding capacity lasts, so the warning is raised.
+  inputs:
+    concentration: 0.2 mg/m**3
+    efficiency: 0.6
+    flow: 10000 m**3/h
+    interval: 8760 h
+    capacity: 400 g
+  expect:
+    warnings:
+    - too_long
+    results:
+      rate:
+        value: 1.2
+        unit: g/h
+        rel_tol: 1.0e-06
+      caught:
+        value: 1200.0
+        unit: mg/h
+        rel_tol: 1.0e-06
+      passing:
+        value: 0.08
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      yearly_dust:
+        value: 10512.0
+        unit: g
+        rel_tol: 1.0e-06
+      dust_load:
+        value: 10512.0
+        unit: g
+        rel_tol: 1.0e-06
+      life:
+        value: 333.333333
+        unit: h
+        rel_tol: 1.0e-06
+      changes_per_year:
+        value: 26.28
+        unit: 1/a
+        rel_tol: 1.0e-06
+- id: N-5111-B1
+  title: Filter that lets nothing through
+  kind: boundary
+  source: At an efficiency of 1 everything is caught and nothing passes.
+  inputs:
+    concentration: 0.2 mg/m**3
+    efficiency: 1.0
+    flow: 10000 m**3/h
+    interval: 2160 h
+  expect:
+    results:
+      rate:
+        value: 2.0
+        unit: g/h
+        rel_tol: 1.0e-06
+      caught:
+        value: 2000.0
+        unit: mg/h
+        rel_tol: 1.0e-06
+      passing:
+        value: 0.0
+        unit: mg/m**3
+        abs_tol: 1.0e-09
+      yearly_dust:
+        value: 17520.0
+        unit: g
+        rel_tol: 1.0e-06
+      dust_load:
+        value: 4320.0
+        unit: g
+        rel_tol: 1.0e-06
+- id: N-5111-R1
+  title: Neither an interval nor a capacity
+  kind: reject
+  source: One of the two is needed to say anything about the dust.
+  inputs:
+    concentration: 0.2 mg/m**3
+    efficiency: 0.6
+    flow: 10000 m**3/h
+  expect_error: missing_input
+- id: N-5111-R2
+  title: Nothing is caught, yet the life is asked for
+  kind: reject
+  source: A filter that catches nothing never fills.
+  inputs:
+    concentration: 0.2 mg/m**3
+    efficiency: 0.0
+    flow: 10000 m**3/h
+    capacity: 400 g
+  expect_error: out_of_scope

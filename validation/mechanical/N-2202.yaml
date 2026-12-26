@@ -1,0 +1,321 @@
+calculation: mechanical/N-2202
+cases:
+- id: N-2202-V1
+  title: Glass of one wall at this hour
+  kind: hand_calculation
+  source: 10·190·0.74·0.8 = 1124.8 W.
+  inputs:
+    glass:
+    - area: 10.0 m**2
+      solar_heat_gain_factor: 190.0 W/m**2
+      shading_coefficient: 0.74
+      cooling_load_factor: 0.8
+  expect:
+    no_warnings: true
+    results:
+      glass_load:
+        value: 1124.8
+        unit: W
+        rel_tol: 1.0e-06
+      glass_area:
+        value: 10.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      people_sensible:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      people_latent:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      lighting_load:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      appliance_sensible:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      appliance_latent:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      sensible:
+        value: 1124.8
+        unit: W
+        rel_tol: 1.0e-06
+      latent:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      total:
+        value: 1124.8
+        unit: W
+        rel_tol: 1.0e-06
+      sensible_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2202-V2
+  title: Glass, people, lights and computers
+  kind: hand_calculation
+  source: 20 people at 75 W sensible with a factor of 0.9, fluorescent lights at 1.25 and dry equipment.
+  inputs:
+    glass:
+    - area: 10.0 m**2
+      solar_heat_gain_factor: 190.0 W/m**2
+      shading_coefficient: 0.74
+      cooling_load_factor: 0.8
+    people: 20
+    sensible_per_person: 75 W
+    latent_per_person: 55 W
+    people_factor: 0.9
+    lighting_wattage: 1500 W
+    ballast_factor: 1.25
+    lighting_factor: 0.95
+    appliance_wattage: 2000 W
+    appliance_usage: 0.6
+  expect:
+    no_warnings: true
+    results:
+      glass_load:
+        value: 1124.8
+        unit: W
+        rel_tol: 1.0e-06
+      glass_area:
+        value: 10.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      people_sensible:
+        value: 1350.0
+        unit: W
+        rel_tol: 1.0e-06
+      people_latent:
+        value: 1100.0
+        unit: W
+        rel_tol: 1.0e-06
+      lighting_load:
+        value: 1781.25
+        unit: W
+        rel_tol: 1.0e-06
+      appliance_sensible:
+        value: 1200.0
+        unit: W
+        rel_tol: 1.0e-06
+      appliance_latent:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      sensible:
+        value: 5456.05
+        unit: W
+        rel_tol: 1.0e-06
+      latent:
+        value: 1100.0
+        unit: W
+        rel_tol: 1.0e-06
+      total:
+        value: 6556.05
+        unit: W
+        rel_tol: 1.0e-06
+      sensible_factor:
+        value: 0.832216045
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2202-V3
+  title: A food warmer that gives off half its heat as moisture
+  kind: hand_calculation
+  source: Half of 1200 W taken at 0.8 is latent.
+  inputs:
+    people: 4
+    sensible_per_person: 70 W
+    latent_per_person: 100 W
+    appliance_wattage: 1200 W
+    appliance_usage: 0.8
+    appliance_latent: 0.5
+  expect:
+    no_warnings: true
+    results:
+      glass_load:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      glass_area:
+        value: 0.0
+        unit: m**2
+        abs_tol: 1.0e-09
+      people_sensible:
+        value: 280.0
+        unit: W
+        rel_tol: 1.0e-06
+      people_latent:
+        value: 400.0
+        unit: W
+        rel_tol: 1.0e-06
+      lighting_load:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      appliance_sensible:
+        value: 480.0
+        unit: W
+        rel_tol: 1.0e-06
+      appliance_latent:
+        value: 480.0
+        unit: W
+        rel_tol: 1.0e-06
+      sensible:
+        value: 760.0
+        unit: W
+        rel_tol: 1.0e-06
+      latent:
+        value: 880.0
+        unit: W
+        rel_tol: 1.0e-06
+      total:
+        value: 1640.0
+        unit: W
+        rel_tol: 1.0e-06
+      sensible_factor:
+        value: 0.463414634
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2202-V4
+  title: Solar heat gain factor from the properties of the glass
+  kind: published
+  source: 'Equation 33.5 of the lecture: SHGF = I·(τ + α·U/h_o), with 500 W/m², τ 0.80, α 0.12, U 5.9 and h_o 23.'
+  inputs:
+    glass:
+    - area: 10.0 m**2
+      solar_heat_gain_factor: 190.0 W/m**2
+      shading_coefficient: 0.74
+      cooling_load_factor: 0.8
+    incident_radiation: 500 W/m**2
+    glass_transmittance: 0.8
+    glass_absorptance: 0.12
+    glass_transmission: 5.9 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      glass_load:
+        value: 1124.8
+        unit: W
+        rel_tol: 1.0e-06
+      glass_area:
+        value: 10.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      people_sensible:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      people_latent:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      lighting_load:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      appliance_sensible:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      appliance_latent:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      sensible:
+        value: 1124.8
+        unit: W
+        rel_tol: 1.0e-06
+      latent:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      total:
+        value: 1124.8
+        unit: W
+        rel_tol: 1.0e-06
+      sensible_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      own_factor:
+        value: 415.391304
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2202-B1
+  title: Shade that lets nothing through at this hour
+  kind: boundary
+  source: A cooling load factor of zero leaves only the people.
+  inputs:
+    glass:
+    - area: 10.0 m**2
+      solar_heat_gain_factor: 190.0 W/m**2
+      shading_coefficient: 0.74
+      cooling_load_factor: 0.0
+    people: 2
+    sensible_per_person: 70 W
+    latent_per_person: 60 W
+  expect:
+    results:
+      glass_load:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      glass_area:
+        value: 10.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      people_sensible:
+        value: 140.0
+        unit: W
+        rel_tol: 1.0e-06
+      people_latent:
+        value: 120.0
+        unit: W
+        rel_tol: 1.0e-06
+      lighting_load:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      appliance_sensible:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      appliance_latent:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      sensible:
+        value: 140.0
+        unit: W
+        rel_tol: 1.0e-06
+      latent:
+        value: 120.0
+        unit: W
+        rel_tol: 1.0e-06
+      total:
+        value: 260.0
+        unit: W
+        rel_tol: 1.0e-06
+      sensible_factor:
+        value: 0.538461538
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2202-R1
+  title: Nothing that makes a load
+  kind: reject
+  source: Every source is left out or zero.
+  inputs:
+    lighting_wattage: 0 W
+  expect_error: out_of_scope
+- id: N-2202-R2
+  title: People without their heat
+  kind: reject
+  source: The heat of one person is needed.
+  inputs:
+    people: 10
+  expect_error: missing_input

@@ -1,0 +1,209 @@
+calculation: mechanical/N-2303
+cases:
+- id: N-2303-V1
+  title: Chiller with a load profile
+  kind: hand_calculation
+  source: 300 + 0.6·900 + 0.3·1200 = 1200 equivalent full load hours.
+  inputs:
+    design_load: 250 kW
+    profile:
+    - load_share: 1.0
+      hours: 300.0 h
+    - load_share: 0.6
+      hours: 900.0 h
+    - load_share: 0.3
+      hours: 1200.0 h
+    efficiency: 3.2
+    auxiliary_power: 8 kW
+    standby_power: 1.5 kW
+    price: 0.9 1/(kW*h)
+    floor_area: 4000 m**2
+  expect:
+    no_warnings: true
+    results:
+      hours:
+        value: 1200.0
+        unit: h
+        rel_tol: 1.0e-06
+      delivered:
+        value: 300000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      energy:
+        value: 93750.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      auxiliary_energy:
+        value: 19200.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      standby_energy:
+        value: 13140.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      total_energy:
+        value: 126090.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 0.136986301
+        unit: '1'
+        rel_tol: 1.0e-06
+      profile_hours:
+        value: 2400.0
+        unit: h
+        rel_tol: 1.0e-06
+      cost:
+        value: 113481.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      intensity:
+        value: 31.5225
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+- id: N-2303-V2
+  title: Boiler with the hours given straight
+  kind: hand_calculation
+  source: 180·1600/0.92 = 313 043 kW·h of fuel.
+  inputs:
+    design_load: 180 kW
+    full_load_hours: 1600 h
+    efficiency: 0.92
+  expect:
+    no_warnings: true
+    results:
+      hours:
+        value: 1600.0
+        unit: h
+        rel_tol: 1.0e-06
+      delivered:
+        value: 288000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      energy:
+        value: 313043.478
+        unit: kW*h
+        rel_tol: 1.0e-06
+      auxiliary_energy:
+        value: 0.0
+        unit: kW*h
+        abs_tol: 1.0e-09
+      standby_energy:
+        value: 0.0
+        unit: kW*h
+        abs_tol: 1.0e-09
+      total_energy:
+        value: 313043.478
+        unit: kW*h
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 0.182648402
+        unit: '1'
+        rel_tol: 1.0e-06
+      profile_hours:
+        value: 1600.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-2303-P1
+  title: Plant that hardly ever runs
+  kind: cross_check
+  source: Under 100 equivalent hours a year.
+  inputs:
+    design_load: 500 kW
+    full_load_hours: 60 h
+  expect:
+    warnings:
+    - few_hours
+    results:
+      hours:
+        value: 60.0
+        unit: h
+        rel_tol: 1.0e-06
+      delivered:
+        value: 30000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      energy:
+        value: 30000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      auxiliary_energy:
+        value: 0.0
+        unit: kW*h
+        abs_tol: 1.0e-09
+      standby_energy:
+        value: 0.0
+        unit: kW*h
+        abs_tol: 1.0e-09
+      total_energy:
+        value: 30000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 0.00684931507
+        unit: '1'
+        rel_tol: 1.0e-06
+      profile_hours:
+        value: 60.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-2303-B1
+  title: A whole year at the design load
+  kind: boundary
+  source: 8760 hours are a load factor of exactly 1.
+  inputs:
+    design_load: 100 kW
+    full_load_hours: 8760 h
+  expect:
+    results:
+      hours:
+        value: 8760.0
+        unit: h
+        rel_tol: 1.0e-06
+      delivered:
+        value: 876000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      energy:
+        value: 876000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      auxiliary_energy:
+        value: 0.0
+        unit: kW*h
+        abs_tol: 1.0e-09
+      standby_energy:
+        value: 0.0
+        unit: kW*h
+        abs_tol: 1.0e-09
+      total_energy:
+        value: 876000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      profile_hours:
+        value: 8760.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-2303-R1
+  title: Hours above a year
+  kind: reject
+  source: 8800 hours do not fit in a year.
+  inputs:
+    design_load: 100 kW
+    full_load_hours: 8800 h
+  expect_error: out_of_scope
+- id: N-2303-R2
+  title: Hours given twice
+  kind: reject
+  source: A profile and the hours together.
+  inputs:
+    design_load: 100 kW
+    full_load_hours: 1000 h
+    profile:
+    - load_share: 1.0
+      hours: 500.0 h
+  expect_error: out_of_scope

@@ -1,0 +1,202 @@
+calculation: mechanical/N-9008
+cases:
+- id: N-9008-V1
+  title: Tower of 200 kg/s at a loading of 2.2 kg/(s·m²)
+  kind: hand_calculation
+  source: B = 200/2.2 m² of base, and the fill is Z = 1.4·2.2/0.445 m high.
+  inputs:
+    water_flow: 200 kg/s
+    loading_factor: 2.2 kg/(s*m**2)
+    characteristic: 1.4
+  expect:
+    no_warnings: true
+    results:
+      base_area:
+        value: 90.9090909
+        unit: m**2
+        rel_tol: 1.0e-06
+      cell_area:
+        value: 90.9090909
+        unit: m**2
+        rel_tol: 1.0e-06
+      fill_height:
+        value: 6.92134831
+        unit: m
+        rel_tol: 1.0e-06
+      fill_volume:
+        value: 629.213483
+        unit: m**3
+        rel_tol: 1.0e-06
+      cell_length:
+        value: 9.53462589
+        unit: m
+        rel_tol: 1.0e-06
+      cell_width:
+        value: 9.53462589
+        unit: m
+        rel_tol: 1.0e-06
+      cell_water:
+        value: 200.0
+        unit: kg/s
+        rel_tol: 1.0e-06
+      specific_volume:
+        value: 3.14606742
+        unit: m**3/(kg/s)
+        rel_tol: 1.0e-06
+      transfer_units:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9008-V2
+  title: Four cells of a larger tower
+  kind: hand_calculation
+  source: The base is split into four cells, each 1.5 times as long as it is wide.
+  inputs:
+    water_flow: 600 kg/s
+    loading_factor: 1.8 kg/(s*m**2)
+    characteristic: 1.8
+    transfer_coefficient: 0.5 kg/(s*m**3)
+    cells: 4
+    length_to_width: 1.5
+  expect:
+    no_warnings: true
+    results:
+      base_area:
+        value: 333.333333
+        unit: m**2
+        rel_tol: 1.0e-06
+      cell_area:
+        value: 83.3333333
+        unit: m**2
+        rel_tol: 1.0e-06
+      fill_height:
+        value: 6.48
+        unit: m
+        rel_tol: 1.0e-06
+      fill_volume:
+        value: 2160.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      cell_length:
+        value: 11.1803399
+        unit: m
+        rel_tol: 1.0e-06
+      cell_width:
+        value: 7.45355992
+        unit: m
+        rel_tol: 1.0e-06
+      cell_water:
+        value: 150.0
+        unit: kg/s
+        rel_tol: 1.0e-06
+      specific_volume:
+        value: 3.6
+        unit: m**3/(kg/s)
+        rel_tol: 1.0e-06
+      transfer_units:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9008-V3
+  title: Hard duty on a heavily loaded base
+  kind: cross_check
+  source: A large characteristic on a heavy loading drives the fill over 20 m, which the warning points out.
+  inputs:
+    water_flow: 200 kg/s
+    loading_factor: 4 kg/(s*m**2)
+    characteristic: 2.6
+  expect:
+    warnings:
+    - tall_fill
+    results:
+      base_area:
+        value: 50.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      cell_area:
+        value: 50.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      fill_height:
+        value: 23.3707865
+        unit: m
+        rel_tol: 1.0e-06
+      fill_volume:
+        value: 1168.53933
+        unit: m**3
+        rel_tol: 1.0e-06
+      cell_length:
+        value: 7.07106781
+        unit: m
+        rel_tol: 1.0e-06
+      cell_width:
+        value: 7.07106781
+        unit: m
+        rel_tol: 1.0e-06
+      cell_water:
+        value: 200.0
+        unit: kg/s
+        rel_tol: 1.0e-06
+      specific_volume:
+        value: 5.84269663
+        unit: m**3/(kg/s)
+        rel_tol: 1.0e-06
+      transfer_units:
+        value: 2.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9008-B1
+  title: Unit loading, unit coefficient
+  kind: boundary
+  source: With ℓ = 1 and Ka = 1 the base is the water flow itself and the height is the characteristic.
+  inputs:
+    water_flow: 100 kg/s
+    loading_factor: 1 kg/(s*m**2)
+    characteristic: 1.0
+    transfer_coefficient: 1 kg/(s*m**3)
+  expect:
+    results:
+      base_area:
+        value: 100.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      cell_area:
+        value: 100.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      fill_height:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      fill_volume:
+        value: 100.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      cell_length:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      cell_width:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      cell_water:
+        value: 100.0
+        unit: kg/s
+        rel_tol: 1.0e-06
+      specific_volume:
+        value: 1.0
+        unit: m**3/(kg/s)
+        rel_tol: 1.0e-06
+      transfer_units:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9008-R1
+  title: Loading factor left out
+  kind: reject
+  source: The base area is the water flow over the loading factor.
+  inputs:
+    water_flow: 200 kg/s
+    characteristic: 1.4
+  expect_error: missing_input

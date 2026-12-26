@@ -1,0 +1,230 @@
+calculation: mechanical/N-8413
+cases:
+- id: N-8413-V1
+  title: Row of collectors at 35° at noon of the shortest day
+  kind: hand_calculation
+  source: h = 2·sin 35°, the shadow is h/tan 31° and the pitch is that plus the depth 2·cos 35° of the collector itself.
+  inputs:
+    tilt: 35 deg
+    solar_altitude: 31 deg
+    collector_length: 2 m
+    rows: 6
+  expect:
+    no_warnings: true
+    results:
+      spacing:
+        value: 3.54748708
+        unit: m
+        rel_tol: 1.0e-06
+      shadow:
+        value: 1.90918299
+        unit: m
+        rel_tol: 1.0e-06
+      clear_gap:
+        value: 1.90918299
+        unit: m
+        rel_tol: 1.0e-06
+      collector_height:
+        value: 1.14715287
+        unit: m
+        rel_tol: 1.0e-06
+      base_depth:
+        value: 1.63830409
+        unit: m
+        rel_tol: 1.0e-06
+      ground_ratio:
+        value: 0.563779362
+        unit: '1'
+        rel_tol: 1.0e-06
+      field_depth:
+        value: 19.3757395
+        unit: m
+        rel_tol: 1.0e-06
+      area_per_ground:
+        value: 0.563779362
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8413-V2
+  title: Flatter collectors, sun to one side
+  kind: hand_calculation
+  source: The shadow is shortened by cos 30° when the sun does not stand in front of the rows.
+  inputs:
+    tilt: 20 deg
+    solar_altitude: 45 deg
+    azimuth_difference: 30 deg
+    collector_length: 1.6 m
+    rows: 4
+  expect:
+    no_warnings: true
+    results:
+      spacing:
+        value: 1.97742521
+        unit: m
+        rel_tol: 1.0e-06
+      shadow:
+        value: 0.473917012
+        unit: m
+        rel_tol: 1.0e-06
+      clear_gap:
+        value: 0.473917012
+        unit: m
+        rel_tol: 1.0e-06
+      collector_height:
+        value: 0.547232229
+        unit: m
+        rel_tol: 1.0e-06
+      base_depth:
+        value: 1.50350819
+        unit: m
+        rel_tol: 1.0e-06
+      ground_ratio:
+        value: 0.809133006
+        unit: '1'
+        rel_tol: 1.0e-06
+      field_depth:
+        value: 7.43578381
+        unit: m
+        rel_tol: 1.0e-06
+      area_per_ground:
+        value: 0.809133006
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8413-V3
+  title: Low winter sun
+  kind: cross_check
+  source: Below a solar altitude of 10° the pitch grows very large, which the warning points out.
+  inputs:
+    tilt: 30 deg
+    solar_altitude: 8 deg
+    collector_length: 2 m
+    rows: 3
+  expect:
+    warnings:
+    - low_sun
+    results:
+      spacing:
+        value: 8.84742053
+        unit: m
+        rel_tol: 1.0e-06
+      shadow:
+        value: 7.11536972
+        unit: m
+        rel_tol: 1.0e-06
+      clear_gap:
+        value: 7.11536972
+        unit: m
+        rel_tol: 1.0e-06
+      collector_height:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      base_depth:
+        value: 1.73205081
+        unit: m
+        rel_tol: 1.0e-06
+      ground_ratio:
+        value: 0.226054588
+        unit: '1'
+        rel_tol: 1.0e-06
+      field_depth:
+        value: 19.4268919
+        unit: m
+        rel_tol: 1.0e-06
+      area_per_ground:
+        value: 0.226054588
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8413-B1
+  title: Collectors laid flat
+  kind: boundary
+  source: At no tilt there is no height, so no row shades the next and the pitch is the depth of the collector.
+  inputs:
+    tilt: 0 deg
+    solar_altitude: 31 deg
+    collector_length: 2 m
+  expect:
+    results:
+      spacing:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      shadow:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      clear_gap:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      collector_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      base_depth:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      ground_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      field_depth:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      area_per_ground:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8413-V4
+  title: Height measured instead of the slope length
+  kind: hand_calculation
+  source: A height of 1 m given on its own replaces L·sin β, while the depth still follows the slope length.
+  inputs:
+    tilt: 35 deg
+    solar_altitude: 31 deg
+    collector_length: 2 m
+    height: 1 m
+  expect:
+    no_warnings: true
+    results:
+      spacing:
+        value: 3.30258357
+        unit: m
+        rel_tol: 1.0e-06
+      shadow:
+        value: 1.66427948
+        unit: m
+        rel_tol: 1.0e-06
+      clear_gap:
+        value: 1.66427948
+        unit: m
+        rel_tol: 1.0e-06
+      collector_height:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      base_depth:
+        value: 1.63830409
+        unit: m
+        rel_tol: 1.0e-06
+      ground_ratio:
+        value: 0.605586492
+        unit: '1'
+        rel_tol: 1.0e-06
+      field_depth:
+        value: 4.94088766
+        unit: m
+        rel_tol: 1.0e-06
+      area_per_ground:
+        value: 0.605586492
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8413-R1
+  title: Solar altitude left out
+  kind: reject
+  source: The shadow follows the altitude of the sun.
+  inputs:
+    tilt: 35 deg
+    collector_length: 2 m
+  expect_error: missing_input

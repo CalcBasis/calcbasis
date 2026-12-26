@@ -1,0 +1,195 @@
+calculation: mechanical/N-9009
+cases:
+- id: N-9009-V1
+  title: Fan and pump of an induced draught tower
+  kind: hand_calculation
+  source: The moist air takes (R_a + H_t·R_v)·T/p m³ for each kg of dry air, the fan 197.5 W for each m³/s of it, and the
+    pump lifts the water 6 + 3.048 m.
+  inputs:
+    air_flow: 150 kg/s
+    air_temperature: 36 degC
+    humidity: 0.038
+    water_flow: 200 kg/s
+    fill_height: 6 m
+  expect:
+    no_warnings: true
+    results:
+      air_volume:
+        value: 501840.809
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_power:
+        value: 27.5315444
+        unit: kW
+        rel_tol: 1.0e-06
+      pump_head:
+        value: 9.048
+        unit: m
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 25.3515912
+        unit: kW
+        rel_tol: 1.0e-06
+      total_power:
+        value: 52.8831356
+        unit: kW
+        rel_tol: 1.0e-06
+      moist_density:
+        value: 1.1169279
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      specific_power:
+        value: 0.264415678
+        unit: kW/(kg/s)
+        rel_tol: 1.0e-06
+      water_volume:
+        value: 720.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-9009-V2
+  title: Tower at about 1000 m above the sea
+  kind: hand_calculation
+  source: The thinner air takes more volume for the same mass, so the fan takes more power.
+  inputs:
+    air_flow: 60 kg/s
+    air_temperature: 30 degC
+    humidity: 0.027
+    water_flow: 80 kg/s
+    fill_height: 4.5 m
+    extra_head: 3 m
+    pump_efficiency: 0.75
+    pressure: 90 kPa
+  expect:
+    no_warnings: true
+    results:
+      air_volume:
+        value: 217915.89
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_power:
+        value: 11.9551079
+        unit: kW
+        rel_tol: 1.0e-06
+      pump_head:
+        value: 7.5
+        unit: m
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 7.84532
+        unit: kW
+        rel_tol: 1.0e-06
+      total_power:
+        value: 19.8004279
+        unit: kW
+        rel_tol: 1.0e-06
+      moist_density:
+        value: 1.01797074
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      specific_power:
+        value: 0.247505348
+        unit: kW/(kg/s)
+        rel_tol: 1.0e-06
+      water_volume:
+        value: 288.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-9009-B1
+  title: Dry air at the fan
+  kind: boundary
+  source: At a humidity ratio of zero only the gas constant of dry air is left.
+  inputs:
+    air_flow: 150 kg/s
+    air_temperature: 36 degC
+    humidity: 0.0
+    water_flow: 200 kg/s
+    fill_height: 6 m
+  expect:
+    results:
+      air_volume:
+        value: 472945.954
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_power:
+        value: 25.9463405
+        unit: kW
+        rel_tol: 1.0e-06
+      pump_head:
+        value: 9.048
+        unit: m
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 25.3515912
+        unit: kW
+        rel_tol: 1.0e-06
+      total_power:
+        value: 51.2979317
+        unit: kW
+        rel_tol: 1.0e-06
+      moist_density:
+        value: 1.14177951
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      specific_power:
+        value: 0.256489659
+        unit: kW/(kg/s)
+        rel_tol: 1.0e-06
+      water_volume:
+        value: 720.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-9009-V3
+  title: Forced draught fan on the entering air
+  kind: hand_calculation
+  source: A forced draught fan sits in the cooler and drier air that enters, so it moves a smaller volume.
+  inputs:
+    air_flow: 150 kg/s
+    air_temperature: 28 degC
+    humidity: 0.019
+    water_flow: 200 kg/s
+    fill_height: 6 m
+  expect:
+    no_warnings: true
+    results:
+      air_volume:
+        value: 474780.905
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_power:
+        value: 26.047008
+        unit: kW
+        rel_tol: 1.0e-06
+      pump_head:
+        value: 9.048
+        unit: m
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 25.3515912
+        unit: kW
+        rel_tol: 1.0e-06
+      total_power:
+        value: 51.3985992
+        unit: kW
+        rel_tol: 1.0e-06
+      moist_density:
+        value: 1.15897669
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      specific_power:
+        value: 0.256992996
+        unit: kW/(kg/s)
+        rel_tol: 1.0e-06
+      water_volume:
+        value: 720.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-9009-R1
+  title: Fill height left out
+  kind: reject
+  source: The head of the pump follows the height of the fill.
+  inputs:
+    air_flow: 150 kg/s
+    air_temperature: 36 degC
+    humidity: 0.038
+    water_flow: 200 kg/s
+  expect_error: missing_input
