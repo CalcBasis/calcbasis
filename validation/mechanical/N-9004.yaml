@@ -1,0 +1,131 @@
+calculation: mechanical/N-9004
+cases:
+- id: N-9004-V1
+  title: Example 6.2 of the NPTEL course
+  kind: published
+  source: The lecture finds units of 2.734 m, 3.004 of them and 8.213 m, from an area under a curve of six points.
+  inputs:
+    hot_water_temperature: 43.3 degC
+    cold_water_temperature: 29.4 degC
+    air_temperature: 29.4 degC
+    air_wet_bulb: 23.9 degC
+    water_loading: 9764.9 kg/(m**2*h)
+    air_loading: 6835.4 kg/(m**2*h)
+    mass_coefficient: 2500 kg/(m**3*h)
+  expect:
+    no_warnings: true
+    results:
+      unit_height:
+        value: 2.734
+        unit: m
+        rel_tol: 0.001
+      transfer_units:
+        value: 3.004
+        unit: '1'
+        rel_tol: 0.03
+      fill_height:
+        value: 8.213
+        unit: m
+        rel_tol: 0.03
+- id: N-9004-V2
+  title: Example 6.1 with a water film
+  kind: cross_check
+  source: Adaptive quadrature with PsychroLib. The lecture reads 9.27 units and 5.19 m from a drawing; an integration with
+    its own saturation curve gives 9.86.
+  inputs:
+    hot_water_temperature: 45 degC
+    cold_water_temperature: 30 degC
+    air_temperature: 30 degC
+    air_humidity_ratio: 0.019
+    water_loading: 5500 kg/(m**2*h)
+    air_loading: 3279 kg/(m**2*h)
+    mass_coefficient: 5743.5 kg/(m**3*h)
+    water_film_coefficient: 18.18775 kW/(m**3*K)
+  expect:
+    no_warnings: true
+    results:
+      transfer_units:
+        value: 9.67654731
+        unit: '1'
+        rel_tol: 0.003
+      fill_height:
+        value: 5.52440126
+        unit: m
+        rel_tol: 0.003
+      unit_height:
+        value: 0.570906242
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-9004-V3
+  title: Example 6.3 with a margin
+  kind: cross_check
+  source: As above, 10 % added. The lecture reads 2.82 units from a drawing; an integration with its own curve gives 2.66.
+  inputs:
+    hot_water_temperature: 42 degC
+    cold_water_temperature: 29 degC
+    air_temperature: 32 degC
+    air_humidity_ratio: 0.013
+    water_loading: 8505 kg/(m**2*h)
+    air_loading: 5923 kg/(m**2*h)
+    mass_coefficient: 740.375 kg/(m**3*h)
+    margin: 0.1
+  expect:
+    no_warnings: true
+    results:
+      transfer_units:
+        value: 2.63054026
+        unit: '1'
+        rel_tol: 0.002
+      fill_height:
+        value: 23.1487543
+        unit: m
+        rel_tol: 0.002
+      merkel_number:
+        value: 1.83194473
+        unit: '1'
+        rel_tol: 0.002
+- id: N-9004-B1
+  title: Water film without resistance
+  kind: boundary
+  source: A very large coefficient gives the height of the overall coefficient.
+  inputs:
+    hot_water_temperature: 43.3 degC
+    cold_water_temperature: 29.4 degC
+    air_temperature: 29.4 degC
+    air_wet_bulb: 23.9 degC
+    water_loading: 9764.9 kg/(m**2*h)
+    air_loading: 6835.4 kg/(m**2*h)
+    mass_coefficient: 2500 kg/(m**3*h)
+    water_film_coefficient: 1e9 kW/(m**3*K)
+  expect:
+    results:
+      transfer_units:
+        value: 3.07903996
+        unit: '1'
+        rel_tol: 0.002
+- id: N-9004-R1
+  title: Too little air
+  kind: reject
+  source: The operating line cuts the saturation curve.
+  inputs:
+    hot_water_temperature: 43.3 degC
+    cold_water_temperature: 29.4 degC
+    air_temperature: 29.4 degC
+    air_wet_bulb: 23.9 degC
+    water_loading: 9764.9 kg/(m**2*h)
+    air_loading: 4000 kg/(m**2*h)
+    mass_coefficient: 2500 kg/(m**3*h)
+  expect_error: out_of_scope
+- id: N-9004-R2
+  title: Temperatures exchanged
+  kind: reject
+  source: The water would get warmer.
+  inputs:
+    hot_water_temperature: 43.3 degC
+    cold_water_temperature: 50 degC
+    air_temperature: 29.4 degC
+    air_wet_bulb: 23.9 degC
+    water_loading: 9764.9 kg/(m**2*h)
+    air_loading: 6835.4 kg/(m**2*h)
+    mass_coefficient: 2500 kg/(m**3*h)
+  expect_error: out_of_scope

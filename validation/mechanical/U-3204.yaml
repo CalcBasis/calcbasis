@@ -1,0 +1,132 @@
+calculation: mechanical/U-3204
+cases:
+- id: U-3204-V1
+  title: One water tube of 50 mm
+  kind: cross_check
+  source: Colebrook equation solved with brentq.
+  inputs:
+    flow: 10 m**3/h
+    volume: 0.5 m**3
+    diameter: 50 mm
+    density: 1000 kg/m**3
+    viscosity: 1 mPa*s
+    fittings: 10
+  expect:
+    no_warnings: true
+    results:
+      length:
+        value: 254.647909
+        unit: m
+        rel_tol: 1.0e-06
+      velocity_result:
+        value: 1.41471061
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 70735.5303
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.0227465138
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 125.93552
+        unit: kPa
+        rel_tol: 1.0e-06
+      residence_time:
+        value: 180.0
+        unit: s
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 5092.95818
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3204-V2
+  title: Twenty tubes at 2 m/s
+  kind: hand_calculation
+  source: d = √(4·q/(π·N·u)), L = u·τ.
+  inputs:
+    flow: 10 m**3/h
+    volume: 0.05 m**3
+    velocity: 2 m/s
+    tubes: 20
+    density: 800 kg/m**3
+    viscosity: 0.3 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      diameter_result:
+        value: 9.40315973
+        unit: mm
+        rel_tol: 1.0e-06
+      length:
+        value: 36.0
+        unit: m
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 50150.1852
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3204-P1
+  title: Laminar and short
+  kind: hand_calculation
+  source: f = 64/Re.
+  inputs:
+    flow: 0.1 m**3/h
+    volume: 0.0002 m**3
+    diameter: 20 mm
+    density: 1000 kg/m**3
+    viscosity: 10 mPa*s
+  expect:
+    warnings:
+    - not_plug_flow
+    - short_tube
+    results:
+      friction_factor:
+        value: 0.361911474
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 176.838826
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3204-B1
+  title: Smooth tube
+  kind: boundary
+  source: No roughness.
+  inputs:
+    flow: 10 m**3/h
+    volume: 0.5 m**3
+    diameter: 50 mm
+    density: 1000 kg/m**3
+    viscosity: 1 mPa*s
+    roughness: 0 mm
+  expect:
+    results:
+      friction_factor:
+        value: 0.0193607765
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3204-R1
+  title: Neither diameter nor velocity
+  kind: reject
+  source: One is needed.
+  inputs:
+    flow: 10 m**3/h
+    volume: 0.5 m**3
+    density: 1000 kg/m**3
+    viscosity: 1 mPa*s
+  expect_error: missing_input
+- id: U-3204-R2
+  title: Roughness out of all proportion
+  kind: reject
+  source: 1 mm in a tube of 10 mm.
+  inputs:
+    flow: 1 m**3/h
+    volume: 0.005 m**3
+    diameter: 10 mm
+    roughness: 1 mm
+    density: 1000 kg/m**3
+    viscosity: 1 mPa*s
+  expect_error: out_of_scope

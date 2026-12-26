@@ -1,0 +1,120 @@
+calculation: mechanical/N-9003
+cases:
+- id: N-9003-V1
+  title: Example 6.1 of the NPTEL course
+  kind: published
+  source: The lecture draws the tangent with a slope of 8.78 and finds 2623 kg/h, 3279 kg/h and 184 kJ/kg.
+  inputs: &id001
+    hot_water_temperature: 45 degC
+    cold_water_temperature: 30 degC
+    air_temperature: 30 degC
+    air_humidity_ratio: 0.019
+    water_flow: 5500 kg/h
+    air_factor: 1.25
+  expect:
+    no_warnings: true
+    results:
+      least_air_flow:
+        value: 0.728611111
+        unit: kg/s
+        rel_tol: 0.01
+      air_flow_result:
+        value: 0.910833333
+        unit: kg/s
+        rel_tol: 0.01
+      outlet_enthalpy:
+        value: 184.0
+        unit: kJ/kg
+        rel_tol: 0.005
+- id: N-9003-V2
+  title: The same, independent
+  kind: cross_check
+  source: Tangent by a minimum search with PsychroLib.
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      largest_ratio:
+        value: 2.08301402
+        unit: '1'
+        rel_tol: 0.002
+      pinch_temperature:
+        value: 40.922256
+        unit: degC
+        rel_tol: 0.005
+      water_air_ratio:
+        value: 1.66641122
+        unit: '1'
+        rel_tol: 0.002
+      air_volume:
+        value: 2921.0278
+        unit: m**3/h
+        rel_tol: 0.002
+- id: N-9003-V3
+  title: Example 6.2 with its air flow
+  kind: cross_check
+  source: The lecture finds 4546.4 kg/h because it lets the line end on the curve at 43.3 °C; the tangent asks for 1.2 %
+    more.
+  inputs:
+    hot_water_temperature: 43.3 degC
+    cold_water_temperature: 29.4 degC
+    air_temperature: 29.4 degC
+    air_wet_bulb: 23.9 degC
+    water_flow: 9764.9 kg/h
+    air_flow: 6835.4 kg/h
+  expect:
+    no_warnings: true
+    results:
+      least_air_flow:
+        value: 1.27770363
+        unit: kg/s
+        rel_tol: 0.002
+      air_factor_result:
+        value: 1.48604275
+        unit: '1'
+        rel_tol: 0.002
+- id: N-9003-B1
+  title: Touch at the warm end
+  kind: boundary
+  source: With a small range and dry air the line meets the curve at the warm water temperature.
+  inputs:
+    hot_water_temperature: 36 degC
+    cold_water_temperature: 31 degC
+    air_temperature: 30 degC
+    air_wet_bulb: 20 degC
+    water_flow: 100 kg/s
+  expect:
+    results:
+      pinch_temperature:
+        value: 36.0
+        unit: degC
+        rel_tol: 1.0e-05
+      largest_ratio:
+        value: 3.7613258
+        unit: '1'
+        rel_tol: 0.002
+- id: N-9003-R1
+  title: Less than the least flow
+  kind: reject
+  source: The water would not get cold enough.
+  inputs:
+    hot_water_temperature: 43.3 degC
+    cold_water_temperature: 29.4 degC
+    air_temperature: 29.4 degC
+    air_wet_bulb: 23.9 degC
+    water_flow: 9764.9 kg/h
+    air_flow: 4000 kg/h
+  expect_error: out_of_scope
+- id: N-9003-R2
+  title: Factor and flow
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    hot_water_temperature: 43.3 degC
+    cold_water_temperature: 29.4 degC
+    air_temperature: 29.4 degC
+    air_wet_bulb: 23.9 degC
+    water_flow: 9764.9 kg/h
+    air_flow: 6835.4 kg/h
+    air_factor: 1.5
+  expect_error: invalid_value

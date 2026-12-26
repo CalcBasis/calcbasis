@@ -1,0 +1,132 @@
+calculation: mechanical/U-3206
+cases:
+- id: U-3206-V1
+  title: First order, moles stay the same
+  kind: hand_calculation
+  source: 'Closed form: −ln(1 − X) = (r_0/F_A0)·(2/(3·α))·[1 − (1 − α·W)^1.5], p = √(1 − α·W).'
+  inputs:
+    order: 1
+    inlet_rate: 0.5 mol/(kg*min)
+    molar_flow: 20 mol/min
+    catalyst_mass: 50 kg
+    pressure_parameter: 0.01 1/kg
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.659524128
+        unit: '1'
+        rel_tol: 1.0e-07
+      pressure_ratio:
+        value: 0.707106781
+        unit: '1'
+        rel_tol: 1.0e-07
+      mass_no_drop:
+        value: 43.0964406
+        unit: kg
+        rel_tol: 1.0e-07
+- id: U-3206-V2
+  title: Second order with growing moles
+  kind: cross_check
+  source: Balances of moles and pressure solved along the mass of catalyst with scipy.
+  inputs:
+    order: 2
+    inlet_rate: 0.5 mol/(kg*min)
+    molar_flow: 20 mol/min
+    catalyst_mass: 100 kg
+    pressure_parameter: 0.004 1/kg
+    feed_fraction: 0.5
+    mole_change: 1
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.576282947
+        unit: '1'
+        rel_tol: 1.0e-07
+      pressure_ratio:
+        value: 0.719142898
+        unit: '1'
+        rel_tol: 1.0e-07
+      expansion:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_catalyst:
+        value: 0.304676338
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_rate:
+        value: 0.0279785469
+        unit: mol/(kg*min)
+        rel_tol: 1.0e-06
+- id: U-3206-V3
+  title: Mass for 80 %, parameter from the clean bed
+  kind: cross_check
+  source: α = (1 − 0.8²)/80 kg; root of the same balances.
+  inputs:
+    order: 1
+    inlet_rate: 0.5 mol/(kg*min)
+    molar_flow: 20 mol/min
+    conversion: 0.8
+    clean_pressure_ratio: 0.8
+    reference_mass: 80 kg
+    feed_fraction: 0.6
+    mole_change: -0.5
+  expect:
+    no_warnings: true
+    results:
+      parameter_used:
+        value: 0.0045
+        unit: 1/kg
+        rel_tol: 1.0e-06
+      catalyst_mass_result:
+        value: 58.2013256
+        unit: kg
+        rel_tol: 1.0e-06
+- id: U-3206-B1
+  title: No pressure drop
+  kind: boundary
+  source: W = F·ln 5/r_0.
+  inputs:
+    order: 1
+    inlet_rate: 0.5 mol/(kg*min)
+    molar_flow: 20 mol/min
+    conversion: 0.8
+    pressure_parameter: 0 1/kg
+  expect:
+    results:
+      catalyst_mass_result:
+        value: 64.3775165
+        unit: kg
+        rel_tol: 1.0e-08
+      pressure_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_catalyst:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-3206-R1
+  title: Pressure used up
+  kind: reject
+  source: Without reaction the pressure ends at 1/α = 50 kg.
+  inputs:
+    order: 1
+    inlet_rate: 0.5 mol/(kg*min)
+    molar_flow: 20 mol/min
+    catalyst_mass: 60 kg
+    pressure_parameter: 0.02 1/kg
+  expect_error: out_of_scope
+- id: U-3206-R2
+  title: Clean pressure ratio without its mass
+  kind: reject
+  source: The parameter needs both.
+  inputs:
+    order: 1
+    inlet_rate: 0.5 mol/(kg*min)
+    molar_flow: 20 mol/min
+    conversion: 0.8
+    clean_pressure_ratio: 0.8
+  expect_error: missing_input

@@ -1,0 +1,98 @@
+calculation: mechanical/U-3002
+cases:
+- id: U-3002-V1
+  title: Five even points
+  kind: cross_check
+  source: scipy.integrate.simpson and trapezoid on 1/r; the exact integral of the rate law behind it is 16.92 min.
+  inputs:
+    concentration: 2 mol/L
+    rates:
+    - conversion: 0
+      rate: 0.4 mol/(L*min)
+    - conversion: 0.2
+      rate: 0.22857143 mol/(L*min)
+    - conversion: 0.4
+      rate: 0.13333333 mol/(L*min)
+    - conversion: 0.6
+      rate: 0.072727273 mol/(L*min)
+    - conversion: 0.8
+      rate: 0.030769231 mol/(L*min)
+  expect:
+    warnings:
+    - coarse_table
+    results:
+      time_result:
+        value: 16.3333333
+        unit: min
+        rel_tol: 1.0e-06
+      time_lines:
+        value: 17.25
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-3002-V2
+  title: Uneven points, odd number of intervals
+  kind: cross_check
+  source: scipy.integrate.simpson, which closes the last interval with a parabola as well.
+  inputs:
+    concentration: 1.2 mol/L
+    rates:
+    - conversion: 0
+      rate: 0.05 mol/(L*min)
+    - conversion: 0.1
+      rate: 0.06 mol/(L*min)
+    - conversion: 0.25
+      rate: 0.065 mol/(L*min)
+    - conversion: 0.4
+      rate: 0.06 mol/(L*min)
+    - conversion: 0.6
+      rate: 0.045 mol/(L*min)
+    - conversion: 0.7
+      rate: 0.035 mol/(L*min)
+  expect:
+    no_warnings: true
+    results:
+      time_result:
+        value: 15.4479548
+        unit: min
+        rel_tol: 1.0e-06
+      concentration_out:
+        value: 0.36
+        unit: mol/L
+        rel_tol: 1.0e-06
+      mean_rate:
+        value: 0.05437613
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+- id: U-3002-B1
+  title: Constant rate
+  kind: boundary
+  source: C0·X/r = 20 min with both rules.
+  inputs:
+    concentration: 1 mol/L
+    rates:
+    - conversion: 0
+      rate: 0.05 mol/(L*min)
+    - conversion: 1
+      rate: 0.05 mol/(L*min)
+  expect:
+    results:
+      time_result:
+        value: 20.0
+        unit: min
+        rel_tol: 1.0e-06
+      time_lines:
+        value: 20.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-3002-R1
+  title: Conversions out of order
+  kind: reject
+  source: The rows have to rise.
+  inputs:
+    concentration: 1 mol/L
+    rates:
+    - conversion: 0.5
+      rate: 0.05 mol/(L*min)
+    - conversion: 0.2
+      rate: 0.05 mol/(L*min)
+  expect_error: invalid_value

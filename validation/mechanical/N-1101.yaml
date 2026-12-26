@@ -1,0 +1,185 @@
+calculation: mechanical/N-1101
+cases:
+- id: N-1101-V1
+  title: Office in summer, velocity against the body
+  kind: published
+  source: 'Documented example of pythermalcomfort: PMV 0.41, PPD 8.5 %.'
+  inputs:
+    air_temperature: 25 degC
+    radiant_temperature: 25 degC
+    air_velocity: 0.1 m/s
+    relative_humidity: 0.5
+    activity: 1.4
+    clothing: 0.5
+  expect:
+    no_warnings: true
+    results:
+      pmv:
+        value: 0.41
+        unit: '1'
+        rel_tol: 0.013
+      ppd:
+        value: 0.085
+        unit: '1'
+        rel_tol: 0.006
+- id: N-1101-V2
+  title: The same with the velocity read in the room
+  kind: published
+  source: 'Documented example of pythermalcomfort with the relative velocity 0.22 m/s: PMV 0.17, PPD 5.6 %.'
+  inputs:
+    air_temperature: 25 degC
+    radiant_temperature: 25 degC
+    air_velocity: 0.1 m/s
+    relative_humidity: 0.5
+    activity: 1.4
+    clothing: 0.5
+    velocity_kind: measured
+  expect:
+    no_warnings: true
+    results:
+      relative_velocity:
+        value: 0.22
+        unit: m/s
+        rel_tol: 1.0e-06
+      pmv:
+        value: 0.17
+        unit: '1'
+        rel_tol: 0.03
+      ppd:
+        value: 0.056
+        unit: '1'
+        rel_tol: 0.005
+- id: N-1101-V3
+  title: Winter clothing, cool walls
+  kind: cross_check
+  source: Clothing temperature by a damped fixed point iteration, vapour pressure from PsychroLib.
+  inputs:
+    air_temperature: 21 degC
+    radiant_temperature: 18 degC
+    air_velocity: 0.15 m/s
+    relative_humidity: 0.4
+    activity: 1.2
+    clothing: 1.0
+  expect:
+    no_warnings: true
+    results:
+      pmv:
+        value: -0.560139505
+        unit: '1'
+        rel_tol: 1.0e-06
+      ppd:
+        value: 0.115702362
+        unit: '1'
+        rel_tol: 1.0e-06
+      clothing_temperature:
+        value: 25.1378491
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_surplus:
+        value: -10.6544865
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-1101-V4
+  title: Light clothing, still air
+  kind: cross_check
+  source: As above; natural convection and thin clothing (0.4 clo).
+  inputs:
+    air_temperature: 27 degC
+    radiant_temperature: 28 degC
+    air_velocity: 0.05 m/s
+    relative_humidity: 0.6
+    activity: 1.0
+    clothing: 0.4
+  expect:
+    no_warnings: true
+    results:
+      pmv:
+        value: 0.505365547
+        unit: '1'
+        rel_tol: 1.0e-06
+      ppd:
+        value: 0.103386829
+        unit: '1'
+        rel_tol: 1.0e-06
+      clothing_temperature:
+        value: 31.8121956
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_surplus:
+        value: 7.73321466
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-1101-V5
+  title: Lower end of the comfort range for winter clothing
+  kind: published
+  source: ISO 7730:1984 gives 20 to 24 °C at 1.2 met and 1 clo for votes between −0.5 and +0.5; at the middle of 22 °C the
+    vote is near 0.
+  inputs:
+    air_temperature: 22 degC
+    radiant_temperature: 22 degC
+    air_velocity: 0.1 m/s
+    relative_humidity: 0.5
+    activity: 1.2
+    clothing: 1.0
+  expect:
+    no_warnings: true
+    results:
+      ppd:
+        value: 0.05
+        unit: '1'
+        rel_tol: 0.06
+- id: N-1101-B1
+  title: Resting without clothing
+  kind: boundary
+  source: At 1.0 met no sweat is counted; without clothing its surface has the temperature of the skin, 35.7 − 0.028·58.15.
+  inputs:
+    air_temperature: 29 degC
+    radiant_temperature: 29 degC
+    air_velocity: 0.1 m/s
+    relative_humidity: 0.5
+    activity: 1.0
+    clothing: 0
+  expect:
+    results:
+      clothing_temperature:
+        value: 34.0718
+        unit: degC
+        rel_tol: 1.0e-06
+      skin_evaporation:
+        value: 10.133286
+        unit: W/m**2
+        rel_tol: 0.0001
+- id: N-1101-P1
+  title: Hot and humid workshop
+  kind: cross_check
+  source: Warnings beyond +2 and above 2700 Pa.
+  inputs:
+    air_temperature: 35 degC
+    radiant_temperature: 38 degC
+    air_velocity: 0.3 m/s
+    relative_humidity: 0.6
+    activity: 2
+    clothing: 0.6
+  expect:
+    warnings:
+    - outside_recommended_range
+    - pmv_range
+    - vapor_pressure_range
+    results:
+      pmv:
+        value: 3.404279
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1101-R1
+  title: All heat as work
+  kind: reject
+  source: No heat would be left.
+  inputs:
+    air_temperature: 25 degC
+    radiant_temperature: 25 degC
+    air_velocity: 0.1 m/s
+    relative_humidity: 0.5
+    activity: 1.4
+    clothing: 0.5
+    external_work: 100 W/m**2
+  expect_error: out_of_scope

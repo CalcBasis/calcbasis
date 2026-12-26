@@ -1,0 +1,204 @@
+calculation: mechanical/U-4001
+cases:
+- id: U-4001-V1
+  title: Examples 13-1 and 13-2 of the source
+  kind: published
+  source: Area 50.0 g·min/m³, mean 5.15 min, variance 6.10 min² as used again in example 14-2 (6.19 from rounded sums);
+    20 % leave before 3 min.
+  inputs:
+    measurements: &id001
+    - &id002
+      time: 0 min
+      concentration: 0 g/m**3
+    - &id003
+      time: 1 min
+      concentration: 1 g/m**3
+    - &id004
+      time: 2 min
+      concentration: 5 g/m**3
+    - &id005
+      time: 3 min
+      concentration: 8 g/m**3
+    - &id006
+      time: 4 min
+      concentration: 10 g/m**3
+    - &id007
+      time: 5 min
+      concentration: 8 g/m**3
+    - &id008
+      time: 6 min
+      concentration: 6 g/m**3
+    - &id009
+      time: 7 min
+      concentration: 4 g/m**3
+    - time: 8 min
+      concentration: 3 g/m**3
+    - time: 9 min
+      concentration: 2.2 g/m**3
+    - time: 10 min
+      concentration: 1.5 g/m**3
+    - time: 12 min
+      concentration: 0.6 g/m**3
+    - time: 14 min
+      concentration: 0 g/m**3
+    time: 3 min
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 50.0
+        unit: g*min/m**3
+        rel_tol: 0.003
+      mean_time:
+        value: 5.15
+        unit: min
+        rel_tol: 0.003
+      variance:
+        value: 6.1
+        unit: min**2
+        rel_tol: 0.015
+      tanks:
+        value: 4.35
+        unit: '1'
+        rel_tol: 0.01
+      peak_time:
+        value: 4.0
+        unit: min
+        rel_tol: 1.0e-06
+      share_before:
+        value: 0.2
+        unit: '1'
+        rel_tol: 0.05
+- id: U-4001-V2
+  title: The same data with volume, flow and tracer
+  kind: cross_check
+  source: Moments with scipy.integrate.simpson.
+  inputs:
+    measurements: *id001
+    volume: 0.1 m**3
+    flow: 1 m**3/h
+    tracer_mass: 0.85 g
+  expect:
+    no_warnings: true
+    results:
+      mean_time:
+        value: 5.15522985
+        unit: min
+        rel_tol: 1.0e-06
+      variance:
+        value: 6.10848198
+        unit: min**2
+        rel_tol: 1.0e-06
+      skewness:
+        value: 0.813975117
+        unit: '1'
+        rel_tol: 1.0e-06
+      space_time:
+        value: 6.0
+        unit: min
+        rel_tol: 1.0e-06
+      dead_share:
+        value: 0.140795026
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery:
+        value: 0.981045752
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-4001-V3
+  title: Straight lines between the readings
+  kind: cross_check
+  source: Quadrature of the broken line, interval by interval.
+  inputs:
+    measurements: *id001
+    rule: trapezoid
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 50.65
+        unit: g*min/m**3
+        rel_tol: 1.0e-06
+      mean_time:
+        value: 5.14215202
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-4001-P1
+  title: Tail cut off, poor recovery, mean too long
+  kind: cross_check
+  source: Only the first eight readings, and a volume that is too small.
+  inputs:
+    measurements:
+    - *id002
+    - *id003
+    - *id004
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - *id009
+    volume: 0.04 m**3
+    flow: 1 m**3/h
+    tracer_mass: 1 g
+  expect:
+    warnings:
+    - tail_cut_off
+    - mean_above_space_time
+    - recovery
+    results:
+      area:
+        value: 39.6666667
+        unit: g*min/m**3
+        rel_tol: 1.0e-06
+- id: U-4001-B1
+  title: Even triangle
+  kind: boundary
+  source: Mean and peak at 2 min, no skewness.
+  inputs:
+    measurements:
+    - time: 0 min
+      concentration: 0 g/m**3
+    - time: 1 min
+      concentration: 1 g/m**3
+    - time: 2 min
+      concentration: 2 g/m**3
+    - time: 3 min
+      concentration: 1 g/m**3
+    - time: 4 min
+      concentration: 0 g/m**3
+    rule: trapezoid
+  expect:
+    results:
+      mean_time:
+        value: 2.0
+        unit: min
+        rel_tol: 1.0e-06
+      peak_time:
+        value: 2.0
+        unit: min
+        rel_tol: 1.0e-06
+      area:
+        value: 4.0
+        unit: g*min/m**3
+        rel_tol: 1.0e-06
+      skewness:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-4001-R1
+  title: No tracer found
+  kind: reject
+  source: All readings are zero.
+  inputs:
+    measurements:
+    - time: 0 min
+      concentration: 0 g/m**3
+    - time: 1 min
+      concentration: 0 g/m**3
+    - time: 2 min
+      concentration: 0 g/m**3
+    - time: 3 min
+      concentration: 0 g/m**3
+    - time: 4 min
+      concentration: 0 g/m**3
+  expect_error: invalid_value

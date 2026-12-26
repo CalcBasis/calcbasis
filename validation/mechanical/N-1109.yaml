@@ -1,0 +1,116 @@
+calculation: mechanical/N-1109
+cases:
+- id: N-1109-V1
+  title: Heated ceiling and stratified room
+  kind: hand_calculation
+  source: 3 K between ankles and head, floor at 24 °C, 5 K below the ceiling.
+  inputs:
+    vertical_difference: 3 delta_degC
+    floor_temperature: 24 degC
+    asymmetry: 5 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      vertical_dissatisfied:
+        value: 0.0394678893
+        unit: '1'
+        rel_tol: 1.0e-06
+      floor_dissatisfied:
+        value: 0.0552882304
+        unit: '1'
+        rel_tol: 1.0e-06
+      asymmetry_dissatisfied:
+        value: 0.0673888868
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest:
+        value: 0.0673888868
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1109-V2
+  title: Cold window
+  kind: hand_calculation
+  source: 10 K.
+  inputs:
+    asymmetry: 10 delta_degC
+    asymmetry_source: cool_wall
+  expect:
+    no_warnings: true
+    results:
+      asymmetry_dissatisfied:
+        value: 0.0406990536
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1109-V3
+  title: Cooled ceiling
+  kind: hand_calculation
+  source: 14 K.
+  inputs:
+    asymmetry: 14 delta_degC
+    asymmetry_source: cool_ceiling
+  expect:
+    no_warnings: true
+    results:
+      asymmetry_dissatisfied:
+        value: 0.0506903249
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1109-V4
+  title: Warm wall
+  kind: hand_calculation
+  source: 30 K.
+  inputs:
+    asymmetry: 30 delta_degC
+    asymmetry_source: warm_wall
+  expect:
+    no_warnings: true
+    results:
+      asymmetry_dissatisfied:
+        value: 0.0684004515
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1109-V5
+  title: Cold floor
+  kind: hand_calculation
+  source: 15 °C; the best floor has 23.6 °C.
+  inputs:
+    floor_temperature: 15 degC
+  expect:
+    no_warnings: true
+    results:
+      floor_dissatisfied:
+        value: 0.214453326
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest:
+        value: 0.214453326
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1109-B1
+  title: No asymmetry
+  kind: boundary
+  source: The adjusted equation is negative at 0 K and counts as 0.
+  inputs:
+    asymmetry: 0 delta_degC
+    asymmetry_source: warm_wall
+  expect:
+    results:
+      asymmetry_dissatisfied:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-1109-R1
+  title: Beyond the cold wall equation
+  kind: reject
+  source: It ends at 15 K.
+  inputs:
+    asymmetry: 20 delta_degC
+    asymmetry_source: cool_wall
+  expect_error: out_of_scope
+- id: N-1109-R2
+  title: Nothing given
+  kind: reject
+  source: One value is needed.
+  inputs:
+    asymmetry_source: cool_wall
+  expect_error: missing_input

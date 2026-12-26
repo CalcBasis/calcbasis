@@ -1,0 +1,113 @@
+calculation: mechanical/N-9001
+cases:
+- id: N-9001-V1
+  title: Water flow for a heat load
+  kind: hand_calculation
+  source: 1000/(4.186·15) = 15.93 kg/s; 15/(15 + 5) = 0.75.
+  inputs:
+    hot_water_temperature: 45 degC
+    cold_water_temperature: 30 degC
+    wet_bulb: 25 degC
+    heat_load: 1000 kW
+  expect:
+    no_warnings: true
+    results:
+      range:
+        value: 15.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      approach:
+        value: 5.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_flow_result:
+        value: 15.9261029
+        unit: kg/s
+        rel_tol: 1.0e-06
+      heat:
+        value: 1000.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-9001-V2
+  title: Tower of example 1 in EGG-GTH-5775
+  kind: published
+  source: '119 °F to 89 °F at 75 °F: range 30 °F, approach 14 °F.'
+  inputs:
+    hot_water_temperature: 48.333333 degC
+    cold_water_temperature: 31.666667 degC
+    wet_bulb: 23.888889 degC
+    water_flow: 100 kg/s
+  expect:
+    no_warnings: true
+    results:
+      range:
+        value: 16.6666667
+        unit: delta_degC
+        rel_tol: 1.0e-05
+      approach:
+        value: 7.77777778
+        unit: delta_degC
+        rel_tol: 1.0e-05
+      effectiveness:
+        value: 0.681818182
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: N-9001-V3
+  title: Heat of a flow
+  kind: hand_calculation
+  source: 4.186·50·8.
+  inputs:
+    hot_water_temperature: 40 degC
+    cold_water_temperature: 32 degC
+    wet_bulb: 28 degC
+    water_flow: 180 t/h
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 1674.4
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-9001-B1
+  title: Down to the wet bulb
+  kind: boundary
+  source: 'An endless tower: approach 0 and effectiveness 1.'
+  inputs:
+    hot_water_temperature: 45 degC
+    cold_water_temperature: 25 degC
+    wet_bulb: 25 degC
+    heat_load: 1000 kW
+  expect:
+    results:
+      approach:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      effectiveness:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9001-R1
+  title: Below the wet bulb
+  kind: reject
+  source: No tower does this.
+  inputs:
+    hot_water_temperature: 45 degC
+    cold_water_temperature: 24 degC
+    wet_bulb: 25 degC
+    heat_load: 1000 kW
+  expect_error: out_of_scope
+- id: N-9001-R2
+  title: Temperatures exchanged
+  kind: reject
+  source: The water would get warmer.
+  inputs:
+    hot_water_temperature: 45 degC
+    cold_water_temperature: 46 degC
+    wet_bulb: 25 degC
+    heat_load: 1000 kW
+  expect_error: out_of_scope

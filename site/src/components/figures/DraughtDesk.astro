@@ -1,0 +1,15 @@
+---
+/** A person at a desk under an air outlet, with warm air above and cold air at the floor. Slots: ta, va, Tu, DR, dth (head minus ankles), tF (floor), dtp (asymmetry), PD. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="Moving air is felt first at the neck. Layers of air, the floor and cold or warm surfaces disturb as well.">
+  <Defs />
+
+  <rect x="24" y="24" width="412" height="230" fill="#f7fafb" /><rect x="24" y="24" width="412" height="12" fill="#f3d9cf" stroke="#14232b" stroke-width="2" /><rect x="24" y="242" width="412" height="14" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M24 24 V256" stroke="#14232b" stroke-width="2" /><rect x="60" y="34" width="56" height="10" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><path d="M166 110 V186 H216 M170 186 V242 M208 186 V242" stroke="#8a6a3a" stroke-width="5" fill="none" /><path d="M174 180 V128 Q174 112 190 112 Q204 112 204 128 V164 H238 V230 H222 V180 Z" fill="#5b7f95" stroke="#14232b" stroke-width="1.5" /><path d="M222 230 H250 V242 H222 Z" fill="#14232b" /><circle cx="192" cy="94" r="15" fill="#e9b99a" stroke="#14232b" stroke-width="1.5" /><path d="M194 132 L208 152 H234" stroke="#3f5d70" stroke-width="9" fill="none" stroke-linecap="round" /><path d="M244 142 H332 M322 142 V242" stroke="#8a6a3a" stroke-width="7" fill="none" /><rect x="282" y="104" width="7" height="35" fill="#14232b" />
+  {l.va && <g stroke="#2f6f8f" stroke-width="2" fill="none"><path d="M84 46 Q92 92 168 100" marker-end="url(#ah)" /><path d="M102 46 Q112 80 168 84" marker-end="url(#ah)" /></g>}{l.dtp && <g stroke="#d9822b" stroke-width="1.8" fill="none"><path d="M222 38 q7 6 0 12 t0 12 t0 10" marker-end="url(#af)" /><path d="M250 38 q7 6 0 12 t0 12 t0 10" marker-end="url(#af)" /></g>}
+  {l.dth && <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="210" y1="94" x2="392" y2="94"  /><line x1="256" y1="234" x2="392" y2="234"  /><line x1="382" y1="96" x2="382" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+  <g class="sym"><Sym s={l.ta} x={44} y={150} /><Sym s={l.va} x={70} y={106} anchor="end" /><Sym s={l.Tu} x={44} y={176} /><Sym s={l.DR} x={120} y={132} anchor="end" /><Sym s={l.dth} x={376} y={186} anchor="end" /><Sym s={l.tF} x={400} y={276} anchor="middle" /><Sym s={l.dtp} x={262} y={62} /><Sym s={l.PD} x={60} y={276} /></g>
+</svg>

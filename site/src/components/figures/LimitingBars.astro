@@ -1,0 +1,14 @@
+---
+/** Amounts of two reactants divided by their coefficients. The shorter bar limits the reaction. Slots: xm, e, x. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="The reactant with the smallest amount per coefficient runs out first.">
+  <Defs />
+
+  <path d="M70 30 V200 H420" stroke="#14232b" stroke-width="1.5" fill="none" /><rect x="110" y="96" width="80" height="104" fill="#2f6f8f" /><rect x="260" y="96" width="80" height="104" fill="#e8a06b" /><rect x="260" y="50" width="80" height="46" fill="#f6e3c8" stroke="#d98a1f" stroke-width="1.5" stroke-dasharray="5 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="70" y1="96" x2="410" y2="96" stroke-dasharray="4 4" /><line x1="352" y1="52" x2="352" y2="94" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.xm} x={62} y={101} anchor="end" /><Sym s={l.e} x={362} y={78} /></g><g class="note"><text x="78" y="24" text-anchor="start">amount per coefficient</text><text x="150" y="218" text-anchor="middle">runs out first</text><text x="300" y="218" text-anchor="middle">in excess</text></g>
+</svg>

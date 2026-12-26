@@ -1,0 +1,108 @@
+calculation: mechanical/U-4102
+cases:
+- id: U-4102-V1
+  title: Example 14-2 of the source
+  kind: published
+  source: Pe = 7.5 for closed ends.
+  inputs:
+    mean_time: 5.15 min
+    variance: 6.1 min**2
+    length: 6.36 m
+  expect:
+    no_warnings: true
+    results:
+      peclet:
+        value: 7.5
+        unit: '1'
+        rel_tol: 0.01
+      tanks:
+        value: 4.35
+        unit: '1'
+        rel_tol: 0.002
+      velocity:
+        value: 0.0205825243
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: U-4102-V2
+  title: Closed, relative variance 0.05
+  kind: cross_check
+  source: Root with brentq.
+  inputs:
+    mean_time: 100 s
+    variance: 500 s**2
+    length: 2 m
+  expect:
+    no_warnings: true
+    results:
+      peclet:
+        value: 38.973666
+        unit: '1'
+        rel_tol: 1.0e-06
+      dispersion:
+        value: 0.00102633404
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      relative_variance:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-4102-V3
+  title: Open ends
+  kind: hand_calculation
+  source: Pe = 20 gives a mean of 1.1·τ and a variance of (2/20 + 8/400)·τ² = 0.12·τ².
+  inputs:
+    mean_time: 11 min
+    variance: 12 min**2
+    vessel: open
+    length: 3 m
+  expect:
+    no_warnings: true
+    results:
+      peclet:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      space_time:
+        value: 10.0
+        unit: min
+        rel_tol: 1.0e-06
+      dispersion:
+        value: 0.00075
+        unit: m**2/s
+        rel_tol: 1.0e-06
+- id: U-4102-P1
+  title: Strong mixing
+  kind: cross_check
+  source: Root with brentq.
+  inputs:
+    mean_time: 10 min
+    variance: 70 min**2
+  expect:
+    warnings:
+    - strong_mixing
+    results:
+      peclet:
+        value: 1.17954004
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-4102-B1
+  title: Close to plug flow
+  kind: boundary
+  source: Pe is nearly 2/s_r − 1.
+  inputs:
+    mean_time: 100 min
+    variance: 1 min**2
+  expect:
+    results:
+      peclet:
+        value: 19998.9999
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-4102-R1
+  title: Spread of a stirred tank
+  kind: reject
+  source: No Peclet number belongs to it.
+  inputs:
+    mean_time: 10 min
+    variance: 100 min**2
+  expect_error: out_of_scope
