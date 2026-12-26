@@ -1,0 +1,24 @@
+---
+/** Bent column with its load and a jack at the damage. Slots: P, L, a, e, Pa. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 360 290" role="img" aria-label="A column with a bend. The load presses on its ends, and a jack pushes the bend back.">
+  <Defs />
+  <path d="M160 50 L200 180 L160 250" fill="none" stroke="#8fa0a8" stroke-width="8" />
+  <path d="M160 50 L200 180 L160 250" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <path d="M160 40 V262" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 4 2 4" />
+  <line x1="160" y1="8" x2="160" y2="42" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="160" y1="288" x2="160" y2="258" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="262" y1="180" x2="210" y2="180" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="162" y1="160" x2="193" y2="160" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M150 50 H70 M150 250 H70" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="78" y1="52" x2="78" y2="248" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M156 180 H110" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="118" y1="182" x2="118" y2="248" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M186 178 L204 170 L204 190 Z" fill="#e9a48f" stroke="#b93a0a" stroke-width="1" />
+  <g class="sym halo"><Sym s={l.e} x={176} y={152} anchor="middle" /><Sym s={l.L} x={72} y={154} anchor="end" /><Sym s={l.a} x={112} y={222} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={170} y={24} /><Sym s={l.Pa} x={270} y={186} /></g>
+</svg>

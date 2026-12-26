@@ -1,0 +1,27 @@
+---
+/** Brace with a steel core inside a filled tube. Slots: P, alpha, h, A (core). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 452 260" role="img" aria-label="Left, a brace on the diagonal of a frame. Right, the brace cut open: a steel core inside a filled tube, with a gap at each end.">
+  <Defs />
+  <line x1="50" y1="60" x2="50" y2="200" stroke="#14232b" stroke-width="6" />
+  <line x1="190" y1="60" x2="190" y2="200" stroke="#14232b" stroke-width="6" />
+  <line x1="50" y1="60" x2="190" y2="60" stroke="#14232b" stroke-width="6" />
+  <path d="M32 200 H68" fill="none" stroke="#14232b" stroke-width="2" /><rect x="32" y="200" width="36" height="8" fill="url(#hatch)" />
+  <path d="M172 200 H208" fill="none" stroke="#14232b" stroke-width="2" /><rect x="172" y="200" width="36" height="8" fill="url(#hatch)" />
+  <line x1="52" y1="198" x2="188" y2="62" stroke="#8fa0a8" stroke-width="7" />
+  {l.alpha && <><path d="M96 200 A46 46 0 0 0 82.5 167.5" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M40 60 H14 M28 200 H14" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="20" y1="62" x2="20" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M262 70 H414 V130 H262 Z" fill="#d9d2c4" stroke="#14232b" stroke-width="2" />
+  <rect x="262" y="70" width="152" height="6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="262" y="124" width="152" height="6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M236 84 H256 L274 92 H402 L420 84 H440 V116 H420 L402 108 H274 L256 116 H236 Z" fill="#e9b9a5" stroke="#14232b" stroke-width="2" />
+  <rect x="316" y="170" width="54" height="54" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="322" y="176" width="42" height="42" fill="#d9d2c4" stroke="#14232b" stroke-width="1" />
+  <rect x="328" y="191" width="30" height="12" fill="#e9b9a5" stroke="#14232b" stroke-width="1.5" />
+  <g class="sym halo"><Sym s={l.alpha} x={102} y={190} /><Sym s={l.h} x={26} y={136} /><Sym s={l.A} x={338} y={106} anchor="middle" /></g>
+  <g class="note"><text x="338" y="56" text-anchor="middle">steel core</text><text x="343" y="246" text-anchor="middle">cut</text></g>
+</svg>

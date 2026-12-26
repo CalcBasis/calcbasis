@@ -1,0 +1,111 @@
+calculation: mechanical/L-6010
+cases:
+- id: L-6010-V1
+  title: Site class D between columns
+  kind: hand_calculation
+  source: 'NEHRP 2015, 11.8.3, Table 11.8-1: 1.25 at 0.35 g.'
+  inputs:
+    mapped_pga: 0.35
+    site_class: D
+  expect:
+    warnings: []
+    results:
+      site_pga:
+        value: 0.4375
+        unit: '1'
+        rel_tol: 2.0e-06
+      site_coefficient:
+        value: 1.25
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6010-V2
+  title: Soft clay, low motion
+  kind: hand_calculation
+  source: 'NEHRP 2015, 11.8.3, Table 11.8-1: class E, 2.15 at 0.15 g.'
+  inputs:
+    mapped_pga: 0.15
+    site_class: E
+  expect:
+    warnings: []
+    results:
+      site_pga:
+        value: 0.3225
+        unit: '1'
+        rel_tol: 2.0e-06
+      site_coefficient:
+        value: 2.15
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6010-V3
+  title: Hard rock
+  kind: hand_calculation
+  source: NEHRP 2015, 11.8.3, 0.8·0.5.
+  inputs:
+    mapped_pga: 0.5
+    site_class: A
+  expect:
+    warnings: []
+    results:
+      site_pga:
+        value: 0.4
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6010-V4
+  title: Soil not known
+  kind: hand_calculation
+  source: 'NEHRP 2015, 11.8.3, 11.8.3: class D, at least 1.2; the table gives 1.1.'
+  inputs:
+    mapped_pga: 0.7
+    site_class: unknown
+  expect:
+    warnings:
+    - site_not_known
+    results:
+      site_pga:
+        value: 0.84
+        unit: '1'
+        rel_tol: 2.0e-06
+      site_coefficient:
+        value: 1.2
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6010-B1
+  title: First column
+  kind: boundary
+  source: NEHRP 2015, 11.8.3, Constant up to 0.1 g.
+  inputs:
+    mapped_pga: 0.05
+    site_class: C
+  expect:
+    warnings: []
+    results:
+      site_pga:
+        value: 0.065
+        unit: '1'
+        rel_tol: 2.0e-06
+      site_coefficient:
+        value: 1.3
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6010-B2
+  title: Last column
+  kind: boundary
+  source: NEHRP 2015, 11.8.3, Constant from 0.6 g.
+  inputs:
+    mapped_pga: 0.6
+    site_class: E
+  expect:
+    warnings: []
+    results:
+      site_pga:
+        value: 0.66
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-6010-R1
+  title: No acceleration
+  kind: reject
+  source: NEHRP 2015, 11.8.3, The value must be above zero.
+  inputs:
+    mapped_pga: 0
+    site_class: C
+  expect_error: out_of_scope

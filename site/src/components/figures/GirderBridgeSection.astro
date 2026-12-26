@@ -1,0 +1,27 @@
+---
+/** Steel girder bridge in cross-section. Slots: S (spacing), ts (deck), de (overhang), Dl (deflection), Nb. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 448 230" role="img" aria-label="A concrete deck with barriers on four steel girders. A truck stands on the deck.">
+  <Defs />
+  <rect x="40" y="90" width="360" height="18" fill="#efe6d5" stroke="#14232b" stroke-width="2" />
+  <rect x="40" y="68" width="12" height="22" fill="#efe6d5" stroke="#14232b" stroke-width="1.5" />
+  <rect x="388" y="68" width="12" height="22" fill="#efe6d5" stroke="#14232b" stroke-width="1.5" />
+  <path d="M67 108 L103 108 L103 114 L87.5 114 L87.5 158 L103 158 L103 164 L67 164 L67 158 L82.5 158 L82.5 114 L67 114 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M157 108 L193 108 L193 114 L177.5 114 L177.5 158 L193 158 L193 164 L157 164 L157 158 L172.5 158 L172.5 114 L157 114 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M247 108 L283 108 L283 114 L267.5 114 L267.5 158 L283 158 L283 164 L247 164 L247 158 L262.5 158 L262.5 114 L247 114 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M337 108 L373 108 L373 114 L357.5 114 L357.5 158 L373 158 L373 164 L337 164 L337 158 L352.5 158 L352.5 114 L337 114 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="150" y="34" width="64" height="36" fill="#c3d3dc" stroke="#14232b" stroke-width="1.5" />
+  <rect x="156" y="70" width="10" height="18" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="198" y="70" width="10" height="18" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M175 170 V198 M265 170 V198" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="177" y1="190" x2="263" y2="190" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.de && <><path d="M355 170 V198 M388 112 V198" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="356" y1="190" x2="387" y2="190" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ts && <><line x1="420" y1="72" x2="420" y2="89" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="420" y1="126" x2="420" y2="109" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><path d="M404 90 H428 M404 108 H428" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.Dl && <><path d="M85 166 Q220 196 355 166" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" /></>}
+  <g class="sym halo"><Sym s={l.S} x={220} y={184} anchor="middle" /><Sym s={l.de} x={394} y={196} /><Sym s={l.ts} x={424} y={140} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.Dl} x={296} y={184} /></g>
+</svg>

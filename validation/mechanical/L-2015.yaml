@@ -1,0 +1,119 @@
+calculation: mechanical/L-2015
+cases:
+- id: L-2015-V1
+  title: Ultimate speed of 115 mph
+  kind: hand_calculation
+  source: 115·√0.6; 115/√1.6; (1/0.6)/1.6.
+  inputs:
+    wind_speed: 115 mph
+    basis: ultimate
+  expect:
+    warnings: []
+    results:
+      ultimate_speed:
+        value: 115.0
+        unit: mph
+        rel_tol: 2.0e-06
+      nominal_speed:
+        value: 89.078617
+        unit: mph
+        rel_tol: 2.0e-06
+      equal_strength_speed:
+        value: 90.9154827
+        unit: mph
+        rel_tol: 2.0e-06
+      nominal_pressure_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 2.0e-06
+      strength_load_ratio:
+        value: 1.04166667
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-2015-V2
+  title: Nominal speed of an essential building
+  kind: hand_calculation
+  source: 90/√0.6; 90·√(1.6·1.15); 1/(0.6·1.6·1.15).
+  inputs:
+    wind_speed: 90 mph
+    basis: nominal
+    importance: 1.15
+  expect:
+    warnings: []
+    results:
+      ultimate_speed:
+        value: 116.1895
+        unit: mph
+        rel_tol: 2.0e-06
+      nominal_speed:
+        value: 90.0
+        unit: mph
+        rel_tol: 2.0e-06
+      equal_strength_speed:
+        value: 122.08194
+        unit: mph
+        rel_tol: 2.0e-06
+      strength_load_ratio:
+        value: 0.905797101
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-2015-V3
+  title: Hurricane region in metric units
+  kind: hand_calculation
+  source: 76 m/s = 170.007 mph; ·√0.6.
+  inputs:
+    wind_speed: 76 m/s
+    basis: ultimate
+  expect:
+    warnings: []
+    results:
+      ultimate_speed:
+        value: 170.007158
+        unit: mph
+        rel_tol: 2.0e-06
+      nominal_speed:
+        value: 131.686978
+        unit: mph
+        rel_tol: 2.0e-06
+- id: L-2015-V4
+  title: Back to the start
+  kind: hand_calculation
+  source: The nominal speed of V1 gives 115 mph again.
+  inputs:
+    wind_speed: 89.0786169629 mph
+    basis: nominal
+  expect:
+    warnings: []
+    results:
+      ultimate_speed:
+        value: 115.0
+        unit: mph
+        rel_tol: 2.0e-06
+- id: L-2015-B1
+  title: Importance factor of 1.0 changes nothing
+  kind: boundary
+  source: 90·√1.6.
+  inputs:
+    wind_speed: 90 mph
+    basis: nominal
+    importance: 1.0
+  expect:
+    warnings: []
+    results:
+      equal_strength_speed:
+        value: 113.841996
+        unit: mph
+        rel_tol: 2.0e-06
+      strength_load_ratio:
+        value: 1.04166667
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-2015-R1
+  title: Importance factor on an ultimate speed
+  kind: reject
+  source: The ultimate maps are drawn by risk category.
+  inputs:
+    wind_speed: 115 mph
+    basis: ultimate
+    importance: 1.15
+  expect_error: conflicting_inputs

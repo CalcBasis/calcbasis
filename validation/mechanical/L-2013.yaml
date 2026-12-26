@@ -1,0 +1,122 @@
+calculation: mechanical/L-2013
+cases:
+- id: L-2013-V1
+  title: 3-second gust to 10-minute mean inland
+  kind: hand_calculation
+  source: 'WMO/TD-No. 1555 Table 1.1, in-land: 50/1.75.'
+  inputs:
+    averaging_time: 3_s
+    reference_period: 1_h
+    wanted_averaging_time: 10_min
+    wanted_reference_period: 10_min
+    wind_speed: 50 m/s
+  expect:
+    warnings: []
+    results:
+      converted_speed:
+        value: 28.5714286
+        unit: m/s
+        rel_tol: 2.0e-06
+      mean_speed:
+        value: 28.5714286
+        unit: m/s
+        rel_tol: 2.0e-06
+      conversion_factor:
+        value: 0.571428571
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-2013-V2
+  title: Highest 1 minute in 10 minutes to the 3-second gust, onshore
+  kind: hand_calculation
+  source: 'WMO/TD-No. 1555 Table 1.1, off-sea: 40·1.38/1.11.'
+  inputs:
+    wind_speed: 40 m/s
+    averaging_time: 1_min
+    reference_period: 10_min
+    wanted_averaging_time: 3_s
+    wanted_reference_period: 10_min
+    exposure: off_sea
+  expect:
+    warnings: []
+    results:
+      converted_speed:
+        value: 49.7297297
+        unit: m/s
+        rel_tol: 2.0e-06
+      gust_factor_known:
+        value: 1.11
+        unit: '1'
+        rel_tol: 2.0e-06
+      gust_factor_wanted:
+        value: 1.38
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-2013-V3
+  title: 10-minute mean to the 1-minute wind at sea
+  kind: published
+  source: 'WMO/TD-No. 1555 Text of the guideline: factor 1.05 at sea; 30·1.05.'
+  inputs:
+    wind_speed: 30 m/s
+    averaging_time: 10_min
+    reference_period: 10_min
+    wanted_averaging_time: 1_min
+    wanted_reference_period: 10_min
+    exposure: at_sea
+  expect:
+    warnings: []
+    results:
+      converted_speed:
+        value: 31.5
+        unit: m/s
+        rel_tol: 2.0e-06
+- id: L-2013-V4
+  title: Moderate wind
+  kind: hand_calculation
+  source: 'WMO/TD-No. 1555 Table 1.1, off-land: 20/1.36 = 14.7 m/s mean, below 17 m/s.'
+  inputs:
+    wind_speed: 20 m/s
+    averaging_time: 3_s
+    reference_period: 1_min
+    wanted_averaging_time: 1_min
+    wanted_reference_period: 1_min
+    exposure: off_land
+  expect:
+    warnings:
+    - low_wind
+    results:
+      converted_speed:
+        value: 14.7058824
+        unit: m/s
+        rel_tol: 2.0e-06
+- id: L-2013-B1
+  title: The same averaging time on both sides
+  kind: boundary
+  source: WMO/TD-No. 1555 G'/G = 1.
+  inputs:
+    wind_speed: 45 m/s
+    averaging_time: 3_s
+    reference_period: 10_min
+    wanted_averaging_time: 3_s
+    wanted_reference_period: 10_min
+  expect:
+    warnings: []
+    results:
+      converted_speed:
+        value: 45.0
+        unit: m/s
+        rel_tol: 2.0e-06
+      conversion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-2013-R1
+  title: Averaging time longer than its period
+  kind: reject
+  source: WMO/TD-No. 1555 A gust is shorter than its period.
+  inputs:
+    averaging_time: 10_min
+    reference_period: 1_min
+    wanted_averaging_time: 10_min
+    wanted_reference_period: 10_min
+    wind_speed: 50 m/s
+  expect_error: conflicting_inputs

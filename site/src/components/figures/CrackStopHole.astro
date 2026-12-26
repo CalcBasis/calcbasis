@@ -1,0 +1,31 @@
+---
+/** Fatigue crack in a web with a drilled hole at each tip. Slots: a2, Dh, S. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A steel plate under changing tension. A crack runs across the pull, and a round hole is drilled at each of its tips.">
+  <Defs />
+  <rect x="80" y="60" width="280" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <line x1="110" y1="54" x2="110" y2="24" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="154" y1="54" x2="154" y2="24" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="198" y1="54" x2="198" y2="24" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="242" y1="54" x2="242" y2="24" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="286" y1="54" x2="286" y2="24" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="330" y1="54" x2="330" y2="24" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="110" y1="196" x2="110" y2="226" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="154" y1="196" x2="154" y2="226" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="198" y1="196" x2="198" y2="226" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="242" y1="196" x2="242" y2="226" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="286" y1="196" x2="286" y2="226" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="330" y1="196" x2="330" y2="226" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <path d="M150 125 L190 122 L230 127 L290 125" fill="none" stroke="#b93a0a" stroke-width="2.5" />
+  <circle cx="150" cy="125" r="11" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <circle cx="290" cy="125" r="11" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <path d="M220 110 V88 M290 110 V88" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="222" y1="96" x2="288" y2="96" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="118" y1="160" x2="141" y2="133" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.a} x={255} y={90} anchor="middle" /><Sym s={l.Dh} x={114} y={176} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.S} x={370} y={42} /></g>
+</svg>
