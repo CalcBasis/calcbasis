@@ -1,0 +1,41 @@
+---
+/** Truss between two columns with a special segment in the middle. Slots: L, Ls, h, V, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A truss joins two columns. The panels in the middle carry X-shaped diagonals and are marked as the part that yields.">
+  <Defs />
+  <rect x="48" y="30" width="14" height="210" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="378" y="30" width="14" height="210" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M34 240 H76" fill="none" stroke="#14232b" stroke-width="2" /><rect x="34" y="240" width="42" height="8" fill="url(#hatch)" />
+  <path d="M364 240 H406" fill="none" stroke="#14232b" stroke-width="2" /><rect x="364" y="240" width="42" height="8" fill="url(#hatch)" />
+  <line x1="60" y1="60" x2="380" y2="60" stroke="#14232b" stroke-width="4" />
+  <line x1="60" y1="130" x2="380" y2="130" stroke="#14232b" stroke-width="4" />
+  <line x1="60" y1="60" x2="60" y2="130" stroke="#14232b" stroke-width="2" />
+  <line x1="100" y1="60" x2="100" y2="130" stroke="#14232b" stroke-width="2" />
+  <line x1="140" y1="60" x2="140" y2="130" stroke="#14232b" stroke-width="2" />
+  <line x1="180" y1="60" x2="180" y2="130" stroke="#14232b" stroke-width="2" />
+  <line x1="220" y1="60" x2="220" y2="130" stroke="#14232b" stroke-width="2" />
+  <line x1="260" y1="60" x2="260" y2="130" stroke="#14232b" stroke-width="2" />
+  <line x1="300" y1="60" x2="300" y2="130" stroke="#14232b" stroke-width="2" />
+  <line x1="340" y1="60" x2="340" y2="130" stroke="#14232b" stroke-width="2" />
+  <line x1="380" y1="60" x2="380" y2="130" stroke="#14232b" stroke-width="2" />
+  <line x1="60" y1="130" x2="100" y2="60" stroke="#14232b" stroke-width="2" />
+  <line x1="100" y1="130" x2="140" y2="60" stroke="#14232b" stroke-width="2" />
+  <line x1="140" y1="130" x2="180" y2="60" stroke="#14232b" stroke-width="2" />
+  <line x1="260" y1="60" x2="300" y2="130" stroke="#14232b" stroke-width="2" />
+  <line x1="300" y1="60" x2="340" y2="130" stroke="#14232b" stroke-width="2" />
+  <line x1="340" y1="60" x2="380" y2="130" stroke="#14232b" stroke-width="2" />
+  {l.Ls && <><path d="M180 60 L220 130 M220 60 L180 130 M220 60 L260 130 M260 60 L220 130" fill="none" stroke="#b93a0a" stroke-width="2.5" /><line x1="180" y1="60" x2="260" y2="60" stroke="#b93a0a" stroke-width="5" /><line x1="180" y1="130" x2="260" y2="130" stroke="#b93a0a" stroke-width="5" /><path d="M180 138 V170 M260 138 V170" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="182" y1="162" x2="258" y2="162" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {!l.Ls && <><path d="M180 130 L220 60 L260 130" fill="none" stroke="#14232b" stroke-width="2" /></>}
+  <path d="M55 246 V278 M385 246 V278" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="57" y1="270" x2="383" y2="270" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M396 60 H430 M396 130 H430" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="422" y1="62" x2="422" y2="128" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.Fc && <><line x1="100" y1="60" x2="66" y2="60" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="66" y1="130" x2="100" y2="130" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.V && <><line x1="276" y1="72" x2="276" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.Ls} x={220} y={186} anchor="middle" /><Sym s={l.L} x={220} y={264} anchor="middle" /><Sym s={l.h} x={416} y={102} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.Fc} x={84} y={50} anchor="middle" /><Sym s={l.V} x={284} y={112} /></g>
+</svg>

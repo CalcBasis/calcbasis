@@ -1,0 +1,25 @@
+---
+/** Post under load and bending, and its section. Slots: P, M, L, d, b, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 270" role="img" aria-label="Left, a post pressed along its axis and bent. Right, its cross-section.">
+  <Defs />
+  <line x1="110" y1="14" x2="110" y2="48" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <rect x="100" y="52" width="20" height="170" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M70 222 H150" fill="none" stroke="#14232b" stroke-width="2" /><rect x="70" y="222" width="80" height="8" fill="url(#hatch)" />
+  <path d="M80.6 43 A34 34 0 0 1 139.4 43" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M126 52 H176 M156 222 H176" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="168" y1="54" x2="168" y2="220" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M260 80 L380 80 L380 94 L326 94 L326 186 L380 186 L380 200 L260 200 L260 186 L314 186 L314 94 L260 94 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M254 80 H224 M254 200 H224" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="232" y1="82" x2="232" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M260 206 V236 M380 206 V236" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="262" y1="228" x2="378" y2="228" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="400" y1="60" x2="400" y2="79" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="400" y1="114" x2="400" y2="95" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.L} x={174} y={142} /><Sym s={l.d} x={238} y={146} /><Sym s={l.b} x={320} y={250} anchor="middle" /><Sym s={l.t} x={408} y={92} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={120} y={24} /><Sym s={l.M} x={150} y={42} /></g>
+</svg>

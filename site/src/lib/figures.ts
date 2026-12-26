@@ -10,7 +10,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
-  | 'i-section' | 'box-section' | 'column-buckling' | 'braced-column' | 'frame-end-column' | 'holed-flange' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
+  | 'i-section' | 'box-section' | 'column-buckling' | 'braced-column' | 'floor-frame-steel' | 'floor-bay-beams' | 'beam-lateral-braces' | 'truss-sag' | 'masonry-triangle' | 'silo-wall-pressure' | 'pipe-rack-loads' | 'stepped-bent-crane' | 'tapered-frame' | 'tapered-member' | 'frame-member-tolerances' | 'tower-sway-accel' | 'falsework-overturning' | 'joint-restrainers' | 'column-steel-jacket' | 'ductile-end-frame' | 'crack-stop-hole' | 'buried-steel-pipe' | 'high-mast' | 'tunnel-rib' | 'blast-frame' | 'open-web-joist' | 'building-ties' | 'guide-rail' | 'utility-pole' | 'miter-gate' | 'cantilever-column' | 'bridge-wind-section' | 'girder-bridge-section' | 'truck-on-span' | 'bridge-wind' | 'curved-girders-plan' | 'truck-in-curve' | 'curved-single-girder' | 'tub-girder-lateral' | 'cross-frame' | 'curved-girder-lift' | 'bearing-movement' | 'deck-joint' | 'skewed-support' | 'damaged-member' | 'vee-heat' | 'jacked-column' | 'flange-jacking' | 'falsework-beam' | 'steel-post-section' | 'chevron-beam' | 'ebf-link' | 'steel-plate-wall' | 'truss-moment-frame' | 'buckling-restrained-brace' | 'beam-end-hinges' | 'strong-column-joint' | 'lead-rubber-bearing' | 'friction-pendulum' | 'temperature-block' | 'beam-deflection-parts' | 'gable-drift' | 'ponding-roof' | 'truss-panels' | 'brace-eccentricity' | 'vierendeel-girder' | 'space-grid' | 'portal-moments' | 'substitute-frame' | 'portal-method' | 'linked-columns' | 'storey-racking' | 'floor-plate-panel' | 'industrial-stairs' | 'fixed-ladder' | 'steel-platform' | 'lifting-spreader' | 'pinned-plate' | 'two-leg-sling' | 'lift-points-plan' | 'beam-two-slings' | 'steel-stack' | 'lattice-tower-panel' | 'vortex-shedding' | 'equipment-legs' | 'sign-on-post' | 'solar-table' | 'scaffold-upright' | 'pallet-rack-sway' | 'suspension-cable' | 'section-tolerances' | 'bent-member' | 'guyed-column' | 'transport-size' | 'frame-end-column' | 'holed-flange' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
   | 'con-storey-shortening' | 'con-span-bars' | 'con-equivalent-column' | 'con-chord-floor' | 'con-boundary-wall' | 'con-joint-pull' | 'con-standard-hooks' | 'con-tension-area' | 'con-weak-floor' | 'con-fibre-crack' | 'con-fibre-cube' | 'con-load-test' | 'con-old-storey' | 'con-shear-keys' | 'con-sleeve-row' | 'con-tendon-column' | 'con-tendon-joint' | 'con-rocking-joint' | 'con-tower-section' | 'con-warm-wall' | 'con-pipe-rack' | 'con-dome-load' | 'con-external-tee' | 'con-mesh-lap' | 'con-flat-moments' | 'con-flat-frame' | 'con-load-width' | 'con-stud-rings' | 'con-twist-strip' | 'con-long-building' | 'con-prestress-end' | 'con-cut-bars' | 'con-headed-bar' | 'con-age-steps' | 'con-facade-panel' | 'con-box-frame' | 'con-core-batch' | 'con-void-slab' | 'con-tube-panel' | 'con-tube-bending' | 'con-void-panel' | 'con-shaped-column' | 'con-shaped-shear' | 'con-shaped-kinds' | 'con-shaped-joint' | 'con-silo-wall' | 'con-cone-hopper' | 'con-silo' | 'con-dome' | 'con-ribbed-shell' | 'con-ring-columns' | 'con-lost-column' | 'con-removed-column' | 'con-wall-brace' | 'con-jacketed-beam' | 'con-angle-column' | 'con-glued-bar' | 'con-external-tendon' | 'con-wrapped-column' | 'con-top-sway' | 'con-performance' | 'con-tower-tips' | 'con-shored-floors' | 'con-storey-frame' | 'con-frame-drift' | 'con-yield-fan' | 'con-hillerborg-strips' | 'con-stepped-bent' | 'con-hollow-core' | 'con-ribbed-slab' | 'con-fire-zones' | 'con-fire-moments' | 'con-near-load' | 'con-beam-cross' | 'con-crack-points' | 'con-bar-ends' | 'con-fatigue-curve' | 'con-head-punching' | 'con-braced-building' | 'con-half-joint' | 'con-strut-tie-beam' | 'con-staggered-laps' | 'con-bar-bend' | 'con-bearing-length' | 'con-tee-fatigue' | 'con-stair-beams' | 'con-folded-stair' | 'con-slab-opening' | 'con-floor-shares' | 'con-i-column' | 'con-lap-bundle' | 'con-bent-anchors' | 'con-batch-tension' | 'con-curved-tendon' | 'con-least-steel' | 'con-web-stress' | 'con-transfer-floor' | 'con-floor-beam' | 'con-transfer-column' | 'con-short-legs' | 'con-coupled-walls' | 'con-flat-slab-walls' | 'con-core-frame' | 'con-transfer-beam' | 'con-transfer-ratio' | 'con-flat-beam-joint' | 'con-hidden-beam' | 'con-cantilever-bars' | 'con-bar-cut-off' | 'con-deep-mesh' | 'con-deep-hangers' | 'con-flat-beam' | 'con-canopy-beam' | 'con-edge-top-bars' | 'con-web-bars' | 'con-two-way-shear' | 'con-wall-bending' | 'con-lowered-moments' | 'con-diagonal-bars' | 'con-wall-hole' | 'con-falling-curve' | 'con-confined-core' | 'con-strain-parts' | 'con-held-shrinkage' | 'con-outer-cover' | 'con-chloride-depth' | 'con-floor-shortens' | 'con-ring-section' | 'con-bent-up-bars' | 'con-kinked-beam' | 'con-box-torsion' | 'con-workshop-bent' | 'con-prestress-tee' | 'con-prestress-tee-height' | 'con-fire-column' | 'con-hot-factors' | 'con-hot-heat' | 'con-isotherm' | 'con-tank-crack' | 'con-restrained-wall' | 'con-mix-parts' | 'con-mix-aggregate' | 'con-cube-results' | 'con-enlarged-beam' | 'con-jacketed-column' | 'con-glued-plate' | 'con-fibre-beam' | 'con-fibre-strips' | 'con-round-tank' | 'con-flat-tank-wall' | 'con-formwork-ties' | 'con-shoring-post' | 'con-drift-limit' | 'con-tall-weight' | 'con-soft-storey' | 'con-weak-storey' | 'con-tower-twist' | 'con-tower-base' | 'con-topped-beam' | 'con-topping-joint' | 'con-mould-lift' | 'con-lift-points' | 'con-handling-stress' | 'con-slab-bar-spacing' | 'con-two-way-slab' | 'con-flat-slab-strips' | 'con-punching-perimeter-en' | 'con-punching-links' | 'con-integrity-bars' | 'con-grid-beams' | 'con-stair-slab' | 'con-cantilever-slab' | 'con-prestress-bending' | 'con-unbonded-beam' | 'con-prestress-shear' | 'con-anchor-spiral' | 'con-end-splitting' | 'con-net-stress' | 'con-prestress-crack' | 'con-camber' | 'con-tendon-count' | 'con-tendon-jack' | 'con-slip-line' | 'con-duct-friction' | 'con-loss-time' | 'con-shortening' | 'con-loss-stack' | 'con-tendon-stretch' | 'con-tendon-profile' | 'con-transfer' | 'con-secondary-moment' | 'con-prestress-section' | 'con-lifting' | 'con-span-moments' | 'con-flat-strips' | 'con-mean-curve' | 'con-design-curves' | 'con-strength-age' | 'con-creep' | 'con-shrinkage' | 'con-floor-ties' | 'con-lean-column' | 'con-biaxial' | 'con-flange-shear' | 'con-tension-shift' | 'con-cracked-section' | 'con-span-depth' | 'con-corbel-strut' | 'con-node-kinds' | 'con-bottle-strut' | 'con-bond-length' | 'con-interface' | 'con-joint' | 'con-joint-plan' | 'con-joint-ties' | 'con-joint-bars' | 'con-corbel' | 'con-lap-zone' | 'con-bar-row' | 'con-bar-swap' | 'con-wall-section' | 'con-wall-shear' | 'con-wall-joint' | 'con-wall-buckle' | 'con-wall-zone' | 'con-wall-ends' | 'con-wall-bars' | 'con-coupling-beam' | 'con-wall-openings' | 'con-dual-system' | 'con-wall-plan' | 'con-tied-column' | 'con-spiral-column' | 'con-column-length' | 'con-column-area' | 'con-column-bow' | 'con-storey-sway' | 'con-eccentric' | 'con-force-moment' | 'con-tension-member' | 'con-column-shear' | 'con-frame-joint' | 'con-quake-column' | 'con-dense-ties' | 'con-stress-curve' | 'con-redistribution' | 'con-deep-beam' | 'con-floor-swing' | 'con-quake-beam' | 'con-dense-stirrups' | 'con-slab-ways' | 'con-slab-bars' | 'con-yield-lines' | 'con-slab-share' | 'con-column-head' | 'con-punching' | 'con-punch-moment'
   | 'con-tee-slab' | 'con-tee-stress' | 'con-strains' | 'con-bar-gaps' | 'con-side-bars' | 'con-web-crush' | 'con-stirrups' | 'con-hanger' | 'con-torsion-parts' | 'con-torsion-cage' | 'con-torsion-bars' | 'con-crack-width' | 'con-stiffness' | 'con-deflection'
   | 'alu-screw-chase' | 'alu-angle-beam' | 'alu-beam-brace'
@@ -1745,6 +1745,576 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'i-section', title: 'I-section under bending, shear and axial force',
     labels: { tw: 't_w' },
     caption: 'High shear uses up part of the strength of the web, so less of it is left for the normal stresses from bending and axial force.',
+  },
+  'mechanical/G-1009': {
+    figure: 'ponding-roof', title: 'Water that collects on a sagged roof',
+    labels: { Lp: 'L_p', Ls: 'L_s', S: 'S' },
+    caption: 'Rain bends the roof, the hollow holds more water, and the extra water bends the roof further. The main members span L_p and carry the secondary members, which span L_s at a spacing S.',
+  },
+  'mechanical/G-9002': {
+    figure: 'truss-panels', title: 'Truss with parallel chords, here of the Pratt type',
+    labels: { p: 'p', h: 'h', P: 'P', Nt: 'N_t', Nb: 'N_b', R: 'R' },
+    caption: 'Loads act on the joints of the loaded chord. The top chord is pressed and the bottom chord is pulled, most near midspan. The diagonals and the posts carry the shear to the supports.',
+  },
+  'mechanical/G-9005': {
+    figure: 'brace-eccentricity', title: 'Braces that meet away from the chord axis',
+    labels: { d0: 'd_0', e: 'e', M: 'M_e' },
+    caption: 'The axes of the two braces cross at a distance e from the chord axis, here towards the outside. The difference of the chord forces on the two sides then turns the joint with the moment M_e.',
+  },
+  'mechanical/G-9006': {
+    figure: 'vierendeel-girder', title: 'Girder with posts and no diagonals',
+    labels: { p: 'p', h: 'h', P: 'P', Mc: 'M_c', Mp: 'M_p' },
+    caption: 'Without diagonals the panels can carry shear only by bending. The largest chord moment M_c acts at the ends of the end panel, and each post bends with M_p at its ends.',
+  },
+  'mechanical/G-9008': {
+    figure: 'space-grid', title: 'Flat roof grid with two layers of chords',
+    labels: { a: 'a', b: 'b', s: 's', h: 'h', q: 'q' },
+    caption: 'Top chords (solid) and bottom chords (dashed) form squares of side s, a distance h apart, and diagonals join them. The grid spans a one way and b the other way, on supports along its edges.',
+  },
+  'mechanical/G-9101': {
+    figure: 'portal-moments', title: 'Portal frame with loads and reactions',
+    labels: { L: 'L', h: 'h', w: 'w', P: 'P', q: 'q', MB: 'M_B', MC: 'M_C', HA: 'H_A', HD: 'H_D', VA: 'V_A', VD: 'V_D' },
+    caption: 'Two columns and a level beam with stiff corners. M_B and M_C are the corner moments. The arrows show the positive direction of each load and reaction. The bases may be fixed, as drawn, or pinned.',
+  },
+  'mechanical/G-9102': {
+    figure: 'substitute-frame', title: 'One floor cut out of a frame',
+    labels: { hu: 'h_u', hl: 'h_l', ML: 'M_L', MR: 'M_R', Ms: 'M_s' },
+    caption: 'Each floor is worked out by itself, with the columns above and below held at their far ends. A loaded bay hogs at its ends (M_L, M_R) and sags in the middle (M_s).',
+  },
+  'mechanical/G-9103': {
+    figure: 'portal-method', title: 'Frame with an assumed hinge in each member',
+    labels: { L: 'L', Ve: 'V_e', Vi: 'V_i', Me: 'M_e', Mi: 'M_i', Mb: 'M_b' },
+    caption: 'The method puts a hinge in the middle of every column and beam (circles). An interior column then takes twice the shear of an exterior one, and each moment is the shear times the distance to the hinge.',
+  },
+  'mechanical/G-9104': {
+    figure: 'linked-columns', title: 'Columns that share a side force',
+    labels: { F: 'F', D: 'Δ', V: 'V_i', M: 'M_i' },
+    caption: 'A stiff link makes all column tops move by the same Δ. Each column then takes a share V_i of the force that fits its stiffness, and bends most at its fixed base with M_i.',
+  },
+  'mechanical/G-9105': {
+    figure: 'storey-racking', title: 'One storey of a frame that leans under shear',
+    labels: { V: 'V', h: 'h', L: 'L', d: 'δ' },
+    caption: 'The storey shear V bends the columns and the beams in an S shape. The upper floor moves by δ against the lower one, partly from the columns and partly from the beams.',
+  },
+  'mechanical/G-9202': {
+    figure: 'floor-plate-panel', title: 'Floor plate on beams along its edges',
+    labels: { a: 'a', b: 'b', t: 't', q: 'q', w: 'w' },
+    caption: 'The plate, plain or chequered, rests on beams along its edges. It bends mostly over the short span a and sags by w in the middle.',
+  },
+  'mechanical/G-9204': {
+    figure: 'industrial-stairs', title: 'Steel stair from the side',
+    labels: { r: 'r', g: 'g', theta: 'θ', L: 'L', hc: 'h_c' },
+    caption: 'Each step rises by r and goes forward by g, so the stair climbs at the angle θ. The stringers span L between their supports. The clear height h_c is measured above the front edges of the treads.',
+  },
+  'mechanical/G-9205': {
+    figure: 'fixed-ladder', title: 'Fixed ladder at a wall',
+    labels: { H: 'H', s: 's', b: 'b', cb: 'c_b', e: 'e', cc: 'c_c' },
+    caption: 'Seen from the front and from the side. The ladder stands off the wall by c_b behind the rungs, needs the free space c_c on the climbing side, and its rails go up past the landing by e.',
+  },
+  'mechanical/G-9206': {
+    figure: 'steel-platform', title: 'Platform with beams, girders, columns and braces',
+    labels: { Lb: 'L_b', Lg: 'L_g', H: 'H', F: 'F', T: 'T' },
+    caption: 'The beams span L_b between the girders, and the girders span L_g between the columns. The braces carry the side force F to the ground with the pull T.',
+  },
+  'mechanical/G-9301': {
+    figure: 'lifting-spreader', title: 'Spreader beam on two slings',
+    labels: { H: 'H', W: 'W', T: 'T', theta: 'θ', C: 'C', L: 'L' },
+    caption: 'The sloping slings pull with T and press the spreader beam with C. The load W hangs from the two ends, a distance L apart. A lifting beam hangs from its middle instead and carries the load by bending alone.',
+  },
+  'mechanical/G-9303': {
+    figure: 'pinned-plate', title: 'Lifting plate with a pin',
+    labels: { W: 'W', t: 't', Dh: 'D_h', Dp: 'D_p', a: 'a', P: 'P' },
+    caption: 'The pin of diameter D_p bears on the edge of the hole D_h. The plate can tear beside the hole, split behind it along a, or shear out on two planes behind the pin.',
+  },
+  'mechanical/G-9306': {
+    figure: 'two-leg-sling', title: 'Load on two sling legs',
+    labels: { W: 'W', a: 'a', b: 'b', h: 'h', Ta: 'T_a', Tb: 'T_b', H: 'H', tha: 'θ_a', thb: 'θ_b' },
+    caption: 'The hook hangs above the centre of gravity. The leg nearer to it is steeper and carries more of the weight. The sloping legs also press the lifted piece with H.',
+  },
+  'mechanical/G-9307': {
+    figure: 'lift-points-plan', title: 'Lifting points seen from above',
+    labels: { xG: 'x_G', yG: 'y_G', W: 'W', R: 'R_max' },
+    caption: 'The weight W acts at the centre of gravity (x_G, y_G), measured from the same axes as the lifting points. The points nearest to it carry more; R_max is the largest load.',
+  },
+  'mechanical/G-9308': {
+    figure: 'beam-two-slings', title: 'Beam on two upright slings',
+    labels: { L: 'L', a: 'a', w: 'w', R: 'R', phi: 'φ_max' },
+    caption: 'The slings hold the beam at a distance a from each end. A sideways bow or an off-centre lift point makes the hanging beam tilt, at most by φ_max.',
+  },
+  'mechanical/G-9401': {
+    figure: 'steel-stack', title: 'Free-standing steel stack in wind',
+    labels: { H: 'H', D: 'D', t: 't_w', M: 'M_A', G: 'G' },
+    caption: 'The wind bends the stack like an upright cantilever, with the largest moment M_A at the base. The weight G adds compression to the thin wall of thickness t_w.',
+  },
+  'mechanical/G-9402': {
+    figure: 'lattice-tower-panel', title: 'One panel of a lattice tower',
+    labels: { b: 'b', b1: 'b_1', hp: 'h_p', h: 'h', M: 'M', V: 'V', G: 'G', Nl: 'N_l', Nb: 'N_b' },
+    caption: 'The part of the tower above the panel brings down the moment M, the shear V and the weight G. The legs carry most of the moment with N_l, and the crossed braces carry the shear with N_b.',
+  },
+  'mechanical/G-9403': {
+    figure: 'vortex-shedding', title: 'Whirls behind a round chimney',
+    labels: { b: 'b', l: 'ℓ', v: 'v_m', y: 'y_F,max' },
+    caption: 'Whirls leave the two sides of the chimney in turn and push it across the wind. If this rhythm meets the natural frequency, the top swings by y_F,max to each side.',
+  },
+  'mechanical/G-9405': {
+    figure: 'equipment-legs', title: 'Vessel on legs with a side force',
+    labels: { W: 'W', H: 'H', hH: 'h_H', D: 'D', l: 'l' },
+    caption: 'The side force H at the height h_H adds compression to the legs on the far side and takes it off the near ones. The legs stand on a circle of diameter D, and the free length l decides how much they bend.',
+  },
+  'mechanical/G-9407': {
+    figure: 'sign-on-post', title: 'Sign beside its single post',
+    labels: { q: 'q', B: 'B', H: 'H', z: 'z', e: 'e', T: 'T', M: 'M' },
+    caption: 'The wind pressure q on the panel bends the post with M at its base. The panel centre is a distance e from the post, so the wind also twists the post with T.',
+  },
+  'mechanical/G-9408': {
+    figure: 'solar-table', title: 'Solar modules on a post',
+    labels: { alpha: 'α', B: 'B', L: 'L', H: 'H' },
+    caption: 'The modules lie on purlins that span L from post to post. The table has the width B along the slope, is tilted by α, and stands on posts of height H.',
+  },
+  'mechanical/G-9409': {
+    figure: 'scaffold-upright', title: 'Scaffold upright between its ledgers',
+    labels: { Fc: 'F_c', L: 'L', e: 'e_o', w: 'w', D: 'D', t: 't' },
+    caption: 'An upright is held only where ledgers and braces meet it, a length L apart. Its load F_c sits off the axis by e_o and wind may push it with w, so the tube bends as well as being pressed.',
+  },
+  'mechanical/G-9410': {
+    figure: 'pallet-rack-sway', title: 'Pallet rack that sways along the aisle',
+    labels: { H: 'H', L: 'L', kc: 'k_c', kb: 'k_b', D: 'D_max' },
+    caption: 'The rack has no braces along the aisle. Only the turning stiffness of the beam connectors (k_c) and the base plates (k_b) keeps it upright, so it sways and the pallets add to the lean.',
+  },
+  'mechanical/G-9506': {
+    figure: 'suspension-cable', title: 'Roof cable between two supports',
+    labels: { l: 'l', q: 'q_d', p: 'p_d', H: 'H_0', a: 'a_0', w: 'w' },
+    caption: 'The cable carries the load only by tension. An extra load on one half changes its shape (dashed), by w at most. H_0 is the level pull of the initial state, and the right end lies lower by a_0.',
+  },
+  'mechanical/G-9603': {
+    figure: 'section-tolerances', title: 'Shape errors of a welded H-section, enlarged',
+    labels: { D: 'Δ', b: 'b', tw: 't_w', e: 'e', f: 'f', h: 'h' },
+    caption: 'Three errors are measured: the tilt Δ at the edge of the flange, the offset e of the web from the middle of the flange, and the bow f of the web. All are drawn much larger than they are.',
+  },
+  'mechanical/G-9606': {
+    figure: 'bent-member', title: 'Steel member bent to a radius',
+    labels: { R: 'R', c: 'c', d: 'd', y: 'y_max' },
+    caption: 'The offset d in the middle of a chord c gives the radius R. The fibre farthest from the neutral axis, at y_max, stretches the most.',
+  },
+  'mechanical/G-9607': {
+    figure: 'guyed-column', title: 'Column held by guys during erection',
+    labels: { H: 'H', b: 'b', p: 'p', F: 'F_t', hg: 'h_g', alpha: 'α', S: 'S' },
+    caption: 'Before the frame is complete, a single column takes the wind p on its face and any force F_t at its top. Only the anchor bolts and the guys, pulled with S at the angle α, hold it.',
+  },
+  'mechanical/G-9608': {
+    figure: 'transport-size', title: 'Steel piece on a trailer',
+    labels: { H: 'H', hp: 'h_p', hd: 'h_d', b: 'b', L: 'L_v' },
+    caption: 'The total height H is the deck h_d, the blocks under the piece and the piece h_p. The width b and the overall length L_v, with all overhangs, are checked too.',
+  },
+  'mechanical/G-7727': {
+    figure: 'chevron-beam', title: 'Beam above two braces',
+    labels: { T: 'T', C: 'C', theta: 'θ', L: 'L', w: 'w', Q: 'Q' },
+    caption: 'Under an earthquake one brace pulls with T while the other has buckled and pushes with only C. Their vertical parts no longer balance, so the beam must carry the difference Q at its middle.',
+  },
+  'mechanical/G-8505': {
+    figure: 'chevron-beam', title: 'Beam above two braces',
+    labels: { theta: 'θ', Q: 'F_v' },
+    caption: 'After one brace has buckled, the pull of the other is no longer balanced. The beam must then carry the vertical force F_v at the point where the braces meet.',
+  },
+  'mechanical/G-7780': {
+    figure: 'chevron-beam', title: 'Beam above two braces',
+    labels: { T: 'T_CE', C: 'P_CE', theta: 'θ', L: 'L', w: 'w', Q: 'Q_1' },
+    caption: 'The brace in tension reaches T_CE, while the other buckles and keeps only part of P_CE. The beam must carry the vertical difference Q_1 at its middle. Links and restrained braces are checked by the same idea.',
+  },
+  'mechanical/G-7728': {
+    figure: 'ebf-link', title: 'Link of an eccentrically braced frame',
+    labels: { e: 'e', s: 's', d: 'd' },
+    caption: 'The braces meet the beam a distance e apart. In an earthquake this short link yields and saves the rest of the frame. Stiffeners at a spacing of at most s keep its web from buckling.',
+  },
+  'mechanical/G-8506': {
+    figure: 'ebf-link', title: 'Link beam of an eccentrically braced frame',
+    labels: { e: 'a', s: 's_max', d: 'h' },
+    caption: 'The braces meet the beam a distance a apart. In an earthquake this short link yields and saves the rest of the frame. Stiffeners at a spacing of at most s_max keep its web from buckling.',
+  },
+  'mechanical/G-7730': {
+    figure: 'steel-plate-wall', title: 'Thin steel plate as a shear wall',
+    labels: { h: 'h', L: 'L', alpha: 'α', V: 'V_r', dc: 'd_c' },
+    caption: 'The thin web buckles early and then carries the storey shear in diagonal bands of tension, at the angle α to the vertical. These bands pull on the beams and columns around the plate.',
+  },
+  'mechanical/G-8513': {
+    figure: 'steel-plate-wall', title: 'Steel plate as a shear wall',
+    labels: { h: 'h_s', L: 'a_s' },
+    caption: 'The plate between the columns and beams carries the storey shear. Stiffeners divide it into smaller panels that buckle later. Without them a thin plate buckles and works with diagonal bands of tension.',
+  },
+  'mechanical/G-7758': {
+    figure: 'truss-moment-frame', title: 'Truss as the beam of a moment frame',
+    labels: { L: 'L', h: 'h', Fc: 'F_c' },
+    caption: 'The truss brings its end moment into the column as a pair of chord forces F_c, a distance h apart. The joints and the column between the chords must carry these forces.',
+  },
+  'mechanical/G-7759': {
+    figure: 'truss-moment-frame', title: 'Truss with a special segment',
+    labels: { L: 'L', Ls: 'L_s', h: 'h', V: 'V_e' },
+    caption: 'Only the special segment of length L_s in the middle is meant to yield in an earthquake (red). The rest of the truss and the columns are designed for its expected shear V_e.',
+  },
+  'mechanical/G-7718': {
+    figure: 'buckling-restrained-brace', title: 'Brace whose core cannot buckle',
+    labels: { h: 'h', alpha: 'α', A: 'A_c' },
+    caption: 'The steel core of area A_c takes the whole force. A filled tube around it does not touch the end plates, so it only keeps the core from buckling. The brace then yields in compression as well as in tension.',
+  },
+  'mechanical/G-8507': {
+    figure: 'buckling-restrained-brace', title: 'Brace whose core cannot buckle',
+    labels: { A: 'A_1' },
+    caption: 'The steel core with the yielding area A_1 takes the whole force. The tube, or the filled tube, around it is not joined to it and only keeps it from buckling.',
+  },
+  'mechanical/G-7729': {
+    figure: 'beam-end-hinges', title: 'Beam with a plastic hinge near each end',
+    labels: { Lcl: 'L_cl', Sh: 'S_h', w: 'w', P: 'P', xP: 'x_P', Mpr: 'M_pr' },
+    caption: 'When the frame sways far, the beam yields at a hinge (red) a distance S_h from each column face. The two hinge moments M_pr and the loads between them give the shear at the column.',
+  },
+  'mechanical/G-7723': {
+    figure: 'strong-column-joint', title: 'Column and beams at one joint',
+    labels: { Zc1: 'Z_c1', Zc2: 'Z_c2', Ze: 'Z_e', Sh: 'S_h', dc: 'd_c' },
+    caption: 'The column above and below the joint must together be stronger than the beams that meet there. The plastic hinges (red) then form in the beams, a distance S_h from the column, and not in the column.',
+  },
+  'mechanical/G-7669': {
+    figure: 'lead-rubber-bearing', title: 'Rubber bearing with a lead core',
+    labels: { db: 'd_b', dL: 'd_L', ti: 't_i', ts: 't_s', H: 'H', P: 'P', D: 'D' },
+    caption: 'Thin rubber layers t_i between steel shims t_s let the bearing move sideways by D but hardly sink. The lead core of diameter d_L yields and takes energy out of the movement.',
+  },
+  'mechanical/G-7670': {
+    figure: 'friction-pendulum', title: 'Slider in a concave dish',
+    labels: { R: 'R', D: 'D', W: 'W', F: 'F', s: 's' },
+    caption: 'The slider carries the weight W on a dish of radius R. When the ground moves it by D it climbs a little, so the weight pushes it back to the middle, and friction takes energy out of the movement.',
+  },
+  'mechanical/G-8009': {
+    figure: 'temperature-block', title: 'Steel building between two expansion joints',
+    labels: { L: 'L', db: 'd_b', dL2: 'Δ L/2' },
+    caption: 'Heat makes the whole length L grow. Bracing near the middle holds the building there, so each end moves outwards by about half of the growth. Bracing far from the middle would hold the movement back.',
+  },
+  'mechanical/G-8001': {
+    figure: 'beam-deflection-parts', title: 'Deflection of a beam',
+    labels: { L: 'l', d: 'v_T' },
+    caption: 'Under all characteristic loads the beam sinks by v_T, and under the variable load alone by v_Q. Both are compared with a fraction of the span l. For a cantilever, l is the overhang.',
+  },
+  'mechanical/G-8005': {
+    figure: 'beam-deflection-parts', title: 'Deflection of a beam with precamber',
+    labels: { L: 'L', w0: 'δ_0', d: 'δ' },
+    caption: 'The beam sinks by δ under its loads. A precamber δ_0, made in the shop, may be taken off. For drift, L is the height of the building or storey.',
+  },
+  'mechanical/G-8003': {
+    figure: 'beam-deflection-parts', title: 'Parts of the deflection of a beam',
+    labels: { L: 'L', w0: 'w_c', w1: 'w_1', w2: 'w_2', w3: 'w_3' },
+    caption: 'The beam starts with the precamber w_c. It sinks by w_1 under the permanent loads, by w_2 as they act for a long time, and by w_3 under the variable loads.',
+  },
+  'mechanical/G-7210': {
+    figure: 'gable-drift', title: 'Portal frame that sways and sags',
+    labels: { h: 'h', u: 'u', L: 'L', v: 'v' },
+    caption: 'Wind moves the column top sideways by u, which is compared with the column height h. Loads make a member sag by v, which is compared with its span L.',
+  },
+  'mechanical/G-8002': {
+    figure: 'gable-drift', title: 'Frame that sways',
+    labels: { h: 'H', u: 'u' },
+    caption: 'Side loads move the column top by u. The limit is a fraction of the column height H. In a building of several storeys, the drift of each storey is compared with the storey height in the same way.',
+  },
+  'mechanical/G-9201': {
+    figure: 'alu-grating', title: 'Grating across and along its bars',
+    labels: { s: 's', bP: 'b', P: 'P', q: 'q', L: 'L' },
+    caption: 'The bearing bars stand at a spacing s and span L between the supports. A single load P spreads over the bars within the width b.',
+  },
+  'mechanical/G-9203': {
+    figure: 'alu-railing', title: 'Guardrail from the front and from the side',
+    labels: { a: 's', h: 'h', M: 'M_p' },
+    caption: 'A push at the top rail bends the post, most at its base with M_p. The rail spans the distance s between posts, and h is its height above the floor.',
+  },
+  'mechanical/G-9107': {
+    figure: 'con-chord-floor', title: 'Floor that works like a deep beam lying flat',
+    labels: { V: 'R', T: 'C = T', z: 'b', L: 'L', F: 'F_col' },
+    caption: 'The floor carries the side load to the lines at its two ends. Its edges are pulled and pressed (C = T), and where the wall is shorter than the floor, a collector brings the load to it with F_col.',
+  },
+  'mechanical/G-9411': {
+    figure: 'alu-shell', title: 'Cylinder under combined loads',
+    labels: { sx: 'N', q: 'p_e', tau: 'T', r: 'r', t: 't', l: 'l' },
+    caption: 'A thin cylinder can buckle under the axial force N, the outside pressure p_e, the torque T and bending. Their shares are added. The length l is measured between supports or stiff rings.',
+  },
+  'mechanical/G-7703': {
+    figure: 'con-lost-column', title: 'Beam over a lost column',
+    labels: { l1: 'L_1', l2: 'L_2' },
+    caption: 'The beam now bridges both spans L_1 and L_2. It carries the load first by bending, with plastic hinges at its ends and in the middle. This calculation does not count on the cable action drawn below.',
+  },
+  'mechanical/G-7611': {
+    figure: 'girder-bridge-section', title: 'Steel girder bridge in cross-section',
+    labels: { S: 'S', ts: 't_s', de: 'd_e' },
+    caption: 'The deck of thickness t_s spreads the wheel loads over the girders, which stand at a spacing S. The factors give the share of one lane that a single girder carries. d_e is the distance from the exterior girder to the barrier.',
+  },
+  'mechanical/G-7613': {
+    figure: 'truck-on-span', title: 'Design truck on a simple span',
+    labels: { L: 'L', x: 'x' },
+    caption: 'The truck is moved along the span until it gives the largest moment, near midspan, or the largest shear, at a support. The lane load is added. M_x and V_x are the values at a distance x from the support.',
+  },
+  'mechanical/G-7622': {
+    figure: 'truck-on-span', title: 'Design truck on a bridge span',
+    labels: { L: 'L', Dl: 'Δ' },
+    caption: 'The live load makes the girders sag by Δ. The larger value counts: the truck alone, or the lane load with a quarter of the truck. It is compared with a fraction of the span L.',
+  },
+  'mechanical/G-7614': {
+    figure: 'bridge-wind', title: 'Steel bridge girders in wind before the deck is cast',
+    labels: { PD: 'P_D', h: 'h_exp', S: 'S', Le: 'L_e', Fd: 'P_d' },
+    caption: 'Without the deck the girders bend sideways over the length L_e. Cross-frames make them work together, and diagonals between the flanges (blue) carry part of the wind to the bearings.',
+  },
+  'mechanical/G-7619': {
+    figure: 'bridge-wind-section', title: 'Wind on a bridge superstructure',
+    labels: { PD: 'P_D', h: 'h_exp', w: 'w', WSv: 'WS_v' },
+    caption: 'The wind pressure P_D acts on the height h_exp of the barrier, the deck and the girder. For the check against overturning, a vertical force WS_v that lifts the deck is added.',
+  },
+  'mechanical/G-7615': {
+    figure: 'curved-girders-plan', title: 'Curved girders seen from above',
+    labels: { R: 'R', L: 'L', S: 'S', V: 'V' },
+    caption: 'The flange forces of a curved girder push the cross-frames sideways. The frames turn this into pairs of vertical forces V, which add load to the outer girder (full dots) and take it off the inner one (open dots).',
+  },
+  'mechanical/G-7617': {
+    figure: 'truck-in-curve', title: 'Truck in a curve',
+    labels: { h: 'h', s: 's', C: 'CF', W: 'W', e: 'e' },
+    caption: 'In a curve the radial force CF acts at the height h of the centre of gravity. It presses the outer wheels harder and takes load off the inner ones. The cross slope e of the deck works against it.',
+  },
+  'mechanical/G-7621': {
+    figure: 'curved-single-girder', title: 'Curved girder on two bearings at each end',
+    labels: { R: 'R', L: 'L', P: 'P', s: 's', Ro: 'R_o', Ri: 'R_i', T: 'T_end' },
+    caption: 'The load lies outside the line between the two ends (dashed), so the girder twists as well as bends. At each end the torque T_end is held by a pair of bearings: the outer one is pressed more, and the inner one less or even lifted.',
+  },
+  'mechanical/G-7180': {
+    figure: 'tub-girder-lateral', title: 'Tub girder with a truss between its top flanges',
+    labels: { w: 'w', bb: 'b_b', h: 'h', s: 's', T: 'T', Fd: 'F_d', Fs: 'F_s' },
+    caption: 'Before the deck is cast the tub is open and twists easily. The truss between the top flanges closes it, and the torque T gives forces F_d in the diagonals and F_s in the struts.',
+  },
+  'mechanical/G-7643': {
+    figure: 'cross-frame', title: 'Cross-frame between two bridge girders',
+    labels: { S: 'S', h: 'h', Fd: 'F_d', Fc: 'F_c' },
+    caption: 'In a grid model this truss is replaced by one beam of length S. The chords, a distance h apart, give its bending stiffness, and the diagonals give its shear stiffness.',
+  },
+  'mechanical/G-7636': {
+    figure: 'cross-frame', title: 'Cross-frame joint at the girder flange',
+    labels: { a: 'α', FH: 'F_H', FV: 'F_V' },
+    caption: 'A chord and a diagonal meet at the girder near its flange. Their forces, and the sideways reaction of a bent flange, are added at the joint to the horizontal force F_H and the vertical force F_V.',
+  },
+  'mechanical/G-7637': {
+    figure: 'curved-girder-lift', title: 'Curved girder lifted at two points',
+    labels: { R: 'R', a: 'a', sp: 's_p', e: 'e', om: 'ω', P: 'P' },
+    caption: 'The centre of gravity of a curved girder lies off the line between the two lift points by e. The girder therefore hangs at an angle ω. At the best distance a from the ends, the line runs through the centre of gravity and the girder hangs upright.',
+  },
+  'mechanical/G-7639': {
+    figure: 'bearing-movement', title: 'Bridge bearings seen from above',
+    labels: { x: 'x', y: 'y', Dt: 'Δ_t', beta: 'β' },
+    caption: 'Heat makes the deck grow away from its fixed point. In a wide or skewed bridge each bearing therefore moves along the straight line to that point, at the angle β to the girders, and not along the girder.',
+  },
+  'mechanical/G-7648': {
+    figure: 'deck-joint', title: 'Expansion joint of a bridge deck',
+    labels: { W: 'W_set', L: 'L', Lf: 'L_f', Lo: 'L_o' },
+    caption: 'The gap closes in heat and opens in cold. The movement grows with the distance L to the point that stays in place. The fingers of length L_f must still overlap by L_o in the coldest state.',
+  },
+  'mechanical/G-7659': {
+    figure: 'skewed-support', title: 'Girders on skewed supports',
+    labels: { L: 'L', th: 'θ', S: 'S', o1: 'o_1', es: 'e_s', ph: 'φ_s' },
+    caption: 'When the girders sag, their ends turn about the line of the skewed support. The web then leans by e_s at the support, and the cross-frames must be set so that it stands upright under load.',
+  },
+  'mechanical/G-7660': {
+    figure: 'damaged-member', title: 'Member bent by an impact',
+    labels: { ph: 'φ_d', R: 'R', L1: 'L_1', r1: 'r_1', L2: 'L_2', r2: 'r_2' },
+    caption: 'The slopes of the two straight parts, r_1 over L_1 and r_2 over L_2, give the damage angle φ_d. The radius R of the sharpest part gives the largest strain, which decides whether the member may be straightened.',
+  },
+  'mechanical/G-7661': {
+    figure: 'vee-heat', title: 'Vee heat for straightening steel',
+    labels: { th: 'θ', ph: 'φ_p', W: 'd' },
+    caption: 'A torch heats a wedge with the angle θ. The hot steel is squeezed by the cold steel around it, so after cooling the open side is shorter and the member has turned by φ_p. The turn is drawn much enlarged.',
+  },
+  'mechanical/G-7664': {
+    figure: 'vee-heat', title: 'Vee heat for straightening steel',
+    labels: { th: 'θ', W: 'W', V: 'V' },
+    caption: 'A torch heats a wedge with the angle θ and the open width V. The hot steel is squeezed by the cold steel around it, so after cooling the open side is shorter and the plate has turned a little. The turn is drawn much enlarged.',
+  },
+  'mechanical/G-7663': {
+    figure: 'jacked-column', title: 'Bent column with a jack',
+    labels: { P: 'P', L: 'L', a: 'a', e: 'e', Pa: 'P_a' },
+    caption: 'The axial load P and the bend e try to bend the column further. The jack P_a must first cancel that moment and then add the moment that helps the heat to straighten the column.',
+  },
+  'mechanical/G-7662': {
+    figure: 'flange-jacking', title: 'Bottom flange pushed back by a jack',
+    labels: { d: 'd', Pj: 'P_j', phi: 'φ_d', L: 'L' },
+    caption: 'An impact has pushed the bottom flange sideways, while the deck holds the top. Vee heats at the bend, helped by the jack P_j, turn the flange back by the angle φ_d.',
+  },
+  'mechanical/G-7672': {
+    figure: 'falsework-beam', title: 'Falsework beam under wet concrete',
+    labels: { Ls: 'L_s', w: 'w', d: 'd', b: 'b', tw: 't_w' },
+    caption: 'The beam spans L_s between the posts and carries the formwork and the wet concrete. As the steel grade is not known, low allowable stresses are used for bending, for shear and for the web above the posts.',
+  },
+  'mechanical/G-7673': {
+    figure: 'steel-post-section', title: 'Falsework post and its section',
+    labels: { P: 'P', M: 'M', L: 'L', d: 'd', b: 'b', t: 't' },
+    caption: 'The post carries the load P and perhaps a moment M over the free length L. As the steel grade is not known, low allowable stresses are used, and the two ratios are added.',
+  },
+  'mechanical/G-7674': {
+    figure: 'falsework-overturning', title: 'Falsework of a bridge in wind',
+    labels: { h: 'h', ds: 'd_s', B: 'B', Gc: 'G_c', Gf: 'G_f', Fw: 'F_w' },
+    caption: 'The wind force F_w and the side load try to tip the falsework about its outer posts (red dot). Its own weight G_f holds it, and later also the weight of the concrete G_c. Both stages are checked.',
+  },
+  'mechanical/G-7675': {
+    figure: 'joint-restrainers', title: 'Restrainers across a bridge joint',
+    labels: { W1: 'W_1', W2: 'W_2', Das: 'D_as', Lr: 'L_r' },
+    caption: 'In an earthquake the two frames, with the weights W_1 and W_2, swing at different rhythms and can move apart. Cables or bars of length L_r (blue) tighten before the opening uses up the seat width D_as.',
+  },
+  'mechanical/G-7676': {
+    figure: 'column-steel-jacket', title: 'Concrete column with a steel jacket',
+    labels: { D: 'D', t: 't', sg: 's_g', db: 'd_b' },
+    caption: 'The jacket squeezes the concrete, so the column can bend further in an earthquake before it breaks. The gap s_g keeps the jacket from pressing on the footing.',
+  },
+  'mechanical/G-7677': {
+    figure: 'ductile-end-frame', title: 'End cross-frame that yields',
+    labels: { hg: 'h_g', Fd: 'F_d' },
+    caption: 'The cross-frame between the girders at the support is made to yield at the force F_d, at the parts drawn red. It then limits the force that reaches the bearings and the pier. Its drift is compared with the girder height h_g.',
+  },
+  'mechanical/G-7680': {
+    figure: 'crack-stop-hole', title: 'Holes drilled at the tips of a crack',
+    labels: { a: 'a', Dh: 'D_h', S: 'S_r' },
+    caption: 'The stress range S_r makes the crack grow a little with every load. A hole at each tip takes away the sharp end. The hole must be large enough for the half length a of the crack.',
+  },
+  'mechanical/G-7683': {
+    figure: 'buried-steel-pipe', title: 'Corrugated steel pipe under soil',
+    labels: { S: 'S', H: 'H', P: 'P', T: 'T' },
+    caption: 'The soil cover H and the traffic press on the crown with P. The wall of the pipe carries this as a ring, with the thrust T. The soil beside the pipe helps to keep it round.',
+  },
+  'mechanical/G-7686': {
+    figure: 'high-mast', title: 'High lighting mast in the wind',
+    labels: { H: 'H', Lr: 'L_r', D: 'D', Db: 'D_b', M: 'M', FL: 'F_L' },
+    caption: 'Everyday wind and the gusts of passing trucks move the mast again and again. The moment range M at the base decides the fatigue of the weld to the base plate and of the anchor rods.',
+  },
+  'mechanical/G-7688': {
+    figure: 'tunnel-rib', title: 'Steel rib in a tunnel',
+    labels: { ri: 'r_i', p: 'p' },
+    caption: 'Blocks between the rock and the rib pass the pressure p on to the rib at single points. Between the blocks the rib is pressed along its arc and also bends.',
+  },
+  'mechanical/G-7696': {
+    figure: 'blast-frame', title: 'Steel frame hit by blast',
+    labels: { L: 'L', H: 'H', qh: 'q_h', qv: 'q_v' },
+    caption: 'The blast wave presses on the front column with q_h and on the roof with q_v. The frame may form plastic hinges and lean over (dashed), and the first design finds the plastic moments that this needs.',
+  },
+  'mechanical/G-7697': {
+    figure: 'blast-frame', title: 'Steel frame hit by blast',
+    labels: { L: 'L', H: 'H', qh: 'P', d: 'δ' },
+    caption: 'The blast wave gives the frame a short, strong push P. The roof moves sideways by δ before the columns, and any tension braces, stop it. This is compared with a fraction of the height H.',
+  },
+  'mechanical/G-7699': {
+    figure: 'open-web-joist', title: 'Open-web joist under blast',
+    labels: { L: 'L', d: 'd', p: 'p', l: 'l', Xm: 'X_m' },
+    caption: 'The blast pressure p pushes the joist down by X_m within a fraction of a second. The chords, a distance d apart, carry the bending. When the joist springs back, the bottom chord is pressed.',
+  },
+  'mechanical/G-9007': {
+    figure: 'open-web-joist', title: 'Open-web steel joist',
+    labels: { L: 'L', d: 'd', p: 'w' },
+    caption: 'The joist is a light truss of depth d on two supports. Its chords carry the bending from the load w and its web members carry the shear.',
+  },
+  'mechanical/G-7701': {
+    figure: 'building-ties', title: 'Ties in a steel framed building',
+    labels: { L1: 'L_1', L2: 'L_2', F1: 'F_1', Fp: 'F_p1', Fv: 'F_v' },
+    caption: 'If one column is lost, ties hold the rest together. Internal ties run through the floor in both directions (blue), edge ties run around it (red), and each column is tied through all its storeys with F_v.',
+  },
+  'mechanical/G-7713': {
+    figure: 'guide-rail', title: 'Lift guide rail between its brackets',
+    labels: { hg: 'h_g', P: 'P', s: 's', a: 'a', dr: 'δ_r' },
+    caption: 'In an earthquake the lift car pushes on its guide rails with P. The rail bends by δ_r between two brackets, which are a distance s apart. The bracket, with its free length a, bends too.',
+  },
+  'mechanical/G-7714': {
+    figure: 'utility-pole', title: 'Steel pole that carries wires',
+    labels: { L: 'L', de: 'd_e', F: 'F', x: 'x', Wp: 'W_p', Mg: 'M_g', da: 'δ_a' },
+    caption: 'The wires pull with F near the top and the wind pushes with W_p. The largest moment acts near the ground line. The result is turned into one force at the tip, which decides the class of the pole.',
+  },
+  'mechanical/G-7717': {
+    figure: 'miter-gate', title: 'Closed miter gate from above',
+    labels: { L: 'L', w: 'w', m: 'm' },
+    caption: 'The two leaves lean on each other at the middle, so the water load w bends each girder and also presses it along its length L. The slope is one in m against a line straight across the lock.',
+  },
+  'mechanical/G-7761': {
+    figure: 'cantilever-column', title: 'Column fixed only at its base',
+    labels: { P: 'P_rc', s: 's', H: 'H', Lp: 'L_p' },
+    caption: 'Nothing holds the top of the column, so the base alone resists the earthquake and yields there (red, length L_p). Braces at a spacing s keep the column from buckling sideways.',
+  },
+  'mechanical/G-8101': {
+    figure: 'floor-bay-beams', title: 'Floor beams on girders',
+    labels: { Lj: 'L_j', Lg: 'L_g' },
+    caption: 'The beams of span L_j swing on girders of span L_g, which swing too. The floor as a whole is therefore slower than each of them. The frequencies are found from the deflections under the weight of the floor.',
+  },
+  'mechanical/G-8108': {
+    figure: 'floor-bay-beams', title: 'Floor bay that swings under a walker',
+    labels: { Lj: 'L_y', Lg: 'L_x', b: 'b' },
+    caption: 'The secondary beams span L_y at a spacing b, and the bay is L_x wide across them. A person who walks over the floor makes it swing. The more floor mass moves along, the smaller the response.',
+  },
+  'mechanical/G-9108': {
+    figure: 'floor-frame-steel', title: 'Beams and columns of a floor frame',
+    labels: { L1: 'L_1', L2: 'L_2', s: 's', H: 'H' },
+    caption: 'The secondary beams span L_1 at a spacing s, and the primary beams span L_2 between the columns. The steel weight follows from the sections that this frame needs.',
+  },
+  'mechanical/G-8102': {
+    figure: 'con-floor-swing', title: 'Floor strip that swings',
+    labels: { L: 'L', f: 'f_n' },
+    caption: 'A person who walks over the floor makes it swing at its own frequency f_n. The peak acceleration depends on that frequency, on the damping and on the weight of the floor that moves.',
+  },
+  'mechanical/G-8508': {
+    figure: 'beam-lateral-braces', title: 'Beam with braces against sideways buckling',
+    labels: { L: 'L', s: 's', ho: 'h_o' },
+    caption: 'When the beam yields near the columns (red), its compressed flange wants to move sideways. Braces (blue) hold it at a spacing s of no more than L_b,max, and the ones next to a hinge must be the strongest.',
+  },
+  'mechanical/G-9003': {
+    figure: 'truss-sag', title: 'Truss that sags under its loads',
+    labels: { L: 'L', dy: 'δ_y' },
+    caption: 'Each member grows or shrinks a little under its force. Together this moves every joint; δ_y is the vertical part for the chosen joint. A camber built into the truss can cancel the sag.',
+  },
+  'mechanical/G-9004': {
+    figure: 'alu-truss-lengths', title: 'Truss with side supports of its top chord',
+    labels: { l: 'L_y', l1: 'L_z' },
+    caption: 'In the plane of the truss a chord can buckle between two joints, over L_y. Sideways it can buckle between two side supports, over L_z. Web members are held at their ends by the chords.',
+  },
+  'mechanical/G-9208': {
+    figure: 'masonry-triangle', title: 'Steel lintel over an opening',
+    labels: { Ln: 'L_n', b: 'b', H: 'H', th: 'θ', c: 'c', t: 't' },
+    caption: 'The masonry arches over the opening, so the lintel carries only the triangle above it, with sides at the angle θ. If the wall above is too low for an arch, its full height H counts.',
+  },
+  'mechanical/G-9406': {
+    figure: 'silo-wall-pressure', title: 'Pressures on the wall of a silo',
+    labels: { D: 'D', z: 'z', ph: 'p_h', pv: 'p_v', pw: 'p_w' },
+    caption: 'At the depth z the stored material presses outward with p_h and downward with p_v. Friction hangs part of its weight on the wall with p_w. The pressure therefore grows less and less with depth.',
+  },
+  'mechanical/G-9404': {
+    figure: 'pipe-rack-loads', title: 'Pipe rack with hot pipes',
+    labels: { H: 'H', L: 'L', s: 's', F: 'F', G: 'G', Wp: 'W_p' },
+    caption: 'A hot pipe grows in length and drags its supports along with the thrust F, up to the friction of the shoes. The pipes also bring down their weight G, and wind pushes them sideways with W_p.',
+  },
+  'mechanical/G-8215': {
+    figure: 'stepped-bent-crane', title: 'Workshop bent under crane loads',
+    labels: { H: 'H', Hu: 'H_u', c: 'c', F: 'F', M1: 'M_1', M2: 'M_2', T1: 'T_1', T2: 'T_2', X: 'X' },
+    caption: 'The crane runs on the steps of the columns and brings the couples M_1 and M_2 there. Its side forces T_1 and T_2 act a distance c below the top. The top member makes both columns move together with the force X.',
+  },
+  'mechanical/G-7206': {
+    figure: 'tapered-frame', title: 'Tapered column of a portal frame',
+    labels: { H: 'H', s1: 's_1', s2: 's_2', N: 'N_1', M: 'M_1' },
+    caption: 'The column is widest at the eaves, where the moment M_1 is largest, and narrow at its pinned base. The stiffness of the rafter, in two parts s_1 and s_2, holds the head of the column and shortens its effective length.',
+  },
+  'mechanical/G-7207': {
+    figure: 'tapered-member', title: 'Tapered member between side supports',
+    labels: { h1: 'h_1', h0: 'h_0', L: 'L', M1: 'M_1', N1: 'N_1', b1: 'b_1', t1: 't_1' },
+    caption: 'Between two side supports, a distance L apart, the compressed flange can move sideways while the section twists. The moment M_1 and the force N_1 are taken at the larger end.',
+  },
+  'mechanical/G-9602': {
+    figure: 'frame-member-tolerances', title: 'Sizes checked on portal frame members',
+    labels: { H1: 'H_1', L: 'L', h: 'h', H: 'H' },
+    caption: 'The shop checks the length L and depth h of a beam, the height H of its end plates and the height H_1 of the crane bracket above the base. The members must also be straight and free of twist.',
+  },
+  'mechanical/G-9604': {
+    figure: 'section-tolerances', title: 'Shape errors of a rolled beam, enlarged',
+    labels: { D: 'Δ_f', b: 'b', tw: 't', e: 'e', h: 'h', c: 'c', L: 'L' },
+    caption: 'The mill must keep the depth h and width b close to nominal. The flanges may be out of square by Δ_f and the web off centre by e. The camber c is the bow over the length L. All are drawn much larger than they are.',
+  },
+  'mechanical/G-8010': {
+    figure: 'tower-sway-accel', title: 'Tall building that sways in the wind',
+    labels: { H: 'H', aD: 'a_D', aL: 'a_L', D: 'D' },
+    caption: 'The top of the building accelerates along the wind with a_D and across it with a_L. People notice this, so both are limited. For a round building of diameter D, whirls behind it can also set the sway going.',
+  },
+  'mechanical/G-8004': {
+    figure: 'beam-deflection-parts', title: 'Deflection of a beam',
+    labels: { L: 'l', d: 'Δ_L' },
+    caption: 'The live load makes the beam sink by Δ_L. The limits are fractions of the span l, and there are separate ones for snow or wind and for dead and live load together.',
   },
   'mechanical/G-4401': {
     figure: 'braced-column', title: 'Column held by a brace',

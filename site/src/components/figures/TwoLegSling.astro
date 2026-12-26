@@ -1,0 +1,28 @@
+---
+/** Load on two sling legs of different slope. Slots: W, a, b, h, Ta, Tb, H, tha, thb. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A load hangs from one hook on two sling legs of different length. The hook sits above the centre of gravity.">
+  <Defs />
+  <path d="M180 60 L70 180 M180 60 L340 180" fill="none" stroke="#14232b" stroke-width="2.5" />
+  <circle cx="180" cy="52" r="8" fill="#ffffff" stroke="#14232b" stroke-width="2.5" />
+  <line x1="180" y1="44" x2="180" y2="14" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <rect x="50" y="180" width="310" height="44" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="180" cy="202" r="5" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <path d="M180 66 V240" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 4 2 4" />
+  <line x1="180" y1="206" x2="180" y2="262" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M110 180 A40 40 0 0 0 97 150.5" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M290 180 A50 50 0 0 1 300 150" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M70 228 V286 M340 228 V286 M180 264 V286" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="72" y1="278" x2="178" y2="278" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="182" y1="278" x2="338" y2="278" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M192 60 H404 M346 180 H404" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="396" y1="62" x2="396" y2="178" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="86" y1="190" x2="116" y2="190" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="324" y1="190" x2="294" y2="190" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.tha} x={114} y={168} /><Sym s={l.thb} x={282} y={168} anchor="end" /><Sym s={l.a} x={125} y={272} anchor="middle" /><Sym s={l.b} x={260} y={272} anchor="middle" /><Sym s={l.h} x={402} y={126} /></g>
+  <g class="sym load halo"><Sym s={l.W} x={188} y={258} /><Sym s={l.Ta} x={116} y={112} anchor="end" /><Sym s={l.Tb} x={272} y={112} /><Sym s={l.H} x={240} y={196} anchor="middle" /></g>
+</svg>

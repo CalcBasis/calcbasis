@@ -1,0 +1,18 @@
+---
+/** Member bent by an impact, with its offsets. Slots: ph, R, L1, r1, L2, r2, D, cd. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 240" role="img" aria-label="A straight member with a sharp bend. Offsets from a straight line are marked on both sides, and the angle between the straight parts.">
+  <Defs />
+  <path d="M30 170 L190 104 Q210 96 230 104 L390 170" fill="none" stroke="#c3ccd0" stroke-width="10" />
+  <path d="M30 170 L190 104 Q210 96 230 104 L390 170" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <path d="M190 104 L290 62.7" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  <path d="M269.2 71.6 A64 64 0 0 1 269.2 120.4" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M50 161.7 H150 M150 161.7 V120.5" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M270 120.5 V161.7 M270 161.7 H370" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="210" y1="226" x2="210" y2="102" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.ph} x={284} y={104} /><Sym s={l.L1} x={100} y={180} anchor="middle" /><Sym s={l.r1} x={156} y={150} /><Sym s={l.L2} x={320} y={180} anchor="middle" /><Sym s={l.r2} x={264} y={150} anchor="end" /><Sym s={l.R} x={216} y={216} /></g>
+</svg>

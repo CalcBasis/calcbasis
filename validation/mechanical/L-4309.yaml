@@ -1,0 +1,240 @@
+calculation: mechanical/L-4309
+cases:
+- id: L-4309-V1
+  title: Sign panel of 16 by 8 ft
+  kind: hand_calculation
+  source: 'LRFDLTS-1 Ratio 2: C_d = 1.19; K_z = 2·(24.4/900)^0.2105.'
+  inputs:
+    wind_speed: 120 mph
+    height: 24.4 ft
+    shape: sign_panel
+    width: 8 ft
+    length: 16 ft
+    directionality: 0.85
+  expect:
+    warnings: []
+    results:
+      drag_coefficient:
+        value: 1.19
+        unit: '1'
+        rel_tol: 2.0e-06
+      wind_pressure:
+        value: 39.7776817
+        unit: psf
+        rel_tol: 2.0e-06
+      wind_force:
+        value: 5091.54326
+        unit: lbf
+        rel_tol: 2.0e-06
+      base_moment:
+        value: 124233.656
+        unit: lbf*ft
+        rel_tol: 2.0e-06
+      side_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4309-V2
+  title: Exposure factor at 24.4 ft
+  kind: published
+  source: 'LRFDLTS-1 FDOT report BDV31-977-59: K_z = 0.94 at 24.4 ft, traffic signals 1.2.'
+  inputs:
+    wind_speed: 120 mph
+    height: 24.4 ft
+    shape: traffic_signal
+  expect:
+    warnings: []
+    results:
+      exposure_factor:
+        value: 0.94
+        unit: '1'
+        rel_tol: 0.006
+      drag_coefficient:
+        value: 1.2
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4309-V3
+  title: Truss chord at 115 mph between the limits
+  kind: published
+  source: 'LRFDLTS-1 National Academies report, appendix B: C_d = 0.77 at 51.52 mph·ft.'
+  inputs:
+    wind_speed: 115 mph
+    height: 20 ft
+    shape: cylinder
+    width: 0.56 ft
+  expect:
+    warnings: []
+    results:
+      speed_diameter:
+        value: 51.52
+        unit: '1'
+        rel_tol: 1.0e-06
+      drag_coefficient:
+        value: 0.77
+        unit: '1'
+        rel_tol: 0.008
+- id: L-4309-V4
+  title: Steel pole of 2 ft
+  kind: published
+  source: 'LRFDLTS-1 National Academies report, appendix B: C_v V d = 184, C_d = 0.45.'
+  inputs:
+    wind_speed: 115 mph
+    height: 30 ft
+    shape: cylinder
+    width: 2 ft
+    length: 10 ft
+  expect:
+    warnings: []
+    results:
+      speed_diameter:
+        value: 184.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      drag_coefficient:
+        value: 0.45
+        unit: '1'
+        rel_tol: 2.0e-06
+      wind_force:
+        value: 322.525244
+        unit: lbf
+        rel_tol: 2.0e-06
+- id: L-4309-V5
+  title: 16-sided pole with round corners
+  kind: hand_calculation
+  source: 'LRFDLTS-1 r_c = 0.1, 0.8·100·0.75 = 60: 1.37 + 0.108 - 60/145 - 6/36.'
+  inputs:
+    wind_speed: 100 mph
+    height: 20 ft
+    shape: hexadecagon
+    width: 0.75 ft
+    corner_ratio: 0.1
+  expect:
+    warnings: []
+    results:
+      drag_coefficient:
+        value: 0.89754023
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4309-V6
+  title: 12-sided arm and very round 16-sided pole
+  kind: hand_calculation
+  source: LRFDLTS-1 10.8/60^0.6.
+  inputs:
+    wind_speed: 100 mph
+    height: 20 ft
+    shape: dodecagon
+    width: 0.75 ft
+  expect:
+    warnings: []
+    results:
+      drag_coefficient:
+        value: 0.925833743
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4309-V7
+  title: 16-sided pole with a corner ratio of 0.3
+  kind: hand_calculation
+  source: LRFDLTS-1 0.55 + (78.2 - 60)/71.
+  inputs:
+    wind_speed: 100 mph
+    height: 20 ft
+    shape: hexadecagon
+    width: 0.75 ft
+    corner_ratio: 0.3
+  expect:
+    warnings: []
+    results:
+      drag_coefficient:
+        value: 0.806338028
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4309-V8
+  title: Message sign with its own area
+  kind: hand_calculation
+  source: LRFDLTS-1 C_d = 1.7 on 150 ft².
+  inputs:
+    wind_speed: 120 mph
+    height: 24.4 ft
+    shape: message_sign
+    area: 150 ft^2
+    directionality: 0.85
+  expect:
+    warnings: []
+    results:
+      wind_force:
+        value: 8523.78895
+        unit: lbf
+        rel_tol: 2.0e-06
+- id: L-4309-B1
+  title: Tube at exactly 39 mph·ft, low height
+  kind: boundary
+  source: LRFDLTS-1 C_d = 1.10 up to 39; 15 ft for K_z.
+  inputs:
+    wind_speed: 100 mph
+    height: 10 ft
+    shape: cylinder
+    width: 0.39 ft
+    speed_factor: 1.0
+  expect:
+    warnings:
+    - low_height
+    results:
+      drag_coefficient:
+        value: 1.1
+        unit: '1'
+        rel_tol: 2.0e-06
+      exposure_factor:
+        value: 0.844660848
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4309-B2
+  title: Panel longer than the table
+  kind: boundary
+  source: 'LRFDLTS-1 Ratio 20: value for 15.'
+  inputs:
+    wind_speed: 120 mph
+    height: 24.4 ft
+    shape: sign_panel
+    width: 2 ft
+    length: 40 ft
+  expect:
+    warnings:
+    - long_panel
+    results:
+      drag_coefficient:
+        value: 1.3
+        unit: '1'
+        rel_tol: 2.0e-06
+      side_ratio:
+        value: 20.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4309-R1
+  title: Tube without a diameter
+  kind: reject
+  source: LRFDLTS-1 C_d depends on it.
+  inputs:
+    wind_speed: 120 mph
+    height: 24.4 ft
+    shape: cylinder
+  expect_error: missing_input
+- id: L-4309-R2
+  title: Panel with one side
+  kind: reject
+  source: LRFDLTS-1 C_d depends on the ratio.
+  inputs:
+    wind_speed: 120 mph
+    height: 24.4 ft
+    shape: sign_panel
+    width: 8 ft
+  expect_error: missing_input
+- id: L-4309-R3
+  title: Above the boundary layer
+  kind: reject
+  source: LRFDLTS-1 z_g = 900 ft.
+  inputs:
+    wind_speed: 120 mph
+    height: 950 ft
+    shape: octagon
+    width: 1 ft
+  expect_error: out_of_scope

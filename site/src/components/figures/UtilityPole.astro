@@ -1,0 +1,30 @@
+---
+/** Steel pole set in the ground with wire loads. Slots: L, de, F, x, Wp, Mg, da, Pr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 370 300" role="img" aria-label="A tall pole set in the ground. The wires pull it to the side near its top and it leans, shown dashed.">
+  <Defs />
+  <path d="M126 280 L132 30 H140 L146 280 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="40" y="230" width="86" height="54" fill="#efe6d5" stroke="none" stroke-width="0" />
+  <rect x="146" y="230" width="90" height="54" fill="#efe6d5" stroke="none" stroke-width="0" />
+  <line x1="40" y1="230" x2="127" y2="230" stroke="#14232b" stroke-width="2" />
+  <line x1="145" y1="230" x2="236" y2="230" stroke="#14232b" stroke-width="2" />
+  <line x1="100" y1="56" x2="172" y2="56" stroke="#14232b" stroke-width="3" />
+  <path d="M136 230 Q142 120 176 30" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <line x1="182" y1="56" x2="236" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="70" y1="140" x2="126" y2="140" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M136 26 V8 M176 26 V8" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="137" y1="14" x2="175" y2="14" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M98.4 216.3 A40 40 0 0 1 173.6 216.3" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M144 30 H330 M150 280 H330" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="322" y1="32" x2="322" y2="278" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M240 230 H290" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="282" y1="232" x2="282" y2="278" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M262 56 H290" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="282" y1="32" x2="282" y2="55" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.L} x={330} y={160} /><Sym s={l.de} x={276} y={262} anchor="end" /><Sym s={l.x} x={276} y={48} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={244} y={62} /><Sym s={l.Wp} x={62} y={146} anchor="end" /><Sym s={l.da} x={184} y={22} /><Sym s={l.Mg} x={182} y={222} /></g>
+</svg>

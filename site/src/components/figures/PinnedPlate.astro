@@ -1,0 +1,25 @@
+---
+/** Plate with one pin hole under tension. Slots: W, t, Dh, Dp, a, P. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Left, the plate from the front with a pin in its hole, pulled down by the load. Right, the plate from the side with its thickness.">
+  <Defs />
+  <path d="M90 246 V90 A60 60 0 0 1 210 90 V246" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="150" cy="96" r="24" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <circle cx="150" cy="92" r="19" fill="#c3ccd0" stroke="#14232b" stroke-width="2" />
+  <line x1="92" y1="196" x2="208" y2="196" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="150" y1="210" x2="150" y2="256" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="150" y1="31" x2="150" y2="71" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="248" y1="76" x2="167" y2="84" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="248" y1="120" x2="172" y2="106" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <rect x="330" y="30" width="22" height="216" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M322 72 H360 M322 120 H360" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  <line x1="306" y1="190" x2="328" y2="190" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="376" y1="190" x2="354" y2="190" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.W} x={120} y={190} anchor="middle" /><Sym s={l.a} x={156} y={58} /><Sym s={l.Dp} x={252} y={80} /><Sym s={l.Dh} x={252} y={126} /><Sym s={l.t} x={384} y={196} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={160} y={250} /></g>
+  <g class="note"><text x="150" y="20" text-anchor="middle">front</text><text x="341" y="20" text-anchor="middle">side</text></g>
+</svg>

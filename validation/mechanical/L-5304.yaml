@@ -1,0 +1,161 @@
+calculation: mechanical/L-5304
+cases:
+- id: L-5304-V1
+  title: Glaze class G3 on a 30 mm cable
+  kind: published
+  source: 'ISO 12494 Table 3 of the essay after ISO 12494: 5.1 kg/m.'
+  inputs:
+    diameter: 30 mm
+    ice_class: G3
+  expect:
+    warnings: []
+    results:
+      ice_mass:
+        value: 5.1
+        unit: kg/m
+        rel_tol: 0.01
+      iced_diameter:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ice_thickness:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-5304-V2
+  title: Rime class R5 with 500 kg/m³
+  kind: published
+  source: 'ISO 12494 Table 4 of the essay after ISO 12494: 117 mm.'
+  inputs:
+    diameter: 30 mm
+    ice_class: R5
+    rime_density: 500 kg/m^3
+  expect:
+    warnings: []
+    results:
+      ice_mass:
+        value: 5.0
+        unit: kg/m
+        rel_tol: 1.0e-06
+      iced_diameter:
+        value: 117.0
+        unit: mm
+        rel_tol: 0.005
+      ice_load:
+        value: 49.03325
+        unit: N/m
+        rel_tol: 1.0e-06
+      reduced_ice_load:
+        value: 14.709975
+        unit: N/m
+        rel_tol: 1.0e-06
+- id: L-5304-V3
+  title: Heavy glaze on a 300 mm tube
+  kind: published
+  source: 'ISO 12494 Table 3: 49.5 kg/m.'
+  inputs:
+    diameter: 300 mm
+    ice_class: G5
+  expect:
+    warnings: []
+    results:
+      ice_mass:
+        value: 49.5
+        unit: kg/m
+        rel_tol: 0.002
+- id: L-5304-V4
+  title: Tower member at 60 m with wind
+  kind: hand_calculation
+  source: ISO 12494 K_h = e^0.6; D = √(d² + 4m/(π·300)); w = 0.6·800·1.1·D.
+  inputs:
+    diameter: 50 mm
+    ice_class: R4
+    rime_density: 300 kg/m^3
+    height: 60 m
+    length: 4 m
+    wind_pressure: 800 Pa
+    drag_coefficient: 1.1
+    wind_reduction: 0.6
+  expect:
+    warnings: []
+    results:
+      height_factor:
+        value: 1.8221188
+        unit: '1'
+        rel_tol: 2.0e-06
+      ice_mass:
+        value: 5.10193264
+        unit: kg/m
+        rel_tol: 2.0e-06
+      iced_diameter:
+        value: 155.413238
+        unit: mm
+        rel_tol: 2.0e-06
+      total_ice_load:
+        value: 200.131471
+        unit: N
+        rel_tol: 2.0e-06
+      wind_load:
+        value: 82.0581898
+        unit: N/m
+        rel_tol: 2.0e-06
+- id: L-5304-V5
+  title: Member wider than the tables
+  kind: hand_calculation
+  source: ISO 12494 900·π/4·(0.44² - 0.40²).
+  inputs:
+    diameter: 400 mm
+    ice_class: G2
+  expect:
+    warnings:
+    - large_member
+    results:
+      ice_mass:
+        value: 23.7504405
+        unit: kg/m
+        rel_tol: 2.0e-06
+- id: L-5304-B1
+  title: Member at the ground
+  kind: boundary
+  source: ISO 12494 K_h = 1.
+  inputs:
+    diameter: 10 mm
+    ice_class: G1
+    height: 0 m
+  expect:
+    warnings: []
+    results:
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      ice_mass:
+        value: 0.565486678
+        unit: kg/m
+        rel_tol: 2.0e-06
+- id: L-5304-R1
+  title: Rime without its density
+  kind: reject
+  source: ISO 12494 Table 4 needs it.
+  inputs:
+    diameter: 30 mm
+    ice_class: R3
+  expect_error: missing_input
+- id: L-5304-R2
+  title: Glaze with a rime density
+  kind: reject
+  source: ISO 12494 Glaze is 900 kg/m³.
+  inputs:
+    diameter: 30 mm
+    ice_class: G1
+    rime_density: 500 kg/m^3
+  expect_error: conflicting_inputs
+- id: L-5304-R3
+  title: Wind without a drag coefficient
+  kind: reject
+  source: ISO 12494 It comes from the standard.
+  inputs:
+    diameter: 30 mm
+    ice_class: G1
+    wind_pressure: 500 Pa
+  expect_error: missing_input
