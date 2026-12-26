@@ -41,6 +41,10 @@ cases:
         value: 60.0
         unit: kN*m
         rel_tol: 1.0e-05
+      far_eaves_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
       simple_critical_factor:
         value: 6.5625
         unit: '1'
@@ -100,7 +104,11 @@ cases:
         unit: '1'
         rel_tol: 1.0e-05
       eaves_moment:
-        value: 105.0
+        value: 120.258
+        unit: kN*m
+        rel_tol: 1.0e-05
+      far_eaves_moment:
+        value: 89.7422
         unit: kN*m
         rel_tol: 1.0e-05
       simple_critical_factor:
@@ -161,7 +169,11 @@ cases:
         unit: '1'
         rel_tol: 1.0e-05
       eaves_moment:
-        value: 41.8493
+        value: 63.6668
+        unit: kN*m
+        rel_tol: 1.0e-05
+      far_eaves_moment:
+        value: 20.0318
         unit: kN*m
         rel_tol: 1.0e-05
       simple_critical_factor:
@@ -221,6 +233,10 @@ cases:
         unit: '1'
         rel_tol: 1.0e-05
       eaves_moment:
+        value: 62.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      far_eaves_moment:
         value: 62.5
         unit: kN*m
         rel_tol: 1.0e-05
@@ -305,3 +321,30 @@ cases:
     rafter_inertia: 20e6 mm^4
     vertical_load: 2000 kN
   expect_error: out_of_scope
+- id: G-4313-V7
+  title: Pitched frame with fixed bases, the two eaves moments differ
+  kind: cross_check
+  source: Independent plane frame analysis by the direct stiffness method, with rigid axial members and the force at one eaves. The mean of the two eaves is 26.74 kN·m.
+  inputs:
+    base: fixed
+    span: 18 m
+    column_height: 6 m
+    rafter_rise: 2 m
+    column_inertia: 120e6 mm^4
+    rafter_inertia: 90e6 mm^4
+    vertical_load: 100 kN
+    horizontal_force: 30 kN
+  expect:
+    results:
+      eaves_moment:
+        value: 37.912
+        unit: kN*m
+        rel_tol: 1.0e-05
+      far_eaves_moment:
+        value: 15.5662
+        unit: kN*m
+        rel_tol: 1.0e-05
+      sway:
+        value: 23.7578
+        unit: mm
+        rel_tol: 1.0e-05

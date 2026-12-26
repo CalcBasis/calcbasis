@@ -82,7 +82,13 @@ def _formula(v, ctx):
             ctx.warn("second_order", "α_cr is below 10: second-order effects of sway count in elastic analysis.")
     if v["horizontal_force"] is not None:
         sway = v["horizontal_force"] * 1e3 * flex
-        out |= {"sway": sway, "sway_ratio": h / sway, "eaves_moment": eaves_moment(v, sway, k, ei, h) / 1e6}
+        mean, spread = eaves_moment(v, sway, k, ei, h), spread_moment(v, s)
+        out |= {
+            "sway": sway,
+            "sway_ratio": h / sway,
+            "eaves_moment": (mean + spread) / 1e6,
+            "far_eaves_moment": abs(mean - spread) / 1e6,
+        }
     if rise > span / 4.0 * (1.0 + 1e-9):
         ctx.warn(
             "steep_rafter", "The roof is steeper than 1:2, outside the range of the simple formula in EN 1993-1-1."
@@ -91,10 +97,30 @@ def _formula(v, ctx):
 
 
 def eaves_moment(v, sway, k, ei, h):
-    """First-order moment at each eaves under the horizontal force, in N·mm."""
+    """First-order moment at both eaves with half of the horizontal force at each, in N·mm."""
     if v["base"] == "pinned":
         return v["horizontal_force"] * 1e3 * h / 2.0
     return k * 6.0 / (k * h / ei + 4.0) * sway / h
+
+
+def spread_moment(v, s):
+    """Eaves moment, in N·mm, of half the horizontal force pushing each eaves inward: a force at one eaves is the sway
+    case plus this symmetric case, in which the apex of a pitched frame rises."""
+    h, rise = v["column_height"], v["rafter_rise"]
+    if rise == 0.0:
+        return 0.0
+    column, rafter = 2.0 * v["elastic_modulus"] * v["column_inertia"] / h, 2.0 * v["elastic_modulus"] * v["rafter_inertia"] / s  # fmt: skip
+    # slope deflection for 1 mm of inward movement: chord rotations −1/h of the column and 1/f of the rafter
+    a, b = 1.0 / h, 1.0 / rise
+    if v["base"] == "pinned":
+        turn = (3.0 * rafter * b - 1.5 * column * a) / (1.5 * column + 2.0 * rafter)
+        top, foot = 1.5 * column * (turn + a), 0.0
+    else:
+        turn = 1.5 * (rafter * b - column * a) / (column + rafter)
+        top, foot = column * (2.0 * turn + 3.0 * a), column * (turn + 3.0 * a)
+    ends = rafter * (3.0 * turn - 6.0 * b)  # sum of the end moments of the rafter
+    force = (top + foot) * a - ends * b
+    return abs(top) / force * v["horizontal_force"] * 1e3 / 2.0
 
 
 def _mm(name, text, symbol, **extra):
@@ -105,7 +131,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Portal frame sway and critical load factor by hand",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Sway under a horizontal force at the eaves, elastic critical load factor and column buckling length of a "
             "single-span portal frame, flat or pitched, with pinned or fixed bases."
@@ -139,7 +165,7 @@ register(
             ),
             Param(
                 "horizontal_force",
-                "Whole horizontal force at eaves level.",
+                "Whole horizontal force, acting at one eaves.",
                 unit="kN",
                 symbol="H",
                 required=False,
@@ -159,9 +185,12 @@ register(
             Output("critical_load_factor", "Elastic critical load factor of sway.", "1", "α_cr"),
             Output("sway_factor", "Factor on sway moments, from α_cr of 3 on.", "1", "k_s"),
             Output("buckling_length_factor", "Buckling length of a column over its height, in the frame.", "1", "K"),
-            Output("sway", "Sway at the eaves.", "mm", "δ"),
+            Output("sway", "Sway, the mean of the two eaves.", "mm", "δ"),
             Output("sway_ratio", "Column height over the sway.", "1", "h/δ"),
-            Output("eaves_moment", "Moment at each eaves from the horizontal force.", "kN*m", "M_e"),
+            Output(
+                "eaves_moment", "Moment at the eaves where the horizontal force acts, the larger one.", "kN*m", "M_e"
+            ),
+            Output("far_eaves_moment", "Moment at the other eaves.", "kN*m", "M_e2"),
             Output(
                 "simple_critical_factor", "Estimate from the sway by EN 1993-1-1 (5.2), for comparison.", "1", "α_s"
             ),
@@ -183,6 +212,7 @@ register(
             "δ = H·h³/(6·E·I_c)·(1 + 3/ρ) (pinned)",
             "δ = H·h³/(24·E·I_c)·(ρ + 4)/(ρ + 1) (fixed)",
             "α_s = H·h/(V·δ)",
+            "M_e = M_a + M_s, M_e2 = |M_a − M_s|, M_a from H/2 at each eaves, M_s from H/2 inward at each eaves (0 for f = 0)",
         ),
         assumptions=(
             "Symmetric frame with rigid eaves joints, uniform columns and a uniform rafter, linear elastic.",

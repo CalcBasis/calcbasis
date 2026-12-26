@@ -129,13 +129,13 @@ def create_server():
     )
     def run_calculation(
         calculation_id: Annotated[
-            str, Field(description="Id from search_calculations, for example 'mechanical/B-02-long'.")
+            str, Field(description="Id from search_calculations, for example 'mechanical/B-02-short'.")
         ],
         inputs: Annotated[
             dict[str, Any],
             Field(
                 description='Input values by name, for example {"nominal_diameter": {"value": 12, "unit": "mm"}, '
-                '"nut_factor": 0.2}.'
+                '"nut_factor": 0.2, "preload": {"value": 40, "unit": "kN"}} for mechanical/B-02-short.'
             ),
         ],
         output_units: Annotated[

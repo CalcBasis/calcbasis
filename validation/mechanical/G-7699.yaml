@@ -427,3 +427,35 @@ cases:
     elastic_modulus: 29000 ksi
     top_plastic_modulus: 2.549 in^3
   expect_error: invalid_value
+- id: G-7699-B9
+  title: Yield strength of 345 MPa counts as 50 ksi
+  kind: boundary
+  source: '345 MPa is 50.04 ksi after conversion. The average factor stays 1.1: 1.19·1.1·345 = 451.605 MPa.'
+  inputs:
+    joist_governed_by: flexure
+    peak_pressure: 2 psi
+    duration: 40 ms
+    span: 50 ft
+    spacing: 7 ft
+    safe_load: 8.78552956819823 kN/m
+    joist_mass: 41.668590419947506 kg/m
+    carried_mass: 19.5297105455322 kg/m^2
+    yield_strength: 345 MPa
+    dynamic_factor: 1.19
+    inertia: 1383 in^4
+    chord_distance: 30.22 in
+    panel_length: 51 in
+    top_area: 3.56 in^2
+    top_radius: 0.92 in
+    bottom_area: 2.62 in^2
+    bottom_radius_x: 0.945 in
+    bottom_radius_y: 1.28 in
+    bottom_brace_spacing: 51 in
+    elastic_modulus: 29000 ksi
+    top_plastic_modulus: 2.549 in^3
+  expect:
+    results:
+      dynamic_strength:
+        value: 451.605
+        unit: MPa
+        rel_tol: 1.0e-05

@@ -55,6 +55,12 @@ def extremes(v, ctx, calc_id, combinations):
         ctx.warn("dead_only", "No load other than the dead load was given.")
     if min(dead, out["minimum_effect"]) < 0.0 < max(dead, out["maximum_effect"]):
         ctx.warn("sign_reversal", "The effect changes sign between combinations; check the member for both directions.")
+    if v["wind_effect"] is not None and v["wind_effect_reverse"] is None:
+        ctx.warn(
+            "one_wind_direction",
+            "Only one wind effect was given. Wind from the opposite side or uplift can govern: enter it as "
+            "wind_effect_reverse. It is not taken as the opposite of wind_effect.",
+        )
     warn_edition(ctx)
     return out
 
@@ -70,7 +76,11 @@ OTHERS = (
     _effect("snow_effect", "Effect of snow.", "S"),
     _effect("rain_effect", "Effect of rain.", "R"),
     _effect("wind_effect", "Effect of wind.", "W"),
-    _effect("wind_effect_reverse", "Effect of wind from the opposite side or of uplift.", "W_2"),
+    _effect(
+        "wind_effect_reverse",
+        "Effect of wind from the opposite side or of uplift. Left out, it is not considered.",
+        "W_2",
+    ),
     _effect("seismic_effect", "Earthquake effect E, horizontal and vertical parts together.", "E"),
     _effect(
         "seismic_effect_reverse", "Earthquake effect in the other direction. Left out, it is the opposite of E.", "E_2"

@@ -27,6 +27,11 @@ def _formula(v, ctx):
         eta * v["beta_tx"] * v["moment_x"] * 1.0e6 / (v["beam_stability_factor"] * v["section_modulus_1x"] * f)
     )
     out = {"utilization": axial_term + bending_term, "axial_term": axial_term, "bending_term": bending_term, "eta": eta}
+    if v["section"] == "closed" and v["beam_stability_factor"] != 1.0:
+        ctx.warn(
+            "closed_section_factor",
+            f"Clause 8.2.1 takes φ_b = 1.0 for closed sections; {v['beam_stability_factor']:g} was entered and used.",
+        )
     if out["utilization"] > 1.0:
         ctx.warn("stability_exceeded", f"The out-of-plane stability check fails: utilization {out['utilization']:.2f}.")
     return out
@@ -36,7 +41,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Out-of-plane stability of beam-columns (GB 50017 8.2.1)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Stability check out of the plane of bending of a solid-web steel member under compression and bending "
             "about its x axis by GB 50017 clause 8.2.1: N/(φ_y·A·f) + η·β_tx·M_x/(φ_b·W_1x·f) ≤ 1.0. φ_y is the "

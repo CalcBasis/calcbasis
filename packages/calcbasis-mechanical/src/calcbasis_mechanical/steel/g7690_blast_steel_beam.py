@@ -95,7 +95,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Steel beam under blast load: ductility, rotation and support shear",
-        version="1.0.0",
+        version="1.0.1",
         summary="Peak movement, ductility, end rotation, support shear and rebound of a purlin, girt or floor beam under a triangular blast pulse, with an elastic-plastic model of one degree of freedom.",
         keywords=(
             "blast resistant steel beam design",

@@ -77,7 +77,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Steel column under blast: axial load with bending about both axes",
-        version="1.0.0",
+        version="1.0.1",
         summary="Plastic interaction check of a steel column or frame girder for the dynamic axial force and moments of a blast analysis, with the dynamic yield strength.",
         keywords=(
             "blast resistant steel column",
