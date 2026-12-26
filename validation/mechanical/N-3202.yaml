@@ -1,0 +1,127 @@
+calculation: mechanical/N-3202
+cases:
+- id: N-3202-V1
+  title: Transformer room
+  kind: hand_calculation
+  source: 3600·24/(1.01·1.2·10) = 7129 m³/h.
+  inputs:
+    heat: 24 kW
+    supply_temperature: 30 degC
+    volume: 400 m**3
+    opening_velocity: 2 m/s
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 7128.71287
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exhaust_flow:
+        value: 7128.71287
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 7128.71287
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      free_area:
+        value: 0.99009901
+        unit: m**2
+        rel_tol: 1.0e-06
+      resulting_changes:
+        value: 17.8217822
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3202-V2
+  title: Generator room
+  kind: hand_calculation
+  source: 500 kW take 3500 m³/h of air.
+  inputs:
+    heat: 24 kW
+    supply_temperature: 30 degC
+    volume: 400 m**3
+    engine_power: 500 kW
+  expect:
+    no_warnings: true
+    results:
+      combustion_flow:
+        value: 3500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 10628.7129
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3202-V3
+  title: Pump room
+  kind: hand_calculation
+  source: 4 air changes of 400 m³.
+  inputs:
+    volume: 400 m**3
+    air_changes: 4 1/h
+  expect:
+    no_warnings: true
+    results:
+      exhaust_flow:
+        value: 1600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      change_flow:
+        value: 1600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3202-P1
+  title: Hot climate
+  kind: hand_calculation
+  source: Only 4 K are left.
+  inputs:
+    heat: 24 kW
+    supply_temperature: 36 degC
+    volume: 400 m**3
+  expect:
+    warnings:
+    - small_difference
+    results:
+      exhaust_flow:
+        value: 17821.7822
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3202-B1
+  title: Both ways give the same
+  kind: boundary
+  source: 12.12 kW over 10 K are 3600 m³/h, as are 9 changes of 400 m³.
+  inputs:
+    heat: 12.12 kW
+    supply_temperature: 30 degC
+    volume: 400 m**3
+    air_changes: 9 1/h
+  expect:
+    results:
+      heat_flow:
+        value: 3600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      change_flow:
+        value: 3600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exhaust_flow:
+        value: 3600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3202-R1
+  title: Air as warm as allowed
+  kind: reject
+  source: It carries off no heat.
+  inputs:
+    heat: 24 kW
+    supply_temperature: 40 degC
+    volume: 400 m**3
+  expect_error: out_of_scope
+- id: N-3202-R2
+  title: Nothing given
+  kind: reject
+  source: Neither heat nor air changes.
+  inputs:
+    volume: 400 m**3
+  expect_error: missing_input

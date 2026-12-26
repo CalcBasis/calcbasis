@@ -1,0 +1,97 @@
+calculation: mechanical/N-4211
+cases:
+- id: N-4211-V1
+  title: From 20 % to 1 % in 6 minutes
+  kind: published
+  source: 'NBS Handbook 141, section 2.3.3: one air change every two minutes.'
+  inputs:
+    initial_level: 0.2
+    final_level: 0.01
+    time: 6 min
+  expect:
+    no_warnings: true
+    results:
+      rate:
+        value: 30.0
+        unit: 1/h
+        rel_tol: 0.002
+      dilution:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-4211-V2
+  title: Time for 1 % at 10 air changes
+  kind: hand_calculation
+  source: 6·ln 100 = 27.63 min.
+  inputs:
+    final_level: 0.01
+    air_changes: 10 1/h
+    volume: 500 m**3
+  expect:
+    no_warnings: true
+    results:
+      purge_time:
+        value: 27.6310211
+        unit: min
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 5000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4211-V3
+  title: What remains
+  kind: hand_calculation
+  source: e^(−6·30/60) = 0.0498.
+  inputs:
+    time: 30 min
+    air_changes: 6 1/h
+  expect:
+    no_warnings: true
+    results:
+      level:
+        value: 0.0497870684
+        unit: '1'
+        rel_tol: 1.0e-06
+      dilution:
+        value: 20.0855369
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-4211-B1
+  title: One time constant
+  kind: boundary
+  source: e^(−1).
+  inputs:
+    time: 60 min
+    air_changes: 1 1/h
+  expect:
+    results:
+      level:
+        value: 0.367879441
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-4211-R1
+  title: All three given
+  kind: reject
+  source: Two are enough.
+  inputs:
+    final_level: 0.01
+    time: 6 min
+    air_changes: 10 1/h
+  expect_error: missing_input
+- id: N-4211-R2
+  title: End above start
+  kind: reject
+  source: Purging lowers the level.
+  inputs:
+    initial_level: 0.2
+    final_level: 0.3
+    time: 6 min
+  expect_error: out_of_scope
+- id: N-4211-R3
+  title: Endless purging
+  kind: reject
+  source: Nothing would be left.
+  inputs:
+    time: 6000 min
+    air_changes: 10 1/h
+  expect_error: out_of_scope

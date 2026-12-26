@@ -1,0 +1,181 @@
+calculation: mechanical/N-2207
+cases:
+- id: N-2207-V1
+  title: Published room
+  kind: published
+  source: 'Question 10 of NPTEL lecture 35: 3811.68 W sensible and 476.4 W latent, room factor 0.889, capacity 5360.1 W
+    with the safety factor 1.25.'
+  inputs:
+    room_sensible: 3.81168 kW
+    room_latent: 0.4764 kW
+    safety: 1.25
+  expect:
+    no_warnings: true
+    results:
+      coil_load:
+        value: 4.28808
+        unit: kW
+        rel_tol: 1.0e-06
+      room_factor:
+        value: 0.889
+        unit: '1'
+        rel_tol: 0.001
+      capacity:
+        value: 5.3601
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-2207-V2
+  title: Office with fresh air and bypass
+  kind: hand_calculation
+  source: Fresh air 12.47 + 24.01 kW, of which 15 % reach the room.
+  inputs:
+    room_sensible: 40 kW
+    room_latent: 10 kW
+    fresh_air: 3600 m**3/h
+    bypass: 0.15
+    room_temperature: 25 degC
+    room_humidity: 0.01
+    outdoor_temperature: 35 degC
+    outdoor_humidity: 0.018
+    duct_sensible: 1.5 kW
+    duct_latent: 0.3 kW
+  expect:
+    no_warnings: true
+    results:
+      fresh_sensible:
+        value: 12.47376
+        unit: kW
+        rel_tol: 1.0e-06
+      fresh_latent:
+        value: 24.0096
+        unit: kW
+        rel_tol: 1.0e-06
+      effective_sensible:
+        value: 41.871064
+        unit: kW
+        rel_tol: 1.0e-06
+      effective_latent:
+        value: 13.60144
+        unit: kW
+        rel_tol: 1.0e-06
+      coil_sensible:
+        value: 53.97376
+        unit: kW
+        rel_tol: 1.0e-06
+      coil_latent:
+        value: 34.3096
+        unit: kW
+        rel_tol: 1.0e-06
+      room_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_factor:
+        value: 0.754807535
+        unit: '1'
+        rel_tol: 1.0e-06
+      coil_factor:
+        value: 0.611369572
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2207-V3
+  title: The bypass does not change the coil
+  kind: hand_calculation
+  source: The same sum with half of the air bypassed.
+  inputs:
+    room_sensible: 40 kW
+    room_latent: 10 kW
+    fresh_air: 3600 m**3/h
+    bypass: 0.5
+    room_temperature: 25 degC
+    room_humidity: 0.01
+    outdoor_temperature: 35 degC
+    outdoor_humidity: 0.018
+    duct_sensible: 1.5 kW
+    duct_latent: 0.3 kW
+  expect:
+    no_warnings: true
+    results:
+      coil_load:
+        value: 88.28336
+        unit: kW
+        rel_tol: 1.0e-06
+      effective_sensible:
+        value: 46.23688
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-2207-B1
+  title: No bypass
+  kind: boundary
+  source: The room keeps its own factor.
+  inputs:
+    room_sensible: 40 kW
+    room_latent: 10 kW
+    fresh_air: 3600 m**3/h
+    bypass: 0
+    room_temperature: 25 degC
+    room_humidity: 0.01
+    outdoor_temperature: 35 degC
+    outdoor_humidity: 0.018
+    duct_sensible: 1.5 kW
+    duct_latent: 0.3 kW
+  expect:
+    results:
+      effective_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2207-P1
+  title: Dry fresh air
+  kind: hand_calculation
+  source: '1.2·2501·(0.004 − 0.01) = −18 kW against 10 kW: the coil stays dry.'
+  inputs:
+    room_sensible: 40 kW
+    room_latent: 10 kW
+    fresh_air: 3600 m**3/h
+    bypass: 0.15
+    room_temperature: 25 degC
+    room_humidity: 0.01
+    outdoor_temperature: 35 degC
+    outdoor_humidity: 0.004
+    duct_sensible: 1.5 kW
+    duct_latent: 0.3 kW
+  expect:
+    warnings:
+    - dry_fresh_air
+    results:
+      coil_load:
+        value: 53.66128
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-2207-R1
+  title: Fresh air without states
+  kind: reject
+  source: Its load is unknown.
+  inputs:
+    room_sensible: 40 kW
+    room_latent: 10 kW
+    fresh_air: 3600 m**3/h
+    bypass: 0.15
+    room_temperature: 25 degC
+    room_humidity: 0.01
+    outdoor_temperature: 35 degC
+    duct_sensible: 1.5 kW
+    duct_latent: 0.3 kW
+  expect_error: missing_input
+- id: N-2207-R2
+  title: Cold outdoors
+  kind: reject
+  source: The fresh air cools more than needed.
+  inputs:
+    room_sensible: 40 kW
+    room_latent: 10 kW
+    fresh_air: 3600 m**3/h
+    bypass: 0.15
+    room_temperature: 25 degC
+    room_humidity: 0.01
+    outdoor_temperature: -20 degC
+    outdoor_humidity: 0.0005
+    duct_sensible: 1.5 kW
+    duct_latent: 0.3 kW
+  expect_error: out_of_scope

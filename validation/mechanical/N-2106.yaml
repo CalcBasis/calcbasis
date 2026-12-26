@@ -1,0 +1,128 @@
+calculation: mechanical/N-2106
+cases:
+- id: N-2106-V1
+  title: Corner room
+  kind: hand_calculation
+  source: '190·0.7/19 = 7 K: 0.5·40·11; 3.5 K: 0.5·20·7.5; inner wall 1.8·25·7.'
+  inputs:
+    outer_walls:
+    - transmittance: 0.5 W/(m**2*K)
+      area: 40 m**2
+      absorptance: 0.7
+      mean_sun: 190 W/m**2
+    - transmittance: 0.5 W/(m**2*K)
+      area: 20 m**2
+      absorptance: 0.7
+      mean_sun: 95 W/m**2
+    inner_walls:
+    - transmittance: 1.8 W/(m**2*K)
+      area: 25 m**2
+      neighbour_excess: 3 delta_degC
+    daily_mean: 29 degC
+    room_temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      highest_sol_air:
+        value: 36.0
+        unit: degC
+        rel_tol: 1.0e-06
+      outer_load:
+        value: 295.0
+        unit: W
+        rel_tol: 1.0e-06
+      inner_load:
+        value: 315.0
+        unit: W
+        rel_tol: 1.0e-06
+      load:
+        value: 610.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2106-V2
+  title: Floor over a basement of a published room
+  kind: published
+  source: 'Question 10 of NPTEL lecture 35: 388.8 W with 18 K between the basement and the room.'
+  inputs:
+    inner_walls:
+    - transmittance: 1.2 W/(m**2*K)
+      area: 18 m**2
+      neighbour_excess: 0 delta_degC
+    daily_mean: 43 degC
+    room_temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      inner_load:
+        value: 388.8
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2106-V3
+  title: Other surface coefficient
+  kind: hand_calculation
+  source: 133/23 K above the mean.
+  inputs:
+    outer_walls:
+    - transmittance: 0.5 W/(m**2*K)
+      area: 40 m**2
+      absorptance: 0.7
+      mean_sun: 190 W/m**2
+    daily_mean: 29 degC
+    room_temperature: 25 degC
+    surface_coefficient: 23 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      load:
+        value: 195.652174
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2106-B1
+  title: Shaded wall
+  kind: boundary
+  source: Without sun the air temperature counts.
+  inputs:
+    outer_walls:
+    - transmittance: 0.5 W/(m**2*K)
+      area: 40 m**2
+      absorptance: 0.7
+      mean_sun: 0 W/m**2
+    daily_mean: 29 degC
+    room_temperature: 25 degC
+  expect:
+    results:
+      highest_sol_air:
+        value: 29.0
+        unit: degC
+        rel_tol: 1.0e-06
+      load:
+        value: 80.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2106-P1
+  title: Room next door hardly warmer
+  kind: hand_calculation
+  source: '3 K: may be left out.'
+  inputs:
+    inner_walls:
+    - transmittance: 2 W/(m**2*K)
+      area: 10 m**2
+      neighbour_excess: -1 delta_degC
+    daily_mean: 29 degC
+    room_temperature: 25 degC
+  expect:
+    warnings:
+    - small_difference
+    results:
+      load:
+        value: 60.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2106-R1
+  title: No walls
+  kind: reject
+  source: Nothing to add.
+  inputs:
+    daily_mean: 29 degC
+    room_temperature: 25 degC
+  expect_error: missing_input

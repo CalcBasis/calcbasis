@@ -1,0 +1,202 @@
+calculation: mechanical/N-5007
+cases:
+- id: N-5007-V1
+  title: Office in winter, steam
+  kind: cross_check
+  source: Balances of NPTEL lecture 31 with states from PsychroLib; steam of 100 °C brings 2687 kJ/kg.
+  inputs:
+    room_temperature: 21 degC
+    room_relative_humidity: 0.4
+    outdoor_temperature: -5 degC
+    outdoor_relative_humidity: 0.8
+    sensible_loss: 20 kW
+    moisture_loss: 3 kg/h
+    supply_flow: 2 kg/s
+    fresh_share: 0.3
+  expect:
+    no_warnings: true
+    results:
+      supply_temperature:
+        value: 30.8282682
+        unit: degC
+        rel_tol: 1.0e-06
+      supply_humidity:
+        value: 0.0065850835
+        unit: '1'
+        rel_tol: 0.001
+      mixed_temperature:
+        value: 13.2419103
+        unit: degC
+        rel_tol: 0.002
+      mixed_humidity:
+        value: 0.00491163351
+        unit: '1'
+        rel_tol: 0.001
+      heating_load:
+        value: 35.274467
+        unit: kW
+        rel_tol: 0.002
+      water_added:
+        value: 12.04884
+        unit: kg/h
+        rel_tol: 0.002
+      heated_temperature:
+        value: 30.6161732
+        unit: degC
+        rel_tol: 0.002
+      fresh_air_load:
+        value: 22.1356368
+        unit: kW
+        rel_tol: 0.002
+- id: N-5007-V2
+  title: Washer with water of 10 °C
+  kind: cross_check
+  source: The same, but the heat of evaporation comes from the coil.
+  inputs:
+    room_temperature: 21 degC
+    room_relative_humidity: 0.4
+    outdoor_temperature: -5 degC
+    outdoor_relative_humidity: 0.8
+    sensible_loss: 20 kW
+    moisture_loss: 3 kg/h
+    supply_flow: 2 kg/s
+    fresh_share: 0.3
+    humidifier: water
+  expect:
+    no_warnings: true
+    results:
+      supply_temperature:
+        value: 30.8282682
+        unit: degC
+        rel_tol: 1.0e-06
+      supply_humidity:
+        value: 0.0065850835
+        unit: '1'
+        rel_tol: 0.001
+      mixed_temperature:
+        value: 13.2419103
+        unit: degC
+        rel_tol: 0.002
+      mixed_humidity:
+        value: 0.00491163351
+        unit: '1'
+        rel_tol: 0.001
+      heating_load:
+        value: 44.1274861
+        unit: kW
+        rel_tol: 0.002
+      water_added:
+        value: 12.04884
+        unit: kg/h
+        rel_tol: 0.002
+      heated_temperature:
+        value: 34.9766837
+        unit: degC
+        rel_tol: 0.002
+      fresh_air_load:
+        value: 22.1356368
+        unit: kW
+        rel_tol: 0.002
+- id: N-5007-V3
+  title: Heat balance as a whole
+  kind: hand_calculation
+  source: Without moisture demand and without fresh air the coil load is the loss of the room.
+  inputs:
+    room_temperature: 20 degC
+    room_relative_humidity: 0.4
+    outdoor_temperature: 0 degC
+    outdoor_relative_humidity: 0.8
+    sensible_loss: 15 kW
+    supply_flow: 1.5 kg/s
+    fresh_share: 0
+  expect:
+    no_warnings: true
+    results:
+      heating_load:
+        value: 15.0
+        unit: kW
+        rel_tol: 1.0e-06
+      water_added:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      mixed_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-5007-B1
+  title: Only fresh air
+  kind: boundary
+  source: The mixture is the outdoor air.
+  inputs:
+    room_temperature: 21 degC
+    room_relative_humidity: 0.4
+    outdoor_temperature: -5 degC
+    outdoor_relative_humidity: 0.8
+    sensible_loss: 20 kW
+    moisture_loss: 3 kg/h
+    supply_flow: 2 kg/s
+    fresh_share: 1
+  expect:
+    results:
+      mixed_temperature:
+        value: -5.0
+        unit: degC
+        rel_tol: 1.0e-06
+      mixed_humidity:
+        value: 0.00197913908
+        unit: '1'
+        rel_tol: 0.001
+- id: N-5007-P1
+  title: Humid outdoor air
+  kind: hand_calculation
+  source: 'No water is added: the supply air keeps the water of the mixture.'
+  inputs:
+    room_temperature: 20 degC
+    room_relative_humidity: 0.3
+    outdoor_temperature: 12 degC
+    outdoor_relative_humidity: 0.9
+    sensible_loss: 10 kW
+    supply_flow: 1 kg/s
+    fresh_share: 0.5
+  expect:
+    warnings:
+    - no_humidifying
+    results:
+      water_added:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      supply_humidity:
+        value: 0.00609144107
+        unit: '1'
+        rel_tol: 0.001
+- id: N-5007-R1
+  title: Too little air
+  kind: reject
+  source: The supply air would be far too hot.
+  inputs:
+    room_temperature: 21 degC
+    room_relative_humidity: 0.4
+    outdoor_temperature: -5 degC
+    outdoor_relative_humidity: 0.8
+    sensible_loss: 20 kW
+    moisture_loss: 3 kg/h
+    supply_flow: 0.1 kg/s
+    fresh_share: 0.3
+  expect_error: out_of_scope
+- id: N-5007-R2
+  title: Cold steam
+  kind: reject
+  source: Steam below 100 °C is not covered.
+  inputs:
+    room_temperature: 21 degC
+    room_relative_humidity: 0.4
+    outdoor_temperature: -5 degC
+    outdoor_relative_humidity: 0.8
+    sensible_loss: 20 kW
+    moisture_loss: 3 kg/h
+    supply_flow: 2 kg/s
+    fresh_share: 0.3
+    humidifier_temperature: 60 degC
+  expect_error: out_of_scope

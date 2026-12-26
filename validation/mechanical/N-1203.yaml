@@ -1,0 +1,145 @@
+calculation: mechanical/N-1203
+cases:
+- id: N-1203-V1
+  title: Classroom
+  kind: cross_check
+  source: 25·0.018/(580·10⁻⁶) = 775.9 m³/h; the rise by stepwise integration (Runge-Kutta).
+  inputs:
+    persons: 25
+    generation: 18 L/h
+    outdoor_level: 420 ppm
+    limit: 1000 ppm
+    volume: 180 m**3
+    fresh_air: 200 m**3/h
+    duration: 45 min
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      needed_flow:
+        value: 775.862069
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      needed_per_person:
+        value: 31.0344828
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      steady_level:
+        value: 2670.0
+        unit: ppm
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 54.0
+        unit: min
+        rel_tol: 1.0e-06
+      level:
+        value: 1692.15403
+        unit: ppm
+        rel_tol: 1.0e-06
+- id: N-1203-V2
+  title: Time to the limit
+  kind: hand_calculation
+  source: 54 min·ln[(2670 − 420)/(2670 − 1000)].
+  inputs:
+    persons: 25
+    generation: 18 L/h
+    outdoor_level: 420 ppm
+    limit: 1000 ppm
+    volume: 180 m**3
+    fresh_air: 200 m**3/h
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      time_to_limit:
+        value: 16.0977558
+        unit: min
+        rel_tol: 1.0e-06
+- id: N-1203-V3
+  title: Closed windows
+  kind: hand_calculation
+  source: '0.45 m³/h in 180 m³: 2500 ppm per hour.'
+  inputs:
+    persons: 25
+    generation: 18 L/h
+    outdoor_level: 420 ppm
+    limit: 1000 ppm
+    volume: 180 m**3
+    fresh_air: 0 m**3/h
+    duration: 60 min
+  expect:
+    no_warnings: true
+    results:
+      level:
+        value: 2920.0
+        unit: ppm
+        rel_tol: 1.0e-06
+      time_to_limit:
+        value: 13.92
+        unit: min
+        rel_tol: 1.0e-06
+- id: N-1203-V4
+  title: Airing after a lesson
+  kind: hand_calculation
+  source: From 2000 ppm the level falls towards the steady value.
+  inputs:
+    persons: 1
+    generation: 18 L/h
+    outdoor_level: 420 ppm
+    volume: 180 m**3
+    fresh_air: 900 m**3/h
+    start_level: 2000 ppm
+    duration: 12 min
+  expect:
+    no_warnings: true
+    results:
+      steady_level:
+        value: 440.0
+        unit: ppm
+        rel_tol: 1.0e-06
+      level:
+        value: 1013.89193
+        unit: ppm
+        rel_tol: 1.0e-06
+- id: N-1203-B1
+  title: Flow at the limit
+  kind: boundary
+  source: With the needed flow the steady level is the limit.
+  inputs:
+    persons: 1
+    generation: 29 L/h
+    outdoor_level: 420 ppm
+    limit: 1000 ppm
+    fresh_air: 50 m**3/h
+  expect:
+    results:
+      needed_flow:
+        value: 50.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      steady_level:
+        value: 1000.0
+        unit: ppm
+        rel_tol: 1.0e-06
+- id: N-1203-R1
+  title: Limit below outdoors
+  kind: reject
+  source: No flow can do that.
+  inputs:
+    persons: 25
+    generation: 18 L/h
+    outdoor_level: 420 ppm
+    limit: 400 ppm
+  expect_error: out_of_scope
+- id: N-1203-R2
+  title: No volume
+  kind: reject
+  source: The course needs the volume.
+  inputs:
+    persons: 25
+    generation: 18 L/h
+    outdoor_level: 420 ppm
+    limit: 1000 ppm
+    fresh_air: 200 m**3/h
+    duration: 45 min
+  expect_error: missing_input

@@ -1,0 +1,128 @@
+calculation: mechanical/N-4006
+cases:
+- id: N-4006-V1
+  title: Large fire with little heat per area
+  kind: published
+  source: 'NISTIR 5516, section 4.10: virtual origin about −4.3 m, flames 4.3 m.'
+  inputs:
+    heat_release: 25000 kW
+    heat_density: 400 kW/m**2
+  expect:
+    no_warnings: true
+    results:
+      virtual_origin:
+        value: -4.3
+        unit: m
+        rel_tol: 0.015
+      flame_height:
+        value: 4.3
+        unit: m
+        rel_tol: 0.025
+      density:
+        value: 400.0
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+- id: N-4006-V2
+  title: Small fire with much heat per area
+  kind: published
+  source: 'NISTIR 5516, section 4.10: virtual origin about 1.2 m, 3 m at 25 MW; flames 4.4 m.'
+  inputs:
+    heat_release: 2000 kW
+    heat_density: 10000 kW/m**2
+  expect:
+    no_warnings: true
+    results:
+      virtual_origin:
+        value: 1.2
+        unit: m
+        rel_tol: 0.03
+      flame_height:
+        value: 4.4
+        unit: m
+        rel_tol: 0.02
+- id: N-4006-V3
+  title: 1 MW, 2 m wide
+  kind: hand_calculation
+  source: '1000^0.4 = 15.849: 3.7245 − 2.04 = 1.684 m; 1.3155 − 2.04 = −0.725 m.'
+  inputs:
+    heat_release: 1 MW
+    diameter: 2 m
+  expect:
+    no_warnings: true
+    results:
+      flame_height:
+        value: 1.684499
+        unit: m
+        rel_tol: 1.0e-06
+      virtual_origin:
+        value: -0.72453865
+        unit: m
+        rel_tol: 1.0e-06
+      density:
+        value: 318.309886
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+      simple_flame_height:
+        value: 2.28111565
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4006-V4
+  title: Square pan of 1 m²
+  kind: hand_calculation
+  source: D = 2/√π = 1.128 m.
+  inputs:
+    heat_release: 1 MW
+    fire_area: 1 m**2
+  expect:
+    no_warnings: true
+    results:
+      fire_diameter:
+        value: 1.12837917
+        unit: m
+        rel_tol: 1.0e-06
+      density:
+        value: 1000.0
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+- id: N-4006-B1
+  title: Whole heat rises
+  kind: boundary
+  source: χ_c = 1.
+  inputs:
+    heat_release: 1 MW
+    diameter: 1 m
+    convective_fraction: 1
+  expect:
+    results:
+      simple_flame_height:
+        value: 2.6309227
+        unit: m
+        rel_tol: 1.0e-06
+      flame_height:
+        value: 2.704499
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4006-R1
+  title: Too wide
+  kind: reject
+  source: '100 kW over 10 m: no closed flame.'
+  inputs:
+    heat_release: 100 kW
+    diameter: 10 m
+  expect_error: out_of_scope
+- id: N-4006-R2
+  title: Size left out
+  kind: reject
+  source: Diameter, area or density.
+  inputs:
+    heat_release: 1 MW
+  expect_error: missing_input
+- id: N-4006-R3
+  title: Size given twice
+  kind: reject
+  source: Diameter and area.
+  inputs:
+    heat_release: 1 MW
+    diameter: 1 m
+    fire_area: 1 m**2
+  expect_error: out_of_scope

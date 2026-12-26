@@ -1,0 +1,111 @@
+calculation: mechanical/N-3113
+cases:
+- id: N-3113-V1
+  title: High workshop
+  kind: hand_calculation
+  source: 12·200·6 = 14 400 m³/h; 5000 m³/h run anyway.
+  inputs:
+    floor_area: 200 m**2
+    room_height: 9 m
+    building: industrial
+    normal_flow: 5000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      counted_volume:
+        value: 1200.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      minimum_flow:
+        value: 14400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      emergency_flow:
+        value: 14400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      extra_flow:
+        value: 9400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 12.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3113-V2
+  title: The release decides
+  kind: hand_calculation
+  source: '600 g/h to 30 mg/m³: 20 000 m³/h.'
+  inputs:
+    floor_area: 200 m**2
+    room_height: 9 m
+    building: industrial
+    release: 600 g/h
+    allowed: 30 mg/m**3
+  expect:
+    warnings:
+    - release_decides
+    results:
+      dilution_flow:
+        value: 20000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      emergency_flow:
+        value: 20000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 16.6666667
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3113-V3
+  title: Civil building
+  kind: hand_calculation
+  source: 'The whole height counts: 12·1800.'
+  inputs:
+    floor_area: 200 m**2
+    room_height: 9 m
+    building: civil
+  expect:
+    no_warnings: true
+    results:
+      emergency_flow:
+        value: 21600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3113-B1
+  title: Exactly 6 m
+  kind: boundary
+  source: Both rules give the same.
+  inputs:
+    floor_area: 200 m**2
+    room_height: 6 m
+    building: industrial
+  expect:
+    results:
+      counted_volume:
+        value: 1200.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: N-3113-R1
+  title: No limit
+  kind: reject
+  source: The release needs its limit.
+  inputs:
+    floor_area: 200 m**2
+    room_height: 9 m
+    building: industrial
+    release: 600 g/h
+  expect_error: missing_input
+- id: N-3113-R2
+  title: Dirty air enters
+  kind: reject
+  source: No dilution is possible.
+  inputs:
+    floor_area: 200 m**2
+    room_height: 9 m
+    building: industrial
+    release: 600 g/h
+    allowed: 30 mg/m**3
+    incoming: 30 mg/m**3
+  expect_error: out_of_scope

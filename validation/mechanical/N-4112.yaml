@@ -1,0 +1,97 @@
+calculation: mechanical/N-4112
+cases:
+- id: N-4112-V1
+  title: Sunny roof 20 m up
+  kind: hand_calculation
+  source: 1/30 − 0.0018 = 0.03153; Q_c^(2/3) = 125.1.
+  inputs:
+    heat_release: 2 MW
+    layer_temperature: 50 degC
+    layer_height: 20 m
+    beam_height: 16 m
+  expect:
+    warnings:
+    - smoke_stops
+    results:
+      equal_height:
+        value: 11.1418712
+        unit: m
+        rel_tol: 1.0e-06
+      plume_temperature:
+        value: 31.7091609
+        unit: degC
+        rel_tol: 1.0e-06
+      fire_to_break_through:
+        value: 8633.95239
+        unit: kW
+        rel_tol: 1.0e-06
+      beam_spacing:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4112-V2
+  title: The fire that breaks through
+  kind: cross_check
+  source: With this fire the plume is as warm as the hot air at its edge.
+  inputs:
+    heat_release: 8633.95239386 kW
+    layer_temperature: 50 degC
+    layer_height: 20 m
+  expect:
+    no_warnings: true
+    results:
+      plume_temperature:
+        value: 50.0
+        unit: degC
+        rel_tol: 1.0e-06
+      equal_height:
+        value: 20.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4112-B1
+  title: Edge at the equal height
+  kind: boundary
+  source: No warning.
+  inputs:
+    heat_release: 8634.81578910 kW
+    layer_temperature: 50 degC
+    layer_height: 20 m
+  expect:
+    results:
+      plume_temperature:
+        value: 50.0
+        unit: degC
+        rel_tol: 0.001
+- id: N-4112-P1
+  title: Large fire below low hot air
+  kind: hand_calculation
+  source: '20 MW, 6 m: the flames reach the hot air.'
+  inputs:
+    heat_release: 20 MW
+    layer_temperature: 60 degC
+    layer_height: 6 m
+  expect:
+    warnings:
+    - flames_in_layer
+    results:
+      equal_height:
+        value: 23.2803227
+        unit: m
+        rel_tol: 1.0e-06
+      plume_temperature:
+        value: 256.88035
+        unit: degC
+        rel_tol: 1.0e-06
+      fire_to_break_through:
+        value: 674.428061
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-4112-R1
+  title: No hot air
+  kind: reject
+  source: 20 °C above and below.
+  inputs:
+    heat_release: 2 MW
+    layer_temperature: 20 degC
+    layer_height: 20 m
+  expect_error: out_of_scope

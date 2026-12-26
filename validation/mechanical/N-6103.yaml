@@ -1,0 +1,122 @@
+calculation: mechanical/N-6103
+cases:
+- id: N-6103-V1
+  title: Displacement ventilation
+  kind: hand_calculation
+  source: (900 − 400)/(700 − 400) = 1.667 for CO₂; (27 − 19)/(24 − 19) = 1.6 for heat.
+  inputs:
+    supply_level: 400
+    exhaust_level: 900
+    zone_level: 700
+    supply_temperature: 19 degC
+    exhaust_temperature: 27 degC
+    zone_temperature: 24 degC
+  expect:
+    no_warnings: true
+    results:
+      pollutant_effectiveness:
+        value: 1.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_effectiveness:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6103-V2
+  title: Age of the air
+  kind: hand_calculation
+  source: τ_n = 60·90/360 = 15 min; 15/(2·12.5) = 0.6.
+  inputs:
+    volume: 90 m**3
+    flow: 360 m**3/h
+    mean_age: 12.5 min
+  expect:
+    no_warnings: true
+    results:
+      time_constant:
+        value: 15.0
+        unit: min
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 4.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      exchange_efficiency:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6103-V3
+  title: Full mixing
+  kind: published
+  source: 'Nielsen 1999: 1 for the effectiveness and 0.5 for the air exchange efficiency.'
+  inputs:
+    supply_level: 0
+    exhaust_level: 5
+    zone_level: 5
+    volume: 90 m**3
+    flow: 360 m**3/h
+    mean_age: 15 min
+  expect:
+    no_warnings: true
+    results:
+      pollutant_effectiveness:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      exchange_efficiency:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6103-V4
+  title: Short circuit
+  kind: hand_calculation
+  source: (600 − 400)/(800 − 400) = 0.5.
+  inputs:
+    supply_level: 400
+    exhaust_level: 600
+    zone_level: 800
+  expect:
+    warnings:
+    - short_circuit
+    results:
+      pollutant_effectiveness:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6103-B1
+  title: Piston flow
+  kind: boundary
+  source: The mean age is half the time constant.
+  inputs:
+    volume: 90 m**3
+    flow: 360 m**3/h
+    mean_age: 7.5 min
+  expect:
+    results:
+      exchange_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6103-R1
+  title: Impossible age
+  kind: reject
+  source: 5 min is less than half of 15 min.
+  inputs:
+    volume: 90 m**3
+    flow: 360 m**3/h
+    mean_age: 5 min
+  expect_error: out_of_scope
+- id: N-6103-R2
+  title: Nothing given
+  kind: reject
+  source: One of the three groups is needed.
+  inputs: {}
+  expect_error: missing_input
+- id: N-6103-R3
+  title: Group not complete
+  kind: reject
+  source: The zone is missing.
+  inputs:
+    supply_level: 400
+    exhaust_level: 600
+  expect_error: missing_input

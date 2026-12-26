@@ -1,0 +1,115 @@
+calculation: mechanical/N-4203
+cases:
+- id: N-4203-V1
+  title: Door with a closer of 60 N·m
+  kind: published
+  source: 'Worked example of the explanation to clause 3.4.9: 64 N at the handle, 43 Pa.'
+  inputs:
+    leaf_width: 1 m
+    leaf_height: 2 m
+    handle_distance: 6 cm
+    closer_moment: 60 N*m
+  expect:
+    no_warnings: true
+    results:
+      closer_force:
+        value: 64.0
+        unit: N
+        rel_tol: 0.005
+      maximum_pressure:
+        value: 43.0
+        unit: Pa
+        rel_tol: 0.01
+- id: N-4203-V2
+  title: Checked at 40 Pa
+  kind: hand_calculation
+  source: 60/0.94 + 40·1·2/(2·0.94) = 106.38 N; 110·0.94 − 40 = 63.4 N·m.
+  inputs:
+    leaf_width: 1 m
+    leaf_height: 2 m
+    handle_distance: 6 cm
+    closer_moment: 60 N*m
+    pressure: 40 Pa
+  expect:
+    no_warnings: true
+    results:
+      maximum_pressure:
+        value: 43.4
+        unit: Pa
+        rel_tol: 1.0e-06
+      push_needed:
+        value: 106.382979
+        unit: N
+        rel_tol: 1.0e-06
+      maximum_closer_moment:
+        value: 63.4
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: N-4203-V3
+  title: Push of 133 N
+  kind: hand_calculation
+  source: (133·0.94 − 60)/1 = 65.02 Pa.
+  inputs:
+    leaf_width: 1 m
+    leaf_height: 2 m
+    handle_distance: 6 cm
+    closer_moment: 60 N*m
+    push: 133 N
+  expect:
+    no_warnings: true
+    results:
+      maximum_pressure:
+        value: 65.02
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-4203-B1
+  title: No closer
+  kind: boundary
+  source: 110·0.94 = 103.4 Pa.
+  inputs:
+    leaf_width: 1 m
+    leaf_height: 2 m
+    handle_distance: 6 cm
+    closer_moment: 0 N*m
+  expect:
+    results:
+      maximum_pressure:
+        value: 103.4
+        unit: Pa
+        rel_tol: 1.0e-06
+      closer_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+- id: N-4203-P1
+  title: Stair at 50 Pa
+  kind: hand_calculation
+  source: More than 43.4 Pa.
+  inputs:
+    leaf_width: 1 m
+    leaf_height: 2 m
+    handle_distance: 6 cm
+    closer_moment: 60 N*m
+    pressure: 50 Pa
+  expect:
+    warnings:
+    - door_too_heavy
+    results:
+      push_needed:
+        value: 117.021277
+        unit: N
+        rel_tol: 1.0e-06
+      maximum_closer_moment:
+        value: 53.4
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: N-4203-R1
+  title: Closer too strong
+  kind: reject
+  source: It needs 128 N alone.
+  inputs:
+    leaf_width: 1 m
+    leaf_height: 2 m
+    handle_distance: 6 cm
+    closer_moment: 120 N*m
+  expect_error: out_of_scope

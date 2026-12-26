@@ -1,0 +1,118 @@
+calculation: mechanical/N-4204
+cases:
+- id: N-4204-V1
+  title: Door of 0.91 m by 2.13 m at 62 Pa
+  kind: published
+  source: 'NBS Handbook 141, section 2.4: 110 N with a closer of 44 N.'
+  inputs:
+    door_width: 0.91 m
+    door_height: 2.13 m
+    closer_force: 44 N
+    pressure: 62 Pa
+    allowed_force: 178 N
+  expect:
+    no_warnings: true
+    results:
+      opening_force:
+        value: 110.0
+        unit: N
+        rel_tol: 0.006
+- id: N-4204-V2
+  title: Largest pressure for 178 N
+  kind: published
+  source: 'NBS Handbook 141, section 2.9.2: door of 36 in by 84 in, closer of 49 N: 122 Pa.'
+  inputs:
+    door_width: 36 in
+    door_height: 84 in
+    closer_force: 49 N
+    allowed_force: 178 N
+  expect:
+    no_warnings: true
+    results:
+      largest_pressure:
+        value: 122.0
+        unit: Pa
+        rel_tol: 0.02
+- id: N-4204-V3
+  title: Unit door
+  kind: hand_calculation
+  source: 1·2·50/(2·0.9) = 55.56 N; 2·100·0.9/2 = 90 Pa.
+  inputs:
+    door_width: 1 m
+    door_height: 2 m
+    knob_distance: 0.1 m
+    closer_force: 33 N
+    allowed_force: 133 N
+    pressure: 50 Pa
+  expect:
+    no_warnings: true
+    results:
+      pressure_force:
+        value: 55.5555556
+        unit: N
+        rel_tol: 1.0e-06
+      opening_force:
+        value: 88.5555556
+        unit: N
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 90.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-4204-B1
+  title: Force just enough
+  kind: boundary
+  source: 90 Pa is the limit.
+  inputs:
+    door_width: 1 m
+    door_height: 2 m
+    knob_distance: 0.1 m
+    closer_force: 33 N
+    allowed_force: 133 N
+    pressure: 90 Pa
+  expect:
+    results:
+      opening_force:
+        value: 133.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: N-4204-P1
+  title: Too heavy
+  kind: hand_calculation
+  source: 100 Pa.
+  inputs:
+    door_width: 1 m
+    door_height: 2 m
+    knob_distance: 0.1 m
+    closer_force: 33 N
+    allowed_force: 133 N
+    pressure: 100 Pa
+  expect:
+    warnings:
+    - door_too_heavy
+    results:
+      opening_force:
+        value: 144.111111
+        unit: N
+        rel_tol: 1.0e-06
+- id: N-4204-R1
+  title: Closer too strong
+  kind: reject
+  source: 150 N alone.
+  inputs:
+    door_width: 1 m
+    door_height: 2 m
+    closer_force: 150 N
+    allowed_force: 133 N
+  expect_error: out_of_scope
+- id: N-4204-R2
+  title: Knob outside the door
+  kind: reject
+  source: 1.1 m from the edge.
+  inputs:
+    door_width: 1 m
+    door_height: 2 m
+    knob_distance: 1.1 m
+    closer_force: 15 N
+    allowed_force: 133 N
+  expect_error: out_of_scope

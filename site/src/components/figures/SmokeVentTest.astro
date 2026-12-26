@@ -1,0 +1,14 @@
+---
+/** A test chamber with a fan and a smoke vent in its roof. Slots: M (mass flow), Av (vent), dp (pressure), rho. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="The fan presses air through the open vent while its flow and the pressure are measured.">
+  <Defs />
+
+  <rect x="120" y="90" width="250" height="140" fill="#f7fafb" /><path d="M206 90 H120 V230 H370 V90 H284 M20 230 H440" stroke="#14232b" stroke-width="2" fill="none" /><path d="M206 90 L176 48 M284 90 L314 48" stroke="#14232b" stroke-width="2" fill="none" /><rect x="40" y="166" width="82" height="34" fill="#eef3f5" stroke="#14232b" stroke-width="2" /><circle cx="66" cy="183" r="13" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M66 173 V193 M56 183 H76" stroke="#14232b" stroke-width="2" /><path d="M370 130 H396 V172 H416 V130" stroke="#6b7c85" stroke-width="5" fill="none" /><path d="M396 142 V172 H416 V156" stroke="#2f6f8f" stroke-width="4" fill="none" />
+  <g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="12" y1="183" x2="46" y2="183" marker-end="url(#ah)" /><line x1="86" y1="183" x2="150" y2="183" marker-end="url(#ah)" /><line x1="225" y1="112" x2="225" y2="34" marker-end="url(#ah)" /><line x1="265" y1="112" x2="265" y2="34" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="208" y1="100" x2="282" y2="100" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.M} x={80} y={156} anchor="middle" /><Sym s={l.Av} x={245} y={122} anchor="middle" /><Sym s={l.dp} x={406} y={194} anchor="middle" /><Sym s={l.rho} x={280} y={180} anchor="middle" /></g>
+</svg>
