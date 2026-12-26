@@ -1,0 +1,168 @@
+calculation: mechanical/X-1305
+cases:
+- id: X-1305-V1
+  title: Isobutane at 510 K
+  kind: cross_check
+  source: Library chemicals 1.5.2, function BVirial_Tsonopoulos, BVirial_Pitzer_Curl and BVirial_Abbott; fugacity coefficient
+    by integration. The documentation gives −209.35, −208.45 and −205.70 cm³/mol.
+  inputs:
+    temperature: 236.85 degC
+    pressure: 1000 kPa
+    critical_temperature: 425.2 K
+    critical_pressure: 3800 kPa
+    acentric_factor: 0.193
+  expect:
+    no_warnings: true
+    results:
+      virial_tsonopoulos:
+        value: -209.352954
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      virial_pitzer:
+        value: -208.453625
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      virial_abbott:
+        value: -205.70185
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      compressibility:
+        value: 0.950628681
+        unit: '1'
+        rel_tol: 1.0e-06
+      molar_volume:
+        value: 4031.02298
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      fugacity_coefficient:
+        value: 0.951827632
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1305-V2
+  title: Isobutane at medium pressure, Abbott
+  kind: cross_check
+  source: Library chemicals 1.5.2, function BVirial_Tsonopoulos, BVirial_Pitzer_Curl and BVirial_Abbott; fugacity coefficient
+    by integration.
+  inputs:
+    temperature: 236.85 degC
+    pressure: 3500 kPa
+    critical_temperature: 425.2 K
+    critical_pressure: 3800 kPa
+    acentric_factor: 0.193
+    model: abbott
+  expect:
+    warnings:
+    - medium_pressure
+    results:
+      virial_tsonopoulos:
+        value: -209.352954
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      virial_pitzer:
+        value: -208.453625
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      virial_abbott:
+        value: -205.70185
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      compressibility:
+        value: 0.830213998
+        unit: '1'
+        rel_tol: 1.0e-06
+      molar_volume:
+        value: 1005.83413
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      fugacity_coefficient:
+        value: 0.843845379
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1305-V3
+  title: Benzene vapour at 20 °C
+  kind: cross_check
+  source: Library chemicals 1.5.2, function BVirial_Tsonopoulos, BVirial_Pitzer_Curl and BVirial_Abbott; fugacity coefficient
+    by integration.
+  inputs:
+    temperature: 20 degC
+    pressure: 8 kPa
+    critical_temperature: 562.05 K
+    critical_pressure: 4895 kPa
+    acentric_factor: 0.21
+    model: pitzer_curl
+  expect:
+    warnings:
+    - low_temperature
+    results:
+      virial_tsonopoulos:
+        value: -1773.17161
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      virial_pitzer:
+        value: -1614.8486
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      virial_abbott:
+        value: -1565.10554
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      compressibility:
+        value: 0.994699733
+        unit: '1'
+        rel_tol: 1.0e-06
+      molar_volume:
+        value: 303058.241
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      fugacity_coefficient:
+        value: 0.994713755
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1305-B1
+  title: Far above the critical temperature
+  kind: boundary
+  source: Above the Boyle temperature the coefficient is positive and the factor above 1; Library chemicals 1.5.2, function
+    BVirial_Tsonopoulos, BVirial_Pitzer_Curl and BVirial_Abbott; fugacity coefficient by integration.
+  inputs:
+    temperature: 600 degC
+    pressure: 1000 kPa
+    critical_temperature: 190.56 K
+    critical_pressure: 4599 kPa
+    acentric_factor: 0.011
+  expect:
+    results:
+      virial_tsonopoulos:
+        value: 22.9383807
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      virial_pitzer:
+        value: 23.2169192
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      virial_abbott:
+        value: 16.3901824
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      compressibility:
+        value: 1.00315966
+        unit: '1'
+        rel_tol: 1.0e-06
+      molar_volume:
+        value: 7282.71142
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      fugacity_coefficient:
+        value: 1.00316465
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1305-R1
+  title: Pressure too high
+  kind: reject
+  source: The second coefficient alone does not do.
+  inputs:
+    temperature: 160 degC
+    pressure: 8000 kPa
+    critical_temperature: 425.2 K
+    critical_pressure: 3800 kPa
+    acentric_factor: 0.193
+  expect_error: out_of_scope

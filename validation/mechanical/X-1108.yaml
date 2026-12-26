@@ -1,0 +1,147 @@
+calculation: mechanical/X-1108
+cases:
+- id: X-1108-V1
+  title: Vapour through two gases at rest
+  kind: cross_check
+  source: Gradient from the equation of Stefan and Maxwell for a flux of 1; coefficient by root finding from the equation
+    for a pair.
+  inputs:
+    fraction: 0.1
+    others:
+    - fraction: 0.7
+      diffusivity: 2.2e-05 m**2/s
+      flux_ratio: 0
+    - fraction: 0.2
+      diffusivity: 1.5e-05 m**2/s
+      flux_ratio: 0
+  expect:
+    no_warnings: true
+    results:
+      effective_diffusivity:
+        value: 1.99328859e-05
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      stagnant_diffusivity:
+        value: 1.99328859e-05
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      drift:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_resistance:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1108-V2
+  title: One gas moves the other way
+  kind: cross_check
+  source: Gradient from the equation of Stefan and Maxwell for a flux of 1; coefficient by root finding from the equation
+    for a pair.
+  inputs:
+    fraction: 0.3
+    others:
+    - fraction: 0.5
+      diffusivity: 2.2e-05 m**2/s
+      flux_ratio: -0.5
+    - fraction: 0.2
+      diffusivity: 7e-05 m**2/s
+      flux_ratio: 0.1
+  expect:
+    no_warnings: true
+    results:
+      effective_diffusivity:
+        value: 2.56458164e-05
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      stagnant_diffusivity:
+        value: 2.73604061e-05
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      drift:
+        value: 0.18
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_resistance:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1108-V3
+  title: One gas moves faster the same way
+  kind: cross_check
+  source: Gradient from the equation of Stefan and Maxwell for a flux of 1; coefficient by root finding from the equation
+    for a pair.
+  inputs:
+    fraction: 0.2
+    others:
+    - fraction: 0.6
+      diffusivity: 1e-05 m**2/s
+      flux_ratio: 2.7
+    - fraction: 0.2
+      diffusivity: 8e-05 m**2/s
+      flux_ratio: 0
+  expect:
+    warnings:
+    - strong_coupling
+    results:
+      effective_diffusivity:
+        value: 3.05882353e-05
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      stagnant_diffusivity:
+        value: 1.28e-05
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      drift:
+        value: 0.74
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_resistance:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1108-B1
+  title: Only two gases
+  kind: boundary
+  source: With one other gas the coefficient of the pair comes back, whatever the fluxes.
+  inputs:
+    fraction: 0.4
+    others:
+    - fraction: 0.6
+      diffusivity: 2e-05 m**2/s
+      flux_ratio: -0.7
+  expect:
+    results:
+      effective_diffusivity:
+        value: 2.0e-05
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      stagnant_diffusivity:
+        value: 2.0e-05
+        unit: m**2/s
+        rel_tol: 1.0e-06
+- id: X-1108-R1
+  title: Fractions do not add up
+  kind: reject
+  source: The sum is 0.7.
+  inputs:
+    fraction: 0.1
+    others:
+    - fraction: 0.6
+      diffusivity: 2e-05 m**2/s
+      flux_ratio: 0
+  expect_error: invalid_value
+- id: X-1108-R2
+  title: Driven against its own gradient
+  kind: reject
+  source: No positive coefficient exists.
+  inputs:
+    fraction: 0.4
+    others:
+    - fraction: 0.3
+      diffusivity: 1e-05 m**2/s
+      flux_ratio: 2
+    - fraction: 0.3
+      diffusivity: 0.0001 m**2/s
+      flux_ratio: -0.9
+  expect_error: out_of_scope
