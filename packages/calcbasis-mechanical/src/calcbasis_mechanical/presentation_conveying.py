@@ -857,6 +857,22 @@ CONVEYING = {
             r"M = Q\, t, \quad P_f = Q \left( g L \sin\theta - \frac{v_e^2 - v_0^2}{2} \right)",
         ],
     },
+    "mechanical/Z-4405": {
+        "group": "chutes-stockpiles",
+        "slug": "z-4405-curved-chute-stream-speed",
+        "featured_case": "Z-4405-V1",
+        "guidance": (
+            "End the chute where the level part of the speed meets the belt speed and the vertical part "
+            "is still small. If the stream slows on the last degrees, cut the chute off earlier."
+        ),
+        "formulas_latex": [
+            r"\frac{dv}{d\theta} = \frac{R}{v} \left[ g \cos\theta - \mu_E \left( g \sin\theta + \frac{v^2}{R} \right) \right] - \beta_v R",
+            r"\mu_E = \mu \left[ 1 + k_{E0} \frac{H}{B} (1 + C v^2) \right], \quad v H = v_0 H_0",
+            r"v_s^2 = K(\theta_e) + e^{-2 \mu (\theta_e - \theta_0)} \left( v_0^2 - K(\theta_0) \right)",
+            r"K(\theta) = \frac{2 g R \left[ (1 - 2\mu^2) \sin\theta + 3 \mu \cos\theta \right]}{1 + 4 \mu^2}",
+            r"p_e = \frac{\rho\, H_e}{1000} \left( g \sin\theta_e + \frac{v_e^2}{R} \right)",
+        ],
+    },
     "mechanical/Z-4406": {
         "group": "chutes-stockpiles",
         "slug": "z-4406-chute-valley-angle",
@@ -1254,6 +1270,22 @@ CONVEYING = {
             r"\mu_n = \frac{F + m\, v / t_a}{m\, g \cos\beta}",
         ],
     },
+    "mechanical/Z-5312": {
+        "group": "roller-conveyors",
+        "slug": "z-5312-pallet-roller-conveyor-chain",
+        "featured_case": "Z-5312-V1",
+        "guidance": (
+            "With loops from roller to roller the first chain carries everything, so put the motor in the "
+            "middle of a long section and halve the number of rollers here. That also halves the chain "
+            "pull."
+        ),
+        "formulas_latex": [
+            r"F_r = n_L\, m\, g\, \frac{2 f + \mu_b d}{D} + n_R\, m_R\, g\, \frac{\mu_b d}{D}",
+            r"F_a = F_r + (n_L m + n_R m_R)\, a, \quad T_R = \frac{F_a D}{2000\, n_R}",
+            r"F_K = \frac{2000\, T_R}{d_K} \sum_{i=1}^{n_R} \eta_K^{-i}",
+            r"P = \frac{F_r v}{1000\, \eta\, \eta_m}, \quad \eta_m = \frac{n_R}{\sum \eta_K^{-i}}",
+        ],
+    },
     "mechanical/Z-5401": {
         "group": "unit-load-flow",
         "slug": "z-5401-unit-load-throughput",
@@ -1385,6 +1417,37 @@ CONVEYING = {
             r"p_3 = R\, \theta, \quad \left( R - \frac{b}{2} \right) \sin\frac{\theta}{2} - \frac{l}{2} \cos\frac{\theta}{2} = \frac{s}{2}",
             r"R_a = \sqrt{\left( R + \frac{b}{2} \right)^2 + \frac{l^2}{4}}, \quad R_i = R - \frac{b}{2}",
             r"n = \frac{60000\, v}{p_u}",
+        ],
+    },
+    "mechanical/Z-5503": {
+        "group": "unit-load-flow",
+        "slug": "z-5503-overhead-conveyor-chain-pull",
+        "featured_case": "Z-5503-V1",
+        "guidance": (
+            "Place the drive behind the last rise, where the pull is highest, and the take-up right "
+            "behind the drive, where it is lowest."
+        ),
+        "formulas_latex": [
+            r"q_j = q_K + \frac{m_c + k_j m_L}{p}",
+            r"T_j = c_j \left[ T_{j-1} + g\, q_j \left( \mu \sqrt{L_j^2 - H_j^2} + H_j \right) \right]",
+            r"F = T_n - T_0, \quad P_M = \frac{F v}{60000\, \eta}",
+            r"m_G = \frac{2\, T_0}{g}",
+        ],
+    },
+    "mechanical/Z-5504": {
+        "group": "unit-load-flow",
+        "slug": "z-5504-overhead-track-moving-loads",
+        "featured_case": "Z-5504-V1",
+        "guidance": (
+            "Place hangers next to bends, stops and lifts as well. A hanger that fails doubles the span "
+            "and gives about four times the moment of the own weight."
+        ),
+        "formulas_latex": [
+            r"M_P = \max_n \left[ \frac{n P}{L} \left( \frac{L}{2} - \frac{e}{2} \right)^2 - P p \sum_{i=1}^{m} i \right]",
+            r"e = 0\ (n\ \text{odd}),\ \frac{p}{2}\ (n\ \text{even}), \quad m = \left\lfloor \frac{n - 1}{2} \right\rfloor",
+            r"M = M_P + \frac{g_0 L^2}{8}, \quad \sigma = \frac{1000\, M}{W}",
+            r"y = \sum_i \frac{P\, b_i (3 L^2 - 4 b_i^2)}{48\, E I} + \frac{5\, g_0 L^4}{384\, E I}",
+            r"R = P \left[ 1 + 2 \sum_{i p < L} \left( 1 - \frac{i p}{L} \right) \right] + g_0 L",
         ],
     },
     "mechanical/Z-6001": {
@@ -1520,6 +1583,38 @@ CONVEYING = {
         "formulas_latex": [
             r"A = \varphi\, B\, h, \quad m_G = \rho A",
             r"Q_V = 3600\, A\, v_c, \quad Q_m = \rho\, Q_V",
+        ],
+    },
+    "mechanical/Z-6303": {
+        "group": "chain-conveyors-elevators",
+        "slug": "z-6303-inclined-flight-conveyor-filling",
+        "featured_case": "Z-6303-V1",
+        "guidance": (
+            "On steep slopes higher flights help twice: the wedge gets higher and longer. Doubling their "
+            "height gives four times the flow as long as the wedge ends before the next flight."
+        ),
+        "formulas_latex": [
+            r"\varphi = \min\left( \varphi_0,\ 1 - \frac{t \tan(\delta - \beta_d)}{2 h} \right) \quad \text{if}\ t \tan(\delta - \beta_d) \le h",
+            r"\varphi = \min\left( \varphi_0,\ \frac{h}{2\, t \tan(\delta - \beta_d)} \right) \quad \text{otherwise}",
+            r"Q = 3.6 \cdot 10^{-6}\, b\, h\, v\, \rho\, \varphi, \quad q = \frac{Q}{3.6\, v}",
+            r"t_1 = \frac{h}{\tan(\delta - \beta_d)}, \quad F_1 = \frac{q\, t\, g \sin\delta}{1000}",
+        ],
+    },
+    "mechanical/Z-6304": {
+        "group": "chain-conveyors-elevators",
+        "slug": "z-6304-scraper-conveyor-chain-pull",
+        "featured_case": "Z-6304-V1",
+        "guidance": (
+            "For a scraper reclaimer enter the angle of the boom as slope, the material that the scrapers "
+            "drag along the face, and the digging force from tests or from the maker. The report on mine "
+            "conveyors often used one factor of 0.35 for both runs."
+        ),
+        "formulas_latex": [
+            r"\mu_{mix} = \frac{\mu_M q_M + \mu_K q_K}{q_M + q_K}",
+            r"F_e = g\, q_K L (\mu_K \cos\delta - \sin\delta)",
+            r"F_l = g (q_M + q_K) L (\mu_{mix} \cos\delta + \sin\delta) + F_G",
+            r"T_2 = c_u (T_0 + F_e), \quad T_{max} = T_2 + F_l",
+            r"F = T_2 + F_l - T_0, \quad P_M = \frac{F v}{1000\, \eta}",
         ],
     },
     "mechanical/Z-6309": {
@@ -1666,6 +1761,37 @@ CONVEYING = {
             r"r_c = \frac{\omega^2 r_1}{g}, \quad \cos\theta_f = \min(1, r_c)",
         ],
     },
+    "mechanical/Z-6513": {
+        "group": "chain-conveyors-elevators",
+        "slug": "z-6513-super-capacity-bucket-elevator",
+        "featured_case": "Z-6513-V1",
+        "guidance": (
+            "The code recommends this type from about 150 t/h. If the design load exceeds the rated load "
+            "of the chain, a lighter bucket helps little: the chain often weighs more than the material."
+        ),
+        "formulas_latex": [
+            r"T = \frac{3.6\, F\, C\, \rho\, V}{1000\, S}",
+            r"P_{to} = P_c + P_b + P_m + P_d + \frac{g P_t}{2}, \quad P_D = \frac{P_{to}}{2} SF",
+            r"P_c = g H W_c, \quad P_b = \frac{g H W_b}{S}",
+            r"P_m = \frac{g H C \rho}{1000\, S}, \quad P_d = \frac{12\, g\, C \rho\, \zeta D_b}{1000\, S}",
+        ],
+    },
+    "mechanical/Z-6515": {
+        "group": "chain-conveyors-elevators",
+        "slug": "z-6515-pendulum-bucket-elevator-flow",
+        "featured_case": "Z-6515-V1",
+        "guidance": (
+            "These elevators handle fragile goods because they run slowly, mostly well below 0.5 m/s. If "
+            "more flow is wanted, take wider buckets rather than more speed."
+        ),
+        "formulas_latex": [
+            r"Q = \frac{3.6\, \varphi\, V_b\, \rho\, v}{t}, \quad q_M = \frac{Q}{3.6\, v}",
+            r"\beta_b = \arcsin\frac{v^2}{g R}, \quad k_g = 1 + \frac{v^2}{g R}",
+            r"\beta_a = 2 \arctan\frac{a}{g}",
+            r"F = g \left[ q_M H + \mu (q_K L_t + q_M L) \right]",
+            r"T_{max} = T_0 + F + a \left[ q_K (L_t + 2 H) + q_M (L + H) \right]",
+        ],
+    },
     "mechanical/Z-7001": {
         "group": "vibrating-conveyors-feeders",
         "slug": "z-7001-vibrating-conveyor-throw-number",
@@ -1776,6 +1902,22 @@ CONVEYING = {
             r"y_0 = \frac{F_1}{k}, \quad \delta = a_r + y_0 + s, \quad A = \frac{2 \cdot 10^4\, \mu_0 F_p}{B^2}",
         ],
     },
+    "mechanical/Z-7012": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7012-vibrating-spiral-elevator-speed",
+        "featured_case": "Z-7012-V1",
+        "guidance": (
+            "Slopes cost much speed, most of all while the material only slides. For spirals keep the "
+            "slope small with a larger diameter and work with a throw number between about 1.5 and 3."
+        ),
+        "formulas_latex": [
+            r"\Gamma = \frac{r\, \omega^2 \sin\beta}{g \cos\alpha}, \quad K = \frac{r\, \omega^2}{g}",
+            r"\frac{dV}{d\tau} = \tan\beta \left[ -\frac{\pm\mu + \tan\alpha}{\Gamma} \pm \mu \sin\tau \right]",
+            r"\sin\delta = \frac{1}{\Gamma}, \quad \sin\delta - \sin\varepsilon + (\varepsilon - \delta) \cos\delta - \frac{(\varepsilon - \delta)^2 \sin\delta}{2} = 0",
+            r"|\Delta V| \le \mu \tan\beta \left[ \cos\varepsilon - \cos\delta + \frac{\varepsilon - \delta}{\Gamma} \right]",
+            r"v_m = r\, \omega \cos\beta\, \overline{V}, \quad \tan\alpha = \frac{s_T}{2 \pi R}",
+        ],
+    },
     "mechanical/Z-7013": {
         "group": "vibrating-conveyors-feeders",
         "slug": "z-7013-vibrating-trough-beam-stress",
@@ -1790,6 +1932,21 @@ CONVEYING = {
             r"a_m = \frac{a}{2} \left( \frac{1}{\cos(\lambda L / 2)} + \frac{1}{\cosh(\lambda L / 2)} \right)",
             r"M_d = \frac{E I \lambda^2 a}{2} \left( \frac{1}{\cos(\lambda L / 2)} - \frac{1}{\cosh(\lambda L / 2)} \right)",
             r"\sigma_a = \frac{M_d}{W}, \quad \sigma_m = \frac{q\, g L^2}{8\, W}, \quad \sigma_0 = \frac{q\, \omega^2 a L^2}{8\, W}",
+        ],
+    },
+    "mechanical/Z-7103": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7103-rotary-table-feeder-flow",
+        "featured_case": "Z-7103-V1",
+        "guidance": (
+            "Set the flow roughly with the height of the sleeve and finely with the plough. The outer "
+            "ring gives little, so the first part of the plough travel changes the flow only slowly."
+        ),
+        "formulas_latex": [
+            r"R_1 = \frac{D_s}{2} + \frac{h}{\tan\beta}",
+            r"V = \frac{2 \pi \tan\beta}{10^6} \left[ \frac{R_1 (R_1^2 - r^2)}{2} - \frac{R_1^3 - r^3}{3} \right]",
+            r"Q = 6 \cdot 10^{-5}\, V\, n\, \rho",
+            r"n_{max} = \frac{30}{\pi} \sqrt{\frac{1000\, \mu g}{R_1}}",
         ],
     },
     "mechanical/Z-7105": {
@@ -1960,6 +2117,39 @@ CONVEYING = {
             r"V_k = \frac{V_b}{t_c}, \quad V_s = V_b \left( 1 - \frac{t_d}{t_c} \right) \frac{p_a}{p_h - p_l}",
         ],
     },
+    "mechanical/Z-8303": {
+        "group": "pneumatic-conveying",
+        "slug": "z-8303-venturi-feeder-throat-pressure",
+        "featured_case": "Z-8303-V1",
+        "guidance": (
+            "Venturi feeders have no moving parts but waste air pressure: they suit short lines with a "
+            "small back pressure and a low loading. Above some tens of mbar a rotary valve uses much less "
+            "power."
+        ),
+        "formulas_latex": [
+            r"v_t = \sqrt{v_2^2 + \frac{2 (100\, p_2 + p_S)}{\rho_L\, \eta_D}}",
+            r"p_S = \mu_S\, \rho_L\, k_S\, v_2^2",
+            r"d_t = D \sqrt{\frac{v_2}{v_t}}, \quad p_1 = \frac{\rho_L v_t^2}{200\, \eta_N}",
+            r"P_B = \frac{V_L\, p_1}{36000\, \eta_B}",
+        ],
+    },
+    "mechanical/Z-8309": {
+        "group": "pneumatic-conveying",
+        "slug": "z-8309-conveying-line-purge-time",
+        "featured_case": "Z-8309-V1",
+        "guidance": (
+            "Always blow the pipe empty before a diverter valve turns: material in the valve jams it, and "
+            "a full line may not start again. Place the diverter near the feeder and use separate lines "
+            "if changes are frequent."
+        ),
+        "formulas_latex": [
+            r"v(x) = \frac{v_1 p_1}{p(x)}, \quad p(x)^2 = p_1^2 - (p_1^2 - p_2^2) \frac{x}{L}",
+            r"t_g = \frac{2\, L (p_1^2 + p_1 p_2 + p_2^2)}{3\, k_S\, v_1 p_1 (p_1 + p_2)}",
+            r"m_h = \frac{M_S\, t_g}{3600}, \quad t_p = k_t t_g, \quad v_m = \frac{L}{k_S t_g}",
+            r"V_p = \frac{t_p\, v_1 p_1}{1.013} \cdot \frac{\pi D^2}{4 \cdot 10^6}",
+            r"M_m = M_S \left( 1 - \frac{n_h (t_p + t_v)}{3600} \right)",
+        ],
+    },
     "mechanical/Z-9001": {
         "group": "chutes-stockpiles",
         "slug": "z-9001-conical-stockpile",
@@ -2066,6 +2256,22 @@ CONVEYING = {
             r"P_o = \frac{g}{2} \{ [\gamma (q_B + q_G) + k_i\, q_G]\, a_o + m_o \}, \quad P_u = \frac{g}{2} (\gamma\, q_B\, a_u + m_u)",
             r"M = M(P_o) + M(P_u) + \frac{q_s\, g\, L^2}{8}, \quad \sigma_b = \frac{M}{W}",
             r"f = \sum \frac{P\, b\, (3 L^2 - 4 b^2)}{48\, E I} + \frac{5\, q_s\, g\, L^4}{384\, E I}",
+        ],
+    },
+    "mechanical/Z-9102": {
+        "group": "conveyor-structures",
+        "slug": "z-9102-conveyor-stand-post-strength",
+        "featured_case": "Z-9102-V1",
+        "guidance": (
+            "The Indian code asks to count belt, load, idlers, stringers, decks, the stand itself and its "
+            "cables. High stands should be braced: a swaying post has only a quarter of the buckling "
+            "load."
+        ),
+        "formulas_latex": [
+            r"N_{1,2} = \frac{V + g\, m_S / 1000}{2} \pm \frac{W h_W}{b}",
+            r"L_k = h\ \text{or}\ 2 h, \quad N_E = \frac{\pi^2 E I}{100\, L_k^2}",
+            r"M = \frac{W h_W}{2}\, k_s, \quad k_s = \frac{1}{1 - \dfrac{N_1 + N_2}{2 N_E}}",
+            r"\sigma = \frac{10\, N_1}{A} + \frac{1000\, M}{W_y}, \quad D = \frac{W \sqrt{b^2 + h^2}}{b}",
         ],
     },
     "mechanical/Z-9103": {

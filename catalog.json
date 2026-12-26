@@ -1329,7 +1329,7 @@
     }
   },
   "counts": {
-    "available": 4869,
+    "available": 4882,
     "hosted": 675,
     "planned": 0
   },
@@ -1546661,6 +1546661,361 @@
       "featured_case": "Z-4404-V1"
     },
     {
+      "id": "mechanical/Z-4405",
+      "name": "Stream speed and thickness in a curved chute",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Speed and thickness of a bulk stream along a circular chute of rectangular section, with wall friction and side friction, its exit speed along and across the belt, and the pressure on the liner.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "radius",
+          "description": "Radius of the chute bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "entry_angle",
+          "description": "Direction of the stream at entry, from the vertical.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_0",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "enters straight down",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_0"
+        },
+        {
+          "name": "exit_angle",
+          "description": "Direction at the exit, from the vertical; 90 degrees is level.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_e",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_e"
+        },
+        {
+          "name": "entry_speed",
+          "description": "Speed of the stream at entry, along the chute.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_0",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_0"
+        },
+        {
+          "name": "entry_thickness",
+          "description": "Thickness of the stream at entry.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_0"
+        },
+        {
+          "name": "chute_width",
+          "description": "Width of the chute.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "friction",
+          "description": "Friction factor on the bottom and the sides.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "side_factor",
+          "description": "Side pressure factor of the stream at rest.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_E0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "friction on the bottom only",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{\\mathrm{E0}}"
+        },
+        {
+          "name": "speed_factor",
+          "description": "Growth of the side pressure with the speed squared, in s²/m².",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "left out",
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "drag",
+          "description": "Viscous drag factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_v",
+          "unit": "1/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1/s"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "left out",
+            "unit": "1/s"
+          },
+          "symbol_latex": "\\beta_v"
+        },
+        {
+          "name": "bulk_density",
+          "description": "Bulk density of the stream.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "exit_speed",
+          "description": "Speed at the exit.",
+          "unit": "m/s",
+          "symbol": "v_e",
+          "symbol_latex": "v_e"
+        },
+        {
+          "name": "exit_thickness",
+          "description": "Thickness at the exit.",
+          "unit": "m",
+          "symbol": "H_e",
+          "symbol_latex": "H_{e}"
+        },
+        {
+          "name": "greatest_speed",
+          "description": "Greatest speed on the way.",
+          "unit": "m/s",
+          "symbol": "v_max",
+          "symbol_latex": "v_{max}"
+        },
+        {
+          "name": "greatest_speed_angle",
+          "description": "Direction of the stream where it is fastest, from the vertical.",
+          "unit": "deg",
+          "symbol": "θ_m",
+          "symbol_latex": "\\theta_m"
+        },
+        {
+          "name": "greatest_thickness",
+          "description": "Greatest thickness on the way.",
+          "unit": "m",
+          "symbol": "H_max",
+          "symbol_latex": "H_{max}"
+        },
+        {
+          "name": "level_speed",
+          "description": "Level part of the exit speed, to be compared with the belt.",
+          "unit": "m/s",
+          "symbol": "v_x",
+          "symbol_latex": "v_{x}"
+        },
+        {
+          "name": "drop_speed",
+          "description": "Vertical part of the exit speed, which strikes the belt.",
+          "unit": "m/s",
+          "symbol": "v_z",
+          "symbol_latex": "v_{z}"
+        },
+        {
+          "name": "simple_speed",
+          "description": "Exit speed with friction on the bottom only and no drag.",
+          "unit": "m/s",
+          "symbol": "v_s",
+          "symbol_latex": "v_{s}"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow.",
+          "unit": "t/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "exit_pressure",
+          "description": "Pressure on the bottom at the exit.",
+          "unit": "kPa",
+          "symbol": "p_e",
+          "symbol_latex": "p_e"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "dv/dθ = R/v·[g·cos θ − μ_E·(g·sin θ + v²/R)] − β_v·R",
+          "latex": "\\frac{dv}{d\\theta} = \\frac{R}{v} \\left[ g \\cos\\theta - \\mu_E \\left( g \\sin\\theta + \\frac{v^2}{R} \\right) \\right] - \\beta_v R"
+        },
+        {
+          "text": "μ_E = μ·[1 + k_E0·(H/B)·(1 + C·v²)], v·H = v_0·H_0",
+          "latex": "\\mu_E = \\mu \\left[ 1 + k_{E0} \\frac{H}{B} (1 + C v^2) \\right], \\quad v H = v_0 H_0"
+        },
+        {
+          "text": "v_s² = K(θ_e) + exp(−2·μ·(θ_e − θ_0))·(v_0² − K(θ_0))",
+          "latex": "v_s^2 = K(\\theta_e) + e^{-2 \\mu (\\theta_e - \\theta_0)} \\left( v_0^2 - K(\\theta_0) \\right)"
+        },
+        {
+          "text": "K(θ) = 2·g·R·((1 − 2·μ²)·sin θ + 3·μ·cos θ)/(1 + 4·μ²)",
+          "latex": "K(\\theta) = \\frac{2 g R \\left[ (1 - 2\\mu^2) \\sin\\theta + 3 \\mu \\cos\\theta \\right]}{1 + 4 \\mu^2}"
+        },
+        {
+          "text": "p_e = ρ·H_e·(g·sin θ_e + v_e²/R)/1000",
+          "latex": "p_e = \\frac{\\rho\\, H_e}{1000} \\left( g \\sin\\theta_e + \\frac{v_e^2}{R} \\right)"
+        }
+      ],
+      "assumptions": [
+        "The stream fills the width, has a flat surface and one speed over its section.",
+        "It touches the chute from the entry on, without impact. Its density stays the same."
+      ],
+      "limitations": [
+        "Where a falling stream strikes the chute it loses speed first: take the speed after that as the entry speed.",
+        "Values for side pressure and drag come from tests with the material. The paper gives them for a few grains only."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A. W. Roberts and O. J. Scott, Flow of bulk solids through transfer chutes of variable geometry and profile",
+          "license_status": "method_cited",
+          "publisher": "Bulk Solids Handling, volume 1, no. 4, pages 715 to 727",
+          "year": 1981,
+          "section": "Equations 14, 15, 25 and 37",
+          "url": "https://www.bulk-online.com/sites/default/files/public/2023-10/BSH_1981_04_022.pdf",
+          "note": "Read for the motion of a stream in a curved chute and its equivalent friction factor."
+        }
+      ],
+      "related": [
+        "mechanical/Z-4404",
+        "mechanical/Z-4401",
+        "mechanical/Z-4411",
+        "mechanical/Z-4408"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Z-4405.yaml"
+      },
+      "name_zh": "弧形溜槽内的料流速度与料层厚度",
+      "keywords": [
+        "curved chute",
+        "spoon",
+        "hood and spoon",
+        "transfer chute",
+        "stream thickness",
+        "liner pressure",
+        "弧形溜槽",
+        "曲线溜槽",
+        "勺形溜槽",
+        "转载溜槽",
+        "料流速度",
+        "料层厚度",
+        "ore leave spoon transfer chute belt fast",
+        "矿石 勺形溜槽 落到 皮带 速度"
+      ],
+      "group": "chutes-stockpiles",
+      "slug": "z-4405-curved-chute-stream-speed",
+      "guidance": "End the chute where the level part of the speed meets the belt speed and the vertical part is still small. If the stream slows on the last degrees, cut the chute off earlier.",
+      "updated": "2026-12-26T04:42:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-4405-V1"
+    },
+    {
       "id": "mechanical/Z-4406",
       "name": "Least slope of a chute or hopper and of its corner line",
       "version": "1.0.0",
@@ -1554392,6 +1554747,419 @@
       "featured_case": "Z-5311-V1"
     },
     {
+      "id": "mechanical/Z-5312",
+      "name": "Driven roller conveyor for pallets: force, chain pull and power",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Force to move and to start pallets on driven rollers, load of one roller, pull of the first chain with loops from roller to roller or with one long chain, and the motor power.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load_mass",
+          "description": "Mass of one pallet with its load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "loads",
+          "description": "Number of pallets that one motor moves at the same time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "one pallet",
+            "unit": "1"
+          },
+          "symbol_latex": "n_L"
+        },
+        {
+          "name": "load_length",
+          "description": "Length of the pallet along the track.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "rollers",
+          "description": "Number of rollers that one motor drives.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_R",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_{R}"
+        },
+        {
+          "name": "roller_pitch",
+          "description": "Distance of the rollers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "roller_mass",
+          "description": "Turning mass of one roller.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_R",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{R}"
+        },
+        {
+          "name": "roller_diameter",
+          "description": "Diameter of a roller.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "axle_diameter",
+          "description": "Diameter of its axle or bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "bearing_friction",
+          "description": "Friction factor in the bearings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{b}"
+        },
+        {
+          "name": "rolling_lever",
+          "description": "Lever of rolling friction between pallet and roller.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "sprocket_diameter",
+          "description": "Pitch diameter of the chain wheel on the roller.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_K",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{K}"
+        },
+        {
+          "name": "chain",
+          "description": "Loops from roller to roller, or one chain along all rollers.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "roller_to_roller",
+            "one_chain"
+          ]
+        },
+        {
+          "name": "loop_efficiency",
+          "description": "Efficiency of one chain loop.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.98,
+            "reason": "assumed for a clean, oiled chain",
+            "unit": "1"
+          },
+          "symbol_latex": "η_{K}"
+        },
+        {
+          "name": "motor_efficiency",
+          "description": "Efficiency of gear and head chain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "speed",
+          "description": "Speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "acceleration",
+          "description": "Acceleration at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "grip",
+          "description": "Friction factor between pallet and roller.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "running_force",
+          "description": "Force to keep the pallets moving.",
+          "unit": "N",
+          "symbol": "F_r",
+          "symbol_latex": "F_r"
+        },
+        {
+          "name": "starting_force",
+          "description": "Force to start them.",
+          "unit": "N",
+          "symbol": "F_a",
+          "symbol_latex": "F_a"
+        },
+        {
+          "name": "rollers_below",
+          "description": "Rollers below one pallet at the least.",
+          "unit": "1",
+          "symbol": "z",
+          "symbol_latex": "z"
+        },
+        {
+          "name": "roller_load",
+          "description": "Load of one roller if only half of them carry.",
+          "unit": "N",
+          "symbol": "P_R",
+          "symbol_latex": "P_{R}"
+        },
+        {
+          "name": "roller_torque",
+          "description": "Torque on one roller at the start.",
+          "unit": "N*m",
+          "symbol": "T_R",
+          "symbol_latex": "T_{R}"
+        },
+        {
+          "name": "chain_pull",
+          "description": "Pull of the most loaded chain at the start.",
+          "unit": "N",
+          "symbol": "F_K",
+          "symbol_latex": "F_{K}"
+        },
+        {
+          "name": "running_power",
+          "description": "Motor power while running.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "starting_power",
+          "description": "Motor power at the end of the start.",
+          "unit": "kW",
+          "symbol": "P_a",
+          "symbol_latex": "P_a"
+        },
+        {
+          "name": "greatest_acceleration",
+          "description": "Acceleration at which the pallets slip on the rollers.",
+          "unit": "m/s**2",
+          "symbol": "a_max",
+          "symbol_latex": "a_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_r = n_L·m·g·(2·f + μ_b·d)/D + n_R·m_R·g·μ_b·d/D",
+          "latex": "F_r = n_L\\, m\\, g\\, \\frac{2 f + \\mu_b d}{D} + n_R\\, m_R\\, g\\, \\frac{\\mu_b d}{D}"
+        },
+        {
+          "text": "F_a = F_r + (n_L·m + n_R·m_R)·a, T_R = F_a·D/(2000·n_R)",
+          "latex": "F_a = F_r + (n_L m + n_R m_R)\\, a, \\quad T_R = \\frac{F_a D}{2000\\, n_R}"
+        },
+        {
+          "text": "F_K = 2000·T_R/d_K·Σ_(i=1..n_R) η_K^(−i)",
+          "latex": "F_K = \\frac{2000\\, T_R}{d_K} \\sum_{i=1}^{n_R} \\eta_K^{-i}"
+        },
+        {
+          "text": "P = F_r·v/(1000·η·η_m), η_m = n_R/Σ η_K^(−i)",
+          "latex": "P = \\frac{F_r v}{1000\\, \\eta\\, \\eta_m}, \\quad \\eta_m = \\frac{n_R}{\\sum \\eta_K^{-i}}"
+        }
+      ],
+      "assumptions": [
+        "The torque is spread evenly over all driven rollers, and the motor drives the first of them.",
+        "The turning mass of a roller counts as if it sat on its surface."
+      ],
+      "limitations": [
+        "Pallets with loose boards run rougher: use a larger lever of rolling friction.",
+        "Compare the chain pull with the rated pull of the chain at this speed and service."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Chain loops from roller to roller",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Every loop passes on the torque of all rollers behind it, and loses a share."
+        }
+      ],
+      "related": [
+        "mechanical/Z-5303",
+        "mechanical/Z-5304",
+        "mechanical/Z-5306",
+        "mechanical/Z-5309",
+        "mechanical/M-6301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Z-5312.yaml"
+      },
+      "name_zh": "托盘链传动辊道：驱动力、链条牵引力与电机功率",
+      "keywords": [
+        "pallet conveyor",
+        "chain driven live roller",
+        "roller to roller chain",
+        "CDLR",
+        "heavy load roller",
+        "托盘输送机",
+        "链传动辊道",
+        "辊到辊链",
+        "动力辊道",
+        "托盘辊道",
+        "motor move kg pallet chain driven rollers",
+        "公斤 托盘 链传动辊道 多大 电机"
+      ],
+      "group": "roller-conveyors",
+      "slug": "z-5312-pallet-roller-conveyor-chain",
+      "guidance": "With loops from roller to roller the first chain carries everything, so put the motor in the middle of a long section and halve the number of rollers here. That also halves the chain pull.",
+      "updated": "2026-12-26T04:42:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-5312-V1"
+    },
+    {
       "id": "mechanical/Z-5401",
       "name": "Throughput, gap and speed of unit loads",
       "version": "1.0.0",
@@ -1556737,6 +1557505,657 @@
         }
       ],
       "featured_case": "Z-5502-V1"
+    },
+    {
+      "id": "mechanical/Z-5503",
+      "name": "Chain pull and power of an overhead conveyor",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pull of the chain of an overhead conveyor followed through its track with loads, slopes and bends, the greatest and least pull, the drive force and power, and the weight of the take-up.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "route",
+          "description": "Sections of the track in the running direction, from behind the drive back to it.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "length",
+              "description": "Length of the section along the track.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "L_j",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              },
+              "symbol_latex": "L_j"
+            },
+            {
+              "name": "rise",
+              "description": "Height gained over the section, negative downwards.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "H_j",
+              "unit": "m",
+              "symbol_latex": "H_{j}"
+            },
+            {
+              "name": "load_share",
+              "description": "Share of the carriers that are loaded.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "k_j",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "k_j"
+            },
+            {
+              "name": "bend_factor",
+              "description": "Pull behind over pull before the bend at its end; 1 for none.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "c_j",
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "symbol_latex": "c_{j}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 80
+        },
+        {
+          "name": "chain_mass",
+          "description": "Mass per length of chain and trolleys.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_K",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "q_{K}"
+        },
+        {
+          "name": "carrier_mass",
+          "description": "Mass of one carrier.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_c",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_c"
+        },
+        {
+          "name": "load_mass",
+          "description": "Mass of one load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_L",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{L}"
+        },
+        {
+          "name": "spacing",
+          "description": "Distance of the carriers along the track.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "friction",
+          "description": "Friction factor of the trolleys on the track.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "pretension",
+          "description": "Pull behind the drive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_0",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "T_{0}"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the chain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v",
+          "unit": "m/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/min"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "efficiency",
+          "description": "Efficiency of the drive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "allowed_pull",
+          "description": "Allowed pull of the chain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_zul",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "T_{zul}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "end_pull",
+          "description": "Pull in front of the drive.",
+          "unit": "N",
+          "symbol": "T_n",
+          "symbol_latex": "T_{n}"
+        },
+        {
+          "name": "greatest_pull",
+          "description": "Greatest pull in the track.",
+          "unit": "N",
+          "symbol": "T_max",
+          "symbol_latex": "T_{max}"
+        },
+        {
+          "name": "least_pull",
+          "description": "Least pull in the track.",
+          "unit": "N",
+          "symbol": "T_min",
+          "symbol_latex": "T_{\\min}"
+        },
+        {
+          "name": "drive_force",
+          "description": "Force of the drive.",
+          "unit": "N",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "motor_power",
+          "description": "Motor power.",
+          "unit": "kW",
+          "symbol": "P_M",
+          "symbol_latex": "P_M"
+        },
+        {
+          "name": "lifted_mass",
+          "description": "Mass per time that is lifted, times its height; negative if it is lowered.",
+          "unit": "kg*m/s",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "take_up_weight",
+          "description": "Mass of a weight that holds a take-up bend of 180 degrees behind the drive.",
+          "unit": "kg",
+          "symbol": "m_G",
+          "symbol_latex": "m_{G}"
+        },
+        {
+          "name": "track_length",
+          "description": "Length of the track.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "carriers",
+          "description": "Number of carriers.",
+          "unit": "1",
+          "symbol": "n_c",
+          "symbol_latex": "n_c"
+        },
+        {
+          "name": "utilization",
+          "description": "Greatest over allowed pull.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q_j = q_K + (m_c + k_j·m_L)/p",
+          "latex": "q_j = q_K + \\frac{m_c + k_j m_L}{p}"
+        },
+        {
+          "text": "T_j = c_j·[T_(j−1) + g·q_j·(μ·√(L_j² − H_j²) + H_j)]",
+          "latex": "T_j = c_j \\left[ T_{j-1} + g\\, q_j \\left( \\mu \\sqrt{L_j^2 - H_j^2} + H_j \\right) \\right]"
+        },
+        {
+          "text": "F = T_n − T_0, P_M = F·v/(60000·η)",
+          "latex": "F = T_n - T_0, \\quad P_M = \\frac{F v}{60000\\, \\eta}"
+        },
+        {
+          "text": "m_G = 2·T_0/g",
+          "latex": "m_G = \\frac{2\\, T_0}{g}"
+        }
+      ],
+      "assumptions": [
+        "Friction acts on the level length of a section. The loads are spread evenly along the chain.",
+        "Bend factors cover wheels, roller rows and vertical bends, as given by the maker of the track."
+      ],
+      "limitations": [
+        "Check the route again with only the rising parts loaded: that is often the worst case.",
+        "Drying ovens and paint raise the friction of the trolleys."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Chain of an overhead conveyor",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Friction and lift are added from section to section; every bend multiplies the pull."
+        }
+      ],
+      "related": [
+        "mechanical/Z-5502",
+        "mechanical/Z-6309",
+        "mechanical/Z-6404",
+        "mechanical/M-6307"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Z-5503.yaml"
+      },
+      "name_zh": "悬挂输送机的牵引链张力、功率与张紧重锤",
+      "keywords": [
+        "overhead conveyor",
+        "trolley conveyor",
+        "chain pull",
+        "take-up weight",
+        "power",
+        "悬挂输送机",
+        "悬挂链",
+        "牵引链",
+        "链条张力",
+        "张紧重锤",
+        "功率",
+        "strong chain overhead monorail conveyor bends climb",
+        "悬挂链 输送线 弯 爬坡 链条拉力"
+      ],
+      "group": "unit-load-flow",
+      "slug": "z-5503-overhead-conveyor-chain-pull",
+      "guidance": "Place the drive behind the last rise, where the pull is highest, and the take-up right behind the drive, where it is lowest.",
+      "updated": "2026-12-26T04:42:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-5503-V1"
+    },
+    {
+      "id": "mechanical/Z-5504",
+      "name": "Track beam below a row of moving loads",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest bending moment and deflection of a track beam between two hangers while a row of equal loads passes, its stress with its own weight, and the largest load of a hanger.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Distance between two hangers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "load",
+          "description": "Force of one trolley with its load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "spacing",
+          "description": "Distance of the loads.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "line_load",
+          "description": "Weight per length of track and chain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g_0",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "g_{0}"
+        },
+        {
+          "name": "moment_of_inertia",
+          "description": "Second moment of area of the track.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Section modulus of the track.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "default": {
+            "value": 206.0,
+            "reason": "steel",
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "allowed_stress",
+          "description": "Allowed bending stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_zul",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{\\mathrm{zul}}"
+        },
+        {
+          "name": "deflection_ratio",
+          "description": "Allowed span over deflection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{y}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "load_moment",
+          "description": "Largest moment of the moving loads.",
+          "unit": "kN*m",
+          "symbol": "M_P",
+          "symbol_latex": "M_P"
+        },
+        {
+          "name": "moment",
+          "description": "The same with the own weight.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "stress",
+          "description": "Bending stress.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "loads_at_moment",
+          "description": "Loads on the span at the largest moment.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "deflection",
+          "description": "Largest deflection in the middle.",
+          "unit": "mm",
+          "symbol": "y",
+          "symbol_latex": "y"
+        },
+        {
+          "name": "hanger_load",
+          "description": "Largest load of a hanger between two equal spans.",
+          "unit": "kN",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Stress over the allowed one.",
+          "unit": "1",
+          "symbol": "u_σ",
+          "symbol_latex": "u_{\\sigma}"
+        },
+        {
+          "name": "deflection_use",
+          "description": "Deflection over the allowed one.",
+          "unit": "1",
+          "symbol": "u_y",
+          "symbol_latex": "u_{y}"
+        },
+        {
+          "name": "longest_span",
+          "description": "Span at which one load alone and the weight reach the allowed stress.",
+          "unit": "m",
+          "symbol": "L_1",
+          "symbol_latex": "L_1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "M_P = max over n of the moment below the load next to midspan",
+          "latex": "M_P = \\max_n \\left[ \\frac{n P}{L} \\left( \\frac{L}{2} - \\frac{e}{2} \\right)^2 - P p \\sum_{i=1}^{m} i \\right]"
+        },
+        {
+          "text": "e = 0 for odd n, p/2 for even n; m = loads on the shorter side",
+          "latex": "e = 0\\ (n\\ \\text{odd}),\\ \\frac{p}{2}\\ (n\\ \\text{even}), \\quad m = \\left\\lfloor \\frac{n - 1}{2} \\right\\rfloor"
+        },
+        {
+          "text": "M = M_P + g_0·L²/8, σ = 1000·M/W",
+          "latex": "M = M_P + \\frac{g_0 L^2}{8}, \\quad \\sigma = \\frac{1000\\, M}{W}"
+        },
+        {
+          "text": "y = Σ P·b·(3·L² − 4·b²)/(48·E·I) + 5·g_0·L⁴/(384·E·I)",
+          "latex": "y = \\sum_i \\frac{P\\, b_i (3 L^2 - 4 b_i^2)}{48\\, E I} + \\frac{5\\, g_0 L^4}{384\\, E I}"
+        },
+        {
+          "text": "R = P·(1 + 2·Σ_(i·p<L) (1 − i·p/L)) + g_0·L",
+          "latex": "R = P \\left[ 1 + 2 \\sum_{i p < L} \\left( 1 - \\frac{i p}{L} \\right) \\right] + g_0 L"
+        }
+      ],
+      "assumptions": [
+        "Each span is a simple beam. Joints that carry bending make it stiffer.",
+        "The row of loads is long, and all loads are equal."
+      ],
+      "limitations": [
+        "The wheels also bend the lower flange of the track, which often decides: see mechanical/K-1111 and the flange checks of the crane girders.",
+        "Sideways buckling of the beam needs its own check for long spans."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Equal loads in a row on a beam",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The largest moment is below a load that lies as far from midspan as the resultant."
+        }
+      ],
+      "related": [
+        "mechanical/Z-5502",
+        "mechanical/Z-5503",
+        "mechanical/Z-9101",
+        "mechanical/K-1111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Z-5504.yaml"
+      },
+      "name_zh": "悬挂输送机轨道梁：等间距移动载荷下的弯矩与挠度",
+      "keywords": [
+        "track beam",
+        "monorail beam",
+        "moving loads",
+        "hanger spacing",
+        "deflection",
+        "轨道梁",
+        "移动载荷",
+        "吊点间距",
+        "悬挂轨道",
+        "挠度",
+        "apart hang track monorail conveyor many loads run",
+        "悬挂链 轨道 吊点间距 最大"
+      ],
+      "group": "unit-load-flow",
+      "slug": "z-5504-overhead-track-moving-loads",
+      "guidance": "Place hangers next to bends, stops and lifts as well. A hanger that fails doubles the span and gives about four times the moment of the own weight.",
+      "updated": "2026-12-26T04:42:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-5504-V1"
     },
     {
       "id": "mechanical/Z-6001",
@@ -1559343,6 +1560762,650 @@
         }
       ],
       "featured_case": "Z-6301-V1"
+    },
+    {
+      "id": "mechanical/Z-6303",
+      "name": "Filling and flow of an inclined flight conveyor",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Section of material in front of each flight of an inclined scraper conveyor, its share of the level filling, the flow, and the slope from which the flights are no longer filled over their whole pitch.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "trough_width",
+          "description": "Width of the trough.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flight_height",
+          "description": "Height of the flights.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flight_pitch",
+          "description": "Distance of the flights.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the chain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "bulk_density",
+          "description": "Bulk density.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "slope",
+          "description": "Slope of the conveyor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "moving_repose",
+          "description": "Angle at which the surface stands while the conveyor runs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β_d",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta_d"
+        },
+        {
+          "name": "level_filling",
+          "description": "Share of the space between the flights that is filled on the level.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "full to the top of the flights",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "filling",
+          "description": "Share of the space between the flights.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "slope_factor",
+          "description": "Filling over that on the level.",
+          "unit": "1",
+          "symbol": "k_δ",
+          "symbol_latex": "k_{\\delta}"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Flow.",
+          "unit": "t/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "line_load",
+          "description": "Material per length.",
+          "unit": "kg/m",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "wedge_length",
+          "description": "Length of the material in front of a flight.",
+          "unit": "mm",
+          "symbol": "x_w",
+          "symbol_latex": "x_{w}"
+        },
+        {
+          "name": "full_slope",
+          "description": "Slope up to which the filling of the level stays.",
+          "unit": "deg",
+          "symbol": "δ_1",
+          "symbol_latex": "\\delta_1"
+        },
+        {
+          "name": "useful_pitch",
+          "description": "Pitch above which nothing is gained.",
+          "unit": "mm",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "flight_push",
+          "description": "Weight along the slope that rests on one flight.",
+          "unit": "N",
+          "symbol": "F_1",
+          "symbol_latex": "F_1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "φ = min(φ_0, 1 − t·tan(δ − β_d)/(2·h)) if t·tan(δ − β_d) ≤ h",
+          "latex": "\\varphi = \\min\\left( \\varphi_0,\\ 1 - \\frac{t \\tan(\\delta - \\beta_d)}{2 h} \\right) \\quad \\text{if}\\ t \\tan(\\delta - \\beta_d) \\le h"
+        },
+        {
+          "text": "φ = min(φ_0, h/(2·t·tan(δ − β_d))) otherwise",
+          "latex": "\\varphi = \\min\\left( \\varphi_0,\\ \\frac{h}{2\\, t \\tan(\\delta - \\beta_d)} \\right) \\quad \\text{otherwise}"
+        },
+        {
+          "text": "Q = 3.6·10⁻⁶·b·h·v·ρ·φ, q = Q/(3.6·v)",
+          "latex": "Q = 3.6 \\cdot 10^{-6}\\, b\\, h\\, v\\, \\rho\\, \\varphi, \\quad q = \\frac{Q}{3.6\\, v}"
+        },
+        {
+          "text": "t_1 = h/tan(δ − β_d), F_1 = q·t·g·sin δ/1000",
+          "latex": "t_1 = \\frac{h}{\\tan(\\delta - \\beta_d)}, \\quad F_1 = \\frac{q\\, t\\, g \\sin\\delta}{1000}"
+        }
+      ],
+      "assumptions": [
+        "The material lies in front of the flight as a wedge, highest at the flight, and nothing passes the flight.",
+        "Friction between the flights carries no material by itself."
+      ],
+      "limitations": [
+        "Conveyors for fine material that move a whole bed carry more than this: see mechanical/Z-6301 for the level.",
+        "Shaking of the chain lowers the angle at which the surface stands. Take a value well below the angle of repose at rest."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Material in front of a flight",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Its surface falls uphill by the slope less the angle at which the material stands."
+        }
+      ],
+      "related": [
+        "mechanical/Z-6301",
+        "mechanical/Z-6304",
+        "mechanical/Z-2108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Z-6303.yaml"
+      },
+      "name_zh": "倾斜刮板输送机的充满系数与输送量",
+      "keywords": [
+        "inclined scraper conveyor",
+        "flight conveyor",
+        "filling factor",
+        "flight pitch",
+        "slope",
+        "倾斜刮板机",
+        "刮板输送机",
+        "充满系数",
+        "倾角折减",
+        "刮板间距",
+        "less drag chain conveyor carry runs up slope",
+        "刮板机 倾斜 输送量 降多少"
+      ],
+      "group": "chain-conveyors-elevators",
+      "slug": "z-6303-inclined-flight-conveyor-filling",
+      "guidance": "On steep slopes higher flights help twice: the wedge gets higher and longer. Doubling their height gives four times the flow as long as the wedge ends before the next flight.",
+      "updated": "2026-12-26T04:42:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-6303-V1"
+    },
+    {
+      "id": "mechanical/Z-6304",
+      "name": "Chain pull and power of a scraper conveyor or scraper reclaimer",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pull of a scraper chain in the empty and the loaded run from friction, lift and digging, the mixed friction factor, the greatest and least pull, the pull per strand and the motor power.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Length between the wheels.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "slope",
+          "description": "Slope of the conveyor, negative if it runs down with its load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "deg",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "level",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "material_mass",
+          "description": "Material per length in the loaded run.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_M",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "q_{M}"
+        },
+        {
+          "name": "chain_mass",
+          "description": "Mass per length of chain and scrapers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_K",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "q_{K}"
+        },
+        {
+          "name": "material_friction",
+          "description": "Friction factor of the material in the trough or on the pile.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_M",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{M}"
+        },
+        {
+          "name": "chain_friction",
+          "description": "Friction factor of the chain on its guide.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{K}"
+        },
+        {
+          "name": "digging_force",
+          "description": "Force to cut the material out of a pile.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_G",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no digging",
+            "unit": "N"
+          },
+          "symbol_latex": "F_{G}"
+        },
+        {
+          "name": "pretension",
+          "description": "Pull behind the drive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_0",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "T_{0}"
+        },
+        {
+          "name": "wheel_factor",
+          "description": "Pull behind over pull before the tail wheel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_u",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.05,
+            "reason": "assumed for a wheel in roller bearings",
+            "unit": "1"
+          },
+          "symbol_latex": "c_{u}"
+        },
+        {
+          "name": "strands",
+          "description": "Number of chain strands.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "one strand",
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the chain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "efficiency",
+          "description": "Efficiency of the drive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "empty_force",
+          "description": "Force of the empty run.",
+          "unit": "N",
+          "symbol": "F_e",
+          "symbol_latex": "F_e"
+        },
+        {
+          "name": "loaded_force",
+          "description": "Force of the loaded run.",
+          "unit": "N",
+          "symbol": "F_l",
+          "symbol_latex": "F_l"
+        },
+        {
+          "name": "mixed_friction",
+          "description": "Friction force over the weight of chain and material.",
+          "unit": "1",
+          "symbol": "μ_mix",
+          "symbol_latex": "\\mu_{\\mathrm{mix}}"
+        },
+        {
+          "name": "tail_pull",
+          "description": "Pull behind the tail wheel.",
+          "unit": "N",
+          "symbol": "T_2",
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "greatest_pull",
+          "description": "Greatest pull, in front of the drive if the chain pulls upwards.",
+          "unit": "N",
+          "symbol": "T_max",
+          "symbol_latex": "T_{max}"
+        },
+        {
+          "name": "least_pull",
+          "description": "Least pull.",
+          "unit": "N",
+          "symbol": "T_min",
+          "symbol_latex": "T_{\\min}"
+        },
+        {
+          "name": "strand_pull",
+          "description": "Greatest pull per strand if one of several takes a fifth more.",
+          "unit": "N",
+          "symbol": "T_z",
+          "symbol_latex": "T_{z}"
+        },
+        {
+          "name": "drive_force",
+          "description": "Force of the drive.",
+          "unit": "N",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "motor_power",
+          "description": "Motor power.",
+          "unit": "kW",
+          "symbol": "P_M",
+          "symbol_latex": "P_M"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Flow.",
+          "unit": "t/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "μ_mix = (μ_M·q_M + μ_K·q_K)/(q_M + q_K)",
+          "latex": "\\mu_{mix} = \\frac{\\mu_M q_M + \\mu_K q_K}{q_M + q_K}"
+        },
+        {
+          "text": "F_e = g·q_K·L·(μ_K·cos δ − sin δ)",
+          "latex": "F_e = g\\, q_K L (\\mu_K \\cos\\delta - \\sin\\delta)"
+        },
+        {
+          "text": "F_l = g·(q_M + q_K)·L·(μ_mix·cos δ + sin δ) + F_G",
+          "latex": "F_l = g (q_M + q_K) L (\\mu_{mix} \\cos\\delta + \\sin\\delta) + F_G"
+        },
+        {
+          "text": "T_2 = c_u·(T_0 + F_e), T_max = T_2 + F_l",
+          "latex": "T_2 = c_u (T_0 + F_e), \\quad T_{max} = T_2 + F_l"
+        },
+        {
+          "text": "F = T_2 + F_l − T_0, P_M = F·v/(1000·η)",
+          "latex": "F = T_2 + F_l - T_0, \\quad P_M = \\frac{F v}{1000\\, \\eta}"
+        }
+      ],
+      "assumptions": [
+        "The drive sits at the head and pulls the loaded run. The empty run lies on a guide as long as the loaded one.",
+        "The material lies evenly along the loaded run."
+      ],
+      "limitations": [
+        "A start under a settled load needs far more force than the steady run.",
+        "Damp, sticky or lumpy material rubs harder. The report measured factors well above the usual 0.35 with lumps and rock."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Chain that drags material",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Friction, lift and digging of both runs, with a loss at the tail wheel."
+        },
+        {
+          "title": "Characteristic lines and chain load of chain scraper conveyors (NASA TM-75764, translated from German)",
+          "license_status": "method_cited",
+          "publisher": "NASA Technical Reports Server",
+          "section": "Friction coefficients, equation 3",
+          "url": "https://ntrs.nasa.gov/api/citations/19800018164/downloads/19800018164.pdf",
+          "note": "Read for the mixed friction factor of chain and load on the trough and the usual value of 0.35."
+        }
+      ],
+      "related": [
+        "mechanical/Z-6301",
+        "mechanical/Z-6303",
+        "mechanical/Z-6404",
+        "mechanical/Z-9005",
+        "mechanical/M-6307"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Z-6304.yaml"
+      },
+      "name_zh": "刮板输送机、刮板取料机的链条牵引力与功率",
+      "keywords": [
+        "scraper conveyor",
+        "drag chain conveyor",
+        "armoured face conveyor",
+        "scraper reclaimer",
+        "chain pull",
+        "刮板输送机",
+        "刮板取料机",
+        "刮板链",
+        "牵引力",
+        "功率",
+        "force chain drag conveyor pull coal up incline",
+        "刮板取料机 链条拉力 电机功率"
+      ],
+      "group": "chain-conveyors-elevators",
+      "slug": "z-6304-scraper-conveyor-chain-pull",
+      "guidance": "For a scraper reclaimer enter the angle of the boom as slope, the material that the scrapers drag along the face, and the digging force from tests or from the maker. The report on mine conveyors often used one factor of 0.35 for both runs.",
+      "updated": "2026-12-26T04:42:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-6304-V1"
     },
     {
       "id": "mechanical/Z-6309",
@@ -1562238,6 +1564301,757 @@
       "featured_case": "Z-6509-V1"
     },
     {
+      "id": "mechanical/Z-6513",
+      "name": "Super capacity bucket elevator: flow and chain pull (IS 12941)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow, chain pull and design load per strand of an elevator with large buckets between two chains, for the ten bucket sizes of the Indian code, with its check of filling, speed and lump size.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bucket",
+          "description": "Length and projection of the bucket in millimetres.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "405x325",
+            "510x325",
+            "610x325",
+            "760x325",
+            "915x325",
+            "610x455",
+            "760x455",
+            "915x455",
+            "1065x455",
+            "1220x455"
+          ]
+        },
+        {
+          "name": "filling",
+          "description": "Filling of the buckets, not above 0.75.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "bulk_density",
+          "description": "Bulk density.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the chain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "default": {
+            "value": 0.61,
+            "reason": "table 2 of the code, for mildly abrasive material",
+            "unit": "m/s"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "lift",
+          "description": "Lift of the elevator.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "chain_mass",
+          "description": "Mass per length of both chain strands with attachments.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_c",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "W_{c}"
+        },
+        {
+          "name": "impact_factor",
+          "description": "Impact factor of the pick-up, at least 0.5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ζ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "least value of the code",
+            "unit": "1"
+          },
+          "symbol_latex": "\\zeta"
+        },
+        {
+          "name": "take_up_mass",
+          "description": "Mass of the take-up with its added weights.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_t",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "symbol_latex": "P_t"
+        },
+        {
+          "name": "service_factor",
+          "description": "Service factor of the chain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "SF",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "SF"
+        },
+        {
+          "name": "largest_lump",
+          "description": "Largest lump of a material of even size.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_max",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{max}"
+        },
+        {
+          "name": "efficiency",
+          "description": "Efficiency of the drive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "capacity",
+          "description": "Flow.",
+          "unit": "t/h",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "chain_pull",
+          "description": "Pull of both strands at the head, given in newton.",
+          "unit": "N",
+          "symbol": "P_to",
+          "symbol_latex": "P_{\\mathrm{to}}"
+        },
+        {
+          "name": "design_load",
+          "description": "Design load per strand.",
+          "unit": "N",
+          "symbol": "P_D",
+          "symbol_latex": "P_{D}"
+        },
+        {
+          "name": "chain_part",
+          "description": "Part of the chain in the pull.",
+          "unit": "N",
+          "symbol": "P_c",
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "bucket_part",
+          "description": "Part of the buckets.",
+          "unit": "N",
+          "symbol": "P_b",
+          "symbol_latex": "P_{b}"
+        },
+        {
+          "name": "material_part",
+          "description": "Part of the material, with buckets full to the brim.",
+          "unit": "N",
+          "symbol": "P_m",
+          "symbol_latex": "P_m"
+        },
+        {
+          "name": "pick_up_part",
+          "description": "Part of the pick-up at the boot.",
+          "unit": "N",
+          "symbol": "P_d",
+          "symbol_latex": "P_{d}"
+        },
+        {
+          "name": "lift_power",
+          "description": "Power for the lift and the pick-up with the real filling.",
+          "unit": "kW",
+          "symbol": "P_h",
+          "symbol_latex": "P_{h}"
+        },
+        {
+          "name": "motor_power",
+          "description": "Motor power for this.",
+          "unit": "kW",
+          "symbol": "P_M",
+          "symbol_latex": "P_M"
+        },
+        {
+          "name": "allowed_lump",
+          "description": "Largest lump of an even size after table 2.",
+          "unit": "mm",
+          "symbol": "a_zul",
+          "symbol_latex": "a_{\\mathrm{zul}}"
+        },
+        {
+          "name": "bucket_volume",
+          "description": "Volume of a full bucket, table 2.",
+          "unit": "L",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "bucket_mass",
+          "description": "Mass of a bucket, table 2.",
+          "unit": "kg",
+          "symbol": "W_b",
+          "symbol_latex": "W_b"
+        },
+        {
+          "name": "bucket_spacing",
+          "description": "Distance of the buckets, table 2.",
+          "unit": "mm",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "boot_wheel",
+          "description": "Pitch diameter of the boot wheel, table 2.",
+          "unit": "mm",
+          "symbol": "D_b",
+          "symbol_latex": "D_b"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T = 3.6·F·C·ρ·V/(1000·S)",
+          "latex": "T = \\frac{3.6\\, F\\, C\\, \\rho\\, V}{1000\\, S}"
+        },
+        {
+          "text": "P_to = P_c + P_b + P_m + P_d + g·P_t/2, P_D = P_to·SF/2",
+          "latex": "P_{to} = P_c + P_b + P_m + P_d + \\frac{g P_t}{2}, \\quad P_D = \\frac{P_{to}}{2} SF"
+        },
+        {
+          "text": "P_c = g·H·W_c, P_b = g·H·W_b/S",
+          "latex": "P_c = g H W_c, \\quad P_b = \\frac{g H W_b}{S}"
+        },
+        {
+          "text": "P_m = g·H·C·ρ/(1000·S), P_d = 12·g·C·ρ·ζ·D_b/(1000·S)",
+          "latex": "P_m = \\frac{g H C \\rho}{1000\\, S}, \\quad P_d = \\frac{12\\, g\\, C \\rho\\, \\zeta D_b}{1000\\, S}"
+        }
+      ],
+      "assumptions": [
+        "The buckets hang end to end between two strands of chain, and the elevator stands upright.",
+        "As in the code, the chain is checked with buckets full to the brim, and the flow with the real filling."
+      ],
+      "limitations": [
+        "The code writes forces in kilograms. They are turned into newtons here with 9.80665 m/s².",
+        "The code has no formula for the power. The power given here is lift and pick-up only."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 12941:1990, Code of practice for selection and use of super capacity bucket elevator",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 1990,
+          "section": "Clauses 5.2 and 6.3, tables 2 and 3",
+          "url": "https://law.resource.org/pub/in/bis/S08/is.12941.1990.pdf",
+          "note": "Read for capacity, chain pull and bucket sizes. Whether the code has been revised since was not found out."
+        }
+      ],
+      "related": [
+        "mechanical/Z-6501",
+        "mechanical/Z-6503",
+        "mechanical/Z-6504",
+        "mechanical/Z-6507"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Z-6513.yaml"
+      },
+      "name_zh": "大容量双链斗式提升机的输送量与链条牵引力（IS 12941）",
+      "keywords": [
+        "super capacity elevator",
+        "continuous bucket elevator",
+        "double strand chain",
+        "IS 12941",
+        "大容量斗提机",
+        "双链斗式提升机",
+        "板链斗提",
+        "连续料斗",
+        "chain load double strand clinker elevator tonnes per hour",
+        "水泥熟料 双链 斗提机 链条受力"
+      ],
+      "group": "chain-conveyors-elevators",
+      "slug": "z-6513-super-capacity-bucket-elevator",
+      "guidance": "The code recommends this type from about 150 t/h. If the design load exceeds the rated load of the chain, a lighter bucket helps little: the chain often weighs more than the material.",
+      "updated": "2026-12-26T04:42:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-6513-V1"
+    },
+    {
+      "id": "mechanical/Z-6515",
+      "name": "Pendulum bucket elevator: flow, swing and chain pull",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow of an elevator whose buckets swing on pins between two chains and stay upright on a Z or C shaped way, how far they swing when it starts or goes round a bend, and the chain pull and power.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bucket_volume",
+          "description": "Volume of one bucket.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_b",
+          "unit": "L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L"
+          },
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "filling",
+          "description": "Filling of the buckets.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "bulk_density",
+          "description": "Bulk density.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "spacing",
+          "description": "Distance of the buckets.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the chain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "lift",
+          "description": "Lift.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "level_length",
+          "description": "Length of the level loaded parts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "moving_mass",
+          "description": "Mass per length of both chains with empty buckets.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_K",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "q_{K}"
+        },
+        {
+          "name": "track_length",
+          "description": "Length of the whole chain loop, without the upright parts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_t",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "L_t"
+        },
+        {
+          "name": "friction",
+          "description": "Friction factor of the chain rollers on the rails.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "bend_radius",
+          "description": "Radius of the way at the bends.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "acceleration",
+          "description": "Acceleration at the start.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m/s**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "soft start",
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "bucket_clearance",
+          "description": "Swing at which a bucket spills or hits its neighbour.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_zul",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta_{\\mathrm{zul}}"
+        },
+        {
+          "name": "pretension",
+          "description": "Pull of the chains behind the drive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_0",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "left out",
+            "unit": "N"
+          },
+          "symbol_latex": "T_{0}"
+        },
+        {
+          "name": "efficiency",
+          "description": "Efficiency of the drive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mass_flow",
+          "description": "Flow.",
+          "unit": "t/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "buckets_per_minute",
+          "description": "Buckets per minute.",
+          "unit": "1/min",
+          "symbol": "n_b",
+          "symbol_latex": "n_b"
+        },
+        {
+          "name": "bend_swing",
+          "description": "Swing of a bucket in the middle of a bend if it follows slowly.",
+          "unit": "deg",
+          "symbol": "β_b",
+          "symbol_latex": "\\beta_b"
+        },
+        {
+          "name": "start_swing",
+          "description": "Largest swing of a bucket after a sudden start.",
+          "unit": "deg",
+          "symbol": "β_a",
+          "symbol_latex": "\\beta_a"
+        },
+        {
+          "name": "weight_factor",
+          "description": "Greatest weight of a bucket in a bend over its weight at rest.",
+          "unit": "1",
+          "symbol": "k_g",
+          "symbol_latex": "k_g"
+        },
+        {
+          "name": "material_mass",
+          "description": "Material per length.",
+          "unit": "kg/m",
+          "symbol": "q_M",
+          "symbol_latex": "q_{M}"
+        },
+        {
+          "name": "drive_force",
+          "description": "Force of the drive in steady run.",
+          "unit": "N",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "chain_pull",
+          "description": "Pull of both chains in front of the drive at the start.",
+          "unit": "N",
+          "symbol": "T_max",
+          "symbol_latex": "T_{max}"
+        },
+        {
+          "name": "motor_power",
+          "description": "Motor power in steady run.",
+          "unit": "kW",
+          "symbol": "P_M",
+          "symbol_latex": "P_M"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q = 3.6·φ·V_b·ρ·v/t, q_M = Q/(3.6·v)",
+          "latex": "Q = \\frac{3.6\\, \\varphi\\, V_b\\, \\rho\\, v}{t}, \\quad q_M = \\frac{Q}{3.6\\, v}"
+        },
+        {
+          "text": "β_b = arcsin(v²/(g·R)), k_g = 1 + v²/(g·R)",
+          "latex": "\\beta_b = \\arcsin\\frac{v^2}{g R}, \\quad k_g = 1 + \\frac{v^2}{g R}"
+        },
+        {
+          "text": "β_a = 2·arctan(a/g)",
+          "latex": "\\beta_a = 2 \\arctan\\frac{a}{g}"
+        },
+        {
+          "text": "F = g·[q_M·H + μ·(q_K·L_t + q_M·L)]",
+          "latex": "F = g \\left[ q_M H + \\mu (q_K L_t + q_M L) \\right]"
+        },
+        {
+          "text": "T_max = T_0 + F + a·[q_K·(L_t + 2·H) + q_M·(L + H)]",
+          "latex": "T_{max} = T_0 + F + a \\left[ q_K (L_t + 2 H) + q_M (L + H) \\right]"
+        }
+      ],
+      "assumptions": [
+        "The pins turn freely, and the material does not slosh in the bucket.",
+        "At a sudden start a bucket swings to twice the angle at which it would hang in balance."
+      ],
+      "limitations": [
+        "When the time between bends or joints matches the free swing of the buckets, the swing builds up beyond these values.",
+        "Damping by stiff pins lowers the swing but tilts the buckets on slopes."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Buckets hung on pins between two chains",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "A bucket sets itself along the sum of gravity and its own acceleration."
+        }
+      ],
+      "related": [
+        "mechanical/Z-6501",
+        "mechanical/Z-6309",
+        "mechanical/Z-6404"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Z-6515.yaml"
+      },
+      "name_zh": "摆斗（Z 形、C 形）提升机的输送量、摆角与链条牵引力",
+      "keywords": [
+        "pendulum bucket elevator",
+        "Z type elevator",
+        "swing bucket",
+        "gravity bucket",
+        "tilt",
+        "摆斗提升机",
+        "Z型提升机",
+        "C型提升机",
+        "翻斗提升机",
+        "摆角",
+        "snack food z type swing bucket elevator carry per hour",
+        "z型提升机 每小时 提多少 膨化食品"
+      ],
+      "group": "chain-conveyors-elevators",
+      "slug": "z-6515-pendulum-bucket-elevator-flow",
+      "guidance": "These elevators handle fragile goods because they run slowly, mostly well below 0.5 m/s. If more flow is wanted, take wider buckets rather than more speed.",
+      "updated": "2026-12-26T04:42:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-6515-V1"
+    },
+    {
       "id": "mechanical/Z-7001",
       "name": "Throw number and machine number of a vibrating conveyor",
       "version": "1.0.0",
@@ -1564137,6 +1566951,323 @@
       "featured_case": "Z-7010-V1"
     },
     {
+      "id": "mechanical/Z-7012",
+      "name": "Conveying speed uphill in a vibrating spiral elevator or sloping trough",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mean speed of material on a vibrating track that climbs, from its rest, slide and flight phases, with the slope of a spiral track, the throw number, the time for the lift and the flow.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "slope",
+          "description": "Slope of the track. Give this, or the rise per turn and the radius.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": -30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "rise_per_turn",
+          "description": "Rise of a spiral track per turn.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{T}"
+        },
+        {
+          "name": "radius",
+          "description": "Radius of the material on a spiral track.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "amplitude",
+          "description": "Amplitude of the track along the line of vibration.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "vibration_angle",
+          "description": "Angle between the line of vibration and the track.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 85.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "speed",
+          "description": "Vibrations per minute.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "friction",
+          "description": "Friction factor between material and track.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "lift",
+          "description": "Height to climb.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "layer_section",
+          "description": "Section of the layer on the track.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "cm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "bulk_density",
+          "description": "Bulk density.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "conveying_speed",
+          "description": "Mean speed along the track, negative if the material slides back.",
+          "unit": "m/s",
+          "symbol": "v_m",
+          "symbol_latex": "v_m"
+        },
+        {
+          "name": "speed_ratio",
+          "description": "Mean speed over the greatest speed of the track along itself.",
+          "unit": "1",
+          "symbol": "η_v",
+          "symbol_latex": "\\eta_v"
+        },
+        {
+          "name": "track_slope",
+          "description": "Slope of the track.",
+          "unit": "deg",
+          "symbol": "α_T",
+          "symbol_latex": "\\alpha_T"
+        },
+        {
+          "name": "throw_number",
+          "description": "Greatest acceleration square to the track over that of gravity.",
+          "unit": "1",
+          "symbol": "Γ",
+          "symbol_latex": "\\Gamma"
+        },
+        {
+          "name": "machine_number",
+          "description": "Greatest acceleration over that of gravity.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "flight_share",
+          "description": "Share of the time in flight.",
+          "unit": "1",
+          "symbol": "k_F",
+          "symbol_latex": "k_{F}"
+        },
+        {
+          "name": "lift_speed",
+          "description": "Speed of climbing.",
+          "unit": "mm/s",
+          "symbol": "v_H",
+          "symbol_latex": "v_{H}"
+        },
+        {
+          "name": "lift_time",
+          "description": "Time for the climb.",
+          "unit": "s",
+          "symbol": "t_H",
+          "symbol_latex": "t_{H}"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Flow.",
+          "unit": "t/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Γ = r·ω²·sin β/(g·cos α), K = r·ω²/g",
+          "latex": "\\Gamma = \\frac{r\\, \\omega^2 \\sin\\beta}{g \\cos\\alpha}, \\quad K = \\frac{r\\, \\omega^2}{g}"
+        },
+        {
+          "text": "slide: dV/dτ = tan β·[−(±μ + tan α)/Γ ± μ·sin τ]",
+          "latex": "\\frac{dV}{d\\tau} = \\tan\\beta \\left[ -\\frac{\\pm\\mu + \\tan\\alpha}{\\Gamma} \\pm \\mu \\sin\\tau \\right]"
+        },
+        {
+          "text": "flight from sin δ = 1/Γ to sin δ − sin ε + cos δ·(ε − δ) − sin δ·(ε − δ)²/2 = 0",
+          "latex": "\\sin\\delta = \\frac{1}{\\Gamma}, \\quad \\sin\\delta - \\sin\\varepsilon + (\\varepsilon - \\delta) \\cos\\delta - \\frac{(\\varepsilon - \\delta)^2 \\sin\\delta}{2} = 0"
+        },
+        {
+          "text": "landing: |ΔV| ≤ μ·tan β·[cos ε − cos δ + (ε − δ)/Γ]",
+          "latex": "|\\Delta V| \\le \\mu \\tan\\beta \\left[ \\cos\\varepsilon - \\cos\\delta + \\frac{\\varepsilon - \\delta}{\\Gamma} \\right]"
+        },
+        {
+          "text": "v_m = r·ω·cos β·(mean of V over one cycle), tan α = s_T/(2·π·R)",
+          "latex": "v_m = r\\, \\omega \\cos\\beta\\, \\overline{V}, \\quad \\tan\\alpha = \\frac{s_T}{2 \\pi R}"
+        }
+      ],
+      "assumptions": [
+        "The layer moves like one point without rebound, and the track vibrates as a sine.",
+        "On a spiral the vibration runs along the tangent, and the outer rim does not hold the material back."
+      ],
+      "limitations": [
+        "Tests in the paper agreed well while the material slides, but were clearly off for strong throws and deep layers.",
+        "Friction at rest and in motion is taken as equal. Air held in fine powders slows them further."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "E. M. Sloot and N. P. Kruyt, Transport of granular materials by inclined vibratory conveyors",
+          "license_status": "method_cited",
+          "publisher": "Powder Technology 87, pages 203 to 210",
+          "year": 1996,
+          "section": "Equations 5 to 18",
+          "url": "https://ris.utwente.nl/ws/files/6505252/Sloot96theoretical.pdf",
+          "note": "Read for the rest, slide and flight phases of a point mass on a sloping trough."
+        },
+        {
+          "title": "Slope of a spiral track",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Rise per turn over the length of one turn at the radius of the material."
+        }
+      ],
+      "related": [
+        "mechanical/Z-7001",
+        "mechanical/Z-7002",
+        "mechanical/Z-7005",
+        "mechanical/Z-7007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/Z-7012.yaml"
+      },
+      "name_zh": "垂直螺旋振动提升机、倾斜振动槽的输送速度",
+      "keywords": [
+        "vibrating spiral elevator",
+        "spiral conveyor",
+        "inclined vibratory conveyor",
+        "bowl feeder",
+        "uphill",
+        "conveying speed",
+        "螺旋振动提升机",
+        "垂直振动提升机",
+        "振动盘",
+        "倾斜振动槽",
+        "上坡输送",
+        "输送速度",
+        "parts climb vibratory spiral elevator bowl feeder fast",
+        "振动盘 螺旋振动提升机 零件 爬升 多快"
+      ],
+      "group": "vibrating-conveyors-feeders",
+      "slug": "z-7012-vibrating-spiral-elevator-speed",
+      "guidance": "Slopes cost much speed, most of all while the material only slides. For spirals keep the slope small with a larger diameter and work with a throw number between about 1.5 and 3.",
+      "updated": "2026-12-26T04:42:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-7012-V1"
+    },
+    {
       "id": "mechanical/Z-7013",
       "name": "Bending of a vibrating trough between its supports",
       "version": "1.0.0",
@@ -1564416,6 +1567547,299 @@
         }
       ],
       "featured_case": "Z-7013-V1"
+    },
+    {
+      "id": "mechanical/Z-7103",
+      "name": "Flow of a rotary table feeder",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow of a table feeder from the sleeve, its gap over the table, the angle of repose and the depth of the plough, the plough position for a given flow, the table size it needs and the speed at which the material flies off.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sleeve_diameter",
+          "description": "Inner diameter of the sleeve.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_s"
+        },
+        {
+          "name": "gap",
+          "description": "Height of the sleeve above the table.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "repose_angle",
+          "description": "Angle of repose on the table.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 70.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "plough_radius",
+          "description": "Distance of the plough tip from the centre. Give this or the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{p}"
+        },
+        {
+          "name": "wanted_flow",
+          "description": "Flow wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_w",
+          "unit": "t/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t/h"
+          },
+          "symbol_latex": "Q_w"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the table.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "bulk_density",
+          "description": "Bulk density.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "table_diameter",
+          "description": "Diameter of the table.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_T"
+        },
+        {
+          "name": "friction",
+          "description": "Friction factor on the table.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "assumed for bulk material on steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mass_flow",
+          "description": "Flow.",
+          "unit": "t/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "plough_position",
+          "description": "Distance of the plough tip from the centre.",
+          "unit": "mm",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "cone_radius",
+          "description": "Radius of the foot of the cone.",
+          "unit": "mm",
+          "symbol": "R_1",
+          "symbol_latex": "R_1"
+        },
+        {
+          "name": "volume_per_turn",
+          "description": "Volume that the plough takes per turn.",
+          "unit": "L",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "greatest_flow",
+          "description": "Flow with the plough at the sleeve.",
+          "unit": "t/h",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{max}"
+        },
+        {
+          "name": "cutting_depth",
+          "description": "Depth of the plough in the cone.",
+          "unit": "mm",
+          "symbol": "b_p",
+          "symbol_latex": "b_p"
+        },
+        {
+          "name": "greatest_speed",
+          "description": "Speed at which the material at the foot flies off.",
+          "unit": "rpm",
+          "symbol": "n_max",
+          "symbol_latex": "n_{max}"
+        },
+        {
+          "name": "table_margin",
+          "description": "Rim of the table that stays free.",
+          "unit": "mm",
+          "symbol": "m_T",
+          "symbol_latex": "m_{T}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R_1 = D_s/2 + h/tan β",
+          "latex": "R_1 = \\frac{D_s}{2} + \\frac{h}{\\tan\\beta}"
+        },
+        {
+          "text": "V = 2·π·tan β·[R_1·(R_1² − r²)/2 − (R_1³ − r³)/3]/10⁶",
+          "latex": "V = \\frac{2 \\pi \\tan\\beta}{10^6} \\left[ \\frac{R_1 (R_1^2 - r^2)}{2} - \\frac{R_1^3 - r^3}{3} \\right]"
+        },
+        {
+          "text": "Q = 6·10⁻⁵·V·n·ρ",
+          "latex": "Q = 6 \\cdot 10^{-5}\\, V\\, n\\, \\rho"
+        },
+        {
+          "text": "n_max = 30/π·√(1000·μ·g/R_1)",
+          "latex": "n_{max} = \\frac{30}{\\pi} \\sqrt{\\frac{1000\\, \\mu g}{R_1}}"
+        }
+      ],
+      "assumptions": [
+        "The cone refills completely between two passes of the plough, and its surface stands at the angle of repose.",
+        "The plough takes everything outside its tip."
+      ],
+      "limitations": [
+        "Material that hangs in the sleeve or slips on the table gives less.",
+        "The table in the Indian code lists the largest flow of each size at 1 t/m³. Compare large results with it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Cone of material on a turning table",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The plough takes the ring of the cone that lies outside its tip, once per turn."
+        },
+        {
+          "title": "IS 12108:1987, Specification for rotary table feeders",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 1987,
+          "section": "Clause on speed",
+          "url": "https://law.resource.org/pub/in/bis/S08/is.12108.1987.pdf",
+          "note": "Read for the usual table speed of 3 to 8 turns per minute."
+        }
+      ],
+      "related": [
+        "mechanical/Z-7105",
+        "mechanical/Z-7106",
+        "mechanical/Z-7107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Z-7103.yaml"
+      },
+      "name_zh": "圆盘给料机的给料量",
+      "keywords": [
+        "rotary table feeder",
+        "disc feeder",
+        "plough",
+        "cone of material",
+        "圆盘给料机",
+        "圆盘喂料机",
+        "刮刀",
+        "犁板",
+        "套筒",
+        "给料量",
+        "clay disc feeder deliver rpm",
+        "圆盘喂料机 转速 每分钟 给多少料"
+      ],
+      "group": "vibrating-conveyors-feeders",
+      "slug": "z-7103-rotary-table-feeder-flow",
+      "guidance": "Set the flow roughly with the height of the sleeve and finely with the plough. The outer ring gives little, so the first part of the plough travel changes the flow only slowly.",
+      "updated": "2026-12-26T04:42:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-7103-V1"
     },
     {
       "id": "mechanical/Z-7105",
@@ -1567857,6 +1571281,618 @@
       "featured_case": "Z-8207-V1"
     },
     {
+      "id": "mechanical/Z-8303",
+      "name": "Venturi feeder of a pneumatic conveying line: throat and air pressure",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Throat speed and diameter of a venturi that draws solids from an open hopper into a conveying line against a given back pressure, the air pressure it needs, and the blower power.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "air_flow",
+          "description": "Air flow at the state in the feeder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_L",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V_L"
+        },
+        {
+          "name": "air_density",
+          "description": "Air density in the feeder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_L",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at 20 °C and 1 bar",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{L}"
+        },
+        {
+          "name": "solids_flow",
+          "description": "Mass flow of the solids.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_S",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "M_{S}"
+        },
+        {
+          "name": "pipe_diameter",
+          "description": "Inner diameter of the conveying pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "back_pressure",
+          "description": "Pressure at the start of the pipe above that in the hopper.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "mbar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mbar"
+          },
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "solids_speed_ratio",
+          "description": "Speed of the solids at the end of the diffuser over that of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "assumed, the solids are still being sped up",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{S}"
+        },
+        {
+          "name": "diffuser_efficiency",
+          "description": "Share of the pressure that the diffuser recovers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "η_{D}"
+        },
+        {
+          "name": "nozzle_efficiency",
+          "description": "Efficiency of the nozzle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.95,
+            "reason": "assumed for a smooth nozzle",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_N"
+        },
+        {
+          "name": "blower_efficiency",
+          "description": "Efficiency of the blower.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_B"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "throat_speed",
+          "description": "Air speed in the throat.",
+          "unit": "m/s",
+          "symbol": "v_t",
+          "symbol_latex": "v_{t}"
+        },
+        {
+          "name": "throat_diameter",
+          "description": "Throat diameter.",
+          "unit": "mm",
+          "symbol": "d_t",
+          "symbol_latex": "d_{t}"
+        },
+        {
+          "name": "supply_pressure",
+          "description": "Total pressure in front of the nozzle above that in the hopper.",
+          "unit": "mbar",
+          "symbol": "p_1",
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "pipe_speed",
+          "description": "Air speed in the pipe.",
+          "unit": "m/s",
+          "symbol": "v_2",
+          "symbol_latex": "v_{2}"
+        },
+        {
+          "name": "start_pressure",
+          "description": "Pressure to start the solids.",
+          "unit": "mbar",
+          "symbol": "p_S",
+          "symbol_latex": "p_{S}"
+        },
+        {
+          "name": "loading",
+          "description": "Solids over air by mass.",
+          "unit": "1",
+          "symbol": "μ_S",
+          "symbol_latex": "\\mu_{S}"
+        },
+        {
+          "name": "pressure_share",
+          "description": "Back pressure over supply pressure.",
+          "unit": "1",
+          "symbol": "k_p",
+          "symbol_latex": "k_p"
+        },
+        {
+          "name": "blower_power",
+          "description": "Power of the blower.",
+          "unit": "kW",
+          "symbol": "P_B",
+          "symbol_latex": "P_B"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v_t = √(v_2² + 2·(100·p_2 + p_S)/(ρ_L·η_D))",
+          "latex": "v_t = \\sqrt{v_2^2 + \\frac{2 (100\\, p_2 + p_S)}{\\rho_L\\, \\eta_D}}"
+        },
+        {
+          "text": "p_S = μ_S·ρ_L·v_2·k_S·v_2",
+          "latex": "p_S = \\mu_S\\, \\rho_L\\, k_S\\, v_2^2"
+        },
+        {
+          "text": "d_t = D·√(v_2/v_t), p_1 = ρ_L·v_t²/(200·η_N)",
+          "latex": "d_t = D \\sqrt{\\frac{v_2}{v_t}}, \\quad p_1 = \\frac{\\rho_L v_t^2}{200\\, \\eta_N}"
+        },
+        {
+          "text": "P_B = V_L·p_1/(36000·η_B)",
+          "latex": "P_B = \\frac{V_L\\, p_1}{36000\\, \\eta_B}"
+        }
+      ],
+      "assumptions": [
+        "The pressure in the throat is the pressure in the hopper, so that no air blows back and none is drawn in.",
+        "Air of constant density. The solids enter without speed of their own."
+      ],
+      "limitations": [
+        "The diffuser recovers less as the solids loading rises. Use a value from tests of the feeder.",
+        "If the line blocks, the air escapes through the hopper. Real feeders need a reserve of pressure."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Air jet that draws in solids",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Bernoulli to the throat at the pressure of the hopper; the diffuser recovers a share, less the start of the solids."
+        }
+      ],
+      "related": [
+        "mechanical/Z-8001",
+        "mechanical/Z-8004",
+        "mechanical/Z-7105",
+        "mechanical/Q-8404"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Z-8303.yaml"
+      },
+      "name_zh": "气力输送文丘里加料器：喉口直径与供气压力",
+      "keywords": [
+        "venturi feeder",
+        "eductor",
+        "injector feeder",
+        "jet feeder",
+        "back pressure",
+        "throat",
+        "文丘里加料器",
+        "喷射加料",
+        "引射器",
+        "喉口",
+        "背压",
+        "气力输送",
+        "air pressure venturi eductor feed plastic pellets blow line",
+        "文丘里 喷射加料 塑料粒子 吹进管道 风压"
+      ],
+      "group": "pneumatic-conveying",
+      "slug": "z-8303-venturi-feeder-throat-pressure",
+      "guidance": "Venturi feeders have no moving parts but waste air pressure: they suit short lines with a small back pressure and a low loading. Above some tens of mbar a rotary valve uses much less power.",
+      "updated": "2026-12-26T04:42:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-8303-V1"
+    },
+    {
+      "id": "mechanical/Z-8309",
+      "name": "Emptying a pneumatic conveying line: purge time and air",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Material that hangs in a conveying pipe when the feed stops, the time and the air to blow it empty before a diverter valve turns, and the running time that is lost with several changes per hour.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Length of the pipe to be emptied.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "pipe_diameter",
+          "description": "Inner diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "first_speed",
+          "description": "Air speed at the feeder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_1",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_1"
+        },
+        {
+          "name": "first_pressure",
+          "description": "Absolute pressure at the feeder while conveying.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "last_pressure",
+          "description": "Absolute pressure at the end of the pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_2",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "default": {
+            "value": 1.013,
+            "reason": "ends in the open air",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "solids_speed_ratio",
+          "description": "Speed of the solids over that of the air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{S}"
+        },
+        {
+          "name": "solids_flow",
+          "description": "Mass flow of the solids while conveying.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_S",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "M_{S}"
+        },
+        {
+          "name": "time_factor",
+          "description": "Purge time over the time that a grain needs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "assumed reserve for slow grains",
+            "unit": "1"
+          },
+          "symbol_latex": "k_t"
+        },
+        {
+          "name": "valve_time",
+          "description": "Time to turn the valve and refill the line.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_v",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "s"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "left out",
+            "unit": "s"
+          },
+          "symbol_latex": "t_{v}"
+        },
+        {
+          "name": "changes",
+          "description": "Changes per hour.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_h",
+          "unit": "1/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/h"
+          },
+          "symbol_latex": "n_h"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mean_air_speed",
+          "description": "Speed that gives the travel time through the pipe.",
+          "unit": "m/s",
+          "symbol": "v_m",
+          "symbol_latex": "v_m"
+        },
+        {
+          "name": "travel_time",
+          "description": "Time of a grain through the pipe.",
+          "unit": "s",
+          "symbol": "t_g",
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "held_mass",
+          "description": "Material that hangs in the pipe.",
+          "unit": "kg",
+          "symbol": "m_h",
+          "symbol_latex": "m_h"
+        },
+        {
+          "name": "purge_time",
+          "description": "Time to blow the pipe empty.",
+          "unit": "s",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "purge_air",
+          "description": "Free air for one purge, at 1.013 bar.",
+          "unit": "m**3",
+          "symbol": "V_p",
+          "symbol_latex": "V_p"
+        },
+        {
+          "name": "lost_time",
+          "description": "Running time lost per hour.",
+          "unit": "min/h",
+          "symbol": "t_h",
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "mean_flow",
+          "description": "Flow over the whole hour.",
+          "unit": "kg/h",
+          "symbol": "M_m",
+          "symbol_latex": "M_m"
+        },
+        {
+          "name": "hourly_air",
+          "description": "Free air for all purges per hour.",
+          "unit": "m**3/h",
+          "symbol": "V_h",
+          "symbol_latex": "V_{h}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v(x) = v_1·p_1/p(x), p(x)² = p_1² − (p_1² − p_2²)·x/L",
+          "latex": "v(x) = \\frac{v_1 p_1}{p(x)}, \\quad p(x)^2 = p_1^2 - (p_1^2 - p_2^2) \\frac{x}{L}"
+        },
+        {
+          "text": "t_g = 2·L·(p_1² + p_1·p_2 + p_2²)/(3·k_S·v_1·p_1·(p_1 + p_2))",
+          "latex": "t_g = \\frac{2\\, L (p_1^2 + p_1 p_2 + p_2^2)}{3\\, k_S\\, v_1 p_1 (p_1 + p_2)}"
+        },
+        {
+          "text": "m_h = M_S·t_g/3600, t_p = k_t·t_g, v_m = L/(k_S·t_g)",
+          "latex": "m_h = \\frac{M_S\\, t_g}{3600}, \\quad t_p = k_t t_g, \\quad v_m = \\frac{L}{k_S t_g}"
+        },
+        {
+          "text": "V_p = t_p·v_1·p_1/1.013·π·D²/(4·10⁶)",
+          "latex": "V_p = \\frac{t_p\\, v_1 p_1}{1.013} \\cdot \\frac{\\pi D^2}{4 \\cdot 10^6}"
+        },
+        {
+          "text": "M_m = M_S·(1 − n_h·(t_p + t_v)/3600)",
+          "latex": "M_m = M_S \\left( 1 - \\frac{n_h (t_p + t_v)}{3600} \\right)"
+        }
+      ],
+      "assumptions": [
+        "The air flow at the feeder stays the same during the purge, and the pressure falls as in steady flow of a gas.",
+        "The solids move at a fixed share of the air speed."
+      ],
+      "limitations": [
+        "When the pipe empties, the pressure falls and the blower gives more air at the end: the true time is a little different.",
+        "Material that lies on the bottom of the pipe or sticks in bends needs a higher air speed, not only more time."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Pipe that is blown empty",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "What hangs in the pipe leaves at the speed of the solids after the feed stops."
+        }
+      ],
+      "related": [
+        "mechanical/Z-8001",
+        "mechanical/Z-8004",
+        "mechanical/Z-8206",
+        "mechanical/Z-8303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Z-8309.yaml"
+      },
+      "name_zh": "气力输送管道清吹：时间、耗气量与换向次数",
+      "keywords": [
+        "purge",
+        "line clearing",
+        "diverter valve",
+        "air consumption",
+        "batch change",
+        "清管",
+        "吹扫",
+        "换向阀",
+        "清吹时间",
+        "耗气量",
+        "换料",
+        "blow out conveying pipe before switching diverter another silo",
+        "换 另一个 料仓 输送管道 吹扫 多久"
+      ],
+      "group": "pneumatic-conveying",
+      "slug": "z-8309-conveying-line-purge-time",
+      "guidance": "Always blow the pipe empty before a diverter valve turns: material in the valve jams it, and a full line may not start again. Place the diverter near the feeder and use separate lines if changes are frequent.",
+      "updated": "2026-12-26T04:42:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-8309-V1"
+    },
+    {
       "id": "mechanical/Z-9001",
       "name": "Volume, mass and size of a conical stockpile",
       "version": "1.0.0",
@@ -1569905,6 +1573941,384 @@
         }
       ],
       "featured_case": "Z-9101-V1"
+    },
+    {
+      "id": "mechanical/Z-9102",
+      "name": "Stand of a belt conveyor: posts under load and side wind",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Load of both posts of a conveyor stand from the vertical load and side wind, lifting of the windward post, the bending of unbraced posts with the effect of sway, stress, buckling load and the force in a brace.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vertical_load",
+          "description": "Vertical load on the stand from both stringers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "stand_mass",
+          "description": "Mass of the stand with cables.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_S",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "left out",
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{S}"
+        },
+        {
+          "name": "wind_force",
+          "description": "Wind force on belt, load and stringers for one stand.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "wind_height",
+          "description": "Height of the wind force above the feet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_W",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{W}"
+        },
+        {
+          "name": "post_height",
+          "description": "Height of the posts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "post_distance",
+          "description": "Distance of the feet across the belt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "frame",
+          "description": "Braced with a diagonal, or posts fixed at the feet that sway.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "braced",
+            "swaying"
+          ]
+        },
+        {
+          "name": "area",
+          "description": "Section area of one post.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "cm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "moment_of_inertia",
+          "description": "Second moment of area of one post for bending across the belt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Section modulus of one post.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_y",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "W_y"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "safety",
+          "description": "Safety against yielding and buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "usual for main and wind loads together",
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "default": {
+            "value": 206.0,
+            "reason": "steel",
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "post_load",
+          "description": "Load of the leeward post.",
+          "unit": "kN",
+          "symbol": "N_1",
+          "symbol_latex": "N_1"
+        },
+        {
+          "name": "least_post_load",
+          "description": "Load of the windward post, negative if it pulls on its anchors.",
+          "unit": "kN",
+          "symbol": "N_2",
+          "symbol_latex": "N_2"
+        },
+        {
+          "name": "buckling_length",
+          "description": "Buckling length.",
+          "unit": "m",
+          "symbol": "L_k",
+          "symbol_latex": "L_k"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "euler_load",
+          "description": "Elastic buckling load of one post.",
+          "unit": "kN",
+          "symbol": "N_E",
+          "symbol_latex": "N_E"
+        },
+        {
+          "name": "sway_factor",
+          "description": "Growth of the bending by the vertical load.",
+          "unit": "1",
+          "symbol": "k_s",
+          "symbol_latex": "k_{s}"
+        },
+        {
+          "name": "post_moment",
+          "description": "Bending moment at the foot of a post.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "stress",
+          "description": "Largest stress.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "buckling_safety",
+          "description": "Elastic buckling load over the load of the post.",
+          "unit": "1",
+          "symbol": "S_k",
+          "symbol_latex": "S_k"
+        },
+        {
+          "name": "brace_force",
+          "description": "Force in the diagonal.",
+          "unit": "kN",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "utilization",
+          "description": "Stress over yield strength divided by the safety.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "N_1,2 = (V + g·m_S/1000)/2 ± W·h_W/b",
+          "latex": "N_{1,2} = \\frac{V + g\\, m_S / 1000}{2} \\pm \\frac{W h_W}{b}"
+        },
+        {
+          "text": "L_k = h if braced, 2·h if swaying; N_E = 10·π²·E·I/(1000·L_k²)",
+          "latex": "L_k = h\\ \\text{or}\\ 2 h, \\quad N_E = \\frac{\\pi^2 E I}{100\\, L_k^2}"
+        },
+        {
+          "text": "M = W·h_W/2·k_s, k_s = 1/(1 − (N_1 + N_2)/(2·N_E))",
+          "latex": "M = \\frac{W h_W}{2}\\, k_s, \\quad k_s = \\frac{1}{1 - \\dfrac{N_1 + N_2}{2 N_E}}"
+        },
+        {
+          "text": "σ = 10·N_1/A + 1000·M/W_y, D = W·√(b² + h²)/b",
+          "latex": "\\sigma = \\frac{10\\, N_1}{A} + \\frac{1000\\, M}{W_y}, \\quad D = \\frac{W \\sqrt{b^2 + h^2}}{b}"
+        }
+      ],
+      "assumptions": [
+        "Both stringers carry the same share. The posts stand upright.",
+        "Braced posts are hinged at both ends. Swaying posts are fixed at their feet and free to turn at the top."
+      ],
+      "limitations": [
+        "This is an elastic check. The proof of the posts as columns with their real shape follows a steel code.",
+        "Belt pull at curves and forces along the belt are not covered: see mechanical/Z-9104."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Pair of posts below a conveyor",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Wind above the feet loads one post and lifts the other; sway adds bending if unbraced."
+        },
+        {
+          "title": "IS 11592:2000, Selection and design of belt conveyors: Code of practice (first revision)",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2000,
+          "section": "Clauses 8.14.2 to 8.14.5",
+          "url": "https://law.resource.org/pub/in/bis/S08/is.11592.2000.pdf",
+          "note": "Read for the load factor of 1.1 on belt and material (1.5 on trippers), incrustation of 10 % of the material, spillage of 1 kPa, the walkway load of 2500 Pa, 80 % of it on trestles, and the limits of deflection. The method follows ISO 5048:1989, which was not read itself. Whether the Indian code has been revised since was not found out."
+        }
+      ],
+      "related": [
+        "mechanical/Z-9101",
+        "mechanical/Z-9103",
+        "mechanical/Z-9104",
+        "mechanical/Z-9106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Z-9102.yaml"
+      },
+      "name_zh": "带式输送机中间支腿的强度与稳定",
+      "keywords": [
+        "conveyor stand",
+        "support leg",
+        "trestle",
+        "post buckling",
+        "side wind",
+        "brace",
+        "支腿",
+        "中间架支腿",
+        "支架稳定",
+        "侧风",
+        "斜撑",
+        "压杆",
+        "legs under belt conveyor strong enough wind side",
+        "皮带机 支腿 侧风 够不够强"
+      ],
+      "group": "conveyor-structures",
+      "slug": "z-9102-conveyor-stand-post-strength",
+      "guidance": "The Indian code asks to count belt, load, idlers, stringers, decks, the stand itself and its cables. High stands should be braced: a swaying post has only a quarter of the buckling load.",
+      "updated": "2026-12-26T04:42:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Z-9102-V1"
     },
     {
       "id": "mechanical/Z-9103",

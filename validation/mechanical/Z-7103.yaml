@@ -1,0 +1,147 @@
+calculation: mechanical/Z-7103
+cases:
+- id: Z-7103-V1
+  title: Clay at 5 turns per minute
+  kind: cross_check
+  source: The ring outside the plough is integrated in cylinder shells.
+  inputs:
+    sleeve_diameter: 600 mm
+    gap: 150 mm
+    repose_angle: 38 deg
+    plough_radius: 380 mm
+    speed: 5 rpm
+    bulk_density: 1300 kg/m**3
+    table_diameter: 1250 mm
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 5.01040112
+        unit: t/h
+        rel_tol: 1.0e-06
+      plough_position:
+        value: 380.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cone_radius:
+        value: 491.991245
+        unit: mm
+        rel_tol: 1.0e-06
+      volume_per_turn:
+        value: 12.8471824
+        unit: L
+        rel_tol: 1.0e-06
+      greatest_flow:
+        value: 12.8435495
+        unit: t/h
+        rel_tol: 1.0e-06
+      cutting_depth:
+        value: 111.991245
+        unit: mm
+        rel_tol: 1.0e-06
+      greatest_speed:
+        value: 26.9639199
+        unit: rpm
+        rel_tol: 1.0e-06
+      table_margin:
+        value: 133.008755
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-7103-V2
+  title: Plough position for 5 t/h
+  kind: cross_check
+  source: The position is searched with the integral.
+  inputs:
+    sleeve_diameter: 600 mm
+    gap: 150 mm
+    repose_angle: 38 deg
+    speed: 5 rpm
+    bulk_density: 1300 kg/m**3
+    table_diameter: 1250 mm
+    wanted_flow: 5 t/h
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 5.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      plough_position:
+        value: 380.127712
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-7103-B1
+  title: Plough at the sleeve
+  kind: boundary
+  source: The greatest flow.
+  inputs:
+    sleeve_diameter: 600 mm
+    gap: 150 mm
+    repose_angle: 38 deg
+    plough_radius: 300 mm
+    speed: 5 rpm
+    bulk_density: 1300 kg/m**3
+    table_diameter: 1250 mm
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 12.8435495
+        unit: t/h
+        rel_tol: 1.0e-06
+      greatest_flow:
+        value: 12.8435495
+        unit: t/h
+        rel_tol: 1.0e-06
+- id: Z-7103-B2
+  title: Table too fast and too small
+  kind: boundary
+  source: 40 turns per minute throw the material off.
+  inputs:
+    sleeve_diameter: 600 mm
+    gap: 150 mm
+    repose_angle: 38 deg
+    plough_radius: 380 mm
+    speed: 40 rpm
+    bulk_density: 1300 kg/m**3
+    table_diameter: 900 mm
+  expect:
+    warnings:
+    - flies_off
+    - speed_unusual
+    - table_too_small
+    results:
+      mass_flow:
+        value: 40.0832089
+        unit: t/h
+        rel_tol: 1.0e-06
+      table_margin:
+        value: -41.9912448
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-7103-R1
+  title: Flow out of reach
+  kind: reject
+  source: 500 t/h are far more than the cone gives.
+  inputs:
+    sleeve_diameter: 600 mm
+    gap: 150 mm
+    repose_angle: 38 deg
+    speed: 5 rpm
+    bulk_density: 1300 kg/m**3
+    table_diameter: 1250 mm
+    wanted_flow: 500 t/h
+  expect_error: out_of_scope
+- id: Z-7103-R2
+  title: Plough outside the cone
+  kind: reject
+  source: It touches no material.
+  inputs:
+    sleeve_diameter: 600 mm
+    gap: 150 mm
+    repose_angle: 38 deg
+    plough_radius: 900 mm
+    speed: 5 rpm
+    bulk_density: 1300 kg/m**3
+    table_diameter: 1250 mm
+  expect_error: out_of_scope

@@ -922,3 +922,109 @@ SHAKEN_BEAM = _own(
     "Beam whose supports vibrate", "Exact solution of the beam equation with moving, hinged supports and an even mass."
 )
 WEIGH_FEEDER = _own("Load per length times speed", "Flow of a belt feeder with a measured load per length.")
+
+
+# --- curved chutes, pallet rollers, overhead chains, scraper chains, big elevators, spiral lifts, venturi feeders ---
+
+
+CURVED_CHUTE = Source(
+    title="A. W. Roberts and O. J. Scott, Flow of bulk solids through transfer chutes of variable geometry and profile",
+    publisher="Bulk Solids Handling, volume 1, no. 4, pages 715 to 727",
+    license_status="method_cited",
+    year=1981,
+    section="Equations 14, 15, 25 and 37",
+    url="https://www.bulk-online.com/sites/default/files/public/2023-10/BSH_1981_04_022.pdf",
+    note="Read for the motion of a stream in a curved chute and its equivalent friction factor.",
+)
+ROLLER_LOOPS = _own(
+    "Chain loops from roller to roller", "Every loop passes on the torque of all rollers behind it, and loses a share."
+)
+OVERHEAD_CHAIN = _own(
+    "Chain of an overhead conveyor",
+    "Friction and lift are added from section to section; every bend multiplies the pull.",
+)
+HUNG_SECTION = (
+    Param("length", "Length of the section along the track.", unit="m", symbol="L_j", hard_min=0.0),
+    Param("rise", "Height gained over the section, negative downwards.", unit="m", symbol="H_j"),
+    Param("load_share", "Share of the carriers that are loaded.", symbol="k_j", hard_min=0.0, hard_max=1.0),
+    Param("bend_factor", "Pull behind over pull before the bend at its end; 1 for none.", symbol="c_j", hard_min=1.0),
+)
+MOVING_TRAIN = _own(
+    "Equal loads in a row on a beam",
+    "The largest moment is below a load that lies as far from midspan as the resultant.",
+)
+FLIGHT_WEDGE = _own(
+    "Material in front of a flight",
+    "Its surface falls uphill by the slope less the angle at which the material stands.",
+)
+SCRAPER_CHAIN = Source(
+    title="Characteristic lines and chain load of chain scraper conveyors (NASA TM-75764, translated from German)",
+    publisher="NASA Technical Reports Server",
+    license_status="method_cited",
+    section="Friction coefficients, equation 3",
+    url="https://ntrs.nasa.gov/api/citations/19800018164/downloads/19800018164.pdf",
+    note="Read for the mixed friction factor of chain and load on the trough and the usual value of 0.35.",
+)
+SCRAPER_BALANCE = _own(
+    "Chain that drags material", "Friction, lift and digging of both runs, with a loss at the tail wheel."
+)
+SUPER_ELEVATOR = Source(
+    title="IS 12941:1990, Code of practice for selection and use of super capacity bucket elevator",
+    publisher="Bureau of Indian Standards",
+    license_status="method_cited",
+    year=1990,
+    section="Clauses 5.2 and 6.3, tables 2 and 3",
+    url=f"{BIS}is.12941.1990.pdf",
+    note="Read for capacity, chain pull and bucket sizes. Whether the code has been revised since was not found out.",
+)
+SUPER_BUCKETS = {  # litres when full, mass kg, spacing m, boot wheel m, largest lump of an even size mm
+    "405x325": (42.0, 28.0, 0.4572, 0.88324, 90.0),
+    "510x325": (53.0, 32.0, 0.4572, 0.88324, 90.0),
+    "610x325": (62.0, 36.0, 0.4572, 0.88324, 90.0),
+    "760x325": (79.0, 45.0, 0.4572, 0.88324, 90.0),
+    "915x325": (93.0, 52.0, 0.4572, 0.88324, 90.0),
+    "610x455": (116.0, 58.0, 0.6096, 0.98636, 115.0),
+    "760x455": (147.0, 80.0, 0.6096, 0.98636, 115.0),
+    "915x455": (175.0, 90.0, 0.6096, 0.98636, 115.0),
+    "1065x455": (202.0, 98.0, 0.6096, 0.98636, 115.0),
+    "1220x455": (232.0, 108.0, 0.6096, 0.98636, 115.0),
+}
+SWING_BUCKET = _own(
+    "Buckets hung on pins between two chains", "A bucket sets itself along the sum of gravity and its own acceleration."
+)
+POINT_MASS = Source(
+    title="E. M. Sloot and N. P. Kruyt, Transport of granular materials by inclined vibratory conveyors",
+    publisher="Powder Technology 87, pages 203 to 210",
+    license_status="method_cited",
+    year=1996,
+    section="Equations 5 to 18",
+    url="https://ris.utwente.nl/ws/files/6505252/Sloot96theoretical.pdf",
+    note="Read for the rest, slide and flight phases of a point mass on a sloping trough.",
+)
+SPIRAL_TRACK = _own(
+    "Slope of a spiral track", "Rise per turn over the length of one turn at the radius of the material."
+)
+TABLE_CONE = _own(
+    "Cone of material on a turning table",
+    "The plough takes the ring of the cone that lies outside its tip, once per turn.",
+)
+TABLE_CODE = Source(
+    title="IS 12108:1987, Specification for rotary table feeders",
+    publisher="Bureau of Indian Standards",
+    license_status="method_cited",
+    year=1987,
+    section="Clause on speed",
+    url=f"{BIS}is.12108.1987.pdf",
+    note="Read for the usual table speed of 3 to 8 turns per minute.",
+)
+VENTURI = _own(
+    "Air jet that draws in solids",
+    "Bernoulli to the throat at the pressure of the hopper; the diffuser recovers a share, less the start of the solids.",
+)
+PURGE = _own(
+    "Pipe that is blown empty", "What hangs in the pipe leaves at the speed of the solids after the feed stops."
+)
+STAND = _own(
+    "Pair of posts below a conveyor",
+    "Wind above the feet loads one post and lifts the other; sway adds bending if unbraced.",
+)

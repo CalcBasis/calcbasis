@@ -52,6 +52,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'roller-pitch' | 'bend-guard' | 'taper-roller' | 'load-incline' | 'gap-pull' | 'roller-section'
   | 'pile-section' | 'windrow' | 'chute-flow' | 'shaker-trough' | 'rotary-feeder' | 'belt-feeder'
   | 'conveying-line' | 'stepped-pipe' | 'blow-tank' | 'hopper-feeder'
+  | 'curved-chute-stream' | 'pallet-chain-loops' | 'overhead-chain-route' | 'track-moving-loads' | 'flight-wedge' | 'scraper-chain-runs' | 'super-elevator-buckets' | 'swing-buckets' | 'spiral-lift-hops' | 'table-feeder-cone' | 'venturi-feeder-jet' | 'conveyor-stand-wind'
   | 'spiral-chute-load' | 'knife-edge-belt' | 'carrier-spacing' | 'screw-coupling' | 'feeder-screw-pitch' | 'pan-impact' | 'elevator-throw' | 'crank-trough' | 'magnet-feeder-gap' | 'shaken-trough-beam'
   | 'pulley-shaft-hubs' | 'winch-take-up' | 'tramp-metal-detector' | 'weigh-span-alignment' | 'belt-run-back' | 'stopping-pair' | 'coasting-with-flywheel'
   | 'slider-bed-belt' | 'fitted-belt-loop' | 'drum-shaft-load' | 'belt-sag-rollers' | 'belt-layers' | 'vertical-screw' | 'chevron-pile' | 'bucket-wheel' | 'yard-machine-tipping'
@@ -14912,5 +14913,65 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'shaken-trough-beam', title: 'Trough between two vibrating supports',
     labels: { L: 'L', a: 'a', am: 'a_m', q: 'q' },
     caption: 'The middle moves farther than the supports, more so the closer the speed is to the bending frequency.',
+  },
+  'mechanical/Z-4405': {
+    figure: 'curved-chute-stream', title: 'Stream in a curved chute',
+    labels: { R: 'R', v0: 'v_0', ve: 'v_e', H0: 'H_0', He: 'H_e' },
+    caption: 'Angles count from the vertical. The stream should leave with a small vertical speed.',
+  },
+  'mechanical/Z-5312': {
+    figure: 'pallet-chain-loops', title: 'Rollers with chain loops from roller to roller',
+    labels: { m: 'm', l: 'l', t: 't', D: 'D', v: 'v', FK: 'F_K' },
+    caption: 'The first loop carries the torque of all rollers behind it.',
+  },
+  'mechanical/Z-5503': {
+    figure: 'overhead-chain-route', title: 'Track of an overhead conveyor',
+    labels: { v: 'v', Tn: 'T_n', T0: 'T_0', L: 'L_j', H: 'H_j' },
+    caption: 'The route is entered section by section, from behind the drive back to it.',
+  },
+  'mechanical/Z-5504': {
+    figure: 'track-moving-loads', title: 'Track beam with a row of loads',
+    labels: { L: 'L', p: 'p', P: 'P', g0: 'g_0', y: 'y', Rh: 'R' },
+    caption: 'The dashed line is the bent beam, drawn much too deep.',
+  },
+  'mechanical/Z-6303': {
+    figure: 'flight-wedge', title: 'Material in front of the flights',
+    labels: { t: 't', h: 'h', de: 'δ', v: 'v' },
+    caption: 'The surface lies flatter than the trough, so each space is only partly filled.',
+  },
+  'mechanical/Z-6304': {
+    figure: 'scraper-chain-runs', title: 'Scraper chain with its two runs',
+    labels: { v: 'v', FG: 'F_G', T0: 'T_0', L: 'L', qM: 'q_M' },
+    caption: 'The loaded run goes to the drive. The digging force counts only for reclaimers.',
+  },
+  'mechanical/Z-6513': {
+    figure: 'super-elevator-buckets', title: 'Elevator with large buckets between two chains',
+    labels: { H: 'H', S: 'S', V: 'V', Db: 'D_b', Pt: 'P_t', Wb: 'W_b' },
+    caption: 'The buckets hang close together, so that each one pours over the back of the one before.',
+  },
+  'mechanical/Z-6515': {
+    figure: 'swing-buckets', title: 'Buckets that hang from pins',
+    labels: { R: 'R', t: 't', H: 'H', v: 'v', be: 'β_b' },
+    caption: 'In a bend a bucket leans; the lean is drawn too large.',
+  },
+  'mechanical/Z-7012': {
+    figure: 'spiral-lift-hops', title: 'Grain on a climbing, vibrating track',
+    labels: { al: 'α_T', be: 'β', r: 'r', v: 'v_m' },
+    caption: 'A spiral track unrolls into such a slope.',
+  },
+  'mechanical/Z-7103': {
+    figure: 'table-feeder-cone', title: 'Rotary table feeder with its plough',
+    labels: { Ds: 'D_s', h: 'h', be: 'β', r: 'r', R1: 'R_1', DT: 'D_T', n: 'n' },
+    caption: 'The plough takes the part of the cone that lies outside its tip.',
+  },
+  'mechanical/Z-8303': {
+    figure: 'venturi-feeder-jet', title: 'Venturi feeder below a hopper',
+    labels: { p1: 'p_1', dt: 'd_t', vt: 'v_t', MS: 'M_S', D: 'D', v2: 'v_2', p2: 'p_2' },
+    caption: 'In the throat the pressure is as low as in the hopper; the diffuser raises it again.',
+  },
+  'mechanical/Z-9102': {
+    figure: 'conveyor-stand-wind', title: 'Stand below a belt conveyor in side wind',
+    labels: { W: 'W', V: 'V', hW: 'h_W', h: 'h', b: 'b', N1: 'N_1', N2: 'N_2', Db: 'D' },
+    caption: 'With the diagonal the posts are only pressed. Without it they bend at their feet.',
   },
 };
