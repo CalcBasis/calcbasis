@@ -1,0 +1,22 @@
+---
+/** Simple beam with its deflection and precamber. Slots: L, w0 (camber), w1, w2, w3, d (total). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A beam on two supports. A dashed line above shows the precamber; lines below show how the beam sinks under the loads.">
+  <Defs />
+  <path d="M50 30 H390" fill="none" stroke="#b93a0a" stroke-width="1.5" /><line x1="50" y1="30" x2="50" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="92.5" y1="30" x2="92.5" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="135" y1="30" x2="135" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="177.5" y1="30" x2="177.5" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="220" y1="30" x2="220" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="262.5" y1="30" x2="262.5" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="305" y1="30" x2="305" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="347.5" y1="30" x2="347.5" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="390" y1="30" x2="390" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <path d="M50 100 H390" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 4" />
+  {l.w0 && <><path d="M50 100 Q220 64 390 100" fill="none" stroke="#2f6f8f" stroke-width="2" stroke-dasharray="6 4" /><line x1="220" y1="83" x2="220" y2="99" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M50 100 Q220 260 390 100" fill="none" stroke="#14232b" stroke-width="4" />
+  {l.w1 && <><path d="M50 100 Q220 154 390 100" fill="none" stroke="#14232b" stroke-width="1.5" /><path d="M50 100 Q220 208 390 100" fill="none" stroke="#14232b" stroke-width="1.5" /><line x1="262" y1="101" x2="262" y2="125" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="262" y1="126" x2="262" y2="150" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="262" y1="151" x2="262" y2="174" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M50 103 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M390 103 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  {l.d && <><line x1="220" y1="102" x2="220" y2="178" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M50 124 V224 M390 124 V224" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="52" y1="216" x2="388" y2="216" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.w0} x={212} y={96} anchor="end" /><Sym s={l.w1} x={270} y={117} /><Sym s={l.w2} x={270} y={143} /><Sym s={l.w3} x={270} y={168} /><Sym s={l.L} x={220} y={210} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.q} x={400} y={44} /><Sym s={l.d} x={230} y={146} /></g>
+</svg>

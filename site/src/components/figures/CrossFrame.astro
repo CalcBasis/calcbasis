@@ -1,0 +1,22 @@
+---
+/** Truss cross-frame between two girders. Slots: S, h, a (angle), Fd, Fc, V, C, FH, FV. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Two girders joined by a cross-frame with two chords and crossed diagonals.">
+  <Defs />
+  <path d="M65 40 L115 40 L115 48 L93.5 48 L93.5 192 L115 192 L115 200 L65 200 L65 192 L86.5 192 L86.5 48 L65 48 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M325 40 L375 40 L375 48 L353.5 48 L353.5 192 L375 192 L375 200 L325 200 L325 192 L346.5 192 L346.5 48 L325 48 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="94" y1="64" x2="346" y2="64" stroke="#14232b" stroke-width="4" />
+  <line x1="94" y1="176" x2="346" y2="176" stroke="#14232b" stroke-width="4" />
+  <line x1="94" y1="64" x2="346" y2="176" stroke="#2f6f8f" stroke-width="3" />
+  <line x1="94" y1="176" x2="346" y2="64" stroke="#2f6f8f" stroke-width="3" />
+  {l.S && <><path d="M90 206 V236 M350 206 V236" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="92" y1="228" x2="348" y2="228" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><line x1="130" y1="66" x2="130" y2="174" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.a && <><path d="M154 176 A60 60 0 0 0 148.8 151.6" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.FH && <><line x1="90" y1="176" x2="46" y2="176" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="90" y1="176" x2="90" y2="216" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.S} x={220} y={222} anchor="middle" /><Sym s={l.h} x={136} y={118} /><Sym s={l.a} x={160} y={168} /><Sym s={l.Fd} x={270} y={86} anchor="end" /><Sym s={l.Fc} x={220} y={56} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.FH} x={50} y={166} anchor="middle" /><Sym s={l.FV} x={98} y={220} /></g>
+</svg>

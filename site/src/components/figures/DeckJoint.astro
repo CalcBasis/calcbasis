@@ -1,0 +1,19 @@
+---
+/** Bridge expansion joint, in section and with fingers from above. Slots: L, W, Lf, bf, Lo. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 240" role="img" aria-label="Left, a gap between a bridge deck and the abutment. Right, steel fingers from both sides that pass between each other.">
+  <Defs />
+  <rect x="20" y="60" width="90" height="34" fill="#efe6d5" stroke="#14232b" stroke-width="2" />
+  <rect x="140" y="60" width="100" height="34" fill="#efe6d5" stroke="#14232b" stroke-width="2" />
+  <rect x="20" y="94" width="70" height="80" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <path d="M110 54 V28 M140 54 V28" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="111" y1="36" x2="139" y2="36" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M170 94 L210 94 L210 100 L192.5 100 L192.5 148 L210 148 L210 154 L170 154 L170 148 L187.5 148 L187.5 100 L170 100 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="156" y1="190" x2="238" y2="190" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.Lf && <><rect x="270" y="60" width="34" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="400" y="60" width="34" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="304" y="68" width="72" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="304" y="104" width="72" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="304" y="140" width="72" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="328" y="86" width="72" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="328" y="122" width="72" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="328" y="158" width="72" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><path d="M304 56 V32 M376 64 V32 M328 82 V214 M376 158 V214" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="305" y1="40" x2="375" y2="40" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="329" y1="206" x2="375" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.W} x={125} y={28} anchor="middle" /><Sym s={l.L} x={198} y={212} anchor="middle" /><Sym s={l.Lf} x={386} y={44} /><Sym s={l.Lo} x={352} y={228} anchor="middle" /></g>
+</svg>

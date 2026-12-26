@@ -1,0 +1,31 @@
+---
+/** Round chimney with vortices behind it. Slots: b, l, v, y. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 448 280" role="img" aria-label="Left, a tall chimney that swings across the wind. Right, the chimney from above with whirls that leave it on alternate sides.">
+  <Defs />
+  <rect x="90" y="40" width="26" height="200" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M50 240 H160" fill="none" stroke="#14232b" stroke-width="2" /><rect x="50" y="240" width="110" height="8" fill="url(#hatch)" />
+  <path d="M103 240 C104 170 120 90 134 40" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <path d="M103 240 C102 170 86 90 72 40" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <path d="M103 36 V14 M134 36 V14" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="104" y1="22" x2="133" y2="22" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M84 40 H30 M46 240 H30" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="38" y1="42" x2="38" y2="238" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <circle cx="260" cy="130" r="26" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <line x1="186" y1="110" x2="226" y2="110" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="186" y1="130" x2="226" y2="130" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="186" y1="150" x2="226" y2="150" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <path d="M306 104 a14 12 0 1 1 14 12 a8 7 0 1 1 -6 -9" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <path d="M348 150 a14 12 0 1 0 14 12 a8 7 0 1 0 -6 -9" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <path d="M390 104 a14 12 0 1 1 14 12 a8 7 0 1 1 -6 -9" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <line x1="260" y1="96" x2="260" y2="62" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="260" y1="164" x2="260" y2="198" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M234 134 V228 M286 134 V228" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="236" y1="220" x2="284" y2="220" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.y} x={142} y={28} /><Sym s={l.l} x={30} y={146} anchor="end" /><Sym s={l.v} x={206} y={98} anchor="middle" /><Sym s={l.b} x={260} y={244} anchor="middle" /></g>
+  <g class="note"><text x="103" y="270" text-anchor="middle">side</text><text x="330" y="270" text-anchor="middle">from above</text></g>
+</svg>

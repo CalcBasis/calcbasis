@@ -1,0 +1,27 @@
+---
+/** Stair with stringer, risers and treads. Slots: r, g, theta, L, hc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Side view of a steel stair on a sloping stringer. One rise and one tread are marked, and the angle at the foot.">
+  <Defs />
+  <path d="M58 222 L80 222 L286 72 H262 V60 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <path d="M70 206 v-24 h32 v-24 h32 v-24 h32 v-24 h32 v-24 h32 v-24 h32" fill="none" stroke="#14232b" stroke-width="2.5" />
+  <path d="M30 222 H110" fill="none" stroke="#14232b" stroke-width="2" /><rect x="30" y="222" width="80" height="8" fill="url(#hatch)" />
+  <rect x="262" y="62" width="130" height="10" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <line x1="330" y1="72" x2="330" y2="216" stroke="#14232b" stroke-width="4" />
+  <path d="M300 216 H360" fill="none" stroke="#14232b" stroke-width="2" /><rect x="300" y="216" width="60" height="8" fill="url(#hatch)" />
+  <path d="M170 134 H214 M138 158 H214" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="206" y1="135" x2="206" y2="157" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M134 154 V96 M166 130 V96" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="135" y1="104" x2="165" y2="104" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M144 222 A64 64 0 0 0 131.2 183.7" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M80 222 H160" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M70 230 V256 M268 76 V256" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="72" y1="248" x2="266" y2="248" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <rect x="228" y="14" width="164" height="8" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <line x1="262" y1="24" x2="262" y2="60" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.r} x={214} y={152} /><Sym s={l.g} x={150} y={96} anchor="middle" /><Sym s={l.theta} x={152} y={204} /><Sym s={l.L} x={180} y={242} anchor="middle" /><Sym s={l.hc} x={268} y={46} /></g>
+</svg>

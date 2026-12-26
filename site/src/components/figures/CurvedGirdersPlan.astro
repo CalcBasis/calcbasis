@@ -1,0 +1,29 @@
+---
+/** Curved girders from above with the V-loads. Slots: R, L, S, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Two curved girders from above, joined by cross-frames. The outer girder is pushed down and the inner one is lifted.">
+  <Defs />
+  <path d="M40 190 A230 230 0 0 1 400 190" fill="none" stroke="#14232b" stroke-width="5" />
+  <path d="M78 212 A182 182 0 0 1 362 212" fill="none" stroke="#14232b" stroke-width="5" />
+  <line x1="99.7" y1="141.1" x2="124.1" y2="174.5" stroke="#14232b" stroke-width="2" />
+  <line x1="157.4" y1="115.4" x2="170.1" y2="154" stroke="#14232b" stroke-width="2" />
+  <line x1="220" y1="106.6" x2="220" y2="147" stroke="#14232b" stroke-width="2" />
+  <line x1="282.6" y1="115.4" x2="269.9" y2="154" stroke="#14232b" stroke-width="2" />
+  <line x1="340.3" y1="141.1" x2="315.9" y2="174.5" stroke="#14232b" stroke-width="2" />
+  <circle cx="157.4" cy="115.4" r="5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="220" cy="106.6" r="5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="282.6" cy="115.4" r="5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="170.1" cy="154" r="5" fill="#ffffff" stroke="#b93a0a" stroke-width="2" />
+  <circle cx="220" cy="147" r="5" fill="#ffffff" stroke="#b93a0a" stroke-width="2" />
+  <circle cx="269.9" cy="154" r="5" fill="#ffffff" stroke="#b93a0a" stroke-width="2" />
+  <line x1="128.9" y1="126.4" x2="145.2" y2="162.9" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="220" y1="250" x2="304" y2="176" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M34 176 A246 246 0 0 1 406 176" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <g class="sym halo"><Sym s={l.S} x={138} y={144} /><Sym s={l.R} x={250} y={238} /><Sym s={l.L} x={66} y={130} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.V} x={238} y={124} /></g>
+  <g class="note"><text x="220" y="24" text-anchor="middle">full dots: down, open dots: up</text></g>
+</svg>

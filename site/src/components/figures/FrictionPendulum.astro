@@ -1,0 +1,24 @@
+---
+/** Slider on a concave dish. Slots: R, D, W, F, ds, s, mu. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="A cut through a dish-shaped bearing. A slider that carries the load has moved to one side and has risen a little.">
+  <Defs />
+  <path d="M60 210 L60 250 H380 V210 L352 210 Q220 252 88 210 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M270 176 H318 L312 222 Q292 230 268 232 Z" fill="#c3ccd0" stroke="#14232b" stroke-width="2" />
+  <rect x="230" y="150" width="140" height="18" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M294 176 V168" fill="none" stroke="#14232b" stroke-width="6" />
+  <line x1="300" y1="90" x2="300" y2="144" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="180" y1="159" x2="224" y2="159" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M220 24 V262" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 4 2 4" />
+  <line x1="220" y1="28" x2="122" y2="218" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <circle cx="220" cy="28" r="3" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <path d="M292 234 V282 M220 262 V282" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="222" y1="274" x2="290" y2="274" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="62" y1="202" x2="86" y2="202" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.R} x={160} y={130} anchor="end" /><Sym s={l.D} x={300} y={280} /><Sym s={l.s} x={74} y={196} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.W} x={310} y={108} /><Sym s={l.F} x={172} y={164} anchor="end" /></g>
+</svg>

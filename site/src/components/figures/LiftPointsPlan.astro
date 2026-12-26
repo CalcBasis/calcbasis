@@ -1,0 +1,26 @@
+---
+/** Lifting points and centre of gravity from above. Slots: xG, yG, W, R. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 282" role="img" aria-label="A lifted piece from above with four lifting points and its centre of gravity, located from two axes.">
+  <Defs />
+  <path d="M70 40 H350 L370 200 H70 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="100" cy="66" r="8" fill="#ffffff" stroke="#14232b" stroke-width="2" /><circle cx="100" cy="66" r="2.5" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="322" cy="66" r="8" fill="#ffffff" stroke="#14232b" stroke-width="2" /><circle cx="322" cy="66" r="2.5" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="336" cy="176" r="8" fill="#ffffff" stroke="#14232b" stroke-width="2" /><circle cx="336" cy="176" r="2.5" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="100" cy="176" r="8" fill="#ffffff" stroke="#14232b" stroke-width="2" /><circle cx="100" cy="176" r="2.5" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="240" cy="130" r="6" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <path d="M40 236 H400 M40 236 V24" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="40" y1="236" x2="404" y2="236" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="40" y1="236" x2="40" y2="20" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M240 136 V236 M234 130 H40" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  <line x1="42" y1="252" x2="238" y2="252" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M240 236 V260" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="54" y1="132" x2="54" y2="234" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.xG} x={140} y={270} anchor="middle" /><Sym s={l.yG} x={60} y={222} /></g>
+  <g class="sym load halo"><Sym s={l.W} x={250} y={126} /><Sym s={l.R} x={334} y={60} /></g>
+  <g class="note"><text x="412" y="240" text-anchor="middle">x</text><text x="40" y="14" text-anchor="middle">y</text></g>
+</svg>
