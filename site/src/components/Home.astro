@@ -3,17 +3,23 @@ import { t, GITHUB_REPO, type Locale } from '../i18n';
 import ScopeIcon from './ScopeIcon.astro';
 import HeroSheet from './HeroSheet.astro';
 import { MCP_LIVE } from '../site.config';
-import { calculations, groups, inGroup, groupUrl, groupsOf, generatedFor, calcUrl, shortId } from '../lib/catalog';
-/** A card names one group, or an id prefix: then it lists every group in the catalog whose calculations carry that prefix, so new groups appear without editing the text. */
-const cardGroups = (item: { group?: string; idPrefix?: string }): string[] =>
-  item.idPrefix ? groupsOf('mechanical').filter((g) => inGroup('mechanical', g).every((c) => c.id.startsWith(`mechanical/${item.idPrefix}`))) : item.group ? [item.group] : [];
-
+import { calculations, groups, errata, groupUrl, generatedFor } from '../lib/catalog';
 interface Props { locale: Locale }
 const s = t(Astro.props.locale);
 const letters = ['A', 'B', 'C', 'D', 'E'];
 const caseCount = calculations.reduce((n, c) => n + (generatedFor(c)?.cases?.length ?? 0), 0);
-const areaCount = s.scope.items.length;
-const growing = s.scope.items.filter((item) => 'inProgress' in item && item.inProgress).length;
+/** Each area lists the catalog's calculations with its id prefix, by group. Areas without calculations are left out. */
+const sections = s.scope.sections.map(({ title, items }) => ({
+  title,
+  items: items.map((item) => {
+    const calcs = calculations.filter((c) => c.id.startsWith(`mechanical/${item.idPrefix}`));
+    const byGroup = [...new Set(calcs.map((c) => c.group))].map((g) => ({ href: groupUrl('mechanical', g), name: groups[g].name, n: calcs.filter((c) => c.group === g).length }));
+    return { ...item, growing: 'inProgress' in item && item.inProgress, n: calcs.length, groups: byGroup };
+  }).filter((item) => item.n > 0),
+}));
+const areaCount = sections.reduce((n, x) => n + x.items.length, 0);
+const confirmed = errata.filter((e) => e.id.startsWith('E-'));
+const reported = confirmed.filter((e) => /^AI agent/.test(e.reported_by)).length;
 ---
 <section class="hero">
   <div class="hero-copy">
@@ -25,9 +31,9 @@ const growing = s.scope.items.filter((item) => 'inProgress' in item && item.inPr
       <a class="btn" href="#checks">{s.hero.secondary}</a>
     </div>
     <ul class="stats hero-stats">
-      <li><b>{calculations.length}</b><span>calculations</span></li>
+      <li><b>{calculations.length.toLocaleString('en-US')}</b><span>calculations</span></li>
       <li><b>{caseCount.toLocaleString('en-US')}</b><span>verification cases in CI</span></li>
-      <li><b>{areaCount}</b><span>{growing > 0 ? `areas, ${growing} in progress` : 'areas'}</span></li>
+      <li><b>{areaCount}</b><span>engineering areas</span></li>
     </ul>
     <div class="hero-call">
       <span class="label">What an agent sends over MCP</span>
@@ -59,46 +65,61 @@ const growing = s.scope.items.filter((item) => 'inProgress' in item && item.inPr
 
 <section class="section" id="scope">
   <div class="section-head"><span class="num">02</span><h2>{s.scope.title}</h2></div>
-  <ul class="areas">
-    {s.scope.items.map((item) => {
-      const gs = cardGroups(item);
-      const calcs = gs.flatMap((g) => inGroup('mechanical', g));
-      const many = gs.length > 1;
-      const inProgress = 'inProgress' in item && item.inProgress;
-      const planned = 'planned' in item ? item.planned : [];
-      const links = many
-        ? gs.map((g) => ({ href: groupUrl('mechanical', g), text: groups[g].name, n: inGroup('mechanical', g).length }))
-        : calcs.filter((c) => calcUrl(c)).slice(0, 6).map((c) => ({ href: calcUrl(c)!, text: c.name, id: shortId(c) }));
-      return (
-        <li>
-          <div class="area-head">
-            <div class="area-top"><ScopeIcon name={item.icon} />{inProgress && <span class="area-tag">{s.scope.inProgress}</span>}</div>
-            <h3>{item.title}</h3><p>{item.text}</p>
-          </div>
-          <div class="area-links">
-            <span class="label">{gs.length === 0 ? 'Being built' : many ? `${gs.length} groups` : 'Some of the calculations'}</span>
-            <ul>
-              {links.map((l) => <li><a href={l.href}>{'id' in l && <span class="mono small ink">{l.id}</span>} {l.text}</a>{'n' in l && <span class="small"> {l.n}</span>}</li>)}
-              {gs.length === 0 && planned.map((p) => <li class="planned">{p}</li>)}
-            </ul>
-          </div>
-          {gs.length > 0 && <p class="card-link"><a href={many ? `/calculations/mechanical/` : groupUrl('mechanical', gs[0])}>{inProgress ? s.scope.soFar(calcs.length) : s.scope.total(calcs.length, item.title)}</a></p>}
-        </li>
-      );
-    })}
-  </ul>
+  <p class="scope-lead">{s.scope.lead}</p>
+  {sections.map((section) => (
+    <Fragment>
+      <h3 class="scope-h">{section.title}</h3>
+      <ul class="areas">
+        {section.items.map((item) => (
+          <li>
+            <div class="area-top"><ScopeIcon name={item.icon} />{item.growing && <span class="area-tag">{s.scope.inProgress}</span>}</div>
+            <h4>{item.title}</h4>
+            <p>{item.text}</p>
+            <details class="area-links">
+              <summary><b>{s.scope.count(item.n)}</b> <span>{s.scope.groups(item.groups.length)}</span></summary>
+              <ul>
+                {item.groups.map((g) => <li><a href={g.href}>{g.name}</a> <span class="small">{g.n}</span></li>)}
+              </ul>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </Fragment>
+  ))}
   <p class="after-cards"><a class="btn" href="/calculations/">{s.scope.all(calculations.length)}</a></p>
+</section>
+
+<section class="section" id="report">
+  <div class="section-head"><span class="num">03</span><h2>{s.report.title}</h2></div>
+  <p class="scope-lead">{s.report.lead}</p>
+  <ul class="report-kinds">
+    {s.report.kinds.map((k) => (
+      <li><h3>{k.title}</h3><p>{k.text}</p><a class="btn" href={`${GITHUB_REPO}/issues/new?template=${k.template}`}>{k.button}</a></li>
+    ))}
+  </ul>
+  <div class="report-more">
+    <div>
+      <h3>{s.report.agentTitle}</h3>
+      <p>{s.report.agentText}</p>
+      <p class="say">“{s.report.agentPrompt}”</p>
+    </div>
+    <div>
+      <h3>{s.report.nextTitle}</h3>
+      <ol>{s.report.next.map((x) => <li>{x}</li>)}</ol>
+      {reported > 0 && <p>{s.report.proof(reported, confirmed.length)} <a href="/errata/">{s.report.proofLink}</a></p>}
+    </div>
+  </div>
 </section>
 
 <section class="section split">
   <div class="prose" id="use">
-    <span class="num">03</span>
+    <span class="num">04</span>
     <h2>{s.use.title}</h2>
     {(MCP_LIVE ? s.use.bodyLive : s.use.body).map((p) => <p>{p}</p>)}
     <p><a href="/agents/">{s.use.connect}</a></p>
   </div>
   <div id="open">
-    <span class="num">04</span>
+    <span class="num">05</span>
     <h2>{s.open.title}</h2>
     <dl class="rows">
       {s.open.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}

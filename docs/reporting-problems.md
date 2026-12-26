@@ -50,5 +50,6 @@ open: the issue, the fix and the affected versions are recorded like for any oth
 
 ## By hand
 
-Open an issue at <https://github.com/calcbasis/calcbasis/issues/new> and include the calculation id, the
-version, the `result_hash` if you have one, the expected value and its source.
+Open an issue with one of the [forms](https://github.com/calcbasis/calcbasis/issues/new/choose). For a wrong
+result, the calculation and what looks wrong are enough; the version, the `result_hash`, the inputs and the
+source of the expected value help if you have them.
