@@ -50,6 +50,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'equilibrium-drum' | 'feed-lines' | 'column-flows' | 'batch-still' | 'short-path' | 'downcomer-gap' | 'tray-samples' | 'recycle-absorber' | 'vent-cooler' | 'lean-rich-profile' | 'quench-tower' | 'heat-pump-column'
   | 'vapor-curve' | 'azeotrope-lens' | 'boiling-lens' | 'gas-over-water' | 'live-steam-column' | 'pressure-swing' | 'solvent-swap' | 'steam-still' | 'sieve-pattern' | 'tray-plan' | 'nozzle-cones' | 'absorber-stripper' | 'two-films' | 'separation-work'
   | 'pipes-in-box' | 'thaw-zone' | 'board-above-pipe' | 'loop-against-frost'
   | 'tilted-gap' | 'wall-in-wind' | 'pool-fire' | 'sun-path' | 'frost-layer' | 'borehole-tubes' | 'soil-grains' | 'glazing-panes' | 'powder-vacuum'
@@ -12349,6 +12350,91 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'tray-column', title: 'Test at total reflux',
     labels: { Dd: 'x_D', N: 'N_t' },
     caption: 'During the test feed and both products are shut: all vapour comes back as reflux and the column separates best.',
+  },
+  'mechanical/X-1403': {
+    figure: 'equilibrium-drum', title: 'Flash in a drum',
+    labels: { F: 'F', V: 'V', L: 'L', t: 't', P: 'P', psi: 'ψ', y: 'y_1', x: 'x_1' },
+    caption: 'The light components gather in the vapour, the heavy ones in the liquid.',
+  },
+  'mechanical/X-1404': {
+    figure: 'equilibrium-drum', title: 'Flash behind a valve',
+    labels: { F: 'F', tF: 't_F', V: 'V', L: 'L', t: 't', P: 'P', psi: 'ψ', y: 'y_1', x: 'x_1' },
+    caption: 'The heat for the vapour comes from the liquid itself, which cools down to the boiling range at the lower pressure.',
+  },
+  'mechanical/X-1410': {
+    figure: 'feed-lines', title: 'Feed lines in the x-y diagram',
+    labels: { q: 'q', s: 's_q' },
+    caption: 'The line of a boiling feed stands upright, that of saturated vapour is level.',
+  },
+  'mechanical/X-2001': {
+    figure: 'column-flows', title: 'Flows of a column',
+    labels: { F: 'F', D: 'D', B: 'B', R: 'R', V1: 'V_1', L1: 'L_1', V2: 'V_2', L2: 'L_2' },
+    caption: 'Feed splits into distillate and bottoms. Reflux and boil-up go round inside and do the work of separation.',
+  },
+  'mechanical/X-2201': {
+    figure: 'batch-still', title: 'Still without a column',
+    labels: { W0: 'W_0', x0: 'x_0', xW: 'x_W', D: 'D', xD: 'x_D', tau: 'τ' },
+    caption: 'Each drop of distillate is richer than the liquid it comes from, and each is poorer than the one before.',
+  },
+  'mechanical/X-2204': {
+    figure: 'batch-still', title: 'Batch column',
+    labels: { W0: 'W_0', x0: 'x_0', xW: 'x_W', D: 'D', xD: 'x_A', R: 'R', N: 'N', V: 'V' },
+    caption: 'At a constant reflux the first distillate is the purest; the receiver holds the average.',
+  },
+  'mechanical/X-2205': {
+    figure: 'batch-still', title: 'Batch column with rising reflux',
+    labels: { W0: 'W_0', x0: 'x_0', xW: 'x_1', D: 'D', xD: 'x_D', R: 'R_1', N: 'N', V: 'V' },
+    caption: 'The poorer the still, the more reflux keeps the distillate at the same purity.',
+  },
+  'mechanical/X-2407': {
+    figure: 'short-path', title: 'Short way from film to wall',
+    labels: { t: 't', p: 'p_s', P: 'P', s: 's', lam: 'λ', j: 'j' },
+    caption: 'With a mean free path longer than the gap most molecules arrive without a collision.',
+  },
+  'mechanical/X-3108': {
+    figure: 'downcomer-gap', title: 'Gap under the downcomer',
+    labels: { L: 'L', ha: 'h_g', u: 'u_g', hw: 'h_w', hs: 'h_s' },
+    caption: 'As long as the gap lies below the edge of the weir, liquid closes it and no vapour gets into the downcomer.',
+  },
+  'mechanical/X-3208': {
+    figure: 'tray-samples', title: 'Samples around a tray',
+    labels: { yi: 'y_i', yo: 'y_o', xi: 'x_i', xo: 'x_o', E: 'E_V' },
+    caption: 'The efficiency compares the step that the vapour makes with the step to equilibrium.',
+  },
+  'mechanical/X-5005': {
+    figure: 'recycle-absorber', title: 'Absorber with recirculation',
+    labels: { G: 'G', y1: 'y_1', y2: 'y_2', L0: 'L_0', x0: 'x_0', r: 'r', L: 'L', x2: 'x_2', x1: 'x_1', N: 'N_r' },
+    caption: 'The recirculated liquid wets the packing but brings solute back to the top.',
+  },
+  'mechanical/X-5010': {
+    figure: 'vent-cooler', title: 'Gas that takes solvent along',
+    labels: { G: 'G', y0: 'y_0', t: 't', p: 'p_s', y: 'y', m: 'm_v', me: 'm_e', pc: 'p_c', yc: 'y_c', mc: 'm_c' },
+    caption: 'The colder the gas leaves, the less solvent it carries.',
+  },
+  'mechanical/X-6004': {
+    figure: 'lean-rich-profile', title: 'Temperatures in the exchanger',
+    labels: { L1: 't_L1', L2: 't_L2', R1: 't_R1', R2: 't_R2', dc: 'Δ t_c', dh: 'Δ t_h', Q: 'Q' },
+    caption: 'The closer both lines run, the more heat is recovered and the larger the exchanger.',
+  },
+  'mechanical/X-6107': {
+    figure: 'quench-tower', title: 'Hot gas in a spray tower',
+    labels: { t1: 't_1', y1: 'y_1', V1: 'V_1', ts: 't_s', y2: 'y_2', V2: 'V_2', mE: 'm_E', tW: 't_W', G: 'G' },
+    caption: 'The heat of the gas goes into evaporating water, not into warming the liquid that circulates.',
+  },
+  'mechanical/X-7001': {
+    figure: 'column-flows', title: 'Heat in at the bottom, out at the top',
+    labels: { F: 'F', D: 'D', R: 'R', V1: 'V_1', V2: 'V_2', QC: 'Q_C', mW: 'm_W', QR: 'Q_R', mS: 'm_S' },
+    caption: 'Almost all of the heat that the reboiler puts in leaves again through the condenser.',
+  },
+  'mechanical/X-7002': {
+    figure: 'column-flows', title: 'The coolant sets the pressure',
+    labels: { P: 'P_t', tp: 't_p', tC: 't_C' },
+    caption: 'The overhead product has to condense a little above the temperature of the coolant; that fixes the pressure.',
+  },
+  'mechanical/X-7103': {
+    figure: 'heat-pump-column', title: 'Overhead vapour heats the reboiler',
+    labels: { n: 'n', t1: 't_1', p1: 'p_1', Pm: 'P_m', tK: 't_K', p2: 'p_2', t2: 't_2', tR: 't_R', QH: 'Q_H', psi: 'ψ' },
+    caption: 'Behind the reboiler the condensate is let down to the pressure of the column and serves as reflux and product.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',

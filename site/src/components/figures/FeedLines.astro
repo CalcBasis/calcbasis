@@ -1,0 +1,14 @@
+---
+/** x-y diagram with the feed line for five states of the feed. Slots: q, s (slope). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="The colder the feed, the further its line leans to the right.">
+  <Defs />
+
+  <path d="M80 250 V30 H310 V250 Z" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><path d="M80 250 L310 30" stroke="#3a4a52" stroke-width="1.2" /><path d="M80.0 250.0 L83.8 241.1 L87.7 232.5 L91.5 224.4 L95.3 216.7 L99.2 209.3 L103.0 202.2 L106.8 195.4 L110.7 188.9 L114.5 182.7 L118.3 176.7 L122.2 170.9 L126.0 165.4 L129.8 160.1 L133.7 154.9 L137.5 150.0 L141.3 145.2 L145.2 140.6 L149.0 136.2 L152.8 131.9 L156.7 127.8 L160.5 123.8 L164.3 119.9 L168.2 116.1 L172.0 112.5 L175.8 109.0 L179.7 105.6 L183.5 102.2 L187.3 99.0 L191.2 95.9 L195.0 92.9 L198.8 89.9 L202.7 87.0 L206.5 84.2 L210.3 81.5 L214.2 78.9 L218.0 76.3 L221.8 73.8 L225.7 71.4 L229.5 69.0 L233.3 66.7 L237.2 64.4 L241.0 62.2 L244.8 60.0 L248.7 57.9 L252.5 55.9 L256.3 53.9 L260.2 51.9 L264.0 50.0 L267.8 48.1 L271.7 46.3 L275.5 44.5 L279.3 42.8 L283.2 41.0 L287.0 39.4 L290.8 37.7 L294.7 36.1 L298.5 34.5 L302.3 33.0 L306.2 31.5 L310.0 30.0" stroke="#b93a0a" stroke-width="2.5" fill="none" />
+  <path d="M183.5 151.0 L195.7 106.7" stroke="#2f6f8f" stroke-width="2.2" fill="none" /><path d="M183.5 151.0 V104.8" stroke="#14232b" stroke-width="2.2" /><path d="M183.5 151.0 L157.0 112.9" stroke="#8a6a1c" stroke-width="2.2" fill="none" /><path d="M183.5 151.0 L135.7 151.0" stroke="#b93a0a" stroke-width="2.2" fill="none" /><path d="M183.5 151.0 L137.5 162.0" stroke="#7a1f00" stroke-width="2.2" fill="none" /><circle cx="183.5" cy="151.0" r="4.5" fill="#14232b" />
+  <g class="sym"><Sym s={l.q} x={330} y={70} /><Sym s={l.s} x={330} y={92} /></g><g class="note"><text x="207.0" y="104.79999999999998">cold</text><text x="181.5" y="96.0" text-anchor="middle">boiling</text><text x="141.0" y="113.6" text-anchor="end">two phases</text><text x="134.9" y="146.60000000000002" text-anchor="start">saturated vapour</text><text x="132.9" y="173.0" text-anchor="start">superheated</text><text x="196" y="276" text-anchor="middle">liquid</text><text x="74" y="24" text-anchor="end">vapour</text></g>
+</svg>
