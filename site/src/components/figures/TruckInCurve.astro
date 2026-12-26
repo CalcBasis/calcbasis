@@ -1,0 +1,23 @@
+---
+/** Truck on a sloping deck in a curve. Slots: h, s, C (force), e, W, R. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="A truck from behind on a deck with a cross slope. A sideways force acts at its centre of gravity.">
+  <Defs />
+  <g transform="rotate(5 220 190)"><rect x="60" y="190" width="320" height="14" fill="#efe6d5" stroke="#14232b" stroke-width="2" /><rect x="150" y="56" width="130" height="104" fill="#c3d3dc" stroke="#14232b" stroke-width="2" /><rect x="162" y="160" width="20" height="28" fill="#14232b" stroke="#14232b" stroke-width="2" /><rect x="248" y="160" width="20" height="28" fill="#14232b" stroke="#14232b" stroke-width="2" /></g>
+  <circle cx="224" cy="118" r="5" fill="#14232b" stroke="#14232b" stroke-width="1.5" />
+  <line x1="224" y1="118" x2="146" y2="118" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="224" y1="122" x2="224" y2="160" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M230 118 H350 M286 196 H350" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="342" y1="120" x2="342" y2="194" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M172 192 V244 M256 200 V244" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="174" y1="236" x2="254" y2="236" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M60.6 190 L60.6 190" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M52 176 H140" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  <g class="sym halo"><Sym s={l.h} x={348} y={162} /><Sym s={l.s} x={214} y={230} anchor="middle" /><Sym s={l.e} x={90} y={174} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.C} x={160} y={108} /><Sym s={l.W} x={232} y={152} /></g>
+  <g class="note"><text x="84" y="34" text-anchor="middle">outside of the curve</text></g>
+</svg>

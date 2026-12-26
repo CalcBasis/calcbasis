@@ -1,0 +1,25 @@
+---
+/** Portal frame with a tapered column and rafter. Slots: H, s1, s2, N, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 270" role="img" aria-label="Half of a gable frame. The column is narrow at its pinned base and wide at the eaves, and the rafter tapers toward the ridge.">
+  <Defs />
+  <path d="M96 230 L108 230 L140 84 L96 84 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M96 60 L246 40 L396 20 L396 42 L246 62 L140 104 L96 104 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M102 231 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <line x1="246" y1="40" x2="246" y2="62" stroke="#14232b" stroke-width="2" />
+  <line x1="96" y1="104" x2="133" y2="104" stroke="#14232b" stroke-width="2" />
+  <line x1="112" y1="14" x2="112" y2="52" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M146.6 110 A40 40 0 0 1 132 164.6" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M92 104 H46 M88 246 H46" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="54" y1="106" x2="54" y2="244" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M396 48 V76 M246 68 V94 M124 112 V112" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="140" y1="122" x2="246" y2="81" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="248" y1="80" x2="394" y2="59" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M396 14 V250" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 4 2 4" />
+  <g class="sym halo"><Sym s={l.H} x={48} y={180} anchor="end" /><Sym s={l.s1} x={202} y={122} /><Sym s={l.s2} x={324} y={92} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.N} x={120} y={30} /><Sym s={l.M} x={160} y={146} /></g>
+</svg>

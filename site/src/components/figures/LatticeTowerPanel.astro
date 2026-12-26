@@ -1,0 +1,26 @@
+---
+/** One panel of a lattice tower. Slots: b, b1, hp, h, M, V, G, Nl, Nt, Nb. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 310" role="img" aria-label="A tower that widens to the ground. One panel is drawn strong with its two legs and crossed braces, and the forces from the part above.">
+  <Defs />
+  <path d="M196 40 L172 130 M224 40 L248 130 M196 40 H224 M189 66 H231 M181 96 H239 M196 40 L231 66 M224 40 L189 66 M189 66 L239 96 M231 66 L181 96 M181 96 L248 130 M239 96 L172 130" fill="none" stroke="#8fa0a8" stroke-width="1.2" />
+  <path d="M172 130 L148 220 M248 130 L272 220 M172 130 H248 M148 220 H272" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M172 130 L272 220 M248 130 L148 220" fill="none" stroke="#2f6f8f" stroke-width="2.5" />
+  <path d="M148 220 L132 280 M272 220 L288 280 M148 220 L288 280 M272 220 L132 280" fill="none" stroke="#8fa0a8" stroke-width="1.2" />
+  <path d="M110 280 H310" fill="none" stroke="#14232b" stroke-width="2" /><rect x="110" y="280" width="200" height="8" fill="url(#hatch)" />
+  <line x1="175" y1="142" x2="245" y2="142" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="151" y1="232" x2="269" y2="232" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M166 130 H100 M142 220 H100" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="108" y1="132" x2="108" y2="218" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M190 40 H60 M100 130 H60" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="68" y1="42" x2="68" y2="128" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="256" y1="112" x2="298" y2="112" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="276" y1="60" x2="276" y2="96" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M310.3 114.5 A20 20 0 0 1 349.7 114.5" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.b} x={210} y={160} anchor="middle" /><Sym s={l.b1} x={210} y={252} anchor="middle" /><Sym s={l.hp} x={100} y={180} anchor="end" /><Sym s={l.h} x={60} y={90} anchor="end" /><Sym s={l.Nl} x={274} y={190} /><Sym s={l.Nb} x={192} y={196} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.V} x={262} y={134} /><Sym s={l.G} x={284} y={76} /><Sym s={l.M} x={340} y={142} /></g>
+</svg>

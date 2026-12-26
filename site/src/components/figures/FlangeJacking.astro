@@ -1,0 +1,26 @@
+---
+/** Bottom flange of a girder pushed back by a jack. Slots: d, bf, tw, Pj, phi, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 456 240" role="img" aria-label="Left, a composite girder in cross-section with its bottom flange pushed to one side. Right, the flange from below with the jack at the bend.">
+  <Defs />
+  <rect x="40" y="40" width="150" height="20" fill="#efe6d5" stroke="#14232b" stroke-width="2" />
+  <path d="M90 60 L140 60 L140 68 L118 68 L118 120 L148 176 L170 176 L170 184 L118 184 L118 176 L136 176 L112 124 L112 68 L90 68 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M115 120 V184" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  <line x1="214" y1="180" x2="176" y2="180" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M84 60 H52 M112 184 H52" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="60" y1="62" x2="60" y2="182" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M256 90 L346 130 L436 90" fill="none" stroke="#c3ccd0" stroke-width="22" />
+  <path d="M256 90 L346 130 L436 90" fill="none" stroke="#14232b" stroke-width="1.5" stroke-dasharray="8 4 2 4" />
+  <line x1="346" y1="190" x2="346" y2="146" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M346 130 L426 165.6" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  <path d="M409.9 158.5 A70 70 0 0 0 409.9 101.5" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M256 76 V40 M436 76 V40" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="258" y1="48" x2="434" y2="48" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.d} x={54} y={130} anchor="end" /><Sym s={l.phi} x={424} y={136} /><Sym s={l.L} x={346} y={42} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.Pj} x={196} y={206} anchor="middle" /></g>
+  <g class="note"><text x="346" y="220" text-anchor="middle">the flange from below</text></g>
+</svg>
