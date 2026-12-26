@@ -40,7 +40,7 @@ register(
             "seismic adjustment factor",
             "earthquake",
             "seismic check",
-            "承载力抗震调整系数",
+            "木构件抗震调整系数",
             "γRE",
             "抗震验算",
             "增大系数",

@@ -2998,7 +2998,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/J-9102": (
         "gamma RE timber GB 50005",
-        "表4.2.10 承载力抗震调整系数",
+        "木构件 γRE 取值",
         "seismic adjustment factor wood china",
         "木结构 抗震调整系数 0.80 0.85 0.90",
     ),
