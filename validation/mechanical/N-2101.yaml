@@ -1,0 +1,155 @@
+calculation: mechanical/N-2101
+cases:
+- id: N-2101-V1
+  title: Room below the roof in the afternoon
+  kind: hand_calculation
+  source: Wall 180 W, roof 315 W, panes 150 W; sun 1036.8 + 194.4 W.
+  inputs:
+    parts:
+    - transmittance: 0.6 W/(m**2*K)
+      area: 30 m**2
+      load_temperature: 36 degC
+    - transmittance: 0.45 W/(m**2*K)
+      area: 50 m**2
+      load_temperature: 40 degC
+    - transmittance: 2.5 W/(m**2*K)
+      area: 10 m**2
+      load_temperature: 32 degC
+    windows: &id001
+    - glass_area: 8 m**2
+      peak_gain: 500 W/m**2
+      load_factor: 0.6
+      outer_shade: 0.8
+      inner_shade: 0.6
+      glass_factor: 0.9
+    - glass_area: 4 m**2
+      peak_gain: 300 W/m**2
+      load_factor: 0.3
+      outer_shade: 1
+      inner_shade: 0.6
+      glass_factor: 0.9
+    room_temperature: 26 degC
+    floor_area: 50 m**2
+  expect:
+    no_warnings: true
+    results:
+      transmission:
+        value: 645.0
+        unit: W
+        rel_tol: 1.0e-06
+      solar:
+        value: 1231.2
+        unit: W
+        rel_tol: 1.0e-06
+      load:
+        value: 1876.2
+        unit: W
+        rel_tol: 1.0e-06
+      solar_share:
+        value: 0.656220019
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_shading:
+        value: 0.456923077
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: 37.524
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2101-V2
+  title: Wall and window of a published room
+  kind: published
+  source: 'Question 10 of NPTEL lecture 35: wall 300.38 W and roof 710.6 W with the temperature differences 25 and 30 K.'
+  inputs:
+    parts:
+    - transmittance: 1.78 W/(m**2*K)
+      area: 6.75 m**2
+      load_temperature: 50 degC
+    - transmittance: 1.316 W/(m**2*K)
+      area: 18 m**2
+      load_temperature: 55 degC
+    room_temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      load:
+        value: 1010.98
+        unit: W
+        rel_tol: 0.0001
+- id: N-2101-V3
+  title: Glass of a published room
+  kind: published
+  source: 'Question 10 of NPTEL lecture 35: window of 2.25 m² with 300 W/m² and shading 0.86, 706.9 W with the heat through
+    the pane.'
+  inputs:
+    parts:
+    - transmittance: 3.12 W/(m**2*K)
+      area: 2.25 m**2
+      load_temperature: 43 degC
+    windows:
+    - glass_area: 2.25 m**2
+      peak_gain: 300 W/m**2
+      load_factor: 1
+      outer_shade: 1
+      inner_shade: 1
+      glass_factor: 0.86
+    room_temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      load:
+        value: 706.9
+        unit: W
+        rel_tol: 0.0001
+- id: N-2101-B1
+  title: Load temperature equal to the room
+  kind: boundary
+  source: Only the sun is left.
+  inputs:
+    parts:
+    - transmittance: 0.6 W/(m**2*K)
+      area: 30 m**2
+      load_temperature: 26 degC
+    windows: *id001
+    room_temperature: 26 degC
+    floor_area: 50 m**2
+  expect:
+    results:
+      transmission:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      load:
+        value: 1231.2
+        unit: W
+        rel_tol: 1.0e-06
+      solar_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2101-P1
+  title: Cool night
+  kind: hand_calculation
+  source: 0.6·30·(20 − 26).
+  inputs:
+    parts:
+    - transmittance: 0.6 W/(m**2*K)
+      area: 30 m**2
+      load_temperature: 20 degC
+    room_temperature: 26 degC
+  expect:
+    warnings:
+    - heat_leaves
+    results:
+      load:
+        value: -108.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2101-R1
+  title: Nothing given
+  kind: reject
+  source: No walls and no windows.
+  inputs:
+    room_temperature: 26 degC
+  expect_error: missing_input

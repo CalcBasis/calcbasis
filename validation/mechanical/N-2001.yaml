@@ -1,0 +1,173 @@
+calculation: mechanical/N-2001
+cases:
+- id: N-2001-V1
+  title: North room below an attic
+  kind: hand_calculation
+  source: 27 K·(6 + 8.64 + 0.9·8) = 589.7 W; 5 % on wall and window.
+  inputs:
+    parts: &id001
+    - transmittance: 0.5 W/(m**2*K)
+      area: 12 m**2
+      temperature_factor: 1
+      addition: 0.05
+    - transmittance: 2.4 W/(m**2*K)
+      area: 3.6 m**2
+      temperature_factor: 1
+      addition: 0.05
+    - transmittance: 0.4 W/(m**2*K)
+      area: 20 m**2
+      temperature_factor: 0.9
+      addition: 0
+    room_temperature: 18 degC
+    outdoor_temperature: -9 degC
+    air_heat: 150 W
+    floor_area: 20 m**2
+  expect:
+    no_warnings: true
+    results:
+      basic_loss:
+        value: 589.68
+        unit: W
+        rel_tol: 1.0e-06
+      corrected_loss:
+        value: 609.444
+        unit: W
+        rel_tol: 1.0e-06
+      load:
+        value: 759.444
+        unit: W
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: 37.9722
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2001-V2
+  title: High hall used by day
+  kind: hand_calculation
+  source: '8 m high: 8 %; used by day: 20 %.'
+  inputs:
+    parts: *id001
+    room_temperature: 18 degC
+    outdoor_temperature: -9 degC
+    height: 8 m
+    use: daytime
+  expect:
+    no_warnings: true
+    results:
+      height_share:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      break_share:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      envelope_loss:
+        value: 789.839424
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2001-V3
+  title: Floor heating in a very high hall
+  kind: hand_calculation
+  source: 1 % per metre above 4 m, at most 8 %.
+  inputs:
+    parts: *id001
+    room_temperature: 18 degC
+    outdoor_temperature: -9 degC
+    height: 15 m
+    emitter: floor
+    use: occasional
+  expect:
+    no_warnings: true
+    results:
+      height_share:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      load:
+        value: 855.659376
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2001-V4
+  title: Main entrance
+  kind: hand_calculation
+  source: The outer door of 4 m² counts six times.
+  inputs:
+    parts:
+    - transmittance: 3 W/(m**2*K)
+      area: 4 m**2
+      temperature_factor: 1
+      addition: 5
+    room_temperature: 18 degC
+    outdoor_temperature: -9 degC
+  expect:
+    no_warnings: true
+    results:
+      basic_loss:
+        value: 324.0
+        unit: W
+        rel_tol: 1.0e-06
+      load:
+        value: 1944.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2001-B1
+  title: Height of 4 m
+  kind: boundary
+  source: No addition yet.
+  inputs:
+    parts: *id001
+    room_temperature: 18 degC
+    outdoor_temperature: -9 degC
+    height: 4 m
+  expect:
+    results:
+      height_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      load:
+        value: 609.444
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2001-B2
+  title: Limit of the height addition
+  kind: boundary
+  source: 11.5 m reach 15 % exactly.
+  inputs:
+    parts: *id001
+    room_temperature: 18 degC
+    outdoor_temperature: -9 degC
+    height: 11.5 m
+  expect:
+    results:
+      height_share:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2001-P1
+  title: Room full of machines
+  kind: hand_calculation
+  source: Steady gains above the loss.
+  inputs:
+    parts: *id001
+    room_temperature: 18 degC
+    outdoor_temperature: -9 degC
+    steady_gains: 1 kW
+  expect:
+    warnings:
+    - no_heating
+    results:
+      load:
+        value: -390.556
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2001-R1
+  title: Warm outdoors
+  kind: reject
+  source: No heat is lost.
+  inputs:
+    parts: *id001
+    room_temperature: 18 degC
+    outdoor_temperature: 20 degC
+  expect_error: out_of_scope

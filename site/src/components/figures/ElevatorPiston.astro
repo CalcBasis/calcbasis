@@ -1,0 +1,15 @@
+---
+/** A lift shaft with a moving car, a lobby and a floor on fire. Slots: v, As, Aa, Ars, Air, Aio, dpr, dps. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 330" role="img" aria-label="The car pushes air ahead of it and draws air, and smoke, in behind it.">
+  <Defs />
+
+  <rect x="50" y="20" width="110" height="290" fill="#f7fafb" /><path d="M50 310 V20 H160 V206 M160 226 V310 M20 310 H440" stroke="#14232b" stroke-width="2" fill="none" /><rect x="66" y="90" width="78" height="76" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><path d="M105 20 V90" stroke="#6b7c85" stroke-width="3" /><path d="M160 180 H400 M160 276 H400" stroke="#14232b" stroke-width="2" /><rect x="250" y="181" width="150" height="94" fill="#b9bfc3" /><path d="M250 180 V206 M250 226 V276 M400 180 V206 M400 226 V276" stroke="#14232b" stroke-width="7" /><path d="M352 276 Q346 258 359 249 Q361 258 364 256 Q361 238 371 227 Q370 245 379 251 Q386 263 379 276 Z" fill="#e8743b" stroke="#b93a0a" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="105" y1="150" x2="105" y2="106" marker-end="url(#af)" /><line x1="290" y1="216" x2="220" y2="216" marker-end="url(#af)" /><line x1="200" y1="216" x2="130" y2="216" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="436" y1="216" x2="372" y2="216" marker-end="url(#ah)" /><line x1="58" y1="90" x2="58" y2="176" marker-end="url(#ah)" /><line x1="152" y1="90" x2="152" y2="176" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.As && <g><line x1="52" y1="40" x2="158" y2="40" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.v} x={118} y={136} /><Sym s={l.As} x={78} y={58} anchor="middle" /><Sym s={l.Aa} x={168} y={130} /><Sym s={l.Ars} x={166} y={200} /><Sym s={l.Air} x={250} y={170} anchor="middle" /><Sym s={l.Aio} x={400} y={170} anchor="middle" /><Sym s={l.dpr} x={300} y={256} anchor="middle" /><Sym s={l.dps} x={105} y={254} anchor="middle" /></g>
+</svg>

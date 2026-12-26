@@ -1,0 +1,135 @@
+calculation: mechanical/N-6006
+cases:
+- id: N-6006-V1
+  title: Four diffusers in an office
+  kind: hand_calculation
+  source: v_0 = 2.778 m/s; way 2.5 + 3 − 1.8 = 3.7 m; v_z = 1.5·2.778·0.2236/3.7 = 0.252 m/s.
+  inputs:
+    total_flow: 2000 m**3/h
+    outlets: 4
+    outlet_area: 0.05 m**2
+    wall_jet_constant: 1.5
+    half_spacing: 2.5 m
+    room_height: 3 m
+    floor_area: 100 m**2
+  expect:
+    warnings:
+    - draught
+    results:
+      outlet_velocity:
+        value: 2.77777778
+        unit: m/s
+        rel_tol: 1.0e-06
+      path:
+        value: 3.7
+        unit: m
+        rel_tol: 1.0e-06
+      zone_velocity:
+        value: 0.251809457
+        unit: m/s
+        rel_tol: 1.0e-06
+      throw:
+        value: 3.72677996
+        unit: m
+        rel_tol: 1.0e-06
+      least_number:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      specific_flow:
+        value: 5.55555556
+        unit: L/(s*m**2)
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 6.66666667
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-6006-V2
+  title: Six diffusers
+  kind: hand_calculation
+  source: The velocity falls with their number.
+  inputs:
+    total_flow: 2000 m**3/h
+    outlets: 6
+    outlet_area: 0.05 m**2
+    wall_jet_constant: 1.5
+    half_spacing: 2.5 m
+    room_height: 3 m
+    floor_area: 100 m**2
+  expect:
+    no_warnings: true
+    results:
+      zone_velocity:
+        value: 0.167872971
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-6006-V3
+  title: Too much air for grilles
+  kind: published
+  source: 'NPTEL lecture 39, table 39.3: grilles suit up to 6 L/(s·m²); here 6.94.'
+  inputs:
+    total_flow: 2000 m**3/h
+    outlets: 6
+    outlet_area: 0.05 m**2
+    wall_jet_constant: 1.5
+    half_spacing: 2.5 m
+    room_height: 3 m
+    floor_area: 80 m**2
+    outlet: grille
+  expect:
+    warnings:
+    - too_much_air
+    results:
+      specific_flow:
+        value: 6.94444444
+        unit: L/(s*m**2)
+        rel_tol: 1.0e-06
+- id: N-6006-B1
+  title: Jet just at the allowed velocity
+  kind: boundary
+  source: The throw equals the way.
+  inputs:
+    total_flow: 2000 m**3/h
+    outlets: 4
+    outlet_area: 0.05 m**2
+    wall_jet_constant: 1.5
+    half_spacing: 2.5 m
+    room_height: 3 m
+    floor_area: 100 m**2
+    allowed_velocity: 0.251809456926 m/s
+  expect:
+    results:
+      throw:
+        value: 3.7
+        unit: m
+        rel_tol: 1.0e-06
+      least_number:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6006-R1
+  title: Room too low
+  kind: reject
+  source: 1.8 m.
+  inputs:
+    total_flow: 2000 m**3/h
+    outlets: 4
+    outlet_area: 0.05 m**2
+    wall_jet_constant: 1.5
+    half_spacing: 2.5 m
+    room_height: 1.8 m
+    floor_area: 100 m**2
+  expect_error: out_of_scope
+- id: N-6006-R2
+  title: Diffuser larger than its way
+  kind: reject
+  source: '9 m² each: the core reaches the zone.'
+  inputs:
+    total_flow: 2000 m**3/h
+    outlets: 4
+    outlet_area: 9 m**2
+    wall_jet_constant: 1.5
+    half_spacing: 2.5 m
+    room_height: 3 m
+    floor_area: 100 m**2
+  expect_error: out_of_scope

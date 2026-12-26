@@ -1,0 +1,160 @@
+calculation: mechanical/N-1204
+cases:
+- id: N-1204-V1
+  title: PM2.5 with all kinds of filters
+  kind: cross_check
+  source: Equation 2 of JGJ/T 461 with P_eo = 0.32 and P_er = 0.48; course by Runge-Kutta.
+  inputs:
+    volume: 100 m**3
+    source: 500 ug/h
+    outdoor_level: 150 ug/m**3
+    leak_changes: 0.3 1/h
+    penetration: 0.8
+    fresh_changes: 1 1/h
+    fresh_efficiency: 0.6
+    return_changes: 3 1/h
+    return_efficiency: 0.4
+    supply_efficiency: 0.2
+    cleaner_flow: 200 m**3/h
+    start_level: 150 ug/m**3
+    duration: 0.5 h
+    limit: 35 ug/m**3
+  expect:
+    no_warnings: true
+    results:
+      fresh_penetration:
+        value: 0.32
+        unit: '1'
+        rel_tol: 1.0e-06
+      return_penetration:
+        value: 0.48
+        unit: '1'
+        rel_tol: 1.0e-06
+      removal_rate:
+        value: 4.86
+        unit: 1/h
+        rel_tol: 1.0e-06
+      steady_level:
+        value: 18.3127572
+        unit: ug/m**3
+        rel_tol: 1.0e-06
+      level:
+        value: 29.9060849
+        unit: ug/m**3
+        rel_tol: 1.0e-06
+      time_to_limit:
+        value: 0.425058686
+        unit: h
+        rel_tol: 1.0e-06
+      missing_clean_air:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+- id: N-1204-V2
+  title: Clean air that is missing
+  kind: hand_calculation
+  source: S/C_l − k = 45/25 − 1 = 0.8 per hour of 100 m³.
+  inputs:
+    volume: 100 m**3
+    outdoor_level: 45 ug/m**3
+    leak_changes: 1 1/h
+    limit: 25 ug/m**3
+  expect:
+    warnings:
+    - limit_not_kept
+    results:
+      steady_level:
+        value: 45.0
+        unit: ug/m**3
+        rel_tol: 1.0e-06
+      missing_clean_air:
+        value: 80.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-1204-V3
+  title: Purging
+  kind: hand_calculation
+  source: 'Clean air at 2 per hour: a tenth is left after ln 10/2 hours.'
+  inputs:
+    volume: 50 m**3
+    outdoor_level: 0 ug/m**3
+    fresh_changes: 2 1/h
+    start_level: 800 ug/m**3
+    limit: 80 ug/m**3
+  expect:
+    no_warnings: true
+    results:
+      steady_level:
+        value: 0.0
+        unit: ug/m**3
+        abs_tol: 1.0e-09
+      time_to_limit:
+        value: 1.15129255
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-1204-V4
+  title: Closed room with a source
+  kind: hand_calculation
+  source: '100 µg/h in 50 m³: 2 µg/m³ per hour.'
+  inputs:
+    volume: 50 m**3
+    source: 100 ug/h
+    outdoor_level: 0 ug/m**3
+    start_level: 10 ug/m**3
+    duration: 5 h
+  expect:
+    no_warnings: true
+    results:
+      level:
+        value: 20.0
+        unit: ug/m**3
+        rel_tol: 1.0e-06
+      removal_rate:
+        value: 0.0
+        unit: 1/h
+        abs_tol: 1.0e-09
+- id: N-1204-B1
+  title: Only leaks, all passes
+  kind: boundary
+  source: The room gets as dirty as outdoors.
+  inputs:
+    volume: 100 m**3
+    outdoor_level: 80 ug/m**3
+    leak_changes: 0.5 1/h
+  expect:
+    results:
+      steady_level:
+        value: 80.0
+        unit: ug/m**3
+        rel_tol: 1.0e-06
+      removal_rate:
+        value: 0.5
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-1204-R1
+  title: Nothing removes it
+  kind: reject
+  source: No steady state.
+  inputs:
+    volume: 100 m**3
+    outdoor_level: 80 ug/m**3
+    source: 100 ug/h
+  expect_error: out_of_scope
+- id: N-1204-R2
+  title: No start
+  kind: reject
+  source: The course needs a start.
+  inputs:
+    volume: 100 m**3
+    source: 500 ug/h
+    outdoor_level: 150 ug/m**3
+    leak_changes: 0.3 1/h
+    penetration: 0.8
+    fresh_changes: 1 1/h
+    fresh_efficiency: 0.6
+    return_changes: 3 1/h
+    return_efficiency: 0.4
+    supply_efficiency: 0.2
+    cleaner_flow: 200 m**3/h
+    duration: 1 h
+  expect_error: missing_input

@@ -1,0 +1,96 @@
+calculation: mechanical/Z-3107
+cases:
+- id: Z-3107-V1
+  title: Belt that lifts 120 kg/m by 40 m
+  kind: cross_check
+  source: On the shaft of an 800 mm drive pulley the torque is the force times 0.4 m.
+  inputs:
+    line_load: 120 kg/m
+    lift: 40 m
+    friction_force: 20 kN
+    speed: 2.5 m/s
+    shaft_speed: 59.6831036595 rpm
+  expect:
+    warnings:
+    - runs_back
+    results:
+      lift_force:
+        value: 47.07192
+        unit: kN
+        rel_tol: 1.0e-06
+      runback_force:
+        value: 37.07192
+        unit: kN
+        rel_tol: 1.0e-06
+      load_torque:
+        value: 14828.768
+        unit: N*m
+        rel_tol: 1.0e-06
+      holdback_torque:
+        value: 22243.152
+        unit: N*m
+        rel_tol: 1.0e-06
+      runback_ratio:
+        value: 4.707192
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3107-V2
+  title: Motor torque counts
+  kind: hand_calculation
+  source: The motor pushes with 40 kN·m on the same shaft, more than the load.
+  inputs:
+    line_load: 120 kg/m
+    lift: 40 m
+    friction_force: 20 kN
+    speed: 2.5 m/s
+    shaft_speed: 59.6831036595 rpm
+    motor_peak_torque: 40000 N*m
+    safety_factor: 2
+  expect:
+    warnings:
+    - runs_back
+    results:
+      holdback_torque:
+        value: 80000.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      load_torque:
+        value: 14828.768
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Z-3107-B1
+  title: Friction holds the belt
+  kind: boundary
+  source: A lift of 5 m weighs less than half of the friction.
+  inputs:
+    line_load: 120 kg/m
+    lift: 5 m
+    friction_force: 20 kN
+    speed: 2.5 m/s
+    shaft_speed: 60 rpm
+  expect:
+    no_warnings: true
+    results:
+      runback_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      holdback_torque:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-06
+      runback_ratio:
+        value: 0.588399
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3107-R1
+  title: Downhill
+  kind: reject
+  source: Without a lift there is nothing to hold back.
+  inputs:
+    line_load: 120 kg/m
+    lift: -5 m
+    friction_force: 20 kN
+    speed: 2.5 m/s
+    shaft_speed: 60 rpm
+  expect_error: out_of_scope

@@ -1,0 +1,16 @@
+---
+/** Loads pass from a slow to a faster belt. Slots: s1, s2 (gaps), l (load length), v1, v2 (speeds). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 186" role="img" aria-label="Boxes with small gaps on the left belt and with larger gaps on the right belt.">
+  <Defs />
+  <path d="M34 108 H206 A13 13 0 0 1 206 134 H34 A13 13 0 0 1 34 108 Z M238 108 H426 A13 13 0 0 1 426 134 H238 A13 13 0 0 1 238 108 Z" fill="#eef2f3" stroke="#14232b" stroke-width="3" /><circle cx="34.0" cy="121.0" r="9" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="206.0" cy="121.0" r="9" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="238.0" cy="121.0" r="9" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="426.0" cy="121.0" r="9" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" />
+  <rect x="30" y="62" width="54" height="44" fill="#e3d3b4" stroke="#14232b" stroke-width="2" /><rect x="96" y="62" width="54" height="44" fill="#e3d3b4" stroke="#14232b" stroke-width="2" /><rect x="236" y="62" width="54" height="44" fill="#e3d3b4" stroke="#14232b" stroke-width="2" /><rect x="346" y="62" width="54" height="44" fill="#e3d3b4" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="94" y1="156" x2="130" y2="156" marker-end="url(#ah)" /><line x1="296" y1="156" x2="366" y2="156" marker-end="url(#ah)" /></g><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M84 60 V30 M96 60 V30 M150 60 V30 M290 60 V30 M346 60 V30" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="96" y1="38" x2="150" y2="38" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="290" y1="38" x2="346" y2="38" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M62 38 H84" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.s1} x={58} y={43} anchor="end" /><Sym s={l.l} x={123} y={31} anchor="middle" /><Sym s={l.s2} x={318} y={31} anchor="middle" /><Sym s={l.v1} x={112} y={176} anchor="middle" /><Sym s={l.v2} x={331} y={176} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

@@ -1,0 +1,103 @@
+calculation: mechanical/Z-8004
+cases:
+- id: Z-8004-V1
+  title: 3 mm pellets in 100 mm pipe at a loading of 5
+  kind: cross_check
+  source: The equation is solved by trial.
+  inputs:
+    particle_size: 3 mm
+    pipe_diameter: 100 mm
+    loading: 5
+  expect:
+    no_warnings: true
+    results:
+      saltation_speed:
+        value: 15.8136102
+        unit: m/s
+        rel_tol: 1.0e-06
+      exponent:
+        value: 5.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 6.28
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-8004-V2
+  title: 10 t/h of the same pellets, margin 1.3
+  kind: cross_check
+  source: Flow and saltation speed are solved together by trial.
+  inputs:
+    particle_size: 3 mm
+    pipe_diameter: 100 mm
+    solids_flow: 10 t/h
+    air_density: 1.8 kg/m**3
+    margin: 1.3
+  expect:
+    no_warnings: true
+    results:
+      saltation_speed:
+        value: 18.0787497
+        unit: m/s
+        rel_tol: 1.0e-06
+      conveying_speed:
+        value: 23.5023747
+        unit: m/s
+        rel_tol: 1.0e-06
+      loading_at_saltation:
+        value: 10.8684277
+        unit: '1'
+        rel_tol: 1.0e-06
+      loading_ratio:
+        value: 8.36032898
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_mass_flow:
+        value: 1196.12518
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: Z-8004-B1
+  title: Loading that gives a Froude number of 1
+  kind: boundary
+  source: At μ = 10^(−δ) the speed is √(g·D).
+  inputs:
+    particle_size: 1 mm
+    pipe_diameter: 100 mm
+    loading: 0.00039810717055349735
+  expect:
+    no_warnings: true
+    results:
+      froude_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      saltation_speed:
+        value: 0.990285312
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-8004-B2
+  title: Speed chosen below saltation
+  kind: boundary
+  source: A margin of 0.9 gets a warning.
+  inputs:
+    particle_size: 3 mm
+    pipe_diameter: 100 mm
+    loading: 5
+    margin: 0.9
+  expect:
+    warnings:
+    - settles
+    results:
+      conveying_speed:
+        value: 14.2322491
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-8004-R1
+  title: Flow without air density
+  kind: reject
+  source: The loading cannot be found.
+  inputs:
+    particle_size: 3 mm
+    pipe_diameter: 100 mm
+    solids_flow: 10 t/h
+  expect_error: missing_input

@@ -1,0 +1,111 @@
+calculation: mechanical/Z-3106
+cases:
+- id: Z-3106-V1
+  title: Downhill belt, brake on the motor shaft
+  kind: cross_check
+  source: Energy of motion and of the fall go into the brake; torque is this energy over the angle turned.
+  inputs:
+    moving_mass: 120000 kg
+    speed: 3.15 m/s
+    stopping_time: 12 s
+    drive_force: -40 kN
+    brake_speed: 1485 rpm
+    efficiency: 0.94
+    safety_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      braking_force:
+        value: 71.5
+        unit: kN
+        rel_tol: 1.0e-06
+      brake_torque:
+        value: 2042.11707
+        unit: N*m
+        rel_tol: 1.0e-06
+      deceleration:
+        value: 0.2625
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      stopping_distance:
+        value: 18.9
+        unit: m
+        rel_tol: 1.0e-06
+      brake_energy:
+        value: 1270.269
+        unit: kJ
+        rel_tol: 1.0e-06
+      holding_force:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-3106-V2
+  title: Uphill belt that runs out too long
+  kind: cross_check
+  source: The resistance of 30 kN helps the brake on the drive pulley.
+  inputs:
+    moving_mass: 95000 kg
+    speed: 2.5 m/s
+    stopping_time: 5 s
+    drive_force: 30 kN
+    brake_speed: 60 rpm
+  expect:
+    no_warnings: true
+    results:
+      braking_force:
+        value: 17.5
+        unit: kN
+        rel_tol: 1.0e-06
+      brake_torque:
+        value: 6963.02876
+        unit: N*m
+        rel_tol: 1.0e-06
+      deceleration:
+        value: 0.5
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      stopping_distance:
+        value: 6.25
+        unit: m
+        rel_tol: 1.0e-06
+      brake_energy:
+        value: 109.375
+        unit: kJ
+        rel_tol: 1.0e-06
+      holding_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: Z-3106-B1
+  title: No brake needed
+  kind: boundary
+  source: The belt stops within the time by itself.
+  inputs:
+    moving_mass: 20000 kg
+    speed: 2 m/s
+    stopping_time: 10 s
+    drive_force: 10 kN
+    brake_speed: 1500 rpm
+  expect:
+    warnings:
+    - stops_sooner
+    results:
+      braking_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      brake_torque:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-06
+- id: Z-3106-R1
+  title: Stop in no time
+  kind: reject
+  source: The time must be above zero.
+  inputs:
+    moving_mass: 20000 kg
+    speed: 2 m/s
+    stopping_time: 0 s
+    drive_force: 10 kN
+    brake_speed: 1500 rpm
+  expect_error: out_of_scope

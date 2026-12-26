@@ -1,0 +1,149 @@
+calculation: mechanical/N-4113
+cases:
+- id: N-4113-V1
+  title: 150 kW in a corridor
+  kind: published
+  source: 'NBS Handbook 141, section 2.3.1: 1.45 m/s.'
+  inputs:
+    opening_width: 1.22 m
+    opening_height: 2.1 m
+    heat_release: 150 kW
+  expect:
+    no_warnings: true
+    results:
+      air_speed:
+        value: 1.45
+        unit: m/s
+        rel_tol: 0.004
+      air_flow:
+        value: 3.7149
+        unit: m**3/s
+        rel_tol: 0.004
+- id: N-4113-V2
+  title: 2.1 MW in the same corridor
+  kind: published
+  source: 'NBS Handbook 141, section 2.3.1: 3.50 m/s.'
+  inputs:
+    opening_width: 1.22 m
+    opening_height: 2.1 m
+    heat_release: 2.1 MW
+  expect:
+    warnings:
+    - high_speed
+    results:
+      air_speed:
+        value: 3.5
+        unit: m/s
+        rel_tol: 0.004
+- id: N-4113-V3
+  title: Room with sprinklers next to an atrium
+  kind: hand_calculation
+  source: 0.64·√(9.80665·2·54/347.15).
+  inputs:
+    case: next_room
+    opening_width: 3 m
+    opening_height: 2 m
+    smoke_temperature: 74 degC
+  expect:
+    no_warnings: true
+    results:
+      air_speed:
+        value: 1.11787593
+        unit: m/s
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 6.70725557
+        unit: m**3/s
+        rel_tol: 1.0e-06
+- id: N-4113-V4
+  title: Fire in the atrium
+  kind: hand_calculation
+  source: 0.057·(1000/8)^(1/3) = 0.285 m/s.
+  inputs:
+    case: atrium_fire
+    opening_width: 10 m
+    opening_height: 3 m
+    heat_release: 1 MW
+    height_above_fire: 8 m
+  expect:
+    no_warnings: true
+    results:
+      air_speed:
+        value: 0.285
+        unit: m/s
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 8.55
+        unit: m**3/s
+        rel_tol: 1.0e-06
+- id: N-4113-B1
+  title: 3 m above the fire
+  kind: boundary
+  source: 0.057·(3000/3)^(1/3) = 0.57 m/s.
+  inputs:
+    case: atrium_fire
+    opening_width: 2 m
+    opening_height: 2 m
+    heat_release: 3 MW
+    height_above_fire: 3 m
+  expect:
+    results:
+      air_speed:
+        value: 0.57
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-4113-P1
+  title: Large fire in the atrium
+  kind: hand_calculation
+  source: 0.057·(24000/3)^(1/3) = 1.14, limited to 1 m/s.
+  inputs:
+    case: atrium_fire
+    opening_width: 2 m
+    opening_height: 2 m
+    heat_release: 24 MW
+    height_above_fire: 3 m
+  expect:
+    warnings:
+    - speed_limited
+    results:
+      air_speed:
+        value: 1.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      calculated_speed:
+        value: 1.14
+        unit: m/s
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 4.0
+        unit: m**3/s
+        rel_tol: 1.0e-06
+- id: N-4113-R1
+  title: Heat left out
+  kind: reject
+  source: The corridor needs it.
+  inputs:
+    opening_width: 1.22 m
+    opening_height: 2.1 m
+  expect_error: missing_input
+- id: N-4113-R2
+  title: Cold smoke
+  kind: reject
+  source: No force against the air.
+  inputs:
+    case: next_room
+    opening_width: 3 m
+    opening_height: 2 m
+    smoke_temperature: 15 degC
+  expect_error: out_of_scope
+- id: N-4113-R3
+  title: Opening near the fire
+  kind: reject
+  source: Below 3 m.
+  inputs:
+    case: atrium_fire
+    opening_width: 2 m
+    opening_height: 2 m
+    heat_release: 3 MW
+    height_above_fire: 2 m
+  expect_error: out_of_scope

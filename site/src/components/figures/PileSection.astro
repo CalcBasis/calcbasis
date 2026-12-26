@@ -1,0 +1,15 @@
+---
+/** Conical pile in section, 37 deg, crater 60 deg. Slots: H (height), D (diameter), a (angle of repose), b (crater angle), Dc (crater diameter). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 216" role="img" aria-label="A conical pile on level ground; a dashed crater above an opening in the middle where given.">
+  <Defs />
+  <path d="M70.8 176 L230 56 L389.2 176 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.5" />{l.b && <path d="M222 176 L181.7 92.4 L230 56 L278.3 92.4 L238 176 Z" fill="#fff" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 4" />}<path d="M36 176 H424" stroke="#14232b" stroke-width="2" />{l.b && <path d="M218 176 V196 M242 176 V196" stroke="#14232b" stroke-width="2" />}
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M226 56 H46" />{l.D && <path d="M70.8 180 V214 M389.2 180 V214" />}{l.Dc && <path d="M181.7 88.4 V28 M278.3 88.4 V28" />}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="52" y1="56" x2="52" y2="176" marker-start="url(#ah)" marker-end="url(#ah)" />{l.D && <line x1="70.75462140555081" y1="207" x2="389.2453785944492" y2="207" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.Dc && <line x1="181.7220126000208" y1="34" x2="278.27798739997917" y2="34" marker-start="url(#ah)" marker-end="url(#ah)" />}<path d="M339.2 176 A50 50 0 0 1 349.3 145.9" />{l.b && <path d="M278 176 A40 40 0 0 0 258.0 141.4" />}</g>
+  <g class="sym"><Sym s={l.H} x={44} y={121.0} anchor="end" /><Sym s={l.D} x={230} y={201} anchor="middle" /><Sym s={l.a} x={331.2453785944492} y={162} anchor="end" /><Sym s={l.b} x={280} y={162} /><Sym s={l.Dc} x={230} y={27} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

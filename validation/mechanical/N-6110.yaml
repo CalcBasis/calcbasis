@@ -1,0 +1,128 @@
+calculation: mechanical/N-6110
+cases:
+- id: N-6110-V1
+  title: Glass wall 4 m high
+  kind: hand_calculation
+  source: '√(4·4) = 4: 0.095·4/2.32 = 0.1638 m/s; 20 − 0.266·4 = 18.94 °C.'
+  inputs:
+    surface_height: 4 m
+    surface_temperature: 16 degC
+    room_temperature: 20 degC
+    distance: 1 m
+  expect:
+    no_warnings: true
+    results:
+      velocity:
+        value: 0.163793103
+        unit: m/s
+        rel_tol: 1.0e-06
+      air_temperature:
+        value: 18.936
+        unit: degC
+        rel_tol: 1.0e-06
+      difference:
+        value: 4.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 5.96387812
+        unit: m
+        rel_tol: 1.0e-06
+      grashof:
+        value: 38061703700.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6110-V2
+  title: At the foot of the wall
+  kind: hand_calculation
+  source: 0.055·4 = 0.22 m/s.
+  inputs:
+    surface_height: 4 m
+    surface_temperature: 16 degC
+    room_temperature: 20 degC
+    distance: 0.2 m
+  expect:
+    warnings:
+    - draught
+    results:
+      velocity:
+        value: 0.22
+        unit: m/s
+        rel_tol: 1.0e-06
+      air_temperature:
+        value: 18.8272
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-6110-V3
+  title: Far from the wall
+  kind: hand_calculation
+  source: 0.028·4 = 0.112 m/s at 4 m.
+  inputs:
+    surface_height: 4 m
+    surface_temperature: 16 degC
+    room_temperature: 20 degC
+    distance: 4 m
+  expect:
+    no_warnings: true
+    results:
+      velocity:
+        value: 0.112
+        unit: m/s
+        rel_tol: 1.0e-06
+      air_temperature:
+        value: 19.344
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-6110-V4
+  title: Atrium
+  kind: hand_calculation
+  source: '12 m and 6 K: 0.028·√72, outside the tests.'
+  inputs:
+    surface_height: 12 m
+    surface_temperature: 14 degC
+    room_temperature: 20 degC
+    distance: 3 m
+  expect:
+    warnings:
+    - draught
+    - outside_tests
+    results:
+      velocity:
+        value: 0.237587878
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-6110-B1
+  title: Border of the zones
+  kind: boundary
+  source: 'At 2 m the middle zone still holds: 0.095/3.32.'
+  inputs:
+    surface_height: 4 m
+    surface_temperature: 16 degC
+    room_temperature: 20 degC
+    distance: 2 m
+  expect:
+    results:
+      velocity:
+        value: 0.114457831
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-6110-R1
+  title: Warm surface
+  kind: reject
+  source: No cold air falls.
+  inputs:
+    surface_height: 4 m
+    surface_temperature: 22 degC
+    room_temperature: 20 degC
+    distance: 1 m
+  expect_error: out_of_scope
+- id: N-6110-R2
+  title: Too far away
+  kind: reject
+  source: The room of the tests was 7 m deep.
+  inputs:
+    surface_height: 4 m
+    surface_temperature: 16 degC
+    room_temperature: 20 degC
+    distance: 9 m
+  expect_error: out_of_scope

@@ -1,0 +1,104 @@
+calculation: mechanical/Z-4406
+cases:
+- id: Z-4406-V1
+  title: Square hopper with walls of 60 deg
+  kind: cross_check
+  source: The corner line is the cross product of the normals of both walls.
+  inputs:
+    wall_friction_angle: 25 deg
+    margin: 10 deg
+    wall_slope: 60 deg
+    next_wall_slope: 60 deg
+  expect:
+    no_warnings: true
+    results:
+      corner_slope:
+        value: 50.7684795
+        unit: deg
+        rel_tol: 1.0e-06
+      inside_angle:
+        value: 104.477512
+        unit: deg
+        rel_tol: 1.0e-06
+      least_slope:
+        value: 35.0
+        unit: deg
+        rel_tol: 1.0e-06
+      reserve:
+        value: 25.7684795
+        unit: deg
+        rel_tol: 1.0e-06
+      equal_wall_slope:
+        value: 44.7191144
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Z-4406-V2
+  title: Walls of 70 and 50 deg
+  kind: cross_check
+  source: The same with unequal walls; the corner slides but lacks margin.
+  inputs:
+    wall_friction_angle: 30 deg
+    margin: 20 deg
+    wall_slope: 70 deg
+    next_wall_slope: 50 deg
+  expect:
+    warnings:
+    - little_margin
+    results:
+      corner_slope:
+        value: 47.5527805
+        unit: deg
+        rel_tol: 1.0e-06
+      inside_angle:
+        value: 102.700006
+        unit: deg
+        rel_tol: 1.0e-06
+      governing_slope:
+        value: 47.5527805
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Z-4406-B1
+  title: Upright second wall
+  kind: boundary
+  source: Then the corner has the slope of the first wall and the walls meet at 90 deg.
+  inputs:
+    wall_friction_angle: 20 deg
+    margin: 5 deg
+    wall_slope: 55 deg
+    next_wall_slope: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      corner_slope:
+        value: 55.0
+        unit: deg
+        rel_tol: 1.0e-06
+      inside_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Z-4406-B2
+  title: Slope equal to the friction angle
+  kind: boundary
+  source: No reserve is left.
+  inputs:
+    wall_friction_angle: 30 deg
+    margin: 0 deg
+    wall_slope: 30 deg
+  expect:
+    warnings:
+    - does_not_slide
+    results:
+      reserve:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-06
+- id: Z-4406-R1
+  title: No slope possible
+  kind: reject
+  source: 60 deg and 35 deg add up to more than 90 deg.
+  inputs:
+    wall_friction_angle: 60 deg
+    margin: 35 deg
+    wall_slope: 80 deg
+  expect_error: out_of_scope

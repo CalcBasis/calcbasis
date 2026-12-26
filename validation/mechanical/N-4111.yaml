@@ -1,0 +1,232 @@
+calculation: mechanical/N-4111
+cases:
+- id: N-4111-V1
+  title: 5 MW, 12 m clear
+  kind: hand_calculation
+  source: 0.071·15.183·62.90 + 6.3 = 74.1 kg/s.
+  inputs:
+    heat_release: 5 MW
+    clear_height: 12 m
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 74.1031348
+        unit: kg/s
+        rel_tol: 1.0e-06
+      smoke_temperature:
+        value: 67.2314701
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 71.4443311
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      plume_height:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+      flame_height:
+        value: 4.34245479
+        unit: m
+        rel_tol: 1.0e-06
+      plume_diameter:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      cold_flow:
+        value: 61.5306869
+        unit: m**3/s
+        rel_tol: 1.0e-06
+- id: N-4111-V2
+  title: The way back
+  kind: cross_check
+  source: The exhaust of the first case gives 12 m again.
+  inputs:
+    heat_release: 5 MW
+    exhaust_flow: 71.4443311159 m**3/s
+  expect:
+    no_warnings: true
+    results:
+      plume_height:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 74.1031348
+        unit: kg/s
+        rel_tol: 1.0e-06
+- id: N-4111-V3
+  title: All heat rises, warm air
+  kind: hand_calculation
+  source: 2 MW, 30 °C, 95 kPa.
+  inputs:
+    heat_release: 2 MW
+    clear_height: 8 m
+    convective_fraction: 1
+    ambient_temperature: 30 degC
+    atmospheric_pressure: 95 kPa
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 32.2254063
+        unit: kg/s
+        rel_tol: 1.0e-06
+      smoke_temperature:
+        value: 92.0628328
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 35.5551669
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      plume_height:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      flame_height:
+        value: 3.47152331
+        unit: m
+        rel_tol: 1.0e-06
+      plume_diameter:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      cold_flow:
+        value: 29.5130617
+        unit: m**3/s
+        rel_tol: 1.0e-06
+- id: N-4111-B1
+  title: Just above the flames
+  kind: boundary
+  source: The flames are 4.343 m high.
+  inputs:
+    heat_release: 5 MW
+    clear_height: 4.4 m
+  expect:
+    results:
+      mass_flow:
+        value: 19.0360716
+        unit: kg/s
+        rel_tol: 1.0e-06
+      smoke_temperature:
+        value: 203.861465
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 25.7200276
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      plume_height:
+        value: 4.4
+        unit: m
+        rel_tol: 1.0e-06
+      flame_height:
+        value: 4.34245479
+        unit: m
+        rel_tol: 1.0e-06
+      plume_diameter:
+        value: 2.2
+        unit: m
+        rel_tol: 1.0e-06
+      cold_flow:
+        value: 15.8063834
+        unit: m**3/s
+        rel_tol: 1.0e-06
+- id: N-4111-P1
+  title: Layer in the flames
+  kind: hand_calculation
+  source: 4 m.
+  inputs:
+    heat_release: 5 MW
+    clear_height: 4 m
+  expect:
+    warnings:
+    - flames_in_layer
+    results:
+      mass_flow:
+        value: 17.1654491
+        unit: kg/s
+        rel_tol: 1.0e-06
+      smoke_temperature:
+        value: 223.897957
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 24.1667777
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      plume_height:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      flame_height:
+        value: 4.34245479
+        unit: m
+        rel_tol: 1.0e-06
+      plume_diameter:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      cold_flow:
+        value: 14.2531335
+        unit: m**3/s
+        rel_tol: 1.0e-06
+- id: N-4111-P2
+  title: Small fire in a high hall
+  kind: hand_calculation
+  source: 50 kW, 30 m.
+  inputs:
+    heat_release: 50 kW
+    clear_height: 30 m
+  expect:
+    warnings:
+    - outside_recommended_range
+    - weak_plume
+    results:
+      mass_flow:
+        value: 67.3322297
+        unit: kg/s
+        rel_tol: 1.0e-06
+      smoke_temperature:
+        value: 20.5198105
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 56.0076801
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      plume_height:
+        value: 30.0
+        unit: m
+        rel_tol: 1.0e-06
+      flame_height:
+        value: 0.688232704
+        unit: m
+        rel_tol: 1.0e-06
+      plume_diameter:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+      cold_flow:
+        value: 55.9085436
+        unit: m**3/s
+        rel_tol: 1.0e-06
+- id: N-4111-R1
+  title: Both given
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    heat_release: 5 MW
+    clear_height: 12 m
+    exhaust_flow: 50 m**3/s
+  expect_error: missing_input
+- id: N-4111-R2
+  title: Exhaust too small
+  kind: reject
+  source: The hot gas alone has more volume.
+  inputs:
+    heat_release: 5 MW
+    exhaust_flow: 5 m**3/s
+  expect_error: out_of_scope

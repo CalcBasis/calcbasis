@@ -1,0 +1,15 @@
+---
+/** A person in a room with fresh air through a filter, exhaust air, a leak and an air cleaner. Slots: fresh, C (level in the room), V, ex, leak (inwards), lout (leak outwards), out (outdoors), src, clean, n, eta. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="The fresh air takes up what persons and things give off and carries it away.">
+  <Defs />
+
+  <rect x="80" y="40" width="300" height="214" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><rect x="14" y="58" width="68" height="34" fill="#eef3f5" stroke="#14232b" stroke-width="2" /><rect x="378" y="58" width="68" height="34" fill="#eef3f5" stroke="#14232b" stroke-width="2" /><path d="M80 60 V90 M380 60 V90" stroke="#eef3f5" stroke-width="4" />{l.eta && <path d="M52 60 l8 5 l-8 5 l8 5 l-8 5 l8 5 l-8 5" stroke="#6b7c85" stroke-width="3" fill="none" />}<path d="M176 122 V198 H226 M180 198 V254 M218 198 V254" stroke="#8a6a3a" stroke-width="5" fill="none" /><path d="M184 192 V140 Q184 124 200 124 Q214 124 214 140 V176 H248 V242 H232 V192 Z" fill="#5b7f95" stroke="#14232b" stroke-width="1.5" /><path d="M232 242 H260 V254 H232 Z" fill="#14232b" /><circle cx="202" cy="106" r="15" fill="#e9b99a" stroke="#14232b" stroke-width="1.5" /><path d="M204 144 L218 164 H244" stroke="#3f5d70" stroke-width="9" fill="none" stroke-linecap="round" />
+  {l.clean && <g><rect x="312" y="196" width="44" height="58" rx="5" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><path d="M320 212 H348 M320 220 H348 M320 228 H348" stroke="#6b7c85" stroke-width="2" /></g>}{l.lout && <g><path d="M80 196 h-1" stroke="#fff" stroke-width="6" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="100" y1="214" x2="34" y2="214" marker-end="url(#af)" /></g></g>}{l.leak && <g><path d="M80 196 h-1" stroke="#fff" stroke-width="6" /><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="34" y1="214" x2="96" y2="214" marker-end="url(#ah)" /></g></g>}
+  <g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="20" y1="75" x2="46" y2="75" marker-end="url(#ah)" /><line x1="86" y1="75" x2="126" y2="75" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="340" y1="75" x2="374" y2="75" marker-end="url(#af)" /><line x1="392" y1="75" x2="440" y2="75" marker-end="url(#af)" /></g><g stroke="#d9822b" stroke-width="1.8" fill="none"><path d="M224 104 q9 -8 18 0 t18 0 h8" marker-end="url(#af)" /></g>{l.clean && <g stroke="#2f6f8f" stroke-width="2" fill="none"><path d="M334 192 V160" marker-end="url(#ah)" /></g>}
+  <g class="sym"><Sym s={l.fresh} x={20} y={48} /><Sym s={l.out} x={20} y={124} /><Sym s={l.C} x={290} y={140} anchor="middle" /><Sym s={l.V} x={96} y={244} /><Sym s={l.ex} x={440} y={48} anchor="end" /><Sym s={l.leak} x={30} y={204} /><Sym s={l.src} x={246} y={92} anchor="middle" /><Sym s={l.clean} x={304} y={222} anchor="end" /><Sym s={l.n} x={208} y={274} anchor="middle" /><Sym s={l.lout} x={30} y={204} /><Sym s={l.eta} x={56} y={112} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,187 @@
+calculation: mechanical/N-4108
+cases:
+- id: N-4108-V1
+  title: System of four storeys
+  kind: published
+  source: 'Table 3 of the explanation to clause 4.6.4: 120000 m³/h, set by the second storey.'
+  inputs:
+    zones:
+    - flow: 91000 m**3/h
+      clear_height: 7 m
+      compartment: 1
+    - flow: 63000 m**3/h
+      clear_height: 7 m
+      compartment: 1
+    - flow: 60000 m**3/h
+      clear_height: 6 m
+      compartment: 2
+    - flow: 60000 m**3/h
+      clear_height: 6 m
+      compartment: 2
+    - flow: 45000 m**3/h
+      clear_height: 5 m
+      compartment: 3
+    - flow: 36000 m**3/h
+      clear_height: 5 m
+      compartment: 3
+    - flow: 39000 m**3/h
+      clear_height: 5 m
+      compartment: 3
+    - flow: 15000 m**3/h
+      clear_height: 5 m
+      compartment: 4
+    - flow: 42000 m**3/h
+      clear_height: 5 m
+      compartment: 4
+    - flow: 30000 m**3/h
+      clear_height: 5 m
+      compartment: 4
+    - flow: 36000 m**3/h
+      clear_height: 5 m
+      compartment: 4
+  expect:
+    no_warnings: true
+    results:
+      system_flow:
+        value: 120000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      high_flow:
+        value: 91000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pair_flow:
+        value: 120000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_flow:
+        value: 144000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4108-V2
+  title: First storey
+  kind: published
+  source: 'Table 3 of the explanation to clause 4.6.4: above 6 m the larger zone, 91000 m³/h.'
+  inputs:
+    zones:
+    - flow: 91000 m**3/h
+      clear_height: 7 m
+      compartment: 1
+    - flow: 63000 m**3/h
+      clear_height: 7 m
+      compartment: 1
+  expect:
+    no_warnings: true
+    results:
+      system_flow:
+        value: 91000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4108-V3
+  title: Third storey
+  kind: published
+  source: 'Table 3 of the explanation to clause 4.6.4: 81000 m³/h, zones A and B.'
+  inputs:
+    zones:
+    - flow: 45000 m**3/h
+      clear_height: 5 m
+      compartment: 3
+    - flow: 36000 m**3/h
+      clear_height: 5 m
+      compartment: 3
+    - flow: 39000 m**3/h
+      clear_height: 5 m
+      compartment: 3
+  expect:
+    no_warnings: true
+    results:
+      system_flow:
+        value: 81000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4108-V4
+  title: Fourth storey with a duct
+  kind: published
+  source: 'Table 3 of the explanation to clause 4.6.4: 72000 m³/h, zones B and C; the duct for 86400 m³/h at 12 m/s has
+    2 m².'
+  inputs:
+    zones:
+    - flow: 15000 m**3/h
+      clear_height: 5 m
+      compartment: 4
+    - flow: 42000 m**3/h
+      clear_height: 5 m
+      compartment: 4
+    - flow: 30000 m**3/h
+      clear_height: 5 m
+      compartment: 4
+    - flow: 36000 m**3/h
+      clear_height: 5 m
+      compartment: 4
+    duct_speed: 12 m/s
+  expect:
+    no_warnings: true
+    results:
+      system_flow:
+        value: 72000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      duct_area:
+        value: 2.0
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-4108-B1
+  title: One zone
+  kind: boundary
+  source: No neighbour, the zone itself.
+  inputs:
+    zones:
+    - flow: 15000 m**3/h
+      clear_height: 4 m
+      compartment: 1
+  expect:
+    results:
+      system_flow:
+        value: 15000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_flow:
+        value: 18000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4108-P1
+  title: Two compartments, small fan
+  kind: hand_calculation
+  source: Neighbours in the row but in different compartments do not add up.
+  inputs:
+    zones:
+    - flow: 20000 m**3/h
+      clear_height: 4 m
+      compartment: 1
+    - flow: 30000 m**3/h
+      clear_height: 4 m
+      compartment: 2
+    fan_factor: 1.1
+  expect:
+    warnings:
+    - fan_too_small
+    results:
+      system_flow:
+        value: 30000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_flow:
+        value: 33000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4108-R1
+  title: Fan smaller than the flow
+  kind: reject
+  source: The factor cannot be below 1.
+  inputs:
+    zones:
+    - flow: 15000 m**3/h
+      clear_height: 4 m
+      compartment: 1
+    fan_factor: 0.9
+  expect_error: out_of_scope

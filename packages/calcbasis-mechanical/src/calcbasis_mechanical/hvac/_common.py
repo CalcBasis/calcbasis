@@ -7,6 +7,8 @@ of dry air.
 
 from __future__ import annotations
 
+import math
+
 from calcbasis import CalcError, Param, Source
 
 from ..unitops._common import (  # noqa: F401  (used by the calculations of this package)
@@ -94,6 +96,293 @@ NPTEL_AIR = Source(
 )
 
 
+NPTEL_EVAPORATIVE = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 31: evaporative, winter and all year air "
+    "conditioning systems",
+    publisher="NPTEL (IIT Kharagpur)",
+    license_status="method_cited",
+    section="Sections 31.2 and 31.3, equations 31.1 to 31.4",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2031.pdf",
+    note="Read for the direct, indirect and two-stage evaporative cooler, the definition of the saturation efficiency "
+    "and the balances of a room in winter.",
+)
+
+
+def _chinese(title: str, year: int, section: str, url: str, note: str) -> Source:
+    return Source(
+        title=title,
+        publisher="China; text on yuanlin8.com",
+        year=year,
+        license_status="method_cited",
+        section=section,
+        url="https://www.yuanlin8.com/guifan/" + url,
+        note=note,
+    )
+
+
+JGJ_142 = _chinese(
+    "JGJ 142-2012 Technical specification for radiant heating and cooling (辐射供暖供冷技术规程)",
+    2012,
+    "Clauses 3.1.3, 3.1.4, 3.4.1, 3.4.5 to 3.4.7, 3.5.5, 3.5.11",
+    "nuantong/d6732634.html",
+    "Read for the heat of radiant surfaces, their mean temperature and its limits, and the length of the loops.",
+)
+MEASURES_2009 = _chinese(
+    "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning "
+    "(全国民用建筑工程设计技术措施 暖通空调·动力)",
+    2009,
+    "Clauses 2.3.2, 2.3.3 and 5.6.4",
+    "nuantong/ae16f016.html",
+    "Read for the area of radiators, the rounding of their sections and the fan power per air flow.",
+)
+JGJ_440 = _chinese(
+    "JGJ/T 440-2018 Technical standard for fresh air systems of residential buildings (住宅新风系统技术标准)",
+    2018,
+    "Clauses 4.6.1 and 4.6.2",
+    "nuantong/4e470d18.html",
+    "Read for the needed efficiency of the filters and the dust they have to hold.",
+)
+GB_50189 = Source(
+    title="GB 50189-2015 Design standard for energy efficiency of public buildings (公共建筑节能设计标准)",
+    publisher="China",
+    year=2015,
+    license_status="method_cited",
+    section="Clause 4.3.22",
+    note="Read for the efficiency 0.855 of motor and drive in the fan power per air flow. The limits of its table are "
+    "not reproduced.",
+)
+GB_51350 = _chinese(
+    "GB/T 51350-2019 Technical standard for nearly zero energy buildings (近零能耗建筑技术标准)",
+    2019,
+    "Annex F, clause F.1.3",
+    "jianzhu/841615d23c.html",
+    "Read for the definition of the exchange efficiencies of temperature, humidity and enthalpy.",
+)
+GBT_13754 = Source(
+    title="GB/T 13754-2017 Test methods of thermal output of heating radiators (供暖散热器散热量测定方法)",
+    publisher="China",
+    year=2017,
+    license_status="method_cited",
+    section="Terms: characteristic equation, standard excess temperature",
+    note="Read for the characteristic equation, a power of the excess temperature, and the standard excess temperature "
+    "of 44.5 K.",
+)
+
+
+GB_50736 = _chinese(
+    "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings "
+    "(民用建筑供暖通风与空气调节设计规范)",
+    2012,
+    "Clauses 3.0.6, 6.1.10, 6.2.6 to 6.2.8, 6.3.5, 6.3.7 to 6.3.9 and 7.3.19, with their explanations",
+    "nuantong/908efaf8.html",
+    "Read for the rules of fresh air, general ventilation, plant rooms, kitchens, garages and emergency ventilation. "
+    "The text on that page lacks some printed equations; those used here follow from balances.",
+)
+GB_50019 = _chinese(
+    "GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings "
+    "(工业建筑供暖通风与空气调节设计规范)",
+    2015,
+    "Clauses 6.1.14 and 6.4.3",
+    "nuantong/7ef80fed.html",
+    "Read for the sum or the largest of several air flows and for the volume that counts in emergency ventilation.",
+)
+JGJ_100 = _chinese(
+    "JGJ 100-2015 Code for design of parking garage buildings (车库建筑设计规范)",
+    2015,
+    "Clause 7.3.4 with its explanation",
+    "jianzhu/1fd21639.html",
+    "Read for the air changes, the flow per car and the height that counts.",
+)
+JGJ_461 = _chinese(
+    "JGJ/T 461-2019 Standard for design of indoor air quality of public buildings (公共建筑室内空气质量控制设计标准)",
+    2019,
+    "Clauses 3.7.1 and 3.7.2, equations 3.7.1 and 3.7.2",
+    "jianzhu/8af3e37389.html",
+    "Read for the balance of a pollutant in a room with fresh air, leaks, return air and air cleaners.",
+)
+NPTEL_VENTILATION = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 40: ventilation for cooling",
+    publisher="NPTEL (IIT Kharagpur)",
+    license_status="method_cited",
+    section="Section 40.3, equations 40.2, 40.3 and 40.6",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2040.pdf",
+    note="Read for the wind equation with its constants and for the sum of squares of wind and stack flow. Its stack "
+    "equation 40.5 is not used: the printed constant does not fit the printed units.",
+)
+NBS_141 = Source(
+    title="NBS Handbook 141, Design of smoke control systems for buildings",
+    publisher="National Bureau of Standards (J. H. Klote and J. W. Fothergill)",
+    year=1983,
+    license_status="public_domain",
+    section="Chapters 2, 4 and 6",
+    url="https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook141.pdf",
+    note="Read for the driving forces of smoke, the flow through gaps with its coefficient of 0.6 to 0.7, effective "
+    "areas, door forces, pressurised stairs and smoke zones, with the examples used as verification cases.",
+)
+
+
+GB_50736_LOADS = _chinese(
+    "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings "
+    "(民用建筑供暖通风与空气调节设计规范)",
+    2012,
+    "Clauses 4.1.11, 5.2.4 to 5.2.8 and 7.2.5 to 7.2.13 and annex F, with their explanations",
+    "nuantong/908efaf8.html",
+    "Read for the hourly outdoor temperature, the heating load with its additions, cold air through gaps and the "
+    "cooling loads. The equations were read from the pictures on that page. The tables of cooling load temperatures "
+    "and factors (annex H) and of directions (annex G) are not included.",
+)
+NPTEL_LOADS = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 35: cooling and heating load calculations",
+    publisher="NPTEL (IIT Kharagpur)",
+    license_status="method_cited",
+    section="Equations 35.1 to 35.16, questions 9 and 10",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2035.pdf",
+    note="Read for the balance point, infiltration, internal gains and the load of a coil with a bypass factor. "
+    "Questions 9 and 10 with their answers are used as verification cases.",
+)
+
+
+GB_51251 = _chinese(
+    "GB 51251-2017 Technical standard for smoke management systems in buildings (建筑防烟排烟系统技术标准)",
+    2017,
+    "Clauses 3.3.3, 3.4.2 to 3.4.9, 4.3.5, 4.4.12, 4.5 and 4.6 with their explanations",
+    "jianzhu/90dda13c.html",
+    "Read there and in a scan of the printed standard, which has the worked examples used as verification cases. "
+    "Tables 3.4.2, 4.6.3 and annexes A and B are not included.",
+)
+GB_55036 = _chinese(
+    "GB 55036-2022 General code for fire protection facilities (消防设施通用规范)",
+    2022,
+    "Clauses 11.1.4, 11.2.5 and 11.3.6",
+    "jianzhu/db8a8c70d8.html",
+    "Mandatory since 2023-03-01. Read for the fan flow of at least 1.2 times the calculated flow, the pressures of "
+    "stairs and lobbies and the make-up air, for which it replaces the mandatory clauses of GB 51251-2017.",
+)
+NISTIR_5516 = Source(
+    title="NISTIR 5516, Method of predicting smoke movement in atria with application to smoke management",
+    publisher="US National Institute of Standards and Technology",
+    year=1994,
+    license_status="public_domain",
+    section="Chapters 2, 4, 5, 6 and 9, tables 2 and 4",
+    url="https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5516.pdf",
+    note="Read for growing fires, the plume equations of Heskestad, smoke filling, exhaust, stratification and air "
+    "flow against smoke. It gives the equations of NFPA 92B (1991).",
+)
+
+
+NISTIR_4551 = Source(
+    title="NISTIR 4551, Design of smoke management systems for buildings",
+    publisher="US National Institute of Standards and Technology (J. H. Klote and J. A. Milke)",
+    year=1991,
+    license_status="public_domain",
+    section="Chapters 3 and 8",
+    url="https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir4551.pdf",
+    note="Read for the neutral plane, the pressures of moving elevator cars and the worked examples, which are used as "
+    "verification cases.",
+)
+GB_50067 = _chinese(
+    "GB 50067-2014 Code for fire protection design of garage, motor repair shop and parking area "
+    "(汽车库、修车库、停车场设计防火规范)",
+    2014,
+    "Clauses 8.2.2, 8.2.5, 8.2.9 and 8.2.10",
+    "jianzhu/262632c1.html",
+    "Read there with the explanations. The least exhaust flows rise by 1500 m³/h for each metre of height.",
+)
+CECS_884 = _chinese(
+    "T/CECS 884-2021 Technical specification for natural smoke exhaust ventilators (自然排烟窗技术规程)",
+    2021,
+    "Clauses 3.0.6, 3.0.18 and annex A",
+    "xiaofang/3ccac0a7b2.html",
+    "Read there for the test of the vent and its coefficient.",
+)
+SHANGHAI_88 = _chinese(
+    "DG/J08-88-2021 Shanghai standard for smoke management systems in buildings (上海市建筑防排烟系统设计标准)",
+    2021,
+    "Clause 5.2.15",
+    "xiaofang/9cb427665c.html",
+    "Read there for the least distance between exhaust inlets.",
+)
+
+
+NPTEL_JETS = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 39: space air distribution",
+    publisher="NPTEL (IIT Kharagpur)",
+    license_status="method_cited",
+    section="Equations 39.1 to 39.13, table 39.3, questions 10 to 12",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2039.pdf",
+    note="Read for round and slot jets, throw, outlets and the air diffusion performance index. Its factor for the "
+    "effective draft temperature carries a slip of units (per minute for per second) and is not used.",
+)
+JET_REVIEW = Source(
+    title="Characteristics of diffuser air jets and airflow in the occupied regions of mechanically ventilated rooms: "
+    "a literature review (CH-93-12-1)",
+    publisher="ASHRAE Transactions (Z. H. Li, J. S. Zhang, A. M. Zhivov and L. L. Christianson)",
+    year=1993,
+    license_status="method_cited",
+    section="Equations 1 to 18",
+    url="https://www.aivc.org/sites/default/files/airbase_6532.pdf",
+    note="Read for the decay, the path and the separation of jets that are warmer or colder than the room.",
+)
+FLOW_ELEMENTS = Source(
+    title="Flow element models, chapter 2.2 Boundary layer flow (Indoor Environmental Technology, paper 65)",
+    publisher="Aalborg University (P. Heiselberg and P. V. Nielsen)",
+    year=1996,
+    license_status="method_cited",
+    section="Equations 2.2.1 to 2.2.44",
+    url="https://www.aivc.org/sites/default/files/airbase_11197.pdf",
+    note="Read for wall jets, vertical jets, thermal plumes, cold air from walls and the flow in front of an exhaust "
+    "opening.",
+)
+NIELSEN_1999 = Source(
+    title="Ventilation in commercial and residential buildings (Gul serie, no. 43)",
+    publisher="Aalborg University (P. V. Nielsen)",
+    year=1999,
+    license_status="method_cited",
+    section="Sections on air distribution, ventilation effectiveness and air exchange efficiency",
+    url="https://vbn.aau.dk/",
+    note="Read for the design of wall jets by their throw, the velocity in the occupied zone and the two indices.",
+)
+NIST_DRAFT = Source(
+    title="Numerical simulation of the performance of building ventilation systems",
+    publisher="US National Institute of Standards and Technology (J. B. Fang and R. A. Grot)",
+    license_status="public_domain",
+    section="Equation 6",
+    url="https://www.aivc.org/sites/default/files/airbase_3440.pdf",
+    note="Read for the effective draft temperature in SI units and the limits of the air diffusion performance index.",
+)
+GB_50736_AIR = _chinese(
+    "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings "
+    "(民用建筑供暖通风与空气调节设计规范)",
+    2012,
+    "Clauses 6.6.1, 6.6.3, 7.4.7, 7.4.8, 7.4.10 and 7.4.13, with their explanations",
+    "nuantong/908efaf8.html",
+    "Read for the speeds in ducts and at return grilles, the supply temperature difference and the rules of "
+    "displacement and underfloor supply. The tables were read from the pictures on that page.",
+)
+MEASURES_FLOOR = _chinese(
+    "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning "
+    "(全国民用建筑工程设计技术措施 暖通空调·动力)",
+    2009,
+    "Clauses 5.16.4 and 5.16.5",
+    "nuantong/ae16f016.html",
+    "Read for the air flow and return temperature of underfloor supply. Table 5.16.4 is not included.",
+)
+GB_51251_DUCTS = _chinese(
+    "GB 51251-2017 Technical standard for smoke management systems in buildings (建筑防烟排烟系统技术标准)",
+    2017,
+    "Clause 6.3.3",
+    "jianzhu/90dda13c.html",
+    "Read in a scan of the printed standard for the leakage that ducts may have.",
+)
+JGJ_440_DUCTS = _chinese(
+    "JGJ/T 440-2018 Technical standard for fresh air systems of residential buildings (住宅新风系统技术标准)",
+    2018,
+    "Clause 5.4.4",
+    "nuantong/4e470d18.html",
+    "Read for the same limit in low pressure ducts of fresh air systems.",
+)
+
+
 def _tower(lecture: int, section: str, note: str) -> Source:
     return Source(
         title=f"NPTEL course 103103035, Mass Transfer Operation 1, module 6, lecture {lecture}: cooling towers",
@@ -167,3 +456,32 @@ def coil_dew_point(t1: float, w1: float, t2: float, w2: float, pressure: float) 
     if gap(foot) > 0.0:
         return None
     return bisect(gap, foot, t1)
+
+
+WATER = 4187.0  # J/(kg·K), heating water
+
+
+def excess_temperature(flow: float, back: float, room: float, mean: str) -> float:
+    """Excess temperature of a radiator: arithmetic or logarithmic mean over the room."""
+    a, b = flow - room, back - room
+    if mean == "arithmetic":
+        return 0.5 * (a + b)
+    if b <= 0.0:
+        return 0.0
+    if abs(a - b) < 1e-9 * a:
+        return a
+    return (a - b) / math.log(a / b)
+
+
+GRAVITY = 9.80665  # m/s²
+
+
+def air_density(t: float, pressure: float) -> float:
+    """Density of dry air in kg/m³ at t in °C and the pressure in kPa."""
+    return 1000.0 * pressure / (287.05 * (t + ZERO))
+
+
+def two_openings(low: float, high: float, discharge: float, rho_low: float, rho_high: float, drive: float) -> float:
+    """Mass flow in kg/s through two openings in series that share the pressure difference drive in Pa."""
+    resistance = 1.0 / (2.0 * rho_low * (discharge * low) ** 2) + 1.0 / (2.0 * rho_high * (discharge * high) ** 2)
+    return math.sqrt(drive / resistance)

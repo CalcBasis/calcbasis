@@ -1,0 +1,226 @@
+calculation: mechanical/N-6003
+cases:
+- id: N-6003-V1
+  title: Cold air from a grille
+  kind: hand_calculation
+  source: Ar = 9.80665·10·0.3/(299.15·25) = 0.003934.
+  inputs: &id001
+    supply_velocity: 5 m/s
+    outlet_area: 0.09 m**2
+    velocity_constant: 5.3
+    temperature_constant: 3.4
+    supply_temperature: 16 degC
+    room_temperature: 26 degC
+    distance: 8 m
+  expect:
+    no_warnings: true
+    results:
+      archimedes:
+        value: 0.00393380578
+        unit: '1'
+        rel_tol: 1.0e-06
+      drop:
+        value: 1.27310845
+        unit: m
+        rel_tol: 1.0e-06
+      rise:
+        value: -1.27310845
+        unit: m
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.99375
+        unit: m/s
+        rel_tol: 1.0e-06
+      jet_temperature:
+        value: 24.725
+        unit: degC
+        rel_tol: 1.0e-06
+      drop_koestel:
+        value: 1.82157822
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-6003-V2
+  title: Nozzle aimed 15° upwards in a hall
+  kind: hand_calculation
+  source: The axis falls to 1.8 m where the cubic is solved.
+  inputs:
+    supply_velocity: 8 m/s
+    outlet_area: 0.0314 m**2
+    velocity_constant: 6
+    temperature_constant: 4
+    supply_temperature: 15 degC
+    room_temperature: 27 degC
+    distance: 10 m
+    angle: 15 deg
+    outlet_height: 4 m
+  expect:
+    no_warnings: true
+    results:
+      archimedes:
+        value: 0.00108554648
+        unit: '1'
+        rel_tol: 1.0e-06
+      drop:
+        value: 1.80540285
+        unit: m
+        rel_tol: 1.0e-06
+      rise:
+        value: 0.874089071
+        unit: m
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.850562167
+        unit: m/s
+        rel_tol: 1.0e-06
+      jet_temperature:
+        value: 26.1494378
+        unit: degC
+        rel_tol: 1.0e-06
+      reach:
+        value: 15.1310654
+        unit: m
+        rel_tol: 1.0e-06
+      height:
+        value: 4.87408907
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-6003-V3
+  title: Warm air aimed 30° downwards
+  kind: hand_calculation
+  source: Warm air bends upwards.
+  inputs:
+    flow: 1800 m**3/h
+    outlet_area: 0.05 m**2
+    velocity_constant: 5.7
+    temperature_constant: 4
+    supply_temperature: 40 degC
+    room_temperature: 18 degC
+    distance: 5 m
+    angle: -30 deg
+  expect:
+    no_warnings: true
+    results:
+      archimedes:
+        value: 0.00165695824
+        unit: '1'
+        rel_tol: 1.0e-06
+      drop:
+        value: 0.239695406
+        unit: m
+        rel_tol: 1.0e-06
+      rise:
+        value: -2.64705594
+        unit: m
+        rel_tol: 1.0e-06
+      velocity:
+        value: 2.54911749
+        unit: m/s
+        rel_tol: 1.0e-06
+      jet_temperature:
+        value: 21.9354796
+        unit: degC
+        rel_tol: 1.0e-06
+      outlet_velocity:
+        value: 10.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-6003-V4
+  title: Drop after Koestel
+  kind: hand_calculation
+  source: 'Heiselberg and Nielsen, equation 2.2.7: 0.02·10·0.09/(√2·5.3·25)·(8/0.3)³ = 1.82 m, against 1.27 m of the review.'
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      drop_koestel:
+        value: 1.82157822
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-6003-V5
+  title: Slow cold air
+  kind: hand_calculation
+  source: At 1 m/s buoyancy rules and the jet falls to the floor.
+  inputs:
+    supply_velocity: 1 m/s
+    outlet_area: 0.09 m**2
+    velocity_constant: 5.3
+    temperature_constant: 3.4
+    supply_temperature: 16 degC
+    room_temperature: 26 degC
+    distance: 4 m
+    outlet_height: 3 m
+  expect:
+    warnings:
+    - in_the_zone
+    - on_the_floor
+    results:
+      archimedes:
+        value: 0.0983451446
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6003-B1
+  title: Air at room temperature
+  kind: boundary
+  source: The jet goes straight.
+  inputs:
+    supply_velocity: 5 m/s
+    outlet_area: 0.09 m**2
+    velocity_constant: 5.3
+    temperature_constant: 3.4
+    supply_temperature: 26 degC
+    room_temperature: 26 degC
+    distance: 8 m
+  expect:
+    results:
+      rise:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      archimedes:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      jet_temperature:
+        value: 26.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-6003-R1
+  title: Too steep
+  kind: reject
+  source: The equation holds up to 45°.
+  inputs:
+    supply_velocity: 5 m/s
+    outlet_area: 0.09 m**2
+    velocity_constant: 5.3
+    temperature_constant: 3.4
+    supply_temperature: 16 degC
+    room_temperature: 26 degC
+    distance: 8 m
+    angle: 60 deg
+  expect_error: out_of_scope
+- id: N-6003-R2
+  title: No air given
+  kind: reject
+  source: Flow or velocity.
+  inputs:
+    outlet_area: 0.09 m**2
+    velocity_constant: 5.3
+    temperature_constant: 3.4
+    supply_temperature: 16 degC
+    room_temperature: 26 degC
+    distance: 8 m
+  expect_error: missing_input
+- id: N-6003-R3
+  title: Air given twice
+  kind: reject
+  source: Flow and velocity.
+  inputs:
+    supply_velocity: 5 m/s
+    outlet_area: 0.09 m**2
+    velocity_constant: 5.3
+    temperature_constant: 3.4
+    supply_temperature: 16 degC
+    room_temperature: 26 degC
+    distance: 8 m
+    flow: 1000 m**3/h
+  expect_error: out_of_scope

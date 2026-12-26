@@ -1,0 +1,144 @@
+calculation: mechanical/N-4106
+cases:
+- id: N-4106-V1
+  title: Six runs with one coefficient
+  kind: hand_calculation
+  source: M = 0.62·1.5·√(2·1.2·Δp).
+  inputs:
+    vent_area: 1.5 m**2
+    runs:
+    - mass_flow: 2.495451863 kg/s
+      pressure: 3 Pa
+    - mass_flow: 2.88149961 kg/s
+      pressure: 4 Pa
+    - mass_flow: 3.529101869 kg/s
+      pressure: 6 Pa
+    - mass_flow: 4.075055828 kg/s
+      pressure: 8 Pa
+    - mass_flow: 4.556050922 kg/s
+      pressure: 10 Pa
+    - mass_flow: 4.990903726 kg/s
+      pressure: 12 Pa
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 0.62
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_coefficient:
+        value: 0.62
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 0.93
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-4106-V2
+  title: Scatter and number of vents
+  kind: hand_calculation
+  source: 'The mean of 5 kg/s at 6 Pa through 2 m²: 5/(2·√14.4) = 0.6588, rounded 0.66; 20/1.32 = 15.2.'
+  inputs:
+    vent_area: 2 m**2
+    runs:
+    - mass_flow: 5 kg/s
+      pressure: 6 Pa
+    - mass_flow: 4.9 kg/s
+      pressure: 6 Pa
+    - mass_flow: 5.1 kg/s
+      pressure: 6 Pa
+    - mass_flow: 5 kg/s
+      pressure: 6 Pa
+    - mass_flow: 5.2 kg/s
+      pressure: 6 Pa
+    - mass_flow: 4.8 kg/s
+      pressure: 6 Pa
+    required_area: 20 m**2
+  expect:
+    no_warnings: true
+    results:
+      mean_coefficient:
+        value: 0.658807846
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 0.66
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest:
+        value: 0.632455532
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest:
+        value: 0.68516016
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 1.32
+        unit: m**2
+        rel_tol: 1.0e-06
+      vents:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-4106-B1
+  title: Ends of the range
+  kind: boundary
+  source: 3 and 12 Pa and a vent of 3 m² are allowed.
+  inputs:
+    vent_area: 3 m**2
+    runs:
+    - mass_flow: 4.024922359 kg/s
+      pressure: 3 Pa
+    - mass_flow: 4.647580015 kg/s
+      pressure: 4 Pa
+    - mass_flow: 5.692099788 kg/s
+      pressure: 6 Pa
+    - mass_flow: 6.57267069 kg/s
+      pressure: 8 Pa
+    - mass_flow: 7.348469228 kg/s
+      pressure: 10 Pa
+    - mass_flow: 8.049844719 kg/s
+      pressure: 12 Pa
+  expect:
+    results:
+      coefficient:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-4106-P1
+  title: Two runs, high pressure, large vent
+  kind: hand_calculation
+  source: The result comes with three warnings.
+  inputs:
+    vent_area: 4 m**2
+    runs:
+    - mass_flow: 16.627687753 kg/s
+      pressure: 20 Pa
+    - mass_flow: 11.757550765 kg/s
+      pressure: 10 Pa
+  expect:
+    warnings:
+    - few_runs
+    - outside_recommended_range
+    - pressure_range
+    - large_vent
+    results:
+      coefficient:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 2.4
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-4106-R1
+  title: More than a nozzle passes
+  kind: reject
+  source: 10 kg/s through 1 m² at 3 Pa.
+  inputs:
+    vent_area: 1 m**2
+    runs:
+    - mass_flow: 10 kg/s
+      pressure: 3 Pa
+  expect_error: out_of_scope

@@ -1,0 +1,111 @@
+calculation: mechanical/N-7001
+cases:
+- id: N-7001-V1
+  title: Cast iron radiator
+  kind: hand_calculation
+  source: 1500/(8·50) = 3.75 m² are 15.625 sections; 15 miss 4 %, which may be dropped.
+  inputs:
+    heat: 1500 W
+    water_temperature_mean: 70 degC
+    room_temperature: 20 degC
+    coefficient: 8 W/(m**2*K)
+    section_area: 0.24 m**2
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 3.75
+        unit: m**2
+        rel_tol: 1.0e-06
+      sections_exact:
+        value: 15.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      sections:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_ratio:
+        value: 0.96
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7001-V2
+  title: With corrections
+  kind: hand_calculation
+  source: '3.75·1.05·1.1 = 4.33 m²: 18.05 sections, 18 are enough.'
+  inputs:
+    heat: 1500 W
+    water_temperature_mean: 70 degC
+    room_temperature: 20 degC
+    coefficient: 8 W/(m**2*K)
+    section_area: 0.24 m**2
+    length_factor: 1.05
+    casing_factor: 1.1
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 4.33125
+        unit: m**2
+        rel_tol: 1.0e-06
+      sections:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7001-V3
+  title: Rounded up
+  kind: hand_calculation
+  source: '900/400 = 2.25 m²: 9.375 sections; 9 would miss exactly 4 %, more than the 2.5 % of a last third.'
+  inputs:
+    heat: 900 W
+    water_temperature_mean: 70 degC
+    room_temperature: 20 degC
+    coefficient: 8 W/(m**2*K)
+    section_area: 0.24 m**2
+    allowed_shortage: 0.025
+  expect:
+    no_warnings: true
+    results:
+      sections_exact:
+        value: 9.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      sections:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_ratio:
+        value: 1.06666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7001-B1
+  title: Shortage at the limit
+  kind: boundary
+  source: '19 of 20 miss 5 %: from 5 % on the number is rounded up.'
+  inputs:
+    heat: 2000 W
+    water_temperature_mean: 70 degC
+    room_temperature: 20 degC
+    coefficient: 8 W/(m**2*K)
+    section_area: 0.25 m**2
+  expect:
+    results:
+      sections_exact:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sections:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7001-R1
+  title: Cold water
+  kind: reject
+  source: No heat is given.
+  inputs:
+    heat: 1500 W
+    water_temperature_mean: 18 degC
+    room_temperature: 20 degC
+    coefficient: 8 W/(m**2*K)
+    section_area: 0.24 m**2
+  expect_error: out_of_scope

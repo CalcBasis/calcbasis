@@ -1,0 +1,15 @@
+---
+/** Trough on inclined leaf springs. Slots: b (throw angle), a (amplitude), v (speed of the material), L (free length of a leaf), m (mass). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 200" role="img" aria-label="A trough on inclined leaf springs swings along a slanted line and throws the material to the right.">
+  <Defs />
+  <rect x="60" y="78" width="330" height="22" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.5" /><path d="M52 66 V104 H398" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" /><path d="M110 116 L140 176" stroke="#14232b" stroke-width="4" /><circle cx="110" cy="116" r="5" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="140" cy="176" r="5" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><path d="M300 116 L330 176" stroke="#14232b" stroke-width="4" /><circle cx="300" cy="116" r="5" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="330" cy="176" r="5" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><path d="M80 184 H400" stroke="#14232b" stroke-width="6" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="300" y1="60" x2="372" y2="60" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M170.6 123.7 L249.4 84.3" marker-start="url(#af)" marker-end="url(#af)" /></g>
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M210 104 H300" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M282 104 A72 72 0 0 0 274.4 71.8" />{l.L && <line x1="94" y1="124" x2="124" y2="184" marker-start="url(#ah)" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.b} x={290} y={96} /><Sym s={l.a} x={196} y={146} anchor="end" /><Sym s={l.v} x={336} y={52} anchor="middle" /><Sym s={l.L} x={98} y={164} anchor="end" /><Sym s={l.m} x={86} y={95} /></g>
+  <g class="note"></g>
+</svg>

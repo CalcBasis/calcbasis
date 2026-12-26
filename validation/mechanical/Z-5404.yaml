@@ -1,0 +1,121 @@
+calculation: mechanical/Z-5404
+cases:
+- id: Z-5404-V1
+  title: Three lines onto a belt of 1.5 m/s
+  kind: hand_calculation
+  source: Pitches of 0.5, 0.5 and 0.7 m need 300 + 450 + 210 = 960 m of the 5400 m that pass per hour.
+  inputs:
+    lines: &id003
+    - &id004
+      flow: 600 1/hour
+      load_length: 400 mm
+    - flow: 900 1/hour
+      load_length: 400 mm
+    - flow: 300 1/hour
+      load_length: 600 mm
+    gap: 100 mm
+    speed: 1.5 m/s
+    changeover: 2 s
+    cycle: 60 s
+  expect:
+    no_warnings: true
+    results:
+      total_flow:
+        value: 1800.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 0.177777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      shortest_cycle:
+        value: 7.2972973
+        unit: s
+        rel_tol: 1.0e-06
+      spare_time:
+        value: 43.3333333
+        unit: s
+        rel_tol: 1.0e-06
+      largest_queue:
+        value: 13.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      queue_length:
+        value: 5.5
+        unit: m
+        rel_tol: 1.0e-06
+      longest_release:
+        value: 5.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: Z-5404-V2
+  title: Two equal lines
+  kind: cross_check
+  source: 'Counting loads: 1000 per line and hour of 0.8 m pitch at 1 m/s take 1600 of 3600 s.'
+  inputs:
+    lines:
+    - &id001
+      flow: 1000 1/hour
+      load_length: 600 mm
+    - *id001
+    gap: 200 mm
+    speed: 1 m/s
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.444444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      shortest_cycle:
+        value: 0.0
+        unit: s
+        abs_tol: 1.0e-06
+- id: Z-5404-B1
+  title: Main line exactly full
+  kind: boundary
+  source: 3600 m of loads and gaps per hour at 1 m/s.
+  inputs:
+    lines:
+    - &id002
+      flow: 1800 1/hour
+      load_length: 800 mm
+    - *id002
+    gap: 200 mm
+    speed: 1 m/s
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-5404-B2
+  title: Cycle too short
+  kind: boundary
+  source: 12 s of changeovers do not fit into 14 s with a share of 17.8 %.
+  inputs:
+    lines: *id003
+    gap: 100 mm
+    speed: 1.5 m/s
+    changeover: 4 s
+    cycle: 14 s
+  expect:
+    warnings:
+    - cycle_too_short
+    results:
+      spare_time:
+        value: -0.488888889
+        unit: s
+        rel_tol: 1.0e-06
+- id: Z-5404-R1
+  title: One line only
+  kind: reject
+  source: Then there is no merge.
+  inputs:
+    lines:
+    - *id004
+    gap: 100 mm
+    speed: 1.5 m/s
+  expect_error: invalid_value

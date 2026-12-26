@@ -1,0 +1,145 @@
+calculation: mechanical/Z-5301
+cases:
+- id: Z-5301-V1
+  title: 600 mm load on 50 mm rollers
+  kind: published
+  source: 'IS 5895:1985 (Bureau of Indian Standards), clause 3.2.4: three rollers under the load and table 2: 20
+    kg per roller at pitches of 100 or 150 mm.'
+  inputs:
+    load_length: 600 mm
+    load_mass: 60 kg
+    roller: '50'
+  expect:
+    no_warnings: true
+    results:
+      largest_pitch:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_used:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      rollers_below:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      roller_load:
+        value: 15.0
+        unit: kg
+        rel_tol: 1.0e-06
+      rating:
+        value: 20.0
+        unit: kg
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-5301-V2
+  title: Pallet of 1200 mm on rollers of 76 mm
+  kind: published
+  source: 'IS 5895:1985 (Bureau of Indian Standards), table 2: 160 kg on the stronger roller of 76 mm.'
+  inputs:
+    load_length: 1200 mm
+    load_mass: 900 kg
+    roller: '76'
+    pitch: 200 mm
+    roller_length: 1000 mm
+  expect:
+    no_warnings: true
+    results:
+      rollers_below:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      roller_load:
+        value: 150.0
+        unit: kg
+        rel_tol: 1.0e-06
+      roller_force:
+        value: 1470.9975
+        unit: N
+        rel_tol: 1.0e-06
+      rating:
+        value: 160.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Z-5301-V3
+  title: Stiff base that rests on half of the rollers
+  kind: hand_calculation
+  source: 'Eight rollers below, four carry: 25 kg each.'
+  inputs:
+    load_length: 800 mm
+    load_mass: 100 kg
+    pitch: 100 mm
+    bearing_share: 0.5
+  expect:
+    no_warnings: true
+    results:
+      rollers_below:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      roller_load:
+        value: 25.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Z-5301-B1
+  title: Load exactly three pitches long
+  kind: boundary
+  source: 300 mm on a pitch of 100 mm still keeps three rollers.
+  inputs:
+    load_length: 300 mm
+    load_mass: 30 kg
+    pitch: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      rollers_below:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      roller_load:
+        value: 10.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Z-5301-B2
+  title: Slightly shorter
+  kind: boundary
+  source: At 299 mm only two rollers are always below.
+  inputs:
+    load_length: 299 mm
+    load_mass: 30 kg
+    pitch: 100 mm
+  expect:
+    warnings:
+    - under_three_rollers
+    results:
+      rollers_below:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      roller_load:
+        value: 15.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Z-5301-R1
+  title: Small box on thick rollers
+  kind: reject
+  source: 100 mm needs a pitch of 33 mm.
+  inputs:
+    load_length: 100 mm
+    load_mass: 1 kg
+    roller: '50'
+  expect_error: out_of_scope
+- id: Z-5301-R2
+  title: Rollers that touch
+  kind: reject
+  source: 50 mm rollers on a pitch of 50 mm.
+  inputs:
+    load_length: 600 mm
+    load_mass: 60 kg
+    roller: '50'
+    pitch: 50 mm
+  expect_error: invalid_value

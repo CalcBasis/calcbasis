@@ -1,0 +1,14 @@
+---
+/** Air flows from all sides into a return grille in a wall. Slots: V, A, vg, x, vx. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The air comes from all sides, so its velocity falls fast with the distance.">
+  <Defs />
+
+  <path d="M130 14 V98 M130 182 V266" stroke="#14232b" stroke-width="8" /><path d="M20 98 H134 M20 182 H134" stroke="#14232b" stroke-width="2" /><path d="M124 104 l12 6" stroke="#14232b" stroke-width="2" /><path d="M124 116 l12 6" stroke="#14232b" stroke-width="2" /><path d="M124 128 l12 6" stroke="#14232b" stroke-width="2" /><path d="M124 140 l12 6" stroke="#14232b" stroke-width="2" /><path d="M124 152 l12 6" stroke="#14232b" stroke-width="2" /><path d="M124 164 l12 6" stroke="#14232b" stroke-width="2" /><path d="M124 176 l12 6" stroke="#14232b" stroke-width="2" /><path d="M134 66 A74 74 0 0 1 134 214 M134 20 A120 120 0 0 1 134 260" stroke-dasharray="4 4" stroke="#6b7c85" fill="none" />
+  <g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="112" y1="140" x2="34" y2="140" marker-end="url(#ah)" /><line x1="300" y1="140" x2="230" y2="140" marker-end="url(#ah)" /><line x1="262" y1="54" x2="212" y2="90" marker-end="url(#ah)" /><line x1="262" y1="226" x2="212" y2="190" marker-end="url(#ah)" /><line x1="176" y1="24" x2="164" y2="58" marker-end="url(#ah)" /><line x1="176" y1="256" x2="164" y2="222" marker-end="url(#ah)" /><line x1="196" y1="140" x2="150" y2="140" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="254" y1="100" x2="254" y2="266" stroke-dasharray="4 4" /><line x1="136" y1="262" x2="252" y2="262" marker-start="url(#ah)" marker-end="url(#ah)" /></g><circle cx="254" cy="140" r="4" fill="#14232b" />
+  <g class="sym"><Sym s={l.V} x={70} y={130} anchor="middle" /><Sym s={l.A} x={70} y={206} anchor="middle" /><Sym s={l.vg} x={150} y={126} /><Sym s={l.x} x={206} y={254} anchor="middle" /><Sym s={l.vx} x={264} y={130} /></g>
+</svg>

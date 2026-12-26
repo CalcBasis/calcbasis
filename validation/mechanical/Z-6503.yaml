@@ -1,0 +1,99 @@
+calculation: mechanical/Z-6503
+cases:
+- id: Z-6503-V1
+  title: 20 m chain elevator
+  kind: cross_check
+  source: 50 loaded buckets on the rising run and 25 more for the pick-up, each weighed.
+  inputs:
+    lift: 20 m
+    discharge: centrifugal
+    bucket_mass: 4 kg
+    bucket_load: 3 kg
+    spacing: 0.4 m
+    chain_line_mass: 12 kg/m
+    breaking_load: 80 kN
+  expect:
+    no_warnings: true
+    results:
+      chain_part:
+        value: 2.353596
+        unit: kN
+        rel_tol: 1.0e-06
+      bucket_part:
+        value: 1.96133
+        unit: kN
+        rel_tol: 1.0e-06
+      material_part:
+        value: 1.4709975
+        unit: kN
+        rel_tol: 1.0e-06
+      pick_up_part:
+        value: 0.73549875
+        unit: kN
+        rel_tol: 1.0e-06
+      chain_tension:
+        value: 6.52142225
+        unit: kN
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 12.2672627
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_breaking_load:
+        value: 39.1285335
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-6503-V2
+  title: Continuous buckets
+  kind: hand_calculation
+  source: 'Only 3 m are added: 11 kg/m x 3 m.'
+  inputs:
+    lift: 10 m
+    discharge: continuous
+    chain_line_mass: 15 kg/m
+    bucket_mass: 5 kg
+    bucket_load: 3.3 kg
+    spacing: 0.3 m
+  expect:
+    no_warnings: true
+    results:
+      pick_up_part:
+        value: 0.32361945
+        unit: kN
+        rel_tol: 1.0e-06
+      chain_tension:
+        value: 4.50779012
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-6503-B1
+  title: Safety just below 6
+  kind: boundary
+  source: A chain that breaks at 5.99 times the tension.
+  inputs:
+    lift: 20 m
+    discharge: centrifugal
+    bucket_mass: 4 kg
+    bucket_load: 3 kg
+    spacing: 0.4 m
+    chain_line_mass: 12 kg/m
+    breaking_load: 39.0633192775 kN
+  expect:
+    warnings:
+    - weak_chain
+    results:
+      safety_factor:
+        value: 5.99
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-6503-R1
+  title: No lift
+  kind: reject
+  source: An elevator needs a height.
+  inputs:
+    lift: 0 m
+    discharge: centrifugal
+    bucket_mass: 4 kg
+    bucket_load: 3 kg
+    spacing: 0.4 m
+    chain_line_mass: 12 kg/m
+  expect_error: out_of_scope

@@ -1,0 +1,128 @@
+calculation: mechanical/N-4114
+cases:
+- id: N-4114-V1
+  title: Height of 4 m
+  kind: published
+  source: 'GB 50067-2014, table 8.2.5: 31500 m³/h.'
+  inputs:
+    clear_height: 4 m
+    floor_area: 4000 m**2
+  expect:
+    no_warnings: true
+    results:
+      zone_flow:
+        value: 31500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      zones:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      makeup_flow:
+        value: 15750.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      duct_area:
+        value: 0.4375
+        unit: m**2
+        rel_tol: 1.0e-06
+      inlet_area:
+        value: 0.875
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-4114-V2
+  title: Height of 7 m
+  kind: published
+  source: 'GB 50067-2014, table 8.2.5: 36000 m³/h.'
+  inputs:
+    clear_height: 7 m
+    floor_area: 4001 m**2
+    duct: other
+  expect:
+    no_warnings: true
+    results:
+      zone_flow:
+        value: 36000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      zones:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      duct_area:
+        value: 0.666666667
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-4114-V3
+  title: Above 9 m
+  kind: published
+  source: 'GB 50067-2014, table 8.2.5: 40500 m³/h.'
+  inputs:
+    clear_height: 9.5 m
+    floor_area: 1000 m**2
+  expect:
+    no_warnings: true
+    results:
+      zone_flow:
+        value: 40500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      zones:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-4114-V4
+  title: Between two heights
+  kind: hand_calculation
+  source: '3.6 m: 30000 + 1500·0.6.'
+  inputs:
+    clear_height: 3.6 m
+    floor_area: 2000 m**2
+  expect:
+    no_warnings: true
+    results:
+      zone_flow:
+        value: 30900.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4114-B1
+  title: Height of 9 m
+  kind: boundary
+  source: 'GB 50067-2014, table 8.2.5: 39000 m³/h, the last value before the step.'
+  inputs:
+    clear_height: 9 m
+    floor_area: 2000 m**2
+  expect:
+    results:
+      zone_flow:
+        value: 39000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4114-P1
+  title: Too little make-up air
+  kind: hand_calculation
+  source: 30 % in a basement without ramp.
+  inputs:
+    clear_height: 3 m
+    floor_area: 1800 m**2
+    makeup_share: 0.3
+  expect:
+    warnings:
+    - too_little_air
+    results:
+      zone_flow:
+        value: 30000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      makeup_flow:
+        value: 9000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4114-R1
+  title: No area
+  kind: reject
+  source: The area must be above 0.
+  inputs:
+    clear_height: 3 m
+    floor_area: 0 m**2
+  expect_error: out_of_scope

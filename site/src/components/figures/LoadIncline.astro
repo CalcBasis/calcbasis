@@ -1,0 +1,16 @@
+---
+/** Box on a belt that rises. Slots: b (slope), h (height of the centre of gravity), ef and er (distances to the front and rear edge), a (acceleration). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="A box stands on a rising belt; its centre of gravity and the distances to both lower edges are marked.">
+  <Defs />
+  <path d="M80.0 218.0 L408.4 130.0" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" /><path d="M195.4 185.0 L349.9 143.6 L319.9 31.6 L165.4 73.0 Z" fill="#e3d3b4" stroke="#14232b" stroke-width="2" /><circle cx="248.0" cy="110.9" r="4" fill="#14232b" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="247.99676428877174" y1="110.86883185317694" x2="247.99676428877174" y2="180.86883185317694" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="359.4249860826196" y1="101.71725341768106" x2="407.72127739707304" y2="88.776301162555" marker-end="url(#ah)" /></g>
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M80 218 H320" /><path d="M195.9 186.9 L204.7 219.8 M263.5 168.8 L272.3 201.7 M350.5 145.5 L359.3 178.4" /><path d="M248.0 110.9 L137.9 140.4" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="202.89921337245627" y1="213.02171189750234" x2="270.51402121269103" y2="194.90437874032588" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="270.51402121269103" y1="194.90437874032588" x2="357.44734557870714" y2="171.61066468109902" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="164.48383462323295" y1="193.29207237840004" x2="149.47233000728676" y2="137.26837445363407" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M150 218 A70 70 0 0 0 147.6 199.9" /></g>
+  <g class="sym"><Sym s={l.b} x={168} y={212} /><Sym s={l.h} x={147.5776430974717} y={172.83433969333134} anchor="end" /><Sym s={l.er} x={241.62417914952155} y={226.31563601840645} anchor="middle" /><Sym s={l.ef} x={318.898245252647} y={205.61011241020478} anchor="middle" /><Sym s={l.a} x={380.46730319861615} y={83.65566737464923} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

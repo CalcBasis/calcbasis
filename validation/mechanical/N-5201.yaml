@@ -1,0 +1,137 @@
+calculation: mechanical/N-5201
+cases:
+- id: N-5201-V1
+  title: Winter test of a wheel
+  kind: cross_check
+  source: Definition of GB/T 51350 with states from PsychroLib; temperature (−5 − 13)/(−5 − 20) = 0.72.
+  inputs:
+    outdoor_temperature: -5 degC
+    outdoor_relative_humidity: 0.8
+    supply_temperature: 13 degC
+    supply_relative_humidity: 0.4
+    exhaust_temperature: 20 degC
+    exhaust_relative_humidity: 0.5
+    air_flow: 1 kg/s
+  expect:
+    no_warnings: true
+    results:
+      temperature_efficiency:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-06
+      humidity_efficiency:
+        value: 0.325641267
+        unit: '1'
+        rel_tol: 0.003
+      enthalpy_efficiency:
+        value: 0.582612423
+        unit: '1'
+        rel_tol: 0.002
+      heat_recovered:
+        value: 22.5181569
+        unit: kW
+        rel_tol: 0.002
+- id: N-5201-V2
+  title: Summer test
+  kind: cross_check
+  source: Temperature (35 − 28.7)/9 = 0.70.
+  inputs:
+    outdoor_temperature: 35 degC
+    outdoor_relative_humidity: 0.6
+    supply_temperature: 28.7 degC
+    supply_relative_humidity: 0.6
+    exhaust_temperature: 26 degC
+    exhaust_relative_humidity: 0.55
+  expect:
+    no_warnings: true
+    results:
+      temperature_efficiency:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      enthalpy_efficiency:
+        value: 0.676892691
+        unit: '1'
+        rel_tol: 0.002
+      humidity_efficiency:
+        value: 0.666940029
+        unit: '1'
+        rel_tol: 0.003
+- id: N-5201-V3
+  title: Plates
+  kind: hand_calculation
+  source: 'The humidity stays: 0.'
+  inputs:
+    outdoor_temperature: 0 degC
+    outdoor_humidity_ratio: 0.003
+    supply_temperature: 12 degC
+    supply_humidity_ratio: 0.003
+    exhaust_temperature: 20 degC
+    exhaust_humidity_ratio: 0.007
+  expect:
+    no_warnings: true
+    results:
+      temperature_efficiency:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      humidity_efficiency:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-5201-B1
+  title: Complete exchange
+  kind: boundary
+  source: The fresh air reaches the state of the exhaust air.
+  inputs:
+    outdoor_temperature: 0 degC
+    outdoor_humidity_ratio: 0.003
+    supply_temperature: 20 degC
+    supply_humidity_ratio: 0.007
+    exhaust_temperature: 20 degC
+    exhaust_humidity_ratio: 0.007
+  expect:
+    results:
+      temperature_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      humidity_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      enthalpy_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5201-P1
+  title: Fan heat
+  kind: hand_calculation
+  source: '(0 − 22)/(0 − 20) = 1.1: a warning.'
+  inputs:
+    outdoor_temperature: 0 degC
+    outdoor_humidity_ratio: 0.003
+    supply_temperature: 22 degC
+    supply_humidity_ratio: 0.003
+    exhaust_temperature: 20 degC
+    exhaust_humidity_ratio: 0.007
+  expect:
+    warnings:
+    - implausible
+    results:
+      temperature_efficiency:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5201-R1
+  title: Same air
+  kind: reject
+  source: Nothing to recover.
+  inputs:
+    outdoor_temperature: 20 degC
+    outdoor_humidity_ratio: 0.007
+    supply_temperature: 20 degC
+    supply_humidity_ratio: 0.007
+    exhaust_temperature: 20 degC
+    exhaust_humidity_ratio: 0.007
+  expect_error: out_of_scope
