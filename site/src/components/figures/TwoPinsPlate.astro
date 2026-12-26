@@ -1,0 +1,16 @@
+---
+/** A plate on a round pin and a relieved pin. Slots: D1, D2 (holes), d1 (round pin), b (land of the relieved pin), L (distance). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A plate has two holes. A round pin fills the first one. The second pin is cut away at both sides, so the distance of the holes may vary.">
+  <Defs />
+  <rect x="40" y="56" width="372" height="148" rx="10" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><circle cx="130" cy="130" r="46" fill="#ffffff" stroke="#14232b" stroke-width="2" /><circle cx="130" cy="130" r="40" fill="#dde3e6" stroke="#14232b" stroke-width="2" />
+  <circle cx="320" cy="130" r="46" fill="#ffffff" stroke="#14232b" stroke-width="2" /><path d="M307.9 90.8 L310.3 90.2 L312.7 89.7 L315.1 89.3 L317.5 89.1 L320.0 89.0 L322.5 89.1 L324.9 89.3 L327.3 89.7 L329.7 90.2 L332.1 90.8 L332.1 169.2 L329.7 169.8 L327.3 170.3 L324.9 170.7 L322.5 170.9 L320.0 171.0 L317.5 170.9 L315.1 170.7 L312.7 170.3 L310.3 169.8 L307.9 169.2 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" />
+  <path d="M60 130 H400 M130 40 V250 M320 60 V250" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="132" y1="240" x2="318" y2="240" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M307.9 91 V28 M332.1 91 V28" /><line x1="276" y1="34" x2="307" y2="34" marker-end="url(#ah)" /><line x1="364" y1="34" x2="333" y2="34" marker-end="url(#ah)" /><line x1="98.0" y1="154.0" x2="162.0" y2="106.0" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M84 130 V28 M176 130 V28" /><line x1="86" y1="34" x2="174" y2="34" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M352.5 162.5 L382 230" /></g>
+  <g class="sym"><Sym s={l.D1} x={114} y={28} anchor="middle" /><Sym s={l.d1} x={136} y={152} /><Sym s={l.b} x={320} y={30} anchor="middle" /><Sym s={l.L} x={225} y={232} anchor="middle" /><Sym s={l.D2} x={388} y={238} /></g>
+  <g class="note"></g>
+</svg>

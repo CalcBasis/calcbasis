@@ -10,7 +10,7 @@ import math
 
 from calcbasis import CalcError, Param, Source
 
-from ..unitops._common import one_of, positive, scope_error  # noqa: F401
+from ..unitops._common import bisect, one_of, positive, scope_error  # noqa: F401
 
 NPTEL_TITLE = "NPTEL course 112105127, Manufacturing Processes II"
 NPTEL_URL = "https://archive.nptel.ac.in/content/storage2/courses/112105127/pdf/LM-{}.pdf"
@@ -215,3 +215,431 @@ def milling_arc(calc_id: str, v) -> tuple[float, float]:
         return 2.0 * math.asin(share), 1.0
     arc = 2.0 * math.asin(math.sqrt(share))
     return arc, math.sin(arc) if arc < math.pi / 2.0 else 1.0
+
+
+NPTEL_DRILL = _nptel(
+    9,
+    "analytical and experimental determination of cutting forces",
+    "Equations 9.41 to 9.47 and table 9.1",
+    "Read on the page itself for the forces in drilling and plain milling. The lesson gives them in kgf and mm.",
+)
+NPTEL_DRILL_TIME = _nptel(
+    25,
+    "estimation of machining time",
+    "Equations 4.9.8, 4.9.9 and 4.9.13 with their examples",
+    "Read for the time of drilling and plain milling; the examples are used as verification cases.",
+)
+NPTEL_GRIND = _nptel(
+    27,
+    "grinding",
+    "Section 27.8.2",
+    "Read for the length of the chip and for the balance between the chips and the metal removed.",
+)
+NPTEL_JET = _nptel(
+    37,
+    "water jet and abrasive water jet machining",
+    "Equations for jet speed, flow, power and depth of penetration, problems 1 to 4",
+    "Read on the page itself. Problems 1 to 3 are used as verification cases. The depth in problem 4, 77.6 mm, does "
+    "not follow from the equation of the lesson, which gives 61 mm with the same numbers, and is not used.",
+)
+NPTEL_ECM = _nptel(
+    38,
+    "electrochemical machining",
+    "Equations for the removal rate of metals and alloys and for the steady gap, problems 1 to 3",
+    "Read for the equations; problem 1 is used as a verification case. The voltage printed for problem 3, 8.73 V, "
+    "does not follow from its own last equation, which gives 13.73 V.",
+)
+NPTEL_EDM = _nptel(
+    39,
+    "electro discharge machining",
+    "Section 7 on material removal and section 9 on relaxation generators, problems 1 to 4",
+    "Read for spark energy, removal rate and crater depth. The charging time of the lesson divides by the logarithm; "
+    "the solution of the circuit multiplies by it, and that is used here.",
+)
+SHAW_MALKIN = Source(
+    title="Review of grinding fundamentals, CIRP Annals (accepted manuscript)",
+    publisher="NSF Public Access Repository",
+    license_status="method_cited",
+    section="Equations 1 to 3 and 6, equivalent wheel diameter",
+    url="https://par.nsf.gov/servlets/purl/10636866",
+    note="Read as extracted text for specific energy, contact length, chip thickness and equivalent chip thickness. "
+    "The chip thickness was derived again here from the volume of the chips.",
+)
+KIVANC = Source(
+    title="Structural modeling of end mills for form error and stability analysis",
+    publisher="E. B. Kivanc and E. Budak, Sabanci University",
+    year=2004,
+    license_status="method_cited",
+    section="Simplified deflection equation, constants for 2, 3 and 4 flutes, and the table of deflections",
+    url="https://research.sabanciuniv.edu/id/eprint/361/",
+    note="Read as extracted text in the paper and in the thesis behind it. The equation was checked against the "
+    "table: for the six tools of high speed steel it lies within 5 % of the beam model with 200 GPa.",
+)
+ENDOY = Source(
+    title="Estimating hobbing times",
+    publisher="Gear Technology, July/August 1989, R. Endoy",
+    year=1989,
+    license_status="method_cited",
+    section="Equations 1 to 7 and examples 1 and 2",
+    url="https://ik.imagekit.io/agmamedia/gt/issues/0789x/endoy.pdf",
+    note="Read on the page itself. Example 1 is used as a verification case.",
+)
+RED_SEAL = Source(
+    title="Machinist formulas and reference tables",
+    publisher="Red Seal Program, Canada",
+    license_status="method_cited",
+    section="Tap drill size, three wire method",
+    url="https://www.red-seal.ca/_conf/assets/custom/docms/machinist/formulas.pdf",
+    note="Read as extracted text for the tap drill (diameter less pitch) and the three wire formulas for 60° threads.",
+)
+THREAD = _own(
+    "Geometry of a symmetrical thread", "Flanks, pitch line and truncation follow from the angle and the pitch."
+)
+VOLUME = _own(
+    "Constant volume of the thread formed", "The metal pressed out of the grooves fills the crests; none is lost."
+)
+INDEXING = _own("Gear ratio of a dividing head", "The spindle turns once for a fixed number of turns of the crank.")
+DISC = _own(
+    "Elastic stress in a rotating disc",
+    "Thin disc of constant thickness with a free bore; the hoop stress is largest at the bore.",
+)
+HEAT = _own("Heat balance of a melting cut", "The absorbed power heats and melts the kerf; losses are a given share.")
+
+GRAVITY = 9.80665
+
+
+def cot(angle: float) -> float:
+    return math.cos(angle) / math.sin(angle)
+
+
+def whole_up(x: float) -> int:
+    """Round up, forgiving rounding errors, so that 6.000000001 stays 6."""
+    return max(1, math.ceil(x * (1.0 - 1e-9)))
+
+
+def many(calc_id: str, x: float, what: str) -> int:
+    """Round up a count and refuse absurd numbers."""
+    if x > 1.0e9:
+        raise scope_error(calc_id, f"this needs more than a thousand million {what}.", "Check the inputs.")
+    return whole_up(x)
+
+
+SCHUNK = Source(
+    title="ROTA-G power chuck, operating manual: clamping force and speed",
+    publisher="SCHUNK",
+    license_status="method_cited",
+    section="Pages 14 and 15, with the worked example",
+    url="https://www.manualslib.de/manual/838898/Schunk-Rota-G.html?page=14",
+    note="Read as extracted text. The manual cites VDI 3106 for the safety factors (at least 1.5) and DIN EN 1550 for "
+    "the limit of 67 % on the centrifugal force. Its worked example is used as a verification case.",
+)
+CARR_LANE = Source(
+    title="Fixture design principles: clamping force",
+    publisher="Carr Lane Manufacturing",
+    license_status="method_cited",
+    section="Example with stops and friction, and the table of strap clamps",
+    url="https://www.carrlane.com/engineering-resources/fixture-design-priciples/clamping-force",
+    note="Read for the numbers of the example and of the table. Its formulas are pictures; the balances were derived "
+    "here and give the printed numbers.",
+)
+SJTU = Source(
+    title="Lecture notes on sheet metal working",
+    publisher="Shanghai Jiao Tong University",
+    license_status="method_cited",
+    section="Blanking force, clearance, sizes of punch and die",
+    url="https://cc.sjtu.edu.cn/Upload/20160219141416650.pdf",
+    note="Read as extracted text: force with a factor of 1.3, shear strength as 0.8 of the tensile strength, and which "
+    "of the two tools carries the size.",
+)
+STAMPING = Source(
+    title="Calculation of blanking, stripping, pushing and ejecting forces",
+    publisher="China Custom Stamping",
+    license_status="method_cited",
+    url="https://www.chinacustomstamping.com/?p=3804",
+    note="Read for the form of the equations. Its table of coefficients is not repeated here.",
+)
+SATHYABAMA = Source(
+    title="Press tools, unit 4, course material",
+    publisher="Sathyabama Institute of Science and Technology",
+    year=2020,
+    license_status="method_cited",
+    section="Scrap strip layout",
+    url="https://www.sathyabama.ac.in/sites/default/files/course-material/2020-10/UNIT%204_20.pdf",
+    note="Read for the bridge between the blanks: 1.25 times the thickness up to a pitch of 64 mm and 1.5 times above.",
+)
+MIT_SHEET = Source(
+    title="2.810 Manufacturing Processes and Systems, homework 4 solutions: sheet metal forming",
+    publisher="Massachusetts Institute of Technology",
+    year=2015,
+    license_status="method_cited",
+    section="Problem 2, parts b, e and f",
+    url="https://web.mit.edu/2.810/www/files/homeworks/2015_homeworks/sol/hw4-sheet-forming-solutions-2015.pdf",
+    note="Read on the page itself. The worked numbers are used as verification cases.",
+)
+
+
+def _fabricator(title: str, path: str, note: str) -> Source:
+    return Source(
+        title=title,
+        publisher="The Fabricator",
+        license_status="method_cited",
+        url="https://www.thefabricator.com/" + path,
+        note=note,
+    )
+
+
+FAB_FORCE = _fabricator(
+    "Taking a deep dive into press brake tonnage, part I",
+    "thefabricator/article/bending/taking-a-deep-dive-into-press-brake-tonnage-part-i-improving-formulas",
+    "Read for the chart formula 575·t²/V in tons per foot, the metric formula with the tool radii and the advice to "
+    "keep 20 % in reserve. Its beam formula uses b·t²/2 as plastic section modulus; the right value is b·t²/4, so that "
+    "formula is derived again here.",
+)
+FAB_K = _fabricator(
+    "Calculating K-factors for the press brake",
+    "thefabricator/article/bending/calculating-k-factors-for-the-press-brake",
+    "Read for the straight line between the smallest K-factor and 0.5 and for the example, which is used as a "
+    "verification case.",
+)
+FAB_DIE = _fabricator(
+    "Predicting the inside radius when bending with the press brake",
+    "thefabricator/article/bending/predicting-the-inside-radius-when-bending-with-the-press-brake",
+    "Read for the radius as a share of the die opening: about 16 % for steel of 60 ksi, 20 to 22 % for stainless steel.",
+)
+FAB_FLANGE = _fabricator(
+    "Press brake bending tips for tapered bends and minimum flange lengths",
+    "article/bending/press-brake-bending-tips-for-forming-tapered-bends-and-determining-minimum-flange-lengths",
+    "Read for the shortest flange: 70 % of the opening of a standard V die and about 110 % of an acute one.",
+)
+SPRINGS = _own("Springs in series", "The deflections of tool, holder and spindle under the same force add up.")
+CHATTER = _own(
+    "Regenerative chatter with one degree of freedom",
+    "The characteristic equation of the delayed vibration is solved at its limit; the damping is viscous.",
+)
+DRIVE = _own("Forces and torques of a feed screw", "Work of the screw equals the work at the slide plus the losses.")
+LOCATING = _own("Geometry of locating elements", "Worst case of the positions that tolerances and clearances allow.")
+CHAIN = _own("Chain of dimensions", "Worst case: every link at the limit that acts against the closing dimension.")
+STATICS = _own("Balance of forces with friction", "The friction is at most the normal force times the coefficient.")
+RING = _own(
+    "Thin ring under equally spaced radial loads",
+    "Bending of a curved beam with zero rotation at the loads and halfway between them.",
+)
+FORCE_SUM = _own("Sum of the forces on the press", "Which forces act together follows from the build of the die.")
+SHEARING = _own(
+    "Shearing with inclined edges",
+    "Each point of the cut resists until the edge has passed a share of the thickness; only the points between "
+    "contact and separation carry force at the same time.",
+)
+CENTROID = _own("Centre of parallel forces", "Each cutting line carries a force in proportion to its length.")
+NESTING = _own("Geometry of a strip layout", "Areas and distances of equal blanks with a constant bridge.")
+COLUMN = _own("Compression and buckling of a punch", "Euler's load of a round column with the length factor given.")
+FOLD = _own("Geometry of a bend", "The neutral line keeps its length; flanges are measured to the outer corner.")
+PLASTIC_BEND = _own(
+    "Plastic bending of a sheet", "Three-point bending with the full plastic moment, stress times b·t²/4."
+)
+
+
+def k_factor(ratio: float) -> float:
+    """K-factor for air forming from inside radius over thickness."""
+    least = (4.0 - math.pi) / math.pi
+    return min(0.5, least + (0.5 - least) / 3.0 * ratio)
+
+
+def _basra(title: str, section: str, path: str, note: str) -> Source:
+    return Source(
+        title=title,
+        publisher="University of Basrah",
+        license_status="method_cited",
+        section=section,
+        url="https://faculty.uobasrah.edu.iq/uploads/" + path,
+        note=note,
+    )
+
+
+BASRA_ROLL = _basra(
+    "Lecture notes on metal forming: rolling",
+    "Flat rolling, examples 1 to 3",
+    "1628879643.pdf",
+    "Read as extracted text for draft, contact length, force, torque and power. The examples are used as verification "
+    "cases.",
+)
+BASRA_EXTRUSION = _basra(
+    "Lecture notes on metal forming: extrusion",
+    "Johnson equation, die shape factor, examples 4, 6 and 7",
+    "1628879714.pdf",
+    "Read as extracted text for the extrusion strain, the friction term 2·L/D and the shape factor with exponent "
+    "2.25. The examples are used as verification cases.",
+)
+BASRA_WIRE = _basra(
+    "Lecture notes on metal forming: wire and bar drawing",
+    "Draw stress with friction and redundant work, examples 10 and 12",
+    "1628879751.pdf",
+    "Read as extracted text. The examples are used as verification cases.",
+)
+BASRA_CUP = _basra(
+    "Lecture notes on sheet metal working: deep drawing",
+    "Drawing force, holding force, feasibility, examples 24 and 25",
+    "teaching/1628880338.pdf",
+    "Read as extracted text. The examples are used as verification cases. The holding force is printed with π, not "
+    "π/4, in front of the squares of the diameters.",
+)
+
+
+def _sastra(module: int, lecture: int, section: str, note: str) -> Source:
+    return Source(
+        title=f"NPTEL course 112106153, Forming, module {module}, lecture {lecture}",
+        publisher="SASTRA University, NPTEL",
+        license_status="method_cited",
+        section=section,
+        url="https://archive.nptel.ac.in/content/storage2/courses/112106153/Module%20"
+        f"{module}/Lecture%20{lecture}/MF_Module_{module}_Lecture_{lecture}.pdf",
+        note=note,
+    )
+
+
+UPSET_NOTES = _sastra(
+    3,
+    2,
+    "Homogeneous upsetting, equation 8",
+    "Read on the page itself for the factor 1 + 0.4·μ·D/h. The final diameter in its example, 51.97 mm, does not "
+    "follow from constant volume, which gives 36.74 mm, so the example is not used.",
+)
+PLANE_NOTES = _sastra(
+    3,
+    3,
+    "Plane strain upsetting, equations 9 to 13",
+    "Read on the page itself for the pressure under sliding friction. The numbers of its example do not agree with "
+    "each other and are not used. The sticking zone was derived again here.",
+)
+DISC_NOTES = _sastra(
+    3,
+    4,
+    "Upsetting of a disc, equations 21 to 27 and the example",
+    "Read on the page itself for the pressure under sliding friction and its approximate mean. Part b of the example "
+    "is used as a verification case. The sticking zone was derived again here.",
+)
+SASTRA_ROLL = Source(
+    title="NPTEL course 112106153, Forming, module 4, lecture 3, quiz key",
+    publisher="SASTRA University, NPTEL",
+    license_status="method_cited",
+    section="Question 4",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112106153/Module%204/Lecture%203/"
+    "Module_4_Lecture_3_Quiz_Key.pdf",
+    note="Read for the largest draft and for the flow stress with the factor 2/√3 of plane strain. Its contact length, "
+    "17.32 mm, does not follow from its data (38.7 mm), so its force is not used.",
+)
+VSSUT = Source(
+    title="Lecture notes on metal forming",
+    publisher="Veer Surendra Sai University of Technology",
+    license_status="method_cited",
+    section="Forging load with the shape factor of Schey",
+    url="https://www.vssut.ac.in/lecture_notes/lecture1429093331.pdf",
+    note="Read as extracted text for the force as factor times flow stress times area and the three ranges of the factor.",
+)
+OPEN_UPSET = Source(
+    title="Upset forging",
+    publisher="The Open University, OpenLearn",
+    license_status="method_cited",
+    url="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/upset-forging",
+    note="Read for the limit of three bar diameters on the free length and for 2.5 as the usual practice.",
+)
+KEELER = Source(
+    title="Forming limit curves of hot rolled steel sheet, Metals 2024, 14(2), 168",
+    publisher="MDPI",
+    year=2024,
+    license_status="method_cited",
+    section="Equation 2 and table A1",
+    url="https://www.mdpi.com/2075-4701/14/2/168",
+    note="Read for the equation of Keeler, its range and measured values. Rows of the table are used as verification "
+    "cases.",
+)
+THREE_ROLL = Source(
+    title="Three-roll bending of steel plate: models for displacement and force",
+    publisher="PubMed Central, PMC7961704",
+    year=2021,
+    license_status="method_cited",
+    section="Equations 3 to 7 and 13, comparison with finite elements",
+    url="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7961704/",
+    note="Read as extracted text for the geometry of the rolls and the plastic moment. The printed equations for the "
+    "force contradict each other, so the balance of forces was derived again here.",
+)
+SJTU_DRAW = Source(
+    title="Lecture notes on sheet metal working",
+    publisher="Shanghai Jiao Tong University",
+    license_status="method_cited",
+    section="Deep drawing: draw ratios, clearance and radii",
+    url="https://cc.sjtu.edu.cn/Upload/20160219141416650.pdf",
+    note="Read as extracted text. The example of a cup of mild steel is used as a verification case.",
+)
+IITG = Source(
+    title="Lecture notes on metal forming processes",
+    publisher="Indian Institute of Technology Guwahati",
+    license_status="method_cited",
+    section="Deep drawing: plastic strain ratio; wire drawing: greatest reduction",
+    url="https://www.iitg.ac.in/engfac/ganu/public_html/Metal%20forming%20processes_full.pdf",
+    note="Read as extracted text for the mean and planar strain ratio and for the ideal limit of 0.632 in drawing.",
+)
+MILEK = Source(
+    title="Collar drawing of steel sheet with punches of different shape",
+    publisher="T. Milek",
+    year=2024,
+    license_status="method_cited",
+    section="Definition of the collar drawing coefficient",
+    url="https://yadda.icm.edu.pl/yadda/element/bwmeta1.element.baztech-fe486026-2439-4a6f-a1c9-c3f5995a1756/c/"
+    "Milek_2024.pdf",
+    note="Read as extracted text for the coefficient, hole diameter over mean collar diameter. The heights measured "
+    "there belong to another definition of the height and are not compared.",
+)
+AREA = _own("Equal surface before and after drawing", "The sheet keeps its thickness, so the middle surface is kept.")
+TUBE_WALL = _own("Strength of the cup wall", "The wall tears when its section reaches the tensile strength.")
+FLANGING = _own(
+    "Geometry of a flanged hole", "The middle line of the section keeps its length; the edge is only stretched."
+)
+VOLUME_KEPT = _own("Constant volume", "Metal is neither lost nor compressed; losses are added as given shares.")
+PLASTICITY = _own(
+    "Von Mises plasticity of thin sheet", "Plane stress, proportional straining and constant volume of the metal."
+)
+INSTABILITY = _own(
+    "Instability of a stretched sheet",
+    "Diffuse necking when both loads pass their maximum together (Swift), local necking when thinning outruns "
+    "hardening (Hill), with the flow curve K·εⁿ.",
+)
+FIT = _own("Least squares on logarithms", "Straight line through the logarithms of true stress and true strain.")
+ANISOTROPY = _own("Definition of the plastic strain ratio", "Mean over the plane of the sheet and its variation.")
+ROLL_BALANCE = _own(
+    "Balance of a plate on three rolls",
+    "Each side roll pushes along the line from the centre of the bend; its lever about the middle of the plate gives "
+    "the plastic moment.",
+)
+SPRING_PLATE = _own(
+    "Elastic recovery of a bent plate", "The plate is ideally plastic; the moment is taken off elastically."
+)
+TUBE_GEOMETRY = _own("Geometry of a bent tube", "Strains grow in proportion to the distance from the neutral axis.")
+TUBE_MOMENT = _own(
+    "Plastic bending of a round tube", "The whole section yields; friction of the pressure die is added."
+)
+SLAB = _own(
+    "Slab method",
+    "Balance of forces on a thin slice with friction at the tools, with the flow stress the same everywhere.",
+)
+IMPACT = _own("Impact of ram and anvil", "Momentum is kept; what is not left as motion goes into the forging.")
+BITE = _own("Bite of the rolls", "The friction at the first contact must draw the piece in against the roll pressure.")
+COMPACTION = _own("Balance of a slice of powder", "The friction at the wall is in proportion to the radial pressure.")
+MIXTURE = _own("Volumes add up", "Every component keeps its own density; pores make up the rest of the volume.")
+
+
+def mean_flow_stress(strength: float, exponent: float, strain: float) -> float:
+    """Mean of K·εⁿ from no strain to the strain given."""
+    return strength * strain**exponent / (1.0 + exponent)
+
+
+def spring_curvature(curvature: float, limit: float) -> float:
+    """Curvature left after unloading a plate; limit is the curvature at first yield."""
+    if curvature <= limit:
+        return 0.0
+    return curvature - limit * (1.5 - 0.5 * (limit / curvature) ** 2)
+
+
+def growth(x: float) -> float:
+    """(eˣ − 1)/x, also for small x."""
+    return math.expm1(x) / x if x else 1.0

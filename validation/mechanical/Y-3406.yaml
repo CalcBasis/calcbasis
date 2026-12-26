@@ -1,0 +1,101 @@
+calculation: mechanical/Y-3406
+cases:
+- id: Y-3406-V1
+  title: Eight parts with four holes each
+  kind: hand_calculation
+  source: 12.616 m at 3 m/min, 40 pierces of 1.5 s, 10 m of moves at 60 m/min.
+  inputs:
+    contours: &id001
+    - contour_length: 1200 mm
+      count: 8
+    - contour_length: 94.25 mm
+      count: 32
+    cutting_speed: 3 m/min
+    pierce_time: 1.5 s
+    rapid_travel: 10 m
+    rapid_speed: 60 m/min
+    plates: 5
+    plate_change: 2 min
+    hourly_rate: 90
+  expect:
+    no_warnings: true
+    results:
+      cut_length:
+        value: 12.616
+        unit: m
+        rel_tol: 1.0e-06
+      pierces:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cutting_time:
+        value: 4.20533333
+        unit: min
+        rel_tol: 1.0e-06
+      plate_time:
+        value: 5.372
+        unit: min
+        rel_tol: 1.0e-06
+      total_time:
+        value: 36.86
+        unit: min
+        rel_tol: 1.0e-06
+      cost:
+        value: 55.29
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-3406-V2
+  title: Two flame torches
+  kind: hand_calculation
+  source: Cutting and piercing are shared.
+  inputs:
+    contours: *id001
+    cutting_speed: 0.5 m/min
+    pierce_time: 20 s
+    torches: 2
+  expect:
+    no_warnings: true
+    results:
+      cutting_time:
+        value: 12.616
+        unit: min
+        rel_tol: 1.0e-06
+      plate_time:
+        value: 19.2826667
+        unit: min
+        rel_tol: 1.0e-06
+      cutting_share:
+        value: 0.654266353
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-3406-B1
+  title: Start at the edge
+  kind: boundary
+  source: Without a pierce and without moves the plate time is the cutting time.
+  inputs:
+    contours:
+    - contour_length: 2 m
+      count: 1
+    cutting_speed: 2 m/min
+    pierce_time: 0 s
+  expect:
+    no_warnings: true
+    results:
+      plate_time:
+        value: 1.0
+        unit: min
+        rel_tol: 1.0e-06
+      cutting_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-3406-R1
+  title: Moves without a speed
+  kind: reject
+  source: The rapid speed is missing.
+  inputs:
+    contours: *id001
+    cutting_speed: 3 m/min
+    pierce_time: 1 s
+    rapid_travel: 10 m
+  expect_error: missing_input

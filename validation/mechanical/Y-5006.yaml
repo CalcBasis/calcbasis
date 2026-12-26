@@ -1,0 +1,120 @@
+calculation: mechanical/Y-5006
+cases:
+- id: Y-5006-V1
+  title: Edge sloped by 5 mm
+  kind: hand_calculation
+  source: 600 J; 300·2/5 = 120 kN over 7 mm; 60 strokes at 80 % take 0.75 kW.
+  inputs:
+    flat_force: 300 kN
+    thickness: 4 mm
+    penetration: 0.5
+    shear_height: 5 mm
+    stroke_rate: 60 1/min
+    press_efficiency: 0.8
+  expect:
+    no_warnings: true
+    results:
+      work:
+        value: 600.0
+        unit: J
+        rel_tol: 1.0e-06
+      peak_force:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      working_travel:
+        value: 7.0
+        unit: mm
+        rel_tol: 1.0e-06
+      average_power:
+        value: 0.75
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-5006-V2
+  title: Force curve and flywheel
+  kind: cross_check
+  source: 'The edge is cut into 200 000 pieces that each act over 2 mm of travel: largest force and area under the
+    curve. The flywheel gives up 600/0.8 J of ½·J·ω².'
+  inputs:
+    flat_force: 300 kN
+    thickness: 4 mm
+    penetration: 0.5
+    shear_height: 6 mm
+    press_efficiency: 0.8
+    flywheel_inertia: 20 kg*m**2
+    flywheel_speed: 150 rpm
+  expect:
+    no_warnings: true
+    results:
+      peak_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 0.001
+      work:
+        value: 600.00177
+        unit: J
+        rel_tol: 0.002
+      speed_drop:
+        value: 0.165712011
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5006-B1
+  title: Slope equal to the penetration
+  kind: boundary
+  source: The force is not lowered yet.
+  inputs:
+    flat_force: 300 kN
+    thickness: 4 mm
+    penetration: 0.5
+    shear_height: 2 mm
+  expect:
+    warnings:
+    - no_relief
+    results:
+      peak_force:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      working_travel:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5006-V3
+  title: Weak flywheel
+  kind: hand_calculation
+  source: 750 J out of 1233.7 J.
+  inputs:
+    flat_force: 300 kN
+    thickness: 4 mm
+    penetration: 0.5
+    press_efficiency: 0.8
+    flywheel_inertia: 10 kg*m**2
+    flywheel_speed: 150 rpm
+  expect:
+    warnings:
+    - large_drop
+    results:
+      speed_drop:
+        value: 0.373842753
+        unit: '1'
+        rel_tol: 1.0e-06
+      peak_force:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5006-R1
+  title: Press stalls
+  kind: reject
+  source: A flywheel of 5 kg·m² holds only 617 J.
+  inputs:
+    flat_force: 300 kN
+    thickness: 4 mm
+    penetration: 0.5
+    press_efficiency: 0.8
+    flywheel_inertia: 5 kg*m**2
+    flywheel_speed: 150 rpm
+  expect_error: out_of_scope

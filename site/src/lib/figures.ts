@@ -27,6 +27,9 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank'
   | 'humidity-chart' | 'air-mixing' | 'air-coil' | 'evaporator-body' | 'evaporator-train' | 'mixed-crystallizer' | 'drying-curve' | 'wet-surface' | 'slab-diffusion' | 'dryer-balance' | 'crosscurrent-stages' | 'ternary-diagram' | 'leaching-tank'
   | 'chip-shear-plane' | 'merchant-circle' | 'edge-angle-cut' | 'turned-shaft' | 'tool-overhang' | 'boring-bar-cut' | 'milling-arc' | 'ball-nose-cut' | 'scallop-ridges' | 'speed-cost-curves' | 'spindle-torque'
+  | 'taper-work' | 'end-mill-beam' | 'drill-point' | 'countersink-cut' | 'tap-hole-thread' | 'thread-infeed' | 'three-wires' | 'broach-teeth' | 'hob-travel' | 'wheel-contact' | 'spark-pulses' | 'ecm-gap' | 'abrasive-jet'
+  | 'tool-in-holder' | 'shaft-v-block' | 'two-pins-plate' | 'bore-on-mandrel' | 'chuck-jaws' | 'fixture-forces' | 'strap-clamp' | 'ring-in-jaws' | 'punch-and-die' | 'inclined-blade' | 'strip-of-parts' | 'staggered-discs' | 'air-bend-v-die' | 'bend-neutral-line' | 'springback-bend'
+  | 'drawn-cup-section' | 'deep-draw-tool' | 'cup-redraws' | 'cup-ears' | 'hole-flange' | 'grid-circles' | 'three-roll-bender' | 'tube-bend-section' | 'tube-corner-lengths' | 'upset-cylinder' | 'friction-hill' | 'headed-bar' | 'closed-die-forging' | 'forging-hammer' | 'roll-bite' | 'extrusion-container' | 'wire-draw-die' | 'powder-press' | 'compact-wall-friction' | 'sintered-part-shrinkage'
   | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
@@ -54,6 +57,8 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'bubble-bed' | 'runaway-grades' | 'hazard-ladders' | 'shrinking-sphere' | 'mixed-sizes' | 'coke-burning-bed' | 'batch-tangent' | 'unequal-tanks' | 'start-up-curve' | 'laminar-tube' | 'tube-with-recycle' | 'bypass-tank' | 'swinging-reactor' | 'outer-cooler' | 'cold-shot-beds' | 'best-temperature' | 'bent-arrhenius' | 'dump-tank' | 'branched-net' | 'cell-with-tank' | 'voltage-stack'
   | 'core-in-ash' | 'gas-to-catalyst' | 'hydrogen-autoclave' | 'dosing-peak' | 'adiabatic-bomb' | 'heat-balance-tangent' | 'hot-centre' | 'step-growth' | 'radical-chain' | 'copolymer-curve' | 'polymer-kettle' | 'electrolysis-cell' | 'plate-channel' | 'cell-stack'
   | 'gas-heat-curve' | 'enthalpy-levels' | 'kirchhoff-square' | 'insulated-reactor' | 'rise-bar' | 'vant-hoff-line' | 'gibbs-valley' | 'adiabatic-equilibrium' | 'shift-bed' | 'rate-units' | 'rate-order-line' | 'integral-line' | 'surface-sites' | 'activity-decay' | 'competing-paths' | 'jacketed-tank' | 'insulated-tank' | 'heat-curves' | 'hot-batch' | 'dosed-cooling' | 'reflux-condenser' | 'scale-up-vessels' | 'hot-tube' | 'bed-staircase'
+  | 'equilibrium-drum' | 'feed-lines' | 'column-flows' | 'batch-still' | 'short-path' | 'downcomer-gap' | 'tray-samples' | 'recycle-absorber' | 'vent-cooler' | 'lean-rich-profile' | 'quench-tower' | 'heat-pump-column'
+  | 'vapor-curve' | 'azeotrope-lens' | 'boiling-lens' | 'gas-over-water' | 'live-steam-column' | 'pressure-swing' | 'solvent-swap' | 'steam-still' | 'sieve-pattern' | 'tray-plan' | 'nozzle-cones' | 'absorber-stripper' | 'two-films' | 'separation-work'
   | 'reactor-balance' | 'limiting-bars' | 'mole-change' | 'reactor-loop' | 'yield-chain' | 'arrhenius-hill' | 'arrhenius-plot' | 'decay-halves' | 'two-way-rates' | 'catalyst-hours' | 'batch-reactor' | 'semi-batch-dosing' | 'series-reaction' | 'stirred-flow' | 'stirred-row' | 'plug-flow-tube' | 'swelling-flow' | 'inverse-rate' | 'rate-table' | 'tube-bundle-reactor' | 'pressure-bed' | 'tracer-pulse' | 'tracer-step' | 'ideal-ages' | 'tank-model' | 'axial-spread' | 'taylor-tube'
   | 'seated-person' | 'globe-thermometer' | 'draught-desk' | 'comfort-band' | 'supply-line' | 'coil-bypass' | 'air-handling-unit' | 'cooling-tower' | 'enthalpy-lines'
   | 'pipes-in-box' | 'thaw-zone' | 'board-above-pipe' | 'loop-against-frost'
@@ -12970,6 +12975,221 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { L: 'L_e', hl: 'h_l', Hi: 'h_w' },
     caption: 'Each liquid has the volume of its layer over the effective length. Its flow sets how long it stays.',
   },
+  'mechanical/X-1001': {
+    figure: 'vapor-curve', title: 'Vapour pressure curve',
+    labels: { p: 'p_s', t: 't', dp: 'p_t' },
+    caption: 'On the curve liquid and vapour are in balance. Its slope p_t tells how much a small change of pressure moves the boiling point.',
+  },
+  'mechanical/X-1004': {
+    figure: 'vapor-curve', title: 'Curve through measured points',
+    labels: { p1: 'p_3', t1: 't_3', p2: 'p_1', t2: 't_1', p3: 'p_2', t3: 't_2' },
+    caption: 'Two points give the slope, a third one far away gives the bend.',
+  },
+  'mechanical/X-1203': {
+    figure: 'azeotrope-lens', title: 'Liquid and vapour of a real mixture',
+    labels: { x: 'x_1', y: 'y_1' },
+    caption: 'Activity coefficients above 1 push both curves down. They can touch in the middle.',
+  },
+  'mechanical/X-1207': {
+    figure: 'azeotrope-lens', title: 'The azeotrope as the known point',
+    labels: { xa: 'x_1' },
+    caption: 'At the azeotrope vapour and liquid agree, so both activity coefficients follow from the pressure alone.',
+  },
+  'mechanical/X-1213': {
+    figure: 'azeotrope-lens', title: 'Azeotrope that boils lowest',
+    labels: { xa: 'x_a', ta: 't_a' },
+    caption: 'No column at one pressure gets past the azeotrope. With coefficients below 1 the curves bulge upwards and it boils highest.',
+  },
+  'mechanical/X-1401': {
+    figure: 'boiling-lens', title: 'Between bubble and dew point',
+    labels: { tb: 't_b', td: 't_d', g: 'Δ t_g' },
+    caption: 'Drawn for two components. Between the curves the mixture is part liquid and part vapour.',
+  },
+  'mechanical/X-1502': {
+    figure: 'gas-over-water', title: 'Gas above water',
+    labels: { p: 'p_g', P: 'P', t: 't', c: 'c' },
+    caption: 'Twice the partial pressure dissolves twice the amount. Warm water holds less.',
+  },
+  'mechanical/X-2005': {
+    figure: 'live-steam-column', title: 'Steam in place of a reboiler',
+    labels: { xF: 'x_F', xD: 'x_D', xB: 'x_B', R: 'R', S: 's_F', N: 'N' },
+    caption: 'All steam leaves with the bottoms and thins them.',
+  },
+  'mechanical/X-2012': {
+    figure: 'tray-column', title: 'Column with given stages',
+    labels: { F: 'x_F', Dd: 'x_D', R: 'R', N: 'N' },
+    caption: 'The stages are fixed. Reflux and the share of distillate decide what comes out.',
+  },
+  'mechanical/X-2101': {
+    figure: 'tray-column', title: 'Split between top and bottom',
+    labels: { Dd: 'D', N: 'N_min' },
+    caption: 'Components lighter than the light key go over the top, those heavier than the heavy key go down.',
+  },
+  'mechanical/X-2211': {
+    figure: 'solvent-swap', title: 'New solvent at constant level',
+    labels: { V: 'V', Vn: 'V_n', f0: 'φ_e', dist: 'φ_d', m: 'm_n' },
+    caption: 'The old solvent leaves faster than its share when it boils lower.',
+  },
+  'mechanical/X-2301': {
+    figure: 'pressure-swing', title: 'Two columns, two azeotropes',
+    labels: { F: 'F', PA: 'P_A', PB: 'P_B', Sh: 'S_h', Sl: 'S_l', xh: 'x_h', xl: 'x_l' },
+    caption: 'Drawn with the feed to the lower column. The closer x_h and x_l, the more has to go round.',
+  },
+  'mechanical/X-2307': {
+    figure: 'steam-still', title: 'Distilling with steam',
+    labels: { ts: 't_s', P: 'P', po: 'p_o', rs: 'r_s', m: 'm' },
+    caption: 'Both liquids press together against the total pressure, so the still boils below the boiling point of each.',
+  },
+  'mechanical/X-3301': {
+    figure: 'sieve-pattern', title: 'Holes in a triangular pattern',
+    labels: { p: 'p_u', dh: 'd_h', b: 'b_l', Ap: 'A_p' },
+    caption: 'The marked triangle holds half a hole. The open share depends only on the ratio of pitch to hole.',
+  },
+  'mechanical/X-3302': {
+    figure: 'tray-plan', title: 'Tray with one pass',
+    labels: { D: 'D', lw: 'l_w', lp: 'l_p', wd: 'w_d', Aa: 'A_a', Ad: 'A_d' },
+    caption: 'The liquid enters on the left, crosses the active area and leaves over the weir on the right.',
+  },
+  'mechanical/X-4202': {
+    figure: 'nozzle-cones', title: 'Nozzles above a packing',
+    labels: { h: 'h', dc: 'd_c', D: 'D', L: 'L', n: 'n', th: 'θ' },
+    caption: 'A larger height widens the circles, but more liquid then hits the wall.',
+  },
+  'mechanical/X-4208': {
+    figure: 'packed-tower', title: 'Bed on its support',
+    labels: { D: 'D', H: 'Z', dp: 'Δ p' },
+    caption: 'The support carries packing and liquid. The gas carries a part of it, up to lifting the bed.',
+  },
+  'mechanical/X-5007': {
+    figure: 'absorber-stripper', title: 'Solvent going round',
+    labels: { G: 'G', y1: 'Y_1', y2: 'Y_2', x1: 'X_1', x2: 'X_2', L: 'L', NA: 'N_A', NS: 'N_S', GS: 'G_S', YS: 'Y_S' },
+    caption: 'The lean solvent sets how clean the gas can get, the rich one how much has to go round.',
+  },
+  'mechanical/X-5102': {
+    figure: 'two-films', title: 'Coefficients of both films',
+    labels: { yb: 'y_b', yi: 'y_i', kg: 'k_c', kl: 'k_L' },
+    caption: 'Each coefficient is the flow over the driving force in its own film.',
+  },
+  'mechanical/X-5110': {
+    figure: 'packed-tower', title: 'Test of a packed column',
+    labels: { D: 'D', H: 'Z', ug: 'G', B: 'L', Z1: 'y_1', Z2: 'y_2' },
+    caption: 'The contents at both ends and the flows give the height that one transfer unit needs.',
+  },
+  'mechanical/X-5203': {
+    figure: 'two-films', title: 'Reaction in the liquid film',
+    labels: { re: 'E', ci: 'c_A', kl: 'k_L', cB: 'c_B', xB: 'x_B', d: 'δ', N: 'N_A' },
+    caption: 'The reaction uses up the gas inside the film, so its curve starts steeper and more goes over.',
+  },
+  'mechanical/X-6001': {
+    figure: 'absorber-stripper', title: 'Amine going round',
+    labels: { G: 'G', y1: 'y_1', y2: 'y_2', x1: 'α_R', x2: 'α_L', L: 'V_S' },
+    caption: 'Each round the amine carries the difference between rich and lean loading.',
+  },
+  'mechanical/X-6003': {
+    figure: 'absorber-stripper', title: 'Heat for the regenerator',
+    labels: { L: 'm_S', Q: 'Q', QK: 'Q_K', tR: 't_R', tF: 't_F', R: 'R' },
+    caption: 'The reboiler pays for the reaction, for warming the solution and for the steam that leaves at the top.',
+  },
+  'mechanical/X-6303': {
+    figure: 'packed-tower', title: 'Water stripped with air',
+    labels: { ug: 'G', B: 'L', Z2: 'c_G' },
+    caption: 'Water trickles down, air takes the volatile substance out at the top.',
+  },
+  'mechanical/X-7101': {
+    figure: 'separation-work', title: 'Work hidden in the heat',
+    labels: { QR: 'Q_R', TR: 't_R', QC: 'Q_C', TC: 't_C', W: 'W_m' },
+    caption: 'Mixing happens by itself, separating costs work. Nearly the same heat leaves the column, but at a lower temperature.',
+  },
+  'mechanical/X-7301': {
+    figure: 'tray-column', title: 'Test at total reflux',
+    labels: { Dd: 'x_D', N: 'N_t' },
+    caption: 'During the test feed and both products are shut: all vapour comes back as reflux and the column separates best.',
+  },
+  'mechanical/X-1403': {
+    figure: 'equilibrium-drum', title: 'Flash in a drum',
+    labels: { F: 'F', V: 'V', L: 'L', t: 't', P: 'P', psi: 'ψ', y: 'y_1', x: 'x_1' },
+    caption: 'The light components gather in the vapour, the heavy ones in the liquid.',
+  },
+  'mechanical/X-1404': {
+    figure: 'equilibrium-drum', title: 'Flash behind a valve',
+    labels: { F: 'F', tF: 't_F', V: 'V', L: 'L', t: 't', P: 'P', psi: 'ψ', y: 'y_1', x: 'x_1' },
+    caption: 'The heat for the vapour comes from the liquid itself, which cools down to the boiling range at the lower pressure.',
+  },
+  'mechanical/X-1410': {
+    figure: 'feed-lines', title: 'Feed lines in the x-y diagram',
+    labels: { q: 'q', s: 's_q' },
+    caption: 'The line of a boiling feed stands upright, that of saturated vapour is level.',
+  },
+  'mechanical/X-2001': {
+    figure: 'column-flows', title: 'Flows of a column',
+    labels: { F: 'F', D: 'D', B: 'B', R: 'R', V1: 'V_1', L1: 'L_1', V2: 'V_2', L2: 'L_2' },
+    caption: 'Feed splits into distillate and bottoms. Reflux and boil-up go round inside and do the work of separation.',
+  },
+  'mechanical/X-2201': {
+    figure: 'batch-still', title: 'Still without a column',
+    labels: { W0: 'W_0', x0: 'x_0', xW: 'x_W', D: 'D', xD: 'x_D', tau: 'τ' },
+    caption: 'Each drop of distillate is richer than the liquid it comes from, and each is poorer than the one before.',
+  },
+  'mechanical/X-2204': {
+    figure: 'batch-still', title: 'Batch column',
+    labels: { W0: 'W_0', x0: 'x_0', xW: 'x_W', D: 'D', xD: 'x_A', R: 'R', N: 'N', V: 'V' },
+    caption: 'At a constant reflux the first distillate is the purest; the receiver holds the average.',
+  },
+  'mechanical/X-2205': {
+    figure: 'batch-still', title: 'Batch column with rising reflux',
+    labels: { W0: 'W_0', x0: 'x_0', xW: 'x_1', D: 'D', xD: 'x_D', R: 'R_1', N: 'N', V: 'V' },
+    caption: 'The poorer the still, the more reflux keeps the distillate at the same purity.',
+  },
+  'mechanical/X-2407': {
+    figure: 'short-path', title: 'Short way from film to wall',
+    labels: { t: 't', p: 'p_s', P: 'P', s: 's', lam: 'λ', j: 'j' },
+    caption: 'With a mean free path longer than the gap most molecules arrive without a collision.',
+  },
+  'mechanical/X-3108': {
+    figure: 'downcomer-gap', title: 'Gap under the downcomer',
+    labels: { L: 'L', ha: 'h_g', u: 'u_g', hw: 'h_w', hs: 'h_s' },
+    caption: 'As long as the gap lies below the edge of the weir, liquid closes it and no vapour gets into the downcomer.',
+  },
+  'mechanical/X-3208': {
+    figure: 'tray-samples', title: 'Samples around a tray',
+    labels: { yi: 'y_i', yo: 'y_o', xi: 'x_i', xo: 'x_o', E: 'E_V' },
+    caption: 'The efficiency compares the step that the vapour makes with the step to equilibrium.',
+  },
+  'mechanical/X-5005': {
+    figure: 'recycle-absorber', title: 'Absorber with recirculation',
+    labels: { G: 'G', y1: 'y_1', y2: 'y_2', L0: 'L_0', x0: 'x_0', r: 'r', L: 'L', x2: 'x_2', x1: 'x_1', N: 'N_r' },
+    caption: 'The recirculated liquid wets the packing but brings solute back to the top.',
+  },
+  'mechanical/X-5010': {
+    figure: 'vent-cooler', title: 'Gas that takes solvent along',
+    labels: { G: 'G', y0: 'y_0', t: 't', p: 'p_s', y: 'y', m: 'm_v', me: 'm_e', pc: 'p_c', yc: 'y_c', mc: 'm_c' },
+    caption: 'The colder the gas leaves, the less solvent it carries.',
+  },
+  'mechanical/X-6004': {
+    figure: 'lean-rich-profile', title: 'Temperatures in the exchanger',
+    labels: { L1: 't_L1', L2: 't_L2', R1: 't_R1', R2: 't_R2', dc: 'Δ t_c', dh: 'Δ t_h', Q: 'Q' },
+    caption: 'The closer both lines run, the more heat is recovered and the larger the exchanger.',
+  },
+  'mechanical/X-6107': {
+    figure: 'quench-tower', title: 'Hot gas in a spray tower',
+    labels: { t1: 't_1', y1: 'y_1', V1: 'V_1', ts: 't_s', y2: 'y_2', V2: 'V_2', mE: 'm_E', tW: 't_W', G: 'G' },
+    caption: 'The heat of the gas goes into evaporating water, not into warming the liquid that circulates.',
+  },
+  'mechanical/X-7001': {
+    figure: 'column-flows', title: 'Heat in at the bottom, out at the top',
+    labels: { F: 'F', D: 'D', R: 'R', V1: 'V_1', V2: 'V_2', QC: 'Q_C', mW: 'm_W', QR: 'Q_R', mS: 'm_S' },
+    caption: 'Almost all of the heat that the reboiler puts in leaves again through the condenser.',
+  },
+  'mechanical/X-7002': {
+    figure: 'column-flows', title: 'The coolant sets the pressure',
+    labels: { P: 'P_t', tp: 't_p', tC: 't_C' },
+    caption: 'The overhead product has to condense a little above the temperature of the coolant; that fixes the pressure.',
+  },
+  'mechanical/X-7103': {
+    figure: 'heat-pump-column', title: 'Overhead vapour heats the reboiler',
+    labels: { n: 'n', t1: 't_1', p1: 'p_1', Pm: 'P_m', tK: 't_K', p2: 'p_2', t2: 't_2', tR: 't_R', QH: 'Q_H', psi: 'ψ' },
+    caption: 'Behind the reboiler the condensate is let down to the pressure of the column and serves as reflux and product.',
+  },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',
     labels: { D: 'D', Ht: 'H_t', v: 'u_n' },
@@ -13349,5 +13569,315 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'conveyor-discharge', title: 'Stream behind the head pulley',
     labels: { V: 'V', D: 'D', H1: 'H_1', h: 'h', x: 'x', xu: 'x_u', Vh: 'V_h' },
     caption: 'Drawn to scale for 2.5 m/s and a pulley of 800 mm. The upper edge moves faster than the belt and lands farther out.',
+  },
+  'mechanical/Y-2008': {
+    figure: 'taper-work', title: 'Bar with a taper',
+    labels: { D: 'D', d: 'd', l: 'l', L: 'L', a: 'α' },
+    caption: 'The compound slide is set to half of the taper angle. An offset tailstock tilts the whole length between the centres.',
+  },
+  'mechanical/Y-2110': {
+    figure: 'end-mill-beam', title: 'End mill as a stepped beam',
+    labels: { L1: 'L_1', L2: 'L_2', D1: 'D_1', D2: 'D_2', F: 'F', d: 'δ' },
+    caption: 'The fluted part is thinner and has less metal, so its length counts most.',
+  },
+  'mechanical/Y-2205': {
+    figure: 'drill-point', title: 'Travel of the drill',
+    labels: { D: 'D', L: 'L', p: 'p', U: 'U', A: 'A', s: 'σ' },
+    caption: 'The drill travels the depth of the hole, the length of its point, the approach and the overrun.',
+  },
+  'mechanical/Y-2210': {
+    figure: 'countersink-cut', title: 'Cone at the mouth of a hole',
+    labels: { D: 'D', d: 'd', h: 'h', zt: 'z_t', th: 'θ' },
+    caption: 'The machine is set by the depth of the tip, the drawing gives the diameter at the surface.',
+  },
+  'mechanical/Y-2301': {
+    figure: 'tap-hole-thread', title: 'Section of the tapped hole',
+    labels: { D: 'D', dh: 'd_h', P: 'P', D1: 'D_1' },
+    caption: 'A hole wider than the basic minor diameter leaves less than the full height of the thread.',
+  },
+  'mechanical/Y-2305': {
+    figure: 'thread-infeed', title: 'Groove cut in steps of equal area',
+    labels: { h: 'h', a1: 'a_1', an: 'a_N', al: 'α' },
+    caption: 'The groove gets wider as it gets deeper, so equal areas need smaller and smaller infeeds.',
+  },
+  'mechanical/Y-2310': {
+    figure: 'three-wires', title: 'Wires in the grooves',
+    labels: { M: 'M', d2: 'd_2', w: 'w', P: 'P' },
+    caption: 'Wires of the best size touch the flanks right at the pitch diameter. Then an error of the thread angle has the least effect.',
+  },
+  'mechanical/Y-2401': {
+    figure: 'broach-teeth', title: 'Teeth in the cut',
+    labels: { l: 'l', p: 'p', F: 'F' },
+    caption: 'The force depends on how many teeth are in the work at the same time.',
+  },
+  'mechanical/Y-2501': {
+    figure: 'hob-travel', title: 'Path of the hob',
+    labels: { A: 'A_1', b: 'b', U: 'U', D: 'D', h: 'h' },
+    caption: 'A larger hob needs a longer approach. Cutting several blanks at once spreads it over more gears.',
+  },
+  'mechanical/Y-3003': {
+    figure: 'wheel-contact', title: 'Wheel on flat work',
+    labels: { ds: 'd_e', ae: 'a_e', lc: 'l_c', vs: 'v_s', vw: 'v_w' },
+    caption: 'A grain cuts along the whole contact, so its chip is long and very thin.',
+  },
+  'mechanical/Y-3005': {
+    figure: 'wheel-contact', title: 'Wheel on flat work',
+    labels: { ds: 'd_s', ae: 'a_e', lc: 'l_c' },
+    caption: 'Outside grinding bends the work away and shortens the contact. Inside grinding does the opposite.',
+  },
+  'mechanical/Y-3201': {
+    figure: 'spark-pulses', title: 'Pulses over time',
+    labels: { U: 'U', I: 'I', ton: 't_on', toff: 't_off', tc: 't_c' },
+    caption: 'Longer pulses remove more with each spark and leave deeper craters.',
+  },
+  'mechanical/Y-3205': {
+    figure: 'ecm-gap', title: 'Tool and work',
+    labels: { vf: 'v_f', s: 's', A: 'A', I: 'I', U: 'U' },
+    caption: 'The gap sets itself: when it gets narrow the current rises and the work dissolves faster.',
+  },
+  'mechanical/Y-3306': {
+    figure: 'abrasive-jet', title: 'Cutting head and plate',
+    labels: { p: 'p', do: 'd_o', ma: 'm_a', vj: 'v_j', vf: 'v_f', h: 'h_t', w: 'w' },
+    caption: 'The power of the abrasive divided by kerf width and traverse speed gives the depth.',
+  },
+  'mechanical/Y-4001': {
+    figure: 'tool-in-holder', title: 'Tool, holder and spindle',
+    labels: { F: 'F', D: 'D', L: 'L', d: 'δ' },
+    caption: 'The bending of the tool grows with the third power of its free length, the tilt of the clamping with the second.',
+  },
+  'mechanical/Y-4101': {
+    figure: 'shaft-v-block', title: 'Shaft in a V-block',
+    labels: { d: 'd', al: 'α', H: 'H' },
+    caption: 'A smaller shaft lies lower. Across the bisector the block centres every shaft without error.',
+  },
+  'mechanical/Y-4102': {
+    figure: 'two-pins-plate', title: 'Plate on two pins',
+    labels: { D1: 'D_1', D2: 'D_2', d1: 'd_1', b: 'b', L: 'L' },
+    caption: 'The relieved pin guides only across the line of the pins. Along it the plate has room for the tolerance of the distance.',
+  },
+  'mechanical/Y-4103': {
+    figure: 'bore-on-mandrel', title: 'Work on a mandrel',
+    labels: { D: 'D', d: 'd', X: 'X_2' },
+    caption: 'On a horizontal mandrel the work always hangs on the same side.',
+  },
+  'mechanical/Y-4201': {
+    figure: 'chuck-jaws', title: 'Forces on the jaws',
+    labels: { Fj: 'F_j', Ff: 'F_f', n: 'n' },
+    caption: 'Gripped from outside, the pull of the turning jaws takes away grip. Gripped from inside, it adds grip.',
+  },
+  'mechanical/Y-4202': {
+    figure: 'chuck-jaws', title: 'Forces on the jaws',
+    labels: { Ff: 'F_f', n: 'n' },
+    caption: 'The pull of the jaws grows with the square of the speed.',
+  },
+  'mechanical/Y-4203': {
+    figure: 'fixture-forces', title: 'Forces on the work',
+    labels: { P: 'P', F: 'F', G: 'G', R: 'R', h: 'h', lc: 'l_c' },
+    caption: 'Friction under the work takes part of the side force and the stop takes the rest.',
+  },
+  'mechanical/Y-4204': {
+    figure: 'strap-clamp', title: 'Strap clamp',
+    labels: { F: 'F', Fs: 'F_s', Fh: 'F_h', a: 'a', b: 'b' },
+    caption: 'The nearer the stud is to the work, the more of its tension reaches the work.',
+  },
+  'mechanical/Y-4208': {
+    figure: 'ring-in-jaws', title: 'Ring pressed by three jaws',
+    labels: { d1: 'δ_1', d2: 'δ_2' },
+    caption: 'The shape is drawn far too large. Bored round in this state, the ring keeps the same error when it is let go.',
+  },
+  'mechanical/Y-5001': {
+    figure: 'punch-and-die', title: 'Punch, sheet and die',
+    labels: { F: 'F', t: 't' },
+    caption: 'The force is the area of the cut edge times the shear strength.',
+  },
+  'mechanical/Y-5005': {
+    figure: 'punch-and-die', title: 'Punch, sheet and die',
+    labels: { dp: 'd_p', dd: 'd_d', c: 'c', t: 't' },
+    caption: 'The blank takes the size of the die, the hole that of the punch.',
+  },
+  'mechanical/Y-5008': {
+    figure: 'strip-of-parts', title: 'Strip with one row of parts',
+    labels: { l: 'l', B: 'B', Be: 'B_e', C: 'C', W: 'W' },
+    caption: 'Each stroke uses one pitch of the strip.',
+  },
+  'mechanical/Y-5009': {
+    figure: 'staggered-discs', title: 'Three staggered rows',
+    labels: { D: 'D', C: 'C', r: 'r', W: 'W' },
+    caption: 'Three neighbours form a triangle with equal sides, so the rows are closer than one pitch.',
+  },
+  'mechanical/Y-5016': {
+    figure: 'inclined-blade', title: 'Plate shear from the front',
+    labels: { F: 'F', ph: 'φ', t: 't', ba: 'b_a', b: 'b' },
+    caption: 'A steeper blade cuts a shorter part at a time and needs less force but more travel.',
+  },
+  'mechanical/Y-5101': {
+    figure: 'air-bend-v-die', title: 'Sheet over a V die',
+    labels: { F: 'F', V: 'V', t: 't' },
+    caption: 'The sheet works like a beam on the two shoulders with the punch in the middle.',
+  },
+  'mechanical/Y-5104': {
+    figure: 'bend-neutral-line', title: 'Neutral line of a bend',
+    labels: { R: 'R', t: 't', rho: 'ρ', A: 'A', B: 'B' },
+    caption: 'The inside is pressed together and the outside is stretched. Between them lies the line that keeps its length.',
+  },
+  'mechanical/Y-5108': {
+    figure: 'springback-bend', title: 'Bend under load and after',
+    labels: { R1: 'R_1', R2: 'R_2' },
+    caption: 'The length of the arc stays the same, so a larger radius means a smaller bend angle.',
+  },
+  'mechanical/Y-5110': {
+    figure: 'air-bend-v-die', title: 'Sheet over a V die',
+    labels: { V: 'V', t: 't', R: 'R' },
+    caption: 'In air bending the opening of the die sets the inside radius.',
+  },
+  'mechanical/Y-5201': {
+    figure: 'drawn-cup-section', title: 'Cup and flat blank',
+    labels: { di: 'd_i', H: 'H', t: 't', rp: 'r_p', rd: 'r_d', df: 'd_f', D: 'D' },
+    caption: 'The sheet keeps its thickness, so the cup and the blank have the same surface.',
+  },
+  'mechanical/Y-5203': {
+    figure: 'deep-draw-tool', title: 'Punch, die and blank holder',
+    labels: { F: 'F', Fh: 'F_h', Db: 'D_b', Dp: 'D_p' },
+    caption: 'The wall of the cup carries the punch force. If the blank is too large, the wall tears.',
+  },
+  'mechanical/Y-5204': {
+    figure: 'deep-draw-tool', title: 'Punch, die and blank holder',
+    labels: { Fh: 'F_h', Db: 'D_b', Dp: 'D_p', Rd: 'R_d' },
+    caption: 'The holder presses on the ring outside the die radius and keeps it from wrinkling.',
+  },
+  'mechanical/Y-5206': {
+    figure: 'cup-redraws', title: 'Blank and cups after each draw',
+    labels: { D: 'D', d1: 'd_1', d2: 'd_2', d: 'd' },
+    caption: 'Each draw makes the cup narrower and higher. The surface stays the same.',
+  },
+  'mechanical/Y-5207': {
+    figure: 'deep-draw-tool', title: 'Punch, die and clearance',
+    labels: { Dp: 'D_p', Dd: 'D_d', Rd: 'R_d', z: 'z' },
+    caption: 'The gap is a little wider than the sheet, because the rim of the blank gets thicker.',
+  },
+  'mechanical/Y-5209': {
+    figure: 'cup-ears', title: 'Ears on a drawn cup',
+    labels: { r0: 'r_0', r45: 'r_45', r90: 'r_90', ph: 'φ_e' },
+    caption: 'Drawn for a sheet with ears at 45° to the rolling direction.',
+  },
+  'mechanical/Y-5301': {
+    figure: 'hole-flange', title: 'Hole with a collar',
+    labels: { d0: 'd_0', D: 'D', H: 'H', t: 't', r: 'r' },
+    caption: 'The edge of the pilot hole is stretched to the size of the collar and gets thinner.',
+  },
+  'mechanical/Y-5401': {
+    figure: 'grid-circles', title: 'Grid circle before and after',
+    labels: { e1: 'e_1' },
+    caption: 'The long axis of the ellipse gives the major strain, which must stay below the limit.',
+  },
+  'mechanical/Y-5402': {
+    figure: 'grid-circles', title: 'Grid circle before and after',
+    labels: { e1: 'ε_1' },
+    caption: 'The long axis of the ellipse gives the major strain.',
+  },
+  'mechanical/Y-5403': {
+    figure: 'grid-circles', title: 'Grid circle before and after',
+    labels: { e1: 'ε_1', e2: 'ε_2' },
+    caption: 'What the sheet gains in its plane it loses in thickness.',
+  },
+  'mechanical/Y-5501': {
+    figure: 'three-roll-bender', title: 'Plate between three rolls',
+    labels: { Dt: 'D_t', Ds: 'D_s', L: 'L', w: 'w', R1: 'R_1' },
+    caption: 'The travel counts from the position where the top roll just touches the flat plate.',
+  },
+  'mechanical/Y-5502': {
+    figure: 'three-roll-bender', title: 'Plate between three rolls',
+    labels: { Ds: 'D_s', L: 'L', R1: 'R_1', F: 'F' },
+    caption: 'The side rolls push at right angles to the plate, so they carry more than half of the force each.',
+  },
+  'mechanical/Y-5505': {
+    figure: 'tube-bend-section', title: 'Bent tube cut open',
+    labels: { D: 'D', t: 't', to: 't_o', ti: 't_i', R: 'R' },
+    caption: 'The outside of the bend is stretched and gets thinner. The inside is pressed together.',
+  },
+  'mechanical/Y-5506': {
+    figure: 'tube-bend-section', title: 'Bent tube cut open',
+    labels: { D: 'D', t: 't', R: 'R' },
+    caption: 'The tighter the bend, the higher the strain of the wall and the moment.',
+  },
+  'mechanical/Y-5508': {
+    figure: 'tube-corner-lengths', title: 'Lengths to the corner',
+    labels: { A1: 'A_i', A2: 'A_i', R: 'R_i', th: 'θ_i' },
+    caption: 'The tube follows the arc and not the corner, so the cut length is shorter than the sum of the legs.',
+  },
+  'mechanical/Y-6001': {
+    figure: 'upset-cylinder', title: 'Cylinder between flat dies',
+    labels: { D0: 'D_0', h0: 'h_0', h1: 'h_1', F: 'F' },
+    caption: 'The volume stays the same, so the piece gets wider as it gets lower.',
+  },
+  'mechanical/Y-6002': {
+    figure: 'friction-hill', title: 'Pressure over the width',
+    labels: { b: 'b', h: 'h', pe: 'p_e', pk: 'p_max' },
+    caption: 'Friction holds the metal back, so the pressure rises toward the middle.',
+  },
+  'mechanical/Y-6003': {
+    figure: 'friction-hill', title: 'Pressure over the diameter',
+    labels: { b: 'D', h: 'h', pe: 'p_e', pk: 'p_max' },
+    caption: 'Friction holds the metal back, so the pressure rises toward the axis.',
+  },
+  'mechanical/Y-6004': {
+    figure: 'headed-bar', title: 'Bar and head',
+    labels: { d: 'd', l: 'l_0', D: 'D', H: 'H' },
+    caption: 'If the free length is much more than twice the bar diameter, the bar buckles.',
+  },
+  'mechanical/Y-6005': {
+    figure: 'closed-die-forging', title: 'Part and flash between the dies',
+    labels: { F: 'F_2', A: 'A', Af: 'A_f' },
+    caption: 'The flash cools fast and closes the gap, so the pressure rises until the die is full.',
+  },
+  'mechanical/Y-6009': {
+    figure: 'forging-hammer', title: 'Ram, forging and anvil',
+    labels: { mr: 'm_r', H: 'H', Fz: 'F_z', ma: 'm_a', v: 'v' },
+    caption: 'The heavier the anvil, the more of the energy goes into the forging.',
+  },
+  'mechanical/Y-6101': {
+    figure: 'roll-bite', title: 'Strip between two rolls',
+    labels: { t0: 't_0', t1: 't_1', R: 'R', al: 'α', L: 'L' },
+    caption: 'The rolls pull the strip in only if the coefficient of friction is at least the tangent of the angle of the bite.',
+  },
+  'mechanical/Y-6102': {
+    figure: 'roll-bite', title: 'Strip between two rolls',
+    labels: { t0: 't_0', t1: 't_1', R: 'R', L: 'L' },
+    caption: 'The force is the mean pressure times the width and the length of the contact.',
+  },
+  'mechanical/Y-6201': {
+    figure: 'extrusion-container', title: 'Billet, container and die',
+    labels: { F: 'F', D0: 'D_0', L: 'L', al: 'α', A1: 'A_1' },
+    caption: 'In direct extrusion the billet slides along the container, which costs extra pressure.',
+  },
+  'mechanical/Y-6202': {
+    figure: 'extrusion-container', title: 'Billet, container and die',
+    labels: { F: 'F', D0: 'D_0', L: 'L', A1: 'A_1' },
+    caption: 'As the billet gets shorter, less friction at the container is left.',
+  },
+  'mechanical/Y-6206': {
+    figure: 'wire-draw-die', title: 'Wire in a die',
+    labels: { D0: 'D_0', D1: 'D_1', al: 'α', F: 'F' },
+    caption: 'The drawn wire carries the whole force, so it must be stronger than the draw stress.',
+  },
+  'mechanical/Y-6207': {
+    figure: 'wire-draw-die', title: 'Wire in a die',
+    labels: { D0: 'D_0', D1: 'D_1', al: 'α' },
+    caption: 'Each die takes the wire of the die before it.',
+  },
+  'mechanical/Y-6301': {
+    figure: 'powder-press', title: 'Filling and pressing',
+    labels: { hf: 'h_f', h: 'h', p: 'p' },
+    caption: 'The mass stays the same, so the fill is as many times higher as the part is denser.',
+  },
+  'mechanical/Y-6303': {
+    figure: 'compact-wall-friction', title: 'Powder column in the die',
+    labels: { p0: 'p_0', pm: 'p_min', H: 'H', D: 'D' },
+    caption: 'Pressed from one end, the far end gets the lowest pressure and density.',
+  },
+  'mechanical/Y-6304': {
+    figure: 'sintered-part-shrinkage', title: 'Part before and after sintering',
+    labels: { ld: 'l_d', ls: 'l_s', hg: 'h_g', hs: 'h_s' },
+    caption: 'The die is made larger by the shrinkage. The height often shrinks by another share.',
   },
 };

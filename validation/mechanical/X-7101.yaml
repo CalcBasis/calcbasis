@@ -1,0 +1,120 @@
+calculation: mechanical/X-7101
+cases:
+- id: X-7101-V1
+  title: Equal feed split to 98 %
+  kind: cross_check
+  source: Work of reversible compression from partial to total pressure, integrated for each component.
+  inputs:
+    components: &id001
+    - feed: 50 kmol/h
+      distillate: 49 kmol/h
+    - feed: 50 kmol/h
+      distillate: 1 kmol/h
+    reboiler_duty: 1500 kW
+    reboiler_temperature: 110 degC
+    condenser_temperature: 80 degC
+  expect:
+    no_warnings: true
+    results:
+      least_work:
+        value: 40.9790924
+        unit: kW
+        rel_tol: 1.0e-06
+      molar_work:
+        value: 1.47524733
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      supplied_work:
+        value: 99.1560658
+        unit: kW
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.413278725
+        unit: '1'
+        rel_tol: 1.0e-06
+      lost_work:
+        value: 58.1769734
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-7101-V2
+  title: Three components, surroundings at 10 °C
+  kind: cross_check
+  source: The same integration.
+  inputs:
+    components:
+    - feed: 30 kmol/h
+      distillate: 30 kmol/h
+    - feed: 40 kmol/h
+      distillate: 38 kmol/h
+    - feed: 30 kmol/h
+      distillate: 0.5 kmol/h
+    surroundings_temperature: 10 degC
+  expect:
+    no_warnings: true
+    results:
+      least_work:
+        value: 33.8884408
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-7101-B1
+  title: Complete separation of equal parts
+  kind: boundary
+  source: R·T·ln 2 per mole.
+  inputs:
+    components:
+    - feed: 50 kmol/h
+      distillate: 50 kmol/h
+    - feed: 50 kmol/h
+      distillate: 0 kmol/h
+  expect:
+    results:
+      molar_work:
+        value: 1.71828208
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: X-7101-B2
+  title: Two products like the feed
+  kind: boundary
+  source: No work.
+  inputs:
+    components:
+    - feed: 50 kmol/h
+      distillate: 25 kmol/h
+    - feed: 50 kmol/h
+      distillate: 25 kmol/h
+  expect:
+    results:
+      least_work:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+- id: X-7101-R1
+  title: More than the feed holds
+  kind: reject
+  source: 51 of 50 kmol/h.
+  inputs:
+    components:
+    - feed: 50 kmol/h
+      distillate: 51 kmol/h
+    - feed: 50 kmol/h
+      distillate: 1 kmol/h
+  expect_error: invalid_value
+- id: X-7101-R2
+  title: Heat with too little work value
+  kind: reject
+  source: Such a column would be a perpetual motion machine.
+  inputs:
+    components: *id001
+    reboiler_duty: 100 kW
+    reboiler_temperature: 110 degC
+    condenser_temperature: 80 degC
+  expect_error: out_of_scope
+- id: X-7101-R3
+  title: Condenser temperature left out
+  kind: reject
+  source: The efficiency needs it.
+  inputs:
+    components: *id001
+    reboiler_duty: 1500 kW
+    reboiler_temperature: 110 degC
+  expect_error: missing_input

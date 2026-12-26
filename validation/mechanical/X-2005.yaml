@@ -1,0 +1,150 @@
+calculation: mechanical/X-2005
+cases:
+- id: X-2005-V1
+  title: Dilute feed at its boiling point
+  kind: cross_check
+  source: Three balances solved as linear equations; stages stepped off with the equilibrium by root finding.
+  inputs:
+    relative_volatility: 5
+    feed: 0.1
+    distillate: 0.7
+    bottoms: 0.002
+  expect:
+    no_warnings: true
+    results:
+      stages:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_exact:
+        value: 11.8912274
+        unit: '1'
+        rel_tol: 1.0e-06
+      feed_stage:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      reflux:
+        value: 1.73333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      steam_ratio:
+        value: 0.380780895
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_share:
+        value: 0.139310083
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottoms_share:
+        value: 1.24147081
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery:
+        value: 0.975170584
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2005-V2
+  title: Cold feed and given reflux
+  kind: cross_check
+  source: Three balances solved as linear equations; stages stepped off with the equilibrium by root finding.
+  inputs:
+    relative_volatility: 5
+    feed: 0.1
+    distillate: 0.7
+    bottoms: 0.002
+    feed_quality: 1.1
+    reflux_ratio: 3
+  expect:
+    no_warnings: true
+    results:
+      stages:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_exact:
+        value: 7.11137458
+        unit: '1'
+        rel_tol: 1.0e-06
+      feed_stage:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 0.918033989
+        unit: '1'
+        rel_tol: 1.0e-06
+      reflux:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steam_ratio:
+        value: 0.654107649
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_share:
+        value: 0.138526912
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottoms_share:
+        value: 1.51558074
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery:
+        value: 0.969688385
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2005-B1
+  title: Bottoms almost free of the light component
+  kind: boundary
+  source: The recovery goes to 1.
+  inputs:
+    relative_volatility: 5
+    feed: 0.1
+    distillate: 0.7
+    bottoms: 1.0e-07
+  expect:
+    results:
+      recovery:
+        value: 0.999998752
+        unit: '1'
+        rel_tol: 1.0e-06
+      steam_ratio:
+        value: 0.390475703
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2005-R1
+  title: Reflux below the minimum
+  kind: reject
+  source: No number of stages is enough.
+  inputs:
+    relative_volatility: 5
+    feed: 0.1
+    distillate: 0.7
+    bottoms: 0.002
+    reflux_ratio: 0.3
+  expect_error: invalid_value
+- id: X-2005-R2
+  title: Distillate that a flash reaches
+  kind: reject
+  source: The vapour of the feed has 0.357.
+  inputs:
+    relative_volatility: 5
+    feed: 0.1
+    distillate: 0.3
+    bottoms: 0.002
+  expect_error: out_of_scope
+- id: X-2005-R3
+  title: Bottoms richer than the feed
+  kind: reject
+  source: The order is wrong.
+  inputs:
+    relative_volatility: 5
+    feed: 0.1
+    distillate: 0.7
+    bottoms: 0.2
+  expect_error: invalid_value

@@ -1,0 +1,132 @@
+calculation: mechanical/Y-5506
+cases:
+- id: Y-5506-V1
+  title: Yield strength only
+  kind: cross_check
+  source: Plastic modulus by integration over the ring.
+  inputs:
+    outside_diameter: 60 mm
+    wall: 3 mm
+    bend_radius: 180 mm
+    yield_strength: 235 MPa
+    bend_speed: 2 rpm
+  expect:
+    no_warnings: true
+    results:
+      plastic_modulus:
+        value: 9.756
+        unit: cm**3
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 1.71377453
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment:
+        value: 2.29266
+        unit: kN*m
+        rel_tol: 1.0e-06
+      torque:
+        value: 2.29266
+        unit: kN*m
+        rel_tol: 1.0e-06
+      fibre_strain:
+        value: 16.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      bend_flow_stress:
+        value: 235.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      power:
+        value: 0.480173588
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-5506-V2
+  title: Hardening steel with a fixed pressure die
+  kind: cross_check
+  source: K·(y/R)ⁿ·y integrated over the ring; the die adds 0.1·20 kN·210 mm.
+  inputs:
+    outside_diameter: 60 mm
+    wall: 3 mm
+    bend_radius: 180 mm
+    yield_strength: 235 MPa
+    strength_coefficient: 530 MPa
+    hardening_exponent: 0.26
+    pressure_die_force: 20 kN
+    friction: 0.1
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 2.97397055
+        unit: kN*m
+        rel_tol: 1.0e-06
+      torque:
+        value: 3.39397055
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bend_flow_stress:
+        value: 304.835029
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-5506-B1
+  title: Solid bar
+  kind: boundary
+  source: Z = D³/6.
+  inputs:
+    outside_diameter: 30 mm
+    bend_radius: 90 mm
+    yield_strength: 250 MPa
+  expect:
+    no_warnings: true
+    results:
+      plastic_modulus:
+        value: 4.5
+        unit: cm**3
+        rel_tol: 1.0e-06
+      moment:
+        value: 1.125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 0.6626797
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: Y-5506-V3
+  title: Very gentle bend
+  kind: hand_calculation
+  source: Fibre strain 0.6 %.
+  inputs:
+    outside_diameter: 60 mm
+    wall: 3 mm
+    bend_radius: 5000 mm
+    yield_strength: 235 MPa
+  expect:
+    warnings:
+    - partly_elastic
+    results:
+      fibre_strain:
+        value: 0.6
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5506-R1
+  title: Wall too thick
+  kind: reject
+  source: 35 mm wall in a tube of 60 mm.
+  inputs:
+    outside_diameter: 60 mm
+    wall: 35 mm
+    bend_radius: 180 mm
+    yield_strength: 235 MPa
+  expect_error: out_of_scope
+- id: Y-5506-R2
+  title: Exponent alone
+  kind: reject
+  source: n without K.
+  inputs:
+    outside_diameter: 60 mm
+    wall: 3 mm
+    bend_radius: 180 mm
+    yield_strength: 235 MPa
+    hardening_exponent: 0.2
+  expect_error: missing_input

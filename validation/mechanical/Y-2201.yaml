@@ -1,0 +1,88 @@
+calculation: mechanical/Y-2201
+cases:
+- id: Y-2201-V1
+  title: 20 mm drill in steel of 200 HB
+  kind: hand_calculation
+  source: Equations 9.41 and 9.42 of NPTEL lesson 9 in kgf, times 9.80665.
+  inputs:
+    hardness: 200
+    diameter: 20 mm
+    feed: 0.3 mm
+    cutting_speed: 25 m/min
+  expect:
+    no_warnings: true
+    results:
+      torque:
+        value: 14.3093834
+        unit: N*m
+        rel_tol: 1.0e-06
+      thrust:
+        value: 3329.60819
+        unit: N
+        rel_tol: 1.0e-06
+      chisel_share:
+        value: 0.518370421
+        unit: '1'
+        rel_tol: 1.0e-06
+      spindle_speed:
+        value: 397.887358
+        unit: rpm
+        rel_tol: 1.0e-06
+      power:
+        value: 0.596224308
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-2201-V2
+  title: Worn drill, work per volume
+  kind: cross_check
+  source: The specific force that belongs to the equation, 8·0.087·HB·(f·d)^−0.2 kgf/mm², is integrated along both
+    edges; 20 % more for wear.
+  inputs:
+    hardness: 180
+    diameter: 10 mm
+    feed: 0.2 mm
+    force_factor: 1.2
+  expect:
+    no_warnings: true
+    results:
+      torque:
+        value: 3.20861549
+        unit: N*m
+        rel_tol: 1.0e-06
+      thrust:
+        value: 1185.18445
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-2201-B1
+  title: Hardest steel covered
+  kind: boundary
+  source: 250 HB.
+  inputs:
+    hardness: 250
+    diameter: 10 mm
+    feed: 0.2 mm
+  expect:
+    no_warnings: true
+    results:
+      torque:
+        value: 3.71367534
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Y-2201-R1
+  title: Hard steel
+  kind: reject
+  source: 300 HB lies beyond the constants.
+  inputs:
+    hardness: 300
+    diameter: 10 mm
+    feed: 0.2 mm
+  expect_error: out_of_scope
+- id: Y-2201-R2
+  title: Feed as large as the drill
+  kind: reject
+  source: 6 mm per turn with a drill of 10 mm.
+  inputs:
+    hardness: 200
+    diameter: 10 mm
+    feed: 6 mm
+  expect_error: out_of_scope

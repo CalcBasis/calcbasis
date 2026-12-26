@@ -1,0 +1,139 @@
+calculation: mechanical/Y-3205
+cases:
+- id: Y-3205-V1
+  title: Pure iron, 600 mm³ per minute
+  kind: published
+  source: 'NPTEL lesson 38, problem 1: 268.8 A.'
+  inputs:
+    elements: &id001
+    - mass_share: 1
+      atomic_mass: 56 g/mol
+      valency: 2
+    density: 7800 kg/m**3
+    removal_rate: 600 mm**3/min
+  expect:
+    no_warnings: true
+    results:
+      current:
+        value: 268.8
+        unit: A
+        rel_tol: 0.0005
+      equivalent_mass:
+        value: 28.0
+        unit: g/mol
+        rel_tol: 1.0e-06
+- id: Y-3205-V2
+  title: Gap of 2 mm in iron
+  kind: hand_calculation
+  source: Data of NPTEL lesson 38, problem 3. Its last step reads 2 = (V − 2.5)/5.615, which gives 13.73 V; the
+    8.73 V printed there is a slip.
+  inputs:
+    elements:
+    - mass_share: 1
+      atomic_mass: 55.85 g/mol
+      valency: 2
+    density: 7800 kg/m**3
+    removal_rate: 250 mm**3/min
+    area: 1000 mm**2
+    voltage: 13.73 V
+    overvoltage: 2.5 V
+    resistivity: 50 ohm*mm
+  expect:
+    no_warnings: true
+    results:
+      gap:
+        value: 2.0
+        unit: mm
+        rel_tol: 0.0005
+      feed_rate:
+        value: 0.25
+        unit: mm/min
+        rel_tol: 1.0e-06
+      current_density:
+        value: 0.112309758
+        unit: A/mm**2
+        rel_tol: 0.0002
+- id: Y-3205-V3
+  title: Nickel alloy, charge counted per gram
+  kind: cross_check
+  source: The atoms of each element in 1 g are counted with their electrons. The composition is that of NPTEL lesson
+    38, problem 2, whose solution uses 0.75 in place of 0.70 for nickel and is not used.
+  inputs:
+    elements:
+    - mass_share: 0.7
+      atomic_mass: 58.71 g/mol
+      valency: 2
+    - mass_share: 0.2
+      atomic_mass: 51.99 g/mol
+      valency: 2
+    - mass_share: 0.05
+      atomic_mass: 55.85 g/mol
+      valency: 2
+    - mass_share: 0.05
+      atomic_mass: 47.9 g/mol
+      valency: 3
+    density: 8070 kg/m**3
+    current: 2000 A
+    area: 1500 mm**2
+    current_efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      mass_rate:
+        value: 30.6989715
+        unit: g/min
+        rel_tol: 1.0e-06
+      removal_rate:
+        value: 3804.08569
+        unit: mm**3/min
+        rel_tol: 1.0e-06
+      feed_rate:
+        value: 2.53605713
+        unit: mm/min
+        rel_tol: 1.0e-06
+- id: Y-3205-B1
+  title: Shares just within 1 %
+  kind: boundary
+  source: 0.995 in all is accepted and scaled.
+  inputs:
+    elements:
+    - mass_share: 0.995
+      atomic_mass: 56 g/mol
+      valency: 2
+    density: 7800 kg/m**3
+    current: 100 A
+  expect:
+    no_warnings: true
+    results:
+      equivalent_mass:
+        value: 28.0
+        unit: g/mol
+        rel_tol: 1.0e-06
+- id: Y-3205-R1
+  title: Shares that do not add up
+  kind: reject
+  source: 0.7 and 0.2 leave a tenth open.
+  inputs:
+    elements:
+    - mass_share: 0.7
+      atomic_mass: 58.7 g/mol
+      valency: 2
+    - mass_share: 0.2
+      atomic_mass: 52 g/mol
+      valency: 2
+    density: 8070 kg/m**3
+    current: 100 A
+  expect_error: out_of_scope
+- id: Y-3205-R2
+  title: Voltage below the overvoltage
+  kind: reject
+  source: No current would flow.
+  inputs:
+    elements: *id001
+    density: 7800 kg/m**3
+    current: 100 A
+    area: 100 mm**2
+    voltage: 2 V
+    overvoltage: 2.5 V
+    resistivity: 50 ohm*mm
+  expect_error: out_of_scope

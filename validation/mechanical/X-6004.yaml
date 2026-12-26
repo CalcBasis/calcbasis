@@ -1,0 +1,163 @@
+calculation: mechanical/X-6004
+cases:
+- id: X-6004-V1
+  title: Approach of 10 K at the cold end
+  kind: cross_check
+  source: Heat balances by hand; the size integrated along the exchanger.
+  inputs:
+    lean_flow: 100 t/h
+    lean_heat: 3.8 kJ/(kg*K)
+    rich_flow: 105 t/h
+    rich_heat: 3.7 kJ/(kg*K)
+    lean_inlet: 120 degC
+    rich_inlet: 45 degC
+    cold_approach: 10 K
+    coefficient: 1500 W/(m**2*K)
+    absorber_temperature: 40 degC
+  expect:
+    no_warnings: true
+    results:
+      duty:
+        value: 6861.11111
+        unit: kW
+        rel_tol: 1.0e-06
+      lean_outlet:
+        value: 55.0
+        unit: degC
+        rel_tol: 1.0e-06
+      rich_outlet:
+        value: 108.577864
+        unit: degC
+        rel_tol: 1.0e-06
+      other_approach:
+        value: 11.4221364
+        unit: K
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 10.6953146
+        unit: K
+        rel_tol: 1.0e-07
+      conductance:
+        value: 641.506245
+        unit: kW/K
+        rel_tol: 1.0e-07
+      area:
+        value: 427.67083
+        unit: m**2
+        rel_tol: 1.0e-07
+      recovery:
+        value: 0.866666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      cooler_duty:
+        value: 1583.33333
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-6004-V2
+  title: Approach of 25 K at the hot end
+  kind: cross_check
+  source: The same from the other end.
+  inputs:
+    lean_flow: 100 t/h
+    lean_heat: 3.8 kJ/(kg*K)
+    rich_flow: 105 t/h
+    rich_heat: 3.7 kJ/(kg*K)
+    lean_inlet: 120 degC
+    rich_inlet: 45 degC
+    hot_approach: 25 K
+  expect:
+    no_warnings: true
+    results:
+      duty:
+        value: 5395.83333
+        unit: kW
+        rel_tol: 1.0e-06
+      rich_outlet:
+        value: 95.0
+        unit: degC
+        rel_tol: 1.0e-06
+      lean_outlet:
+        value: 68.8815789
+        unit: degC
+        rel_tol: 1.0e-06
+      other_approach:
+        value: 23.8815789
+        unit: K
+        rel_tol: 1.0e-06
+      conductance:
+        value: 220.810184
+        unit: kW/K
+        rel_tol: 1.0e-07
+- id: X-6004-B1
+  title: Equal flows times specific heat
+  kind: boundary
+  source: The difference is the same everywhere.
+  inputs:
+    lean_flow: 100 t/h
+    lean_heat: 3.8 kJ/(kg*K)
+    rich_flow: 100 t/h
+    rich_heat: 3.8 kJ/(kg*K)
+    lean_inlet: 120 degC
+    rich_inlet: 45 degC
+    cold_approach: 10 K
+  expect:
+    results:
+      other_approach:
+        value: 10.0
+        unit: K
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 10.0
+        unit: K
+        rel_tol: 1.0e-06
+      conductance:
+        value: 686.111111
+        unit: kW/K
+        rel_tol: 1.0e-06
+- id: X-6004-B2
+  title: Lean solution colder than wanted
+  kind: boundary
+  source: No cooler is needed.
+  inputs:
+    lean_flow: 100 t/h
+    lean_heat: 3.8 kJ/(kg*K)
+    rich_flow: 105 t/h
+    rich_heat: 3.7 kJ/(kg*K)
+    lean_inlet: 120 degC
+    rich_inlet: 45 degC
+    cold_approach: 10 K
+    absorber_temperature: 60 degC
+  expect:
+    warnings:
+    - no_cooler
+    results:
+      cooler_duty:
+        value: -527.777778
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-6004-R1
+  title: Approach larger than the whole difference
+  kind: reject
+  source: No heat would flow.
+  inputs:
+    lean_flow: 100 t/h
+    lean_heat: 3.8 kJ/(kg*K)
+    rich_flow: 105 t/h
+    rich_heat: 3.7 kJ/(kg*K)
+    lean_inlet: 120 degC
+    rich_inlet: 45 degC
+    cold_approach: 80 K
+  expect_error: invalid_value
+- id: X-6004-R2
+  title: Temperatures that cross
+  kind: reject
+  source: The stream with the smaller capacity ends first.
+  inputs:
+    lean_flow: 100 t/h
+    lean_heat: 3.8 kJ/(kg*K)
+    rich_flow: 105 t/h
+    rich_heat: 3.7 kJ/(kg*K)
+    lean_inlet: 120 degC
+    rich_inlet: 45 degC
+    hot_approach: 0.5 K
+  expect_error: out_of_scope

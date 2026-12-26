@@ -1,0 +1,123 @@
+calculation: mechanical/X-1004
+cases:
+- id: X-1004-V1
+  title: Benzene through two points, boiling point at 30 kPa
+  kind: hand_calculation
+  source: Integrated Clausius-Clapeyron equation.
+  inputs:
+    temperature_1: 60 degC
+    pressure_1: 52.1919881832 kPa
+    temperature_2: 80 degC
+    pressure_2: 101.013312432 kPa
+    pressure: 30 kPa
+  expect:
+    warnings:
+    - extrapolated
+    results:
+      boiling_temperature:
+        value: 44.8956203
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_of_vaporization:
+        value: 32.2968264
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      constant_c:
+        value: 273.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_pressure:
+        value: 30.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: X-1004-V2
+  title: Three points give the constants back
+  kind: cross_check
+  source: The points were made with the constants 6.90565, 1211.033 and 220.79 for mmHg.
+  inputs:
+    temperature_1: 60 degC
+    pressure_1: 52.1919881832 kPa
+    temperature_2: 80 degC
+    pressure_2: 101.013312432 kPa
+    temperature_3: 20 degC
+    pressure_3: 10.0262226976 kPa
+    pressure: 30 kPa
+  expect:
+    no_warnings: true
+    results:
+      boiling_temperature:
+        value: 45.1705024
+        unit: degC
+        rel_tol: 1.0e-07
+      constant_a:
+        value: 6.03055302
+        unit: '1'
+        rel_tol: 1.0e-07
+      constant_b:
+        value: 1211.033
+        unit: '1'
+        rel_tol: 1.0e-06
+      constant_c:
+        value: 220.79
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_of_vaporization:
+        value: 33.2124402
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: X-1004-B1
+  title: At one of the points
+  kind: boundary
+  source: The curve goes through it.
+  inputs:
+    temperature_1: 60 degC
+    pressure_1: 52.1919881832 kPa
+    temperature_2: 80 degC
+    pressure_2: 101.013312432 kPa
+    temperature: 80 degC
+  expect:
+    results:
+      vapor_pressure:
+        value: 101.013312
+        unit: kPa
+        rel_tol: 1.0e-06
+      boiling_temperature:
+        value: 80.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: X-1004-R1
+  title: Pressure falls with temperature
+  kind: reject
+  source: Not a vapour pressure.
+  inputs:
+    temperature_1: 60 degC
+    pressure_1: 52.1919881832 kPa
+    temperature_2: 80 degC
+    pressure_2: 20 kPa
+    pressure: 30 kPa
+  expect_error: invalid_value
+- id: X-1004-R2
+  title: Third point without pressure
+  kind: reject
+  source: Both are needed.
+  inputs:
+    temperature_1: 60 degC
+    pressure_1: 52.1919881832 kPa
+    temperature_2: 80 degC
+    pressure_2: 101.013312432 kPa
+    temperature_3: 20 degC
+    pressure: 30 kPa
+  expect_error: missing_input
+- id: X-1004-R3
+  title: Points that bend upwards
+  kind: reject
+  source: lg p over t of a real liquid bends downwards.
+  inputs:
+    temperature_1: 60 degC
+    pressure_1: 52.1919881832 kPa
+    temperature_2: 80 degC
+    pressure_2: 101.013312432 kPa
+    temperature_3: 100 degC
+    pressure_3: 250 kPa
+    pressure: 60 kPa
+  expect_error: out_of_scope

@@ -1,0 +1,108 @@
+calculation: mechanical/Y-2202
+cases:
+- id: Y-2202-V1
+  title: 20 mm drill in steel
+  kind: hand_calculation
+  source: 35·20²·0.3^0.8 to 55·20²·0.3^0.6 kgf·mm; 85 and 160 times 20·0.3^0.7 kgf.
+  inputs:
+    material: steel
+    diameter: 20 mm
+    feed: 0.3 mm
+    available_torque: 150 N*m
+    available_thrust: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      low_torque:
+        value: 52.4017409
+        unit: N*m
+        rel_tol: 1.0e-06
+      high_torque:
+        value: 104.764974
+        unit: N*m
+        rel_tol: 1.0e-06
+      low_thrust:
+        value: 7177.19053
+        unit: N
+        rel_tol: 1.0e-06
+      high_thrust:
+        value: 13510.0057
+        unit: N
+        rel_tol: 1.0e-06
+      torque_use:
+        value: 0.698433159
+        unit: '1'
+        rel_tol: 1.0e-06
+      thrust_use:
+        value: 0.675500285
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2202-V2
+  title: 25 mm drill in cast iron, weak machine
+  kind: hand_calculation
+  source: 20 and 23 times 25^1.9·0.4^0.8; one constant for the thrust.
+  inputs:
+    material: cast_iron
+    diameter: 25 mm
+    feed: 0.4 mm
+    available_torque: 30 N*m
+  expect:
+    warnings:
+    - machine_may_stall
+    results:
+      low_torque:
+        value: 42.6859234
+        unit: N*m
+        rel_tol: 1.0e-06
+      high_torque:
+        value: 49.0888119
+        unit: N*m
+        rel_tol: 1.0e-06
+      low_thrust:
+        value: 5889.50347
+        unit: N
+        rel_tol: 1.0e-06
+      high_thrust:
+        value: 5889.50347
+        unit: N
+        rel_tol: 1.0e-06
+      torque_use:
+        value: 1.63629373
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2202-B1
+  title: Feed of 1 mm
+  kind: boundary
+  source: Every power of the feed is 1, so only the constants differ.
+  inputs:
+    material: steel
+    diameter: 50 mm
+    feed: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      low_torque:
+        value: 858.081875
+        unit: N*m
+        rel_tol: 1.0e-06
+      high_torque:
+        value: 1348.41437
+        unit: N*m
+        rel_tol: 1.0e-06
+      low_thrust:
+        value: 41678.2625
+        unit: N
+        rel_tol: 1.0e-06
+      high_thrust:
+        value: 78453.2
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-2202-R1
+  title: Feed as large as the drill
+  kind: reject
+  source: 6 mm per turn with a drill of 10 mm.
+  inputs:
+    material: steel
+    diameter: 10 mm
+    feed: 6 mm
+  expect_error: out_of_scope

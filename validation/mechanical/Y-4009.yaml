@@ -1,0 +1,145 @@
+calculation: mechanical/Y-4009
+cases:
+- id: Y-4009-V1
+  title: Horizontal slide in rapid traverse
+  kind: hand_calculation
+  source: Rolling guides, 5 m/s²; 2000 rpm. The inertias turn with 2·π·a/l = 3141.6 rad/s².
+  inputs:
+    mass: 500 kg
+    friction: 0.01
+    lead: 10 mm
+    efficiency: 0.9
+    speed: 20 m/min
+    acceleration: 5 m/s**2
+    screw_inertia: 20 kg*cm**2
+    motor_inertia: 25 kg*cm**2
+  expect:
+    no_warnings: true
+    results:
+      steady_thrust:
+        value: 49.03325
+        unit: N
+        rel_tol: 1.0e-06
+      peak_thrust:
+        value: 2549.03325
+        unit: N
+        rel_tol: 1.0e-06
+      steady_torque:
+        value: 0.0867098235
+        unit: N*m
+        rel_tol: 1.0e-06
+      peak_torque:
+        value: 18.6448474
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_speed:
+        value: 2000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      power:
+        value: 0.018160463
+        unit: kW
+        rel_tol: 1.0e-06
+      load_inertia:
+        value: 32.665148
+        unit: kg*cm**2
+        rel_tol: 1.0e-06
+      inertia_ratio:
+        value: 1.30660592
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4009-V2
+  title: Vertical axis with cut, belt 2:1 and counterweight
+  kind: cross_check
+  source: 'Work of one turn of the screw: thrust times lead over the efficiency plus idle torque times 2·π, shared
+    by two turns of the motor.'
+  inputs:
+    mass: 500 kg
+    friction: 0
+    lead: 10 mm
+    efficiency: 0.9
+    speed: 2 m/min
+    feed_force: 2 kN
+    incline: 90 deg
+    counterbalance: 4 kN
+    gear_ratio: 2
+    idle_torque: 1.5 N*m
+  expect:
+    no_warnings: true
+    results:
+      steady_thrust:
+        value: 2903.325
+        unit: N
+        rel_tol: 1.0e-06
+      steady_torque:
+        value: 3.31710292
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_speed:
+        value: 400.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      power:
+        value: 0.138946482
+        unit: kW
+        rel_tol: 1.0e-06
+      load_inertia:
+        value: 3.16628699
+        unit: kg*cm**2
+        rel_tol: 1.0e-06
+- id: Y-4009-B1
+  title: Counterweight equal to the load
+  kind: boundary
+  source: The thrust falls to zero, the idle torque is left.
+  inputs:
+    mass: 500 kg
+    friction: 0
+    lead: 10 mm
+    efficiency: 0.9
+    speed: 20 m/min
+    incline: 90 deg
+    counterbalance: 4903.325 N
+    idle_torque: 2 N*m
+  expect:
+    no_warnings: true
+    results:
+      steady_thrust:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      steady_torque:
+        value: 2.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Y-4009-V3
+  title: Motor inertia left out
+  kind: hand_calculation
+  source: 1 m/s² without data of the motor.
+  inputs:
+    mass: 500 kg
+    friction: 0.01
+    lead: 10 mm
+    efficiency: 0.9
+    speed: 20 m/min
+    acceleration: 1 m/s**2
+  expect:
+    warnings:
+    - motor_inertia_missing
+    results:
+      peak_torque:
+        value: 0.970903952
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Y-4009-R1
+  title: Counterweight too heavy
+  kind: reject
+  source: 6 kN for a load of 4.9 kN.
+  inputs:
+    mass: 500 kg
+    friction: 0.01
+    lead: 10 mm
+    efficiency: 0.9
+    speed: 20 m/min
+    incline: 90 deg
+    counterbalance: 6 kN
+  expect_error: out_of_scope

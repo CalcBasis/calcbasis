@@ -1,0 +1,15 @@
+---
+/** A plate between one upper and two lower rolls. Slots: Dt (top roll), Ds (side rolls), L (distance), w (travel), R1 (radius under load), F (force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="A top roll presses a plate down between two side rolls, so the plate takes the shape of an arc.">
+  <Defs />
+  <circle cx="220" cy="100" r="40" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><circle cx="125" cy="161.4" r="34" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><circle cx="315" cy="161.4" r="34" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M323.3 98.7 L317.7 103.8 L311.8 108.6 L305.7 113.1 L299.3 117.3 L292.8 121.2 L286.1 124.7 L279.1 127.8 L272.1 130.7 L264.9 133.1 L257.6 135.2 L250.2 136.9 L242.7 138.3 L235.2 139.2 L227.6 139.8 L220.0 140.0 L212.4 139.8 L204.8 139.2 L197.3 138.3 L189.8 136.9 L182.4 135.2 L175.1 133.1 L167.9 130.7 L160.9 127.8 L153.9 124.7 L147.2 121.2 L140.7 117.3 L134.3 113.1 L128.2 108.6 L122.3 103.8 L116.7 98.7 L108.4 107.4 L114.5 112.9 L120.8 118.1 L127.5 123.0 L134.3 127.5 L141.4 131.6 L148.7 135.4 L156.1 138.9 L163.7 141.9 L171.5 144.6 L179.4 146.8 L187.4 148.7 L195.5 150.1 L203.6 151.2 L211.8 151.8 L220.0 152.0 L228.2 151.8 L236.4 151.2 L244.5 150.1 L252.6 148.7 L260.6 146.8 L268.5 144.6 L276.3 141.9 L283.9 138.9 L291.3 135.4 L298.6 131.6 L305.7 127.5 L312.5 123.0 L319.2 118.1 L325.5 112.9 L331.6 107.4 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  {l.F && <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="220" y1="20" x2="220" y2="58" marker-end="url(#af)" /></g>}<g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M125 161.4 V256 M315 161.4 V256" /><line x1="127" y1="250" x2="313" y2="250" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="192" y1="124" x2="248" y2="76" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="101" y1="185.4380354530464" x2="149" y2="137.4380354530464" marker-start="url(#ah)" marker-end="url(#ah)" />{l.R1 && <line x1="232.77818395198" y1="17.1425498965989" x2="283.46498029483394" y2="124.80799781977453" marker-end="url(#ah)" />}</g>
+  {l.w && <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M50 115.4 H176 M50 140 H216" stroke-dasharray="5 4" /><line x1="60" y1="89.43803545304641" x2="60" y2="114.43803545304641" marker-end="url(#ah)" /><line x1="60" y1="166" x2="60" y2="141" marker-end="url(#ah)" /></g>}
+  <g class="sym"><Sym s={l.L} x={220} y={244} anchor="middle" /><Sym s={l.Dt} x={212} y={92} anchor="end" /><Sym s={l.Ds} x={150} y={185.4380354530464} /><Sym s={l.F} x={212} y={30} anchor="end" /><Sym s={l.R1} x={282} y={78} /><Sym s={l.w} x={44} y={134} anchor="end" /></g>
+  <g class="note"><text x="360" y="185.4380354530464">side roll</text><text x="150" y="64" text-anchor="end">top roll</text></g>
+</svg>

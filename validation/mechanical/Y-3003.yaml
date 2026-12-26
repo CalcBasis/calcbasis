@@ -1,0 +1,93 @@
+calculation: mechanical/Y-3003
+cases:
+- id: Y-3003-V1
+  title: Surface grinding, 0.02 mm deep
+  kind: hand_calculation
+  source: The metal for each grain, 200·0.02/(30000·2) mm³, equals the mean section r·h_m²/4 times the contact length
+    √(0.02·200) = 2 mm.
+  inputs:
+    wheel_speed: 30 m/s
+    work_speed: 12 m/min
+    depth_of_cut: 0.02 mm
+    equivalent_diameter: 200 mm
+    grain_density: 2 1/mm**2
+    shape_ratio: 10
+  expect:
+    no_warnings: true
+    results:
+      chip_thickness:
+        value: 3.65148372
+        unit: µm
+        rel_tol: 1.0e-06
+      contact_length:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      equivalent_thickness:
+        value: 0.133333333
+        unit: µm
+        rel_tol: 1.0e-06
+      chip_slenderness:
+        value: 547.722558
+        unit: '1'
+        rel_tol: 1.0e-06
+      chips_per_width:
+        value: 60000.0
+        unit: 1/s/mm
+        rel_tol: 1.0e-06
+- id: Y-3003-V2
+  title: 'Creep feed: deep and slow'
+  kind: hand_calculation
+  source: '2 mm deep at 0.2 m/min: the same ribbon as before in reverse, but a contact of 20 mm.'
+  inputs:
+    wheel_speed: 30 m/s
+    work_speed: 0.2 m/min
+    depth_of_cut: 2 mm
+    equivalent_diameter: 200 mm
+    grain_density: 2 1/mm**2
+    shape_ratio: 10
+  expect:
+    no_warnings: true
+    results:
+      contact_length:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      equivalent_thickness:
+        value: 0.222222222
+        unit: µm
+        rel_tol: 1.0e-06
+      chip_thickness:
+        value: 1.49071198
+        unit: µm
+        rel_tol: 1.0e-06
+- id: Y-3003-B1
+  title: Depth of a tenth of the wheel
+  kind: boundary
+  source: 'The largest depth that is accepted: contact √(10·100).'
+  inputs:
+    wheel_speed: 30 m/s
+    work_speed: 0.1 m/min
+    depth_of_cut: 10 mm
+    equivalent_diameter: 100 mm
+    grain_density: 5 1/mm**2
+    shape_ratio: 10
+  expect:
+    no_warnings: true
+    results:
+      contact_length:
+        value: 31.6227766
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3003-R1
+  title: Depth beyond a tenth of the wheel
+  kind: reject
+  source: 11 mm with a wheel of 100 mm.
+  inputs:
+    wheel_speed: 30 m/s
+    work_speed: 0.1 m/min
+    depth_of_cut: 11 mm
+    equivalent_diameter: 100 mm
+    grain_density: 5 1/mm**2
+    shape_ratio: 10
+  expect_error: out_of_scope

@@ -1,0 +1,153 @@
+calculation: mechanical/Y-4106
+cases:
+- id: Y-4106-V1
+  title: Depth measured from the other face
+  kind: hand_calculation
+  source: 'Design depth 10 +0.2/0 results from the length 50 0/−0.1 less the unknown: the unknown is 40, its deviations
+    are ES_x = EI(50) − EI_0 = −0.1, EI_x = ES(50) − ES_0 = −0.2.'
+  inputs:
+    closing_nominal: 10 mm
+    closing_upper: 0.2 mm
+    closing_lower: 0 mm
+    links:
+    - nominal: 50 mm
+      upper: 0 mm
+      lower: -0.1 mm
+      sign: 1
+    unknown_direction: decreasing
+  expect:
+    no_warnings: true
+    results:
+      nominal:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      upper:
+        value: -0.1
+        unit: mm
+        rel_tol: 1.0e-06
+      lower:
+        value: -0.2
+        unit: mm
+        rel_tol: 1.0e-06
+      largest:
+        value: 39.9
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest:
+        value: 39.8
+        unit: mm
+        rel_tol: 1.0e-06
+      tolerance:
+        value: 0.1
+        unit: mm
+        rel_tol: 1.0e-06
+      tolerance_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4106-V2
+  title: Three known links
+  kind: cross_check
+  source: All eight corners of the known dimensions are tried; the unknown must keep the closing dimension within
+    its limits at each.
+  inputs:
+    closing_nominal: 20 mm
+    closing_upper: 0.3 mm
+    closing_lower: -0.1 mm
+    links:
+    - nominal: 80 mm
+      upper: 0.05 mm
+      lower: -0.05 mm
+      sign: -1
+    - nominal: 25 mm
+      upper: 0.02 mm
+      lower: 0 mm
+      sign: 1
+    - nominal: 12 mm
+      upper: 0 mm
+      lower: -0.03 mm
+      sign: 1
+    unknown_direction: increasing
+  expect:
+    no_warnings: true
+    results:
+      nominal:
+        value: 63.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest:
+        value: 63.23
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest:
+        value: 62.98
+        unit: mm
+        rel_tol: 1.0e-06
+      tolerance:
+        value: 0.25
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-4106-B1
+  title: Known links without tolerance
+  kind: boundary
+  source: The unknown gets the whole tolerance.
+  inputs:
+    closing_nominal: 0.3 mm
+    closing_upper: 0.1 mm
+    closing_lower: -0.1 mm
+    links:
+    - nominal: 29.7 mm
+      upper: 0 mm
+      lower: 0 mm
+      sign: -1
+    unknown_direction: increasing
+  expect:
+    no_warnings: true
+    results:
+      nominal:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      upper:
+        value: 0.1
+        unit: mm
+        rel_tol: 1.0e-06
+      lower:
+        value: -0.1
+        unit: mm
+        rel_tol: 1.0e-06
+      tolerance_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4106-R1
+  title: Tolerance used up
+  kind: reject
+  source: The known link has the tolerance of the closing dimension.
+  inputs:
+    closing_nominal: 10 mm
+    closing_upper: 0.1 mm
+    closing_lower: 0 mm
+    links:
+    - nominal: 50 mm
+      upper: 0 mm
+      lower: -0.1 mm
+      sign: 1
+    unknown_direction: decreasing
+  expect_error: out_of_scope
+- id: Y-4106-R2
+  title: Link without direction
+  kind: reject
+  source: A sign of 0.
+  inputs:
+    closing_nominal: 10 mm
+    closing_upper: 0.1 mm
+    closing_lower: 0 mm
+    links:
+    - nominal: 50 mm
+      upper: 0 mm
+      lower: 0 mm
+      sign: 0
+    unknown_direction: decreasing
+  expect_error: out_of_scope

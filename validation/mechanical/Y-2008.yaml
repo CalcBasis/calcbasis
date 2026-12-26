@@ -1,0 +1,98 @@
+calculation: mechanical/Y-2008
+cases:
+- id: Y-2008-V1
+  title: 40 to 30 mm over 100 mm, work 250 mm long
+  kind: hand_calculation
+  source: tan α = 5/100, α = 2.8624°; the offset is 250·sin α = 12.4844 mm, the short formula gives 12.5 mm.
+  inputs:
+    large_diameter: 40 mm
+    small_diameter: 30 mm
+    taper_length: 100 mm
+    work_length: 250 mm
+  expect:
+    no_warnings: true
+    results:
+      taper_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      half_angle:
+        value: 2.86240523
+        unit: deg
+        rel_tol: 1.0e-06
+      tailstock_offset:
+        value: 12.4844042
+        unit: mm
+        rel_tol: 1.0e-06
+      short_formula_offset:
+        value: 12.5
+        unit: mm
+        rel_tol: 1.0e-06
+      compound_travel:
+        value: 100.124922
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2008-V2
+  title: Offset beyond the tailstock
+  kind: hand_calculation
+  source: Taper of 1:5 on 400 mm needs almost 40 mm of the 15 mm allowed.
+  inputs:
+    large_diameter: 60 mm
+    small_diameter: 40 mm
+    taper_length: 100 mm
+    work_length: 400 mm
+    greatest_offset: 15 mm
+  expect:
+    warnings:
+    - offset_too_large
+    results:
+      tailstock_offset:
+        value: 39.8014876
+        unit: mm
+        rel_tol: 1.0e-06
+      short_formula_offset:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2008-B1
+  title: A full point
+  kind: boundary
+  source: 'Small diameter 0: 45° for 20 mm over 10 mm.'
+  inputs:
+    large_diameter: 20 mm
+    small_diameter: 0 mm
+    taper_length: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      half_angle:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-06
+      taper_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compound_travel:
+        value: 14.1421356
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2008-R1
+  title: Diameters swapped
+  kind: reject
+  source: The small end is thicker.
+  inputs:
+    large_diameter: 30 mm
+    small_diameter: 40 mm
+    taper_length: 100 mm
+  expect_error: out_of_scope
+- id: Y-2008-R2
+  title: Work shorter than the taper
+  kind: reject
+  source: 50 mm between the centres for a taper of 100 mm.
+  inputs:
+    large_diameter: 40 mm
+    small_diameter: 30 mm
+    taper_length: 100 mm
+    work_length: 50 mm
+  expect_error: out_of_scope

@@ -1,0 +1,130 @@
+calculation: mechanical/Y-5508
+cases:
+- id: Y-5508-V1
+  title: Two bends
+  kind: hand_calculation
+  source: Legs 300, 500 + 100·tan 22.5° and 141.42 mm built around straights of 200, 400 and 100 mm.
+  inputs:
+    legs:
+    - leg_length: 300 mm
+    - leg_length: 541.4213562373095 mm
+    - leg_length: 141.4213562373095 mm
+    bends:
+    - bend_angle: 90 deg
+      centre_radius: 100 mm
+    - bend_angle: 45 deg
+      centre_radius: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      cut_length:
+        value: 935.619449
+        unit: mm
+        rel_tol: 1.0e-06
+      sum_arcs:
+        value: 235.619449
+        unit: mm
+        rel_tol: 1.0e-06
+      sum_straights:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      first_start:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      last_start:
+        value: 757.079633
+        unit: mm
+        rel_tol: 1.0e-06
+      shortest_straight:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5508-V2
+  title: Growth of the tube and clamp
+  kind: hand_calculation
+  source: The arcs grow by 3 %, so 97 % of them are cut; the clamp needs 120 mm.
+  inputs:
+    legs:
+    - leg_length: 300 mm
+    - leg_length: 541.4213562373095 mm
+    - leg_length: 141.4213562373095 mm
+    bends:
+    - bend_angle: 90 deg
+      centre_radius: 100 mm
+    - bend_angle: 45 deg
+      centre_radius: 100 mm
+    stretch: 3 percent
+    clamp_length: 120 mm
+  expect:
+    warnings:
+    - clamp_too_short
+    results:
+      cut_length:
+        value: 928.550866
+        unit: mm
+        rel_tol: 1.0e-06
+      last_start:
+        value: 752.367244
+        unit: mm
+        rel_tol: 1.0e-06
+      first_start:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5508-B1
+  title: Bend right at the end
+  kind: boundary
+  source: No straight before the first bend.
+  inputs:
+    legs:
+    - leg_length: 80 mm
+    - leg_length: 200 mm
+    bends:
+    - bend_angle: 90 deg
+      centre_radius: 80 mm
+  expect:
+    no_warnings: true
+    results:
+      cut_length:
+        value: 245.663706
+        unit: mm
+        rel_tol: 1.0e-06
+      first_start:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      last_start:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      shortest_straight:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-5508-R1
+  title: Legs too short
+  kind: reject
+  source: 60 mm for a radius of 80 mm.
+  inputs:
+    legs:
+    - leg_length: 60 mm
+    - leg_length: 200 mm
+    bends:
+    - bend_angle: 90 deg
+      centre_radius: 80 mm
+  expect_error: out_of_scope
+- id: Y-5508-R2
+  title: One bend missing
+  kind: reject
+  source: Three legs with one bend.
+  inputs:
+    legs:
+    - leg_length: 200 mm
+    - leg_length: 200 mm
+    - leg_length: 200 mm
+    bends:
+    - bend_angle: 90 deg
+      centre_radius: 80 mm
+  expect_error: out_of_scope

@@ -1,0 +1,145 @@
+calculation: mechanical/Y-6008
+cases:
+- id: Y-6008-V1
+  title: Round stock with bars of 6 m
+  kind: hand_calculation
+  source: 6 kg over 0.975 = 6.154 kg; 155.96 mm.
+  inputs:
+    forging_mass: 5 kg
+    flash_mass: 0.8 kg
+    slug_mass: 0.2 kg
+    scale_loss: 2.5 percent
+    stock_size: 80 mm
+    section: round
+    bar_length: 6 m
+    kerf: 3 mm
+    bar_waste: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      billet_mass:
+        value: 6.15384615
+        unit: kg
+        rel_tol: 1.0e-06
+      billet_length:
+        value: 155.957808
+        unit: mm
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 1.9494726
+        unit: '1'
+        rel_tol: 1.0e-06
+      forging_yield:
+        value: 81.25
+        unit: percent
+        rel_tol: 1.0e-06
+      pieces:
+        value: 37.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_yield:
+        value: 78.1413601
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6008-V2
+  title: Square stock
+  kind: hand_calculation
+  source: The same mass from 80 mm square is π/4 as long.
+  inputs:
+    forging_mass: 5 kg
+    flash_mass: 0.8 kg
+    slug_mass: 0.2 kg
+    scale_loss: 2.5 percent
+    stock_size: 80 mm
+    section: square
+  expect:
+    no_warnings: true
+    results:
+      billet_length:
+        value: 122.488976
+        unit: mm
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 1.5311122
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6008-B1
+  title: Pieces fill the bar exactly
+  kind: boundary
+  source: 1 m of bar 100 mm square gives ten pieces of 100 mm.
+  inputs:
+    forging_mass: 7.85 kg
+    scale_loss: 0 percent
+    section: square
+    stock_size: 100 mm
+    bar_length: 1 m
+  expect:
+    no_warnings: true
+    results:
+      billet_length:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pieces:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_yield:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      forging_yield:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6008-V3
+  title: Stock too thin
+  kind: hand_calculation
+  source: '50 mm round: more than 3 diameters.'
+  inputs:
+    forging_mass: 5 kg
+    flash_mass: 0.8 kg
+    slug_mass: 0.2 kg
+    scale_loss: 2.5 percent
+    stock_size: 50 mm
+    section: round
+  expect:
+    warnings:
+    - slender_billet
+    results:
+      billet_length:
+        value: 399.251989
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-6008-V4
+  title: Stock too thick
+  kind: hand_calculation
+  source: '120 mm round: less than 0.8 diameters.'
+  inputs:
+    forging_mass: 5 kg
+    flash_mass: 0.8 kg
+    slug_mass: 0.2 kg
+    scale_loss: 2.5 percent
+    stock_size: 120 mm
+    section: round
+  expect:
+    warnings:
+    - short_billet
+    results:
+      billet_length:
+        value: 69.3145813
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-6008-R1
+  title: Bar shorter than the billet
+  kind: reject
+  source: 0.1 m of bar.
+  inputs:
+    forging_mass: 5 kg
+    flash_mass: 0.8 kg
+    slug_mass: 0.2 kg
+    scale_loss: 2.5 percent
+    stock_size: 80 mm
+    section: round
+    bar_length: 0.1 m
+  expect_error: out_of_scope

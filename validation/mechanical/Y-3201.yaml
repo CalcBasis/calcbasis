@@ -1,0 +1,136 @@
+calculation: mechanical/Y-3201
+cases:
+- id: Y-3201-V1
+  title: Relaxation circuit, spark energy
+  kind: published
+  source: 'NPTEL lesson 39, problem 1: 80 V and 100 µF store 0.32 J. The charging time −10·100·ln(1 − 0.8) µs is
+    by hand.'
+  inputs:
+    generator: relaxation
+    capacitance: 100 µF
+    supply_voltage: 100 V
+    breakdown_voltage: 80 V
+    charging_resistance: 10 ohm
+  expect:
+    no_warnings: true
+    results:
+      pulse_energy:
+        value: 0.32
+        unit: J
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 1609.43791
+        unit: µs
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 198.827179
+        unit: W
+        rel_tol: 1.0e-06
+- id: Y-3201-V2
+  title: Pulse generator
+  kind: hand_calculation
+  source: '25 V, 8 A, 100 µs: 0.02 J; with 25 µs pause 8000 pulses a second and 160 W; at 0.05 mm³/J 480 mm³/min.'
+  inputs:
+    generator: pulse
+    gap_voltage: 25 V
+    current: 8 A
+    on_time: 100 µs
+    off_time: 25 µs
+    removal_per_energy: 0.05 mm**3/J
+  expect:
+    no_warnings: true
+    results:
+      pulse_energy:
+        value: 0.02
+        unit: J
+        rel_tol: 1.0e-06
+      duty:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      frequency:
+        value: 8000.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 160.0
+        unit: W
+        rel_tol: 1.0e-06
+      crater_volume:
+        value: 0.001
+        unit: mm**3
+        rel_tol: 1.0e-06
+      crater_depth:
+        value: 78.1592642
+        unit: µm
+        rel_tol: 1.0e-06
+      removal_rate:
+        value: 480.0
+        unit: mm**3/min
+        rel_tol: 1.0e-06
+- id: Y-3201-V3
+  title: Charging to 0.716 of the supply
+  kind: cross_check
+  source: The circuit is integrated step by step; half the sparks fail.
+  inputs:
+    generator: relaxation
+    capacitance: 200 µF
+    supply_voltage: 100 V
+    breakdown_voltage: 71.6 V
+    charging_resistance: 10 ohm
+    spark_share: 0.5
+  expect:
+    no_warnings: true
+    results:
+      cycle_time:
+        value: 2517.56208
+        unit: µs
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 101.81596
+        unit: W
+        rel_tol: 1.0e-06
+- id: Y-3201-B1
+  title: No pause
+  kind: boundary
+  source: Without a pause the current flows all the time.
+  inputs:
+    generator: pulse
+    gap_voltage: 25 V
+    current: 8 A
+    on_time: 100 µs
+    off_time: 0 µs
+  expect:
+    no_warnings: true
+    results:
+      duty:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 200.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: Y-3201-R1
+  title: Breakdown at the supply voltage
+  kind: reject
+  source: The capacitor never gets there.
+  inputs:
+    generator: relaxation
+    capacitance: 200 µF
+    supply_voltage: 100 V
+    breakdown_voltage: 100 V
+    charging_resistance: 10 ohm
+  expect_error: out_of_scope
+- id: Y-3201-R2
+  title: Capacitor on a pulse generator
+  kind: reject
+  source: It has no meaning there.
+  inputs:
+    generator: pulse
+    gap_voltage: 25 V
+    current: 8 A
+    on_time: 100 µs
+    off_time: 0 µs
+    capacitance: 1 µF
+  expect_error: invalid_value
