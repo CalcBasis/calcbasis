@@ -153,7 +153,7 @@ COLUMNS = {
         "featured_case": "X-1401-V1",
         "guidance": (
             "Use this for the temperature in a reboiler or condenser and for the pressure of a drum. "
-            "Between bubble and dew point the mixture is in two phases: mechanical/S-4110 splits it."
+            "Between bubble and dew point the mixture is in two phases; mechanical/S-2303 sizes a drum for them."
         ),
         "formulas_latex": [
             r"\log p_i = A_i - \frac{B_i}{T + C_i}, \quad K_i = \frac{\gamma_i p_i}{P}",
@@ -209,7 +209,7 @@ COLUMNS = {
         "guidance": (
             "Use this for a column that exists: it shows what comes out when reflux, feed place or "
             "withdrawal change. Take the theoretical stages, thus trays times efficiency, from a test or "
-            "from mechanical/S-4106."
+            "from mechanical/S-4010."
         ),
         "formulas_latex": [
             r"y = \frac{\alpha x}{1 + (\alpha - 1) x}, \quad x = \frac{y}{\alpha - (\alpha - 1) y}",
