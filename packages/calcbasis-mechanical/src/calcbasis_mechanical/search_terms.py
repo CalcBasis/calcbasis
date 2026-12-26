@@ -5107,6 +5107,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/H-1003": ("sphere heat leak", "insulated spherical tank", "球罐漏热", "球罐保温", "球壁传热"),
     "mechanical/H-1004": (
+        "conductivity that rises with temperature",
+        "handle a conductivity that rises",
         "mean thermal conductivity",
         "refractory lining conductivity",
         "变物性导热",
