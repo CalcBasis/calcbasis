@@ -1,0 +1,22 @@
+---
+/** Pump with gauges before and behind it. Slots: p1, p2, z1, z2, d1, d2, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A pump with a gauge on the suction pipe and one on the discharge pipe. Their heights are measured from the same level.">
+  <Defs />
+  <path d="M20 200 H190" fill="none" stroke="#14232b" stroke-width="25"  stroke-linejoin="round" /><path d="M20 200 H190" fill="none" stroke="#dcebf5" stroke-width="22"  stroke-linejoin="round" />
+  <path d="M226 176 V60 H430" fill="none" stroke="#14232b" stroke-width="17"  stroke-linejoin="round" /><path d="M226 176 V60 H430" fill="none" stroke="#dcebf5" stroke-width="14"  stroke-linejoin="round" />
+  <circle cx="200" cy="200" r="30" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><path d="M200 170 H244 V186 H227" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><circle cx="200" cy="200" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <path d="M90 146 V188" fill="none" stroke="#14232b" stroke-width="2" /><circle cx="90" cy="130" r="17" fill="#ffffff" stroke="#14232b" stroke-width="2" /><path d="M90 130 L99 121" fill="none" stroke="#14232b" stroke-width="1.6" />
+  <path d="M330 40 V54" fill="none" stroke="#14232b" stroke-width="2" /><circle cx="330" cy="24" r="17" fill="#ffffff" stroke="#14232b" stroke-width="2" /><path d="M330 24 L339 15" fill="none" stroke="#14232b" stroke-width="1.6" />
+  <path d="M20 256 H440" fill="none" stroke="#3a4a52" stroke-width="1"  stroke-dasharray="10 4" />
+  {l.z1 && <><line x1="60" y1="131" x2="60" y2="255" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M56 130 H72" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.z2 && <><path d="M386 24 H420" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="410" y1="25" x2="410" y2="255" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d1 && <><line x1="140" y1="168" x2="140" y2="188" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="140" y1="232" x2="140" y2="212" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.d2 && <><line x1="290" y1="34" x2="290" y2="52" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="290" y1="86" x2="290" y2="68" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Q && <><line x1="300" y1="100" x2="360" y2="100" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.p1} x={114} y={126} /><Sym s={l.p2} x={354} y={26} /><Sym s={l.z1} x={66} y={240} /><Sym s={l.z2} x={402} y={150} anchor="end" /><Sym s={l.d1} x={148} y={180} /><Sym s={l.d2} x={284} y={90} anchor="end" /><Sym s={l.Q} x={330} y={122} anchor="middle" /></g>
+</svg>

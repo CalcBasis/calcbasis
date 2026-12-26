@@ -1,0 +1,24 @@
+---
+/** Pump with a bypass line and an orifice back to the tank. Slots: Qb, Qp, H, Hs, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="A pump draws from a tank. Behind it a branch with an orifice leads part of the flow back into the tank.">
+  <Defs />
+  <path d="M150 210 H240" fill="none" stroke="#14232b" stroke-width="12"  stroke-linejoin="round" /><path d="M150 210 H240" fill="none" stroke="#dcebf5" stroke-width="9"  stroke-linejoin="round" />
+  <path d="M264 188 V120 H440" fill="none" stroke="#14232b" stroke-width="12"  stroke-linejoin="round" /><path d="M264 188 V120 H440" fill="none" stroke="#dcebf5" stroke-width="9"  stroke-linejoin="round" />
+  <path d="M330 120 V46 H90 V70" fill="none" stroke="#14232b" stroke-width="12"  stroke-linejoin="round" /><path d="M330 120 V46 H90 V70" fill="none" stroke="#dcebf5" stroke-width="9"  stroke-linejoin="round" />
+  <path d="M30 70 V230 H150 V70" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="31" y="110" width="118" height="119" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <path d="M31 110 H149" fill="none" stroke="#2f6f8f" stroke-width="1.6" />
+  <path d="M30 70 V230 H150 V70" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="238" cy="210" r="24" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><path d="M238 186 H276 V202 H259" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><circle cx="238" cy="210" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <path d="M218 34 V42 M218 50 V58" fill="none" stroke="#14232b" stroke-width="4" />
+  {l.Qp && <><line x1="380" y1="104" x2="430" y2="104" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.Qb && <><line x1="310" y1="30" x2="260" y2="30" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.Hs && <><path d="M46 46 H82" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="54" y1="47" x2="54" y2="109" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Qp} x={400} y={96} anchor="middle" /><Sym s={l.Qb} x={254} y={28} anchor="end" /><Sym s={l.d} x={218} y={78} anchor="middle" /><Sym s={l.Hs} x={60} y={86} /></g>
+  <g class="sym load halo"><Sym s={l.H} x={282} y={216} /></g>
+</svg>

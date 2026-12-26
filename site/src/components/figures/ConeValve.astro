@@ -1,0 +1,21 @@
+---
+/** Spring valve with a cone seat, half open. Slots: ds, h, al, cs, cg, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="A disc with a cone edge lifts off its seat. The liquid rises through the bore and leaves through the ring gap.">
+  <Defs />
+  <path d="M40 170 H142 L164 196 V262 H40 Z M400 170 H298 L276 196 V262 H400 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M142 118 H298 L276 144 H164 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <rect x="210" y="56" width="20" height="62" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M186 58 L254 68 L186 80 L254 90 L186 102 L254 112" fill="none" stroke="#8fa0a8" stroke-width="2.4" />
+  <path d="M170 54 H270" fill="none" stroke="#14232b" stroke-width="3" />
+  {l.cs && <><line x1="220" y1="256" x2="220" y2="208" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.cg && <><line x1="158" y1="172" x2="128" y2="140" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /><line x1="282" y1="172" x2="312" y2="140" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M280 144 H424 M404 196 H424" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="414" y1="145" x2="414" y2="195" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ds && <><path d="M164 266 V284 M276 266 V284" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="165" y1="278" x2="275" y2="278" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.al && <></>}
+  <g class="sym halo"><Sym s={l.cs} x={230} y={236} /><Sym s={l.cg} x={322} y={142} /><Sym s={l.h} x={422} y={176} /><Sym s={l.ds} x={220} y={274} anchor="middle" /><Sym s={l.al} x={122} y={190} /></g>
+</svg>

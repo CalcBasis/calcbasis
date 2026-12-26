@@ -1,0 +1,21 @@
+---
+/** Head over flow with the drop of a control valve at two flows. Slots: Q1, Q2, H0, H1, Hs, dp1, dp2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 270" role="img" aria-label="Pump curve above and system curve below. The gap between them is what the control valve takes, small at full flow and large at low flow.">
+  <Defs />
+  <path d="M60 20 V230 H430" fill="none" stroke="#14232b" stroke-width="1" />
+  <path d="M60 46 Q230 48 390 112" fill="none" stroke="#14232b" stroke-width="2.6" />
+  <path d="M60 186 Q240 184 390 136" fill="none" stroke="#2f6f8f" stroke-width="2.6" />
+  {l.Q1 && <><path d="M350 98 V230" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" /></>}
+  {l.Q2 && <><path d="M140 50 V230" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" /></>}
+  {l.dp1 && <><path d="M350 97 V148" fill="none" stroke="#b93a0a" stroke-width="4" /></>}
+  {l.dp2 && <><path d="M140 50 V183" fill="none" stroke="#b93a0a" stroke-width="4" /></>}
+  {l.H1 && <><path d="M60 97 H350" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" /></>}
+  <g class="sym halo"><Sym s={l.Q1} x={350} y={250} anchor="middle" /><Sym s={l.Q2} x={140} y={250} anchor="middle" /><Sym s={l.H0} x={52} y={52} anchor="end" /><Sym s={l.H1} x={52} y={103} anchor="end" /><Sym s={l.Hs} x={52} y={192} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.dp1} x={358} y={130} /><Sym s={l.dp2} x={148} y={122} /></g>
+  <g class="note"><text x="34" y="28" text-anchor="middle">head</text><text x="240" y="52" text-anchor="middle">pump</text><text x="260" y="190" text-anchor="middle">system</text></g>
+</svg>

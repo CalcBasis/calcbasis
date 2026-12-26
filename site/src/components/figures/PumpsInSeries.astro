@@ -1,0 +1,22 @@
+---
+/** Slurry pumps one above the other in a line. Slots: ps, p1, pn, z, hf, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="Three pumps lift slurry up a slope one after the other. The pressure in the casing grows from pump to pump.">
+  <Defs />
+  <path d="M20 214 H76" fill="none" stroke="#14232b" stroke-width="12"  stroke-linejoin="round" /><path d="M20 214 H76" fill="none" stroke="#dcebf5" stroke-width="9"  stroke-linejoin="round" />
+  <path d="M110 200 H152 V154 H196" fill="none" stroke="#14232b" stroke-width="12"  stroke-linejoin="round" /><path d="M110 200 H152 V154 H196" fill="none" stroke="#dcebf5" stroke-width="9"  stroke-linejoin="round" />
+  <path d="M230 140 H272 V94 H316" fill="none" stroke="#14232b" stroke-width="12"  stroke-linejoin="round" /><path d="M230 140 H272 V94 H316" fill="none" stroke="#dcebf5" stroke-width="9"  stroke-linejoin="round" />
+  <path d="M350 80 H440" fill="none" stroke="#14232b" stroke-width="12"  stroke-linejoin="round" /><path d="M350 80 H440" fill="none" stroke="#dcebf5" stroke-width="9"  stroke-linejoin="round" />
+  <circle cx="80" cy="214" r="24" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><path d="M80 190 H118 V206 H101" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><circle cx="80" cy="214" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="200" cy="154" r="24" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><path d="M200 130 H238 V146 H221" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><circle cx="200" cy="154" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="320" cy="94" r="24" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><path d="M320 70 H358 V86 H341" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><circle cx="320" cy="94" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  {l.ps && <><line x1="24" y1="190" x2="54" y2="190" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.z && <><path d="M106 214 H290 M226 154 H290" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="280" y1="155" x2="280" y2="213" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Q && <><line x1="384" y1="62" x2="434" y2="62" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.ps} x={36} y={176} anchor="middle" /><Sym s={l.z} x={288} y={190} /><Sym s={l.hf} x={162} y={122} anchor="middle" /><Sym s={l.Q} x={408} y={54} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.p1} x={98} y={180} /><Sym s={l.pn} x={330} y={58} /></g>
+</svg>
