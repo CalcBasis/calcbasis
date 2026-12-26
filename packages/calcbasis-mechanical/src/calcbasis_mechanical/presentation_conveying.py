@@ -134,6 +134,76 @@ CONVEYING_SYMBOLS = {
 }
 
 CONVEYING = {
+    "mechanical/Z-1002": {
+        "group": "bulk-handling-basics",
+        "slug": "z-1002-bulk-material-data",
+        "guidance": (
+            "Use this at the start, before the belt width is chosen with Z-2001 or Z-2007. Size the belt for "
+            "the volume flow at the lower density and the drive for the mass at the upper one. Pass the name "
+            "of the material in plain English: when it is not in the table, the reply gives the closest "
+            "names. Then ask for a sample and measure it. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Z-2402": {
+        "group": "belt-conveyor-tension",
+        "slug": "z-2402-belt-multi-slope-tensions",
+        "guidance": (
+            "Use this for a line with several slopes or loading points, and for conveyors that run downhill. "
+            "Put each loading or unloading point at the start of a section. Then check the start and stop "
+            "with Z-3204 and the vertical curves with Z-3301 and Z-3303. For a single slope Z-2101 with "
+            "Z-3001 is enough. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Z-3204": {
+        "group": "belt-conveyor-motion",
+        "slug": "z-3204-belt-conveyor-dynamic-tension",
+        "guidance": (
+            "Use this for conveyors longer than about 1 km, or whenever the ramp is not much longer than the "
+            "time of the wave around the belt. Take the tensions of steady running from Z-2402 first. Run "
+            "the start, the controlled stop and the power failure, each loaded and empty. If the lowest "
+            "tension comes near zero, add a flywheel, a longer ramp or a heavier take-up. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/Z-4012": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4012-idler-set-dimensions",
+        "guidance": (
+            "Use this when a frame is laid out or when a drawing of a maker is checked. Take the belt width "
+            "from Z-2007 and the load on the rollers from Z-4001. Then choose the diameter so that the speed "
+            "of the roller stays in the range that Z-4008 allows. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Z-6310": {
+        "group": "chain-conveyors-elevators",
+        "slug": "z-6310-twin-chain-pretension-share",
+        "guidance": (
+            "Use this for the first setting of the chain of a face conveyor or a long scraper conveyor. Take "
+            "the resistances from Z-6301 and the stiffness from the load and stretch in the chain data. "
+            "Measure both strands: a pair that differs by 0.1 % can already move a tenth of the load to one "
+            "side. Replace strands in pairs. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Z-8106": {
+        "group": "pneumatic-conveying",
+        "slug": "z-8106-dilute-line-pressure-sections",
+        "guidance": (
+            "Use this for the final layout of a line and for choosing the blower or vacuum pump. Find the "
+            "least air speed with Z-8004 and give it as least_speed. Vary the air flow: too little air "
+            "settles, too much raises pressure and wear. For a quick estimate of one short section Z-8102 is "
+            "enough. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Z-9011": {
+        "group": "stockyard-machines",
+        "slug": "z-9011-yard-machine-load-cases",
+        "guidance": (
+            "Use this after the frame has been analysed for each load alone. Read the stresses at one point "
+            "and enter them with their signs, one row per load. Mark wind and earthquake with acts = -1 and "
+            "loads that can be missing with 0. Check overturning with Z-9012 and buckling and fatigue on "
+            "their own. It is part of the hosted service."
+        ),
+    },
     "mechanical/Z-1101": {
         "group": "bulk-handling-basics",
         "slug": "z-1101-conveyed-flow-line-load",
