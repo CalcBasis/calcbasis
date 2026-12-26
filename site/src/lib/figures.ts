@@ -15392,12 +15392,12 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/X-2009': {
     figure: 'enthalpy-diagram', title: 'Stages in the enthalpy diagram',
-    labels: { D: 'H_D', W: 'H_W', F: 'h_F', H: 'H', h: 'h' },
+    labels: { D: 'x_D', W: 'x_W', F: 'h_F', H: 'H', h: 'h' },
     caption: 'More reflux moves the upper point up and the lower one down. The stages alternate between tie lines and lines to these points.',
   },
   'mechanical/X-2303': {
     figure: 'residue-triangle', title: 'Residue curves in the triangle',
-    labels: { a: 'a_1', b: 'b_3', z: 'z_i', x: 'x_i' },
+    labels: { a: 'a_1', b: 'b_3', z: 'z_i', x: 'x_1' },
     caption: 'While the liquid boils away its composition moves along the curve, away from the lightest and towards the heaviest boiling point.',
   },
   'mechanical/X-2304': {
