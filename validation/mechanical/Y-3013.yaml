@@ -1,0 +1,90 @@
+calculation: mechanical/Y-3013
+cases:
+- id: Y-3013-V1
+  title: 0.5 mm tip, 20 µm deep
+  kind: hand_calculation
+  source: 'Chord at 0.48 mm from the centre: 0.28 mm; 200 mm/min at 2000 rpm.'
+  inputs:
+    wheel_speed: 2000 rpm
+    tip_radius: 0.5 mm
+    dressing_depth: 20 um
+    dressing_feed: 200 mm/min
+    wheel_width: 50 mm
+    passes: '3'
+  expect:
+    no_warnings: true
+    results:
+      lead:
+        value: 0.1
+        unit: mm
+        rel_tol: 1.0e-06
+      active_width:
+        value: 0.28
+        unit: mm
+        rel_tol: 1.0e-06
+      overlap:
+        value: 2.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      roughness:
+        value: 2.50628145
+        unit: um
+        rel_tol: 1.0e-08
+      time:
+        value: 45.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-3013-V2
+  title: Overlap of 6
+  kind: hand_calculation
+  source: Lead 0.0467 mm.
+  inputs:
+    wheel_speed: 1500 rpm
+    tip_radius: 0.5 mm
+    dressing_depth: 20 um
+    wanted_overlap: '6'
+  expect:
+    no_warnings: true
+    results:
+      lead:
+        value: 0.0466666667
+        unit: mm
+        rel_tol: 1.0e-06
+      feed_rate:
+        value: 70.0
+        unit: mm/min
+        rel_tol: 1.0e-06
+      overlap:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-3013-B1
+  title: Overlap of one
+  kind: boundary
+  source: The ridges are as high as the cut is deep.
+  inputs:
+    wheel_speed: 1000 rpm
+    tip_radius: 0.5 mm
+    dressing_depth: 20 um
+    dressing_feed: 280 mm/min
+  expect:
+    no_warnings: true
+    results:
+      overlap:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      roughness:
+        value: 20.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-3013-R1
+  title: Feed too fast
+  kind: reject
+  source: 0.5 mm per turn with a contact of 0.28 mm.
+  inputs:
+    wheel_speed: 1000 rpm
+    tip_radius: 0.5 mm
+    dressing_depth: 20 um
+    dressing_feed: 500 mm/min
+  expect_error: out_of_scope

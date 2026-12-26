@@ -1,0 +1,115 @@
+calculation: mechanical/Y-3101
+cases:
+- id: Y-3101-V1
+  title: 80 mm bore, 200 rpm, 60 double strokes
+  kind: hand_calculation
+  source: Stroke 150 + 40 − 50 = 140 mm; 16.8 along and 50.3 m/min around.
+  inputs:
+    bore_diameter: 80 mm
+    bore_length: 150 mm
+    stone_length: 50 mm
+    overrun: 20 mm
+    spindle_speed: 200 rpm
+    stroke_rate: 60 1/min
+    stock: 40 um
+    removal_rate: 20 um/min
+  expect:
+    no_warnings: true
+    results:
+      stroke_length:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_speed:
+        value: 16.8
+        unit: m/min
+        rel_tol: 1.0e-06
+      surface_speed_result:
+        value: 50.2654825
+        unit: m/min
+        rel_tol: 1.0e-06
+      angle:
+        value: 36.961872
+        unit: deg
+        rel_tol: 1.0e-06
+      mark_speed:
+        value: 52.9986672
+        unit: m/min
+        rel_tol: 1.0e-06
+      time:
+        value: 2.0
+        unit: min
+        rel_tol: 1.0e-06
+      stroke_count:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-3101-V2
+  title: 45° at 60 m/min
+  kind: hand_calculation
+  source: sin 22.5° and cos 22.5° of the speed.
+  inputs:
+    bore_diameter: 100 mm
+    bore_length: 200 mm
+    stone_length: 80 mm
+    overrun: 20 mm
+    cross_angle: 45 deg
+    cutting_speed: 60 m/min
+  expect:
+    no_warnings: true
+    results:
+      axial_speed:
+        value: 22.9610059
+        unit: m/min
+        rel_tol: 1.0e-06
+      rpm:
+        value: 176.447993
+        unit: rpm
+        rel_tol: 1.0e-06
+      strokes:
+        value: 71.7531436
+        unit: 1/min
+        rel_tol: 1.0e-06
+      angle:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-3101-B1
+  title: Overrun of half the stone
+  kind: boundary
+  source: '90°: equal speeds; warning about tilting.'
+  inputs:
+    bore_diameter: 100 mm
+    bore_length: 100 mm
+    stone_length: 60 mm
+    overrun: 30 mm
+    cross_angle: 90 deg
+    cutting_speed: 30 m/min
+  expect:
+    warnings:
+    - large_overrun
+    results:
+      axial_speed:
+        value: 21.2132034
+        unit: m/min
+        rel_tol: 1.0e-06
+      surface_speed_result:
+        value: 21.2132034
+        unit: m/min
+        rel_tol: 1.0e-06
+      stroke_length:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3101-R1
+  title: Stones as long as the stroke
+  kind: reject
+  source: 120 mm in a 100 mm bore.
+  inputs:
+    bore_diameter: 100 mm
+    bore_length: 100 mm
+    stone_length: 120 mm
+    overrun: 10 mm
+    spindle_speed: 100 rpm
+    stroke_rate: 50 1/min
+  expect_error: out_of_scope

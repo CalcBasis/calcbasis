@@ -1,0 +1,116 @@
+calculation: mechanical/Y-9402
+cases:
+- id: Y-9402-V1
+  title: Calliper reading
+  kind: hand_calculation
+  source: Standard 3, rectangular 5 (2.887), arcsine 2 (1.414).
+  inputs:
+    contributions:
+    - amount: 3
+    - amount: 5
+      divisor: 1.7320508075688772
+    - amount: 2
+      divisor: 1.4142135623730951
+    tolerance: 100
+  expect:
+    no_warnings: true
+    results:
+      combined:
+        value: 4.39696865
+        unit: '1'
+        rel_tol: 1.0e-06
+      expanded:
+        value: 8.79393731
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 46.5517241
+        unit: percent
+        rel_tol: 1.0e-06
+      tolerance_ratio:
+        value: 5.68573533
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9402-V2
+  title: Sensitivity and degrees of freedom
+  kind: hand_calculation
+  source: '−2·1.5 = 3 with 4, and 4 with 8 degrees: 625/(81/4 + 256/8).'
+  inputs:
+    contributions:
+    - amount: 1.5
+      sensitivity: -2
+      freedom: 4
+    - amount: 4
+      freedom: 8
+    coverage_factor: 3
+  expect:
+    no_warnings: true
+    results:
+      combined:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      expanded:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_freedom:
+        value: 11.9617225
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9402-V3
+  title: Triangular limits, few readings
+  kind: hand_calculation
+  source: 6/√6 = 2.449 with 3 degrees of freedom.
+  inputs:
+    contributions:
+    - amount: 6
+      divisor: 2.449489742783178
+      freedom: 3
+  expect:
+    warnings:
+    - few_degrees_of_freedom
+    results:
+      combined:
+        value: 2.44948974
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_freedom:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9402-B1
+  title: One contribution
+  kind: boundary
+  source: All of the variance.
+  inputs:
+    contributions:
+    - amount: 1
+    - amount: 0
+  expect:
+    no_warnings: true
+    results:
+      combined:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      expanded:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-9402-R1
+  title: Nothing uncertain
+  kind: reject
+  source: Zero.
+  inputs:
+    contributions:
+    - amount: 0
+  expect_error: out_of_scope

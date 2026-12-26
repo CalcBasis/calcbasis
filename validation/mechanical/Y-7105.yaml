@@ -1,0 +1,146 @@
+calculation: mechanical/Y-7105
+cases:
+- id: Y-7105-V1
+  title: Aluminium on a cold chamber machine
+  kind: cross_check
+  source: The crossing of both curves is found numerically, the best gate by trying areas.
+  inputs:
+    accumulator_pressure: 14 MPa
+    piston_diameter: 140 mm
+    plunger_diameter: 70 mm
+    dry_shot_speed: 6 m/s
+    gate_area: 250 mm**2
+    discharge_factor: 0.6
+    metal_density: 2500 kg/m**3
+    metal_volume: 400 cm**3
+  expect:
+    no_warnings: true
+    results:
+      metal_pressure:
+        value: 19.3735357
+        unit: MPa
+        rel_tol: 1.0e-06
+      flow:
+        value: 18.6741437
+        unit: L/s
+        rel_tol: 1.0e-06
+      gate_speed:
+        value: 74.6965748
+        unit: m/s
+        rel_tol: 1.0e-06
+      plunger_speed:
+        value: 4.85237923
+        unit: m/s
+        rel_tol: 1.0e-06
+      fill_time:
+        value: 21.4199915
+        unit: ms
+        rel_tol: 1.0e-06
+      static_pressure:
+        value: 56.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_flow:
+        value: 23.090706
+        unit: L/s
+        rel_tol: 1.0e-06
+      shot_power:
+        value: 361.78419
+        unit: kW
+        rel_tol: 1.0e-06
+      best_gate:
+        value: 128.567726
+        unit: mm**2
+        rel_tol: 1.0e-05
+- id: Y-7105-V2
+  title: Valve half open, smaller plunger
+  kind: cross_check
+  source: 50 mm plunger.
+  inputs:
+    accumulator_pressure: 14 MPa
+    piston_diameter: 140 mm
+    plunger_diameter: 50 mm
+    dry_shot_speed: 6 m/s
+    gate_area: 250 mm**2
+    discharge_factor: 0.6
+    metal_density: 2500 kg/m**3
+    metal_volume: 400 cm**3
+    valve_opening: 50 percent
+  expect:
+    no_warnings: true
+    results:
+      metal_pressure:
+        value: 1.89438699
+        unit: MPa
+        rel_tol: 1.0e-06
+      flow:
+        value: 5.83943197
+        unit: L/s
+        rel_tol: 1.0e-06
+      gate_speed:
+        value: 23.3577279
+        unit: m/s
+        rel_tol: 1.0e-06
+      plunger_speed:
+        value: 2.97399828
+        unit: m/s
+        rel_tol: 1.0e-06
+      fill_time:
+        value: 68.4998133
+        unit: ms
+        rel_tol: 1.0e-06
+      static_pressure:
+        value: 109.76
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_flow:
+        value: 5.89048623
+        unit: L/s
+        rel_tol: 1.0e-06
+      shot_power:
+        value: 11.0621439
+        unit: kW
+        rel_tol: 1.0e-06
+      best_gate:
+        value: 23.4270639
+        unit: mm**2
+        rel_tol: 1.0e-05
+- id: Y-7105-B1
+  title: Gate with the largest power
+  kind: boundary
+  source: At this gate two thirds of the static pressure act on the metal and the flow is 1/√3 of the largest.
+  inputs:
+    accumulator_pressure: 14 MPa
+    piston_diameter: 140 mm
+    plunger_diameter: 70 mm
+    dry_shot_speed: 6 m/s
+    gate_area: 128.5677242 mm**2
+    discharge_factor: 0.6
+    metal_density: 2500 kg/m**3
+    metal_volume: 400 cm**3
+  expect:
+    no_warnings: true
+    results:
+      metal_pressure:
+        value: 37.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      flow:
+        value: 13.3314253
+        unit: L/s
+        rel_tol: 1.0e-06
+- id: Y-7105-R1
+  title: Valve more than open
+  kind: reject
+  source: 120 %.
+  inputs:
+    accumulator_pressure: 14 MPa
+    piston_diameter: 140 mm
+    plunger_diameter: 70 mm
+    dry_shot_speed: 6 m/s
+    gate_area: 250 mm**2
+    discharge_factor: 0.6
+    metal_density: 2500 kg/m**3
+    metal_volume: 400 cm**3
+    valve_opening: 120 percent
+  expect_error: out_of_scope

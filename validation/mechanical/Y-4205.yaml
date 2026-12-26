@@ -1,0 +1,101 @@
+calculation: mechanical/Y-4205
+cases:
+- id: Y-4205-V1
+  title: 3 kN along, 4 kN up
+  kind: hand_calculation
+  source: 5 kN; 2.5·5/(2·0.2) = 31.25 kN; 100 N·m on a 6 mm screw at 30 %.
+  inputs:
+    force_along: 3000 N
+    force_up: 4000 N
+    friction: '0.2'
+    wanted_safety: '2.5'
+    handle_torque: 100 N*m
+    screw_pitch: 6 mm
+    screw_efficiency: 30 percent
+    contact_area: 40 cm**2
+  expect:
+    no_warnings: true
+    results:
+      load:
+        value: 5000.0
+        unit: N
+        rel_tol: 1.0e-06
+      needed_force:
+        value: 31.25
+        unit: kN
+        rel_tol: 1.0e-06
+      force:
+        value: 31.4159265
+        unit: kN
+        rel_tol: 1.0e-06
+      safety:
+        value: 2.51327412
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_torque:
+        value: 99.4718394
+        unit: N*m
+        rel_tol: 1.0e-06
+      jaw_pressure:
+        value: 7.85398163
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-4205-V2
+  title: Force of a power vise
+  kind: hand_calculation
+  source: 20 kN for 25 kN.
+  inputs:
+    force_along: 2000 N
+    friction: '0.1'
+    wanted_safety: '2.5'
+    clamping_force: 20 kN
+  expect:
+    warnings:
+    - may_slip
+    results:
+      needed_force:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-06
+      safety:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4205-B1
+  title: Exactly enough
+  kind: boundary
+  source: 25 kN.
+  inputs:
+    force_along: 2000 N
+    friction: '0.1'
+    wanted_safety: '2.5'
+    clamping_force: 25 kN
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4205-R1
+  title: No cutting force
+  kind: reject
+  source: Nothing to hold.
+  inputs:
+    force_along: 0 N
+    friction: '0.1'
+    wanted_safety: '2.5'
+  expect_error: out_of_scope
+- id: Y-4205-R2
+  title: Torque and force both given
+  kind: reject
+  source: One fixes the other.
+  inputs:
+    force_along: 100 N
+    friction: '0.1'
+    wanted_safety: '2'
+    clamping_force: 5 kN
+    handle_torque: 20 N*m
+    screw_pitch: 5 mm
+    screw_efficiency: 30 percent
+  expect_error: invalid_value

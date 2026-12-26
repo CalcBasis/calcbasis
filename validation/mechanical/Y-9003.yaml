@@ -1,0 +1,127 @@
+calculation: mechanical/Y-9003
+cases:
+- id: Y-9003-V1
+  title: Five stations
+  kind: hand_calculation
+  source: '450 min for 420 pieces: 64.3 s; the slowest needs 60 s.'
+  inputs:
+    available_time: 450 min
+    demand: 420
+    stations:
+    - work_time: 45 s
+    - work_time: 60 s
+    - work_time: 52 s
+    - work_time: 38 s
+    - work_time: 55 s
+  expect:
+    no_warnings: true
+    results:
+      takt_time:
+        value: 64.2857143
+        unit: s
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 60.0
+        unit: s
+        rel_tol: 1.0e-06
+      bottleneck:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      work_content:
+        value: 250.0
+        unit: s
+        rel_tol: 1.0e-06
+      least_stations:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      takt_efficiency:
+        value: 77.7777778
+        unit: percent
+        rel_tol: 1.0e-06
+      smoothness:
+        value: 28.2488938
+        unit: s
+        rel_tol: 1.0e-06
+      possible_output:
+        value: 450.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9003-V2
+  title: Parallel places
+  kind: hand_calculation
+  source: '100 s on two places: 50 s; too slow for 45 s.'
+  inputs:
+    available_time: 450 min
+    demand: 600
+    stations:
+    - work_time: 40 s
+    - work_time: 100 s
+      workers: 2
+    - work_time: 45 s
+  expect:
+    warnings:
+    - slower_than_takt
+    results:
+      cycle_time:
+        value: 50.0
+        unit: s
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 92.5
+        unit: percent
+        rel_tol: 1.0e-06
+      smoothness:
+        value: 11.1803399
+        unit: s
+        rel_tol: 1.0e-06
+      least_stations:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9003-B1
+  title: Perfect balance at the takt
+  kind: boundary
+  source: Three stations of 60 s.
+  inputs:
+    available_time: 60 min
+    demand: 60
+    stations:
+    - &id001
+      work_time: 60 s
+    - *id001
+    - *id001
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      smoothness:
+        value: 0.0
+        unit: s
+        abs_tol: 1.0e-06
+      least_stations:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      possible_output:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9003-R1
+  title: No demand
+  kind: reject
+  source: Zero pieces.
+  inputs:
+    available_time: 60 min
+    demand: 0
+    stations:
+    - work_time: 60 s
+  expect_error: out_of_scope

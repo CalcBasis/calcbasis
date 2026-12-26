@@ -1,0 +1,129 @@
+calculation: mechanical/Y-7013
+cases:
+- id: Y-7013-V1
+  title: Pipe with 80 g at the outside
+  kind: cross_check
+  source: The pressure is summed over the rings of metal.
+  inputs:
+    outside_diameter: 300 mm
+    bore_diameter: 240 mm
+    length: 1 m
+    metal_density: 7000 kg/m**3
+    g_number: 80
+    counted_at: outside
+  expect:
+    no_warnings: true
+    results:
+      speed:
+        value: 690.607171
+        unit: rpm
+        rel_tol: 1.0e-06
+      surface_speed:
+        value: 10.8480321
+        unit: m/s
+        rel_tol: 1.0e-06
+      wall_pressure:
+        value: 148.276548
+        unit: kPa
+        rel_tol: 1.0e-06
+      bore_g:
+        value: 64.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass:
+        value: 178.128303
+        unit: kg
+        rel_tol: 1.0e-06
+      top_bore:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7013-V2
+  title: Upright bush
+  kind: cross_check
+  source: Slices of the paraboloid over the height of 0.5 m.
+  inputs:
+    outside_diameter: 300 mm
+    bore_diameter: 240 mm
+    length: 0.5 m
+    metal_density: 7000 kg/m**3
+    g_number: 60
+    counted_at: bore
+    axis: upright
+  expect:
+    no_warnings: true
+    results:
+      bore_g:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_bore:
+        value: 256.124969
+        unit: mm
+        rel_tol: 1.0e-06
+      mass:
+        value: 78.0685774
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Y-7013-B1
+  title: Three g at the bore
+  kind: boundary
+  source: The remark on falling metal starts below 3.
+  inputs:
+    outside_diameter: 300 mm
+    bore_diameter: 240 mm
+    length: 1 m
+    metal_density: 7000 kg/m**3
+    g_number: 3.0000001
+    counted_at: bore
+  expect:
+    no_warnings: true
+    results:
+      bore_g:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7013-V3
+  title: Too slow
+  kind: hand_calculation
+  source: 'Middle diameter with 2 g: 2·240/270 at the bore.'
+  inputs:
+    outside_diameter: 300 mm
+    bore_diameter: 240 mm
+    length: 1 m
+    metal_density: 7000 kg/m**3
+    g_number: 2
+    counted_at: middle
+  expect:
+    warnings:
+    - metal_may_rain
+    results:
+      bore_g:
+        value: 1.77777778
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7013-R1
+  title: Metal does not climb
+  kind: reject
+  source: Upright, 1 g at the bore over 1 m.
+  inputs:
+    outside_diameter: 300 mm
+    bore_diameter: 240 mm
+    length: 1 m
+    metal_density: 7000 kg/m**3
+    g_number: 1
+    counted_at: bore
+    axis: upright
+  expect_error: out_of_scope
+- id: Y-7013-R2
+  title: Bore as large as the outside
+  kind: reject
+  source: No wall.
+  inputs:
+    outside_diameter: 300 mm
+    bore_diameter: 300 mm
+    length: 1 m
+    metal_density: 7000 kg/m**3
+    g_number: 60
+    counted_at: bore
+  expect_error: out_of_scope

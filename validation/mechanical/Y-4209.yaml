@@ -1,0 +1,114 @@
+calculation: mechanical/Y-4209
+cases:
+- id: Y-4209-V1
+  title: 50 mm sleeve, 2 mm wall, 0.02 mm clearance
+  kind: hand_calculation
+  source: 6.72 MPa to touch; hoop stress 84 MPa.
+  inputs:
+    clamping_diameter: 50 mm
+    wall_thickness: 2 mm
+    clamping_length: 60 mm
+    clearance: 0.02 mm
+    elastic_modulus: 210 GPa
+    friction: '0.1'
+    oil_pressure: 30 MPa
+    wanted_torque: 200 N*m
+    yield_strength: 800 MPa
+  expect:
+    no_warnings: true
+    results:
+      closing_pressure:
+        value: 6.72
+        unit: MPa
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 23.28
+        unit: MPa
+        rel_tol: 1.0e-06
+      torque:
+        value: 548.522077
+        unit: N*m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 21.9408831
+        unit: kN
+        rel_tol: 1.0e-06
+      sleeve_stress:
+        value: 84.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_for_torque:
+        value: 15.2082636
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_use:
+        value: 10.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-4209-V2
+  title: Loose fit in a weak sleeve
+  kind: hand_calculation
+  source: '0.1 mm: 420 MPa.'
+  inputs:
+    clamping_diameter: 50 mm
+    wall_thickness: 1 mm
+    clamping_length: 40 mm
+    clearance: 0.1 mm
+    elastic_modulus: 210 GPa
+    friction: '0.1'
+    oil_pressure: 20 MPa
+    wanted_torque: 500 N*m
+    yield_strength: 400 MPa
+  expect:
+    warnings:
+    - may_slip
+    - sleeve_yields
+    results:
+      closing_pressure:
+        value: 16.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      torque:
+        value: 50.2654825
+        unit: N*m
+        rel_tol: 1.0e-06
+      stress_use:
+        value: 105.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-4209-B1
+  title: No clearance
+  kind: boundary
+  source: All of the pressure reaches the part.
+  inputs:
+    clamping_diameter: 30 mm
+    wall_thickness: 3 mm
+    clamping_length: 40 mm
+    clearance: 0 mm
+    elastic_modulus: 210 GPa
+    friction: '0.1'
+    oil_pressure: 10 MPa
+  expect:
+    no_warnings: true
+    results:
+      contact_pressure:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      sleeve_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+- id: Y-4209-R1
+  title: Pressure too low to touch
+  kind: reject
+  source: 5 of 16.8 MPa.
+  inputs:
+    clamping_diameter: 50 mm
+    wall_thickness: 1 mm
+    clamping_length: 40 mm
+    clearance: 0.1 mm
+    elastic_modulus: 210 GPa
+    friction: '0.1'
+    oil_pressure: 5 MPa
+  expect_error: out_of_scope

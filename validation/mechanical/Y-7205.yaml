@@ -1,0 +1,117 @@
+calculation: mechanical/Y-7205
+cases:
+- id: Y-7205-V1
+  title: Second branch twice as long
+  kind: cross_check
+  source: Both pressure drops are set equal and solved.
+  inputs:
+    first_length: 50 mm
+    first_diameter: 5 mm
+    second_length: 100 mm
+    flow_exponent: 0.4
+  expect:
+    no_warnings: true
+    results:
+      second_diameter:
+        value: 6.85175492
+        unit: mm
+        rel_tol: 1.0e-06
+      unbalanced_ratio:
+        value: 0.176776695
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_ratio:
+        value: 0.38860157
+        unit: '1'
+        rel_tol: 1.0e-06
+      runner_volume:
+        value: 4.66892077
+        unit: cm**3
+        rel_tol: 1.0e-06
+- id: Y-7205-V2
+  title: Two different parts
+  kind: cross_check
+  source: The second takes 1.8 times the flow over a shorter way.
+  inputs:
+    first_length: 80 mm
+    first_diameter: 6 mm
+    second_length: 60 mm
+    flow_ratio: 1.8
+    flow_exponent: 0.3
+  expect:
+    no_warnings: true
+    results:
+      second_diameter:
+        value: 5.65848548
+        unit: mm
+        rel_tol: 1.0e-06
+      unbalanced_ratio:
+        value: 2.60893017
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_ratio:
+        value: 2.14597985
+        unit: '1'
+        rel_tol: 1.0e-06
+      runner_volume:
+        value: 3.77078099
+        unit: cm**3
+        rel_tol: 1.0e-06
+- id: Y-7205-V3
+  title: Newtonian melt
+  kind: hand_calculation
+  source: 'd grows with the fourth root: 16 times the length needs twice the diameter.'
+  inputs:
+    first_length: 10 mm
+    first_diameter: 4 mm
+    second_length: 160 mm
+    flow_exponent: 1
+  expect:
+    no_warnings: true
+    results:
+      second_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      unbalanced_ratio:
+        value: 0.0625
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_exponent:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7205-B1
+  title: Equal branches
+  kind: boundary
+  source: Nothing to balance.
+  inputs:
+    first_length: 50 mm
+    first_diameter: 5 mm
+    second_length: 50 mm
+    flow_exponent: 0.4
+  expect:
+    no_warnings: true
+    results:
+      second_diameter:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      unbalanced_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7205-R1
+  title: Exponent zero
+  kind: reject
+  source: The melt would not flow.
+  inputs:
+    first_length: 50 mm
+    first_diameter: 5 mm
+    second_length: 50 mm
+    flow_exponent: 0
+  expect_error: out_of_scope

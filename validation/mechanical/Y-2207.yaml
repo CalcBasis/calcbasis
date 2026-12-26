@@ -1,0 +1,128 @@
+calculation: mechanical/Y-2207
+cases:
+- id: Y-2207-V1
+  title: 3 mm drill, 60 mm long
+  kind: cross_check
+  source: 'Held and guided: tan x = x gives 20.19·E·I/L²; equivalent bar of 2.1 mm.'
+  inputs:
+    drill_diameter: 3 mm
+    section_share: '0.7'
+    free_length: 60 mm
+    elastic_modulus: 210 GPa
+    shear_modulus: 80 GPa
+    thrust: 200 N
+    torque: 0.3 N*m
+    wanted_safety: '3'
+  expect:
+    no_warnings: true
+    results:
+      equivalent_diameter:
+        value: 2.1
+        unit: mm
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 1124.38712
+        unit: N
+        rel_tol: 1.0e-06
+      safety:
+        value: 5.6219356
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_length:
+        value: 82.1360013
+        unit: mm
+        rel_tol: 1.0e-06
+      compression:
+        value: 57.74329
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 164.980829
+        unit: MPa
+        rel_tol: 1.0e-06
+      equivalent_stress:
+        value: 291.530974
+        unit: MPa
+        rel_tol: 1.0e-06
+      twist:
+        value: 6.75193227
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-2207-V2
+  title: 1 mm drill, free tip
+  kind: hand_calculation
+  source: 'Length factor 2: π²·E·I/(4·L²).'
+  inputs:
+    drill_diameter: 1 mm
+    section_share: '0.65'
+    free_length: 30 mm
+    elastic_modulus: 210 GPa
+    thrust: 40 N
+    length_factor: '2'
+  expect:
+    warnings:
+    - may_buckle
+    results:
+      buckling_load:
+        value: 5.0447525
+        unit: N
+        rel_tol: 1.0e-06
+      safety:
+        value: 0.126118813
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2207-V3
+  title: Short drill
+  kind: hand_calculation
+  source: 10 mm drill, 50 mm long.
+  inputs:
+    drill_diameter: 10 mm
+    section_share: '0.7'
+    free_length: 50 mm
+    elastic_modulus: 210 GPa
+    thrust: 2000 N
+  expect:
+    warnings:
+    - short_drill
+    results:
+      equivalent_diameter:
+        value: 7.0
+        unit: mm
+        rel_tol: 1.0e-06
+      compression:
+        value: 51.968961
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-2207-B1
+  title: Safety exactly as wanted
+  kind: boundary
+  source: Longest length equals the length.
+  inputs:
+    drill_diameter: 4 mm
+    section_share: '0.5'
+    free_length: 100 mm
+    elastic_modulus: 200 GPa
+    thrust: 77.51569169299798 N
+    length_factor: '1'
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_length:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2207-R1
+  title: Section larger than the drill
+  kind: reject
+  source: Share of 1.2.
+  inputs:
+    drill_diameter: 4 mm
+    section_share: '1.2'
+    free_length: 100 mm
+    elastic_modulus: 200 GPa
+    thrust: 10 N
+  expect_error: out_of_scope

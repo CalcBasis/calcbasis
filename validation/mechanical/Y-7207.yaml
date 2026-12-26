@@ -1,0 +1,100 @@
+calculation: mechanical/Y-7207
+cases:
+- id: Y-7207-V1
+  title: 100 g every 20 s
+  kind: hand_calculation
+  source: 2.5 kW warm 0.30 L/s of water by 2 K; Re = 4·Q/(π·d·ν).
+  inputs:
+    shot_mass: 100 g
+    enthalpy_drop: 500 kJ/kg
+    cycle_time: 20 s
+    water_rise: 2 delta_degC
+    channel_diameter: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 2.5
+        unit: kW
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 17.9785408
+        unit: L/min
+        rel_tol: 1.0e-06
+      speed:
+        value: 3.81516485
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 38151.6485
+        unit: '1'
+        rel_tol: 1.0e-06
+      turbulent_flow:
+        value: 1.88495559
+        unit: L/min
+        rel_tol: 1.0e-06
+      real_rise:
+        value: 2.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: Y-7207-V2
+  title: Eight circuits, large rise
+  kind: hand_calculation
+  source: Each circuit would be slow; the flow for Re = 4000 is taken.
+  inputs:
+    shot_mass: 100 g
+    enthalpy_drop: 500 kJ/kg
+    cycle_time: 20 s
+    water_rise: 5 delta_degC
+    channel_diameter: 10 mm
+    circuits: 8
+    other_loss: 20 percent
+  expect:
+    warnings:
+    - not_turbulent
+    results:
+      heat_flow:
+        value: 2.0
+        unit: kW
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 1526.06594
+        unit: '1'
+        rel_tol: 1.0e-06
+      turbulent_flow:
+        value: 15.0796447
+        unit: L/min
+        rel_tol: 1.0e-06
+      real_rise:
+        value: 1.90758243
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: Y-7207-B1
+  title: Reynolds number of just 4000
+  kind: boundary
+  source: The rise is chosen for it.
+  inputs:
+    shot_mass: 100 g
+    enthalpy_drop: 500 kJ/kg
+    cycle_time: 20 s
+    water_rise: 19.075824248106 delta_degC
+    channel_diameter: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      reynolds:
+        value: 4000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7207-R1
+  title: No plastic heat reaches the water
+  kind: reject
+  source: 100 % other losses.
+  inputs:
+    shot_mass: 100 g
+    enthalpy_drop: 500 kJ/kg
+    cycle_time: 20 s
+    water_rise: 2 delta_degC
+    channel_diameter: 10 mm
+    other_loss: 100 percent
+  expect_error: out_of_scope

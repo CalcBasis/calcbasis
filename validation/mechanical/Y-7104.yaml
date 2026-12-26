@@ -1,0 +1,136 @@
+calculation: mechanical/Y-7104
+cases:
+- id: Y-7104-V1
+  title: Sleeve of 80 mm, half full
+  kind: cross_check
+  source: The wave speed is integrated over the depth.
+  inputs:
+    sleeve_diameter: 80 mm
+    sleeve_length: 500 mm
+    metal_volume: 1256.6370614 cm**3
+  expect:
+    no_warnings: true
+    results:
+      fill_ratio:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      depth:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      critical_speed:
+        value: 0.506259365
+        unit: m/s
+        rel_tol: 1.0e-06
+      fill_travel:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slow_time:
+        value: 0.493818025
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-7104-V2
+  title: Large sleeve, 60 % full
+  kind: cross_check
+  source: 120 mm wide and 700 mm long.
+  inputs:
+    sleeve_diameter: 120 mm
+    sleeve_length: 700 mm
+    metal_volume: 4750 cm**3
+  expect:
+    no_warnings: true
+    results:
+      fill_ratio:
+        value: 59.9988873
+        unit: percent
+        rel_tol: 1.0e-06
+      depth:
+        value: 69.4631096
+        unit: mm
+        rel_tol: 1.0e-06
+      critical_speed:
+        value: 0.490020805
+        unit: m/s
+        rel_tol: 1.0e-06
+      fill_travel:
+        value: 280.007789
+        unit: mm
+        rel_tol: 1.0e-06
+      slow_time:
+        value: 0.571420206
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-7104-B1
+  title: Nearly full
+  kind: boundary
+  source: '99.9 %: hardly any wave is needed.'
+  inputs:
+    sleeve_diameter: 100 mm
+    sleeve_length: 400 mm
+    metal_volume: 3138.45106 cm**3
+  expect:
+    no_warnings: true
+    results:
+      fill_ratio:
+        value: 99.9
+        unit: percent
+        rel_tol: 1.0e-06
+      depth:
+        value: 99.2963121
+        unit: mm
+        rel_tol: 1.0e-06
+      critical_speed:
+        value: 0.00257465347
+        unit: m/s
+        rel_tol: 1.0e-06
+      fill_travel:
+        value: 0.4
+        unit: mm
+        rel_tol: 1.0e-06
+      slow_time:
+        value: 0.155360713
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-7104-V3
+  title: Little metal
+  kind: cross_check
+  source: 20 % full.
+  inputs:
+    sleeve_diameter: 80 mm
+    sleeve_length: 500 mm
+    metal_volume: 500 cm**3
+  expect:
+    warnings:
+    - little_metal
+    results:
+      fill_ratio:
+        value: 19.8943679
+        unit: percent
+        rel_tol: 1.0e-06
+      depth:
+        value: 20.2492504
+        unit: mm
+        rel_tol: 1.0e-06
+      critical_speed:
+        value: 0.926106047
+        unit: m/s
+        rel_tol: 1.0e-06
+      fill_travel:
+        value: 400.528161
+        unit: mm
+        rel_tol: 1.0e-06
+      slow_time:
+        value: 0.432486281
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-7104-R1
+  title: Too much metal
+  kind: reject
+  source: 3 L in a sleeve of 2.5 L.
+  inputs:
+    sleeve_diameter: 80 mm
+    sleeve_length: 500 mm
+    metal_volume: 3000 cm**3
+  expect_error: out_of_scope

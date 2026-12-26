@@ -1,0 +1,13 @@
+---
+/** Feed rate over time in one short move. Slots: vf (programmed), v1, v2 (start and end), vm (mean). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="The axis speeds up, runs at the programmed feed and slows down. The mean feed is lower.">
+  <Defs />
+  <path d="M50 24 V220 H435" fill="none" stroke="#14232b" stroke-width="2" /><path d="M50 190 L150 60 H300 L380 164 V220 H50 Z" fill="#cfe3ee" /><path d="M50 190 L150 60 H300 L380 164 V220" fill="none" stroke="#2f6f8f" stroke-width="2.5" /><path d="M50 60 H430" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><path d="M50 104 H380" fill="none" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" />
+  <g class="sym"><Sym s={l.vf} x={42} y={64} anchor="end" /><Sym s={l.v1} x={42} y={194} anchor="end" /><Sym s={l.v2} x={390} y={168} /><Sym s={l.vm} x={42} y={108} anchor="end" /><Sym s={l.L} x={215} y={166} anchor="middle" /><Sym s={l.t} x={215} y={240} anchor="middle" /></g>
+  <g class="note"><text x="430" y="240" text-anchor="end">time</text><text x="58" y="34">feed rate</text></g>
+</svg>

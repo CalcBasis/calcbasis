@@ -1,0 +1,14 @@
+---
+/** A cutter ramps back and forth into a slot, seen from the side. Slots: D (cutter), L (slot), l (travel), a (depth), a1 (depth per pass), be (angle). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 262" role="img" aria-label="A cutter goes down in a zigzag along a slot and ends with a level pass.">
+  <Defs />
+  <path d="M20 90 H40 V230 H380 V90 H440 V252 H20 Z" fill="#eef4f7" /><path d="M20 252 V90 H40 V230 H380" fill="none" stroke="#14232b" stroke-width="2" /><path d="M378 230 H380 V90 H440 V252 H20" fill="none" stroke="#14232b" stroke-width="2" /><path d="M50 60 H130 V20 H50 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M90.0 90.0 L330.0 118.0 L90.0 146.0 L330.0 174.0 L90.0 202.0 L330.0 230.0 L90.0 230.0" fill="none" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="6 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M330 118 V20 M90 14 V24" />{l.l && <g><path d="M330 14 V30" /><line x1="92" y1="12" x2="328" y2="12" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}<line x1="410" y1="91" x2="410" y2="229" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="350" y1="119" x2="350" y2="173" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.D} x={90} y={46} anchor="middle" /><Sym s={l.l} x={230} y={30} anchor="middle" /><Sym s={l.a} x={402} y={140} anchor="end" /><Sym s={l.a1} x={358} y={150} /><Sym s={l.be} x={200} y={122} anchor="middle" /></g>
+  <g class="note"><text x="100" y="246" text-anchor="middle">work</text></g>
+</svg>

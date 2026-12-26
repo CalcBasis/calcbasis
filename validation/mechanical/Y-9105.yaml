@@ -1,0 +1,116 @@
+calculation: mechanical/Y-9105
+cases:
+- id: Y-9105-V1
+  title: Film rolls
+  kind: published
+  source: The article gives 18 rolls.
+  inputs:
+    weekly_demand: 50
+    demand_deviation: 10
+    lead_time: 1.1428571428571428 week
+  expect:
+    no_warnings: true
+    results:
+      safety_stock:
+        value: 17.639242
+        unit: '1'
+        rel_tol: 0.005
+      z_score:
+        value: 1.65
+        unit: '1'
+        rel_tol: 0.005
+      reorder_point:
+        value: 74.7820991
+        unit: '1'
+        rel_tol: 0.005
+- id: Y-9105-V2
+  title: Film rolls with varying lead time
+  kind: published
+  source: The article gives 1.65·√(114.3 + 12.2), 19 rolls.
+  inputs:
+    weekly_demand: 50
+    demand_deviation: 10
+    lead_time: 1.1428571428571428 week
+    lead_time_deviation: 0.07 week
+  expect:
+    no_warnings: true
+    results:
+      safety_stock:
+        value: 18.5615833
+        unit: '1'
+        rel_tol: 0.005
+- id: Y-9105-V3
+  title: Made in house with an economic lot
+  kind: hand_calculation
+  source: 100 a week, made at 400 a week, setup 80, holding 3.
+  inputs:
+    weekly_demand: 100
+    order_cost: 80
+    holding_cost: 3
+    production_rate: 400
+    lead_time: 4 week
+    demand_deviation: 20
+    lead_time_deviation: 0.5 week
+    service_level: 98 percent
+    relation: dependent
+  expect:
+    no_warnings: true
+    results:
+      order_quantity:
+        value: 608.09356
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_stock:
+        value: 184.837402
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_stock:
+        value: 412.872487
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_cost:
+        value: 1922.72272
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9105-B1
+  title: Service level of 50 %
+  kind: boundary
+  source: No safety stock.
+  inputs:
+    weekly_demand: 50
+    demand_deviation: 10
+    lead_time: 1.1428571428571428 week
+    service_level: 50 percent
+  expect:
+    no_warnings: true
+    results:
+      safety_stock:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      reorder_point:
+        value: 57.1428571
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9105-R1
+  title: Production slower than demand
+  kind: reject
+  source: 50 against 40 a week.
+  inputs:
+    weekly_demand: 50
+    demand_deviation: 10
+    lead_time: 1.1428571428571428 week
+    order_cost: 80
+    holding_cost: 3
+    production_rate: 40
+  expect_error: out_of_scope
+- id: Y-9105-R2
+  title: Order cost alone
+  kind: reject
+  source: Holding cost missing.
+  inputs:
+    weekly_demand: 50
+    demand_deviation: 10
+    lead_time: 1.1428571428571428 week
+    order_cost: 80
+  expect_error: missing_input

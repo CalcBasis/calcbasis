@@ -1,0 +1,120 @@
+calculation: mechanical/Y-8103
+cases:
+- id: Y-8103-V1
+  title: Six hours boost and two hours diffuse
+  kind: cross_check
+  source: Fick's law solved step by step over both stages.
+  inputs:
+    boost_carbon: 1.15 percent
+    diffuse_carbon: 0.8 percent
+    core_carbon: 0.2 percent
+    boost_time: 6 hour
+    diffuse_time: 2 hour
+    boost_temperature: 930 degC
+    depth: 0.2 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 1.38593335
+        unit: mm
+        rel_tol: 0.001
+      carbon_at_depth:
+        value: 0.757540394
+        unit: percent
+        rel_tol: 0.001
+      highest_carbon:
+        value: 0.8
+        unit: percent
+        rel_tol: 0.001
+      time_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-8103-V2
+  title: Diffuse step at 850 °C
+  kind: cross_check
+  source: The same with two temperatures.
+  inputs:
+    boost_carbon: 1.2 percent
+    diffuse_carbon: 0.75 percent
+    core_carbon: 0.17 percent
+    boost_time: 4 hour
+    diffuse_time: 2 hour
+    boost_temperature: 950 degC
+    diffuse_temperature: 850 degC
+    depth: 0.3 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 1.13486632
+        unit: mm
+        rel_tol: 0.001
+      carbon_at_depth:
+        value: 0.767372332
+        unit: percent
+        rel_tol: 0.001
+      highest_carbon:
+        value: 0.776985871
+        unit: percent
+        rel_tol: 0.001
+      boost_depth:
+        value: 1.05861871
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-8103-B1
+  title: Both potentials alike
+  kind: boundary
+  source: 'One step of 8 h: 2·√(D·t)·erfc⁻¹(0.15/0.8).'
+  inputs:
+    boost_carbon: 1 percent
+    diffuse_carbon: 1 percent
+    core_carbon: 0.2 percent
+    boost_time: 6 hour
+    diffuse_time: 2 hour
+    boost_temperature: 930 degC
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 1.29915021
+        unit: mm
+        rel_tol: 1.0e-06
+      highest_carbon:
+        value: 1.0
+        unit: percent
+        rel_tol: 1.0e-06
+      highest_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      carbon_at_depth:
+        value: 1.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-8103-R1
+  title: Steps exchanged
+  kind: reject
+  source: Diffuse step richer.
+  inputs:
+    boost_carbon: 0.8 percent
+    diffuse_carbon: 1.1 percent
+    core_carbon: 0.2 percent
+    boost_time: 6 hour
+    diffuse_time: 2 hour
+    boost_temperature: 930 degC
+  expect_error: out_of_scope
+- id: Y-8103-R2
+  title: Limit below the core
+  kind: reject
+  source: 0.15 % in 0.2 % steel.
+  inputs:
+    boost_carbon: 1.15 percent
+    diffuse_carbon: 0.8 percent
+    core_carbon: 0.2 percent
+    boost_time: 6 hour
+    diffuse_time: 2 hour
+    boost_temperature: 930 degC
+    limit_carbon: 0.15 percent
+  expect_error: out_of_scope

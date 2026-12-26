@@ -1,0 +1,114 @@
+calculation: mechanical/Y-8003
+cases:
+- id: Y-8003-V1
+  title: SAE 4118 modified
+  kind: published
+  source: The handbook gives rounded factors and 1.95 in; without rounding the product is 1.93 in.
+  inputs:
+    carbon: 0.22 percent
+    manganese: 0.8 percent
+    silicon: 0.18 percent
+    nickel: 0.1 percent
+    chromium: 0.43 percent
+    molybdenum: 0.25 percent
+    copper: 0.1 percent
+    vanadium: 0.05 percent
+  expect:
+    no_warnings: true
+    results:
+      ideal_diameter:
+        value: 49.53
+        unit: mm
+        rel_tol: 0.012
+      carbon_factor:
+        value: 0.119
+        unit: inch
+        rel_tol: 0.003
+      manganese_factor:
+        value: 3.667
+        unit: '1'
+        rel_tol: 0.001
+      silicon_factor:
+        value: 1.126
+        unit: '1'
+        rel_tol: 0.001
+      nickel_factor:
+        value: 1.036
+        unit: '1'
+        rel_tol: 0.001
+      chromium_factor:
+        value: 1.929
+        unit: '1'
+        rel_tol: 0.001
+      molybdenum_factor:
+        value: 1.75
+        unit: '1'
+        rel_tol: 0.001
+- id: Y-8003-V2
+  title: Medium carbon steel
+  kind: hand_calculation
+  source: 0.4 C is in the second range.
+  inputs:
+    carbon: 0.4 percent
+    manganese: 0.85 percent
+    silicon: 0.25 percent
+    chromium: 1 percent
+    molybdenum: 0.2 percent
+  expect:
+    no_warnings: true
+    results:
+      ideal_diameter:
+        value: 123.66868
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-8003-V3
+  title: High nickel and manganese
+  kind: hand_calculation
+  source: Upper ranges of both.
+  inputs:
+    carbon: 0.2 percent
+    manganese: 1.5 percent
+    nickel: 3 percent
+  expect:
+    warnings:
+    - outside_base_range
+    results:
+      manganese_factor:
+        value: 6.53
+        unit: '1'
+        rel_tol: 1.0e-06
+      nickel_factor:
+        value: 2.5474
+        unit: '1'
+        rel_tol: 1.0e-06
+      ideal_diameter:
+        value: 45.6318208
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-8003-B1
+  title: Manganese of exactly 1.2 %
+  kind: boundary
+  source: Both ranges give 5.0.
+  inputs:
+    carbon: 0.3 percent
+    manganese: 1.2 percent
+  expect:
+    warnings:
+    - outside_base_range
+    results:
+      manganese_factor:
+        value: 5.0
+        unit: '1'
+        rel_tol: 0.0001
+      ideal_diameter:
+        value: 20.574
+        unit: mm
+        rel_tol: 0.0001
+- id: Y-8003-R1
+  title: Hardly any carbon
+  kind: reject
+  source: 0.005 %.
+  inputs:
+    carbon: 0.005 percent
+    manganese: 1 percent
+  expect_error: out_of_scope

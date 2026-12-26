@@ -1,0 +1,14 @@
+---
+/** A core held in the mould by its prints. Slots: F (net lift), Fr (load on chaplets), p (pressure on the prints). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 245" role="img" aria-label="A sand core lies in liquid metal. The metal pushes it up against the prints and the chaplets.">
+  <Defs />
+  <rect x="30" y="40" width="400" height="190" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><rect x="100" y="80" width="260" height="110" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="60" y="112" width="340" height="46" fill="#f6efe2" stroke="#14232b" stroke-width="2" /><path d="M200 80 V112 M260 80 V112 M194 80 H206 M254 80 H266 M194 112 H206 M254 112 H266" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="230" y1="190" x2="230" y2="162" marker-end="url(#af)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="80" y1="84" x2="80" y2="110" marker-end="url(#af)" /><line x1="380" y1="84" x2="380" y2="110" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.F} x={240} y={182} /><Sym s={l.Fr} x={230} y={100} anchor="middle" /><Sym s={l.p} x={72} y={102} anchor="end" /></g>
+  <g class="note"><text x="230" y="141" text-anchor="middle">core</text><text x="66" y="176" text-anchor="middle">print</text><text x="296" y="100">chaplet</text></g>
+</svg>

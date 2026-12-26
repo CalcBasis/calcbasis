@@ -1,0 +1,87 @@
+calculation: mechanical/Y-9404
+cases:
+- id: Y-9404-V1
+  title: 15° on a 100 mm bar
+  kind: hand_calculation
+  source: 25.8819 mm; 1 µm is 2.135″.
+  inputs:
+    bar_length: 100 mm
+    angle: 15 deg
+    height_error: 1 um
+    length_error: 2 um
+  expect:
+    no_warnings: true
+    results:
+      height:
+        value: 25.8819045
+        unit: mm
+        rel_tol: 1.0e-06
+      sensitivity:
+        value: 2.13541041
+        unit: arcsecond/um
+        rel_tol: 1.0e-06
+      angle_error:
+        value: 3.24078017
+        unit: arcsecond
+        rel_tol: 1.0e-06
+- id: Y-9404-V2
+  title: Angle from the blocks
+  kind: hand_calculation
+  source: '50 of 100 mm: 30°; the far end reads 5 µm more over 50 mm.'
+  inputs:
+    bar_length: 100 mm
+    block_height: 50 mm
+    indicator_difference: 5 um
+    indicator_distance: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      set_angle:
+        value: 30.0
+        unit: deg
+        rel_tol: 1.0e-06
+      part_angle:
+        value: 29.9942704
+        unit: deg
+        rel_tol: 1.0e-09
+- id: Y-9404-V3
+  title: 50°
+  kind: hand_calculation
+  source: Above 45° with a warning.
+  inputs:
+    bar_length: 200 mm
+    angle: 50 deg
+  expect:
+    warnings:
+    - steep_angle
+    results:
+      height:
+        value: 153.208889
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-9404-B1
+  title: Level bar
+  kind: boundary
+  source: No blocks.
+  inputs:
+    bar_length: 100 mm
+    angle: 0 deg
+  expect:
+    no_warnings: true
+    results:
+      height:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      set_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-06
+- id: Y-9404-R1
+  title: Blocks too high
+  kind: reject
+  source: 95 of 100 mm is 71.8°.
+  inputs:
+    bar_length: 100 mm
+    block_height: 95 mm
+  expect_error: out_of_scope

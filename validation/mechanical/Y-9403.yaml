@@ -1,0 +1,109 @@
+calculation: mechanical/Y-9403
+cases:
+- id: Y-9403-V1
+  title: Aluminium part with a steel scale at 28 °C
+  kind: hand_calculation
+  source: '500 mm: (1 + 92·10⁻⁶)/(1 + 184·10⁻⁶).'
+  inputs:
+    reading: 500 mm
+    part_temperature: 28 degC
+    part_expansion: 23e-6 1/K
+    scale_expansion: 11.5e-6 1/K
+    temperature_error: 1 delta_degC
+    expansion_error: 10 percent
+  expect:
+    no_warnings: true
+    results:
+      true_length:
+        value: 499.954008
+        unit: mm
+        rel_tol: 1.0e-08
+      correction:
+        value: -45.9915376
+        unit: um
+        rel_tol: 1.0e-07
+      part_growth:
+        value: 92.0
+        unit: um
+        rel_tol: 1.0e-06
+      scale_growth:
+        value: 46.0
+        unit: um
+        rel_tol: 1.0e-06
+      remaining_error:
+        value: 31.05
+        unit: um
+        rel_tol: 1.0e-06
+      per_degree:
+        value: 11.5
+        unit: um/delta_degC
+        rel_tol: 1.0e-06
+- id: Y-9403-V2
+  title: Warm part, scale at 20 °C
+  kind: hand_calculation
+  source: 1000 mm steel at 30 °C.
+  inputs:
+    reading: 1000 mm
+    part_temperature: 30 degC
+    scale_temperature: 20 degC
+    part_expansion: 12e-6 1/K
+    scale_expansion: 10e-6 1/K
+  expect:
+    no_warnings: true
+    results:
+      correction:
+        value: -119.985602
+        unit: um
+        rel_tol: 1.0e-07
+      scale_growth:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-06
+- id: Y-9403-B1
+  title: Same material and temperature
+  kind: boundary
+  source: No correction.
+  inputs:
+    reading: 800 mm
+    part_temperature: 35 degC
+    part_expansion: 11.5e-6 1/K
+    scale_expansion: 11.5e-6 1/K
+  expect:
+    no_warnings: true
+    results:
+      correction:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-06
+      true_length:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-9403-V3
+  title: Part from the furnace
+  kind: hand_calculation
+  source: '70 °C: the coefficient changes.'
+  inputs:
+    reading: 100 mm
+    part_temperature: 70 degC
+    scale_temperature: 20 degC
+    part_expansion: 12e-6 1/K
+    scale_expansion: 0 1/K
+  expect:
+    warnings:
+    - far_from_reference
+    results:
+      part_growth:
+        value: 60.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-9403-R1
+  title: Coefficient without its power of ten
+  kind: reject
+  source: 11.5 per kelvin.
+  inputs:
+    reading: 100 mm
+    part_temperature: 25 degC
+    part_expansion: 11.5 1/K
+    scale_expansion: 11.5e-6 1/K
+  expect_error: out_of_scope

@@ -1,0 +1,139 @@
+calculation: mechanical/Y-7012
+cases:
+- id: Y-7012-V1
+  title: 100 castings, four in a mould
+  kind: hand_calculation
+  source: '30 kg per mould, yield 2/3; 5 % scrap: 26.3, so 27 moulds, 810 kg; 10 % left over: 900 kg; 4 % melt loss.'
+  inputs:
+    casting_mass: 5 kg
+    castings_per_mold: 4
+    riser_mass: 6 kg
+    gating_mass: 4 kg
+    good_castings: 100
+    scrap: 5 percent
+    spill: 10 percent
+    melt_loss: 4 percent
+  expect:
+    no_warnings: true
+    results:
+      mold_mass:
+        value: 30.0
+        unit: kg
+        rel_tol: 1.0e-06
+      casting_yield:
+        value: 66.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      molds:
+        value: 27.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      melt_mass:
+        value: 900.0
+        unit: kg
+        rel_tol: 1.0e-06
+      charge_mass:
+        value: 937.5
+        unit: kg
+        rel_tol: 1.0e-06
+      returns:
+        value: 310.0
+        unit: kg
+        rel_tol: 1.0e-06
+      overall_yield:
+        value: 53.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-7012-V2
+  title: Charge of three materials
+  kind: hand_calculation
+  source: '50 kg with 2 %, 48 kg with 0.2 % and 2 kg with 75 % at 90 %: 1 + 0.096 + 1.35 = 2.446 kg in 98 kg.'
+  inputs:
+    casting_mass: 5 kg
+    castings_per_mold: 4
+    riser_mass: 6 kg
+    gating_mass: 4 kg
+    good_castings: 100
+    melt_loss: 2 percent
+    charge:
+    - share: 50 percent
+      content: 2 percent
+      price: 0.4
+    - share: 48 percent
+      content: 0.2 percent
+      price: 0.3
+    - share: 2 percent
+      content: 75 percent
+      recovery: 90 percent
+      price: 2
+  expect:
+    no_warnings: true
+    results:
+      melt_content:
+        value: 2.49591837
+        unit: percent
+        rel_tol: 1.0e-06
+      charge_price:
+        value: 0.384
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7012-B1
+  title: Nothing is lost
+  kind: boundary
+  source: 25 full moulds exactly.
+  inputs:
+    casting_mass: 5 kg
+    castings_per_mold: 4
+    riser_mass: 0 kg
+    gating_mass: 0 kg
+    good_castings: 100
+  expect:
+    no_warnings: true
+    results:
+      molds:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      casting_yield:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      returns:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-06
+      overall_yield:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      charge_mass:
+        value: 500.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Y-7012-R1
+  title: Shares do not add up
+  kind: reject
+  source: 50 and 40 %.
+  inputs:
+    casting_mass: 5 kg
+    castings_per_mold: 4
+    riser_mass: 6 kg
+    gating_mass: 4 kg
+    good_castings: 100
+    charge:
+    - share: 50 percent
+      content: 2 percent
+    - share: 40 percent
+      content: 1 percent
+  expect_error: invalid_value
+- id: Y-7012-R2
+  title: Half a casting
+  kind: reject
+  source: 2.5 castings per mould.
+  inputs:
+    casting_mass: 5 kg
+    castings_per_mold: 2.5
+    riser_mass: 6 kg
+    gating_mass: 4 kg
+    good_castings: 100
+  expect_error: out_of_scope

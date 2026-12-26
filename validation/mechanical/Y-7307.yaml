@@ -1,0 +1,143 @@
+calculation: mechanical/Y-7307
+cases:
+- id: Y-7307-V1
+  title: Eight layers of glass fabric in 2 mm
+  kind: hand_calculation
+  source: 2.4 kg/m² of glass are 0.941 mm of the 2 mm; the rest is resin.
+  inputs:
+    layers: 8
+    areal_weight: 300 g/m**2
+    fibre_density: 2.55 g/cm**3
+    resin_density: 1.15 g/cm**3
+    known: thickness
+    thickness: 2 mm
+    area: 1.5 m**2
+    resin_waste: 20 percent
+  expect:
+    no_warnings: true
+    results:
+      fibre_volume_share:
+        value: 47.0588235
+        unit: percent
+        rel_tol: 1.0e-06
+      layer_thickness:
+        value: 0.25
+        unit: mm
+        rel_tol: 1.0e-06
+      laminate_density:
+        value: 1.80882353
+        unit: g/cm**3
+        rel_tol: 1.0e-06
+      fibre_mass_share:
+        value: 66.3414634
+        unit: percent
+        rel_tol: 1.0e-06
+      fibre_total:
+        value: 3.6
+        unit: kg
+        rel_tol: 1.0e-06
+      resin_total:
+        value: 2.19176471
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Y-7307-V2
+  title: From the mass fraction, with voids
+  kind: cross_check
+  source: '60 % by mass and 2 % voids: the thickness is searched.'
+  inputs:
+    layers: 8
+    areal_weight: 300 g/m**2
+    fibre_density: 2.55 g/cm**3
+    resin_density: 1.15 g/cm**3
+    known: fibre_mass
+    fibre_mass: 60 percent
+    void_share: 2 percent
+  expect:
+    no_warnings: true
+    results:
+      laminate_thickness:
+        value: 2.38008247
+        unit: mm
+        rel_tol: 1.0e-06
+      fibre_volume_share:
+        value: 39.5438596
+        unit: percent
+        rel_tol: 1.0e-06
+      resin_total:
+        value: 1.6
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Y-7307-V3
+  title: From the volume fraction
+  kind: hand_calculation
+  source: '55 %: 0.941/0.55 mm.'
+  inputs:
+    layers: 8
+    areal_weight: 300 g/m**2
+    fibre_density: 2.55 g/cm**3
+    resin_density: 1.15 g/cm**3
+    known: fibre_volume
+    fibre_volume: 55 percent
+  expect:
+    no_warnings: true
+    results:
+      laminate_thickness:
+        value: 1.71122995
+        unit: mm
+        rel_tol: 1.0e-06
+      laminate_density:
+        value: 1.92
+        unit: g/cm**3
+        rel_tol: 1.0e-06
+- id: Y-7307-B1
+  title: Fibre alone
+  kind: boundary
+  source: The thickness holds just the fibre.
+  inputs:
+    layers: 4
+    areal_weight: 625 g/m**2
+    fibre_density: 2.5 g/cm**3
+    resin_density: 1.2 g/cm**3
+    known: thickness
+    thickness: 1 mm
+  expect:
+    warnings:
+    - little_resin
+    results:
+      fibre_volume_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      resin_total:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-06
+      laminate_density:
+        value: 2.5
+        unit: g/cm**3
+        rel_tol: 1.0e-06
+- id: Y-7307-R1
+  title: Too thin for the fibre
+  kind: reject
+  source: 0.8 mm.
+  inputs:
+    layers: 8
+    areal_weight: 300 g/m**2
+    fibre_density: 2.55 g/cm**3
+    resin_density: 1.15 g/cm**3
+    known: thickness
+    thickness: 0.8 mm
+  expect_error: out_of_scope
+- id: Y-7307-R2
+  title: Two known values
+  kind: reject
+  source: Thickness and volume fraction.
+  inputs:
+    layers: 8
+    areal_weight: 300 g/m**2
+    fibre_density: 2.55 g/cm**3
+    resin_density: 1.15 g/cm**3
+    known: thickness
+    thickness: 2 mm
+    fibre_volume: 50 percent
+  expect_error: invalid_value

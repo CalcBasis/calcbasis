@@ -1,0 +1,96 @@
+calculation: mechanical/Y-8008
+cases:
+- id: Y-8008-V1
+  title: 10 % after 10 s and 90 % after 40 s
+  kind: hand_calculation
+  source: Slope of the double logarithm.
+  inputs:
+    first_time: 10 s
+    first_share: 10 percent
+    second_time: 40 s
+    second_share: 90 percent
+    time: 40 s
+    wanted_share: 10 percent
+  expect:
+    no_warnings: true
+    results:
+      used_exponent:
+        value: 2.22492413
+        unit: '1'
+        rel_tol: 1.0e-06
+      share:
+        value: 90.0
+        unit: percent
+        rel_tol: 1.0e-06
+      time_for_share:
+        value: 10.0
+        unit: s
+        rel_tol: 1.0e-06
+      half_time:
+        value: 23.3195043
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-8008-V2
+  title: Given curve
+  kind: hand_calculation
+  source: At the characteristic time 1 − 1/e.
+  inputs:
+    exponent: 3
+    characteristic_time: 100 s
+    time: 100 s
+  expect:
+    no_warnings: true
+    results:
+      share:
+        value: 63.2120559
+        unit: percent
+        rel_tol: 1.0e-06
+      half_time:
+        value: 88.4997045
+        unit: s
+        rel_tol: 1.0e-06
+      start_time:
+        value: 21.5804349
+        unit: s
+        rel_tol: 1.0e-06
+      finish_time:
+        value: 166.372635
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-8008-B1
+  title: Exponent of 1
+  kind: boundary
+  source: 'First-order law: half time τ·ln 2.'
+  inputs:
+    exponent: 1
+    characteristic_time: 60 s
+  expect:
+    no_warnings: true
+    results:
+      half_time:
+        value: 41.5888308
+        unit: s
+        rel_tol: 1.0e-06
+      finish_time:
+        value: 276.310211
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-8008-R1
+  title: Share falls with time
+  kind: reject
+  source: 30 % after 10 s, 20 % after 20 s.
+  inputs:
+    first_time: 10 s
+    first_share: 30 percent
+    second_time: 20 s
+    second_share: 20 percent
+  expect_error: out_of_scope
+- id: Y-8008-R2
+  title: Complete transformation
+  kind: reject
+  source: 100 % is never reached.
+  inputs:
+    exponent: 2
+    characteristic_time: 60 s
+    wanted_share: 100 percent
+  expect_error: out_of_scope

@@ -1,0 +1,133 @@
+calculation: mechanical/Y-7303
+cases:
+- id: Y-7303-V1
+  title: Screw of 60 mm at 20 MPa
+  kind: cross_check
+  source: The velocity over the depth of the channel is integrated.
+  inputs:
+    screw_diameter: 60 mm
+    screw_speed: 60 rpm
+    channel_depth: 3 mm
+    metering_length: 400 mm
+    viscosity: 500 Pa*s
+    melt_density: 0.75 g/cm**3
+    head_pressure: 20 MPa
+  expect:
+    no_warnings: true
+    results:
+      output:
+        value: 11.5030824
+        unit: cm**3/s
+        rel_tol: 1.0e-06
+      drag_flow:
+        value: 15.4063013
+        unit: cm**3/s
+        rel_tol: 1.0e-06
+      pressure_flow:
+        value: 3.90321885
+        unit: cm**3/s
+        rel_tol: 1.0e-06
+      mass_output:
+        value: 31.0583226
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      shear_rate:
+        value: 62.8318531
+        unit: 1/s
+        rel_tol: 1.0e-06
+      closed_pressure:
+        value: 78.9415192
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-7303-V2
+  title: With a die of 5 mm
+  kind: cross_check
+  source: The pressure at which screw and die pass the same flow.
+  inputs:
+    screw_diameter: 60 mm
+    screw_speed: 60 rpm
+    channel_depth: 3 mm
+    metering_length: 400 mm
+    viscosity: 500 Pa*s
+    melt_density: 0.75 g/cm**3
+    die_diameter: 5 mm
+    die_length: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      working_pressure:
+        value: 8.9097967
+        unit: MPa
+        rel_tol: 1.0e-06
+      output:
+        value: 13.667457
+        unit: cm**3/s
+        rel_tol: 1.0e-06
+- id: Y-7303-B1
+  title: No pressure
+  kind: boundary
+  source: Only the drag flow is left.
+  inputs:
+    screw_diameter: 60 mm
+    screw_speed: 60 rpm
+    channel_depth: 3 mm
+    metering_length: 400 mm
+    viscosity: 500 Pa*s
+    melt_density: 0.75 g/cm**3
+    head_pressure: 0 MPa
+  expect:
+    no_warnings: true
+    results:
+      output:
+        value: 15.4063013
+        unit: cm**3/s
+        rel_tol: 1.0e-06
+      pressure_flow:
+        value: 0.0
+        unit: cm**3/s
+        abs_tol: 1.0e-06
+- id: Y-7303-V3
+  title: Deep channel
+  kind: cross_check
+  source: 8 mm on 60 mm.
+  inputs:
+    screw_diameter: 60 mm
+    screw_speed: 60 rpm
+    channel_depth: 8 mm
+    metering_length: 400 mm
+    viscosity: 500 Pa*s
+    melt_density: 0.75 g/cm**3
+    head_pressure: 1 MPa
+  expect:
+    warnings:
+    - deep_channel
+    results:
+      output:
+        value: 37.3826404
+        unit: cm**3/s
+        rel_tol: 1.0e-06
+- id: Y-7303-R1
+  title: Pressure above that of the closed die
+  kind: reject
+  source: 1000 MPa.
+  inputs:
+    screw_diameter: 60 mm
+    screw_speed: 60 rpm
+    channel_depth: 3 mm
+    metering_length: 400 mm
+    viscosity: 500 Pa*s
+    melt_density: 0.75 g/cm**3
+    head_pressure: 1000 MPa
+  expect_error: out_of_scope
+- id: Y-7303-R2
+  title: Neither pressure nor die
+  kind: reject
+  source: The working point is open.
+  inputs:
+    screw_diameter: 60 mm
+    screw_speed: 60 rpm
+    channel_depth: 3 mm
+    metering_length: 400 mm
+    viscosity: 500 Pa*s
+    melt_density: 0.75 g/cm**3
+  expect_error: missing_input

@@ -1,0 +1,91 @@
+calculation: mechanical/Y-8205
+cases:
+- id: Y-8205-V1
+  title: 200 m², 80 µm, 50 % solids
+  kind: hand_calculation
+  source: 6.25 m²/L without losses, 4.375 with 30 %.
+  inputs:
+    dry_thickness: 80 um
+    volume_solids: 50 percent
+    loss: 30 percent
+    area: 200 m**2
+    paint_density: 1.3 kg/L
+  expect:
+    no_warnings: true
+    results:
+      theoretical_coverage:
+        value: 6.25
+        unit: m**2/L
+        rel_tol: 1.0e-06
+      practical_coverage:
+        value: 4.375
+        unit: m**2/L
+        rel_tol: 1.0e-06
+      wet_thickness:
+        value: 160.0
+        unit: um
+        rel_tol: 1.0e-06
+      paint_volume:
+        value: 45.7142857
+        unit: L
+        rel_tol: 1.0e-06
+      paint_mass:
+        value: 59.4285714
+        unit: kg
+        rel_tol: 1.0e-06
+      thinner_volume:
+        value: 0.0
+        unit: L
+        abs_tol: 1.0e-06
+- id: Y-8205-V2
+  title: Two thinned coats
+  kind: hand_calculation
+  source: '10 % thinner: 88 µm wet for 40 µm.'
+  inputs:
+    dry_thickness: 40 um
+    volume_solids: 50 percent
+    thinner: 10 percent
+    area: 100 m**2
+    coats: 2
+  expect:
+    no_warnings: true
+    results:
+      wet_thickness:
+        value: 88.0
+        unit: um
+        rel_tol: 1.0e-06
+      paint_volume:
+        value: 16.0
+        unit: L
+        rel_tol: 1.0e-06
+      thinner_volume:
+        value: 1.6
+        unit: L
+        rel_tol: 1.0e-06
+- id: Y-8205-B1
+  title: Powder without solvent
+  kind: boundary
+  source: '100 % solids: 1 L covers 10 m² at 100 µm.'
+  inputs:
+    dry_thickness: 100 um
+    volume_solids: 100 percent
+  expect:
+    no_warnings: true
+    results:
+      theoretical_coverage:
+        value: 10.0
+        unit: m**2/L
+        rel_tol: 1.0e-06
+      wet_thickness:
+        value: 100.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-8205-R1
+  title: Mass without area
+  kind: reject
+  source: Density alone.
+  inputs:
+    dry_thickness: 80 um
+    volume_solids: 50 percent
+    paint_density: 1.3 kg/L
+  expect_error: missing_input
