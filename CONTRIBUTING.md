@@ -3,13 +3,24 @@
 Thank you for helping. The value of CalcBasis is that its results can be trusted, so the rules
 below are strict on purpose.
 
-## Reporting a calculation error
+## Reporting a problem or asking for a calculation
 
-Open an issue with the **Calculation error** template. We need the calculation id and version, the
-inputs with units, the output you got, the value you expected, and where the expected value comes
-from (publication, public worked example or your hand calculation). Confirmed errors are fixed,
-covered by a new verification case and recorded in [ERRATA.md](ERRATA.md) and in the calculation's
-change history ([CHANGELOG.md](CHANGELOG.md)) with credit to the reporter.
+This is the contribution that helps most, and it needs no CLA and no code. Open an issue with one of the
+[forms](https://github.com/CalcBasis/calcbasis/issues/new/choose):
+
+- **A result looks wrong.** Which calculation, and what looks wrong. You do not have to be sure. The inputs with
+  units and the source of the value you expected (publication, public worked example, hand calculation, another
+  program) help us confirm it sooner.
+- **A calculation is missing.** What you need to calculate and which method you would use. Requests help decide what
+  gets built next.
+- **Something is hard to use, or a question.**
+
+An agent connected to CalcBasis can file the report for you, without a GitHub account: see
+[docs/reporting-problems.md](docs/reporting-problems.md).
+
+Issues are public, so leave out confidential design data. Confirmed errors are fixed, covered by a new
+verification case and recorded in [ERRATA.md](ERRATA.md) and in the calculation's change history
+([CHANGELOG.md](CHANGELOG.md)), with credit to the reporter unless they prefer none.
 
 ## Changing or adding a calculation
 

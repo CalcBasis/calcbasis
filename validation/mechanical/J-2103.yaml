@@ -1,0 +1,217 @@
+calculation: mechanical/J-2103
+cases:
+- id: J-2103-V1
+  title: Pad of 500 by 240 by 180 mm in a wall
+  kind: hand_calculation
+  source: σ_0/f = 0.3 gives δ_1 = 5.85.
+  inputs:
+    beam_reaction: 60 kN
+    beam_width: 200 mm
+    beam_height: 500 mm
+    bearing_length: 240 mm
+    pad_depth: 240 mm
+    pad_width: 500 mm
+    pad_thickness: 180 mm
+    place: wall
+    wall_thickness: 240 mm
+    stress_above: 0.45 MPa
+    strength: 1.5 MPa
+    masonry: solid
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 106.805899
+        unit: mm
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 5.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_above:
+        value: 54.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 40.6724424
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.743696294
+        unit: '1'
+        rel_tol: 1.0e-06
+      outside_factor:
+        value: 1.07434285
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 235200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 143.817264
+        unit: kN
+        rel_tol: 1.0e-06
+      demand:
+        value: 114.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.792672571
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2103-V2
+  title: Pad on a pilaster of 490 by 620 mm
+  kind: hand_calculation
+  source: 'No load above: e = 370/2 − 0.4·a_0.'
+  inputs:
+    beam_reaction: 90 kN
+    beam_width: 250 mm
+    beam_height: 600 mm
+    bearing_length: 370 mm
+    pad_depth: 370 mm
+    pad_width: 490 mm
+    pad_thickness: 180 mm
+    place: pilaster
+    pilaster_width: 490 mm
+    pilaster_depth: 620 mm
+    strength: 1.69 MPa
+    masonry: solid
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 101.748035
+        unit: mm
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 5.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_above:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      eccentricity:
+        value: 144.300786
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.353954751
+        unit: '1'
+        rel_tol: 1.0e-06
+      outside_factor:
+        value: 1.03015858
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 303800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 111.721393
+        unit: kN
+        rel_tol: 1.0e-06
+      demand:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.805575351
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2103-B1
+  title: Pad at every limit
+  kind: boundary
+  source: σ_0 = 0.8·f, and the pad stands out by its thickness; hollow blocks give no help.
+  inputs:
+    beam_reaction: 20 kN
+    beam_width: 200 mm
+    beam_height: 500 mm
+    bearing_length: 240 mm
+    pad_depth: 240 mm
+    pad_width: 560 mm
+    pad_thickness: 180 mm
+    place: wall
+    wall_thickness: 240 mm
+    pier_width: 800 mm
+    stress_above: 1.2 MPa
+    strength: 1.5 MPa
+    masonry: open_block
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 142.407865
+        unit: mm
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 7.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_above:
+        value: 161.28
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 6.95463968
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.990024061
+        unit: '1'
+        rel_tol: 1.0e-06
+      outside_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 192000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 199.588851
+        unit: kN
+        rel_tol: 1.0e-06
+      demand:
+        value: 181.28
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.908267167
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2103-R1
+  title: Pad too wide for its thickness
+  kind: reject
+  source: It stands out by 200 mm with a thickness of 180 mm.
+  inputs:
+    beam_reaction: 20 kN
+    beam_width: 200 mm
+    beam_height: 500 mm
+    bearing_length: 240 mm
+    pad_depth: 240 mm
+    pad_width: 600 mm
+    pad_thickness: 180 mm
+    place: wall
+    wall_thickness: 240 mm
+    strength: 1.5 MPa
+    masonry: solid
+  expect_error: out_of_scope
+- id: J-2103-R2
+  title: Pad too thin
+  kind: reject
+  source: 120 mm is not rigid.
+  inputs:
+    beam_reaction: 20 kN
+    beam_width: 200 mm
+    beam_height: 500 mm
+    bearing_length: 240 mm
+    pad_depth: 240 mm
+    pad_width: 400 mm
+    pad_thickness: 120 mm
+    place: wall
+    wall_thickness: 240 mm
+    strength: 1.5 MPa
+    masonry: solid
+  expect_error: out_of_scope

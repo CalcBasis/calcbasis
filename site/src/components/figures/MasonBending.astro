@@ -1,0 +1,16 @@
+---
+/** Strip of masonry under a moment and a shear force. Slots: h (thickness), b (width), M (moment), V (shear force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 210" role="img" aria-label="A strip of a masonry wall, seen in section, with a bending moment and a shear force on it.">
+  <Defs />
+  <rect x="70" y="90" width="300" height="70" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M90 90 V160 M110 90 V160 M130 90 V160 M150 90 V160 M170 90 V160 M190 90 V160 M210 90 V160 M230 90 V160 M250 90 V160 M270 90 V160 M290 90 V160 M310 90 V160 M330 90 V160 M350 90 V160" fill="none" stroke="#c9a48e" stroke-width="1" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="388" y1="84" x2="388" y2="166" marker-end="url(#ah)" /><path d="M40 160 A44 44 0 0 1 40 90" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="200" y1="90" x2="200" y2="160" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <path d="M340 90 V160 M340 90 L322 90 L358 160 H340" fill="none" stroke="#2f6f8f" stroke-width="1.5" />
+  <g class="sym"><Sym s={l.M} x={2} y={130} /><Sym s={l.V} x={396} y={130} /><Sym s={l.h} x={212} y={130} /></g>
+  <g class="note"><text x="350" y="184" text-anchor="middle">stress</text></g>
+</svg>
