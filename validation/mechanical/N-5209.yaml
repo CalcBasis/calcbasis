@@ -1,0 +1,270 @@
+calculation: mechanical/N-5209
+cases:
+- id: N-5209-V1
+  title: Box at a light cooling load
+  kind: hand_calculation
+  source: The least flow of 450 m³/h still cools by 1.2·1.02·450·10/3600 = 1.53 kW, so 1.03 kW have to be reheated and the
+    air is blown in at 20.73 °C.
+  inputs:
+    design_flow: 1500 m**3/h
+    load: 0.5 kW
+    room_temperature: 24 degC
+    primary_temperature: 14 degC
+    hours: 600 h
+  expect:
+    no_warnings: true
+    results:
+      minimum_flow:
+        value: 450.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow:
+        value: 450.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum_cooling:
+        value: 1.53
+        unit: kW
+        rel_tol: 1.0e-06
+      reheat_load:
+        value: 1.53
+        unit: kW
+        rel_tol: 1.0e-06
+      turndown:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      share:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      reheat:
+        value: 1.03
+        unit: kW
+        rel_tol: 1.0e-06
+      primary_cooling:
+        value: 1.03
+        unit: kW
+        rel_tol: 1.0e-06
+      supply_temperature:
+        value: 20.7320261
+        unit: degC
+        rel_tol: 1.0e-06
+      yearly_reheat:
+        value: 618.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+- id: N-5209-V2
+  title: The same box at a load above its least flow
+  kind: hand_calculation
+  source: 4 kW ask for 1176 m³/h, well above the 450 m³/h of the least flow, so nothing is reheated.
+  inputs:
+    design_flow: 1500 m**3/h
+    load: 4 kW
+    room_temperature: 24 degC
+    primary_temperature: 14 degC
+  expect:
+    no_warnings: true
+    results:
+      minimum_flow:
+        value: 450.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow:
+        value: 1176.47059
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum_cooling:
+        value: 1.53
+        unit: kW
+        rel_tol: 1.0e-06
+      reheat_load:
+        value: 1.53
+        unit: kW
+        rel_tol: 1.0e-06
+      turndown:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      share:
+        value: 0.784313725
+        unit: '1'
+        rel_tol: 1.0e-06
+      reheat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      primary_cooling:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      supply_temperature:
+        value: 14.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-5209-V3
+  title: Room that asks for heat
+  kind: hand_calculation
+  source: A heating load of 1.2 kW adds to the cooling the least flow brings.
+  inputs:
+    design_flow: 1200 m**3/h
+    minimum_share: 0.35
+    heat_load: 1.2 kW
+    room_temperature: 22 degC
+    primary_temperature: 13 degC
+  expect:
+    no_warnings: true
+    results:
+      minimum_flow:
+        value: 420.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow:
+        value: 420.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum_cooling:
+        value: 1.2852
+        unit: kW
+        rel_tol: 1.0e-06
+      reheat_load:
+        value: 1.2852
+        unit: kW
+        rel_tol: 1.0e-06
+      turndown:
+        value: 2.85714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      share:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      reheat:
+        value: 2.4852
+        unit: kW
+        rel_tol: 1.0e-06
+      primary_cooling:
+        value: 1.2852
+        unit: kW
+        rel_tol: 1.0e-06
+      supply_temperature:
+        value: 30.4033613
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-5209-P1
+  title: Load above what the box was sized for
+  kind: cross_check
+  source: 6 kW ask for 1765 m³/h against a design flow of 1000 m³/h.
+  inputs:
+    design_flow: 1000 m**3/h
+    load: 6 kW
+    room_temperature: 24 degC
+    primary_temperature: 14 degC
+  expect:
+    warnings:
+    - over_design
+    results:
+      minimum_flow:
+        value: 300.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow:
+        value: 1764.70588
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum_cooling:
+        value: 1.02
+        unit: kW
+        rel_tol: 1.0e-06
+      reheat_load:
+        value: 1.02
+        unit: kW
+        rel_tol: 1.0e-06
+      turndown:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      share:
+        value: 1.76470588
+        unit: '1'
+        rel_tol: 1.0e-06
+      reheat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      primary_cooling:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      supply_temperature:
+        value: 14.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-5209-B1
+  title: Load exactly as large as the least flow carries
+  kind: boundary
+  source: Nothing is reheated and the air is blown in at the primary temperature.
+  inputs:
+    design_flow: 1500 m**3/h
+    load: 1.5294117647058822 kW
+    room_temperature: 24 degC
+    primary_temperature: 14 degC
+  expect:
+    results:
+      minimum_flow:
+        value: 450.0
+        unit: m**3/h
+        rel_tol: 0.001
+      flow:
+        value: 450.0
+        unit: m**3/h
+        rel_tol: 0.001
+      minimum_cooling:
+        value: 1.53
+        unit: kW
+        rel_tol: 0.001
+      reheat_load:
+        value: 1.53
+        unit: kW
+        rel_tol: 0.001
+      turndown:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 0.001
+      share:
+        value: 0.3
+        unit: '1'
+        rel_tol: 0.001
+      reheat:
+        value: 0.000588235294
+        unit: kW
+        rel_tol: 0.001
+      primary_cooling:
+        value: 0.000588235294
+        unit: kW
+        rel_tol: 0.001
+      supply_temperature:
+        value: 14.0038447
+        unit: degC
+        rel_tol: 0.001
+- id: N-5209-R1
+  title: Primary air as warm as the room
+  kind: reject
+  source: The box cannot cool with it.
+  inputs:
+    design_flow: 1500 m**3/h
+    load: 2 kW
+    room_temperature: 20 degC
+    primary_temperature: 20 degC
+  expect_error: out_of_scope
+- id: N-5209-R2
+  title: Load given twice
+  kind: reject
+  source: A cooling load and a heating load together.
+  inputs:
+    design_flow: 1500 m**3/h
+    load: 2 kW
+    heat_load: 1 kW
+    room_temperature: 24 degC
+    primary_temperature: 14 degC
+  expect_error: missing_input

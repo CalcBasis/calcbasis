@@ -1,0 +1,299 @@
+calculation: mechanical/N-3209
+cases:
+- id: N-3209-V1
+  title: Laboratory with four fume cupboards
+  kind: hand_calculation
+  source: 3600·(1.2·0.5 + 1.2·0.5 + 0.9·0.5 + 1.5·0.3) = 8100 m³/h at full use, and 0.8 of that is the design flow.
+  inputs:
+    hoods:
+    - opening: 1.2 m**2
+      face_velocity: 0.5 m/s
+      turndown: 0.3
+    - opening: 1.2 m**2
+      face_velocity: 0.5 m/s
+      turndown: 0.3
+    - opening: 0.9 m**2
+      face_velocity: 0.5 m/s
+      turndown: 0.3
+    - opening: 1.5 m**2
+      face_velocity: 0.3 m/s
+      turndown: 0.25
+    diversity: 0.8
+    room_area: 120 m**2
+  expect:
+    no_warnings: true
+    results:
+      design_exhaust:
+        value: 7560.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      diversified:
+        value: 6048.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      turndown_exhaust:
+        value: 2187.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      largest:
+        value: 2160.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      makeup:
+        value: 5443.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volume:
+        value: 360.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      room_minimum:
+        value: 2160.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      design_changes:
+        value: 16.8
+        unit: 1/h
+        rel_tol: 1.0e-06
+      minimum:
+        value: 2187.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      range:
+        value: 2.7654321
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3209-V2
+  title: Two cupboards without any diversity
+  kind: hand_calculation
+  source: Both at full flow, against eight air changes of the room.
+  inputs:
+    hoods:
+    - opening: 1.5 m**2
+      face_velocity: 0.5 m/s
+      turndown: 0.4
+    - opening: 1.5 m**2
+      face_velocity: 0.5 m/s
+      turndown: 0.4
+    room_area: 60 m**2
+    room_height: 2.7 m
+    minimum_changes: 8 1/h
+    makeup_share: 0.85
+  expect:
+    no_warnings: true
+    results:
+      design_exhaust:
+        value: 5400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      diversified:
+        value: 5400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      turndown_exhaust:
+        value: 2160.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      largest:
+        value: 2700.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      makeup:
+        value: 4590.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volume:
+        value: 162.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      room_minimum:
+        value: 1296.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      design_changes:
+        value: 33.3333333
+        unit: 1/h
+        rel_tol: 1.0e-06
+      minimum:
+        value: 2160.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      range:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3209-P1
+  title: Six cupboards, half of them open and valves that close far
+  kind: cross_check
+  source: The plant has to turn down by more than ten to one, and the design flow is above one cupboard.
+  inputs:
+    hoods:
+    - opening: 1.2 m**2
+      face_velocity: 0.5 m/s
+      turndown: 0.1
+    - opening: 1.2 m**2
+      face_velocity: 0.5 m/s
+      turndown: 0.1
+    - opening: 1.2 m**2
+      face_velocity: 0.5 m/s
+      turndown: 0.1
+    - opening: 1.2 m**2
+      face_velocity: 0.5 m/s
+      turndown: 0.1
+    - opening: 1.2 m**2
+      face_velocity: 0.5 m/s
+      turndown: 0.1
+    - opening: 1.2 m**2
+      face_velocity: 0.5 m/s
+      turndown: 0.1
+    diversity: 0.5
+  expect:
+    no_warnings: true
+    results:
+      design_exhaust:
+        value: 12960.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      diversified:
+        value: 6480.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      turndown_exhaust:
+        value: 1296.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      largest:
+        value: 2160.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      count:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      makeup:
+        value: 5832.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum:
+        value: 1296.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      range:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3209-B1
+  title: One cupboard whose valve does not close at all
+  kind: boundary
+  source: A turndown of 1 leaves the design flow as the least flow.
+  inputs:
+    hoods:
+    - opening: 1.2 m**2
+      face_velocity: 0.5 m/s
+      turndown: 1.0
+  expect:
+    results:
+      design_exhaust:
+        value: 2160.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      diversified:
+        value: 2160.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      turndown_exhaust:
+        value: 2160.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      largest:
+        value: 2160.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      count:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      makeup:
+        value: 1944.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum:
+        value: 2160.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      range:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3209-P2
+  title: Diversity below one single cupboard
+  kind: cross_check
+  source: A fifth of the full flow is less than the largest cupboard alone.
+  inputs:
+    hoods:
+    - opening: 1.2 m**2
+      face_velocity: 0.5 m/s
+      turndown: 0.3
+    - opening: 1.2 m**2
+      face_velocity: 0.5 m/s
+      turndown: 0.3
+    - opening: 0.9 m**2
+      face_velocity: 0.5 m/s
+      turndown: 0.3
+    - opening: 1.5 m**2
+      face_velocity: 0.3 m/s
+      turndown: 0.25
+    diversity: 0.2
+  expect:
+    warnings:
+    - below_largest
+    results:
+      design_exhaust:
+        value: 7560.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      diversified:
+        value: 1512.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      turndown_exhaust:
+        value: 2187.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      largest:
+        value: 2160.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      makeup:
+        value: 1360.8
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum:
+        value: 2187.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      range:
+        value: 0.691358025
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3209-R1
+  title: Cupboard without an opening
+  kind: reject
+  source: An opening of zero is not a cupboard.
+  inputs:
+    hoods:
+    - opening: 0 m**2
+      face_velocity: 0.5 m/s
+  expect_error: out_of_scope

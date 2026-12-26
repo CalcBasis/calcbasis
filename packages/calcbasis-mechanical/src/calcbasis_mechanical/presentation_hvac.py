@@ -241,6 +241,8 @@ HVAC_SYMBOLS = {
     "Δρ": r"\Delta \rho",
     "Δt_sh": r"\Delta t_{sh}",
     "Δt_sc": r"\Delta t_{sc}",
+    "ΔCLTD": r"\Delta CLTD",
+    "Δt_Q": r"\Delta t_Q",
 }
 
 HVAC = {
@@ -348,6 +350,23 @@ HVAC = {
             r"A_w = \frac{\sqrt{10 v_a}}{1 + \sqrt{10 v_a}} \quad \text{(root)}",
             r"A_w = \frac{h_c}{h_c + h_r} \quad \text{(coefficients)}",
             r"\Delta t_o = t_o - t_a",
+        ],
+    },
+    "mechanical/N-1105": {
+        "group": "thermal-comfort",
+        "slug": "n-1105-metabolic-heat",
+        "featured_case": "N-1105-V1",
+        "guidance": (
+            "Use this for the heat one person gives off. For whether the room is comfortable use mechanical/N-1101."
+        ),
+        "formulas_latex": [
+            r"A_{Du} = 0.202 \, m^{0.425} h^{0.725}",
+            r"M = \text{met} \cdot 58.2 \, A_{Du}",
+            r"Q_c = 14.8 \, V^{0.5} (t_b - t)",
+            r"Q_r = 11.603 \, (t_b - t_s)",
+            r"Q_e = 181.76 \, V^{0.4} (p_{sb} - p_v)",
+            r"Q_{sk} = Q_c + Q_r + Q_e",
+            r"Q_{st} = M - Q_{sk}",
         ],
     },
     "mechanical/N-1106": {
@@ -613,6 +632,23 @@ HVAC = {
             r"Q_a = 0.28 \cdot 1.01 \, \rho_w L (t_n - t_{wn})",
         ],
     },
+    "mechanical/N-2011": {
+        "group": "building-loads",
+        "slug": "n-2011-heating-load-steady-state",
+        "featured_case": "N-2011-V1",
+        "guidance": (
+            "Use this for the American steady state way of adding up a heating load. For the Chinese way "
+            "with its additions use mechanical/N-2001."
+        ),
+        "formulas_latex": [
+            r"Q_f = \sum U A f (t_i - t_o)",
+            r"V_i = ACH \cdot V",
+            r"Q_{s,inf} = \frac{\rho V_i}{3600} c_p (t_i - t_o) \cdot 1000",
+            r"Q_{l,inf} = \frac{\rho V_i}{3600} h_{fg} (W_i - W_o) \cdot 1000",
+            r"Q = Q_f + Q_{s,inf} + Q_{l,inf} + Q_{s,vent} + Q_{l,vent}",
+            r"Q_d = k \, Q",
+        ],
+    },
     "mechanical/N-2101": {
         "group": "building-loads",
         "slug": "n-2101-envelope-cooling-load",
@@ -699,6 +735,67 @@ HVAC = {
             r"G_w = 3600 \, (1 - \eta_w) \, m_a (W_o - W_i)",
         ],
     },
+    "mechanical/N-2116": {
+        "group": "building-loads",
+        "slug": "n-2116-data-room-load",
+        "featured_case": "N-2116-V1",
+        "guidance": (
+            "Use this for a server room or a data hall. For the air a room needs in general use mechanical/N-5010."
+        ),
+        "formulas_latex": [
+            r"Q_e = P_{it} \left( \frac{1}{\eta_e} - 1 \right)",
+            r"Q = P_{it} + Q_e + P_l + \frac{N q_p}{1000} + P_{env}",
+            r"\Delta t = t_r - t_s, \quad V = \frac{3600 \, Q}{\rho c_p \Delta t}",
+            r"Q_d = k \, Q, \quad q_A = \frac{1000 \, Q}{A}",
+        ],
+    },
+    "mechanical/N-2201": {
+        "group": "building-loads",
+        "slug": "n-2201-cltd-wall-roof",
+        "featured_case": "N-2201-V1",
+        "guidance": (
+            "Use this with the CLTD tables of the ASHRAE handbooks. For the Chinese way use mechanical/N-2101."
+        ),
+        "formulas_latex": [
+            r"Q = \sum U A \, (CLTD + \Delta CLTD)",
+            r"U_m = \frac{\sum U A}{\sum A}, \quad CLTD_m = \frac{Q}{\sum U A}",
+            r"q = \frac{Q}{\sum A}, \quad q_f = \frac{Q}{A_f}",
+        ],
+    },
+    "mechanical/N-2202": {
+        "group": "building-loads",
+        "slug": "n-2202-glass-and-internal-gains",
+        "featured_case": "N-2202-V1",
+        "guidance": (
+            "Use this for the sun through glass and for what is inside the room. For the conduction of "
+            "the walls use mechanical/N-2201."
+        ),
+        "formulas_latex": [
+            r"Q_g = \sum A \cdot SHGF \cdot SC \cdot CLF",
+            r"Q_{ps} = N q_s CLF_p, \quad Q_{pl} = N q_l",
+            r"Q_l = W_l F_u F_b CLF_l",
+            r"Q_{as} = W_a F_a (1 - f_l) CLF_a, \quad Q_{al} = W_a F_a f_l",
+            r"SHGF_c = I_t \left( \tau + \frac{\alpha U}{h_o} \right)",
+            r"SHF = \frac{Q_s}{Q_s + Q_{lat}}",
+        ],
+    },
+    "mechanical/N-2204": {
+        "group": "building-loads",
+        "slug": "n-2204-clear-sky-radiation",
+        "featured_case": "N-2204-V1",
+        "guidance": (
+            "Use this where no measured radiation is at hand. For the position of the sun use "
+            "mechanical/H-4301, and for the angles on a surface mechanical/H-4302."
+        ),
+        "formulas_latex": [
+            r"m = \frac{1}{\sin \beta}",
+            r"I_{DN} = A \exp \left( - \frac{B}{\sin \beta} \right)",
+            r"I_D = I_{DN} \cos \theta",
+            r"F_{WS} = \frac{1 + \cos \Sigma}{2}, \quad I_d = C \, I_{DN} F_{WS}",
+            r"F_{WG} = \frac{1 - \cos \Sigma}{2}, \quad I_r = (I_{DN} + I_d) \rho_g F_{WG}",
+            r"I_t = I_D + I_d + I_r",
+        ],
+    },
     "mechanical/N-2206": {
         "group": "building-loads",
         "slug": "n-2206-infiltration-load",
@@ -734,6 +831,55 @@ HVAC = {
             r"Q_{lc} = Q_{le} + (1 - X) Q_{lf} + Q_{ld}",
             r"Q_c = Q_{sc} + Q_{lc}, \quad Q_0 = s_f Q_c",
             r"\begin{gathered} x_r = \frac{Q_{sr}}{Q_{sr} + Q_{lr}}, \quad x_e = \frac{Q_{se}}{Q_{se} + Q_{le}} \\ x_c = \frac{Q_{sc}}{Q_c} \end{gathered}",
+        ],
+    },
+    "mechanical/N-2210": {
+        "group": "building-loads",
+        "slug": "n-2210-room-free-running",
+        "featured_case": "N-2210-V1",
+        "guidance": (
+            "Use this for how fast a room cools down or warms up when the plant is off. For a wall on its "
+            "own use mechanical/H-7405."
+        ),
+        "formulas_latex": [
+            r"t_c = \frac{C}{3.6 \, UA}",
+            r"t_\infty = t_o + \frac{Q}{UA}",
+            r"t(\tau) = t_\infty + (t_0 - t_\infty) \exp \left( - \frac{\tau}{t_c} \right)",
+            r"\tau_x = t_c \ln \frac{t_0 - t_\infty}{t_x - t_\infty}",
+            r"t_{1/2} = t_c \ln 2",
+        ],
+    },
+    "mechanical/N-2303": {
+        "group": "building-loads",
+        "slug": "n-2303-equivalent-full-load-hours",
+        "featured_case": "N-2303-V1",
+        "guidance": (
+            "Use this for a quick estimate of the energy over a year. Where the part load matters use the "
+            "bins of mechanical/N-8206."
+        ),
+        "formulas_latex": [
+            r"h = \sum f_i h_i",
+            r"E_d = Q_d h",
+            r"E = \frac{E_d}{\eta}",
+            r"E_a = P_a \sum h_i",
+            r"E_t = E + E_a + P_s \cdot 8760 \ \text{h}",
+            r"LF = \frac{h}{8760 \ \text{h}}",
+        ],
+    },
+    "mechanical/N-2306": {
+        "group": "ventilation",
+        "slug": "n-2306-kitchen-ventilation",
+        "featured_case": "N-2306-V1",
+        "guidance": (
+            "Use this for a commercial kitchen. For the make-up air of a room in general use mechanical/N-3112."
+        ),
+        "formulas_latex": [
+            r"Q = Q_1 + Q_2 + Q_3 + Q_4",
+            r"L_b = \frac{3600 \, Q}{\rho c_p (t_p - t_s)}",
+            r"L_h = 1000 \, P H",
+            r"L_v = 3600 \, A_h v",
+            r"L_n = n V",
+            r"L = \max (L_b, L_c, L_n), \quad L_m = f L",
         ],
     },
     "mechanical/N-3001": {
@@ -821,6 +967,21 @@ HVAC = {
             r"m_a = \pm \sqrt{\frac{|\Delta p_t|}{\frac{1}{2 \rho_1 (C_d A_1)^2} + \frac{1}{2 \rho_2 (C_d A_2)^2}}}",
             r"V_b = \sqrt{\frac{2 \Delta p_s}{\rho_w (C_{p2} - C_{p1})}}",
             r"L_w = \frac{3600 \, m_a}{\rho_w}, \quad n_a = \frac{|L_w|}{V_r}",
+        ],
+    },
+    "mechanical/N-3110": {
+        "group": "ventilation",
+        "slug": "n-3110-explosion-dilution",
+        "featured_case": "N-3110-V1",
+        "guidance": (
+            "Use this for a room where a flammable gas or vapour can leak in. For a battery room use mechanical/N-3207."
+        ),
+        "formulas_latex": [
+            r"V_g = \frac{m_g R T}{M p}",
+            r"c_a = k \cdot LEL",
+            r"L_0 = V_g \frac{1 - c_a}{c_a}",
+            r"L = K L_0",
+            r"\tau = \frac{c_a V}{V_g}, \quad \tau_L = \frac{LEL \cdot V}{V_g}",
         ],
     },
     "mechanical/N-3113": {
@@ -912,6 +1073,35 @@ HVAC = {
             r"L_j = x_s L_p, \quad L_z = L_p - L_j, \quad v_o = \frac{L_z}{3600 \, A_o}",
         ],
     },
+    "mechanical/N-3207": {
+        "group": "ventilation",
+        "slug": "n-3207-battery-room-hydrogen",
+        "featured_case": "N-3207-V1",
+        "guidance": (
+            "Use this for a room of vented cells on charge. For any other flammable gas use mechanical/N-3110."
+        ),
+        "formulas_latex": [
+            r"q = I f_g \cdot 3600 \ \text{s}",
+            r"N = \frac{q}{2 F}",
+            r"V_H = n \, N \frac{R T}{p}",
+            r"V_O = \frac{V_H}{2}, \quad m_H = n N \cdot 2.016 \ \text{g/mol}",
+            r"L_0 = V_H \frac{1 - c_a}{c_a}, \quad L = K L_0",
+            r"\tau = \frac{c_a V}{V_H}, \quad \tau_L = \frac{0.04 \, V}{V_H}",
+        ],
+    },
+    "mechanical/N-3209": {
+        "group": "ventilation",
+        "slug": "n-3209-fume-hood-group",
+        "featured_case": "N-3209-V1",
+        "guidance": ("Use this to size the exhaust of a laboratory. For one hood on its own use mechanical/N-3103."),
+        "formulas_latex": [
+            r"L_i = 3600 \, A_i v_i",
+            r"L_f = \sum L_i, \quad L_d = D L_f",
+            r"L_t = \sum f_i L_i, \quad L_r = n_{min} A h",
+            r"L_{min} = \max (L_t, L_r), \quad R = \frac{L_d}{L_{min}}",
+            r"L_m = f_m L_d",
+        ],
+    },
     "mechanical/N-3301": {
         "group": "ventilation",
         "slug": "n-3301-clean-room-class",
@@ -945,6 +1135,21 @@ HVAC = {
             r"L_s = n_a A_f H_r \ \text{(mixed)}",
             r"L_s = 3600 \, v_u A_u, \quad n_a = \frac{L_s}{A_f H_r} \ \text{(unidirectional)}",
             r"L_f = x_o L_s, \quad t_{100} = \frac{60 \ln 100}{n_a}",
+        ],
+    },
+    "mechanical/N-3303": {
+        "group": "ventilation",
+        "slug": "n-3303-unidirectional-cleanroom",
+        "featured_case": "N-3303-V1",
+        "guidance": (
+            "Use this for a room with a unidirectional flow. For a turbulent one, where the air changes "
+            "decide, use mechanical/N-3301."
+        ),
+        "formulas_latex": [
+            r"L = 3600 \, A v",
+            r"A_n = \frac{L}{3600 \, v_f}, \quad N = \left\lceil \frac{A_n}{A_f} \right\rceil",
+            r"r = \frac{N A_f}{A}, \quad n = \frac{L}{V}",
+            r"f = \frac{V_o}{L}, \quad L_r = L - V_o",
         ],
     },
     "mechanical/N-3304": {
@@ -1615,6 +1820,24 @@ HVAC = {
             r"x_m: \ t_m (x_m) = t_l",
         ],
     },
+    "mechanical/N-5010": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5010-supply-air-criteria",
+        "featured_case": "N-5010-V1",
+        "guidance": (
+            "Use this to see which criterion really sets the supply air. For the state of that air use "
+            "mechanical/N-5001."
+        ),
+        "formulas_latex": [
+            r"L_Q = \frac{3600 \, Q_s}{\rho c_p (t_i - t_s)}",
+            r"L_W = \frac{W}{\rho (W_i - W_s)}",
+            r"L_o = \frac{V_o}{E_v f_o}",
+            r"L_n = n_{min} V",
+            r"L_p = V_e + V_l",
+            r"L = \max (L_Q, L_W, L_o, L_n, L_p), \quad k = \frac{L}{L_Q}",
+            r"Q_r = \frac{\rho c_p (L - L_Q)(t_i - t_s)}{3600}",
+        ],
+    },
     "mechanical/N-5101": {
         "group": "air-conditioning-processes",
         "slug": "n-5101-chilled-water-coil",
@@ -1681,6 +1904,21 @@ HVAC = {
             r"A_t = A_o N A_{fr}, \quad V = 3600 \, V_f A_{fr}",
         ],
     },
+    "mechanical/N-5107": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5107-direct-evaporative-cooler",
+        "featured_case": "N-5107-V1",
+        "guidance": (
+            "Use this for a direct evaporative cooler or an air washer. For two stages use mechanical/N-5109."
+        ),
+        "formulas_latex": [
+            r"\varepsilon = \frac{t_o - t_s}{t_o - t_{wb}}",
+            r"t_s = t_o - \varepsilon (t_o - t_{wb})",
+            r"h_s = h_o, \quad W_s = \frac{h_o - 1.006 \, t_s}{2501 + 1.86 \, t_s}",
+            r"m_s = \frac{Q_t}{h_i - h_s}",
+            r"m_w = m_s (W_s - W_o)",
+        ],
+    },
     "mechanical/N-5108": {
         "group": "air-conditioning-processes",
         "slug": "n-5108-indirect-evaporative-cooling",
@@ -1698,6 +1936,20 @@ HVAC = {
             r"\Delta t = t_1 - t_3",
             r"Q_i = m_a (1.006 + 1.86 \, W_1)(t_1 - t_2)",
             r"m_d = m_a (W_3 - W_1)",
+        ],
+    },
+    "mechanical/N-5109": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5109-two-stage-evaporative",
+        "featured_case": "N-5109-V1",
+        "guidance": (
+            "Use this for an indirect stage followed by a direct one. For the direct stage alone use mechanical/N-5107."
+        ),
+        "formulas_latex": [
+            r"t_1 = t_o - \varepsilon_i (t_o - t_{wx})",
+            r"t_2 = t_1 - \varepsilon_d (t_1 - t_{w1})",
+            r"h_2 = h_1, \quad W_2 = \frac{h_1 - 1.006 \, t_2}{2501 + 1.86 \, t_2}",
+            r"\Delta t_w = t_{wo} - t_2",
         ],
     },
     "mechanical/N-5110": {
@@ -1929,6 +2181,18 @@ HVAC = {
             r"Q_{min} = \frac{\rho c_p V_{min} (t_n - t_s)}{3600}",
             r"t_h = t_w + \frac{3600 \, Q_h}{\rho c_p V_{min}}",
             r"Q_r = \frac{\rho c_p V_{min} (t_h - t_s)}{3600}",
+        ],
+    },
+    "mechanical/N-5209": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5209-vav-terminal-reheat",
+        "featured_case": "N-5209-V1",
+        "guidance": ("Use this for a box with a reheat coil. For which criterion sets the flow use mechanical/N-5010."),
+        "formulas_latex": [
+            r"L_{min} = f_{min} L_d, \quad Q_{min} = \frac{\rho c_p L_{min} (t_i - t_p)}{3600}",
+            r"L = \max \left( L_{min}, \ \frac{3600 \, Q}{\rho c_p (t_i - t_p)} \right)",
+            r"Q_r = Q_{min} - Q",
+            r"t_s = t_i - \frac{3600 \, Q}{\rho c_p L}",
         ],
     },
     "mechanical/N-5211": {
@@ -2582,6 +2846,22 @@ HVAC = {
             r"\alpha = 0.02; \ 0.016 + \frac{1.6}{\Sigma L}; \ 0.013 + \frac{4.6}{\Sigma L} \ \text{(cooling)}",
             r"N_e = ECR \cdot Q",
             r"u = \frac{ECR}{ECR_a}",
+        ],
+    },
+    "mechanical/N-7201": {
+        "group": "hydronic-systems",
+        "slug": "n-7201-system-water-volume",
+        "featured_case": "N-7201-V1",
+        "guidance": (
+            "Use this before sizing an expansion vessel with mechanical/S-1101, or to check that a "
+            "chiller has water enough not to cycle."
+        ),
+        "formulas_latex": [
+            r"V_{pipe} = \sum \frac{\pi d_i^2 L}{4000}",
+            r"V_c = V_{pipe} + V_p + V_t + V_b + V_o",
+            r"V = k V_c",
+            r"v = \frac{V}{Q}, \quad V_x = v_i Q, \quad \Delta V = V_x - V",
+            r"m = \frac{V \rho(t)}{1000}",
         ],
     },
     "mechanical/N-7202": {

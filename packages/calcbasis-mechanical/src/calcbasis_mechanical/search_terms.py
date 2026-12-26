@@ -240,6 +240,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "辐射温度加权计算",
     ),
     "mechanical/N-1104": ("resultant temperature", "dry resultant temperature", "作用温度计算", "冷墙面体感"),
+    "mechanical/N-1105": (
+        "Du Bois surface area equation",
+        "met metabolic rate activity",
+        "杜波依斯公式 体表面积",
+        "代谢率 met 换算",
+    ),
     "mechanical/N-1106": (
         "comfort in naturally ventilated buildings",
         "overheating of buildings",
@@ -311,6 +317,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "缝隙法渗透",
         "冷风渗透量计算",
     ),
+    "mechanical/N-2011": ("design heating load worksheet", "infiltration heat loss", "设计热负荷汇总", "新风耗热量"),
     "mechanical/N-2101": (
         "solar cooling load of windows",
         "cooling load temperature method",
@@ -341,12 +348,49 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "新风负荷计算",
         "新风热回收节省冷量",
     ),
+    "mechanical/N-2116": ("rack power density air flow", "UPS losses heat in the room", "机柜功率密度", "UPS 损耗散热"),
+    "mechanical/N-2201": (
+        "cooling load temperature difference table",
+        "roof cooling load summer",
+        "屋面冷负荷计算",
+        "围护结构逐时冷负荷",
+    ),
+    "mechanical/N-2202": (
+        "shading coefficient of glass",
+        "cooling load factor lighting",
+        "玻璃窗太阳辐射冷负荷",
+        "照明设备冷负荷",
+    ),
+    "mechanical/N-2204": (
+        "ASHRAE clear sky model A B C",
+        "ground reflected solar radiation",
+        "大气消光系数",
+        "地面反射辐射",
+    ),
     "mechanical/N-2206": ("air leakage load of a room", "load from air changes", "漏风冷负荷", "渗透空气负荷"),
     "mechanical/N-2207": (
         "effective room sensible heat factor",
         "coil capacity with fresh air",
         "盘管负荷计算",
         "空调制冷量选型",
+    ),
+    "mechanical/N-2210": (
+        "lumped capacity building model",
+        "night setback warm up time",
+        "集总热容模型",
+        "夜间停暖降温",
+    ),
+    "mechanical/N-2303": (
+        "equivalent full load hours chiller",
+        "annual energy estimate HVAC",
+        "全负荷运行小时数",
+        "年耗电量估算",
+    ),
+    "mechanical/N-2306": (
+        "kitchen hood air flow formula",
+        "kitchen air changes per hour",
+        "排风罩风量",
+        "厨房换气次数",
     ),
     "mechanical/N-3001": (
         "dilution air flow for vapours",
@@ -363,6 +407,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/N-3005": ("wind through open windows", "natural ventilation by wind", "穿堂风风量", "开窗换气次数"),
     "mechanical/N-3006": ("wind against roof vents", "combined natural ventilation", "天窗倒灌", "热压风压叠加"),
+    "mechanical/N-3110": (
+        "dilution ventilation flammable vapour",
+        "25 percent of LEL rule",
+        "稀释通风 可燃气体",
+        "爆炸下限 25%",
+    ),
     "mechanical/N-3113": ("accident exhaust fan", "gas leak ventilation rate", "事故排风机风量", "事故通风换气次数"),
     "mechanical/N-3201": (
         "chiller room exhaust fan",
@@ -373,6 +423,18 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/N-3202": ("electrical room exhaust", "diesel generator room air", "配电房通风", "发电机房送风量"),
     "mechanical/N-3203": ("car park exhaust fan", "CO in a garage", "地库通风", "停车库排风机"),
     "mechanical/N-3204": ("restaurant kitchen exhaust", "cooker hood air flow", "饭店厨房排烟量", "油烟罩风量计算"),
+    "mechanical/N-3207": (
+        "Faraday law hydrogen evolution",
+        "lead acid battery gassing ventilation",
+        "法拉第定律 析氢",
+        "阀控电池 通风",
+    ),
+    "mechanical/N-3209": (
+        "laboratory diversity factor exhaust",
+        "VAV fume hood minimum flow",
+        "实验室排风 同时使用",
+        "通风柜最小风量",
+    ),
     "mechanical/N-3301": (
         "ISO 14644-1 class limits",
         "class 100 clean room particles",
@@ -384,6 +446,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "cleanroom recovery time",
         "万级洁净室换气次数",
         "层流洁净室风量",
+    ),
+    "mechanical/N-3303": (
+        "laminar flow air velocity cleanroom",
+        "fan filter unit count coverage",
+        "风机过滤单元数量",
+        "洁净室断面风速",
     ),
     "mechanical/N-3304": (
         "room pressurization leakage air",
@@ -563,6 +631,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "全空气系统总新风量",
     ),
     "mechanical/N-5009": ("freeze protection mixing box", "fog in the mixing section", "新风预热量计算", "混合段结露"),
+    "mechanical/N-5010": (
+        "minimum air changes office",
+        "ventilation effectiveness displacement",
+        "最小换气次数",
+        "通风效率 置换通风",
+    ),
     "mechanical/N-5101": (
         "enthalpy effectiveness cooling coil",
         "sensible heat factor coil outlet",
@@ -581,11 +655,23 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "盘管迎面风速阻力",
         "管束横掠传热",
     ),
+    "mechanical/N-5107": (
+        "saturation efficiency air washer",
+        "evaporative cooler water consumption",
+        "湿膜加湿效率",
+        "蒸发冷却耗水量",
+    ),
     "mechanical/N-5108": (
         "swamp cooler two stage",
         "evaporative precooling of fresh air",
         "间接蒸发冷却效率",
         "露点蒸发冷却",
+    ),
+    "mechanical/N-5109": (
+        "indirect evaporative cooler effectiveness",
+        "below wet bulb supply air",
+        "间接蒸发冷却效率",
+        "湿球温度以下送风",
     ),
     "mechanical/N-5110": (
         "ventilation filter selection",
@@ -651,6 +737,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "variable air volume terminal set points",
         "VAV末端选型",
         "变风量箱风量计算",
+    ),
+    "mechanical/N-5209": (
+        "VAV minimum flow setpoint",
+        "terminal reheat energy waste",
+        "变风量箱 再热能耗",
+        "末端最小风量设定",
     ),
     "mechanical/N-5211": ("fan energy of ventilation", "SFP limit", "风机单位风量功耗", "空调风系统节能"),
     "mechanical/N-5212": (
@@ -819,6 +911,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "pump transport energy GB 50736",
         "空调水系统耗电输冷热比",
         "冷冻水泵节能限值",
+    ),
+    "mechanical/N-7201": (
+        "litres per kW system volume",
+        "buffer tank chiller short cycling",
+        "系统容水量 缓冲水箱",
+        "机组防频繁启停",
     ),
     "mechanical/N-7202": (
         "make-up water flow closed system",

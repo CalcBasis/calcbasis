@@ -293,6 +293,59 @@ MEASURES_LOOP = _chinese(
     "nuantong/ae16f016.html",
     "Read for the heating of the loop of a water loop heat pump system in winter, with and without interior zones, and for the shares that the clause gives for an estimate.",
 )
+MEASURES_KITCHEN = _chinese(
+    "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning "
+    "(全国民用建筑工程设计技术措施 暖通空调·动力)",
+    2009,
+    "Clauses 4.2.3 to 4.2.8, formula 4.2.3",
+    "nuantong/ae16f016.html",
+    "Read for the exhaust of a kitchen hood, the exhaust by the heat balance with the exhaust temperatures of the "
+    "clause, the share of make-up air and the air changes for an estimate. The heat balance of clause 4.2.5 is "
+    "written out there only as the sum of its four heats; the balance itself is the usual one.",
+)
+NPTEL_METABOLIC = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 29: inside and outside design conditions",
+    publisher="NPTEL (IIT Kharagpur)",
+    license_status="method_cited",
+    section="Section 29.4, equations 29.1 to 29.6 and table 29.1",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2029.pdf",
+    note="Read for the heat balance of a human being, the Du Bois area, the met unit with its table of activities "
+    "and the expressions of Belding and Hatch for convection, radiation and evaporation. The lecture prints the "
+    "number (29.5) twice, on the skin equations and on the respiration equation.",
+)
+NPTEL_SOLAR = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 32: cooling and heating load "
+    "calculations, estimation of solar radiation",
+    publisher="NPTEL (IIT Kharagpur)",
+    license_status="method_cited",
+    section="Sections 32.2.3 and 32.3, equations 32.2 and 32.15 to 32.19, with the worked example",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2032.pdf",
+    note="Read for the clear sky model of ASHRAE: the direct normal radiation with its constants A and B, the "
+    "diffuse radiation with its constant C, the view factors of a tilted surface and the worked example of a south "
+    "facing wall, which is used as a verification case.",
+)
+NPTEL_FENESTRATION = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 33: cooling and heating load "
+    "calculations, solar radiation through fenestration",
+    publisher="NPTEL (IIT Kharagpur)",
+    license_status="method_cited",
+    section="Sections 33.1 and 33.2, equations 33.1 to 33.5, with the worked example",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2033.pdf",
+    note="Read for the solar heat gain of glass from its transmittance and absorptance, the share of the absorbed "
+    "heat that reaches the room, the solar heat gain factor and the shading coefficient. The tables of maximum "
+    "solar heat gain factors and of shading coefficients are not included; they are inputs.",
+)
+NPTEL_CLTD = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 35: cooling and heating load "
+    "calculations, estimation of the cooling and heating load of a building",
+    publisher="NPTEL (IIT Kharagpur)",
+    license_status="method_cited",
+    section="Sections 35.4 to 35.6, equations 35.3, 35.4 and 35.10 to 35.16",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2035.pdf",
+    note="Read for the cooling load of opaque walls with the cooling load temperature difference, of glass with the "
+    "solar heat gain factor and the cooling load factor, of people, lights and appliances, and for the heating "
+    "load of section 35.6, where the temperature difference of the design day takes the place of that difference.",
+)
 NPTEL_VENTILATION = Source(
     title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 40: ventilation for cooling",
     publisher="NPTEL (IIT Kharagpur)",
