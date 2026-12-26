@@ -92,6 +92,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'oxidation-tank' | 'exergy-stairs'
   | 'two-pass-tray' | 'draining-tray' | 'extractive-column' | 'consistency-areas' | 'profile-shift'
   | 'valve-rows' | 'holed-inlet-pipe' | 'vacuum-tower' | 'gravity-reflux' | 'paired-columns' | 'side-reboiler'
   | 'decanter-columns' | 'chimney-tray' | 'packed-beds' | 'parallel-flow' | 'two-towers' | 'uneven-liquid'
@@ -15357,6 +15358,36 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'profile-shift', title: 'Profiles at three draws',
     labels: { nC: 'n_C', a: 't_M', b: 't_L', tC: 't_C' },
     caption: 'Where the profile is steep, a small change of the draw moves the temperature most.',
+  },
+  'mechanical/X-1405': {
+    figure: 'equilibrium-drum', title: 'Feed heated into the two-phase range',
+    labels: { F: 'F', psi: 'ψ', t: 't', P: 'P', y: 'y_1', x: 'x_1' },
+    caption: 'The vapour is richer in the light components. Its share decides the temperature, and the temperature decides the heat.',
+  },
+  'mechanical/X-2105': {
+    figure: 'tray-column', title: 'Column with several components',
+    labels: { F: 'z_i', Dd: 'x_D1', R: 'R', N: 'N' },
+    caption: 'Every component is balanced on every stage. The light ones collect at the top, the heavy ones at the bottom.',
+  },
+  'mechanical/X-2111': {
+    figure: 'tray-column', title: 'First check of a separation',
+    labels: { F: 'x_F', Dd: 'x_D', R: 'R_m', N: 'N_m' },
+    caption: 'The closer the relative volatility is to 1, the more stages and the more vapour it takes.',
+  },
+  'mechanical/X-6108': {
+    figure: 'oxidation-tank', title: 'Air blown into the slurry',
+    labels: { L: 'm_L', hs: 'h_s', D: 'D_T', t: 't', Ps: 'P_s', P0: 'P_0', A: 'm_A' },
+    caption: 'The bubbles give up only a part of their oxygen on the way up. A deeper tank uses more of it, but the blower needs more pressure.',
+  },
+  'mechanical/X-7102': {
+    figure: 'exergy-stairs', title: 'Where the work value of the steam goes',
+    labels: { S: 'E_S', R: 'E_R', K: 'E_K', C: 'E_C', W: 'E_W', M: 'W_m' },
+    caption: 'Only the last bar is what the separation itself needs. The heights here are an example.',
+  },
+  'mechanical/X-7307': {
+    figure: 'tray-column', title: 'Same column, two purities',
+    labels: { F: 'x_F', Dd: 'x_1', R: 'R_1', N: 'N' },
+    caption: 'The stages stay as they are. A lower purity needs less reflux and gives more distillate.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',

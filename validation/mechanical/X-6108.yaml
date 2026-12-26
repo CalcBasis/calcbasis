@@ -1,0 +1,140 @@
+calculation: mechanical/X-6108
+cases:
+- id: X-6108-V1
+  title: Scrubber of a power plant
+  kind: cross_check
+  source: Balance in mol/s, static pressure by integration.
+  inputs:
+    sulfur_dioxide: 4000 kg/h
+    oxygen_utilization: 0.3
+    natural_oxidation: 0.2
+    submergence: 5 m
+    slurry_density: 1100 kg/m**3
+    tank_diameter: 15 m
+    tank_temperature: 50 degC
+  expect:
+    no_warnings: true
+    results:
+      oxygen:
+        value: 799.250702
+        unit: kg/h
+        rel_tol: 1.0e-06
+      air:
+        value: 11513.2628
+        unit: kg/h
+        rel_tol: 1.0e-06
+      air_volume:
+        value: 8910.85194
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      oxygen_ratio:
+        value: 2.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      sparger_pressure:
+        value: 155.261575
+        unit: kPa
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 0.0130875806
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: X-6108-V2
+  title: Air only
+  kind: cross_check
+  source: Balance in mol/s, static pressure by integration.
+  inputs:
+    sulfur_dioxide: 120 kg/h
+    oxygen_utilization: 0.25
+  expect:
+    no_warnings: true
+    results:
+      oxygen:
+        value: 29.9719013
+        unit: kg/h
+        rel_tol: 1.0e-06
+      air:
+        value: 518.096825
+        unit: kg/h
+        rel_tol: 1.0e-06
+      air_volume:
+        value: 400.988337
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      oxygen_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6108-V3
+  title: Small tank, high utilization
+  kind: cross_check
+  source: Balance in mol/s, static pressure by integration.
+  inputs:
+    sulfur_dioxide: 4000 kg/h
+    oxygen_utilization: 0.65
+    natural_oxidation: 0
+    submergence: 3 m
+    slurry_density: 1150 kg/m**3
+    tank_diameter: 2 m
+    tank_temperature: 45 degC
+  expect:
+    warnings:
+    - fast_gas
+    - high_utilization
+    results:
+      oxygen:
+        value: 999.063378
+        unit: kg/h
+        rel_tol: 1.0e-06
+      air:
+        value: 6642.26699
+        unit: kg/h
+        rel_tol: 1.0e-06
+      air_volume:
+        value: 5140.87612
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      oxygen_ratio:
+        value: 1.53846154
+        unit: '1'
+        rel_tol: 1.0e-06
+      sparger_pressure:
+        value: 135.157942
+        unit: kPa
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 0.453692589
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: X-6108-B1
+  title: Everything oxidized by the flue gas
+  kind: boundary
+  source: No oxygen and no air are needed.
+  inputs:
+    sulfur_dioxide: 500 kg/h
+    oxygen_utilization: 0.3
+    natural_oxidation: 1
+  expect:
+    warnings:
+    - no_air
+    results:
+      oxygen:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      air:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      air_volume:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+- id: X-6108-R1
+  title: Utilization above 1
+  kind: reject
+  source: More oxygen used than blown in.
+  inputs:
+    sulfur_dioxide: 500 kg/h
+    oxygen_utilization: 1.2
+  expect_error: out_of_scope
