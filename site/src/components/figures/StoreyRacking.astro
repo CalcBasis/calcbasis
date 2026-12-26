@@ -1,0 +1,28 @@
+---
+/** One storey of a frame that leans under shear. Slots: V, h, L, d (drift). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="One storey of a frame, with columns and beams bent in an S shape. The floor above has moved to the right.">
+  <Defs />
+  <path d="M80 210 H340 M80 80 H340" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  <path d="M80 210 V80 M210 210 V80 M340 210 V80" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  <path d="M80 210 C88 170 102 120 110 80" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M210 210 C218 170 232 120 240 80" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M340 210 C348 170 362 120 370 80" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M110 80 c30 16 50 -16 130 0" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M240 80 c30 16 50 -16 130 0" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M80 210 c30 16 50 -16 130 0" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M210 210 c30 16 50 -16 130 0" fill="none" stroke="#14232b" stroke-width="3" />
+  <line x1="44" y1="80" x2="96" y2="80" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M340 70 V34 M370 74 V34" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="341" y1="42" x2="369" y2="42" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M378 80 H414 M348 210 H414" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="406" y1="82" x2="406" y2="208" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M80 222 V244 M210 222 V244" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="82" y1="238" x2="208" y2="238" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.d} x={355} y={28} anchor="middle" /><Sym s={l.h} x={400} y={150} anchor="end" /><Sym s={l.L} x={145} y={232} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.V} x={38} y={86} anchor="end" /></g>
+</svg>

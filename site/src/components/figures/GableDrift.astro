@@ -1,0 +1,23 @@
+---
+/** Gable frame that sways and sags. Slots: h, u, L, v, H. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="A portal frame with a pitched roof. Its dashed shape has moved sideways at the column top and sagged at the ridge.">
+  <Defs />
+  <path d="M80 210 V110 L220 70 L360 110 V210" fill="none" stroke="#14232b" stroke-width="5" />
+  <path d="M80 212 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M360 212 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M80 210 C84 170 96 140 104 112 L240 92 L384 112 C376 140 364 170 360 210" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <line x1="24" y1="120" x2="72" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M360 104 V66 M384 108 V66" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="361" y1="74" x2="383" y2="74" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.v && <><line x1="220" y1="73" x2="220" y2="95" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M368 110 H424 M372 228 H424" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="416" y1="112" x2="416" y2="226" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  {l.L && <><path d="M80 232 V256 M360 232 V256" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="82" y1="248" x2="358" y2="248" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.h} x={410} y={176} anchor="end" /><Sym s={l.L} x={220} y={242} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.u} x={372} y={60} anchor="middle" /><Sym s={l.v} x={210} y={98} anchor="end" /></g>
+</svg>

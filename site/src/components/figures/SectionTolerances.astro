@@ -1,0 +1,29 @@
+---
+/** H-section with exaggerated errors of shape. Slots: h, b, tw, D (flange tilt), e (web offset), f (web bow). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Three cuts of an H-section: a tilted flange, a web away from the middle, and a bowed web, all much enlarged.">
+  <Defs />
+  <path d="M30 48 L130 62 V74 L86 68 V186 H130 V198 H30 V186 H74 V66 L30 60 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M26 48 H156 M134 62 H156" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="148" y1="30" x2="148" y2="47" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="148" y1="80" x2="148" y2="63" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M30 202 V228 M130 202 V228" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="32" y1="220" x2="128" y2="220" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="108" y1="120" x2="88" y2="120" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <path d="M184 48 H284 V60 H252 V186 H284 V198 H184 V186 H240 V60 H184 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M234 36 V212" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 4 2 4" />
+  <path d="M246 36 V212" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 4 2 4" />
+  <line x1="214" y1="216" x2="233" y2="216" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="266" y1="216" x2="247" y2="216" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  {l.f && <><path d="M326 48 H426 V60 H382 Q402 123 382 186 H426 V198 H326 V186 H370 Q390 123 370 60 H326 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /></>}
+  {l.c && <><path d="M334 110 Q380 70 426 110 L426 122 Q380 82 334 122 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><path d="M334 122 H426" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="380" y1="103" x2="380" y2="121" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M334 128 V160 M426 128 V160" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="336" y1="152" x2="424" y2="152" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.f && <><path d="M370 60 V186" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.f && <><line x1="352" y1="123" x2="369" y2="123" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="400" y1="123" x2="381" y2="123" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M290 48 H304 M290 198 H304" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="312" y1="50" x2="312" y2="196" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.D} x={154} y={84} /><Sym s={l.b} x={80} y={242} anchor="middle" /><Sym s={l.tw} x={112} y={126} /><Sym s={l.e} x={240} y={238} anchor="middle" /><Sym s={l.c} x={388} y={118} /><Sym s={l.L} x={380} y={174} anchor="middle" /><Sym s={l.f} x={404} y={129} /><Sym s={l.h} x={306} y={128} anchor="end" /></g>
+</svg>

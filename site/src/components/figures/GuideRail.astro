@@ -1,0 +1,35 @@
+---
+/** Lift guide rail between two brackets. Slots: s, hg, P, a, dr, db. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 410 280" role="img" aria-label="Left, a lift car between two rails that are held by brackets. Right, one rail pushed sideways between two brackets.">
+  <Defs />
+  <line x1="40" y1="20" x2="40" y2="260" stroke="#14232b" stroke-width="5" />
+  <line x1="170" y1="20" x2="170" y2="260" stroke="#14232b" stroke-width="5" />
+  <rect x="56" y="80" width="98" height="120" fill="#c3d3dc" stroke="#14232b" stroke-width="2" />
+  <rect x="43" y="84" width="12" height="10" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="43" y="186" width="12" height="10" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="155" y="84" width="12" height="10" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="155" y="186" width="12" height="10" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <line x1="18" y1="50" x2="40" y2="50" stroke="#14232b" stroke-width="3" />
+  <line x1="170" y1="50" x2="192" y2="50" stroke="#14232b" stroke-width="3" />
+  <line x1="18" y1="230" x2="40" y2="230" stroke="#14232b" stroke-width="3" />
+  <line x1="170" y1="230" x2="192" y2="230" stroke="#14232b" stroke-width="3" />
+  <path d="M105 80 V20" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="72" y1="92" x2="72" y2="190" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="300" y1="20" x2="300" y2="260" stroke="#8fa0a8" stroke-width="2" />
+  <rect x="230" y="30" width="12" height="220" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <line x1="242" y1="60" x2="300" y2="60" stroke="#14232b" stroke-width="4" />
+  <line x1="242" y1="220" x2="300" y2="220" stroke="#14232b" stroke-width="4" />
+  <path d="M300 60 Q328 140 300 220" fill="none" stroke="#14232b" stroke-width="4" />
+  <line x1="256" y1="140" x2="304" y2="140" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M308 60 H390 M308 220 H390" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="382" y1="62" x2="382" y2="218" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M242 228 V260 M300 228 V260" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="243" y1="252" x2="299" y2="252" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.hg} x={80} y={146} /><Sym s={l.s} x={376} y={146} anchor="end" /><Sym s={l.a} x={271} y={274} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={262} y={132} /><Sym s={l.dr} x={322} y={132} /></g>
+</svg>
