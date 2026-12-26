@@ -7,6 +7,8 @@ of dry air.
 
 from __future__ import annotations
 
+import math
+
 from calcbasis import CalcError, Param, Source
 
 from ..unitops._common import (  # noqa: F401  (used by the calculations of this package)
@@ -94,6 +96,151 @@ NPTEL_AIR = Source(
 )
 
 
+NPTEL_EVAPORATIVE = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 31: evaporative, winter and all year air "
+    "conditioning systems",
+    publisher="NPTEL (IIT Kharagpur)",
+    license_status="method_cited",
+    section="Sections 31.2 and 31.3, equations 31.1 to 31.4",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2031.pdf",
+    note="Read for the direct, indirect and two-stage evaporative cooler, the definition of the saturation efficiency "
+    "and the balances of a room in winter.",
+)
+
+
+def _chinese(title: str, year: int, section: str, url: str, note: str) -> Source:
+    return Source(
+        title=title,
+        publisher="China; text on yuanlin8.com",
+        year=year,
+        license_status="method_cited",
+        section=section,
+        url="https://www.yuanlin8.com/guifan/" + url,
+        note=note,
+    )
+
+
+JGJ_142 = _chinese(
+    "JGJ 142-2012 Technical specification for radiant heating and cooling (辐射供暖供冷技术规程)",
+    2012,
+    "Clauses 3.1.3, 3.1.4, 3.4.1, 3.4.5 to 3.4.7, 3.5.5, 3.5.11",
+    "nuantong/d6732634.html",
+    "Read for the heat of radiant surfaces, their mean temperature and its limits, and the length of the loops.",
+)
+MEASURES_2009 = _chinese(
+    "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning "
+    "(全国民用建筑工程设计技术措施 暖通空调·动力)",
+    2009,
+    "Clauses 2.3.2, 2.3.3 and 5.6.4",
+    "nuantong/ae16f016.html",
+    "Read for the area of radiators, the rounding of their sections and the fan power per air flow.",
+)
+JGJ_440 = _chinese(
+    "JGJ/T 440-2018 Technical standard for fresh air systems of residential buildings (住宅新风系统技术标准)",
+    2018,
+    "Clauses 4.6.1 and 4.6.2",
+    "nuantong/4e470d18.html",
+    "Read for the needed efficiency of the filters and the dust they have to hold.",
+)
+GB_50189 = Source(
+    title="GB 50189-2015 Design standard for energy efficiency of public buildings (公共建筑节能设计标准)",
+    publisher="China",
+    year=2015,
+    license_status="method_cited",
+    section="Clause 4.3.22",
+    note="Read for the efficiency 0.855 of motor and drive in the fan power per air flow. The limits of its table are "
+    "not reproduced.",
+)
+GB_51350 = _chinese(
+    "GB/T 51350-2019 Technical standard for nearly zero energy buildings (近零能耗建筑技术标准)",
+    2019,
+    "Annex F, clause F.1.3",
+    "jianzhu/841615d23c.html",
+    "Read for the definition of the exchange efficiencies of temperature, humidity and enthalpy.",
+)
+GBT_13754 = Source(
+    title="GB/T 13754-2017 Test methods of thermal output of heating radiators (供暖散热器散热量测定方法)",
+    publisher="China",
+    year=2017,
+    license_status="method_cited",
+    section="Terms: characteristic equation, standard excess temperature",
+    note="Read for the characteristic equation, a power of the excess temperature, and the standard excess temperature "
+    "of 44.5 K.",
+)
+
+
+GB_50736 = _chinese(
+    "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings "
+    "(民用建筑供暖通风与空气调节设计规范)",
+    2012,
+    "Clauses 3.0.6, 6.1.10, 6.2.6 to 6.2.8, 6.3.5, 6.3.7 to 6.3.9 and 7.3.19, with their explanations",
+    "nuantong/908efaf8.html",
+    "Read for the rules of fresh air, general ventilation, plant rooms, kitchens, garages and emergency ventilation. "
+    "The text on that page lacks some printed equations; those used here follow from balances.",
+)
+GB_50019 = _chinese(
+    "GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings "
+    "(工业建筑供暖通风与空气调节设计规范)",
+    2015,
+    "Clauses 6.1.14 and 6.4.3",
+    "nuantong/7ef80fed.html",
+    "Read for the sum or the largest of several air flows and for the volume that counts in emergency ventilation.",
+)
+JGJ_100 = _chinese(
+    "JGJ 100-2015 Code for design of parking garage buildings (车库建筑设计规范)",
+    2015,
+    "Clause 7.3.4 with its explanation",
+    "jianzhu/1fd21639.html",
+    "Read for the air changes, the flow per car and the height that counts.",
+)
+JGJ_461 = _chinese(
+    "JGJ/T 461-2019 Standard for design of indoor air quality of public buildings (公共建筑室内空气质量控制设计标准)",
+    2019,
+    "Clauses 3.7.1 and 3.7.2, equations 3.7.1 and 3.7.2",
+    "jianzhu/8af3e37389.html",
+    "Read for the balance of a pollutant in a room with fresh air, leaks, return air and air cleaners.",
+)
+NPTEL_VENTILATION = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 40: ventilation for cooling",
+    publisher="NPTEL (IIT Kharagpur)",
+    license_status="method_cited",
+    section="Section 40.3, equations 40.2, 40.3 and 40.6",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2040.pdf",
+    note="Read for the wind equation with its constants and for the sum of squares of wind and stack flow. Its stack "
+    "equation 40.5 is not used: the printed constant does not fit the printed units.",
+)
+NBS_141 = Source(
+    title="NBS Handbook 141, Design of smoke control systems for buildings",
+    publisher="National Bureau of Standards (J. H. Klote and J. W. Fothergill)",
+    year=1983,
+    license_status="public_domain",
+    section="Chapter 2, equation 2.5",
+    url="https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook141.pdf",
+    note="Read for the flow through an opening and its coefficient of 0.6 to 0.7.",
+)
+
+
+GB_50736_LOADS = _chinese(
+    "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings "
+    "(民用建筑供暖通风与空气调节设计规范)",
+    2012,
+    "Clauses 4.1.11, 5.2.4 to 5.2.8 and 7.2.5 to 7.2.13 and annex F, with their explanations",
+    "nuantong/908efaf8.html",
+    "Read for the hourly outdoor temperature, the heating load with its additions, cold air through gaps and the "
+    "cooling loads. The equations were read from the pictures on that page. The tables of cooling load temperatures "
+    "and factors (annex H) and of directions (annex G) are not included.",
+)
+NPTEL_LOADS = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 35: cooling and heating load calculations",
+    publisher="NPTEL (IIT Kharagpur)",
+    license_status="method_cited",
+    section="Equations 35.1 to 35.16, questions 9 and 10",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2035.pdf",
+    note="Read for the balance point, infiltration, internal gains and the load of a coil with a bypass factor. "
+    "Questions 9 and 10 with their answers are used as verification cases.",
+)
+
+
 def _tower(lecture: int, section: str, note: str) -> Source:
     return Source(
         title=f"NPTEL course 103103035, Mass Transfer Operation 1, module 6, lecture {lecture}: cooling towers",
@@ -167,3 +314,32 @@ def coil_dew_point(t1: float, w1: float, t2: float, w2: float, pressure: float) 
     if gap(foot) > 0.0:
         return None
     return bisect(gap, foot, t1)
+
+
+WATER = 4187.0  # J/(kg·K), heating water
+
+
+def excess_temperature(flow: float, back: float, room: float, mean: str) -> float:
+    """Excess temperature of a radiator: arithmetic or logarithmic mean over the room."""
+    a, b = flow - room, back - room
+    if mean == "arithmetic":
+        return 0.5 * (a + b)
+    if b <= 0.0:
+        return 0.0
+    if abs(a - b) < 1e-9 * a:
+        return a
+    return (a - b) / math.log(a / b)
+
+
+GRAVITY = 9.80665  # m/s²
+
+
+def air_density(t: float, pressure: float) -> float:
+    """Density of dry air in kg/m³ at t in °C and the pressure in kPa."""
+    return 1000.0 * pressure / (287.05 * (t + ZERO))
+
+
+def two_openings(low: float, high: float, discharge: float, rho_low: float, rho_high: float, drive: float) -> float:
+    """Mass flow in kg/s through two openings in series that share the pressure difference drive in Pa."""
+    resistance = 1.0 / (2.0 * rho_low * (discharge * low) ** 2) + 1.0 / (2.0 * rho_high * (discharge * high) ** 2)
+    return math.sqrt(drive / resistance)

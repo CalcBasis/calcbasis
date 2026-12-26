@@ -1,0 +1,15 @@
+---
+/** A hall with warm air, openings low on one side and at the top, and the neutral level. Slots: A1, A2, H, hn, tn, tw, p1, p2, Q, L, Vw (draws the wind), c1, c2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 310" role="img" aria-label="Warm air leaves at the top and draws cold air in below. At the neutral level the pressures are equal.">
+  <Defs />
+
+  <path d="M90 262 V222 M90 186 V92 L250 48 L330 70 V92 M330 128 V262" stroke="#14232b" stroke-width="2" fill="none" /><path d="M90 92 L250 48 L330 70 V262 H90 Z" fill="#f7fafb" /><path d="M90 262 V222 M90 186 V92 L250 48 L330 70 V92 M330 128 V262 M40 262 H440" stroke="#14232b" stroke-width="2" fill="none" /><rect x="190" y="222" width="62" height="40" fill="#f3d9cf" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M208 216 q-9 -11 0 -22 t0 -22" marker-end="url(#af)" /><path d="M234 216 q-9 -11 0 -22 t0 -22" marker-end="url(#af)" /><path d="M250 130 Q290 108 372 110" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="44" y1="204" x2="140" y2="204" marker-end="url(#ah)" /></g>{l.Vw && <g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="14" y1="120" x2="68" y2="120" marker-end="url(#ah)" /><line x1="14" y1="136" x2="68" y2="136" marker-end="url(#ah)" /><line x1="14" y1="152" x2="68" y2="152" marker-end="url(#ah)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.hn && <path d="M70 158 H350" stroke-dasharray="4 4" />}<line x1="330" y1="204" x2="424" y2="204"  /><line x1="376" y1="110" x2="424" y2="110"  /><line x1="412" y1="112" x2="412" y2="202" marker-start="url(#ah)" marker-end="url(#ah)" />{l.hn && <g><line x1="350" y1="158" x2="392" y2="158"  /><line x1="382" y1="160" x2="382" y2="202" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.A1} x={84} y={236} anchor="end" /><Sym s={l.A2} x={338} y={92} /><Sym s={l.H} x={418} y={162} /><Sym s={l.hn} x={376} y={186} anchor="end" /><Sym s={l.tn} x={150} y={120} anchor="middle" /><Sym s={l.tw} x={30} y={84} /><Sym s={l.p1} x={100} y={192} /><Sym s={l.p2} x={318} y={92} anchor="end" /><Sym s={l.Q} x={221} y={248} anchor="middle" /><Sym s={l.L} x={42} y={194} /><Sym s={l.Vw} x={16} y={110} /><Sym s={l.c1} x={84} y={176} anchor="end" /><Sym s={l.c2} x={338} y={142} /></g>
+</svg>

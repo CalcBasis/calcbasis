@@ -1,0 +1,291 @@
+calculation: mechanical/N-2003
+cases:
+- id: N-2003-V1
+  title: Second floor of a ten-storey house
+  kind: hand_calculation
+  source: Equations F.0.1 to F.0.2-5 step by step.
+  inputs:
+    gap_length: 20 m
+    leakage: 0.3
+    wind_speed: 3 m/s
+    direction_factor: 1
+    stack_factor: 0.6
+    window_height: 5 m
+    building_height: 30 m
+    shaft_temperature: 5 degC
+    room_temperature: 18 degC
+    outdoor_temperature: -9 degC
+  expect:
+    no_warnings: true
+    results:
+      unit_flow:
+        value: 0.998004037
+        unit: m**3/(h*m)
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.571096182
+        unit: '1'
+        rel_tol: 1.0e-06
+      stack_ratio:
+        value: 2.93935965
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 0.944896368
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow:
+        value: 19.2162966
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      heat:
+        value: 196.074587
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2003-V2
+  title: Lee side
+  kind: hand_calculation
+  source: 'Factor of the direction 0.2: mostly the warm staircase draws air in.'
+  inputs:
+    gap_length: 20 m
+    leakage: 0.3
+    wind_speed: 3 m/s
+    direction_factor: 0.2
+    stack_factor: 0.6
+    window_height: 5 m
+    building_height: 30 m
+    shaft_temperature: 5 degC
+    room_temperature: 18 degC
+    outdoor_temperature: -9 degC
+  expect:
+    no_warnings: true
+    results:
+      unit_flow:
+        value: 0.998004037
+        unit: m**3/(h*m)
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.571096182
+        unit: '1'
+        rel_tol: 1.0e-06
+      stack_ratio:
+        value: 2.93935965
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 0.726748966
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow:
+        value: 16.1172097
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      heat:
+        value: 164.452876
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2003-V3
+  title: Sixth floor to the wind
+  kind: hand_calculation
+  source: Above the neutral level the warm air works against the wind.
+  inputs:
+    gap_length: 20 m
+    leakage: 0.3
+    wind_speed: 3 m/s
+    direction_factor: 1
+    stack_factor: 0.6
+    window_height: 18 m
+    building_height: 30 m
+    shaft_temperature: 5 degC
+    room_temperature: 18 degC
+    outdoor_temperature: -9 degC
+  expect:
+    no_warnings: true
+    results:
+      unit_flow:
+        value: 0.998004037
+        unit: m**3/(h*m)
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.953301457
+        unit: '1'
+        rel_tol: 1.0e-06
+      stack_ratio:
+        value: -0.528266393
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 0.188875821
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow:
+        value: 6.53432088
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      heat:
+        value: 66.6733187
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2003-V4
+  title: Given density, class V window, open space
+  kind: hand_calculation
+  source: 1.4 kg/m³, α_1 = 1.2, C_r = 1.
+  inputs:
+    gap_length: 20 m
+    leakage: 1.2
+    wind_speed: 3 m/s
+    direction_factor: 1
+    stack_factor: 1
+    window_height: 5 m
+    building_height: 30 m
+    shaft_temperature: 5 degC
+    room_temperature: 18 degC
+    outdoor_temperature: -9 degC
+    density: 1.4 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      unit_flow:
+        value: 4.11850326
+        unit: m**3/(h*m)
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.571096182
+        unit: '1'
+        rel_tol: 1.0e-06
+      stack_ratio:
+        value: 2.93935965
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 1.57482728
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow:
+        value: 111.664589
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      heat:
+        value: 1193.67659
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2003-B1
+  title: At the neutral level
+  kind: boundary
+  source: Only the wind counts.
+  inputs:
+    gap_length: 20 m
+    leakage: 0.3
+    wind_speed: 3 m/s
+    direction_factor: 1
+    stack_factor: 0.6
+    window_height: 15 m
+    building_height: 30 m
+    shaft_temperature: 5 degC
+    room_temperature: 18 degC
+    outdoor_temperature: -9 degC
+  expect:
+    results:
+      unit_flow:
+        value: 0.998004037
+        unit: m**3/(h*m)
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.886253082
+        unit: '1'
+        rel_tol: 1.0e-06
+      stack_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      pressure_factor:
+        value: 0.372226294
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow:
+        value: 10.2944469
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      heat:
+        value: 105.03998
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2003-P1
+  title: Top floor on the lee side
+  kind: hand_calculation
+  source: 'The warm air presses outwards: no cold air.'
+  inputs:
+    gap_length: 20 m
+    leakage: 0.3
+    wind_speed: 3 m/s
+    direction_factor: 0.1
+    stack_factor: 0.6
+    window_height: 28 m
+    building_height: 30 m
+    shaft_temperature: 5 degC
+    room_temperature: 18 degC
+    outdoor_temperature: -9 degC
+  expect:
+    warnings:
+    - no_inflow
+    results:
+      flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      heat:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      pressure_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-2003-R1
+  title: Window above the roof
+  kind: reject
+  source: Heights mixed up.
+  inputs:
+    gap_length: 20 m
+    leakage: 0.3
+    wind_speed: 3 m/s
+    direction_factor: 1
+    stack_factor: 0.6
+    window_height: 31 m
+    building_height: 30 m
+    shaft_temperature: 5 degC
+    room_temperature: 18 degC
+    outdoor_temperature: -9 degC
+  expect_error: out_of_scope
+- id: N-2003-R2
+  title: No wind
+  kind: reject
+  source: The method divides by the wind.
+  inputs:
+    gap_length: 20 m
+    leakage: 0.3
+    wind_speed: 0.05 m/s
+    direction_factor: 1
+    stack_factor: 0.6
+    window_height: 5 m
+    building_height: 30 m
+    shaft_temperature: 5 degC
+    room_temperature: 18 degC
+    outdoor_temperature: -9 degC
+  expect_error: out_of_scope
+- id: N-2003-R3
+  title: Warm outdoors
+  kind: reject
+  source: No heat is needed.
+  inputs:
+    gap_length: 20 m
+    leakage: 0.3
+    wind_speed: 3 m/s
+    direction_factor: 1
+    stack_factor: 0.6
+    window_height: 5 m
+    building_height: 30 m
+    shaft_temperature: 5 degC
+    room_temperature: 18 degC
+    outdoor_temperature: 18 degC
+  expect_error: out_of_scope

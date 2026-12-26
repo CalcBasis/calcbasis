@@ -14,12 +14,41 @@ HVAC_GROUPS = {
             "floors, ceilings and walls, wet bulb globe temperature and heat index."
         ),
     },
+    "building-loads": {
+        "name": "Heating and cooling loads of buildings",
+        "name_zh": "建筑冷热负荷",
+        "description": (
+            "Outdoor temperature of the design day, degree days, heat loss of rooms with additions, cold "
+            "air through gaps, cooling load of walls, windows, persons, light and machines, fresh air, "
+            "infiltration, and the sum for zones, system and coil."
+        ),
+    },
+    "ventilation": {
+        "name": "Ventilation and indoor air",
+        "name_zh": "通风与室内空气品质",
+        "description": (
+            "Fresh air for persons, carbon dioxide and pollutants in a room, general and emergency "
+            "ventilation, air balance of workshops, natural ventilation by wind and warm air, plant "
+            "rooms, garages, kitchens, clean rooms and air tightness tests."
+        ),
+    },
     "air-conditioning-processes": {
         "name": "Air conditioning processes",
         "name_zh": "空气处理过程",
         "description": (
             "Supply air for the loads of a room, apparatus dew point and bypass factor of cooling coils, "
-            "and systems with return air, fresh air and reheat."
+            "systems with return air, fresh air and reheat, winter operation with humidifiers, "
+            "evaporative cooling, dedicated outdoor air, heat recovery, filters in series, condensate "
+            "traps and fan power."
+        ),
+    },
+    "heating-cooling-terminals": {
+        "name": "Radiators and radiant surfaces",
+        "name_zh": "散热器与辐射末端",
+        "description": (
+            "Area, sections, output and water flow of radiators, and floors, ceilings and walls with "
+            "pipes: heat per area, surface temperature, pipe length and loops, and cooling without "
+            "condensation."
         ),
     },
     "cooling-towers": {
@@ -34,11 +63,25 @@ HVAC_GROUPS = {
 }
 
 HVAC_SYMBOLS = {
+    "t_wp": r"t_{wp}",
+    "t_sh": r"t_{sh}",
+    "t_h": r"t_h",
+    "t_c": r"t_c",
+    "H_t": r"H_t",
+    "Q_g": r"Q_g",
+    "D_h": r"D_h",
+    "E_h": r"E_h",
+    "d_t": r"d_t",
     "PMV": r"PMV",
     "PPD": r"PPD",
     "t_cl": r"t_{cl}",
     "v_ar": r"v_{ar}",
+    "E_b": r"E_b",
+    "C_c": r"C_c",
+    "D_g": r"D_g",
+    "t_o": r"t_o",
     "t_rm": r"t_{rm}",
+    "t_m": r"t_m",
     "t_L1": r"t_{L1}",
     "t_U1": r"t_{U1}",
     "t_L2": r"t_{L2}",
@@ -46,7 +89,11 @@ HVAC_SYMBOLS = {
     "t_L3": r"t_{L3}",
     "t_U3": r"t_{U3}",
     "Δt_v": r"\Delta t_v",
+    "Δt_ls": r"\Delta t_{ls}",
+    "T_u": r"T_u",
     "DR_a": r"DR_a",
+    "DR": r"DR",
+    "t_F": r"t_F",
     "PD_v": r"PD_v",
     "PD_F": r"PD_F",
     "PD_r": r"PD_r",
@@ -55,24 +102,197 @@ HVAC_SYMBOLS = {
     "WBGT_m": r"WBGT_m",
     "t_HI": r"t_{HI}",
     "n_H": r"n_H",
+    "v_p": r"v_p",
+    "L_f": r"L_f",
+    "v_f": r"v_f",
+    "g_c": r"g_c",
+    "c_l": r"c_l",
+    "c_t": r"c_t",
+    "G": r"G",
+    "C_o": r"C_o",
+    "a_o": r"a_o",
+    "P_eo": r"P_{eo}",
+    "P_er": r"P_{er}",
+    "t_wn": r"t_{wn}",
+    "H_r": r"H_r",
+    "Q_a": r"Q_a",
+    "x_h": r"x_h",
+    "x_j": r"x_j",
+    "Q_e": r"Q_e",
+    "ΔC_f": r"\Delta C_f",
+    "C": r"C",
+    "x_s": r"x_s",
+    "C_z": r"C_z",
+    "C_zm": r"C_{zm}",
+    "G_o": r"G_o",
+    "Q_l": r"Q_l",
+    "Q_p": r"Q_p",
+    "Q_z": r"Q_z",
+    "Q_o": r"Q_o",
+    "t_zp": r"t_{zp}",
+    "k_s": r"k_s",
+    "Q_h": r"Q_h",
+    "Q_0": r"Q_0",
+    "τ_m": r"\tau_m",
+    "n_z": r"n_z",
+    "φ_o": r"\varphi_o",
+    "t_wo": r"t_{wo}",
+    "Q_u": r"Q_u",
+    "m_a": r"m_a",
+    "n_e": r"n_e",
+    "L_i": r"L_i",
+    "Q_lr": r"Q_{lr}",
+    "X": r"X",
+    "Q_sd": r"Q_{sd}",
+    "Q_ld": r"Q_{ld}",
+    "s_f": r"s_f",
+    "Q_sc": r"Q_{sc}",
+    "Q_lc": r"Q_{lc}",
+    "Q_se": r"Q_{se}",
+    "Q_le": r"Q_{le}",
+    "Q_sf": r"Q_{sf}",
+    "Q_lf": r"Q_{lf}",
+    "x_c": r"x_c",
+    "t_j": r"t_j",
+    "W_j": r"W_j",
+    "G_n": r"G_n",
+    "G_3": r"G_3",
+    "G_p": r"G_p",
+    "G_x": r"G_x",
+    "t_x": r"t_x",
+    "G_zj": r"G_{zj}",
+    "G_zp": r"G_{zp}",
+    "Q_j": r"Q_j",
+    "C_p1": r"C_{p1}",
+    "C_p2": r"C_{p2}",
+    "L_a": r"L_a",
+    "L_12": r"L_{12}",
+    "n_d": r"n_d",
+    "L_q": r"L_q",
+    "F_o": r"F_o",
+    "v_o": r"v_o",
+    "n_k": r"n_k",
+    "k_u": r"k_u",
+    "m_g": r"m_g",
+    "y_a": r"y_a",
+    "G_c": r"G_c",
+    "l_h": r"l_h",
+    "b_h": r"b_h",
+    "v_u": r"v_u",
+    "A_u": r"A_u",
+    "x_o": r"x_o",
+    "N_o": r"N_o",
+    "G_v": r"G_v",
+    "t_100": r"t_{100}",
+    "N_50": r"N_{50}",
+    "q_50": r"q_{50}",
+    "N_x": r"N_x",
+    "A_L": r"A_L",
+    "u_N": r"u_N",
     "t_sg": r"t_{sg}",
     "RSHF": r"RSHF",
     "t_ADP": r"t_{ADP}",
     "t_Dg": r"t_{Dg}",
     "X_g": r"X_g",
+    "t_D": r"t_D",
     "CSHF": r"CSHF",
     "m_og": r"m_{og}",
     "t_cg": r"t_{cg}",
     "Q_cs": r"Q_{cs}",
     "Q_cl": r"Q_{cl}",
+    "W_m": r"W_m",
+    "ε_i": r"\varepsilon_i",
     "t_wb": r"t_{wb}",
+    "t_3": r"t_3",
+    "W_3": r"W_3",
+    "m_d": r"m_d",
+    "C_in": r"C_{in}",
+    "E_n": r"E_n",
+    "D_1": r"D_1",
+    "H_a": r"H_a",
+    "t_4": r"t_4",
+    "W_4": r"W_4",
+    "m_k": r"m_k",
+    "η_CD": r"\eta_{CD}",
+    "W_l": r"W_l",
+    "E_f": r"E_f",
+    "u_W": r"u_W",
+    "n_x": r"n_x",
+    "u_n": r"u_n",
+    "Q_N": r"Q_N",
+    "ΔT_N": r"\Delta T_N",
+    "f_Q": r"f_Q",
+    "Q_Nn": r"Q_{Nn}",
+    "u_Q": r"u_Q",
+    "t_ps": r"t_{ps}",
+    "q_g": r"q_g",
+    "t_fj": r"t_{fj}",
+    "t_pj": r"t_{pj}",
+    "q_1": r"q_1",
+    "q_m": r"q_m",
+    "q_u": r"q_u",
+    "n_l": r"n_l",
+    "R_w": r"R_w",
+    "t_sm": r"t_{sm}",
+    "t_wm": r"t_{wm}",
+    "T_h": r"T_h",
+    "T_c": r"T_c",
+    "N_OG": r"N_{OG}",
     "Δh_m": r"\Delta h_m",
     "Δh_a": r"\Delta h_a",
+    "G_g": r"G_g",
+    "G_m": r"G_m",
+    "k_a": r"k_a",
+    "V_1": r"V_1",
     "h_La": r"h_{La}",
+    "Z_f": r"Z_f",
+    "R_g": r"R_g",
     "T_hg": r"T_{hg}",
+    "E_r": r"E_r",
+    "E_m": r"E_m",
+    "x_E": r"x_E",
+    "x_l": r"x_l",
+    "r_g": r"r_g",
+    "B_g": r"B_g",
+    "r_0": r"r_0",
+    "r": r"r",
+    "x_M": r"x_M",
 }
 
 HVAC = {
+    "mechanical/N-1001": {
+        "group": "building-loads",
+        "slug": "n-1001-summer-day-temperature",
+        "featured_case": "N-1001-V1",
+        "guidance": (
+            "Use this for the outdoor temperature at the hour of the peak load, or for all 24 hours by "
+            "repeating it. Both temperatures are in annex A of the code or in the weather data of the "
+            "place."
+        ),
+        "formulas_latex": [
+            r"\Delta t_r = \frac{t_{wg} - t_{wp}}{0.52}",
+            r"t_{sh} = t_{wp} + \beta \, \Delta t_r",
+            r"t_{\min} = t_{wp} - 0.47 \, \Delta t_r, \quad t_{\max} = t_{wp} + 0.52 \, \Delta t_r",
+        ],
+    },
+    "mechanical/N-1007": {
+        "group": "building-loads",
+        "slug": "n-1007-degree-days",
+        "featured_case": "N-1007-V1",
+        "guidance": (
+            "Use this to compare climates or to estimate the energy for heating. Enter the mean "
+            "temperatures by day, or by month for a first estimate. With the loss of the building and its "
+            "gains you get the balance point."
+        ),
+        "formulas_latex": [
+            r"D_h = \sum d_j \max (t_h - t_m, \ 0)",
+            r"D_c = \sum d_j \max (t_m - t_c, \ 0)",
+            r"t_b = t_n - \frac{1000 \, Q_g}{H_t}",
+            r"D_b = \sum d_j \max (t_b - t_m, \ 0)",
+            r"E_h = \frac{24 \, H_t D_b}{1000 \, \eta}",
+            r"d_t = \sum d_j",
+        ],
+    },
     "mechanical/N-1101": {
         "group": "thermal-comfort",
         "slug": "n-1101-pmv-ppd",
@@ -215,6 +435,435 @@ HVAC = {
             r"t_{HI} = \frac{HI - 32}{1.8}",
         ],
     },
+    "mechanical/N-1201": {
+        "group": "ventilation",
+        "slug": "n-1201-fresh-air",
+        "featured_case": "N-1201-V1",
+        "guidance": (
+            "Use this for the fresh air of each room before the air conditioning is sized. For rooms with "
+            "many persons take the flow per person from the table of the code for their density. Add "
+            "exhaust from toilets and hoods, since that air has to come from somewhere."
+        ),
+        "formulas_latex": [
+            r"F_p = \frac{A_f}{n_p}",
+            r"\begin{gathered} n_b = 0.70 \ (F_p \le 10 \ \text{m}^2), \ 0.60 \ (\le 20 \ \text{m}^2) \\ n_b = 0.50 \ (\le 50 \ \text{m}^2), \ 0.45 \ (> 50 \ \text{m}^2) \end{gathered}",
+            r"L_h = \max (n_p v_p, \ n_b V_r)",
+            r"L_m = L_e + L_z",
+            r"L_f = \max (L_h, \ L_m, \ L_d)",
+            r"n_f = \frac{L_f}{V_r}, \quad v_f = \frac{L_f}{n_p}",
+        ],
+    },
+    "mechanical/N-1203": {
+        "group": "ventilation",
+        "slug": "n-1203-carbon-dioxide",
+        "featured_case": "N-1203-V1",
+        "guidance": (
+            "Use this for classrooms, meeting rooms and offices, to choose the flow of fresh air or to "
+            "see how soon the windows must be opened. Take the carbon dioxide per person from the "
+            "standard that sets your limit."
+        ),
+        "formulas_latex": [
+            r"G = n_p g_c",
+            r"L_n = \frac{G}{c_l - c_o}, \quad v_n = \frac{L_n}{n_p}",
+            r"c_e = c_o + \frac{G}{L_f}",
+            r"t_c = \frac{V_r}{L_f}",
+            r"c_t = c_e + (c_s - c_e) \, e^{-t_d / t_c}",
+            r"c_t = c_s + \frac{G \, t_d}{V_r} \ (L_f = 0)",
+            r"t_l = t_c \ln \frac{c_e - c_s}{c_e - c_l}",
+        ],
+    },
+    "mechanical/N-1204": {
+        "group": "ventilation",
+        "slug": "n-1204-room-pollutant",
+        "featured_case": "N-1204-V1",
+        "guidance": (
+            "Use this for fine dust or a gas such as formaldehyde in a room, to compare filters, fresh "
+            "air and an air cleaner. The last output tells how much clean air an air cleaner must still "
+            "deliver."
+        ),
+        "formulas_latex": [
+            r"P_{eo} = (1 - \eta_o)(1 - \eta_s), \quad P_{er} = (1 - \eta_r)(1 - \eta_s)",
+            r"S = \frac{G}{V_r} + a_l P_l C_o + a_o P_{eo} C_o",
+            r"k = a_l + a_o + a_r (1 - P_{er}) + \frac{Q_c}{V_r}",
+            r"C_e = \frac{S}{k}",
+            r"C_t = C_e + (C_s - C_e) \, e^{-k t_d}",
+            r"t_l = \frac{1}{k} \ln \frac{C_s - C_e}{C_l - C_e}",
+            r"Q_x = V_r \left( \frac{S}{C_l} - k \right)",
+        ],
+    },
+    "mechanical/N-2001": {
+        "group": "building-loads",
+        "slug": "n-2001-room-heating-load",
+        "featured_case": "N-2001-V1",
+        "guidance": (
+            "Use this to size radiators or floor heating room by room. Enter each part with its U value, "
+            "the factor for the space behind it and the sum of its additions. Add the cold air from "
+            "mechanical/N-2003."
+        ),
+        "formulas_latex": [
+            r"Q_b = \sum \alpha K F (t_n - t_{wn})",
+            r"Q_x = \sum \alpha K F (t_n - t_{wn})(1 + x_a)",
+            r"\begin{gathered} x_h = \min (0.02 (H_r - 4), \ 0.15) \ \text{(radiators)} \\ x_h = \min (0.01 (H_r - 4), \ 0.08) \ \text{(floor heating)} \end{gathered}",
+            r"Q_e = Q_x (1 + x_h)(1 + x_j)",
+            r"x_j = 0, \ 0.2 \ \text{or} \ 0.3",
+            r"Q_r = Q_e + Q_a - Q_g, \quad q_f = \frac{Q_r}{A_f}",
+        ],
+    },
+    "mechanical/N-2003": {
+        "group": "building-loads",
+        "slug": "n-2003-cold-air-through-gaps",
+        "featured_case": "N-2003-V1",
+        "guidance": (
+            "Use this for each direction and storey of a building with windows that can be opened. In "
+            "tall buildings the low storeys take in most cold air. Take the direction factor from annex G "
+            "of the code."
+        ),
+        "formulas_latex": [
+            r"L_0 = \alpha_1 \left( \frac{\rho_w v_0^2}{2} \right)^b",
+            r"C_h = 0.3 \, h^{0.4}",
+            r"C = 70 \, \frac{H_b / 2 - h}{\Delta C_f v_0^2 h^{0.4}} \cdot \frac{t_s - t_{wn}}{273 + t_s}",
+            r"m = C_r \Delta C_f \left( n_f^{1/b} + C \right) C_h \ge 0",
+            r"L = L_0 l_1 m^b",
+            r"Q_a = 0.28 \cdot 1.01 \, \rho_w L (t_n - t_{wn})",
+        ],
+    },
+    "mechanical/N-2101": {
+        "group": "building-loads",
+        "slug": "n-2101-envelope-cooling-load",
+        "featured_case": "N-2101-V1",
+        "guidance": (
+            "Use this for the hand calculation of the code, hour by hour. Repeat it for the hours of the "
+            "day and add the results with mechanical/N-2109. The mean shading shows how much sun your "
+            "blinds and glass let in."
+        ),
+        "formulas_latex": [
+            r"Q_t = \sum K F (t_{wl} - t_n)",
+            r"Q_s = \sum C_{cl} C_w C_n C_s D_j F_c",
+            r"Q_c = Q_t + Q_s, \quad x_s = \frac{Q_s}{Q_c}",
+            r"C_z = \frac{\sum C_w C_n C_s D_j F_c}{\sum D_j F_c}",
+            r"q_f = \frac{Q_c}{A_f}",
+        ],
+    },
+    "mechanical/N-2104": {
+        "group": "building-loads",
+        "slug": "n-2104-internal-gains",
+        "featured_case": "N-2104-V1",
+        "guidance": (
+            "Use this for offices, shops, classrooms and kitchens. Enter only what is on at the same "
+            "time. The moisture decides how cold the coil has to be."
+        ),
+        "formulas_latex": [
+            r"Q_p = C_p \varphi n_p q_s",
+            r"Q_z = C_l C_{zm} P_l",
+            r"Q_m = \sum C_m C_{sb} P_m",
+            r"Q_s = Q_p + Q_z + Q_m",
+            r"Q_l = \varphi n_p q_l + \sum q_m + \frac{r G_o}{3.6}",
+            r"G_w = \frac{3.6 \, Q_l}{r}, \quad r = 2501 \ \text{kJ/kg}",
+            r"Q_c = Q_s + Q_l, \quad x_s = \frac{Q_s}{Q_c}, \quad q_f = \frac{Q_c}{A_f}",
+        ],
+    },
+    "mechanical/N-2106": {
+        "group": "building-loads",
+        "slug": "n-2106-steady-cooling-load",
+        "featured_case": "N-2106-V1",
+        "guidance": (
+            "Use this for heavy walls and for rooms beside kitchens, stores or corridors without cooling. "
+            "The difference for the room next door is in the explanation of the code or follows from its "
+            "own heat."
+        ),
+        "formulas_latex": [
+            r"t_{zp} = t_{wp} + \frac{\rho_s J_p}{\alpha_w}",
+            r"Q_o = \sum K F (t_{zp} - t_n)",
+            r"Q_i = \sum K F (t_{wp} + \Delta t_{ls} - t_n)",
+            r"Q_c = Q_o + Q_i",
+        ],
+    },
+    "mechanical/N-2109": {
+        "group": "building-loads",
+        "slug": "n-2109-cooling-load-summary",
+        "featured_case": "N-2109-V1",
+        "guidance": (
+            "Use this after the hourly loads of all rooms are known. The air system and the chiller are "
+            "sized by the largest sum at one hour, not by the sum of the peaks, as long as each room has "
+            "its own control."
+        ),
+        "formulas_latex": [
+            r"Q_m = \max_\tau \sum_i Q_j",
+            r"Q_p = \sum_i \max_\tau Q_j",
+            r"x_m = \frac{Q_m}{Q_p}",
+            r"Q_z = Q_m \ \text{(automatic)}, \ Q_p \ \text{(none)}",
+            r"Q_0 = k_s Q_z + Q_f + Q_h + Q_x",
+            r"q_f = \frac{1000 \, Q_0}{A_f}",
+        ],
+    },
+    "mechanical/N-2110": {
+        "group": "building-loads",
+        "slug": "n-2110-fresh-air-load",
+        "featured_case": "N-2110-V1",
+        "guidance": (
+            "Use this to see what fresh air costs in summer and winter, and what heat recovery would "
+            "save. For the whole coil with return air use mechanical/N-5004."
+        ),
+        "formulas_latex": [
+            r"m_a = \frac{\rho_a L_f}{3600}",
+            r"Q_u = m_a (h_o - h_i)",
+            r"Q_s = (1 - \eta_t) \, m_a (1.006 + 1.86 \, W_o)(t_o - t_i)",
+            r"Q_l = (1 - \eta_w) \, m_a (W_o - W_i)(2501 + 1.86 \, t_i)",
+            r"Q_f = Q_s + Q_l",
+            r"G_w = 3600 \, (1 - \eta_w) \, m_a (W_o - W_i)",
+        ],
+    },
+    "mechanical/N-2206": {
+        "group": "building-loads",
+        "slug": "n-2206-infiltration-load",
+        "featured_case": "N-2206-V1",
+        "guidance": (
+            "Use this when the air tightness is known only by air changes, or from a test with a blower "
+            "door. Enter the pressures with their signs: outdoors above indoors is positive."
+        ),
+        "formulas_latex": [
+            r"L_i = n_a V_r",
+            r"\Delta p = \Delta p_w + \Delta p_s + \Delta p_b",
+            r"L_i = L_t \left( \frac{\Delta p}{p_t} \right)^{n_e}, \quad L_i = 0 \ (\Delta p \le 0)",
+            r"m_a = \frac{\rho_o L_i}{3600}",
+            r"Q_s = 1000 \, m_a (1.006 + 1.86 \, W_o)(t_o - t_i)",
+            r"Q_l = 1000 \, m_a (W_o - W_i)(2501 + 1.86 \, t_i)",
+            r"Q_i = Q_s + Q_l, \quad n_r = \frac{L_i}{V_r}",
+        ],
+    },
+    "mechanical/N-2207": {
+        "group": "building-loads",
+        "slug": "n-2207-coil-load-bypass",
+        "featured_case": "N-2207-V1",
+        "guidance": (
+            "Use this for the last step of a load calculation. The effective factor counts the outdoor "
+            "air that slips through the coil as a load of the room. Use it to pick the dew point of the "
+            "coil."
+        ),
+        "formulas_latex": [
+            r"Q_{sf} = \frac{\rho L_f}{3600} (1.006 + 1.86 \, W_o)(t_o - t_i)",
+            r"Q_{lf} = \frac{\rho L_f}{3600} \cdot 2501 \, (W_o - W_i)",
+            r"Q_{se} = Q_{sr} + X Q_{sf}, \quad Q_{le} = Q_{lr} + X Q_{lf}",
+            r"Q_{sc} = Q_{se} + (1 - X) Q_{sf} + Q_{sd}",
+            r"Q_{lc} = Q_{le} + (1 - X) Q_{lf} + Q_{ld}",
+            r"Q_c = Q_{sc} + Q_{lc}, \quad Q_0 = s_f Q_c",
+            r"\begin{gathered} x_r = \frac{Q_{sr}}{Q_{sr} + Q_{lr}}, \quad x_e = \frac{Q_{se}}{Q_{se} + Q_{le}} \\ x_c = \frac{Q_{sc}}{Q_c} \end{gathered}",
+        ],
+    },
+    "mechanical/N-3001": {
+        "group": "ventilation",
+        "slug": "n-3001-general-ventilation",
+        "featured_case": "N-3001-V1",
+        "guidance": (
+            "Use this when heat, moisture or fumes cannot be caught where they arise. Mark vapours of "
+            "solvents and irritant gases as adding up. Capture at the source comes first, since it needs "
+            "much less air."
+        ),
+        "formulas_latex": [
+            r"G_1 = \frac{3600 \, Q}{1.01 (t_p - t_j)}",
+            r"G_2 = \frac{G_w}{W_p - W_j}",
+            r"L_j = \frac{M_j}{c_y - c_i}",
+            r"\begin{gathered} G_3 = \rho \max \left( \sum L_j \ (k_j = 1), \right. \\ \left. \max L_j \ (k_j = 0) \right) \end{gathered}",
+            r"G_n = \max (G_1, \ G_2, \ G_3)",
+            r"L_n = \frac{G_n}{\rho}, \quad n_a = \frac{L_n}{V_r}",
+        ],
+    },
+    "mechanical/N-3003": {
+        "group": "ventilation",
+        "slug": "n-3003-workshop-air-balance",
+        "featured_case": "N-3003-V1",
+        "guidance": (
+            "Use this for halls with strong exhaust in winter, where cold air is drawn in when the supply "
+            "is too small. The heat for the supply air is often larger than that lost by the walls."
+        ),
+        "formulas_latex": [
+            r"G_{zj} = \max (G_p - G_j, \ 0), \quad G_{zp} = \max (G_j - G_p, \ 0)",
+            r"\begin{gathered} Q_h + c \, (G_p t_p + G_{zp} t_n) = Q_f \\ \qquad + c \, (G_j t_j + G_{zj} t_w) + c \, G_x (t_x - t_n) \end{gathered}",
+            r"Q_j = c \, G_j (t_j - t_w)",
+            r"Q_v = c \, (G_j + G_{zj})(t_n - t_w)",
+            r"x_j = \frac{G_j}{G_p}, \quad c = 1.01 \ \text{kJ/(kg}\cdot\text{K)}",
+        ],
+    },
+    "mechanical/N-3004": {
+        "group": "ventilation",
+        "slug": "n-3004-stack-ventilation",
+        "featured_case": "N-3004-V1",
+        "guidance": (
+            "Use this for halls with heat sources, atria and stair towers with openings low and high. "
+            "Enter the heat when the inside temperature is not known. More area at the top moves the "
+            "neutral level up."
+        ),
+        "formulas_latex": [
+            r"\Delta p_s = g H (\rho_w - \rho_n), \quad \rho = \frac{p}{287.05 \, T}",
+            r"m_a = \sqrt{\frac{\Delta p_s}{\frac{1}{2 \rho_1 (C_d A_1)^2} + \frac{1}{2 \rho_2 (C_d A_2)^2}}}",
+            r"p_1 = -\frac{m_a^2}{2 \rho_1 (C_d A_1)^2}, \quad p_2 = p_1 + \Delta p_s",
+            r"h_n = -\frac{p_1 H}{\Delta p_s}",
+            r"Q_a = 1.006 \, m_a (t_n - t_w)",
+            r"L_w = \frac{3600 \, m_a}{\rho_w}, \quad n_a = \frac{L_w}{V_r}",
+        ],
+    },
+    "mechanical/N-3005": {
+        "group": "ventilation",
+        "slug": "n-3005-wind-ventilation",
+        "featured_case": "N-3005-V1",
+        "guidance": (
+            "Use this for a first estimate of cross ventilation through windows on two sides. The smaller "
+            "opening governs. With pressure coefficients from a table, a test or a flow simulation choose "
+            "the second method."
+        ),
+        "formulas_latex": [
+            r"R_a = \sqrt{\frac{2}{1 + (A_s / A_g)^2}}, \quad A_s = \min (A_1, A_2), \ A_g = \max (A_1, A_2)",
+            r"L_w = 3600 \, C R_a A_s V_w, \quad C = 0.55 \ \text{or} \ 0.30",
+            r"\Delta p_w = (C_{p1} - C_{p2}) \frac{\rho V_w^2}{2}",
+            r"L_w = 3600 \, C_d \frac{A_1 A_2}{\sqrt{A_1^2 + A_2^2}} \sqrt{\frac{2 \Delta p_w}{\rho}}",
+            r"v_1 = \frac{L_w}{3600 \, A_1}, \quad n_a = \frac{L_w}{V_r}",
+        ],
+    },
+    "mechanical/N-3006": {
+        "group": "ventilation",
+        "slug": "n-3006-wind-and-stack",
+        "featured_case": "N-3006-V1",
+        "guidance": (
+            "Use this to see whether wind helps or hinders the roof vents of a hall. The wind speed of "
+            "balance shows when fumes are pushed back. Try the coefficients for each direction of the "
+            "wind."
+        ),
+        "formulas_latex": [
+            r"\Delta p_s = g H (\rho_w - \rho_n)",
+            r"\Delta p_w = (C_{p1} - C_{p2}) \frac{\rho_w V_w^2}{2}",
+            r"\Delta p_t = \Delta p_s + \Delta p_w",
+            r"m_a = \pm \sqrt{\frac{|\Delta p_t|}{\frac{1}{2 \rho_1 (C_d A_1)^2} + \frac{1}{2 \rho_2 (C_d A_2)^2}}}",
+            r"V_b = \sqrt{\frac{2 \Delta p_s}{\rho_w (C_{p2} - C_{p1})}}",
+            r"L_w = \frac{3600 \, m_a}{\rho_w}, \quad n_a = \frac{|L_w|}{V_r}",
+        ],
+    },
+    "mechanical/N-3113": {
+        "group": "ventilation",
+        "slug": "n-3113-emergency-ventilation",
+        "featured_case": "N-3113-V1",
+        "guidance": (
+            "Use this for rooms where toxic or explosive gas can escape suddenly. For chillers use "
+            "mechanical/N-3201. Work out the release for the largest credible leak; the 12 air changes "
+            "are only the least."
+        ),
+        "formulas_latex": [
+            r"V_c = A_f \min (H_r, \ 6 \ \text{m}) \ \text{(industrial)}, \quad V_c = A_f H_r \ \text{(civil)}",
+            r"L_{12} = 12 \, V_c",
+            r"L_g = \frac{1000 \, M}{c_y - c_i}",
+            r"L_s = \max (L_{12}, \ L_g)",
+            r"L_x = \max (L_s - L_a, \ 0), \quad n_a = \frac{L_s}{V_c}",
+        ],
+    },
+    "mechanical/N-3201": {
+        "group": "ventilation",
+        "slug": "n-3201-refrigeration-plant-room",
+        "featured_case": "N-3201-V1",
+        "guidance": (
+            "Use this for the machine room of chillers. Enter the charge of the largest single system, "
+            "not of all machines. For other gases use mechanical/N-3113."
+        ),
+        "formulas_latex": [
+            r"L_q = \frac{3600 \, Q}{1.01 \, \rho \, \Delta t}",
+            r"L_d = \max (9 A_f, \ L_q), \quad L_d = n_d V_r \ \text{without} \ Q",
+            r"L_d \ge 3 V_r \ \text{(ammonia, oil)}, \quad L_d \ge 6 V_r \ \text{(gas)}",
+            r"L_g = 247.8 \sqrt{G}, \quad F_o = 0.138 \sqrt{G}",
+            r"L_m = 12 V_r \ \text{(fluorocarbon, gas)}, \quad L_m = 6 V_r \ \text{(oil)}",
+            r"L_m = \max (183 A_f, \ 34\,000 \ \text{m}^3\text{/h}) \ \text{(ammonia)}",
+            r"L_s = \max (L_m, \ L_g), \quad n_s = \frac{L_s}{V_r}",
+            r"L_z = L_d + L_c, \quad V_r = A_f H_r",
+        ],
+    },
+    "mechanical/N-3202": {
+        "group": "ventilation",
+        "slug": "n-3202-equipment-room",
+        "featured_case": "N-3202-V1",
+        "guidance": (
+            "Use this for transformer rooms, pump rooms, heat stations and generator rooms. For "
+            "compressors see mechanical/Q-8207, for a cabinet mechanical/H-9106."
+        ),
+        "formulas_latex": [
+            r"L_q = \frac{3600 \, Q}{1.01 \, \rho \, (t_p - t_j)}",
+            r"L_n = n_a V_r",
+            r"L_p = \max (L_q, \ L_n)",
+            r"L_c = 7 P_e + L_o",
+            r"L_j = L_p + L_c",
+            r"F_o = \frac{L_j}{3600 \, v_o}, \quad n_p = \frac{L_p}{V_r}",
+        ],
+    },
+    "mechanical/N-3203": {
+        "group": "ventilation",
+        "slug": "n-3203-garage-ventilation",
+        "featured_case": "N-3203-V1",
+        "guidance": (
+            "Use this for closed garages. Enter the data of the cars to check the carbon monoxide, since "
+            "the air changes alone do not know how many engines run. For jet fans see mechanical/Q-6206."
+        ),
+        "formulas_latex": [
+            r"V_c = A_f \min (H_r, \ 3 \ \text{m})",
+            r"L_r = n V_c, \quad n = 6, \ 5, \ 4 \ \text{(single)}",
+            r"L_r = q \, n_k, \quad q = 500, \ 400, \ 300 \ \text{(stacked)}",
+            r"G_c = n_k k_u t_r m_g y_g",
+            r"L_g = \frac{G_c}{y_a - y_o}",
+            r"L_p = \max (L_r, \ L_g), \quad L_j = x_s L_p",
+            r"n_a = \frac{L_p}{V_c}, \quad L_k = \frac{L_p}{n_k}",
+        ],
+    },
+    "mechanical/N-3204": {
+        "group": "ventilation",
+        "slug": "n-3204-kitchen-ventilation",
+        "featured_case": "N-3204-V1",
+        "guidance": (
+            "Use this for restaurant and canteen kitchens. A hood close to the stove with few open sides "
+            "needs least air. Check that the air drawn from the dining room stays slow."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} P_h = 2 (l_h + b_h) \ \text{(free)} \\ P_h = l_h + 2 b_h \ \text{(wall)}, \quad P_h = l_h + b_h \ \text{(corner)} \end{gathered}",
+            r"L_e = 1000 \, P_h H",
+            r"L_f = 3600 \, v_f l_h b_h",
+            r"L_1 = \max (L_e, \ L_f)",
+            r"L_q = \frac{3600 \, Q}{1.01 \, \rho \, (t_p - t_j)}",
+            r"L_p = \max (n_h L_1, \ L_q)",
+            r"L_j = x_s L_p, \quad L_z = L_p - L_j, \quad v_o = \frac{L_z}{3600 \, A_o}",
+        ],
+    },
+    "mechanical/N-3302": {
+        "group": "ventilation",
+        "slug": "n-3302-clean-room-air",
+        "featured_case": "N-3302-V1",
+        "guidance": (
+            "Use this to compare the air changes that the sources of particles need with those that the "
+            "code asks for at least. Persons are mostly the largest source. For ISO class 5 and cleaner "
+            "choose unidirectional flow."
+        ),
+        "formulas_latex": [
+            r"G_v = \frac{n_p g_p + g_s A_f}{A_f H_r}",
+            r"N_s = (1 - \eta_h)(1 - \eta_v) [x_o N_o + (1 - x_o) N_a]",
+            r"n_a = \frac{60 \, \psi \, G_v}{N_a - N_s}",
+            r"L_s = n_a A_f H_r \ \text{(mixed)}",
+            r"L_s = 3600 \, v_u A_u, \quad n_a = \frac{L_s}{A_f H_r} \ \text{(unidirectional)}",
+            r"L_f = x_o L_s, \quad t_{100} = \frac{60 \ln 100}{n_a}",
+        ],
+    },
+    "mechanical/N-3401": {
+        "group": "ventilation",
+        "slug": "n-3401-blower-door",
+        "featured_case": "N-3401-V1",
+        "guidance": (
+            "Use this to evaluate a test with a fan in the door. Enter over- and underpressure points in "
+            "one table. The flow at the pressure of a normal winter day gives the air changes for the "
+            "heat load, see mechanical/H-7408."
+        ),
+        "formulas_latex": [
+            r"\ln L = \ln C + n \ln |p| \ \text{(least squares)}",
+            r"L(p) = C |p|^n",
+            r"N_o = \frac{L_o(50 \ \text{Pa})}{V_r}, \quad N_u = \frac{L_u(50 \ \text{Pa})}{V_r}",
+            r"N_{50} = \frac{N_o + N_u}{2}, \quad L_{50} = N_{50} V_r",
+            r"q_{50} = \frac{L_{50}}{A_e}",
+            r"L_x = \frac{L_o(p_x) + L_u(p_x)}{2}, \quad N_x = \frac{L_x}{V_r}",
+            r"A_L = \frac{L_x}{3600} \sqrt{\frac{\rho}{2 p_x}}",
+            r"u_N = \frac{N_{50}}{N_l}",
+        ],
+    },
     "mechanical/N-5001": {
         "group": "air-conditioning-processes",
         "slug": "n-5001-supply-air-state",
@@ -268,6 +917,270 @@ HVAC = {
             r"Q_r = m_s (h_i - h_s), \quad Q_o = m_o (h_o - h_i), \quad Q_h = m_s (h_s - h_c)",
             r"Q_c = Q_r + Q_o + Q_h",
             r"W_{sat}(t_D) = W_m - \frac{(W_m - W_s)(t_m - t_D)}{t_m - t_c}, \quad X = \frac{t_c - t_D}{t_m - t_D}",
+        ],
+    },
+    "mechanical/N-5007": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5007-winter-air-conditioning",
+        "featured_case": "N-5007-V1",
+        "guidance": (
+            "Use this for the heating coil and the humidifier of an air handling unit at the winter "
+            "design point. Steam keeps the temperature nearly the same, water has to be paid for with a "
+            "larger coil. When fog is reported, preheat the fresh air before it is mixed."
+        ),
+        "formulas_latex": [
+            r"t_s = t_i + \frac{Q_s}{m_s (1.006 + 1.86 \, W_i)}",
+            r"W_s = \max \left( W_i + \frac{m_w}{m_s}, \ W_m \right)",
+            r"\begin{gathered} W_m = x_o W_o + (1 - x_o) W_i \\ h_m = x_o h_o + (1 - x_o) h_i \end{gathered}",
+            r"m_h = m_s (W_s - W_m)",
+            r"h_v = 2501 + 1.86 \, t_w \ \text{(steam)}, \quad h_v = 4.186 \, t_w \ \text{(water)}",
+            r"Q_h = m_s (h_s - h_m) - m_h h_v",
+            r"h_a = h_m + \frac{Q_h}{m_s}, \quad t_a = \frac{h_a - 2501 \, W_m}{1.006 + 1.86 \, W_m}",
+            r"Q_o = x_o m_s (h_i - h_o)",
+        ],
+    },
+    "mechanical/N-5108": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5108-indirect-evaporative-cooling",
+        "featured_case": "N-5108-V1",
+        "guidance": (
+            "Use this in dry climates, where evaporating water replaces part or all of the refrigeration. "
+            "Exhaust air from a cooled room often has a lower wet bulb temperature than the outdoor air "
+            "and makes the better second stream. For a direct cooler alone use mechanical/D-1004."
+        ),
+        "formulas_latex": [
+            r"t_2 = t_1 - \varepsilon_i (t_1 - t_{w2})",
+            r"t_{wb} = t_{wb}(t_2, W_1)",
+            r"t_3 = t_2 - \varepsilon_d (t_2 - t_{wb})",
+            r"W_3 = W(t_3, t_{wb})",
+            r"\Delta t = t_1 - t_3",
+            r"Q_i = m_a (1.006 + 1.86 \, W_1)(t_1 - t_2)",
+            r"m_d = m_a (W_3 - W_1)",
+        ],
+    },
+    "mechanical/N-5110": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5110-filters-in-series",
+        "featured_case": "N-5110-V1",
+        "guidance": (
+            "Use this to choose the filters for fresh air in cities with fine dust. Enter the "
+            "efficiencies for the same particles, for example PM2.5. The value for a missing stage is "
+            "what the next filter has to reach."
+        ),
+        "formulas_latex": [
+            r"P = \prod (1 - E_j), \quad E = 1 - P",
+            r"C_c = P \, C_o",
+            r"E_n = 1 - \frac{C_{in}}{C_o}",
+            r"E_x = 1 - \frac{C_{in}}{C_c}",
+            r"D_f = E \, C_o Q_d t_f, \quad D_1 = E_1 C_o Q_d t_f",
+        ],
+    },
+    "mechanical/N-5117": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5117-condensate-trap",
+        "featured_case": "N-5117-V1",
+        "guidance": (
+            "Use this for the drain of every cooling coil. A pan on the suction side without a deep "
+            "enough trap does not drain and floods the unit. Add a reserve, since the seal dries out and "
+            "the filters get dirty."
+        ),
+        "formulas_latex": [
+            r"h_p = \frac{|p_g|}{\rho g}, \quad \rho = 1000 \ \text{kg/m}^3, \ g = 9.80665 \ \text{m/s}^2",
+            r"H_a = h_p + s_r \ (p_g < 0), \quad H_a = s_r \ (p_g \ge 0)",
+            r"H_b = \frac{h_p}{2} + s_r \ (p_g < 0), \quad H_b = h_p + s_r \ (p_g \ge 0)",
+            r"H_t = H_a + H_b",
+        ],
+    },
+    "mechanical/N-5201": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5201-heat-recovery-efficiency",
+        "featured_case": "N-5201-V1",
+        "guidance": (
+            "Use this to check a heat exchanger or wheel on site from three measured states of air. "
+            "Measure in steady operation with nearly equal flows. For the design from given efficiencies "
+            "use mechanical/N-5202."
+        ),
+        "formulas_latex": [
+            r"\eta_t = \frac{t_1 - t_2}{t_1 - t_3}",
+            r"\eta_w = \frac{W_1 - W_2}{W_1 - W_3}",
+            r"\eta_h = \frac{h_1 - h_2}{h_1 - h_3}",
+            r"\Delta h = h_2 - h_1, \quad Q_f = m_f \, \Delta h",
+        ],
+    },
+    "mechanical/N-5202": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5202-exhaust-air-heat-recovery",
+        "featured_case": "N-5202-V1",
+        "guidance": (
+            "Use this to size what is left for the coils behind a heat exchanger, and to see whether the "
+            "exhaust air condenses or freezes. Run it for summer and winter. The efficiency counts on the "
+            "side of the fresh air."
+        ),
+        "formulas_latex": [
+            r"t_2 = t_1 - \eta_t (t_1 - t_3)",
+            r"W_2 = W_1 - \eta_w (W_1 - W_3)",
+            r"Q_f = m_f (h_2 - h_1)",
+            r"\eta_h = \frac{h_1 - h_2}{h_1 - h_3}",
+            r"Q_n = m_f (h_3 - h_2)",
+            r"h_4 = h_3 - \frac{Q_f}{m_e}, \quad W_4 = W_3 - \frac{m_f}{m_e} (W_2 - W_1)",
+            r"t_4 = t(h_4, W_4)",
+        ],
+    },
+    "mechanical/N-5207": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5207-dedicated-outdoor-air",
+        "featured_case": "N-5207-V1",
+        "guidance": (
+            "Use this when radiant ceilings, chilled beams or dry fan coils cool the room and the fresh "
+            "air has to keep it dry. The lower the air flow per person, the drier the air must be. Check "
+            "the ceilings with mechanical/N-7011."
+        ),
+        "formulas_latex": [
+            r"m_f = \frac{V_f}{v_i}",
+            r"W_s = W_i - \frac{m_w}{m_f}",
+            r"W_{sat}(t_{dp}) = W_s",
+            r"\varphi(t_c, W_s) = \varphi_c",
+            r"Q_c = m_f (h_o - h_c)",
+            r"m_k = m_f (W_o - W_s)",
+            r"Q_a = m_f (1.006 + 1.86 \, W_s)(t_i - t_c)",
+        ],
+    },
+    "mechanical/N-5211": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5211-specific-fan-power",
+        "featured_case": "N-5211-V1",
+        "guidance": (
+            "Use this to check an air system against GB 50189 or the limit of another rule. Enter the "
+            "external pressure of the air handling unit as the maker gives it. Lower pressure helps most: "
+            "shorter ducts, larger filters and coils."
+        ),
+        "formulas_latex": [
+            r"W_s = \frac{P_f}{3600 \, \eta_{CD} \eta_F}",
+            r"N_f = W_s V_a, \quad E_f = N_f n_h",
+            r"P_l = 3600 \, \eta_{CD} \eta_F W_l",
+            r"u_W = \frac{W_s}{W_l}",
+        ],
+    },
+    "mechanical/N-7001": {
+        "group": "heating-cooling-terminals",
+        "slug": "n-7001-radiator-area",
+        "featured_case": "N-7001-V1",
+        "guidance": (
+            "Use this for sectional radiators with a known coefficient of heat transfer. The coefficient "
+            "rises with the difference of temperature, so take the one for your water. For radiators with "
+            "a rating in watts go to mechanical/N-7002."
+        ),
+        "formulas_latex": [
+            r"F = \frac{Q \, \beta_1 \beta_2 \beta_3}{K (t_p - t_n)}",
+            r"n_x = \frac{F}{f_1}",
+            r"n = \lfloor n_x \rfloor \ \text{if} \ 1 - \frac{\lfloor n_x \rfloor}{n_x} < x_r, \ \text{otherwise} \ \lceil n_x \rceil",
+            r"u_n = \frac{n}{n_x}",
+        ],
+    },
+    "mechanical/N-7002": {
+        "group": "heating-cooling-terminals",
+        "slug": "n-7002-radiator-output",
+        "featured_case": "N-7002-V1",
+        "guidance": (
+            "Use this when an existing radiator gets cooler water, for example from a heat pump, or to "
+            "turn a rating at 50 K into one at 44.5 K. The exponent comes with the test report of the "
+            "radiator."
+        ),
+        "formulas_latex": [
+            r"\Delta T = \frac{t_f + t_r}{2} - t_n \quad \text{(arithmetic)}",
+            r"\Delta T = \frac{t_f - t_r}{\ln \frac{t_f - t_n}{t_r - t_n}} \quad \text{(logarithmic)}",
+            r"f_Q = \left( \frac{\Delta T}{\Delta T_N} \right)^n",
+            r"Q = f_Q Q_N",
+            r"Q_{Nn} = \frac{Q_n}{f_Q}, \quad u_Q = \frac{Q}{Q_n}",
+        ],
+    },
+    "mechanical/N-7003": {
+        "group": "heating-cooling-terminals",
+        "slug": "n-7003-radiator-water-flow",
+        "featured_case": "N-7003-V1",
+        "guidance": (
+            "Use this to balance a heating system or to see what a throttled valve does to the return "
+            "temperature. A low return needs a large radiator or a small flow."
+        ),
+        "formulas_latex": [
+            r"Q = Q_N \left( \frac{\Delta T}{\Delta T_N} \right)^n",
+            r"Q = \frac{G_w}{3600} \cdot 4187 \, (t_f - t_r)",
+            r"\begin{gathered} \Delta T = \frac{t_f - t_r}{\ln \frac{t_f - t_n}{t_r - t_n}} \\ \text{or} \quad \Delta T = \frac{t_f + t_r}{2} - t_n \end{gathered}",
+            r"Q_{max} = Q_N \left( \frac{t_f - t_n}{\Delta T_N} \right)^n",
+        ],
+    },
+    "mechanical/N-7004": {
+        "group": "heating-cooling-terminals",
+        "slug": "n-7004-radiant-surface-heat",
+        "featured_case": "N-7004-V1",
+        "guidance": (
+            "Use this for the heat of a floor, ceiling or wall with pipes from its surface temperature, "
+            "or the other way round. Cold windows and outer walls lower the mean temperature of the other "
+            "surfaces and raise the radiation."
+        ),
+        "formulas_latex": [
+            r"q = q_f + q_d",
+            r"q_f = 5 \cdot 10^{-8} [(t_{pj} + 273)^4 - (t_{fj} + 273)^4]",
+            r"q_d = 0.134 (t_{pj} - t_n)^{1.25} \quad \text{(heated ceiling)}",
+            r"\begin{gathered} q_d = 2.13 |t_{pj} - t_n|^{0.31} (t_{pj} - t_n) \\ \text{(heated floor, cooled ceiling)} \end{gathered}",
+            r"q_d = 1.78 |t_{pj} - t_n|^{0.32} (t_{pj} - t_n) \quad \text{(wall)}",
+            r"q_d = -0.87 (t_n - t_{pj})^{1.25} \quad \text{(cooled floor)}",
+            r"\alpha_t = \frac{q}{t_{pj} - t_n}",
+        ],
+    },
+    "mechanical/N-7006": {
+        "group": "heating-cooling-terminals",
+        "slug": "n-7006-floor-heating-demand",
+        "featured_case": "N-7006-V1",
+        "guidance": (
+            "Use this first when planning floor heating, room by room. When the floor would be too warm, "
+            "the extra heat tells how large a second heater must be. Go on with mechanical/N-7008 for the "
+            "pipes."
+        ),
+        "formulas_latex": [
+            r"Q_1 = Q - Q_2",
+            r"q_1 = \frac{\beta Q_1}{F_r}",
+            r"t_{pj} = t_n + 9.82 \left( \frac{q_1}{100} \right)^{0.969} \quad \text{(heated floor)}",
+            r"t_{pj} = t_n - 0.171 \, q_1^{0.989} \quad \text{(cooled floor)}",
+            r"t_{pj} = t_n - 0.175 \, q_1^{0.976} \quad \text{(cooled ceiling)}",
+            r"\begin{gathered} t_{lim} = 29 \ ^\circ\text{C (regular stay)}, \ 32 \ ^\circ\text{C (short stay)} \\ t_{lim} = 42 \ ^\circ\text{C (nobody)} \end{gathered}",
+            r"q_m = 100 \left( \frac{t_{lim} - t_n}{9.82} \right)^{1/0.969}",
+            r"Q_x = \max \left( Q_1 - \frac{q_m F_r}{\beta}, \ 0 \right)",
+        ],
+    },
+    "mechanical/N-7008": {
+        "group": "heating-cooling-terminals",
+        "slug": "n-7008-floor-heating-loops",
+        "featured_case": "N-7008-V1",
+        "guidance": (
+            "Use this after the heat per area is known, to order pipe and choose the manifold. Loops of "
+            "nearly the same length are easier to balance. A smaller drop of temperature gives a faster "
+            "flow."
+        ),
+        "formulas_latex": [
+            r"n_l = \left\lceil \frac{F_r}{s_p (l_{max} - l_a)} \right\rceil",
+            r"l_1 = \frac{F_r}{n_l s_p} + l_a",
+            r"L_t = n_l l_1",
+            r"Q_t = F_r (q + q_u)",
+            r"G = \frac{3600 \, Q_t}{4187 \, \Delta t}",
+            r"v = \frac{4 \, G}{3600 \cdot 995 \, \pi d_i^2 n_l}",
+        ],
+    },
+    "mechanical/N-7011": {
+        "group": "heating-cooling-terminals",
+        "slug": "n-7011-radiant-cooling-dew-point",
+        "featured_case": "N-7011-V1",
+        "guidance": (
+            "Use this for chilled ceilings, cooled floors and dry fan coils, at the most humid state that "
+            "the room may reach. Colder water needs drier air, see mechanical/N-5207."
+        ),
+        "formulas_latex": [
+            r"W_{sat}(t_{dp}) = W_i",
+            r"t_{sm} = t_{dp} + \Delta t_m",
+            r"t_{wm} = t_{sm} - \alpha_t R_w (t_i - t_{sm})",
+            r"q_m = \alpha_t (t_i - t_{sm})",
+            r"t_s = \frac{t_{wg} + \alpha_t R_w t_i}{1 + \alpha_t R_w}",
+            r"\Delta t_r = t_s - t_{dp}",
         ],
     },
     "mechanical/N-9001": {

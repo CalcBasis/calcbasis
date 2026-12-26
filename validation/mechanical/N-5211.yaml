@@ -1,0 +1,99 @@
+calculation: mechanical/N-5211
+cases:
+- id: N-5211-V1
+  title: Office air handling unit
+  kind: hand_calculation
+  source: 500/(3600·0.855·0.65) = 0.2499.
+  inputs:
+    pressure: 500 Pa
+    fan_efficiency: 0.65
+    air_flow: 20000 m**3/h
+    hours: 2500 h
+    limit: 0.27 W/(m**3/h)
+  expect:
+    no_warnings: true
+    results:
+      specific_power:
+        value: 0.249912531
+        unit: W/(m**3/h)
+        rel_tol: 1.0e-06
+      power:
+        value: 4.99825061
+        unit: kW
+        rel_tol: 1.0e-06
+      energy:
+        value: 12495.6265
+        unit: kWh
+        rel_tol: 1.0e-06
+      pressure_limit:
+        value: 540.189
+        unit: Pa
+        rel_tol: 1.0e-06
+      use:
+        value: 0.925601965
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5211-V2
+  title: One total efficiency
+  kind: hand_calculation
+  source: 'Form of the measures of 2009: 720/(3600·0.5) = 0.4.'
+  inputs:
+    pressure: 720 Pa
+    fan_efficiency: 0.5
+    drive_efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      specific_power:
+        value: 0.4
+        unit: W/(m**3/h)
+        rel_tol: 1.0e-06
+- id: N-5211-V3
+  title: Above the limit
+  kind: hand_calculation
+  source: 0.4/0.32 = 1.25.
+  inputs:
+    pressure: 720 Pa
+    fan_efficiency: 0.5
+    drive_efficiency: 1
+    limit: 0.32 W/(m**3/h)
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      use:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_limit:
+        value: 576.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-5211-B1
+  title: No losses
+  kind: boundary
+  source: 'The power is the pressure times the flow: 360 Pa at 10 m³/s are 3.6 kW.'
+  inputs:
+    pressure: 360 Pa
+    fan_efficiency: 1
+    drive_efficiency: 1
+    air_flow: 36000 m**3/h
+  expect:
+    results:
+      specific_power:
+        value: 0.1
+        unit: W/(m**3/h)
+        rel_tol: 1.0e-06
+      power:
+        value: 3.6
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-5211-R1
+  title: Hours without air
+  kind: reject
+  source: The energy needs the flow.
+  inputs:
+    pressure: 500 Pa
+    fan_efficiency: 0.6
+    hours: 1000 h
+  expect_error: missing_input

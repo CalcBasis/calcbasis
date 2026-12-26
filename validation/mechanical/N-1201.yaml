@@ -1,0 +1,144 @@
+calculation: mechanical/N-1201
+cases:
+- id: N-1201-V1
+  title: Office
+  kind: hand_calculation
+  source: 20·30 = 600 m³/h against 300 + 100 of exhaust and overpressure; 600/180 = 3.33 per hour.
+  inputs:
+    persons: 20
+    flow_per_person: 30 m**3/h
+    volume: 180 m**3
+    exhaust_flow: 300 m**3/h
+    pressure_flow: 100 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      fresh_air:
+        value: 600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hygiene_flow:
+        value: 600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      makeup_flow:
+        value: 400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      resulting_changes:
+        value: 3.33333333
+        unit: 1/h
+        rel_tol: 1.0e-06
+      resulting_per_person:
+        value: 30.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-1201-V2
+  title: Dwelling
+  kind: hand_calculation
+  source: '100 m² for 3 persons: 33.3 m² each, 0.50 per hour of 270 m³.'
+  inputs:
+    building: dwelling
+    persons: 3
+    floor_area: 100 m**2
+    volume: 270 m**3
+  expect:
+    no_warnings: true
+    results:
+      area_per_person:
+        value: 33.3333333
+        unit: m**2
+        rel_tol: 1.0e-06
+      needed_changes:
+        value: 0.5
+        unit: 1/h
+        rel_tol: 1.0e-06
+      fresh_air:
+        value: 135.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-1201-V3
+  title: Exhaust decides
+  kind: hand_calculation
+  source: Toilets and labs take 900 m³/h, 100 m³/h leak out.
+  inputs:
+    persons: 10
+    flow_per_person: 30 m**3/h
+    exhaust_flow: 900 m**3/h
+    pressure_flow: 100 m**3/h
+  expect:
+    warnings:
+    - not_hygiene
+    results:
+      fresh_air:
+        value: 1000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      resulting_per_person:
+        value: 100.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-1201-V4
+  title: Hospital ward
+  kind: hand_calculation
+  source: 2 air changes of 150 m³.
+  inputs:
+    air_changes: 2 1/h
+    volume: 150 m**3
+  expect:
+    no_warnings: true
+    results:
+      fresh_air:
+        value: 300.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-1201-B1
+  title: Dwelling at a step of the table
+  kind: boundary
+  source: 'Exactly 20 m² per person: 0.60 per hour.'
+  inputs:
+    building: dwelling
+    persons: 4
+    floor_area: 80 m**2
+    volume: 200 m**3
+  expect:
+    results:
+      needed_changes:
+        value: 0.6
+        unit: 1/h
+        rel_tol: 1.0e-06
+      fresh_air:
+        value: 120.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-1201-B2
+  title: Large dwelling
+  kind: boundary
+  source: 'Above 50 m² per person: 0.45 per hour.'
+  inputs:
+    building: dwelling
+    persons: 2
+    floor_area: 101 m**2
+    volume: 280 m**3
+  expect:
+    results:
+      needed_changes:
+        value: 0.45
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-1201-R1
+  title: Dwelling without persons
+  kind: reject
+  source: The table goes by area per person.
+  inputs:
+    building: dwelling
+    floor_area: 80 m**2
+    volume: 200 m**3
+  expect_error: missing_input
+- id: N-1201-R2
+  title: Nothing given
+  kind: reject
+  source: No need is known.
+  inputs:
+    volume: 200 m**3
+  expect_error: missing_input

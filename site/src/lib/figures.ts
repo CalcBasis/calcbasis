@@ -50,6 +50,9 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'summer-day' | 'degree-day-year' | 'room-loads' | 'tall-house-gaps' | 'loads-by-hour'
+  | 'ventilated-room' | 'workshop-balance' | 'stack-hall' | 'cross-ventilation' | 'refrigerant-room' | 'garage-ventilation' | 'kitchen-hood' | 'clean-room' | 'leakage-curve'
+  | 'heat-recovery-unit' | 'evaporative-stages' | 'filter-stages' | 'condensate-trap' | 'sectional-radiator' | 'radiant-room' | 'floor-loop'
   | 'seated-person' | 'globe-thermometer' | 'draught-desk' | 'comfort-band' | 'supply-line' | 'coil-bypass' | 'air-handling-unit' | 'cooling-tower' | 'enthalpy-lines'
   | 'pipes-in-box' | 'thaw-zone' | 'board-above-pipe' | 'loop-against-frost'
   | 'tilted-gap' | 'wall-in-wind' | 'pool-fire' | 'sun-path' | 'frost-layer' | 'borehole-tubes' | 'soil-grains' | 'glazing-panes' | 'powder-vacuum'
@@ -3560,6 +3563,136 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { tg: 't_g', ta: 't_a', tnw: 't_nw', W: 'WBGT' },
     caption: 'The wet thermometer counts most, because sweat has to evaporate.',
   },
+  'mechanical/N-1201': {
+    figure: 'ventilated-room', title: 'Fresh air for a room',
+    labels: { fresh: 'L_f', ex: 'L_e', lout: 'L_z', n: 'n_p', V: 'V_r' },
+    caption: 'The fresh air has to serve the persons and to replace the exhaust air.',
+  },
+  'mechanical/N-1203': {
+    figure: 'ventilated-room', title: 'Carbon dioxide in a room',
+    labels: { fresh: 'L_f', out: 'c_o', C: 'c_t', V: 'V_r', src: 'g_c', n: 'n_p' },
+    caption: 'The level rises until the fresh air carries off as much as the persons breathe out.',
+  },
+  'mechanical/N-1204': {
+    figure: 'ventilated-room', title: 'Sources, filters and air cleaner',
+    labels: { out: 'C_o', C: 'C_t', V: 'V_r', src: 'G', leak: 'a_l', clean: 'Q_c', fresh: 'a_o', eta: 'η_o' },
+    caption: 'Fresh air and leaks bring some of the pollutant in; filters and the air cleaner take it out.',
+  },
+  'mechanical/N-1001': {
+    figure: 'summer-day', title: 'Course of the design day',
+    labels: { t: 't_sh', tm: 't_wp', r: 'Δ t_r', hi: 't_max', lo: 't_min', tx: 'τ_h' },
+    caption: 'The hours are those of table 4.1.11 of the code.',
+  },
+  'mechanical/N-1007': {
+    figure: 'degree-day-year', title: 'Temperature of the days over a year',
+    labels: { th: 't_h', tc: 't_c', tb: 't_b', Dh: 'D_h', Dc: 'D_c', tm: 't_m' },
+    caption: 'Below the balance point the building needs heat; between it and the base line its own gains are enough.',
+  },
+  'mechanical/N-2001': {
+    figure: 'room-loads', title: 'Room in winter',
+    labels: { loss: 'Q_b', tn: 't_n', tw: 't_wn', H: 'H_r', A: 'A_f' },
+    caption: 'Every part that borders on a colder space loses heat.',
+  },
+  'mechanical/N-2003': {
+    figure: 'tall-house-gaps', title: 'Tall building in winter',
+    labels: { v: 'v_0', h: 'h', hz: 'H_b', ts: 't_s', tn: 't_n', tw: 't_wn', L: 'L' },
+    caption: 'At half the height the warm air presses neither in nor out.',
+  },
+  'mechanical/N-2101': {
+    figure: 'room-loads', title: 'Room in summer',
+    labels: { sun: 'Q_s', tr: 'Q_t', roof: 't_wl', tn: 't_n', A: 'A_f' },
+    caption: 'The sun through the window is often the largest part.',
+  },
+  'mechanical/N-2104': {
+    figure: 'room-loads', title: 'Heat that arises in the room',
+    labels: { person: 'Q_p', light: 'Q_z', mach: 'Q_m', wet: 'G_w', A: 'A_f' },
+    caption: 'Persons give off heat and moisture, lamps and most machines only heat.',
+  },
+  'mechanical/N-2106': {
+    figure: 'room-loads', title: 'Heavy outer wall and a room next door',
+    labels: { jp: 'J_p', tr: 'Q_o', nb: 'Q_i', tls: 'Δ t_ls', tn: 't_n', tw: 't_wp' },
+    caption: 'A heavy wall evens out the day, so the mean of the day counts.',
+  },
+  'mechanical/N-2109': {
+    figure: 'loads-by-hour', title: 'Two rooms and their sum',
+    labels: { q: 'Q_j', Qm: 'Q_m', tm: 'τ_m' },
+    caption: 'Blue: room to the east, yellow: room to the west, red: both together.',
+  },
+  'mechanical/N-2110': {
+    figure: 'air-coil', title: 'Fresh air brought to the state of the room',
+    labels: { t1: 't_o', W1: 'W_o', t2: 't_i', W2: 'W_i', qc: 'Q_f', mw: 'G_w' },
+    caption: 'In summer heat and water have to be taken out, in winter both have to be added.',
+  },
+  'mechanical/N-2206': {
+    figure: 'room-loads', title: 'Outdoor air through leaks',
+    labels: { leak: 'L_i', tn: 't_i', tw: 't_o', V: 'V_r' },
+    caption: 'The air that enters has to be brought to the state of the room.',
+  },
+  'mechanical/N-2207': {
+    figure: 'air-handling-unit', title: 'Room, fresh air and coil',
+    labels: { to: 't_o', mo: 'L_f', Qc: 'Q_c', ti: 't_i' },
+    caption: 'The coil has to take the heat of the room and of the fresh air.',
+  },
+  'mechanical/N-3001': {
+    figure: 'workshop-balance', title: 'Heat, moisture and fumes in a workshop',
+    labels: { Gp: 'G_n', tj: 't_j', tn: 't_p', Qf: 'Q', V: 'V_r' },
+    caption: 'The largest need decides on the air flow.',
+  },
+  'mechanical/N-3003': {
+    figure: 'workshop-balance', title: 'Air in and out of a workshop',
+    labels: { Gp: 'G_p', Gj: 'G_j', tj: 't_j', Gz: 'G_zj', tn: 't_n', tw: 't_w', Qh: 'Q_h', Qf: 'Q_f', Gx: 'G_x', tx: 't_x' },
+    caption: 'When the fans blow in less than the hood takes out, cold air enters through gaps.',
+  },
+  'mechanical/N-3004': {
+    figure: 'stack-hall', title: 'Warm hall with openings low and high',
+    labels: { A1: 'A_1', A2: 'A_2', H: 'H', hn: 'h_n', tn: 't_n', tw: 't_w', p1: 'p_1', p2: 'p_2', Q: 'Q', L: 'L_w' },
+    caption: 'Below the neutral level air is drawn in, above it air is pressed out.',
+  },
+  'mechanical/N-3005': {
+    figure: 'cross-ventilation', title: 'Wind through a room',
+    labels: { V: 'V_w', A1: 'A_1', A2: 'A_2', v1: 'v_1', L: 'L_w', c1: 'C_p1', c2: 'C_p2', Vr: 'V_r' },
+    caption: 'With unequal openings the air is faster in the smaller one.',
+  },
+  'mechanical/N-3006': {
+    figure: 'stack-hall', title: 'Wind and warm air together',
+    labels: { A1: 'A_1', A2: 'A_2', H: 'H', tn: 't_n', tw: 't_w', L: 'L_w', Vw: 'V_w', c1: 'C_p1', c2: 'C_p2' },
+    caption: 'Wind on the low openings helps; wind on the high ones acts against the warm air.',
+  },
+  'mechanical/N-3113': {
+    figure: 'refrigerant-room', title: 'Room with a possible leak',
+    labels: { A: 'A_f', H: 'H_r', G: 'M', L: 'L_s', n: 'V_c' },
+    caption: 'The exhaust starts when gas is detected, from inside or outside the room.',
+  },
+  'mechanical/N-3201': {
+    figure: 'refrigerant-room', title: 'Machine room of a chiller',
+    labels: { A: 'A_f', H: 'H_r', G: 'G', Q: 'Q', L: 'L_s', Lj: 'L_z', F: 'F_o' },
+    caption: 'The same room needs a small flow every day and a large one after a leak.',
+  },
+  'mechanical/N-3202': {
+    figure: 'refrigerant-room', title: 'Room with equipment that gives off heat',
+    labels: { Q: 'Q', L: 'L_p', Lj: 'L_j', tj: 't_j', tp: 't_p', F: 'F_o', n: 'V_r' },
+    caption: 'Cool air enters low, warm air leaves high.',
+  },
+  'mechanical/N-3203': {
+    figure: 'garage-ventilation', title: 'Closed garage',
+    labels: { Lp: 'L_p', Lj: 'L_j', H: 'H_r', A: 'A_f', n: 'n_k', m: 'm_g', y: 'y_a' },
+    caption: 'Supply air is a little less than the exhaust, so that no gas gets into the building.',
+  },
+  'mechanical/N-3204': {
+    figure: 'kitchen-hood', title: 'Hood over a stove at a wall',
+    labels: { L1: 'L_1', l: 'l_h', H: 'H', vf: 'v_f', Lj: 'L_j', Lz: 'L_z', vo: 'v_o', Q: 'Q', tp: 't_p' },
+    caption: 'The lower the hood hangs, the less air it needs.',
+  },
+  'mechanical/N-3302': {
+    figure: 'clean-room', title: 'Clean room with mixed flow',
+    labels: { Ls: 'L_s', Lf: 'L_f', eta: 'η_h', etav: 'η_v', Na: 'N_a', Ns: 'N_s', H: 'H_r', A: 'A_f', No: 'N_o' },
+    caption: 'Most of the air goes round through the filters again.',
+  },
+  'mechanical/N-3401': {
+    figure: 'leakage-curve', title: 'Points of the test and their curves',
+    labels: { p: 'p_j', L: 'L_j', L50: 'L_50', px: 'p_x', Lx: 'L_x' },
+    caption: 'Red: overpressure, blue: underpressure. The mean of both counts.',
+  },
   'mechanical/N-5001': {
     figure: 'supply-line', title: 'From supply air to room air',
     labels: { ti: 't_i', ts: 't_s', tadp: 't_ADP', Wi: 'W_i', Ws: 'W_s', eps: 'ε_h', phi: 'φ_i' },
@@ -3574,6 +3707,76 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'air-handling-unit', title: 'Air handling unit in summer',
     labels: { to: 't_o', mo: 'm_o', xo: 'x_o', tm: 't_m', Qc: 'Q_c', tc: 't_cg', Qh: 'Q_h', ts: 't_s', ms: 'm_s', ti: 't_i' },
     caption: 'Reheat adds its heat to the coil load a second time.',
+  },
+  'mechanical/N-5007': {
+    figure: 'air-handling-unit', title: 'Air handling unit in winter',
+    labels: { to: 't_o', xo: 'x_o', tm: 't_m', Qh: 'Q_h', ts: 't_s', ms: 'm_s', ti: 't_i' },
+    caption: 'The cooling coil rests; the heating coil and the humidifier work.',
+  },
+  'mechanical/N-5108': {
+    figure: 'evaporative-stages', title: 'Indirect and direct stage',
+    labels: { t1: 't_1', W1: 'W_1', tw2: 't_w2', ei: 'ε_i', t2: 't_2', ed: 'ε_d', t3: 't_3', W3: 'W_3', md: 'm_d' },
+    caption: 'Water evaporates in the second air, on the other side of the wall.',
+  },
+  'mechanical/N-5110': {
+    figure: 'filter-stages', title: 'Two filters in the duct',
+    labels: { Co: 'C_o', Cc: 'C_c', P: 'P', Q: 'Q_d', D: 'D_1' },
+    caption: 'Behind the last filter only the product of all penetrations is left.',
+  },
+  'mechanical/N-5117': {
+    figure: 'condensate-trap', title: 'Trap on the suction side',
+    labels: { p: 'p_g', Ha: 'H_a', Hb: 'H_b', hp: 'h_p' },
+    caption: 'The sketch shows running operation: the water stands higher in the leg towards the unit.',
+  },
+  'mechanical/N-5201': {
+    figure: 'heat-recovery-unit', title: 'Three measured states',
+    labels: { t1: 't_1', W1: 'W_1', t2: 't_2', W2: 'W_2', t3: 't_3', W3: 'W_3', mf: 'm_f', Q: 'Q_f' },
+    caption: 'The efficiency compares the change of the fresh air with the largest possible one.',
+  },
+  'mechanical/N-5202': {
+    figure: 'heat-recovery-unit', title: 'Fresh air and exhaust air',
+    labels: { t1: 't_1', W1: 'W_1', t2: 't_2', W2: 'W_2', t3: 't_3', W3: 'W_3', t4: 't_4', W4: 'W_4', mf: 'm_f', me: 'm_e', Q: 'Q_f' },
+    caption: 'In summer the heat flows the other way, from the fresh air to the exhaust air.',
+  },
+  'mechanical/N-5207': {
+    figure: 'coil-bypass', title: 'Drying the fresh air',
+    labels: { t1: 't_o', W1: 'φ_o', t2: 't_c', W2: 'W_s', tD: 't_dp', dh: 'm_k' },
+    caption: 'The coil has to cool the air to the dew point that the room needs.',
+  },
+  'mechanical/N-7001': {
+    figure: 'sectional-radiator', title: 'Radiator with sections',
+    labels: { tp: 't_p', tn: 't_n', Q: 'Q', n: 'n', f1: 'f_1' },
+    caption: 'The last section is left out when less than the allowed share is missing.',
+  },
+  'mechanical/N-7002': {
+    figure: 'sectional-radiator', title: 'Radiator at other temperatures',
+    labels: { tf: 't_f', tr: 't_r', tn: 't_n', Q: 'Q' },
+    caption: 'Half the excess temperature gives only about 40 % of the heat.',
+  },
+  'mechanical/N-7003': {
+    figure: 'sectional-radiator', title: 'Water through a radiator',
+    labels: { tf: 't_f', tr: 't_r', tn: 't_n', Q: 'Q', G: 'G_w' },
+    caption: 'Less water leaves colder, so the heat falls more slowly than the flow.',
+  },
+  'mechanical/N-7004': {
+    figure: 'radiant-room', title: 'Radiation and convection',
+    labels: { tpj: 't_pj', tn: 't_n', tfj: 't_fj', qr: 'q_f', qc: 'q_d' },
+    caption: 'A warm floor stirs the air; a warm ceiling hardly does.',
+  },
+  'mechanical/N-7006': {
+    figure: 'radiant-room', title: 'Heat from the floor',
+    labels: { tpj: 't_pj', tn: 't_n', q: 'q_1', Fr: 'F_r' },
+    caption: 'The same heat from a smaller area needs a warmer floor.',
+  },
+  'mechanical/N-7008': {
+    figure: 'floor-loop', title: 'Loop in the floor',
+    labels: { sp: 's_p', la: 'l_a', l1: 'l_1', Fr: 'F_r', G: 'G', dt: 'Δ t', n: 'n_l' },
+    caption: 'Every loop starts and ends at the manifold.',
+  },
+  'mechanical/N-7011': {
+    figure: 'radiant-room', title: 'Cold water in floor or ceiling',
+    labels: { tpj: 't_s', tn: 't_i', tdp: 't_dp', tw: 't_wg', R: 'R_w' },
+    caption: 'The surface must stay warmer than the dew point of the air.',
   },
   'mechanical/N-9001': {
     figure: 'cooling-tower', title: 'Water and air in the tower',

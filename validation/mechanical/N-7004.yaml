@@ -1,0 +1,137 @@
+calculation: mechanical/N-7004
+cases:
+- id: N-7004-V1
+  title: Heated floor
+  kind: hand_calculation
+  source: Radiation 5e-8·(301⁴ − 293⁴), convection 2.13·8^1.31.
+  inputs:
+    surface: floor_heating
+    surface_temperature: 28 degC
+    room_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      radiation:
+        value: 41.92452
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      convection:
+        value: 32.465903
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      flux:
+        value: 74.390423
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-7004-V2
+  title: Cooled ceiling, warm walls
+  kind: hand_calculation
+  source: Both parts are negative.
+  inputs:
+    surface: ceiling_cooling
+    surface_temperature: 18 degC
+    room_temperature: 26 degC
+    other_surfaces: 27 degC
+  expect:
+    no_warnings: true
+    results:
+      radiation:
+        value: -46.4564119
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      convection:
+        value: -32.465903
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-7004-V3
+  title: Wall for 100 W/m²
+  kind: cross_check
+  source: Root search.
+  inputs:
+    surface: wall
+    heat_flux: 100 W/m**2
+    room_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      mean_surface_temperature:
+        value: 30.9336067
+        unit: degC
+        rel_tol: 1.0e-06
+      flux:
+        value: 100.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-7004-V4
+  title: Heated ceiling and cooled floor
+  kind: hand_calculation
+  source: Convection 0.134·10^1.25 = 2.38 W/m².
+  inputs:
+    surface: ceiling_heating
+    surface_temperature: 30 degC
+    room_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      convection:
+        value: 2.38289441
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-7004-V5
+  title: Cooled floor
+  kind: hand_calculation
+  source: Convection −0.87·6^1.25.
+  inputs:
+    surface: floor_cooling
+    surface_temperature: 20 degC
+    room_temperature: 26 degC
+  expect:
+    no_warnings: true
+    results:
+      convection:
+        value: -8.16974151
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      radiation:
+        value: -31.1244
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-7004-V6
+  title: Against the fit of the standard
+  kind: published
+  source: 'Equation 3.4.6 of JGJ 142 for a heated floor at 60 W/m²: 20 + 9.82·0.6^0.969 = 25.99 °C. The full equations give
+    26.64 °C when all other surfaces have the temperature of the air.'
+  inputs:
+    surface: floor_heating
+    heat_flux: 60 W/m**2
+    room_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      mean_surface_temperature:
+        value: 25.986046
+        unit: degC
+        rel_tol: 0.03
+- id: N-7004-B1
+  title: Surface as warm as the air
+  kind: boundary
+  source: No heat.
+  inputs:
+    surface: floor_heating
+    surface_temperature: 20 degC
+    room_temperature: 20 degC
+  expect:
+    results:
+      flux:
+        value: 0.0
+        unit: W/m**2
+        abs_tol: 1.0e-09
+- id: N-7004-R1
+  title: Cold heated floor
+  kind: reject
+  source: The temperatures do not fit.
+  inputs:
+    surface: floor_heating
+    surface_temperature: 15 degC
+    room_temperature: 20 degC
+  expect_error: out_of_scope

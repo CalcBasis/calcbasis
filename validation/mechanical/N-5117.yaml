@@ -1,0 +1,88 @@
+calculation: mechanical/N-5117
+cases:
+- id: N-5117-V1
+  title: Pan before the fan
+  kind: hand_calculation
+  source: 500 Pa are 51.0 mm of water; half of it for the seal.
+  inputs:
+    pressure: -500 Pa
+    reserve: 25 mm
+  expect:
+    no_warnings: true
+    results:
+      pressure_head:
+        value: 50.9858106
+        unit: mm
+        rel_tol: 1.0e-06
+      outlet_drop:
+        value: 75.9858106
+        unit: mm
+        rel_tol: 1.0e-06
+      seal_depth:
+        value: 50.4929053
+        unit: mm
+        rel_tol: 1.0e-06
+      total_height:
+        value: 126.478716
+        unit: mm
+        rel_tol: 1.0e-06
+- id: N-5117-V2
+  title: Pan behind the fan
+  kind: hand_calculation
+  source: The whole head for the seal.
+  inputs:
+    pressure: 400 Pa
+    reserve: 25 mm
+  expect:
+    no_warnings: true
+    results:
+      outlet_drop:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      seal_depth:
+        value: 65.7886485
+        unit: mm
+        rel_tol: 1.0e-06
+- id: N-5117-V3
+  title: One kilopascal
+  kind: hand_calculation
+  source: 101.97 mm.
+  inputs:
+    pressure: -1000 Pa
+  expect:
+    warnings:
+    - no_reserve
+    results:
+      outlet_drop:
+        value: 101.9716
+        unit: mm
+        rel_tol: 1.0e-06
+      seal_depth:
+        value: 50.9858
+        unit: mm
+        rel_tol: 1.0e-06
+- id: N-5117-B1
+  title: No pressure
+  kind: boundary
+  source: Only the reserve is left.
+  inputs:
+    pressure: 0 Pa
+    reserve: 30 mm
+  expect:
+    results:
+      pressure_head:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      total_height:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: N-5117-R1
+  title: Not an air handling unit
+  kind: reject
+  source: The pressure is out of range.
+  inputs:
+    pressure: -20 kPa
+  expect_error: out_of_scope

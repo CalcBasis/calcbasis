@@ -17,6 +17,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 ## 2026-12-26
 
 - **Engine** · A feed can be given per revolution or per tooth (mm/rev, mm/r, in/rev, mm/tooth) and means the length itself, and convert_units does the same: 1 mm/turn is 1 mm. ipr, ipt, ipm and sfm are understood. A length per turn was refused before, except mm/turn, which came out too small by the factor 2π in any length given that way. Reason: The unit library counts a turn as 2π. ([#631](https://github.com/CalcBasis/calcbasis/pull/631))
+- `mechanical/N-1001` 1.0.0 · added · First release.
+- `mechanical/N-1007` 1.0.0 · added · First release.
 - `mechanical/N-1101` 1.0.0 · added · First release.
 - `mechanical/N-1102` 1.0.0 · added · First release.
 - `mechanical/N-1104` 1.0.0 · added · First release.
@@ -25,9 +27,48 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/N-1109` 1.0.0 · added · First release.
 - `mechanical/N-1110` 1.0.0 · added · First release.
 - `mechanical/N-1111` 1.0.0 · added · First release.
+- `mechanical/N-1201` 1.0.0 · added · First release.
+- `mechanical/N-1203` 1.0.0 · added · First release.
+- `mechanical/N-1204` 1.0.0 · added · First release.
+- `mechanical/N-2001` 1.0.0 · added · First release.
+- `mechanical/N-2003` 1.0.0 · added · First release.
+- `mechanical/N-2101` 1.0.0 · added · First release.
+- `mechanical/N-2104` 1.0.0 · added · First release.
+- `mechanical/N-2106` 1.0.0 · added · First release.
+- `mechanical/N-2109` 1.0.0 · added · First release.
+- `mechanical/N-2110` 1.0.0 · added · First release.
+- `mechanical/N-2206` 1.0.0 · added · First release.
+- `mechanical/N-2207` 1.0.0 · added · First release.
+- `mechanical/N-3001` 1.0.0 · added · First release.
+- `mechanical/N-3003` 1.0.0 · added · First release.
+- `mechanical/N-3004` 1.0.0 · added · First release.
+- `mechanical/N-3005` 1.0.0 · added · First release.
+- `mechanical/N-3006` 1.0.0 · added · First release.
+- `mechanical/N-3113` 1.0.0 · added · First release.
+- `mechanical/N-3201` 1.0.0 · added · First release.
+- `mechanical/N-3202` 1.0.0 · added · First release.
+- `mechanical/N-3203` 1.0.0 · added · First release.
+- `mechanical/N-3204` 1.0.0 · added · First release.
+- `mechanical/N-3302` 1.0.0 · added · First release.
+- `mechanical/N-3401` 1.0.0 · added · First release.
 - `mechanical/N-5001` 1.0.0 · added · First release.
 - `mechanical/N-5003` 1.0.0 · added · First release.
 - `mechanical/N-5004` 1.0.0 · added · First release.
+- `mechanical/N-5007` 1.0.0 · added · First release.
+- `mechanical/N-5108` 1.0.0 · added · First release.
+- `mechanical/N-5110` 1.0.0 · added · First release.
+- `mechanical/N-5117` 1.0.0 · added · First release.
+- `mechanical/N-5201` 1.0.0 · added · First release.
+- `mechanical/N-5202` 1.0.0 · added · First release.
+- `mechanical/N-5207` 1.0.0 · added · First release.
+- `mechanical/N-5211` 1.0.0 · added · First release.
+- `mechanical/N-7001` 1.0.0 · added · First release.
+- `mechanical/N-7002` 1.0.0 · added · First release.
+- `mechanical/N-7003` 1.0.0 · added · First release.
+- `mechanical/N-7004` 1.0.0 · added · First release.
+- `mechanical/N-7006` 1.0.0 · added · First release.
+- `mechanical/N-7008` 1.0.0 · added · First release.
+- `mechanical/N-7011` 1.0.0 · added · First release.
 - `mechanical/N-9001` 1.0.0 · added · First release.
 - `mechanical/N-9002` 1.0.0 · added · First release.
 - `mechanical/N-9003` 1.0.0 · added · First release.

@@ -1,0 +1,192 @@
+calculation: mechanical/N-2110
+cases:
+- id: N-2110-V1
+  title: Office in Beijing in summer
+  kind: cross_check
+  source: Humidities, volume and enthalpies from PsychroLib.
+  inputs:
+    flow: 3000 m**3/h
+    room_temperature: 25 degC
+    room_relative_humidity: 0.55
+    outdoor_temperature: 33.5 degC
+    outdoor_wet_bulb: 26.4 degC
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 0.931063613
+        unit: kg/s
+        rel_tol: 1.0e-06
+      sensible:
+        value: 8.23900938
+        unit: kW
+        rel_tol: 1.0e-06
+      latent:
+        value: 18.8902868
+        unit: kW
+        rel_tol: 1.0e-06
+      total:
+        value: 27.1292962
+        unit: kW
+        rel_tol: 1.0e-06
+      without_recovery:
+        value: 27.1292962
+        unit: kW
+        rel_tol: 1.0e-06
+      moisture:
+        value: 26.6948116
+        unit: kg/h
+        rel_tol: 1.0e-06
+      outdoor_enthalpy:
+        value: 82.0211774
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      room_enthalpy:
+        value: 52.8832153
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+- id: N-2110-V2
+  title: With heat recovery and a flow at standard state
+  kind: cross_check
+  source: 1.2 kg/m³; 65 % of the heat and 55 % of the moisture recovered.
+  inputs:
+    flow: 3000 m**3/h
+    room_temperature: 25 degC
+    room_relative_humidity: 0.55
+    outdoor_temperature: 33.5 degC
+    outdoor_wet_bulb: 26.4 degC
+    density: 1.2 kg/m**3
+    sensible_recovery: 0.65
+    moisture_recovery: 0.55
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 1.0
+        unit: kg/s
+        rel_tol: 1.0e-06
+      sensible:
+        value: 3.09716033
+        unit: kW
+        rel_tol: 1.0e-06
+      latent:
+        value: 9.13001965
+        unit: kW
+        rel_tol: 1.0e-06
+      total:
+        value: 12.22718
+        unit: kW
+        rel_tol: 1.0e-06
+      without_recovery:
+        value: 29.1379621
+        unit: kW
+        rel_tol: 1.0e-06
+      moisture:
+        value: 12.9020886
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-2110-V3
+  title: Winter
+  kind: cross_check
+  source: Both parts are heating and humidifying loads.
+  inputs:
+    flow: 3000 m**3/h
+    room_temperature: 20 degC
+    room_relative_humidity: 0.4
+    outdoor_temperature: -10 degC
+    outdoor_relative_humidity: 0.45
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 1.11656745
+        unit: kg/s
+        rel_tol: 1.0e-06
+      sensible:
+        value: -33.7427852
+        unit: kW
+        rel_tol: 1.0e-06
+      latent:
+        value: -14.3889611
+        unit: kW
+        rel_tol: 1.0e-06
+      total:
+        value: -48.1317463
+        unit: kW
+        rel_tol: 1.0e-06
+      without_recovery:
+        value: -48.1317463
+        unit: kW
+        rel_tol: 1.0e-06
+      moisture:
+        value: -20.4082657
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-2110-B1
+  title: Outdoors as indoors
+  kind: boundary
+  source: No load.
+  inputs:
+    flow: 1000 m**3/h
+    room_temperature: 25 degC
+    room_humidity_ratio: 0.01
+    outdoor_temperature: 25 degC
+    outdoor_humidity_ratio: 0.01
+  expect:
+    results:
+      total:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      moisture:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+- id: N-2110-P1
+  title: Hot and dry
+  kind: cross_check
+  source: Heat has to go, water has to be added.
+  inputs:
+    flow: 1000 m**3/h
+    room_temperature: 25 degC
+    room_humidity_ratio: 0.01
+    outdoor_temperature: 38 degC
+    outdoor_humidity_ratio: 0.006
+  expect:
+    warnings:
+    - opposite_signs
+    results:
+      mass_flow:
+        value: 0.312125489
+        unit: kg/s
+        rel_tol: 1.0e-06
+      sensible:
+        value: 4.12726031
+        unit: kW
+        rel_tol: 1.0e-06
+      latent:
+        value: -3.18055874
+        unit: kW
+        rel_tol: 1.0e-06
+      total:
+        value: 0.946701579
+        unit: kW
+        rel_tol: 1.0e-06
+      without_recovery:
+        value: 0.946701579
+        unit: kW
+        rel_tol: 1.0e-06
+      moisture:
+        value: -4.49460705
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-2110-R1
+  title: No humidity
+  kind: reject
+  source: The state of the outdoor air is open.
+  inputs:
+    flow: 3000 m**3/h
+    room_temperature: 25 degC
+    room_relative_humidity: 0.55
+    outdoor_temperature: 33.5 degC
+  expect_error: missing_input

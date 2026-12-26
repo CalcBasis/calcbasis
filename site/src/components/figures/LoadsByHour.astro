@@ -1,0 +1,13 @@
+---
+/** Cooling loads of two rooms over the day and their sum. Slots: q (loads), Qm (largest sum), Qp (sum of the peaks), tm (hour of the largest sum). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The rooms have their peaks at different hours, so the largest sum is smaller than the sum of the peaks.">
+  <Defs />
+
+  <path d="M64 24 V240 H444" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M80 162 L108 123 L136 100 L164 111 L192 146 L220 183 L248 207 L276 217 L304 220 L332 221 L360 221 L388 221 L416 221" stroke="#2f6f8f" stroke-width="2" fill="none" /><path d="M80 221 L108 221 L136 221 L164 220 L192 217 L220 206 L248 182 L276 143 L304 103 L332 86 L360 103 L388 143 L416 182" stroke="#c98a1b" stroke-width="2" fill="none" /><path d="M80 143 L108 104 L136 81 L164 91 L192 123 L220 149 L248 149 L276 120 L304 84 L332 67 L360 84 L388 124 L416 163" stroke="#b93a0a" stroke-width="3" fill="none" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="64" y1="67" x2="332" y2="67" stroke-dasharray="4 4" /><line x1="332" y1="67" x2="332" y2="240" stroke-dasharray="4 4" /><line x1="64" y1="29" x2="64" y2="29"  /></g><g class="sm" font-size="12" fill="#14232b"><text x="80" y="256" text-anchor="middle">8</text><text x="192" y="256" text-anchor="middle">12</text><text x="304" y="256" text-anchor="middle">16</text><text x="416" y="256" text-anchor="middle">20</text></g>
+  <g class="sym"><Sym s={l.q} x={136} y={136} anchor="middle" /><Sym s={l.Qm} x={56} y={71.07001320668994} anchor="end" /><Sym s={l.tm} x={332} y={274} anchor="middle" /></g>
+</svg>

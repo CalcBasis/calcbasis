@@ -706,21 +706,32 @@ length of a field of boreholes for a ground source heat pump; the solar absorpta
 </details>
 
 <details>
-<summary><b>💨 Heating, ventilation and air conditioning</b> · 18 open, more being added</summary>
+<summary><b>💨 Heating, ventilation and air conditioning</b> · 59 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Thermal comfort and heat stress](https://calcbasis.com/calculations/mechanical/thermal-comfort/) | 8 |
-| [Air conditioning processes](https://calcbasis.com/calculations/mechanical/air-conditioning-processes/) | 3 |
+| [Heating and cooling loads of buildings](https://calcbasis.com/calculations/mechanical/building-loads/) | 11 |
+| [Ventilation and indoor air](https://calcbasis.com/calculations/mechanical/ventilation/) | 15 |
+| [Air conditioning processes](https://calcbasis.com/calculations/mechanical/air-conditioning-processes/) | 11 |
+| [Radiators and radiant surfaces](https://calcbasis.com/calculations/mechanical/heating-cooling-terminals/) | 7 |
 | [Cooling towers](https://calcbasis.com/calculations/mechanical/cooling-towers/) | 7 |
 
 Comfort: PMV and PPD, draughts, floors, layers of air and radiant asymmetry after ISO 7730, mean radiant and operative
-temperature, adaptive comfort of buildings without cooling, wet bulb globe temperature, heat index. Air conditioning:
-supply air for the loads of a room, dew point and bypass factor of cooling coils, systems with return air, fresh air
-and reheat. Cooling towers: range and approach, Merkel number, least air flow, fill height, cold water at other weather,
-load or fan speed, evaporation, cycles of concentration, blowdown and make-up water.
+temperature, adaptive comfort of buildings without cooling, wet bulb globe temperature, heat index. Loads after
+GB 50736: hours of the summer design day, degree days, heating load of a room, cold air through gaps, cooling load of
+walls, windows, people, lights and machines, sum of the rooms hour by hour, fresh air, leaking air and coil load with
+bypass. Ventilation: fresh
+air, carbon dioxide and pollutants in rooms, general ventilation, air and heat balance of workshops, warm air rising,
+wind and both together, emergency air change, refrigeration plant rooms, equipment rooms, garages, kitchens, clean rooms
+and air leakage tests. Air conditioning: supply air for the loads of a room, dew point and bypass factor of cooling
+coils, systems with return air, fresh air and reheat, winter heating and humidifying, evaporative cooling, filters in
+series, condensate traps, heat recovery from exhaust air, dedicated outdoor air and specific fan power. Radiators and
+radiant surfaces: heat output, size and flow of radiators, surface temperature, heat, pipe loops and dew point of floor
+heating and radiant cooling. Cooling towers: range and approach, Merkel number, least air flow, fill height, cold water
+at other weather, load or fan speed, evaporation, cycles of concentration, blowdown and make-up water.
 
 </details>
 

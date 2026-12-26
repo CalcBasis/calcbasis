@@ -1,0 +1,184 @@
+calculation: mechanical/N-2109
+cases:
+- id: N-2109-V1
+  title: Rooms to the east, west and north
+  kind: hand_calculation
+  source: Sums 19, 23 and 23 kW; peaks 10 + 12 + 7.
+  inputs:
+    loads: &id001
+    - zone: 1
+      hour: 9
+      load: 10 kW
+    - zone: 1
+      hour: 12
+      load: 8 kW
+    - zone: 1
+      hour: 16
+      load: 5 kW
+    - zone: 2
+      hour: 9
+      load: 4 kW
+    - zone: 2
+      hour: 12
+      load: 8 kW
+    - zone: 2
+      hour: 16
+      load: 12 kW
+    - zone: 3
+      hour: 9
+      load: 5 kW
+    - zone: 3
+      hour: 12
+      load: 7 kW
+    - zone: 3
+      hour: 16
+      load: 6 kW
+    fresh_air_load: 9 kW
+    extra: 2 kW
+    floor_area: 300 m**2
+  expect:
+    no_warnings: true
+    results:
+      coincident_peak:
+        value: 23.0
+        unit: kW
+        rel_tol: 1.0e-06
+      peak_hour:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sum_of_peaks:
+        value: 29.0
+        unit: kW
+        rel_tol: 1.0e-06
+      coincidence:
+        value: 0.793103448
+        unit: '1'
+        rel_tol: 1.0e-06
+      system_load:
+        value: 34.0
+        unit: kW
+        rel_tol: 1.0e-06
+      zones:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: 113.333333
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2109-V2
+  title: No control in the rooms
+  kind: hand_calculation
+  source: The sum of the peaks counts.
+  inputs:
+    loads: *id001
+    fresh_air_load: 9 kW
+    extra: 2 kW
+    floor_area: 300 m**2
+    control: none
+    reheat: 3 kW
+  expect:
+    no_warnings: true
+    results:
+      zone_load:
+        value: 29.0
+        unit: kW
+        rel_tol: 1.0e-06
+      system_load:
+        value: 43.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-2109-V3
+  title: Items of one zone
+  kind: hand_calculation
+  source: Walls 2, sun 3 and persons 1 kW in the same hour.
+  inputs:
+    loads:
+    - zone: 1
+      hour: 15
+      load: 2 kW
+    - zone: 1
+      hour: 15
+      load: 3 kW
+    - zone: 1
+      hour: 15
+      load: 1 kW
+    - zone: 1
+      hour: 17
+      load: 5 kW
+    use_factor: 0.9
+  expect:
+    no_warnings: true
+    results:
+      coincident_peak:
+        value: 6.0
+        unit: kW
+        rel_tol: 1.0e-06
+      peak_hour:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      system_load:
+        value: 5.4
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-2109-B1
+  title: One zone
+  kind: boundary
+  source: Both peaks are the same.
+  inputs:
+    loads:
+    - zone: 1
+      hour: 14
+      load: 7 kW
+  expect:
+    results:
+      coincidence:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      system_load:
+        value: 7.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-2109-P1
+  title: Hours missing
+  kind: hand_calculation
+  source: Zone 2 has only 16 o'clock.
+  inputs:
+    loads:
+    - zone: 1
+      hour: 15
+      load: 6 kW
+    - zone: 1
+      hour: 16
+      load: 5 kW
+    - zone: 2
+      hour: 16
+      load: 4 kW
+  expect:
+    warnings:
+    - hours_missing
+    results:
+      coincident_peak:
+        value: 9.0
+        unit: kW
+        rel_tol: 1.0e-06
+      sum_of_peaks:
+        value: 10.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-2109-R1
+  title: Only heat losses
+  kind: reject
+  source: No cooling load.
+  inputs:
+    loads:
+    - zone: 1
+      hour: 3
+      load: -2 kW
+    - zone: 1
+      hour: 4
+      load: -3 kW
+  expect_error: out_of_scope
