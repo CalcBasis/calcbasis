@@ -1,0 +1,308 @@
+calculation: mechanical/J-4405
+cases:
+- id: J-4405-V1
+  title: Column of 490 mm with four angles 75x6, central load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 7.2.1 and 7.2.2
+  inputs:
+    force: 700 kN
+    width: 490 mm
+    depth: 490 mm
+    masonry_modulus: 2400 MPa
+    condition: sound
+    steel_area: 3520 mm**2
+    chord_distance: 455 mm
+    loading: static
+    stability_factor: 0.9
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.630714014
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_force:
+        value: 291.887667
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      steel_force:
+        value: 408.112333
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      steel_stress:
+        value: 115.941004
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowed_stress:
+        value: 183.825
+        unit: MPa
+        rel_tol: 1.0e-06
+      masonry_eccentricity:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-4405-moment
+  title: Force and moment, column with repaired decay
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 7.2.1 and 7.2.2
+  inputs:
+    force: 500 kN
+    moment: 30 kN*m
+    width: 490 mm
+    depth: 620 mm
+    masonry_modulus: 2000 MPa
+    condition: repaired
+    steel_area: 3520 mm**2
+    chord_distance: 585 mm
+    loading: indirect
+    stability_factor: 0.85
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.718235386
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_force:
+        value: 176.303055
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 3.05289103
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_force:
+        value: 323.696945
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 26.947109
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 118.131765
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowed_stress:
+        value: 164.475
+        unit: MPa
+        rel_tol: 1.0e-06
+      masonry_eccentricity:
+        value: 17.316155
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4405-direct
+  title: Dynamic loads on a nearly sound column
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 7.2.1 and 7.2.2
+  inputs:
+    force: 400 kN
+    moment: 20 kN*m
+    width: 490 mm
+    depth: 490 mm
+    masonry_modulus: 2400 MPa
+    condition: fair
+    steel_area: 3520 mm**2
+    chord_distance: 455 mm
+    loading: direct
+    stability_factor: 0.9
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.555982917
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_force:
+        value: 155.463228
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 2.40272727
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_force:
+        value: 244.536772
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 17.5972727
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 91.4452902
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowed_stress:
+        value: 164.475
+        unit: MPa
+        rel_tol: 1.0e-06
+      masonry_eccentricity:
+        value: 15.4552771
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4405-cracked
+  title: 'Cracked column: the steel carries all'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 7.2.1 and 7.2.2
+  inputs:
+    force: 500 kN
+    width: 490 mm
+    depth: 490 mm
+    masonry_modulus: 2400 MPa
+    condition: cracked
+    steel_area: 3520 mm**2
+    chord_distance: 455 mm
+    loading: static
+    stability_factor: 0.9
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.772721091
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      masonry_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      steel_force:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      steel_stress:
+        value: 142.045455
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowed_stress:
+        value: 183.825
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4405-small
+  title: Angles below 60 by 6
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 7.2.1 and 7.2.2
+  inputs:
+    force: 200 kN
+    width: 370 mm
+    depth: 370 mm
+    masonry_modulus: 2400 MPa
+    condition: sound
+    steel_area: 1940 mm**2
+    chord_distance: 340 mm
+    loading: static
+    stability_factor: 0.9
+  expect:
+    warnings:
+    - small_angles
+    results:
+      utilization:
+        value: 0.322324212
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_force:
+        value: 85.0525783
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      steel_force:
+        value: 114.947422
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      steel_stress:
+        value: 59.2512483
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowed_stress:
+        value: 183.825
+        unit: MPa
+        rel_tol: 1.0e-06
+      masonry_eccentricity:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-4405-over
+  title: Steel above its strength
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 7.2.1 and 7.2.2
+  inputs:
+    force: 1500 kN
+    moment: 60 kN*m
+    width: 490 mm
+    depth: 490 mm
+    masonry_modulus: 2400 MPa
+    condition: cracked
+    steel_area: 3520 mm**2
+    chord_distance: 455 mm
+    loading: static
+    stability_factor: 0.9
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 2.72575242
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      masonry_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      steel_force:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 501.061439
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowed_stress:
+        value: 183.825
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4405-factor
+  title: Stability factor above 1
+  kind: reject
+  source: ''
+  inputs:
+    force: 700 kN
+    width: 490 mm
+    depth: 490 mm
+    masonry_modulus: 2400 MPa
+    condition: sound
+    steel_area: 3520 mm**2
+    chord_distance: 455 mm
+    loading: static
+    stability_factor: 1.2
+  expect_error: out_of_scope

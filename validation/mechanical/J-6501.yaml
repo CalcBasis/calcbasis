@@ -1,0 +1,362 @@
+calculation: mechanical/J-6501
+cases:
+- id: J-6501-V1
+  title: Roof girder of C24 flanges 2 x 45 x 70 mm and a 15 mm OSB web, 7 m span, 6.39 kN/m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 9.1.1,
+    with the section summed up from thin strips
+  inputs:
+    section: i
+    flange_width: 90 mm
+    flange_depth: 70 mm
+    web_thickness: 15 mm
+    web_height: 500 mm
+    flange_modulus: 11000 MPa
+    web_modulus: 3800 MPa
+    moment: 39.14 kN*m
+    shear: 22.4 kN
+    flange_bending_strength: 19.3 MPa
+    flange_tension_strength: 11.2 MPa
+    flange_compression_strength: 14.5 MPa
+    web_tension_strength: 5.8 MPa
+    web_compression_strength: 9.0 MPa
+    panel_shear_strength: 4.0 MPa
+    rolling_shear_strength: 0.6 MPa
+  expect:
+    no_warnings: true
+    results:
+      stiffness:
+        value: 12559.5639
+        unit: kN*m**2
+        rel_tol: 2.0e-06
+      edge_stress:
+        value: 10.9695528
+        unit: MPa
+        rel_tol: 2.0e-06
+      flange_stress:
+        value: 9.76975799
+        unit: MPa
+        rel_tol: 2.0e-06
+      web_stress:
+        value: 3.78948189
+        unit: MPa
+        rel_tol: 2.0e-06
+      buckling_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      web_shear_capacity:
+        value: 34.2
+        unit: kN
+        rel_tol: 1.0e-06
+      glue_stress:
+        value: 0.251607462
+        unit: MPa
+        rel_tol: 2.0e-06
+      glue_strength:
+        value: 0.304628002
+        unit: MPa
+        rel_tol: 1.0e-06
+      flange_use:
+        value: 0.872299821
+        unit: '1'
+        rel_tol: 2.0e-06
+      web_use:
+        value: 0.653358946
+        unit: '1'
+        rel_tol: 2.0e-06
+      shear_use:
+        value: 0.65497076
+        unit: '1'
+        rel_tol: 2.0e-06
+      glue_use:
+        value: 0.82594988
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.872299821
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-6501-box
+  title: Box beam with two plywood webs, flange held every 2 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 9.1.1,
+    with the section summed up from thin strips
+  inputs:
+    section: box
+    flange_width: 100 mm
+    flange_depth: 60 mm
+    web_thickness: 12 mm
+    web_height: 400 mm
+    flange_modulus: 11000 MPa
+    web_modulus: 5000 MPa
+    moment: 18 kN*m
+    shear: 12 kN
+    flange_bending_strength: 19.3 MPa
+    flange_tension_strength: 11.2 MPa
+    flange_compression_strength: 14.5 MPa
+    web_tension_strength: 5.8 MPa
+    web_compression_strength: 9.0 MPa
+    panel_shear_strength: 4.0 MPa
+    rolling_shear_strength: 0.6 MPa
+    unbraced_length: 2 m
+    flange_compression_k: 21 MPa
+    flange_modulus_5: 7400 MPa
+  expect:
+    no_warnings: true
+    results:
+      stiffness:
+        value: 8428.47991
+        unit: kN*m**2
+        rel_tol: 2.0e-06
+      edge_stress:
+        value: 6.10786293
+        unit: MPa
+        rel_tol: 2.0e-06
+      flange_stress:
+        value: 5.40310952
+        unit: MPa
+        rel_tol: 2.0e-06
+      web_stress:
+        value: 2.77630133
+        unit: MPa
+        rel_tol: 2.0e-06
+      buckling_factor:
+        value: 0.561938164
+        unit: '1'
+        rel_tol: 1.0e-06
+      web_shear_capacity:
+        value: 44.16
+        unit: kN
+        rel_tol: 1.0e-06
+      glue_stress:
+        value: 0.180103651
+        unit: MPa
+        rel_tol: 2.0e-06
+      glue_strength:
+        value: 0.501906985
+        unit: MPa
+        rel_tol: 1.0e-06
+      flange_use:
+        value: 0.663112538
+        unit: '1'
+        rel_tol: 2.0e-06
+      web_use:
+        value: 0.478672643
+        unit: '1'
+        rel_tol: 2.0e-06
+      shear_use:
+        value: 0.27173913
+        unit: '1'
+        rel_tol: 2.0e-06
+      glue_use:
+        value: 0.358838701
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.663112538
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-6501-tall
+  title: Web 60 times as high as thick
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 9.1.1,
+    with the section summed up from thin strips
+  inputs:
+    section: i
+    flange_width: 90 mm
+    flange_depth: 45 mm
+    web_thickness: 10 mm
+    web_height: 600 mm
+    flange_modulus: 11000 MPa
+    web_modulus: 3800 MPa
+    moment: 20 kN*m
+    shear: 14 kN
+    flange_bending_strength: 19.3 MPa
+    flange_tension_strength: 11.2 MPa
+    flange_compression_strength: 14.5 MPa
+    web_tension_strength: 5.8 MPa
+    web_compression_strength: 9.0 MPa
+    panel_shear_strength: 4.0 MPa
+    rolling_shear_strength: 0.6 MPa
+  expect:
+    no_warnings: true
+    results:
+      stiffness:
+        value: 10322.2709
+        unit: kN*m**2
+        rel_tol: 2.0e-06
+      edge_stress:
+        value: 7.35303311
+        unit: MPa
+        rel_tol: 2.0e-06
+      flange_stress:
+        value: 6.87348748
+        unit: MPa
+        rel_tol: 2.0e-06
+      web_stress:
+        value: 2.54013871
+        unit: MPa
+        rel_tol: 2.0e-06
+      buckling_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      web_shear_capacity:
+        value: 15.05
+        unit: kN
+        rel_tol: 1.0e-06
+      glue_stress:
+        value: 0.216514856
+        unit: MPa
+        rel_tol: 2.0e-06
+      glue_strength:
+        value: 0.313621073
+        unit: MPa
+        rel_tol: 1.0e-06
+      flange_use:
+        value: 0.613704239
+        unit: '1'
+        rel_tol: 2.0e-06
+      web_use:
+        value: 0.43795495
+        unit: '1'
+        rel_tol: 2.0e-06
+      shear_use:
+        value: 0.930232558
+        unit: '1'
+        rel_tol: 2.0e-06
+      glue_use:
+        value: 0.690370879
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.930232558
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-6501-over
+  title: Free flange over 5 m, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 9.1.1,
+    with the section summed up from thin strips
+  inputs:
+    section: i
+    flange_width: 90 mm
+    flange_depth: 70 mm
+    web_thickness: 15 mm
+    web_height: 500 mm
+    flange_modulus: 11000 MPa
+    web_modulus: 3800 MPa
+    moment: 39 kN*m
+    shear: 22 kN
+    flange_bending_strength: 19.3 MPa
+    flange_tension_strength: 11.2 MPa
+    flange_compression_strength: 14.5 MPa
+    web_tension_strength: 5.8 MPa
+    web_compression_strength: 9.0 MPa
+    panel_shear_strength: 4.0 MPa
+    rolling_shear_strength: 0.6 MPa
+    unbraced_length: 5 m
+    flange_compression_k: 21 MPa
+    flange_modulus_5: 7400 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      stiffness:
+        value: 12559.5639
+        unit: kN*m**2
+        rel_tol: 2.0e-06
+      edge_stress:
+        value: 10.9303158
+        unit: MPa
+        rel_tol: 2.0e-06
+      flange_stress:
+        value: 9.73481251
+        unit: MPa
+        rel_tol: 2.0e-06
+      web_stress:
+        value: 3.77592728
+        unit: MPa
+        rel_tol: 2.0e-06
+      buckling_factor:
+        value: 0.0884988326
+        unit: '1'
+        rel_tol: 1.0e-06
+      web_shear_capacity:
+        value: 34.2
+        unit: kN
+        rel_tol: 1.0e-06
+      glue_stress:
+        value: 0.247114471
+        unit: MPa
+        rel_tol: 2.0e-06
+      glue_strength:
+        value: 0.304628002
+        unit: MPa
+        rel_tol: 1.0e-06
+      flange_use:
+        value: 7.58616086
+        unit: '1'
+        rel_tol: 2.0e-06
+      web_use:
+        value: 0.651021944
+        unit: '1'
+        rel_tol: 2.0e-06
+      shear_use:
+        value: 0.643274854
+        unit: '1'
+        rel_tol: 2.0e-06
+      glue_use:
+        value: 0.811200775
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 7.58616086
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-6501-thin
+  title: Web above 70 times its thickness
+  kind: reject
+  source: ''
+  inputs:
+    section: i
+    flange_width: 90 mm
+    flange_depth: 70 mm
+    web_thickness: 7 mm
+    web_height: 500 mm
+    flange_modulus: 11000 MPa
+    web_modulus: 3800 MPa
+    moment: 39.14 kN*m
+    shear: 22.4 kN
+    flange_bending_strength: 19.3 MPa
+    flange_tension_strength: 11.2 MPa
+    flange_compression_strength: 14.5 MPa
+    web_tension_strength: 5.8 MPa
+    web_compression_strength: 9.0 MPa
+    panel_shear_strength: 4.0 MPa
+    rolling_shear_strength: 0.6 MPa
+  expect_error: out_of_scope
+- id: J-6501-free
+  title: Free length without the values for it
+  kind: reject
+  source: ''
+  inputs:
+    section: i
+    flange_width: 90 mm
+    flange_depth: 70 mm
+    web_thickness: 15 mm
+    web_height: 500 mm
+    flange_modulus: 11000 MPa
+    web_modulus: 3800 MPa
+    moment: 39.14 kN*m
+    shear: 22.4 kN
+    flange_bending_strength: 19.3 MPa
+    flange_tension_strength: 11.2 MPa
+    flange_compression_strength: 14.5 MPa
+    web_tension_strength: 5.8 MPa
+    web_compression_strength: 9.0 MPa
+    panel_shear_strength: 4.0 MPa
+    rolling_shear_strength: 0.6 MPa
+    unbraced_length: 2 m
+  expect_error: missing_input

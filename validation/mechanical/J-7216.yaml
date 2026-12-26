@@ -1,0 +1,222 @@
+calculation: mechanical/J-7216
+cases:
+- id: J-7216-V1
+  title: Frame corner with two rings of dowels
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of the balance of the forces on
+    all fasteners
+  inputs:
+    moment: 180 kN*m
+    shear: 60 kN
+    axial_force: 45 kN
+    fastener_capacity: 25 kN
+    width: 200 mm
+    depth: 1100 mm
+    pattern: circle
+    ring_count: 28
+    ring_radius: 470 mm
+    inner_count: 22
+    inner_radius: 370 mm
+  expect:
+    no_warnings: true
+    results:
+      fasteners:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      polar_sum:
+        value: 9197000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      moment_force:
+        value: 9.19865173
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 10.6986517
+        unit: kN
+        rel_tol: 1.0e-06
+      grain_angle:
+        value: 53.1301024
+        unit: deg
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.427946069
+        unit: '1'
+        rel_tol: 1.0e-06
+      joint_shear:
+        value: 102.695455
+        unit: kN
+        rel_tol: 1.0e-06
+      joint_shear_stress:
+        value: 0.700196287
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-7216-ring
+  title: One ring under a moment alone
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of the balance of the forces on
+    all fasteners
+  inputs:
+    moment: 60 kN*m
+    pattern: circle
+    ring_count: 20
+    ring_radius: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      fasteners:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      polar_sum:
+        value: 1800000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      moment_force:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      grain_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      joint_shear:
+        value: 63.6619772
+        unit: kN
+        rel_tol: 1.0e-06
+      joint_shear_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+- id: J-7216-grid
+  title: Grid of 4 by 3 bolts
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of the balance of the forces on
+    all fasteners
+  inputs:
+    moment: 14 kN*m
+    shear: 20 kN
+    axial_force: 30 kN
+    fastener_capacity: 20 kN
+    width: 160 mm
+    depth: 400 mm
+    pattern: rectangle
+    columns: 4
+    column_spacing: 100 mm
+    rows: 3
+    row_spacing: 120 mm
+  expect:
+    no_warnings: true
+    results:
+      fasteners:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      polar_sum:
+        value: 265200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      moment_force:
+        value: 10.1406945
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 13.0357525
+        unit: kN
+        rel_tol: 1.0e-06
+      grain_angle:
+        value: 47.3327655
+        unit: deg
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.651787627
+        unit: '1'
+        rel_tol: 1.0e-06
+      joint_shear:
+        value: 21.6742081
+        unit: kN
+        rel_tol: 1.0e-06
+      joint_shear_stress:
+        value: 0.507989253
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-7216-pair
+  title: Two bolts in a line, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of the balance of the forces on
+    all fasteners
+  inputs:
+    moment: 3 kN*m
+    shear: 5 kN
+    fastener_capacity: 15 kN
+    pattern: rectangle
+    columns: 2
+    column_spacing: 150 mm
+    rows: 1
+    row_spacing: 100 mm
+  expect:
+    warnings:
+    - overloaded
+    results:
+      fasteners:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      polar_sum:
+        value: 11250.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      moment_force:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-06
+      grain_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      joint_shear:
+        value: 17.5
+        unit: kN
+        rel_tol: 1.0e-06
+      joint_shear_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+- id: J-7216-single
+  title: One fastener
+  kind: reject
+  source: ''
+  inputs:
+    pattern: rectangle
+    moment: 1 kN*m
+    columns: 1
+    rows: 1
+    column_spacing: 100 mm
+    row_spacing: 100 mm
+  expect_error: invalid_value
+- id: J-7216-open
+  title: Ring without a radius
+  kind: reject
+  source: ''
+  inputs:
+    pattern: circle
+    moment: 1 kN*m
+    ring_count: 8
+  expect_error: missing_input

@@ -311,3 +311,169 @@ def test_indian_free_standing_wall_uses_the_permissible_tension():
         )
         allowed = _run("J-1109", mortar=mortar, unit_strength="10 MPa", dead_load_stress="0 MPa")
         assert wall["permissible_tension"] == allowed["tension_across"]
+
+
+def test_storey_shear_is_shared_completely():
+    rows = [
+        {"height": "3 m", "length": "6 m", "thickness": "240 mm", "count": 3, "gravity": 300},
+        {"height": "3 m", "length": "2 m", "thickness": "370 mm", "count": 2, "gravity": 100},
+        {"height": "3 m", "length": "0.7 m", "thickness": "240 mm", "gravity": 50},
+    ]
+    for floor in ("rigid", "semi_rigid", "flexible"):
+        shares = [_run("J-4003", storey_shear="900 kN", floor=floor, walls=rows, wall=i)["share"] for i in (1, 2, 3)]
+        assert 3 * shares[0] + 2 * shares[1] + shares[2] == pytest.approx(1.0, rel=1e-12)
+
+
+@pytest.mark.parametrize("masonry", ("brick", "block"))
+def test_seismic_table_follows_the_commentary(masonry):
+    for ratio in (1.0, 3.0, 5.0, 7.0, 10.0, 12.0):
+        got = _run("J-4004", masonry=masonry, shear_strength="0.1 MPa", stress=f"{0.1 * ratio} MPa")
+        assert got["stress_factor"] == pytest.approx(got["theory_factor"], rel=0.03), ratio
+
+
+def test_pier_stiffness_agrees_with_the_shares():
+    pier = {"height": "3 m", "thickness": "240 mm"}
+    stiff = [_run("J-4002", length=f"{b} m", modulus="2000 MPa", **pier)["stiffness"] for b in (5, 2)]
+    share = _run("J-4003", storey_shear="1 kN", floor="rigid", walls=[{**pier, "length": f"{b} m"} for b in (5, 2)])
+    assert share["share"] == pytest.approx(stiff[0] / sum(stiff), rel=1e-12)
+
+
+def test_layered_section_obeys_the_second_equation_of_the_code():
+    # equation 5.2.2-2, moments about the far bars, was not used in the solution
+    data = {
+        "force": "100 kN",
+        "eccentricity": "300 mm",
+        "width": "490 mm",
+        "depth": "620 mm",
+        "effective_height": "4.2 m",
+        "strength": "1.3 MPa",
+        "arrangement": "two_faces",
+        "layer_thickness": "60 mm",
+        "near_bars": "942 mm**2",
+        "far_bars": "942 mm**2",
+        "concrete": "C20",
+    }
+    out = _run("J-4401", **data)
+    x, depth, useful = out["compressed_depth"], 740.0, 705.0
+    masonry = 1.3 * 490.0 * (x - 60.0)
+    concrete = 0.9 * 9.6 * 490.0 * 60.0
+    moment = masonry * (useful - (60.0 + x) / 2.0) + concrete * (useful - 30.0) + 300.0 * 942.0 * (useful - 35.0)
+    arm = 300.0 + out["extra_eccentricity"] + depth / 2.0 - 35.0
+    assert 1000.0 * out["eccentric_resistance"] * arm == pytest.approx(moment, rel=1e-9)
+
+
+def test_pilaster_as_wide_as_the_wall_is_a_thicker_wall():
+    thick = _run(
+        "J-4409",
+        force="100 kN",
+        flange_width="1000 mm",
+        wall_thickness="240 mm",
+        pilaster_width="1000 mm",
+        projection="120 mm",
+        effective_height="3.6 m",
+        strength="1.3 MPa",
+        new_strength="1.3 MPa",
+        masonry="fired_brick",
+    )
+    assert thick["equivalent_thickness"] == pytest.approx(3.5 * 360.0 / 12.0**0.5, rel=1e-12)
+
+
+def test_mean_strength_gives_the_printed_design_tables():
+    for unit, mortar, design in ((10, 10, 1.89), (15, 5, 1.83), (30, 15, 3.94), (20, 2.5, 1.84)):
+        out = _run("J-1007", masonry="brick", unit_strength=f"{unit} MPa", mortar_strength=f"{mortar} MPa")
+        assert out["design"] == pytest.approx(design, abs=0.015)
+
+
+def test_mesh_factor_follows_the_printed_table():
+    # Table D.0.2 for 0.3 % of steel: rows 4 to 16, columns e/h = 0, 0.05, 0.10, 0.15 and 0.17
+    table = {
+        4: (0.96, 0.87, 0.76, 0.65, 0.61),
+        8: (0.84, 0.74, 0.62, 0.53, 0.49),
+        12: (0.71, 0.60, 0.51, 0.43, 0.40),
+        16: (0.58, 0.49, 0.41, 0.35, 0.32),
+    }
+    diameter = math.sqrt(4.0 * 0.003 * 50.0 * 200.0 / (2.0 * math.pi))
+    for slender, row in table.items():
+        for relative, factor in zip((0.0, 0.05, 0.10, 0.15, 0.17), row, strict=True):
+            out = _run(
+                "J-3201",
+                force="1 kN",
+                eccentricity=f"{240 * relative} mm",
+                height="240 mm",
+                width="1000 mm",
+                effective_height=f"{0.24 * slender} m",
+                strength="1.69 MPa",
+                bar_diameter=f"{diameter} mm",
+                mesh_a="50 mm",
+                mesh_b="50 mm",
+                mesh_spacing="200 mm",
+            )
+            assert out["factor"] == pytest.approx(factor, abs=0.011), (slender, relative)
+
+
+def test_biaxial_compression_with_one_eccentricity_is_the_plain_check():
+    shared = dict(force="100 kN", width="490 mm", height="490 mm", effective_height="4.2 m", strength="1.5 MPa")
+    both = _run("J-2002", eccentricity_b="0 mm", eccentricity_h="80 mm", masonry="fired_brick", **shared)
+    one = _run("J-2001", eccentricity="80 mm", masonry="fired_brick", **shared)
+    assert both["capacity"] == pytest.approx(one["capacity"], rel=1e-12)
+
+
+def test_composite_section_obeys_the_second_equation_of_the_code():
+    # equation 8.2.4-2, moments about the far bars, was not used in the solution
+    out = _run(
+        "J-3203",
+        force="100 kN",
+        eccentricity="500 mm",
+        width="490 mm",
+        depth="620 mm",
+        face_thickness="120 mm",
+        face_width="250 mm",
+        strength="1.69 MPa",
+        effective_height="5 m",
+        near_bars="763 mm**2",
+        far_bars="763 mm**2",
+    )
+    x, useful = out["compressed_depth"], 585.0
+    masonry = 1.69 * (490.0 * x * (useful - x / 2.0) - 250.0 * 120.0 * (useful - 60.0))
+    concrete = 9.6 * 250.0 * 120.0 * (useful - 60.0)
+    arm = 500.0 + out["extra_eccentricity"] + 310.0 - 35.0
+    assert 1000.0 * out["capacity"] * arm == pytest.approx(masonry + concrete + 270.0 * 763.0 * 550.0, rel=1e-9)
+
+
+def test_simplified_shear_wall_agrees_with_the_general_check():
+    shared = dict(
+        shear_force="40 kN",
+        vertical_force="260 kN",
+        wall_length="3.2 m",
+        wall_thickness="200 mm",
+        initial_strength="0.15 MPa",
+        unit_strength="10 MPa",
+        material_factor="2.2",
+    )
+    for moment in ("0 kN*m", "120 kN*m", "300 kN*m"):
+        simple = _run("J-2409", moment=moment, strength="2.5 MPa", **shared)
+        general = _run("J-2403", moment=moment, **shared)
+        assert simple["capacity"] == pytest.approx(general["capacity"], rel=1e-12)
+
+
+def test_wall_with_wind_and_load_agrees_with_the_wall_under_vertical_load():
+    shared = dict(wall_thickness="150 mm", effective_height="2.6 m", strength="3 MPa", creep_coefficient="1.2")
+    wind = _run(
+        "J-2406",
+        vertical_force="60 kN/m",
+        wind_load="0.5 kPa",
+        height="2.8 m",
+        length="3 m",
+        bending_coefficient="0.05",
+        strength_ratio="0.7",
+        **shared,
+    )
+    plain = _run(
+        "J-2401",
+        end_force="60 kN/m",
+        end_moment="0 kN",
+        middle_force="60 kN/m",
+        middle_moment=f"{wind['wind_moment']} kN",
+        **shared,
+    )
+    assert wind["capacity"] == pytest.approx(plain["middle_capacity"], rel=1e-12)

@@ -1,0 +1,211 @@
+calculation: mechanical/J-4002
+cases:
+- id: J-4002-V1
+  title: Cross wall 5.4 m long
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.3
+  inputs:
+    height: 2.8 m
+    length: 5.4 m
+    thickness: 240 mm
+    modulus: 2400 MPa
+  expect:
+    no_warnings: true
+    results:
+      stiffness:
+        value: 370.285714
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.518518519
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_stiffness:
+        value: 0.642857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4002-exam
+  title: 'Outer wall with a window off centre: 210·E'
+  kind: published
+  source: Class 2 structural engineer examination of China 2013, afternoon paper, question 6, read 2026-12-26 (m.abook.qq.com/read/1027048584/8).
+    Printed 0.953, 0.858 and 210·E in N/mm
+  inputs:
+    height: 3 m
+    length: 6 m
+    thickness: 370 mm
+    modulus: 1000 MPa
+    opening_share: 0.16666666666666666
+    opening_height: 1.5 m
+    off_centre: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      stiffness:
+        value: 210.0
+        unit: kN/mm
+        rel_tol: 0.01
+      opening_factor:
+        value: 0.858
+        unit: '1'
+        rel_tol: 0.001
+- id: J-4002-pier
+  title: Pier beside a window, higher than long
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.3
+  inputs:
+    height: 1.5 m
+    length: 1.0 m
+    thickness: 370 mm
+    modulus: 2400 MPa
+  expect:
+    no_warnings: true
+    results:
+      stiffness:
+        value: 112.761905
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_stiffness:
+        value: 0.126984127
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_share:
+        value: 0.428571429
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4002-opening
+  title: Opening of 25 %, near the middle
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.3
+  inputs:
+    height: 3 m
+    length: 7.2 m
+    thickness: 240 mm
+    modulus: 2000 MPa
+    opening_share: 0.25
+  expect:
+    no_warnings: true
+    results:
+      stiffness:
+        value: 349.44
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_stiffness:
+        value: 0.728
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 0.91
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4002-one
+  title: 'As high as long: bending counts'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.3
+  inputs:
+    height: 3 m
+    length: 3 m
+    thickness: 240 mm
+    modulus: 2000 MPa
+  expect:
+    no_warnings: true
+    results:
+      stiffness:
+        value: 120.0
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_stiffness:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_share:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4002-slender
+  title: Higher than 4 times the length
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.3
+  inputs:
+    height: 3 m
+    length: 0.7 m
+    thickness: 240 mm
+    modulus: 2000 MPa
+  expect:
+    warnings:
+    - too_slender
+    results:
+      stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+      ratio:
+        value: 4.28571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_stiffness:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      opening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_share:
+        value: 0.859598854
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4002-large-opening
+  title: Openings of 35 %
+  kind: reject
+  source: Table 7.2.3 ends at 0.30.
+  inputs:
+    height: 3 m
+    length: 6 m
+    thickness: 240 mm
+    modulus: 2000 MPa
+    opening_share: 0.35
+  expect_error: out_of_scope
+- id: J-4002-door
+  title: Door up to 85 % of the storey
+  kind: reject
+  source: The table does not hold.
+  inputs:
+    height: 3 m
+    length: 6 m
+    thickness: 240 mm
+    modulus: 2000 MPa
+    opening_share: 0.15
+    opening_height: 2.55 m
+  expect_error: out_of_scope

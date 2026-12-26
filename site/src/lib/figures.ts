@@ -49,12 +49,20 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
   | 'impeller-disc-stress' | 'reference-fan'
   | 'mason-grout' | 'mason-plan' | 'mason-wind' | 'mason-beam-end' | 'mason-pilaster' | 'mason-slender' | 'mason-stiffened' | 'mason-stepped' | 'mason-eccentric' | 'mason-patch' | 'mason-beam-bearing' | 'mason-pad' | 'mason-spreader' | 'mason-bending' | 'mason-shear'
+  | 'mason-unit-mortar' | 'mason-grout-wall' | 'mason-cavity-wall' | 'mason-biaxial' | 'mason-round-tank' | 'mason-wall-beam' | 'mason-wall-arch' | 'mason-wall-beam-shear' | 'mason-wall-beam-flange' | 'mason-mesh' | 'mason-composite-brick' | 'mason-tie-eccentric'
+  | 'mason-shear-simple' | 'mason-wall-size' | 'mason-unit-press' | 'mason-movement' | 'mason-floor-joint' | 'mason-thrust-arch' | 'mason-load-wind' | 'mason-house-plan' | 'mason-tie-wind' | 'mason-deep-lintel' | 'mason-rc-bending' | 'mason-rc-links' | 'mason-confined'
+  | 'mason-overlay-section' | 'mason-overlay-wall' | 'mason-steel-cage' | 'mason-struts' | 'mason-fibre-wall' | 'mason-rope-wall' | 'mason-added-pilaster' | 'mason-storey-layers' | 'mason-outer-columns'
+  | 'mason-storeys' | 'mason-pier' | 'mason-pier-share' | 'mason-step-crack' | 'mason-seismic-wall' | 'mason-block-cores' | 'mason-bricks'
   | 'mason-is-height' | 'mason-is-load' | 'mason-free-wall'
   | 'timber-bearing' | 'timber-section' | 'timber-column' | 'timber-tipping' | 'timber-notch' | 'timber-sag'
   | 'timber-purlin' | 'timber-angle' | 'timber-end-notch' | 'timber-span' | 'timber-tie'
   | 'timber-step' | 'timber-two-steps' | 'timber-dowel' | 'timber-spacing' | 'timber-lag' | 'timber-tie-rod' | 'timber-splice-plate' | 'timber-web-plate'
   | 'timber-slot-plate' | 'timber-steel-side' | 'timber-nail-pull' | 'timber-staple' | 'timber-screw' | 'timber-hanger' | 'timber-block-shear'
   | 'timber-layers' | 'timber-bracing' | 'timber-diaphragm' | 'timber-wall-panels' | 'timber-wall-length' | 'timber-char' | 'timber-floor-point'
+  | 'timber-nail-node' | 'timber-disc' | 'timber-plank-beam' | 'timber-roof-truss' | 'timber-floor-joists'
+  | 'timber-laminated' | 'timber-taper-column' | 'timber-built-up' | 'timber-mono-slope' | 'timber-stagger' | 'timber-many-members' | 'timber-bolt-group' | 'timber-shear-plate' | 'timber-net-holes'
+  | 'timber-tapered' | 'timber-apex' | 'timber-thin-web' | 'timber-skin-panel' | 'timber-many-plates' | 'timber-moment-joint' | 'timber-truss-plate' | 'timber-connector' | 'timber-lean' | 'timber-concrete-slab' | 'timber-flitch' | 'timber-sheathing-nail'
+  | 'timber-curved-beam' | 'timber-i-joist' | 'timber-ring' | 'timber-clt-wall' | 'timber-creep'
   | 'timber-shear-wall'
   | 'timber-sloped-load' | 'timber-bolt-row' | 'timber-tear-out'
   | 'timber-grain-slope' | 'timber-grain-angle' | 'timber-beam-shapes' | 'timber-top-notch' | 'timber-box-column' | 'timber-spaced-column'
@@ -7927,6 +7935,456 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'timber-fire-member', title: 'Section that is left after the fire',
     labels: { b: 'b_f', h: 'd_f', M: 'M', N: 'P' },
     caption: 'The char and the hot wood behind it carry nothing.',
+  },
+  'mechanical/J-6706': {
+    figure: 'timber-curved-beam', title: 'Double-tapered curved beam',
+    labels: { w: 'w', dc: 'd_c', de: 'd_e', R: 'R', T: 'φ_T', L: 'L' },
+    caption: 'The load tries to straighten the curve and pulls the layers apart near midspan.',
+  },
+  'mechanical/J-6707': {
+    figure: 'timber-spaced-column', title: 'Two members with blocks between them',
+    labels: { N: 'P', S: 'l_t', d: 't', b: 'd' },
+    caption: 'In a built-up column the layers touch and nails or bolts join them.',
+  },
+  'mechanical/J-6708': {
+    figure: 'timber-i-joist', title: 'I-joist and its section',
+    labels: { w: 'w', L: 'L', V: 'V', b: 'b_f', D: 'Δ' },
+    caption: 'The flanges carry the moment and the thin web the shear.',
+  },
+  'mechanical/J-7505': {
+    figure: 'timber-ring', title: 'Two ring connectors in side grain',
+    labels: { N: 'N', a: 'θ', s: 's', e: 'a_e', u: 'a_u' },
+    caption: 'The ring sits in a groove, half in each member, and the bolt holds the joint together.',
+  },
+  'mechanical/J-8208': {
+    figure: 'timber-clt-wall', title: 'Wall of two panels',
+    labels: { V: 'V', h: 'h', b: 'b_s', T: 'T', n: 'n' },
+    caption: 'Nailed angles join the panels to the floors, plates join them to each other.',
+  },
+  'mechanical/J-9204': {
+    figure: 'timber-creep', title: 'Sag at once and after years',
+    labels: { L: 'L', i: 'Δ_i', t: 'Δ_T' },
+    caption: 'The solid line is the sag at once, the dashed line the one with creep.',
+  },
+  'mechanical/J-7401': {
+    figure: 'timber-nail-node', title: 'Web member on a chord',
+    labels: { F: 'F', n: 'n' },
+    caption: 'The nails pass through all members, driven in turn from both faces.',
+  },
+  'mechanical/J-7402': {
+    figure: 'timber-spacing', title: 'Distances of the nails',
+    labels: { e1: 'a_e', s: 's_1', r: 's_2', e2: 'a_b' },
+    caption: 'Along the force the spacing is larger, because nails in one line split the wood.',
+  },
+  'mechanical/J-7403': {
+    figure: 'timber-dowel', title: 'Bolt through three members',
+    labels: { F: 'F', ts: 't_s', tm: 't', d: 'd' },
+    caption: 'The middle member counts with its full thickness if each side member is at least half as thick.',
+  },
+  'mechanical/J-7404': {
+    figure: 'timber-disc', title: 'Disc half in each member',
+    labels: { F: 'F', d: 'd', t: 't' },
+    caption: 'The disc shears through its middle while its rim presses on both members.',
+  },
+  'mechanical/J-6608': {
+    figure: 'timber-plank-beam', title: 'Side view and section',
+    labels: { L: 'L', x: 'x', s: 's_1', b: 'b', D: 'D' },
+    caption: 'Only one plank ends at any place; the others carry the load past the joint.',
+  },
+  'mechanical/J-8113': {
+    figure: 'timber-roof-truss', title: 'Truss with a ridge',
+    labels: { L: 'L', h: 'h', P: 'P', a: 'a', C: 'C', T: 'T', R: 'R' },
+    caption: 'The chord forces are largest beside the supports.',
+  },
+  'mechanical/J-8504': {
+    figure: 'timber-floor-joists', title: 'Boards on joists',
+    labels: { s: 's', b: 'b', D: 'D', t: 't' },
+    caption: 'Crossed struts keep long joists upright and share the load among them.',
+  },
+  'mechanical/J-1205': {
+    figure: 'mason-bricks', title: 'Bricks and joints in a wall',
+    labels: { l: 'l', h: 'h', j: 'j', t: 't' },
+    caption: 'Each brick takes the space of its length and height with one joint each.',
+  },
+  'mechanical/J-4001': {
+    figure: 'mason-storeys', title: 'Size of a masonry building',
+    labels: { H: 'H', B: 'B', s: 's' },
+    caption: 'The cross walls carry the earthquake force across the building.',
+  },
+  'mechanical/J-4002': {
+    figure: 'mason-pier', title: 'Wall of one storey under a sideways push',
+    labels: { h: 'h', b: 'b' },
+    caption: 'A small opening makes the wall a little softer.',
+  },
+  'mechanical/J-4003': {
+    figure: 'mason-pier-share', title: 'Walls that share the force of a storey',
+    labels: { V: 'V', Vj: 'V_j', h: 'h_i', b: 'b_i' },
+    caption: 'Under a stiff floor all walls move alike, so long walls take more.',
+  },
+  'mechanical/J-4004': {
+    figure: 'mason-step-crack', title: 'Stepped crack along the joints',
+    labels: { s: 'σ_0', f: 'f_vE' },
+    caption: 'Vertical load presses the joints together and raises the strength.',
+  },
+  'mechanical/J-4005': {
+    figure: 'mason-seismic-wall', title: 'Brick wall with tie columns and bars in the joints',
+    labels: { V: 'V', L: 'L', h: 'h', bc: 'b_c', As: 'A_sh' },
+    caption: 'Only the columns in the middle part count in the resistance.',
+  },
+  'mechanical/J-4006': {
+    figure: 'mason-block-cores', title: 'Block wall from above',
+    labels: { L: 'L', t: 't', Ac1: 'A_c1', Ac2: 'A_c2' },
+    caption: 'The dark cores are filled with grout and hold a bar.',
+  },
+  'mechanical/J-4401': {
+    figure: 'mason-overlay-section', title: 'Old masonry with new concrete layers',
+    labels: { N: 'N', b: 'b', hm: 'h_m', tc: 't_c', a: 'a' },
+    caption: 'The new concrete with its bars takes load that is added later.',
+  },
+  'mechanical/J-4402': {
+    figure: 'mason-overlay-wall', title: 'Wall with a concrete layer',
+    labels: { V: 'V', h: 'h', b: 'b', As: 'A_s', s: 's' },
+    caption: 'For layers on both faces, b is the sum of both thicknesses.',
+  },
+  'mechanical/J-4403': {
+    figure: 'mason-overlay-section', title: 'Old masonry with new mortar layers',
+    labels: { N: 'N', b: 'b', hm: 'h_m', tc: 't_c', a: 'a' },
+    caption: 'The mortar layer is 35 to 50 mm thick and holds a steel mesh.',
+  },
+  'mechanical/J-4404': {
+    figure: 'mason-overlay-wall', title: 'Wall with a layer of mortar and mesh',
+    labels: { V: 'V', h: 'h', b: 'b', As: 'A_s', s: 's' },
+    caption: 'For layers on both faces, b is the sum of both thicknesses.',
+  },
+  'mechanical/J-4405': {
+    figure: 'mason-steel-cage', title: 'Brick column in a steel frame',
+    labels: { Nm: 'N_m', Na: 'N_a', a: 'a', h: 'h', b: 'b' },
+    caption: 'Masonry and steel share the load by their stiffness.',
+  },
+  'mechanical/J-4406': {
+    figure: 'mason-struts', title: 'Prestressed struts beside a brick column',
+    labels: { N: 'N', dH: 'w', L: 'L' },
+    caption: 'Pulling the bent struts straight presses them against floor and ceiling.',
+  },
+  'mechanical/J-4407': {
+    figure: 'mason-fibre-wall', title: 'Fibre strips across a stepped crack',
+    labels: { V: 'V', Af: 'A_f', al: 'α' },
+    caption: 'Only strips that cross the crack count.',
+  },
+  'mechanical/J-4408': {
+    figure: 'mason-rope-wall', title: 'Wire ropes across a stepped crack',
+    labels: { V: 'V', Ar: 'A_rw' },
+    caption: 'Only level ropes that cross the crack count.',
+  },
+  'mechanical/J-4409': {
+    figure: 'mason-added-pilaster', title: 'Plan of the wall with a new pilaster',
+    labels: { bf: 'b_f', tw: 't_w', bp: 'b_p', dp: 'd_p' },
+    caption: 'Ties join the new pilaster to the old wall.',
+  },
+  'mechanical/J-4411': {
+    figure: 'mason-storey-layers', title: 'Storey with layers on some walls',
+    labels: { As: 'A_s', tw: 't_w0' },
+    caption: 'Only walls in the direction of the earthquake count.',
+  },
+  'mechanical/J-4412': {
+    figure: 'mason-outer-columns', title: 'Storey with new outside columns',
+    labels: { A1: 'A_1', A4: 'A_4' },
+    caption: 'Rods or ring beams join the columns across the building.',
+  },
+  'mechanical/J-1007': {
+    figure: 'mason-unit-mortar', title: 'Units and mortar make the masonry',
+    labels: { f1: 'f_1', f2: 'f_2', fm: 'f_m' },
+    caption: 'The masonry is weaker than its units and often stronger than its mortar.',
+  },
+  'mechanical/J-1206': {
+    figure: 'mason-grout-wall', title: 'Hollow block wall from above',
+    labels: { t: 't', d: 'δ', r: 'ρ' },
+    caption: 'Here one hole in three is filled with grout.',
+  },
+  'mechanical/J-1404': {
+    figure: 'mason-cavity-wall', title: 'Cavity wall in section',
+    labels: { h1: 'h_1', h2: 'h_2', c: 'c', H0: 'H_0' },
+    caption: 'Ties join the leaves; a shelf at the floor carries the outer one.',
+  },
+  'mechanical/J-2002': {
+    figure: 'mason-biaxial', title: 'Force off both axes',
+    labels: { b: 'b', h: 'h', eb: 'e_b', eh: 'e_h', N: 'N' },
+    caption: 'Section from above.',
+  },
+  'mechanical/J-2004': {
+    figure: 'mason-eccentric', title: 'Load on fresh masonry',
+    labels: { N: 'N', e: 'e', H0: 'H_0', h: 'h', b: 'b' },
+    caption: 'Slender masonry bends sideways most while the mortar is soft.',
+  },
+  'mechanical/J-2201': {
+    figure: 'mason-round-tank', title: 'Round tank and half of its ring',
+    labels: { H: 'H', D: 'D', h: 'h', Nt: 'N_t' },
+    caption: 'The water pushes the ring outward; the wall holds it by tension.',
+  },
+  'mechanical/J-3004': {
+    figure: 'mason-wall-beam', title: 'Wall on a supporting beam',
+    labels: { Q1: 'Q_1', Q2: 'Q_2', hw: 'h_w', hb: 'h_b', l0: 'l_0', bh: 'b_h', hh: 'h_h', a: 'a' },
+    caption: 'The wall of the first storey works together with the beam.',
+  },
+  'mechanical/J-3005': {
+    figure: 'mason-wall-arch', title: 'Arch in the wall, tie in the beam',
+    labels: { Q2: 'Q_2', Nb: 'N_bt', H0: 'H_0', l0: 'l_0', hw: 'h_w', hb: 'h_b' },
+    caption: 'The beam ties the ends of the arch together.',
+  },
+  'mechanical/J-3006': {
+    figure: 'mason-wall-beam-shear', title: 'Shear at the supports',
+    labels: { Q1: 'Q_1', Q2: 'Q_2', Vb: 'V_b', ln: 'l_n' },
+    caption: 'The shear is taken at the edges of the supports.',
+  },
+  'mechanical/J-3007': {
+    figure: 'mason-wall-beam-flange', title: 'Wall with its ring beam and cross wall',
+    labels: { Q2: 'Q_2', hw: 'h_w', ht: 'h_t', h: 'h', bf: 'b_f' },
+    caption: 'On the right the end of the wall from above.',
+  },
+  'mechanical/J-3201': {
+    figure: 'mason-mesh', title: 'Mesh in the bed joints',
+    labels: { N: 'N', h: 'h', sn: 's_n', a: 'a', bn: 'b_n' },
+    caption: 'On the right one mesh from above.',
+  },
+  'mechanical/J-3202': {
+    figure: 'mason-composite-brick', title: 'Brick section with reinforced faces',
+    labels: { b: 'b', h: 'h', bc: 'b_c', tc: 't_c', As: 'A_s\'' },
+    caption: 'A_s\' is the area of all bars together.',
+  },
+  'mechanical/J-3203': {
+    figure: 'mason-composite-brick', title: 'Brick section with reinforced faces',
+    labels: { b: 'b', h: 'h', bc: 'b_c', tc: 't_c', As: 'A_s\'' },
+    caption: 'A_s\' stands at the face near the force.',
+  },
+  'mechanical/J-3205': {
+    figure: 'mason-tie-eccentric', title: 'Tie column and eccentric load',
+    labels: { l: 'l', bc: 'b_c', h: 'h', e: 'e', N: 'N', As: 'A_s' },
+    caption: 'On the right the wall in section.',
+  },
+  'mechanical/J-6402': {
+    figure: 'timber-grain-angle', title: 'Force at an angle to the grain',
+    labels: { s: 'F_d', a: 'α' },
+    caption: 'The grain slopes away from the force; at 90° only the low strength across the grain is left.',
+  },
+  'mechanical/J-6408': {
+    figure: 'timber-tapered', title: 'Beam with two slopes',
+    labels: { q: 'q_d', hs: 'h_s', h1: 'h_1', l: 'l' },
+    caption: 'The bending stress is largest between the support and midspan, not at the deepest section.',
+  },
+  'mechanical/J-6409': {
+    figure: 'timber-apex', title: 'Apex of a pitched cambered beam',
+    labels: { M: 'M_ap', h: 'h_ap', r: 'r_in', al: 'α_ap', ph: 'φ' },
+    caption: 'The moment opens the curve and pulls the layers apart.',
+  },
+  'mechanical/J-6501': {
+    figure: 'timber-thin-web', title: 'I beam and box beam',
+    labels: { b: 'b', hf: 'h_f', bw: 'b_w', hw: 'h_w' },
+    caption: 'In an I beam b is the sum of both flange halves.',
+  },
+  'mechanical/J-6502': {
+    figure: 'timber-skin-panel', title: 'Ribs with glued sheets',
+    labels: { bf: 'b_f', bw: 'b_w', hw: 'h_w', hc: 'h_f,c', ht: 'h_f,t' },
+    caption: 'The sheets work as flanges only near the ribs.',
+  },
+  'mechanical/J-6504': {
+    figure: 'timber-layers', title: 'Column of three parts, held by fasteners',
+    labels: { b1: 'b_1', b2: 'b_2', b3: 'b_1', h1: 'h_1', h2: 'h_2', h3: 'h_1', s1: 's' },
+    caption: 'The column buckles up or down in this drawing, so the joints slip.',
+  },
+  'mechanical/J-7209': {
+    figure: 'timber-many-plates', title: 'Dowels through two steel plates',
+    labels: { F: 'F_d', t1: 't_1', t2: 't_2', d: 'd' },
+    caption: 'Each plate gives two shear planes: four here, of which two are outer planes.',
+  },
+  'mechanical/J-7216': {
+    figure: 'timber-moment-joint', title: 'Frame corner with two rings',
+    labels: { M: 'M_d', V: 'V_d', N: 'N_d', r1: 'r_1', r2: 'r_2', h: 'h' },
+    caption: 'The moment turns the group; the outer ring carries most.',
+  },
+  'mechanical/J-7301': {
+    figure: 'timber-truss-plate', title: 'Toothed plate over a joint',
+    labels: { F: 'F_Ed', al: 'α', l: 'l' },
+    caption: 'The red line is the joint. Here the plate lies along the lower member, so the joint line is parallel to it.',
+  },
+  'mechanical/J-7302': {
+    figure: 'timber-connector', title: 'Ring between two members',
+    labels: { F: 'F_d', d: 'd_c', he: 'h_e', t1: 't_1', a: 'a_3,t' },
+    caption: 'The force pushes the ring toward the end of the upper member.',
+  },
+  'mechanical/J-8109': {
+    figure: 'timber-truss-member', title: 'Bay of the top chord',
+    labels: { a: 'N', b: 'N', l: 'l_b' },
+    caption: 'The chord runs through over the node and carries its load by bending.',
+  },
+  'mechanical/J-8110': {
+    figure: 'timber-lean', title: 'Leaning frame and bowed member',
+    labels: { h: 'h', f: 'φ', P: 'P_d', l: 'l', e: 'e', N: 'N_d' },
+    caption: 'Drawn much larger than real: the lean is at most 1 in 200, the bow 1 in 400.',
+  },
+  'mechanical/J-8401': {
+    figure: 'timber-concrete-slab', title: 'Section and side view',
+    labels: { e: 'e', b: 'b_2', h1: 'h_1', t: 't', h2: 'h_2', s: 's' },
+    caption: 'The concrete is pressed, the timber is pulled and bent, and the screws carry the shear between them.',
+  },
+  'mechanical/J-8407': {
+    figure: 'timber-flitch', title: 'Steel plate between two planks',
+    labels: { q: 'q', l: 'l', b: 'b', h: 'h', hs: 'h_s', ts: 't_s', s: 's' },
+    caption: 'b is the width of both planks without the plate.',
+  },
+  'mechanical/J-9007': {
+    figure: 'timber-column', title: 'Column without its bracing',
+    labels: { N: 'N_fi', l: 'L', b: 'b_fi', h: 'h_fi' },
+    caption: 'The section is what the fire has left.',
+  },
+  'mechanical/J-9008': {
+    figure: 'timber-slot-plate', title: 'Steel plate in a slot with dowels',
+    labels: { F: 'F_d,fi', t1: 't_1', d: 'd' },
+    caption: 'The outer timber shields the dowels and the plate from the heat.',
+  },
+  'mechanical/J-9105': {
+    figure: 'timber-sheathing-nail', title: 'Nail between sheathing and stud',
+    labels: { t: 't', d: 'd' },
+    caption: 'A slender nail bends back and forth and absorbs energy. A thick one splits the wood.',
+  },
+  'mechanical/J-1102': {
+    figure: 'mason-unit-press', title: 'Unit in the press',
+    labels: { fc: 'f_c' },
+    caption: 'A low, wide unit fails later than a tall one, so its test value is corrected.',
+  },
+  'mechanical/J-1106': {
+    figure: 'mason-movement', title: 'Wall that changes its length',
+    labels: { L: 'L', uL: 'u_L', s: 'σ' },
+    caption: 'Moisture and warmth make a clay wall longer; load and creep make it shorter.',
+  },
+  'mechanical/J-1307': {
+    figure: 'mason-floor-joint', title: 'Joint of a wall and a floor',
+    labels: { N: 'N_Ed', w3: 'w_3', h2: 'h_2', h1: 'h_1', l3: 'l_3', t: 't', t3: 't_3', M: 'M_1' },
+    caption: 'The end moment of the floor goes into the walls by their stiffness.',
+  },
+  'mechanical/J-2306': {
+    figure: 'mason-thrust-arch', title: 'Arch inside the wall',
+    labels: { W: 'W_Ed', Nad: 'N_ad', la: 'l_a', t: 't', r: 'r' },
+    caption: 'Seen from above; the arch can also stand between two floors.',
+  },
+  'mechanical/J-2406': {
+    figure: 'mason-load-wind', title: 'Load from above and wind',
+    labels: { N: 'N_md', W: 'W_Ed', h: 'h', t: 't', e: 'e_mk' },
+    caption: 'The wind moves the load off the axis at mid height.',
+  },
+  'mechanical/J-2408': {
+    figure: 'mason-house-plan', title: 'House in section and shear walls in plan',
+    labels: { htot: 'h_tot', lf: 'l_f', lby: 'l_by', lw: 'l_w', tw: 't_w', w: 'w_Ek' },
+    caption: 'The webs along the wind stiffen the house.',
+  },
+  'mechanical/J-2409': {
+    figure: 'mason-shear-simple', title: 'Shear wall with its load off centre',
+    labels: { N: 'N_Ed', V: 'V_Ed', l: 'l', e: 'e_Ed' },
+    caption: 'The farther the load stands off centre, the shorter the part in compression.',
+  },
+  'mechanical/J-2411': {
+    figure: 'mason-wall-size', title: 'Wall held at its edges',
+    labels: { h: 'h', l: 'l', t: 't' },
+    caption: 'Here all four edges are held.',
+  },
+  'mechanical/J-2410': {
+    figure: 'mason-tie-wind', title: 'Ties in a cavity wall',
+    labels: { W: 'W_Ed', F: 'F_Ed', sv: 's_v' },
+    caption: 'The ties pass the wind on to the inner leaf.',
+  },
+  'mechanical/J-3101': {
+    figure: 'mason-deep-lintel', title: 'Lintel with the masonry above it',
+    labels: { q: 'q_Ed', lcl: 'l_cl', h: 'h', z: 'z', ab: 'a_b', As: 'A_s' },
+    caption: 'The masonry works as an arch and the bars as its tie.',
+  },
+  'mechanical/J-3401': {
+    figure: 'mason-rc-bending', title: 'Reinforced section and its forces',
+    labels: { b: 'b', d: 'd', z: 'z', As: 'A_s' },
+    caption: 'The masonry presses at the top, and the bars pull at the bottom.',
+  },
+  'mechanical/J-3403': {
+    figure: 'mason-rc-links', title: 'Beam with links',
+    labels: { V: 'V_Ed', d: 'd', s: 's', ax: 'a_x', Asw: 'A_sw', As: 'A_s' },
+    caption: 'Links cross the slanting crack near the support.',
+  },
+  'mechanical/J-3407': {
+    figure: 'mason-confined', title: 'Wall between tie columns',
+    labels: { N: 'N_Ed', V: 'V_Ed', L: 'L', lc: 'l_c', As: 'A_s', y: 'y' },
+    caption: 'The bars at one end pull while the other end is pressed.',
+  },
+  'mechanical/J-5007': {
+    figure: 'timber-laminated', title: 'Beam of glued layers',
+    labels: { L: 'L', b: 'b', h: 'h' },
+    caption: 'A longer, wider or deeper beam holds more weak spots, so its bending strength is lower.',
+  },
+  'mechanical/J-6004': {
+    figure: 'timber-taper-column', title: 'Column that grows toward its foot',
+    labels: { bmin: 'b_min', bmax: 'b_max', l: 'l' },
+    caption: 'The check uses one width between the two; where the column is fixed decides how close it is to the large end.',
+  },
+  'mechanical/J-6005': {
+    figure: 'timber-built-up', title: 'Planks nailed into one column',
+    labels: { N: 'N', l: 'l_x', t: 't', h: 'h' },
+    caption: 'The pieces slip a little on each other, so the column carries less than a solid one of the same size.',
+  },
+  'mechanical/J-6006': {
+    figure: 'timber-column', title: 'Glulam column between two held points',
+    labels: { N: 'N', l: 'l_y', b: 'b', h: 'h' },
+    caption: 'The dashed line shows how it would buckle across its width.',
+  },
+  'mechanical/J-6203': {
+    figure: 'timber-section', title: 'Moments about both axes',
+    labels: { b: 'b', h: 'h', My: 'M_x', Mz: 'M_y' },
+    caption: 'The force along the member makes both moments larger.',
+  },
+  'mechanical/J-6301': {
+    figure: 'timber-tapered', title: 'Beam with two slopes',
+    labels: { q: 'q', hs: 'h_a', h1: 'h_b', l: 'l' },
+    caption: 'The bending stress is largest between the support and midspan, not at the deepest section.',
+  },
+  'mechanical/J-6302': {
+    figure: 'timber-mono-slope', title: 'Beam with one slope',
+    labels: { P: 'P_k', c: 'c', ha: 'h_a', hb: 'h_b', l: 'l' },
+    caption: 'The rule replaces it with a beam of even depth that sags as much.',
+  },
+  'mechanical/J-6303': {
+    figure: 'timber-curved-beam', title: 'Pitched beam with a curve below',
+    labels: { w: 'q_k', dc: 'h_b', de: 'h_a', R: 'R', T: 'θ_T', L: 'l' },
+    caption: 'The moment opens the curve and pulls the layers apart near midspan.',
+  },
+  'mechanical/J-6305': {
+    figure: 'timber-top-notch', title: 'Notch on the pressed side at a support',
+    labels: { V: 'V', D: 'h', D2: 'h_c', e: 'y_n' },
+    caption: 'A notch on the stretched side, cut from below, is far worse because the wood can split at its corner.',
+  },
+  'mechanical/J-7006': {
+    figure: 'timber-stagger', title: 'Two staggered rows',
+    labels: { a: 'a', s: 's_b', d: 'd' },
+    caption: 'When the stagger is less than four times the distance of the rows, both rows count as one.',
+  },
+  'mechanical/J-7007': {
+    figure: 'timber-many-members', title: 'One bolt through four members',
+    labels: { F: 'F', t: 't', d: 'd' },
+    caption: 'Four members make three shear planes. Each plane is checked, and the weakest one counts for all.',
+  },
+  'mechanical/J-7011': {
+    figure: 'timber-bolt-group', title: 'Bolts in a row',
+    labels: { F: 'F', Am: 'A_m', As: 'A_s' },
+    caption: 'The first and the last bolt of a row carry the most.',
+  },
+  'mechanical/J-7012': {
+    figure: 'timber-shear-plate', title: 'Shear plate in the face of a member',
+    labels: { a: 'θ', t: 't' },
+    caption: 'The dashed line follows the grain. The plate is weakest when the force acts across it.',
+  },
+  'mechanical/J-7014': {
+    figure: 'timber-net-holes', title: 'Staggered holes in a tension member',
+    labels: { b: 'b', x: 'x', y: 'y', d: 'd_0' },
+    caption: 'Holes that stand close together along the member count as if they lay in one section.',
+  },
+  'mechanical/J-9003': {
+    figure: 'timber-fire-member', title: 'Section that is left after the fire',
+    labels: { b: 'b_t', h: 'h_t', N: 'N', M: 'M' },
+    caption: 'The char keeps the inside cool, so the wood in the middle keeps its strength.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

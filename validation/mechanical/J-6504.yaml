@@ -1,0 +1,254 @@
+calculation: mechanical/J-6504
+cases:
+- id: J-6504-V1
+  title: I column of three planks with nails, 3.6 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, Annex
+    B and C.2
+  inputs:
+    timber: solid
+    flange_width: 145 mm
+    flange_depth: 45 mm
+    web_width: 45 mm
+    web_depth: 145 mm
+    buckling_length: 3.6 m
+    modulus: 11000 MPa
+    modulus_5: 7400 MPa
+    compressive_strength: 12.9 MPa
+    compressive_strength_k: 21 MPa
+    spacing: 50 mm
+    slip_modulus: 900 N/mm
+    axial_force: 80 kN
+  expect:
+    no_warnings: true
+    results:
+      joint_factor:
+        value: 0.247729871
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 42811225.7
+        unit: mm**4
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 76.979406
+        unit: '1'
+        rel_tol: 2.0e-06
+      relative_slenderness:
+        value: 1.30532444
+        unit: '1'
+        rel_tol: 2.0e-06
+      buckling_factor:
+        value: 0.478586401
+        unit: '1'
+        rel_tol: 2.0e-06
+      capacity:
+        value: 120.851442
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.661969762
+        unit: '1'
+        rel_tol: 2.0e-06
+      shear_force:
+        value: 2.78598249
+        unit: kN
+        rel_tol: 2.0e-06
+      fastener_force:
+        value: 499.658435
+        unit: N
+        rel_tol: 2.0e-06
+- id: J-6504-medium
+  title: Slenderness between 30 and 60
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, Annex
+    B and C.2
+  inputs:
+    timber: solid
+    flange_width: 145 mm
+    flange_depth: 45 mm
+    web_width: 90 mm
+    web_depth: 145 mm
+    buckling_length: 2.2 m
+    modulus: 11000 MPa
+    modulus_5: 7400 MPa
+    compressive_strength: 12.9 MPa
+    compressive_strength_k: 21 MPa
+    spacing: 30 mm
+    slip_modulus: 2500 N/mm
+    axial_force: 100 kN
+  expect:
+    no_warnings: true
+    results:
+      joint_factor:
+        value: 0.362799818
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 67796075.5
+        unit: mm**4
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 43.1658858
+        unit: '1'
+        rel_tol: 2.0e-06
+      relative_slenderness:
+        value: 0.731955321
+        unit: '1'
+        rel_tol: 2.0e-06
+      buckling_factor:
+        value: 0.861712596
+        unit: '1'
+        rel_tol: 2.0e-06
+      capacity:
+        value: 290.130014
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.344673061
+        unit: '1'
+        rel_tol: 2.0e-06
+      shear_force:
+        value: 1.39147598
+        unit: kN
+        rel_tol: 2.0e-06
+      fastener_force:
+        value: 138.47252
+        unit: N
+        rel_tol: 2.0e-06
+- id: J-6504-stocky
+  title: Short column below 30
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, Annex
+    B and C.2
+  inputs:
+    timber: glulam
+    flange_width: 200 mm
+    flange_depth: 90 mm
+    web_width: 120 mm
+    web_depth: 200 mm
+    buckling_length: 1.6 m
+    modulus: 13000 MPa
+    modulus_5: 10800 MPa
+    compressive_strength: 17 MPa
+    compressive_strength_k: 24 MPa
+    spacing: 60 mm
+    slip_modulus: 8000 N/mm
+    axial_force: 200 kN
+  expect:
+    no_warnings: true
+    results:
+      joint_factor:
+        value: 0.12876515
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 201762336.0
+        unit: mm**4
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 27.5915158
+        unit: '1'
+        rel_tol: 2.0e-06
+      relative_slenderness:
+        value: 0.414018197
+        unit: '1'
+        rel_tol: 2.0e-06
+      buckling_factor:
+        value: 0.986463647
+        unit: '1'
+        rel_tol: 2.0e-06
+      capacity:
+        value: 1006.19292
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.198769039
+        unit: '1'
+        rel_tol: 2.0e-06
+      shear_force:
+        value: 1.68953683
+        unit: kN
+        rel_tol: 2.0e-06
+      fastener_force:
+        value: 168.856454
+        unit: N
+        rel_tol: 2.0e-06
+- id: J-6504-over
+  title: Overloaded slender column
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, Annex
+    B and C.2
+  inputs:
+    timber: solid
+    flange_width: 145 mm
+    flange_depth: 45 mm
+    web_width: 45 mm
+    web_depth: 145 mm
+    buckling_length: 5 m
+    modulus: 11000 MPa
+    modulus_5: 7400 MPa
+    compressive_strength: 12.9 MPa
+    compressive_strength_k: 21 MPa
+    spacing: 80 mm
+    slip_modulus: 900 N/mm
+    axial_force: 150 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      joint_factor:
+        value: 0.284194007
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 47105834.8
+        unit: mm**4
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 101.925661
+        unit: '1'
+        rel_tol: 2.0e-06
+      relative_slenderness:
+        value: 1.72833312
+        unit: '1'
+        rel_tol: 2.0e-06
+      buckling_factor:
+        value: 0.294792461
+        unit: '1'
+        rel_tol: 2.0e-06
+      capacity:
+        value: 74.4402553
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 2.01503876
+        unit: '1'
+        rel_tol: 2.0e-06
+      shear_force:
+        value: 8.48054252
+        unit: kN
+        rel_tol: 2.0e-06
+      fastener_force:
+        value: 2537.219
+        unit: N
+        rel_tol: 2.0e-06
+- id: J-6504-slip
+  title: Slip modulus of zero
+  kind: reject
+  source: ''
+  inputs:
+    timber: solid
+    flange_width: 145 mm
+    flange_depth: 45 mm
+    web_width: 45 mm
+    web_depth: 145 mm
+    buckling_length: 3.6 m
+    modulus: 11000 MPa
+    modulus_5: 7400 MPa
+    compressive_strength: 12.9 MPa
+    compressive_strength_k: 21 MPa
+    spacing: 50 mm
+    slip_modulus: 0 N/mm
+    axial_force: 80 kN
+  expect_error: out_of_scope

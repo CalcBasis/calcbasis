@@ -1,0 +1,298 @@
+calculation: mechanical/J-3205
+cases:
+- id: J-3205-V1
+  title: Wall of 240 mm with tie columns every 3 m, small eccentricity
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.2.4, 8.2.5,
+    8.2.7 and 8.2.8, summed over thin fibres
+  inputs:
+    force: 500 kN
+    eccentricity: 40 mm
+    spacing: 3.0 m
+    column_width: 240 mm
+    wall_thickness: 240 mm
+    effective_height: 3.0 m
+    strength: 1.69 MPa
+    concrete: C20
+    face_bars: 308 mm**2
+    bar_grade: HRB400
+    bar_distance: 35 mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 1121.32036
+        unit: kN
+        rel_tol: 0.0002
+      utilization:
+        value: 0.445902901
+        unit: '1'
+        rel_tol: 0.0002
+      eccentric_capacity:
+        value: 1121.32036
+        unit: kN
+        rel_tol: 0.0002
+      axial_capacity:
+        value: 1280.32345
+        unit: kN
+        rel_tol: 1.0e-06
+      compressed_depth:
+        value: 148.174824
+        unit: mm
+        rel_tol: 0.0002
+      relative_depth:
+        value: 0.722804021
+        unit: '1'
+        rel_tol: 0.0002
+      far_stress:
+        value: 71.7567833
+        unit: MPa
+        rel_tol: 0.001
+      extra_eccentricity:
+        value: 12.3579545
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3205-large
+  title: 'Large eccentricity: compressed column left out'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.2.4, 8.2.5,
+    8.2.7 and 8.2.8, summed over thin fibres
+  inputs:
+    force: 80 kN
+    eccentricity: 130 mm
+    spacing: 3.0 m
+    column_width: 240 mm
+    wall_thickness: 240 mm
+    effective_height: 3.0 m
+    strength: 1.69 MPa
+    concrete: C20
+    face_bars: 308 mm**2
+    bar_grade: HRB400
+    bar_distance: 35 mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 280.867406
+        unit: kN
+        rel_tol: 0.0002
+      utilization:
+        value: 0.284831911
+        unit: '1'
+        rel_tol: 0.0002
+      eccentric_capacity:
+        value: 280.867406
+        unit: kN
+        rel_tol: 0.0002
+      axial_capacity:
+        value: 1280.32345
+        unit: kN
+        rel_tol: 1.0e-06
+      compressed_depth:
+        value: 83.9866662
+        unit: mm
+        rel_tol: 0.0002
+      relative_depth:
+        value: 0.409691055
+        unit: '1'
+        rel_tol: 0.0002
+      far_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 0.001
+      extra_eccentricity:
+        value: 12.3579545
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3205-thick
+  title: Wall of 370 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.2.4, 8.2.5,
+    8.2.7 and 8.2.8, summed over thin fibres
+  inputs:
+    force: 700 kN
+    eccentricity: 60 mm
+    spacing: 2.4 m
+    column_width: 240 mm
+    wall_thickness: 370 mm
+    effective_height: 3.6 m
+    strength: 1.89 MPa
+    concrete: C25
+    face_bars: 402 mm**2
+    bar_grade: HPB300
+    bar_distance: 35 mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 1762.65274
+        unit: kN
+        rel_tol: 0.0002
+      utilization:
+        value: 0.397128706
+        unit: '1'
+        rel_tol: 0.0002
+      eccentric_capacity:
+        value: 1762.65274
+        unit: kN
+        rel_tol: 0.0002
+      axial_capacity:
+        value: 2037.58085
+        unit: kN
+        rel_tol: 1.0e-06
+      compressed_depth:
+        value: 242.506424
+        unit: mm
+        rel_tol: 0.0002
+      relative_depth:
+        value: 0.723899772
+        unit: '1'
+        rel_tol: 0.0002
+      far_stress:
+        value: 70.8801825
+        unit: MPa
+        rel_tol: 0.001
+      extra_eccentricity:
+        value: 12.5133409
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 9.72972973
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3205-exam
+  title: 'Wall with tie columns every 2.1 m and 120 mm in compression: 672 kN needs 416 mm² of bars'
+  kind: published
+  source: 'Registered structural engineer examination (China), question on a composite wall: ξ = 0.585, σ_s = 182
+    MPa, A'' = 223200 mm², both faces together 416 mm² for 672 kN; the eccentricity is worked back from x'
+  inputs:
+    force: 672 kN
+    eccentricity: 57.885723 mm
+    spacing: 2.1 m
+    column_width: 240 mm
+    wall_thickness: 240 mm
+    effective_height: 3.0 m
+    strength: 1.69 MPa
+    concrete: C20
+    face_bars: 208 mm**2
+    bar_grade: HPB300
+    bar_distance: 35 mm
+  expect:
+    no_warnings: true
+    results:
+      eccentric_capacity:
+        value: 672.0
+        unit: kN
+        rel_tol: 0.001
+      compressed_depth:
+        value: 120.0
+        unit: mm
+        rel_tol: 0.001
+      relative_depth:
+        value: 0.585
+        unit: '1'
+        rel_tol: 0.001
+      far_stress:
+        value: 182.0
+        unit: MPa
+        rel_tol: 0.003
+- id: J-3205-axial
+  title: Smallest eccentricity in a slender wall, columns far apart, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.2.4, 8.2.5,
+    8.2.7 and 8.2.8, summed over thin fibres
+  inputs:
+    force: 3000 kN
+    eccentricity: 0 mm
+    spacing: 4.5 m
+    column_width: 240 mm
+    wall_thickness: 240 mm
+    effective_height: 4.8 m
+    strength: 1.69 MPa
+    concrete: C20
+    face_bars: 308 mm**2
+    bar_grade: HRB400
+    bar_distance: 35 mm
+  expect:
+    warnings:
+    - wide_spacing
+    - overloaded
+    results:
+      capacity:
+        value: 1330.49125
+        unit: kN
+        rel_tol: 0.0002
+      utilization:
+        value: 2.25480626
+        unit: '1'
+        rel_tol: 0.0002
+      eccentric_capacity:
+        value: 1758.58628
+        unit: kN
+        rel_tol: 0.0002
+      axial_capacity:
+        value: 1330.49125
+        unit: kN
+        rel_tol: 1.0e-06
+      compressed_depth:
+        value: 172.615194
+        unit: mm
+        rel_tol: 0.0002
+      relative_depth:
+        value: 0.842025337
+        unit: '1'
+        rel_tol: 0.0002
+      far_stress:
+        value: -23.6202692
+        unit: MPa
+        rel_tol: 0.001
+      extra_eccentricity:
+        value: 24.4363636
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3205-columns
+  title: Columns without brickwork between them
+  kind: reject
+  source: ''
+  inputs:
+    force: 500 kN
+    eccentricity: 40 mm
+    spacing: 0.24 m
+    column_width: 240 mm
+    wall_thickness: 240 mm
+    effective_height: 3.0 m
+    strength: 1.69 MPa
+    concrete: C20
+    face_bars: 308 mm**2
+    bar_grade: HRB400
+    bar_distance: 35 mm
+  expect_error: invalid_value
+- id: J-3205-high
+  title: Slenderness above 28
+  kind: reject
+  source: ''
+  inputs:
+    force: 500 kN
+    eccentricity: 40 mm
+    spacing: 3.0 m
+    column_width: 240 mm
+    wall_thickness: 240 mm
+    effective_height: 7 m
+    strength: 1.69 MPa
+    concrete: C20
+    face_bars: 308 mm**2
+    bar_grade: HRB400
+    bar_distance: 35 mm
+  expect_error: out_of_scope

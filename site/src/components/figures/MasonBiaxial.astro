@@ -1,0 +1,14 @@
+---
+/** Section of a column with the force off both axes. Slots: b, h (sides), eb, eh (eccentricities), N (force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 292" role="img" aria-label="Rectangular section of a masonry column. The force stands off the centre in both directions.">
+  <Defs />
+  <rect x="150" y="60" width="130" height="170" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M136 145 H296 M215 46 V244" stroke="#7a8890" stroke-width="1" stroke-dasharray="8 4 2 4" /><circle cx="245" cy="105" r="5" fill="#b3402a" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="150" y1="264" x2="280" y2="264" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="110" y1="60" x2="110" y2="230" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="215" y1="40" x2="245" y2="40" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="312" y1="105" x2="312" y2="145" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M150 236 V270 M280 236 V270 M104 60 H144 M104 230 H144 M245 34 V98 M252 105 H318 M300 145 H318" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.b} x={215} y={282} anchor="middle" /><Sym s={l.h} x={102} y={150} anchor="end" /><Sym s={l.eb} x={230} y={30} anchor="middle" /><Sym s={l.eh} x={320} y={130} /><Sym s={l.N} x={256} y={96} /></g>
+  <g class="note"></g>
+</svg>

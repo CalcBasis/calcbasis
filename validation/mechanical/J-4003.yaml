@@ -1,0 +1,359 @@
+calculation: mechanical/J-4003
+cases:
+- id: J-4003-V1
+  title: Cast floors, four kinds of walls
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 5.2.6
+    and 7.2.3
+  inputs:
+    storey_shear: 1450 kN
+    floor: rigid
+    wall: 2
+    walls:
+    - height: 3 m
+      length: 12.6 m
+      thickness: 240 mm
+      count: 2
+      factor: 1
+    - height: 3 m
+      length: 5.4 m
+      thickness: 240 mm
+      count: 8
+      factor: 1
+    - height: 3 m
+      length: 5.4 m
+      thickness: 240 mm
+      count: 4
+      factor: 0.94
+    - height: 2.1 m
+      length: 0.9 m
+      thickness: 240 mm
+      count: 2
+      factor: 1
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 87.3712952
+        unit: kN
+        rel_tol: 1.0e-06
+      share:
+        value: 0.0602560656
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.0674161228
+        unit: MPa
+        rel_tol: 1.0e-06
+      worst_wall:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      worst_stress:
+        value: 0.0674161228
+        unit: MPa
+        rel_tol: 1.0e-06
+      worst_force:
+        value: 203.866355
+        unit: kN
+        rel_tol: 1.0e-06
+      share_by_stiffness:
+        value: 0.0602560656
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4003-semi
+  title: 'Precast slabs: half by stiffness, half by area'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 5.2.6
+    and 7.2.3
+  inputs:
+    storey_shear: 980 kN
+    floor: semi_rigid
+    wall: 2
+    walls:
+    - height: 2.8 m
+      length: 11.4 m
+      thickness: 240 mm
+      count: 2
+      factor: 1
+      gravity: 320
+    - height: 2.8 m
+      length: 5.1 m
+      thickness: 240 mm
+      count: 6
+      factor: 1
+      gravity: 260
+    - height: 2.8 m
+      length: 2.4 m
+      thickness: 240 mm
+      count: 3
+      factor: 1
+      gravity: 140
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 91.451614
+        unit: kN
+        rel_tol: 1.0e-06
+      share:
+        value: 0.0933179735
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.0747153709
+        unit: MPa
+        rel_tol: 1.0e-06
+      worst_wall:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      worst_stress:
+        value: 0.0747153709
+        unit: MPa
+        rel_tol: 1.0e-06
+      worst_force:
+        value: 91.451614
+        unit: kN
+        rel_tol: 1.0e-06
+      share_by_stiffness:
+        value: 0.0873993058
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_by_area:
+        value: 0.0992366412
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4003-flexible
+  title: 'Timber floor: by area only'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 5.2.6
+    and 7.2.3
+  inputs:
+    storey_shear: 400 kN
+    floor: flexible
+    wall: 3
+    walls:
+    - height: 2.8 m
+      length: 11.4 m
+      thickness: 240 mm
+      count: 2
+      factor: 1
+      gravity: 320
+    - height: 2.8 m
+      length: 5.1 m
+      thickness: 240 mm
+      count: 6
+      factor: 1
+      gravity: 260
+    - height: 2.8 m
+      length: 2.4 m
+      thickness: 240 mm
+      count: 3
+      factor: 1
+      gravity: 140
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 21.3740458
+        unit: kN
+        rel_tol: 1.0e-06
+      share:
+        value: 0.0534351145
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.0371077184
+        unit: MPa
+        rel_tol: 1.0e-06
+      worst_wall:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      worst_stress:
+        value: 0.0371077184
+        unit: MPa
+        rel_tol: 1.0e-06
+      worst_force:
+        value: 21.3740458
+        unit: kN
+        rel_tol: 1.0e-06
+      share_by_stiffness:
+        value: 0.028292619
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_by_area:
+        value: 0.0534351145
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4003-same
+  title: 'Three equal walls: a third each'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 5.2.6
+    and 7.2.3
+  inputs:
+    storey_shear: 600 kN
+    floor: rigid
+    wall: 1
+    walls:
+    - height: 3 m
+      length: 6 m
+      thickness: 240 mm
+      count: 3
+      factor: 1
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      share:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.138888889
+        unit: MPa
+        rel_tol: 1.0e-06
+      worst_wall:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      worst_stress:
+        value: 0.138888889
+        unit: MPa
+        rel_tol: 1.0e-06
+      worst_force:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      share_by_stiffness:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4003-no-share
+  title: A pier over 4 times as high as long takes nothing
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 5.2.6
+    and 7.2.3
+  inputs:
+    storey_shear: 500 kN
+    floor: rigid
+    wall: 2
+    walls:
+    - height: 3 m
+      length: 6 m
+      thickness: 240 mm
+      count: 2
+      factor: 1
+    - height: 3 m
+      length: 0.7 m
+      thickness: 240 mm
+      count: 2
+      factor: 1
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      worst_wall:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      worst_stress:
+        value: 0.173611111
+        unit: MPa
+        rel_tol: 1.0e-06
+      worst_force:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      share_by_stiffness:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4003-row
+  title: Row that does not exist
+  kind: reject
+  source: ''
+  inputs:
+    storey_shear: 500 kN
+    floor: rigid
+    wall: 9
+    walls:
+    - height: 3 m
+      length: 12.6 m
+      thickness: 240 mm
+      count: 2
+      factor: 1
+    - height: 3 m
+      length: 5.4 m
+      thickness: 240 mm
+      count: 8
+      factor: 1
+    - height: 3 m
+      length: 5.4 m
+      thickness: 240 mm
+      count: 4
+      factor: 0.94
+    - height: 2.1 m
+      length: 0.9 m
+      thickness: 240 mm
+      count: 2
+      factor: 1
+  expect_error: out_of_scope
+- id: J-4003-no-area
+  title: Precast slabs without gravity loads
+  kind: reject
+  source: Half of the force follows them.
+  inputs:
+    storey_shear: 500 kN
+    floor: semi_rigid
+    wall: 1
+    walls:
+    - height: 3 m
+      length: 12.6 m
+      thickness: 240 mm
+      count: 2
+      factor: 1
+    - height: 3 m
+      length: 5.4 m
+      thickness: 240 mm
+      count: 8
+      factor: 1
+    - height: 3 m
+      length: 5.4 m
+      thickness: 240 mm
+      count: 4
+      factor: 0.94
+    - height: 2.1 m
+      length: 0.9 m
+      thickness: 240 mm
+      count: 2
+      factor: 1
+  expect_error: missing_input
+- id: J-4003-all-slender
+  title: Only slender piers
+  kind: reject
+  source: No stiffness.
+  inputs:
+    storey_shear: 500 kN
+    floor: rigid
+    wall: 1
+    walls:
+    - height: 3 m
+      length: 0.7 m
+      thickness: 240 mm
+  expect_error: out_of_scope

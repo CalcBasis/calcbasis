@@ -1,0 +1,314 @@
+calculation: mechanical/J-4001
+cases:
+- id: J-4001-V1
+  title: Six storeys of solid brick in intensity 8
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 55002-2021, 5.5.1 and 5.5.2;
+    GB/T 50011-2010 (2024), 7.1.4
+  inputs:
+    building: solid_brick
+    acceleration: 0.20g
+    storeys: 6
+    height: 17.6 m
+    width: 12.6 m
+    wall_spacing: 7.2 m
+    floor: cast
+  expect:
+    no_warnings: true
+    results:
+      storey_limit:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 18.0
+        unit: m
+        rel_tol: 1.0e-06
+      height_allowed:
+        value: 18.4
+        unit: m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.3968254
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 11.0
+        unit: m
+        rel_tol: 1.0e-06
+      lost_storeys:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4001-exam
+  title: 'School of sand-lime brick with few cross walls, intensity 7: 4 storeys and 12 m'
+  kind: published
+  source: Class 1 structural engineer examination of China 2013, morning paper, question 33, read 2026-12-26 (m.imarket.qq.com/read/1027049092/5)
+  inputs:
+    building: solid_brick
+    acceleration: 0.10g
+    storeys: 4
+    height: 12 m
+    width: 12.9 m
+    wall_spacing: 5.4 m
+    floor: cast
+    category: important
+    cross_walls: few
+    weak_brick: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      storey_limit:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+      lost_storeys:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4001-p190
+  title: Thin perforated brick with precast slabs
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 55002-2021, 5.5.1 and 5.5.2;
+    GB/T 50011-2010 (2024), 7.1.4
+  inputs:
+    building: perforated_190
+    acceleration: 0.15g
+    storeys: 4
+    height: 12 m
+    width: 10 m
+    wall_spacing: 6.6 m
+    floor: precast
+  expect:
+    no_warnings: true
+    results:
+      storey_limit:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+      height_allowed:
+        value: 15.4
+        unit: m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      lost_storeys:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.825
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4001-frame
+  title: Blocks over a frame storey, step at the entrance
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 55002-2021, 5.5.1 and 5.5.2;
+    GB/T 50011-2010 (2024), 7.1.4
+  inputs:
+    building: frame_block
+    acceleration: 0.10g
+    storeys: 7
+    height: 22.8 m
+    width: 13 m
+    wall_spacing: 7.2 m
+    floor: cast
+    ground_step: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      storey_limit:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 22.0
+        unit: m
+        rel_tol: 1.0e-06
+      height_allowed:
+        value: 23.0
+        unit: m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.75384615
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+      lost_storeys:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4001-round
+  title: 18.4 m still counts as 18 m
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 55002-2021, 5.5.1 and 5.5.2;
+    GB/T 50011-2010 (2024), 7.1.4
+  inputs:
+    building: solid_brick
+    acceleration: 0.20g
+    storeys: 6
+    height: 18.4 m
+    width: 12 m
+    wall_spacing: 7.2 m
+    floor: cast
+  expect:
+    no_warnings: true
+    results:
+      storey_limit:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 18.0
+        unit: m
+        rel_tol: 1.0e-06
+      height_allowed:
+        value: 18.4
+        unit: m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.53333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 11.0
+        unit: m
+        rel_tol: 1.0e-06
+      lost_storeys:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4001-over
+  title: One storey too many
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 55002-2021, 5.5.1 and 5.5.2;
+    GB/T 50011-2010 (2024), 7.1.4
+  inputs:
+    building: block
+    acceleration: 0.40g
+    storeys: 4
+    height: 11.8 m
+    width: 9 m
+    wall_spacing: 3.6 m
+    floor: cast
+  expect:
+    warnings:
+    - overloaded
+    results:
+      storey_limit:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 9.0
+        unit: m
+        rel_tol: 1.0e-06
+      height_allowed:
+        value: 9.4
+        unit: m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.31111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 7.0
+        unit: m
+        rel_tol: 1.0e-06
+      lost_storeys:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      utilization:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4001-zone9
+  title: Thin perforated brick in intensity 9
+  kind: reject
+  source: The table has no value.
+  inputs:
+    building: perforated_190
+    acceleration: 0.40g
+    storeys: 2
+    height: 6 m
+    width: 9 m
+    wall_spacing: 3.6 m
+    floor: cast
+  expect_error: out_of_scope
+- id: J-4001-frame-school
+  title: School over a frame storey
+  kind: reject
+  source: GB 55002, 5.5.1, item 2.
+  inputs:
+    building: frame_brick_240
+    acceleration: 0.10g
+    storeys: 4
+    height: 14 m
+    width: 12 m
+    wall_spacing: 7.2 m
+    floor: cast
+    category: important
+  expect_error: out_of_scope
+- id: J-4001-timber9
+  title: Timber roof in intensity 9
+  kind: reject
+  source: The table has no value.
+  inputs:
+    building: solid_brick
+    acceleration: 0.40g
+    storeys: 2
+    height: 6 m
+    width: 9 m
+    wall_spacing: 3.6 m
+    floor: timber_roof
+  expect_error: out_of_scope

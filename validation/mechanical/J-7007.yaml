@@ -1,0 +1,296 @@
+calculation: mechanical/J-7007
+cases:
+- id: J-7007-V1
+  title: Outer members of 40 and 70 mm on a middle one of 100 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 6.2.5 to 6.2.11
+  inputs:
+    members:
+    - thickness: 40 mm
+      embedment: 30 MPa
+    - thickness: 100 mm
+      embedment: 30 MPa
+    - thickness: 70 mm
+      embedment: 30 MPa
+    diameter: 16 mm
+    yield_strength: 235 MPa
+    fasteners: 4
+    force: 25 kN
+  expect:
+    no_warnings: true
+    results:
+      plane_capacity:
+        value: 4.21641158
+        unit: kN
+        rel_tol: 1.0e-06
+      weakest_plane:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      planes:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 33.7312926
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.741151556
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7007-five
+  title: Five members with one thin outer one
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 6.2.5 to 6.2.11
+  inputs:
+    members:
+    - thickness: 30 mm
+      embedment: 30 MPa
+    - thickness: 80 mm
+      embedment: 30 MPa
+    - thickness: 60 mm
+      embedment: 30 MPa
+    - thickness: 80 mm
+      embedment: 30 MPa
+    - thickness: 60 mm
+      embedment: 30 MPa
+    diameter: 16 mm
+    yield_strength: 235 MPa
+    fasteners: 6
+    force: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      plane_capacity:
+        value: 3.28767123
+        unit: kN
+        rel_tol: 1.0e-06
+      weakest_plane:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      planes:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 78.9041096
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.760416667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7007-four
+  title: Four members, two of them across the grain
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 6.2.5 to 6.2.11
+  inputs:
+    members:
+    - thickness: 50 mm
+      embedment: 31 MPa
+    - thickness: 60 mm
+      embedment: 18 MPa
+    - thickness: 60 mm
+      embedment: 31 MPa
+    - thickness: 50 mm
+      embedment: 18 MPa
+    diameter: 20 mm
+    yield_strength: 235 MPa
+    fasteners: 2
+  expect:
+    no_warnings: true
+    results:
+      plane_capacity:
+        value: 2.9382749
+        unit: kN
+        rel_tol: 1.0e-06
+      weakest_plane:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mode:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      planes:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 17.6296494
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7007-factors
+  title: Moist and hot timber, 100 years, a row of bolts
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 6.2.5 to 6.2.11
+  inputs:
+    members:
+    - thickness: 50 mm
+      embedment: 30 MPa
+    - thickness: 90 mm
+      embedment: 30 MPa
+    - thickness: 60 mm
+      embedment: 30 MPa
+    diameter: 16 mm
+    yield_strength: 235 MPa
+    fasteners: 4
+    force: 10 kN
+    moist: 'yes'
+    hot: 'yes'
+    design_life: '100'
+    group_factor: 0.9
+  expect:
+    no_warnings: true
+    results:
+      plane_capacity:
+        value: 2.44115757
+        unit: kN
+        rel_tol: 1.0e-06
+      weakest_plane:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      planes:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 19.5292606
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.512052156
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7007-other-timber
+  title: The thicker outer member is the weaker one
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 6.2.5 to 6.2.11
+  inputs:
+    members:
+    - thickness: 40 mm
+      embedment: 40 MPa
+    - thickness: 120 mm
+      embedment: 40 MPa
+    - thickness: 45 mm
+      embedment: 15 MPa
+    diameter: 16 mm
+    yield_strength: 235 MPa
+  expect:
+    no_warnings: true
+    results:
+      plane_capacity:
+        value: 2.46575342
+        unit: kN
+        rel_tol: 1.0e-06
+      weakest_plane:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      planes:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 4.93150685
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7007-over
+  title: Overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 6.2.5 to 6.2.11
+  inputs:
+    members:
+    - thickness: 40 mm
+      embedment: 30 MPa
+    - thickness: 80 mm
+      embedment: 30 MPa
+    - thickness: 40 mm
+      embedment: 30 MPa
+    diameter: 12 mm
+    yield_strength: 235 MPa
+    fasteners: 2
+    force: 30 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      plane_capacity:
+        value: 2.74986628
+        unit: kN
+        rel_tol: 1.0e-06
+      weakest_plane:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      planes:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 10.9994651
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.72740535
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7007-two
+  title: Only two members
+  kind: reject
+  source: ''
+  inputs:
+    diameter: 16 mm
+    yield_strength: 235 MPa
+    members:
+    - &id001
+      thickness: 50 mm
+      embedment: 30 MPa
+    - *id001
+  expect_error: invalid_value
+- id: J-7007-thick
+  title: Bolt of 30 mm
+  kind: reject
+  source: ''
+  inputs:
+    diameter: 30 mm
+    yield_strength: 235 MPa
+    members:
+    - &id002
+      thickness: 50 mm
+      embedment: 30 MPa
+    - *id002
+    - *id002
+    - *id002
+  expect_error: out_of_scope
