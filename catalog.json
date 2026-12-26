@@ -1474,7 +1474,7 @@
     }
   },
   "counts": {
-    "available": 5224,
+    "available": 5239,
     "hosted": 675,
     "planned": 0
   },
@@ -273739,14 +273739,14 @@
         "浓缩锅",
         "恒液位蒸发",
         "boil down kettle",
-        "boil down a batch",
+        "boil down a batch from 10 to 40 percent solids",
         "浓缩要多久",
         "蒸多久"
       ],
       "group": "evaporators",
       "slug": "d-2004-batch-evaporation-time",
       "guidance": "Use this for a kettle or a batch evaporator. Take the boiling points from mechanical/D-1204 and the coefficients from a run. Feed that keeps the level leaves more surface covered but must be warmed while the batch boils.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-24T19:39:31+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -309877,12 +309877,13 @@
         "安装高度压差",
         "small piston lifts large load",
         "小力举大力",
-        "连通活塞"
+        "连通活塞",
+        "小活塞推大活塞"
       ],
       "group": "fluid-power-basics",
       "slug": "f-1002-pascal-press",
       "guidance": "Use this to see what a hydraulic jack or press does with a small force, and what a difference in height does to the pressure. Every 10 m of oil are about 0.85 bar. For a lever pump with its strokes use mechanical/F-2017.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-24T19:39:31+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -833580,12 +833581,14 @@
         "美标风荷载",
         "速度压",
         "风压",
-        "基本风速"
+        "基本风速",
+        "wind velocity pressure mph",
+        "风速 mph 速度压力"
       ],
       "group": "wind-asce",
       "slug": "l-2007-asce-velocity-pressure",
       "guidance": "Use this for the velocity pressure q_z or q_h that every ASCE 7 wind pressure starts from. Give the basic wind speed for the risk category, K_z from mechanical/L-2006 and the edition. For ASCE 7-16 also give K_d, which is inside the velocity pressure in that edition; in ASCE 7-22 K_d is applied later with the pressure coefficients. K_zt is 1.0 on level ground. Give the ground elevation to take credit for thinner air at altitude; left out, K_e is 1.0.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-24T19:39:31+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -1130860,12 +1130863,13 @@
         "minimum net flow area",
         "爆破片口径",
         "爆破片泄放面积",
-        "爆破片计算"
+        "爆破片计算",
+        "爆破片面积计算"
       ],
       "group": "pressure-relief",
       "slug": "p-908-rupture-disk-sizing",
       "guidance": "Use this for a rupture disk that vents straight to atmosphere through a short, full-size pipe. Compare the area with the maker's minimum net flow area. For a disk in a longer line or feeding a header, the whole line must be sized by the flow resistance method instead.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-24T19:39:31+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1453813,13 +1453817,13 @@
         "平推流反应器",
         "反应器体积",
         "可逆放热反应",
-        "size of a tube reactor that the reaction heats up",
+        "how large must a tube reactor be that the reaction heats up",
         "绝热固定床反应器要多大体积"
       ],
       "group": "reactor-heat",
       "slug": "u-5101-adiabatic-tubular-reactor",
       "guidance": "Use this for a tube or a bed without cooling. If the conversion of fastest reaction lies far above 0, a stirred tank in front of the tube saves volume.",
-      "updated": "2026-12-26T02:11:31+00:00",
+      "updated": "2026-12-26T03:52:40+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1454835,6 +1454839,356 @@
         }
       ],
       "featured_case": "U-5106-V1"
+    },
+    {
+      "id": "mechanical/U-5109",
+      "name": "Cooled tubular reactor: largest tube without runaway and with good selectivity",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest tube diameter of a cooled reactor with a wanted and an unwanted exothermic reaction side by side, so that the hot spot stays below the temperature that the selectivity allows, by the criteria of Westerterp and Ptasiński.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "concentration",
+          "description": "Reactant at the inlet, per volume of gas at the conditions of the reactor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_0",
+          "unit": "mol/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mol/m**3"
+          },
+          "symbol_latex": "C_0"
+        },
+        {
+          "name": "wanted_constant",
+          "description": "First order rate constant of the wanted reaction per bed volume at the reference temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_P",
+          "unit": "1/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/s"
+          },
+          "symbol_latex": "k_{P}"
+        },
+        {
+          "name": "wanted_energy",
+          "description": "Activation energy of the wanted reaction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_P",
+          "unit": "kJ/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/mol"
+          },
+          "symbol_latex": "E_{P}"
+        },
+        {
+          "name": "wanted_heat",
+          "description": "Heat released by the wanted reaction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_P",
+          "unit": "kJ/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/mol"
+          },
+          "symbol_latex": "h_{P}"
+        },
+        {
+          "name": "unwanted_constant",
+          "description": "First order rate constant of the unwanted reaction per bed volume at the reference temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_X",
+          "unit": "1/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/s"
+          },
+          "symbol_latex": "k_{X}"
+        },
+        {
+          "name": "unwanted_energy",
+          "description": "Activation energy of the unwanted reaction; above that of the wanted one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_X",
+          "unit": "kJ/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/mol"
+          },
+          "symbol_latex": "E_{X}"
+        },
+        {
+          "name": "unwanted_heat",
+          "description": "Heat released by the unwanted reaction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_X",
+          "unit": "kJ/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/mol"
+          },
+          "symbol_latex": "h_{X}"
+        },
+        {
+          "name": "reference_temperature",
+          "description": "Temperature at which the rate constants hold.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "coolant_temperature",
+          "description": "Temperature of the coolant, also of the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_K",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{K}"
+        },
+        {
+          "name": "allowed_ratio",
+          "description": "Highest allowed ratio of unwanted to wanted rate at the hot spot.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{a}"
+        },
+        {
+          "name": "allowed_temperature",
+          "description": "Highest allowed temperature; replaces the ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "heat_transfer",
+          "description": "Overall heat transfer coefficient from the bed to the coolant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "gas_capacity",
+          "description": "Density times specific heat capacity of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ·c_p",
+          "unit": "kJ/(m**3*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(m**3*K)"
+          },
+          "symbol_latex": "ρ·c_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "largest_diameter",
+          "description": "Largest tube diameter, second criterion.",
+          "unit": "mm",
+          "symbol": "d_2",
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "safe_diameter",
+          "description": "Largest tube diameter, first and stricter criterion: it holds for any feed temperature up to the limit.",
+          "unit": "mm",
+          "symbol": "d_1",
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "hot_temperature",
+          "description": "Highest allowed temperature.",
+          "unit": "degC",
+          "symbol": "t_h",
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "hot_ratio",
+          "description": "Unwanted over wanted rate at this temperature.",
+          "unit": "1",
+          "symbol": "S_h",
+          "symbol_latex": "S_h"
+        },
+        {
+          "name": "adiabatic_rise",
+          "description": "Adiabatic temperature rise by the wanted reaction alone.",
+          "unit": "delta_degC",
+          "symbol": "Δ t_P",
+          "symbol_latex": "\\Delta t_P"
+        },
+        {
+          "name": "hot_heat",
+          "description": "Heat release per bed volume at the inlet concentration and the highest temperature.",
+          "unit": "MW/m**3",
+          "symbol": "q_h",
+          "symbol_latex": "q_{h}"
+        },
+        {
+          "name": "length_ratio",
+          "description": "Reactor length at the coolant temperature over that at the highest temperature.",
+          "unit": "1",
+          "symbol": "n_L",
+          "symbol_latex": "n_L"
+        },
+        {
+          "name": "coolant_ratio",
+          "description": "Unwanted over wanted rate at the coolant temperature.",
+          "unit": "1",
+          "symbol": "S_K",
+          "symbol_latex": "S_{K}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "k(T) = k_r·exp[(E/R)·(1/T_r − 1/T)], S = k_X/k_P, S(T_h) = S_a",
+          "latex": "k(T) = k_r \\exp \\left[ \\frac{E}{R} \\left( \\frac{1}{T_r} - \\frac{1}{T} \\right) \\right], \\quad S = \\frac{k_X}{k_P}, \\quad S(T_h) = S_a"
+        },
+        {
+          "text": "d_1 = 4·U·(T_h − T_K)/q_h, q_h = C_0·[k_P·h_P + k_X·h_X] at T_h",
+          "latex": "d_1 = \\frac{4 U (T_h - T_K)}{q_h}, \\quad q_h = C_0 \\left( k_P h_P + k_X h_X \\right)_{T_h}"
+        },
+        {
+          "text": "d_2 = d_1/{1 − [(T_h − T_K)/Δt_P]·(1 + S_K)/(1 + S_K·h_X/h_P)}, Δt_P = C_0·h_P/(ρ·c_p)",
+          "latex": "d_2 = \\frac{d_1}{1 - \\frac{T_h - T_K}{\\Delta t_P} \\cdot \\frac{1 + S_K}{1 + S_K h_X / h_P}}, \\quad \\Delta t_P = \\frac{C_0 h_P}{\\rho c_p}"
+        },
+        {
+          "text": "n_L = [k_P + k_X]_h/[k_P + k_X]_K",
+          "latex": "n_L = \\frac{(k_P + k_X)_{T_h}}{(k_P + k_X)_{T_K}}"
+        }
+      ],
+      "assumptions": [
+        "Both reactions are of first order in the same reactant and give off heat. Plug flow, one temperature over the cross-section, constant coolant temperature, constant gas velocity and properties.",
+        "The feed enters at the coolant temperature for the second criterion."
+      ],
+      "limitations": [
+        "Not for rate laws with adsorption or orders other than one: the source warns that the method fails there.",
+        "Tubes with a radial temperature profile: use the overall coefficient of the bed, which contains the resistance inside it.",
+        "The source recommends a length ratio of 3 to 5; above that the tube gets very long and the selectivity gains little."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Safe design of cooled tubular reactors for exothermic, multiple reactions; parallel reactions I, Chemical Engineering Science 39 (1984) pages 235 to 244",
+          "license_status": "method_cited",
+          "publisher": "K. R. Westerterp and K. J. Ptasiński, University of Twente",
+          "section": "Equations 20 to 35",
+          "url": "https://ris.utwente.nl/ws/files/6737758/Westerterp84safe.pdf",
+          "note": "Read as page images for both criteria; the relations were derived again."
+        },
+        {
+          "title": "Both criteria in dimensional form",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The first holds where the cooling at the highest temperature carries away the heat of the feed; the second where the first slope of the temperature over the conversion stays below the line to the curve of the maxima."
+        }
+      ],
+      "related": [
+        "mechanical/U-5101",
+        "mechanical/U-5103",
+        "mechanical/U-5112",
+        "mechanical/U-8101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/U-5109.yaml"
+      },
+      "name_zh": "列管式反应器不飞温的最大管径（Westerterp 判据）",
+      "keywords": [
+        "tube diameter runaway",
+        "hot spot criterion",
+        "multitubular reactor",
+        "parametric sensitivity",
+        "coolant temperature",
+        "selectivity partial oxidation",
+        "Westerterp",
+        "列管式反应器",
+        "管径",
+        "飞温",
+        "热点温度",
+        "参数敏感性",
+        "冷却温度",
+        "选择性",
+        "cooled tubular reactor diameter without runaway",
+        "列管式反应器管径多大不会飞温"
+      ],
+      "group": "reactor-heat",
+      "slug": "u-5109-safe-tube-diameter",
+      "guidance": "Use this at the start of a design to pick tube diameter and coolant temperature together. Then calculate the profile along the tube.",
+      "updated": "2026-12-26T06:19:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-5109-V1"
     },
     {
       "id": "mechanical/U-5112",
@@ -1457840,6 +1458194,247 @@
         }
       ],
       "featured_case": "U-6101-V1"
+    },
+    {
+      "id": "mechanical/U-6103",
+      "name": "Bed length above which axial mixing does not matter",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shortest length of a packed or trickle bed for which mixing along the flow costs no more than a few percent of catalyst, from the conversion, the order and the Péclet number of the particle.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "particle_diameter",
+          "description": "Diameter of the particle, or of the sphere of equal volume.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_p"
+        },
+        {
+          "name": "particle_peclet",
+          "description": "Péclet number of the particle: velocity times particle diameter over axial dispersion coefficient, all for the same cross-section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Pe_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "Pe_p"
+        },
+        {
+          "name": "order",
+          "description": "Order of the reaction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "first order",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "conversion",
+          "description": "Conversion at the outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "X",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.9999999,
+            "unit": "1"
+          },
+          "symbol_latex": "X"
+        },
+        {
+          "name": "allowed_excess",
+          "description": "Allowed extra length over that of a reactor without axial mixing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.05,
+            "reason": "usual limit in laboratory work",
+            "unit": "1"
+          },
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "length",
+          "description": "Length of the bed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shortest_length",
+          "description": "Shortest bed that keeps the limit.",
+          "unit": "m",
+          "symbol": "H_m",
+          "symbol_latex": "H_{m}"
+        },
+        {
+          "name": "length_ratio",
+          "description": "The same over the particle diameter.",
+          "unit": "1",
+          "symbol": "n_H",
+          "symbol_latex": "n_H"
+        },
+        {
+          "name": "excess",
+          "description": "Extra length that the mixing costs in the given bed.",
+          "unit": "1",
+          "symbol": "f_x",
+          "symbol_latex": "f_{x}"
+        },
+        {
+          "name": "bed_peclet",
+          "description": "Péclet number of the given bed.",
+          "unit": "1",
+          "symbol": "Pe_H",
+          "symbol_latex": "Pe_H"
+        },
+        {
+          "name": "peclet_needed",
+          "description": "Péclet number of the bed that keeps the limit.",
+          "unit": "1",
+          "symbol": "Pe_m",
+          "symbol_latex": "Pe_m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "H_m/d_p = n·ln[1/(1 − X)]/(f_a·Pe_p)",
+          "latex": "\\frac{H_m}{d_p} = \\frac{n}{f_a Pe_p} \\ln \\frac{1}{1 - X}"
+        },
+        {
+          "text": "f_x = n·ln[1/(1 − X)]/Pe_H, Pe_H = Pe_p·H/d_p, Pe_m = n·ln[1/(1 − X)]/f_a",
+          "latex": "f_x = \\frac{n}{Pe_H} \\ln \\frac{1}{1 - X}, \\quad Pe_H = Pe_p \\frac{H}{d_p}, \\quad Pe_m = \\frac{n}{f_a} \\ln \\frac{1}{1 - X}"
+        }
+      ],
+      "assumptions": [
+        "Constant temperature and density, power law rate, small axial mixing: the first term of a series is used, which is good to about a tenth of the excess at 10 %.",
+        "With 5 % the relation is the well-known one with the factor 20."
+      ],
+      "limitations": [
+        "The Péclet number must be known: for liquids in trickle beds and for small Reynolds numbers it is far below that of a gas at high flow, so such beds must be much longer.",
+        "Not for reactions that heat the bed: there the mixing of the heat matters too.",
+        "Flow along the wall is another error: keep at least ten particles over the diameter of the tube."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Extra length by axial mixing",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The mole balance with dispersion was solved for small dispersion, with the profile without dispersion in the small term."
+        },
+        {
+          "title": "Elements of Chemical Reaction Engineering, web pages and lecture summaries of the author",
+          "license_status": "method_cited",
+          "publisher": "H. S. Fogler, University of Michigan",
+          "section": "Chapter 12, diffusion and reaction in porous catalysts, examples 12-1 to 12-4",
+          "url": "https://public.websites.umich.edu/~essen/html/byconcept/chapter12.pdf",
+          "note": "Read as extracted text for the effective diffusivity, the effectiveness factors, the criteria of Weisz-Prater and Mears and for the numbers of the examples, which are used as verification cases."
+        },
+        {
+          "title": "Elements of Chemical Reaction Engineering, web pages and lecture summaries of the author",
+          "license_status": "method_cited",
+          "publisher": "H. S. Fogler, University of Michigan",
+          "section": "Chapter 14, models for nonideal reactors, example 14-2",
+          "url": "https://public.websites.umich.edu/~essen/html/byconcept/chapter14.pdf",
+          "note": "Read as extracted text for the tanks-in-series and the dispersion model and for the numbers of the example, which are used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/U-4103",
+        "mechanical/U-4104",
+        "mechanical/U-6101",
+        "mechanical/U-7103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/U-6103.yaml"
+      },
+      "name_zh": "轴向返混可忽略的最小床长（活塞流判据）",
+      "keywords": [
+        "axial dispersion criterion",
+        "plug flow criterion",
+        "Mears criterion",
+        "minimum bed length",
+        "Bodenstein number",
+        "laboratory reactor criteria",
+        "trickle bed plug flow",
+        "轴向返混判据",
+        "活塞流判据",
+        "最小床长",
+        "佩克莱数",
+        "实验反应器",
+        "滴流床活塞流",
+        "laboratory bed length to neglect axial dispersion",
+        "实验室固定床多长才能忽略返混"
+      ],
+      "group": "catalyst-particles",
+      "slug": "u-6103-axial-mixing-bed-length",
+      "guidance": "Use this before kinetic tests in a short laboratory bed. It also covers trickle beds, with the Péclet number of the liquid.",
+      "updated": "2026-12-26T06:19:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-6103-V1"
     },
     {
       "id": "mechanical/U-6105",
@@ -1462215,6 +1462810,2154 @@
       "featured_case": "U-7004-V1"
     },
     {
+      "id": "mechanical/U-7005",
+      "name": "Gas holdup in a bubble column with molten wax (Fischer-Tropsch)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gas share of a bubble column with hot wax or a similar organic liquid of low density, for foaming and for churning flow, with a perforated plate or a fine sintered plate as distributor.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "regime",
+          "description": "Foaming: small bubbles that gather as foam. Churning: large bubbles or slugs without foam.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "foaming",
+            "churning"
+          ]
+        },
+        {
+          "name": "distributor",
+          "description": "Gas distributor: holes of 1 to 4 mm, or a sintered metal plate with pores of 0.04 mm.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "holes",
+            "sintered"
+          ],
+          "default": {
+            "value": "holes",
+            "reason": "the usual kind in large columns"
+          }
+        },
+        {
+          "name": "gas_velocity",
+          "description": "Superficial gas velocity at the conditions in the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "u_G",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.01,
+            "hard_min_exclusive": false,
+            "hard_max": 0.15,
+            "unit": "m/s"
+          },
+          "symbol_latex": "u_{G}"
+        },
+        {
+          "name": "column_diameter",
+          "description": "Inner diameter of the column; needed with holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the hot liquid; needed with holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_L",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{L}"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Viscosity of the hot liquid; needed for foam with holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_L",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_L"
+        },
+        {
+          "name": "surface_tension",
+          "description": "Surface tension of the hot liquid; needed with holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_L",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma_L"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas in the column; needed for foam with holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_G",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{G}"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of the holes; needed for foam with holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "hole_velocity",
+          "description": "Gas velocity in the holes; needed for foam with holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u_o",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "u_{o}"
+        },
+        {
+          "name": "clear_height",
+          "description": "Height of the liquid without gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "holdup",
+          "description": "Share of the gas in the bubbling volume.",
+          "unit": "1",
+          "symbol": "ε_G",
+          "symbol_latex": "\\varepsilon_G"
+        },
+        {
+          "name": "expanded_height",
+          "description": "Height with gas.",
+          "unit": "m",
+          "symbol": "H_G",
+          "symbol_latex": "H_G"
+        },
+        {
+          "name": "bubble_velocity",
+          "description": "Mean rise velocity of the gas.",
+          "unit": "m/s",
+          "symbol": "u_m",
+          "symbol_latex": "u_{m}"
+        },
+        {
+          "name": "low",
+          "description": "Holdup less 30 %.",
+          "unit": "1",
+          "symbol": "ε_1",
+          "symbol_latex": "\\varepsilon_1"
+        },
+        {
+          "name": "high",
+          "description": "Holdup plus 30 %.",
+          "unit": "1",
+          "symbol": "ε_2",
+          "symbol_latex": "\\varepsilon_2"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "foam, holes: 100·ε_G = 12·Bo^(−0.19)·We^0.13·Ga^0.11·Fr^0.19",
+          "latex": "\\text{foam, holes: } 100 \\, \\varepsilon_G = 12 \\, Bo^{-0.19} We^{0.13} Ga^{0.11} Fr^{0.19}"
+        },
+        {
+          "text": "churning, holes: 100·ε_G = 25·Bo^0.15·Fr^0.60",
+          "latex": "\\text{churning, holes: } 100 \\, \\varepsilon_G = 25 \\, Bo^{0.15} Fr^{0.60}"
+        },
+        {
+          "text": "sintered plate: foam 100·ε_G = 10560·u_G/(1 + 130·u_G); churning 98·u_G^0.61, u_G in m/s",
+          "latex": "\\begin{gathered} \\text{sintered plate, } u_G \\text{ in m/s:} \\\\ \\text{foam } 100 \\, \\varepsilon_G = \\frac{10560 \\, u_G}{1 + 130 \\, u_G}, \\quad \\text{churning } 98 \\, u_G^{0.61} \\end{gathered}"
+        },
+        {
+          "text": "Bo = d_c²·ρ_L·g/σ_L, We = d_o·ρ_G·u_o²/σ_L, Ga = d_c³·g·ρ_L²/μ_L², Fr = u_G/√(g·d_c)",
+          "latex": "\\begin{gathered} Bo = \\frac{d_c^2 \\rho_L g}{\\sigma_L}, \\quad We = \\frac{d_o \\rho_G u_o^2}{\\sigma_L} \\\\ Ga = \\frac{d_c^3 g \\rho_L^2}{\\mu_L^2}, \\quad Fr = \\frac{u_G}{\\sqrt{g d_c}} \\end{gathered}"
+        },
+        {
+          "text": "H_G = H_0/(1 − ε_G), u_m = u_G/ε_G",
+          "latex": "H_G = \\frac{H_0}{1 - \\varepsilon_G}, \\quad u_m = \\frac{u_G}{\\varepsilon_G}"
+        }
+      ],
+      "assumptions": [
+        "Hot liquid without solids at rest. About nine of ten measured points lie within 30 % of the equations."
+      ],
+      "limitations": [
+        "Measured with waxes of 655 to 730 kg/m³, 1.9 to 6.4 mPa·s and 20 to 28 mN/m, gas near atmospheric pressure, in columns of 51 and 229 mm. Large columns and high pressure lie outside.",
+        "Which regime appears depends on the way the gas was started and on traces in the wax: calculate both.",
+        "Catalyst particles change the foam and lower the holdup in most cases."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Hydrodynamics of Fischer-Tropsch synthesis in slurry bubble column reactors, final report (June 1987)",
+          "license_status": "public_domain",
+          "publisher": "Texas A&M University for the US Department of Energy",
+          "section": "Equations VI-1 to VI-18, tables VI-2 to VI-4",
+          "url": "https://www.osti.gov/servlets/purl/5823505",
+          "note": "Read as page images for the four equations and their ranges."
+        }
+      ],
+      "related": [
+        "mechanical/U-7001",
+        "mechanical/U-7006",
+        "mechanical/U-7002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/U-7005.yaml"
+      },
+      "name_zh": "高温蜡相鼓泡塔的气含率（费托合成）",
+      "keywords": [
+        "Fischer-Tropsch bubble column",
+        "molten wax gas holdup",
+        "foam bubble column",
+        "slurry reactor wax",
+        "sintered metal plate",
+        "churn-turbulent holdup",
+        "费托合成",
+        "熔融石蜡",
+        "蜡相鼓泡塔",
+        "气含率",
+        "泡沫流",
+        "浆态床",
+        "gas holdup of a bubble column with molten wax",
+        "熔融石蜡鼓泡塔的气含率"
+      ],
+      "group": "multiphase-reactors",
+      "slug": "u-7005-molten-wax-gas-holdup",
+      "guidance": "Use this for hot wax instead of the correlations for water, which give less gas than foaming wax holds.",
+      "updated": "2026-12-26T06:19:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-7005-V1"
+    },
+    {
+      "id": "mechanical/U-7006",
+      "name": "Solids over the height of a slurry bubble column",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Concentration of catalyst or other solids over the height of a slurry bubble column with the sedimentation and dispersion model, at rest or with slurry flowing up, with the settling velocity and the mixing of the solids.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_velocity",
+          "description": "Superficial gas velocity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "u_G",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "u_{G}"
+        },
+        {
+          "name": "column_diameter",
+          "description": "Inner diameter of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "expanded_height",
+          "description": "Height of the bubbling slurry.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_G",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_G"
+        },
+        {
+          "name": "gas_holdup",
+          "description": "Gas share of the bubbling slurry; needed with a slurry flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.8,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "only used with a slurry flow",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_G"
+        },
+        {
+          "name": "terminal_velocity",
+          "description": "Settling velocity of one particle in the liquid (see S-1001).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "u_t",
+          "unit": "mm/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm/s"
+          },
+          "symbol_latex": "u_{t}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_L",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{L}"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Viscosity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_L",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_L"
+        },
+        {
+          "name": "solids_density",
+          "description": "Density of the particles, with liquid in the pores.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_s",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_s"
+        },
+        {
+          "name": "solids",
+          "description": "Solids per volume of slurry: the mean of the column without slurry flow, that of the feed with flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_m",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "C_m"
+        },
+        {
+          "name": "slurry_velocity",
+          "description": "Superficial velocity of the slurry upwards.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u_s",
+          "unit": "mm/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm/s"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no slurry flow",
+            "unit": "mm/s"
+          },
+          "symbol_latex": "u_{s}"
+        },
+        {
+          "name": "level",
+          "description": "Height at which the concentration is wanted, as a share of the bubbling height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "middle of the column",
+            "unit": "1"
+          },
+          "symbol_latex": "x"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "concentration",
+          "description": "Solids per volume of slurry at the level.",
+          "unit": "kg/m**3",
+          "symbol": "C_x",
+          "symbol_latex": "C_{x}"
+        },
+        {
+          "name": "bottom",
+          "description": "Solids at the bottom.",
+          "unit": "kg/m**3",
+          "symbol": "C_B",
+          "symbol_latex": "C_{B}"
+        },
+        {
+          "name": "top",
+          "description": "Solids at the top.",
+          "unit": "kg/m**3",
+          "symbol": "C_T",
+          "symbol_latex": "C_T"
+        },
+        {
+          "name": "settling_velocity",
+          "description": "Settling velocity among the other particles.",
+          "unit": "mm/s",
+          "symbol": "u_p",
+          "symbol_latex": "u_p"
+        },
+        {
+          "name": "dispersion",
+          "description": "Mixing coefficient of the solids.",
+          "unit": "cm**2/s",
+          "symbol": "E_s",
+          "symbol_latex": "E_s"
+        },
+        {
+          "name": "settling_number",
+          "description": "Settling against mixing over the height.",
+          "unit": "1",
+          "symbol": "N_s",
+          "symbol_latex": "N_s"
+        },
+        {
+          "name": "peclet",
+          "description": "Péclet number of the solids.",
+          "unit": "1",
+          "symbol": "Pe_s",
+          "symbol_latex": "Pe_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "u_p = 1.33·u_t^0.75·u_G^0.25·φ_L^2.5, φ_L = 1 − C_m/ρ_s",
+          "latex": "u_p = 1.33 \\, u_t^{0.75} u_G^{0.25} \\varphi_L^{2.5}, \\quad \\varphi_L = 1 - \\frac{C_m}{\\rho_s}"
+        },
+        {
+          "text": "E_s = u_G·d_c/Pe_s, Pe_s = 8.4·(Fr^6/Re)^0.107, Fr = u_G/√(g·d_c), Re = u_G·d_c·ρ_L/μ_L",
+          "latex": "\\begin{gathered} E_s = \\frac{u_G d_c}{Pe_s}, \\quad Pe_s = 8.4 \\left( \\frac{Fr^6}{Re} \\right)^{0.107} \\\\ Fr = \\frac{u_G}{\\sqrt{g d_c}}, \\quad Re = \\frac{u_G d_c \\rho_L}{\\mu_L} \\end{gathered}"
+        },
+        {
+          "text": "no flow: C_x = C_B·exp(−N_s·x), C_B = C_m·N_s/[1 − exp(−N_s)], N_s = φ_L·u_p·H_G/E_s",
+          "latex": "\\text{no flow: } C_x = C_B e^{-N_s x}, \\quad C_B = \\frac{C_m N_s}{1 - e^{-N_s}}, \\quad N_s = \\frac{\\varphi_L u_p H_G}{E_s}"
+        },
+        {
+          "text": "flow: C_x = C_m·{w − φ_L·u_p·exp[(w − φ_L·u_p)·(x − 1)·H_G/E_s]}/(w − φ_L·u_p), w = u_s/(1 − ε_G)",
+          "latex": "\\text{flow: } \\frac{C_x}{C_m} = \\frac{w - v \\, e^{(w - v)(x - 1) H_G / E_s}}{w - v}, \\quad v = \\varphi_L u_p, \\quad w = \\frac{u_s}{1 - \\varepsilon_G}"
+        }
+      ],
+      "assumptions": [
+        "Particles of one size, holdup and mixing the same over the height.",
+        "With flow the slurry leaves at the top with the solids of the feed, as it must in the steady state."
+      ],
+      "limitations": [
+        "The mixing was measured with particles of 20 to 44 µm in wax at 265 °C, in columns of 51 and 210 mm, for Fr of 0.014 to 0.271 and Re of 283 to 7140.",
+        "Particles of a few micrometres stay evenly spread, as the tests showed.",
+        "The lift at the bottom must be strong enough: a layer that rests on the distributor is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Hydrodynamics of three-phase slurry Fischer-Tropsch bubble column reactors, final report (DOE/PC/90012-10, September 1990)",
+          "license_status": "public_domain",
+          "publisher": "Texas A&M University for the US Department of Energy",
+          "section": "Chapter IV, equations 4.1 to 4.15",
+          "url": "https://www.osti.gov/servlets/purl/5752379",
+          "note": "Read as page images for the model, the settling velocity by Kato, which agreed with the tests, and the correlation of the report for the mixing of the solids."
+        },
+        {
+          "title": "Profile with slurry flow",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Steady balance of the solids with settling, mixing and flow, closed by the outlet that carries the solids of the feed."
+        }
+      ],
+      "related": [
+        "mechanical/U-7005",
+        "mechanical/U-7201",
+        "mechanical/U-3106",
+        "mechanical/S-1001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/U-7006.yaml"
+      },
+      "name_zh": "浆态鼓泡塔的固体轴向分布",
+      "keywords": [
+        "axial solids distribution",
+        "slurry bubble column catalyst profile",
+        "sedimentation dispersion model",
+        "solids dispersion coefficient",
+        "Kato",
+        "Fischer-Tropsch slurry",
+        "浆态鼓泡塔",
+        "固体轴向分布",
+        "催化剂沉降",
+        "沉降扩散模型",
+        "固体扩散系数",
+        "浆态床",
+        "catalyst settling in a slurry bubble column",
+        "浆态床的催化剂会不会沉到塔底"
+      ],
+      "group": "multiphase-reactors",
+      "slug": "u-7006-slurry-column-solids-profile",
+      "guidance": "Use this to see whether the catalyst collects at the bottom, where it would overheat and starve.",
+      "updated": "2026-12-26T06:19:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-7006-V1"
+    },
+    {
+      "id": "mechanical/U-7010",
+      "name": "Airlift reactor: velocity of the circulating liquid",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Liquid velocity in the riser and the downcomer of an airlift reactor with an inner tube or an outer loop, from the difference of the gas holdups and the loss coefficients, with the circulation time.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "riser_area",
+          "description": "Cross-section of the riser.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_r",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "downcomer_area",
+          "description": "Cross-section of the downcomer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_d",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_d"
+        },
+        {
+          "name": "height",
+          "description": "Height of the aerated riser and of the downcomer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "loss_riser",
+          "description": "Loss coefficient of the turn at the top with the friction in the riser, for the velocity in the riser.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ζ_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "open top",
+            "unit": "1"
+          },
+          "symbol_latex": "\\zeta_r"
+        },
+        {
+          "name": "loss_downcomer",
+          "description": "Loss coefficient of the turn at the bottom with the friction in the downcomer, for the velocity in the downcomer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ζ_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\zeta_{d}"
+        },
+        {
+          "name": "riser_holdup",
+          "description": "Gas share in the riser. Give this, or gas velocity with both drift values.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.7,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_r"
+        },
+        {
+          "name": "downcomer_holdup",
+          "description": "Gas share in the downcomer.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.7,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "gas leaves at the top",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_d"
+        },
+        {
+          "name": "gas_velocity",
+          "description": "Superficial gas velocity in the riser.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u_G",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "u_{G}"
+        },
+        {
+          "name": "drift_factor",
+          "description": "Distribution factor of the drift flux relation, from tests.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.8,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C_0"
+        },
+        {
+          "name": "drift_velocity",
+          "description": "Rise velocity of the bubbles in the drift flux relation, from tests.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u_b",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "u_{b}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "riser_velocity",
+          "description": "Superficial liquid velocity in the riser.",
+          "unit": "m/s",
+          "symbol": "u_Lr",
+          "symbol_latex": "u_{Lr}"
+        },
+        {
+          "name": "downcomer_velocity",
+          "description": "Superficial liquid velocity in the downcomer.",
+          "unit": "m/s",
+          "symbol": "u_Ld",
+          "symbol_latex": "u_{Ld}"
+        },
+        {
+          "name": "circulation",
+          "description": "Liquid flow that circulates.",
+          "unit": "m**3/h",
+          "symbol": "q_L",
+          "symbol_latex": "q_{L}"
+        },
+        {
+          "name": "circulation_time",
+          "description": "Time for one turn.",
+          "unit": "s",
+          "symbol": "θ_c",
+          "symbol_latex": "\\theta_c"
+        },
+        {
+          "name": "holdup_riser",
+          "description": "Gas share in the riser.",
+          "unit": "1",
+          "symbol": "ε_R",
+          "symbol_latex": "\\varepsilon_R"
+        },
+        {
+          "name": "driving_height",
+          "description": "Driving liquid column.",
+          "unit": "m",
+          "symbol": "h_L",
+          "symbol_latex": "h_L"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "h_L = H·(ε_r − ε_d) = (1/(2·g))·{ζ_r·[u_Lr/(1 − ε_r)]² + ζ_d·[u_Ld/(1 − ε_d)]²}",
+          "latex": "h_L = H (\\varepsilon_r - \\varepsilon_d) = \\frac{1}{2 g} \\left[ \\zeta_r \\left( \\frac{u_{Lr}}{1 - \\varepsilon_r} \\right)^2 + \\zeta_d \\left( \\frac{u_{Ld}}{1 - \\varepsilon_d} \\right)^2 \\right]"
+        },
+        {
+          "text": "u_Ld = u_Lr·A_r/A_d, ε_r = u_G/[C_0·(u_G + u_Lr) + u_b]",
+          "latex": "u_{Ld} = u_{Lr} \\frac{A_r}{A_d}, \\quad \\varepsilon_r = \\frac{u_G}{C_0 (u_G + u_{Lr}) + u_b}"
+        },
+        {
+          "text": "θ_c = H·(1 − ε_r)/u_Lr + H·(1 − ε_d)/u_Ld",
+          "latex": "\\theta_c = \\frac{H (1 - \\varepsilon_r)}{u_{Lr}} + \\frac{H (1 - \\varepsilon_d)}{u_{Ld}}"
+        }
+      ],
+      "assumptions": [
+        "Steady circulation. The density of the gas is neglected and the holdup is the same over the height.",
+        "All losses are proportional to the square of the velocity."
+      ],
+      "limitations": [
+        "The loss coefficients carry the result: take them from tests on a similar vessel. The turn at the bottom usually decides.",
+        "A fast downcomer drags gas along; its holdup then rises and slows the circulation.",
+        "The turns at top and bottom are not part of the circulation time."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of the circulation",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The lighter column in the riser drives the flow against the losses; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/U-7001",
+        "mechanical/U-7004",
+        "mechanical/Q-4204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/U-7010.yaml"
+      },
+      "name_zh": "气升式环流反应器的液体循环速度",
+      "keywords": [
+        "airlift reactor",
+        "loop reactor circulation",
+        "riser downcomer velocity",
+        "gas holdup difference",
+        "internal loop",
+        "external loop",
+        "draft tube bubble column",
+        "气升式反应器",
+        "环流反应器",
+        "液体循环速度",
+        "导流筒",
+        "上升管",
+        "下降管",
+        "循环时间",
+        "liquid velocity in the riser of an airlift reactor",
+        "气升式环流反应器上升管液速"
+      ],
+      "group": "multiphase-reactors",
+      "slug": "u-7010-airlift-liquid-circulation",
+      "guidance": "Use this for draft tubes in bubble columns and for outer loops. The gas velocity refers to the riser, not to the whole vessel.",
+      "updated": "2026-12-26T06:19:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-7010-V1"
+    },
+    {
+      "id": "mechanical/U-7101",
+      "name": "Gas, liquid and catalyst: resistances in series and catalyst mass",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Rate of a reaction of a gas that must dissolve and diffuse to the catalyst in a trickle bed or slurry, the share of each resistance, and the catalyst mass for a conversion of the gas.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_concentration",
+          "description": "Concentration of the reactant in the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_G",
+          "unit": "mol/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mol/m**3"
+          },
+          "symbol_latex": "C_{G}"
+        },
+        {
+          "name": "solubility_ratio",
+          "description": "Concentration in the gas over that in the liquid at equilibrium.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "H_c"
+        },
+        {
+          "name": "gas_side",
+          "description": "Mass transfer coefficient on the gas side, per bed volume.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_G·a",
+          "unit": "1/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/s"
+          },
+          "symbol_latex": "k_{G·a}"
+        },
+        {
+          "name": "liquid_side",
+          "description": "Mass transfer coefficient on the liquid side, per bed volume.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_L·a",
+          "unit": "1/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/s"
+          },
+          "symbol_latex": "k_{L·a}"
+        },
+        {
+          "name": "solid_side",
+          "description": "Mass transfer coefficient from the liquid to the particles, per bed volume.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_c·a",
+          "unit": "1/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/s"
+          },
+          "symbol_latex": "k_{c·a}"
+        },
+        {
+          "name": "rate_constant",
+          "description": "First order rate constant per mass of catalyst.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "m**3/(kg*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/(kg*s)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "effectiveness",
+          "description": "Effectiveness factor of the particle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no limit by diffusion in the pores",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "bulk_density",
+          "description": "Mass of catalyst per bed or slurry volume.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_b",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_b"
+        },
+        {
+          "name": "gas_flow",
+          "description": "Gas flow at the conditions of the reactor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_G",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "q_{G}"
+        },
+        {
+          "name": "conversion",
+          "description": "Wanted conversion of the gas reactant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.999999,
+            "unit": "1"
+          },
+          "symbol_latex": "X"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rate_mass",
+          "description": "Rate per mass of catalyst.",
+          "unit": "mol/(kg*s)",
+          "symbol": "r_m",
+          "symbol_latex": "r_m"
+        },
+        {
+          "name": "rate_volume",
+          "description": "Rate per bed volume.",
+          "unit": "mol/(m**3*s)",
+          "symbol": "r_V",
+          "symbol_latex": "r_{V}"
+        },
+        {
+          "name": "overall_constant",
+          "description": "Overall constant, per liquid concentration at equilibrium.",
+          "unit": "1/s",
+          "symbol": "K_o",
+          "symbol_latex": "K_o"
+        },
+        {
+          "name": "gas_share",
+          "description": "Share of the gas side in the resistance.",
+          "unit": "1",
+          "symbol": "s_G",
+          "symbol_latex": "s_{G}"
+        },
+        {
+          "name": "liquid_share",
+          "description": "Share of the liquid side.",
+          "unit": "1",
+          "symbol": "s_L",
+          "symbol_latex": "s_{L}"
+        },
+        {
+          "name": "solid_share",
+          "description": "Share of the way from the liquid to the particle.",
+          "unit": "1",
+          "symbol": "s_S",
+          "symbol_latex": "s_{S}"
+        },
+        {
+          "name": "reaction_share",
+          "description": "Share of the reaction with diffusion in the pores.",
+          "unit": "1",
+          "symbol": "s_R",
+          "symbol_latex": "s_{R}"
+        },
+        {
+          "name": "surface_concentration",
+          "description": "Concentration in the liquid at the catalyst.",
+          "unit": "mol/m**3",
+          "symbol": "C_s",
+          "symbol_latex": "C_s"
+        },
+        {
+          "name": "catalyst_mass",
+          "description": "Catalyst for the conversion.",
+          "unit": "kg",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "bed_volume",
+          "description": "Bed volume for the conversion.",
+          "unit": "m**3",
+          "symbol": "V_b",
+          "symbol_latex": "V_b"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "1/K_o = 1/(H_c·k_G·a) + 1/(k_L·a) + 1/(k_c·a) + 1/(η·k·ρ_b)",
+          "latex": "\\frac{1}{K_o} = \\frac{1}{H_c k_G a} + \\frac{1}{k_L a} + \\frac{1}{k_c a} + \\frac{1}{\\eta k \\rho_b}"
+        },
+        {
+          "text": "r_V = K_o·C_G/H_c, r_m = r_V/ρ_b, C_s = r_V/(η·k·ρ_b)",
+          "latex": "r_V = \\frac{K_o C_G}{H_c}, \\quad r_m = \\frac{r_V}{\\rho_b}, \\quad C_s = \\frac{r_V}{\\eta k \\rho_b}"
+        },
+        {
+          "text": "V_b = (q_G·H_c/K_o)·ln[1/(1 − X)], W = V_b·ρ_b",
+          "latex": "V_b = \\frac{q_G H_c}{K_o} \\ln \\frac{1}{1 - X}, \\quad W = V_b \\rho_b"
+        }
+      ],
+      "assumptions": [
+        "First order in the dissolved gas; the liquid reactant is in excess and its concentration is part of the rate constant.",
+        "All surfaces wetted, constant temperature. For the conversion the gas flows as a plug with constant volume flow."
+      ],
+      "limitations": [
+        "If the liquid reactant runs short, or a dry surface takes up the gas directly, the sum of resistances does not hold.",
+        "For hydrogen that is recycled in excess use the rate, not the conversion."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Resistances in series",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Every step carries the same flow in the steady state, so the resistances add up; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/U-7201",
+        "mechanical/U-6001",
+        "mechanical/U-7104",
+        "mechanical/U-7004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/U-7101.yaml"
+      },
+      "name_zh": "气液固三相反应的串联阻力与催化剂用量",
+      "keywords": [
+        "three-phase reactor resistances",
+        "trickle bed design",
+        "overall rate constant",
+        "gas-liquid-solid mass transfer",
+        "hydrogenation rate",
+        "slurry reactor resistances",
+        "滴流床设计",
+        "气液固串联阻力",
+        "总传质系数",
+        "加氢反应速率",
+        "催化剂用量",
+        "三相反应器",
+        "控制步骤",
+        "which mass transfer step limits a trickle bed hydrogenation",
+        "三相加氢哪一步传质是控制步骤"
+      ],
+      "group": "multiphase-reactors",
+      "slug": "u-7101-three-phase-resistances",
+      "guidance": "Use this to see which step to improve: smaller particles, more mixing, or a more active catalyst.",
+      "updated": "2026-12-26T06:19:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-7101-V1"
+    },
+    {
+      "id": "mechanical/U-7102",
+      "name": "Pressure loss of a trickle bed: gas and liquid flowing down",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure loss of a packed bed through which gas and liquid flow down together, by Ellman and by Larachi, from the mass flows per area, the particles and the properties.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "particle_diameter",
+          "description": "Diameter of the particle, or of the sphere of equal volume.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_p"
+        },
+        {
+          "name": "void_fraction",
+          "description": "Void share of the bed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε_B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 0.8,
+            "unit": "1"
+          },
+          "symbol_latex": "ε_{B}"
+        },
+        {
+          "name": "liquid_flux",
+          "description": "Mass flow of the liquid per empty cross-section of the bed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "kg/(m**2*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/(m**2*s)"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_L",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{L}"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Viscosity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_L",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_L"
+        },
+        {
+          "name": "surface_tension",
+          "description": "Surface tension of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_L",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma_L"
+        },
+        {
+          "name": "gas_flux",
+          "description": "Mass flow of the gas per empty cross-section of the bed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "kg/(m**2*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/(m**2*s)"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas at the conditions in the bed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_G",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{G}"
+        },
+        {
+          "name": "height",
+          "description": "Height of the bed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure at the inlet, to compare the loss with.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gradient_larachi",
+          "description": "Pressure loss per height by Larachi.",
+          "unit": "kPa/m",
+          "symbol": "p_L",
+          "symbol_latex": "p_L"
+        },
+        {
+          "name": "gradient_ellman",
+          "description": "Pressure loss per height by Ellman, low interaction.",
+          "unit": "kPa/m",
+          "symbol": "p_E",
+          "symbol_latex": "p_{E}"
+        },
+        {
+          "name": "loss_larachi",
+          "description": "Pressure loss of the bed by Larachi.",
+          "unit": "kPa",
+          "symbol": "Δ p_L",
+          "symbol_latex": "\\Delta p_L"
+        },
+        {
+          "name": "loss_ellman",
+          "description": "Pressure loss of the bed by Ellman.",
+          "unit": "kPa",
+          "symbol": "Δ p_E",
+          "symbol_latex": "\\Delta p_E"
+        },
+        {
+          "name": "flow_ratio",
+          "description": "Lockhart-Martinelli ratio, gas over liquid.",
+          "unit": "1",
+          "symbol": "X_G",
+          "symbol_latex": "X_{G}"
+        },
+        {
+          "name": "reynolds",
+          "description": "Reynolds number of the liquid.",
+          "unit": "1",
+          "symbol": "Re_L",
+          "symbol_latex": "\\mathrm{Re}_{L}"
+        },
+        {
+          "name": "weber",
+          "description": "Weber number of the liquid.",
+          "unit": "1",
+          "symbol": "We_L",
+          "symbol_latex": "We_L"
+        },
+        {
+          "name": "hydraulic_diameter",
+          "description": "Hydraulic diameter of the bed.",
+          "unit": "mm",
+          "symbol": "d_h",
+          "symbol_latex": "d_h"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Δp/H = 2·f·G²/(d_h·ρ_G), d_h = d_p·{16·ε_B³/[9·π·(1 − ε_B)²]}^(1/3)",
+          "latex": "\\frac{\\Delta p}{H} = \\frac{2 f G^2}{d_h \\rho_G}, \\quad d_h = d_p \\left[ \\frac{16 \\varepsilon_B^3}{9 \\pi (1 - \\varepsilon_B)^2} \\right]^{1/3}"
+        },
+        {
+          "text": "Larachi: f = κ^(−1.5)·(31.3 + 17.3/√κ), κ = X_G·(Re_L·We_L)^0.25",
+          "latex": "\\text{Larachi: } f = \\frac{1}{\\kappa^{1.5}} \\left( 31.3 + \\frac{17.3}{\\sqrt{\\kappa}} \\right), \\quad \\kappa = X_G (Re_L We_L)^{0.25}"
+        },
+        {
+          "text": "Ellman: f = 200·(X_G·ξ)^(−1.2) + 85·(X_G·ξ)^(−0.5), ξ = Re_L²/(0.001 + Re_L^1.5)",
+          "latex": "\\text{Ellman: } f = \\frac{200}{(X_G \\xi)^{1.2}} + \\frac{85}{(X_G \\xi)^{0.5}}, \\quad \\xi = \\frac{Re_L^2}{0.001 + Re_L^{1.5}}"
+        },
+        {
+          "text": "X_G = (G/L)·√(ρ_L/ρ_G), Re_L = L·d_p/μ_L, We_L = L²·d_p/(ρ_L·σ_L)",
+          "latex": "X_G = \\frac{G}{L} \\sqrt{\\frac{\\rho_L}{\\rho_G}}, \\quad Re_L = \\frac{L d_p}{\\mu_L}, \\quad We_L = \\frac{L^2 d_p}{\\rho_L \\sigma_L}"
+        }
+      ],
+      "assumptions": [
+        "Gas and liquid flow down through a bed of even particles; the properties are constant over the bed.",
+        "The equation of Ellman uses the constants for trickling flow (low interaction)."
+      ],
+      "limitations": [
+        "Both correlations scatter widely and often differ by a factor of two and more. The dissertation measured losses well above those by Ellman in a small bed. Take the higher value for the design.",
+        "The equation of Larachi was fitted to 0.2 to 8.1 MPa.",
+        "The two printed sources write the group of Larachi in different ways; here that of the article is used, in which the flow ratio stands outside the root.",
+        "Fines, crushed particles and coke raise the loss during the run."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "The effect of prewetting on the residence time distribution and hydrodynamic parameters in trickle bed reactors (dissertation, 2006)",
+          "license_status": "method_cited",
+          "publisher": "N. Wales, University of Pretoria",
+          "section": "Equations 2.25 to 2.41",
+          "url": "https://repository.up.ac.za/bitstream/2263/27723/1/dissertation.pdf",
+          "note": "Read as page images for the correlations of Ellman, Specchia and Baldi, Holub and Larachi."
+        },
+        {
+          "title": "Processes 9 (2021) no. 3, article 479: trickle bed reactor for the hydrogenolysis of glycerol",
+          "license_status": "open_license",
+          "publisher": "MDPI",
+          "section": "Equations 1 to 8",
+          "url": "https://www.mdpi.com/2227-9717/9/3/479",
+          "note": "Read for the groups in the pressure loss by Larachi, for its range of 0.2 to 8.1 MPa and for that of the wetting efficiency of 0.31 to 5 MPa."
+        }
+      ],
+      "related": [
+        "mechanical/S-6301",
+        "mechanical/U-7103",
+        "mechanical/U-7104",
+        "mechanical/U-7101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/U-7102.yaml"
+      },
+      "name_zh": "滴流床的气液两相压降",
+      "keywords": [
+        "trickle bed pressure drop",
+        "two-phase packed bed",
+        "cocurrent downflow",
+        "Ellman",
+        "Larachi",
+        "hydrotreater pressure drop",
+        "滴流床压降",
+        "气液并流",
+        "固定床两相流",
+        "加氢反应器压降",
+        "涓流床",
+        "pressure drop of gas and liquid flowing down through a catalyst bed",
+        "气液并流向下通过催化剂床层的压降"
+      ],
+      "group": "multiphase-reactors",
+      "slug": "u-7102-trickle-bed-pressure-loss",
+      "guidance": "Use this for hydrotreating and other fixed beds with gas and liquid from the top. For one phase alone use the equation of Ergun.",
+      "updated": "2026-12-26T06:19:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-7102-V1"
+    },
+    {
+      "id": "mechanical/U-7103",
+      "name": "Liquid holdup of a trickle bed",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Share of the voids and of the bed that the liquid fills in a trickle bed, by the correlations of Ellman, Larachi, Specchia and Baldi, and Holub, with the residence time of the liquid.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "particle_diameter",
+          "description": "Diameter of the particle, or of the sphere of equal volume.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_p"
+        },
+        {
+          "name": "void_fraction",
+          "description": "Void share of the bed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε_B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 0.8,
+            "unit": "1"
+          },
+          "symbol_latex": "ε_{B}"
+        },
+        {
+          "name": "liquid_flux",
+          "description": "Mass flow of the liquid per empty cross-section of the bed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "kg/(m**2*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/(m**2*s)"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_L",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{L}"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Viscosity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_L",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_L"
+        },
+        {
+          "name": "surface_tension",
+          "description": "Surface tension of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_L",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma_L"
+        },
+        {
+          "name": "gas_flux",
+          "description": "Mass flow of the gas per empty cross-section of the bed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "kg/(m**2*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/(m**2*s)"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas at the conditions in the bed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_G",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{G}"
+        },
+        {
+          "name": "pressure_gradient",
+          "description": "Pressure loss per height, from a measurement or the calculation of the pressure loss.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_z",
+          "unit": "kPa/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "slow gas",
+            "unit": "kPa/m"
+          },
+          "symbol_latex": "p_{z}"
+        },
+        {
+          "name": "ergun_viscous",
+          "description": "First constant of the equation of Ergun for this bed, for the model of Holub.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 180.0,
+            "reason": "value of Sáez and Carbonell for packed beds",
+            "unit": "1"
+          },
+          "symbol_latex": "E_{1}"
+        },
+        {
+          "name": "ergun_inertial",
+          "description": "Second constant of the equation of Ergun for this bed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.8,
+            "reason": "value of Sáez and Carbonell for packed beds",
+            "unit": "1"
+          },
+          "symbol_latex": "E_2"
+        },
+        {
+          "name": "height",
+          "description": "Height of the bed, for the residence time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "saturation_larachi",
+          "description": "Liquid per void volume by Larachi, total.",
+          "unit": "1",
+          "symbol": "β_L",
+          "symbol_latex": "\\beta_{L}"
+        },
+        {
+          "name": "saturation_ellman",
+          "description": "Liquid per void volume by Ellman, moving part.",
+          "unit": "1",
+          "symbol": "β_E",
+          "symbol_latex": "\\beta_{E}"
+        },
+        {
+          "name": "saturation_specchia",
+          "description": "Liquid per void volume by Specchia and Baldi, moving part.",
+          "unit": "1",
+          "symbol": "β_S",
+          "symbol_latex": "\\beta_{S}"
+        },
+        {
+          "name": "saturation_holub",
+          "description": "Liquid per void volume by Holub.",
+          "unit": "1",
+          "symbol": "β_H",
+          "symbol_latex": "\\beta_{H}"
+        },
+        {
+          "name": "lowest_holdup",
+          "description": "Lowest liquid volume per bed volume of the four.",
+          "unit": "1",
+          "symbol": "ε_1",
+          "symbol_latex": "\\varepsilon_1"
+        },
+        {
+          "name": "highest_holdup",
+          "description": "Highest liquid volume per bed volume of the four.",
+          "unit": "1",
+          "symbol": "ε_2",
+          "symbol_latex": "\\varepsilon_2"
+        },
+        {
+          "name": "shortest_time",
+          "description": "Residence time of the liquid at the lowest holdup.",
+          "unit": "min",
+          "symbol": "θ_1",
+          "symbol_latex": "\\theta_1"
+        },
+        {
+          "name": "longest_time",
+          "description": "Residence time of the liquid at the highest holdup.",
+          "unit": "min",
+          "symbol": "θ_2",
+          "symbol_latex": "\\theta_2"
+        },
+        {
+          "name": "bed_galilei",
+          "description": "Galilei number of the bed.",
+          "unit": "1",
+          "symbol": "Ga_B",
+          "symbol_latex": "Ga_B"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Larachi: β = 1 − 10^(−γ), γ = 1.22·We_L^0.15/(X_G^0.15·Re_L^0.2)",
+          "latex": "\\text{Larachi: } \\beta = 1 - 10^{-\\gamma}, \\quad \\gamma = \\frac{1.22 \\, We_L^{0.15}}{X_G^{0.15} Re_L^{0.2}}"
+        },
+        {
+          "text": "Ellman: β = 10^(0.001 − 0.42/ξ^0.48), ξ = X_G^(−0.5)·Re_L^(−0.3)·(6·d_h/d_p)^0.3",
+          "latex": "\\text{Ellman: } \\beta = 10^{0.001 - 0.42 / \\xi^{0.48}}, \\quad \\xi = X_G^{-0.5} Re_L^{-0.3} \\left( \\frac{6 d_h}{d_p} \\right)^{0.3}"
+        },
+        {
+          "text": "Specchia: β = 3.86·Re_L^0.545·Ga_L^(−0.42)·[6·(1 − ε_B)/ε_B]^0.65·ψ^(−0.42), ψ = 1 + p_z/(ρ_L·g)",
+          "latex": "\\begin{gathered} \\text{Specchia: } \\beta = 3.86 \\, Re_L^{0.545} \\, (\\psi Ga_L)^{-0.42} \\left[ \\frac{6 (1 - \\varepsilon_B)}{\\varepsilon_B} \\right]^{0.65} \\\\ \\psi = 1 + \\frac{p_z}{\\rho_L g} \\end{gathered}"
+        },
+        {
+          "text": "Holub: β = [(E_1·Re_B + E_2·Re_B²)/(ψ·Ga_B)]^(1/3), Re_B = Re_L/(1 − ε_B), Ga_B = Ga_L·[ε_B/(1 − ε_B)]³",
+          "latex": "\\begin{gathered} \\text{Holub: } \\beta = \\left( \\frac{E_1 Re_B + E_2 Re_B^2}{\\psi Ga_B} \\right)^{1/3} \\\\ Re_B = \\frac{Re_L}{1 - \\varepsilon_B}, \\quad Ga_B = Ga_L \\left( \\frac{\\varepsilon_B}{1 - \\varepsilon_B} \\right)^3 \\end{gathered}"
+        },
+        {
+          "text": "Re_L = L·d_p/μ_L, Ga_L = d_p³·ρ_L²·g/μ_L², We_L = L²·d_p/(ρ_L·σ_L), X_G = (G/L)·√(ρ_L/ρ_G)",
+          "latex": "\\begin{gathered} Re_L = \\frac{L d_p}{\\mu_L}, \\quad Ga_L = \\frac{d_p^3 \\rho_L^2 g}{\\mu_L^2} \\\\ We_L = \\frac{L^2 d_p}{\\rho_L \\sigma_L}, \\quad X_G = \\frac{G}{L} \\sqrt{\\frac{\\rho_L}{\\rho_G}} \\end{gathered}"
+        },
+        {
+          "text": "ε = β·ε_B, θ = ε·H·ρ_L/L",
+          "latex": "\\varepsilon = \\beta \\varepsilon_B, \\quad \\theta = \\frac{\\varepsilon H \\rho_L}{L}"
+        }
+      ],
+      "assumptions": [
+        "Trickling flow of a liquid that does not foam; spheres or particles near to them, so that the surface per bed volume is 6·(1 − ε_B)/d_p."
+      ],
+      "limitations": [
+        "The liquid inside porous particles is not counted. The part that stays after draining is missing in the values by Ellman and by Specchia and Baldi.",
+        "The dissertation gives an error of up to 50 % for Ellman, and 22 % on the mean for Specchia and Baldi.",
+        "How the bed was wetted before the start changes the holdup markedly."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "The effect of prewetting on the residence time distribution and hydrodynamic parameters in trickle bed reactors (dissertation, 2006)",
+          "license_status": "method_cited",
+          "publisher": "N. Wales, University of Pretoria",
+          "section": "Equations 2.25 to 2.41",
+          "url": "https://repository.up.ac.za/bitstream/2263/27723/1/dissertation.pdf",
+          "note": "Read as page images for the correlations of Ellman, Specchia and Baldi, Holub and Larachi."
+        },
+        {
+          "title": "The morphology of solid-liquid contacting efficiency in trickle-bed reactors (dissertation, 2006)",
+          "license_status": "method_cited",
+          "publisher": "A. J. van Houwelingen, University of Pretoria",
+          "section": "Equations 2.81 to 2.87",
+          "url": "https://repository.up.ac.za/handle/2263/24277",
+          "note": "Read for the wetting efficiency by Al-Dahhan and Dudukovic and the holdup by Holub. The definition of the Galilei number was taken from the table of a second dissertation of the same university, because one exponent is misprinted."
+        },
+        {
+          "title": "Multiphase flow models in packed beds, Oil & Gas Science and Technology 55 (2000) no. 4",
+          "license_status": "method_cited",
+          "publisher": "R. G. Carbonell, IFP",
+          "section": "Constants A and B",
+          "url": "https://ogst.ifpenergiesnouvelles.fr/articles/ogst/pdf/2000/04/carbonell_v55n4.pdf",
+          "note": "Read as extracted text for the constants 180 and 1.8 of the equation of Ergun by Sáez and Carbonell."
+        }
+      ],
+      "related": [
+        "mechanical/U-7102",
+        "mechanical/U-7104",
+        "mechanical/U-4001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/U-7103.yaml"
+      },
+      "name_zh": "滴流床的持液量",
+      "keywords": [
+        "trickle bed liquid holdup",
+        "liquid saturation",
+        "dynamic holdup",
+        "Ellman",
+        "Larachi",
+        "Specchia Baldi",
+        "Holub slit model",
+        "滴流床持液量",
+        "液体饱和度",
+        "动持液量",
+        "涓流床",
+        "液体停留时间",
+        "how much liquid stays in a trickle bed reactor",
+        "滴流床里存有多少液体"
+      ],
+      "group": "multiphase-reactors",
+      "slug": "u-7103-trickle-bed-liquid-holdup",
+      "guidance": "Use the range of the four results: it shows how sure the holdup is. Measure it with a tracer if the residence time decides.",
+      "updated": "2026-12-26T06:19:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-7103-V1"
+    },
+    {
+      "id": "mechanical/U-7104",
+      "name": "Wetting of the catalyst in a trickle bed",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Share of the outer catalyst surface that is covered by flowing liquid in a trickle bed, by Al-Dahhan and Dudukovic, and the liquid flow that is needed for a wanted share.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "particle_diameter",
+          "description": "Diameter of the particle, or of the sphere of equal volume.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_p"
+        },
+        {
+          "name": "void_fraction",
+          "description": "Void share of the bed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε_B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 0.8,
+            "unit": "1"
+          },
+          "symbol_latex": "ε_{B}"
+        },
+        {
+          "name": "liquid_flux",
+          "description": "Mass flow of the liquid per empty cross-section of the bed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "kg/(m**2*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/(m**2*s)"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_L",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{L}"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Viscosity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_L",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_L"
+        },
+        {
+          "name": "pressure_gradient",
+          "description": "Pressure loss per height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_z",
+          "unit": "kPa/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "slow gas",
+            "unit": "kPa/m"
+          },
+          "symbol_latex": "p_{z}"
+        },
+        {
+          "name": "wanted_wetting",
+          "description": "Wanted share of the wetted surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "full wetting",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wetting",
+          "description": "Wetted share of the outer surface.",
+          "unit": "1",
+          "symbol": "η_W",
+          "symbol_latex": "η_{W}"
+        },
+        {
+          "name": "needed_flux",
+          "description": "Mass flow per area of the liquid for the wanted share.",
+          "unit": "kg/(m**2*s)",
+          "symbol": "L_w",
+          "symbol_latex": "L_w"
+        },
+        {
+          "name": "needed_velocity",
+          "description": "The same as velocity in the empty cross-section.",
+          "unit": "mm/s",
+          "symbol": "u_w",
+          "symbol_latex": "u_{w}"
+        },
+        {
+          "name": "bed_reynolds",
+          "description": "Reynolds number of the liquid in the bed.",
+          "unit": "1",
+          "symbol": "Re_B",
+          "symbol_latex": "Re_B"
+        },
+        {
+          "name": "bed_galilei",
+          "description": "Galilei number of the bed.",
+          "unit": "1",
+          "symbol": "Ga_B",
+          "symbol_latex": "Ga_B"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "η_W = 1.104·Re_B^(1/3)·{[1 + p_z/(ρ_L·g)]/Ga_B}^(1/9), at most 1",
+          "latex": "\\eta_W = 1.104 \\, Re_B^{1/3} \\left[ \\frac{1 + p_z / (\\rho_L g)}{Ga_B} \\right]^{1/9} \\le 1"
+        },
+        {
+          "text": "Re_B = L·d_p/[μ_L·(1 − ε_B)], Ga_B = d_p³·ρ_L²·g·ε_B³/[μ_L²·(1 − ε_B)³]",
+          "latex": "Re_B = \\frac{L d_p}{\\mu_L (1 - \\varepsilon_B)}, \\quad Ga_B = \\frac{d_p^3 \\rho_L^2 g \\, \\varepsilon_B^3}{\\mu_L^2 (1 - \\varepsilon_B)^3}"
+        },
+        {
+          "text": "L_w = L·(η_w/η_W)³",
+          "latex": "L_w = L \\left( \\frac{\\eta_w}{\\eta_W} \\right)^3"
+        }
+      ],
+      "assumptions": [
+        "Trickling flow, liquid spread evenly over the cross-section, bed wetted before the start.",
+        "The pressure loss per height stays the same when the liquid flow changes."
+      ],
+      "limitations": [
+        "Fitted to pressures of 0.31 to 5 MPa.",
+        "A bad distributor or a tube of only a few particle diameters wets the bed less than calculated.",
+        "Partial wetting slows a reaction that is short of the dissolved reactant, but can speed up one that is short of the gas."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "The morphology of solid-liquid contacting efficiency in trickle-bed reactors (dissertation, 2006)",
+          "license_status": "method_cited",
+          "publisher": "A. J. van Houwelingen, University of Pretoria",
+          "section": "Equations 2.81 to 2.87",
+          "url": "https://repository.up.ac.za/handle/2263/24277",
+          "note": "Read for the wetting efficiency by Al-Dahhan and Dudukovic and the holdup by Holub. The definition of the Galilei number was taken from the table of a second dissertation of the same university, because one exponent is misprinted."
+        },
+        {
+          "title": "Processes 9 (2021) no. 3, article 479: trickle bed reactor for the hydrogenolysis of glycerol",
+          "license_status": "open_license",
+          "publisher": "MDPI",
+          "section": "Equations 1 to 8",
+          "url": "https://www.mdpi.com/2227-9717/9/3/479",
+          "note": "Read for the groups in the pressure loss by Larachi, for its range of 0.2 to 8.1 MPa and for that of the wetting efficiency of 0.31 to 5 MPa."
+        }
+      ],
+      "related": [
+        "mechanical/U-7102",
+        "mechanical/U-7103",
+        "mechanical/U-7101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/U-7104.yaml"
+      },
+      "name_zh": "滴流床催化剂的润湿效率",
+      "keywords": [
+        "wetting efficiency",
+        "external contacting efficiency",
+        "Al-Dahhan Dudukovic",
+        "partial wetting catalyst",
+        "liquid flow for full wetting",
+        "trickle bed",
+        "润湿效率",
+        "滴流床润湿",
+        "催化剂部分润湿",
+        "外表面润湿",
+        "最小液体流量",
+        "涓流床",
+        "is the catalyst in a trickle bed fully wetted",
+        "滴流床的催化剂是否完全润湿"
+      ],
+      "group": "multiphase-reactors",
+      "slug": "u-7104-trickle-bed-wetting",
+      "guidance": "Use this for small pilot beds above all: their liquid velocity is low, so a part of the catalyst stays dry.",
+      "updated": "2026-12-26T06:19:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-7104-V1"
+    },
+    {
       "id": "mechanical/U-7201",
       "name": "Slurry reactor: gas-liquid, liquid-solid and reaction resistance in series",
       "version": "1.0.0",
@@ -1465440,6 +1468183,325 @@
       "featured_case": "U-8105-V1"
     },
     {
+      "id": "mechanical/U-8106",
+      "name": "Self-accelerating decomposition temperature of a larger package from a test",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Cooling rate of a drum, a box or a sphere filled with a liquid or a solid, and the self-accelerating decomposition temperature (SADT) of this package from that of a small test vessel with its own cooling rate.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "content",
+          "description": "Liquid that mixes itself, or a solid that conducts the heat.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "solid",
+            "liquid"
+          ],
+          "default": {
+            "value": "solid",
+            "reason": "on the safe side: the core of a solid is cooled least"
+          }
+        },
+        {
+          "name": "shape",
+          "description": "Shape of the package.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "sphere",
+            "cylinder",
+            "box"
+          ]
+        },
+        {
+          "name": "width",
+          "description": "Diameter of the sphere or cylinder, or first side of the box.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "height",
+          "description": "Height of the cylinder or box.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_2"
+        },
+        {
+          "name": "depth",
+          "description": "Third side of the box.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_3"
+        },
+        {
+          "name": "heat_transfer",
+          "description": "Heat transfer coefficient on the outside, wall of the package included.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "density",
+          "description": "Density of the content, for a powder the bulk density.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat capacity of the content.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_p",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_p"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of a solid content.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "test_temperature",
+          "description": "SADT found with the test vessel, as surrounding temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "test_cooling_rate",
+          "description": "Cooling rate of the test vessel: slope of the logarithm of the temperature difference, 0.693 over the half time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ω_1",
+          "unit": "1/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/h"
+          },
+          "symbol_latex": "\\omega_1"
+        },
+        {
+          "name": "activation_energy",
+          "description": "Activation energy of the decomposition.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_a",
+          "unit": "kJ/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/mol"
+          },
+          "symbol_latex": "E_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cooling_rate",
+          "description": "Cooling rate of the package.",
+          "unit": "1/h",
+          "symbol": "ω_2",
+          "symbol_latex": "\\omega_2"
+        },
+        {
+          "name": "half_time",
+          "description": "Time in which the temperature difference halves.",
+          "unit": "h",
+          "symbol": "θ_h",
+          "symbol_latex": "\\theta_h"
+        },
+        {
+          "name": "package_temperature",
+          "description": "SADT of the package, not rounded.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "rounded_temperature",
+          "description": "The same, rounded up to a multiple of 5 °C as the test manual does.",
+          "unit": "degC",
+          "symbol": "t_5",
+          "symbol_latex": "t_{5}"
+        },
+        {
+          "name": "core_temperature",
+          "description": "Temperature of the content at the limit.",
+          "unit": "degC",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "change",
+          "description": "Difference to the test vessel.",
+          "unit": "delta_degC",
+          "symbol": "Δ t",
+          "symbol_latex": "\\mathrm{\\Delta t}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "liquid: ω = U·S/(V·ρ·c_p); solid: ω = [λ/(ρ·c_p)]·Σ(μ_i/r_i)²",
+          "latex": "\\text{liquid: } \\omega = \\frac{U S}{V \\rho c_p}, \\quad \\text{solid: } \\omega = \\frac{\\lambda}{\\rho c_p} \\sum \\left( \\frac{\\mu_i}{r_i} \\right)^2"
+        },
+        {
+          "text": "sphere: 1 − μ·cot μ = Bi; flat pair of sides: μ·tan μ = Bi; round side: μ·J_1(μ)/J_0(μ) = Bi; Bi = U·r_i/λ",
+          "latex": "\\begin{gathered} \\text{sphere: } 1 - \\mu \\cot \\mu = Bi, \\quad \\text{flat pair of sides: } \\mu \\tan \\mu = Bi \\\\ \\text{round side: } \\frac{\\mu J_1(\\mu)}{J_0(\\mu)} = Bi, \\quad Bi = \\frac{U r_i}{\\lambda} \\end{gathered}"
+        },
+        {
+          "text": "T_1 = T_c1 − R·T_c1²/E_a, T_2 = T_c2 − R·T_c2²/E_a",
+          "latex": "T_1 = T_{c1} - \\frac{R T_{c1}^2}{E_a}, \\quad T_2 = T_{c2} - \\frac{R T_{c2}^2}{E_a}"
+        },
+        {
+          "text": "(E_a/R)·(1/T_c1 − 1/T_c2) = ln[ω_2·T_c2²/(ω_1·T_c1²)]",
+          "latex": "\\frac{E_a}{R} \\left( \\frac{1}{T_{c1}} - \\frac{1}{T_{c2}} \\right) = \\ln \\frac{\\omega_2 T_{c2}^2}{\\omega_1 T_{c1}^2}"
+        }
+      ],
+      "assumptions": [
+        "Two vessels with the same cooling rate behave alike. The cooling rate is that after the start effects have died out.",
+        "Zero order decomposition: the heat release depends on the temperature alone.",
+        "At the limit the heat release rises as fast with the temperature as the cooling (Semenov)."
+      ],
+      "limitations": [
+        "For solids the likeness of the cooling rates is an approximation: in the comparisons of the source the result differs by up to about 5 °C from the simulated one, also to the unsafe side.",
+        "Decompositions that speed themselves up, with an induction time, need a test in the real size or a simulation.",
+        "The proposal of the source was a working paper; the binding rules are those of the current UN Manual of Tests and Criteria."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ST/SG/AC.10/C.3/2006/55, Test methods for the determination of the self-accelerating decomposition temperature (working paper with annex)",
+          "license_status": "method_cited",
+          "publisher": "United Nations, Sub-Committee of Experts on the Transport of Dangerous Goods",
+          "section": "Section 28.3.8 of the proposal, annex 2.3.4",
+          "url": "https://digitallibrary.un.org/record/573930/files/ST_SG_AC.10_C.3_2006_55-EN.pdf",
+          "note": "Read for the cooling rate of spheres, drums and boxes, the table of the roots and the examples, which are used as verification cases. It is a proposal of 2006 by an association, not a rule in force."
+        },
+        {
+          "title": "Shift of the critical temperature with the cooling rate",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Condition of Semenov written for two vessels with the same content; the heat release itself drops out."
+        }
+      ],
+      "related": [
+        "mechanical/U-8104",
+        "mechanical/U-8105",
+        "mechanical/U-8101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/U-8106.yaml"
+      },
+      "name_zh": "由试验外推大包装的自加速分解温度（SADT）",
+      "keywords": [
+        "SADT",
+        "self-accelerating decomposition temperature",
+        "heat accumulation storage test",
+        "Dewar test scale-up",
+        "cooling rate of a drum",
+        "organic peroxide",
+        "self-reactive substance",
+        "cooling tempo",
+        "自加速分解温度",
+        "有机过氧化物",
+        "自反应物质",
+        "包装放大",
+        "杜瓦瓶试验",
+        "冷却速率",
+        "SADT of a drum from a Dewar test",
+        "杜瓦瓶 SADT 换算大桶"
+      ],
+      "group": "reaction-safety",
+      "slug": "u-8106-package-decomposition-temperature",
+      "guidance": "Use this to judge a larger drum than the one that was tested. The larger package cools more slowly, so its limit is lower.",
+      "updated": "2026-12-26T06:19:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-8106-V1"
+    },
+    {
       "id": "mechanical/U-8107",
       "name": "Warming after loss of cooling and time left to act",
       "version": "1.0.0",
@@ -1466115,6 +1469177,1461 @@
         }
       ],
       "featured_case": "U-8108-V1"
+    },
+    {
+      "id": "mechanical/U-8201",
+      "name": "Vent for a runaway reaction that boils: area by the method of Leung",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Area of a rupture disc or vent for a runaway reaction whose heat goes into boiling, with a two-phase mixture leaving the vessel, for the overpressure that is allowed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volume",
+          "description": "Inner volume of the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "mass",
+          "description": "Mass of the content when relief starts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_0",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{0}"
+        },
+        {
+          "name": "heat_rate",
+          "description": "Heat release of the reaction per mass at the set pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_s",
+          "unit": "W/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/kg"
+          },
+          "symbol_latex": "q_s"
+        },
+        {
+          "name": "peak_heat_rate",
+          "description": "Heat release per mass at the highest pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_m",
+          "unit": "W/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/kg"
+          },
+          "symbol_latex": "q_{m}"
+        },
+        {
+          "name": "set_temperature",
+          "description": "Boiling temperature at the set pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "peak_temperature",
+          "description": "Boiling temperature at the highest pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "set_pressure",
+          "description": "Set pressure, absolute.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_s",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "peak_pressure",
+          "description": "Highest allowed pressure, absolute.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_m",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{m}"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat capacity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_L",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_{L}"
+        },
+        {
+          "name": "evaporation_heat",
+          "description": "Heat of evaporation, mean over the relief. Give it with volume_change, or give pressure_slope.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_v",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "h_{v}"
+        },
+        {
+          "name": "volume_change",
+          "description": "Specific volume of the vapour less that of the liquid, mean over the relief.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ v",
+          "unit": "m**3/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/kg"
+          },
+          "symbol_latex": "\\Delta v"
+        },
+        {
+          "name": "pressure_slope",
+          "description": "Rise of the vapour pressure per kelvin, mean over the relief; replaces heat of evaporation and volume change.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_T",
+          "unit": "kPa/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa/K"
+          },
+          "symbol_latex": "p_{T}"
+        },
+        {
+          "name": "mass_flux",
+          "description": "Mass flow per area that the vent passes with the two-phase mixture. Without it the equilibrium rate model is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "kg/(m**2*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/(m**2*s)"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "flow_factor",
+          "description": "Reduction of the flow by friction in the vent line, for the equilibrium rate model: 0.65 for a line of 200 diameters.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "short vent without friction",
+            "unit": "1"
+          },
+          "symbol_latex": "F"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "area",
+          "description": "Flow area of the vent.",
+          "unit": "cm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of a round vent.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flow",
+          "description": "Mass flow through the vent.",
+          "unit": "kg/s",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "mass_flux_used",
+          "description": "Mass flow per area.",
+          "unit": "kg/(m**2*s)",
+          "symbol": "G_u",
+          "symbol_latex": "G_{u}"
+        },
+        {
+          "name": "area_without_rise",
+          "description": "Area that keeps the pressure at the set pressure.",
+          "unit": "cm**2",
+          "symbol": "A_0",
+          "symbol_latex": "A_0"
+        },
+        {
+          "name": "peak_time",
+          "description": "Time from the opening to the highest pressure.",
+          "unit": "s",
+          "symbol": "θ_p",
+          "symbol_latex": "\\theta_{p}"
+        },
+        {
+          "name": "mass_at_peak",
+          "description": "Mass left at the highest pressure.",
+          "unit": "kg",
+          "symbol": "m_p",
+          "symbol_latex": "m_p"
+        },
+        {
+          "name": "overpressure",
+          "description": "Rise over the absolute set pressure.",
+          "unit": "%",
+          "symbol": "x_p",
+          "symbol_latex": "x_p"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "w = m_0·q/{√[V·(h_v/Δv)/m_0] + √[c_L·(T_m − T_s)]}², q = (q_s + q_m)/2",
+          "latex": "w = \\frac{m_0 q}{\\left( \\sqrt{\\frac{V}{m_0} \\frac{h_v}{\\Delta v}} + \\sqrt{c_L (T_m - T_s)} \\right)^2}, \\quad q = \\frac{q_s + q_m}{2}"
+        },
+        {
+          "text": "h_v/Δv = T·p_T, G = F·(h_v/Δv)/√(c_L·T_s)",
+          "latex": "\\frac{h_v}{\\Delta v} = T p_T, \\quad G = \\frac{F}{\\sqrt{c_L T_s}} \\frac{h_v}{\\Delta v}"
+        },
+        {
+          "text": "A = w/G, d = √(4·A/π)",
+          "latex": "A = \\frac{w}{G}, \\quad d = \\sqrt{\\frac{4 A}{\\pi}}"
+        },
+        {
+          "text": "m_p = √[w·V·(h_v/Δv)/q], θ_p = (m_0 − m_p)/w",
+          "latex": "m_p = \\sqrt{\\frac{w V}{q} \\frac{h_v}{\\Delta v}}, \\quad \\theta_p = \\frac{m_0 - m_p}{w}"
+        }
+      ],
+      "assumptions": [
+        "The content is a uniform mixture of liquid and vapour, and this mixture leaves through the vent. This is on the safe side for most vessels.",
+        "The boiling takes up the heat (tempered reaction): the pressure is the vapour pressure at the temperature.",
+        "Constant heat release at the mean of both values, constant properties and constant flow."
+      ],
+      "limitations": [
+        "For an overpressure of up to 50 % of the absolute set pressure, as the source says.",
+        "Not for reactions that make gas: use the vent for gassy reactions.",
+        "The heat release must be that of the runaway in a large vessel, from an adiabatic test and corrected for the thermal inertia of the test cell.",
+        "The equilibrium rate model is an estimate of the flow; the source halves the result of a rigorous calculation as a margin. Ask a specialist for the final size."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "The design of reactor relief systems, IChemE Symposium Series No. 115, pages 125 to 139",
+          "license_status": "method_cited",
+          "publisher": "H. A. Duxbury and A. J. Wilday, Institution of Chemical Engineers",
+          "section": "Equations 1 to 5, examples 1 and 2",
+          "url": "https://www.icheme.org/media/12157/x-paper-10.pdf",
+          "note": "Read as page images for the methods of Leung and of Fauske, the equilibrium rate model, the relief of gassy reactions and the numbers of both examples, which are used as verification cases."
+        },
+        {
+          "title": "Balance of a vented vessel",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The highest temperature follows from the balances of mass and heat with constant flow, which gives the printed equation."
+        }
+      ],
+      "related": [
+        "mechanical/U-8202",
+        "mechanical/U-8203",
+        "mechanical/U-8205",
+        "mechanical/U-8101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/U-8201.yaml"
+      },
+      "name_zh": "沸腾型失控反应的泄放面积（Leung 法）",
+      "keywords": [
+        "DIERS",
+        "Leung method",
+        "two-phase relief",
+        "tempered reaction",
+        "vapour pressure system",
+        "rupture disc reactor",
+        "runaway vent sizing",
+        "emergency relief",
+        "紧急泄放",
+        "两相泄放",
+        "爆破片面积",
+        "失控反应泄放",
+        "蒸气压体系",
+        "泄放面积",
+        "rupture disc size for a boiling runaway reaction",
+        "失控反应沸腾 泄放"
+      ],
+      "group": "reaction-safety",
+      "slug": "u-8201-leung-vent-area",
+      "guidance": "Use this for a first size of the vent when boiling can carry the heat of the runaway away. Then check the flow in the real vent line.",
+      "updated": "2026-12-26T06:19:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-8201-V1"
+    },
+    {
+      "id": "mechanical/U-8202",
+      "name": "Vent for a runaway reaction that boils: quick estimate by Fauske",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Vent area of a tempered runaway reaction from the speed of the temperature rise at the set pressure and the overpressure, without the data of evaporation, and a check of the point where liquid and vapour separate.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass",
+          "description": "Mass of the content when relief starts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_0",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{0}"
+        },
+        {
+          "name": "temperature_rate",
+          "description": "Speed of the temperature rise at the set pressure without cooling and without venting.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_T",
+          "unit": "delta_degC/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC/min"
+          },
+          "symbol_latex": "r_{T}"
+        },
+        {
+          "name": "set_temperature",
+          "description": "Boiling temperature at the set pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat capacity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_L",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_{L}"
+        },
+        {
+          "name": "set_pressure",
+          "description": "Set pressure, absolute.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_s",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "peak_pressure",
+          "description": "Highest allowed pressure, absolute.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_m",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{m}"
+        },
+        {
+          "name": "flow_factor",
+          "description": "Reduction of the flow by friction in the vent line, for the equilibrium rate model: 0.65 for a line of 200 diameters.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "short vent without friction",
+            "unit": "1"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "separation_void",
+          "description": "Vapour share of the vessel at which liquid and vapour separate and only vapour leaves.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no separation, on the safe side",
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{D}"
+        },
+        {
+          "name": "volume",
+          "description": "Inner volume of the vessel; needed with a separation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid; needed with a separation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_L",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{L}"
+        },
+        {
+          "name": "evaporation_heat",
+          "description": "Heat of evaporation, mean over the relief. Give it with volume_change, or give pressure_slope.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_v",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "h_{v}"
+        },
+        {
+          "name": "volume_change",
+          "description": "Specific volume of the vapour less that of the liquid, mean over the relief.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ v",
+          "unit": "m**3/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/kg"
+          },
+          "symbol_latex": "\\Delta v"
+        },
+        {
+          "name": "pressure_slope",
+          "description": "Rise of the vapour pressure per kelvin, mean over the relief; replaces heat of evaporation and volume change.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_T",
+          "unit": "kPa/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa/K"
+          },
+          "symbol_latex": "p_{T}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "area",
+          "description": "Flow area of the vent.",
+          "unit": "cm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of a round vent.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "heat_rate",
+          "description": "Heat release per mass at the set pressure.",
+          "unit": "W/kg",
+          "symbol": "q_s",
+          "symbol_latex": "q_s"
+        },
+        {
+          "name": "start_void",
+          "description": "Vapour share of the vessel when relief starts.",
+          "unit": "1",
+          "symbol": "α_0",
+          "symbol_latex": "\\alpha_0"
+        },
+        {
+          "name": "largest_heat_rate",
+          "description": "Heat release up to which the separation may be counted on.",
+          "unit": "W/kg",
+          "symbol": "q_D",
+          "symbol_latex": "q_{D}"
+        },
+        {
+          "name": "overpressure",
+          "description": "Rise over the absolute set pressure.",
+          "unit": "%",
+          "symbol": "x_p",
+          "symbol_latex": "x_p"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A = m_0·r_T·(α_D − α_0)/[2·F·√(T_s/c_L)·(p_m − p_s)·(1 − α_0)]",
+          "latex": "A = \\frac{m_0 r_T}{2 F \\sqrt{T_s / c_L} \\, (p_m - p_s)} \\cdot \\frac{\\alpha_D - \\alpha_0}{1 - \\alpha_0}"
+        },
+        {
+          "text": "α_0 = 1 − m_0/(V·ρ_L), q_s = c_L·r_T",
+          "latex": "\\alpha_0 = 1 - \\frac{m_0}{V \\rho_L}, \\quad q_s = c_L r_T"
+        },
+        {
+          "text": "q_D = G·A·(h_v/Δv)/[V·ρ_L²·(1 − α_D)²], G = F·(h_v/Δv)/√(c_L·T_s)",
+          "latex": "q_D = \\frac{G A}{V \\rho_L^2 (1 - \\alpha_D)^2} \\frac{h_v}{\\Delta v}, \\quad G = \\frac{F}{\\sqrt{c_L T_s}} \\frac{h_v}{\\Delta v}"
+        }
+      ],
+      "assumptions": [
+        "Tempered reaction with a two-phase mixture in the vent until the separation; from then on the vapour alone carries the heat away.",
+        "The flow per area follows the equilibrium rate model."
+      ],
+      "limitations": [
+        "Meant for an overpressure of 10 to 30 % of the absolute set pressure; outside the result comes with a warning.",
+        "An estimate that needs few data: the method of Leung is the better one if heat of evaporation or vapour pressure are known.",
+        "Not for reactions that make gas. The source doubles the area of its example as a margin."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "The design of reactor relief systems, IChemE Symposium Series No. 115, pages 125 to 139",
+          "license_status": "method_cited",
+          "publisher": "H. A. Duxbury and A. J. Wilday, Institution of Chemical Engineers",
+          "section": "Equations 1 to 5, examples 1 and 2",
+          "url": "https://www.icheme.org/media/12157/x-paper-10.pdf",
+          "note": "Read as page images for the methods of Leung and of Fauske, the equilibrium rate model, the relief of gassy reactions and the numbers of both examples, which are used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/U-8201",
+        "mechanical/U-8203",
+        "mechanical/U-8103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/U-8202.yaml"
+      },
+      "name_zh": "沸腾型失控反应的泄放面积快速估算（Fauske 法）",
+      "keywords": [
+        "Fauske method",
+        "nomograph vent sizing",
+        "DIERS short form",
+        "self-heat rate at set pressure",
+        "two-phase relief estimate",
+        "emergency relief",
+        "快速估算泄放面积",
+        "两相泄放",
+        "温升速率",
+        "紧急泄放",
+        "爆破片",
+        "Fauske 法",
+        "quick vent size from the self-heat rate at the set pressure",
+        "由温升速率快速估算泄放面积"
+      ],
+      "group": "reaction-safety",
+      "slug": "u-8202-fauske-vent-area",
+      "guidance": "Use this for a quick check with nothing but an adiabatic test and the vapour pressure at two points.",
+      "updated": "2026-12-26T06:19:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-8202-V1"
+    },
+    {
+      "id": "mechanical/U-8203",
+      "name": "Vent for a runaway reaction that makes gas, alone or with vapour",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Vent area for a decomposition that releases gas, or gas and vapour together, with a uniform two-phase mixture in the vent, from the gas rate of a test, the heat release and the flow per area.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volume",
+          "description": "Inner volume of the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "mass",
+          "description": "Mass of the content; the start mass is on the safe side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_0",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{0}"
+        },
+        {
+          "name": "gas_rate",
+          "description": "Highest gas release per mass of content, as volume at the reference conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_g",
+          "unit": "L/(kg*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/(kg*s)"
+          },
+          "symbol_latex": "v_{g}"
+        },
+        {
+          "name": "reference_temperature",
+          "description": "Temperature at which the gas volume holds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "normal conditions",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "reference_pressure",
+          "description": "Absolute pressure at which the gas volume holds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_r",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "default": {
+            "value": 1.01325,
+            "reason": "normal conditions",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{r}"
+        },
+        {
+          "name": "relief_temperature",
+          "description": "Temperature of the content at the highest gas release.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "relief_pressure",
+          "description": "Pressure in the vessel during the relief, absolute.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_m",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{m}"
+        },
+        {
+          "name": "heat_rate",
+          "description": "Heat release per mass that evaporates liquid at this moment; 0 for gas alone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "W/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W/kg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no vapour",
+            "unit": "W/kg"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "evaporation_heat",
+          "description": "Heat of evaporation; needed with a heat release.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_v",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "h_{v}"
+        },
+        {
+          "name": "vapour_molar_mass",
+          "description": "Molar mass of the vapour; needed with a heat release.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_v",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M_{v}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_L",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{L}"
+        },
+        {
+          "name": "mass_flux",
+          "description": "Mass flow per area that the vent passes with the two-phase mixture. Without it the equilibrium rate model is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "kg/(m**2*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/(m**2*s)"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "flow_factor",
+          "description": "Reduction of the flow by friction in the vent line, for the equilibrium rate model: 0.65 for a line of 200 diameters.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "short vent without friction",
+            "unit": "1"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "back_pressure",
+          "description": "Pressure behind the vent, absolute.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_b",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "default": {
+            "value": 1.01325,
+            "reason": "vent to the air",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "area",
+          "description": "Flow area of the vent.",
+          "unit": "cm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of a round vent.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "gas_flow",
+          "description": "Volume flow of the gas at the conditions in the vessel.",
+          "unit": "m**3/s",
+          "symbol": "V_g",
+          "symbol_latex": "V_g"
+        },
+        {
+          "name": "vapour_flow",
+          "description": "Volume flow of the vapour at the conditions in the vessel.",
+          "unit": "m**3/s",
+          "symbol": "V_v",
+          "symbol_latex": "V_{v}"
+        },
+        {
+          "name": "flow",
+          "description": "Mass flow of the mixture through the vent.",
+          "unit": "kg/s",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "void",
+          "description": "Gas share of the vessel.",
+          "unit": "1",
+          "symbol": "α_0",
+          "symbol_latex": "\\alpha_0"
+        },
+        {
+          "name": "mass_flux_used",
+          "description": "Mass flow per area.",
+          "unit": "kg/(m**2*s)",
+          "symbol": "G_u",
+          "symbol_latex": "G_{u}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_g = m_0·v_g·(p_r/p_m)·(T_m/T_r), V_v = (m_0·q/h_v)·R·T_m/(M_v·p_m)",
+          "latex": "V_g = m_0 v_g \\frac{p_r}{p_m} \\frac{T_m}{T_r}, \\quad V_v = \\frac{m_0 q}{h_v} \\frac{R T_m}{M_v p_m}"
+        },
+        {
+          "text": "w = (V_g + V_v)·m_0/V, A = w/G, α_0 = 1 − m_0/(V·ρ_L)",
+          "latex": "w = (V_g + V_v) \\frac{m_0}{V}, \\quad A = \\frac{w}{G}, \\quad \\alpha_0 = 1 - \\frac{m_0}{V \\rho_L}"
+        },
+        {
+          "text": "gas alone: G = F·√(2·p_m·m_0/V)·max √[α_0·ln(1/η) + (1 − α_0)·(1 − η)]/[α_0·(1/η − 1) + 1], η ≥ p_b/p_m",
+          "latex": "G = F \\sqrt{\\frac{2 p_m m_0}{V}} \\, \\max_{\\eta \\ge p_b/p_m} \\frac{\\sqrt{\\alpha_0 \\ln \\frac{1}{\\eta} + (1 - \\alpha_0)(1 - \\eta)}}{\\alpha_0 \\left( \\frac{1}{\\eta} - 1 \\right) + 1}"
+        }
+      ],
+      "assumptions": [
+        "The vent must pass the volume that is made, so that the pressure stays constant at the highest gas release.",
+        "Gas and liquid leave as a uniform mixture with the mean density of the vessel; none of the content was lost before.",
+        "Ideal gas. For gas alone the flow expands at constant temperature without slip and without evaporation."
+      ],
+      "limitations": [
+        "With vapour the flow per area must be given, for example from the omega method: a flashing mixture passes much less than gas with liquid.",
+        "Scale the gas rate from a test at the same temperature and correct it for the thermal inertia of the test cell.",
+        "Liquid that foams or a vent line with bends and long runs needs a calculation of its own."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "The design of reactor relief systems, IChemE Symposium Series No. 115, pages 125 to 139",
+          "license_status": "method_cited",
+          "publisher": "H. A. Duxbury and A. J. Wilday, Institution of Chemical Engineers",
+          "section": "Equations 1 to 5, examples 1 and 2",
+          "url": "https://www.icheme.org/media/12157/x-paper-10.pdf",
+          "note": "Read as page images for the methods of Leung and of Fauske, the equilibrium rate model, the relief of gassy reactions and the numbers of both examples, which are used as verification cases."
+        },
+        {
+          "title": "Flow of gas with liquid without slip",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Integral of the pressure over the specific volume of a mixture whose gas expands at constant temperature; the highest flow over all pressures in the throat is the critical one."
+        }
+      ],
+      "related": [
+        "mechanical/U-8201",
+        "mechanical/U-8202",
+        "mechanical/U-8101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/U-8203.yaml"
+      },
+      "name_zh": "产气反应与混合体系的泄放面积",
+      "keywords": [
+        "gassy reaction vent",
+        "hybrid system relief",
+        "decomposition gas rate",
+        "DIERS gassy",
+        "non-tempered",
+        "peak gas generation",
+        "two-phase relief",
+        "产气反应泄放",
+        "混合体系泄放",
+        "分解产气速率",
+        "紧急泄放",
+        "两相泄放",
+        "爆破片",
+        "vent size for a decomposition that releases permanent gas",
+        "分解放出气体的泄放口要多大",
+        "hybrid runaway gas and vapour vent"
+      ],
+      "group": "reaction-safety",
+      "slug": "u-8203-gassy-reaction-vent",
+      "guidance": "Use this if the test shows a permanent gas after cooling down: such a runaway does not stop by boiling.",
+      "updated": "2026-12-26T06:19:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-8203-V1"
+    },
+    {
+      "id": "mechanical/U-8205",
+      "name": "Two-phase vent of a vessel heated from outside, with or without separation",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Vent area of a vessel with boiling liquid that takes up a constant heat, such as a vaporizer or a jacketed reactor, when a two-phase mixture leaves: at constant pressure, with a pressure rise, and with a separation of liquid and vapour on the way.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volume",
+          "description": "Inner volume of the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "mass",
+          "description": "Mass of the content when relief starts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_0",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{0}"
+        },
+        {
+          "name": "heat_input",
+          "description": "Heat that the vessel takes up, constant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_L",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{L}"
+        },
+        {
+          "name": "set_temperature",
+          "description": "Boiling temperature at the set pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "peak_temperature",
+          "description": "Boiling temperature at the highest allowed pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat capacity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_L",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_{L}"
+        },
+        {
+          "name": "evaporation_heat",
+          "description": "Heat of evaporation, mean over the relief. Give it with volume_change, or give pressure_slope.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_v",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "h_{v}"
+        },
+        {
+          "name": "volume_change",
+          "description": "Specific volume of the vapour less that of the liquid, mean over the relief.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ v",
+          "unit": "m**3/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/kg"
+          },
+          "symbol_latex": "\\Delta v"
+        },
+        {
+          "name": "pressure_slope",
+          "description": "Rise of the vapour pressure per kelvin, mean over the relief; replaces heat of evaporation and volume change.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_T",
+          "unit": "kPa/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa/K"
+          },
+          "symbol_latex": "p_{T}"
+        },
+        {
+          "name": "mass_flux",
+          "description": "Mass flow per area that the vent passes with the two-phase mixture. Without it the equilibrium rate model is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "kg/(m**2*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/(m**2*s)"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "flow_factor",
+          "description": "Reduction of the flow by friction in the vent line, for the equilibrium rate model: 0.65 for a line of 200 diameters.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "short vent without friction",
+            "unit": "1"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "separation_void",
+          "description": "Vapour share of the vessel at which liquid and vapour separate, from a calculation of the level swell or a test.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{D}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "area",
+          "description": "Flow area of the vent for the case that applies.",
+          "unit": "cm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of a round vent.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "area_constant_pressure",
+          "description": "Area that keeps the pressure at the set pressure.",
+          "unit": "cm**2",
+          "symbol": "A_0",
+          "symbol_latex": "A_0"
+        },
+        {
+          "name": "area_no_separation",
+          "description": "Area with the pressure rise, two-phase mixture all the time.",
+          "unit": "cm**2",
+          "symbol": "A_1",
+          "symbol_latex": "A_1"
+        },
+        {
+          "name": "area_separation",
+          "description": "Area with the pressure rise if liquid and vapour separate.",
+          "unit": "cm**2",
+          "symbol": "A_2",
+          "symbol_latex": "A_2"
+        },
+        {
+          "name": "flow",
+          "description": "Mass flow through the vent.",
+          "unit": "kg/s",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "mass_flux_used",
+          "description": "Mass flow per area.",
+          "unit": "kg/(m**2*s)",
+          "symbol": "G_u",
+          "symbol_latex": "G_{u}"
+        },
+        {
+          "name": "start_void",
+          "description": "Vapour share of the vessel when relief starts.",
+          "unit": "1",
+          "symbol": "α_0",
+          "symbol_latex": "\\alpha_0"
+        },
+        {
+          "name": "case",
+          "description": "1: peak before the separation or no separation, 2: peak at the separation.",
+          "unit": "1",
+          "symbol": "n_c",
+          "symbol_latex": "n_c"
+        },
+        {
+          "name": "steam_flow",
+          "description": "Vapour flow that carries the heat away after the separation.",
+          "unit": "kg/s",
+          "symbol": "w_v",
+          "symbol_latex": "w_{v}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "w_0 = Q·m_0/[V·(h_v/Δv)]",
+          "latex": "w_0 = \\frac{Q m_0}{V (h_v / \\Delta v)}"
+        },
+        {
+          "text": "c_L·(T_m − T_s) = (Q/w_1)·[ln(w_0/w_1) − 1] + (V/m_0)·h_v/Δv",
+          "latex": "c_L (T_m - T_s) = \\frac{Q}{w_1} \\left( \\ln \\frac{w_0}{w_1} - 1 \\right) + \\frac{V}{m_0} \\frac{h_v}{\\Delta v}"
+        },
+        {
+          "text": "w_2 = Q·ln[(1 − α_0)/(1 − α_D)]/{(h_v/Δv)·(α_D − α_0)/[ρ_L·(1 − α_0)·(1 − α_D)] + c_L·(T_m − T_s)}",
+          "latex": "w_2 = \\frac{Q \\ln \\frac{1 - \\alpha_0}{1 - \\alpha_D}}{\\frac{h_v}{\\Delta v} \\frac{\\alpha_D - \\alpha_0}{\\rho_L (1 - \\alpha_0)(1 - \\alpha_D)} + c_L (T_m - T_s)}"
+        },
+        {
+          "text": "A = w/G, G = F·(h_v/Δv)/√(c_L·T_s)",
+          "latex": "A = \\frac{w}{G}, \\quad G = \\frac{F}{\\sqrt{c_L T_s}} \\frac{h_v}{\\Delta v}"
+        }
+      ],
+      "assumptions": [
+        "Uniform mixture in the vessel and in the vent until the separation; the pressure is the vapour pressure at the temperature.",
+        "Constant heat input, properties and flow. The mass of the vapour counts as part of the content."
+      ],
+      "limitations": [
+        "The point of the separation is an input: it depends on foaming, viscosity and the shape of the vessel. Without a reliable value leave it out.",
+        "After the separation the vent must still pass the vapour flow: check the area for vapour alone.",
+        "Fire on a part of the wall and heat that rises with the temperature difference are taken at their highest value."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "The use of DIERS methods for two-phase relief of vaporisers, IChemE Symposium Series No. 102, pages 187 to 199",
+          "license_status": "method_cited",
+          "publisher": "A. J. Wilday, Institution of Chemical Engineers",
+          "section": "Methods 1 to 3 and appendix",
+          "url": "https://www.icheme.org/media/25214/hazards-from-pressure-icheme-symposium-series-102-1987-15-wilday.pdf",
+          "note": "Read as page images. The three relations were derived again from the balances of heat and mass."
+        },
+        {
+          "title": "The design of reactor relief systems, IChemE Symposium Series No. 115, pages 125 to 139",
+          "license_status": "method_cited",
+          "publisher": "H. A. Duxbury and A. J. Wilday, Institution of Chemical Engineers",
+          "section": "Equations 1 to 5, examples 1 and 2",
+          "url": "https://www.icheme.org/media/12157/x-paper-10.pdf",
+          "note": "Read as page images for the methods of Leung and of Fauske, the equilibrium rate model, the relief of gassy reactions and the numbers of both examples, which are used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/U-8201",
+        "mechanical/P-909",
+        "mechanical/U-8203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/U-8205.yaml"
+      },
+      "name_zh": "外部加热容器的两相泄放面积（有无气液分离）",
+      "keywords": [
+        "vaporiser relief",
+        "heated vessel two-phase venting",
+        "disengagement",
+        "level swell vent",
+        "external heat input",
+        "steam jacket relief",
+        "DIERS",
+        "加热容器泄放",
+        "液面膨胀",
+        "气液分离",
+        "蒸发器泄放",
+        "夹套加热",
+        "两相泄放",
+        "relief area of a jacketed vessel with two-phase flow",
+        "夹套加热容器超压两相泄放"
+      ],
+      "group": "reaction-safety",
+      "slug": "u-8205-heated-vessel-vent-area",
+      "guidance": "Use this for heat from a jacket, a coil or a fire. For the heat of a reaction use the methods of Leung or Fauske.",
+      "updated": "2026-12-26T06:19:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-8205-V1"
     },
     {
       "id": "mechanical/U-8206",
@@ -1472692,6 +1477209,350 @@
         }
       ],
       "featured_case": "U-9209-V1"
+    },
+    {
+      "id": "mechanical/U-9211",
+      "name": "Regenerative thermal oxidizer: heat balance and mass of the heat store",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Outlet temperature, fuel, and the solvent concentration at which a regenerative thermal oxidizer runs without fuel, from its heat recovery, and the ceramic mass that stores the heat of one half cycle.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Waste gas flow at normal conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_N",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "q_{N}"
+        },
+        {
+          "name": "gas_capacity",
+          "description": "Heat capacity of the gas per volume at normal conditions, mean between inlet and chamber.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_N",
+          "unit": "kJ/(m**3*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(m**3*K)"
+          },
+          "symbol_latex": "c_{N}"
+        },
+        {
+          "name": "inlet_temperature",
+          "description": "Temperature of the waste gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "chamber_temperature",
+          "description": "Temperature of the combustion chamber.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_K",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{K}"
+        },
+        {
+          "name": "recovery",
+          "description": "Heat recovery of the regenerator: warming of the gas over the largest possible warming.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_R",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.99,
+            "unit": "1"
+          },
+          "symbol_latex": "η_{R}"
+        },
+        {
+          "name": "concentration",
+          "description": "Combustible matter in the gas, per volume at normal conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_V",
+          "unit": "g/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "g/m**3"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "clean gas, as at the start",
+            "unit": "g/m**3"
+          },
+          "symbol_latex": "c_V"
+        },
+        {
+          "name": "heating_value",
+          "description": "Lower heating value of the combustible matter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_V",
+          "unit": "kJ/g",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/g"
+          },
+          "symbol_latex": "h_{V}"
+        },
+        {
+          "name": "wall_loss",
+          "description": "Heat lost through the walls.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_w",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "left out",
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_w"
+        },
+        {
+          "name": "switch_time",
+          "description": "Time between two changes of the flow direction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_s",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "\\theta_s"
+        },
+        {
+          "name": "store_capacity",
+          "description": "Specific heat capacity of the ceramic.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_C",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_{C}"
+        },
+        {
+          "name": "store_swing",
+          "description": "Mean temperature swing of the ceramic during one half cycle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ t_C",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t_C"
+        },
+        {
+          "name": "store_density",
+          "description": "Mass of ceramic per bed volume.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_C",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{C}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fuel_power",
+          "description": "Heat that the burner must give; 0 if the gas burns by itself.",
+          "unit": "kW",
+          "symbol": "Q_F",
+          "symbol_latex": "Q_{F}"
+        },
+        {
+          "name": "surplus",
+          "description": "Heat to take out of the chamber, for example by a hot bypass.",
+          "unit": "kW",
+          "symbol": "Q_S",
+          "symbol_latex": "Q_{S}"
+        },
+        {
+          "name": "self_sustaining",
+          "description": "Concentration from which no fuel is needed.",
+          "unit": "g/m**3",
+          "symbol": "c_A",
+          "symbol_latex": "c_{A}"
+        },
+        {
+          "name": "outlet_temperature",
+          "description": "Mean temperature of the cleaned gas.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "recovered_heat",
+          "description": "Heat that the ceramic hands over.",
+          "unit": "kW",
+          "symbol": "Q_R",
+          "symbol_latex": "Q_{R}"
+        },
+        {
+          "name": "released_heat",
+          "description": "Heat of the combustible matter.",
+          "unit": "kW",
+          "symbol": "Q_V",
+          "symbol_latex": "Q_{V}"
+        },
+        {
+          "name": "preheat_temperature",
+          "description": "Temperature of the gas when it enters the chamber.",
+          "unit": "degC",
+          "symbol": "t_P",
+          "symbol_latex": "t_{P}"
+        },
+        {
+          "name": "store_mass",
+          "description": "Mass of the ceramic of one bed.",
+          "unit": "kg",
+          "symbol": "m_C",
+          "symbol_latex": "m_{C}"
+        },
+        {
+          "name": "store_volume",
+          "description": "Volume of the ceramic of one bed.",
+          "unit": "m**3",
+          "symbol": "V_C",
+          "symbol_latex": "V_{C}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_R = q_N·c_N·η_R·(t_K − t_1), t_P = t_1 + η_R·(t_K − t_1)",
+          "latex": "Q_R = q_N c_N \\eta_R (t_K - t_1), \\quad t_P = t_1 + \\eta_R (t_K - t_1)"
+        },
+        {
+          "text": "Q_F − Q_S = q_N·c_N·(1 − η_R)·(t_K − t_1) + Q_w − Q_V, Q_V = q_N·c_V·h_V",
+          "latex": "Q_F - Q_S = q_N c_N (1 - \\eta_R)(t_K - t_1) + Q_w - Q_V, \\quad Q_V = q_N c_V h_V"
+        },
+        {
+          "text": "c_A = [c_N·(1 − η_R)·(t_K − t_1) + Q_w/q_N]/h_V, t_2 = t_K − η_R·(t_K − t_1)",
+          "latex": "c_A = \\frac{c_N (1 - \\eta_R)(t_K - t_1) + Q_w / q_N}{h_V}, \\quad t_2 = t_K - \\eta_R (t_K - t_1)"
+        },
+        {
+          "text": "m_C = Q_R·θ_s/(c_C·Δt_C), V_C = m_C/ρ_C",
+          "latex": "m_C = \\frac{Q_R \\theta_s}{c_C \\, \\Delta t_C}, \\quad V_C = \\frac{m_C}{\\rho_C}"
+        }
+      ],
+      "assumptions": [
+        "The same heat capacity flow in both directions: the combustion air and the gas of the burner are neglected.",
+        "Complete combustion in the chamber. Steady cycles."
+      ],
+      "limitations": [
+        "The heat recovery is an input: it depends on the height and the surface of the ceramic and on the switch time.",
+        "Keep the concentration well below the lower explosion limit; the limit itself must be checked apart from this.",
+        "The rules of a country, such as HJ 1093 in China, set demands of their own that are not checked here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of a regenerator with a combustion chamber",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Heat in and out of the chamber and of one ceramic bed; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/U-9207",
+        "mechanical/U-9208",
+        "mechanical/U-9209"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/U-9211.yaml"
+      },
+      "name_zh": "蓄热式热氧化炉（RTO）的热平衡与蓄热体用量",
+      "keywords": [
+        "RTO",
+        "regenerative thermal oxidizer",
+        "autothermal concentration",
+        "ceramic heat storage",
+        "VOC incineration",
+        "thermal efficiency regenerator",
+        "valve switching time",
+        "蓄热式热氧化",
+        "蓄热燃烧",
+        "RTO 热效率",
+        "蓄热体用量",
+        "自热浓度",
+        "切换时间",
+        "挥发性有机物",
+        "VOC concentration at which an RTO runs without fuel",
+        "RTO 废气浓度多高可以不用燃料"
+      ],
+      "group": "treatment-reactors",
+      "slug": "u-9211-regenerative-thermal-oxidizer",
+      "guidance": "Use this to see from which solvent concentration on the unit runs without fuel, and how much ceramic the switch time needs.",
+      "updated": "2026-12-26T06:19:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "U-9211-V1"
     },
     {
       "id": "mechanical/U-9301",
@@ -1554430,7 +1559291,7 @@
       "group": "packed-columns",
       "slug": "x-4001-packing-liquid-holdup",
       "guidance": "Use this for the weight of the liquid on the supports, for the time that a reaction or a stripping has, and for the free volume left to the gas. For structured packing with known channels see also mechanical/S-4110.",
-      "updated": "2026-12-26T06:16:13+00:00",
+      "updated": "2026-12-26T04:09:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1646188,12 +1651049,13 @@
         "块度",
         "落料管",
         "chute plugs with lumps",
+        "how large must a transfer chute be",
         "落料溜槽 尺寸 不堵"
       ],
       "group": "chutes-stockpiles",
       "slug": "z-4408-chute-section-blocking",
       "guidance": "Use this for transfer chutes and down pipes. The slowest place decides, mostly just below the impact. Bends, flaps and samplers need their own check.",
-      "updated": "2026-12-26T02:11:58+00:00",
+      "updated": "2026-12-26T03:18:07+00:00",
       "changes": [
         {
           "version": "1.0.0",

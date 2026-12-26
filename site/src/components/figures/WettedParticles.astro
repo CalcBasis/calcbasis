@@ -1,0 +1,13 @@
+---
+/** Particles of a trickle bed with a film of liquid on part of their surface. Slots: L, G, d, e. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="Liquid covers part of the particles and fills the corners.">
+  <Defs />
+
+  <circle cx="150" cy="90" r="46" fill="#d9b98a" stroke="#14232b" stroke-width="2" /><circle cx="246" cy="84" r="46" fill="#d9b98a" stroke="#14232b" stroke-width="2" /><circle cx="198" cy="170" r="46" fill="#d9b98a" stroke="#14232b" stroke-width="2" /><circle cx="294" cy="166" r="46" fill="#d9b98a" stroke="#14232b" stroke-width="2" /><g stroke="#8fb9cf" stroke-width="10" fill="none" stroke-linecap="round"><path d="M175.5 45.8 A51 51 0 0 1 182.8 129.1" /><path d="M220.5 128.2 A51 51 0 0 1 213.2 44.9" /><path d="M189.1 119.8 A51 51 0 0 0 147.8 178.9" /><path d="M268.5 121.8 A51 51 0 0 1 341.9 148.6" /></g><g stroke="#2f6f8f" stroke-width="2.5" fill="none"><line x1="198" y1="6" x2="198" y2="44" marker-end="url(#ah)" /><line x1="246" y1="226" x2="246" y2="262" marker-end="url(#ah)" /></g><g stroke="#d9822b" stroke-width="2.5" fill="none"><line x1="330" y1="40" x2="330" y2="100" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="250" y1="166" x2="338" y2="166" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.L} x={210} y={20} /><Sym s={l.G} x={342} y={66} /><Sym s={l.d} x={294} y={158} anchor="middle" /><Sym s={l.e} x={84} y={176} anchor="end" /></g><g class="note"><text x="86" y="198" text-anchor="end">liquid</text><text x="342" y="88" text-anchor="start">gas</text><text x="356" y="186" text-anchor="start">dry side</text></g>
+</svg>

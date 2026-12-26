@@ -1,0 +1,128 @@
+calculation: mechanical/U-9211
+cases:
+- id: U-9211-V1
+  title: Lean gas
+  kind: hand_calculation
+  source: '10 m³/s: 14 kW/K·800 K = 11.2 MW; 5 % = 560 kW, 400 kW from the solvent.'
+  inputs:
+    gas_flow: 36000 m**3/h
+    gas_capacity: 1.4 kJ/(m**3*K)
+    inlet_temperature: 30 degC
+    chamber_temperature: 830 degC
+    recovery: 0.95
+    concentration: 1 g/m**3
+    heating_value: 40 kJ/g
+  expect:
+    no_warnings: true
+    results:
+      fuel_power:
+        value: 160.0
+        unit: kW
+        rel_tol: 1.0e-06
+      surplus:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      self_sustaining:
+        value: 1.4
+        unit: g/m**3
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 70.0
+        unit: degC
+        rel_tol: 1.0e-06
+      recovered_heat:
+        value: 10640.0
+        unit: kW
+        rel_tol: 1.0e-06
+      preheat_temperature:
+        value: 790.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-9211-V2
+  title: Ceramic for 90 s
+  kind: hand_calculation
+  source: 10640·90/(0.9·60) kg; 700 kg/m³.
+  inputs:
+    gas_flow: 36000 m**3/h
+    gas_capacity: 1.4 kJ/(m**3*K)
+    inlet_temperature: 30 degC
+    chamber_temperature: 830 degC
+    recovery: 0.95
+    concentration: 1 g/m**3
+    heating_value: 40 kJ/g
+    wall_loss: 40 kW
+    switch_time: 90 s
+    store_capacity: 0.9 kJ/(kg*K)
+    store_swing: 60 delta_degC
+    store_density: 700 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      fuel_power:
+        value: 200.0
+        unit: kW
+        rel_tol: 1.0e-06
+      store_mass:
+        value: 17733.3333
+        unit: kg
+        rel_tol: 1.0e-06
+      store_volume:
+        value: 25.3333333
+        unit: m**3
+        rel_tol: 1.0e-06
+      self_sustaining:
+        value: 1.5
+        unit: g/m**3
+        rel_tol: 1.0e-06
+- id: U-9211-B1
+  title: Rich gas
+  kind: boundary
+  source: 1200 kW against 560 kW.
+  inputs:
+    gas_flow: 36000 m**3/h
+    gas_capacity: 1.4 kJ/(m**3*K)
+    inlet_temperature: 30 degC
+    chamber_temperature: 830 degC
+    recovery: 0.95
+    concentration: 3 g/m**3
+    heating_value: 40 kJ/g
+  expect:
+    warnings:
+    - too_rich
+    results:
+      fuel_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      surplus:
+        value: 640.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-9211-R1
+  title: Chamber colder than the gas
+  kind: reject
+  source: No combustion.
+  inputs:
+    gas_flow: 36000 m**3/h
+    gas_capacity: 1.4 kJ/(m**3*K)
+    inlet_temperature: 30 degC
+    chamber_temperature: 20 degC
+    recovery: 0.95
+    concentration: 1 g/m**3
+    heating_value: 40 kJ/g
+  expect_error: out_of_scope
+- id: U-9211-R2
+  title: Ceramic data incomplete
+  kind: reject
+  source: Three values belong together.
+  inputs:
+    gas_flow: 36000 m**3/h
+    gas_capacity: 1.4 kJ/(m**3*K)
+    inlet_temperature: 30 degC
+    chamber_temperature: 830 degC
+    recovery: 0.95
+    concentration: 1 g/m**3
+    heating_value: 40 kJ/g
+    switch_time: 90 s
+  expect_error: missing_input

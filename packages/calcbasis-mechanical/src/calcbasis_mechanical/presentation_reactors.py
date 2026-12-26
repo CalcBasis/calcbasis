@@ -199,6 +199,25 @@ REACTOR_SYMBOLS = {
     "CT": r"CT",
     "E_EO": r"E_{EO}",
     "E_EM": r"E_{EM}",
+    "ρ·c_p": r"ρ·c_p",
+    "Δ t_P": r"\Delta t_P",
+    "Pe_p": r"Pe_p",
+    "Pe_H": r"Pe_H",
+    "Pe_m": r"Pe_m",
+    "Pe_s": r"Pe_s",
+    "u_Lr": r"u_{Lr}",
+    "u_Ld": r"u_{Ld}",
+    "k_G·a": r"k_{G·a}",
+    "k_L·a": r"k_{L·a}",
+    "k_c·a": r"k_{c·a}",
+    "Δ p_L": r"\Delta p_L",
+    "Δ p_E": r"\Delta p_E",
+    "We_L": r"We_L",
+    "Ga_B": r"Ga_B",
+    "Re_B": r"Re_B",
+    "ω_1": r"\omega_1",
+    "Δ v": r"\Delta v",
+    "Δ t_C": r"\Delta t_C",
 }
 
 # The rate laws shared by the calculations of ideal reactors.
@@ -2436,6 +2455,222 @@ REACTORS = {
             r"A = \varepsilon_m C l_p + A_o, \quad f_a = 1 - 10^{-A}, \quad f_r = f_a \, \frac{\varepsilon_m C l_p}{A}",
             r"r = \frac{\Phi q_p f_r}{V}",
             r"\theta_X = \frac{V}{\Phi q_p} \int_{C_0 (1 - X)}^{C_0} \frac{dC}{f_r(C)}, \quad \theta_m = \frac{C_0 X V}{\Phi q_p}",
+        ],
+    },
+    "mechanical/U-5109": {
+        "group": "reactor-heat",
+        "slug": "u-5109-safe-tube-diameter",
+        "featured_case": "U-5109-V1",
+        "guidance": (
+            "Use this at the start of a design to pick tube diameter and coolant temperature together. "
+            "Then calculate the profile along the tube."
+        ),
+        "formulas_latex": [
+            r"k(T) = k_r \exp \left[ \frac{E}{R} \left( \frac{1}{T_r} - \frac{1}{T} \right) \right], \quad S = \frac{k_X}{k_P}, \quad S(T_h) = S_a",
+            r"d_1 = \frac{4 U (T_h - T_K)}{q_h}, \quad q_h = C_0 \left( k_P h_P + k_X h_X \right)_{T_h}",
+            r"d_2 = \frac{d_1}{1 - \frac{T_h - T_K}{\Delta t_P} \cdot \frac{1 + S_K}{1 + S_K h_X / h_P}}, \quad \Delta t_P = \frac{C_0 h_P}{\rho c_p}",
+            r"n_L = \frac{(k_P + k_X)_{T_h}}{(k_P + k_X)_{T_K}}",
+        ],
+    },
+    "mechanical/U-6103": {
+        "group": "catalyst-particles",
+        "slug": "u-6103-axial-mixing-bed-length",
+        "featured_case": "U-6103-V1",
+        "guidance": (
+            "Use this before kinetic tests in a short laboratory bed. It also covers trickle beds, with "
+            "the Péclet number of the liquid."
+        ),
+        "formulas_latex": [
+            r"\frac{H_m}{d_p} = \frac{n}{f_a Pe_p} \ln \frac{1}{1 - X}",
+            r"f_x = \frac{n}{Pe_H} \ln \frac{1}{1 - X}, \quad Pe_H = Pe_p \frac{H}{d_p}, \quad Pe_m = \frac{n}{f_a} \ln \frac{1}{1 - X}",
+        ],
+    },
+    "mechanical/U-7005": {
+        "group": "multiphase-reactors",
+        "slug": "u-7005-molten-wax-gas-holdup",
+        "featured_case": "U-7005-V1",
+        "guidance": (
+            "Use this for hot wax instead of the correlations for water, which give less gas than foaming wax holds."
+        ),
+        "formulas_latex": [
+            r"\text{foam, holes: } 100 \, \varepsilon_G = 12 \, Bo^{-0.19} We^{0.13} Ga^{0.11} Fr^{0.19}",
+            r"\text{churning, holes: } 100 \, \varepsilon_G = 25 \, Bo^{0.15} Fr^{0.60}",
+            r"\begin{gathered} \text{sintered plate, } u_G \text{ in m/s:} \\ \text{foam } 100 \, \varepsilon_G = \frac{10560 \, u_G}{1 + 130 \, u_G}, \quad \text{churning } 98 \, u_G^{0.61} \end{gathered}",
+            r"\begin{gathered} Bo = \frac{d_c^2 \rho_L g}{\sigma_L}, \quad We = \frac{d_o \rho_G u_o^2}{\sigma_L} \\ Ga = \frac{d_c^3 g \rho_L^2}{\mu_L^2}, \quad Fr = \frac{u_G}{\sqrt{g d_c}} \end{gathered}",
+            r"H_G = \frac{H_0}{1 - \varepsilon_G}, \quad u_m = \frac{u_G}{\varepsilon_G}",
+        ],
+    },
+    "mechanical/U-7006": {
+        "group": "multiphase-reactors",
+        "slug": "u-7006-slurry-column-solids-profile",
+        "featured_case": "U-7006-V1",
+        "guidance": (
+            "Use this to see whether the catalyst collects at the bottom, where it would overheat and starve."
+        ),
+        "formulas_latex": [
+            r"u_p = 1.33 \, u_t^{0.75} u_G^{0.25} \varphi_L^{2.5}, \quad \varphi_L = 1 - \frac{C_m}{\rho_s}",
+            r"\begin{gathered} E_s = \frac{u_G d_c}{Pe_s}, \quad Pe_s = 8.4 \left( \frac{Fr^6}{Re} \right)^{0.107} \\ Fr = \frac{u_G}{\sqrt{g d_c}}, \quad Re = \frac{u_G d_c \rho_L}{\mu_L} \end{gathered}",
+            r"\text{no flow: } C_x = C_B e^{-N_s x}, \quad C_B = \frac{C_m N_s}{1 - e^{-N_s}}, \quad N_s = \frac{\varphi_L u_p H_G}{E_s}",
+            r"\text{flow: } \frac{C_x}{C_m} = \frac{w - v \, e^{(w - v)(x - 1) H_G / E_s}}{w - v}, \quad v = \varphi_L u_p, \quad w = \frac{u_s}{1 - \varepsilon_G}",
+        ],
+    },
+    "mechanical/U-7010": {
+        "group": "multiphase-reactors",
+        "slug": "u-7010-airlift-liquid-circulation",
+        "featured_case": "U-7010-V1",
+        "guidance": (
+            "Use this for draft tubes in bubble columns and for outer loops. The gas velocity refers to "
+            "the riser, not to the whole vessel."
+        ),
+        "formulas_latex": [
+            r"h_L = H (\varepsilon_r - \varepsilon_d) = \frac{1}{2 g} \left[ \zeta_r \left( \frac{u_{Lr}}{1 - \varepsilon_r} \right)^2 + \zeta_d \left( \frac{u_{Ld}}{1 - \varepsilon_d} \right)^2 \right]",
+            r"u_{Ld} = u_{Lr} \frac{A_r}{A_d}, \quad \varepsilon_r = \frac{u_G}{C_0 (u_G + u_{Lr}) + u_b}",
+            r"\theta_c = \frac{H (1 - \varepsilon_r)}{u_{Lr}} + \frac{H (1 - \varepsilon_d)}{u_{Ld}}",
+        ],
+    },
+    "mechanical/U-7101": {
+        "group": "multiphase-reactors",
+        "slug": "u-7101-three-phase-resistances",
+        "featured_case": "U-7101-V1",
+        "guidance": (
+            "Use this to see which step to improve: smaller particles, more mixing, or a more active catalyst."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{K_o} = \frac{1}{H_c k_G a} + \frac{1}{k_L a} + \frac{1}{k_c a} + \frac{1}{\eta k \rho_b}",
+            r"r_V = \frac{K_o C_G}{H_c}, \quad r_m = \frac{r_V}{\rho_b}, \quad C_s = \frac{r_V}{\eta k \rho_b}",
+            r"V_b = \frac{q_G H_c}{K_o} \ln \frac{1}{1 - X}, \quad W = V_b \rho_b",
+        ],
+    },
+    "mechanical/U-7102": {
+        "group": "multiphase-reactors",
+        "slug": "u-7102-trickle-bed-pressure-loss",
+        "featured_case": "U-7102-V1",
+        "guidance": (
+            "Use this for hydrotreating and other fixed beds with gas and liquid from the top. For one "
+            "phase alone use the equation of Ergun."
+        ),
+        "formulas_latex": [
+            r"\frac{\Delta p}{H} = \frac{2 f G^2}{d_h \rho_G}, \quad d_h = d_p \left[ \frac{16 \varepsilon_B^3}{9 \pi (1 - \varepsilon_B)^2} \right]^{1/3}",
+            r"\text{Larachi: } f = \frac{1}{\kappa^{1.5}} \left( 31.3 + \frac{17.3}{\sqrt{\kappa}} \right), \quad \kappa = X_G (Re_L We_L)^{0.25}",
+            r"\text{Ellman: } f = \frac{200}{(X_G \xi)^{1.2}} + \frac{85}{(X_G \xi)^{0.5}}, \quad \xi = \frac{Re_L^2}{0.001 + Re_L^{1.5}}",
+            r"X_G = \frac{G}{L} \sqrt{\frac{\rho_L}{\rho_G}}, \quad Re_L = \frac{L d_p}{\mu_L}, \quad We_L = \frac{L^2 d_p}{\rho_L \sigma_L}",
+        ],
+    },
+    "mechanical/U-7103": {
+        "group": "multiphase-reactors",
+        "slug": "u-7103-trickle-bed-liquid-holdup",
+        "featured_case": "U-7103-V1",
+        "guidance": (
+            "Use the range of the four results: it shows how sure the holdup is. Measure it with a tracer "
+            "if the residence time decides."
+        ),
+        "formulas_latex": [
+            r"\text{Larachi: } \beta = 1 - 10^{-\gamma}, \quad \gamma = \frac{1.22 \, We_L^{0.15}}{X_G^{0.15} Re_L^{0.2}}",
+            r"\text{Ellman: } \beta = 10^{0.001 - 0.42 / \xi^{0.48}}, \quad \xi = X_G^{-0.5} Re_L^{-0.3} \left( \frac{6 d_h}{d_p} \right)^{0.3}",
+            r"\begin{gathered} \text{Specchia: } \beta = 3.86 \, Re_L^{0.545} \, (\psi Ga_L)^{-0.42} \left[ \frac{6 (1 - \varepsilon_B)}{\varepsilon_B} \right]^{0.65} \\ \psi = 1 + \frac{p_z}{\rho_L g} \end{gathered}",
+            r"\begin{gathered} \text{Holub: } \beta = \left( \frac{E_1 Re_B + E_2 Re_B^2}{\psi Ga_B} \right)^{1/3} \\ Re_B = \frac{Re_L}{1 - \varepsilon_B}, \quad Ga_B = Ga_L \left( \frac{\varepsilon_B}{1 - \varepsilon_B} \right)^3 \end{gathered}",
+            r"\begin{gathered} Re_L = \frac{L d_p}{\mu_L}, \quad Ga_L = \frac{d_p^3 \rho_L^2 g}{\mu_L^2} \\ We_L = \frac{L^2 d_p}{\rho_L \sigma_L}, \quad X_G = \frac{G}{L} \sqrt{\frac{\rho_L}{\rho_G}} \end{gathered}",
+            r"\varepsilon = \beta \varepsilon_B, \quad \theta = \frac{\varepsilon H \rho_L}{L}",
+        ],
+    },
+    "mechanical/U-7104": {
+        "group": "multiphase-reactors",
+        "slug": "u-7104-trickle-bed-wetting",
+        "featured_case": "U-7104-V1",
+        "guidance": (
+            "Use this for small pilot beds above all: their liquid velocity is low, so a part of the "
+            "catalyst stays dry."
+        ),
+        "formulas_latex": [
+            r"\eta_W = 1.104 \, Re_B^{1/3} \left[ \frac{1 + p_z / (\rho_L g)}{Ga_B} \right]^{1/9} \le 1",
+            r"Re_B = \frac{L d_p}{\mu_L (1 - \varepsilon_B)}, \quad Ga_B = \frac{d_p^3 \rho_L^2 g \, \varepsilon_B^3}{\mu_L^2 (1 - \varepsilon_B)^3}",
+            r"L_w = L \left( \frac{\eta_w}{\eta_W} \right)^3",
+        ],
+    },
+    "mechanical/U-8106": {
+        "group": "reaction-safety",
+        "slug": "u-8106-package-decomposition-temperature",
+        "featured_case": "U-8106-V1",
+        "guidance": (
+            "Use this to judge a larger drum than the one that was tested. The larger package cools more "
+            "slowly, so its limit is lower."
+        ),
+        "formulas_latex": [
+            r"\text{liquid: } \omega = \frac{U S}{V \rho c_p}, \quad \text{solid: } \omega = \frac{\lambda}{\rho c_p} \sum \left( \frac{\mu_i}{r_i} \right)^2",
+            r"\begin{gathered} \text{sphere: } 1 - \mu \cot \mu = Bi, \quad \text{flat pair of sides: } \mu \tan \mu = Bi \\ \text{round side: } \frac{\mu J_1(\mu)}{J_0(\mu)} = Bi, \quad Bi = \frac{U r_i}{\lambda} \end{gathered}",
+            r"T_1 = T_{c1} - \frac{R T_{c1}^2}{E_a}, \quad T_2 = T_{c2} - \frac{R T_{c2}^2}{E_a}",
+            r"\frac{E_a}{R} \left( \frac{1}{T_{c1}} - \frac{1}{T_{c2}} \right) = \ln \frac{\omega_2 T_{c2}^2}{\omega_1 T_{c1}^2}",
+        ],
+    },
+    "mechanical/U-8201": {
+        "group": "reaction-safety",
+        "slug": "u-8201-leung-vent-area",
+        "featured_case": "U-8201-V1",
+        "guidance": (
+            "Use this for a first size of the vent when boiling can carry the heat of the runaway away. "
+            "Then check the flow in the real vent line."
+        ),
+        "formulas_latex": [
+            r"w = \frac{m_0 q}{\left( \sqrt{\frac{V}{m_0} \frac{h_v}{\Delta v}} + \sqrt{c_L (T_m - T_s)} \right)^2}, \quad q = \frac{q_s + q_m}{2}",
+            r"\frac{h_v}{\Delta v} = T p_T, \quad G = \frac{F}{\sqrt{c_L T_s}} \frac{h_v}{\Delta v}",
+            r"A = \frac{w}{G}, \quad d = \sqrt{\frac{4 A}{\pi}}",
+            r"m_p = \sqrt{\frac{w V}{q} \frac{h_v}{\Delta v}}, \quad \theta_p = \frac{m_0 - m_p}{w}",
+        ],
+    },
+    "mechanical/U-8202": {
+        "group": "reaction-safety",
+        "slug": "u-8202-fauske-vent-area",
+        "featured_case": "U-8202-V1",
+        "guidance": (
+            "Use this for a quick check with nothing but an adiabatic test and the vapour pressure at two points."
+        ),
+        "formulas_latex": [
+            r"A = \frac{m_0 r_T}{2 F \sqrt{T_s / c_L} \, (p_m - p_s)} \cdot \frac{\alpha_D - \alpha_0}{1 - \alpha_0}",
+            r"\alpha_0 = 1 - \frac{m_0}{V \rho_L}, \quad q_s = c_L r_T",
+            r"q_D = \frac{G A}{V \rho_L^2 (1 - \alpha_D)^2} \frac{h_v}{\Delta v}, \quad G = \frac{F}{\sqrt{c_L T_s}} \frac{h_v}{\Delta v}",
+        ],
+    },
+    "mechanical/U-8203": {
+        "group": "reaction-safety",
+        "slug": "u-8203-gassy-reaction-vent",
+        "featured_case": "U-8203-V1",
+        "guidance": (
+            "Use this if the test shows a permanent gas after cooling down: such a runaway does not stop by boiling."
+        ),
+        "formulas_latex": [
+            r"V_g = m_0 v_g \frac{p_r}{p_m} \frac{T_m}{T_r}, \quad V_v = \frac{m_0 q}{h_v} \frac{R T_m}{M_v p_m}",
+            r"w = (V_g + V_v) \frac{m_0}{V}, \quad A = \frac{w}{G}, \quad \alpha_0 = 1 - \frac{m_0}{V \rho_L}",
+            r"G = F \sqrt{\frac{2 p_m m_0}{V}} \, \max_{\eta \ge p_b/p_m} \frac{\sqrt{\alpha_0 \ln \frac{1}{\eta} + (1 - \alpha_0)(1 - \eta)}}{\alpha_0 \left( \frac{1}{\eta} - 1 \right) + 1}",
+        ],
+    },
+    "mechanical/U-8205": {
+        "group": "reaction-safety",
+        "slug": "u-8205-heated-vessel-vent-area",
+        "featured_case": "U-8205-V1",
+        "guidance": (
+            "Use this for heat from a jacket, a coil or a fire. For the heat of a reaction use the "
+            "methods of Leung or Fauske."
+        ),
+        "formulas_latex": [
+            r"w_0 = \frac{Q m_0}{V (h_v / \Delta v)}",
+            r"c_L (T_m - T_s) = \frac{Q}{w_1} \left( \ln \frac{w_0}{w_1} - 1 \right) + \frac{V}{m_0} \frac{h_v}{\Delta v}",
+            r"w_2 = \frac{Q \ln \frac{1 - \alpha_0}{1 - \alpha_D}}{\frac{h_v}{\Delta v} \frac{\alpha_D - \alpha_0}{\rho_L (1 - \alpha_0)(1 - \alpha_D)} + c_L (T_m - T_s)}",
+            r"A = \frac{w}{G}, \quad G = \frac{F}{\sqrt{c_L T_s}} \frac{h_v}{\Delta v}",
+        ],
+    },
+    "mechanical/U-9211": {
+        "group": "treatment-reactors",
+        "slug": "u-9211-regenerative-thermal-oxidizer",
+        "featured_case": "U-9211-V1",
+        "guidance": (
+            "Use this to see from which solvent concentration on the unit runs without fuel, and how much "
+            "ceramic the switch time needs."
+        ),
+        "formulas_latex": [
+            r"Q_R = q_N c_N \eta_R (t_K - t_1), \quad t_P = t_1 + \eta_R (t_K - t_1)",
+            r"Q_F - Q_S = q_N c_N (1 - \eta_R)(t_K - t_1) + Q_w - Q_V, \quad Q_V = q_N c_V h_V",
+            r"c_A = \frac{c_N (1 - \eta_R)(t_K - t_1) + Q_w / q_N}{h_V}, \quad t_2 = t_K - \eta_R (t_K - t_1)",
+            r"m_C = \frac{Q_R \theta_s}{c_C \, \Delta t_C}, \quad V_C = \frac{m_C}{\rho_C}",
         ],
     },
 }

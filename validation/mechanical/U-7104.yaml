@@ -1,0 +1,99 @@
+calculation: mechanical/U-7104
+cases:
+- id: U-7104-V1
+  title: Air and water
+  kind: cross_check
+  source: Equation written a second time; the needed flow was searched by scipy.
+  inputs:
+    particle_diameter: 3 mm
+    void_fraction: 0.4
+    liquid_flux: 5 kg/(m**2*s)
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      wetting:
+        value: 0.922791206
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_flux:
+        value: 6.36296688
+        unit: kg/(m**2*s)
+        rel_tol: 1.0e-06
+      bed_reynolds:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bed_galilei:
+        value: 78453.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7104-V2
+  title: With pressure loss, 90 % wanted
+  kind: cross_check
+  source: Same.
+  inputs:
+    particle_diameter: 3 mm
+    void_fraction: 0.4
+    liquid_flux: 2 kg/(m**2*s)
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    pressure_gradient: 10 kPa/m
+    wanted_wetting: 0.9
+  expect:
+    no_warnings: true
+    results:
+      wetting:
+        value: 0.735153328
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_flux:
+        value: 3.66964236
+        unit: kg/(m**2*s)
+        rel_tol: 1.0e-06
+- id: U-7104-B1
+  title: More liquid than needed
+  kind: boundary
+  source: Full wetting is the upper limit.
+  inputs:
+    particle_diameter: 3 mm
+    void_fraction: 0.4
+    liquid_flux: 15 kg/(m**2*s)
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+  expect:
+    results:
+      wetting:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7104-B2
+  title: Trickle
+  kind: boundary
+  source: Most of the catalyst stays dry.
+  inputs:
+    particle_diameter: 3 mm
+    void_fraction: 0.4
+    liquid_flux: 0.5 kg/(m**2*s)
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+  expect:
+    warnings:
+    - poor_wetting
+    results:
+      wetting:
+        value: 0.428321736
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7104-R1
+  title: No liquid
+  kind: reject
+  source: The flow must be positive.
+  inputs:
+    particle_diameter: 3 mm
+    void_fraction: 0.4
+    liquid_flux: 0 kg/(m**2*s)
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+  expect_error: out_of_scope
