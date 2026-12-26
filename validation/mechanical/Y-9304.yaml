@@ -1,0 +1,170 @@
+calculation: mechanical/Y-9304
+cases:
+- id: Y-9304-V1
+  title: EWMA of the handbook
+  kind: published
+  source: Limits 52.5884 and 47.4115, last value 51.99.
+  inputs:
+    chart: ewma
+    values:
+    - value: 52.0
+    - value: 47.0
+    - value: 53.0
+    - value: 49.3
+    - value: 50.1
+    - value: 47.0
+    - value: 51.0
+    - value: 50.1
+    - value: 51.2
+    - value: 50.5
+    - value: 49.6
+    - value: 47.6
+    - value: 49.9
+    - value: 51.3
+    - value: 47.8
+    - value: 51.2
+    - value: 52.6
+    - value: 52.4
+    - value: 53.6
+    - value: 52.1
+    target: 50
+    deviation: 2.0539
+  expect:
+    no_warnings: true
+    results:
+      last_value:
+        value: 51.99
+        unit: '1'
+        rel_tol: 0.0003
+      upper_limit:
+        value: 52.5884
+        unit: '1'
+        rel_tol: 2.0e-05
+      lower_limit:
+        value: 47.4115
+        unit: '1'
+        rel_tol: 2.0e-05
+      first_signal:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Y-9304-V2
+  title: CUSUM of the handbook
+  kind: published
+  source: Target 325, h = 4.1959, k = 0.3175; first signal at group 14, last sum 19.04 with the rounded means.
+  inputs:
+    chart: cusum
+    values:
+    - value: 324.93
+    - value: 324.68
+    - value: 324.73
+    - value: 324.35
+    - value: 325.35
+    - value: 325.23
+    - value: 324.13
+    - value: 324.53
+    - value: 325.23
+    - value: 324.6
+    - value: 324.63
+    - value: 325.15
+    - value: 328.33
+    - value: 327.25
+    - value: 327.83
+    - value: 328.5
+    - value: 326.68
+    - value: 327.78
+    - value: 326.88
+    - value: 328.35
+    target: 325
+    deviation: 0.635
+    allowance: 0.5
+    decision: 6.607717
+  expect:
+    warnings:
+    - out_of_control
+    results:
+      first_signal:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      last_high:
+        value: 19.08
+        unit: '1'
+        rel_tol: 0.003
+      decision_limit:
+        value: 4.1959
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: Y-9304-V3
+  title: EWMA with a jump
+  kind: hand_calculation
+  source: 'Weight 0.2: 0.2·6 = 1.2, 2.16 and 2.928 against a limit of 1.'
+  inputs:
+    chart: ewma
+    values:
+    - value: 6
+    - value: 6
+    - value: 6
+    target: 0
+    deviation: 1
+    weight: 0.2
+  expect:
+    warnings:
+    - out_of_control
+    results:
+      last_value:
+        value: 2.928
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_signal:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest:
+        value: 2.928
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9304-B1
+  title: Weight of 1
+  kind: boundary
+  source: 'The EWMA is the plain chart: limits ± 3 σ.'
+  inputs:
+    chart: ewma
+    values:
+    - value: 1
+    - value: -2
+    - value: 2.5
+    target: 0
+    deviation: 1
+    weight: 1
+  expect:
+    no_warnings: true
+    results:
+      last_value:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_signal:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Y-9304-R1
+  title: No spread
+  kind: reject
+  source: Deviation of zero.
+  inputs:
+    chart: cusum
+    values:
+    - value: 1
+    - value: 2
+    target: 0
+    deviation: 0
+  expect_error: out_of_scope

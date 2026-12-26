@@ -31,6 +31,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'tool-in-holder' | 'shaft-v-block' | 'two-pins-plate' | 'bore-on-mandrel' | 'chuck-jaws' | 'fixture-forces' | 'strap-clamp' | 'ring-in-jaws' | 'punch-and-die' | 'inclined-blade' | 'strip-of-parts' | 'staggered-discs' | 'air-bend-v-die' | 'bend-neutral-line' | 'springback-bend'
   | 'drawn-cup-section' | 'deep-draw-tool' | 'cup-redraws' | 'cup-ears' | 'hole-flange' | 'grid-circles' | 'three-roll-bender' | 'tube-bend-section' | 'tube-corner-lengths' | 'upset-cylinder' | 'friction-hill' | 'headed-bar' | 'closed-die-forging' | 'forging-hammer' | 'roll-bite' | 'extrusion-container' | 'wire-draw-die' | 'powder-press' | 'compact-wall-friction' | 'sintered-part-shrinkage'
   | 'riser-on-plate' | 'sprue-gating' | 'cope-lift' | 'core-in-mould' | 'pattern-allowance' | 'centrifugal-mould' | 'mold-clamp' | 'shot-sleeve' | 'mould-cooling' | 'injection-unit' | 'melt-channel' | 'runner-branches' | 'sleeve-on-core' | 'support-plate' | 'sheet-heater' | 'thermoformed-part' | 'extruder-screw' | 'parison-blow' | 'squeeze-disc' | 'laminate-section' | 'resin-front' | 'laser-hatch' | 'printed-bead' | 'powder-bed'
+  | 'jominy-bar' | 'quenched-bar' | 'quench-tank' | 'transformation-curve' | 'carbon-profile' | 'boost-diffuse' | 'furnace-cycle' | 'scan-hardening' | 'electrolyte-bath' | 'oxide-layer' | 'coated-sheet' | 'wet-dry-film' | 'spray-tracks' | 'piece-time-bar' | 'line-balance' | 'equipment-time-bars' | 'learning-curve' | 'break-even-lines' | 'stock-sawtooth' | 'stations-in-line' | 'machine-queue' | 'control-chart' | 'ewma-chart' | 'sampling-curve' | 'gauge-spread' | 'warm-part-length' | 'sine-bar' | 'taper-over-pins' | 'arc-chord-height'
   | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
@@ -14294,5 +14295,170 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'powder-bed', title: 'Parts, supports and loose powder',
     labels: { H: 'H', A: 'A', mp: 'm_p' },
     caption: 'Most of the powder is not melted; what sieving loses must be replaced.',
+  },
+  'mechanical/Y-8004': {
+    figure: 'jominy-bar', title: 'End quench bar and its curve',
+    labels: { J0: 'J_0', Jx: 'J_x', x: 'x' },
+    caption: 'The end cools fastest and is hardest; alloyed steel stays hard further along the bar.',
+  },
+  'mechanical/Y-8005': {
+    figure: 'quenched-bar', title: 'Bar that just hardens through',
+    labels: { D: 'D_c', H: 'H' },
+    caption: 'At the critical diameter the centre is half martensite; a milder quench makes this diameter smaller.',
+  },
+  'mechanical/Y-8008': {
+    figure: 'transformation-curve', title: 'Share transformed over time',
+    labels: { t1: 't_1', t2: 't_2', f1: 'f_1', f2: 'f_2', t50: 't_50' },
+    caption: 'Two measured points fix the exponent and the time of the curve.',
+  },
+  'mechanical/Y-8010': {
+    figure: 'quench-tank', title: 'Load in the quench tank',
+    labels: { m: 'm', T1: 'T_1', Tb: 'T_b', V: 'V_b', Pc: 'P_c' },
+    caption: 'The bath takes up the heat of the load at once; the cooler has until the next load to remove it.',
+  },
+  'mechanical/Y-8101': {
+    figure: 'carbon-profile', title: 'Carbon over the depth',
+    labels: { Cs: 'C_s', C0: 'C_0', x: 'x', Cx: 'C_x' },
+    caption: 'The profile stretches with the square root of time.',
+  },
+  'mechanical/Y-8102': {
+    figure: 'carbon-profile', title: 'Effective case depth',
+    labels: { Cs: 'C_s', C0: 'C_0', Cl: 'C_l', x: 'x' },
+    caption: 'The effective depth is where the carbon falls to the limit; twice the depth needs four times the time.',
+  },
+  'mechanical/Y-8103': {
+    figure: 'boost-diffuse', title: 'Profile after boost and diffuse',
+    labels: { C1: 'C_1', C2: 'C_2', C0: 'C_0', Cl: 'C_l', xe: 'x_e' },
+    caption: 'The diffuse step lowers the carbon at the surface while the case still gets deeper.',
+  },
+  'mechanical/Y-8106': {
+    figure: 'furnace-cycle', title: 'Cycle and its equivalent',
+    labels: { Tr: 'T_r', tq: 't_q' },
+    caption: 'Heating and cooling count for less than the same time at the reference temperature.',
+  },
+  'mechanical/Y-8201': {
+    figure: 'scan-hardening', title: 'Coil or beam over a surface',
+    labels: { P: 'P', v: 'v', s: 's', lh: 'l_h' },
+    caption: 'The power needed grows with the depth and the speed.',
+  },
+  'mechanical/Y-8202': {
+    figure: 'electrolyte-bath', title: 'Part in a plating bath',
+    labels: { I: 'I_t', A: 'A', s: 's_m', j: 'j' },
+    caption: 'Every ampere hour deposits the same mass of metal, apart from the losses.',
+  },
+  'mechanical/Y-8203': {
+    figure: 'oxide-layer', title: 'Oxide layer on aluminium',
+    labels: { so: 's_o', sg: 's_g', sl: 's_l' },
+    caption: 'The layer is thicker than the metal it uses up, so the part grows.',
+  },
+  'mechanical/Y-8204': {
+    figure: 'coated-sheet', title: 'Sheet coated on both sides',
+    labels: { s1: 's_1', s2: 's_2', h: 'h', ht: 'h_t' },
+    caption: 'Designations such as Z275 give the mass of both sides together.',
+  },
+  'mechanical/Y-8205': {
+    figure: 'wet-dry-film', title: 'Wet and dry film',
+    labels: { sw: 's_w', sd: 's_d' },
+    caption: 'Only the solids stay; the wet film must be thicker by the solvent and the thinner.',
+  },
+  'mechanical/Y-8207': {
+    figure: 'spray-tracks', title: 'Tracks and passes of the gun',
+    labels: { mf: 'm_f', v: 'v', a: 'a', s: 's_n' },
+    caption: 'Speed and step set the thickness of a pass; whole passes build up the coating.',
+  },
+  'mechanical/Y-9001': {
+    figure: 'piece-time-bar', title: 'Time of one piece',
+    labels: { TC: 'T_C', Ti: 'T_i', Tw: 'T_w', Tu: 'T_u' },
+    caption: 'In small batches the share of the setup can be larger than the cutting time.',
+  },
+  'mechanical/Y-9003': {
+    figure: 'line-balance', title: 'Stations against the takt',
+    labels: { Tt: 'T_t', Tc: 'T_c' },
+    caption: 'The slowest station sets the cycle; the gaps above the other bars are lost time.',
+  },
+  'mechanical/Y-9004': {
+    figure: 'equipment-time-bars', title: 'From planned to good time',
+    labels: { Tp: 'T_p', L1: 'L_1', L2: 'L_2', L3: 'L_3', Tg: 'T_g' },
+    caption: 'The effectiveness is the good time over the planned time.',
+  },
+  'mechanical/Y-9006': {
+    figure: 'learning-curve', title: 'Value over the number of the unit',
+    labels: { Yb: 'Y_b', Xa: 'X_a', Xb: 'X_b', Yt: 'Y_t' },
+    caption: 'The total of a lot is the sum of its units, shown as the shaded area.',
+  },
+  'mechanical/Y-9102': {
+    figure: 'break-even-lines', title: 'Total cost of two processes',
+    labels: { F1: 'F_1', F2: 'F_2', Ne: 'N_e' },
+    caption: 'Below the break-even number the process with the lower fixed cost is cheaper.',
+  },
+  'mechanical/Y-9105': {
+    figure: 'stock-sawtooth', title: 'Stock over time',
+    labels: { Q: 'Q_o', Br: 'B_r', Ss: 'S_s', tL: 't_L' },
+    caption: 'The order goes out at the reorder point and arrives before the safety stock is needed.',
+  },
+  'mechanical/Y-9201': {
+    figure: 'stations-in-line', title: 'Stations with work between them',
+    labels: { ti: 't_i', L: 'L', la: 'λ', W: 'W' },
+    caption: 'More work in progress than the critical number only makes the lead time longer.',
+  },
+  'mechanical/Y-9202': {
+    figure: 'machine-queue', title: 'Jobs in front of a machine',
+    labels: { la: 'λ', tm: 't_m', Lq: 'L_q', W: 'W' },
+    caption: 'With random arrivals the queue grows without limit as the use comes near 100 %.',
+  },
+  'mechanical/Y-9203': {
+    figure: 'stations-in-line', title: 'Machines without and with buffers',
+    labels: { ti: 'τ', la: 'P_0' },
+    caption: 'Without buffers any failure stops the whole line; with large buffers only the worst machine counts.',
+  },
+  'mechanical/Y-9301': {
+    figure: 'control-chart', title: 'Means of subgroups',
+    labels: { U: 'U_x', M: 'x_m', L: 'L_x' },
+    caption: 'A point outside the limits is a sign that the process has changed.',
+  },
+  'mechanical/Y-9302': {
+    figure: 'control-chart', title: 'Shares of defectives',
+    labels: { U: 'U_p', M: 'p_m', L: 'L_p' },
+    caption: 'With small samples the lower limit is zero and only the upper one gives a signal.',
+  },
+  'mechanical/Y-9303': {
+    figure: 'control-chart', title: 'Counts of defects',
+    labels: { U: 'U_c', M: 'c_m', L: 'L_c' },
+    caption: 'The limits lie three times the root of the mean away from it.',
+  },
+  'mechanical/Y-9304': {
+    figure: 'ewma-chart', title: 'Weighted mean between its limits',
+    labels: { U: 'U_z', M: 'μ_0', L: 'L_z', z: 'z_n' },
+    caption: 'The weighted mean collects small shifts that single values do not show.',
+  },
+  'mechanical/Y-9305': {
+    figure: 'sampling-curve', title: 'Operating characteristic',
+    labels: { Pa: 'P_a', p: 'p', p95: 'p_95', p10: 'p_10' },
+    caption: 'A steeper curve separates good from bad lots better and needs a larger sample.',
+  },
+  'mechanical/Y-9401': {
+    figure: 'gauge-spread', title: 'Spread of parts and gauge',
+    labels: { sP: 'σ_P', sg: 'σ_g', T: 'T' },
+    caption: 'The gauge should spread much less than the parts and the tolerance.',
+  },
+  'mechanical/Y-9403': {
+    figure: 'warm-part-length', title: 'Warm part on a scale',
+    labels: { Lm: 'L_m', L20: 'L_20', dLp: 'Δ L_p', tp: 't_p', ts: 't_s' },
+    caption: 'With equal coefficients and temperatures the growth of part and scale cancels.',
+  },
+  'mechanical/Y-9404': {
+    figure: 'sine-bar', title: 'Sine bar on gauge blocks',
+    labels: { L: 'L', h: 'h_b', al: 'α_b' },
+    caption: 'The same error in height turns a steep bar more than a flat one.',
+  },
+  'mechanical/Y-9405': {
+    figure: 'taper-over-pins', title: 'Taper and dovetail over pins',
+    labels: { M1: 'M_1', M2: 'M_2', H: 'H', D: 'D', d: 'd', M: 'M_p', W: 'W_c', th: 'θ' },
+    caption: 'Two readings at known heights give the angle; the pins stand in for a corner that no gauge can reach.',
+  },
+  'mechanical/Y-9406': {
+    figure: 'arc-chord-height', title: 'Arc, chord and height',
+    labels: { c: 'c', h: 'h_a', R: 'R_a' },
+    caption: 'A flat arc needs a very exact height, because its radius grows with one over the height.',
   },
 };

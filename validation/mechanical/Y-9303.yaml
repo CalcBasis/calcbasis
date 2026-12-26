@@ -1,0 +1,111 @@
+calculation: mechanical/Y-9303
+cases:
+- id: Y-9303-V1
+  title: 400 defects on 25 wafers
+  kind: published
+  source: The handbook gives 28, 16 and 4.
+  inputs:
+    defects: 400
+    samples: 25
+    found: 30
+  expect:
+    warnings:
+    - out_of_control
+    results:
+      centre:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_count:
+        value: 28.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      signal:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9303-V2
+  title: Per square metre
+  kind: hand_calculation
+  source: '2.5 m² per sample; Anscombe: (√16.375 ± 1.5)² − 0.375.'
+  inputs:
+    defects: 400
+    samples: 25
+    units: 2.5
+  expect:
+    no_warnings: true
+    results:
+      centre_unit:
+        value: 6.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_unit:
+        value: 11.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_unit:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      root_upper:
+        value: 30.3898105
+        unit: '1'
+        rel_tol: 1.0e-06
+      root_lower:
+        value: 6.11018946
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9303-B1
+  title: Mean of nine
+  kind: boundary
+  source: The lower limit is just zero.
+  inputs:
+    defects: 90
+    samples: 10
+    found: 0
+  expect:
+    no_warnings: true
+    results:
+      lower_count:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      upper_count:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      signal:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Y-9303-V3
+  title: Few defects
+  kind: hand_calculation
+  source: Mean 2.
+  inputs:
+    defects: 40
+    samples: 20
+  expect:
+    warnings:
+    - few_defects
+    results:
+      upper_count:
+        value: 6.24264069
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_count:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Y-9303-R1
+  title: No defects
+  kind: reject
+  source: Nothing to chart.
+  inputs:
+    defects: 0
+    samples: 20
+  expect_error: out_of_scope

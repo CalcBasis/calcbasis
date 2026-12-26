@@ -1,0 +1,99 @@
+calculation: mechanical/Y-8202
+cases:
+- id: Y-8202-V1
+  title: Zinc at 2 A/dm²
+  kind: hand_calculation
+  source: Faraday's law in SI units; 10 µm at 95 %.
+  inputs:
+    molar_mass: 65.38 g/mol
+    electrons: 2
+    metal_density: 7.14 g/cm**3
+    current_density: 2 A/dm**2
+    efficiency: 95 percent
+    thickness: 10 um
+    area: 50 dm**2
+  expect:
+    no_warnings: true
+    results:
+      plating_time:
+        value: 18.4858632
+        unit: min
+        rel_tol: 1.0e-06
+      total_current:
+        value: 100.0
+        unit: A
+        rel_tol: 1.0e-06
+      metal_mass:
+        value: 35.7
+        unit: g
+        rel_tol: 1.0e-06
+      charge:
+        value: 30.8097721
+        unit: A*hour
+        rel_tol: 1.0e-06
+- id: Y-8202-V2
+  title: Nickel, 20 min with 120 A on 30 dm²
+  kind: hand_calculation
+  source: 4 A/dm².
+  inputs:
+    molar_mass: 58.693 g/mol
+    electrons: 2
+    metal_density: 8.9 g/cm**3
+    current: 120 A
+    area: 30 dm**2
+    efficiency: 96 percent
+    time: 20 min
+  expect:
+    no_warnings: true
+    results:
+      mean_thickness:
+        value: 15.7477126
+        unit: um
+        rel_tol: 1.0e-06
+      used_density:
+        value: 4.0
+        unit: A/dm**2
+        rel_tol: 1.0e-06
+      charge:
+        value: 40.0
+        unit: A*hour
+        rel_tol: 1.0e-06
+      metal_mass:
+        value: 42.0463927
+        unit: g
+        rel_tol: 1.0e-06
+- id: Y-8202-B1
+  title: No losses
+  kind: boundary
+  source: '100 %: one mole of silver takes one faraday; 107.868 g on 100 m² at 10 g/cm³.'
+  inputs:
+    molar_mass: 107.868 g/mol
+    electrons: 1
+    metal_density: 10 g/cm**3
+    current: 26.801481144444445 A
+    area: 10000 dm**2
+    efficiency: 100 percent
+    time: 60 min
+  expect:
+    no_warnings: true
+    results:
+      metal_mass:
+        value: 107.868
+        unit: g
+        rel_tol: 1.0e-06
+      mean_thickness:
+        value: 0.107868
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-8202-R1
+  title: Current without area
+  kind: reject
+  source: The density is not known.
+  inputs:
+    molar_mass: 65.38 g/mol
+    electrons: 2
+    metal_density: 7.14 g/cm**3
+    current: 100 A
+    efficiency: 95 percent
+    thickness: 10 um
+  expect_error: missing_input

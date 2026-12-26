@@ -1,0 +1,101 @@
+calculation: mechanical/Y-9203
+cases:
+- id: Y-9203-V1
+  title: Ten machines of the lecture
+  kind: published
+  source: 'r = 0.1, p = 0.01, the last 0.03: 0.769 with endless buffers.'
+  inputs:
+    cycle_time: 60 s
+    machines:
+    - &id001
+      time_to_failure: 100 min
+      time_to_repair: 10 min
+    - *id001
+    - *id001
+    - *id001
+    - *id001
+    - *id001
+    - *id001
+    - *id001
+    - *id001
+    - time_to_failure: 33.3333333333 min
+      time_to_repair: 10 min
+  expect:
+    no_warnings: true
+    results:
+      efficiency_with:
+        value: 76.9
+        unit: percent
+        rel_tol: 0.001
+      efficiency_without:
+        value: 45.4545455
+        unit: percent
+        rel_tol: 1.0e-06
+      worst_machine:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_with_buffers:
+        value: 46.1538462
+        unit: 1/hour
+        rel_tol: 1.0e-06
+- id: Y-9203-V2
+  title: Two unlike machines
+  kind: hand_calculation
+  source: Ratios 0.05 and 0.2; 30 s cycle.
+  inputs:
+    cycle_time: 30 s
+    machines:
+    - time_to_failure: 200 min
+      time_to_repair: 10 min
+    - time_to_failure: 50 min
+      time_to_repair: 10 min
+  expect:
+    no_warnings: true
+    results:
+      rate_without_buffers:
+        value: 96.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      rate_with_buffers:
+        value: 100.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      buffer_gain:
+        value: 4.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+- id: Y-9203-B1
+  title: One machine
+  kind: boundary
+  source: Buffers change nothing.
+  inputs:
+    cycle_time: 36 s
+    machines:
+    - time_to_failure: 90 min
+      time_to_repair: 10 min
+  expect:
+    no_warnings: true
+    results:
+      rate_without_buffers:
+        value: 90.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      rate_with_buffers:
+        value: 90.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      buffer_gain:
+        value: 0.0
+        unit: 1/hour
+        abs_tol: 1.0e-06
+- id: Y-9203-R1
+  title: Never runs
+  kind: reject
+  source: Time to failure of zero.
+  inputs:
+    cycle_time: 36 s
+    machines:
+    - time_to_failure: 0 min
+      time_to_repair: 10 min
+  expect_error: out_of_scope

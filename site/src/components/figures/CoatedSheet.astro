@@ -1,0 +1,14 @@
+---
+/** A sheet with a coating on both sides. Slots: s1, s2 (coatings), h (sheet), ht (total). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 228" role="img" aria-label="A steel sheet carries a thin metal coating on each side.">
+  <Defs />
+  <rect x="40" y="80" width="300" height="100" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><rect x="40" y="56" width="300" height="24" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="40" y="180" width="300" height="18" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" />
+  {l.h && <g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="190" y1="81" x2="190" y2="179" marker-start="url(#ah)" marker-end="url(#ah)" /></g></g>}{l.ht && <g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M344 56 H420 M344 198 H420" /><line x1="410" y1="58" x2="410" y2="196" marker-start="url(#ah)" marker-end="url(#ah)" /></g></g>}
+  <g class="sym"><Sym s={l.s1} x={352} y={74} /><Sym s={l.s2} x={352} y={190} /><Sym s={l.h} x={200} y={134} /><Sym s={l.ht} x={402} y={130} anchor="end" /></g>
+  <g class="note"><text x="80" y="134" text-anchor="middle">sheet</text><text x="190" y="46" text-anchor="middle">first side</text><text x="190" y="216" text-anchor="middle">second side</text></g>
+</svg>

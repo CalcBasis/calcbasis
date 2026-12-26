@@ -1980,6 +1980,35 @@ import ResinFront from './ResinFront.astro';
 import LaserHatch from './LaserHatch.astro';
 import PrintedBead from './PrintedBead.astro';
 import PowderBed from './PowderBed.astro';
+import JominyBar from './JominyBar.astro';
+import QuenchedBar from './QuenchedBar.astro';
+import QuenchTank from './QuenchTank.astro';
+import TransformationCurve from './TransformationCurve.astro';
+import CarbonProfile from './CarbonProfile.astro';
+import BoostDiffuse from './BoostDiffuse.astro';
+import FurnaceCycle from './FurnaceCycle.astro';
+import ScanHardening from './ScanHardening.astro';
+import ElectrolyteBath from './ElectrolyteBath.astro';
+import OxideLayer from './OxideLayer.astro';
+import CoatedSheet from './CoatedSheet.astro';
+import WetDryFilm from './WetDryFilm.astro';
+import SprayTracks from './SprayTracks.astro';
+import PieceTimeBar from './PieceTimeBar.astro';
+import LineBalance from './LineBalance.astro';
+import EquipmentTimeBars from './EquipmentTimeBars.astro';
+import LearningCurve from './LearningCurve.astro';
+import BreakEvenLines from './BreakEvenLines.astro';
+import StockSawtooth from './StockSawtooth.astro';
+import StationsInLine from './StationsInLine.astro';
+import MachineQueue from './MachineQueue.astro';
+import ControlChart from './ControlChart.astro';
+import EwmaChart from './EwmaChart.astro';
+import SamplingCurve from './SamplingCurve.astro';
+import GaugeSpread from './GaugeSpread.astro';
+import WarmPartLength from './WarmPartLength.astro';
+import SineBar from './SineBar.astro';
+import TaperOverPins from './TaperOverPins.astro';
+import ArcChordHeight from './ArcChordHeight.astro';
 import type { FigureName } from '../../lib/figures';
 interface Props { figure: FigureName; labels: Record<string, string>; cone?: boolean }
 const { figure, labels, cone } = Astro.props;
@@ -2075,6 +2104,7 @@ const all = { 'bolted-joint': BoltedJoint, 'thread-profile': ThreadProfile, 'fil
   'tool-in-holder': ToolInHolder, 'shaft-v-block': ShaftVBlock, 'two-pins-plate': TwoPinsPlate, 'bore-on-mandrel': BoreOnMandrel, 'chuck-jaws': ChuckJaws, 'fixture-forces': FixtureForces, 'strap-clamp': StrapClamp, 'ring-in-jaws': RingInJaws, 'punch-and-die': PunchAndDie, 'inclined-blade': InclinedBlade, 'strip-of-parts': StripOfParts, 'staggered-discs': StaggeredDiscs, 'air-bend-v-die': AirBendVDie, 'bend-neutral-line': BendNeutralLine, 'springback-bend': SpringbackBend,
   'drawn-cup-section': DrawnCupSection, 'deep-draw-tool': DeepDrawTool, 'cup-redraws': CupRedraws, 'cup-ears': CupEars, 'hole-flange': HoleFlange, 'grid-circles': GridCircles, 'three-roll-bender': ThreeRollBender, 'tube-bend-section': TubeBendSection, 'tube-corner-lengths': TubeCornerLengths, 'upset-cylinder': UpsetCylinder, 'friction-hill': FrictionHill, 'headed-bar': HeadedBar, 'closed-die-forging': ClosedDieForging, 'forging-hammer': ForgingHammer, 'roll-bite': RollBite, 'extrusion-container': ExtrusionContainer, 'wire-draw-die': WireDrawDie, 'powder-press': PowderPress, 'compact-wall-friction': CompactWallFriction, 'sintered-part-shrinkage': SinteredPartShrinkage,
   'riser-on-plate': RiserOnPlate, 'sprue-gating': SprueGating, 'cope-lift': CopeLift, 'core-in-mould': CoreInMould, 'pattern-allowance': PatternAllowance, 'centrifugal-mould': CentrifugalMould, 'mold-clamp': MoldClamp, 'shot-sleeve': ShotSleeve, 'mould-cooling': MouldCooling, 'injection-unit': InjectionUnit, 'melt-channel': MeltChannel, 'runner-branches': RunnerBranches, 'sleeve-on-core': SleeveOnCore, 'support-plate': SupportPlate, 'sheet-heater': SheetHeater, 'thermoformed-part': ThermoformedPart, 'extruder-screw': ExtruderScrew, 'parison-blow': ParisonBlow, 'squeeze-disc': SqueezeDisc, 'laminate-section': LaminateSection, 'resin-front': ResinFront, 'laser-hatch': LaserHatch, 'printed-bead': PrintedBead, 'powder-bed': PowderBed,
+  'jominy-bar': JominyBar, 'quenched-bar': QuenchedBar, 'quench-tank': QuenchTank, 'transformation-curve': TransformationCurve, 'carbon-profile': CarbonProfile, 'boost-diffuse': BoostDiffuse, 'furnace-cycle': FurnaceCycle, 'scan-hardening': ScanHardening, 'electrolyte-bath': ElectrolyteBath, 'oxide-layer': OxideLayer, 'coated-sheet': CoatedSheet, 'wet-dry-film': WetDryFilm, 'spray-tracks': SprayTracks, 'piece-time-bar': PieceTimeBar, 'line-balance': LineBalance, 'equipment-time-bars': EquipmentTimeBars, 'learning-curve': LearningCurve, 'break-even-lines': BreakEvenLines, 'stock-sawtooth': StockSawtooth, 'stations-in-line': StationsInLine, 'machine-queue': MachineQueue, 'control-chart': ControlChart, 'ewma-chart': EwmaChart, 'sampling-curve': SamplingCurve, 'gauge-spread': GaugeSpread, 'warm-part-length': WarmPartLength, 'sine-bar': SineBar, 'taper-over-pins': TaperOverPins, 'arc-chord-height': ArcChordHeight,
   'speed-curves': SpeedCurves, 'velocity-triangle': VelocityTriangle, 'wet-well': WetWell, 'fan-duct': FanDuct, 'aeration-tank': AerationTank, 'indicator-diagram': IndicatorDiagram, 'compressor-rod': CompressorRod, 'lobe-blower': LobeBlower,
   'grade-line': GradeLine, 'fan-system': FanSystem, 'screw-volume-ratio': ScrewVolumeRatio, 'tank-transfer': TankTransfer, 'wet-well-levels': WetWellLevels,
   'unequal-pumps': UnequalPumps, 'tunnel-jet-fans': TunnelJetFans, 'surge-map': SurgeMap, 'heating-loop': HeatingLoop, 'coupling-loss': CouplingLoss, 'triplex-flow': TriplexFlow,

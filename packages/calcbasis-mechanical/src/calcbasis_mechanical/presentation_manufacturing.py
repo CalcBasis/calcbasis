@@ -180,6 +180,73 @@ MANUFACTURING_GROUPS = {
             "print time of filament printing."
         ),
     },
+    "heat-treatment-hardening": {
+        "name": "Hardenability, hardening and tempering",
+        "name_zh": "淬透性、淬火与回火",
+        "description": (
+            "Martensite start temperature and ideal critical diameter from the composition, Jominy curve, "
+            "critical diameter for a real quench, tempering parameter, isothermal transformation and "
+            "quench tank size."
+        ),
+    },
+    "carburizing": {
+        "name": "Carburising",
+        "name_zh": "渗碳",
+        "description": (
+            "Carbon profile and depth of a carburised case, effective case depth and time, boost and "
+            "diffuse steps, and the equivalent time of a varying temperature."
+        ),
+    },
+    "surface-treatment-coating": {
+        "name": "Surface hardening and coating",
+        "name_zh": "表面淬火与涂镀",
+        "description": (
+            "Power and speed of induction and laser hardening, electroplating and anodising by Faraday's "
+            "law, coating mass and thickness, paint use, surface area of a batch and thermal spray "
+            "passes."
+        ),
+    },
+    "production-time-capacity": {
+        "name": "Production time and capacity",
+        "name_zh": "工时与产能",
+        "description": (
+            "Time per piece with setup and tool changes, production programme, takt time and line "
+            "balance, overall equipment effectiveness, number of machines and the learning curve."
+        ),
+    },
+    "manufacturing-cost": {
+        "name": "Manufacturing cost and lot size",
+        "name_zh": "制造成本与批量",
+        "description": (
+            "Cost per part, break-even quantity of two processes, machine hour rate, cost of simple "
+            "stamping dies, and economic order quantity with safety stock."
+        ),
+    },
+    "production-line-flow": {
+        "name": "Production line flow",
+        "name_zh": "产线物流与排队",
+        "description": (
+            "Bottleneck, throughput and lead time of a line, waiting in front of a machine, and the "
+            "output of a line whose machines fail."
+        ),
+    },
+    "process-control-sampling": {
+        "name": "Process control and sampling",
+        "name_zh": "过程控制与抽样",
+        "description": (
+            "Control limits of X-bar, R, s, p, np, c and u charts, EWMA and CUSUM charts, and the "
+            "operating characteristic of an acceptance sampling plan."
+        ),
+    },
+    "measurement-inspection": {
+        "name": "Measurement and inspection",
+        "name_zh": "测量与检验",
+        "description": (
+            "Gauge repeatability and reproducibility, combined and expanded uncertainty, temperature "
+            "correction of a length, sine bar, tapers and dovetails over pins, and radius from chord and "
+            "height."
+        ),
+    },
 }
 
 MANUFACTURING_SYMBOLS = {
@@ -2489,6 +2556,591 @@ MANUFACTURING = {
             r"m_l = A H x_b \rho_s (1 + o)",
             r"m_v = l (m_l - m_s), \quad \eta_p = \frac{m_p}{m_s + m_v}",
             r"x_n = \frac{m_s + m_v}{m_l}, \quad n_m = \frac{1}{x_n}",
+        ],
+    },
+    "mechanical/Y-8001": {
+        "group": "heat-treatment-hardening",
+        "slug": "y-8001-martensite-start-temperature",
+        "featured_case": "Y-8001-V1",
+        "guidance": (
+            "Use this to choose the bath for martempering, to judge the risk of quench cracks and "
+            "retained austenite, and to compare steels. In a carburised case use the carbon of the case."
+        ),
+        "formulas_latex": [
+            r"M_{SH} = 561 - 474 C - 33 Mn - 17 Cr - 17 Ni - 21 Mo",
+            r"M_{AL} = 539 - 423 C - 30.4 Mn - 12.1 Cr - 17.7 Ni - 7.5 Mo",
+            r"M_{AP} = 512 - 453 C - 16.9 Ni + 15 Cr - 9.5 Mo + 217 C^2 - 71.5 C Mn - 67.6 C Cr",
+            r"M_{GS} = \frac{1000 - 650 C - 70 Mn - 70 Cr - 35 Ni - 50 Mo - 32}{1.8}",
+            r"M_s = \frac{1}{8} \sum M_i",
+        ],
+    },
+    "mechanical/Y-8003": {
+        "group": "heat-treatment-hardening",
+        "slug": "y-8003-ideal-critical-diameter",
+        "featured_case": "Y-8003-V1",
+        "guidance": (
+            "Use this to compare the hardenability of steels or heats. Go on with the Jominy curve or "
+            "with the diameter that hardens through in a real bath."
+        ),
+        "formulas_latex": [
+            r"D_I = f_C f_{Mn} f_{Si} f_{Ni} f_{Cr} f_{Mo} f_o",
+            r"f_C = 0.54 C",
+            r"f_{Mn} = 1 + 3.3333 Mn",
+            r"f_{Si} = 1 + 0.7 Si, \quad f_{Cr} = 1 + 2.16 Cr, \quad f_{Mo} = 1 + 3 Mo",
+            r"f_{Ni} = 1 + 0.363 Ni",
+            r"f_o = (1 + 0.365 Cu)(1 + 1.73 V)(1 + 2.5 Zr)",
+        ],
+    },
+    "mechanical/Y-8004": {
+        "group": "heat-treatment-hardening",
+        "slug": "y-8004-jominy-hardness-curve",
+        "featured_case": "Y-8004-V1",
+        "guidance": (
+            "Use this to estimate the hardness of a section when its equivalent distance on the "
+            "end-quench bar is known, and to compare steels before a test."
+        ),
+        "formulas_latex": [
+            r"J_0 = 33.087 + 50.723 C + 33.662 C^2 - 2.7048 C^3 - 107.02 C^4 + 43.523 C^5",
+            r"J_x = \frac{J_0}{f_x}, \quad f_x = \sum_{k=0}^{5} c_k D_I^k \geq 1",
+        ],
+    },
+    "mechanical/Y-8005": {
+        "group": "heat-treatment-hardening",
+        "slug": "y-8005-critical-diameter-quench-severity",
+        "featured_case": "Y-8005-V1",
+        "guidance": (
+            "Use this to see whether a shaft hardens through in oil or water, or how much hardenability "
+            "to order. Published values of H: still oil 0.25 to 0.3, agitated oil 0.4 to 0.8, still water "
+            "1, agitated water 1.5 to 2, still brine 2, all in 1/inch."
+        ),
+        "formulas_latex": [
+            r"H = \frac{h}{2 k}, \quad Bi = H D_c",
+            r"Fo(Bi) D_c^2 = Fo(\infty) D_n^2",
+            r"\frac{1}{2} = \sum_n \frac{2 J_1(\lambda_n)}{\lambda_n (J_0^2 + J_1^2)} e^{-\lambda_n^2 Fo}, \quad \lambda_n J_1(\lambda_n) = Bi J_0(\lambda_n)",
+        ],
+    },
+    "mechanical/Y-8006": {
+        "group": "heat-treatment-hardening",
+        "slug": "y-8006-tempering-parameter-equivalent",
+        "featured_case": "Y-8006-V1",
+        "guidance": (
+            "Use this to shorten a tempering at a higher temperature or to check what a later stress "
+            "relief does to a tempered part. Keep the constant with which the master curve was drawn."
+        ),
+        "formulas_latex": [
+            r"P_t = T (C_t + \log_{10} t)",
+            r"t_q = 10^{P_t / T_n - C_t}",
+            r"T_q = \frac{P_t}{C_t + \log_{10} t_n}",
+            r"t_e = t_1 + 10^{T_2 (C_t + \log_{10} t_2) / T_1 - C_t}",
+        ],
+    },
+    "mechanical/Y-8008": {
+        "group": "heat-treatment-hardening",
+        "slug": "y-8008-avrami-isothermal-transformation",
+        "featured_case": "Y-8008-V1",
+        "guidance": (
+            "Use this to read start and finish times from two metallographic measurements, for pearlite, "
+            "bainite or recrystallisation."
+        ),
+        "formulas_latex": [
+            r"f = 1 - \exp\left(-\left(\frac{t}{\tau}\right)^n\right)",
+            r"n = \frac{\ln\left(\ln(1 - f_2) / \ln(1 - f_1)\right)}{\ln(t_2 / t_1)}",
+            r"t_w = \tau \left(-\ln(1 - f_w)\right)^{1/n}",
+        ],
+    },
+    "mechanical/Y-8010": {
+        "group": "heat-treatment-hardening",
+        "slug": "y-8010-quench-tank-size",
+        "featured_case": "Y-8010-V1",
+        "guidance": (
+            "Use this to size an oil or water tank and its cooler. The cooler is sized for the mean heat, "
+            "so the volume must take the peak of one load."
+        ),
+        "formulas_latex": [
+            r"Q_l = (m c + m_f c_f)(T_1 - T_2)",
+            r"V_b = \frac{Q_l}{\rho c_b \Delta T_b}, \quad T_e = T_b + \Delta T_b",
+            r"P_c = \frac{Q_l}{t_l} - P_o",
+        ],
+    },
+    "mechanical/Y-8101": {
+        "group": "carburizing",
+        "slug": "y-8101-carburizing-carbon-profile",
+        "featured_case": "Y-8101-V1",
+        "guidance": (
+            "Use this to draw the carbon profile and to see how much carbon is left after grinding. For "
+            "the time that a given effective depth needs, use the calculation of the case depth."
+        ),
+        "formulas_latex": [
+            r"D = D_0 \exp\left(-\frac{Q}{R T}\right)",
+            r"C_x = C_s - (C_s - C_0) \operatorname{erf}\left(\frac{x}{2 \sqrt{D t}}\right)",
+        ],
+    },
+    "mechanical/Y-8102": {
+        "group": "carburizing",
+        "slug": "y-8102-effective-case-depth-time",
+        "featured_case": "Y-8102-V1",
+        "guidance": (
+            "Use this to set the cycle for a case depth from a drawing or a gear rating. Doubling the "
+            "depth takes four times the time."
+        ),
+        "formulas_latex": [
+            r"x = k_c \sqrt{t + a t_h}",
+            r"k_c = 2 \sqrt{D} z, \quad \operatorname{erfc}(z) = \frac{C_l - C_0}{C_s - C_0}",
+            r"a = \exp\left(-\frac{Q}{R} \left(\frac{1}{T_h} - \frac{1}{T}\right)\right)",
+        ],
+    },
+    "mechanical/Y-8103": {
+        "group": "carburizing",
+        "slug": "y-8103-boost-diffuse-carburizing",
+        "featured_case": "Y-8103-V1",
+        "guidance": (
+            "Use this to split a cycle so that the carbon at the surface and below the grinding stock "
+            "stays in the wanted range."
+        ),
+        "formulas_latex": [
+            r"C = C_0 + (C_1 - C_0) \operatorname{erfc}\left(\frac{x}{2 \sqrt{w_1 + w_2}}\right) + (C_2 - C_1) \operatorname{erfc}\left(\frac{x}{2 \sqrt{w_2}}\right)",
+            r"w_i = D(T_i) t_i, \quad D = D_0 \exp\left(-\frac{Q}{R T}\right)",
+        ],
+    },
+    "mechanical/Y-8106": {
+        "group": "carburizing",
+        "slug": "y-8106-equivalent-carburizing-time",
+        "featured_case": "Y-8106-V1",
+        "guidance": (
+            "Use this to count heating up, cooling to the quench temperature or a disturbance of the "
+            "furnace as minutes at the carburising temperature."
+        ),
+        "formulas_latex": [
+            r"t_q = \sum_i \int \exp\left(-\frac{Q}{R} \left(\frac{1}{T} - \frac{1}{T_r}\right)\right) dt",
+            r"l_D = \sqrt{D_0 \exp\left(-\frac{Q}{R T_r}\right) t_q}",
+        ],
+    },
+    "mechanical/Y-8201": {
+        "group": "surface-treatment-coating",
+        "slug": "y-8201-surface-hardening-power-speed",
+        "featured_case": "Y-8201-V1",
+        "guidance": (
+            "Use this to scale a proven setting to another width, diameter or speed, or for a first "
+            "estimate of the generator."
+        ),
+        "formulas_latex": [
+            r"P \eta = \rho A v c (T_m - T_0)",
+            r"A = b s, \quad A = \pi (D - s) s",
+            r"E_l = \frac{P}{v}, \quad t_h = \frac{l_h}{v}, \quad q = \frac{P}{l_h b}",
+        ],
+    },
+    "mechanical/Y-8202": {
+        "group": "surface-treatment-coating",
+        "slug": "y-8202-electroplating-thickness-time",
+        "featured_case": "Y-8202-V1",
+        "guidance": (
+            "Use this to set the time for a line or a barrel. Set the time for the thinnest spot and not for the mean."
+        ),
+        "formulas_latex": [
+            r"s = \frac{M j \eta t}{z F \rho}",
+            r"I = j A, \quad Q_e = I t",
+            r"m = \frac{M I \eta t}{z F}",
+        ],
+    },
+    "mechanical/Y-8203": {
+        "group": "surface-treatment-coating",
+        "slug": "y-8203-anodizing-thickness-time",
+        "featured_case": "Y-8203-V1",
+        "guidance": (
+            "Use this to plan the time and to allow for the change of size: a diameter grows by twice the "
+            "outward growth."
+        ),
+        "formulas_latex": [
+            r"s_o = \frac{M_o j \eta t}{6 F \rho_o}",
+            r"s_l = \frac{M_m j t}{3 F \rho_m}",
+            r"s_g = s_o - s_l",
+        ],
+    },
+    "mechanical/Y-8204": {
+        "group": "surface-treatment-coating",
+        "slug": "y-8204-zinc-coating-mass-thickness",
+        "featured_case": "Y-8204-V1",
+        "guidance": (
+            "Use this to turn g/m² into µm. For sheet the mass is usually counted over both sides, for "
+            "hot dipped parts on one surface."
+        ),
+        "formulas_latex": [
+            r"s_1 = \frac{p_1 m_A}{\rho}, \quad s_2 = \frac{(1 - p_1) m_A}{\rho}",
+            r"m_t = \rho (s_1 + s_2)",
+            r"m_s = \frac{m_t}{\rho_s h}",
+        ],
+    },
+    "mechanical/Y-8205": {
+        "group": "surface-treatment-coating",
+        "slug": "y-8205-paint-coverage-consumption",
+        "featured_case": "Y-8205-V1",
+        "guidance": (
+            "Use this to order paint and to set the wet film gauge. Volume solids stand in the data "
+            "sheet; do not use solids by weight."
+        ),
+        "formulas_latex": [
+            r"c_t = \frac{\varphi}{s_d}, \quad c_p = c_t (1 - l)",
+            r"s_w = \frac{s_d (1 + a_t)}{\varphi}",
+            r"V_p = \frac{n A}{c_p}, \quad V_t = a_t V_p",
+        ],
+    },
+    "mechanical/Y-8206": {
+        "group": "surface-treatment-coating",
+        "slug": "y-8206-batch-surface-area",
+        "featured_case": "Y-8206-V1",
+        "guidance": ("Use this for barrel loads of pins, sleeves and washers, and for the area to paint or blast."),
+        "formulas_latex": [
+            r"A_1 = k_A \left(\pi D L + \frac{\pi D^2}{2}\right)",
+            r"A_1 = k_A \left(\pi (D + d) L + \frac{\pi (D^2 - d^2)}{2}\right)",
+            r"a_m = \frac{A_1}{m_1}, \quad A_l = n_l A_1, \quad I = j A_l",
+        ],
+    },
+    "mechanical/Y-8207": {
+        "group": "surface-treatment-coating",
+        "slug": "y-8207-thermal-spray-passes",
+        "featured_case": "Y-8207-V1",
+        "guidance": ("Use this to plan a spray job and to order powder. Add the finishing allowance to the thickness."),
+        "formulas_latex": [
+            r"s_1 = \frac{m_f \eta}{\rho v a}",
+            r"n = \left\lceil \frac{s}{s_1} \right\rceil",
+            r"t = \frac{n A}{v a (1 - u)}, \quad m_p = m_f t",
+        ],
+    },
+    "mechanical/Y-9001": {
+        "group": "production-time-capacity",
+        "slug": "y-9001-machining-unit-time",
+        "featured_case": "Y-9001-V1",
+        "guidance": (
+            "Use this to quote or plan a machined part once the cutting time is known from the turning, "
+            "milling or drilling calculations."
+        ),
+        "formulas_latex": [
+            r"T_p = \left(T_i + T_C + T_{CT} \frac{T_C}{T_L}\right)(1 + a_z)",
+            r"T_u = T_p + \frac{T_s}{N_b}, \quad T_b = N_b T_p + T_s",
+        ],
+    },
+    "mechanical/Y-9002": {
+        "group": "production-time-capacity",
+        "slug": "y-9002-production-programme-type",
+        "featured_case": "Y-9002-V1",
+        "guidance": (
+            "Use this at the start of process planning. The type of production decides between universal "
+            "machines, cells and dedicated lines."
+        ),
+        "formulas_latex": [
+            r"N = Q_y n (1 + \alpha + \beta)",
+            r"k_P = f(N, m)",
+        ],
+    },
+    "mechanical/Y-9003": {
+        "group": "production-time-capacity",
+        "slug": "y-9003-takt-time-line-balance",
+        "featured_case": "Y-9003-V1",
+        "guidance": (
+            "Use this to judge a line plan and to find the station to relieve. Move work away from the "
+            "bottleneck until its time is below the takt."
+        ),
+        "formulas_latex": [
+            r"T_t = \frac{T_a}{N}, \quad T_c = \max \frac{t_i}{m_i}",
+            r"n_m = \left\lceil \frac{\sum t_i}{T_t} \right\rceil",
+            r"E = \frac{\sum t_i}{T_c \sum m_i}",
+            r"S_x = \sqrt{\sum m_i \left(T_c - \frac{t_i}{m_i}\right)^2}",
+        ],
+    },
+    "mechanical/Y-9004": {
+        "group": "production-time-capacity",
+        "slug": "y-9004-overall-equipment-effectiveness",
+        "featured_case": "Y-9004-V1",
+        "guidance": (
+            "Use this for a shift or a week of one machine, best the bottleneck. The largest of the three "
+            "losses shows where to start."
+        ),
+        "formulas_latex": [
+            r"A = \frac{T_p - T_s}{T_p}, \quad P = \frac{t_i N}{T_p - T_s}, \quad Q = \frac{N - N_b}{N}",
+            r"OEE = A P Q = \frac{t_i (N - N_b)}{T_p}",
+        ],
+    },
+    "mechanical/Y-9005": {
+        "group": "production-time-capacity",
+        "slug": "y-9005-number-of-machines",
+        "featured_case": "Y-9005-V1",
+        "guidance": (
+            "Use this for each operation of a route. Where the rounded number gives a low load, combine "
+            "operations or lengthen shifts."
+        ),
+        "formulas_latex": [
+            r"N_s = \frac{N}{1 - p_r}",
+            r"H_n = N_s \left(T_p + \frac{T_s}{N_b}\right)",
+            r"n_e = \frac{H_n}{H u}, \quad n = \lceil n_e \rceil, \quad L = \frac{n_e}{n}",
+        ],
+    },
+    "mechanical/Y-9006": {
+        "group": "production-time-capacity",
+        "slug": "y-9006-learning-curve-unit-time",
+        "featured_case": "Y-9006-V1",
+        "guidance": ("Use this to quote small series of hand work and to plan the ramp-up of a line."),
+        "formulas_latex": [
+            r"Y = A X^b, \quad b = \frac{\ln S}{\ln 2}",
+            r"b = \frac{\ln(Y_2 / Y_1)}{\ln(X_2 / X_1)}",
+            r"Y_t = A \sum_{X = X_a}^{X_b} X^b",
+        ],
+    },
+    "mechanical/Y-9101": {
+        "group": "manufacturing-cost",
+        "slug": "y-9101-unit-cost-fixed-variable",
+        "featured_case": "Y-9101-V1",
+        "guidance": ("Use this to see how the cost of a part falls with the number and what is left at the bottom."),
+        "formulas_latex": [
+            r"k = \frac{F}{N} + \frac{K_s}{N_b} + k_V",
+            r"k_V = k_m + k_h T_p + k_o",
+            r"N_z = \frac{F}{k_z - k_V - K_s / N_b}",
+        ],
+    },
+    "mechanical/Y-9102": {
+        "group": "manufacturing-cost",
+        "slug": "y-9102-break-even-quantity-processes",
+        "featured_case": "Y-9102-V1",
+        "guidance": (
+            "Use this to choose between a process with tooling, such as casting or stamping, and one "
+            "without, such as cutting or printing."
+        ),
+        "formulas_latex": [
+            r"N_e = \frac{F_1 - F_2}{V_2 - V_1}",
+            r"k_i = \frac{F_i}{N} + V_i",
+            r"\Delta K = |K_1 - K_2|",
+        ],
+    },
+    "mechanical/Y-9103": {
+        "group": "manufacturing-cost",
+        "slug": "y-9103-machine-hour-rate",
+        "featured_case": "Y-9103-V1",
+        "guidance": ("Use this to set the rate for quotes and to compare a second shift with a second machine."),
+        "formulas_latex": [
+            r"k_1 = \frac{K_m - K_r}{n_y H}, \quad k_2 = \frac{i (K_m + K_r)}{2 H}",
+            r"k_3 = \frac{A_f k_f}{H}, \quad k_4 = \frac{K_w}{H}, \quad k_5 = \varphi P k_e, \quad k_6 = n_w k_w",
+            r"k_M = \sum_{j=1}^{5} k_j + k_c, \quad k_h = (k_M + k_6)(1 + o)",
+        ],
+    },
+    "mechanical/Y-9104": {
+        "group": "manufacturing-cost",
+        "slug": "y-9104-stamping-die-cost",
+        "featured_case": "Y-9104-V1",
+        "guidance": (
+            "Use this to see whether tooling pays before asking for quotes. Most of the cost is hours, so "
+            "the hour rate decides."
+        ),
+        "formulas_latex": [
+            r"K_s = x_p (120 + 0.36 A_u)",
+            r"M_1 = 23 + 0.03 A_u, \quad M_2 = K_p N_p + 0.4 N_d",
+            r"M_1 = (18 + 0.023 A_u)(0.9 + 0.02 D), \quad M_2 = 0.68 L_b + 5.8 N_b",
+            r"K_D = K_s + k_t (M_1 + M_2)",
+        ],
+    },
+    "mechanical/Y-9105": {
+        "group": "manufacturing-cost",
+        "slug": "y-9105-economic-order-safety-stock",
+        "featured_case": "Y-9105-V1",
+        "guidance": (
+            "Use this for bought parts, blanks and setup-heavy operations. Lower the setup cost first: "
+            "the lot falls with its root."
+        ),
+        "formulas_latex": [
+            r"Q_o = \sqrt{\frac{2 \cdot 52 d K_o}{k_l (1 - d / p)}}",
+            r"S_s = z \sqrt{t_L \sigma_D^2 + (\sigma_L d)^2}",
+            r"S_s = z \left(\sqrt{t_L} \sigma_D + \sigma_L d\right)",
+            r"B_r = d t_L + S_s",
+        ],
+    },
+    "mechanical/Y-9201": {
+        "group": "production-line-flow",
+        "slug": "y-9201-bottleneck-throughput-lead-time",
+        "featured_case": "Y-9201-V1",
+        "guidance": (
+            "Use this to find the bottleneck and to see how far the lead time could fall. More work in "
+            "progress than the critical value only adds waiting."
+        ),
+        "formulas_latex": [
+            r"r_b = \min \frac{m_i a_i}{t_i}",
+            r"T_0 = \sum \frac{t_i}{a_i}, \quad W_0 = r_b T_0",
+            r"L = \lambda W, \quad \lambda = \min\left(r_b, \frac{L}{T_0}\right)",
+        ],
+    },
+    "mechanical/Y-9202": {
+        "group": "production-line-flow",
+        "slug": "y-9202-machine-queue-waiting-time",
+        "featured_case": "Y-9202-V1",
+        "guidance": (
+            "Use this to show why a machine at 90 % use has long queues, and to size the space in front of it."
+        ),
+        "formulas_latex": [
+            r"\rho = \frac{\lambda}{\mu} = \lambda t_m",
+            r"L = \frac{\rho}{1 - \rho}, \quad W = \frac{1}{\mu - \lambda}",
+            r"W_q = W - t_m, \quad L_q = \lambda W_q",
+            r"P_n = \rho^{n + 1}",
+        ],
+    },
+    "mechanical/Y-9203": {
+        "group": "production-line-flow",
+        "slug": "y-9203-unreliable-line-production-rate",
+        "featured_case": "Y-9203-V1",
+        "guidance": ("Use this to see what buffers can win at most and which machine to improve first."),
+        "formulas_latex": [
+            r"P_0 = \frac{1}{\tau} \frac{1}{1 + \sum \frac{MTTR_i}{MTTF_i}}",
+            r"P_\infty = \frac{1}{\tau} \min \frac{MTTF_i}{MTTF_i + MTTR_i}",
+            r"\Delta P = P_\infty - P_0",
+        ],
+    },
+    "mechanical/Y-9301": {
+        "group": "process-control-sampling",
+        "slug": "y-9301-xbar-range-control-limits",
+        "featured_case": "Y-9301-V1",
+        "guidance": (
+            "Use this to set up charts for a measured size. Use ranges for up to 10 pieces and standard "
+            "deviations for more."
+        ),
+        "formulas_latex": [
+            r"U_x, L_x = x_m \pm A_n w_m",
+            r"U_w = D_4 w_m, \quad L_w = D_3 w_m, \quad \sigma_p = \frac{w_m A_2 \sqrt{n}}{3}",
+            r"A_n = \frac{3}{c_4 \sqrt{n}}, \quad U_w, L_w = w_m \left(1 \pm \frac{3 \sqrt{1 - c_4^2}}{c_4}\right)",
+            r"c_4 = \sqrt{\frac{2}{n - 1}} \frac{\Gamma(n / 2)}{\Gamma((n - 1) / 2)}",
+        ],
+    },
+    "mechanical/Y-9302": {
+        "group": "process-control-sampling",
+        "slug": "y-9302-p-np-control-limits",
+        "featured_case": "Y-9302-V1",
+        "guidance": (
+            "Use this when pieces are only judged good or bad. When several defects per piece are "
+            "counted, use the chart of counts."
+        ),
+        "formulas_latex": [
+            r"p_m = \frac{\sum D}{m n}",
+            r"U_p, L_p = p_m \pm k \sqrt{\frac{p_m (1 - p_m)}{n}}",
+            r"U_n, L_n = n U_p, n L_p",
+            r"n_L = \frac{k^2 (1 - p_m)}{p_m}",
+        ],
+    },
+    "mechanical/Y-9303": {
+        "group": "process-control-sampling",
+        "slug": "y-9303-c-u-control-limits",
+        "featured_case": "Y-9303-V1",
+        "guidance": ("Use this for pores per casting, scratches per panel or faults per metre of weld."),
+        "formulas_latex": [
+            r"c_m = \frac{\sum C}{m}, \quad U_c, L_c = c_m \pm k \sqrt{c_m}",
+            r"u_m = \frac{c_m}{n}, \quad U_u = \frac{U_c}{n}",
+            r"U_A, L_A = \left(\sqrt{c_m + \frac{3}{8}} \pm \frac{k}{2}\right)^2 - \frac{3}{8}",
+        ],
+    },
+    "mechanical/Y-9304": {
+        "group": "process-control-sampling",
+        "slug": "y-9304-ewma-cusum-control-charts",
+        "featured_case": "Y-9304-V1",
+        "guidance": (
+            "Use this to find small lasting shifts of about one standard deviation, such as tool wear or "
+            "a slow drift of a bath."
+        ),
+        "formulas_latex": [
+            r"z_i = \lambda x_i + (1 - \lambda) z_{i-1}, \quad z_0 = \mu_0",
+            r"U_z, L_z = \mu_0 \pm k_E \sigma \sqrt{\frac{\lambda}{2 - \lambda}}",
+            r"S_H \leftarrow \max(0, S_H + x_i - \mu_0 - k_C \sigma), \quad S_L \leftarrow \max(0, S_L + \mu_0 - k_C \sigma - x_i)",
+            r"S_H > H \text{ or } S_L > H, \quad H = h_C \sigma",
+        ],
+    },
+    "mechanical/Y-9305": {
+        "group": "process-control-sampling",
+        "slug": "y-9305-acceptance-sampling-oc-curve",
+        "featured_case": "Y-9305-V1",
+        "guidance": (
+            "Use this to see what a plan really protects against, and to compare plans before agreeing on "
+            "one with a supplier."
+        ),
+        "formulas_latex": [
+            r"P_a = \sum_{d=0}^{c} \frac{n!}{d! (n - d)!} p^d (1 - p)^{n - d}",
+            r"AOQ = \frac{P_a p (N - n)}{N}",
+            r"ATI = n + (1 - P_a)(N - n)",
+        ],
+    },
+    "mechanical/Y-9401": {
+        "group": "measurement-inspection",
+        "slug": "y-9401-gauge-repeatability-reproducibility",
+        "featured_case": "Y-9401-V1",
+        "guidance": (
+            "Use this before trusting a gauge for process control or acceptance. A common layout is 10 "
+            "parts, 3 operators and 2 or 3 readings. Many plants ask for a gauge share below 10 % and "
+            "refuse above 30 %."
+        ),
+        "formulas_latex": [
+            r"\sigma_r^2 = MS_e, \quad \sigma_{oP}^2 = \frac{MS_{oP} - MS_e}{r}",
+            r"\sigma_o^2 = \sigma_{oP}^2 + \frac{MS_o - MS_{oP}}{n r}",
+            r"\sigma_P^2 = \frac{MS_P - MS_{oP}}{m r}, \quad \sigma_g^2 = \sigma_r^2 + \sigma_o^2",
+            r"p_g = \frac{\sigma_g}{\sigma_t}, \quad p_T = \frac{k_T \sigma_g}{T}, \quad n_c = \left\lfloor \frac{\sqrt{2} \sigma_P}{\sigma_g} \right\rfloor",
+        ],
+    },
+    "mechanical/Y-9402": {
+        "group": "measurement-inspection",
+        "slug": "y-9402-expanded-measurement-uncertainty",
+        "featured_case": "Y-9402-V1",
+        "guidance": (
+            "Use this for an uncertainty budget: the resolution of a scale is half a digit with 1.7321, a "
+            "calibration certificate gives its expanded value with its factor as the divisor, a "
+            "temperature that swings takes 1.4142."
+        ),
+        "formulas_latex": [
+            r"u_i = \frac{|c_i| a_i}{d_i}, \quad d_i = 1, \sqrt{3}, \sqrt{6}, \sqrt{2}",
+            r"u_c = \sqrt{\sum u_i^2}, \quad U = k u_c",
+            r"\nu_e = \frac{u_c^4}{\sum u_i^4 / \nu_i}",
+            r"r_T = \frac{T}{2 U}",
+        ],
+    },
+    "mechanical/Y-9403": {
+        "group": "measurement-inspection",
+        "slug": "y-9403-length-temperature-correction",
+        "featured_case": "Y-9403-V1",
+        "guidance": (
+            "Use this when aluminium or large steel parts are measured in the shop. With part and scale "
+            "of the same material and temperature the correction is zero."
+        ),
+        "formulas_latex": [
+            r"L_{20} = L_m \frac{1 + \alpha_s (t_s - 20)}{1 + \alpha_p (t_p - 20)}",
+            r"K = L_{20} - L_m",
+            r"f_t = L_m \left(\delta_t (\alpha_p + \alpha_s) + \delta_\alpha (\alpha_p |t_p - 20| + \alpha_s |t_s - 20|)\right)",
+        ],
+    },
+    "mechanical/Y-9404": {
+        "group": "measurement-inspection",
+        "slug": "y-9404-sine-bar-gauge-blocks",
+        "featured_case": "Y-9404-V1",
+        "guidance": ("Use this to set a sine bar or table for grinding or checking an angle."),
+        "formulas_latex": [
+            r"h_b = L \sin \alpha",
+            r"\delta_\alpha = \frac{\delta_h + \delta_L \sin \alpha}{L \cos \alpha}",
+            r"\alpha_p = \alpha_b - \arctan \frac{\Delta_m}{l_m}",
+        ],
+    },
+    "mechanical/Y-9405": {
+        "group": "measurement-inspection",
+        "slug": "y-9405-taper-dovetail-over-pins",
+        "featured_case": "Y-9405-V1",
+        "guidance": ("Use this to check tapers, slides and guides without a special gauge."),
+        "formulas_latex": [
+            r"\tan \alpha_h = \frac{M_2 - M_1}{2 H}, \quad D = M_1 - d \left(1 + \frac{1}{\cos \alpha_h} + \tan \alpha_h\right)",
+            r"\sin \alpha_h = \frac{d_2 - d_1}{2 (h_1 + d_1 / 2 - h_2 - d_2 / 2)}",
+            r"D = \frac{d_2}{\cos \alpha_h} + 2 \left(h_2 + \frac{d_2}{2}\right) \tan \alpha_h",
+            r"M_p = W \pm d \left(1 + \cot \frac{\theta}{2}\right)",
+        ],
+    },
+    "mechanical/Y-9406": {
+        "group": "measurement-inspection",
+        "slug": "y-9406-radius-from-chord-height",
+        "featured_case": "Y-9406-V1",
+        "guidance": (
+            "Use this for rolled shells, large bends, lens moulds and worn rolls where the centre cannot be reached."
+        ),
+        "formulas_latex": [
+            r"R_c = \frac{c^2}{8 h} + \frac{h}{2}",
+            r"R_a = R_c \mp r_f",
+            r"\delta_R = \delta_h \left|\frac{c^2}{8 h^2} - \frac{1}{2}\right|",
+            r"\varphi = 2 \arcsin \frac{c}{2 R_c}, \quad l_a = R_a \varphi",
         ],
     },
 }

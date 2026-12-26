@@ -1,0 +1,129 @@
+calculation: mechanical/Y-8004
+cases:
+- id: Y-8004-V1
+  title: 0.4 % carbon, ideal diameter 100 mm
+  kind: hand_calculation
+  source: Polynomials of the handbook evaluated with numpy.
+  inputs:
+    carbon: 0.4 percent
+    ideal_diameter: 100 mm
+    distance: 15 mm
+  expect:
+    no_warnings: true
+    results:
+      end_hardness:
+        value: 56.2949763
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness_5:
+        value: 56.2949763
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness_at_distance:
+        value: 44.5618991
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness_9:
+        value: 51.6892093
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness_15:
+        value: 44.5618991
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness_25:
+        value: 36.5215038
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness_40:
+        value: 31.2513747
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness_50:
+        value: 29.8027319
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-8004-V2
+  title: Between two distances
+  kind: hand_calculation
+  source: Halfway from 20 to 25 mm.
+  inputs:
+    carbon: 0.3 percent
+    ideal_diameter: 75 mm
+    distance: 22.5 mm
+  expect:
+    no_warnings: true
+    results:
+      end_hardness:
+        value: 50.4993493
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness_at_distance:
+        value: 27.4201538
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-8004-V3
+  title: Low hardenability
+  kind: hand_calculation
+  source: '0.2 % carbon and 30 mm: soft from a few millimetres on.'
+  inputs:
+    carbon: 0.2 percent
+    ideal_diameter: 30 mm
+  expect:
+    warnings:
+    - below_scale
+    results:
+      hardness_5:
+        value: 30.2289917
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness_9:
+        value: 18.6594738
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness_15:
+        value: 15.3848984
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness_25:
+        value: 12.7597851
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness_40:
+        value: 10.2628786
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness_50:
+        value: 9.82956907
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-8004-B1
+  title: Ideal diameter of 177.8 mm
+  kind: boundary
+  source: 'End of the range: hard over the first 20 mm.'
+  inputs:
+    carbon: 0.4 percent
+    ideal_diameter: 177.8 mm
+  expect:
+    no_warnings: true
+    results:
+      hardness_9:
+        value: 56.2949763
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness_15:
+        value: 56.2949763
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness_40:
+        value: 51.2263958
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-8004-R1
+  title: Shallow hardening steel
+  kind: reject
+  source: 20 mm.
+  inputs:
+    carbon: 0.4 percent
+    ideal_diameter: 20 mm
+  expect_error: out_of_scope

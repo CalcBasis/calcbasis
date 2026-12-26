@@ -776,3 +776,188 @@ def cylinder_surface(diameter: float, length: float) -> float:
 
 def round_area(diameter: float) -> float:
     return 0.25 * math.pi * diameter**2
+
+
+MS_CAMBRIDGE = Source(
+    title="Materials Algorithms Project: empirical formulae for the martensite start temperature of steels",
+    publisher="University of Cambridge",
+    license_status="method_cited",
+    section="List of eight formulae and their references",
+    url="https://www.msm.cam.ac.uk/map/steel/programs/ms-empirical.html",
+    note="The eighth formula is printed without a sign before 217·C². A plus sign is used: with it both formulae of "
+    "Andrews agree at 0.4 % carbon (365 and 370 °C), with a minus sign they differ by 74 K.",
+)
+HARDENABILITY = Source(
+    title="Metallurgical engineer's handbook: hardenability calculation",
+    publisher="mxteen (public web handbook)",
+    license_status="method_cited",
+    section="Multiplying factors, initial hardness, hardenability curve",
+    url="https://mxteen.github.io/metallurgical-engineers-handbook/hardenability-calculation.html",
+    note="A public restatement of the method of ASTM A255, which was not read. The factors join at the limits of "
+    "their ranges and give the 1.95 in of the example. The dividing factors are smooth over the distance and fall to 1 "
+    "only when the ideal diameter is put in in millimetres, so it is taken in millimetres.",
+)
+
+
+def _nptel_steel(lesson: int, section: str, note: str) -> Source:
+    return Source(
+        title=f"NPTEL course 113105023, Principles of Physical Metallurgy, lecture {lesson}",
+        publisher="Indian Institute of Technology Kharagpur, R. N. Ghosh",
+        license_status="method_cited",
+        section=section,
+        url=f"https://archive.nptel.ac.in/content/storage2/courses/113105023/Lecture{lesson}.pdf",
+        note=note,
+    )
+
+
+NPTEL_AVRAMI = _nptel_steel(31, "Equations 2 and 3, figure 5", "Read for the equation and for finding n from a plot.")
+NPTEL_TEMPER = _nptel_steel(
+    34, "Slide 7", "Tempering parameter T·(C + log t) with T in kelvin, t in hours and C = 14.3."
+)
+NPTEL_QUENCH = _nptel_steel(
+    35,
+    "Equations 3 and 4, table 1",
+    "Read for H = h/(2·k) in 1/inch and for the values of H: oil 0.25 to 0.3 still and 0.4 to 0.5 with good "
+    "agitation, water 1.0 and 1.4 to 1.5, brine 2.0 still.",
+)
+GEAR_CARBURIZING = Source(
+    title="Gas carburizing of steel gears: effective case depth from the process parameters",
+    publisher="M. Li, Gear Technology, March/April 2016",
+    license_status="method_cited",
+    section="Equations 3, 5, 6 and 7, tables 1 and 2, figure 5",
+    url="https://ik.imagekit.io/agmamedia/gt/issues/0316x/gas_carburizing.pdf",
+    note="Read for the diffusion coefficient, the carbon at 50 HRC (0.33 to 0.35 %) and the equivalent time of the "
+    "hold before the quench. Its factor of 0.0166 in/√h is a verification case.",
+)
+GAO_LEARNING = Source(
+    title="Cost Estimating and Assessment Guide: unit formulation of the learning curve",
+    publisher="U.S. Government Accountability Office",
+    license_status="method_cited",
+    section="Unit formulation, example",
+    url="https://gaoinnovations.gov/cost-guide/unit-formulation.html",
+    note="The example (1000, 80 %) is used as a verification case.",
+)
+TSINGHUA_PROGRAMME = Source(
+    title="Textbook extract on machining processes: production programme and types of production",
+    publisher="Tsinghua University Press",
+    license_status="method_cited",
+    section="Equation 1-1, table 1-4",
+    url="https://www.tup.tsinghua.edu.cn/upload/books/yz/070497-01.pdf",
+    note="Read for the programme with spare and reject shares and for the limits of the types of production.",
+)
+MIT_DIES = Source(
+    title="MIT 2.810, homework 4 with solutions: sheet metal forming (2015)",
+    publisher="Massachusetts Institute of Technology",
+    license_status="method_cited",
+    section="Problem 2, die costs, citing Boothroyd, Design for Sheet Metalworking",
+    url="https://web.mit.edu/2.810/www/files/homeworks/2015_homeworks/sol/hw4-sheet-forming-solutions-2015.pdf",
+    note="The book itself was not read. The solution is used as a verification case.",
+)
+SAFETY_STOCK = Source(
+    title="Crack the code: understanding safety stock and mastering its equations",
+    publisher="P. L. King, APICS magazine, July/August 2011",
+    license_status="method_cited",
+    section="All equations and the example of the film rolls",
+    url="https://web.mit.edu/course/2/2.810/www/files/readings/King_SafetyStock.pdf",
+    note="The example (18 and 19 rolls) is used as a verification case.",
+)
+MIT_COST = _mit_lecture(
+    "Lecture 4: process performance (2019)",
+    "lec4-process-performance-2019.pdf",
+    "Unit cost, break-even of extrusion and water jet",
+    "Cost per part as fixed cost over number plus variable cost; the example is used as a verification case.",
+)
+MIT_LINES = _mit_lecture(
+    "Lecture 12: variability in manufacturing systems, S. B. Gershwin (2019)",
+    "lec12-time-analysis-2019.pdf",
+    "Little's law, M/M/1 queue, unreliable machines, lines without and with endless buffers",
+    "Read for the formulas; the queue at 90 % use and the line of example 1 are verification cases.",
+)
+
+
+def _nist(page: str, title: str, note: str) -> Source:
+    return Source(
+        title="NIST/SEMATECH e-Handbook of Statistical Methods: " + title,
+        publisher="National Institute of Standards and Technology",
+        license_status="public_domain",
+        url=f"https://www.itl.nist.gov/div898/handbook/pmc/{page}.htm",
+        note=note,
+    )
+
+
+NIST_XBAR = _nist(
+    "section3/pmc321", "Shewhart X-bar, R and S control charts", "Read for the limits and the factors A2, D3, D4."
+)
+NIST_COUNTS = _nist("section3/pmc331", "counts control charts", "The wafer example (28, 16, 4) is a verification case.")
+NIST_SHARES = _nist(
+    "section3/pmc332", "proportions control charts", "Read for the limits and the mean share from samples."
+)
+NIST_CUSUM = _nist("section3/pmc323", "CUSUM control charts", "The example with 20 groups is a verification case.")
+NIST_EWMA = _nist("section3/pmc324", "EWMA control charts", "The example with 20 values is a verification case.")
+NIST_SAMPLING = _nist(
+    "section2/pmc243",
+    "choosing a sampling plan with a given OC curve",
+    "The plan n = 52, c = 3, N = 10 000 is a verification case. At 1 % the page prints an outgoing quality of 0.0010; "
+    "its own formula gives 0.0099.",
+)
+GROSSMANN = _own(
+    "Equal cooling at the centre of two round bars",
+    "Series solution of a long cylinder cooled at its surface. Two bars harden alike when their centres need the same "
+    "time to lose half of the temperature difference (Grossmann's assumption).",
+)
+STEP_DIFFUSION = _own(
+    "Diffusion after a change of the surface carbon",
+    "The equation is linear, so the profiles of two steps of the surface carbon are added; each runs with its own sum "
+    "of D·t.",
+)
+FARADAY = _own(
+    "Faraday's law", "The charge that passes, times the current efficiency, gives the moles deposited or oxidised."
+)
+HEAT_BALANCE_LOAD = _own("Heat balance of a load and its bath", "The heat that the load loses is taken up by the bath.")
+SURFACE_HEAT = _own("Heat balance of a moving heated track", "The useful power heats the layer that passes per second.")
+COAT_BALANCE = _own("Volume balance of a coating", "Solids stay, solvent and overspray are lost.")
+PIECE_AREA = _own(
+    "Area and mass of simple shapes", "Whole surface with the ends and the bore, times the number of pieces."
+)
+WORK_TIME = _own("Working time balance", "Time needed over time available.")
+MONEY = _own("Sum of the costs", "Yearly costs over yearly hours, or fixed costs over the number made.")
+LOT_SIZE = _own("Economic lot size", "Minimum of order cost and holding cost per year with an even demand.")
+VARIANCE = _own(
+    "Analysis of variance with random parts and operators",
+    "Mean squares of parts, operators, their interaction and the repeats are set equal to their expected values.",
+)
+SPREAD = _own(
+    "Combination of independent uncertainties",
+    "Root of the sum of squares, with the standard deviation of each distribution; effective degrees of freedom by "
+    "Welch and Satterthwaite.",
+)
+EXPANSION = _own("Thermal expansion", "Scale and part each grow in proportion to their distance from 20 °C.")
+GEOMETRY = _own("Plane geometry", "Right triangles between the centres of pins, balls and rollers.")
+
+FARADAY_CONSTANT = 96485.33212
+
+
+def inverse_erfc(share: float) -> float:
+    """z with erfc(z) = share, for a share from above 0 to 1."""
+    return bisect(lambda z: share - math.erfc(z), 0.0, 27.0) if share < 1.0 else 0.0
+
+
+def diffusion_time(energy: float, start: float, end: float, reference: float) -> float:
+    """Mean of exp(-Q/(R·T)) over a straight ramp, over its value at the reference temperature (°C, J/mol)."""
+
+    def rate(celsius: float) -> float:
+        kelvin = celsius + 273.15
+        return math.exp(-energy / 8.314462618 * (1.0 / kelvin - 1.0 / (reference + 273.15)))
+
+    if start == end:
+        return rate(start)
+    steps = 400
+    total = rate(start) + rate(end)
+    for i in range(1, steps):
+        total += (4.0 if i % 2 else 2.0) * rate(start + (end - start) * i / steps)
+    return total / (3.0 * steps)
+
+
+NPTEL_UNIT = _nptel(
+    25, "estimation of machining time", "Equation 4.9.1", "Read for the time per piece with idle time and tool changes."
+)

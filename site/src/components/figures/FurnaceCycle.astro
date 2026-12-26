@@ -1,0 +1,13 @@
+---
+/** Temperature of a cycle over time. Slots: Tr (reference), tq (equivalent time). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 235" role="img" aria-label="A furnace heats, holds and cools. The cycle counts as a shorter time at the reference temperature.">
+  <Defs />
+  <path d="M50 24 V220 H435" fill="none" stroke="#14232b" stroke-width="2" /><path d="M50 180 L130 70 H320 L400 150" fill="none" stroke="#2f6f8f" stroke-width="2.5" /><path d="M50 70 H430" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M110 74 V206 M340 74 V206" stroke-dasharray="4 4" /><line x1="112" y1="198" x2="338" y2="198" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Tr} x={42} y={74} anchor="end" /><Sym s={l.tq} x={225} y={190} anchor="middle" /></g>
+  <g class="note"><text x="430" y="212" text-anchor="end">time</text><text x="225" y="60" text-anchor="middle">temperature</text></g>
+</svg>

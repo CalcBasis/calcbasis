@@ -1,0 +1,14 @@
+---
+/** A coil or beam passes over a surface. Slots: P (power), v (speed), s (depth), lh (heated length). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 235" role="img" aria-label="A coil or a beam moves over the part and heats a thin layer, which hardens behind it.">
+  <Defs />
+  <rect x="30" y="120" width="400" height="100" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M30 120 H270 V146 H30 Z" fill="#cfe3ee" stroke="none" /><path d="M200 120 H290 Q290 146 262 146 H200 Z" fill="#f3b69b" stroke="none" /><rect x="200" y="84" width="90" height="26" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="245" y1="34" x2="245" y2="80" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="310" y1="97" x2="370" y2="97" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="121" x2="60" y2="145" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M200 82 V56 M290 82 V56" /><line x1="202" y1="62" x2="288" y2="62" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.P} x={236} y={30} anchor="end" /><Sym s={l.v} x={340} y={88} anchor="middle" /><Sym s={l.s} x={70} y={138} /><Sym s={l.lh} x={210} y={54} anchor="middle" /></g>
+  <g class="note"><text x="120" y="138" text-anchor="middle">hardened</text><text x="230" y="190" text-anchor="middle">part</text></g>
+</svg>

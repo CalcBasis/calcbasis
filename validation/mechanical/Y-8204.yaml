@@ -1,0 +1,94 @@
+calculation: mechanical/Y-8204
+cases:
+- id: Y-8204-V1
+  title: 275 g/m² on both sides
+  kind: hand_calculation
+  source: 275/2/7.14 = 19.26 µm.
+  inputs:
+    coating_mass: 275 g/m**2
+    sides: both
+    sheet_thickness: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      first_side:
+        value: 19.2577031
+        unit: um
+        rel_tol: 1.0e-06
+      second_side:
+        value: 19.2577031
+        unit: um
+        rel_tol: 1.0e-06
+      total_thickness:
+        value: 1.03851541
+        unit: mm
+        rel_tol: 1.0e-06
+      mass_per_tonne:
+        value: 35.0318471
+        unit: kg/tonne
+        rel_tol: 1.0e-06
+- id: Y-8204-V2
+  title: Hot dipped part of 85 µm
+  kind: hand_calculation
+  source: 85·7.14 = 606.9 g/m².
+  inputs:
+    thickness: 85 um
+    sides: one
+  expect:
+    no_warnings: true
+    results:
+      mass_per_area:
+        value: 606.9
+        unit: g/m**2
+        rel_tol: 1.0e-06
+      second_side:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-06
+- id: Y-8204-V3
+  title: Different sides
+  kind: hand_calculation
+  source: 100 g/m² of 60 to 40.
+  inputs:
+    coating_mass: 100 g/m**2
+    sides: both
+    first_side_share: 60 percent
+  expect:
+    no_warnings: true
+    results:
+      first_side:
+        value: 8.40336134
+        unit: um
+        rel_tol: 1.0e-06
+      second_side:
+        value: 5.6022409
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-8204-B1
+  title: Coated on the first side only
+  kind: boundary
+  source: 100 %.
+  inputs:
+    thickness: 10 um
+    sides: both
+    first_side_share: 100 percent
+  expect:
+    no_warnings: true
+    results:
+      mass_per_area:
+        value: 71.4
+        unit: g/m**2
+        rel_tol: 1.0e-06
+      second_side:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-06
+- id: Y-8204-R1
+  title: Nothing on the first side
+  kind: reject
+  source: Thickness with a share of 0.
+  inputs:
+    thickness: 10 um
+    sides: both
+    first_side_share: 0 percent
+  expect_error: out_of_scope

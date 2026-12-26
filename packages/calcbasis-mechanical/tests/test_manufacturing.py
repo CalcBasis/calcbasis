@@ -254,3 +254,37 @@ def test_constant_force_ends_at_the_speed_that_needs_this_force():
     data = {"charge_volume": "100 cm**3", "start_height": "20 mm", "final_height": "3 mm", "viscosity": "1e4 Pa*s"}
     speed = run("Y-7305", force="50 kN", **data)["end_speed"]
     assert run("Y-7305", closing_speed=f"{speed!r} mm/s", **data)["end_force"] == pytest.approx(50, rel=1e-9)
+
+
+def test_bar_at_its_critical_diameter_needs_the_ideal_diameter_it_came_from():
+    out = run("Y-8005", ideal_diameter="60 mm", severity="0.7 1/inch")
+    back = run("Y-8005", bar_diameter=f"{out['critical_diameter']!r} mm", severity="0.7 1/inch")
+    assert back["needed_ideal_diameter"] == pytest.approx(60, rel=1e-6)
+
+
+def test_diffuse_step_at_the_boost_potential_is_one_long_carburising_step():
+    data = {"core_carbon": "0.2 percent", "limit_carbon": "0.35 percent"}
+    two = run(
+        "Y-8103",
+        boost_carbon="1 percent",
+        diffuse_carbon="1 percent",
+        boost_time="5 hour",
+        diffuse_time="3 hour",
+        boost_temperature="930 degC",
+        **data,
+    )
+    one = run("Y-8102", carburizing_time="8 hour", surface_carbon="1 percent", temperature="930 degC", **data)
+    assert two["effective_depth"] == pytest.approx(one["depth"], rel=1e-6)
+
+
+def test_waiting_jobs_follow_littles_law():
+    out = run("Y-9202", arrival_rate="7 1/hour", process_time="7 min")
+    assert out["jobs"] == pytest.approx(7 / 60 * out["lead_time"], rel=1e-9)
+    assert out["jobs_waiting"] == pytest.approx(7 / 60 * out["waiting_time"], rel=1e-9)
+
+
+@pytest.mark.parametrize("shape", ["inner_dovetail", "outer_dovetail"])
+def test_dovetail_reading_gives_back_its_width(shape):
+    data = {"shape": shape, "pin_diameter": "8 mm", "dovetail_angle": "55 deg"}
+    reading = run("Y-9405", corner_width="70 mm", **data)["reading"]
+    assert run("Y-9405", pin_reading=f"{reading!r} mm", **data)["width"] == pytest.approx(70, rel=1e-9)
