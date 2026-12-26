@@ -14,6 +14,12 @@ from itertools import islice, product
 MIN_TERM, MAX_TERM = 2, 5  # characters of a term that can be the result of a correction
 COMMON = 10  # documents that must contain a term of two characters: short terms are easily hit by chance
 MIN_LATIN = 5  # letters of pinyin; shorter strings are too often something else
+# Everyday words that sound like a term, or have a part that does (办公室 has 公室, like 公式). They are right as
+# they stand. Leave out words that may well be a slip themselves, such as 被压 for 背压.
+ORDINARY = tuple(
+    "办公室 会议室 九十度 八十度 七十度 六十度 五十度 四十度 三十度 二十度 两个 两根 两年 两头 两条 两种 "
+    "没标 走到 压住 被压坏 被压瘪 多小 立式 满足 冲量".split()
+)
 _FOLD = (("zh", "z"), ("ch", "c"), ("sh", "s"))
 
 
@@ -59,7 +65,7 @@ class Speller:
         """Replace wrong characters in a run of Chinese text. Returns the run and the (from, to) pairs.
 
         ``pieces`` is the run split into known terms and rest. A part is taken for a slip only if it touches
-        the rest, does not cut a known term in two, keeps a character of the term it becomes, and is absent
+        the rest, does not cut a known term or an ordinary word in two, keeps a character of the term it becomes, and is absent
         from the catalog, or nearly. Two characters must sound exactly the same; in longer terms zh/z,
         ang/an and the like may be mixed up.
         """
@@ -70,6 +76,13 @@ class Speller:
             for offset in range(len(piece)):
                 inside[at + offset] = offset > 0 and piece in known
             at += len(piece)
+        for word in ORDINARY:
+            at = run.find(word)
+            while at >= 0:
+                rest[at : at + len(word)] = [False] * len(word)
+                for offset in range(1, len(word)):
+                    inside[at + offset] = True
+                at = run.find(word, at + len(word))
         changes: list[tuple[str, str]] = []
         for size in range(min(MAX_TERM, len(run)), MIN_TERM - 1, -1):
             for start in range(len(run) - size + 1):

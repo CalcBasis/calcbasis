@@ -250,6 +250,11 @@ def test_chinese_by_sound(query: str, read: str, expect: str) -> None:
     assert any(expect in fld.cjk for fld in first.fields)
 
 
+@pytest.mark.parametrize("query", ["办公室需要多少新风", "图纸没标公差", "棱线是六十度", "用两根量棒测量"])
+def test_everyday_chinese_words_are_not_slips(query: str) -> None:
+    assert not api.search_calculations(query).get("spelling_corrections")
+
+
 def test_correct_chinese_is_left_alone() -> None:
     """Words of a question that happen to sound like a term must rarely be taken for a slip."""
     index = default_registry.index()
