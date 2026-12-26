@@ -1052,6 +1052,7 @@ GB_50495_BENEFIT = _chinese(
     "not read.",
 )
 
+
 def own(title: str, note: str) -> Source:
     return Source(title=title, publisher="CalcBasis", license_status="own_derivation", note=note)
 

@@ -6,7 +6,6 @@ from calcbasis import Calculation, Output, Param, register
 
 from ._common import EU_1253_SEC
 
-
 CALC_ID = "mechanical/N-5213"
 
 
@@ -73,72 +72,186 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name=("Specific energy consumption of a residential ventilation unit and its class (EU 1253/2014 and "
-"1254/2014)"),
+        name=(
+            "Specific energy consumption of a residential ventilation unit and its class (EU 1253/2014 and 1254/2014)"
+        ),
         version="1.0.0",
-        summary=("Specific energy consumption of a residential ventilation unit after annex VIII of regulation (EU) "
-"1253/2014: the electricity the fans use over a year brought to primary energy, less the heating that "
-"the heat recovery and the smaller ventilation rate save, plus the electricity of defrosting, all per "
-"m² of heated floor, with the class from A+ to G of regulation 1254/2014 and the two limits a unit "
-"has to meet."),
-        keywords=("specific energy consumption of a ventilation unit",
-"SEC class of a ventilation unit",
-"residential ventilation unit",
-"heat recovery of a home unit",
-"ecodesign of ventilation units",
-"住宅通风机组单位能耗",
-"SEC 能效等级",
-"住宅新风机组",
-"热回收效率",
-"生态设计要求",
-),
-        inputs=(Param("specific_power", "Power the unit takes for every m³/h it moves at the reference flow.", unit="W/(m**3/h)", symbol="SPI", hard_min=0.0, hard_min_exclusive=True, hard_max=2.0),
- Param("heat_recovery", "Thermal efficiency of the heat recovery. 0 for a unit that has none.", unit="1", symbol="η_t", hard_min=0.0, hard_max=0.95, default=0.0, default_reason="a unit with no heat recovery"),
- Param("climate", "Climate the consumption is worked out for. The class on the label is for the average climate.", kind="choice", choices=['average', 'cold', 'warm'], default="average", default_reason="the climate the label uses"),
- Param("typology", "Whether the unit is ducted or not, which sets the factor for leakage and for how well the air is spread.", kind="choice", choices=['ducted', 'non_ducted'], default="ducted", default_reason="a ducted unit"),
- Param("control", "How the unit is controlled, which sets the control factor: manual 1, clock 0.95, central demand 0.85, local demand 0.65.", kind="choice", choices=['manual', 'clock', 'central_demand', 'local_demand'], default="manual", default_reason="a unit with no demand control"),
- Param("drive", "Motor and drive, which set the exponent the control factor is raised to: on off or single speed 1, two speed 1.2, three speed 1.5, variable speed 2.", kind="choice", choices=['single_speed', 'two_speed', 'three_speed', 'variable_speed'], default="variable_speed", default_reason="the drive a unit on the market now has"),
- Param("exchanger", "Kind of heat exchanger. A bidirectional unit with a recuperative exchanger is the only one that is charged for defrosting.", kind="choice", choices=['recuperative', 'regenerative', 'none'], default="recuperative", default_reason="a plate heat exchanger"),
- Param("heating_efficiency", "Efficiency of the heating the saved heat would have come from. Annex VIII sets 0.75.", unit="1", symbol="η_h", hard_min=0.3, hard_max=1.2, default=0.75, default_reason="the 75 % of annex VIII"),
- Param("primary_factor", "Primary energy factor of electricity. Annex VIII sets 2.5.", unit="1", symbol="pef", hard_min=1.0, hard_max=4.0, default=2.5, default_reason="the 2.5 of annex VIII"),
- Param("floor_area", "Heated floor area of the dwelling, to report the yearly figures for it. Leave it out to report them per 100 m², as the label does.", unit="m**2", symbol="A", hard_min=0.0, hard_min_exclusive=True, hard_max=10000.0, default=100.0, default_reason="the 100 m² of the label"),),
-        outputs=(Output("sec", "Specific energy consumption.", "kW*h/(m**2)", "SEC"),
-Output("sec_class", "Class of the specific energy consumption: 1 is A+, 2 is A, and so on to 8 for G.", "1", "c"),
-Output("electricity", "Electricity the fans and the defrosting use in a year, per m².", "kW*h/(m**2)", "AEC"),
-Output("heating_saved", "Heating saved in a year, per m², as primary energy.", "kW*h/(m**2)", "AHS"),
-Output("defrost_energy", "Heating energy of the defrosting, per m².", "kW*h/(m**2)", "Q_defr"),
-Output("control_factor", "Control factor raised to the exponent of the drive.", "1", "k_c"),
-Output("dwelling_electricity", "Electricity of the fans and the defrosting in a year for the dwelling.", "kW*h", "E_a"),
-Output("dwelling_saving", "Heating saved in a year for the dwelling.", "kW*h", "E_h"),
-Output("meets_2018", "1 when the unit meets the limit of -20 kWh/(m²·a) that holds from 2018, 0 when it does not.", "1", "m_2"),
-Output("margin", "How far the unit is below the limit of -20 kWh/(m²·a).", "kW*h/(m**2)", "Δ"),
-),
-        formulas=("SEC = t_a·pef·q_net·MISC·CTRL^x·SPI − AHS + Q_defr",
-"AHS = t_h·ΔT_h·c_air·(q_ref − q_net·CTRL·MISC·(1 − η_t))/η_h",
-"Q_defr = t_defr·ΔT_defr·c_air·q_net·pef",
-"Q_defr = 0 unless the unit is bidirectional with a recuperative exchanger",
-"AEC = t_a·q_net·MISC·CTRL^x·SPI + Q_defr",
-),
-        assumptions=(("The defaults of table 1 of annex VIII are used: 8760 operating hours, 1.3 m³/(h·m²) of net "
-"ventilation, 2.2 m³/(h·m²) of reference natural ventilation, 0.000344 kWh/(m³·K) for the air, and "
-"the hours and temperature differences of the three climates."),
-"The unit runs all year at the reference flow and the specific power it was measured at.",
-"The specific power and the thermal efficiency are the measured values of the unit.",
-),
-        limitations=(("This is the figure of the regulation, not the energy a particular dwelling will use. It is made to "
-"compare units, and its ventilation rate, its climate and its heating efficiency are all fixed by the "
-"regulation."),
-"The class is the one for the average climate, which is what goes on the label.",
-("The yearly electricity of the label is given for 100 m² of floor; the figures here are per m² and "
-"for whatever floor area was given."),
-"A unit that also heats or cools, a range hood and a unit below 30 W are outside the regulation.",
-),
+        summary=(
+            "Specific energy consumption of a residential ventilation unit after annex VIII of regulation (EU) "
+            "1253/2014: the electricity the fans use over a year brought to primary energy, less the heating that "
+            "the heat recovery and the smaller ventilation rate save, plus the electricity of defrosting, all per "
+            "m² of heated floor, with the class from A+ to G of regulation 1254/2014 and the two limits a unit "
+            "has to meet."
+        ),
+        keywords=(
+            "specific energy consumption of a ventilation unit",
+            "SEC class of a ventilation unit",
+            "residential ventilation unit",
+            "heat recovery of a home unit",
+            "ecodesign of ventilation units",
+            "住宅通风机组单位能耗",
+            "SEC 能效等级",
+            "住宅新风机组",
+            "热回收效率",
+            "生态设计要求",
+        ),
+        inputs=(
+            Param(
+                "specific_power",
+                "Power the unit takes for every m³/h it moves at the reference flow.",
+                unit="W/(m**3/h)",
+                symbol="SPI",
+                hard_min=0.0,
+                hard_min_exclusive=True,
+                hard_max=2.0,
+            ),
+            Param(
+                "heat_recovery",
+                "Thermal efficiency of the heat recovery. 0 for a unit that has none.",
+                unit="1",
+                symbol="η_t",
+                hard_min=0.0,
+                hard_max=0.95,
+                default=0.0,
+                default_reason="a unit with no heat recovery",
+            ),
+            Param(
+                "climate",
+                "Climate the consumption is worked out for. The class on the label is for the average climate.",
+                kind="choice",
+                choices=["average", "cold", "warm"],
+                default="average",
+                default_reason="the climate the label uses",
+            ),
+            Param(
+                "typology",
+                "Whether the unit is ducted or not, which sets the factor for leakage and for how well the air is spread.",
+                kind="choice",
+                choices=["ducted", "non_ducted"],
+                default="ducted",
+                default_reason="a ducted unit",
+            ),
+            Param(
+                "control",
+                "How the unit is controlled, which sets the control factor: manual 1, clock 0.95, central demand 0.85, local demand 0.65.",
+                kind="choice",
+                choices=["manual", "clock", "central_demand", "local_demand"],
+                default="manual",
+                default_reason="a unit with no demand control",
+            ),
+            Param(
+                "drive",
+                "Motor and drive, which set the exponent the control factor is raised to: on off or single speed 1, two speed 1.2, three speed 1.5, variable speed 2.",
+                kind="choice",
+                choices=["single_speed", "two_speed", "three_speed", "variable_speed"],
+                default="variable_speed",
+                default_reason="the drive a unit on the market now has",
+            ),
+            Param(
+                "exchanger",
+                "Kind of heat exchanger. A bidirectional unit with a recuperative exchanger is the only one that is charged for defrosting.",
+                kind="choice",
+                choices=["recuperative", "regenerative", "none"],
+                default="recuperative",
+                default_reason="a plate heat exchanger",
+            ),
+            Param(
+                "heating_efficiency",
+                "Efficiency of the heating the saved heat would have come from. Annex VIII sets 0.75.",
+                unit="1",
+                symbol="η_h",
+                hard_min=0.3,
+                hard_max=1.2,
+                default=0.75,
+                default_reason="the 75 % of annex VIII",
+            ),
+            Param(
+                "primary_factor",
+                "Primary energy factor of electricity. Annex VIII sets 2.5.",
+                unit="1",
+                symbol="pef",
+                hard_min=1.0,
+                hard_max=4.0,
+                default=2.5,
+                default_reason="the 2.5 of annex VIII",
+            ),
+            Param(
+                "floor_area",
+                "Heated floor area of the dwelling, to report the yearly figures for it. Leave it out to report them per 100 m², as the label does.",
+                unit="m**2",
+                symbol="A",
+                hard_min=0.0,
+                hard_min_exclusive=True,
+                hard_max=10000.0,
+                default=100.0,
+                default_reason="the 100 m² of the label",
+            ),
+        ),
+        outputs=(
+            Output("sec", "Specific energy consumption.", "kW*h/(m**2)", "SEC"),
+            Output(
+                "sec_class",
+                "Class of the specific energy consumption: 1 is A+, 2 is A, and so on to 8 for G.",
+                "1",
+                "c",
+            ),
+            Output(
+                "electricity", "Electricity the fans and the defrosting use in a year, per m².", "kW*h/(m**2)", "AEC"
+            ),
+            Output("heating_saved", "Heating saved in a year, per m², as primary energy.", "kW*h/(m**2)", "AHS"),
+            Output("defrost_energy", "Heating energy of the defrosting, per m².", "kW*h/(m**2)", "Q_defr"),
+            Output("control_factor", "Control factor raised to the exponent of the drive.", "1", "k_c"),
+            Output(
+                "dwelling_electricity",
+                "Electricity of the fans and the defrosting in a year for the dwelling.",
+                "kW*h",
+                "E_a",
+            ),
+            Output("dwelling_saving", "Heating saved in a year for the dwelling.", "kW*h", "E_h"),
+            Output(
+                "meets_2018",
+                "1 when the unit meets the limit of -20 kWh/(m²·a) that holds from 2018, 0 when it does not.",
+                "1",
+                "m_2",
+            ),
+            Output("margin", "How far the unit is below the limit of -20 kWh/(m²·a).", "kW*h/(m**2)", "Δ"),
+        ),
+        formulas=(
+            "SEC = t_a·pef·q_net·MISC·CTRL^x·SPI − AHS + Q_defr",
+            "AHS = t_h·ΔT_h·c_air·(q_ref − q_net·CTRL·MISC·(1 − η_t))/η_h",
+            "Q_defr = t_defr·ΔT_defr·c_air·q_net·pef",
+            "Q_defr = 0 unless the unit is bidirectional with a recuperative exchanger",
+            "AEC = t_a·q_net·MISC·CTRL^x·SPI + Q_defr",
+        ),
+        assumptions=(
+            (
+                "The defaults of table 1 of annex VIII are used: 8760 operating hours, 1.3 m³/(h·m²) of net "
+                "ventilation, 2.2 m³/(h·m²) of reference natural ventilation, 0.000344 kWh/(m³·K) for the air, and "
+                "the hours and temperature differences of the three climates."
+            ),
+            "The unit runs all year at the reference flow and the specific power it was measured at.",
+            "The specific power and the thermal efficiency are the measured values of the unit.",
+        ),
+        limitations=(
+            (
+                "This is the figure of the regulation, not the energy a particular dwelling will use. It is made to "
+                "compare units, and its ventilation rate, its climate and its heating efficiency are all fixed by the "
+                "regulation."
+            ),
+            "The class is the one for the average climate, which is what goes on the label.",
+            (
+                "The yearly electricity of the label is given for 100 m² of floor; the figures here are per m² and "
+                "for whatever floor area was given."
+            ),
+            "A unit that also heats or cools, a range hood and a unit below 30 W are outside the regulation.",
+        ),
         sources=(EU_1253_SEC,),
-        related=("mechanical/N-5201",
-"mechanical/N-5204",
-"mechanical/N-5202",
-"mechanical/N-2307",
-),
+        related=(
+            "mechanical/N-5201",
+            "mechanical/N-5204",
+            "mechanical/N-5202",
+            "mechanical/N-2307",
+        ),
         formula=_formula,
     )
 )

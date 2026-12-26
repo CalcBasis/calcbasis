@@ -328,7 +328,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "自净时间 换气次数",
         "污染物降到百分之一",
     ),
-    "mechanical/N-1214": ("superposition of ventilation and infiltration", "effective air change rate", "通风量叠加", "有效换气次数"),
+    "mechanical/N-1214": (
+        "superposition of ventilation and infiltration",
+        "effective air change rate",
+        "通风量叠加",
+        "有效换气次数",
+    ),
     "mechanical/N-2001": ("heat loss of a room", "radiator output needed", "房间采暖负荷", "朝向修正 高度附加"),
     "mechanical/N-2003": (
         "crack method infiltration heating",
@@ -443,8 +448,18 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "排风罩风量",
         "厨房换气次数",
     ),
-    "mechanical/N-2307": ("nearly zero energy indicators", "primary energy conversion factors", "建筑综合能耗指标", "可再生能源替代率"),
-    "mechanical/N-2308": ("greenhouse heating load", "greenhouse ventilation summer", "温室采暖负荷", "温室夏季降温通风"),
+    "mechanical/N-2307": (
+        "nearly zero energy indicators",
+        "primary energy conversion factors",
+        "建筑综合能耗指标",
+        "可再生能源替代率",
+    ),
+    "mechanical/N-2308": (
+        "greenhouse heating load",
+        "greenhouse ventilation summer",
+        "温室采暖负荷",
+        "温室夏季降温通风",
+    ),
     "mechanical/N-3001": (
         "dilution air flow for vapours",
         "moisture removal by ventilation",
@@ -472,7 +487,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "吊扇直径 房间面积",
         "开吊扇提高设定温度",
     ),
-    "mechanical/N-3012": ("night purge ventilation cooling", "thermal mass night cooling", "夜间通风蓄冷量", "结构蓄冷 时间常数"),
+    "mechanical/N-3012": (
+        "night purge ventilation cooling",
+        "thermal mass night cooling",
+        "夜间通风蓄冷量",
+        "结构蓄冷 时间常数",
+    ),
     "mechanical/N-3109": (
         "dilution ventilation tlv solvent",
         "safety factor vapour dilution",
@@ -501,7 +521,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/N-3202": ("electrical room exhaust", "diesel generator room air", "配电房通风", "发电机房送风量"),
     "mechanical/N-3203": ("car park exhaust fan", "CO in a garage", "地库通风", "停车库排风机"),
     "mechanical/N-3204": ("restaurant kitchen exhaust", "cooker hood air flow", "饭店厨房排烟量", "油烟罩风量计算"),
-    "mechanical/N-3205": ("vehicle maintenance exhaust rate", "tailpipe exhaust inlet", "维修库排风量", "尾气排放管 风量"),
+    "mechanical/N-3205": (
+        "vehicle maintenance exhaust rate",
+        "tailpipe exhaust inlet",
+        "维修库排风量",
+        "尾气排放管 风量",
+    ),
     "mechanical/N-3206": ("toilet exhaust air changes", "shower room ventilation rate", "卫生间排风量", "浴室换气次数"),
     "mechanical/N-3207": (
         "Faraday law hydrogen evolution",
@@ -521,7 +546,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "实验室排风 同时使用",
         "通风柜最小风量",
     ),
-    "mechanical/N-3210": ("isolated protection time shelter", "carbon dioxide limit shelter", "隔绝防护时间", "掩蔽人员 二氧化碳容许浓度"),
+    "mechanical/N-3210": (
+        "isolated protection time shelter",
+        "carbon dioxide limit shelter",
+        "隔绝防护时间",
+        "掩蔽人员 二氧化碳容许浓度",
+    ),
     "mechanical/N-3211": ("filtered ventilation shelter", "overpressure leakage shelter", "滤毒通风量", "超压排风量"),
     "mechanical/N-3301": (
         "ISO 14644-1 class limits",
@@ -895,7 +925,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "比风功率欧盟生态设计",
         "热回收效率奖励",
     ),
-    "mechanical/N-5213": ("specific energy consumption ventilation unit", "ecodesign sec class", "住宅新风机组能效", "单位能耗等级"),
+    "mechanical/N-5213": (
+        "specific energy consumption ventilation unit",
+        "ecodesign sec class",
+        "住宅新风机组能效",
+        "单位能耗等级",
+    ),
     "mechanical/N-5214": (
         "dehumidifier energy factor",
         "desiccant wheel regeneration energy",
@@ -933,7 +968,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "方形散流器选型",
         "散流器数量计算",
     ),
-    "mechanical/N-6008": ("perforated plate open area", "perforated ceiling pressure drop", "孔板送风 阻力", "孔口射流衰减"),
+    "mechanical/N-6008": (
+        "perforated plate open area",
+        "perforated ceiling pressure drop",
+        "孔板送风 阻力",
+        "孔口射流衰减",
+    ),
     "mechanical/N-6009": (
         "downward warm air jet penetration",
         "vertical buoyant jet",
@@ -1174,7 +1214,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "中间冷却器热平衡",
         "低压级高压级流量",
     ),
-    "mechanical/N-8004": ("cascade refrigeration intermediate temperature", "two refrigerants in series", "复叠制冷 总 COP", "复叠 冷凝蒸发器"),
+    "mechanical/N-8004": (
+        "cascade refrigeration intermediate temperature",
+        "two refrigerants in series",
+        "复叠制冷 总 COP",
+        "复叠 冷凝蒸发器",
+    ),
     "mechanical/N-8005": (
         "internal heat exchanger refrigeration cycle",
         "useful superheat subcooling",
@@ -1321,8 +1366,18 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "综合部分负荷性能系数公式",
         "IPLV加权系数",
     ),
-    "mechanical/N-8303": ("seasonal energy efficiency ratio bins", "heating seasonal performance factor", "季节能效比", "温度箱法 供暖季节性能"),
-    "mechanical/N-8304": ("integrated energy efficiency ratio points", "pump and tower power rate", "综合部分负荷性能", "水环热泵 能效"),
+    "mechanical/N-8303": (
+        "seasonal energy efficiency ratio bins",
+        "heating seasonal performance factor",
+        "季节能效比",
+        "温度箱法 供暖季节性能",
+    ),
+    "mechanical/N-8304": (
+        "integrated energy efficiency ratio points",
+        "pump and tower power rate",
+        "综合部分负荷性能",
+        "水环热泵 能效",
+    ),
     "mechanical/N-8309": (
         "chiller plant kW per ton with pumps",
         "cold source efficiency GB 50189",
@@ -1369,8 +1424,18 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "太阳能保证率",
         "日太阳辐照量",
     ),
-    "mechanical/N-8410": ("solar system heat loss rate", "storage tank pipe insulation loss", "管路热损失率", "贮热水箱 热损失"),
-    "mechanical/N-8411": ("solar heating benefit analysis", "cost benefit ratio solar", "太阳能节能效益", "二氧化碳减排量"),
+    "mechanical/N-8410": (
+        "solar system heat loss rate",
+        "storage tank pipe insulation loss",
+        "管路热损失率",
+        "贮热水箱 热损失",
+    ),
+    "mechanical/N-8411": (
+        "solar heating benefit analysis",
+        "cost benefit ratio solar",
+        "太阳能节能效益",
+        "二氧化碳减排量",
+    ),
     "mechanical/N-8413": (
         "row shading solar altitude",
         "ground cover ratio collectors",
@@ -1443,7 +1508,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "开式系统补水量计算",
         "冷却塔蒸发损失系数",
     ),
-    "mechanical/N-9108": ("cooling tower basin volume", "system water holding capacity", "集水盘容积", "循环水系统水容量"),
+    "mechanical/N-9108": (
+        "cooling tower basin volume",
+        "system water holding capacity",
+        "集水盘容积",
+        "循环水系统水容量",
+    ),
     "mechanical/A-1001": ("design stress of an aluminium alloy", "铝合金设计强度取值"),
     "mechanical/A-1002": ("aluminium beam sag allowed", "铝合金梁允许挠度"),
     "mechanical/A-1003": ("aluminium rod too slender", "铝合金杆件长细比最大"),
