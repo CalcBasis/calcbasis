@@ -8708,6 +8708,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "二氧化硫需要多少氨",
         "脱硫需要多少氨",
         "how much ammonia to remove sulfur dioxide",
+        "脱除二氧化硫需要多少氨",
+        "氨耗量",
     ),
     "mechanical/X-6305": (
         "steam stripper column water",

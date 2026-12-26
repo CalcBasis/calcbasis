@@ -14469,7 +14469,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/X-6306': {
     figure: 'vacuum-tower', title: 'Two stages under vacuum',
-    labels: { QW: 'Q_W', p1: 'p_1', p2: 'p_2', Q1: 'Q_1', Q2: 'Q_2', cE: 'c_E' },
+    labels: { QW: 'Q_W', p1: 'c_1', p2: 'c_2', Q1: 'Q_1', Q2: 'Q_2', cE: 'c_E' },
     caption: 'The first pump takes most of the gas at a higher pressure, so the second one stays small.',
   },
   'mechanical/X-7005': {
