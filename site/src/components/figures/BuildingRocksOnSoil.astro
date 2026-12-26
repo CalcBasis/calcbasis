@@ -1,0 +1,21 @@
+---
+/** Building that rocks and slides on soft soil. Slots: hn, Lo, V, Ky, Kt, Ds. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 290" role="img" aria-label="A building whose foundation turns and slides in soft ground.">
+  <Defs />
+  <path d="M20 210 H420 V280 H20 Z" fill="#efe6d5" stroke="#14232b" stroke-width="0.1" />
+  <path d="M20 210 H140 M320 210 H420" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M150 208 V40 H310 V208 M136 230 H324 V210 H136 Z" fill="none" stroke="#3a4a52" stroke-width="1.3" stroke-dasharray="5 4" />
+  <path d="M160 196 L182 40 L340 62 L318 218 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M142 194 L336 221 L333 241 L139 214 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  {l.hn && <><path d="M146 40 H84 M132 210 H84" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="92" y1="41" x2="92" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Lo && <><path d="M136 236 V276 M324 246 V276" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="137" y1="268" x2="323" y2="268" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.V && <><line x1="250" y1="120" x2="310" y2="128" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Kt && <><path d="M352.2 75.5 A130 130 0 0 1 358 142.6" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.hn} x={86} y={130} anchor="end" /><Sym s={l.Lo} x={230} y={262} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.V} x={276} y={108} anchor="middle" /><Sym s={l.Kt} x={372} y={120} /></g>
+</svg>

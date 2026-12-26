@@ -1,0 +1,18 @@
+---
+/** Two parapets and an overhang in the wind. Slots: hp, pw, pl, lo, pu, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A flat roof with a parapet at the front and at the back. The wind pushes both parapets in its direction.">
+  <Defs />
+  <path d="M90 210 V60 H104 V110 H336 V60 H350 V210" fill="#dfe5e7" stroke="#14232b" stroke-width="2.4" />
+  <line x1="14" y1="40" x2="64" y2="40" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="40" y1="68" x2="86" y2="68" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="40" y1="83" x2="86" y2="83" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="40" y1="98" x2="86" y2="98" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="290" y1="68" x2="332" y2="68" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="290" y1="83" x2="332" y2="83" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="290" y1="98" x2="332" y2="98" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  {l.hp && <><path d="M354 60 H400 M354 110 H400" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="392" y1="61" x2="392" y2="109" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.hp} x={398} y={90} /></g>
+  <g class="sym load halo"><Sym s={l.pw} x={60} y={130} anchor="middle" /><Sym s={l.pl} x={284} y={90} anchor="end" /></g>
+  <g class="note"><text x="37" y="28" text-anchor="middle">wind</text></g>
+</svg>

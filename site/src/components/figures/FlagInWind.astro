@@ -1,0 +1,21 @@
+---
+/** Flag on a mast in the wind. Slots: h, l, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 410 230" role="img" aria-label="A flag on a mast streams in the wind.">
+  <Defs />
+  <path d="M40 216 H360" fill="none" stroke="#14232b" stroke-width="2" /><rect x="40" y="216" width="320" height="8" fill="url(#hatch)" />
+  <path d="M130 216 V20" fill="none" stroke="#14232b" stroke-width="5" />
+  <path d="M133 30 C170 14 200 50 240 34 S300 30 330 40 V116 C300 104 270 124 240 112 S170 92 133 108 Z" fill="#eef2f3" stroke="#14232b" stroke-width="2" />
+  <line x1="30" y1="50" x2="90" y2="50" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="30" y1="90" x2="90" y2="90" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  {l.h && <><line x1="150" y1="31" x2="150" y2="104" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M133 112 V160 M330 120 V160" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="134" y1="152" x2="329" y2="152" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.F && <><line x1="336" y1="78" x2="386" y2="78" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.h} x={158} y={76} /><Sym s={l.l} x={231} y={146} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={360} y={66} anchor="middle" /></g>
+  <g class="note"><text x="60" y="36" text-anchor="middle">wind</text></g>
+</svg>

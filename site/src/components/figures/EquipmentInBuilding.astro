@@ -1,0 +1,19 @@
+---
+/** Equipment on a floor of a building in an earthquake. Slots: z, H, F, W. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 280" role="img" aria-label="A machine stands on an upper floor of a building. The earthquake pulls it sideways.">
+  <Defs />
+  <path d="M40 240 H420" fill="none" stroke="#14232b" stroke-width="2" /><rect x="40" y="240" width="380" height="8" fill="url(#hatch)" />
+  <path d="M130 240 V40 H320 V240 M130 90 H320 M130 140 H320 M130 190 H320" fill="none" stroke="#14232b" stroke-width="4" />
+  <rect x="200" y="56" width="50" height="32" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.F && <><line x1="256" y1="72" x2="304" y2="72" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.W && <><line x1="225" y1="72" x2="225" y2="122" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.z && <><path d="M126 90 H76" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="84" y1="91" x2="84" y2="239" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.H && <><path d="M324 40 H376" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="368" y1="41" x2="368" y2="239" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.z} x={78} y={170} anchor="end" /><Sym s={l.H} x={374} y={146} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={268} y={60} /><Sym s={l.W} x={233} y={118} /></g>
+</svg>

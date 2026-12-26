@@ -1,0 +1,21 @@
+---
+/** Plan of a building with an element away from the centre. Slots: Le, x, F, E, ea. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 270" role="img" aria-label="A building seen from above with walls on two sides. An element stands at a distance from the centre of mass.">
+  <Defs />
+  <rect x="100" y="60" width="240" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M100 70 V180 M340 70 V180" fill="none" stroke="#14232b" stroke-width="8" />
+  <circle cx="220" cy="125" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M284 90 V160" fill="none" stroke="#14232b" stroke-width="7" />
+  <path d="M220 50 V200" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="7 3 2 3" />
+  {l.x && <><line x1="221" y1="140" x2="281" y2="140" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.F && <><line x1="220" y1="248" x2="220" y2="204" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Le && <><path d="M100 56 V20 M340 56 V20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="101" y1="28" x2="339" y2="28" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.E && <><line x1="294" y1="150" x2="294" y2="102" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.x} x={250} y={158} anchor="middle" /><Sym s={l.Le} x={220} y={22} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={228} y={240} /><Sym s={l.E} x={302} y={124} /></g>
+</svg>

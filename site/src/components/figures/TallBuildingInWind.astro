@@ -1,0 +1,23 @@
+---
+/** Tall building in the wind, seen at an angle. Slots: h, B, L, X, a. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 290" role="img" aria-label="A tall building seen at an angle. The wind blows against the wide front, and the top moves with the wind.">
+  <Defs />
+  <path d="M260 250 L315 214.8 L315 24.8 L260 60 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M170 250 L260 250 L260 60 L170 60 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M170 60 L260 60 L315 24.8 L225 24.8 Z" fill="#eef2f3" stroke="#14232b" stroke-width="1.8" />
+  <line x1="60" y1="262" x2="100" y2="236.4" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="60" y1="202" x2="100" y2="176.4" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="60" y1="142" x2="100" y2="116.4" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.h && <><path d="M166 250 H128 M166 60 H128" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="136" y1="61" x2="136" y2="249" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.B && <><path d="M170 254 V284 M260 254 V284" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="171" y1="277" x2="259" y2="277" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><line x1="264" y1="252" x2="319" y2="216.8" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.X && <><line x1="222" y1="42" x2="262" y2="16.4" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.h} x={130} y={160} anchor="end" /><Sym s={l.B} x={215} y={271} anchor="middle" /><Sym s={l.L} x={298} y={250} /></g>
+  <g class="sym load halo"><Sym s={l.X} x={270} y={20} /></g>
+  <g class="note"><text x="66" y="106" text-anchor="middle">wind</text></g>
+</svg>

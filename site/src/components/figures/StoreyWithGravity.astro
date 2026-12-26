@@ -1,0 +1,20 @@
+---
+/** Leaning storey of a frame with the weight above it. Slots: P, V, h, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 260" role="img" aria-label="One storey of a frame leans to the side. The weight above it now acts beside its foot.">
+  <Defs />
+  <path d="M70 220 H350" fill="none" stroke="#14232b" stroke-width="2" /><rect x="70" y="220" width="280" height="8" fill="url(#hatch)" />
+  <path d="M120 220 V90 M290 220 V90 M120 90 H290" fill="none" stroke="#3a4a52" stroke-width="1.4" stroke-dasharray="6 4" />
+  <path d="M120 220 L156 90 M290 220 L326 90" fill="none" stroke="#14232b" stroke-width="5" />
+  <path d="M150 90 H332" fill="none" stroke="#14232b" stroke-width="7" />
+  {l.P && <><line x1="220" y1="24" x2="220" y2="84" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.V && <><line x1="90" y1="78" x2="144" y2="78" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.h && <><path d="M336 90 H384" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="376" y1="91" x2="376" y2="219" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M290 86 V54 M322 84 V54" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="291" y1="62" x2="321" y2="62" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.h} x={382} y={160} /><Sym s={l.d} x={300} y={54} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={228} y={44} /><Sym s={l.V} x={84} y={84} anchor="end" /></g>
+</svg>

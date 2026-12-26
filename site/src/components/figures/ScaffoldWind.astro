@@ -1,0 +1,19 @@
+---
+/** Scaffold with a safety net in the wind. Slots: la, h, H, w. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 270" role="img" aria-label="A scaffold with uprights and ledgers and a net, seen from the front.">
+  <Defs />
+  <rect x="150" y="30" width="180" height="200" fill="#eef2f3" stroke="#14232b" stroke-width="0.1" />
+  <path d="M150 230 V30" fill="none" stroke="#14232b" stroke-width="2.6" /><path d="M210 230 V30" fill="none" stroke="#14232b" stroke-width="2.6" /><path d="M270 230 V30" fill="none" stroke="#14232b" stroke-width="2.6" /><path d="M330 230 V30" fill="none" stroke="#14232b" stroke-width="2.6" /><path d="M140 60 H340" fill="none" stroke="#14232b" stroke-width="2" /><path d="M140 105 H340" fill="none" stroke="#14232b" stroke-width="2" /><path d="M140 150 H340" fill="none" stroke="#14232b" stroke-width="2" /><path d="M140 195 H340" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M150 195 L330 60" fill="none" stroke="#14232b" stroke-width="1.4" />
+  <path d="M60 230 H400" fill="none" stroke="#14232b" stroke-width="2" /><rect x="60" y="230" width="340" height="8" fill="url(#hatch)" />
+  {l.la && <><path d="M150 234 V262 M210 234 V262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="151" y1="256" x2="209" y2="256" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M344 105 H380 M344 150 H380" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="372" y1="106" x2="372" y2="149" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="210" y="105" width="60" height="45" fill="#f8ddd1" stroke="#14232b" stroke-width="1.2" />
+  <g class="sym halo"><Sym s={l.la} x={216} y={261} /><Sym s={l.h} x={378} y={133} /></g>
+  <g class="sym load halo"><Sym s={l.w} x={240} y={133} anchor="middle" /></g>
+</svg>

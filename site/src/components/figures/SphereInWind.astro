@@ -1,0 +1,24 @@
+---
+/** Sphere above the ground in the wind. Slots: b, zg, Fx, Fz, h0, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 270" role="img" aria-label="A sphere on posts in the wind.">
+  <Defs />
+  <path d="M30 240 H400" fill="none" stroke="#14232b" stroke-width="2" /><rect x="30" y="240" width="370" height="8" fill="url(#hatch)" />
+  <path d="M176 150 V240 M264 150 V240" fill="none" stroke="#14232b" stroke-width="4" />
+  <circle cx="220" cy="110" r="66" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <line x1="20" y1="70" x2="80" y2="70" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="20" y1="110" x2="80" y2="110" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="20" y1="150" x2="80" y2="150" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  {l.b && <><line x1="154.5" y1="110" x2="285.5" y2="110" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Fx && <><line x1="290" y1="110" x2="344" y2="110" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Fz && <><line x1="220" y1="42" x2="220" y2="8" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.zg && <><line x1="220" y1="177" x2="220" y2="239" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h0 && <><path d="M348 110 H392" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="384" y1="111" x2="384" y2="239" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={220} y={104} anchor="middle" /><Sym s={l.zg} x={228} y={214} /><Sym s={l.h0} x={378} y={190} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.Fx} x={316} y={98} anchor="middle" /><Sym s={l.Fz} x={228} y={22} /></g>
+  <g class="note"><text x="50" y="56" text-anchor="middle">wind</text></g>
+</svg>

@@ -1,0 +1,27 @@
+---
+/** Windward wall split into parts with their own pressure. Slots: h, b, z, hs, ze. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A tall wall seen from the front, with the steps of the wind pressure beside it. The pressure is constant in the lowest and the topmost part and has steps between them.">
+  <Defs />
+  <rect x="60" y="30" width="70" height="230" fill="#dfe5e7" stroke="#14232b" stroke-width="2.4" />
+  <path d="M30 260 H420" fill="none" stroke="#14232b" stroke-width="2" /><rect x="30" y="260" width="390" height="8" fill="url(#hatch)" />
+  <path d="M60 100 H130 M60 130 H130 M60 160 H130 M60 190 H130" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.b && <><line x1="61" y1="46" x2="129" y2="46" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M230 260 V30 H370 V100 H356 V130 H342 V160 H326 V190 H306 V260 Z" fill="#fbe3d8" stroke="#b93a0a" stroke-width="1.6" />
+  <line x1="370" y1="44" x2="232" y2="44" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" />
+  <line x1="370" y1="66" x2="232" y2="66" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" />
+  <line x1="370" y1="88" x2="232" y2="88" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" />
+  <line x1="356" y1="115" x2="232" y2="115" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" />
+  <line x1="342" y1="145" x2="232" y2="145" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" />
+  <line x1="326" y1="175" x2="232" y2="175" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" />
+  <line x1="306" y1="208" x2="232" y2="208" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" />
+  <line x1="306" y1="238" x2="232" y2="238" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" />
+  {l.h && <><path d="M56 30 H20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="28" y1="31" x2="28" y2="259" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hs && <><line x1="168" y1="101" x2="168" y2="129" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M134 100 H176 M134 130 H176" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.ze && <><line x1="396" y1="101" x2="396" y2="259" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M374 100 H404" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.b} x={95} y={64} anchor="middle" /><Sym s={l.h} x={34} y={150} /><Sym s={l.hs} x={174} y={122} /><Sym s={l.ze} x={402} y={186} /></g>
+</svg>

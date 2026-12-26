@@ -1,0 +1,31 @@
+---
+/** Floor plan with ties between the columns. Slots: s, L, Ti, Tp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 270" role="img" aria-label="A floor with columns seen from above. Ties run between the columns inside and along the edge.">
+  <Defs />
+  <rect x="90" y="50" width="250" height="170" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M173 50 V220" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="7 4" />
+  <path d="M257 50 V220" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="7 4" />
+  <path d="M90 135 H340" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="7 4" />
+  <path d="M96 56 H334 V214 H96 Z" fill="none" stroke="#b93a0a" stroke-width="3" />
+  <rect x="84" y="44" width="12" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <rect x="84" y="129" width="12" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <rect x="84" y="214" width="12" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <rect x="167" y="44" width="12" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <rect x="167" y="129" width="12" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <rect x="167" y="214" width="12" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <rect x="251" y="44" width="12" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <rect x="251" y="129" width="12" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <rect x="251" y="214" width="12" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <rect x="334" y="44" width="12" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <rect x="334" y="129" width="12" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <rect x="334" y="214" width="12" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  {l.s && <><path d="M173 42 V18 M257 42 V18" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="174" y1="26" x2="256" y2="26" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M82 50 H48 M82 135 H48" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="56" y1="51" x2="56" y2="134" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.s} x={215} y={20} anchor="middle" /><Sym s={l.L} x={50} y={98} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.Ti} x={215} y={126} anchor="middle" /><Sym s={l.Tp} x={356} y={182} /></g>
+</svg>

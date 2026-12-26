@@ -1,0 +1,21 @@
+---
+/** Truck that hits a column. Slots: v, m, Fx, hl, a, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A truck drives towards a column beside a road. The impact force acts a little above the ground.">
+  <Defs />
+  <path d="M20 220 H430" fill="none" stroke="#14232b" stroke-width="2" /><rect x="20" y="220" width="410" height="8" fill="url(#hatch)" />
+  <rect x="60" y="146" width="96" height="58" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><path d="M160 204 V164 H186 L202 186 V204 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><circle cx="84" cy="208" r="12" fill="#4d5b61" stroke="#14232b" stroke-width="1.8" /><circle cx="132" cy="208" r="12" fill="#4d5b61" stroke="#14232b" stroke-width="1.8" /><circle cx="180" cy="208" r="12" fill="#4d5b61" stroke="#14232b" stroke-width="1.8" />
+  <rect x="330" y="30" width="30" height="190" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <path d="M310 30 H380" fill="none" stroke="#14232b" stroke-width="5" />
+  {l.v && <><line x1="80" y1="122" x2="140" y2="122" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.m && <></>}
+  {l.Fx && <><line x1="268" y1="170" x2="326" y2="170" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.hl && <><path d="M364 170 H408" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="400" y1="171" x2="400" y2="219" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M204 224 V244 M330 224 V244" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="205" y1="238" x2="329" y2="238" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.v} x={148} y={128} /><Sym s={l.m} x={108} y={180} anchor="middle" /><Sym s={l.hl} x={406} y={200} /><Sym s={l.d} x={267} y={234} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.Fx} x={290} y={158} anchor="middle" /></g>
+</svg>

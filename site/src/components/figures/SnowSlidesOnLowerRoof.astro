@@ -1,0 +1,24 @@
+---
+/** Snow slides from a sloped roof onto a lower roof. Slots: W, th, bl, bs, psl, pb, x. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 310" role="img" aria-label="The upper roof slopes towards a lower roof. Its snow slides down and lies on the lower roof beside the wall.">
+  <Defs />
+  <path d="M40 260 V60 L200 104 V260" fill="#dfe5e7" stroke="#14232b" stroke-width="2.4" />
+  <path d="M200 260 V200 H400 V260" fill="#dfe5e7" stroke="#14232b" stroke-width="2.4" />
+  <path d="M24 260 H416" fill="none" stroke="#14232b" stroke-width="2" /><rect x="24" y="260" width="392" height="8" fill="url(#hatch)" />
+  <path d="M41 57 V46 L198 89 V100 Z" fill="#eaf3f7" stroke="#14232b" stroke-width="1.3" />
+  <line x1="120" y1="54" x2="176" y2="69.4" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <path d="M202 199 V153 L300 153 V199 Z" fill="#fbe3d8" stroke="#b93a0a" stroke-width="1.3" /><line x1="202" y1="153" x2="202" y2="199" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" /><line x1="226.5" y1="153" x2="226.5" y2="199" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" /><line x1="251" y1="153" x2="251" y2="199" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" /><line x1="275.5" y1="153" x2="275.5" y2="199" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" /><line x1="300" y1="153" x2="300" y2="199" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" />
+  <path d="M302 199 V184 H400 V199 Z" fill="#eaf3f7" stroke="#14232b" stroke-width="1.3" />
+  {l.pb && <><path d="M360 190 L372 160" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.th && <><path d="M40 60 H110" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M102 60 A62 62 0 0 1 99.8 76.5" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.W && <><path d="M40 272 V304 M200 272 V304" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="41" y1="296" x2="199" y2="296" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.bl && <><path d="M200 272 V304 M400 272 V304" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="201" y1="296" x2="399" y2="296" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.bs && <><path d="M202 148 V104 M300 148 V104" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="203" y1="112" x2="299" y2="112" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.th} x={112} y={72} /><Sym s={l.W} x={120} y={290} anchor="middle" /><Sym s={l.bl} x={300} y={290} anchor="middle" /><Sym s={l.bs} x={251} y={106} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.psl} x={252} y={146} anchor="middle" /><Sym s={l.pb} x={374} y={156} /></g>
+</svg>

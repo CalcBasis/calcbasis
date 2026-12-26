@@ -1,0 +1,22 @@
+---
+/** Blast wave that meets a building. Slots: W, R, H, D, Pr, PR, Pb. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 455 260" role="img" aria-label="An explosion on the ground sends a pressure wave towards a building.">
+  <Defs />
+  <path d="M20 220 H440" fill="none" stroke="#14232b" stroke-width="2" /><rect x="20" y="220" width="420" height="8" fill="url(#hatch)" />
+  <path d="M36 220 A26 26 0 0 1 88 220 Z" fill="#f3c9b6" stroke="#b93a0a" stroke-width="1.5" />
+  <path d="M104 220 A42 42 0 0 0 91 189 M128 220 A66 66 0 0 0 108 173 M152 220 A90 90 0 0 0 126 156" fill="none" stroke="#b93a0a" stroke-width="1.6" />
+  <rect x="250" y="110" width="130" height="110" fill="#dfe5e7" stroke="#14232b" stroke-width="2.4" />
+  <line x1="204" y1="126" x2="246" y2="126" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="204" y1="152.7" x2="246" y2="152.7" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="204" y1="179.3" x2="246" y2="179.3" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="204" y1="206" x2="246" y2="206" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="426" y1="136" x2="384" y2="136" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="426" y1="166" x2="384" y2="166" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="426" y1="196" x2="384" y2="196" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="268" y1="74" x2="268" y2="106" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="299.3" y1="74" x2="299.3" y2="106" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="330.7" y1="74" x2="330.7" y2="106" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="362" y1="74" x2="362" y2="106" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  {l.R && <><path d="M62 226 V252 M250 226 V252" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="63" y1="244" x2="249" y2="244" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.H && <><line x1="264" y1="111" x2="264" y2="219" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M380 226 V252" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="251" y1="244" x2="379" y2="244" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.W} x={62} y={186} anchor="middle" /><Sym s={l.R} x={156} y={238} anchor="middle" /><Sym s={l.H} x={272} y={170} /><Sym s={l.D} x={315} y={238} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.Pr} x={198} y={148} anchor="end" /><Sym s={l.PR} x={315} y={66} anchor="middle" /><Sym s={l.Pb} x={420} y={124} anchor="middle" /></g>
+</svg>

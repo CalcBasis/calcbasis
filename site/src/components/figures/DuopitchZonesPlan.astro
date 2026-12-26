@@ -1,0 +1,25 @@
+---
+/** Plan of a duopitch roof with its wind zones. Slots: b, d, F, G, H, I, J, e10, e4, a. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 360" role="img" aria-label="A duopitch roof seen from above with the ridge in the middle, and its end view above. The wind comes from the left.">
+  <Defs />
+  <path d="M110 80 L230 40 L350 80 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M166 80 A56 56 0 0 0 163.1 62.3" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <rect x="110" y="120" width="240" height="180" fill="#fbeee8" stroke="#14232b" stroke-width="2.4" />
+  <path d="M110 120 H140 V165 H110 Z M110 255 H140 V300 H110 Z" fill="#f3c9b6" stroke="#14232b" stroke-width="1.3" />
+  <path d="M110 165 H140 V255 H110 Z" fill="#f8ddd1" stroke="#14232b" stroke-width="1.3" />
+  <path d="M230 120 H260 V300 H230 Z" fill="#f8ddd1" stroke="#14232b" stroke-width="1.3" />
+  <path d="M230 120 V300" fill="none" stroke="#14232b" stroke-width="2.6" />
+  <line x1="24" y1="210" x2="74" y2="210" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.e10 && <><path d="M110 306 V328 M140 306 V328" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="111" y1="320" x2="139" y2="320" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.e4 && <><path d="M106 120 H78 M106 165 H78" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="86" y1="121" x2="86" y2="164" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M354 120 H402 M354 300 H402" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="394" y1="121" x2="394" y2="299" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M110 306 V354 M350 306 V354" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="111" y1="348" x2="349" y2="348" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={172} y={76} /><Sym s={l.e10} x={125} y={340} anchor="middle" /><Sym s={l.e4} x={80} y={148} anchor="end" /><Sym s={l.b} x={400} y={216} /><Sym s={l.d} x={260} y={342} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F1} x={125} y={148} anchor="middle" /><Sym s={l.F2} x={125} y={283} anchor="middle" /><Sym s={l.G} x={125} y={216} anchor="middle" /><Sym s={l.H} x={186} y={216} anchor="middle" /><Sym s={l.J} x={245} y={216} anchor="middle" /><Sym s={l.I} x={306} y={216} anchor="middle" /></g>
+  <g class="note"><text x="47" y="198" text-anchor="middle">wind</text></g>
+</svg>
