@@ -1,0 +1,169 @@
+calculation: mechanical/X-6008
+cases:
+- id: X-6008-V1
+  title: Compression from 170 kPa
+  kind: published
+  source: 'Rezazadeh and others (2016), Tables 3 and 4: 13.0 kJ/mol for the stripper at 170 kPa. The tables do not print
+    the temperature of the reboiler, so only the compression is compared.'
+  inputs:
+    reboiler_heat: 136.1 kJ/mol
+    reboiler_temperature: 115 degC
+    stripper_pressure: 1.7 bar
+    pump_work: 0.9 kJ/mol
+  expect:
+    no_warnings: true
+    results:
+      compression_work:
+        value: 13.0
+        unit: kJ/mol
+        rel_tol: 0.001
+- id: X-6008-V2
+  title: Capture at a gas fired plant
+  kind: cross_check
+  source: Carnot factor from absolute temperatures, compression and pumps in SI units.
+  inputs:
+    reboiler_heat: 150 kJ/mol
+    reboiler_temperature: 120 degC
+    stripper_pressure: 1.8 bar
+    solvent_volume: 2.5 L/mol
+    pump_head: 4 bar
+    captured: 120 t/h
+    gross_power: 450 MW
+  expect:
+    no_warnings: true
+    results:
+      equivalent_work:
+        value: 42.9586319
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      heat_work:
+        value: 28.8207962
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      compression_work:
+        value: 12.8045024
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      pumping_work:
+        value: 1.33333333
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      specific_work:
+        value: 271.144942
+        unit: kW*h/t
+        rel_tol: 1.0e-06
+      specific_heat:
+        value: 3.40835501
+        unit: GJ/t
+        rel_tol: 1.0e-06
+      heat_share:
+        value: 67.0896509
+        unit: '%'
+        rel_tol: 1.0e-06
+      lost_power:
+        value: 32.537393
+        unit: MW
+        rel_tol: 1.0e-06
+      penalty:
+        value: 7.23053178
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-6008-V3
+  title: Other steam and sink
+  kind: cross_check
+  source: Carnot factor from absolute temperatures, compression and pumps in SI units.
+  inputs:
+    reboiler_heat: 130 kJ/mol
+    reboiler_temperature: 118 degC
+    stripper_pressure: 3 bar
+    pump_work: 0.6 kJ/mol
+    steam_approach: 10 delta_degC
+    sink_temperature: 30 degC
+    turbine_efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      equivalent_work:
+        value: 38.6217189
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      heat_work:
+        value: 26.9948897
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      compression_work:
+        value: 11.0268292
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      pumping_work:
+        value: 0.6
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      specific_work:
+        value: 243.771351
+        unit: kW*h/t
+        rel_tol: 1.0e-06
+      specific_heat:
+        value: 2.95390768
+        unit: GJ/t
+        rel_tol: 1.0e-06
+      heat_share:
+        value: 69.8956195
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-6008-B1
+  title: Pumps left out
+  kind: boundary
+  source: Carnot factor from absolute temperatures, compression and pumps in SI units.
+  inputs:
+    reboiler_heat: 160 kJ/mol
+    reboiler_temperature: 115 degC
+    stripper_pressure: 1.7 bar
+  expect:
+    warnings:
+    - no_pumps
+    results:
+      equivalent_work:
+        value: 42.3052069
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      heat_work:
+        value: 29.3017932
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      compression_work:
+        value: 13.0034137
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      specific_work:
+        value: 267.020674
+        unit: kW*h/t
+        rel_tol: 1.0e-06
+      specific_heat:
+        value: 3.63557868
+        unit: GJ/t
+        rel_tol: 1.0e-06
+      heat_share:
+        value: 69.2628529
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-6008-R1
+  title: Stripper under vacuum
+  kind: reject
+  source: The equation holds above 1 bar.
+  inputs:
+    reboiler_heat: 150 kJ/mol
+    reboiler_temperature: 90 degC
+    stripper_pressure: 0.6 bar
+    pump_work: 0.5 kJ/mol
+  expect_error: out_of_scope
+- id: X-6008-R2
+  title: Pump data incomplete
+  kind: reject
+  source: The pressure rise is missing.
+  inputs:
+    reboiler_heat: 150 kJ/mol
+    reboiler_temperature: 120 degC
+    stripper_pressure: 1.8 bar
+    solvent_volume: 2.5 L/mol
+  expect_error: invalid_value

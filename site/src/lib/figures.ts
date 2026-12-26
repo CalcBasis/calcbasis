@@ -104,6 +104,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'reactive-column' | 'wiped-film' | 'gamma-scan'
   | 'tray-losses' | 'seal-pan' | 'thermosiphon-reboiler'
   | 'hollow-fiber'
   | 'froth-tray' | 'surface-shapes' | 'controlled-column'
@@ -16380,6 +16381,41 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'thermosiphon-reboiler', title: 'Circulation without a pump',
     labels: { mv: 'm_v', Hl: 'H_l', Lt: 'L_t', Hr: 'H_r', mc: 'm_c', ro: 'ρ_o' },
     caption: 'The column of liquid is heavier than the mixture in the tubes. The difference drives the circulation.',
+  },
+  'mechanical/X-2401': {
+    figure: 'reactive-column', title: 'Reaction on the trays in the middle',
+    labels: { F: 'F', N: 'N_r', V: 'V_t', k: 'k_f' },
+    caption: 'The reaction only has the time that the liquid spends on these trays.',
+  },
+  'mechanical/X-2403': {
+    figure: 'residue-triangle', title: 'Boiling away without a reaction',
+    labels: { x: 'x_1', b: 'e_3' },
+    caption: 'Without a reaction every curve runs to the heaviest component. A reaction bends the curves and can end them at a mixture.',
+  },
+  'mechanical/X-2409': {
+    figure: 'wiped-film', title: 'Film on the heated wall',
+    labels: { F: 'm_F', w1: 'w_1', D: 'm_D', wD: 'w_D', R: 'm_R', wR: 'w_R', A: 'A_f', t: 't_f', j: 'j_0' },
+    caption: 'The film loses the lighter substance on its way down, so the lower part of the wall gives less and less.',
+  },
+  'mechanical/X-5207': {
+    figure: 'two-films', title: 'Reaction of the gas in the film',
+    labels: { cB: 'c_A', re: 'k_ov' },
+    caption: 'The faster the amine reacts, the less far the gas gets into the film and the more is absorbed.',
+  },
+  'mechanical/X-6008': {
+    figure: 'absorber-stripper', title: 'Where the energy goes in',
+    labels: { Q: 'q_r', tR: 't_r' },
+    caption: 'The reboiler takes steam that would have driven the turbine. Compressor and pumps take electricity.',
+  },
+  'mechanical/X-6102': {
+    figure: 'scrubber-loop', title: 'What the money is for',
+    labels: { G: 'Q_g', A: 'm_a', W: 'Q_b', L: 'Q_l' },
+    caption: 'Over the years alkali and labour often cost more than the tower.',
+  },
+  'mechanical/X-7304': {
+    figure: 'gamma-scan', title: 'Scan along the column',
+    labels: { A: 'A_m', Nm: 'N_m', Nv: 'N_v', L: 'L_i', d: 'd', s: 's_w', hF: 'h_F', rho: 'ρ_m' },
+    caption: 'Source and detector move down together. The liquid on a tray holds back rays, the vapour lets them pass.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',

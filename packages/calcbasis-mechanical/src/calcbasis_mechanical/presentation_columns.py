@@ -33,9 +33,10 @@ COLUMN_GROUPS = {
             "feed with many components, the least reflux with components between the keys, stages from "
             "the Gilliland chart, solvent swap, pressure swing, two columns with a decanter, extractive "
             "distillation with its solvent and the choice of it, residue curves of three components, "
-            "reactive distillation in chemical equilibrium, distillation with steam or inert gas, in "
-            "vacuum and in molecular stills, and batch stills and columns with their heat, time and "
-            "yearly output, also at total reflux in cycles and with liquid held in the column."
+            "reactive distillation in chemical equilibrium or at a finite rate with the liquid it needs, "
+            "distillation with steam or inert gas, in vacuum and in molecular stills with their yield, "
+            "and batch stills and columns with their heat, time and yearly output, also at total reflux "
+            "in cycles and with liquid held in the column."
         ),
     },
     "absorption-stripping": {
@@ -51,7 +52,8 @@ COLUMN_GROUPS = {
             "transfer, the forms of a mass transfer coefficient, coefficients at plates, cylinders and "
             "wetted tubes, the height of a transfer unit from a column test, bubble columns, spray towers "
             "and hollow fibre membranes, and absorption with a chemical reaction of any order in the "
-            "liquid, also as the height of a bed for carbon dioxide in caustic soda."
+            "liquid, also as the height of a bed for carbon dioxide in caustic soda, with the rate "
+            "constants of carbon dioxide in amines."
         ),
     },
     "gas-treating": {
@@ -61,11 +63,11 @@ COLUMN_GROUPS = {
             "Circulation, strength, loading and losses of amine solutions for carbon dioxide and hydrogen "
             "sulfide, hot potassium carbonate, the exchanger between lean and rich solution, physical "
             "solvents with flash stages, the water in natural gas and its removal with triethylene "
-            "glycol, the heat to regenerate amine and glycol, alkali and waste water of acid gas "
-            "scrubbers, scrubbers with ammonia, soda or limestone with their salts, oxidation air, tower "
-            "and slurry tank, hot gas in a wet scrubber, absorption of organic vapours, air stripping of "
-            "volatile substances and ammonia from water with its off-gas, steam stripping, and oxygen out "
-            "of water by vacuum or nitrogen."
+            "glycol, the heat to regenerate amine and glycol, the electricity that carbon capture costs, "
+            "alkali, waste water and cost of acid gas scrubbers, scrubbers with ammonia, soda or "
+            "limestone with their salts, oxidation air, tower and slurry tank, hot gas in a wet scrubber, "
+            "absorption of organic vapours, air stripping of volatile substances and ammonia from water "
+            "with its off-gas, steam stripping, and oxygen out of water by vacuum or nitrogen."
         ),
     },
     "column-energy": {
@@ -81,7 +83,8 @@ COLUMN_GROUPS = {
             "the trays, gains and the relative gain array for the control of both products, the "
             "evaluation of a test at total reflux, measured data fitted to the balances, products after a "
             "change of operation, heat spent on too much purity, the tray for temperature control, tray "
-            "temperatures corrected for pressure, and fouling or flooding seen from the pressure loss."
+            "temperatures corrected for pressure, fouling or flooding seen from the pressure loss, and "
+            "gamma scans."
         ),
     },
 }
@@ -3689,5 +3692,125 @@ COLUMNS = {
             "heat into it. A column fits above or below the pinch, never across it; the search over a shift "
             "tells how far its pressure has to move. It is part of the hosted service."
         ),
+    },
+    "mechanical/X-2401": {
+        "group": "distillation-methods",
+        "slug": "x-2401-reactive-tray-holdup",
+        "featured_case": "X-2401-V1",
+        "guidance": (
+            "Use this first when a reaction shall run in a column. The equilibrium limit is mechanical/X-2402."
+        ),
+        "formulas_latex": [
+            r"H_l = N_r V_t c_l",
+            r"\mathrm{Da} = \frac{k_f H_l}{F}, \quad t_c = \frac{H_l}{F}",
+            r"\varphi = \frac{x_C x_D}{x_A x_B K_x}",
+            r"r_x = x_A x_B (1 - \varphi)",
+            r"n_r = k_f H_l r_x, \quad s_r = 100 \frac{n_r}{F}",
+            r"V_n = \frac{n_R}{k_f N_r c_l r_x}",
+            r"h_L = \frac{V_t}{A_a}, \quad h_n = \frac{V_n}{A_a}",
+        ],
+    },
+    "mechanical/X-2403": {
+        "group": "distillation-methods",
+        "slug": "x-2403-kinetic-residue-curve",
+        "featured_case": "X-2403-V1",
+        "guidance": (
+            "Use this to see which products a reactive column with a slow reaction can reach. Take a "
+            "point near each product you want."
+        ),
+        "formulas_latex": [
+            r"\frac{dx_i}{d\tau} = x_i - y_i + \mathrm{Da}\, r \left( \nu_i - \nu_T x_i \right), \quad \nu_T = \sum_i \nu_i",
+            r"y_i = \frac{\alpha_i x_i}{\sum_j \alpha_j x_j}",
+            r"r = \prod_{\nu_i < 0} x_i^{|\nu_i|} - \frac{1}{K_x} \prod_{\nu_i > 0} x_i^{\nu_i}",
+            r"\frac{d \ln H}{d\tau} = \mathrm{Da}\, r\, \nu_T - 1, \quad r_H = 100 \frac{H}{H_0}",
+            r"\xi = \int_0^{\tau} \mathrm{Da}\, r \frac{H}{H_0} \, d\tau",
+            r"e: \ \tau \to \infty, \quad \frac{dx_i}{d\tau} = 0",
+        ],
+    },
+    "mechanical/X-2409": {
+        "group": "distillation-methods",
+        "slug": "x-2409-short-path-yield",
+        "featured_case": "X-2409-V1",
+        "guidance": ("Use this to size a short path still. The largest rate at one point is mechanical/X-2407."),
+        "formulas_latex": [
+            r"K_i = \frac{E p_i}{\sqrt{2 \pi R T M_i}}",
+            r"\frac{dn_i}{dA} = -K_i \frac{n_i}{\sum n}",
+            r"n_i = n_{\mathrm{i0}} \, e^{-K_i s}, \quad dA = \sum n \, ds",
+            r"A_f = \sum_i \frac{n_{\mathrm{i0}} \left( 1 - e^{-K_i s} \right)}{K_i} + n_3 s",
+            r"Y_i = 100 \left( 1 - e^{-K_i s} \right), \quad \beta = \frac{K_1}{K_2}",
+            r"m_D = m_F \frac{w_1 Y_1 + w_2 Y_2}{100}, \quad m_R = m_F - m_D",
+            r"\begin{gathered} w_D = \frac{m_F w_1 Y_1}{100 \, m_D} \\ w_R = \frac{m_F w_1 (100 - Y_1)}{100 \, m_R} \end{gathered}",
+        ],
+    },
+    "mechanical/X-5207": {
+        "group": "absorption-stripping",
+        "slug": "x-5207-amine-rate-constants",
+        "featured_case": "X-5207-V1",
+        "guidance": ("Put the overall constant into the Hatta number of mechanical/X-5201 or X-5203."),
+        "formulas_latex": [
+            r"k_{\mathrm{ov}} = k_a + k_h, \quad t_h = \frac{1000 \ln 2}{k_{\mathrm{ov}}}",
+            r"k_h = k_{\mathrm{OH}} c_{\mathrm{OH}}, \quad \log_{10} k_{\mathrm{OH}} = 13.635 - \frac{2895}{T}",
+            r"\text{mea: } \log_{10} \frac{k_a}{c_A} = 10.99 - \frac{2152}{T}",
+            r"\text{dea\_hikita: } \log_{10} \frac{k_a}{c_A^2} = 12.41 - \frac{2775}{T}",
+            r"\text{dea, dipa: } k_a = \frac{c_A}{\frac{1}{k_2} + \frac{1}{k_W c_W + k_B c_{\mathrm{OH}} + k_A c_A}}",
+            r"\begin{array}{lrrrr} & k_2 & k_W & k_B & k_A \\ \text{dea} & 5800 & 5.34 & 70500 & 228 \\ \text{dipa} & 5300 & 0.813 & 41700 & 144.6 \end{array}",
+            r"\text{tea: } k_a = 2.9 \, c_A, \quad \text{mdea: } k_a = 4.8 \, c_A",
+            r"k_{2a} = \frac{k_a}{c_A}",
+        ],
+    },
+    "mechanical/X-6008": {
+        "group": "gas-treating",
+        "slug": "x-6008-capture-equivalent-work",
+        "featured_case": "X-6008-V1",
+        "guidance": (
+            "Take the reboiler duty from mechanical/X-6003 or from a test. Compare processes by the "
+            "equivalent work, not by the heat alone."
+        ),
+        "formulas_latex": [
+            r"w_e = w_H + w_C + w_p",
+            r"w_H = \eta_t \frac{t_r + \Delta T - t_k}{t_r + \Delta T + 273.15} \, q_r",
+            r"w_C = 14.85 - 3.48 \ln P_s, \quad 1 < P_s < 20 \text{ bar}",
+            r"w_p = w_P \quad \text{or} \quad w_p = \frac{v_s \Delta p_P}{10 \, \eta_P}",
+            r"e_C = \frac{1000 \, w_e}{3.6 \, M}, \quad q_t = \frac{q_r}{M}",
+            r"P_v = \frac{e_C m_C}{1000}, \quad \delta_P = 100 \frac{P_v}{P_g}",
+        ],
+    },
+    "mechanical/X-6102": {
+        "group": "gas-treating",
+        "slug": "x-6102-packed-scrubber-cost",
+        "featured_case": "X-6102-V1",
+        "guidance": (
+            "Size the tower with mechanical/X-4106 and take the alkali from mechanical/X-6101. Prices "
+            "must all be of the same year."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} H_T = 1.40 H_p + 1.02 D + 2.81 \\ S_T = \pi D \left( H_T + \frac{D}{2} \right) \text{ in ft} \end{gathered}",
+            r"C_T = 115 \, S_T f_M i_p, \quad S_T \text{ in } \mathrm{ft^2}",
+            r"\begin{gathered} C_E = C_T + C_K + C_X \\ C_P = 1.18 \, C_E, \quad C_I = 2.20 \, C_P \end{gathered}",
+            r"P_e = \frac{1}{1000 \, \eta} \left( \frac{Q_g \Delta p_g}{3600} + \frac{Q_l \Delta p_l}{3.6} \right)",
+            r"C_L = \frac{t_a}{16} (1.15 w_O + 2 w_M)",
+            r"\begin{gathered} C_S = P_e t_a c_e, \quad C_A = m_a t_a c_a \\ C_W = Q_b t_a (c_w + c_b) \end{gathered}",
+            r"C_D = C_L + C_S + C_A + C_W",
+            r"f_R = \frac{i (1 + i)^n}{(1 + i)^n - 1}",
+            r"C_N = 0.60 \, C_L + (0.04 + f_R) C_I, \quad C_Y = C_D + C_N",
+        ],
+    },
+    "mechanical/X-7304": {
+        "group": "column-energy",
+        "slug": "x-7304-gamma-scan",
+        "featured_case": "X-7304-V1",
+        "guidance": (
+            "Use this to read a scan of a tray column or a packed bed. The pressure loss gives a second "
+            "opinion: mechanical/X-7303."
+        ),
+        "formulas_latex": [
+            r"r_N = \frac{N_m - N_b}{N_v - N_b}",
+            r"\rho_m = \rho_v + \frac{\ln (1 / r_N)}{\mu_m L_i}",
+            r"\varphi_l = 100 \frac{\rho_m - \rho_v}{\rho_l - \rho_v}, \quad h_L = \frac{h_F \varphi_l}{100}",
+            r"r_f = e^{-\mu_m (\rho_l - \rho_v) L_i}",
+            r"\sigma_{\rho} = \frac{1}{\mu_m L_i} \sqrt{\frac{N_m}{t_z (N_m - N_b)^2} + \frac{N_v}{t_z (N_v - N_b)^2}}",
+            r"f_w = e^{-2 \mu_w \rho_w s_w}",
+            r"A_v = \frac{H_d d^2}{1000 \, \Gamma f_w} \, e^{\mu_m \rho_v L_i}, \quad A_m = \frac{A_v}{r_N}",
+        ],
     },
 }

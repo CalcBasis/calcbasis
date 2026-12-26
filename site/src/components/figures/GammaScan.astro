@@ -1,0 +1,16 @@
+---
+/** A source and a detector on both sides of a column. Slots: A, Nm, Nv, L, d, s, hF, rho. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 340" role="img" aria-label="Rays from a source cross the column to a detector; both move down together, and the count rate falls where there is liquid.">
+  <Defs />
+
+  <path d="M120 16 V320 M260 16 V320" stroke="#14232b" stroke-width="5" /><g stroke="#14232b" stroke-width="3"><line x1="122" y1="130" x2="258" y2="130"  /><line x1="122" y1="250" x2="258" y2="250"  /></g><rect x="123" y="86" width="134" height="42" fill="#cfe3ee" /><rect x="123" y="206" width="134" height="42" fill="#cfe3ee" />
+  <path d="M90 108 H286" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#af)" fill="none" /><circle cx="82.0" cy="108.0" r="8" fill="#b93a0a" /><rect x="290" y="96" width="22" height="24" fill="#fff" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="82" y1="36" x2="82" y2="94"  /><line x1="82" y1="32" x2="300" y2="32"  /><line x1="301" y1="36" x2="301" y2="90"  /><line x1="108" y1="290" x2="118" y2="280"  /><line x1="124" y1="60" x2="256" y2="60" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="96" y1="206" x2="96" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="90" y1="206" x2="116" y2="206"  /><line x1="90" y1="250" x2="116" y2="250"  /></g>
+  <path d="M340 20 V300 H446" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M428 30 V80 Q426 86 368 90 V122 Q424 128 428 136 V200 Q426 206 368 210 V242 Q424 248 428 256 V296" stroke="#b93a0a" stroke-width="2.5" fill="none" />
+  <g class="sym"><Sym s={l.A} x={70} y={132} anchor="end" /><Sym s={l.d} x={190} y={26} anchor="middle" /><Sym s={l.L} x={190} y={54} anchor="middle" /><Sym s={l.hF} x={88} y={232} anchor="end" /><Sym s={l.rho} x={190} y={232} anchor="middle" /><Sym s={l.Nm} x={376} y={156} /><Sym s={l.Nv} x={434} y={170} /><Sym s={l.s} x={106} y={300} anchor="end" /></g><g class="note"><text x="30" y="90">source</text><text x="284" y="142">detector</text><text x="372" y="318">count rate</text></g>
+</svg>
