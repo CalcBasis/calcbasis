@@ -1,0 +1,13 @@
+---
+/** Section of a particle: unreacted core, layer of product and gas film. Slots: rc, R, De, kg, ks. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="The reaction front moves inwards while a layer of product grows.">
+  <Defs />
+
+  <circle cx="230" cy="124" r="112" fill="#eef5f8" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" /><circle cx="230" cy="124" r="92" fill="#ecd9b8" stroke="#14232b" stroke-width="2" /><circle cx="230" cy="124" r="44" fill="#b98a5a" stroke="#14232b" stroke-width="2" /><g stroke="#2f6f8f" stroke-width="2" fill="none"><path d="M20 124 H112" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M144 124 H182" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="230" y1="124" x2="295" y2="59" marker-end="url(#ah)" /><line x1="230" y1="124" x2="261" y2="155" marker-end="url(#ah)" /></g><circle cx="230.0" cy="124.0" r="3" fill="#14232b" />
+  <g class="sym"><Sym s={l.kg} x={66} y={114} anchor="middle" /><Sym s={l.De} x={163} y={112} anchor="middle" /><Sym s={l.R} x={272} y={64} anchor="middle" /><Sym s={l.rc} x={240} y={156} anchor="end" /><Sym s={l.ks} x={230} y={106} anchor="middle" /></g><g class="note"><text x="28" y="144" text-anchor="start">gas</text><text x="350" y="128" text-anchor="start">product</text></g>
+</svg>

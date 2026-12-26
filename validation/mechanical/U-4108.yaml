@@ -1,0 +1,115 @@
+calculation: mechanical/U-4108
+cases:
+- id: U-4108-V1
+  title: First order, 80 % mixed, 10 % bypass
+  kind: hand_calculation
+  source: τ_m = 0.8·40/0.9; X_r = 0.9·X_m.
+  inputs:
+    space_time: 40 min
+    active_share: 0.8
+    bypass_share: 0.1
+    rate_constant: 0.05 1/min
+  expect:
+    no_warnings: true
+    results:
+      conversion_mixed:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_real:
+        value: 0.576
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_ideal:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_lost:
+        value: 0.320754717
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-4108-V2
+  title: Shares from a tracer step, second order
+  kind: cross_check
+  source: Tracer points made with α = 0.7 and β = 0.2 and fitted with scipy; conversion by root finding.
+  inputs:
+    space_time: 10 min
+    slope: 0.11428571428571425 1/min
+    intercept: 0.2231435513142097
+    rate_constant_second: 0.28 L/(mol*min)
+    concentration: 2 mol/L
+  expect:
+    no_warnings: true
+    results:
+      active_result:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      bypass_result:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_mixed:
+        value: 0.638905889
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_real:
+        value: 0.511124711
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_ideal:
+        value: 0.657379049
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-4108-B1
+  title: Ideal tank
+  kind: boundary
+  source: 'No bypass, no dead zone: nothing is lost.'
+  inputs:
+    space_time: 40 min
+    active_share: 1
+    bypass_share: 0
+    rate_constant: 0.05 1/min
+  expect:
+    results:
+      conversion_real:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_lost:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-4108-B2
+  title: Test gives 3 % too much volume
+  kind: boundary
+  source: The share is cut at 1.
+  inputs:
+    space_time: 10 min
+    slope: 0.0970873786407767 1/min
+    intercept: 0
+  expect:
+    warnings:
+    - active_above_one
+    results:
+      active_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-4108-R1
+  title: Far more volume than there is
+  kind: reject
+  source: Slope and space time do not fit.
+  inputs:
+    space_time: 10 min
+    slope: 0.05 1/min
+    intercept: 0
+  expect_error: out_of_scope
+- id: U-4108-R2
+  title: Slope alone
+  kind: reject
+  source: Both values of the line are needed.
+  inputs:
+    space_time: 10 min
+    slope: 0.05 1/min
+  expect_error: missing_input

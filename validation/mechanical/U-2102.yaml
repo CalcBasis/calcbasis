@@ -1,0 +1,200 @@
+calculation: mechanical/U-2102
+cases:
+- id: U-2102-V1
+  title: Second order
+  kind: hand_calculation
+  source: '1/C = 20 + 0.5·t: k = 0.5 L/(mol·min). The other orders with numpy.'
+  inputs:
+    measurements:
+    - time: 0 min
+      concentration: 0.05 mol/L
+    - time: 10 min
+      concentration: 0.04 mol/L
+    - time: 20 min
+      concentration: 0.0333333333333 mol/L
+    - time: 40 min
+      concentration: 0.025 mol/L
+    - time: 60 min
+      concentration: 0.02 mol/L
+    - time: 90 min
+      concentration: 0.0153846153846 mol/L
+    - time: 120 min
+      concentration: 0.0125 mol/L
+    - time: 200 min
+      concentration: 0.00833333333333 mol/L
+  expect:
+    no_warnings: true
+    results:
+      order_result:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_constant:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      correlation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_fitted:
+        value: 0.05
+        unit: mol/L
+        rel_tol: 1.0e-06
+      fit_0:
+        value: 0.769443624
+        unit: '1'
+        rel_tol: 1.0e-06
+      fit_1:
+        value: 0.933880133
+        unit: '1'
+        rel_tol: 1.0e-06
+      fit_3:
+        value: 0.952311778
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2102-V2
+  title: Readings with rounding, first order given
+  kind: cross_check
+  source: Line of best fit with numpy.
+  inputs:
+    measurements:
+    - time: 0 min
+      concentration: 2 mol/L
+    - time: 2 min
+      concentration: 1.72 mol/L
+    - time: 5 min
+      concentration: 1.38 mol/L
+    - time: 9 min
+      concentration: 1.04 mol/L
+    - time: 14 min
+      concentration: 0.74 mol/L
+    - time: 20 min
+      concentration: 0.49 mol/L
+    - time: 28 min
+      concentration: 0.29 mol/L
+    order: 1
+  expect:
+    no_warnings: true
+    results:
+      rate_constant:
+        value: 0.068921101
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_fitted:
+        value: 1.96271253
+        unit: mol/L
+        rel_tol: 1.0e-06
+      correlation:
+        value: 0.999602678
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2102-V3
+  title: Half-lives at three concentrations
+  kind: hand_calculation
+  source: 'Doubling C_0 halves the time: order 2, k = 1/(t_h·C_0) = 0.1.'
+  inputs:
+    half_lives:
+    - start: 1 mol/L
+      half_life: 10.0 min
+    - start: 2 mol/L
+      half_life: 5.0 min
+    - start: 4 mol/L
+      half_life: 2.5 min
+  expect:
+    no_warnings: true
+    results:
+      order_result:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_constant:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      correlation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2102-V4
+  title: Half-lives of order 1.5
+  kind: hand_calculation
+  source: 't_h = 8/√C_0: k = (√2 − 1)/(0.5·8).'
+  inputs:
+    half_lives:
+    - start: 1 mol/L
+      half_life: 8 min
+    - start: 4 mol/L
+      half_life: 4 min
+  expect:
+    no_warnings: true
+    results:
+      order_result:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_constant:
+        value: 0.103553391
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2102-P1
+  title: Test stopped too early
+  kind: hand_calculation
+  source: Exact first order data to 20 % conversion only.
+  inputs:
+    measurements:
+    - time: 0 min
+      concentration: 1 mol/L
+    - time: 1 min
+      concentration: 0.904837418036 mol/L
+    - time: 2 min
+      concentration: 0.818730753078 mol/L
+    order: 1
+  expect:
+    warnings:
+    - low_conversion
+    results:
+      rate_constant:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2102-B1
+  title: Half-life the same everywhere
+  kind: boundary
+  source: 'First order: k = ln 2/t_h.'
+  inputs:
+    half_lives:
+    - start: 1 mol/L
+      half_life: 5 min
+    - start: 3 mol/L
+      half_life: 5 min
+  expect:
+    results:
+      order_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_constant:
+        value: 0.138629436
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2102-R1
+  title: Neither readings nor half-lives
+  kind: reject
+  source: Nothing to fit.
+  inputs:
+    order: 1
+  expect_error: missing_input
+- id: U-2102-R2
+  title: Concentration rises
+  kind: reject
+  source: That is a product.
+  inputs:
+    measurements:
+    - time: 0 min
+      concentration: 0.1 mol/L
+    - time: 1 min
+      concentration: 0.2 mol/L
+    - time: 2 min
+      concentration: 0.3 mol/L
+  expect_error: out_of_scope

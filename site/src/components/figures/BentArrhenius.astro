@@ -1,0 +1,13 @@
+---
+/** Logarithm of the measured rate over the reciprocal temperature: steep at low, half as steep at high temperature. Slots: E, Ea. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 262" role="img" aria-label="When the pores begin to rule, the line gets half as steep.">
+  <Defs />
+
+  <path d="M80 24 V210 H440" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M100 62 L220 104 C250 114 262 122 282 138 L390 212" stroke="#b93a0a" stroke-width="2.5" fill="none" transform="translate(0,-14)" /><path d="M138 25 L282 124" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" fill="none" />
+  <g class="sym"><Sym s={l.Ea} x={124} y={86} anchor="middle" /><Sym s={l.E} x={352} y={158} /></g><g class="note"><text x="70" y="16" text-anchor="start">ln rate</text><text x="440" y="230" text-anchor="end">1/temperature</text><text x="110" y="230" text-anchor="middle">hot</text><text x="96" y="126" text-anchor="start">pores rule</text></g>
+</svg>

@@ -1,0 +1,141 @@
+calculation: mechanical/U-8003
+cases:
+- id: U-8003-V1
+  title: Equal amounts dosed in 4 h
+  kind: cross_check
+  source: Mole balance solved with scipy (LSODA); the worst moment is the end of the dosing.
+  inputs:
+    concentration: 2 mol/L
+    initial_volume: 3 m**3
+    feed_concentration: 8 mol/L
+    rate_constant_second: 0.05 L/(mol*min)
+    reaction_enthalpy: -200 kJ/mol
+    density: 950 kg/m**3
+    specific_heat: 2.2 kJ/(kg*K)
+    process_temperature: 60 degC
+    dosing_time: 4 h
+  expect:
+    no_warnings: true
+    results:
+      highest_temperature:
+        value: 87.5408457
+        unit: degC
+        rel_tol: 1.0e-05
+      worst_time:
+        value: 3.99999989
+        unit: h
+        rel_tol: 0.001
+      accumulation:
+        value: 0.179876148
+        unit: '1'
+        rel_tol: 0.0001
+      heat_flow:
+        value: 77.7407537
+        unit: kW
+        rel_tol: 0.0001
+      conversion_end:
+        value: 0.820123842
+        unit: '1'
+        rel_tol: 1.0e-05
+      batch_temperature:
+        value: 213.110048
+        unit: degC
+        rel_tol: 1.0e-06
+      final_volume:
+        value: 3.75
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: U-8003-V2
+  title: 25 % excess of B in 3 h
+  kind: cross_check
+  source: The worst moment is the stoichiometric point at 2.4 h, found with scipy.
+  inputs:
+    concentration: 2 mol/L
+    initial_volume: 3 m**3
+    feed_concentration: 8 mol/L
+    rate_constant_second: 0.05 L/(mol*min)
+    reaction_enthalpy: -200 kJ/mol
+    density: 950 kg/m**3
+    specific_heat: 2.2 kJ/(kg*K)
+    process_temperature: 60 degC
+    dosing_time: 3 h
+    equivalents: 1.25
+  expect:
+    no_warnings: true
+    results:
+      highest_temperature:
+        value: 95.4267136
+        unit: degC
+        rel_tol: 0.0001
+      worst_time:
+        value: 2.4
+        unit: h
+        rel_tol: 0.002
+      accumulation:
+        value: 0.231380723
+        unit: '1'
+        rel_tol: 0.001
+      conversion_end:
+        value: 0.896790058
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: U-8003-V3
+  title: Dosing time for a limit of 80 °C
+  kind: cross_check
+  source: Root found with scipy.
+  inputs:
+    concentration: 2 mol/L
+    initial_volume: 3 m**3
+    feed_concentration: 8 mol/L
+    rate_constant_second: 0.05 L/(mol*min)
+    reaction_enthalpy: -200 kJ/mol
+    density: 950 kg/m**3
+    specific_heat: 2.2 kJ/(kg*K)
+    process_temperature: 60 degC
+    dosing_time: 4 h
+    limit_temperature: 80 degC
+  expect:
+    warnings:
+    - above_limit
+    results:
+      dosing_needed:
+        value: 7.63676457
+        unit: h
+        rel_tol: 0.001
+- id: U-8003-B1
+  title: Very slow dosing
+  kind: boundary
+  source: 'Hardly anything collects: C_A·C_B follows the dosing.'
+  inputs:
+    concentration: 2 mol/L
+    initial_volume: 3 m**3
+    feed_concentration: 8 mol/L
+    rate_constant_second: 0.05 L/(mol*min)
+    reaction_enthalpy: -200 kJ/mol
+    density: 950 kg/m**3
+    specific_heat: 2.2 kJ/(kg*K)
+    process_temperature: 60 degC
+    dosing_time: 1000 h
+    limit_temperature: 100 degC
+  expect:
+    results:
+      accumulation:
+        value: 0.0115076187
+        unit: '1'
+        rel_tol: 0.01
+- id: U-8003-R1
+  title: Limit below the process
+  kind: reject
+  source: 50 °C is below 60 °C.
+  inputs:
+    concentration: 2 mol/L
+    initial_volume: 3 m**3
+    feed_concentration: 8 mol/L
+    rate_constant_second: 0.05 L/(mol*min)
+    reaction_enthalpy: -200 kJ/mol
+    density: 950 kg/m**3
+    specific_heat: 2.2 kJ/(kg*K)
+    process_temperature: 60 degC
+    dosing_time: 4 h
+    limit_temperature: 50 degC
+  expect_error: out_of_scope

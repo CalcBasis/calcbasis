@@ -1,0 +1,137 @@
+calculation: mechanical/U-9009
+cases:
+- id: U-9009-V1
+  title: Suspension batch with a jacket
+  kind: hand_calculation
+  source: 40 kmol·57 = 2280 MJ, of it 95 %; mean 2166/(3.6·5) kW, peak twice and 15 kW for the stirrer.
+  inputs:
+    monomer_mass: 4000 kg
+    molar_mass: 100 g/mol
+    polymerization_enthalpy: -57 kJ/mol
+    conversion: 0.95
+    time: 5 h
+    total_mass: 10000 kg
+    specific_heat: 3.5 kJ/(kg*K)
+    peak_factor: 2
+    stirrer_power: 15 kW
+    heat_transfer: 400 W/(m**2*K)
+    area: 25 m**2
+    process_temperature: 75 degC
+    coolant_temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_total:
+        value: 2166.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      heat_mean:
+        value: 120.333333
+        unit: kW
+        rel_tol: 1.0e-06
+      heat_peak:
+        value: 255.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      adiabatic_rise:
+        value: 65.1428571
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      cooling_capacity:
+        value: 500.0
+        unit: kW
+        rel_tol: 1.0e-06
+      use:
+        value: 0.511333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_shortest:
+        value: 2.48109966
+        unit: h
+        rel_tol: 1.0e-06
+      coolant_needed:
+        value: 49.4333333
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-9009-V2
+  title: Heat only
+  kind: hand_calculation
+  source: Without the cooling the load stands alone.
+  inputs:
+    monomer_mass: 4000 kg
+    molar_mass: 100 g/mol
+    polymerization_enthalpy: -57 kJ/mol
+    conversion: 0.95
+    time: 5 h
+    total_mass: 10000 kg
+    specific_heat: 3.5 kJ/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      heat_total:
+        value: 2166.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      heat_peak:
+        value: 120.333333
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-9009-B1
+  title: Cooling too weak
+  kind: boundary
+  source: 10 m² with 200 W/(m²·K) and 30 K take 60 kW.
+  inputs:
+    monomer_mass: 4000 kg
+    molar_mass: 100 g/mol
+    polymerization_enthalpy: -57 kJ/mol
+    conversion: 0.95
+    time: 5 h
+    total_mass: 10000 kg
+    specific_heat: 3.5 kJ/(kg*K)
+    heat_transfer: 200 W/(m**2*K)
+    area: 10 m**2
+    process_temperature: 60 degC
+    coolant_temperature: 30 degC
+  expect:
+    warnings:
+    - cooling_short
+    results:
+      cooling_capacity:
+        value: 60.0
+        unit: kW
+        rel_tol: 1.0e-06
+      time_shortest:
+        value: 10.0277778
+        unit: h
+        rel_tol: 1.0e-06
+- id: U-9009-R1
+  title: Coolant as warm as the content
+  kind: reject
+  source: No heat flows.
+  inputs:
+    monomer_mass: 4000 kg
+    molar_mass: 100 g/mol
+    polymerization_enthalpy: -57 kJ/mol
+    conversion: 0.95
+    time: 5 h
+    total_mass: 10000 kg
+    specific_heat: 3.5 kJ/(kg*K)
+    heat_transfer: 200 W/(m**2*K)
+    area: 10 m**2
+    process_temperature: 60 degC
+    coolant_temperature: 60 degC
+  expect_error: out_of_scope
+- id: U-9009-R2
+  title: Coefficient without surface
+  kind: reject
+  source: Both are needed.
+  inputs:
+    monomer_mass: 4000 kg
+    molar_mass: 100 g/mol
+    polymerization_enthalpy: -57 kJ/mol
+    conversion: 0.95
+    time: 5 h
+    total_mass: 10000 kg
+    specific_heat: 3.5 kJ/(kg*K)
+    heat_transfer: 200 W/(m**2*K)
+  expect_error: missing_input

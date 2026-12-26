@@ -1,0 +1,110 @@
+calculation: mechanical/U-9106
+cases:
+- id: U-9106-V1
+  title: Alkaline cell at 5000 A/m²
+  kind: hand_calculation
+  source: Tafel terms 0.06·lg 5000 and 0.12·lg 500; 5000·(0.002/60 + 0.3e-4) V.
+  inputs:
+    reversible_voltage: 1.2 V
+    current_density: 5000 A/m**2
+    anode_slope: 0.06 V
+    anode_exchange: 1 A/m**2
+    cathode_slope: 0.12 V
+    cathode_exchange: 10 A/m**2
+    gap: 2 mm
+    conductivity: 60 S/m
+    membrane_resistance: 0.3 ohm*cm**2
+    contact_loss: 0.05 V
+    thermoneutral_voltage: 1.48 V
+    area: 20 m**2
+  expect:
+    no_warnings: true
+    results:
+      anode_over:
+        value: 0.2219382
+        unit: V
+        rel_tol: 1.0e-06
+      cathode_over:
+        value: 0.323876401
+        unit: V
+        rel_tol: 1.0e-06
+      ohmic:
+        value: 0.316666667
+        unit: V
+        rel_tol: 1.0e-06
+      cell_voltage:
+        value: 2.11248127
+        unit: V
+        rel_tol: 1.0e-06
+      voltage_efficiency:
+        value: 0.568052374
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_density:
+        value: 3162.40634
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      heat:
+        value: 63.2481267
+        unit: kW
+        rel_tol: 1.0e-06
+      power:
+        value: 211.248127
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-9106-V2
+  title: Resistance only, cell cools down
+  kind: hand_calculation
+  source: 1.2 + 0.1 V, below 1.48 V.
+  inputs:
+    reversible_voltage: 1.2 V
+    current_density: 5000 A/m**2
+    membrane_resistance: 0.2 ohm*cm**2
+    thermoneutral_voltage: 1.48 V
+  expect:
+    no_warnings: true
+    results:
+      cell_voltage:
+        value: 1.3
+        unit: V
+        rel_tol: 1.0e-06
+      heat_density:
+        value: -900.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: U-9106-B1
+  title: Close to the exchange current density
+  kind: boundary
+  source: The Tafel equation gets uncertain.
+  inputs:
+    reversible_voltage: 1.2 V
+    current_density: 20 A/m**2
+    cathode_slope: 0.12 V
+    cathode_exchange: 10 A/m**2
+  expect:
+    warnings:
+    - cathode_low_current
+    results:
+      cathode_over:
+        value: 0.0361235995
+        unit: V
+        rel_tol: 1.0e-06
+- id: U-9106-R1
+  title: Below the exchange current density
+  kind: reject
+  source: The Tafel equation does not hold.
+  inputs:
+    reversible_voltage: 1.2 V
+    current_density: 5 A/m**2
+    cathode_slope: 0.12 V
+    cathode_exchange: 10 A/m**2
+  expect_error: out_of_scope
+- id: U-9106-R2
+  title: Slope without exchange current density
+  kind: reject
+  source: Both are needed.
+  inputs:
+    reversible_voltage: 1.2 V
+    current_density: 5 A/m**2
+    cathode_slope: 0.12 V
+  expect_error: missing_input

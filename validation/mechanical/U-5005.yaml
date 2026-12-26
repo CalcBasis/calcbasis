@@ -1,0 +1,167 @@
+calculation: mechanical/U-5005
+cases:
+- id: U-5005-V1
+  title: Stable, damped oscillation
+  kind: cross_check
+  source: Eigenvalues of the balances with numerical derivatives (numpy).
+  inputs:
+    space_time: 10 min
+    conversion: 0.5
+    temperature: 80 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -150 kJ/mol
+    density: 900 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    volume: 2 m**3
+    heat_transfer: 60000 W/K
+  expect:
+    no_warnings: true
+    results:
+      stable:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth:
+        value: -0.10753725
+        unit: 1/min
+        rel_tol: 1.0e-05
+      period:
+        value: 19.8748228
+        unit: min
+        rel_tol: 1.0e-05
+- id: U-5005-V2
+  title: Enough area for the slope but not for the damping
+  kind: cross_check
+  source: 'Eigenvalues with numpy: positive real part with an imaginary part.'
+  inputs:
+    space_time: 10 min
+    conversion: 0.5
+    temperature: 80 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -150 kJ/mol
+    density: 900 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    volume: 2 m**3
+    heat_transfer: 40000 W/K
+  expect:
+    warnings:
+    - oscillation
+    results:
+      stable:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      growth:
+        value: 0.0591294163
+        unit: 1/min
+        rel_tol: 1.0e-05
+      slope_ratio:
+        value: 1.41330749
+        unit: '1'
+        rel_tol: 1.0e-06
+      dynamic_ratio:
+        value: 0.890998201
+        unit: '1'
+        rel_tol: 1.0e-06
+      transfer_needed:
+        value: 47095.5299
+        unit: W/K
+        rel_tol: 1.0e-06
+      difference_allowed:
+        value: 15.9250783
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: U-5005-V3
+  title: Slope condition fails
+  kind: cross_check
+  source: One real positive eigenvalue.
+  inputs:
+    space_time: 10 min
+    conversion: 0.5
+    temperature: 80 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -150 kJ/mol
+    density: 900 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    volume: 2 m**3
+    heat_transfer: 10000 W/K
+  expect:
+    warnings:
+    - slope
+    results:
+      stable:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      growth:
+        value: 0.697356428
+        unit: 1/min
+        rel_tol: 1.0e-05
+- id: U-5005-V4
+  title: Heavy vessel, second order
+  kind: cross_check
+  source: Heat capacity of the wall 1000 kJ/K.
+  inputs:
+    space_time: 10 min
+    conversion: 0.5
+    temperature: 80 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -150 kJ/mol
+    density: 900 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    volume: 2 m**3
+    heat_transfer: 60000 W/K
+    order: 2
+    vessel_heat: 1000 kJ/K
+  expect:
+    no_warnings: true
+    results:
+      stable:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth:
+        value: -0.155898718
+        unit: 1/min
+        rel_tol: 1.0e-05
+- id: U-5005-B1
+  title: Endothermic reaction
+  kind: boundary
+  source: Always stable; no condition is needed.
+  inputs:
+    space_time: 10 min
+    conversion: 0.5
+    temperature: 80 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: 50 kJ/mol
+    density: 900 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    volume: 2 m**3
+    heat_transfer: 0 W/K
+  expect:
+    results:
+      stable:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-5005-R1
+  title: No conversion
+  kind: reject
+  source: The state must have a reaction.
+  inputs:
+    space_time: 10 min
+    conversion: 0
+    temperature: 80 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -150 kJ/mol
+    density: 900 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    volume: 2 m**3
+    heat_transfer: 0 W/K
+  expect_error: out_of_scope

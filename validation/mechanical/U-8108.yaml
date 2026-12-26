@@ -1,0 +1,152 @@
+calculation: mechanical/U-8108
+cases:
+- id: U-8108-V1
+  title: Two tonnes of water
+  kind: hand_calculation
+  source: (8000·120 + 8360·20)/16360.
+  inputs:
+    mass: 4000 kg
+    specific_heat: 2 kJ/(kg*K)
+    temperature: 120 degC
+    quench_temperature: 20 degC
+    quench_mass: 2000 kg
+    density: 900 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      mixture_temperature:
+        value: 68.8997555
+        unit: degC
+        rel_tol: 1.0e-06
+      drop:
+        value: 51.1002445
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      quench_volume:
+        value: 2.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      filled_volume:
+        value: 6.44444444
+        unit: m**3
+        rel_tol: 1.0e-06
+      mass_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8108-V2
+  title: Water for 60 °C with heat of the reaction and the vessel
+  kind: hand_calculation
+  source: (8000 + 800)·60 + 50000 = 578000 kJ over 4.18·40.
+  inputs:
+    mass: 4000 kg
+    specific_heat: 2 kJ/(kg*K)
+    temperature: 120 degC
+    quench_temperature: 20 degC
+    wanted_temperature: 60 degC
+    vessel_heat: 800 kJ/K
+    reaction_heat: 50000 kJ
+  expect:
+    no_warnings: true
+    results:
+      quench_result:
+        value: 3456.9378
+        unit: kg
+        rel_tol: 1.0e-06
+      mixture_temperature:
+        value: 60.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-8108-V3
+  title: A tenth of the water boils off
+  kind: hand_calculation
+  source: 8000·60/(4.18·40 + 0.1·2257).
+  inputs:
+    mass: 4000 kg
+    specific_heat: 2 kJ/(kg*K)
+    temperature: 120 degC
+    quench_temperature: 20 degC
+    wanted_temperature: 60 degC
+    evaporated_share: 0.1
+    evaporation_heat: 2257 kJ/kg
+    density: 1000 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      quench_result:
+        value: 1221.68491
+        unit: kg
+        rel_tol: 1.0e-06
+      filled_volume:
+        value: 5.09951642
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: U-8108-B1
+  title: Hardly any water
+  kind: boundary
+  source: The temperature stays.
+  inputs:
+    mass: 4000 kg
+    specific_heat: 2 kJ/(kg*K)
+    temperature: 120 degC
+    quench_temperature: 20 degC
+    quench_mass: 0.001 kg
+  expect:
+    results:
+      mixture_temperature:
+        value: 120.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-8108-B2
+  title: Reaction stronger than the water
+  kind: boundary
+  source: 100 kg of water against 200 MJ.
+  inputs:
+    mass: 4000 kg
+    specific_heat: 2 kJ/(kg*K)
+    temperature: 120 degC
+    quench_temperature: 20 degC
+    quench_mass: 100 kg
+    reaction_heat: 200000 kJ
+  expect:
+    warnings:
+    - still_hotter
+    results:
+      mixture_temperature:
+        value: 138.793062
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-8108-R1
+  title: Liquid hotter than the content
+  kind: reject
+  source: It cannot cool.
+  inputs:
+    mass: 4000 kg
+    specific_heat: 2 kJ/(kg*K)
+    temperature: 120 degC
+    quench_temperature: 130 degC
+    quench_mass: 100 kg
+  expect_error: out_of_scope
+- id: U-8108-R2
+  title: Wanted temperature below the liquid
+  kind: reject
+  source: 10 °C with water of 20 °C.
+  inputs:
+    mass: 4000 kg
+    specific_heat: 2 kJ/(kg*K)
+    temperature: 120 degC
+    quench_temperature: 20 degC
+    wanted_temperature: 10 degC
+  expect_error: out_of_scope
+- id: U-8108-R3
+  title: Boiling without its heat
+  kind: reject
+  source: The heat of evaporation is needed.
+  inputs:
+    mass: 4000 kg
+    specific_heat: 2 kJ/(kg*K)
+    temperature: 120 degC
+    quench_temperature: 20 degC
+    quench_mass: 100 kg
+    evaporated_share: 0.5
+  expect_error: missing_input

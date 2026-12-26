@@ -1,0 +1,92 @@
+calculation: mechanical/U-3105
+cases:
+- id: U-3105-V1
+  title: Tank filled with solvent
+  kind: cross_check
+  source: Balance integrated with scipy for 10 min; time for 99 % is 30·ln(100)/4.
+  inputs:
+    rate_constant: 0.1 1/min
+    concentration: 2 mol/L
+    space_time: 30 min
+    time: 10 min
+  expect:
+    no_warnings: true
+    results:
+      settling_time:
+        value: 34.5387764
+        unit: min
+        rel_tol: 1.0e-06
+      steady_concentration:
+        value: 0.5
+        unit: mol/L
+        rel_tol: 1.0e-06
+      steady_conversion:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      concentration_time:
+        value: 0.368201431
+        unit: mol/L
+        rel_tol: 1.0e-06
+      turnovers:
+        value: 1.15129255
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3105-V2
+  title: Tank full of feed, volume and flow given
+  kind: cross_check
+  source: '6 m³ at 18 m³/h: 20 min.'
+  inputs:
+    rate_constant: 0.1 1/min
+    concentration: 2 mol/L
+    start_concentration: 2 mol/L
+    volume: 6 m**3
+    flow: 18 m**3/h
+    approach: 0.95
+    time: 5 min
+  expect:
+    no_warnings: true
+    results:
+      space_time_used:
+        value: 20.0
+        unit: min
+        rel_tol: 1.0e-06
+      settling_time:
+        value: 19.9715485
+        unit: min
+        rel_tol: 1.0e-06
+      concentration_time:
+        value: 1.29648874
+        unit: mol/L
+        rel_tol: 1.0e-06
+- id: U-3105-B1
+  title: Mixing without a reaction
+  kind: boundary
+  source: 'Wash-out of a tank: ln 100 volumes.'
+  inputs:
+    rate_constant: 0 1/min
+    concentration: 2 mol/L
+    space_time: 30 min
+  expect:
+    results:
+      turnovers:
+        value: 4.60517019
+        unit: '1'
+        rel_tol: 1.0e-06
+      steady_concentration:
+        value: 2.0
+        unit: mol/L
+        rel_tol: 1.0e-06
+      steady_conversion:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-3105-R1
+  title: Volume without flow
+  kind: reject
+  source: The space time is open.
+  inputs:
+    rate_constant: 0.1 1/min
+    concentration: 2 mol/L
+    volume: 6 m**3
+  expect_error: missing_input

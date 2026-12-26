@@ -1,0 +1,103 @@
+calculation: mechanical/U-9004
+cases:
+- id: U-9004-V1
+  title: Ten hours
+  kind: cross_check
+  source: Balances of initiator and monomer integrated with scipy.
+  inputs:
+    monomer: 8.7 mol/L
+    initiator: 0.02 mol/L
+    decomposition_constant: 1e-5 1/s
+    efficiency: 0.6
+    propagation_constant: 350 L/(mol*s)
+    termination_constant: 3e7 L/(mol*s)
+    time: 10 h
+    molar_mass: 104.15 g/mol
+  expect:
+    warnings:
+    - gel_effect
+    results:
+      conversion_result:
+        value: 0.517748667
+        unit: '1'
+        rel_tol: 1.0e-06
+      initiator_left:
+        value: 0.697676326
+        unit: '1'
+        rel_tol: 1.0e-06
+      initiation_rate:
+        value: 2.4e-07
+        unit: mol/(L*s)
+        rel_tol: 1.0e-06
+      radical_concentration:
+        value: 6.32455532e-08
+        unit: mol/L
+        rel_tol: 1.0e-06
+      rate:
+        value: 0.00019258271
+        unit: mol/(L*s)
+        rel_tol: 1.0e-06
+      mass_rate:
+        value: 72.2069611
+        unit: kg/(m**3*h)
+        rel_tol: 1.0e-06
+      half_life:
+        value: 19.2540883
+        unit: h
+        rel_tol: 1.0e-06
+      conversion_limit:
+        value: 0.988051968
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9004-V2
+  title: Time for 20 % conversion
+  kind: cross_check
+  source: Root of the integrated balances, found with scipy.
+  inputs:
+    monomer: 8.7 mol/L
+    initiator: 0.02 mol/L
+    decomposition_constant: 1e-5 1/s
+    efficiency: 0.6
+    propagation_constant: 350 L/(mol*s)
+    termination_constant: 3e7 L/(mol*s)
+    conversion: 0.2
+  expect:
+    no_warnings: true
+    results:
+      time_result:
+        value: 2.87319916
+        unit: h
+        rel_tol: 1.0e-06
+- id: U-9004-B1
+  title: Very long time
+  kind: boundary
+  source: 'All initiator is used up: the conversion is at its limit.'
+  inputs:
+    monomer: 8.7 mol/L
+    initiator: 0.02 mol/L
+    decomposition_constant: 1e-5 1/s
+    efficiency: 0.6
+    propagation_constant: 350 L/(mol*s)
+    termination_constant: 3e7 L/(mol*s)
+    time: 1000 h
+  expect:
+    warnings:
+    - gel_effect
+    results:
+      conversion_result:
+        value: 0.988051967
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9004-R1
+  title: Beyond the limit
+  kind: reject
+  source: The initiator allows 0.988.
+  inputs:
+    monomer: 8.7 mol/L
+    initiator: 0.02 mol/L
+    decomposition_constant: 1e-5 1/s
+    efficiency: 0.6
+    propagation_constant: 350 L/(mol*s)
+    termination_constant: 3e7 L/(mol*s)
+    conversion: 0.995
+  expect_error: out_of_scope

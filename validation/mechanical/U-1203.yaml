@@ -1,0 +1,172 @@
+calculation: mechanical/U-1203
+cases:
+- id: U-1203-V1
+  title: Ammonia synthesis at 200 bar
+  kind: cross_check
+  source: Root of the mass action law by another solver.
+  inputs:
+    species:
+    - coefficient: -1
+      feed: 1 kmol/h
+    - coefficient: -3
+      feed: 3 kmol/h
+    - coefficient: 2
+      feed: 0 kmol/h
+    equilibrium_constant: 4.5e-05
+    pressure: 200 bar
+  expect:
+    no_warnings: true
+    results:
+      conversion:
+        value: 0.396191024
+        unit: '1'
+        rel_tol: 1.0e-06
+      out_1:
+        value: 0.188242174
+        unit: '1'
+        rel_tol: 1.0e-06
+      out_2:
+        value: 0.564726521
+        unit: '1'
+        rel_tol: 1.0e-06
+      out_3:
+        value: 0.247031305
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_total:
+        value: 3.20761795
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: U-1203-V2
+  title: Splitting of a gas, closed solution
+  kind: hand_calculation
+  source: 'A ⇌ 2 B from pure A: X = √[K/(K + 4·p)] = √(1/9).'
+  inputs:
+    species:
+    - coefficient: -1
+      feed: 1 kmol/h
+    - coefficient: 2
+      feed: 0 kmol/h
+    equilibrium_constant: 1
+    pressure: 2 bar
+  expect:
+    no_warnings: true
+    results:
+      conversion:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      out_1:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      out_2:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1203-V3
+  title: Inert gas, products in the feed and real gases
+  kind: cross_check
+  source: K/K_φ = 0.4/0.9 in the mass action law, solved separately.
+  inputs:
+    species:
+    - coefficient: -1
+      feed: 2 kmol/h
+    - coefficient: 1
+      feed: 0.5 kmol/h
+    - coefficient: 1
+      feed: 1 kmol/h
+    - coefficient: 0
+      feed: 5 kmol/h
+    equilibrium_constant: 0.4
+    fugacity_ratio: 0.9
+    pressure: 3 bar
+  expect:
+    no_warnings: true
+    results:
+      conversion:
+        value: 0.31642501
+        unit: '1'
+        rel_tol: 1.0e-06
+      extent:
+        value: 0.632850021
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      quotient_feed:
+        value: 0.0882352941
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1203-P1
+  title: Feed beyond equilibrium
+  kind: hand_calculation
+  source: 'A ⇌ B with K = 0.5 and 1 + 3 mol: A rises to 4/1.5.'
+  inputs:
+    species:
+    - coefficient: -1
+      feed: 1 kmol/h
+    - coefficient: 1
+      feed: 3 kmol/h
+    equilibrium_constant: 0.5
+    pressure: 1 bar
+  expect:
+    warnings:
+    - runs_backwards
+    results:
+      conversion:
+        value: -1.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      out_1:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1203-B1
+  title: Very large constant
+  kind: boundary
+  source: Everything reacts.
+  inputs:
+    species:
+    - coefficient: -1
+      feed: 1 kmol/h
+    - coefficient: 2
+      feed: 0 kmol/h
+    equilibrium_constant: 1.0e+30
+    pressure: 1 bar
+  expect:
+    results:
+      conversion:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      out_2:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1203-R1
+  title: Reactant and product missing
+  kind: reject
+  source: Nothing can react either way.
+  inputs:
+    species:
+    - coefficient: -1
+      feed: 1 kmol/h
+    - coefficient: -1
+      feed: 0 kmol/h
+    - coefficient: 1
+      feed: 0 kmol/h
+    equilibrium_constant: 1
+    pressure: 1 bar
+  expect_error: out_of_scope
+- id: U-1203-R2
+  title: No product in the equation
+  kind: reject
+  source: One species must be formed.
+  inputs:
+    species:
+    - coefficient: -1
+      feed: 1 kmol/h
+    - coefficient: 0
+      feed: 1 kmol/h
+    equilibrium_constant: 1
+    pressure: 1 bar
+  expect_error: invalid_value

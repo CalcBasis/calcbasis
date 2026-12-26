@@ -1,0 +1,153 @@
+calculation: mechanical/U-2103
+cases:
+- id: U-2103-V1
+  title: Two reactants, five tests
+  kind: cross_check
+  source: Least squares with numpy.
+  inputs:
+    measurements:
+    - concentration_a: 1 mol/L
+      concentration_b: 1 mol/L
+      rate: 0.02 mol/(L*min)
+    - concentration_a: 2 mol/L
+      concentration_b: 1 mol/L
+      rate: 0.081 mol/(L*min)
+    - concentration_a: 1 mol/L
+      concentration_b: 2 mol/L
+      rate: 0.0285 mol/(L*min)
+    - concentration_a: 2 mol/L
+      concentration_b: 2 mol/L
+      rate: 0.112 mol/(L*min)
+    - concentration_a: 0.5 mol/L
+      concentration_b: 1.5 mol/L
+      rate: 0.0061 mol/(L*min)
+  expect:
+    no_warnings: true
+    results:
+      order_a:
+        value: 2.00216947
+        unit: '1'
+        rel_tol: 1.0e-06
+      order_b:
+        value: 0.488894925
+        unit: '1'
+        rel_tol: 1.0e-06
+      order_total:
+        value: 2.49106439
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_constant:
+        value: 0.0200979654
+        unit: '1'
+        rel_tol: 1.0e-06
+      r_squared:
+        value: 0.99995315
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 0.0104637292
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2103-V2
+  title: Three reactants, exact data
+  kind: hand_calculation
+  source: Rates made with r = 0.05·A·B^0.5·C²; the fit returns the orders.
+  inputs:
+    measurements:
+    - concentration_a: 1 mol/L
+      concentration_b: 1 mol/L
+      concentration_c: 1 mol/L
+      rate: 0.05 mol/(L*min)
+    - concentration_a: 2 mol/L
+      concentration_b: 1 mol/L
+      concentration_c: 1 mol/L
+      rate: 0.1 mol/(L*min)
+    - concentration_a: 1 mol/L
+      concentration_b: 3 mol/L
+      concentration_c: 1 mol/L
+      rate: 0.08660254037844387 mol/(L*min)
+    - concentration_a: 1 mol/L
+      concentration_b: 1 mol/L
+      concentration_c: 0.5 mol/L
+      rate: 0.0125 mol/(L*min)
+    - concentration_a: 2 mol/L
+      concentration_b: 2 mol/L
+      concentration_c: 2 mol/L
+      rate: 0.5656854249492381 mol/(L*min)
+  expect:
+    no_warnings: true
+    results:
+      order_a:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      order_b:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      order_c:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_constant:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      r_squared:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2103-B1
+  title: Two tests for one reactant
+  kind: boundary
+  source: 'Rate four times at twice the concentration: order 2, no spare test.'
+  inputs:
+    measurements:
+    - concentration_a: 1 mol/L
+      rate: 0.1 mol/(L*min)
+    - concentration_a: 2 mol/L
+      rate: 0.4 mol/(L*min)
+  expect:
+    warnings:
+    - no_spare_test
+    results:
+      order_a:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_constant:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2103-R1
+  title: Two concentrations change together
+  kind: reject
+  source: Their orders cannot be told apart.
+  inputs:
+    measurements:
+    - concentration_a: 1 mol/L
+      concentration_b: 1 mol/L
+      rate: 0.1 mol/(L*min)
+    - concentration_a: 2 mol/L
+      concentration_b: 2 mol/L
+      rate: 0.4 mol/(L*min)
+    - concentration_a: 3 mol/L
+      concentration_b: 3 mol/L
+      rate: 0.9 mol/(L*min)
+    - concentration_a: 4 mol/L
+      concentration_b: 4 mol/L
+      rate: 1.6 mol/(L*min)
+  expect_error: out_of_scope
+- id: U-2103-R2
+  title: Nothing changes
+  kind: reject
+  source: No order can be found.
+  inputs:
+    measurements:
+    - concentration_a: 1 mol/L
+      concentration_b: 1 mol/L
+      rate: 0.1 mol/(L*min)
+    - concentration_a: 1 mol/L
+      concentration_b: 1 mol/L
+      rate: 0.11 mol/(L*min)
+  expect_error: out_of_scope

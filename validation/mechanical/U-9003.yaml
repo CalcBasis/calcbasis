@@ -1,0 +1,148 @@
+calculation: mechanical/U-9003
+cases:
+- id: U-9003-V1
+  title: Glycerol and a diacid, equal groups
+  kind: hand_calculation
+  source: 1/√(2·1) = 0.7071; Carothers 2/2.4 = 0.8333.
+  inputs:
+    monomers_a:
+    - groups: 3
+      amount: 2 mol
+    monomers_b:
+    - groups: 2
+      amount: 3 mol
+    conversion: 0.6
+  expect:
+    no_warnings: true
+    results:
+      gels:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gel_conversion:
+        value: 0.707106781
+        unit: '1'
+        rel_tol: 1.0e-06
+      gel_carothers:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      average_number:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      distance:
+        value: 0.107106781
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9003-V2
+  title: Mixture with a diol, a triol and a monoalcohol
+  kind: cross_check
+  source: Largest eigenvalue of the branching matrix is 1, found with numpy.
+  inputs:
+    monomers_a:
+    - groups: 3
+      amount: 1 mol
+    - groups: 2
+      amount: 2 mol
+    - groups: 1
+      amount: 0.2 mol
+    monomers_b:
+    - groups: 2
+      amount: 3.8 mol
+  expect:
+    no_warnings: true
+    results:
+      gel_conversion:
+        value: 0.871779789
+        unit: '1'
+        rel_tol: 1.0e-06
+      group_ratio:
+        value: 0.947368421
+        unit: '1'
+        rel_tol: 1.0e-06
+      gel_conversion_b:
+        value: 0.825896642
+        unit: '1'
+        rel_tol: 1.0e-06
+      average_a:
+        value: 2.38888889
+        unit: '1'
+        rel_tol: 1.0e-06
+      gel_carothers:
+        value: 0.972222222
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9003-V3
+  title: Groups that react with each other
+  kind: hand_calculation
+  source: 'Monomers with three groups: 1/2; Carothers 2/3.'
+  inputs:
+    monomers_a:
+    - groups: 3
+      amount: 1 mol
+  expect:
+    no_warnings: true
+    results:
+      gel_conversion:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      gel_carothers:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9003-B1
+  title: 'Only two groups: no gel'
+  kind: boundary
+  source: Linear chains.
+  inputs:
+    monomers_a:
+    - groups: 2
+      amount: 1 mol
+    monomers_b:
+    - groups: 2
+      amount: 1 mol
+  expect:
+    results:
+      gels:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      average_number:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9003-B2
+  title: Beyond the gel point
+  kind: boundary
+  source: 0.75 is above 0.7071.
+  inputs:
+    monomers_a:
+    - groups: 3
+      amount: 2 mol
+    monomers_b:
+    - groups: 2
+      amount: 3 mol
+    conversion: 0.75
+  expect:
+    warnings:
+    - gelled
+    results:
+      distance:
+        value: -0.0428932188
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9003-R1
+  title: More conversion than B groups allow
+  kind: reject
+  source: 'Twice as many A groups: at most 0.5.'
+  inputs:
+    monomers_a:
+    - groups: 3
+      amount: 2 mol
+    monomers_b:
+    - groups: 2
+      amount: 1.5 mol
+    conversion: 0.6
+  expect_error: out_of_scope

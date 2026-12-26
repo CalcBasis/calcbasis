@@ -1,0 +1,146 @@
+calculation: mechanical/U-1204
+cases:
+- id: U-1204-V1
+  title: Esterification, equal amounts
+  kind: hand_calculation
+  source: 'K = 4: X/(1 − X) = 2.'
+  inputs:
+    species:
+    - coefficient: -1
+      concentration: 5 mol/L
+    - coefficient: -1
+      concentration: 5 mol/L
+    - coefficient: 1
+      concentration: 0 mol/L
+    - coefficient: 1
+      concentration: 0 mol/L
+    equilibrium_constant: 4
+  expect:
+    no_warnings: true
+    results:
+      conversion:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      extent:
+        value: 3.33333333
+        unit: mol/L
+        rel_tol: 1.0e-06
+      out_1:
+        value: 1.66666667
+        unit: mol/L
+        rel_tol: 1.0e-06
+      out_4:
+        value: 3.33333333
+        unit: mol/L
+        rel_tol: 1.0e-06
+- id: U-1204-V2
+  title: Three times the alcohol
+  kind: hand_calculation
+  source: 3·X² − 16·X + 12 = 0.
+  inputs:
+    species:
+    - coefficient: -1
+      concentration: 4 mol/L
+    - coefficient: -1
+      concentration: 12 mol/L
+    - coefficient: 1
+      concentration: 0 mol/L
+    - coefficient: 1
+      concentration: 0 mol/L
+    equilibrium_constant: 4
+  expect:
+    no_warnings: true
+    results:
+      conversion:
+        value: 0.902832459
+        unit: '1'
+        rel_tol: 1.0e-06
+      out_2:
+        value: 8.38867016
+        unit: mol/L
+        rel_tol: 1.0e-06
+- id: U-1204-V3
+  title: Uneven coefficients
+  kind: cross_check
+  source: (1 + 2·ξ)²/[(3 − ξ)·(2 − ξ)^½] = 0.7 by another solver.
+  inputs:
+    species:
+    - coefficient: -1
+      concentration: 3 mol/L
+    - coefficient: -0.5
+      concentration: 2 mol/L
+    - coefficient: 2
+      concentration: 1 mol/L
+    equilibrium_constant: 0.7
+  expect:
+    no_warnings: true
+    results:
+      conversion:
+        value: 0.100461955
+        unit: '1'
+        rel_tol: 1.0e-06
+      quotient_feed:
+        value: 0.23570226
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1204-P1
+  title: Too much water at the start
+  kind: hand_calculation
+  source: 'A ⇌ B, K = 1, 1 and 3 mol/L: both end at 2.'
+  inputs:
+    species:
+    - coefficient: -1
+      concentration: 1 mol/L
+    - coefficient: 1
+      concentration: 3 mol/L
+    equilibrium_constant: 1
+  expect:
+    warnings:
+    - runs_backwards
+    results:
+      conversion:
+        value: -1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      out_1:
+        value: 2.0
+        unit: mol/L
+        rel_tol: 1.0e-06
+      out_2:
+        value: 2.0
+        unit: mol/L
+        rel_tol: 1.0e-06
+- id: U-1204-B1
+  title: Mixture at equilibrium
+  kind: boundary
+  source: Q = K.
+  inputs:
+    species:
+    - coefficient: -1
+      concentration: 2 mol/L
+    - coefficient: 1
+      concentration: 2 mol/L
+    equilibrium_constant: 1
+  expect:
+    results:
+      conversion:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      quotient_feed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1204-R1
+  title: No key reactant
+  kind: reject
+  source: Row 1 is empty.
+  inputs:
+    species:
+    - coefficient: -1
+      concentration: 0 mol/L
+    - coefficient: 1
+      concentration: 2 mol/L
+    equilibrium_constant: 1
+  expect_error: invalid_value

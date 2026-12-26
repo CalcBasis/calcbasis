@@ -1,0 +1,200 @@
+calculation: mechanical/U-5004
+cases:
+- id: U-5004-V1
+  title: Adiabatic tank with three steady states
+  kind: cross_check
+  source: Roots over the temperature; ignition and extinction as extremes of the feed temperature.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 20 degC
+    volume: 3 m**3
+  expect:
+    warnings:
+    - several_steady_states
+    results:
+      steady_states:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_1:
+        value: 21.3498961
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_2:
+        value: 52.6855156
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_3:
+        value: 127.498985
+        unit: degC
+        rel_tol: 1.0e-06
+      conversion_2:
+        value: 0.302643663
+        unit: '1'
+        rel_tol: 1.0e-06
+      stable_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stable_2:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      stable_3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ignition_feed:
+        value: 29.0800095
+        unit: degC
+        rel_tol: 1.0e-06
+      extinction_feed:
+        value: -12.0508941
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-5004-V2
+  title: With 5 m² of cooling
+  kind: cross_check
+  source: Same method with κ = 0.36.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 20 degC
+    coolant_temperature: 30 degC
+    heat_transfer: 500 W/(m**2*K)
+    area: 5 m**2
+    volume: 3 m**3
+  expect:
+    warnings:
+    - several_steady_states
+    results:
+      cooling_ratio:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_1:
+        value: 24.0215822
+        unit: degC
+        rel_tol: 1.0e-06
+      conversion_1:
+        value: 0.0173088129
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_3:
+        value: 99.2951826
+        unit: degC
+        rel_tol: 1.0e-06
+      conversion_3:
+        value: 0.965198596
+        unit: '1'
+        rel_tol: 1.0e-06
+      ignition_feed:
+        value: 33.0378144
+        unit: degC
+        rel_tol: 1.0e-06
+      extinction_feed:
+        value: 6.03145581
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-5004-V3
+  title: 'Much cooling: one steady state'
+  kind: cross_check
+  source: Same method with κ = 2.88.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 20 degC
+    coolant_temperature: 30 degC
+    heat_transfer: 500 W/(m**2*K)
+    area: 40 m**2
+    volume: 3 m**3
+  expect:
+    no_warnings: true
+    results:
+      steady_states:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_1:
+        value: 28.2132866
+        unit: degC
+        rel_tol: 1.0e-06
+      conversion_1:
+        value: 0.0284032593
+        unit: '1'
+        rel_tol: 1.0e-06
+      stable_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-5004-B1
+  title: Reaction without heat
+  kind: boundary
+  source: 'One steady state at the temperature of the feed: k·τ = 0.05·18.'
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: 0 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 60 degC
+    volume: 3 m**3
+  expect:
+    results:
+      steady_states:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_1:
+        value: 60.0
+        unit: degC
+        rel_tol: 1.0e-06
+      conversion_1:
+        value: 0.473684211
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-5004-R1
+  title: Area without coolant
+  kind: reject
+  source: Its temperature is missing.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 20 degC
+    heat_transfer: 500 W/(m**2*K)
+    area: 5 m**2
+    volume: 3 m**3
+  expect_error: missing_input
