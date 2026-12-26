@@ -2034,6 +2034,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-8003` 1.0.0 · added · First release.
 - `mechanical/H-8004` 1.0.0 · added · First release.
 - `mechanical/H-8005` 1.0.0 · added · First release.
+- `mechanical/H-8006` 1.0.0 · added · First release.
 - `mechanical/H-8007` 1.0.0 · added · First release.
 - `mechanical/H-8008` 1.0.0 · added · First release.
 - `mechanical/H-8101` 1.0.0 · added · First release.
