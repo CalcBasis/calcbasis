@@ -1,0 +1,139 @@
+calculation: mechanical/N-7101
+cases:
+- id: N-7101-V1
+  title: Fan coil units and air handlers
+  kind: hand_calculation
+  source: 72/1.163 + 50/1.163 = 104.9 m³/h.
+  inputs:
+    units:
+    - number: 100
+      load: 3.6 kW
+      temperature_difference: 5 delta_degC
+    - number: 2
+      load: 150 kW
+      temperature_difference: 6 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 104.901118
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 29.1391994
+        unit: kg/s
+        rel_tol: 1.0e-06
+      sum_flow:
+        value: 104.901118
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      load:
+        value: 660.0
+        unit: kW
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 5.40983607
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      diversity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7101-V2
+  title: Main pipe behind the pump
+  kind: hand_calculation
+  source: The pumps give 90 m³/h.
+  inputs:
+    units:
+    - number: 100
+      load: 3.6 kW
+      temperature_difference: 5 delta_degC
+    - number: 2
+      load: 150 kW
+      temperature_difference: 6 delta_degC
+    pump_flow: 90 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 90.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      diversity:
+        value: 0.85795082
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7101-V3
+  title: Heating
+  kind: hand_calculation
+  source: '120 kW at 25 K: 120·3600/(4186.8·25) = 4.127 m³/h.'
+  inputs:
+    units:
+    - number: 1
+      load: 120 kW
+      temperature_difference: 25 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 4.12725709
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-7101-V4
+  title: Pumps far too small
+  kind: hand_calculation
+  source: 40 of 105 m³/h.
+  inputs:
+    units:
+    - number: 100
+      load: 3.6 kW
+      temperature_difference: 5 delta_degC
+    - number: 2
+      load: 150 kW
+      temperature_difference: 6 delta_degC
+    pump_flow: 40 m**3/h
+  expect:
+    warnings:
+    - small_pump
+    results:
+      flow:
+        value: 40.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-7101-B1
+  title: Pumps with more than the sum
+  kind: boundary
+  source: The sum counts.
+  inputs:
+    units:
+    - number: 1
+      load: 1.163 kW
+      temperature_difference: 1 delta_degC
+    pump_flow: 5 m**3/h
+  expect:
+    results:
+      flow:
+        value: 1.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      diversity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7101-R1
+  title: No temperature difference
+  kind: reject
+  source: 0.1 K.
+  inputs:
+    units:
+    - number: 1
+      load: 10 kW
+      temperature_difference: 0.1 delta_degC
+  expect_error: out_of_scope
+- id: N-7101-R2
+  title: No units
+  kind: reject
+  source: The table is missing.
+  inputs:
+    pump_flow: 5 m**3/h
+  expect_error: missing_input

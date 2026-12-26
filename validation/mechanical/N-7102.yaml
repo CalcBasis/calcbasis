@@ -1,0 +1,121 @@
+calculation: mechanical/N-7102
+cases:
+- id: N-7102-V1
+  title: 50 m³/h in DN 125
+  kind: hand_calculation
+  source: d = 131 mm; the equation solved for the diameter by root finding.
+  inputs:
+    flow: 50 m**3/h
+    inner_diameter: 131 mm
+    length: 100 m
+  expect:
+    no_warnings: true
+    results:
+      largest_diameter:
+        value: 133.345137
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_diameter:
+        value: 106.415692
+        unit: mm
+        rel_tol: 1.0e-06
+      friction:
+        value: 109.025394
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      velocity:
+        value: 1.03046924
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 10.9025394
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: N-7102-V2
+  title: Hazen-Williams in its usual form
+  kind: cross_check
+  source: 10.67·q^1.852/(C^1.852·d^4.8704)·9806.65 Pa/m.
+  inputs:
+    flow: 50 m**3/h
+    inner_diameter: 131 mm
+  expect:
+    no_warnings: true
+    results:
+      friction:
+        value: 106.783346
+        unit: Pa/m
+        rel_tol: 0.025
+- id: N-7102-V3
+  title: Cooling water
+  kind: hand_calculation
+  source: Coefficient 100.
+  inputs:
+    flow: 400 m**3/h
+    system: open
+    inner_diameter: 309 mm
+  expect:
+    no_warnings: true
+    results:
+      friction:
+        value: 109.582918
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 314.861262
+        unit: mm
+        rel_tol: 1.0e-06
+- id: N-7102-V4
+  title: Pipe too small
+  kind: hand_calculation
+  source: 50 m³/h in 80 mm.
+  inputs:
+    flow: 50 m**3/h
+    inner_diameter: 80 mm
+    velocity_limit: 1.5 m/s
+  expect:
+    warnings:
+    - high_friction
+    - too_fast
+    results:
+      friction:
+        value: 1203.90062
+        unit: Pa/m
+        rel_tol: 1.0e-06
+- id: N-7102-B1
+  title: Highest friction allowed
+  kind: boundary
+  source: Exactly 400 Pa/m.
+  inputs:
+    flow: 50 m**3/h
+    inner_diameter: 100.31154055690082 mm
+  expect:
+    results:
+      friction:
+        value: 400.0
+        unit: Pa/m
+        rel_tol: 1.0e-06
+- id: N-7102-R1
+  title: Limits swapped
+  kind: reject
+  source: 300 below 100.
+  inputs:
+    flow: 50 m**3/h
+    low_friction: 300 Pa/m
+    high_friction: 100 Pa/m
+  expect_error: out_of_scope
+- id: N-7102-R2
+  title: Length without a pipe
+  kind: reject
+  source: The diameter is missing.
+  inputs:
+    flow: 50 m**3/h
+    length: 10 m
+  expect_error: missing_input
+- id: N-7102-R3
+  title: Far too fast
+  kind: reject
+  source: 50 m³/h in 20 mm.
+  inputs:
+    flow: 50 m**3/h
+    inner_diameter: 20 mm
+  expect_error: out_of_scope

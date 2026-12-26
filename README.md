@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,366** in total: 4,691 open source, 675 closed source in the hosted service |
-| **Verification cases** | **32,473**: 2,313 from published literature, 12,449 hand calculations, 2,445 cross-checks, 6,772 boundary and 8,494 reject cases |
+| **Calculations** | **5,382** in total: 4,707 open source, 675 closed source in the hosted service |
+| **Verification cases** | **32,592**: 2,316 from published literature, 12,502 hand calculations, 2,448 cross-checks, 6,792 boundary and 8,534 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -767,7 +767,7 @@ length of a field of boreholes for a ground source heat pump; the solar absorpta
 </details>
 
 <details>
-<summary><b>💨 Heating, ventilation and air conditioning</b> · 107 open, more being added</summary>
+<summary><b>💨 Heating, ventilation and air conditioning</b> · 123 open, more being added</summary>
 
 <br>
 
@@ -778,30 +778,33 @@ length of a field of boreholes for a ground source heat pump; the solar absorpta
 | [Ventilation and indoor air](https://calcbasis.com/calculations/mechanical/ventilation/) | 15 |
 | [Room air distribution and ducts](https://calcbasis.com/calculations/mechanical/room-air-distribution/) | 18 |
 | [Smoke control in buildings](https://calcbasis.com/calculations/mechanical/smoke-control/) | 30 |
-| [Air conditioning processes](https://calcbasis.com/calculations/mechanical/air-conditioning-processes/) | 11 |
+| [Air conditioning processes](https://calcbasis.com/calculations/mechanical/air-conditioning-processes/) | 15 |
 | [Radiators and radiant surfaces](https://calcbasis.com/calculations/mechanical/heating-cooling-terminals/) | 7 |
+| [Chilled and heating water systems](https://calcbasis.com/calculations/mechanical/hydronic-systems/) | 12 |
 | [Cooling towers](https://calcbasis.com/calculations/mechanical/cooling-towers/) | 7 |
 
 Comfort: PMV and PPD, draughts, floors, layers of air and radiant asymmetry after ISO 7730, mean radiant and operative
-temperature, adaptive comfort of buildings without cooling, wet bulb globe temperature, heat index. Loads after
-GB 50736: hours of the summer design day, degree days, heating load of a room, cold air through gaps, cooling load of
+temperature, adaptive comfort of buildings without cooling, wet bulb globe temperature, heat index. Loads after GB
+50736: hours of the summer design day, degree days, heating load of a room, cold air through gaps, cooling load of
 walls, windows, people, lights and machines, sum of the rooms hour by hour, fresh air, leaking air and coil load with
-bypass. Ventilation: fresh
-air, carbon dioxide and pollutants in rooms, general ventilation, air and heat balance of workshops, warm air rising,
-wind and both together, emergency air change, refrigeration plant rooms, equipment rooms, garages, kitchens, clean rooms
-and air leakage tests. Smoke control after GB 51251: design fire, smoke plumes in rooms, under balconies and from
-windows, clear height, exhaust of zones, corridors and atria, inlets, natural vents, make-up air, shared systems, supply
-air of escape stairs and lobbies, and the push at their doors. After reports of NBS and NIST: flames and virtual origin,
-temperature of the plume, filling time and exhaust of atria, hot air under the roof, air against smoke, leakage of gaps and
-walls, stack effect, pressure of a fire room, stairs, smoke zones, purging and moving lifts; garages after GB 50067. Air
-distribution: round, slot, cold and attached jets, side wall outlets, diffusers, draught temperature and ADPI,
-ventilation effectiveness, displacement and underfloor supply, return grilles, cold downdraught, thermal plumes, and the
-velocity and leakage of ducts. Air conditioning: supply air for the loads of a room, dew point and bypass factor of cooling
-coils, systems with return air, fresh air and reheat, winter heating and humidifying, evaporative cooling, filters in
-series, condensate traps, heat recovery from exhaust air, dedicated outdoor air and specific fan power. Radiators and
-radiant surfaces: heat output, size and flow of radiators, surface temperature, heat, pipe loops and dew point of floor
-heating and radiant cooling. Cooling towers: range and approach, Merkel number, least air flow, fill height, cold water
-at other weather, load or fan speed, evaporation, cycles of concentration, blowdown and make-up water.
+bypass. Ventilation: fresh air, carbon dioxide and pollutants in rooms, general ventilation, air and heat balance of
+workshops, warm air rising, wind and both together, emergency air change, refrigeration plant rooms, equipment rooms,
+garages, kitchens, clean rooms and air leakage tests. Smoke control after GB 51251: design fire, smoke plumes in rooms,
+under balconies and from windows, clear height, exhaust of zones, corridors and atria, inlets, natural vents, make-up
+air, shared systems, supply air of escape stairs and lobbies, and the push at their doors. After reports of NBS and
+NIST: flames and virtual origin, temperature of the plume, filling time and exhaust of atria, hot air under the roof,
+air against smoke, leakage of gaps and walls, stack effect, pressure of a fire room, stairs, smoke zones, purging and
+moving lifts; garages after GB 50067. Air distribution: round, slot, cold and attached jets, side wall outlets,
+diffusers, draught temperature and ADPI, ventilation effectiveness, displacement and underfloor supply, return grilles,
+cold downdraught, thermal plumes, and the velocity and leakage of ducts. Air conditioning: supply air for the loads of a
+room, dew point and bypass factor of cooling coils, systems with return air, fresh air and reheat, several zones,
+variable air volume terminals, winter heating and humidifying, evaporative cooling, filters in series, condensate drains
+and traps, pressure of air handlers, heat recovery from exhaust air, dedicated outdoor air and specific fan power.
+Radiators and radiant surfaces: heat output, size and flow of radiators, surface temperature, heat, pipe loops and dew
+point of floor heating and radiant cooling. Water systems: flow, pipe size and friction, gravity head, index loop and
+balance, balancing and control valves, electricity of the pumps, make-up water and buffer tanks. Cooling towers: range
+and approach, Merkel number, least air flow, fill height, cold water at other weather, load or fan speed, evaporation,
+cycles of concentration, blowdown and make-up water.
 
 </details>
 
@@ -1094,7 +1097,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,691 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,707 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

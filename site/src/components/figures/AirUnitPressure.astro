@@ -1,0 +1,15 @@
+---
+/** Air handling unit with its sections, the ducts and the fan. Slots: dpi, dps, dpr, pt, pe, vf, dpin. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The fan gives the pressure that sections and ducts take.">
+  <Defs />
+
+  <path d="M10 100 H90 M10 134 H90 M330 100 H450 M330 134 H450" stroke="#14232b" stroke-width="2" /><rect x="90" y="76" width="240" height="82" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><path d="M126 76 V158 M168 76 V158 M214 76 V158 M256 76 V158" stroke="#14232b" stroke-width="1.5" /><path d="M100 84 l8 10 l-8 10 l8 10 l-8 10 l8 10 l-8 10 M112 84 l8 10 l-8 10 l8 10 l-8 10 l8 10 l-8 10" stroke="#6b7c85" stroke-width="1.5" fill="none" /><rect x="130" y="100" width="34" height="34" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><path d="M136 117 l2.8 -4.5 l2.8 9.0 l2.8 -9.0 l2.8 9.0 l2.8 -9.0 l2.8 9.0 l2.8 -9.0 l2.8 4.5" stroke="#14232b" stroke-width="1.5" fill="none" /><rect x="174" y="100" width="34" height="34" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><path d="M180 117 l2.8 -4.5 l2.8 9.0 l2.8 -9.0 l2.8 9.0 l2.8 -9.0 l2.8 9.0 l2.8 -9.0 l2.8 4.5" stroke="#14232b" stroke-width="1.5" fill="none" /><circle cx="292" cy="117" r="22" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M292 98 V136 M273 117 H311" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="16" y1="117" x2="70" y2="117" marker-end="url(#ah)" /><line x1="340" y1="117" x2="400" y2="117" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="92" y1="184" x2="254" y2="184" marker-start="url(#ah)" marker-end="url(#ah)" />{l.pe && <g><line x1="20" y1="214" x2="88" y2="214" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="332" y1="214" x2="440" y2="214" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}<line x1="90" y1="164" x2="90" y2="222" stroke-dasharray="4 4" /><line x1="330" y1="164" x2="330" y2="222" stroke-dasharray="4 4" /></g>
+  <g class="sym"><Sym s={l.dpi} x={190} y={68} anchor="middle" /><Sym s={l.dpin} x={172} y={202} anchor="middle" /><Sym s={l.dpr} x={50} y={90} anchor="middle" /><Sym s={l.dps} x={400} y={90} anchor="middle" /><Sym s={l.pt} x={292} y={68} anchor="middle" /><Sym s={l.pe} x={386} y={234} anchor="middle" /><Sym s={l.vf} x={350} y={156} /></g>
+</svg>

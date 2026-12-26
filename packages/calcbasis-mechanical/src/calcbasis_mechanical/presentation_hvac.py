@@ -56,9 +56,10 @@ HVAC_GROUPS = {
         "name_zh": "空气处理过程",
         "description": (
             "Supply air for the loads of a room, apparatus dew point and bypass factor of cooling coils, "
-            "systems with return air, fresh air and reheat, winter operation with humidifiers, "
-            "evaporative cooling, dedicated outdoor air, heat recovery, filters in series, condensate "
-            "traps and fan power."
+            "systems with return air, fresh air and reheat, several zones, variable air volume terminals, "
+            "winter operation with humidifiers, evaporative cooling, dedicated outdoor air, heat "
+            "recovery, filters in series, condensate drains and traps, and the pressure and power of "
+            "fans."
         ),
     },
     "heating-cooling-terminals": {
@@ -68,6 +69,15 @@ HVAC_GROUPS = {
             "Area, sections, output and water flow of radiators, and floors, ceilings and walls with "
             "pipes: heat per area, surface temperature, pipe length and loops, and cooling without "
             "condensation."
+        ),
+    },
+    "hydronic-systems": {
+        "name": "Chilled and heating water systems",
+        "name_zh": "空调与供暖水系统",
+        "description": (
+            "Water flow of loads, pipe size and friction, gravity head, index loop with direct and "
+            "reverse return, balance of loops, balancing and control valves, electricity of the pumps, "
+            "make-up water and buffer tanks."
         ),
     },
     "cooling-towers": {
@@ -167,6 +177,28 @@ HVAC_SYMBOLS = {
     "t_sm": r"t_{sm}",
     "t_wm": r"t_{wm}",
     "Δt_ls": r"\Delta t_{ls}",
+    "V_ot": r"V_{ot}",
+    "V_st": r"V_{st}",
+    "Δp_ex": r"\Delta p_{ex}",
+    "s_in": r"s_{in}",
+    "Δd_w": r"\Delta d_w",
+    "ΔP_j": r"\Delta P_j",
+    "ΔP_max": r"\Delta P_{max}",
+    "ΔP_min": r"\Delta P_{min}",
+    "ΔP_x": r"\Delta P_x",
+    "ΔP_0": r"\Delta P_0",
+    "ΔP_v": r"\Delta P_v",
+    "ΔP_o": r"\Delta P_o",
+    "ΔP_c": r"\Delta P_c",
+    "EHR": r"EHR",
+    "EHR_a": r"EHR_a",
+    "ECR": r"ECR",
+    "ECR_a": r"ECR_a",
+    "Δt_j": r"\Delta t_j",
+    "ΔP_si": r"\Delta P_{si}",
+    "ΔP_ri": r"\Delta P_{ri}",
+    "ΔP_i": r"\Delta P_i",
+    "ΔP_bi": r"\Delta P_{bi}",
 }
 
 HVAC = {
@@ -1353,6 +1385,22 @@ HVAC = {
             r"Q_o = x_o m_s (h_i - h_o)",
         ],
     },
+    "mechanical/N-5008": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5008-several-zones-fresh-air",
+        "featured_case": "N-5008-V1",
+        "guidance": (
+            "Use this for one air handler with return air that serves zones with different needs, such as "
+            "offices and a meeting room. For one room use mechanical/N-1201."
+        ),
+        "formulas_latex": [
+            r"V_{st} = \sum V_{si}, \quad X = \frac{\sum V_{oi}}{V_{st}}",
+            r"Z = \max \frac{V_{oi}}{V_{si}}",
+            r"Y = \frac{X}{1 + X - Z}",
+            r"V_{ot} = Y \, V_{st}",
+            r"V_{sv} = (Z - Y) \, V_{st}",
+        ],
+    },
     "mechanical/N-5108": {
         "group": "air-conditioning-processes",
         "slug": "n-5108-indirect-evaporative-cooling",
@@ -1387,6 +1435,41 @@ HVAC = {
             r"E_n = 1 - \frac{C_{in}}{C_o}",
             r"E_x = 1 - \frac{C_{in}}{C_c}",
             r"D_f = E \, C_o Q_d t_f, \quad D_1 = E_1 C_o Q_d t_f",
+        ],
+    },
+    "mechanical/N-5114": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5114-air-handler-pressure",
+        "featured_case": "N-5114-V1",
+        "guidance": (
+            "Use this to order an air handling unit: it gives the external pressure and the total "
+            "pressure of the fan. Find the losses of the ducts with mechanical/Q-6105."
+        ),
+        "formulas_latex": [
+            r"\Delta p_{in} = \sum \Delta p_i",
+            r"\Delta p_{ex} = \Delta p_s + \Delta p_r",
+            r"p_t = (1 + m_p)(\Delta p_{in} + \Delta p_{ex})",
+            r"p_e = p_t - \Delta p_{in}",
+            r"s_{in} = \frac{\Delta p_{in}}{\Delta p_{in} + \Delta p_{ex}}",
+            r"p_{st} = p_t - \frac{\rho v_f^2}{2}",
+        ],
+    },
+    "mechanical/N-5116": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5116-condensate-pipe",
+        "featured_case": "N-5116-V1",
+        "guidance": (
+            "Use this to size the drain pipe of cooling coils. Give the air before and after the coil, or "
+            "only the cooling load. For the trap at the drain pan use mechanical/N-5117."
+        ),
+        "formulas_latex": [
+            r"M_w = \frac{\rho V (w_1 - w_2)}{1000} \ \text{or} \ g_w Q",
+            r"\varphi = 2 \arccos(1 - 2 h_d)",
+            r"A = \frac{d^2 (\varphi - \sin \varphi)}{8}, \quad R = \frac{d}{4} \left( 1 - \frac{\sin \varphi}{\varphi} \right)",
+            r"M_d = 3.6 \cdot 10^6 \, \frac{A R^{2/3} \sqrt{i}}{n_m}",
+            r"d_m = d \left( \frac{M_w}{M_d} \right)^{3/8}",
+            r"v = \frac{R^{2/3} \sqrt{i}}{n_m}",
+            r"u = \frac{M_w}{M_d}",
         ],
     },
     "mechanical/N-5117": {
@@ -1457,6 +1540,24 @@ HVAC = {
             r"Q_c = m_f (h_o - h_c)",
             r"m_k = m_f (W_o - W_s)",
             r"Q_a = m_f (1.006 + 1.86 \, W_s)(t_i - t_c)",
+        ],
+    },
+    "mechanical/N-5208": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5208-vav-terminal",
+        "featured_case": "N-5208-V1",
+        "guidance": (
+            "Use this to choose a terminal and its set points. Give the fresh air need to see whether it "
+            "rules the smallest flow, and the heat loss for the reheat coil."
+        ),
+        "formulas_latex": [
+            r"V_{max} = \frac{3600 \, Q_s}{\rho c_p (t_n - t_s)}, \quad c_p = 1.01 \ \text{kJ/(kg·K)}",
+            r"V_f = \frac{V_o}{Y}",
+            r"V_{min} = \max(k_m V_{max}, \ V_f)",
+            r"k = \frac{V_{min}}{V_{max}}",
+            r"Q_{min} = \frac{\rho c_p V_{min} (t_n - t_s)}{3600}",
+            r"t_h = t_w + \frac{3600 \, Q_h}{\rho c_p V_{min}}",
+            r"Q_r = \frac{\rho c_p V_{min} (t_h - t_s)}{3600}",
         ],
     },
     "mechanical/N-5211": {
@@ -1888,6 +1989,24 @@ HVAC = {
             r"v = \frac{4 \, G}{3600 \cdot 995 \, \pi d_i^2 n_l}",
         ],
     },
+    "mechanical/N-7009": {
+        "group": "hydronic-systems",
+        "slug": "n-7009-plastic-pipe-friction",
+        "featured_case": "N-7009-V1",
+        "guidance": (
+            "Use this for floor heating loops and other small heating pipes. For the length of the loops "
+            "use mechanical/N-7008, for steel pipes of chilled water mechanical/N-7102."
+        ),
+        "formulas_latex": [
+            r"d_c = d_n \ \text{or} \ 0.5 \, (2 d_w + \Delta d_w - 4 \delta - 2 \Delta \delta)",
+            r"v = \frac{4G}{3600 \, \pi d_c^2}, \quad Re = \frac{d_c v}{\mu_t}",
+            r"b = 1 + \frac{\lg Re}{\lg(500 \, d_c / k_d)} \le 2, \quad k_d = 10^{-5} \ \text{m}",
+            r"\lambda = \left\{ \frac{0.5}{\lg(3.7 \, d_c / k_d)} \left[ \frac{b}{2} + \frac{1.312 (2 - b) \lg(3.7 \, d_c / k_d)}{\lg Re - 1} \right] \right\}^2",
+            r"\text{copper:} \ \frac{1}{\sqrt{\lambda}} = -2 \lg \left( \frac{2.51}{Re \sqrt{\lambda}} + \frac{K}{3.72 \, d_c} \right)",
+            r"R = \frac{\lambda \rho v^2}{2 d_c}",
+            r"\Delta P_j = \zeta \frac{\rho v^2}{2}, \quad \Delta P = R \, l + \Delta P_j",
+        ],
+    },
     "mechanical/N-7011": {
         "group": "heating-cooling-terminals",
         "slug": "n-7011-radiant-cooling-dew-point",
@@ -1903,6 +2022,192 @@ HVAC = {
             r"q_m = \alpha_t (t_i - t_{sm})",
             r"t_s = \frac{t_{wg} + \alpha_t R_w t_i}{1 + \alpha_t R_w}",
             r"\Delta t_r = t_s - t_{dp}",
+        ],
+    },
+    "mechanical/N-7101": {
+        "group": "hydronic-systems",
+        "slug": "n-7101-water-flow",
+        "featured_case": "N-7101-V1",
+        "guidance": (
+            "Use this for each pipe section of a chilled or heating water system. Then find the pipe with "
+            "mechanical/N-7102."
+        ),
+        "formulas_latex": [
+            r"G_s = \sum \frac{n_j Q_j}{1.163 \, \Delta t_j}",
+            r"G = \min(G_s, \ G_p)",
+            r"Q = \sum n_j Q_j",
+            r"\Delta t = \frac{Q}{1.163 \, G_s}",
+            r"M = \frac{G}{3.6}",
+            r"k_G = \frac{G}{G_s}",
+        ],
+    },
+    "mechanical/N-7102": {
+        "group": "hydronic-systems",
+        "slug": "n-7102-water-pipe-size",
+        "featured_case": "N-7102-V1",
+        "guidance": (
+            "Use this for steel pipes of chilled and cooling water. Take the water flow from "
+            "mechanical/N-7101 and check the loops with mechanical/N-7106."
+        ),
+        "formulas_latex": [
+            r"R = 105000 \, C_h^{-1.85} d_j^{-4.87} q^{1.85}, \quad q = \frac{G}{3600}",
+            r"C_h = 120 \ \text{(closed)}, \ 100 \ \text{(open)}",
+            r"d_1 = d(R_1), \quad d_2 = d(R_2)",
+            r"v = \frac{4q}{\pi d_j^2}",
+            r"\Delta P = \frac{R \, l}{1000}",
+        ],
+    },
+    "mechanical/N-7103": {
+        "group": "hydronic-systems",
+        "slug": "n-7103-gravity-head",
+        "featured_case": "N-7103-V1",
+        "guidance": (
+            "Use this for two-pipe systems over several storeys, and for natural circulation. Then "
+            "compare the loops with mechanical/N-7104."
+        ),
+        "formulas_latex": [
+            r"p_g = h \, (\rho_h - \rho_g) \, g",
+            r"H_g = \frac{2}{3} \, p_g",
+            r"s_g = \frac{H_g}{1000 \, \Delta P}",
+            r"g = 9.81 \ \text{m/s}^2",
+        ],
+    },
+    "mechanical/N-7104": {
+        "group": "hydronic-systems",
+        "slug": "n-7104-loop-balance",
+        "featured_case": "N-7104-V1",
+        "guidance": (
+            "Use this after the pressure losses of the loops are known. mechanical/N-7106 finds them from "
+            "the pipe sections; mechanical/N-7107 gives the balancing valve."
+        ),
+        "formulas_latex": [
+            r"\Delta P_{max} = \max \Delta P_i, \quad \Delta P_{min} = \min \Delta P_i",
+            r"x_m = 100 \, \frac{\Delta P_{max} - \Delta P_{min}}{\Delta P_{max}}",
+            r"\Delta P_x = \Delta P_{max} - \Delta P_{min}",
+            r"x_G = 100 \left( \sqrt{\frac{\Delta P_{max}}{\Delta P_{min}}} - 1 \right)",
+            r"n_x: \ 100 \left( 1 - \frac{\Delta P_i}{\Delta P_{max}} \right) > x_a",
+            r"u = \frac{x_m}{x_a}",
+        ],
+    },
+    "mechanical/N-7106": {
+        "group": "hydronic-systems",
+        "slug": "n-7106-index-loop",
+        "featured_case": "N-7106-V1",
+        "guidance": (
+            "Use this for a main with several branches. Give the loss of each section at design flow, in "
+            "the order in which the supply water reaches the branches."
+        ),
+        "formulas_latex": [
+            r"\text{direct:} \ \Delta P_j = \sum_{i \le j} (\Delta P_{si} + \Delta P_{ri}) + \Delta P_{bj}",
+            r"\text{reverse:} \ \Delta P_j = \sum_{i \le j} \Delta P_{si} + \Delta P_{bj} + \sum_{i \ge j} \Delta P_{ri}",
+            r"\Delta P = \Delta P_0 + \max \Delta P_j",
+            r"p_p = (1 + m_p) \, \Delta P",
+            r"H = \frac{1000 \, p_p}{\rho g}, \ \rho = 1000 \ \text{kg/m}^3",
+            r"x_m = 100 \left( 1 - \frac{\Delta P_{min}}{\Delta P_{max}} \right)",
+        ],
+    },
+    "mechanical/N-7107": {
+        "group": "hydronic-systems",
+        "slug": "n-7107-balancing-valve",
+        "featured_case": "N-7107-V1",
+        "guidance": (
+            "Use this for a static balancing valve that takes the excess pressure found by "
+            "mechanical/N-7104. For a control valve use mechanical/N-7109."
+        ),
+        "formulas_latex": [
+            r"K_v = \frac{316 \, G}{\sqrt{1000 \, \Delta P_v}}",
+            r"\varphi = \frac{K_v}{K_{vs}}",
+            r"l_v = 100 \left( 1 + \frac{\ln \varphi}{\ln R_v} \right) \ \text{(equal percentage)}",
+            r"l_v = 100 \, \varphi \ \text{(linear)}",
+            r"\Delta P_o = \frac{1}{1000} \left( \frac{316 \, G}{K_{vs}} \right)^2",
+        ],
+    },
+    "mechanical/N-7109": {
+        "group": "hydronic-systems",
+        "slug": "n-7109-control-valve-authority",
+        "featured_case": "N-7109-V1",
+        "guidance": (
+            "Use this for the control valve of an air handler, fan coil unit or heat exchanger. For a "
+            "valve behind a pump with its curve use mechanical/Q-2008."
+        ),
+        "formulas_latex": [
+            r"\Delta P_t = \Delta P_c \frac{S_t}{1 - S_t}",
+            r"K_v = \frac{316 \, G}{\sqrt{1000 \, \Delta P_t}}",
+            r"\Delta P_{min} = \frac{1}{1000} \left( \frac{316 \, G}{K_{vs}} \right)^2",
+            r"\Delta P = \Delta P_{min} + \Delta P_c, \quad S = \frac{\Delta P_{min}}{\Delta P}",
+            r"\varphi = R_v^{l_v/100 - 1} \ \text{or} \ \frac{l_v}{100} \ \text{(linear)}",
+            r"q_l = \frac{100}{\sqrt{1 - S + S/\varphi^2}}",
+        ],
+    },
+    "mechanical/N-7112": {
+        "group": "hydronic-systems",
+        "slug": "n-7112-heating-pump-electricity",
+        "featured_case": "N-7112-V1",
+        "guidance": (
+            "Use this for the circulating pumps of radiator and floor heating. For chilled water and hot "
+            "water of air conditioning use mechanical/N-7113."
+        ),
+        "formulas_latex": [
+            r"EHR = \frac{0.003096}{Q} \sum \frac{n_i G_i H_i}{\eta_i}",
+            r"EHR_a = \frac{A (B + \alpha \, \Sigma L)}{\Delta T}",
+            r"A = 0.004225, \ 0.003858, \ 0.003749 \ \text{for} \ G_i \le 60, \ \le 200, \ > 200 \ \text{m}^3/\text{h}",
+            r"B = 17 \ \text{(primary)}, \ 21 \ \text{(secondary)}",
+            r"\alpha = 0.0115; \ 0.003833 + \frac{3.067}{\Sigma L}; \ 0.0069",
+            r"N_e = EHR \cdot Q",
+            r"u = \frac{EHR}{EHR_a}",
+        ],
+    },
+    "mechanical/N-7113": {
+        "group": "hydronic-systems",
+        "slug": "n-7113-chilled-water-pump-electricity",
+        "featured_case": "N-7113-V1",
+        "guidance": (
+            "Use this for chilled water pumps and for hot water pumps of air conditioning. For radiator "
+            "and floor heating use mechanical/N-7112."
+        ),
+        "formulas_latex": [
+            r"ECR = \frac{0.003096}{Q} \sum \frac{n_i G_i H_i}{\eta_i}",
+            r"ECR_a = \frac{A (B + \alpha \, \Sigma L)}{\Delta T}",
+            r"A = 0.004225, \ 0.003858, \ 0.003749 \ \text{for} \ G_i \le 60, \ \le 200, \ > 200 \ \text{m}^3/\text{h}",
+            r"B = 28 + 5 (n_s - 1) \ \text{(cooling)}; \ 22, \ 27 \ \text{or} \ 21, \ 25 \ \text{(heating)}",
+            r"\Delta T = 5 \ \text{K (cooling)}; \ 15, \ 10, \ 5 \ \text{K (heating)}; \ \text{or} \ \Delta T_u",
+            r"\alpha = 0.02; \ 0.016 + \frac{1.6}{\Sigma L}; \ 0.013 + \frac{4.6}{\Sigma L} \ \text{(cooling)}",
+            r"N_e = ECR \cdot Q",
+            r"u = \frac{ECR}{ECR_a}",
+        ],
+    },
+    "mechanical/N-7202": {
+        "group": "hydronic-systems",
+        "slug": "n-7202-make-up-water",
+        "featured_case": "N-7202-V1",
+        "guidance": (
+            "Use this for closed chilled and heating water systems. For the expansion tank use "
+            "mechanical/S-7002 or mechanical/S-7003."
+        ),
+        "formulas_latex": [
+            r"V_s = V_c \ \text{or} \ \frac{v_c A_f}{1000}",
+            r"G_m = 0.01 \, V_s",
+            r"G_p = k_p V_s",
+            r"p_0 = \frac{\rho g h_s}{1000} + p_a, \ \rho = 1000 \ \text{kg/m}^3",
+            r"p_p = p_0 + \Delta p_m + \Delta p_l - \frac{\rho g h_t}{1000}",
+            r"H = \frac{1000 \, p_p}{\rho g}",
+            r"V_t = \frac{G_p \tau}{60}",
+            r"\tau_f = \frac{V_s}{G_p}",
+        ],
+    },
+    "mechanical/N-7204": {
+        "group": "hydronic-systems",
+        "slug": "n-7204-buffer-tank",
+        "featured_case": "N-7204-V1",
+        "guidance": (
+            "Use this when the lowest stage of a chiller or heat pump gives more than the load. For "
+            "storage over hours use another method."
+        ),
+        "formulas_latex": [
+            r"V_n = \frac{60 \, \tau \, (Q_{min} - Q_l)}{4186.8 \, \Delta t_b}",
+            r"V_b = \max(V_n - V_s, \ 0)",
+            r"\tau_a = \frac{4186.8 \, (V_s + V_t) \, \Delta t_b}{60 \, (Q_{min} - Q_l)}",
+            r"n_h = \frac{3600 \, Q_{min}}{4 \cdot 4186.8 \, (V_s + V_t) \, \Delta t_b}",
         ],
     },
     "mechanical/N-9001": {

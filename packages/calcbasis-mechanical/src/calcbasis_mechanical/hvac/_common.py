@@ -383,6 +383,42 @@ JGJ_440_DUCTS = _chinese(
 )
 
 
+GB_50736_WATER = _chinese(
+    "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings "
+    "(民用建筑供暖通风与空气调节设计规范)",
+    2012,
+    "Clauses 5.9.11, 5.9.14, 5.9.16, 6.5.1, 8.5.12 to 8.5.18, 8.5.23, 8.11.13 and 9.2.5, with their explanations",
+    "nuantong/908efaf8.html",
+    "Read for the balance of parallel loops, the gravity head, the electricity of circulating pumps, make-up water, "
+    "condensate pipes and the authority of control valves. That page prints 0.0015 for a factor of clause 8.11.13 that "
+    "is 0.0115 in GB 50189-2015 and by the continuity of the equations.",
+)
+GB_50189_WATER = _chinese(
+    "GB 50189-2015 Design standard for energy efficiency of public buildings (公共建筑节能设计标准)",
+    2015,
+    "Clauses 4.3.3, 4.3.9 and 4.3.12",
+    "nuantong/d45dbcfa.html",
+    "Read for the electricity ratio of heating and air conditioning pumps with its coefficients, and for the fresh air "
+    "of systems with several zones.",
+)
+MEASURES_WATER = _chinese(
+    "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning "
+    "(全国民用建筑工程设计技术措施 暖通空调·动力)",
+    2009,
+    "Clauses 5.4.17, 5.8.2, 5.8.3, 5.10.6, 5.11.4 and 6.9.1 to 6.9.5",
+    "nuantong/ae16f016.html",
+    "Read for the water flow of a load, the friction of pipes, the loss of valves, the fresh air of several zones, "
+    "variable air volume terminals, condensate and make-up water.",
+)
+JGJ_142_PIPES = _chinese(
+    "JGJ 142-2012 Technical specification for radiant heating and cooling (辐射供暖供冷技术规程)",
+    2012,
+    "Clauses 3.5.11, 3.6.1 to 3.6.3 and 3.6.7, annex D",
+    "nuantong/d6732634.html",
+    "Read for the friction of plastic, composite and copper pipes and the limits of velocity and pressure loss.",
+)
+
+
 def _tower(lecture: int, section: str, note: str) -> Source:
     return Source(
         title=f"NPTEL course 103103035, Mass Transfer Operation 1, module 6, lecture {lecture}: cooling towers",

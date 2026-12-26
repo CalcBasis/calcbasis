@@ -1,0 +1,231 @@
+calculation: mechanical/N-7113
+cases:
+- id: N-7113-V1
+  title: Chilled water, primary pumps
+  kind: hand_calculation
+  source: 0.003096·3·200·32/0.75/3500 = 0.02265; limit 0.003858·(28 + 0.02·300)/5 = 0.02623.
+  inputs:
+    pumps: &id001
+    - number: 3
+      flow: 200 m**3/h
+      head: 32 m
+      efficiency: 0.75
+    load: 3500 kW
+    service: cooling
+    pipe_length: 300 m
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 0.0226450286
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 0.0262344
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.863180731
+        unit: '1'
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 79.2576
+        unit: kW
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 0.02
+        unit: 1/m
+        rel_tol: 1.0e-06
+      flow_factor:
+        value: 0.003858
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_difference:
+        value: 5.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      system_factor:
+        value: 28.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7113-V2
+  title: Primary and secondary pumps
+  kind: hand_calculation
+  source: B = 33, α = 0.016 + 1.6/700.
+  inputs:
+    pumps:
+    - number: 3
+      flow: 220 m**3/h
+      head: 16 m
+      efficiency: 0.75
+    - number: 3
+      flow: 220 m**3/h
+      head: 18 m
+      efficiency: 0.75
+    load: 3500 kW
+    service: cooling
+    pipe_length: 700 m
+    pump_stages: 2
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 0.03434084
+        unit: '1'
+        rel_tol: 1.0e-06
+      system_factor:
+        value: 33.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.0264663771
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7113-V3
+  title: Hot water, two pipes, cold zone
+  kind: hand_calculation
+  source: B = 21, α = 0.0016 + 0.56/1200, 15 K.
+  inputs:
+    pumps:
+    - number: 2
+      flow: 60 m**3/h
+      head: 24 m
+      efficiency: 0.68
+    load: 2000 kW
+    service: heating
+    pipes: two_pipe
+    climate: cold
+    pipe_length: 1200 m
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 0.00661353333
+        unit: '1'
+        rel_tol: 1.0e-06
+      system_factor:
+        value: 21.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_difference:
+        value: 15.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-7113-V4
+  title: Hot water of a heat pump, four pipes
+  kind: hand_calculation
+  source: '5 K of the unit, three stages: B = 22 + 5 + 4 = 31.'
+  inputs:
+    pumps:
+    - number: 2
+      flow: 60 m**3/h
+      head: 24 m
+      efficiency: 0.68
+    load: 700 kW
+    service: heating
+    pump_stages: 3
+    temperature_difference: 5 delta_degC
+    pipe_length: 500 m
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 0.03198325
+        unit: '1'
+        rel_tol: 1.0e-06
+      system_factor:
+        value: 31.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7113-V5
+  title: Two pipes, severe cold, three stages
+  kind: hand_calculation
+  source: B = 21 + 4 + 4.
+  inputs:
+    pumps:
+    - number: 1
+      flow: 60 m**3/h
+      head: 25 m
+      efficiency: 0.68
+    load: 1000 kW
+    service: heating
+    pipes: two_pipe
+    climate: severe_cold
+    pump_stages: 3
+    pipe_length: 200 m
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 0.00867533333
+        unit: '1'
+        rel_tol: 1.0e-06
+      system_factor:
+        value: 29.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7113-V6
+  title: Pumps too strong
+  kind: hand_calculation
+  source: 50 m.
+  inputs:
+    pumps:
+    - number: 3
+      flow: 200 m**3/h
+      head: 50 m
+      efficiency: 0.7
+    load: 3500 kW
+    service: cooling
+    pipe_length: 300 m
+  expect:
+    warnings:
+    - above_limit
+    results:
+      ratio:
+        value: 0.0379102041
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7113-B1
+  title: 1000 m
+  kind: boundary
+  source: '0.013 + 4.6/1000 = 0.016 + 1.6/1000: both rows meet.'
+  inputs:
+    pumps: *id001
+    load: 3500 kW
+    service: cooling
+    pipe_length: 1000 m
+  expect:
+    results:
+      length_factor:
+        value: 0.0176
+        unit: 1/m
+        rel_tol: 1.0e-06
+- id: N-7113-R1
+  title: Climate missing
+  kind: reject
+  source: Hot water needs it.
+  inputs:
+    pumps: *id001
+    load: 3500 kW
+    service: heating
+    pipe_length: 300 m
+  expect_error: missing_input
+- id: N-7113-R2
+  title: Service missing
+  kind: reject
+  source: Cooling or heating.
+  inputs:
+    pumps: *id001
+    load: 3500 kW
+    pipe_length: 300 m
+  expect_error: missing_input
+- id: N-7113-R3
+  title: Load slip
+  kind: reject
+  source: 3.5 kW.
+  inputs:
+    pumps: *id001
+    load: 3.5 kW
+    service: cooling
+    pipe_length: 300 m
+  expect_error: out_of_scope

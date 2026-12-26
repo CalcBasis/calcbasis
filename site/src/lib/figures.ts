@@ -60,6 +60,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'zone-fresh-air' | 'air-unit-pressure' | 'condensate-drain' | 'vav-box' | 'water-pipe' | 'water-loop' | 'gravity-heating' | 'parallel-loops' | 'valve-circuit' | 'make-up-water' | 'buffer-tank'
   | 'free-air-jet' | 'bent-air-jet' | 'ceiling-air-jet' | 'diffuser-pair' | 'vertical-air-jet' | 'draft-chart' | 'return-opening' | 'displacement-room' | 'raised-floor' | 'cold-glass-flow' | 'warm-object-plume' | 'duct-shapes'
   | 'flame-plume' | 'smoke-vent-test' | 'smoke-inlet-pair' | 'hot-layer-plume' | 'smoke-backflow' | 'leaky-room' | 'gaps-in-series' | 'stack-effect-shaft' | 'fire-room-pressure' | 'smoke-zone-vent' | 'smoke-purge-curve' | 'elevator-piston'
   | 'smoke-layer-room' | 'atrium-spill-plume' | 'fire-growth-curve' | 'smoke-inlet-depth' | 'smoke-zones-system' | 'pressurised-stair' | 'door-against-pressure'
@@ -3948,6 +3949,86 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'duct-shapes', title: 'Air that leaks from ducts',
     labels: { p: 'p_w', Q: 'Q_a', A: 'A_d', V: 'V' },
     caption: 'Ducts leak at their seams and joints.',
+  },
+  'mechanical/N-5008': {
+    figure: 'zone-fresh-air', title: 'One system for zones with different needs',
+    labels: { Vot: 'V_ot', Vst: 'V_st', X: 'X', Y: 'Y', Z: 'Z', Vs: 'V_si', Vo: 'V_oi' },
+    caption: 'The red zone asks for the greatest share of fresh air.',
+  },
+  'mechanical/N-5114': {
+    figure: 'air-unit-pressure', title: 'Pressures of an air handling unit',
+    labels: { dpi: 'Δ p_i', dps: 'Δ p_s', dpr: 'Δ p_r', pt: 'p_t', pe: 'p_e', vf: 'v_f', dpin: 'Δ p_in' },
+    caption: 'The external pressure is what the unit leaves for the ducts.',
+  },
+  'mechanical/N-5116': {
+    figure: 'condensate-drain', title: 'Drain pipe of a cooling coil',
+    labels: { V: 'V', w1: 'w_1', w2: 'w_2', Mw: 'M_w', i: 'i', d: 'd', h: 'h_d', v: 'v' },
+    caption: 'The space above the water lets air pass.',
+  },
+  'mechanical/N-5208': {
+    figure: 'vav-box', title: 'Terminal with damper and reheat coil',
+    labels: { ts: 't_s', tn: 't_n', th: 't_h', Vmax: 'V_max', Vmin: 'V_min', Qs: 'Q_s', Qr: 'Q_r', Qh: 'Q_h' },
+    caption: 'The smallest flow keeps the room supplied with fresh air.',
+  },
+  'mechanical/N-7009': {
+    figure: 'water-pipe', title: 'Pipe of a heating loop',
+    labels: { G: 'G', v: 'v', d: 'd_c', dw: 'd_w', s: 'δ', l: 'l', R: 'R', dP: 'Δ P' },
+    caption: 'Small pipes lose much pressure: the loss grows with about the fifth power of the diameter.',
+  },
+  'mechanical/N-7101': {
+    figure: 'water-loop', title: 'Units on a common pipe',
+    labels: { G: 'G', Q: 'Q', dt: 'Δ t', Gj: 'G_s', Qj: 'Q_j' },
+    caption: 'Each unit adds the flow that its load and temperature difference need.',
+  },
+  'mechanical/N-7102': {
+    figure: 'water-pipe', title: 'Chilled water pipe',
+    labels: { G: 'G', v: 'v', d: 'd_j', l: 'l', R: 'R', dP: 'Δ P', d1: 'd_1', d2: 'd_2' },
+    caption: 'Diameters between the two limits give the usual friction per metre.',
+  },
+  'mechanical/N-7103': {
+    figure: 'gravity-heating', title: 'Two storeys of a two-pipe heating system',
+    labels: { tg: 't_g', th: 't_h', rg: 'ρ_g', rh: 'ρ_h', h: 'h', p: 'H_g' },
+    caption: 'The higher radiator gets the additional pressure.',
+  },
+  'mechanical/N-7104': {
+    figure: 'parallel-loops', title: 'Loops between the same two points',
+    labels: { Pb: 'Δ P_i', Pmin: 'Δ P_min', Pmax: 'Δ P_max', Px: 'Δ P_x' },
+    caption: 'A valve in the near loop takes the excess pressure.',
+  },
+  'mechanical/N-7106': {
+    figure: 'parallel-loops', title: 'Branches of a two-pipe system',
+    labels: { P0: 'Δ P_0', H: 'H', Ps: 'Δ P_si', Pb: 'Δ P_bi', Pr: 'Δ P_ri' },
+    caption: 'With direct return, as drawn, the last branch has the longest way. With reverse return all ways are about as long.',
+  },
+  'mechanical/N-7107': {
+    figure: 'valve-circuit', title: 'Balancing valve in a branch',
+    labels: { G: 'G', Pv: 'Δ P_v', K: 'K_v', lv: 'l_v' },
+    caption: 'The valve takes the pressure that the branch does not need.',
+  },
+  'mechanical/N-7109': {
+    figure: 'valve-circuit', title: 'Control valve and coil',
+    labels: { G: 'G', Pc: 'Δ P_c', Pv: 'Δ P_min', P: 'Δ P', K: 'K_vs', S: 'S', lv: 'l_v' },
+    caption: 'The authority is the share of the valve in the pressure of the branch.',
+  },
+  'mechanical/N-7112': {
+    figure: 'water-loop', title: 'Heating system with its pump',
+    labels: { G: 'G_i', Q: 'Q', dt: 'Δ T', H: 'H_i', L: 'Σ L', eta: 'η_i' },
+    caption: 'The pipe length counts supply and return.',
+  },
+  'mechanical/N-7113': {
+    figure: 'water-loop', title: 'Air conditioning water system with its pump',
+    labels: { G: 'G_i', Q: 'Q', dt: 'Δ T', H: 'H_i', L: 'Σ L', eta: 'η_i' },
+    caption: 'The pipe length counts supply and return.',
+  },
+  'mechanical/N-7202': {
+    figure: 'make-up-water', title: 'Make-up water of a closed system',
+    labels: { Vs: 'V_s', Vt: 'V_t', Gp: 'G_p', Gm: 'G_m', pp: 'p_p', p0: 'p_0', hs: 'h_s', ht: 'h_t', pa: 'p_a' },
+    caption: 'The pressure is kept where the pipe of the make-up pump joins.',
+  },
+  'mechanical/N-7204': {
+    figure: 'buffer-tank', title: 'Machine, buffer tank and load',
+    labels: { Q: 'Q_min', Ql: 'Q_l', V: 'V_b', Vs: 'V_s', dt: 'Δ t_b', tau: 'τ' },
+    caption: 'While the machine runs, the tank changes its temperature by the control band.',
   },
   'mechanical/N-5001': {
     figure: 'supply-line', title: 'From supply air to room air',

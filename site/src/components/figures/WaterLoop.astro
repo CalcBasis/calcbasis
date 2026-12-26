@@ -1,0 +1,14 @@
+---
+/** A closed water circuit with a plant, a pump and units in parallel. Slots: G, Q, dt, H, L, Gj, Qj, eta, tg, th. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="The pump sends the water from the plant to the units and back.">
+  <Defs />
+
+  <path d="M60 110 V50 H410 M210 50 V96 M310 50 V96 M410 48 V96" stroke="#2f6f8f" stroke-width="4" fill="none" /><path d="M210 160 V230 M310 160 V230 M410 160 V232 M412 230 H60 V180" stroke="#c4572b" stroke-width="4" fill="none" /><rect x="24" y="110" width="72" height="70" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><rect x="182" y="96" width="56" height="64" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><path d="M188 128 l5.5 -4.5 l5.5 9.0 l5.5 -9.0 l5.5 9.0 l5.5 -9.0 l5.5 9.0 l5.5 -9.0 l5.5 4.5" stroke="#14232b" stroke-width="1.5" fill="none" /><rect x="282" y="96" width="56" height="64" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><path d="M288 128 l5.5 -4.5 l5.5 9.0 l5.5 -9.0 l5.5 9.0 l5.5 -9.0 l5.5 9.0 l5.5 -9.0 l5.5 4.5" stroke="#14232b" stroke-width="1.5" fill="none" /><rect x="382" y="96" width="56" height="64" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><path d="M388 128 l5.5 -4.5 l5.5 9.0 l5.5 -9.0 l5.5 9.0 l5.5 -9.0 l5.5 9.0 l5.5 -9.0 l5.5 4.5" stroke="#14232b" stroke-width="1.5" fill="none" /><circle cx="130" cy="50" r="14" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M122 40 L144 50 L122 60" stroke="#14232b" stroke-width="2" fill="none" />
+  <g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="154" y1="38" x2="190" y2="38" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="190" y1="246" x2="150" y2="246" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none">{l.L && <g><line x1="62" y1="270" x2="410" y2="270" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.Q} x={60} y={152} anchor="middle" /><Sym s={l.G} x={164} y={24} /><Sym s={l.H} x={130} y={86} anchor="middle" /><Sym s={l.eta} x={130} y={28} anchor="middle" /><Sym s={l.dt} x={150} y={142} anchor="middle" /><Sym s={l.Gj} x={222} y={82} /><Sym s={l.Qj} x={262} y={132} anchor="middle" /><Sym s={l.L} x={236} y={264} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,215 @@
+calculation: mechanical/N-7009
+cases:
+- id: N-7009-V1
+  title: Pipe with 12.1 mm at 0.28 m/s
+  kind: published
+  source: 'JGJ 142-2012, annex D, table D.0.1: 120.54 Pa/m at 55 °C with 1000 kg/m³; this uses 985.7 kg/m³.'
+  inputs:
+    inner_diameter: 12.1 mm
+    velocity: 0.28 m/s
+    water_temperature: 55 degC
+    length: 1 m
+  expect:
+    no_warnings: true
+    results:
+      friction_per_length:
+        value: 120.54
+        unit: Pa/m
+        rel_tol: 0.025
+      diameter:
+        value: 12.1
+        unit: mm
+        rel_tol: 1.0e-06
+- id: N-7009-V2
+  title: Pipe with 15.7 mm at 0.28 m/s
+  kind: published
+  source: 'JGJ 142-2012, annex D, table D.0.1: 85.81 Pa/m at 55 °C with 1000 kg/m³; this uses 985.7 kg/m³.'
+  inputs:
+    inner_diameter: 15.7 mm
+    velocity: 0.28 m/s
+    water_temperature: 55 degC
+    length: 1 m
+  expect:
+    no_warnings: true
+    results:
+      friction_per_length:
+        value: 85.81
+        unit: Pa/m
+        rel_tol: 0.025
+      diameter:
+        value: 15.7
+        unit: mm
+        rel_tol: 1.0e-06
+- id: N-7009-V3
+  title: Pipe with 19.9 mm at 0.2 m/s
+  kind: published
+  source: 'JGJ 142-2012, annex D, table D.0.1: 34.99 Pa/m at 55 °C with 1000 kg/m³; this uses 985.7 kg/m³.'
+  inputs:
+    inner_diameter: 19.9 mm
+    velocity: 0.2 m/s
+    water_temperature: 55 degC
+    length: 1 m
+  expect:
+    warnings:
+    - slow_water
+    results:
+      friction_per_length:
+        value: 34.99
+        unit: Pa/m
+        rel_tol: 0.025
+      diameter:
+        value: 19.9
+        unit: mm
+        rel_tol: 1.0e-06
+- id: N-7009-V4
+  title: Copper pipe 15 x 1
+  kind: hand_calculation
+  source: Colebrook by root finding, 60 m and ζ = 10.
+  inputs:
+    pipe: copper
+    outer_diameter: 15 mm
+    wall: 1 mm
+    velocity: 0.6 m/s
+    water_temperature: 45 degC
+    length: 60 m
+    local_coefficients: 10
+  expect:
+    no_warnings: true
+    results:
+      friction_factor:
+        value: 0.0301679124
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 12955.9078
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_per_length:
+        value: 413.621527
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      local_loss:
+        value: 1.78238381
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 26.5996754
+        unit: kPa
+        rel_tol: 1.0e-06
+      diameter:
+        value: 13.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: N-7009-V5
+  title: Inner diameter from the tolerances
+  kind: hand_calculation
+  source: 0.5·(2·20 + 0.3 − 4·2 − 2·0.3) = 15.85 mm; 0.18 m³/h.
+  inputs:
+    outer_diameter: 20 mm
+    wall: 2 mm
+    outer_tolerance: 0.3 mm
+    wall_tolerance: 0.3 mm
+    flow: 0.18 m**3/h
+    water_temperature: 40 degC
+    length: 80 m
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 15.85
+        unit: mm
+        rel_tol: 1.0e-06
+      water_velocity:
+        value: 0.25340874
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-7009-V6
+  title: Long loop
+  kind: hand_calculation
+  source: 150 m of 12.1 mm at 0.5 m/s.
+  inputs:
+    inner_diameter: 12.1 mm
+    velocity: 0.5 m/s
+    water_temperature: 40 degC
+    length: 150 m
+  expect:
+    warnings:
+    - high_loss
+    results:
+      water_velocity:
+        value: 0.5
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-7009-B1
+  title: Slowest velocity advised
+  kind: boundary
+  source: 0.25 m/s gives no warning.
+  inputs:
+    inner_diameter: 16 mm
+    velocity: 0.25 m/s
+    water_temperature: 40 degC
+    length: 10 m
+  expect:
+    results:
+      water_velocity:
+        value: 0.25
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-7009-B2
+  title: Laminar flow
+  kind: boundary
+  source: 'Re = 2000 or so: the table goes there, the equation is meant for turbulent flow.'
+  inputs:
+    inner_diameter: 12.1 mm
+    velocity: 0.08 m/s
+    water_temperature: 55 degC
+    length: 1 m
+  expect:
+    warnings:
+    - laminar
+    - slow_water
+    results:
+      friction_per_length:
+        value: 14.31
+        unit: Pa/m
+        rel_tol: 0.03
+- id: N-7009-R1
+  title: Pipe size missing
+  kind: reject
+  source: Only the outer diameter.
+  inputs:
+    outer_diameter: 20 mm
+    velocity: 0.5 m/s
+    water_temperature: 40 degC
+    length: 10 m
+  expect_error: missing_input
+- id: N-7009-R2
+  title: Flow missing
+  kind: reject
+  source: Flow or velocity.
+  inputs:
+    inner_diameter: 16 mm
+    water_temperature: 40 degC
+    length: 10 m
+  expect_error: missing_input
+- id: N-7009-R3
+  title: Wall too thick
+  kind: reject
+  source: 2·12 mm in a 20 mm pipe.
+  inputs:
+    outer_diameter: 20 mm
+    wall: 12 mm
+    velocity: 0.5 m/s
+    water_temperature: 40 degC
+    length: 10 m
+  expect_error: out_of_scope
+- id: N-7009-R4
+  title: Creeping flow
+  kind: reject
+  source: 1 mm/s.
+  inputs:
+    inner_diameter: 16 mm
+    velocity: 0.001 m/s
+    water_temperature: 40 degC
+    length: 10 m
+  expect_error: out_of_scope

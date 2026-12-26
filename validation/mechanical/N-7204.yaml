@@ -1,0 +1,99 @@
+calculation: mechanical/N-7204
+cases:
+- id: N-7204-V1
+  title: Heat pump with 50 kW
+  kind: hand_calculation
+  source: 50·600 = 30 000 kJ over 4186.8·5 = 1.433 m³.
+  inputs:
+    stage_capacity: 50 kW
+    temperature_band: 5 delta_degC
+    system_volume: 0.5 m**3
+    tank_volume: 1 m**3
+  expect:
+    no_warnings: true
+    results:
+      needed_volume:
+        value: 1.43307538
+        unit: m**3
+        rel_tol: 1.0e-06
+      buffer_volume:
+        value: 0.93307538
+        unit: m**3
+        rel_tol: 1.0e-06
+      actual_time:
+        value: 10.467
+        unit: min
+        rel_tol: 1.0e-06
+      starts:
+        value: 1.43307538
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-7204-V2
+  title: With a load of 20 kW
+  kind: hand_calculation
+  source: 30 kW of surplus.
+  inputs:
+    stage_capacity: 50 kW
+    temperature_band: 5 delta_degC
+    system_volume: 0.5 m**3
+    load: 20 kW
+  expect:
+    no_warnings: true
+    results:
+      needed_volume:
+        value: 0.859845228
+        unit: m**3
+        rel_tol: 1.0e-06
+      buffer_volume:
+        value: 0.359845228
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: N-7204-V3
+  title: Tank too small
+  kind: hand_calculation
+  source: 0.6 m³ together run 4.2 min.
+  inputs:
+    stage_capacity: 50 kW
+    temperature_band: 5 delta_degC
+    system_volume: 0.5 m**3
+    tank_volume: 0.1 m**3
+  expect:
+    warnings:
+    - tank_too_small
+    results:
+      actual_time:
+        value: 4.1868
+        unit: min
+        rel_tol: 1.0e-06
+- id: N-7204-B1
+  title: Enough water in the system
+  kind: boundary
+  source: No tank is needed.
+  inputs:
+    stage_capacity: 50 kW
+    temperature_band: 5 delta_degC
+    system_volume: 3 m**3
+  expect:
+    results:
+      buffer_volume:
+        value: 0.0
+        unit: m**3
+        abs_tol: 1.0e-09
+- id: N-7204-R1
+  title: Load above the stage
+  kind: reject
+  source: The machine never stops.
+  inputs:
+    stage_capacity: 50 kW
+    temperature_band: 5 delta_degC
+    system_volume: 0.5 m**3
+    load: 60 kW
+  expect_error: out_of_scope
+- id: N-7204-R2
+  title: Band missing
+  kind: reject
+  source: The control band is needed.
+  inputs:
+    stage_capacity: 50 kW
+    system_volume: 0.5 m**3
+  expect_error: missing_input

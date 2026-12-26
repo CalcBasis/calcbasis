@@ -1,0 +1,111 @@
+calculation: mechanical/N-7107
+cases:
+- id: N-7107-V1
+  title: Excess pressure of 25 kPa
+  kind: hand_calculation
+  source: 316·10/√25000 = 19.99.
+  inputs:
+    flow: 10 m**3/h
+    excess_pressure: 25 kPa
+    full_coefficient: 36
+  expect:
+    no_warnings: true
+    results:
+      needed_coefficient:
+        value: 19.9855948
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient_share:
+        value: 0.555155411
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening:
+        value: 82.6970588
+        unit: percent
+        rel_tol: 1.0e-06
+      open_loss:
+        value: 7.70493827
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: N-7107-V2
+  title: From the definition of Kv
+  kind: cross_check
+  source: '1 m³/h at 1 bar and 1000 kg/m³: Kv = 10/√0.25 = 20.'
+  inputs:
+    flow: 10 m**3/h
+    excess_pressure: 25 kPa
+  expect:
+    no_warnings: true
+    results:
+      needed_coefficient:
+        value: 20.0
+        unit: '1'
+        rel_tol: 0.001
+- id: N-7107-V3
+  title: Linear valve
+  kind: hand_calculation
+  source: The opening is the share.
+  inputs:
+    flow: 10 m**3/h
+    excess_pressure: 25 kPa
+    full_coefficient: 36
+    characteristic: linear
+  expect:
+    no_warnings: true
+    results:
+      opening:
+        value: 55.5155411
+        unit: percent
+        rel_tol: 1.0e-06
+- id: N-7107-V4
+  title: Valve too large
+  kind: hand_calculation
+  source: Kv 20 of 600.
+  inputs:
+    flow: 10 m**3/h
+    excess_pressure: 25 kPa
+    full_coefficient: 600
+    characteristic: linear
+  expect:
+    warnings:
+    - valve_too_large
+    results:
+      coefficient_share:
+        value: 0.0333093247
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7107-B1
+  title: Fully open
+  kind: boundary
+  source: The needed Kv is that of the valve.
+  inputs:
+    flow: 10 m**3/h
+    excess_pressure: 25 kPa
+    full_coefficient: 19.985594812264157
+  expect:
+    results:
+      opening:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      open_loss:
+        value: 25.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: N-7107-R1
+  title: Valve too small
+  kind: reject
+  source: Kvs 10.
+  inputs:
+    flow: 10 m**3/h
+    excess_pressure: 25 kPa
+    full_coefficient: 10
+  expect_error: out_of_scope
+- id: N-7107-R2
+  title: No excess
+  kind: reject
+  source: 0 kPa.
+  inputs:
+    flow: 10 m**3/h
+    excess_pressure: 0 kPa
+  expect_error: out_of_scope
