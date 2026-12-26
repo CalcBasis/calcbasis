@@ -13,6 +13,7 @@ LaTeX here must render in KaTeX (CI runs scripts/check_katex.mjs over catalog.js
 from __future__ import annotations
 
 from .presentation_aluminium import ALUMINIUM, ALUMINIUM_GROUPS, ALUMINIUM_SYMBOLS
+from .presentation_columns import COLUMN_GROUPS, COLUMN_SYMBOLS, COLUMNS
 from .presentation_concrete import CONCRETE_GROUPS, CONCRETE_SYMBOLS, CONCRETES
 from .presentation_cranes import CRANE_GROUPS, CRANE_SYMBOLS, CRANES
 from .presentation_fluidpower import FLUID_POWER, FLUID_POWER_GROUPS, FLUID_POWER_SYMBOLS
@@ -6403,6 +6404,9 @@ SYMBOLS.update({k: v for k, v in CRANE_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in TANK_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in FOUNDATION_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in ALUMINIUM_SYMBOLS.items() if k not in SYMBOLS})
+CALCULATIONS.update(COLUMNS)
+GROUPS.update(COLUMN_GROUPS)
+SYMBOLS.update({k: v for k, v in COLUMN_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(ROTATING)
 GROUPS.update(ROTATING_GROUPS)
 SYMBOLS.update({k: v for k, v in ROTATING_SYMBOLS.items() if k not in SYMBOLS})

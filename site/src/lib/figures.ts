@@ -48,6 +48,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'vapor-curve' | 'azeotrope-lens' | 'boiling-lens' | 'gas-over-water' | 'live-steam-column' | 'pressure-swing' | 'solvent-swap' | 'steam-still' | 'sieve-pattern' | 'tray-plan' | 'nozzle-cones' | 'absorber-stripper' | 'two-films' | 'separation-work'
   | 'pipes-in-box' | 'thaw-zone' | 'board-above-pipe' | 'loop-against-frost'
   | 'tilted-gap' | 'wall-in-wind' | 'pool-fire' | 'sun-path' | 'frost-layer' | 'borehole-tubes' | 'soil-grains' | 'glazing-panes' | 'powder-vacuum'
   | 'sphere-in-flow' | 'recovery-skin' | 'annulus-gap' | 'bed-gas-solid' | 'bed-grains' | 'gas-blend' | 'louvre-rays' | 'wall-damping' | 'index-scale'
@@ -12216,6 +12217,136 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'three-phase-drum', title: 'Layers in the separator',
     labels: { L: 'L_e', hl: 'h_l', Hi: 'h_w' },
     caption: 'Each liquid has the volume of its layer over the effective length. Its flow sets how long it stays.',
+  },
+  'mechanical/X-1001': {
+    figure: 'vapor-curve', title: 'Vapour pressure curve',
+    labels: { p: 'p_s', t: 't', dp: 'p_t' },
+    caption: 'On the curve liquid and vapour are in balance. Its slope p_t tells how much a small change of pressure moves the boiling point.',
+  },
+  'mechanical/X-1004': {
+    figure: 'vapor-curve', title: 'Curve through measured points',
+    labels: { p1: 'p_3', t1: 't_3', p2: 'p_1', t2: 't_1', p3: 'p_2', t3: 't_2' },
+    caption: 'Two points give the slope, a third one far away gives the bend.',
+  },
+  'mechanical/X-1203': {
+    figure: 'azeotrope-lens', title: 'Liquid and vapour of a real mixture',
+    labels: { x: 'x_1', y: 'y_1' },
+    caption: 'Activity coefficients above 1 push both curves down. They can touch in the middle.',
+  },
+  'mechanical/X-1207': {
+    figure: 'azeotrope-lens', title: 'The azeotrope as the known point',
+    labels: { xa: 'x_1' },
+    caption: 'At the azeotrope vapour and liquid agree, so both activity coefficients follow from the pressure alone.',
+  },
+  'mechanical/X-1213': {
+    figure: 'azeotrope-lens', title: 'Azeotrope that boils lowest',
+    labels: { xa: 'x_a', ta: 't_a' },
+    caption: 'No column at one pressure gets past the azeotrope. With coefficients below 1 the curves bulge upwards and it boils highest.',
+  },
+  'mechanical/X-1401': {
+    figure: 'boiling-lens', title: 'Between bubble and dew point',
+    labels: { tb: 't_b', td: 't_d', g: 'Δ t_g' },
+    caption: 'Drawn for two components. Between the curves the mixture is part liquid and part vapour.',
+  },
+  'mechanical/X-1502': {
+    figure: 'gas-over-water', title: 'Gas above water',
+    labels: { p: 'p_g', P: 'P', t: 't', c: 'c' },
+    caption: 'Twice the partial pressure dissolves twice the amount. Warm water holds less.',
+  },
+  'mechanical/X-2005': {
+    figure: 'live-steam-column', title: 'Steam in place of a reboiler',
+    labels: { xF: 'x_F', xD: 'x_D', xB: 'x_B', R: 'R', S: 's_F', N: 'N' },
+    caption: 'All steam leaves with the bottoms and thins them.',
+  },
+  'mechanical/X-2012': {
+    figure: 'tray-column', title: 'Column with given stages',
+    labels: { F: 'x_F', Dd: 'x_D', R: 'R', N: 'N' },
+    caption: 'The stages are fixed. Reflux and the share of distillate decide what comes out.',
+  },
+  'mechanical/X-2101': {
+    figure: 'tray-column', title: 'Split between top and bottom',
+    labels: { Dd: 'D', N: 'N_min' },
+    caption: 'Components lighter than the light key go over the top, those heavier than the heavy key go down.',
+  },
+  'mechanical/X-2211': {
+    figure: 'solvent-swap', title: 'New solvent at constant level',
+    labels: { V: 'V', Vn: 'V_n', f0: 'φ_e', dist: 'φ_d', m: 'm_n' },
+    caption: 'The old solvent leaves faster than its share when it boils lower.',
+  },
+  'mechanical/X-2301': {
+    figure: 'pressure-swing', title: 'Two columns, two azeotropes',
+    labels: { F: 'F', PA: 'P_A', PB: 'P_B', Sh: 'S_h', Sl: 'S_l', xh: 'x_h', xl: 'x_l' },
+    caption: 'Drawn with the feed to the lower column. The closer x_h and x_l, the more has to go round.',
+  },
+  'mechanical/X-2307': {
+    figure: 'steam-still', title: 'Distilling with steam',
+    labels: { ts: 't_s', P: 'P', po: 'p_o', rs: 'r_s', m: 'm' },
+    caption: 'Both liquids press together against the total pressure, so the still boils below the boiling point of each.',
+  },
+  'mechanical/X-3301': {
+    figure: 'sieve-pattern', title: 'Holes in a triangular pattern',
+    labels: { p: 'p_u', dh: 'd_h', b: 'b_l', Ap: 'A_p' },
+    caption: 'The marked triangle holds half a hole. The open share depends only on the ratio of pitch to hole.',
+  },
+  'mechanical/X-3302': {
+    figure: 'tray-plan', title: 'Tray with one pass',
+    labels: { D: 'D', lw: 'l_w', lp: 'l_p', wd: 'w_d', Aa: 'A_a', Ad: 'A_d' },
+    caption: 'The liquid enters on the left, crosses the active area and leaves over the weir on the right.',
+  },
+  'mechanical/X-4202': {
+    figure: 'nozzle-cones', title: 'Nozzles above a packing',
+    labels: { h: 'h', dc: 'd_c', D: 'D', L: 'L', n: 'n', th: 'θ' },
+    caption: 'A larger height widens the circles, but more liquid then hits the wall.',
+  },
+  'mechanical/X-4208': {
+    figure: 'packed-tower', title: 'Bed on its support',
+    labels: { D: 'D', H: 'Z', dp: 'Δ p' },
+    caption: 'The support carries packing and liquid. The gas carries a part of it, up to lifting the bed.',
+  },
+  'mechanical/X-5007': {
+    figure: 'absorber-stripper', title: 'Solvent going round',
+    labels: { G: 'G', y1: 'Y_1', y2: 'Y_2', x1: 'X_1', x2: 'X_2', L: 'L', NA: 'N_A', NS: 'N_S', GS: 'G_S', YS: 'Y_S' },
+    caption: 'The lean solvent sets how clean the gas can get, the rich one how much has to go round.',
+  },
+  'mechanical/X-5102': {
+    figure: 'two-films', title: 'Coefficients of both films',
+    labels: { yb: 'y_b', yi: 'y_i', kg: 'k_c', kl: 'k_L' },
+    caption: 'Each coefficient is the flow over the driving force in its own film.',
+  },
+  'mechanical/X-5110': {
+    figure: 'packed-tower', title: 'Test of a packed column',
+    labels: { D: 'D', H: 'Z', ug: 'G', B: 'L', Z1: 'y_1', Z2: 'y_2' },
+    caption: 'The contents at both ends and the flows give the height that one transfer unit needs.',
+  },
+  'mechanical/X-5203': {
+    figure: 'two-films', title: 'Reaction in the liquid film',
+    labels: { re: 'E', ci: 'c_A', kl: 'k_L', cB: 'c_B', xB: 'x_B', d: 'δ', N: 'N_A' },
+    caption: 'The reaction uses up the gas inside the film, so its curve starts steeper and more goes over.',
+  },
+  'mechanical/X-6001': {
+    figure: 'absorber-stripper', title: 'Amine going round',
+    labels: { G: 'G', y1: 'y_1', y2: 'y_2', x1: 'α_R', x2: 'α_L', L: 'V_S' },
+    caption: 'Each round the amine carries the difference between rich and lean loading.',
+  },
+  'mechanical/X-6003': {
+    figure: 'absorber-stripper', title: 'Heat for the regenerator',
+    labels: { L: 'm_S', Q: 'Q', QK: 'Q_K', tR: 't_R', tF: 't_F', R: 'R' },
+    caption: 'The reboiler pays for the reaction, for warming the solution and for the steam that leaves at the top.',
+  },
+  'mechanical/X-6303': {
+    figure: 'packed-tower', title: 'Water stripped with air',
+    labels: { ug: 'G', B: 'L', Z2: 'c_G' },
+    caption: 'Water trickles down, air takes the volatile substance out at the top.',
+  },
+  'mechanical/X-7101': {
+    figure: 'separation-work', title: 'Work hidden in the heat',
+    labels: { QR: 'Q_R', TR: 't_R', QC: 'Q_C', TC: 't_C', W: 'W_m' },
+    caption: 'Mixing happens by itself, separating costs work. Nearly the same heat leaves the column, but at a lower temperature.',
+  },
+  'mechanical/X-7301': {
+    figure: 'tray-column', title: 'Test at total reflux',
+    labels: { Dd: 'x_D', N: 'N_t' },
+    caption: 'During the test feed and both products are shut: all vapour comes back as reflux and the column separates best.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',

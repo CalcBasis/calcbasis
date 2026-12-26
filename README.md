@@ -80,15 +80,15 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,967** in total: 4,292 open source, 675 closed source in the hosted service |
-| **Verification cases** | **30,109**: 2,102 from published literature, 11,806 hand calculations, 2,056 cross-checks, 6,285 boundary and 7,860 reject cases |
+| **Calculations** | **4,993** in total: 4,318 open source, 675 closed source in the hosted service |
+| **Verification cases** | **30,268**: 2,102 from published literature, 11,822 hand calculations, 2,102 cross-checks, 6,325 boundary and 7,917 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Sixteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Seventeen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -566,7 +566,7 @@ complete circuits follow.
 </details>
 
 <details>
-<summary><b>🧪 Process vessel sizing</b> · 96 open, more being added</summary>
+<summary><b>🧪 Process vessel sizing</b> · 100 open, more being added</summary>
 
 <br>
 
@@ -579,8 +579,8 @@ complete circuits follow.
 | [Cyclones](https://calcbasis.com/calculations/mechanical/cyclones/) | 4 |
 | [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 6 |
 | [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 8 |
-| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 8 |
-| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 7 |
+| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 10 |
+| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 9 |
 | [Distillation and absorption stages](https://calcbasis.com/calculations/mechanical/distillation-absorption/) | 4 |
 | [Settling, centrifuges and filters](https://calcbasis.com/calculations/mechanical/settling-filtration/) | 6 |
 
@@ -630,6 +630,29 @@ Extraction: mixture point and lever rule, crosscurrent, countercurrent and fract
 curved equilibrium line, loading of an extractant, pH also for metals, mixers, settlers and their efficiency,
 column diameter and height, best solvent flow, solvent loss, leaching, countercurrent washing, leaching time,
 diffusion out of particles, percolation, supercritical extraction and solubility.
+
+</details>
+
+<details>
+<summary><b>🗼 Distillation and absorption</b> · 22 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 7 |
+| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 6 |
+| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 4 |
+| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 3 |
+| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 2 |
+
+Vapour-liquid equilibrium: Antoine constants, vapour pressure from two or three boiling points, activity coefficients
+by Margules, van Laar and Wilson, binary azeotropes, bubble and dew points, Henry's law. Distillation: live steam, the
+products of an existing column, the split of a feed with many components, solvent swaps, pressure swing, steam
+distillation. Absorption: the loop of absorber and stripper, forms of the mass transfer coefficient, transfer units
+from a column test, the Hatta number and the enhancement factor. Amine circulation and reboiler duty, air stripping of
+water, the least work of a separation and tests at total reflux. Tray and packing hydraulics are listed under process
+vessel sizing.
 
 </details>
 

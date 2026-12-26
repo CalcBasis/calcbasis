@@ -1,0 +1,189 @@
+calculation: mechanical/X-1001
+cases:
+- id: X-1001-V1
+  title: Water at 100 °C
+  kind: hand_calculation
+  source: Antoine equation by hand with the common constants for mmHg; the slope by differences. The result is close to
+    101.3 kPa.
+  inputs:
+    antoine_a: 8.07131
+    antoine_b: 1730.63
+    antoine_c: 233.426
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    temperature: 100 degC
+  expect:
+    no_warnings: true
+    results:
+      vapor_pressure:
+        value: 101.336515
+        unit: kPa
+        rel_tol: 1.0e-06
+      boiling_temperature:
+        value: 100.0
+        unit: degC
+        rel_tol: 1.0e-06
+      slope:
+        value: 3.63234387
+        unit: kPa/K
+        rel_tol: 1.0e-06
+      boiling_shift:
+        value: 0.275304331
+        unit: K/kPa
+        rel_tol: 1.0e-06
+      heat_of_vaporization:
+        value: 41.4975129
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: X-1001-V2
+  title: Benzene at 20 kPa
+  kind: cross_check
+  source: Boiling point by root finding on the equation.
+  inputs:
+    antoine_a: 6.90565
+    antoine_b: 1211.033
+    antoine_c: 220.79
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 20 kPa
+  expect:
+    no_warnings: true
+    results:
+      vapor_pressure:
+        value: 20.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      boiling_temperature:
+        value: 35.2681678
+        unit: degC
+        rel_tol: 1.0e-06
+      slope:
+        value: 0.850598074
+        unit: kPa/K
+        rel_tol: 1.0e-06
+      boiling_shift:
+        value: 1.17564339
+        unit: K/kPa
+        rel_tol: 1.0e-06
+      heat_of_vaporization:
+        value: 33.6363211
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: X-1001-V3
+  title: The same water constants for ln, kPa and K
+  kind: cross_check
+  source: Constants converted by hand give the same state.
+  inputs:
+    antoine_a: 16.56989282616777
+    antoine_b: 3984.9228394882857
+    antoine_c: -39.72399999999999
+    pressure_basis: kPa
+    logarithm: ln
+    temperature_basis: K
+    temperature: 100 degC
+  expect:
+    no_warnings: true
+    results:
+      vapor_pressure:
+        value: 101.336515
+        unit: kPa
+        rel_tol: 2.0e-06
+      boiling_temperature:
+        value: 100.0
+        unit: degC
+        rel_tol: 2.0e-06
+      slope:
+        value: 3.63234387
+        unit: kPa/K
+        rel_tol: 2.0e-06
+      boiling_shift:
+        value: 0.275304331
+        unit: K/kPa
+        rel_tol: 2.0e-06
+      heat_of_vaporization:
+        value: 41.4975129
+        unit: kJ/mol
+        rel_tol: 2.0e-06
+- id: X-1001-B1
+  title: At the end of the range of the fit
+  kind: boundary
+  source: 100 °C is still inside, so there is no warning.
+  inputs:
+    antoine_a: 8.07131
+    antoine_b: 1730.63
+    antoine_c: 233.426
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    temperature: 100 degC
+    valid_from: 1 degC
+    valid_to: 100 degC
+  expect:
+    results:
+      vapor_pressure:
+        value: 101.336515
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: X-1001-B2
+  title: Outside the range of the fit
+  kind: boundary
+  source: A warning.
+  inputs:
+    antoine_a: 8.07131
+    antoine_b: 1730.63
+    antoine_c: 233.426
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    temperature: 120 degC
+    valid_to: 100 degC
+  expect:
+    warnings:
+    - outside_fit
+    results:
+      vapor_pressure:
+        value: 199.291062
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: X-1001-R1
+  title: Temperature and pressure
+  kind: reject
+  source: Only one can be given.
+  inputs:
+    antoine_a: 8.07131
+    antoine_b: 1730.63
+    antoine_c: 233.426
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    temperature: 100 degC
+    pressure: 50 kPa
+  expect_error: invalid_value
+- id: X-1001-R2
+  title: Below the pole
+  kind: reject
+  source: At −240 °C the denominator is negative.
+  inputs:
+    antoine_a: 8.07131
+    antoine_b: 1730.63
+    antoine_c: 233.426
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    temperature: -240 degC
+  expect_error: out_of_scope
+- id: X-1001-R3
+  title: Constants for mmHg read as K
+  kind: reject
+  source: The boiling point would lie below absolute zero.
+  inputs:
+    antoine_a: 8.07131
+    antoine_b: 1730.63
+    antoine_c: 233.426
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: K
+    pressure: 1 Pa
+  expect_error: out_of_scope

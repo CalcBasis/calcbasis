@@ -1,0 +1,164 @@
+calculation: mechanical/X-6303
+cases:
+- id: X-6303-V1
+  title: Solvent in groundwater, 1000 m³/h of air
+  kind: cross_check
+  source: Transfer units by integrating over the tower, stages by summing the stage factors.
+  inputs:
+    water_flow: 50 m**3/h
+    inlet_concentration: 0.5 mg/L
+    outlet_concentration: 0.005 mg/L
+    henry_constant: 0.23
+    air_flow: 1000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      minimum_ratio:
+        value: 4.30434783
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_ratio:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_flow_used:
+        value: 1000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      stripping_factor_used:
+        value: 4.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_factor:
+        value: 0.99
+        unit: '1'
+        rel_tol: 1.0e-06
+      ideal_stages:
+        value: 2.85888643
+        unit: '1'
+        rel_tol: 1.0e-06
+      transfer_units:
+        value: 5.57471656
+        unit: '1'
+        rel_tol: 1.0e-06
+      exhaust_concentration:
+        value: 24.75
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      mass_rate:
+        value: 0.02475
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: X-6303-V2
+  title: Given stripping factor of 3
+  kind: cross_check
+  source: Transfer units by integrating over the tower, stages by summing the stage factors.
+  inputs:
+    water_flow: 50 m**3/h
+    inlet_concentration: 0.5 mg/L
+    outlet_concentration: 0.005 mg/L
+    henry_constant: 0.23
+    stripping_factor: 3
+  expect:
+    no_warnings: true
+    results:
+      minimum_ratio:
+        value: 4.30434783
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_ratio:
+        value: 13.0434783
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_flow_used:
+        value: 652.173913
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      stripping_factor_used:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_factor:
+        value: 0.99
+        unit: '1'
+        rel_tol: 1.0e-06
+      ideal_stages:
+        value: 3.82727616
+        unit: '1'
+        rel_tol: 1.0e-06
+      transfer_units:
+        value: 6.30703893
+        unit: '1'
+        rel_tol: 1.0e-06
+      exhaust_concentration:
+        value: 37.95
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+      mass_rate:
+        value: 0.02475
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: X-6303-B1
+  title: Stripping factor of 1
+  kind: boundary
+  source: c_1/c_2 − 1 = 99 units and stages.
+  inputs:
+    water_flow: 50 m**3/h
+    inlet_concentration: 0.5 mg/L
+    outlet_concentration: 0.005 mg/L
+    henry_constant: 0.23
+    stripping_factor: 1
+  expect:
+    results:
+      ideal_stages:
+        value: 99.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      transfer_units:
+        value: 99.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6303-B2
+  title: Factor below 1 but still above the least
+  kind: boundary
+  source: Possible for a small removal, with a warning.
+  inputs:
+    water_flow: 50 m**3/h
+    inlet_concentration: 0.5 mg/L
+    outlet_concentration: 0.2 mg/L
+    henry_constant: 0.23
+    stripping_factor: 0.8
+  expect:
+    warnings:
+    - weak
+    results:
+      transfer_units:
+        value: 1.88001452
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6303-R1
+  title: Too little air
+  kind: reject
+  source: The least ratio is 4.3.
+  inputs:
+    water_flow: 50 m**3/h
+    inlet_concentration: 0.5 mg/L
+    outlet_concentration: 0.005 mg/L
+    henry_constant: 0.23
+    air_flow: 200 m**3/h
+  expect_error: out_of_scope
+- id: X-6303-R2
+  title: Outlet above the inlet
+  kind: reject
+  source: The water must lose the substance.
+  inputs:
+    water_flow: 50 m**3/h
+    inlet_concentration: 0.5 mg/L
+    outlet_concentration: 0.6 mg/L
+    henry_constant: 0.23
+    air_flow: 1000 m**3/h
+  expect_error: invalid_value

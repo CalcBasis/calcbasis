@@ -1,0 +1,175 @@
+calculation: mechanical/X-5110
+cases:
+- id: X-5110-V1
+  title: Absorption in a pilot column
+  kind: cross_check
+  source: Integral of dy over the distance from equilibrium along the operating line.
+  inputs:
+    packed_height: 3 m
+    column_diameter: 0.3 m
+    gas_flow: 10 kmol/h
+    liquid_flow: 18 kmol/h
+    equilibrium_slope: 1.2
+    gas_bottom: 0.02
+    gas_top: 0.002
+    pressure: 101.325 kPa
+    liquid_bottom: 0.0105
+  expect:
+    no_warnings: true
+    results:
+      gas_units:
+        value: 4.15888308
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_unit_height:
+        value: 0.72134752
+        unit: m
+        rel_tol: 1.0e-06
+      liquid_unit_height:
+        value: 1.08202128
+        unit: m
+        rel_tol: 1.0e-06
+      volumetric_coefficient:
+        value: 196.120533
+        unit: kmol/(m**3*hour)
+        rel_tol: 1.0e-06
+      liquid_bottom_balance:
+        value: 0.01
+        unit: '1'
+        rel_tol: 1.0e-06
+      absorption_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_driving_force:
+        value: 0.00432808512
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_coefficient:
+        value: 1.93555918
+        unit: kmol/(m**3*hour*kPa)
+        rel_tol: 1.0e-06
+      balance_error:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5110-V2
+  title: Stripping
+  kind: cross_check
+  source: Integral of dy over the distance from equilibrium along the operating line.
+  inputs:
+    packed_height: 4 m
+    column_diameter: 0.5 m
+    gas_flow: 20 kmol/h
+    liquid_flow: 60 kmol/h
+    equilibrium_slope: 5
+    gas_bottom: 0
+    gas_top: 0.03
+    liquid_top: 0.0105
+  expect:
+    no_warnings: true
+    results:
+      gas_units:
+        value: 3.29583687
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_unit_height:
+        value: 1.2136523
+        unit: m
+        rel_tol: 1.0e-06
+      liquid_unit_height:
+        value: 0.728191381
+        unit: m
+        rel_tol: 1.0e-06
+      volumetric_coefficient:
+        value: 83.9277966
+        unit: kmol/(m**3*hour)
+        rel_tol: 1.0e-06
+      liquid_bottom_balance:
+        value: 0.0005
+        unit: '1'
+        rel_tol: 1.0e-06
+      absorption_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_driving_force:
+        value: 0.00910239227
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5110-B1
+  title: Parallel lines
+  kind: boundary
+  source: 'With A = 1 the distance is the same everywhere: 0.018/0.002 = 9 units.'
+  inputs:
+    packed_height: 3 m
+    column_diameter: 0.3 m
+    gas_flow: 10 kmol/h
+    liquid_flow: 12 kmol/h
+    equilibrium_slope: 1.2
+    gas_bottom: 0.02
+    gas_top: 0.002
+    pressure: 101.325 kPa
+  expect:
+    results:
+      gas_units:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      absorption_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5110-B2
+  title: Balance that does not close
+  kind: boundary
+  source: The liquid shows 15 % more than the gas lost.
+  inputs:
+    packed_height: 3 m
+    column_diameter: 0.3 m
+    gas_flow: 10 kmol/h
+    liquid_flow: 18 kmol/h
+    equilibrium_slope: 1.2
+    gas_bottom: 0.02
+    gas_top: 0.002
+    pressure: 101.325 kPa
+    liquid_bottom: 0.0115
+  expect:
+    warnings:
+    - balance
+    results:
+      balance_error:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5110-R1
+  title: Past equilibrium
+  kind: reject
+  source: The gas cannot leave cleaner than the liquid allows.
+  inputs:
+    packed_height: 3 m
+    column_diameter: 0.3 m
+    gas_flow: 10 kmol/h
+    liquid_flow: 18 kmol/h
+    equilibrium_slope: 1.2
+    gas_bottom: 0.02
+    gas_top: 0.002
+    pressure: 101.325 kPa
+    liquid_bottom: 0.0105
+    liquid_top: 0.005
+  expect_error: out_of_scope
+- id: X-5110-R2
+  title: No change
+  kind: reject
+  source: Nothing was absorbed.
+  inputs:
+    packed_height: 3 m
+    column_diameter: 0.3 m
+    gas_flow: 10 kmol/h
+    liquid_flow: 18 kmol/h
+    equilibrium_slope: 1.2
+    gas_bottom: 0.02
+    gas_top: 0.02
+    pressure: 101.325 kPa
+    liquid_bottom: 0.0105
+  expect_error: invalid_value
