@@ -577,3 +577,45 @@ def test_one_storey_gives_the_same_index_in_both_seismic_calculations():
     )
     row = dict(original_index=old["mean_index"], system_factor=0.9, local_factor=0.8)
     assert _run("J-4503", storeys=[row])["lowest_index"] == pytest.approx(old["index"])
+
+
+def test_least_arch_thickness_follows_the_published_limits():
+    # Cocchetti and Rizzi (2020), Table 4, Milankovitch solution: half angle and t/R
+    for angle, ratio in ((90, 0.107478), (80, 0.0686505), (70, 0.0412613), (60, 0.0228489)):
+        a = math.radians(angle)
+        out = _run("J-3701", span=f"{2 * math.sin(a)} m", rise=f"{1 - math.cos(a)} m", thickness="0.2 m")
+        assert out["least_thickness"] == pytest.approx(ratio, rel=2e-4), angle
+
+
+def test_parabolic_arch_under_even_load_is_a_funicular():
+    for hinges in ("two", "three"):
+        out = _run("J-3704", hinges=hinges, span="20 m", rise="4 m", load="10 kN/m", section="7 m")
+        assert out["thrust"] == pytest.approx(125.0, rel=1e-9)
+        assert out["section_moment"] == pytest.approx(0.0, abs=1e-6)
+
+
+def test_lintel_point_load_beside_the_triangle_adds_nothing():
+    wall = dict(span="1.2 m", masonry_height="2 m", thickness="230 mm", shorter_side="1 m")
+    bare = _run("J-3103", **wall)
+    far = _run("J-3103", point_load="30 kN", point_height="0.5 m", point_offset="1.2 m", **wall)
+    assert far["moment"] == pytest.approx(bare["moment"])
+
+
+def test_long_infill_wall_bends_like_a_strip_between_the_floors():
+    out = _run(
+        "J-2301",
+        wind_load="1 kPa",
+        length="30 m",
+        height="3 m",
+        thickness="240 mm",
+        bed_strength="0.14 MPa",
+        toothed_strength="0.28 MPa",
+    )
+    assert out["upright_moment"] == pytest.approx(out["design_load"] * 3.0**2 / 8.0, rel=2e-3)
+
+
+def test_wall_building_category_follows_is_4326():
+    # Table 2 of IS 4326: category by zone and storeys, here for ordinary buildings
+    wall = dict(storey=1, wall_length="5 m", wall_thickness="230 mm")
+    for zone, storeys, category in (("II", 1, 2), ("III", 1, 3), ("IV", 2, 4), ("V", 1, 5)):
+        assert _run("J-4203", zone=zone, storeys=storeys, **wall)["category"] == category

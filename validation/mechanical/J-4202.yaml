@@ -1,0 +1,328 @@
+calculation: mechanical/J-4202
+cases:
+- id: J-4202-V1
+  title: Plain house of two storeys at 0.09 g
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1998-1:2004, 9.7.2 and Table
+    9.3
+  inputs:
+    masonry: plain
+    storeys: 2
+    ground_acceleration: 0.09
+    floor_area: 120 m**2
+    walls_x: 4.2 m**2
+    walls_y: 3.4 m**2
+    plan_length: 12 m
+    plan_width: 10 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.882352941
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_share:
+        value: 0.025
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_area:
+        value: 3.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      share_x:
+        value: 0.035
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_y:
+        value: 0.0283333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plan_ratio:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      recess_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4202-long
+  title: 'Long walls move the column: k = 1.5 at 0.14 g'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1998-1:2004, 9.7.2 and Table
+    9.3
+  inputs:
+    masonry: plain
+    storeys: 2
+    ground_acceleration: 0.14
+    floor_area: 150 m**2
+    walls_x: 5.0 m**2
+    walls_y: 4.8 m**2
+    long_walls: 'yes'
+    average_length: 4 m
+    plan_length: 15 m
+    plan_width: 10 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.78125
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_share:
+        value: 0.025
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_area:
+        value: 3.75
+        unit: m**2
+        rel_tol: 1.0e-06
+      share_x:
+        value: 0.0333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_y:
+        value: 0.032
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      plan_ratio:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      recess_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4202-confined
+  title: Confined masonry with a recess
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1998-1:2004, 9.7.2 and Table
+    9.3
+  inputs:
+    masonry: confined
+    storeys: 3
+    ground_acceleration: 0.15
+    floor_area: 200 m**2
+    walls_x: 9 m**2
+    walls_y: 8.5 m**2
+    plan_length: 20 m
+    plan_width: 10 m
+    recess_area: 20 m**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.941176471
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_share:
+        value: 0.04
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_area:
+        value: 8.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      share_x:
+        value: 0.045
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_y:
+        value: 0.0425
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plan_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      recess_share:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4202-few
+  title: Reinforced masonry with too few walls
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1998-1:2004, 9.7.2 and Table
+    9.3
+  inputs:
+    masonry: reinforced
+    storeys: 4
+    ground_acceleration: 0.12
+    floor_area: 300 m**2
+    walls_x: 12 m**2
+    walls_y: 18 m**2
+    plan_length: 25 m
+    plan_width: 12 m
+  expect:
+    warnings:
+    - not_simple
+    results:
+      utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_share:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_area:
+        value: 15.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      share_x:
+        value: 0.04
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_y:
+        value: 0.06
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plan_ratio:
+        value: 0.48
+        unit: '1'
+        rel_tol: 1.0e-06
+      recess_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4202-low
+  title: Bungalow of confined masonry uses the row for two storeys
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1998-1:2004, 9.7.2 and Table
+    9.3
+  inputs:
+    masonry: confined
+    storeys: 1
+    ground_acceleration: 0.2
+    floor_area: 100 m**2
+    walls_x: 4 m**2
+    walls_y: 4 m**2
+    plan_length: 10 m
+    plan_width: 10 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_share:
+        value: 0.035
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_area:
+        value: 3.5
+        unit: m**2
+        rel_tol: 1.0e-06
+      share_x:
+        value: 0.04
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_y:
+        value: 0.04
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plan_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      recess_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4202-limit
+  title: Column limit and wall area exactly met
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1998-1:2004, 9.7.2 and Table
+    9.3
+  inputs:
+    masonry: plain
+    storeys: 3
+    ground_acceleration: 0.1
+    floor_area: 100 m**2
+    walls_x: 5 m**2
+    walls_y: 5 m**2
+    plan_length: 20 m
+    plan_width: 5 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_share:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_area:
+        value: 5.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      share_x:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_y:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plan_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      recess_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4202-na
+  title: Four plain storeys at 0.10 g
+  kind: reject
+  source: ''
+  inputs:
+    floor_area: 120 m**2
+    walls_x: 6 m**2
+    walls_y: 6 m**2
+    plan_length: 12 m
+    plan_width: 10 m
+    masonry: plain
+    storeys: 4
+    ground_acceleration: 0.1
+  expect_error: out_of_scope
+- id: J-4202-sides
+  title: Sides given the wrong way round
+  kind: reject
+  source: ''
+  inputs:
+    floor_area: 120 m**2
+    walls_x: 6 m**2
+    walls_y: 6 m**2
+    plan_length: 12 m
+    plan_width: 14 m
+    masonry: plain
+    storeys: 1
+    ground_acceleration: 0.05
+  expect_error: invalid_value

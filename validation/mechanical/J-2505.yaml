@@ -1,0 +1,267 @@
+calculation: mechanical/J-2505
+cases:
+- id: J-2505-V1
+  title: 'SP 20: cross wall of a three-storey building with flanges'
+  kind: published
+  source: 'SP 20(S&T):1991, Part 1, design example with Figure E-40: flange 1.72 m, I = 182 m⁴, stress ±0.013 MPa'
+  inputs:
+    web_length: 18.5 m
+    thickness: 220 mm
+    moment: 250 kN*m
+    shear: 40 kN
+    compression: 0.7 MPa
+    dead_compression: 0.5 MPa
+    permissible: 0.9 MPa
+    flanges: both_sides
+    flange_thickness: 220 mm
+    height_above: 9 m
+    flange_available: 4.56 m
+  expect:
+    no_warnings: true
+    results:
+      flange_width:
+        value: 1.72
+        unit: m
+        rel_tol: 1.0e-06
+      inertia:
+        value: 182.0
+        unit: m**4
+        rel_tol: 0.005
+      bending_stress:
+        value: 0.013
+        unit: MPa
+        rel_tol: 0.03
+      largest_stress:
+        value: 0.713
+        unit: MPa
+        rel_tol: 0.001
+      smallest_stress:
+        value: 0.687
+        unit: MPa
+        rel_tol: 0.001
+- id: J-2505-plain
+  title: Plain wall with a door
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, 4.2.2.5, 5.4.3
+    and 5.5.4
+  inputs:
+    web_length: 5 m
+    thickness: 230 mm
+    moment: 180 kN*m
+    shear: 45 kN
+    compression: 0.35 MPa
+    dead_compression: 0.28 MPa
+    permissible: 0.6 MPa
+    opening_length: 1 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.719121085
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 0.539340813
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_stress:
+        value: 0.160659187
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 0.189340813
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.0733695652
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_shear:
+        value: 0.146666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      flange_width:
+        value: 0.23
+        unit: m
+        rel_tol: 1.0e-06
+      inertia:
+        value: 2.37666667
+        unit: m**4
+        rel_tol: 1.0e-06
+- id: J-2505-corner
+  title: Corner wall with flanges on one side
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, 4.2.2.5, 5.4.3
+    and 5.5.4
+  inputs:
+    web_length: 4 m
+    thickness: 230 mm
+    moment: 220 kN*m
+    shear: 60 kN
+    compression: 0.4 MPa
+    dead_compression: 0.3 MPa
+    permissible: 0.7 MPa
+    flanges: one_side
+    flange_thickness: 230 mm
+    height_above: 9.6 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.652173913
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 0.56708517
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_stress:
+        value: 0.23291483
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 0.16708517
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.097826087
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_shear:
+        value: 0.15
+        unit: MPa
+        rel_tol: 1.0e-06
+      flange_width:
+        value: 0.83
+        unit: m
+        rel_tol: 1.0e-06
+      inertia:
+        value: 2.93622707
+        unit: m**4
+        rel_tol: 1.0e-06
+- id: J-2505-tension
+  title: 'Little load: tension at the end'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, 4.2.2.5, 5.4.3
+    and 5.5.4
+  inputs:
+    web_length: 3 m
+    thickness: 230 mm
+    moment: 120 kN*m
+    shear: 30 kN
+    compression: 0.15 MPa
+    dead_compression: 0.12 MPa
+    permissible: 0.6 MPa
+  expect:
+    warnings:
+    - tension
+    - unsafe
+    results:
+      utilization:
+        value: 2.31884058
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 0.497826087
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_stress:
+        value: -0.197826087
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 0.347826087
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.0652173913
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_shear:
+        value: 0.12
+        unit: MPa
+        rel_tol: 1.0e-06
+      flange_width:
+        value: 0.23
+        unit: m
+        rel_tol: 1.0e-06
+      inertia:
+        value: 0.5175
+        unit: m**4
+        rel_tol: 1.0e-06
+- id: J-2505-cap
+  title: Permissible shear at its upper limit
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, 4.2.2.5, 5.4.3
+    and 5.5.4
+  inputs:
+    web_length: 4 m
+    thickness: 230 mm
+    moment: 100 kN*m
+    shear: 150 kN
+    compression: 2.4 MPa
+    dead_compression: 2.4 MPa
+    permissible: 2.6 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.923076923
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 2.56304348
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_stress:
+        value: 2.23695652
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 0.163043478
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.244565217
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_shear:
+        value: 0.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      flange_width:
+        value: 0.23
+        unit: m
+        rel_tol: 1.0e-06
+      inertia:
+        value: 1.22666667
+        unit: m**4
+        rel_tol: 1.0e-06
+- id: J-2505-flange
+  title: Flanges without their thickness
+  kind: reject
+  source: ''
+  inputs:
+    web_length: 4 m
+    thickness: 230 mm
+    moment: 100 kN*m
+    shear: 30 kN
+    compression: 0.3 MPa
+    dead_compression: 0.2 MPa
+    permissible: 0.6 MPa
+    flanges: one_side
+  expect_error: invalid_value
+- id: J-2505-door
+  title: Opening as long as the wall
+  kind: reject
+  source: ''
+  inputs:
+    web_length: 4 m
+    thickness: 230 mm
+    moment: 100 kN*m
+    shear: 30 kN
+    compression: 0.3 MPa
+    dead_compression: 0.2 MPa
+    permissible: 0.6 MPa
+    opening_length: 4 m
+  expect_error: invalid_value

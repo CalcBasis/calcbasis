@@ -1,0 +1,16 @@
+---
+/** Masonry prism in a press. Slots: f (strength), fu (strength of the units), E (modulus of elasticity). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 262" role="img" aria-label="A small pile of bricks stands between the plates of a press. Beside it a curve of stress over strain with its starting slope.">
+  <Defs />
+  <rect x="60" y="40" width="140" height="16" fill="#c3ccd1" stroke="#14232b" stroke-width="2" /><rect x="60" y="206" width="140" height="16" fill="#c3ccd1" stroke="#14232b" stroke-width="2" /><rect x="90" y="56" width="80" height="150" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M90 86 H170 M90 116 H170 M90 146 H170 M90 176 H170" fill="none" stroke="#c9a48e" stroke-width="1" /><path d="M130 86 v30 M130 146 v30" fill="none" stroke="#c9a48e" stroke-width="1" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="130" y1="8" x2="130" y2="36" marker-end="url(#ah)" /><line x1="130" y1="254" x2="130" y2="226" marker-end="url(#ah)" /></g>
+  <path d="M270 50 V206 H430" fill="none" stroke="#14232b" stroke-width="2" /><path d="M270 206 Q300 96 350 88 T410 130" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M270 206 L314 72 M270 87 H362" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M160 100 L204 90" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.f} x={262} y={92} anchor="end" /><Sym s={l.fu} x={208} y={92} /><Sym s={l.E} x={318} y={68} /></g>
+  <g class="note"><text x="350" y="226" text-anchor="middle">strain</text><text x="278" y="46">stress</text></g>
+</svg>

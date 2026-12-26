@@ -1,0 +1,168 @@
+calculation: mechanical/J-1407
+cases:
+- id: J-1407-V1
+  title: Three storeys on walls of 200 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, 4.2.2.2 and Table
+    2
+  inputs:
+    bearing_thickness: 200 mm
+    stiffening_thickness: 100 mm
+    spacing: 4.5 m
+    storey_height: 3.0 m
+    storeys: 3
+    building_height: 9.5 m
+    building_width: 8 m
+    opening_height: 2.1 m
+    solid_length: 0.6 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      highest_storey:
+        value: 3.2
+        unit: m
+        rel_tol: 1.0e-06
+      proportion:
+        value: 1.1875
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_solid_length:
+        value: 0.42
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-1407-four
+  title: 'Four storeys: cross walls of 100 mm are too thin'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, 4.2.2.2 and Table
+    2
+  inputs:
+    bearing_thickness: 300 mm
+    stiffening_thickness: 100 mm
+    spacing: 6 m
+    storey_height: 3.2 m
+    storeys: 4
+    building_height: 13 m
+    building_width: 9 m
+  expect:
+    warnings:
+    - not_deemed_stable
+    results:
+      utilization:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      highest_storey:
+        value: 3.4
+        unit: m
+        rel_tol: 1.0e-06
+      proportion:
+        value: 1.44444444
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1407-thick
+  title: Thick wall with a long bay
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, 4.2.2.2 and Table
+    2
+  inputs:
+    bearing_thickness: 400 mm
+    stiffening_thickness: 200 mm
+    spacing: 8.5 m
+    storey_height: 4.5 m
+    storeys: 2
+    building_height: 9 m
+    building_width: 12 m
+  expect:
+    warnings:
+    - not_deemed_stable
+    - long_wall
+    results:
+      utilization:
+        value: 1.0625
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      highest_storey:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      proportion:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1407-limit
+  title: Every rule just met
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, 4.2.2.2 and Table
+    2
+  inputs:
+    bearing_thickness: 100 mm
+    stiffening_thickness: 100 mm
+    spacing: 4.5 m
+    storey_height: 3.2 m
+    storeys: 2
+    building_height: 6.4 m
+    building_width: 3.2 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 4.5
+        unit: m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      highest_storey:
+        value: 3.2
+        unit: m
+        rel_tol: 1.0e-06
+      proportion:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1407-thin4
+  title: Four storeys on walls of 100 mm
+  kind: reject
+  source: ''
+  inputs:
+    bearing_thickness: 100 mm
+    stiffening_thickness: 200 mm
+    spacing: 4 m
+    storey_height: 3 m
+    storeys: 4
+    building_height: 12 m
+    building_width: 8 m
+  expect_error: out_of_scope

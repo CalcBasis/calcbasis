@@ -1,0 +1,276 @@
+calculation: mechanical/J-3701
+cases:
+- id: J-3701-V1
+  title: Semicircle of radius 1 m
+  kind: published
+  source: 'Cocchetti and Rizzi, J. Optim. Theory Appl. 187 (2020), Table 4, Milankovitch solution: t/R = 0.107478'
+  inputs:
+    span: 2 m
+    rise: 1 m
+    thickness: 0.15 m
+  expect:
+    warnings:
+    - thin_ring
+    results:
+      least_thickness:
+        value: 0.107478
+        unit: m
+        rel_tol: 0.0002
+      half_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: J-3701-sixty
+  title: Half angle of 60 degrees
+  kind: published
+  source: 'Cocchetti and Rizzi, J. Optim. Theory Appl. 187 (2020), Table 4, Milankovitch solution: t/R = 0.0228489'
+  inputs:
+    span: 1.732050808 m
+    rise: 0.5 m
+    thickness: 0.1 m
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 0.0228489
+        unit: m
+        rel_tol: 0.0003
+      radius:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-3701-eighty
+  title: Half angle of 80 degrees
+  kind: published
+  source: 'Cocchetti and Rizzi, J. Optim. Theory Appl. 187 (2020), Table 4, Milankovitch solution: t/R = 0.0686505'
+  inputs:
+    span: 1.969615506 m
+    rise: 0.826351822 m
+    thickness: 0.15 m
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 0.0686505
+        unit: m
+        rel_tol: 0.0002
+- id: J-3701-loaded
+  title: Segmental arch of 4 m with an even load
+  kind: cross_check
+  source: 'Worked out in Python apart from the engine: thrust line on 4000 joints of a ring sector with its true
+    centre of mass'
+  inputs:
+    span: 4 m
+    rise: 0.8 m
+    thickness: 0.35 m
+    unit_weight: 22 kN/m**3
+    load: 10 kPa
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 0.027337711
+        unit: m
+        rel_tol: 0.0001
+      safety:
+        value: 12.8028276
+        unit: '1'
+        rel_tol: 0.0001
+      reaction:
+        value: 36.9934148
+        unit: kN/m
+        rel_tol: 1.0e-06
+      radius:
+        value: 2.9
+        unit: m
+        rel_tol: 1.0e-06
+      half_angle:
+        value: 43.602819
+        unit: deg
+        rel_tol: 1.0e-06
+      least_thrust:
+        value: 28.7153763
+        unit: kN/m
+        rel_tol: 0.0001
+      crown_stress:
+        value: 0.0820439323
+        unit: MPa
+        rel_tol: 0.0001
+      largest_thrust:
+        value: 81.412469
+        unit: kN/m
+        rel_tol: 0.0001
+- id: J-3701-bridge
+  title: Semicircle of 6 m with a load
+  kind: cross_check
+  source: 'Worked out in Python apart from the engine: thrust line on 4000 joints of a ring sector with its true
+    centre of mass'
+  inputs:
+    span: 6 m
+    rise: 3 m
+    thickness: 0.5 m
+    unit_weight: 24 kN/m**3
+    load: 15 kPa
+  expect:
+    warnings:
+    - thin_ring
+    results:
+      least_thickness:
+        value: 0.382385526
+        unit: m
+        rel_tol: 0.0001
+      safety:
+        value: 1.30758087
+        unit: '1'
+        rel_tol: 0.0001
+      reaction:
+        value: 101.548668
+        unit: kN/m
+        rel_tol: 1.0e-06
+      radius:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      half_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-06
+      least_thrust:
+        value: 41.5911348
+        unit: kN/m
+        rel_tol: 0.0001
+      crown_stress:
+        value: 0.0831822695
+        unit: MPa
+        rel_tol: 0.0001
+      largest_thrust:
+        value: 52.8997728
+        unit: kN/m
+        rel_tol: 0.0001
+- id: J-3701-falls
+  title: Ring that is too thin
+  kind: cross_check
+  source: 'Worked out in Python apart from the engine: thrust line on 4000 joints of a ring sector with its true
+    centre of mass'
+  inputs:
+    span: 5 m
+    rise: 2.5 m
+    thickness: 0.2 m
+  expect:
+    warnings:
+    - no_thrust_line
+    results:
+      least_thickness:
+        value: 0.268695106
+        unit: m
+        rel_tol: 0.0001
+      safety:
+        value: 0.744338083
+        unit: '1'
+        rel_tol: 0.0001
+      reaction:
+        value: 15.7079633
+        unit: kN/m
+        rel_tol: 1.0e-06
+      radius:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      half_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: J-3701-high
+  title: Rise above half the span
+  kind: reject
+  source: ''
+  inputs:
+    span: 4 m
+    rise: 2.5 m
+    thickness: 0.4 m
+  expect_error: invalid_value
+- id: J-3701-flat
+  title: 'Very flat arch: a straight strut fits inside'
+  kind: boundary
+  source: 'Worked out in Python apart from the engine: thrust line on 4000 joints of a ring sector with its true
+    centre of mass'
+  inputs:
+    span: 3 m
+    rise: 0.2 m
+    thickness: 0.24 m
+  expect:
+    warnings:
+    - strut_fits
+    results:
+      least_thickness:
+        value: 0.000585027476
+        unit: m
+        rel_tol: 0.0001
+      safety:
+        value: 410.237143
+        unit: '1'
+        rel_tol: 0.0001
+      reaction:
+        value: 7.28503222
+        unit: kN/m
+        rel_tol: 1.0e-06
+      radius:
+        value: 5.725
+        unit: m
+        rel_tol: 1.0e-06
+      half_angle:
+        value: 15.1892867
+        unit: deg
+        rel_tol: 1.0e-06
+      least_thrust:
+        value: 11.9357516
+        unit: kN/m
+        rel_tol: 0.0001
+      crown_stress:
+        value: 0.0497322985
+        unit: MPa
+        rel_tol: 0.0001
+- id: J-3701-nearly
+  title: Flat arch just too curved for a strut
+  kind: cross_check
+  source: 'Worked out in Python apart from the engine: thrust line on 4000 joints of a ring sector with its true
+    centre of mass'
+  inputs:
+    span: 3 m
+    rise: 0.27 m
+    thickness: 0.25 m
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 0.00142463847
+        unit: m
+        rel_tol: 0.0001
+      safety:
+        value: 175.483118
+        unit: '1'
+        rel_tol: 0.0001
+      reaction:
+        value: 7.66096456
+        unit: kN/m
+        rel_tol: 1.0e-06
+      radius:
+        value: 4.30166667
+        unit: m
+        rel_tol: 1.0e-06
+      half_angle:
+        value: 20.4079474
+        unit: deg
+        rel_tol: 1.0e-06
+      least_thrust:
+        value: 10.4434133
+        unit: kN/m
+        rel_tol: 0.0001
+      crown_stress:
+        value: 0.0417736533
+        unit: MPa
+        rel_tol: 0.0001
+      largest_thrust:
+        value: 216.064447
+        unit: kN/m
+        rel_tol: 0.0001

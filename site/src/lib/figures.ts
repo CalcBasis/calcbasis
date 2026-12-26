@@ -49,6 +49,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
   | 'impeller-disc-stress' | 'reference-fan'
   | 'mason-grout' | 'mason-plan' | 'mason-wind' | 'mason-beam-end' | 'mason-pilaster' | 'mason-slender' | 'mason-stiffened' | 'mason-stepped' | 'mason-eccentric' | 'mason-patch' | 'mason-beam-bearing' | 'mason-pad' | 'mason-spreader' | 'mason-bending' | 'mason-shear'
+  | 'mason-mortar-mix' | 'mason-prism' | 'mason-floor-ecc' | 'mason-cross-walls' | 'mason-parapet' | 'mason-panel-wind' | 'mason-shear-section' | 'mason-triangle' | 'mason-confined-load' | 'mason-tie-detail' | 'mason-wall-index' | 'mason-arch-ring' | 'mason-flat-arch' | 'mason-hinged-arch' | 'mason-seismic-pier' | 'mason-simple-plan' | 'mason-bands'
   | 'mason-stone' | 'mason-aac-block' | 'mason-joints' | 'mason-infill-ties' | 'mason-aac-panel' | 'mason-wall-plan' | 'mason-strong-storeys' | 'mason-cracked' | 'mason-jack-test' | 'mason-push-test' | 'mason-rebound' | 'mason-zone-scatter'
   | 'mason-portal' | 'mason-tipping' | 'mason-held-panel' | 'mason-flanged' | 'mason-link-beam' | 'mason-bar-lap' | 'mason-seismic-base' | 'mason-wall-bars' | 'mason-frame-base' | 'mason-frame-shear'
   | 'mason-unit-mortar' | 'mason-grout-wall' | 'mason-cavity-wall' | 'mason-biaxial' | 'mason-round-tank' | 'mason-wall-beam' | 'mason-wall-arch' | 'mason-wall-beam-shear' | 'mason-wall-beam-flange' | 'mason-mesh' | 'mason-composite-brick' | 'mason-tie-eccentric'
@@ -8527,6 +8528,106 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'mason-zone-scatter', title: 'Scatter of the test zones',
     labels: { m: 'f_m', k: 'f_k', s: 's', j: 'j' },
     caption: 'The red point may be an outlier.',
+  },
+  'mechanical/J-1110': {
+    figure: 'mason-prism', title: 'Prism test and stress curve',
+    labels: { f: 'f_m', fu: 'f_u', E: 'E_m' },
+    caption: 'The specified strength is that of the prism, not of the brick.',
+  },
+  'mechanical/J-1201': {
+    figure: 'mason-mortar-mix', title: 'Masses in the mix',
+    labels: { a: 'm_c', b: 'm_D', c: 'm_s', d: 'm_w' },
+    caption: 'Lime putty fills up the binder that the cement leaves open.',
+  },
+  'mechanical/J-1202': {
+    figure: 'mason-mortar-mix', title: 'Masses in the mix',
+    labels: { a: 'm_c', b: 'm_f', c: 'm_s', d: 'm_w' },
+    caption: 'Fly ash takes the place of a part of the cement.',
+  },
+  'mechanical/J-1310': {
+    figure: 'mason-floor-ecc', title: 'Floor that bears on a wall',
+    labels: { W0: 'W_0', W1: 'W_1', e1: 'e_1', t: 't', b: 'b_1' },
+    caption: 'The load from above is central and pulls the resultant back.',
+  },
+  'mechanical/J-1407': {
+    figure: 'mason-cross-walls', title: 'Cross walls behind a bearing wall',
+    labels: { S: 'S', t: 't', ts: 't_s', h: 'h_s', l: 'l_s', ho: 'h_o' },
+    caption: 'A door close to the bearing wall weakens the cross wall.',
+  },
+  'mechanical/J-2204': {
+    figure: 'mason-parapet', title: 'Free wall in the wind',
+    labels: { H: 'H', h: 'h', w: 'ω_k', M: 'M' },
+    caption: 'The bed joint at the foot carries the whole moment.',
+  },
+  'mechanical/J-2301': {
+    figure: 'mason-panel-wind', title: 'Wall held on four edges',
+    labels: { s: 's', H: 'H', h: 'h', w: 'ω' },
+    caption: 'The wall bends both ways, more in the shorter one.',
+  },
+  'mechanical/J-2302': {
+    figure: 'mason-panel-wind', title: 'Wall under earthquake forces',
+    labels: { s: 's', H: 'H', h: 'h', w: 'g_Ek' },
+    caption: 'The force comes from the weight of the wall itself.',
+  },
+  'mechanical/J-2504': {
+    figure: 'mason-panel-wind', title: 'Panel with supports on its edges',
+    labels: { s: 'L', H: 'H', h: 't', w: 'p' },
+    caption: 'The code picks the direction and the divisor from the shape.',
+  },
+  'mechanical/J-2505': {
+    figure: 'mason-shear-section', title: 'Cross wall with flanges in plan',
+    labels: { L: 'L_w', t: 't', b: 'b_f', M: 'M', f1: 'f_max', f2: 'f_min' },
+    caption: 'Parts of the long walls bend together with the cross wall.',
+  },
+  'mechanical/J-3103': {
+    figure: 'mason-triangle', title: 'Triangle of masonry over a lintel',
+    labels: { L: 'L', hm: 'h_m', l1: 'l_1', wf: 'w_f', hf: 'h_f', W: 'W_p' },
+    caption: 'Masonry outside of the red triangle arches over the opening.',
+  },
+  'mechanical/J-3501': {
+    figure: 'mason-confined-load', title: 'Confined wall under load',
+    labels: { N: 'N', fm: 'f_m', Ac: 'A_c', As: 'A_s' },
+    caption: 'Masonry, concrete and bars carry the load together.',
+  },
+  'mechanical/J-3506': {
+    figure: 'mason-tie-detail', title: 'Bars and ties of a tie-column',
+    labels: { h: 'h', t: 't', db: 'd_b', dt: 'd_t', s: 's' },
+    caption: 'In zones IV and V the ties stand closer at both ends.',
+  },
+  'mechanical/J-3507': {
+    figure: 'mason-wall-index', title: 'Walls in plan',
+    labels: { Ax: 'A_x', Ay: 'A_y', Ap: 'A_p' },
+    caption: 'The weaker of the two directions decides.',
+  },
+  'mechanical/J-3701': {
+    figure: 'mason-arch-ring', title: 'Thrust line in a ring',
+    labels: { L: 'L', f: 'f', t: 't', H: 'H_min', V: 'V', q: 'q' },
+    caption: 'The arch stands as long as one such line fits inside.',
+  },
+  'mechanical/J-3702': {
+    figure: 'mason-flat-arch', title: 'Flat arch beside an end pier',
+    labels: { l: 'l', d: 'd', H: 'H', Bp: 'B', hp: 'h_p', G: 'G', q: 'q' },
+    caption: 'The thrust moves the resultant towards the edge of the pier.',
+  },
+  'mechanical/J-3704': {
+    figure: 'mason-hinged-arch', title: 'Parabolic arch with its loads',
+    labels: { L: 'L', f: 'f', q: 'q', c: 'c', P: 'P', H: 'H', VA: 'V_A', VB: 'V_B' },
+    caption: 'Without the hinge at the crown the arch has two hinges.',
+  },
+  'mechanical/J-4201': {
+    figure: 'mason-seismic-pier', title: 'Wall between openings',
+    labels: { h: 'h', l: 'l', he: 'h_ef', t: 't_ef' },
+    caption: 'Walls that are too short beside high openings do not count.',
+  },
+  'mechanical/J-4202': {
+    figure: 'mason-simple-plan', title: 'Compact plan with shear walls',
+    labels: { L: 'L', B: 'B', Ax: 'A_x', Ay: 'A_y', l: 'l_av', Ar: 'A_r' },
+    caption: 'Enough wall area both ways replaces the seismic analysis.',
+  },
+  'mechanical/J-4203': {
+    figure: 'mason-bands', title: 'Openings, band and upright bars',
+    labels: { lw: 'l_w', bo: 'b_o', b4: 'b_4', b5: 'b_5', hb: 'h_b', dv: 'd_v' },
+    caption: 'The band ties the walls together above the openings.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

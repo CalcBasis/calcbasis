@@ -86,6 +86,14 @@ MASONRY_GROUPS = {
             "evaluation, the seismic index of brick buildings to GB 50023 and safety grades to GB 50292."
         ),
     },
+    "masonry-arches": {
+        "name": "Masonry arches",
+        "name_zh": "砖石拱",
+        "description": (
+            "Thrust line and least thickness of circular masonry arches, the thrust of flat and segmental "
+            "arches over openings with their piers, and the forces in hinged parabolic arches."
+        ),
+    },
 }
 
 MASONRY_SYMBOLS = {
@@ -570,6 +578,117 @@ MASONRY_SYMBOLS = {
     "G_5": r"G_{5}",
     "G_1": r"G_{1}",
     "ΔT": r"\Delta T",
+    "A_h": r"A_{h}",
+    "A_p": r"A_{p}",
+    "A_r": r"A_{r}",
+    "A_smin": r"A_{smin}",
+    "A_t": r"A_{t}",
+    "A_tmin": r"A_{tmin}",
+    "A_x": r"A_{x}",
+    "A_y": r"A_{y}",
+    "E_m": r"E_{m}",
+    "F_a": r"F_{a}",
+    "F_c": r"F_{c}",
+    "F_s": r"F_{s}",
+    "F_t": r"F_{t}",
+    "F_v": r"F_{v}",
+    "G_m": r"G_{m}",
+    "H_min": r"H_{min}",
+    "H_u": r"H_{u}",
+    "I_w": r"I_{w}",
+    "L_2": r"L_{2}",
+    "M_min": r"M_{min}",
+    "M_x": r"M_{x}",
+    "M_y": r"M_{y}",
+    "N_x": r"N_{x}",
+    "P_0": r"P_{0}",
+    "Q_A": r"Q_{A}",
+    "Q_c": r"Q_{c}",
+    "Q_w": r"Q_{w}",
+    "Q_x": r"Q_{x}",
+    "S_g": r"S_{g}",
+    "S_max": r"S_{max}",
+    "V_A": r"V_{A}",
+    "V_B": r"V_{B}",
+    "W_0": r"W_{0}",
+    "W_1": r"W_{1}",
+    "W_2": r"W_{2}",
+    "W_f": r"W_{f}",
+    "W_m": r"W_{m}",
+    "W_p": r"W_{p}",
+    "W_q": r"W_{q}",
+    "W_req": r"W_{req}",
+    "W_x": r"W_{x}",
+    "W_y": r"W_{y}",
+    "a_P": r"a_{P}",
+    "a_gS": r"a_{gS}",
+    "a_p": r"a_{p}",
+    "a_r": r"a_{r}",
+    "b_1": r"b_{1}",
+    "b_2": r"b_{2}",
+    "b_4": r"b_{4}",
+    "b_4min": r"b_{4min}",
+    "b_5": r"b_{5}",
+    "b_5min": r"b_{5min}",
+    "b_a": r"b_{a}",
+    "d_b": r"d_{b}",
+    "d_s": r"d_{s}",
+    "e_1": r"e_{1}",
+    "e_g": r"e_{g}",
+    "f_b": r"f_{b}",
+    "f_bM": r"f_{bM}",
+    "f_cc": r"f_{cc}",
+    "f_ce": r"f_{ce}",
+    "f_cek": r"f_{cek}",
+    "f_st": r"f_{st}",
+    "f_u": r"f_{u}",
+    "g_Ek": r"g_{Ek}",
+    "h_f": r"h_{f}",
+    "h_p": r"h_{p}",
+    "l_1": r"l_{1}",
+    "l_av": r"l_{av}",
+    "l_min": r"l_{min}",
+    "l_o": r"l_{o}",
+    "l_s": r"l_{s}",
+    "m_D": r"m_{D}",
+    "m_c": r"m_{c}",
+    "m_f": r"m_{f}",
+    "m_s": r"m_{s}",
+    "m_w": r"m_{w}",
+    "n_l": r"n_{l}",
+    "n_s": r"n_{s}",
+    "p_min": r"p_{min}",
+    "p_x": r"p_{x}",
+    "p_y": r"p_{y}",
+    "q_NA": r"q_{NA}",
+    "r_H": r"r_{H}",
+    "r_e": r"r_{e}",
+    "r_l": r"r_{l}",
+    "r_o": r"r_{o}",
+    "r_p": r"r_{p}",
+    "r_r": r"r_{r}",
+    "r_z": r"r_{z}",
+    "s_e": r"s_{e}",
+    "s_p": r"s_{p}",
+    "t_f": r"t_{f}",
+    "t_s": r"t_{s}",
+    "u_P": r"u_{P}",
+    "u_x": r"u_{x}",
+    "u_y": r"u_{y}",
+    "w_f": r"w_{f}",
+    "x_1": r"x_{1}",
+    "x_2": r"x_{2}",
+    "γ_1": r"\gamma_{1}",
+    "γ_Eh": r"\gamma_{Eh}",
+    "γ_m": r"\gamma_{m}",
+    "ζ_1": r"\zeta_{1}",
+    "ζ_2": r"\zeta_{2}",
+    "ρ_s": r"\rho_{s}",
+    "ρ_t": r"\rho_{t}",
+    "σ_c": r"\sigma_{c}",
+    "σ_p": r"\sigma_{p}",
+    "τ_max": r"\tau_{max}",
+    "ω_k": r"\omega_{k}",
 }
 
 MASONRY = {
@@ -2553,6 +2672,310 @@ MASONRY = {
             r"\text{mortar: new } \min(0.91 f_m,\ 1.18 f_{min}), \; \text{old } \min(f_m,\ 1.33 f_{min}), \; n < 6: f_{min}",
             r"G = \frac{\max |f_i - f_m|}{s}",
             r"G_p = \frac{n - 1}{\sqrt{n}} \sqrt{\frac{t^2}{n - 2 + t^2}}, \quad t = t_{n-2}\!\left(\frac{p}{n}\right) \text{ or } t_{n-2}\!\left(\frac{p}{2n}\right)",
+        ],
+    },
+    "mechanical/J-1110": {
+        "group": "masonry-india",
+        "slug": "j-1110-confined-masonry-properties-india",
+        "featured_case": "J-1110-V1",
+        "guidance": (
+            "Prism tests usually give more than the tables. The moduli follow the strength, so a wall "
+            "that tests stronger also draws more of the earthquake load."
+        ),
+        "formulas_latex": [
+            r"f_m = 4 f_b",
+            r"E_m = 550 f_m \text{ (clay)}, \quad 850 f_m \text{ (concrete)}",
+            r"G_m = 0.2 E_m",
+        ],
+    },
+    "mechanical/J-1201": {
+        "group": "masonry-material",
+        "slug": "j-1201-cement-lime-mortar-mix",
+        "featured_case": "J-1201-V1",
+        "guidance": (
+            "The lime makes the mortar easy to spread and holds its water; the cement makes the strength. "
+            "The class of the site only moves the target strength by 5 percent, but a wrong cement "
+            "strength moves the cement directly."
+        ),
+        "formulas_latex": [
+            r"f_{m0} = k f_2, \quad k = 1.15 \text{ good}, \; 1.20 \text{ ordinary}, \; 1.25 \text{ poor}",
+            r"Q_c = \frac{1000 \, (f_{m0} + 15.09)}{3.03 f_{ce}}",
+            r"Q_D = Q_A - Q_c",
+            r"\delta = \frac{\rho_c}{\rho_t} \quad \text{when they differ by more than 2 percent}",
+        ],
+    },
+    "mechanical/J-1202": {
+        "group": "masonry-material",
+        "slug": "j-1202-cement-mortar-mix",
+        "featured_case": "J-1202-V1",
+        "guidance": (
+            "Start in the middle of the range and let the trial decide. The table already includes the "
+            "margin of the code, so the trial strength is a target for the test cubes and not a reason to "
+            "add cement."
+        ),
+        "formulas_latex": [
+            r"f_{m0} = k f_2, \quad k = 1.15 \text{ good}, \; 1.20 \text{ ordinary}, \; 1.25 \text{ poor}",
+            r"Q_b = Q_1 + p \, (Q_2 - Q_1)",
+            r"m_f = r_f Q_b V_m, \quad m_c = (1 - r_f) \, Q_b V_m",
+        ],
+    },
+    "mechanical/J-1310": {
+        "group": "masonry-india",
+        "slug": "j-1310-floor-load-eccentricity-india",
+        "featured_case": "J-1310-V1",
+        "guidance": (
+            "Carry the ratio on to mechanical/J-2501. The load from above pulls the resultant back to the "
+            "middle, so the top storey, with little load from above, is often the one that decides."
+        ),
+        "formulas_latex": [
+            r"e = \frac{\left|\sum W_i e_i\right|}{W_0 + \sum W_i}",
+            r"e_1 = \frac{t}{2} - \frac{b_1}{2} \quad \left(+\frac{b_1}{6} \text{ for spans above } 30t\right)",
+            r"e_1 = \frac{t}{12} \text{ with cover bricks}, \; \frac{t}{6} \text{ timber}, \; \frac{t}{3} \text{ timber above } 30t",
+            r"e_1 = \frac{t}{2} + \frac{b_1}{2} \text{ on a corbel}",
+        ],
+    },
+    "mechanical/J-1407": {
+        "group": "masonry-india",
+        "slug": "j-1407-stiffening-cross-walls-india",
+        "featured_case": "J-1407-V1",
+        "guidance": (
+            "These rules replace a calculation of the stability under wind. A building that fails one of "
+            "them is not unsafe by itself, but its cross walls must then be designed as shear walls with "
+            "mechanical/J-2505."
+        ),
+        "formulas_latex": [
+            r"H/B \le 2",
+            r"u = \max\left(\frac{S}{S_{max}}, \frac{t_{min}}{t_s}, \frac{h_s}{h_{max}}, \frac{H}{2B}, \frac{l_{min}}{l_s}\right)",
+            r"l_{min} = h_o/5",
+        ],
+    },
+    "mechanical/J-2204": {
+        "group": "masonry-buildings",
+        "slug": "j-2204-boundary-wall-parapet-wind",
+        "featured_case": "J-2204-V1",
+        "guidance": (
+            "Parapets on tall buildings feel far more wind than walls at street level. With a wall that "
+            "needs the bond of its mortar, one crack at the foot is enough, so put concrete posts and a "
+            "coping beam into every parapet that people walk below."
+        ),
+        "formulas_latex": [
+            r"\omega = \gamma_1 \gamma_Q \omega_k",
+            r"M = \frac{\omega H^2}{2} \le f_{tm1} \frac{h^2}{6}",
+            r"V = \omega H \le \frac{2}{3} f_v h",
+            r"n_o = \frac{\gamma_m H h^2}{2M}",
+        ],
+    },
+    "mechanical/J-2301": {
+        "group": "masonry-buildings",
+        "slug": "j-2301-infill-wall-wind",
+        "featured_case": "J-2301-V1",
+        "guidance": (
+            "Walls that are longer than high span upright and use only the weak bond across the bed "
+            "joints. A post in the middle, or a concrete band at half height, helps more than a better "
+            "mortar."
+        ),
+        "formulas_latex": [
+            r"\omega = \gamma_1 \gamma_Q \omega_k",
+            r"M_y \le f_{tm1} \frac{h^2}{6}, \quad M_x \le f_{tm2} \frac{h^2}{6}",
+            r"M_x, \, M_y \text{ from } \nabla^4 w = \frac{\omega}{D} \text{ with four hinged edges}",
+        ],
+    },
+    "mechanical/J-2302": {
+        "group": "masonry-buildings",
+        "slug": "j-2302-infill-parapet-earthquake",
+        "featured_case": "J-2302-V1",
+        "guidance": (
+            "A parapet on the roof gets four times the force of an infill wall on the ground floor: twice "
+            "for its height and twice for standing free. This is why parapets fall first."
+        ),
+        "formulas_latex": [
+            r"g_{Ek} = \zeta_1 \zeta_2 \alpha_{max} g_k, \quad \zeta_2 = 1 + r_z",
+            r"g_{Eh} = \gamma_{Eh} g_{Ek}",
+            r"M \le \frac{f_{tm} h^2}{6 \gamma_{RE}}, \quad \gamma_{RE} = 0.75",
+            r"M_y = \frac{g_{Eh} H^2}{2} \text{ for a cantilever}",
+        ],
+    },
+    "mechanical/J-2504": {
+        "group": "masonry-india",
+        "slug": "j-2504-panel-wall-moment-india",
+        "featured_case": "J-2504-V1",
+        "guidance": (
+            "A panel that is held at its sides uses the bond along the joints, which carries twice the "
+            "tension. Half-brick walls rarely pass at spans above 2 to 3 m in strong wind."
+        ),
+        "formulas_latex": [
+            r"P = p L H",
+            r"M H = \frac{P L}{n} \text{ sideways}, \quad M L = \frac{P H}{8} \text{ upright}",
+            r"f_t = \frac{6M}{t^2}",
+        ],
+    },
+    "mechanical/J-2505": {
+        "group": "masonry-india",
+        "slug": "j-2505-shear-wall-stresses-india",
+        "featured_case": "J-2505-V1",
+        "guidance": (
+            "Dead load helps a shear wall twice: it presses the tension away and raises the permissible "
+            "shear. Check the wall with the least load as well as the one with the most."
+        ),
+        "formulas_latex": [
+            r"f = f_a \pm \frac{M y}{I_w}",
+            r"\tau_{max} = \frac{1.5 V}{t \, (L_w - l_o)}",
+            r"F_v = 0.1 + \frac{f_d}{6} \le 0.5\ \text{MPa}",
+            r"b_f = t + \min\left(12 t_f, \frac{H}{6}, b_a\right) \quad \text{or} \quad t + \min\left(6 t_f, \frac{H}{16}, b_a\right) \text{ at corners}",
+        ],
+    },
+    "mechanical/J-3103": {
+        "group": "masonry-india",
+        "slug": "j-3103-lintel-load-triangle-india",
+        "featured_case": "J-3103-V1",
+        "guidance": (
+            "A floor just above the lintel matters more than all the masonry. A small pier beside the "
+            "opening cannot take the thrust of the arch, and the load can then be many times the load of "
+            "the triangle."
+        ),
+        "formulas_latex": [
+            r"W_m = \frac{\sqrt{3}}{4} L^2 t \gamma_m \text{ under an arch}, \quad L h_m t \gamma_m \text{ without}",
+            r"W_f = w_f L \left(1 - \frac{h_f}{0.866 L}\right) \text{ under an arch}",
+            r"M = \frac{W_m L}{6} \text{ for the triangle}, \quad \frac{W_m L}{8} \text{ for the full height}",
+            r"b_{min} = \max(90\ \text{mm}, \; L/10)",
+        ],
+    },
+    "mechanical/J-3501": {
+        "group": "masonry-india",
+        "slug": "j-3501-confined-wall-compression-india",
+        "featured_case": "J-3501-V1",
+        "guidance": (
+            "The tie-columns carry several times the stress of the masonry, yet the factor for "
+            "slenderness reduces their part as well. Count only bars that are held by closed ties."
+        ),
+        "formulas_latex": [
+            r"P_0 = (0.25 f_m A_m + f_{cc} A_c + 0.65 A_s f_{st}) \, k_s",
+            r"F_a = 0.25 f_m k_s",
+            r"f_1 \le F_a, \quad f_1 + f_2 \le 1.25 F_a",
+        ],
+    },
+    "mechanical/J-3506": {
+        "group": "masonry-india",
+        "slug": "j-3506-tie-column-reinforcement-india",
+        "featured_case": "J-3506-V1",
+        "guidance": (
+            "Four bars of 10 mm satisfy a column of 200 by 200 mm up to two storeys. From three storeys "
+            "on, use 12 mm. The ties at the column ends hold the column when the diagonal crack of the "
+            "wall reaches it."
+        ),
+        "formulas_latex": [
+            r"A_{smin} = 0.008 h t, \quad 0.006 h t \text{ up to two storeys}",
+            r"A_{tmin} = 0.00125 s h",
+            r"s_{max} = \min(200\ \text{mm}, \; 1.5 t)",
+            r"s_e = s/2 \text{ over } l_e = \max\left(2h, \; 2t, \; \frac{h_o}{6}\right)",
+        ],
+    },
+    "mechanical/J-3507": {
+        "group": "masonry-india",
+        "slug": "j-3507-wall-index-india",
+        "featured_case": "J-3507-V1",
+        "guidance": (
+            "Do this check on the first sketch. The direction along the street, with its shop fronts and "
+            "windows, is nearly always the one that lacks walls."
+        ),
+        "formulas_latex": [
+            r"W_x = \frac{A_x}{A_p}, \quad W_y = \frac{A_y}{A_p}",
+            r"W_{req} = n W_f",
+            r"W_f = 1.1\% \text{ in zone III}, \; 1.6\% \text{ in IV}, \; 2.4\% \text{ in V}",
+            r"W_f = \frac{1.5 A_h w \gamma_m}{v_m}, \quad A_h = \frac{Z I S_g}{2R}, \quad \gamma_m = 2",
+        ],
+    },
+    "mechanical/J-3701": {
+        "group": "masonry-arches",
+        "slug": "j-3701-masonry-arch-thrust-line",
+        "featured_case": "J-3701-V1",
+        "guidance": (
+            "A semicircle needs a ring of at least 10.7 percent of its radius for its own weight; a flat "
+            "segment needs far less, but pushes harder on its abutments. A geometric safety of 2 to 3 is "
+            "usual. An even load on the plan helps a semicircle, because it is heavier at the crown."
+        ),
+        "formulas_latex": [
+            r"R = \frac{L^2/4 + f^2}{2f}",
+            r"\rho(\theta) = \frac{H \rho_0 + S(\theta)}{H \cos\theta + V(\theta) \sin\theta}",
+            r"R - \frac{t}{2} \le \rho(\theta) \le R + \frac{t}{2}, \quad 0 \le \theta \le \alpha",
+            r"n_t = t/t_{min}",
+        ],
+    },
+    "mechanical/J-3702": {
+        "group": "masonry-arches",
+        "slug": "j-3702-arch-lintel-thrust",
+        "featured_case": "J-3702-V1",
+        "guidance": (
+            "A flat arch pushes several times its load sideways because its thrust line rises only a "
+            "third of its depth. Even 100 mm of rise halves the thrust. The last pier at the corner of a "
+            "building is where such arches fail."
+        ),
+        "formulas_latex": [
+            r"z = r + \frac{d}{3}",
+            r"H = \frac{q l^2}{8z}, \quad V = \frac{q l}{2}",
+            r"\sigma_c = \frac{2H}{b d}",
+            r"e = \frac{H h_p}{G + V}, \quad n_o = \frac{B}{2e}",
+            r"n_s = \frac{\mu (G + V)}{H}",
+        ],
+    },
+    "mechanical/J-3704": {
+        "group": "masonry-arches",
+        "slug": "j-3704-hinged-parabolic-arch",
+        "featured_case": "J-3704-V1",
+        "guidance": (
+            "Under an even load over the whole span both arches are free of bending. The load on one half "
+            "usually governs the moment and the full load governs the thrust, so run both."
+        ),
+        "formulas_latex": [
+            r"y = \frac{4 f x (L - x)}{L^2}, \quad M = M_0 - H y",
+            r"H = \frac{M_0(L/2)}{f} \quad \text{(three hinges)}",
+            r"H = \frac{5}{8} \frac{P L}{f} (k - 2k^3 + k^4), \quad k = \frac{a_P}{L} \quad \text{(two hinges)}",
+            r"H = \frac{5}{8} \frac{q L^2}{f} \left(\frac{\kappa^2}{2} - \frac{\kappa^4}{2} + \frac{\kappa^5}{5}\right), \quad \kappa = \frac{c}{L} \quad \text{(two hinges)}",
+            r"N = H\cos\varphi + Q_0 \sin\varphi, \quad Q = Q_0\cos\varphi - H\sin\varphi",
+        ],
+    },
+    "mechanical/J-4201": {
+        "group": "masonry-eurocode",
+        "slug": "j-4201-seismic-masonry-wall-rules",
+        "featured_case": "J-4201-V1",
+        "guidance": (
+            "Short piers between windows are what usually fails here: a pier beside a door of 2.1 m needs "
+            "0.84 m in plain masonry. Leave such piers out of the lateral system instead of making them "
+            "thicker."
+        ),
+        "formulas_latex": [
+            r"u = \max\left(\frac{t_{min}}{t_{ef}}, \frac{\lambda}{\lambda_{max}}, \frac{r_{min}}{r_l}\right)",
+            r"\lambda = \frac{h_{ef}}{t_{ef}}, \quad r_l = \frac{l}{h}",
+            r"q = 1.5 \text{ plain}, \; 2.0 \text{ confined}, \; 2.5 \text{ reinforced}; \quad 0.8q \ge 1.5 \text{ when irregular}",
+        ],
+    },
+    "mechanical/J-4202": {
+        "group": "masonry-eurocode",
+        "slug": "j-4202-simple-seismic-masonry-building",
+        "featured_case": "J-4202-V1",
+        "guidance": (
+            "The long walls pay twice: they add area and raise the factor k, which can move the building "
+            "one column to the left in the table. The street side with its windows is usually the weak "
+            "direction."
+        ),
+        "formulas_latex": [
+            r"A_{min} = p_{min} A_f, \quad p_{min} \text{ from Table 9.3 for } n \text{ and } a_g S / k",
+            r"k = 1 + \frac{l_{av} - 2}{4} \le 2",
+            r"u = \max\left(\frac{A_{min}}{A_x}, \frac{A_{min}}{A_y}, \frac{0.25}{r_p}, \frac{r_r}{0.15}\right)",
+        ],
+    },
+    "mechanical/J-4203": {
+        "group": "masonry-india",
+        "slug": "j-4203-seismic-bands-openings-india",
+        "featured_case": "J-4203-V1",
+        "guidance": (
+            "The band at lintel level does most of the work: it ties the walls together and spans "
+            "sideways between cross walls. Shorter walls between cross walls save steel in every band."
+        ),
+        "formulas_latex": [
+            r"r_o = \frac{b_o}{l_w} \le r_{max}",
+            r"u = \max\left(\frac{r_o}{r_{max}}, \frac{b_{4min}}{b_4}, \frac{b_{5min}}{b_5}\right)",
+            r"A_v = \frac{\pi d_v^2}{4} \max\left(1, \frac{t}{340}\right)",
         ],
     },
 }
