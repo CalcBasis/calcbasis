@@ -154,17 +154,8 @@ COLUMN_SYMBOLS = {
     "t_W1": r"t_{W1}",
     "t_W2": r"t_{W2}",
     "t_1o": r"t_{1o}",
-    "d_10": r"d_{10}",
-    "N_OG": r"N_{OG}",
-    "t_10": r"t_{10}",
-    "t_90": r"t_{90}",
-    "t_95": r"t_{95}",
-    "λ_LV": r"\lambda_{LV}",
-    "λ_DV": r"\lambda_{DV}",
-    "g_11": r"g_{11}",
-    "g_12": r"g_{12}",
-    "g_21": r"g_{21}",
-    "g_22": r"g_{22}",
+    "λ_LV": r"\lambda_{\mathrm{LV}}",
+    "λ_DV": r"\lambda_{\mathrm{DV}}",
 }
 
 COLUMNS = {
