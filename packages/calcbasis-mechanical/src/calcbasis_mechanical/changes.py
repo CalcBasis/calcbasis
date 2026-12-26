@@ -1992,6 +1992,12 @@ CATALOG_CHANGES = {
     "mechanical/J-3606": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
     ],
+    "mechanical/J-7508": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
+    "mechanical/J-8112": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 9999},
+    ],
     "mechanical/K-4111": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],

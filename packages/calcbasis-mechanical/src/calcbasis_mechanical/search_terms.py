@@ -4414,6 +4414,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/J-3604": ("TM 5-809-3 7-8", "relative rigidity shear wall openings"),
     "mechanical/J-3605": ("TM 5-809-3 Chapter 9", "CMU pilaster design"),
     "mechanical/J-3606": ("TM 5-809-3 Table 5-12", "anchor bolt masonry pull-out"),
+    "mechanical/J-7508": ("TPI 1-1985 Part IV", "truss plate contact area"),
+    "mechanical/J-8112": ("TPI 1-1985 3.3", "truss top chord bending moment"),
     "mechanical/K-8006": ("crane turns on rollers around a center pin", "滚轮转盘中心轴"),
     "mechanical/K-8101": ("walkway and hand rail on a crane", "行车走台和栏杆"),
     "mechanical/K-8104": ("cable trolleys parked on the rail", "电缆小车收拢时轨道受力"),

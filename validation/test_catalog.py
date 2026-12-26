@@ -3979,6 +3979,8 @@ def test_published_slugs_never_change():
         "mechanical/J-3604": "j-3604-shear-wall-opening-rigidity",
         "mechanical/J-3605": "j-3605-us-masonry-column-pilaster",
         "mechanical/J-3606": "j-3606-us-masonry-anchor-bolt",
+        "mechanical/J-7508": "j-7508-us-truss-plate-joint",
+        "mechanical/J-8112": "j-8112-us-truss-chord-moment",
         "mechanical/K-4111": "k-4111-telescopic-boom-supports",
         "mechanical/K-8212": "k-8212-luffing-boom-report",
         "mechanical/K-3010": "k-3010-box-girder-distortion",

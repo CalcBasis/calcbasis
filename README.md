@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **6,420** in total: 5,702 open source, 718 closed source in the hosted service |
-| **Verification cases** | **39,035**: 2,616 from published literature, 14,700 hand calculations, 3,243 cross-checks, 8,253 boundary and 10,223 reject cases |
+| **Calculations** | **6,422** in total: 5,704 open source, 718 closed source in the hosted service |
+| **Verification cases** | **39,064**: 2,616 from published literature, 14,717 hand calculations, 3,243 cross-checks, 8,259 boundary and 10,229 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -920,7 +920,7 @@ compression from test data or in small steps with an equation of state, and the 
 </details>
 
 <details>
-<summary><b>🧱 Masonry and timber structures</b> · 385 open, more being added</summary>
+<summary><b>🧱 Masonry and timber structures</b> · 387 open, more being added</summary>
 
 <br>
 
@@ -946,8 +946,8 @@ compression from test data or in small steps with an equation of state, and the 
 | [Light timber frames and cross-laminated timber](https://calcbasis.com/calculations/mechanical/timber-systems/) | 33 |
 | [Timber to the Indian code IS 883](https://calcbasis.com/calculations/mechanical/timber-india/) | 15 |
 | [Timber to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-nds/) | 11 |
-| [Timber joints to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-joints-nds/) | 6 |
-| [Timber walls and diaphragms to the American SDPWS](https://calcbasis.com/calculations/mechanical/timber-systems-us/) | 5 |
+| [Timber joints to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-joints-nds/) | 7 |
+| [Timber walls and diaphragms to the American SDPWS](https://calcbasis.com/calculations/mechanical/timber-systems-us/) | 6 |
 | [Old and historic timber](https://calcbasis.com/calculations/mechanical/timber-heritage/) | 6 |
 | [Timber bridges](https://calcbasis.com/calculations/mechanical/timber-bridges/) | 5 |
 
@@ -1212,7 +1212,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 5,702 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,704 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

@@ -56,6 +56,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'mason-stone-cube' | 'mason-channel-wall' | 'mason-block-pad' | 'mason-ring-beam' | 'mason-module-section' | 'mason-filled-wall' | 'mason-aac-shear' | 'mason-sway-beam' | 'mason-adobe-rooms' | 'mason-survey-plan' | 'mason-edge-beam' | 'mason-push-out' | 'mason-tube-slice' | 'mason-point-load'
   | 'mason-chimney' | 'mason-chimney-hoops' | 'mason-chimney-bars' | 'mason-built-in-wall' | 'mason-burnt-wall' | 'mason-old-wall' | 'mason-core-shear' | 'mason-dome' | 'mason-dam-block'
   | 'mason-us-stress' | 'mason-us-block-plan' | 'mason-us-joints' | 'mason-us-lintel' | 'mason-us-bending' | 'mason-us-wall-wind' | 'mason-us-shear-wall' | 'mason-us-opening' | 'mason-us-column' | 'mason-us-bolt'
+  | 'timber-us-plate-heel' | 'timber-us-chord'
   | 'timber-test-curve' | 'timber-glulam-test' | 'timber-plate-test' | 'timber-tenon' | 'timber-glue-joints' | 'timber-stair' | 'timber-rotted-post' | 'timber-beam-channel' | 'timber-pile' | 'timber-pole' | 'timber-nailed-post' | 'timber-pole-stay' | 'timber-prop' | 'timber-post-wall'
   | 'mason-mortar-mix' | 'mason-prism' | 'mason-floor-ecc' | 'mason-cross-walls' | 'mason-parapet' | 'mason-panel-wind' | 'mason-shear-section' | 'mason-triangle' | 'mason-confined-load' | 'mason-tie-detail' | 'mason-wall-index' | 'mason-arch-ring' | 'mason-flat-arch' | 'mason-hinged-arch' | 'mason-seismic-pier' | 'mason-simple-plan' | 'mason-bands'
   | 'mason-stone' | 'mason-aac-block' | 'mason-joints' | 'mason-infill-ties' | 'mason-aac-panel' | 'mason-wall-plan' | 'mason-strong-storeys' | 'mason-cracked' | 'mason-jack-test' | 'mason-push-test' | 'mason-rebound' | 'mason-zone-scatter'
@@ -9142,6 +9143,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'mason-us-bolt', title: 'Bolt in the top of a wall',
     labels: { Ba: 'B_a', Bv: 'B_v', lb: 'l_b', lbe: 'l_be', db: 'd_b' },
     caption: 'In tension a cone of masonry can break out.',
+  },
+  'mechanical/J-7508': {
+    figure: 'timber-us-plate-heel', title: 'Heel joint with a toothed plate',
+    labels: { P: 'P', th: 'θ', Ap: 'A_p', Vs: 'V_s', hn: 'h_n' },
+    caption: 'A plate of the same size lies on the other side.',
+  },
+  'mechanical/J-8112': {
+    figure: 'timber-us-chord', title: 'Top chord over two panels',
+    labels: { w: 'w', Li: 'L_i', La: 'L_a', St: 'S_t', B: 'B', Mp: 'M_p', Mm: 'M_m', th: 'θ' },
+    caption: 'The full dot is the panel point, the open dot the place between two points.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',
