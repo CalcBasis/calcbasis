@@ -8233,6 +8233,9 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "微分蒸馏",
         "釜残液 组成",
         "异丙醇水溶液",
+        "composition of the residue after boiling off isopropanol and water",
+        "residue isopropanol water",
+        "异丙醇水溶液 蒸掉一部分",
     ),
     "mechanical/X-2206": (
         "heating up time of a still",
@@ -8534,6 +8537,9 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "Sc number",
         "扩散系数 温度 修正",
         "扩散 需要多久",
+        "diffusion coefficient change with temperature and pressure",
+        "扩散系数 换算 温度 压力",
+        "扩散系数怎么换算到另一个温度和压力",
     ),
     "mechanical/X-1409": (
         "oil and water boiling together",
@@ -8541,6 +8547,9 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "crude column overhead dew point",
         "油水混合物 沸点",
         "塔顶 露点腐蚀",
+        "水和油 哪个先冷凝",
+        "塔顶气 水 油 冷凝",
+        "water condense before hydrocarbon",
     ),
     "mechanical/X-2003": (
         "analytical McCabe-Thiele",
@@ -8556,6 +8565,9 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "enriching section only",
         "提馏塔 计算",
         "无回流 精馏",
+        "distillation column with a reboiler but no reflux",
+        "reboiler but no reflux stages",
+        "column without reflux",
     ),
     "mechanical/X-2011": (
         "trace impurity distillation",
@@ -8570,6 +8582,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "open still several components",
         "釜残 多组分",
         "蒸出一部分 组成变化",
+        "三种溶剂的混合液",
     ),
     "mechanical/X-2302": (
         "butanol dehydration",
@@ -8584,6 +8597,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "carrier gas demand still",
         "氮气 鼓泡 蒸馏",
         "惰气 蒸馏 损失",
+        "nitrogen needed to distil a high boiling liquid",
+        "distil below its boiling point with nitrogen",
     ),
     "mechanical/X-2408": (
         "short path still selectivity",
@@ -8626,6 +8641,9 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "divide absorbent between towers",
         "两级吸收 效率",
         "串联 洗涤塔",
+        "两个吸收塔串联",
+        "新鲜液分开进",
+        "分开进 逆流串联",
     ),
     "mechanical/X-5008": (
         "Edmister method",

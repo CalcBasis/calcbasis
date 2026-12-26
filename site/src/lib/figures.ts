@@ -14380,7 +14380,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/X-1409': {
     figure: 'steam-still', title: 'Oil boiling with water',
-    labels: { ts: 't_3', P: 'P', po: 'p_i' },
+    labels: { ts: 't_3', P: 'P' },
     caption: 'Water and hydrocarbon press together against the total pressure, so both boil below the boiling point of each.',
   },
   'mechanical/X-2003': {
@@ -14390,7 +14390,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/X-2203': {
     figure: 'batch-still', title: 'Still without a column',
-    labels: { W0: 'z_i', xW: 'x_i', xD: 'y_i' },
+    labels: { W0: 'z_i', xW: 'x_1', xD: 'y_1' },
     caption: 'The light components leave first, so the still grows heavier.',
   },
   'mechanical/X-2302': {

@@ -105,7 +105,6 @@ COLUMN_SYMBOLS = {
     "Δm_a": r"\Delta m_a",
     "x_B1": r"x_{B1}",
     "x_B2": r"x_{B2}",
-    "p_10": r"p_{10}",
 }
 
 COLUMNS = {

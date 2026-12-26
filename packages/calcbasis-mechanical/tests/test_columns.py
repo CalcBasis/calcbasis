@@ -351,3 +351,33 @@ def test_least_vapor_agrees_with_the_least_reflux_of_the_pinch():
     y = 2.2 * feed / (1 + 1.2 * feed)
     assert out["distillate_fraction"] == pytest.approx(top)
     assert out["minimum_reflux"] == pytest.approx((top - y) / (y - feed))
+
+
+def test_closed_form_reaches_the_least_stages_and_matches_the_trace_formula():
+    column = {"relative_volatility": 1.5, "feed_fraction": 0.5, "distillate_fraction": 0.99, "bottoms_fraction": 1e-6}
+    out = _run("X-2003", **column, reflux_ratio=1e5)
+    assert out["stages"] == pytest.approx(out["least_stages"], rel=1e-3)
+    pure = {"relative_volatility": 1.5, "feed_fraction": 0.5, "distillate_fraction": 0.99, "reflux_ratio": 6}
+    more = _run("X-2003", **pure, bottoms_fraction=1e-8)["lower_stages"]
+    less = _run("X-2003", **pure, bottoms_fraction=1e-6)["lower_stages"]
+    ratio = (6 + 0.99 / 0.5) / 7  # liquid over vapour below the feed with a boiling feed
+    ends = {"start_content": 1e-3, "relative_volatility": 1.5, "flow_ratio": ratio}
+    trace = [_run("X-2011", end="bottom", **ends, end_content=x)["stages"] for x in (1e-8, 1e-6)]
+    assert more - less == pytest.approx(trace[0] - trace[1], abs=0.02)
+
+
+def test_simple_distillation_of_two_components_agrees_with_the_binary_formula():
+    rows = [{"fraction": 0.5, "volatility": 2.5}, {"fraction": 0.5, "volatility": 1.0}]
+    out = _run("X-2203", components=rows, distilled_share=0.4)
+    x = out["residue_1"]
+    left = (x * 0.5 / (0.5 * (1 - x))) ** (1 / 1.5) * (1 - 0.5) / (1 - x)
+    assert left == pytest.approx(0.6, rel=1e-6)
+
+
+def test_one_component_absorbs_as_by_kremser():
+    lean = {"gas_flow": "100 kmol/h", "stages": 6}
+    rows = [{"fraction": 1e-6, "equilibrium_ratio": 1.2}, {"fraction": 1 - 1e-6, "equilibrium_ratio": 1e9}]
+    out = _run("X-5008", **lean, solvent_flow="150 kmol/h", components=rows)
+    series = {"gas_flow": "100 kmol/h", "liquid_flow": "150 kmol/h", "slope": 1.2}
+    kremser = _run("X-5006", **series, stages_1=6, stages_2=1)["single_rest"]
+    assert 1 - out["recovery_1"] == pytest.approx(kremser, rel=1e-4)
