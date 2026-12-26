@@ -1,0 +1,13 @@
+---
+/** A small sample in a metal container, heated around so that no heat is lost. Slots: ms, mb, phi, tad. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="The container takes up a part of the heat of the sample.">
+  <Defs />
+
+  <rect x="100" y="24" width="180" height="180" rx="10" fill="#f6e3c8" stroke="#14232b" stroke-width="2" /><circle cx="190" cy="124" r="58" fill="#9fb0b8" stroke="#14232b" stroke-width="2" /><circle cx="190" cy="124" r="44" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M148 136 H232 A44 44 0 0 1 148 136 Z" fill="#eaa58c" /><path d="M190 66 V4" stroke="#14232b" stroke-width="2" /><path d="M244 68 L231 84" stroke="#3a4a52" stroke-width="1" /><path d="M330 190 H440 M330 190 V40" stroke="#14232b" stroke-width="2" /><path d="M330 180 C370 176 376 110 384 104 H436" stroke="#b93a0a" stroke-width="2.5" fill="none" /><path d="M330 180 C366 176 370 60 384 52 H436" stroke="#b93a0a" stroke-width="2.5" fill="none" stroke-dasharray="4 4" />
+  <g class="sym"><Sym s={l.ms} x={190} y={158} anchor="middle" /><Sym s={l.mb} x={246} y={62} /><Sym s={l.phi} x={190} y={112} anchor="middle" /><Sym s={l.dm} x={412} y={122} anchor="middle" /><Sym s={l.tad} x={412} y={44} anchor="middle" /></g><g class="note"><text x="190" y="222" text-anchor="middle">heater</text></g>
+</svg>

@@ -634,7 +634,7 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>⚗️ Chemical reactors</b> · 77 open, more being added</summary>
+<summary><b>⚗️ Chemical reactors</b> · 92 open, more being added</summary>
 
 <br>
 
@@ -647,8 +647,11 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 | [Heat and temperature of reactors](https://calcbasis.com/calculations/mechanical/reactor-heat/) | 10 |
 | [Residence time and real reactors](https://calcbasis.com/calculations/mechanical/residence-time/) | 7 |
 | [Catalyst particles and beds](https://calcbasis.com/calculations/mechanical/catalyst-particles/) | 9 |
-| [Reaction safety](https://calcbasis.com/calculations/mechanical/reaction-safety/) | 4 |
+| [Reaction safety](https://calcbasis.com/calculations/mechanical/reaction-safety/) | 8 |
 | [Reactors for waste gas and water](https://calcbasis.com/calculations/mechanical/treatment-reactors/) | 8 |
+| [Gas-solid and slurry reactors](https://calcbasis.com/calculations/mechanical/multiphase-reactors/) | 3 |
+| [Polymerization](https://calcbasis.com/calculations/mechanical/polymer-reactors/) | 5 |
+| [Electrochemical reactors](https://calcbasis.com/calculations/mechanical/electrochemical-reactors/) | 3 |
 
 Stoichiometry: conversion, yield and selectivity, limiting reactant, composition with change of volume, several
 reactions at once, recycle with purge, raw material for a yearly output. Heat and equilibrium: heat of reaction and
@@ -661,7 +664,9 @@ between, dosing limited by the cooling, reflux cooling, scale-up. Real reactors:
 residence time distribution, tanks in series, axial dispersion. Catalyst particles: effective diffusivity, Thiele
 modulus and effectiveness factor, Weisz-Prater and Mears criteria, mass transfer, proportions of a bed. Safety: highest
 temperature after loss of cooling, time to maximum rate, time left to act, quench. Waste gas and water: SCR and SNCR
-against NOx, thermal and catalytic incinerators, explosive limit of waste gas, disinfection contact time.
+against NOx, thermal and catalytic incinerators, explosive limit of waste gas, disinfection contact time. Shrinking core model, slurry reactors, hydrogenation.
+Polymers: Carothers equation, radical polymerization, copolymer composition, heat. Electrolysis: law of Faraday,
+limiting current, size of a plant. Critical temperature and size by Semenov and Frank-Kamenetskii, phi factor.
 
 </details>
 

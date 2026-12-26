@@ -50,6 +50,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'core-in-ash' | 'gas-to-catalyst' | 'hydrogen-autoclave' | 'dosing-peak' | 'adiabatic-bomb' | 'heat-balance-tangent' | 'hot-centre' | 'step-growth' | 'radical-chain' | 'copolymer-curve' | 'polymer-kettle' | 'electrolysis-cell' | 'plate-channel' | 'cell-stack'
   | 'gas-heat-curve' | 'enthalpy-levels' | 'kirchhoff-square' | 'insulated-reactor' | 'rise-bar' | 'vant-hoff-line' | 'gibbs-valley' | 'adiabatic-equilibrium' | 'shift-bed' | 'rate-units' | 'rate-order-line' | 'integral-line' | 'surface-sites' | 'activity-decay' | 'competing-paths' | 'jacketed-tank' | 'insulated-tank' | 'heat-curves' | 'hot-batch' | 'dosed-cooling' | 'reflux-condenser' | 'scale-up-vessels' | 'hot-tube' | 'bed-staircase'
   | 'reactor-balance' | 'limiting-bars' | 'mole-change' | 'reactor-loop' | 'yield-chain' | 'arrhenius-hill' | 'arrhenius-plot' | 'decay-halves' | 'two-way-rates' | 'catalyst-hours' | 'batch-reactor' | 'semi-batch-dosing' | 'series-reaction' | 'stirred-flow' | 'stirred-row' | 'plug-flow-tube' | 'swelling-flow' | 'inverse-rate' | 'rate-table' | 'tube-bundle-reactor' | 'pressure-bed' | 'tracer-pulse' | 'tracer-step' | 'ideal-ages' | 'tank-model' | 'axial-spread' | 'taylor-tube'
   | 'seated-person' | 'globe-thermometer' | 'draught-desk' | 'comfort-band' | 'supply-line' | 'coil-bypass' | 'air-handling-unit' | 'cooling-tower' | 'enthalpy-lines'
@@ -7146,6 +7147,81 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'baffled-basin', title: 'Contact basin with baffles',
     labels: { q: 'q', V: 't_h', b: 'K_a', C: 'C', t10: 't_10' },
     caption: 'The baffling factor tells how much of the volume counts.',
+  },
+  'mechanical/U-6301': {
+    figure: 'core-in-ash', title: 'Particle with a shrinking core',
+    labels: { rc: 'r_c', R: 'R', De: 'D_e', kg: 'k_g', ks: 'k_s' },
+    caption: 'Drawn for a sphere.',
+  },
+  'mechanical/U-7201': {
+    figure: 'gas-to-catalyst', title: 'From the bubble to the catalyst',
+    labels: { Ce: 'C_e', y: 'y_L', k1: 'k_La', k2: 'k_c', k3: 'k_m' },
+    caption: 'The largest step in the curve shows what limits the rate.',
+  },
+  'mechanical/U-7202': {
+    figure: 'hydrogen-autoclave', title: 'Hydrogenation in a stirred vessel',
+    labels: { nH: 'n_H', V: 'V', kLa: 'k_La', Qc: 'Q_c', Vb: 'V_b' },
+    caption: 'Transfer or cooling sets the shortest time.',
+  },
+  'mechanical/U-8003': {
+    figure: 'dosing-peak', title: 'Unreacted share while dosing',
+    labels: { ts: 't_s', tw: 'θ_w', x: 'x_a', td: 'θ_d' },
+    caption: 'A loss of cooling at the peak gives the highest temperature.',
+  },
+  'mechanical/U-8103': {
+    figure: 'adiabatic-bomb', title: 'Sample and container in an adiabatic test',
+    labels: { ms: 'm_s', mb: 'm_b', phi: 'φ', dm: 'Δ t_m', tad: 'Δ t_ad' },
+    caption: 'Solid curve: measured. Dashed curve: sample alone.',
+  },
+  'mechanical/U-8104': {
+    figure: 'heat-balance-tangent', title: 'Heat released and heat given off',
+    labels: { ta: 't_ac', tn: 't_nr', d: 'Δ t_c', U: 'U' },
+    caption: 'With warmer surroundings the line moves to the right and no longer meets the curve.',
+  },
+  'mechanical/U-8105': {
+    figure: 'hot-centre', title: 'Temperature inside a resting material',
+    labels: { R: 'R', ta: 't_a', dt: 'Δ t_o', rho: 'ρ' },
+    caption: 'Heat can only leave by conduction.',
+  },
+  'mechanical/U-9001': {
+    figure: 'step-growth', title: 'Chains from two kinds of units',
+    labels: { Xn: 'X_n', p: 'p', r: 'r' },
+    caption: 'At 90 % conversion the mean chain has only 10 units.',
+  },
+  'mechanical/U-9004': {
+    figure: 'radical-chain', title: 'Life of a radical chain',
+    labels: { Ri: 'R_i', kp: 'k_p', M0: 'M_0', kt: 'k_t' },
+    caption: 'Above a growing chain, below two chains that have joined.',
+  },
+  'mechanical/U-9005': {
+    figure: 'radical-chain', title: 'Length of a radical chain',
+    labels: { Ri: 'I_0', kp: 'k_p', M0: 'M_0', kt: 'k_t', nu: 'ν', Xn: 'X_n' },
+    caption: 'Two chains that join make one molecule of twice the length.',
+  },
+  'mechanical/U-9007': {
+    figure: 'copolymer-curve', title: 'Copolymer against feed',
+    labels: { f: 'f_0', F: 'F_0', fa: 'f_a' },
+    caption: 'Drawn for two ratios below 1, which give an azeotrope.',
+  },
+  'mechanical/U-9009': {
+    figure: 'polymer-kettle', title: 'Kettle with a cooling jacket',
+    labels: { mM: 'm_M', tp: 't_p', Qp: 'Q_p', tc: 't_c', U: 'U' },
+    caption: 'A larger kettle has less jacket per volume.',
+  },
+  'mechanical/U-9101': {
+    figure: 'electrolysis-cell', title: 'Electrolysis cell',
+    labels: { I: 'I', U: 'U_c', m: 'm', eta: 'η' },
+    caption: 'Drawn for a metal that grows on the cathode.',
+  },
+  'mechanical/U-9102': {
+    figure: 'plate-channel', title: 'Flow between plate electrodes',
+    labels: { C0: 'C_0', Ce: 'C_e', A: 'A_e', k: 'k_e', j0: 'j_0', je: 'j_e' },
+    caption: 'Drawn for plug flow.',
+  },
+  'mechanical/U-9105': {
+    figure: 'cell-stack', title: 'Cells in series with a rectifier',
+    labels: { N: 'N_s', A: 'A_c', U: 'U_l', I: 'I_l', P: 'P_g' },
+    caption: 'Drawn for one line.',
   },
   'mechanical/V-1002': {
     figure: 'vessel-level', title: 'Liquid column above a component',
