@@ -178719,7 +178719,7 @@ Related: `mechanical/J-9006`, `mechanical/J-9005`, `mechanical/J-6406`, `mechani
 
 Tier `open` · version 1.0.0 · verified by test cases, open to community checking
 
-Fire resistance of joints with nails, screws, bolts, dowels or connectors, the capacity left after a given time, the extra timber and the protection they need.
+Fire resistance of joints with nails, screws, bolts, dowels or connectors, the capacity left after a given time, and the extra timber or boards they need.
 
 When to use: Bare joints rarely pass 30 minutes, and steel on the outside is the weakest choice. Sink the fasteners and close the holes with glued plugs as long as the extra timber, or hide the plates in slots with covered edges.
 

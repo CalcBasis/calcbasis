@@ -3810,7 +3810,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "VRd1 VRd2 masonry",
         "shear capacity reinforced masonry retaining wall bars in pockets",
     ),
-    "mechanical/J-3407": ("confining elements shear resistance", "tie column wall moment capacity", "约束砌体 6.9.2"),
+    "mechanical/J-3407": ("confining elements shear capacity", "tie column wall moment capacity", "约束砌体 6.9.2"),
     "mechanical/J-5007": (
         "GB/T 50708 4.2.3 kv",
         "glulam size effect china",
