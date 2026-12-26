@@ -175,6 +175,7 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "A length per turn was refused before, except mm/turn, which came out too small by the factor 2π in "
         "any length given that way.",
         "reason": "The unit library counts a turn as 2π.",
+        "pr": 631,
     },
 ]
 
