@@ -1,0 +1,335 @@
+calculation: mechanical/J-7401
+cases:
+- id: J-7401-V1
+  title: Splice in teak with 7.5 kN and nails of 1.4 kN
+  kind: hand_calculation
+  source: 7.5/1.4 = 5.36, so 6 nails; 7.5/(6·1.4) = 0.892857.
+  inputs:
+    force: 7.5 kN
+    nail_strength: 1.4 kN
+    joint: lengthening
+  expect:
+    no_warnings: true
+    results:
+      needed:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.892857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_nail:
+        value: 1.4
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 8.4
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 7.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7401-sp33-splice
+  title: 'SP 33 example 5: 750 kg, 140 kg per nail, 6 nails'
+  kind: published
+  source: SP 33:1986, Appendix K, example 5.
+  inputs:
+    force: 7.3549875 kN
+    nail_strength: 1.372931 kN
+    joint: lengthening
+  expect:
+    no_warnings: true
+    results:
+      needed:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7401-sp33-node
+  title: 'SP 33 example 5: 450 kg, 80 kg per nail, 6 nails'
+  kind: published
+  source: SP 33:1986, Appendix K, example 5.
+  inputs:
+    force: 4.4129925 kN
+    nail_strength: 0.784532 kN
+  expect:
+    no_warnings: true
+    results:
+      needed:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7401-is2366-E
+  title: 'IS 2366 truss, joint E: 1015 kg, 4 nails'
+  kind: published
+  source: IS 2366:1983, B-3.1.4.
+  inputs:
+    force: 9.95374975 kN
+    nail_strength: 1.4709975 kN
+    shear: multiple
+    duration: wind_earthquake
+  expect:
+    no_warnings: true
+    results:
+      needed:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7401-is2366-P
+  title: 'IS 2366 truss, joint P: 3230 kg, 8 nails'
+  kind: published
+  source: IS 2366:1983, B-3.1.4.
+  inputs:
+    force: 31.6754795 kN
+    nail_strength: 2.01036325 kN
+    shear: multiple
+    duration: wind_earthquake
+  expect:
+    no_warnings: true
+    results:
+      needed:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7401-is2366-L
+  title: 'IS 2366 truss, joint L: 2675 kg, 7 nails'
+  kind: published
+  source: IS 2366:1983, B-3.1.4.
+  inputs:
+    force: 26.23278875 kN
+    nail_strength: 2.01036325 kN
+    shear: multiple
+    duration: wind_earthquake
+  expect:
+    no_warnings: true
+    results:
+      needed:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7401-is2366-N
+  title: 'IS 2366 truss, joint N: 1520 kg, 4 nails'
+  kind: published
+  source: IS 2366:1983, B-3.1.4.
+  inputs:
+    force: 14.906108 kN
+    nail_strength: 2.01036325 kN
+    shear: multiple
+    duration: wind_earthquake
+  expect:
+    no_warnings: true
+    results:
+      needed:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7401-is2366-S
+  title: 'IS 2366 truss, joint S: 910 kg, 5 nails'
+  kind: published
+  source: IS 2366:1983, B-3.1.4.
+  inputs:
+    force: 8.924051500000001 kN
+    nail_strength: 1.4709975 kN
+    duration: wind_earthquake
+  expect:
+    no_warnings: true
+    results:
+      needed:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7401-clenched
+  title: Clenched nails off the centre, two months
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 2366:1983, 5.6 and Appendix
+    B
+  inputs:
+    force: 9 kN
+    nail_strength: 1.4 kN
+    nails: 8
+    points: clenched
+    duration: two_months
+    eccentric_increase: 0.3
+  expect:
+    no_warnings: true
+    results:
+      needed:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.756987578
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_nail:
+        value: 1.932
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 15.456
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.38
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 11.7
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7401-over
+  title: Too few nails for the force
+  kind: boundary
+  source: 5·1.4 = 7 kN, below 9 kN.
+  inputs:
+    force: 9 kN
+    nail_strength: 1.4 kN
+    nails: 5
+  expect:
+    warnings:
+    - overloaded
+    results:
+      needed:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.28571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_nail:
+        value: 1.4
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 7.0
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 9.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7401-one
+  title: One nail
+  kind: boundary
+  source: The code asks for 2.
+  inputs:
+    force: 1 kN
+    nail_strength: 1.4 kN
+    nails: 1
+  expect:
+    warnings:
+    - too_few
+    results:
+      needed:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.714285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_nail:
+        value: 1.4
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1.4
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 1.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7401-many
+  title: Splice with 15 nails
+  kind: boundary
+  source: 20/1.4 = 14.3.
+  inputs:
+    force: 20 kN
+    nail_strength: 1.4 kN
+    joint: lengthening
+  expect:
+    warnings:
+    - many_nails
+    results:
+      needed:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.952380952
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_nail:
+        value: 1.4
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 21.0
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7401-exact
+  title: Force that needs exactly 3 nails
+  kind: boundary
+  source: 4.2/1.4 = 3.
+  inputs:
+    force: 4.2 kN
+    nail_strength: 1.4 kN
+  expect:
+    no_warnings: true
+    results:
+      needed:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_nail:
+        value: 1.4
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 4.2
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 4.2
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7401-eccentric
+  title: Rise above one half
+  kind: reject
+  source: The code names 25 to 30 %.
+  inputs:
+    force: 5 kN
+    nail_strength: 1 kN
+    eccentric_increase: 0.8
+  expect_error: out_of_scope

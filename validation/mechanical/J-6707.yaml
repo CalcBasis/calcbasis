@@ -1,0 +1,659 @@
+calculation: mechanical/J-6707
+cases:
+- id: J-6707-V1
+  title: Three 2x6 nailed, 10 ft
+  kind: hand_calculation
+  source: l/d = 21.8 and 26.7, F_cE = 881 and 590 psi, thin side times 0.6. Worked out in Python apart from the
+    engine, from the printed equations of NDS 2024, 15.2 and 15.3
+  inputs:
+    joint: nailed
+    layers: 3
+    thickness: 1.5 in
+    width: 5.5 in
+    length_wide: 10 ft
+    length_thin: 10 ft
+    compressive_strength: 1265 psi
+    modulus_min: 510000 psi
+    force: 22.2411080763 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.650286121
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 34.2020341
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.245583843
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_wide:
+        value: 0.55650561
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_thin:
+        value: 0.245583843
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_wide:
+        value: 21.8181818
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_thin:
+        value: 26.6666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      fixity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-6707-simpson
+  title: 'Simpson Strong-Tie example: C_P 0.557 and 0.246, 7690 lb'
+  kind: published
+  source: 'Simpson Strong-Tie Structural Engineering Blog, Designing Built-Up Columns (2015): 3-2x6 of 10 ft.'
+  inputs:
+    joint: nailed
+    layers: 3
+    thickness: 1.5 in
+    width: 5.5 in
+    length_wide: 10 ft
+    length_thin: 10 ft
+    compressive_strength: 1265 psi
+    modulus_min: 510000 psi
+  expect:
+    no_warnings: true
+    results:
+      factor_wide:
+        value: 0.557
+        unit: '1'
+        rel_tol: 0.002
+      factor_thin:
+        value: 0.246
+        unit: '1'
+        rel_tol: 0.002
+      design_load:
+        value: 34.2068242
+        unit: kN
+        rel_tol: 0.003
+- id: J-6707-bolted
+  title: Four 2x8 bolted
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 15.2 and 15.3
+  inputs:
+    joint: bolted
+    layers: 4
+    thickness: 1.5 in
+    width: 7.25 in
+    length_wide: 12 ft
+    length_thin: 12 ft
+    compressive_strength: 1400 psi
+    modulus_min: 580000 psi
+    force: 53.3786593831 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.531314575
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 100.465265
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.370861904
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_wide:
+        value: 0.638144583
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_thin:
+        value: 0.370861904
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_wide:
+        value: 19.862069
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_thin:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      fixity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-6707-braced
+  title: Studs braced in the thin direction, wide faces govern
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 15.2 and 15.3
+  inputs:
+    joint: nailed
+    layers: 2
+    thickness: 1.5 in
+    width: 5.5 in
+    length_wide: 9 ft
+    length_thin: 1 ft
+    compressive_strength: 1300 psi
+    modulus_min: 510000 psi
+    force: 26.6893296916 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.446591815
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 59.7622455
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.626344394
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_wide:
+        value: 0.626344394
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_thin:
+        value: 0.593865967
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_wide:
+        value: 19.6363636
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_thin:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_factor:
+        value: 0.626344394
+        unit: '1'
+        rel_tol: 1.0e-06
+      fixity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-6707-separate
+  title: The layers on their own carry more
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 15.2 and 15.3
+  inputs:
+    joint: nailed
+    layers: 3
+    thickness: 1.5 in
+    width: 3.5 in
+    length_wide: 2 ft
+    length_thin: 2 ft
+    compressive_strength: 1500 psi
+    modulus_min: 510000 psi
+    force: 35.5857729221 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.470032731
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 75.709138
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.720427145
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_wide:
+        value: 0.962780847
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_thin:
+        value: 0.587016893
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_wide:
+        value: 6.85714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_thin:
+        value: 5.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_factor:
+        value: 0.720427145
+        unit: '1'
+        rel_tol: 1.0e-06
+      fixity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-6707-glulam
+  title: Layers of composite lumber
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 15.2 and 15.3
+  inputs:
+    joint: bolted
+    layers: 2
+    thickness: 1.75 in
+    width: 9.5 in
+    length_wide: 11 ft
+    length_thin: 8 ft
+    compressive_strength: 2400 psi
+    modulus_min: 950000 psi
+    material: glulam
+    force: 40.0339945373 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.371357165
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 107.804557
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.303702111
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_wide:
+        value: 0.89768827
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_thin:
+        value: 0.303702111
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_wide:
+        value: 13.8947368
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_thin:
+        value: 27.4285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      fixity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-6707-spaced-a
+  title: Spaced column, fixity a
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 15.2 and 15.3
+  inputs:
+    joint: spaced
+    layers: 2
+    thickness: 3 in
+    width: 7.25 in
+    length_wide: 12 ft
+    length_thin: 12 ft
+    compressive_strength: 1500 psi
+    modulus_min: 620000 psi
+    force: 88.9644323052 kN
+    end_distance: 6 in
+    block_distance: 5.5 ft
+    species_group: C
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.915158878
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 97.2120081
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.334929177
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_wide:
+        value: 0.637290638
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_thin:
+        value: 0.334929177
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_wide:
+        value: 19.862069
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_thin:
+        value: 48.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      fixity:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_force:
+        value: 24.0914237
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6707-spaced-b
+  title: Spaced column, fixity b, three members
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 15.2 and 15.3
+  inputs:
+    joint: spaced
+    layers: 3
+    thickness: 2.5 in
+    width: 9.25 in
+    length_wide: 10 ft
+    length_thin: 14 ft
+    compressive_strength: 1500 psi
+    modulus_min: 620000 psi
+    force: 66.7233242289 kN
+    end_distance: 12 in
+    block_distance: 6 ft
+    species_group: A
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.6734049
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 99.0835146
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.214052711
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_wide:
+        value: 0.868749205
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_thin:
+        value: 0.214052711
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_wide:
+        value: 12.972973
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_thin:
+        value: 67.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      fixity:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_force:
+        value: 48.1408784
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6707-spaced-d
+  title: Short spaced column, group D
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 15.2 and 15.3
+  inputs:
+    joint: spaced
+    layers: 2
+    thickness: 3.5 in
+    width: 5.5 in
+    length_wide: 10 ft
+    length_thin: 6 ft
+    compressive_strength: 1100 psi
+    modulus_min: 470000 psi
+    end_distance: 3 in
+    block_distance: 2.5 ft
+    species_group: D
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_load:
+        value: 109.028598
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.578762784
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_wide:
+        value: 0.578762784
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_thin:
+        value: 0.873125148
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_wide:
+        value: 21.8181818
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_thin:
+        value: 20.5714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      fixity:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_force:
+        value: 4.36019131
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6707-over
+  title: Overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 15.2 and 15.3
+  inputs:
+    joint: nailed
+    layers: 3
+    thickness: 1.5 in
+    width: 5.5 in
+    length_wide: 10 ft
+    length_thin: 10 ft
+    compressive_strength: 1265 psi
+    modulus_min: 510000 psi
+    force: 40.0339945373 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.17051502
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 34.2020341
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.245583843
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_wide:
+        value: 0.55650561
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_thin:
+        value: 0.245583843
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_wide:
+        value: 21.8181818
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_thin:
+        value: 26.6666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      fixity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-6707-one
+  title: One layer only
+  kind: reject
+  source: Two are needed.
+  inputs:
+    joint: nailed
+    layers: 1
+    thickness: 1.5 in
+    width: 5.5 in
+    length_wide: 10 ft
+    length_thin: 10 ft
+    compressive_strength: 1265 psi
+    modulus_min: 510000 psi
+  expect_error: out_of_scope
+- id: J-6707-thin-layer
+  title: Layers below 1 1/2 in
+  kind: reject
+  source: 15.3.1.
+  inputs:
+    joint: nailed
+    layers: 3
+    thickness: 1.25 in
+    width: 5.5 in
+    length_wide: 10 ft
+    length_thin: 10 ft
+    compressive_strength: 1265 psi
+    modulus_min: 510000 psi
+  expect_error: out_of_scope
+- id: J-6707-slender
+  title: l/d above 50
+  kind: reject
+  source: 15.3.2.3.
+  inputs:
+    joint: nailed
+    layers: 3
+    thickness: 1.5 in
+    width: 5.5 in
+    length_wide: 25 ft
+    length_thin: 10 ft
+    compressive_strength: 1265 psi
+    modulus_min: 510000 psi
+  expect_error: out_of_scope
+- id: J-6707-far-block
+  title: Connectors too far from the end
+  kind: reject
+  source: 15.2.2.1.
+  inputs:
+    joint: spaced
+    layers: 2
+    thickness: 3 in
+    width: 7.25 in
+    length_wide: 12 ft
+    length_thin: 12 ft
+    compressive_strength: 1500 psi
+    modulus_min: 620000 psi
+    end_distance: 18 in
+    block_distance: 5.5 ft
+  expect_error: out_of_scope
+- id: J-6707-spaced-slender
+  title: l_t/t above 80
+  kind: reject
+  source: 15.2.3.2.
+  inputs:
+    joint: spaced
+    layers: 2
+    thickness: 3 in
+    width: 7.25 in
+    length_wide: 12 ft
+    length_thin: 21 ft
+    compressive_strength: 1500 psi
+    modulus_min: 620000 psi
+    end_distance: 6 in
+    block_distance: 5.5 ft
+  expect_error: out_of_scope
+- id: J-6707-spaced-block
+  title: l_3/t above 40
+  kind: reject
+  source: 15.2.3.2.
+  inputs:
+    joint: spaced
+    layers: 2
+    thickness: 3 in
+    width: 7.25 in
+    length_wide: 12 ft
+    length_thin: 12 ft
+    compressive_strength: 1500 psi
+    modulus_min: 620000 psi
+    end_distance: 6 in
+    block_distance: 11 ft
+  expect_error: out_of_scope
+- id: J-6707-no-block
+  title: Spaced column without its blocks
+  kind: reject
+  source: They are needed.
+  inputs:
+    joint: spaced
+    layers: 2
+    thickness: 3 in
+    width: 7.25 in
+    length_wide: 12 ft
+    length_thin: 12 ft
+    compressive_strength: 1500 psi
+    modulus_min: 620000 psi
+    end_distance: 6 in
+  expect_error: missing_input

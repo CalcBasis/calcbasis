@@ -1,0 +1,415 @@
+calculation: mechanical/J-6409
+cases:
+- id: J-6409-V1
+  title: 'Ridge of a double tapered beam: factor 1.2, 0.20 MPa across the grain against 0.205 MPa'
+  kind: published
+  source: 'Swedish Wood, Design of timber structures, volume 3 (2022), Example 3.5: stress 10.0 MPa at midspan,
+    from which the moment is worked back, k_l = 1.2, σ_t,90,d = 0.20 MPa, reduced strength 0.205 MPa, utilization
+    0.97'
+  inputs:
+    shape: double_tapered
+    width: 190 mm
+    apex_depth: 1698 mm
+    apex_slope: 5.7 deg
+    moment: 913.015 kN*m
+    bending_strength: 19.2 MPa
+    tension_strength_90: 0.32 MPa
+  expect:
+    no_warnings: true
+    results:
+      bending_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 0.006
+      tension_stress:
+        value: 0.2
+        unit: MPa
+        rel_tol: 0.005
+      reduced_strength:
+        value: 0.205
+        unit: MPa
+        rel_tol: 0.02
+      tension_use:
+        value: 0.97
+        unit: '1'
+        rel_tol: 0.025
+- id: J-6409-ridge
+  title: Double tapered beam with shear
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 6.4.3,
+    with the volume summed up over strips
+  inputs:
+    shape: double_tapered
+    width: 190 mm
+    apex_depth: 1600 mm
+    apex_slope: 7 deg
+    beam_volume: 4.5 m**3
+    moment: 330 kN*m
+    bending_strength: 19.2 MPa
+    tension_strength_90: 0.32 MPa
+    shear_stress: 0.3 MPa
+    shear_strength: 2.2 MPa
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 5.10187482
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 1.25330905
+        unit: '1'
+        rel_tol: 1.0e-06
+      radius_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_stress:
+        value: 0.099964404
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.0245569122
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_volume:
+        value: 0.471469397
+        unit: m**3
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 0.46271044
+        unit: '1'
+        rel_tol: 1.0e-06
+      spread_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_strength:
+        value: 0.207294277
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_use:
+        value: 0.265722647
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_use:
+        value: 0.618597905
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.618597905
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6409-curved
+  title: Curved beam with thin laminations
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 6.4.3,
+    with the volume summed up over strips
+  inputs:
+    shape: curved
+    width: 160 mm
+    apex_depth: 800 mm
+    inner_radius: 8000 mm
+    lamination: 33 mm
+    curve_slope: 15 deg
+    moment: 120 kN*m
+    bending_strength: 20 MPa
+    tension_strength_90: 0.35 MPa
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 7.30389031
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 1.03877551
+        unit: '1'
+        rel_tol: 1.0e-06
+      radius_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_stress:
+        value: 0.167410714
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.0238095238
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_volume:
+        value: 0.562973404
+        unit: m**3
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 0.446583244
+        unit: '1'
+        rel_tol: 1.0e-06
+      spread_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_strength:
+        value: 0.21882579
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_use:
+        value: 0.365194515
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_use:
+        value: 0.765041061
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.765041061
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6409-tight
+  title: 'Tight curve: laminations at 212 times their thickness, overloaded across the grain'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 6.4.3,
+    with the volume summed up over strips
+  inputs:
+    shape: curved
+    width: 160 mm
+    apex_depth: 800 mm
+    inner_radius: 7000 mm
+    lamination: 33 mm
+    curve_slope: 20 deg
+    moment: 300 kN*m
+    bending_strength: 20 MPa
+    tension_strength_90: 0.35 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      bending_stress:
+        value: 18.3665084
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 1.04485026
+        unit: '1'
+        rel_tol: 1.0e-06
+      radius_factor:
+        value: 0.972121212
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_stress:
+        value: 0.475084459
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.027027027
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_volume:
+        value: 0.661270347
+        unit: m**3
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 0.432438339
+        unit: '1'
+        rel_tol: 1.0e-06
+      spread_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_strength:
+        value: 0.211894786
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_use:
+        value: 0.944661436
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_use:
+        value: 2.24207716
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.24207716
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6409-cambered
+  title: Pitched cambered beam
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 6.4.3,
+    with the volume summed up over strips
+  inputs:
+    shape: pitched_cambered
+    width: 190 mm
+    apex_depth: 1200 mm
+    apex_slope: 12 deg
+    inner_radius: 14000 mm
+    lamination: 33 mm
+    curve_slope: 8 deg
+    beam_volume: 3.6 m**3
+    moment: 90 kN*m
+    bending_strength: 19.2 MPa
+    tension_strength_90: 0.32 MPa
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 2.85058809
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 1.44429797
+        unit: '1'
+        rel_tol: 1.0e-06
+      radius_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_stress:
+        value: 0.0953352632
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.0483032
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_volume:
+        value: 0.790768366
+        unit: m**3
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 0.417244041
+        unit: '1'
+        rel_tol: 1.0e-06
+      spread_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_strength:
+        value: 0.226980758
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_use:
+        value: 0.14846813
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_use:
+        value: 0.420014736
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.420014736
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6409-load
+  title: Load on top counted, volume given and limited by the beam
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 6.4.3,
+    with the volume summed up over strips
+  inputs:
+    shape: pitched_cambered
+    width: 190 mm
+    apex_depth: 1200 mm
+    apex_slope: 12 deg
+    inner_radius: 14000 mm
+    lamination: 40 mm
+    volume: 1.2 m**3
+    beam_volume: 1.2 m**3
+    moment: 250 kN*m
+    bending_strength: 19.2 MPa
+    tension_strength_90: 0.32 MPa
+    top_load: 12 kN/m
+  expect:
+    warnings:
+    - national_choice
+    results:
+      bending_stress:
+        value: 7.91830025
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 1.44429797
+        unit: '1'
+        rel_tol: 1.0e-06
+      radius_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_stress:
+        value: 0.226925439
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.0483032
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_volume:
+        value: 0.8
+        unit: m**3
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 0.416276604
+        unit: '1'
+        rel_tol: 1.0e-06
+      spread_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_strength:
+        value: 0.226454472
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_use:
+        value: 0.412411471
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_use:
+        value: 1.00207974
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.00207974
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6409-radius
+  title: Curved beam without a radius
+  kind: reject
+  source: ''
+  inputs:
+    shape: curved
+    width: 160 mm
+    apex_depth: 800 mm
+    moment: 100 kN*m
+    bending_strength: 20 MPa
+    tension_strength_90: 0.35 MPa
+  expect_error: missing_input
+- id: J-6409-volume
+  title: Volume of the zone open
+  kind: reject
+  source: ''
+  inputs:
+    shape: curved
+    width: 160 mm
+    apex_depth: 800 mm
+    moment: 100 kN*m
+    bending_strength: 20 MPa
+    tension_strength_90: 0.35 MPa
+    inner_radius: 8 m
+    lamination: 33 mm
+  expect_error: missing_input
+- id: J-6409-slope
+  title: Curved beam with a sloping top
+  kind: reject
+  source: ''
+  inputs:
+    shape: curved
+    width: 160 mm
+    apex_depth: 800 mm
+    moment: 100 kN*m
+    bending_strength: 20 MPa
+    tension_strength_90: 0.35 MPa
+    apex_slope: 5 deg
+    inner_radius: 8 m
+    lamination: 33 mm
+    curve_slope: 10 deg
+  expect_error: invalid_value

@@ -437,3 +437,131 @@ def test_fds_strength_falls_with_time():
         _run("J-9013", time=f"{t} min", modulus_min="4000 MPa", **beam)["moment_strength"] for t in range(10, 121, 10)
     ]
     assert strengths == sorted(strengths, reverse=True)
+
+
+def test_nds_i_joist_deflection_matches_shear_flexible_beam():
+    # With a very stiff web the joist is a plain beam, and shear adds 8M/K.
+    joist = {"span": "5 m", "line_load": "2 kN/m", "moment_resistance": "20 kN*m", "shear_resistance": "20 kN"}
+    joist |= {"bending_stiffness": "600 kN*m**2"}
+    stiff = _run("J-6708", shear_coefficient="1e12 kN", **joist)
+    soft = _run("J-6708", shear_coefficient="3e4 kN", **joist)
+    assert stiff["deflection"] == pytest.approx(1e3 * 5 * 2 * 5**4 / (384 * 600), rel=1e-6)
+    assert soft["deflection"] - stiff["deflection"] == pytest.approx(1e3 * 8 * soft["moment"] / 3e4, rel=1e-6)
+
+
+def test_nds_built_up_column_with_braced_faces_equals_solid_column():
+    column = {"compressive_strength": "9 MPa", "modulus_min": "3500 MPa"}
+    built = _run(
+        "J-6707",
+        joint="nailed",
+        layers=3,
+        thickness="38.1 mm",
+        width="140 mm",
+        length_wide="3 m",
+        length_thin="0.1 m",
+        **column,
+    )
+    solid = _run(
+        "J-6703", depth="140 mm", width="114.3 mm", length_strong="3 m", length_weak="0.1 m", force="1 kN", **column
+    )
+    assert built["design_load"] == pytest.approx(solid["design_load"], rel=1e-9)
+
+
+def test_nds_connector_strength_is_smooth_at_zero_cut_angle():
+    ring = {"connector": "split_ring_4", "parallel_value": "23 kN", "cross_value": "16 kN", "species_group": "B"}
+    side = _run("J-7505", angle="35 deg", **ring)
+    cut = _run("J-7505", angle="35 deg", cut_angle="0.001 deg", **ring)
+    assert cut["unit_value"] == pytest.approx(side["unit_value"], rel=1e-6)
+
+
+def test_is_nailed_joint_needs_match_nails_that_fit():
+    joint = _run("J-7401", force="9 kN", nail_strength="1.4 kN")
+    layout = _run("J-7402", diameter="4 mm", joint="node", width="100 mm", chord_depth="120 mm", nails=joint["needed"])
+    assert layout["fit"] >= joint["needed"] == 7
+    assert layout["least_size"] <= 120.0
+
+
+def test_is_floor_joist_equals_beam_check():
+    joist = {"span": "3 m", "width": "60 mm", "depth": "200 mm", "bending_strength": "12 MPa", "modulus": "9800 MPa"}
+    floor = _run(
+        "J-8504", spacing="400 mm", dead_load="0.5 kN/m**2", live_load="2 kN/m**2", shear_strength="0.64 MPa", **joist
+    )
+    beam = _run("J-6601", dead_load="0.6 kN", live_load="2.4 kN", **joist)
+    assert floor["bending_stress"] == pytest.approx(beam["bending_stress"], rel=1e-9)
+    assert floor["deflection"] == pytest.approx(beam["deflection"], rel=1e-9)
+
+
+def test_is_truss_with_level_chords_is_a_beam():
+    truss = _run(
+        "J-8113", shape="parallel", span="12 m", height="1.5 m", panels=8, truss_spacing="3 m", roof_load="1 kN/m**2"
+    )
+    assert truss["top_chord_force"] == pytest.approx(3.0 * 12.0**2 / 8.0 / 1.5, rel=1e-9)
+
+
+def test_inclined_bearing_ends_at_the_two_strengths():
+    shared = dict(force="10 kN", width="100 mm", length="100 mm", bearing_factor=1.5)
+    shared |= dict(compressive_strength="13 MPa", bearing_strength_90="1.6 MPa")
+    assert _run("J-6402", angle="0 deg", **shared)["strength"] == pytest.approx(13.0, rel=1e-12)
+    assert _run("J-6402", angle="90 deg", **shared)["strength"] == pytest.approx(1.5 * 1.6, rel=1e-12)
+
+
+def test_tapered_beam_with_half_the_depth_at_the_end_is_worst_at_a_quarter():
+    out = _run(
+        "J-6408",
+        shape="double",
+        width="190 mm",
+        end_depth="600 mm",
+        largest_depth="1200 mm",
+        span="20 m",
+        load="10 kN/m",
+        bending_strength="19.2 MPa",
+        shear_strength="2.2 MPa",
+        bearing_strength_90="1.6 MPa",
+    )
+    assert out["critical_position"] == pytest.approx(5.0, rel=1e-12)
+    assert out["critical_depth"] == pytest.approx(900.0, rel=1e-12)
+
+
+def test_jointed_column_with_stiff_joints_is_a_solid_section():
+    shared = dict(timber="solid", flange_width="100 mm", flange_depth="50 mm", web_width="100 mm", web_depth="100 mm")
+    shared |= dict(buckling_length="4 m", modulus="11000 MPa", modulus_5="7400 MPa", compressive_strength="13 MPa")
+    shared |= dict(compressive_strength_k="21 MPa", spacing="10 mm")
+    stiff = _run("J-6504", slip_modulus="1000000 N/mm", **shared)
+    soft = _run("J-6504", slip_modulus="500 N/mm", **shared)
+    solid = 100.0 * 200.0**3 / 12.0
+    assert solid * 0.99 < stiff["effective_inertia"] < solid
+    assert soft["effective_inertia"] < stiff["effective_inertia"]
+
+
+def test_thick_timber_gives_two_hinges_in_every_shear_plane():
+    shared = dict(embedment="28 MPa", diameter="12 mm", yield_moment="69000 N*mm", modification_factor=0.8)
+    out = _run("J-7209", plates=3, outer_timber="150 mm", inner_timber="150 mm", **shared)
+    assert (out["outer_mode"], out["inner_mode"]) == (8, 11)
+    assert out["dowel_capacity"] == pytest.approx(6 * out["outer_capacity"], rel=1e-12)
+    assert out["compatible_capacity"] == pytest.approx(out["dowel_capacity"], rel=1e-12)
+
+
+def test_multiple_shear_repeats_the_joint_with_equal_members():
+    shared = dict(diameter="16 mm", yield_strength="235 MPa")
+    row = dict(thickness="50 mm", embedment="30 MPa")
+    main = dict(side_thickness="50 mm", main_thickness="50 mm", side_embedment="30 MPa", main_embedment="30 MPa")
+    three = _run("J-7007", members=[row] * 3, **shared)
+    four = _run("J-7007", members=[row] * 4, **shared)
+    assert three["capacity"] == pytest.approx(_run("J-7004", joint="double", **main, **shared)["capacity"], rel=1e-12)
+    single = _run("J-7004", joint="single", **main, **shared)["capacity"]
+    assert four["capacity"] == pytest.approx(3.0 * single, rel=1e-12)
+
+
+def test_glulam_beam_column_without_a_moment_is_the_square_of_the_column_check():
+    shared = dict(force="300 kN", width="200 mm", depth="300 mm", compressive_strength="18 MPa", modulus="9500 MPa")
+    shared |= dict(effective_length_depth="4 m", effective_length_width="4 m")
+    column = _run("J-6006", **shared)["utilization"]
+    both = _run("J-6203", bending_strength="21 MPa", bending_strength_width="19 MPa", **shared)
+    assert both["utilization"] == pytest.approx(column**2, rel=1e-12)
+
+
+def test_equivalent_depth_of_a_tapered_glulam_beam_is_close_to_the_integration():
+    shared = dict(width="200 mm", end_depth="600 mm", span="16 m", line_load="8 kN/m", modulus="9500 MPa")
+    for shape, largest in (("double", 1200), ("double", 1800), ("single", 1200), ("single", 1800)):
+        out = _run("J-6302", shape=shape, largest_depth=f"{largest} mm", **shared)
+        assert out["deflection"] == pytest.approx(out["exact_deflection"], rel=0.06)

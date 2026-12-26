@@ -1,0 +1,404 @@
+calculation: mechanical/J-3203
+cases:
+- id: J-3203-V1
+  title: Small eccentricity
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.2.4 and 8.2.5,
+    summed over thin fibres
+  inputs:
+    force: 600 kN
+    eccentricity: 100 mm
+    width: 490 mm
+    depth: 620 mm
+    face_thickness: 120 mm
+    face_width: 250 mm
+    strength: 1.69 MPa
+    face: C20
+    effective_height: 5.0 m
+    near_bars: 763 mm**2
+    far_bars: 763 mm**2
+    bar_grade: HPB300
+    bar_distance: 35 mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 978.363952
+        unit: kN
+        rel_tol: 0.0002
+      utilization:
+        value: 0.613268711
+        unit: '1'
+        rel_tol: 0.0002
+      compressed_depth:
+        value: 524.745151
+        unit: mm
+        rel_tol: 0.0002
+      relative_depth:
+        value: 0.897000258
+        unit: '1'
+        rel_tol: 0.0002
+      limit_depth:
+        value: 0.47
+        unit: '1'
+        rel_tol: 1.0e-06
+      far_stress:
+        value: -67.6002062
+        unit: MPa
+        rel_tol: 0.001
+      extra_eccentricity:
+        value: 15.0766247
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.06451613
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3203-large
+  title: 'Large eccentricity: the far bars yield'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.2.4 and 8.2.5,
+    summed over thin fibres
+  inputs:
+    force: 150 kN
+    eccentricity: 500 mm
+    width: 490 mm
+    depth: 620 mm
+    face_thickness: 120 mm
+    face_width: 250 mm
+    strength: 1.69 MPa
+    face: C20
+    effective_height: 5.0 m
+    near_bars: 763 mm**2
+    far_bars: 763 mm**2
+    bar_grade: HPB300
+    bar_distance: 35 mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 402.61381
+        unit: kN
+        rel_tol: 0.0002
+      utilization:
+        value: 0.372565462
+        unit: '1'
+        rel_tol: 0.0002
+      compressed_depth:
+        value: 199.63025
+        unit: mm
+        rel_tol: 0.0002
+      relative_depth:
+        value: 0.34124829
+        unit: '1'
+        rel_tol: 0.0002
+      limit_depth:
+        value: 0.47
+        unit: '1'
+        rel_tol: 1.0e-06
+      far_stress:
+        value: 270.0
+        unit: MPa
+        rel_tol: 0.001
+      extra_eccentricity:
+        value: 15.0766247
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.06451613
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3203-mortar
+  title: Faces of mortar M15 over the full width
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.2.4 and 8.2.5,
+    summed over thin fibres
+  inputs:
+    force: 400 kN
+    eccentricity: 120 mm
+    width: 490 mm
+    depth: 490 mm
+    face_thickness: 40 mm
+    strength: 1.5 MPa
+    face: M15
+    effective_height: 3.9 m
+    near_bars: 452 mm**2
+    far_bars: 452 mm**2
+    bar_grade: HPB300
+    bar_distance: 25 mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 440.255695
+        unit: kN
+        rel_tol: 0.0002
+      utilization:
+        value: 0.908562921
+        unit: '1'
+        rel_tol: 0.0002
+      compressed_depth:
+        value: 367.319222
+        unit: mm
+        rel_tol: 0.0002
+      relative_depth:
+        value: 0.789933812
+        unit: '1'
+        rel_tol: 0.0002
+      limit_depth:
+        value: 0.47
+        unit: '1'
+        rel_tol: 1.0e-06
+      far_stress:
+        value: 18.0529507
+        unit: MPa
+        rel_tol: 0.001
+      extra_eccentricity:
+        value: 11.6388664
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 7.95918367
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3203-hrb
+  title: Bars HRB400, unequal
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.2.4 and 8.2.5,
+    summed over thin fibres
+  inputs:
+    force: 400 kN
+    eccentricity: 300 mm
+    width: 490 mm
+    depth: 740 mm
+    face_thickness: 120 mm
+    face_width: 250 mm
+    strength: 1.89 MPa
+    face: C25
+    effective_height: 7.0 m
+    near_bars: 941 mm**2
+    far_bars: 1256 mm**2
+    bar_grade: HRB400
+    bar_distance: 35 mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 952.384061
+        unit: kN
+        rel_tol: 0.0002
+      utilization:
+        value: 0.419998629
+        unit: '1'
+        rel_tol: 0.0002
+      compressed_depth:
+        value: 480.457998
+        unit: mm
+        rel_tol: 0.0002
+      relative_depth:
+        value: 0.681500706
+        unit: '1'
+        rel_tol: 0.0002
+      limit_depth:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-06
+      far_stress:
+        value: 104.799435
+        unit: MPa
+        rel_tol: 0.001
+      extra_eccentricity:
+        value: 23.834584
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 9.45945946
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3203-exam
+  title: 'Lower part of a stepped crane column with 315 mm in compression: answer 530 kN'
+  kind: published
+  source: 'Registered structural engineer examination (China), question on a composite brick column: x = 315 mm,
+    σ_s = 292.4 MPa, N = 1.89·124350 + 9.6·30000 + 300·763 - 292.4·763 = 528.8 kN; the eccentricity is worked back
+    from x'
+  inputs:
+    force: 400 kN
+    eccentricity: 509.508903 mm
+    width: 490 mm
+    depth: 740 mm
+    face_thickness: 120 mm
+    face_width: 250 mm
+    strength: 1.89 MPa
+    face: C20
+    effective_height: 7.98 m
+    near_bars: 763 mm**2
+    far_bars: 763 mm**2
+    bar_grade: HRB335
+    bar_distance: 35 mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 528.82
+        unit: kN
+        rel_tol: 0.001
+      compressed_depth:
+        value: 315.0
+        unit: mm
+        rel_tol: 0.0001
+      far_stress:
+        value: 292.4
+        unit: MPa
+        rel_tol: 0.001
+      limit_depth:
+        value: 0.44
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3203-minimum
+  title: Eccentricity of zero counts as 0.05 h; overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.2.4 and 8.2.5,
+    summed over thin fibres
+  inputs:
+    force: 1500 kN
+    eccentricity: 0 mm
+    width: 490 mm
+    depth: 620 mm
+    face_thickness: 120 mm
+    face_width: 250 mm
+    strength: 1.69 MPa
+    face: C20
+    effective_height: 5.0 m
+    near_bars: 763 mm**2
+    far_bars: 763 mm**2
+    bar_grade: HPB300
+    bar_distance: 35 mm
+  expect:
+    warnings:
+    - overloaded
+    results:
+      capacity:
+        value: 1204.46879
+        unit: kN
+        rel_tol: 0.0002
+      utilization:
+        value: 1.24536228
+        unit: '1'
+        rel_tol: 0.0002
+      compressed_depth:
+        value: 583.488652
+        unit: mm
+        rel_tol: 0.0002
+      relative_depth:
+        value: 0.9974165
+        unit: '1'
+        rel_tol: 0.0002
+      limit_depth:
+        value: 0.47
+        unit: '1'
+        rel_tol: 1.0e-06
+      far_stress:
+        value: -147.9332
+        unit: MPa
+        rel_tol: 0.001
+      extra_eccentricity:
+        value: 15.0766247
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.06451613
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3203-shallow
+  title: Far off the axis with few bars
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.2.4 and 8.2.5,
+    summed over thin fibres
+  inputs:
+    force: 20 kN
+    eccentricity: 1500 mm
+    width: 490 mm
+    depth: 620 mm
+    face_thickness: 60 mm
+    strength: 1.89 MPa
+    face: C20
+    effective_height: 3.0 m
+    near_bars: 300 mm**2
+    far_bars: 250 mm**2
+    bar_grade: HPB300
+    bar_distance: 35 mm
+  expect:
+    warnings:
+    - shallow
+    - few_bars
+    results:
+      capacity:
+        value: 30.622513
+        unit: kN
+        rel_tol: 0.0002
+      utilization:
+        value: 0.653114262
+        unit: '1'
+        rel_tol: 0.0002
+      compressed_depth:
+        value: 3.63999002
+        unit: mm
+        rel_tol: 0.0002
+      relative_depth:
+        value: 0.00622220516
+        unit: '1'
+        rel_tol: 0.0002
+      limit_depth:
+        value: 0.47
+        unit: '1'
+        rel_tol: 1.0e-06
+      far_stress:
+        value: 270.0
+        unit: MPa
+        rel_tol: 0.001
+      extra_eccentricity:
+        value: 5.89584713
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 4.83870968
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3203-high
+  title: Slenderness above 28
+  kind: reject
+  source: ''
+  inputs:
+    force: 600 kN
+    eccentricity: 100 mm
+    width: 490 mm
+    depth: 620 mm
+    face_thickness: 120 mm
+    face_width: 250 mm
+    strength: 1.69 MPa
+    face: C20
+    effective_height: 18 m
+    near_bars: 763 mm**2
+    far_bars: 763 mm**2
+    bar_grade: HPB300
+    bar_distance: 35 mm
+  expect_error: out_of_scope
+- id: J-3203-unequal
+  title: No bars worth naming on the compressed side of a weak wall
+  kind: reject
+  source: ''
+  inputs:
+    force: 600 kN
+    eccentricity: 900 mm
+    width: 490 mm
+    depth: 620 mm
+    face_thickness: 120 mm
+    face_width: 250 mm
+    strength: 1.69 MPa
+    face: C20
+    effective_height: 5.0 m
+    near_bars: 9000 mm**2
+    far_bars: 50 mm**2
+    bar_grade: HPB300
+    bar_distance: 35 mm
+  expect_error: out_of_scope

@@ -1,0 +1,344 @@
+calculation: mechanical/J-3007
+cases:
+- id: J-3007-V1
+  title: 'Several storeys with a flange of 1.2 m: no check of the pressure'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.9 and 7.3.10
+  inputs:
+    top_load: 173.9 kN/m
+    clear_span: 5.7 m
+    span: 6.0 m
+    beam_depth: 650 mm
+    wall_height: 2.9 m
+    thickness: 240 mm
+    ring_beam: 240 mm
+    flange_width: 1200 mm
+    storeys: several
+    strength: 1.89 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.772592213
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 495.615
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 641.49624
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 294.84
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 0.772592213
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_utilization:
+        value: 0.589811423
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3007-door
+  title: 'With an opening and a small flange: the pressure counts too'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.9 and 7.3.10
+  inputs:
+    top_load: 120 kN/m
+    clear_span: 5.4 m
+    span: 5.94 m
+    beam_depth: 700 mm
+    wall_height: 2.9 m
+    thickness: 240 mm
+    ring_beam: 180 mm
+    flange_width: 900 mm
+    storeys: several
+    opening: 'yes'
+    strength: 2.31 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.480865258
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 324.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 673.78542
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 304.92
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 0.480865258
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_utilization:
+        value: 0.393545848
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_factor:
+        value: 1.3375
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3007-one
+  title: One storey with an opening
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.9 and 7.3.10
+  inputs:
+    top_load: 60 kN/m
+    clear_span: 5.4 m
+    span: 5.94 m
+    beam_depth: 700 mm
+    wall_height: 2.9 m
+    thickness: 240 mm
+    flange_width: 1000 mm
+    storeys: one
+    opening: 'yes'
+    strength: 1.89 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.645768974
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 162.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 250.863709
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 264.6
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 0.645768974
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_utilization:
+        value: 0.22675737
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 0.583333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3007-frame
+  title: Shear from an analysis
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.9 and 7.3.10
+  inputs:
+    top_load: 150 kN/m
+    clear_span: 6.0 m
+    top_shear: 480 kN
+    span: 6.6 m
+    beam_depth: 750 mm
+    wall_height: 3.0 m
+    thickness: 240 mm
+    ring_beam: 240 mm
+    flange_width: 1000 mm
+    storeys: several
+    strength: 2.31 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.607047058
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 480.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 790.713
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 323.4
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 0.607047058
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_utilization:
+        value: 0.463821892
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_factor:
+        value: 1.35833333
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 0.583333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3007-wide
+  title: Flange wider than seven times the wall
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.9 and 7.3.10
+  inputs:
+    top_load: 100 kN/m
+    clear_span: 5.7 m
+    span: 6 m
+    beam_depth: 650 mm
+    wall_height: 6.5 m
+    thickness: 240 mm
+    flange_width: 1920 mm
+    storeys: several
+    strength: 1.5 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.285285285
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 285.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 999.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 320.4
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 0.285285285
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_utilization:
+        value: 0.312109863
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 0.89
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3007-small
+  title: Flange below three times the wall, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.9 and 7.3.10
+  inputs:
+    top_load: 250 kN/m
+    clear_span: 5.7 m
+    span: 6 m
+    beam_depth: 650 mm
+    wall_height: 2.9 m
+    thickness: 240 mm
+    flange_width: 500 mm
+    storeys: several
+    strength: 1.5 MPa
+  expect:
+    warnings:
+    - small_flange
+    - overloaded
+    results:
+      utilization:
+        value: 2.21342032
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 712.5
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 321.9
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 150.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 2.21342032
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_utilization:
+        value: 1.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 0.416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3007-flange
+  title: Flange narrower than the wall
+  kind: reject
+  source: ''
+  inputs:
+    top_load: 173.9 kN/m
+    clear_span: 5.7 m
+    span: 6.0 m
+    beam_depth: 650 mm
+    wall_height: 2.9 m
+    thickness: 240 mm
+    ring_beam: 240 mm
+    flange_width: 200 mm
+    storeys: several
+    strength: 1.89 MPa
+  expect_error: out_of_scope

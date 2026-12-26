@@ -1,0 +1,278 @@
+calculation: mechanical/J-2408
+cases:
+- id: J-2408-V1
+  title: House of two storeys, vertical load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-3:2006, Annex A
+  inputs:
+    vertical_force: 90 kN/m
+    wall_thickness: 175 mm
+    strength: 2.2 MPa
+    effective_height: 2.6 m
+    storeys: '2'
+    storey_height: 2.6 m
+    building_height: 6 m
+    smallest_width: 8 m
+    floor_span: 5 m
+    roof_span: 9 m
+    roof: light
+    live_load: 2 kPa
+    bearing: 120 mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 192.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.467532468
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 14.8571429
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2408-walls
+  title: Shear walls, one web too short to count
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-3:2006, Annex A
+  inputs:
+    vertical_force: 200 kN/m
+    wall_thickness: 175 mm
+    strength: 3 MPa
+    effective_height: 2.6 m
+    storeys: '2'
+    storey_height: 2.6 m
+    building_height: 6 m
+    smallest_width: 8 m
+    floor_span: 5 m
+    roof_span: 9 m
+    roof: light
+    live_load: 2 kPa
+    bearing: 120 mm
+    webs: &id001
+    - thickness: 240 mm
+      length: 4 m
+    - thickness: 240 mm
+      length: 3 m
+    - thickness: 240 mm
+      length: 1.2 m
+    wind_load: 0.8 kPa
+    wind_width: 10 m
+    load_ratio: '0.35'
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 262.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.761904762
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_value:
+        value: 0.008375
+        unit: m**2/kN
+        rel_tol: 1.0e-06
+      webs_present:
+        value: 6.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      webs_needed:
+        value: 2.412
+        unit: m**3
+        rel_tol: 1.0e-06
+      shear_ratio:
+        value: 0.402
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2408-flanges
+  title: Shear walls with flanges, strength above 8 MPa
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-3:2006, Annex A
+  inputs:
+    vertical_force: 300 kN/m
+    wall_thickness: 175 mm
+    strength: 9 MPa
+    effective_height: 2.6 m
+    storeys: '2'
+    storey_height: 2.6 m
+    building_height: 6 m
+    smallest_width: 8 m
+    floor_span: 5 m
+    roof_span: 9 m
+    roof: light
+    live_load: 2 kPa
+    bearing: 120 mm
+    profile: i_shaped
+    webs:
+    - thickness: 175 mm
+      length: 5 m
+    wind_load: 1.3 kPa
+    wind_width: 12 m
+    load_ratio: '0.5'
+  expect:
+    no_warnings: true
+    results:
+      table_value:
+        value: 0.0019
+        unit: m**2/kN
+        rel_tol: 1.0e-06
+      webs_needed:
+        value: 0.7149168
+        unit: m**3
+        rel_tol: 1.0e-06
+      webs_present:
+        value: 4.375
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: J-2408-edges
+  title: 'At the limits: slenderness 21, three storeys, spans, live load; too few shear walls, overloaded'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-3:2006, Annex A
+  inputs:
+    vertical_force: 150 kN/m
+    wall_thickness: 140 mm
+    strength: 2 MPa
+    effective_height: 2.94 m
+    storeys: '3'
+    storey_height: 3 m
+    building_height: 9 m
+    smallest_width: 3 m
+    floor_span: 6 m
+    roof_span: 6 m
+    roof: heavy
+    live_load: 5 kPa
+    bearing: 93.3333333333 mm
+    webs:
+    - thickness: 140 mm
+      length: 3 m
+    wind_load: 1.3 kPa
+    wind_width: 10 m
+    load_ratio: '0.2'
+  expect:
+    warnings:
+    - overloaded
+    - few_shear_walls
+    results:
+      factor:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 100.8
+        unit: kN/m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 21.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_value:
+        value: 0.0192
+        unit: m**2/kN
+        rel_tol: 1.0e-06
+      webs_needed:
+        value: 20.2176
+        unit: m**3
+        rel_tol: 1.0e-06
+      webs_present:
+        value: 1.26
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: J-2408-slender
+  title: Slenderness 18, the last value with the factor 0.50
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-3:2006, Annex A
+  inputs:
+    vertical_force: 90 kN/m
+    wall_thickness: 175 mm
+    strength: 2.2 MPa
+    effective_height: 3.15 m
+    storeys: '2'
+    storey_height: 2.6 m
+    building_height: 6 m
+    smallest_width: 8 m
+    floor_span: 5 m
+    roof_span: 9 m
+    roof: light
+    live_load: 2 kPa
+    bearing: 120 mm
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2408-tall
+  title: Four storeys
+  kind: reject
+  source: ''
+  inputs:
+    vertical_force: 90 kN/m
+    wall_thickness: 175 mm
+    strength: 2.2 MPa
+    effective_height: 2.6 m
+    storeys: '4'
+    storey_height: 2.6 m
+    building_height: 6 m
+    smallest_width: 8 m
+    floor_span: 5 m
+    roof_span: 9 m
+    roof: light
+    live_load: 2 kPa
+    bearing: 120 mm
+  expect_error: out_of_scope
+- id: J-2408-open
+  title: Shear walls without the wind
+  kind: reject
+  source: ''
+  inputs:
+    vertical_force: 90 kN/m
+    wall_thickness: 175 mm
+    strength: 2.2 MPa
+    effective_height: 2.6 m
+    storeys: '2'
+    storey_height: 2.6 m
+    building_height: 6 m
+    smallest_width: 8 m
+    floor_span: 5 m
+    roof_span: 9 m
+    roof: light
+    live_load: 2 kPa
+    bearing: 120 mm
+    webs: *id001
+  expect_error: missing_input
+- id: J-2408-ratio
+  title: Shear walls with hardly any load
+  kind: reject
+  source: ''
+  inputs:
+    vertical_force: 90 kN/m
+    wall_thickness: 175 mm
+    strength: 2.2 MPa
+    effective_height: 2.6 m
+    storeys: '2'
+    storey_height: 2.6 m
+    building_height: 6 m
+    smallest_width: 8 m
+    floor_span: 5 m
+    roof_span: 9 m
+    roof: light
+    live_load: 2 kPa
+    bearing: 120 mm
+    webs: *id001
+    wind_load: 0.8 kPa
+    wind_width: 10 m
+    load_ratio: '0.1'
+  expect_error: out_of_scope

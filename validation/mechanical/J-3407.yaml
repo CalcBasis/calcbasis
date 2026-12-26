@@ -1,0 +1,198 @@
+calculation: mechanical/J-3407
+cases:
+- id: J-3407-V1
+  title: Wall of 4 m between two tie columns
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.9.2, moments
+    about the bars in tension
+  inputs:
+    moment: 250 kN*m
+    shear_force: 80 kN
+    vertical_force: 300 kN
+    wall_length: 4 m
+    masonry_length: 3.6 m
+    wall_thickness: 200 mm
+    bar_area: 452 mm**2
+    bar_distance: 100 mm
+    bar_strength: 435 MPa
+    strength: 2 MPa
+    unit_group: group_1
+    initial_strength: 0.2 MPa
+    unit_strength: 10 MPa
+    material_factor: '2'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.634920635
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 1058.52872
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 126.0
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_shear:
+        value: 126.0
+        unit: kN
+        rel_tol: 1.0e-06
+      compressed_depth:
+        value: 1.24155
+        unit: m
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.35
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_strain:
+        value: 0.00529545729
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3407-concrete
+  title: Open upright joints, shear governs, with the concrete of the columns
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.9.2, moments
+    about the bars in tension
+  inputs:
+    moment: 100 kN*m
+    shear_force: 120 kN
+    vertical_force: 300 kN
+    wall_length: 4 m
+    masonry_length: 3.6 m
+    wall_thickness: 200 mm
+    bar_area: 452 mm**2
+    bar_distance: 100 mm
+    bar_strength: 435 MPa
+    strength: 2 MPa
+    unit_group: other
+    initial_strength: 0.2 MPa
+    unit_strength: 10 MPa
+    material_factor: '2'
+    perpend_joints: unfilled
+    concrete_shear: 30 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 1058.52872
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_shear:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-06
+      compressed_depth:
+        value: 1.24155
+        unit: m
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_strain:
+        value: 0.0030259756
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3407-weak
+  title: 'No vertical force and weak units: the limit of the shear strength, overloaded'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.9.2, moments
+    about the bars in tension
+  inputs:
+    moment: 250 kN*m
+    shear_force: 60 kN
+    vertical_force: 0 kN
+    wall_length: 4 m
+    masonry_length: 3.6 m
+    wall_thickness: 200 mm
+    bar_area: 452 mm**2
+    bar_distance: 100 mm
+    bar_strength: 435 MPa
+    strength: 2 MPa
+    unit_group: group_1
+    initial_strength: 0.2 MPa
+    unit_strength: 2 MPa
+    material_factor: '2'
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.28205128
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 718.493719
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 46.8
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_shear:
+        value: 46.8
+        unit: kN
+        rel_tol: 1.0e-06
+      compressed_depth:
+        value: 0.49155
+        unit: m
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.13
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_strain:
+        value: 0.018715441
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3407-crush
+  title: 'Heavy load on units of Group 2: the bars do not yield'
+  kind: reject
+  source: ''
+  inputs:
+    moment: 250 kN*m
+    shear_force: 80 kN
+    vertical_force: 900 kN
+    wall_length: 4 m
+    masonry_length: 3.6 m
+    wall_thickness: 200 mm
+    bar_area: 452 mm**2
+    bar_distance: 100 mm
+    bar_strength: 435 MPa
+    strength: 2 MPa
+    unit_group: other
+    initial_strength: 0.2 MPa
+    unit_strength: 10 MPa
+    material_factor: '2'
+  expect_error: out_of_scope
+- id: J-3407-length
+  title: Masonry as long as the wall
+  kind: reject
+  source: ''
+  inputs:
+    moment: 250 kN*m
+    shear_force: 80 kN
+    vertical_force: 300 kN
+    wall_length: 4 m
+    masonry_length: 4 m
+    wall_thickness: 200 mm
+    bar_area: 452 mm**2
+    bar_distance: 100 mm
+    bar_strength: 435 MPa
+    strength: 2 MPa
+    unit_group: group_1
+    initial_strength: 0.2 MPa
+    unit_strength: 10 MPa
+    material_factor: '2'
+  expect_error: invalid_value

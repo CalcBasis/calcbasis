@@ -1,0 +1,15 @@
+---
+/** Piers of different length under one floor. Slots: V (storey shear), Vj (force in one wall), h (height), b (length). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 246" role="img" aria-label="Three walls of different length stand under one floor slab, which pushes them all sideways. The longest wall takes the largest force.">
+  <Defs />
+  <rect x="70" y="60" width="150" height="120" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M70 76 H220 M70 92 H220 M70 108 H220 M70 124 H220 M70 140 H220 M70 156 H220 M70 172 H220" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="260" y="60" width="70" height="120" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M260 76 H330 M260 92 H330 M260 108 H330 M260 124 H330 M260 140 H330 M260 156 H330 M260 172 H330" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="370" y="60" width="30" height="120" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M370 76 H400 M370 92 H400 M370 108 H400 M370 124 H400 M370 140 H400 M370 156 H400 M370 172 H400" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="56" y="44" width="360" height="16" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="56" y="180" width="360" height="14" fill="#e4e9eb" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="6" y1="52" x2="54" y2="52" marker-end="url(#ah)" /><line x1="78" y1="100" x2="190" y2="100" marker-end="url(#ah)" /><line x1="268" y1="100" x2="312" y2="100" marker-end="url(#ah)" /><line x1="372" y1="100" x2="388" y2="100" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="434" y1="60" x2="434" y2="180" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="70" y1="216" x2="220" y2="216" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M404 60 H440 M418 180 H440 M70 198 V222 M220 198 V222" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.V} x={14} y={40} /><Sym s={l.Vj} x={134} y={90} anchor="middle" /><Sym s={l.h} x={426} y={126} anchor="end" /><Sym s={l.b} x={145} y={236} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

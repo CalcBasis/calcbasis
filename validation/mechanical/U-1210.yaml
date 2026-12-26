@@ -1,0 +1,98 @@
+calculation: mechanical/U-1210
+cases:
+- id: U-1210-V1
+  title: Gas with 8 % SO2 and 11 % O2 at 450 °C
+  kind: cross_check
+  source: Enthalpy and entropy integrated numerically from the heat capacity, starting from the values at 298.15 K; equilibrium
+    by scipy.
+  inputs:
+    temperature: 450 degC
+    sulfur_dioxide: 0.08
+    oxygen: 0.11
+  expect:
+    no_warnings: true
+    results:
+      equilibrium_constant:
+        value: 166.531412
+        unit: '1'
+        rel_tol: 0.0001
+      conversion:
+        value: 0.978504943
+        unit: '1'
+        rel_tol: 1.0e-06
+      reaction_enthalpy:
+        value: -98.7904885
+        unit: kJ/mol
+        rel_tol: 1.0e-05
+      sulfur_trioxide_out:
+        value: 0.0814691126
+        unit: '1'
+        rel_tol: 1.0e-06
+      oxygen_out:
+        value: 0.0737462449
+        unit: '1'
+        rel_tol: 1.0e-06
+      sulfur_dioxide_out:
+        value: 0.00178965188
+        unit: '1'
+        rel_tol: 0.0001
+- id: U-1210-V2
+  title: Under pressure with SO3 in the feed, highest temperature for 95 %
+  kind: cross_check
+  source: Enthalpy and entropy integrated numerically from the heat capacity, starting from the values at 298.15 K; equilibrium
+    by scipy.
+  inputs:
+    temperature: 600 degC
+    pressure: 5 bar
+    sulfur_dioxide: 0.1
+    oxygen: 0.09
+    sulfur_trioxide: 0.02
+    target: 0.95
+  expect:
+    no_warnings: true
+    results:
+      conversion:
+        value: 0.802664224
+        unit: '1'
+        rel_tol: 1.0e-05
+      highest_temperature:
+        value: 508.557036
+        unit: degC
+        rel_tol: 1.0e-05
+- id: U-1210-B1
+  title: SO3 that breaks down
+  kind: boundary
+  source: At 1000 °C the gas lies beyond the equilibrium.
+  inputs:
+    temperature: 1000 degC
+    pressure: 1 bar
+    sulfur_dioxide: 0.01
+    oxygen: 0.1
+    sulfur_trioxide: 0.2
+  expect:
+    warnings:
+    - runs_backwards
+    results:
+      conversion:
+        value: -18.7800584
+        unit: '1'
+        rel_tol: 0.0001
+- id: U-1210-R1
+  title: Too much gas
+  kind: reject
+  source: The mole fractions add up to more than 1.
+  inputs:
+    temperature: 450 degC
+    sulfur_dioxide: 0.08
+    oxygen: 0.95
+  expect_error: invalid_value
+- id: U-1210-R2
+  title: Too little oxygen for the wanted conversion
+  kind: reject
+  source: 0.02 O2 burns at most 0.04 SO2.
+  inputs:
+    temperature: 450 degC
+    sulfur_dioxide: 0.08
+    oxygen: 0.02
+    target: 0.9
+  expect_error: out_of_scope

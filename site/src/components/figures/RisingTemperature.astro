@@ -1,0 +1,13 @@
+---
+/** Temperature of a reactor raised step by step to make up for the ageing catalyst. Slots: t0, tn, tr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 262" role="img" aria-label="The older the catalyst, the faster the temperature must rise.">
+  <Defs />
+
+  <path d="M80 20 V210 H440" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M80.0 190.0 L85.3 189.5 L90.7 189.0 L96.0 188.5 L101.3 188.0 L106.7 187.5 L112.0 187.0 L117.3 186.5 L122.7 186.0 L128.0 185.5 L133.3 184.9 L138.7 184.4 L144.0 183.8 L149.3 183.3 L154.7 182.7 L160.0 182.1 L165.3 181.5 L170.7 180.9 L176.0 180.2 L181.3 179.5 L186.7 178.8 L192.0 178.1 L197.3 177.3 L202.7 176.4 L208.0 175.6 L213.3 174.6 L218.7 173.7 L224.0 172.6 L229.3 171.5 L234.7 170.3 L240.0 169.1 L245.3 167.7 L250.7 166.3 L256.0 164.8 L261.3 163.2 L266.7 161.5 L272.0 159.7 L277.3 157.8 L282.7 155.7 L288.0 153.5 L293.3 151.2 L298.7 148.8 L304.0 146.2 L309.3 143.4 L314.7 140.5 L320.0 137.4 L325.3 134.2 L330.7 130.7 L336.0 127.1 L341.3 123.2 L346.7 119.2 L352.0 114.9 L357.3 110.4 L362.7 105.7 L368.0 100.7 L373.3 95.4 L378.7 89.9 L384.0 84.1 L389.3 78.0 L394.7 71.7 L400.0 65.0" stroke="#b93a0a" stroke-width="2.5" fill="none" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="80" y1="65" x2="430" y2="65" stroke-dasharray="4 4" /><line x1="400" y1="65" x2="400" y2="216" stroke-dasharray="4 4" /></g><circle cx="80.0" cy="190.0" r="5" fill="#14232b" /><circle cx="400.0" cy="65.0" r="5" fill="#14232b" />
+  <g class="sym"><Sym s={l.t0} x={72} y={195} anchor="end" /><Sym s={l.tn} x={72} y={70} anchor="end" /><Sym s={l.tr} x={400} y={232} anchor="middle" /></g><g class="note"><text x="90" y="30" text-anchor="start">temperature</text><text x="240" y="56" text-anchor="middle">highest permitted</text><text x="440" y="250" text-anchor="end">time</text></g>
+</svg>

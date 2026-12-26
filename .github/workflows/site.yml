@@ -51,9 +51,17 @@ jobs:
       # The build runs the engine to compute the worked examples shown on the pages.
       - uses: astral-sh/setup-uv@v6
       - run: npm ci
+      - run: npm test
       - run: npm run build
       - name: Check the deploy without uploading
         run: npx cf deploy dist --dry-run
+      # IndexNow tells Bing and others which pages changed: compare the live sitemap from before the deploy with the new
+      # one. A failure here shows a warning and never fails the deploy.
+      - name: Keep the live sitemap for IndexNow
+        id: sitemap
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs snapshot "$RUNNER_TEMP/sitemap-before.json"
       # Only pushes to main deploy, and only this step receives the secrets.
       - name: Deploy to Cloudflare
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -66,3 +74,7 @@ jobs:
             exit 0
           fi
           npx cf deploy dist
+      - name: Submit changed pages to IndexNow
+        if: steps.sitemap.outcome == 'success'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs submit "$RUNNER_TEMP/sitemap-before.json"

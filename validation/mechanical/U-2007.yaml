@@ -1,0 +1,95 @@
+calculation: mechanical/U-2007
+cases:
+- id: U-2007-V1
+  title: 95 % with 1 % product in the feed
+  kind: cross_check
+  source: Rate law integrated by scipy.
+  inputs:
+    rate_constant: 0.1 L/(mol*min)
+    concentration: 2 mol/L
+    product_concentration: 0.02 mol/L
+    conversion: 0.95
+  expect:
+    no_warnings: true
+    results:
+      fastest_conversion:
+        value: 0.495
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_rate:
+        value: 0.10201
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      start_rate:
+        value: 0.004
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      time_fastest:
+        value: 22.7978722
+        unit: min
+        rel_tol: 1.0e-06
+      tube_time:
+        value: 37.4261409
+        unit: min
+        rel_tol: 1.0e-06
+      tank_time:
+        value: 98.9583333
+        unit: min
+        rel_tol: 1.0e-06
+      combined_time:
+        value: 24.3331996
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-2007-V2
+  title: Conversion below the fastest point
+  kind: hand_calculation
+  source: 'The tank alone is best: 0.6/(0.1·1.4·0.62).'
+  inputs:
+    rate_constant: 0.1 L/(mol*min)
+    concentration: 2 mol/L
+    product_concentration: 0.02 mol/L
+    conversion: 0.3
+  expect:
+    no_warnings: true
+    results:
+      tank_time:
+        value: 6.9124424
+        unit: min
+        rel_tol: 1.0e-06
+      combined_time:
+        value: 6.9124424
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-2007-B1
+  title: As much product as reactant
+  kind: boundary
+  source: The rate only falls.
+  inputs:
+    rate_constant: 0.1 L/(mol*min)
+    concentration: 2 mol/L
+    product_concentration: 2 mol/L
+  expect:
+    warnings:
+    - falls_from_start
+    results:
+      fastest_conversion:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      highest_rate:
+        value: 0.4
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      time_fastest:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-09
+- id: U-2007-R1
+  title: No product at the start
+  kind: reject
+  source: The reaction would never begin.
+  inputs:
+    rate_constant: 0.1 L/(mol*min)
+    concentration: 2 mol/L
+    product_concentration: 0 mol/L
+  expect_error: out_of_scope

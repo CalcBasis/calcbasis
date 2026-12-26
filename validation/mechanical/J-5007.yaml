@@ -1,0 +1,192 @@
+calculation: mechanical/J-5007
+cases:
+- id: J-5007-V1
+  title: Beam of 200 by 1000 mm over 20 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 4.2.1 and 4.2.3
+  inputs:
+    bending_strength: 24 MPa
+    width: 200 mm
+    depth: 1000 mm
+    moment_length: 20 m
+  expect:
+    no_warnings: true
+    results:
+      size_factor:
+        value: 0.758990461
+        unit: '1'
+        rel_tol: 1.0e-06
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 18.2157711
+        unit: MPa
+        rel_tol: 1.0e-06
+      stability_strength:
+        value: 24.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5007-curved
+  title: Curved beam, radius 9 m with laminations of 40 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 4.2.1 and 4.2.3
+  inputs:
+    bending_strength: 24 MPa
+    width: 170 mm
+    depth: 800 mm
+    moment_length: 15 m
+    inner_radius: 9 m
+    lamination: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      size_factor:
+        value: 0.811856552
+        unit: '1'
+        rel_tol: 1.0e-06
+      curvature_factor:
+        value: 0.960493827
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 18.714797
+        unit: MPa
+        rel_tol: 1.0e-06
+      stability_strength:
+        value: 23.0518519
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5007-side
+  title: Load along the layers
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 4.2.1 and 4.2.3
+  inputs:
+    bending_strength: 21 MPa
+    width: 170 mm
+    depth: 600 mm
+    load_direction: narrow
+  expect:
+    no_warnings: true
+    results:
+      size_factor:
+        value: 0.925874712
+        unit: '1'
+        rel_tol: 1.0e-06
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 19.443369
+        unit: MPa
+        rel_tol: 1.0e-06
+      stability_strength:
+        value: 21.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5007-small
+  title: 'Short light beam: the factor stops at 1'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 4.2.1 and 4.2.3
+  inputs:
+    bending_strength: 24 MPa
+    width: 80 mm
+    depth: 310 mm
+    moment_length: 2 m
+  expect:
+    no_warnings: true
+    results:
+      size_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 24.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stability_strength:
+        value: 24.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5007-limit
+  title: Depth of exactly 300 mm
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 4.2.1 and 4.2.3
+  inputs:
+    bending_strength: 24 MPa
+    width: 200 mm
+    depth: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      size_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 24.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stability_strength:
+        value: 24.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5007-tight
+  title: Radius of exactly 125 laminations
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 4.2.1 and 4.2.3
+  inputs:
+    bending_strength: 24 MPa
+    width: 140 mm
+    depth: 300 mm
+    inner_radius: 5 m
+    lamination: 40 mm
+  expect:
+    warnings:
+    - tight_curve
+    results:
+      size_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      curvature_factor:
+        value: 0.872
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 20.928
+        unit: MPa
+        rel_tol: 1.0e-06
+      stability_strength:
+        value: 20.928
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5007-open
+  title: Deep beam without its span
+  kind: reject
+  source: ''
+  inputs:
+    bending_strength: 24 MPa
+    width: 200 mm
+    depth: 600 mm
+  expect_error: missing_input
+- id: J-5007-half
+  title: Radius without lamination
+  kind: reject
+  source: ''
+  inputs:
+    bending_strength: 24 MPa
+    width: 200 mm
+    depth: 300 mm
+    inner_radius: 8 m
+  expect_error: missing_input

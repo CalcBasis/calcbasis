@@ -1,0 +1,422 @@
+calculation: mechanical/J-4406
+cases:
+- id: J-4406-V1
+  title: Column of 370 by 490 mm with four angles 63x6
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 8.2.1; GB 50003-2011,
+    D.0.1
+  inputs:
+    force: 600 kN
+    width: 370 mm
+    depth: 490 mm
+    effective_height: 3.6 m
+    strength: 1.5 MPa
+    mortar: M5_or_more
+    steel_area: 2916 mm**2
+    stability_factor: 0.92
+    erection_factor: 0.7
+    prestress: 100 MPa
+    strut_length: 3.5 m
+    end_compression: 6 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.762274446
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 787.118082
+        unit: kN
+        rel_tol: 1.0e-06
+      old_resistance:
+        value: 238.134547
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 361.865453
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_resistance:
+        value: 576.7848
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 1922.0971
+        unit: mm**2
+        rel_tol: 1.0e-06
+      masonry_factor:
+        value: 0.875655622
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 9.72972973
+        unit: '1'
+        rel_tol: 1.0e-06
+      pull:
+        value: 63.4775412
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4406-slender
+  title: Weak struts and mortar M2.5
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 8.2.1; GB 50003-2011,
+    D.0.1
+  inputs:
+    force: 450 kN
+    width: 490 mm
+    depth: 490 mm
+    effective_height: 5.4 m
+    strength: 1.3 MPa
+    mortar: M2.5
+    steel_area: 2764 mm**2
+    stability_factor: 0.75
+    erection_factor: 0.6
+    prestress: 120 MPa
+    strut_length: 5.2 m
+    end_compression: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.645785629
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 696.825665
+        unit: kN
+        rel_tol: 1.0e-06
+      old_resistance:
+        value: 251.130665
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 198.869335
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_resistance:
+        value: 445.695
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 1233.2982
+        unit: mm**2
+        rel_tol: 1.0e-06
+      masonry_factor:
+        value: 0.804570739
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 11.0204082
+        unit: '1'
+        rel_tol: 1.0e-06
+      pull:
+        value: 98.5457592
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4406-low
+  title: Lowest prestress, 0.4 of the strength
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 8.2.1; GB 50003-2011,
+    D.0.1
+  inputs:
+    force: 600 kN
+    width: 370 mm
+    depth: 490 mm
+    effective_height: 3.6 m
+    strength: 1.5 MPa
+    mortar: M5_or_more
+    steel_area: 2916 mm**2
+    stability_factor: 0.92
+    erection_factor: 0.7
+    prestress: 86 MPa
+    strut_length: 3.5 m
+    end_compression: 6 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.762274446
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 787.118082
+        unit: kN
+        rel_tol: 1.0e-06
+      old_resistance:
+        value: 238.134547
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 361.865453
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_resistance:
+        value: 576.7848
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 1922.0971
+        unit: mm**2
+        rel_tol: 1.0e-06
+      masonry_factor:
+        value: 0.875655622
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 9.72972973
+        unit: '1'
+        rel_tol: 1.0e-06
+      pull:
+        value: 59.3024789
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4406-enough
+  title: The old column carries the force alone
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 8.2.1; GB 50003-2011,
+    D.0.1
+  inputs:
+    force: 200 kN
+    width: 370 mm
+    depth: 490 mm
+    effective_height: 3.6 m
+    strength: 1.5 MPa
+    mortar: M5_or_more
+    steel_area: 2916 mm**2
+    stability_factor: 0.92
+    erection_factor: 0.7
+    prestress: 100 MPa
+    strut_length: 3.5 m
+    end_compression: 6 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.254091482
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 787.118082
+        unit: kN
+        rel_tol: 1.0e-06
+      old_resistance:
+        value: 238.134547
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      strut_resistance:
+        value: 576.7848
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-06
+      masonry_factor:
+        value: 0.875655622
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 9.72972973
+        unit: '1'
+        rel_tol: 1.0e-06
+      pull:
+        value: 63.4775412
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4406-high
+  title: Prestress above 0.7 of the strength
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 8.2.1; GB 50003-2011,
+    D.0.1
+  inputs:
+    force: 600 kN
+    width: 370 mm
+    depth: 490 mm
+    effective_height: 3.6 m
+    strength: 1.5 MPa
+    mortar: M5_or_more
+    steel_area: 2916 mm**2
+    stability_factor: 0.92
+    erection_factor: 0.8
+    prestress: 160 MPa
+    strut_length: 3.5 m
+    end_compression: 6 mm
+  expect:
+    warnings:
+    - prestress
+    results:
+      utilization:
+        value: 0.762274446
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 787.118082
+        unit: kN
+        rel_tol: 1.0e-06
+      old_resistance:
+        value: 238.134547
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 361.865453
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_resistance:
+        value: 576.7848
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 1922.0971
+        unit: mm**2
+        rel_tol: 1.0e-06
+      masonry_factor:
+        value: 0.875655622
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 9.72972973
+        unit: '1'
+        rel_tol: 1.0e-06
+      pull:
+        value: 78.7039778
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4406-erect
+  title: Struts that buckle while they are tensioned
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 8.2.1; GB 50003-2011,
+    D.0.1
+  inputs:
+    force: 600 kN
+    width: 370 mm
+    depth: 490 mm
+    effective_height: 3.6 m
+    strength: 1.5 MPa
+    mortar: M5_or_more
+    steel_area: 2916 mm**2
+    stability_factor: 0.92
+    erection_factor: 0.5
+    prestress: 120 MPa
+    strut_length: 3.5 m
+    end_compression: 6 mm
+  expect:
+    warnings:
+    - erection
+    results:
+      utilization:
+        value: 0.762274446
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 787.118082
+        unit: kN
+        rel_tol: 1.0e-06
+      old_resistance:
+        value: 238.134547
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 361.865453
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_resistance:
+        value: 576.7848
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 1922.0971
+        unit: mm**2
+        rel_tol: 1.0e-06
+      masonry_factor:
+        value: 0.875655622
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 9.72972973
+        unit: '1'
+        rel_tol: 1.0e-06
+      pull:
+        value: 68.9634918
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4406-over
+  title: Force beyond the resistance
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 8.2.1; GB 50003-2011,
+    D.0.1
+  inputs:
+    force: 1200 kN
+    width: 370 mm
+    depth: 490 mm
+    effective_height: 3.6 m
+    strength: 1.5 MPa
+    mortar: M5_or_more
+    steel_area: 2916 mm**2
+    stability_factor: 0.92
+    erection_factor: 0.7
+    prestress: 100 MPa
+    strut_length: 3.5 m
+    end_compression: 6 mm
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.52454889
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 787.118082
+        unit: kN
+        rel_tol: 1.0e-06
+      old_resistance:
+        value: 238.134547
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 961.865453
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_resistance:
+        value: 576.7848
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 5109.07792
+        unit: mm**2
+        rel_tol: 1.0e-06
+      masonry_factor:
+        value: 0.875655622
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 9.72972973
+        unit: '1'
+        rel_tol: 1.0e-06
+      pull:
+        value: 63.4775412
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4406-fresh
+  title: Mortar that has not hardened
+  kind: reject
+  source: ''
+  inputs:
+    force: 600 kN
+    width: 370 mm
+    depth: 490 mm
+    effective_height: 3.6 m
+    strength: 1.5 MPa
+    mortar: fresh
+    steel_area: 2916 mm**2
+    stability_factor: 0.92
+    erection_factor: 0.7
+    prestress: 100 MPa
+    strut_length: 3.5 m
+    end_compression: 6 mm
+  expect_error: out_of_scope

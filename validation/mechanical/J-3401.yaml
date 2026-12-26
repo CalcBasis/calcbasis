@@ -1,0 +1,394 @@
+calculation: mechanical/J-3401
+cases:
+- id: J-3401-V1
+  title: Beam of 300 mm by 450 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.6.2 and
+    6.6.3, with the stress block from the balance of forces
+  inputs:
+    moment: 60 kN*m
+    bar_area: 500 mm**2
+    width: 300 mm
+    effective_depth: 450 mm
+    bar_strength: 435 MPa
+    strength: 4 MPa
+    unit_group: group_1
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.767616192
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 78.1640625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 359.375
+        unit: mm
+        rel_tol: 1.0e-06
+      masonry_limit:
+        value: 97.2
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.0037037037
+        unit: '1'
+        rel_tol: 1.0e-06
+      bars_needed:
+        value: 358.18976
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-3401-tee
+  title: Wall with ribs every 1.5 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.6.2 and
+    6.6.3, with the stress block from the balance of forces
+  inputs:
+    moment: 80 kN*m
+    bar_area: 600 mm**2
+    width: 1500 mm
+    effective_depth: 400 mm
+    bar_strength: 435 MPa
+    strength: 3 MPa
+    unit_group: other
+    section: t_shaped
+    flange_thickness: 102 mm
+    rib_width: 250 mm
+    clear_height: 4 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.834333882
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 95.884875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 367.375
+        unit: mm
+        rel_tol: 1.0e-06
+      masonry_limit:
+        value: 142.392
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 80.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 1333.33333
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.001125
+        unit: '1'
+        rel_tol: 1.0e-06
+      bars_needed:
+        value: 492.780124
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-3401-ell
+  title: End rib with a flange thicker than half the depth, small height
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.6.2 and
+    6.6.3, with the stress block from the balance of forces
+  inputs:
+    moment: 17 kN*m
+    bar_area: 250 mm**2
+    width: 800 mm
+    effective_depth: 200 mm
+    bar_strength: 435 MPa
+    strength: 4 MPa
+    unit_group: group_1
+    section: l_shaped
+    flange_thickness: 150 mm
+    rib_width: 100 mm
+    clear_height: 3 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.904574837
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 18.7933594
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 172.8125
+        unit: mm
+        rel_tol: 1.0e-06
+      masonry_limit:
+        value: 30.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 17.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.0025
+        unit: '1'
+        rel_tol: 1.0e-06
+      bars_needed:
+        value: 222.264327
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-3401-axial
+  title: Slender wall with a small axial force
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.6.2 and
+    6.6.3, with the stress block from the balance of forces
+  inputs:
+    moment: 15 kN*m
+    bar_area: 400 mm**2
+    width: 1000 mm
+    effective_depth: 150 mm
+    bar_strength: 435 MPa
+    strength: 4 MPa
+    unit_group: group_1
+    axial_force: 150 kN
+    wall_thickness: 215 mm
+    effective_height: 3.5 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.863671252
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 22.3155
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 128.25
+        unit: mm
+        rel_tol: 1.0e-06
+      masonry_limit:
+        value: 36.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 19.2732558
+        unit: kN*m
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.00266666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      bars_needed:
+        value: 336.397178
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-3401-pocket
+  title: 'Pocket-type retaining wall: 860 mm² for each pocket carry 97.24 kN·m per metre'
+  kind: published
+  source: 'Eurocodes: Background and Applications, JRC workshop on EN 1996, https://eurocodes.jrc.ec.europa.eu,
+    Watt, retaining wall: d = 270 mm, pockets 900 mm apart, f_d = 5.82 MPa, z = 234 mm, A_s = 860 mm²'
+  inputs:
+    moment: 87.516 kN*m
+    bar_area: 860 mm**2
+    width: 900 mm
+    effective_depth: 270 mm
+    bar_strength: 435 MPa
+    strength: 5.82 MPa
+    unit_group: group_1
+  expect:
+    no_warnings: true
+    results:
+      moment_resistance:
+        value: 87.516
+        unit: kN*m
+        rel_tol: 0.003
+      lever_arm:
+        value: 234.0
+        unit: mm
+        rel_tol: 0.003
+      bars_needed:
+        value: 860.0
+        unit: mm**2
+        rel_tol: 0.003
+- id: J-3401-brickbeam
+  title: 'Brick beam for 86.40 kN·m: 560 mm² of bars at a lever arm of 355 mm'
+  kind: published
+  source: 'Eurocodes: Background and Applications, JRC workshop on EN 1996, https://eurocodes.jrc.ec.europa.eu,
+    Watt, reinforced beam: b = 440 mm, d = 410 mm, f_d = 5.05 MPa, 2 bars of 20 mm chosen'
+  inputs:
+    moment: 86.4 kN*m
+    bar_area: 560 mm**2
+    width: 440 mm
+    effective_depth: 410 mm
+    bar_strength: 434.78 MPa
+    strength: 5.05 MPa
+    unit_group: group_1
+  expect:
+    no_warnings: true
+    results:
+      bars_needed:
+        value: 560.0
+        unit: mm**2
+        rel_tol: 0.003
+      lever_arm:
+        value: 355.0
+        unit: mm
+        rel_tol: 0.003
+- id: J-3401-full
+  title: 'Many bars: the masonry governs; overloaded'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.6.2 and
+    6.6.3, with the stress block from the balance of forces
+  inputs:
+    moment: 90 kN*m
+    bar_area: 1100 mm**2
+    width: 300 mm
+    effective_depth: 450 mm
+    bar_strength: 435 MPa
+    strength: 4 MPa
+    unit_group: other
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.2345679
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 72.9
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 250.625
+        unit: mm
+        rel_tol: 1.0e-06
+      masonry_limit:
+        value: 72.9
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.00814814815
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3401-few
+  title: 'Hardly any bars: lever arm of 0.95·d'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.6.2 and
+    6.6.3, with the stress block from the balance of forces
+  inputs:
+    moment: 8 kN*m
+    bar_area: 60 mm**2
+    width: 300 mm
+    effective_depth: 450 mm
+    bar_strength: 435 MPa
+    strength: 4 MPa
+    unit_group: group_1
+  expect:
+    warnings:
+    - few_bars
+    results:
+      utilization:
+        value: 0.716990433
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 11.15775
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 427.5
+        unit: mm
+        rel_tol: 1.0e-06
+      masonry_limit:
+        value: 97.2
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 8.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.000444444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      bars_needed:
+        value: 43.019426
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-3401-pull
+  title: Bars stronger than the section
+  kind: reject
+  source: ''
+  inputs:
+    moment: 60 kN*m
+    bar_area: 1300 mm**2
+    width: 300 mm
+    effective_depth: 450 mm
+    bar_strength: 435 MPa
+    strength: 4 MPa
+    unit_group: group_1
+  expect_error: out_of_scope
+- id: J-3401-press
+  title: Axial stress above 0.3·f_d
+  kind: reject
+  source: ''
+  inputs:
+    moment: 60 kN*m
+    bar_area: 500 mm**2
+    width: 300 mm
+    effective_depth: 450 mm
+    bar_strength: 435 MPa
+    strength: 4 MPa
+    unit_group: group_1
+    axial_force: 250 kN
+    wall_thickness: 500 mm
+    effective_height: 3 m
+  expect_error: out_of_scope
+- id: J-3401-flange
+  title: Flange without its thickness
+  kind: reject
+  source: ''
+  inputs:
+    moment: 60 kN*m
+    bar_area: 500 mm**2
+    width: 300 mm
+    effective_depth: 450 mm
+    bar_strength: 435 MPa
+    strength: 4 MPa
+    unit_group: group_1
+    section: t_shaped
+  expect_error: missing_input

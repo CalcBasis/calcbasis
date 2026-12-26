@@ -1,0 +1,343 @@
+calculation: mechanical/J-9007
+cases:
+- id: J-9007-V1
+  title: Glulam column in a middle storey after 60 minutes
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, 4.3.2 and
+    4.3.3
+  inputs:
+    member: column
+    timber: glulam
+    width: 110 mm
+    depth: 150 mm
+    length: 3.4 m
+    column_ends: intermediate
+    axial_force: 150 kN
+    strength_k: 24 MPa
+    modulus_5: 10800 MPa
+  expect:
+    no_warnings: true
+    results:
+      buckling_length:
+        value: 1.7
+        unit: m
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 0.803323977
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.893721103
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 27.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 9.09090909
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity_force:
+        value: 407.00059
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.368549834
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9007-top
+  title: Column in the top storey
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, 4.3.2 and
+    4.3.3
+  inputs:
+    member: column
+    timber: solid
+    width: 100 mm
+    depth: 100 mm
+    length: 2.8 m
+    column_ends: top
+    axial_force: 40 kN
+    strength_k: 21 MPa
+    modulus_5: 7400 MPa
+    fire_factor: 0.9
+  expect:
+    no_warnings: true
+    results:
+      buckling_length:
+        value: 1.96
+        unit: m
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 1.15130558
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.578287935
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 23.625
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 4.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity_force:
+        value: 136.620525
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.292781777
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9007-beam
+  title: Glulam beam without its purlins
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, 4.3.2 and
+    4.3.3
+  inputs:
+    member: beam
+    timber: glulam
+    width: 100 mm
+    depth: 750 mm
+    length: 9 m
+    moment: 60 kN*m
+    strength_k: 28 MPa
+    modulus_5: 10500 MPa
+  expect:
+    no_warnings: true
+    results:
+      buckling_length:
+        value: 9.0
+        unit: m
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 1.51910905
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.433333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 32.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 6.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      capacity_moment:
+        value: 130.8125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.458671763
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9007-held
+  title: Short beam that does not tip
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, 4.3.2 and
+    4.3.3
+  inputs:
+    member: beam
+    timber: lvl
+    width: 90 mm
+    depth: 300 mm
+    length: 1.5 m
+    moment: 20 kN*m
+    strength_k: 44 MPa
+    modulus_5: 11600 MPa
+  expect:
+    no_warnings: true
+    results:
+      buckling_length:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 0.519773088
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 48.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 14.8148148
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      capacity_moment:
+        value: 65.34
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.306091215
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9007-stout
+  title: Beam of medium slenderness
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, 4.3.2 and
+    4.3.3
+  inputs:
+    member: beam
+    timber: solid
+    width: 100 mm
+    depth: 300 mm
+    length: 8 m
+    moment: 15 kN*m
+    strength_k: 24 MPa
+    modulus_5: 7400 MPa
+  expect:
+    no_warnings: true
+    results:
+      buckling_length:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 0.998959958
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.810780031
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      capacity_moment:
+        value: 36.4851014
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.411126718
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9007-over
+  title: Pinned column, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, 4.3.2 and
+    4.3.3
+  inputs:
+    member: column
+    timber: solid
+    width: 80 mm
+    depth: 80 mm
+    length: 3 m
+    axial_force: 60 kN
+    strength_k: 21 MPa
+    modulus_5: 7400 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      buckling_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 2.20275302
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.187943547
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 26.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 9.375
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity_force:
+        value: 31.5745158
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      utilization:
+        value: 1.90026667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9007-force
+  title: Column without a force
+  kind: reject
+  source: ''
+  inputs:
+    member: column
+    timber: solid
+    width: 100 mm
+    depth: 100 mm
+    length: 3 m
+    strength_k: 21 MPa
+    modulus_5: 7400 MPa
+  expect_error: missing_input
+- id: J-9007-both
+  title: Column with a moment
+  kind: reject
+  source: ''
+  inputs:
+    member: column
+    timber: solid
+    width: 100 mm
+    depth: 100 mm
+    length: 3 m
+    strength_k: 21 MPa
+    modulus_5: 7400 MPa
+    axial_force: 10 kN
+    moment: 1 kN*m
+  expect_error: invalid_value
+- id: J-9007-ends
+  title: Column ends given for a beam
+  kind: reject
+  source: ''
+  inputs:
+    member: beam
+    timber: solid
+    width: 100 mm
+    depth: 100 mm
+    length: 3 m
+    strength_k: 21 MPa
+    modulus_5: 7400 MPa
+    moment: 1 kN*m
+    column_ends: top
+  expect_error: invalid_value

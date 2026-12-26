@@ -1,0 +1,314 @@
+calculation: mechanical/J-7012
+cases:
+- id: J-7012-V1
+  title: Plate of 67 mm at 30 degrees, larch
+  kind: hand_calculation
+  source: Values read from the table by hand; GB/T 50708-2012, 6.3
+  inputs:
+    plate: '67'
+    relative_density: 0.55
+    faces: '1'
+    thickness: 60 mm
+    angle: 30 deg
+    plates: 2
+    force: 25 kN
+  expect:
+    no_warnings: true
+    results:
+      plate_capacity:
+        value: 16.6888112
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 33.3776224
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.749004819
+        unit: '1'
+        rel_tol: 1.0e-06
+      parallel:
+        value: 18.5
+        unit: kN
+        rel_tol: 1.0e-06
+      perpendicular:
+        value: 12.9
+        unit: kN
+        rel_tol: 1.0e-06
+      density_group:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_value:
+        value: 7.74
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7012-steel
+  title: Plates of 102 mm on both faces of 80 mm with steel sides
+  kind: hand_calculation
+  source: Values read from the table by hand; GB/T 50708-2012, 6.3
+  inputs:
+    plate: '102'
+    relative_density: 0.46
+    faces: '2'
+    thickness: 80 mm
+    angle: 0 deg
+    side_material: steel
+    plates: 4
+    group_factor: 0.9
+    service_factor: 0.8
+    force: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      plate_capacity:
+        value: 25.095
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 72.2736
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.830178654
+        unit: '1'
+        rel_tol: 1.0e-06
+      parallel:
+        value: 25.095
+        unit: kN
+        rel_tol: 1.0e-06
+      perpendicular:
+        value: 16.6
+        unit: kN
+        rel_tol: 1.0e-06
+      density_group:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_value:
+        value: 9.96
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7012-cut
+  title: Plate in a slanted end, load across the slant at 40 degrees
+  kind: hand_calculation
+  source: Values read from the table by hand; GB/T 50708-2012, 6.3
+  inputs:
+    plate: '102'
+    relative_density: 0.5
+    faces: '1'
+    thickness: 90 mm
+    cut_angle: 50 deg
+    end_load_angle: 40 deg
+  expect:
+    no_warnings: true
+    results:
+      plate_capacity:
+        value: 15.9410504
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 15.9410504
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      parallel:
+        value: 30.2
+        unit: kN
+        rel_tol: 1.0e-06
+      perpendicular:
+        value: 21.0
+        unit: kN
+        rel_tol: 1.0e-06
+      density_group:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_value:
+        value: 12.6
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7012-square
+  title: 'Plate in a square end: 0.6 of the value across the grain'
+  kind: boundary
+  source: Values read from the table by hand; GB/T 50708-2012, 6.3
+  inputs:
+    plate: '67'
+    relative_density: 0.4
+    faces: '2'
+    thickness: 64 mm
+    cut_angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      plate_capacity:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      parallel:
+        value: 14.3
+        unit: kN
+        rel_tol: 1.0e-06
+      perpendicular:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      density_group:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_value:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7012-thin
+  title: Least thickness, load across the grain
+  kind: boundary
+  source: Values read from the table by hand; GB/T 50708-2012, 6.3
+  inputs:
+    plate: '102'
+    relative_density: 0.42
+    faces: '2'
+    thickness: 44 mm
+    angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      plate_capacity:
+        value: 11.6
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 11.6
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      parallel:
+        value: 16.7
+        unit: kN
+        rel_tol: 1.0e-06
+      perpendicular:
+        value: 11.6
+        unit: kN
+        rel_tol: 1.0e-06
+      density_group:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_value:
+        value: 6.96
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7012-group-edge
+  title: Relative density of exactly 0.49, overloaded
+  kind: boundary
+  source: Values read from the table by hand; GB/T 50708-2012, 6.3
+  inputs:
+    plate: '67'
+    relative_density: 0.49
+    faces: '2'
+    thickness: 55 mm
+    force: 30 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      plate_capacity:
+        value: 18.9
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 18.9
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.58730159
+        unit: '1'
+        rel_tol: 1.0e-06
+      parallel:
+        value: 18.9
+        unit: kN
+        rel_tol: 1.0e-06
+      perpendicular:
+        value: 13.2
+        unit: kN
+        rel_tol: 1.0e-06
+      density_group:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_value:
+        value: 7.92
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7012-thin2
+  title: Member too thin
+  kind: reject
+  source: ''
+  inputs:
+    plate: '102'
+    relative_density: 0.5
+    faces: '2'
+    thickness: 40 mm
+  expect_error: out_of_scope
+- id: J-7012-mix
+  title: Angle in the side and a cut end together
+  kind: reject
+  source: ''
+  inputs:
+    plate: '102'
+    relative_density: 0.5
+    faces: '2'
+    thickness: 60 mm
+    angle: 30 deg
+    cut_angle: 60 deg
+  expect_error: invalid_value
+- id: J-7012-noend
+  title: Angle in the end without a cut
+  kind: reject
+  source: ''
+  inputs:
+    plate: '102'
+    relative_density: 0.5
+    faces: '2'
+    thickness: 60 mm
+    end_load_angle: 30 deg
+  expect_error: invalid_value

@@ -1,0 +1,102 @@
+calculation: mechanical/U-5112
+cases:
+- id: U-5112-V1
+  title: Strong heat of reaction
+  kind: hand_calculation
+  source: 10·900·200/3600 = 500 kW/m³ against 4·100·15/0.025 = 240 kW/m³.
+  inputs:
+    reaction_rate: 10 mol/(kg*h)
+    bulk_density: 900 kg/m**3
+    heat_released: 200 kJ/mol
+    tube_diameter: 25 mm
+    heat_transfer: 100 W/(m**2*K)
+    temperature_difference: 15 delta_degC
+    catalyst_mass: 900 kg
+  expect:
+    no_warnings: true
+    results:
+      heat_generation:
+        value: 500.0
+        unit: kW/m**3
+        rel_tol: 1.0e-06
+      heat_removal:
+        value: 240.0
+        unit: kW/m**3
+        rel_tol: 1.0e-06
+      inert_share:
+        value: 0.52
+        unit: '1'
+        rel_tol: 1.0e-06
+      inert_ratio:
+        value: 1.08333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 2.08333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      inert_volume:
+        value: 1.08333333
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: U-5112-V2
+  title: No dilution needed
+  kind: hand_calculation
+  source: 50 kW/m³ are easily removed.
+  inputs:
+    reaction_rate: 1 mol/(kg*h)
+    bulk_density: 900 kg/m**3
+    heat_released: 200 kJ/mol
+    tube_diameter: 25 mm
+    heat_transfer: 100 W/(m**2*K)
+    temperature_difference: 15 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      inert_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: U-5112-B1
+  title: Nearly all inert
+  kind: boundary
+  source: '4 % catalyst: another design is better.'
+  inputs:
+    reaction_rate: 120 mol/(kg*h)
+    bulk_density: 900 kg/m**3
+    heat_released: 200 kJ/mol
+    tube_diameter: 25 mm
+    heat_transfer: 100 W/(m**2*K)
+    temperature_difference: 15 delta_degC
+  expect:
+    warnings:
+    - very_dilute
+    results:
+      inert_share:
+        value: 0.96
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-5112-R1
+  title: No temperature difference
+  kind: reject
+  source: No heat would flow.
+  inputs:
+    reaction_rate: 10 mol/(kg*h)
+    bulk_density: 900 kg/m**3
+    heat_released: 200 kJ/mol
+    tube_diameter: 25 mm
+    heat_transfer: 100 W/(m**2*K)
+    temperature_difference: 0 delta_degC
+  expect_error: out_of_scope

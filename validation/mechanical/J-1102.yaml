@@ -1,0 +1,85 @@
+calculation: mechanical/J-1102
+cases:
+- id: J-1102-V1
+  title: Mean of 40 MPa from wet units
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 3.1.2.1
+  inputs:
+    tested_strength: 40 MPa
+    conditioning_factor: '1.2'
+    shape_factor: '0.85'
+  expect:
+    no_warnings: true
+    results:
+      unit_strength:
+        value: 40.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_strength:
+        value: 40.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1102-char
+  title: Characteristic strength with a variation of 12 %
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 3.1.2.1
+  inputs:
+    tested_strength: 12 MPa
+    value: characteristic
+    variation: '0.12'
+    shape_factor: '1.18'
+  expect:
+    no_warnings: true
+    results:
+      mean_strength:
+        value: 14.9514079
+        unit: MPa
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 17.6426614
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1102-beam
+  title: 'Bricks of 40 MPa in the reinforced beam of the workshop example: 34.0 MPa'
+  kind: published
+  source: 'Eurocodes: Background and Applications, JRC workshop on EN 1996, https://eurocodes.jrc.ec.europa.eu,
+    Watt, reinforced masonry beam: f_b = 1.0 · 0.85 · 40 = 34.0 MPa'
+  inputs:
+    tested_strength: 40 MPa
+    shape_factor: '0.85'
+  expect:
+    no_warnings: true
+    results:
+      unit_strength:
+        value: 34.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1102-cube
+  title: Unit of 100 mm by 100 mm, no scatter
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 3.1.2.1
+  inputs:
+    tested_strength: 20 MPa
+    value: characteristic
+    variation: '0'
+    shape_factor: '1'
+  expect:
+    no_warnings: true
+    results:
+      unit_strength:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_strength:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1102-scatter
+  title: Characteristic strength without its variation
+  kind: reject
+  source: ''
+  inputs:
+    tested_strength: 12 MPa
+    value: characteristic
+    shape_factor: '1.18'
+  expect_error: invalid_value

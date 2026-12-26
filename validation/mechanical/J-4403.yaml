@@ -1,0 +1,439 @@
+calculation: mechanical/J-4403
+cases:
+- id: J-4403-V1
+  title: Wall of 240 mm with 40 mm of M15 on both faces, per metre
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 6.2.1 and 6.2.2;
+    Tables 5.2.1 and 6.2.1
+  inputs:
+    force: 500 kN
+    width: 1000 mm
+    depth: 240 mm
+    effective_height: 3.3 m
+    strength: 1.3 MPa
+    arrangement: two_faces
+    layer_thickness: 40 mm
+    near_bars: 251 mm**2
+    far_bars: 251 mm**2
+    bar_grade: HRB335
+    masonry: brick
+    bar_distance: 25 mm
+  expect:
+    no_warnings: true
+    results:
+      axial_resistance:
+        value: 648.77127
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.88571875
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.3125
+        unit: '1'
+        rel_tol: 1.0e-06
+      layer_area:
+        value: 80000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.00156875
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 648.77127
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.770687642
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4403-sprayed
+  title: Sprayed composite mortar M30, small eccentricity
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 6.2.1 and 6.2.2;
+    Tables 5.2.1 and 6.2.1
+  inputs:
+    force: 500 kN
+    eccentricity: 50 mm
+    width: 1000 mm
+    depth: 240 mm
+    effective_height: 3.3 m
+    strength: 1.3 MPa
+    arrangement: two_faces
+    layer_thickness: 40 mm
+    near_bars: 251 mm**2
+    far_bars: 251 mm**2
+    bar_grade: HPB300
+    masonry: brick
+    bar_distance: 25 mm
+    mortar: M30
+    work: sprayed
+  expect:
+    no_warnings: true
+    results:
+      axial_resistance:
+        value: 1132.33119
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.88571875
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.3125
+        unit: '1'
+        rel_tol: 1.0e-06
+      layer_area:
+        value: 80000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.00156875
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentric_resistance:
+        value: 981.463827
+        unit: kN
+        rel_tol: 0.0002
+      compressed_depth:
+        value: 287.388079
+        unit: mm
+        rel_tol: 0.0002
+      far_stress:
+        value: -129.357501
+        unit: MPa
+        rel_tol: 0.0005
+      extra_eccentricity:
+        value: 11.9592773
+        unit: mm
+        rel_tol: 1.0e-06
+      resistance:
+        value: 981.463827
+        unit: kN
+        rel_tol: 0.0002
+      utilization:
+        value: 0.509443126
+        unit: '1'
+        rel_tol: 0.0002
+- id: J-4403-column
+  title: Column with a jacket and a large eccentricity
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 6.2.1 and 6.2.2;
+    Tables 5.2.1 and 6.2.1
+  inputs:
+    force: 150 kN
+    eccentricity: 350 mm
+    width: 490 mm
+    depth: 490 mm
+    effective_height: 3.6 m
+    strength: 1.3 MPa
+    arrangement: jacket
+    layer_thickness: 45 mm
+    near_bars: 603 mm**2
+    far_bars: 603 mm**2
+    bar_grade: HRB335
+    masonry: brick
+    bar_distance: 25 mm
+    mortar: M30
+  expect:
+    no_warnings: true
+    results:
+      axial_resistance:
+        value: 1252.13538
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.945850178
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 6.20689655
+        unit: '1'
+        rel_tol: 1.0e-06
+      layer_area:
+        value: 96300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.00358501784
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentric_resistance:
+        value: 523.09051
+        unit: kN
+        rel_tol: 0.0002
+      compressed_depth:
+        value: 261.303864
+        unit: mm
+        rel_tol: 0.0002
+      far_stress:
+        value: 273.345782
+        unit: MPa
+        rel_tol: 0.0005
+      extra_eccentricity:
+        value: 8.76981948
+        unit: mm
+        rel_tol: 1.0e-06
+      resistance:
+        value: 523.09051
+        unit: kN
+        rel_tol: 0.0002
+      utilization:
+        value: 0.286757257
+        unit: '1'
+        rel_tol: 0.0002
+- id: J-4403-block
+  title: Block wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 6.2.1 and 6.2.2;
+    Tables 5.2.1 and 6.2.1
+  inputs:
+    force: 350 kN
+    width: 1000 mm
+    depth: 190 mm
+    effective_height: 3.0 m
+    strength: 2.0 MPa
+    arrangement: two_faces
+    layer_thickness: 35 mm
+    near_bars: 251 mm**2
+    far_bars: 251 mm**2
+    bar_grade: HRB335
+    masonry: block
+    bar_distance: 25 mm
+    work: sprayed
+  expect:
+    no_warnings: true
+    results:
+      axial_resistance:
+        value: 636.95931
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.8605
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 11.5384615
+        unit: '1'
+        rel_tol: 1.0e-06
+      layer_area:
+        value: 70000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.00193076923
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 636.95931
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.549485649
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4403-thick
+  title: 'Layer of 60 mm: concrete is better'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 6.2.1 and 6.2.2;
+    Tables 5.2.1 and 6.2.1
+  inputs:
+    force: 500 kN
+    width: 1000 mm
+    depth: 240 mm
+    effective_height: 3.3 m
+    strength: 1.3 MPa
+    arrangement: two_faces
+    layer_thickness: 60 mm
+    near_bars: 251 mm**2
+    far_bars: 251 mm**2
+    bar_grade: HRB335
+    masonry: brick
+    bar_distance: 25 mm
+  expect:
+    warnings:
+    - layer_thickness
+    results:
+      axial_resistance:
+        value: 798.360454
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.904678241
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 9.16666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      layer_area:
+        value: 120000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.00139444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 798.360454
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.626283526
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4403-50mm
+  title: Thickest mortar layer, 50 mm
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 6.2.1 and 6.2.2;
+    Tables 5.2.1 and 6.2.1
+  inputs:
+    force: 500 kN
+    width: 1000 mm
+    depth: 240 mm
+    effective_height: 3.3 m
+    strength: 1.3 MPa
+    arrangement: two_faces
+    layer_thickness: 50 mm
+    near_bars: 251 mm**2
+    far_bars: 251 mm**2
+    bar_grade: HRB335
+    masonry: brick
+    bar_distance: 25 mm
+  expect:
+    no_warnings: true
+    results:
+      axial_resistance:
+        value: 724.264157
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.896943772
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 9.70588235
+        unit: '1'
+        rel_tol: 1.0e-06
+      layer_area:
+        value: 100000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.00147647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 724.264157
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.690355853
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4403-over
+  title: Force beyond the resistance
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 6.2.1 and 6.2.2;
+    Tables 5.2.1 and 6.2.1
+  inputs:
+    force: 900 kN
+    eccentricity: 20 mm
+    width: 1000 mm
+    depth: 240 mm
+    effective_height: 3.3 m
+    strength: 1.3 MPa
+    arrangement: two_faces
+    layer_thickness: 40 mm
+    near_bars: 251 mm**2
+    far_bars: 251 mm**2
+    bar_grade: HRB335
+    masonry: brick
+    bar_distance: 25 mm
+  expect:
+    warnings:
+    - overloaded
+    results:
+      axial_resistance:
+        value: 648.77127
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.88571875
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.3125
+        unit: '1'
+        rel_tol: 1.0e-06
+      layer_area:
+        value: 80000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.00156875
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentric_resistance:
+        value: 644.722428
+        unit: kN
+        rel_tol: 0.0002
+      compressed_depth:
+        value: 293.692356
+        unit: mm
+        rel_tol: 0.0002
+      far_stress:
+        value: -146.453847
+        unit: MPa
+        rel_tol: 0.0005
+      extra_eccentricity:
+        value: 11.9592773
+        unit: mm
+        rel_tol: 1.0e-06
+      resistance:
+        value: 644.722428
+        unit: kN
+        rel_tol: 0.0002
+      utilization:
+        value: 1.39594958
+        unit: '1'
+        rel_tol: 0.0002
+- id: J-4403-slender
+  title: Slenderness above 20
+  kind: reject
+  source: Table 5.2.1 ends at 20.
+  inputs:
+    force: 500 kN
+    width: 1000 mm
+    depth: 240 mm
+    effective_height: 6.5 m
+    strength: 1.3 MPa
+    arrangement: two_faces
+    layer_thickness: 40 mm
+    near_bars: 251 mm**2
+    far_bars: 251 mm**2
+    bar_grade: HRB335
+    masonry: brick
+    bar_distance: 25 mm
+  expect_error: out_of_scope
+- id: J-4403-m10
+  title: Mortar M10 for a member in compression
+  kind: reject
+  source: 6.5.2 asks for M15.
+  inputs:
+    force: 500 kN
+    width: 1000 mm
+    depth: 240 mm
+    effective_height: 3.3 m
+    strength: 1.3 MPa
+    arrangement: two_faces
+    layer_thickness: 40 mm
+    near_bars: 251 mm**2
+    far_bars: 251 mm**2
+    bar_grade: HRB335
+    masonry: brick
+    bar_distance: 25 mm
+    mortar: M10
+  expect_error: invalid_value

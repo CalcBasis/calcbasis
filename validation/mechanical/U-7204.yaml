@@ -1,0 +1,101 @@
+calculation: mechanical/U-7204
+cases:
+- id: U-7204-V1
+  title: Transfer and reaction of about the same weight
+  kind: cross_check
+  source: Film and bulk solved numerically by scipy.
+  inputs:
+    drop_share: 0.2
+    drop_diameter: 0.5 mm
+    transfer_coefficient: 5e-5 m/s
+    solubility: 20 mol/m**3
+    rate_constant: 0.5 1/s
+    diffusivity: 1e-5 cm**2/s
+  expect:
+    warnings:
+    - transfer_limits
+    results:
+      rate:
+        value: 7282.74715
+        unit: mol/(m**3*h)
+        rel_tol: 1.0e-06
+      bulk_share:
+        value: 0.230387937
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 2400.0
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+      hatta:
+        value: 0.447213595
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_no_transfer:
+        value: 28800.0
+        unit: mol/(m**3*h)
+        rel_tol: 1.0e-06
+      rate_transfer:
+        value: 8640.0
+        unit: mol/(m**3*h)
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.252873165
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7204-V2
+  title: Fast reaction in the film
+  kind: hand_calculation
+  source: 'Ha = 20: rate a·C·√(k·D), nothing reaches the bulk.'
+  inputs:
+    drop_share: 0.2
+    drop_diameter: 0.5 mm
+    transfer_coefficient: 5e-5 m/s
+    solubility: 20 mol/m**3
+    rate_constant: 1000 1/s
+    diffusivity: 1e-5 cm**2/s
+  expect:
+    warnings:
+    - transfer_limits
+    results:
+      hatta:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate:
+        value: 172800.0
+        unit: mol/(m**3*h)
+        rel_tol: 1.0e-06
+- id: U-7204-B1
+  title: Very slow reaction
+  kind: boundary
+  source: The liquid is saturated and works fully.
+  inputs:
+    drop_share: 0.2
+    drop_diameter: 0.5 mm
+    transfer_coefficient: 5e-5 m/s
+    solubility: 20 mol/m**3
+    rate_constant: 1e-6 1/s
+    diffusivity: 1e-5 cm**2/s
+  expect:
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.0001
+      bulk_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.0001
+- id: U-7204-R1
+  title: Films thicker than the space between the drops
+  kind: reject
+  source: The film theory ends.
+  inputs:
+    drop_share: 0.2
+    drop_diameter: 0.5 mm
+    transfer_coefficient: 1e-6 m/s
+    solubility: 20 mol/m**3
+    rate_constant: 0.5 1/s
+    diffusivity: 1e-5 cm**2/s
+  expect_error: out_of_scope

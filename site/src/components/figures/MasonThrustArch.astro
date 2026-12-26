@@ -1,0 +1,15 @@
+---
+/** Wall between two stiff supports seen from above. Slots: W (lateral load), Nad (thrust), t (thickness), r (rise), la (span). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 232" role="img" aria-label="A wall between two columns bends a little and forms a flat arch inside its thickness. The arch pushes against the columns.">
+  <Defs />
+  <rect x="40" y="70" width="40" height="90" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="360" y="70" width="40" height="90" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="80" y="80" width="280" height="70" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M80 145 L220 86 L360 145" fill="none" stroke="#b3402a" stroke-width="8" stroke-opacity=".45" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="100.0" y1="44" x2="100.0" y2="76" marker-end="url(#ah)" /><line x1="130.0" y1="44" x2="130.0" y2="76" marker-end="url(#ah)" /><line x1="160.0" y1="44" x2="160.0" y2="76" marker-end="url(#ah)" /><line x1="190.0" y1="44" x2="190.0" y2="76" marker-end="url(#ah)" /><line x1="220.0" y1="44" x2="220.0" y2="76" marker-end="url(#ah)" /><line x1="250.0" y1="44" x2="250.0" y2="76" marker-end="url(#ah)" /><line x1="280.0" y1="44" x2="280.0" y2="76" marker-end="url(#ah)" /><line x1="310.0" y1="44" x2="310.0" y2="76" marker-end="url(#ah)" /><line x1="340.0" y1="44" x2="340.0" y2="76" marker-end="url(#ah)" /><path d="M100 44 H340" /><line x1="110" y1="176" x2="82" y2="164" marker-end="url(#ah)" /><line x1="330" y1="176" x2="358" y2="164" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="80" y1="204" x2="360" y2="204" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="420" y1="80" x2="420" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="220" y1="90" x2="220" y2="145" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M80 164 V210 M360 164 V210 M404 80 H426 M404 150 H426 M200 145 H240" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.W} x={220} y={36} anchor="middle" /><Sym s={l.Nad} x={118} y={184} /><Sym s={l.Nad} x={322} y={184} anchor="end" /><Sym s={l.la} x={220} y={222} anchor="middle" /><Sym s={l.t} x={428} y={120} /><Sym s={l.r} x={228} y={124} /></g>
+  <g class="note"></g>
+</svg>

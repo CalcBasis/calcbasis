@@ -1,0 +1,390 @@
+calculation: mechanical/J-7302
+cases:
+- id: J-7302-V1
+  title: Tie with two rings of 95 mm in a row on both sides
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 8.9
+    and Table 8.7
+  inputs:
+    connector_diameter: 95 mm
+    embedment_depth: 15 mm
+    outer_thickness: 50 mm
+    inner_thickness: 75 mm
+    density: 350 kg/m**3
+    end: loaded
+    end_distance: 190 mm
+    in_row: 2
+    shear_planes: 2
+    modification_factor: 0.8
+    force: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      parallel_capacity:
+        value: 32.4080912
+        unit: kN
+        rel_tol: 1.0e-06
+      connector_capacity:
+        value: 32.4080912
+        unit: kN
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      density_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 79.7737629
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.752126987
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 190.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_row_spacing:
+        value: 114.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_end_distance:
+        value: 142.5
+        unit: mm
+        rel_tol: 1.0e-06
+      least_loaded_edge:
+        value: 57.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_free_edge:
+        value: 57.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7302-steel
+  title: Shear plate of 67 mm at a steel plate, dense glulam, 60 degrees
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 8.9
+    and Table 8.7
+  inputs:
+    connector_diameter: 67 mm
+    embedment_depth: 10.7 mm
+    outer_thickness: 60 mm
+    density: 410 kg/m**3
+    angle: 60 deg
+    end: unloaded
+    side_member: steel
+    modification_factor: 0.8
+  expect:
+    no_warnings: true
+    results:
+      parallel_capacity:
+        value: 24.7336805
+        unit: kN
+        rel_tol: 1.0e-06
+      connector_capacity:
+        value: 19.3951621
+        unit: kN
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      density_factor:
+        value: 1.17142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 11.9354844
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      least_spacing:
+        value: 107.2
+        unit: mm
+        rel_tol: 1.0e-06
+      least_row_spacing:
+        value: 80.4
+        unit: mm
+        rel_tol: 1.0e-06
+      least_end_distance:
+        value: 119.637923
+        unit: mm
+        rel_tol: 1.0e-06
+      least_loaded_edge:
+        value: 51.8047404
+        unit: mm
+        rel_tol: 1.0e-06
+      least_free_edge:
+        value: 40.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7302-single
+  title: 'One connector pulled away from the end: splitting off does not count'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 8.9
+    and Table 8.7
+  inputs:
+    connector_diameter: 160 mm
+    embedment_depth: 22.5 mm
+    outer_thickness: 70 mm
+    density: 350 kg/m**3
+    end: unloaded
+    modification_factor: 0.8
+    force: 30 kN
+  expect:
+    no_warnings: true
+    results:
+      parallel_capacity:
+        value: 113.4
+        unit: kN
+        rel_tol: 1.0e-06
+      connector_capacity:
+        value: 113.4
+        unit: kN
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      density_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 69.7846154
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.42989418
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_row_spacing:
+        value: 192.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_end_distance:
+        value: 192.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_loaded_edge:
+        value: 96.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_free_edge:
+        value: 96.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7302-short
+  title: Short loaded end and thin member, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 8.9
+    and Table 8.7
+  inputs:
+    connector_diameter: 95 mm
+    embedment_depth: 15 mm
+    outer_thickness: 35 mm
+    density: 350 kg/m**3
+    end: loaded
+    end_distance: 150 mm
+    modification_factor: 0.8
+    force: 40 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      parallel_capacity:
+        value: 19.8997051
+        unit: kN
+        rel_tol: 1.0e-06
+      connector_capacity:
+        value: 19.8997051
+        unit: kN
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 0.777777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_factor:
+        value: 0.789473684
+        unit: '1'
+        rel_tol: 1.0e-06
+      density_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 12.2459724
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 3.26638006
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 190.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_row_spacing:
+        value: 114.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_end_distance:
+        value: 142.5
+        unit: mm
+        rel_tol: 1.0e-06
+      least_loaded_edge:
+        value: 57.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_free_edge:
+        value: 57.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7302-close
+  title: Four in a row at 60 % of the spacing
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 8.9
+    and Table 8.7
+  inputs:
+    connector_diameter: 80 mm
+    embedment_depth: 15 mm
+    outer_thickness: 60 mm
+    density: 380 kg/m**3
+    end: loaded
+    end_distance: 200 mm
+    in_row: 4
+    rows: 2
+    spacing_factor: 0.6
+    modification_factor: 0.8
+  expect:
+    no_warnings: true
+    results:
+      parallel_capacity:
+        value: 27.1905866
+        unit: kN
+        rel_tol: 1.0e-06
+      connector_capacity:
+        value: 27.1905866
+        unit: kN
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      density_factor:
+        value: 1.08571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 3.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 81.9231459
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      least_spacing:
+        value: 96.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_row_spacing:
+        value: 96.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_end_distance:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_loaded_edge:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_free_edge:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7302-end
+  title: Loaded end without a distance
+  kind: reject
+  source: ''
+  inputs:
+    connector_diameter: 95 mm
+    embedment_depth: 15 mm
+    outer_thickness: 50 mm
+    density: 350 kg/m**3
+    end: loaded
+    modification_factor: 0.8
+  expect_error: missing_input
+- id: J-7302-near
+  title: Too close to the end
+  kind: reject
+  source: ''
+  inputs:
+    connector_diameter: 95 mm
+    embedment_depth: 15 mm
+    outer_thickness: 50 mm
+    density: 350 kg/m**3
+    end: loaded
+    modification_factor: 0.8
+    end_distance: 130 mm
+  expect_error: out_of_scope
+- id: J-7302-thin
+  title: Member too thin
+  kind: reject
+  source: ''
+  inputs:
+    connector_diameter: 95 mm
+    embedment_depth: 15 mm
+    outer_thickness: 33 mm
+    density: 350 kg/m**3
+    end: loaded
+    modification_factor: 0.8
+    end_distance: 190 mm
+  expect_error: out_of_scope

@@ -1,0 +1,327 @@
+calculation: mechanical/J-2002
+cases:
+- id: J-2002-V1
+  title: Column of 490 by 620 mm, off the axis both ways
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, D.0.3
+  inputs:
+    force: 180 kN
+    eccentricity_b: 60 mm
+    eccentricity_h: 90 mm
+    width: 490 mm
+    height: 620 mm
+    effective_height: 4.2 m
+    strength: 1.5 MPa
+    masonry: fired_brick
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 253.413299
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.710302106
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.556096772
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.900735294
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_b:
+        value: 21.4860554
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_h:
+        value: 32.2290831
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.57142857
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2002-block
+  title: Column of concrete bricks
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, D.0.3
+  inputs:
+    force: 120 kN
+    eccentricity_b: 90 mm
+    eccentricity_h: 40 mm
+    width: 490 mm
+    height: 740 mm
+    effective_height: 3.6 m
+    strength: 1.69 MPa
+    masonry: concrete_brick_or_block
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 333.433498
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.359891855
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.544120043
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.910772377
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_b:
+        value: 34.2071708
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_h:
+        value: 15.203187
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.08163265
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2002-weak
+  title: Weak mortar and autoclaved bricks
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, D.0.3
+  inputs:
+    force: 90 kN
+    eccentricity_b: 50 mm
+    eccentricity_h: 50 mm
+    width: 620 mm
+    height: 620 mm
+    effective_height: 4.0 m
+    strength: 1.3 MPa
+    masonry: autoclaved_brick
+    mortar: M2.5
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 354.543954
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.253847228
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.709485219
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.892956699
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_b:
+        value: 30.9838668
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_h:
+        value: 30.9838668
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 7.74193548
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2002-one-way
+  title: 'Eccentricity in one direction only: as in mechanical/J-2001'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, D.0.3
+  inputs:
+    force: 150 kN
+    eccentricity_b: 0 mm
+    eccentricity_h: 100 mm
+    width: 490 mm
+    height: 620 mm
+    effective_height: 4.2 m
+    strength: 1.5 MPa
+    masonry: fired_brick
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 254.106935
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.590302662
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.557618905
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.900735294
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_b:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      extra_h:
+        value: 59.4155205
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.57142857
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2002-central
+  title: No eccentricity
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, D.0.3
+  inputs:
+    force: 300 kN
+    eccentricity_b: 0 mm
+    eccentricity_h: 0 mm
+    width: 490 mm
+    height: 620 mm
+    effective_height: 4.2 m
+    strength: 1.5 MPa
+    masonry: fired_brick
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 410.465074
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.730878263
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.900735294
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.900735294
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_b:
+        value: 46.9574275
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_h:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      slenderness:
+        value: 8.57142857
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2002-short
+  title: Slenderness below 3, eccentricities at their limits
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, D.0.3
+  inputs:
+    force: 60 kN
+    eccentricity_b: 122.5 mm
+    eccentricity_h: 155 mm
+    width: 490 mm
+    height: 620 mm
+    effective_height: 1.4 m
+    strength: 1.5 MPa
+    masonry: fired_brick
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 182.28
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.329163924
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_b:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      extra_h:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      slenderness:
+        value: 2.85714286
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2002-over
+  title: Overloaded small column
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, D.0.3
+  inputs:
+    force: 400 kN
+    eccentricity_b: 60 mm
+    eccentricity_h: 60 mm
+    width: 370 mm
+    height: 490 mm
+    effective_height: 3.3 m
+    strength: 1.5 MPa
+    masonry: fired_brick
+  expect:
+    warnings:
+    - overloaded
+    - small_section
+    results:
+      capacity:
+        value: 142.868263
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.79978207
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.525347537
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.893399028
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_b:
+        value: 21.0216391
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_h:
+        value: 21.0216391
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.91891892
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2002-far
+  title: Eccentricity beyond a quarter of the side
+  kind: reject
+  source: ''
+  inputs:
+    force: 100 kN
+    eccentricity_b: 130 mm
+    eccentricity_h: 50 mm
+    width: 490 mm
+    height: 620 mm
+    effective_height: 4 m
+    strength: 1.5 MPa
+    masonry: fired_brick
+  expect_error: out_of_scope

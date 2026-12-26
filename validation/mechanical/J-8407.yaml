@@ -1,0 +1,190 @@
+calculation: mechanical/J-8407
+cases:
+- id: J-8407-V1
+  title: Plate of 10 mm between two planks of 50 x 200 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of statics, with the section summed
+    up from thin strips
+  inputs:
+    timber_width: 100 mm
+    timber_depth: 200 mm
+    plate_thickness: 10 mm
+    plate_depth: 190 mm
+    timber_modulus: 11000 MPa
+    span: 4 m
+    load: 8 kN/m
+    timber_strength: 14.8 MPa
+    steel_strength: 275 MPa
+    bolt_spacing: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      modular_ratio:
+        value: 19.0909091
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 1933.65821
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      moment:
+        value: 16.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_share:
+        value: 0.620753408
+        unit: '1'
+        rel_tol: 1.0e-06
+      timber_stress:
+        value: 9.10191878
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 165.075709
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 13.790786
+        unit: mm
+        rel_tol: 1.0e-06
+      bolt_force:
+        value: 1.98641091
+        unit: kN
+        rel_tol: 1.0e-06
+      end_force:
+        value: 9.93205453
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.614994512
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8407-sides
+  title: Two plates beside an old beam
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of statics, with the section summed
+    up from thin strips
+  inputs:
+    timber_width: 120 mm
+    timber_depth: 240 mm
+    plate_thickness: 12 mm
+    plate_depth: 150 mm
+    timber_modulus: 9000 MPa
+    span: 5 m
+    load: 6 kN/m
+  expect:
+    no_warnings: true
+    results:
+      modular_ratio:
+        value: 23.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 1952.90988
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      moment:
+        value: 18.75
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_share:
+        value: 0.36291995
+        unit: '1'
+        rel_tol: 1.0e-06
+      timber_stress:
+        value: 10.3691421
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 151.216655
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 25.0027539
+        unit: mm
+        rel_tol: 1.0e-06
+      bolt_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      end_force:
+        value: 5.44379925
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-8407-over
+  title: Full depth plate, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of statics, with the section summed
+    up from thin strips
+  inputs:
+    timber_width: 100 mm
+    timber_depth: 200 mm
+    plate_thickness: 6 mm
+    plate_depth: 200 mm
+    timber_modulus: 11000 MPa
+    steel_modulus: 205000 MPa
+    span: 5 m
+    load: 12 kN/m
+    timber_strength: 14.8 MPa
+    steel_strength: 235 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      modular_ratio:
+        value: 18.6363636
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 1553.33324
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      moment:
+        value: 37.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_share:
+        value: 0.527896996
+        unit: '1'
+        rel_tol: 1.0e-06
+      timber_stress:
+        value: 26.5557957
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 494.903464
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 62.8688344
+        unit: mm
+        rel_tol: 1.0e-06
+      bolt_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      end_force:
+        value: 15.8369099
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.10597219
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8407-deep
+  title: Plate deeper than the timber
+  kind: reject
+  source: ''
+  inputs:
+    timber_width: 100 mm
+    timber_depth: 200 mm
+    plate_thickness: 10 mm
+    plate_depth: 220 mm
+    timber_modulus: 11000 MPa
+    span: 4 m
+    load: 5 kN/m
+  expect_error: invalid_value

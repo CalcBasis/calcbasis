@@ -1,0 +1,189 @@
+calculation: mechanical/J-4402
+cases:
+- id: J-4402-V1
+  title: Wall 4 m long with 60 mm of concrete on one face
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 5.3.2 and 5.4.2
+  inputs:
+    force: 250 kN
+    design: static
+    masonry_resistance: 150 kN
+    length: 4000 mm
+    total_thickness: 60 mm
+    bar_area: 28.3 mm**2
+    bar_spacing: 200 mm
+    bar_strength: 270 MPa
+    concrete: C20
+    masonry: brick
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.708298768
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 352.9584
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 202.9584
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 2.353056
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4402-seismic
+  title: The same with an earthquake, layers on both faces
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 5.3.2 and 5.4.2
+  inputs:
+    force: 350 kN
+    design: seismic
+    masonry_resistance: 180 kN
+    length: 4000 mm
+    total_thickness: 120 mm
+    bar_area: 28.3 mm**2
+    bar_spacing: 200 mm
+    bar_strength: 270 MPa
+    concrete: C20
+    masonry: brick
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.662751199
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 528.101647
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 348.101647
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 2.93389804
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4402-block
+  title: Block wall with C25
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 5.3.2 and 5.4.2
+  inputs:
+    force: 240 kN
+    design: seismic
+    masonry_resistance: 120 kN
+    length: 3000 mm
+    total_thickness: 60 mm
+    bar_area: 50.3 mm**2
+    bar_spacing: 200 mm
+    bar_strength: 360 MPa
+    concrete: C25
+    masonry: block
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.554385187
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 432.912
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 312.912
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 3.6076
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4402-no-bars
+  title: Without horizontal bars
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 5.3.2 and 5.4.2
+  inputs:
+    force: 230 kN
+    design: static
+    masonry_resistance: 150 kN
+    length: 4000 mm
+    total_thickness: 60 mm
+    bar_area: 0 mm**2
+    bar_spacing: 200 mm
+    bar_strength: 270 MPa
+    concrete: C20
+    masonry: brick
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.946782586
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 242.928
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 92.928
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 1.61952
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4402-over
+  title: Shear beyond the resistance
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50702-2011, 5.3.2 and 5.4.2
+  inputs:
+    force: 900 kN
+    design: static
+    masonry_resistance: 150 kN
+    length: 4000 mm
+    total_thickness: 60 mm
+    bar_area: 28.3 mm**2
+    bar_spacing: 200 mm
+    bar_strength: 270 MPa
+    concrete: C20
+    masonry: brick
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 2.54987557
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 352.9584
+        unit: kN
+        rel_tol: 1.0e-06
+      added_resistance:
+        value: 202.9584
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 2.353056
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4402-spacing
+  title: No spacing of the bars
+  kind: reject
+  source: ''
+  inputs:
+    force: 250 kN
+    design: static
+    masonry_resistance: 150 kN
+    length: 4000 mm
+    total_thickness: 60 mm
+    bar_area: 28.3 mm**2
+    bar_spacing: 0 mm
+    bar_strength: 270 MPa
+    concrete: C20
+    masonry: brick
+  expect_error: out_of_scope

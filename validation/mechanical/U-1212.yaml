@@ -1,0 +1,111 @@
+calculation: mechanical/U-1212
+cases:
+- id: U-1212-V1
+  title: Syngas at 500 °C and 10 bar
+  kind: cross_check
+  source: Enthalpy and entropy integrated numerically from the heat capacity, starting from the values at 298.15 K; equilibrium
+    by scipy.
+  inputs:
+    temperature: 500 degC
+    pressure: 10 bar
+    carbon_monoxide: 0.2
+    carbon_dioxide: 0.1
+    hydrogen: 0.5
+    steam: 0.15
+    methane: 0.05
+  expect:
+    warnings:
+    - carbon_possible
+    results:
+      constant_boudouard:
+        value: 242.880513
+        unit: '1'
+        rel_tol: 0.0001
+      constant_reduction:
+        value: 47.5125316
+        unit: '1'
+        rel_tol: 0.0001
+      constant_cracking:
+        value: 0.471282368
+        unit: '1'
+        rel_tol: 0.0001
+      activity_boudouard:
+        value: 971.522052
+        unit: '1'
+        rel_tol: 0.0001
+      activity_reduction:
+        value: 316.75021
+        unit: '1'
+        rel_tol: 0.0001
+      activity_cracking:
+        value: 0.00942564736
+        unit: '1'
+        rel_tol: 0.0001
+      highest_activity:
+        value: 971.522052
+        unit: '1'
+        rel_tol: 0.0001
+- id: U-1212-V2
+  title: Reformer outlet at 850 °C and 20 bar
+  kind: cross_check
+  source: Enthalpy and entropy integrated numerically from the heat capacity, starting from the values at 298.15 K; equilibrium
+    by scipy.
+  inputs:
+    temperature: 850 degC
+    pressure: 20 bar
+    carbon_monoxide: 0.1
+    carbon_dioxide: 0.06
+    hydrogen: 0.48
+    steam: 0.33
+    methane: 0.03
+  expect:
+    no_warnings: true
+    results:
+      activity_boudouard:
+        value: 0.20084784
+        unit: '1'
+        rel_tol: 0.0001
+      activity_reduction:
+        value: 0.191839216
+        unit: '1'
+        rel_tol: 0.0001
+      activity_cracking:
+        value: 0.220796223
+        unit: '1'
+        rel_tol: 0.0001
+- id: U-1212-B1
+  title: 'On the limit: CO and CO2 at 1 bar each'
+  kind: boundary
+  source: At the temperature where the constant is 1 the activity is 1; 1 K below it carbon forms.
+  inputs:
+    temperature: 698.989379 degC
+    pressure: 2 bar
+    carbon_monoxide: 0.5
+    carbon_dioxide: 0.5
+  expect:
+    warnings:
+    - carbon_possible
+    results:
+      activity_boudouard:
+        value: 1.02196203
+        unit: '1'
+        rel_tol: 0.0001
+- id: U-1212-R1
+  title: CO alone
+  kind: reject
+  source: No reaction has all its gases.
+  inputs:
+    temperature: 500 degC
+    pressure: 1 bar
+    carbon_monoxide: 0.5
+  expect_error: missing_input
+- id: U-1212-R2
+  title: Too cold
+  kind: reject
+  source: Outside of the data.
+  inputs:
+    temperature: 0 degC
+    pressure: 1 bar
+    methane: 0.5
+    hydrogen: 0.5
+  expect_error: out_of_scope
