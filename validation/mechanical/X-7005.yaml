@@ -1,0 +1,117 @@
+calculation: mechanical/X-7005
+cases:
+- id: X-7005-V1
+  title: Reflux of benzene from the platform
+  kind: cross_check
+  source: Heads added up; the largest reflux with scipy's root finder.
+  inputs:
+    reflux: 10000 kg/h
+    density: 800 kg/m**3
+    pipe_diameter: 80 mm
+    pipe_length: 12 m
+    back_pressure: 5 kPa
+    device_loss: 3 kPa
+    available_height: 3 m
+  expect:
+    no_warnings: true
+    results:
+      velocity:
+        value: 0.690776663
+        unit: m/s
+        rel_tol: 1.0e-06
+      pipe_loss:
+        value: 1.81325511
+        unit: kPa
+        rel_tol: 1.0e-06
+      least_height:
+        value: 1.25084192
+        unit: m
+        rel_tol: 1.0e-06
+      height:
+        value: 1.5635524
+        unit: m
+        rel_tol: 1.0e-06
+      largest_reflux:
+        value: 19624.0256
+        unit: kg/h
+        rel_tol: 1.0e-06
+      reserve:
+        value: 1.96240256
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7005-V2
+  title: Pipe too narrow
+  kind: cross_check
+  source: Heads added up; the largest reflux with scipy's root finder.
+  inputs:
+    reflux: 25000 kg/h
+    density: 700 kg/m**3
+    pipe_diameter: 70 mm
+    pipe_length: 20 m
+    friction_factor: 0.025
+    fittings: 8
+    back_pressure: 4 kPa
+    safety: 1.5
+    available_height: 3 m
+  expect:
+    warnings:
+    - too_low
+    - fast
+    results:
+      velocity:
+        value: 2.57782545
+        unit: m/s
+        rel_tol: 1.0e-06
+      pipe_loss:
+        value: 35.2194754
+        unit: kPa
+        rel_tol: 1.0e-06
+      least_height:
+        value: 5.71324784
+        unit: m
+        rel_tol: 1.0e-06
+      height:
+        value: 8.56987177
+        unit: m
+        rel_tol: 1.0e-06
+      largest_reflux:
+        value: 17160.2516
+        unit: kg/h
+        rel_tol: 1.0e-06
+      reserve:
+        value: 0.686410066
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7005-B1
+  title: No pipe loss to speak of
+  kind: boundary
+  source: 'In a very wide pipe only the condenser counts: 9.80665 kPa ask for 1 m of water.'
+  inputs:
+    reflux: 100 kg/h
+    density: 1000 kg/m**3
+    pipe_diameter: 500 mm
+    pipe_length: 1 m
+    back_pressure: 9.80665 kPa
+    safety: 1
+  expect:
+    results:
+      least_height:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      height:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: X-7005-R1
+  title: Below the loss of the condenser
+  kind: reject
+  source: One metre of this liquid gives 7.8 kPa.
+  inputs:
+    reflux: 10000 kg/h
+    density: 800 kg/m**3
+    pipe_diameter: 80 mm
+    pipe_length: 12 m
+    back_pressure: 10 kPa
+    available_height: 1 m
+  expect_error: out_of_scope

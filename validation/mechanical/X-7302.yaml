@@ -1,0 +1,228 @@
+calculation: mechanical/X-7302
+cases:
+- id: X-7302-V1
+  title: Sound data
+  kind: cross_check
+  source: Same fit with scipy's least_squares after the feed was eliminated with both balances.
+  inputs:
+    feed: 100 kmol/h
+    distillate: 50.5 kmol/h
+    bottoms: 48.7 kmol/h
+    feed_fraction: 0.505
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.052
+    flow_uncertainty: 0.02
+    content_uncertainty: 0.02
+  expect:
+    no_warnings: true
+    results:
+      total_error:
+        value: -0.008
+        unit: '1'
+        rel_tol: 1.0e-06
+      component_error:
+        value: 0.000146534653
+        unit: '1'
+        rel_tol: 1.0e-06
+      fitted_feed:
+        value: 99.4601561
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      fitted_distillate:
+        value: 50.5013201
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      fitted_bottoms:
+        value: 48.9588359
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      fitted_feed_fraction:
+        value: 0.507947709
+        unit: '1'
+        rel_tol: 1.0e-06
+      fitted_distillate_fraction:
+        value: 0.949984729
+        unit: '1'
+        rel_tol: 1.0e-06
+      fitted_bottoms_fraction:
+        value: 0.0519839874
+        unit: '1'
+        rel_tol: 1.0e-06
+      test_value:
+        value: 0.232604522
+        unit: '1'
+        rel_tol: 1.0e-05
+      largest_change:
+        value: 0.297748403
+        unit: '1'
+        rel_tol: 1.0e-05
+      suspect:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7302-V2
+  title: Distillate meter reads 12 % low
+  kind: cross_check
+  source: Same fit with scipy's least_squares after the feed was eliminated with both balances.
+  inputs:
+    feed: 200 kmol/h
+    distillate: 70.4 kmol/h
+    bottoms: 120.5 kmol/h
+    feed_fraction: 0.42
+    distillate_fraction: 0.98
+    bottoms_fraction: 0.045
+    flow_uncertainty: 0.02
+    content_uncertainty: 0.02
+  expect:
+    warnings:
+    - gross_error
+    results:
+      total_error:
+        value: -0.0455
+        unit: '1'
+        rel_tol: 1.0e-06
+      component_error:
+        value: -0.114113095
+        unit: '1'
+        rel_tol: 1.0e-06
+      fitted_feed:
+        value: 192.945338
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      fitted_distillate:
+        value: 73.0447428
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      fitted_bottoms:
+        value: 119.900595
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      fitted_feed_fraction:
+        value: 0.39906945
+        unit: '1'
+        rel_tol: 1.0e-06
+      fitted_distillate_fraction:
+        value: 0.980017968
+        unit: '1'
+        rel_tol: 1.0e-06
+      fitted_bottoms_fraction:
+        value: 0.0451493118
+        unit: '1'
+        rel_tol: 1.0e-06
+      test_value:
+        value: 12.9389144
+        unit: '1'
+        rel_tol: 1.0e-05
+      largest_change:
+        value: 2.4917322
+        unit: '1'
+        rel_tol: 1.0e-05
+      suspect:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7302-V3
+  title: Poor meters, good laboratory
+  kind: cross_check
+  source: Same fit with scipy's least_squares after the feed was eliminated with both balances.
+  inputs:
+    feed: 80 kmol/h
+    distillate: 30 kmol/h
+    bottoms: 46 kmol/h
+    feed_fraction: 0.4
+    distillate_fraction: 0.96
+    bottoms_fraction: 0.03
+    flow_uncertainty: 0.05
+    content_uncertainty: 0.005
+  expect:
+    no_warnings: true
+    results:
+      total_error:
+        value: -0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      component_error:
+        value: -0.056875
+        unit: '1'
+        rel_tol: 1.0e-06
+      fitted_feed:
+        value: 77.1693619
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      fitted_distillate:
+        value: 30.6957172
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      fitted_bottoms:
+        value: 46.4736447
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      fitted_feed_fraction:
+        value: 0.399927088
+        unit: '1'
+        rel_tol: 1.0e-06
+      fitted_distillate_fraction:
+        value: 0.96000029
+        unit: '1'
+        rel_tol: 1.0e-06
+      fitted_bottoms_fraction:
+        value: 0.030000247
+        unit: '1'
+        rel_tol: 1.0e-06
+      test_value:
+        value: 0.759645098
+        unit: '1'
+        rel_tol: 1.0e-05
+      largest_change:
+        value: 0.707659521
+        unit: '1'
+        rel_tol: 1.0e-05
+      suspect:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7302-B1
+  title: Balances already closed
+  kind: boundary
+  source: '100 = 50 + 50 and 50 = 47.5 + 2.5: nothing changes.'
+  inputs:
+    feed: 100 kmol/h
+    distillate: 50 kmol/h
+    bottoms: 50 kmol/h
+    feed_fraction: 0.5
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+  expect:
+    results:
+      total_error:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      component_error:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      fitted_feed:
+        value: 100.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      fitted_distillate_fraction:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      test_value:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: X-7302-R1
+  title: Content of 1
+  kind: reject
+  source: A content of exactly 1 has no uncertainty.
+  inputs:
+    feed: 100 kmol/h
+    distillate: 50 kmol/h
+    bottoms: 50 kmol/h
+    feed_fraction: 0.5
+    distillate_fraction: 1
+    bottoms_fraction: 0.05
+  expect_error: out_of_scope
