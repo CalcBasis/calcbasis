@@ -35,6 +35,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'arc-tool-path' | 'move-speed-profile' | 'nose-in-cut' | 'eccentric-work' | 'ramp-moves' | 'plunge-steps' | 'thread-mill-orbit' | 'peck-cycle' | 'centre-hole' | 'rolled-profile' | 'saw-teeth' | 'long-drill' | 'wheel-life' | 'centreless-wheels' | 'dresser-lead' | 'honing-cross' | 'lap-plate' | 'wire-offset' | 'electrode-wear' | 'common-cut-grid' | 'runout-teeth' | 'stability-pockets' | 'bushing-tilt' | 'allowance-layers' | 'vise-jaws' | 'vacuum-plate' | 'pressed-sleeve' | 'lever-clamp' | 'coolant-jet'
   | 'facing-disc' | 'rake-planes' | 'flank-wear-curve' | 'parting-blade' | 'shaper-stroke' | 'grit-chip-room' | 'grinding-heat' | 'peen-dents' | 'almen-curve' | 'spark-circuit' | 'grain-dent' | 'ultrasonic-slurry' | 'water-intensifier' | 'plasma-bevel' | 'lathe-centres-forces' | 'die-stations-plan' | 'bottoming-die' | 'brake-bending' | 'ironing-pass' | 'stroke-work-area' | 'shear-spin-cone' | 'tube-in-square-die' | 'tube-seal-plunger' | 'stretch-over-block' | 'shell-flat-ends' | 'section-three-rolls' | 'press-force-curve' | 'roll-crown-sag' | 'tube-plug-die' | 'oil-in-pores'
   | 'oblique-edge' | 'broach-tooth' | 'centreless-contacts' | 'three-pads' | 'magnetic-chuck' | 'box-blank' | 'sheet-dome' | 'hill-locus' | 'tube-springback' | 'roll-forming-flower' | 'sheet-leveller' | 'can-extrusion' | 'heckel-line' | 'thin-wall-fill' | 'temper-softening' | 'layer-growth' | 'regular-marks'
+  | 'drill-edges' | 'die-flash-land' | 'pouring-times' | 'soak-cycle' | 'solution-ageing'
   | 'deep-hole-drill' | 'thread-roll-dies' | 'hob-chip-comma' | 'beam-focus' | 'hollow-shank-seat' | 'fine-blanking' | 'sheared-edge' | 'hot-stress-curves' | 'sticking-roll-hill' | 'rod-extrusion-die' | 'probe-carbon-curve'
   | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
@@ -18339,5 +18340,30 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'probe-carbon-curve', title: 'Voltage and carbon',
     labels: { E: 'E', Cp: 'C_p' },
     caption: 'A few millivolts more mean much more carbon.',
+  },
+  'mechanical/Y-2203': {
+    figure: 'drill-edges', title: 'Angles of the drill',
+    labels: { D: 'D', P2: '2P', d: 'δ_o', W: 'r_w', psi: 'ψ', Ft: 'F_t', M: 'M' },
+    caption: 'The chisel edge between the two lips pushes rather than cuts, so a thick web raises the thrust.',
+  },
+  'mechanical/Y-6007': {
+    figure: 'die-flash-land', title: 'Land and gutter',
+    labels: { Df: 'D_f', Hf: 'H_f', h: 'h_f', b: 'b_f', Ag: 'A_g' },
+    caption: 'The narrow land holds the metal back until the die is full; the surplus runs into the gutter.',
+  },
+  'mechanical/Y-7008': {
+    figure: 'pouring-times', title: 'Two of the rules',
+    labels: { t: 't', W: 'W' },
+    caption: 'Drawn for a wall of 20 mm. The rule for grey iron changes at 450 kg and gives a much shorter time above it.',
+  },
+  'mechanical/Y-8009': {
+    figure: 'soak-cycle', title: 'Hardening and temper',
+    labels: { T1: 'T_1', T2: 'T_2', th: 't_h', ts: 't_s', ta: 't_a' },
+    caption: 'Holding is counted only once the part itself has reached the range.',
+  },
+  'mechanical/Y-8011': {
+    figure: 'solution-ageing', title: 'Solution treatment and two ageing steps',
+    labels: { T1: 'T_1', T2: 'T_2', ts: 't_s', td: 't_d', ta: 't_a', tb: 't_c' },
+    caption: 'The way from the furnace to the water must be quick; many tempers age in one step only.',
   },
 };

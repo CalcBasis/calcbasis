@@ -451,3 +451,30 @@ def test_best_extrusion_angle_needs_the_least_force():
     best = run("Y-6203", **rod, half_angle="30 deg")["best_half_angle"]
     low, mid, high = (run("Y-6203", **rod, half_angle=f"{best + d} deg")["punch_force"] for d in (-1, 0, 1))
     assert mid < low and mid < high
+
+
+def test_flash_of_the_case_study_weighs_a_ring():
+    part = dict(
+        part_diameter="183 mm", part_height="48 mm", part_mass="4 kg", shape_complexity=4, billet_diameter="70 mm"
+    )
+    out = run("Y-6007", **part)
+    outer = 183.0 + 2.0 * out["land_width"]
+    ring = 3.141592653589793 / 4.0 * (outer**2 - 183.0**2) * out["land_height"]
+    assert out["flash_mass"] == pytest.approx(7850.0e-9 * ring)
+
+
+@pytest.mark.parametrize("steel", ["4140", "4340", "1045"])
+def test_thicker_steel_never_soaks_less(steel):
+    times = [
+        run("Y-8009", steel=steel, treatment="austenitize", thickness=f"{t} mm")["furnace_time"]
+        for t in range(5, 204, 6)
+    ]
+    assert times == sorted(times)
+
+
+def test_cancelled_military_specifications_are_marked():
+    from calcbasis import api
+
+    for number in ("8009", "8011"):
+        notice = api.describe_calculation(f"mechanical/Y-{number}")["edition_notice"]
+        assert notice["reference_only"] is True
