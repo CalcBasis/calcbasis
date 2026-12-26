@@ -9794,6 +9794,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "混合液体 焓",
     ),
     "mechanical/X-1405": (
+        "percent of a mixture evaporated temperature and heat",
+        "混合液 部分汽化 需要多少热量 温度",
         "specified vapour fraction flash",
         "PQ flash",
         "partial vaporization duty",
@@ -9802,6 +9804,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "部分汽化 热负荷",
     ),
     "mechanical/X-2105": (
+        "what products a column with given stages gives for four components",
         "Lewis Matheson tray",
         "multicomponent column rating",
         "stage by stage multicomponent products",
@@ -9818,6 +9821,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "萃取精馏 是否值得",
     ),
     "mechanical/X-6108": (
+        "how much oxidation air limestone gypsum scrubber",
+        "石灰石石膏法 氧化风量",
         "forced oxidation blower",
         "sulfite oxidation air",
         "oxidation blower pressure",
@@ -9832,6 +9837,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "㶲效率 再沸器",
     ),
     "mechanical/X-7307": (
+        "steam saved with less over-pure distillate",
         "quality giveaway column",
         "over purity energy cost",
         "reflux cut purity",
