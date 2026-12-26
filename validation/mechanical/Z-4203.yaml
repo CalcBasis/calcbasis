@@ -1,0 +1,127 @@
+calculation: mechanical/Z-4203
+cases:
+- id: Z-4203-V1
+  title: Four plies, 630 N/mm, 250 mm steps, bias 20 deg
+  kind: hand_calculation
+  source: Overlap 750 mm, bias 1000·tan 20° = 364 mm; three of four plies carry 472.5 kN.
+  inputs:
+    belt_width: 1000 mm
+    belt_strength: 630 N/mm
+    plies: 4
+    step_length: 250 mm
+    running_tension: 60 kN
+    bias_angle: 20 deg
+    starting_tension: 90 kN
+  expect:
+    no_warnings: true
+    results:
+      belt_allowance:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+      splice_length:
+        value: 1113.97023
+        unit: mm
+        rel_tol: 1.0e-06
+      share_left:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      splice_strength:
+        value: 472.5
+        unit: kN
+        rel_tol: 1.0e-06
+      running_safety:
+        value: 7.875
+        unit: '1'
+        rel_tol: 1.0e-06
+      starting_safety:
+        value: 5.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.06
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_at_break:
+        value: 0.63
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Z-4203-V2
+  title: Tested splice of 85 % on a belt of three plies
+  kind: hand_calculation
+  source: 0.85·500·0.8 = 340 kN.
+  inputs:
+    belt_width: 800 mm
+    belt_strength: 500 N/mm
+    plies: 3
+    step_length: 300 mm
+    running_tension: 40 kN
+    strength_share: 0.85
+  expect:
+    no_warnings: true
+    results:
+      splice_strength:
+        value: 340.0
+        unit: kN
+        rel_tol: 1.0e-06
+      running_safety:
+        value: 8.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      belt_allowance:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-4203-B1
+  title: Two plies at the wanted safety
+  kind: boundary
+  source: 'Half the strength is left: 315 kN over 45 kN is 7.'
+  inputs:
+    belt_width: 1000 mm
+    belt_strength: 630 N/mm
+    plies: 2
+    step_length: 250 mm
+    running_tension: 45 kN
+    needed_safety: 7
+  expect:
+    no_warnings: true
+    results:
+      share_left:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      running_safety:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-4203-B2
+  title: Safety just missed
+  kind: boundary
+  source: The same splice with 46 kN.
+  inputs:
+    belt_width: 1000 mm
+    belt_strength: 630 N/mm
+    plies: 2
+    step_length: 250 mm
+    running_tension: 46 kN
+    needed_safety: 7
+  expect:
+    warnings:
+    - safety_too_low
+    results:
+      running_safety:
+        value: 6.84782609
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-4203-R1
+  title: Belt with one ply
+  kind: reject
+  source: It has no steps.
+  inputs:
+    belt_width: 1000 mm
+    belt_strength: 630 N/mm
+    plies: 1
+    step_length: 250 mm
+    running_tension: 60 kN
+  expect_error: out_of_scope

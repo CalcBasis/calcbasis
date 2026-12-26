@@ -1,0 +1,138 @@
+calculation: mechanical/Z-7001
+cases:
+- id: Z-7001-V1
+  title: 5 mm at 900 rpm under 30 deg
+  kind: cross_check
+  source: The point is followed in time until it meets the trough again.
+  inputs:
+    amplitude: 5 mm
+    frequency: 900 rpm
+    throw_angle: 30 deg
+    wanted_throw: 3
+  expect:
+    no_warnings: true
+    results:
+      machine_number:
+        value: 4.52888803
+        unit: '1'
+        rel_tol: 1.0e-06
+      throw_number:
+        value: 2.26444402
+        unit: '1'
+        rel_tol: 1.0e-06
+      peak_acceleration:
+        value: 44.4132198
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      peak_speed:
+        value: 0.471238898
+        unit: m/s
+        rel_tol: 1.0e-06
+      take_off:
+        value: 26.206619
+        unit: deg
+        rel_tol: 1.0e-06
+      flight_share:
+        value: 0.806958094
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_frequency:
+        value: 1035.91076
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Z-7001-V2
+  title: 1.5 mm at 1500 rpm on a trough that falls 8 deg
+  kind: cross_check
+  source: The same with the slope.
+  inputs:
+    amplitude: 1.5 mm
+    frequency: 1500 rpm
+    throw_angle: 35 deg
+    incline: 8 deg
+  expect:
+    no_warnings: true
+    results:
+      throw_number:
+        value: 2.18599349
+        unit: '1'
+        rel_tol: 1.0e-06
+      take_off:
+        value: 27.223192
+        unit: deg
+        rel_tol: 1.0e-06
+      flight_share:
+        value: 0.788701131
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-7001-B1
+  title: Flight of one whole cycle
+  kind: boundary
+  source: At a throw number of √(1 + π²) = 3.297 the material lands as it takes off again.
+  inputs:
+    amplitude: 4 mm
+    frequency: 1214.14388403624 rpm
+    throw_angle: 30 deg
+  expect:
+    no_warnings: true
+    results:
+      throw_number:
+        value: 3.29690831
+        unit: '1'
+        rel_tol: 1.0e-06
+      flight_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: Z-7001-B2
+  title: No throw
+  kind: boundary
+  source: 'Peak acceleration below gravity: 0.5 of it normal to the trough.'
+  inputs:
+    amplitude: 10 mm
+    frequency: 299.041677197263 rpm
+    throw_angle: 30 deg
+  expect:
+    warnings:
+    - no_throw
+    results:
+      machine_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      throw_number:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      take_off:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-06
+      flight_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Z-7001-B3
+  title: Too strong
+  kind: boundary
+  source: A throw number of 4.5 skips cycles.
+  inputs:
+    amplitude: 5 mm
+    frequency: 1265 rpm
+    throw_angle: 30 deg
+  expect:
+    warnings:
+    - skips_cycles
+    results:
+      throw_number:
+        value: 4.47360484
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-7001-R1
+  title: No frequency
+  kind: reject
+  source: A trough at rest.
+  inputs:
+    amplitude: 5 mm
+    frequency: 0 rpm
+    throw_angle: 30 deg
+  expect_error: out_of_scope

@@ -1,0 +1,105 @@
+calculation: mechanical/Z-5303
+cases:
+- id: Z-5303-V1
+  title: 50 x 1.5 mm roller with 500 N on 400 mm
+  kind: cross_check
+  source: Moment lines of tube and axle integrated numerically with unit loads.
+  inputs:
+    roller_force: 500 N
+    tube_diameter: 50 mm
+    tube_wall: 1.5 mm
+    bearing_span: 600 mm
+    load_width: 400 mm
+    axle_diameter: 12 mm
+    frame_gap: 15 mm
+  expect:
+    no_warnings: true
+    results:
+      tube_stress:
+        value: 18.5831116
+        unit: MPa
+        rel_tol: 1.0e-06
+      tube_deflection:
+        value: 0.132306943
+        unit: mm
+        rel_tol: 1.0e-06
+      tube_slope:
+        value: 0.0396260176
+        unit: deg
+        rel_tol: 1.0e-06
+      axle_stress:
+        value: 22.1048532
+        unit: MPa
+        rel_tol: 1.0e-06
+      axle_deflection:
+        value: 0.0818201484
+        unit: mm
+        rel_tol: 1.0e-06
+      axle_slope:
+        value: 0.307406504
+        unit: deg
+        rel_tol: 1.0e-06
+      bearing_tilt:
+        value: 0.267780486
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Z-5303-V2
+  title: 89 x 3 mm roller, load over the whole span
+  kind: hand_calculation
+  source: F·L/8 over the section modulus and five times F·L³ over 384·E·I.
+  inputs:
+    roller_force: 2 kN
+    tube_diameter: 89 mm
+    tube_wall: 3 mm
+    bearing_span: 1000 mm
+  expect:
+    no_warnings: true
+    results:
+      tube_stress:
+        value: 14.8284366
+        unit: MPa
+        rel_tol: 1.0e-06
+      tube_deflection:
+        value: 0.168498834
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5303-B1
+  title: Load on a line in the middle
+  kind: boundary
+  source: With almost no width the deflection is F·L³/(48·E·I).
+  inputs:
+    roller_force: 1 kN
+    tube_diameter: 60 mm
+    tube_wall: 2 mm
+    bearing_span: 800 mm
+    load_width: 1e-6 mm
+  expect:
+    no_warnings: true
+    results:
+      tube_deflection:
+        value: 0.337498266
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5303-R1
+  title: Axle thicker than the tube
+  kind: reject
+  source: It does not fit.
+  inputs:
+    roller_force: 1 kN
+    tube_diameter: 50 mm
+    tube_wall: 2 mm
+    bearing_span: 800 mm
+    axle_diameter: 50 mm
+    frame_gap: 10 mm
+  expect_error: invalid_value
+- id: Z-5303-R2
+  title: Axle without the gap
+  kind: reject
+  source: Both are needed.
+  inputs:
+    roller_force: 1 kN
+    tube_diameter: 50 mm
+    tube_wall: 2 mm
+    bearing_span: 800 mm
+    axle_diameter: 12 mm
+  expect_error: missing_input

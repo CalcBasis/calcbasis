@@ -1,0 +1,122 @@
+calculation: mechanical/Z-7007
+cases:
+- id: Z-7007-V1
+  title: 500 kg trough with 2 kg·m at 960 rpm
+  kind: cross_check
+  source: Solved with complex numbers for mass, spring and damper.
+  inputs:
+    mass: 500 kg
+    unbalance: 2 kg*m
+    frequency: 960 rpm
+    stiffness: 200 N/mm
+    damping: 0.05
+  expect:
+    no_warnings: true
+    results:
+      exciting_force:
+        value: 20.2129498
+        unit: kN
+        rel_tol: 1.0e-06
+      amplitude:
+        value: 4.16394519
+        unit: mm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 190.985932
+        unit: rpm
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 5.02654825
+        unit: '1'
+        rel_tol: 1.0e-06
+      foundation_force:
+        value: 0.932077296
+        unit: kN
+        rel_tol: 1.0e-06
+      transmitted_share:
+        value: 0.0461128783
+        unit: '1'
+        rel_tol: 1.0e-06
+      machine_number:
+        value: 4.29125211
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_deflection:
+        value: 24.516625
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-7007-V2
+  title: Unbalance for 4 mm
+  kind: cross_check
+  source: The amplitude grows in proportion to the unbalance.
+  inputs:
+    mass: 500 kg
+    wanted_amplitude: 4 mm
+    frequency: 1450 rpm
+    stiffness: 300 N/mm
+  expect:
+    no_warnings: true
+    results:
+      used_unbalance:
+        value: 1.94795392
+        unit: kg*m
+        rel_tol: 1.0e-06
+      amplitude:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+      exciting_force:
+        value: 44.912985
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-7007-B1
+  title: Speed √2 times the natural frequency
+  kind: boundary
+  source: Without damping the foundation gets just the exciting force.
+  inputs:
+    mass: 100 kg
+    unbalance: 1 kg*m
+    frequency: 427.057526050733 rpm
+    stiffness: 100 N/mm
+  expect:
+    no_warnings: true
+    results:
+      transmitted_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplitude:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-7007-B2
+  title: Stiff springs
+  kind: boundary
+  source: Below resonance the foundation gets more than the exciting force.
+  inputs:
+    mass: 100 kg
+    unbalance: 1 kg*m
+    frequency: 213.528763025153 rpm
+    stiffness: 100 N/mm
+  expect:
+    warnings:
+    - not_isolated
+    results:
+      transmitted_share:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplitude:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-7007-R1
+  title: Resonance without damping
+  kind: reject
+  source: No finite stroke.
+  inputs:
+    mass: 100 kg
+    unbalance: 1 kg*m
+    frequency: 301.975272626922 rpm
+    stiffness: 100 N/mm
+  expect_error: out_of_scope

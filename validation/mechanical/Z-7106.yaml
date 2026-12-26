@@ -1,0 +1,102 @@
+calculation: mechanical/Z-7106
+cases:
+- id: Z-7106-V1
+  title: 300 t/h at 0.2 m/s
+  kind: hand_calculation
+  source: '1152 kg/m² x 0.2 m/s: 83.333 kg/s need 0.3617 m.'
+  inputs:
+    width: 900 mm
+    bulk_density: 1600 kg/m**3
+    fill_factor: 0.8
+    flow: 300 t/h
+    speed: 0.2 m/s
+    outlet_length: 3 m
+    rear_height: 100 mm
+    lump_size: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      layer_height:
+        value: 361.689815
+        unit: mm
+        rel_tol: 1.0e-06
+      line_load:
+        value: 416.666667
+        unit: kg/m
+        rel_tol: 1.0e-06
+      gate_slope:
+        value: 4.98528841
+        unit: deg
+        rel_tol: 1.0e-06
+      draw_speed:
+        value: 13.9567901
+        unit: mm/s
+        rel_tol: 1.0e-06
+      lump_ratio:
+        value: 3.61689815
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-7106-V2
+  title: Even draw carries the flow
+  kind: cross_check
+  source: The draw speed times outlet area and density gives the flow of the gate, less what enters at the rear.
+  inputs:
+    width: 900 mm
+    bulk_density: 1600 kg/m**3
+    fill_factor: 0.8
+    gate_height: 400 mm
+    speed: 0.15 m/s
+    outlet_length: 4 m
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 248.832
+        unit: t/h
+        rel_tol: 1.0e-06
+      draw_speed:
+        value: 12.0
+        unit: mm/s
+        rel_tol: 1.0e-06
+- id: Z-7106-B1
+  title: Lump as high as the gate
+  kind: boundary
+  source: It cannot pass.
+  inputs:
+    width: 900 mm
+    bulk_density: 1600 kg/m**3
+    fill_factor: 0.8
+    gate_height: 300 mm
+    speed: 0.2 m/s
+    lump_size: 300 mm
+  expect:
+    warnings:
+    - lumps_jam
+    results:
+      lump_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-7106-R1
+  title: Opening that falls towards the gate
+  kind: reject
+  source: Only the rear would be drawn.
+  inputs:
+    width: 900 mm
+    bulk_density: 1600 kg/m**3
+    fill_factor: 0.8
+    gate_height: 300 mm
+    speed: 0.2 m/s
+    outlet_length: 3 m
+    rear_height: 300 mm
+  expect_error: invalid_value
+- id: Z-7106-R2
+  title: Only the speed
+  kind: reject
+  source: Two of three are needed.
+  inputs:
+    width: 900 mm
+    bulk_density: 1600 kg/m**3
+    fill_factor: 0.8
+    speed: 0.2 m/s
+  expect_error: missing_input

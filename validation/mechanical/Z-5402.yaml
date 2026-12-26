@@ -1,0 +1,84 @@
+calculation: mechanical/Z-5402
+cases:
+- id: Z-5402-V1
+  title: Touching cartons of 400 mm, 0.5 to 0.9 m/s
+  kind: cross_check
+  source: Both centres are followed in time across the joint.
+  inputs:
+    load_length: 400 mm
+    first_speed: 0.5 m/s
+    second_speed: 0.9 m/s
+    friction: 0.4
+  expect:
+    no_warnings: true
+    results:
+      gap:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      slip_time:
+        value: 0.101971621
+        unit: s
+        rel_tol: 1.0e-06
+      slip_distance:
+        value: 20.3943243
+        unit: mm
+        rel_tol: 1.0e-06
+      flow:
+        value: 4500.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+- id: Z-5402-V2
+  title: Speed for a gap of 300 mm
+  kind: hand_calculation
+  source: 'Pitch 500 mm grows to 750 mm: 1.5 times the speed.'
+  inputs:
+    load_length: 400 mm
+    next_length: 500 mm
+    first_gap: 50 mm
+    first_speed: 0.6 m/s
+    wanted_gap: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      speed:
+        value: 0.9
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-5402-B1
+  title: Same speed
+  kind: boundary
+  source: The gap stays.
+  inputs:
+    load_length: 400 mm
+    first_gap: 120 mm
+    first_speed: 0.5 m/s
+    second_speed: 0.5 m/s
+  expect:
+    no_warnings: true
+    results:
+      gap:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-5402-R1
+  title: Slower belt behind touching loads
+  kind: reject
+  source: They would push each other.
+  inputs:
+    load_length: 400 mm
+    first_speed: 0.5 m/s
+    second_speed: 0.4 m/s
+  expect_error: out_of_scope

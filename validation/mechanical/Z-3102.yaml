@@ -1,0 +1,167 @@
+calculation: mechanical/Z-3102
+cases:
+- id: Z-3102-V1
+  title: 600 m belt with 110 kW
+  kind: cross_check
+  source: The motion is integrated numerically until the belt has its speed.
+  inputs:
+    moving_mass: 123115.678256 kg
+    belt_side_mass: 99900 kg
+    speed: 2.5 m/s
+    drive_force: 30 kN
+    motor_power: 110 kW
+    torque_ratio: 1.4
+    drive_efficiency: 0.9
+    breakaway_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      starting_time:
+        value: 12.0986319
+        unit: s
+        rel_tol: 1.0e-06
+      starting_distance:
+        value: 15.1232899
+        unit: m
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 0.206634934
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      available_force:
+        value: 55.44
+        unit: kN
+        rel_tol: 1.0e-06
+      accelerating_force:
+        value: 25.44
+        unit: kN
+        rel_tol: 1.0e-06
+      belt_force:
+        value: 50.6428299
+        unit: kN
+        rel_tol: 1.0e-06
+      starting_factor:
+        value: 1.68809433
+        unit: '1'
+        rel_tol: 1.0e-06
+      breakaway_reserve:
+        value: 1.232
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3102-V2
+  title: Round numbers
+  kind: hand_calculation
+  source: '50 kN at the belt less 30 kN leave 20 kN for 40 t: 0.5 m/s², 4 s to 2 m/s and 4 m of travel.'
+  inputs:
+    moving_mass: 40000 kg
+    belt_side_mass: 30000 kg
+    speed: 2 m/s
+    drive_force: 30 kN
+    motor_power: 100 kW
+    torque_ratio: 1
+    drive_efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      starting_time:
+        value: 4.0
+        unit: s
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 0.5
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      starting_distance:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      belt_force:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-06
+      starting_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3102-V3
+  title: Downhill belt that helps the start
+  kind: hand_calculation
+  source: A force of -10 kN adds to the 50 kN of the drive.
+  inputs:
+    moving_mass: 40000 kg
+    belt_side_mass: 30000 kg
+    speed: 2 m/s
+    drive_force: -10 kN
+    motor_power: 100 kW
+    torque_ratio: 1
+    drive_efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      accelerating_force:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 1.5
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      starting_time:
+        value: 1.33333333
+        unit: s
+        rel_tol: 1.0e-06
+      belt_force:
+        value: 35.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-3102-B1
+  title: Start longer than the motor can take
+  kind: boundary
+  source: The time of 4 s is above the limit of 3 s.
+  inputs:
+    moving_mass: 40000 kg
+    belt_side_mass: 40000 kg
+    speed: 2 m/s
+    drive_force: 30 kN
+    motor_power: 100 kW
+    torque_ratio: 1
+    drive_efficiency: 1
+    longest_time: 3 s
+  expect:
+    warnings:
+    - slow_start
+    results:
+      starting_time:
+        value: 4.0
+        unit: s
+        rel_tol: 1.0e-06
+      belt_force:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-3102-R1
+  title: Motor too weak
+  kind: reject
+  source: 50 kN cannot move 60 kN.
+  inputs:
+    moving_mass: 40000 kg
+    belt_side_mass: 30000 kg
+    speed: 2 m/s
+    drive_force: 60 kN
+    motor_power: 100 kW
+    torque_ratio: 1
+    drive_efficiency: 1
+  expect_error: out_of_scope
+- id: Z-3102-R2
+  title: Belt side heavier than the whole
+  kind: reject
+  source: A part cannot be larger than the sum.
+  inputs:
+    moving_mass: 30000 kg
+    belt_side_mass: 40000 kg
+    speed: 2 m/s
+    drive_force: 30 kN
+    motor_power: 100 kW
+    torque_ratio: 1
+    drive_efficiency: 1
+  expect_error: invalid_value

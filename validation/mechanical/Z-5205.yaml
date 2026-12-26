@@ -1,0 +1,184 @@
+calculation: mechanical/Z-5205
+cases:
+- id: Z-5205-V1
+  title: One curve of 90 deg
+  kind: cross_check
+  source: The pull along the curve is integrated step by step.
+  inputs:
+    sections:
+    - length: 3 m
+      angle: 0 deg
+      radius: 0 mm
+    - length: 0 m
+      angle: 90 deg
+      radius: 500 mm
+    - length: 5 m
+      angle: 0 deg
+      radius: 0 mm
+    belt_width: 83 mm
+    belt_line_mass: 1 kg/m
+    product_load: 10 kg/m
+    friction: 0.2
+    speed: 30 m/min
+    radius_factor: 1.8
+  expect:
+    no_warnings: true
+    results:
+      tail_pull:
+        value: 21.1202061
+        unit: N
+        rel_tol: 1.0e-06
+      drive_pull:
+        value: 245.311378
+        unit: N
+        rel_tol: 1.0e-06
+      effective_pull:
+        value: 245.311378
+        unit: N
+        rel_tol: 1.0e-06
+      greatest_curve_pull:
+        value: 137.438228
+        unit: N
+        rel_tol: 1.0e-06
+      edge_force:
+        value: 274.876456
+        unit: N/m
+        rel_tol: 1.0e-06
+      total_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-06
+      smallest_inner_radius:
+        value: 458.5
+        unit: mm
+        rel_tol: 1.0e-06
+      least_inner_radius:
+        value: 149.4
+        unit: mm
+        rel_tol: 1.0e-06
+      power:
+        value: 0.122655689
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Z-5205-V2
+  title: Two curves on turning discs
+  kind: cross_check
+  source: Edge friction 0.1; the same step by step integration.
+  inputs:
+    sections:
+    - length: 2 m
+      angle: 0 deg
+      radius: 0 mm
+    - length: 0 m
+      angle: 90 deg
+      radius: 600 mm
+    - length: 4 m
+      angle: 0 deg
+      radius: 0 mm
+    - length: 0 m
+      angle: 45 deg
+      radius: 1000 mm
+    - length: 1 m
+      angle: 0 deg
+      radius: 0 mm
+    belt_width: 190 mm
+    belt_line_mass: 3 kg/m
+    product_load: 15 kg/m
+    friction: 0.25
+    curve_friction: 0.1
+    slack_pull: 50 N
+  expect:
+    no_warnings: true
+    results:
+      tail_pull:
+        value: 136.26536
+        unit: N
+        rel_tol: 1.0e-06
+      drive_pull:
+        value: 604.025056
+        unit: N
+        rel_tol: 1.0e-06
+      effective_pull:
+        value: 554.025056
+        unit: N
+        rel_tol: 1.0e-06
+      greatest_curve_pull:
+        value: 559.895131
+        unit: N
+        rel_tol: 1.0e-06
+      edge_force:
+        value: 559.895131
+        unit: N/m
+        rel_tol: 1.0e-06
+      total_angle:
+        value: 135.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Z-5205-B1
+  title: Straight conveyor
+  kind: boundary
+  source: 'Without curves only weight and friction count: 0.2·g·(1 + 11)·10.'
+  inputs:
+    sections:
+    - length: 10 m
+      angle: 0 deg
+      radius: 0 mm
+    belt_width: 83 mm
+    belt_line_mass: 1 kg/m
+    product_load: 10 kg/m
+    friction: 0.2
+  expect:
+    no_warnings: true
+    results:
+      drive_pull:
+        value: 235.3596
+        unit: N
+        rel_tol: 1.0e-06
+      tail_pull:
+        value: 19.6133
+        unit: N
+        rel_tol: 1.0e-06
+      total_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-06
+- id: Z-5205-B2
+  title: Curve below the least radius
+  kind: boundary
+  source: Inner radius 400 mm; the belt needs 2 times 300 mm.
+  inputs:
+    sections:
+    - length: 0 m
+      angle: 90 deg
+      radius: 550 mm
+    belt_width: 300 mm
+    belt_line_mass: 5 kg/m
+    product_load: 0 kg/m
+    friction: 0.2
+    radius_factor: 2
+  expect:
+    warnings:
+    - curve_too_tight
+    results:
+      smallest_inner_radius:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_inner_radius:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5205-R1
+  title: Row with length and angle
+  kind: reject
+  source: A row must be straight or curved.
+  inputs:
+    sections:
+    - length: 2 m
+      angle: 90 deg
+      radius: 500 mm
+    belt_width: 83 mm
+    belt_line_mass: 1 kg/m
+    product_load: 10 kg/m
+    friction: 0.2
+  expect_error: invalid_value
