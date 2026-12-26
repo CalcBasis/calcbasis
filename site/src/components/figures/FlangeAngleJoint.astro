@@ -1,0 +1,36 @@
+---
+/** Beam joined to a column by an angle on each flange. Slots: M, d, b, t, w. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 446 300" role="img" aria-label="Left, a beam with an angle bolted to its top and bottom flange and to the column. Right, the angle from the front.">
+  <Defs />
+  <rect x="20" y="14" width="56" height="242" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M28 14 V256 M68 14 V256" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="86" y="84" width="214" height="100" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M86 92 H300 M86 176 H300" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M82 34 V79 H160" fill="none" stroke="#2f6f8f" stroke-width="9" />
+  <path d="M82 234 V189 H160" fill="none" stroke="#2f6f8f" stroke-width="9" />
+  <line x1="60" y1="48" x2="100" y2="48" stroke="#14232b" stroke-width="3.5" />
+  <line x1="60" y1="220" x2="100" y2="220" stroke="#14232b" stroke-width="3.5" />
+  <line x1="118" y1="62" x2="118" y2="102" stroke="#14232b" stroke-width="4" />
+  <line x1="144" y1="62" x2="144" y2="102" stroke="#14232b" stroke-width="4" />
+  <line x1="118" y1="166" x2="118" y2="206" stroke="#14232b" stroke-width="4" />
+  <line x1="144" y1="166" x2="144" y2="206" stroke="#14232b" stroke-width="4" />
+  <path d="M316 102.8 A36 36 0 0 1 316 165.2" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="250" y1="85" x2="250" y2="183" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M104 48 H204 M164 84 H204" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="196" y1="49" x2="196" y2="83" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="110" y1="24" x2="87" y2="38" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <rect x="340" y="194" width="84" height="46" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <line x1="340" y1="236" x2="424" y2="236" stroke="#2f6f8f" stroke-width="8" />
+  <circle cx="360" cy="208" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="404" cy="208" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M340 244 V270 M424 244 V270" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="341" y1="262" x2="423" y2="262" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.d} x={256} y={138} /><Sym s={l.b} x={202} y={70} /><Sym s={l.t} x={114} y={24} /><Sym s={l.w} x={382} y={257} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.M} x={334} y={102} /></g>
+  <g class="note"><text x="360" y="290" text-anchor="middle">angle from the front</text></g>
+</svg>

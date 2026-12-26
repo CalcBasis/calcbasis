@@ -1,0 +1,25 @@
+---
+/** Plate with a row of bolt holes under a changing pull. Slots: s, A, An. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 210" role="img" aria-label="A plate with bolt holes that is pulled again and again. A small crack starts at the edge of a hole.">
+  <Defs />
+  <rect x="70" y="50" width="260" height="90" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="160" cy="74" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="160" cy="116" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="220" cy="74" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="220" cy="116" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <line x1="68" y1="64" x2="34" y2="64" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="68" y1="95" x2="34" y2="95" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="68" y1="126" x2="34" y2="126" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="332" y1="64" x2="366" y2="64" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="332" y1="95" x2="366" y2="95" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="332" y1="126" x2="366" y2="126" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <path d="M160 50 V64 M160 84 V106 M160 126 V140" fill="none" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="5 3" />
+  <path d="M290 30 V160" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  <g class="sym halo"><Sym s={l.A} x={290} y={24} anchor="middle" /><Sym s={l.An} x={160} y={38} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.s} x={372} y={100} /></g>
+</svg>

@@ -1,0 +1,31 @@
+---
+/** Fillet welds between the flange and the web of a girder. Slots: a, T, t, V, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 446 240" role="img" aria-label="Left, the top of a girder section with two fillet welds. Right, the girder from the side with the shear flow along the weld.">
+  <Defs />
+  <rect x="40" y="60" width="150" height="24" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="107" y="84" width="16" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M107 84 V104 L87 84 Z M123 84 V104 L143 84 Z" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <path d="M87 88 V130 M107 108 V130" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="70" y1="124" x2="86" y2="124" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="60" y1="38" x2="60" y2="59" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="60" y1="106" x2="60" y2="85" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="88" y1="190" x2="106" y2="190" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="142" y1="190" x2="124" y2="190" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <rect x="240" y="60" width="180" height="150" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <line x1="240" y1="84" x2="420" y2="84" stroke="#14232b" stroke-width="2" />
+  <line x1="240" y1="87" x2="420" y2="87" stroke="#b93a0a" stroke-width="4" />
+  <line x1="254" y1="76" x2="288" y2="76" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="308" y1="76" x2="342" y2="76" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="362" y1="76" x2="396" y2="76" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="288" y1="100" x2="254" y2="100" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="342" y1="100" x2="308" y2="100" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="396" y1="100" x2="362" y2="100" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="430" y1="112" x2="430" y2="170" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.a} x={66} y={129} anchor="end" /><Sym s={l.T} x={66} y={46} /><Sym s={l.t} x={146} y={195} /></g>
+  <g class="sym load halo"><Sym s={l.s} x={330} y={126} anchor="middle" /><Sym s={l.V} x={414} y={150} anchor="end" /></g>
+</svg>

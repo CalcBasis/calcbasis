@@ -1,0 +1,39 @@
+---
+/** Two round tubes joined by bolted end plates. Slots: P, D, b, a, t, Db, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Left, two tubes with round end plates pulled apart. Right, the plate from above with its ring of bolts.">
+  <Defs />
+  <rect x="90" y="34" width="60" height="90" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="90" y="150" width="60" height="84" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="50" y="124" width="140" height="13" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="50" y="137" width="140" height="13" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <line x1="68" y1="112" x2="68" y2="162" stroke="#14232b" stroke-width="5" />
+  <line x1="172" y1="112" x2="172" y2="162" stroke="#14232b" stroke-width="5" />
+  <line x1="120" y1="32" x2="120" y2="6" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="120" y1="236" x2="120" y2="262" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.D && <><line x1="91" y1="70" x2="149" y2="70" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M150 108 V80 M172 108 V80 M190 120 V80" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="151" y1="88" x2="171" y2="88" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="173" y1="88" x2="189" y2="88" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="212" y1="106" x2="191" y2="128" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <circle cx="340" cy="130" r="76" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <circle cx="340" cy="130" r="34" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <circle cx="340" cy="130" r="29" fill="#ffffff" stroke="#14232b" stroke-width="1.2" />
+  <circle cx="397" cy="130" r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="380.3" cy="170.3" r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="340" cy="187" r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="299.7" cy="170.3" r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="283" cy="130" r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="299.7" cy="89.7" r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="340" cy="73" r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="380.3" cy="89.7" r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="340" cy="130" r="57" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  <path d="M283 140 V234 M397 140 V234" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="284" y1="226" x2="396" y2="226" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.D} x={120} y={64} anchor="middle" /><Sym s={l.b} x={161} y={82} anchor="middle" /><Sym s={l.a} x={184} y={82} anchor="middle" /><Sym s={l.t} x={216} y={106} /><Sym s={l.Db} x={340} y={246} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={128} y={22} /></g>
+</svg>

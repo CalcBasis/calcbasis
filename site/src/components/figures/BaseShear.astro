@@ -1,0 +1,24 @@
+---
+/** Column base under a side force. Slots: N, V, Fr, M, n. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A column on a base plate with anchor bolts in concrete. A side force is resisted by friction and by the bolts.">
+  <Defs />
+  <rect x="60" y="164" width="300" height="66" fill="#ece8df" stroke="#14232b" stroke-width="1.5" />
+  <rect x="110" y="150" width="200" height="12" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="180" y="40" width="60" height="110" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M188 40 V150 M232 40 V150" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="110" y1="163" x2="310" y2="163" stroke="#d9d5cb" stroke-width="3" />
+  <line x1="134" y1="136" x2="134" y2="214" stroke="#14232b" stroke-width="4" />
+  <line x1="286" y1="136" x2="286" y2="214" stroke="#14232b" stroke-width="4" />
+  <rect x="126" y="142" width="16" height="8" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="278" y="142" width="16" height="8" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.N && <><line x1="210" y1="4" x2="210" y2="38" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <line x1="120" y1="100" x2="176" y2="100" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.M && <><path d="M244.7 42.6 A54 54 0 0 1 251.4 118.7" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Fr && <><line x1="384" y1="163" x2="316" y2="163" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym load halo"><Sym s={l.N} x={218} y={22} /><Sym s={l.V} x={114} y={104} anchor="end" /><Sym s={l.M} x={272} y={76} /><Sym s={l.Fr} x={380} y={152} /></g>
+</svg>

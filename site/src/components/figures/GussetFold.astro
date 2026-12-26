@@ -1,0 +1,24 @@
+---
+/** Rectangular gusset in a frame corner with the end of a brace. Slots: a, b, al, w, l, e, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 290" role="img" aria-label="A gusset plate in the corner of a beam and a column. A brace ends on it, and a dashed curve shows where the plate can fold.">
+  <Defs />
+  <rect x="24" y="30" width="36" height="210" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="24" y="240" width="330" height="34" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="60" y="70" width="230" height="170" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <path d="M60 70 A230 170 0 0 0 290 240" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <path d="M178 146 L300 24" fill="none" stroke="#14232b" stroke-width="38" />
+  <path d="M179.4 144.6 L298.6 25.4" fill="none" stroke="#dfe5e7" stroke-width="34" />
+  <path d="M100 224 L316 8" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="10 4 2 4" />
+  {l.a && <><line x1="62" y1="232" x2="288" y2="232" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M294 70 H330 M294 240 H330" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="322" y1="72" x2="322" y2="238" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.e && <><line x1="141" y1="183" x2="177" y2="147" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.al && <><path d="M135.4 188.6 A50 50 0 0 1 150 224" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><path d="M100 224 H170" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" /></>}
+  {l.w && <><line x1="256" y1="42" x2="282" y2="68" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><line x1="141" y1="183" x2="177" y2="147" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={216} y={226} anchor="middle" /><Sym s={l.b} x={328} y={164} /><Sym s={l.e} x={166} y={182} /><Sym s={l.al} x={156} y={204} /><Sym s={l.w} x={262} y={72} anchor="middle" /><Sym s={l.L} x={168} y={184} /></g>
+</svg>
