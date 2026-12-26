@@ -1032,6 +1032,11 @@
       "name_zh": "木结构（美国标准 NDS）",
       "description": "Adjusted design values, beams with their stability, shear and notches, columns, combined loads and bearing to NDS 2024."
     },
+    "timber-joints-nds": {
+      "name": "Timber joints to the American standard NDS",
+      "name_zh": "木结构连接（美国标准 NDS）",
+      "description": "Bolts, lag screws, wood screws and nails in shear and withdrawal, group action and geometry factors, and wood failure around the fasteners to NDS 2024."
+    },
     "humid-air": {
       "name": "Humid air",
       "name_zh": "湿空气",
@@ -1179,7 +1184,7 @@
     }
   },
   "counts": {
-    "available": 4515,
+    "available": 4520,
     "hosted": 675,
     "planned": 0
   },
@@ -132790,7 +132795,7 @@
           "description": "Factor for the water table.",
           "unit": "1",
           "symbol": "W'",
-          "symbol_latex": "\\mathrm{W'}"
+          "symbol_latex": "W'"
         }
       ],
       "intermediates": [],
@@ -727454,7 +727459,7 @@
       "group": "timber-nds",
       "slug": "j-5203-nds-adjusted-design-value",
       "guidance": "Pick the property, then give only the factors that belong to it; others are refused. For ASD use the shortest load of the combination, and check the permanent load alone as well. For F_b* and F_c* of the stability checks leave the stability, volume and flat use factors at 1.",
-      "updated": "2026-12-26T03:40:35+00:00",
+      "updated": "2026-12-26T03:42:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -735969,7 +735974,7 @@
       "group": "timber-nds",
       "slug": "j-6701-nds-beam-bending-stability",
       "guidance": "Joists under a nailed floor are held all along: leave the unsupported length out. For uplift the lower edge is in compression, and it is often not held. In glulam the lesser of C_L and C_V counts, never both.",
-      "updated": "2026-12-26T03:40:35+00:00",
+      "updated": "2026-12-26T03:42:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -736305,7 +736310,7 @@
       "group": "timber-nds",
       "slug": "j-6702-nds-beam-shear-notch",
       "guidance": "A notch in the lower face at the support costs the cube of the depth that is left: at one quarter cut away 42 % of the shear remains. The code allows no reduction of the load near the support for a notched beam. Beams hung low from bolts split the same way.",
-      "updated": "2026-12-26T03:40:35+00:00",
+      "updated": "2026-12-26T03:42:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -736656,7 +736661,7 @@
       "group": "timber-nds",
       "slug": "j-6703-nds-wood-column-stability",
       "guidance": "Studs in a sheathed wall buckle only across the wall: give 0 for the weak direction. Above a slenderness of about 25 a better grade helps little, but bracing at mid-height helps a lot. The recommended end factors are a little above the theoretical ones.",
-      "updated": "2026-12-26T03:40:35+00:00",
+      "updated": "2026-12-26T03:42:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -737085,7 +737090,7 @@
       "group": "timber-nds",
       "slug": "j-6704-nds-combined-bending-axial",
       "guidance": "The axial part is squared, so a little compression costs little. The growth of the moment is already in the formula: give first-order moments. For studs under wind sheathing holds the weak way, so leave length_weak and the beam length out.",
-      "updated": "2026-12-26T03:40:35+00:00",
+      "updated": "2026-12-26T03:42:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -737370,7 +737375,7 @@
       "group": "timber-nds",
       "slug": "j-6705-nds-wood-bearing-angle",
       "guidance": "The effective span of a beam ends at half the needed bearing length. Posts on a sill plate often crush the plate long before the post is full: compare both. The bearing area factor helps washers and narrow walls, but not beam ends.",
-      "updated": "2026-12-26T03:40:35+00:00",
+      "updated": "2026-12-26T03:42:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -744761,6 +744766,1748 @@
         }
       ],
       "featured_case": "J-7213-V1"
+    },
+    {
+      "id": "mechanical/J-7501",
+      "name": "Bolt, screw or nail in shear in wood (NDS yield limit)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Reference lateral design value of one bolt, lag screw, wood screw or nail in single or double shear from the yield limit equations, with the bearing strength of wood at any angle to the grain.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shear",
+          "description": "single: two members. double: three members, the main one in the middle.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "single",
+            "double"
+          ],
+          "default": {
+            "value": "single",
+            "reason": "two members"
+          }
+        },
+        {
+          "name": "diameter",
+          "description": "Nominal diameter: the unthreaded shank.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 25.4000001,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "root_diameter",
+          "description": "Diameter at the root of the thread. Give it for lag and wood screws, and for a bolt with threads over more than a quarter of its bearing length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{r}"
+        },
+        {
+          "name": "main_length",
+          "description": "Bearing length in the main member. Screw or nail: penetration less half the tapered tip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_m"
+        },
+        {
+          "name": "side_length",
+          "description": "Bearing length in the side member, in double shear in the thinner one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{s}"
+        },
+        {
+          "name": "main_gravity",
+          "description": "Specific gravity of the main member. Needed without main_bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.31,
+            "hard_min_exclusive": false,
+            "hard_max": 0.73,
+            "unit": "1"
+          },
+          "symbol_latex": "G_{m}"
+        },
+        {
+          "name": "side_gravity",
+          "description": "Specific gravity of the side member. Without it the same wood as the main one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.31,
+            "hard_min_exclusive": false,
+            "hard_max": 0.73,
+            "unit": "1"
+          },
+          "symbol_latex": "G_{s}"
+        },
+        {
+          "name": "main_bearing",
+          "description": "Dowel bearing strength of the main member, if it is not solid wood.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_em",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{em}"
+        },
+        {
+          "name": "side_bearing",
+          "description": "Dowel bearing strength of the side member, if it is not solid wood. Steel: 87000 psi for A36, 61850 psi for A653 Grade 33; leave side_angle at 0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_es",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{es}"
+        },
+        {
+          "name": "main_angle",
+          "description": "Angle between the load and the grain of the main member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_m",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "load along the grain",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_m"
+        },
+        {
+          "name": "side_angle",
+          "description": "Angle between the load and the grain of the side member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_s",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "load along the grain",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_s"
+        },
+        {
+          "name": "end_grain",
+          "description": "yes: the fastener stands in the end grain of the main member.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "side grain"
+          }
+        },
+        {
+          "name": "yield_strength",
+          "description": "Bending yield strength of the fastener. Bolts and lag screws from 3/8 in: 45000 psi. Common nails up to 0.142 in: 100000 psi, to 0.177 in 90000 psi, to 0.236 in 80000 psi.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{yb}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reference_value",
+          "description": "Reference lateral design value: the least of the modes.",
+          "unit": "kN",
+          "symbol": "Z",
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "mode_1m",
+          "description": "Mode I_m: the main member is crushed.",
+          "unit": "kN",
+          "symbol": "Z_Im",
+          "symbol_latex": "Z_{Im}"
+        },
+        {
+          "name": "mode_1s",
+          "description": "Mode I_s: the side member is crushed.",
+          "unit": "kN",
+          "symbol": "Z_Is",
+          "symbol_latex": "Z_{Is}"
+        },
+        {
+          "name": "mode_2",
+          "description": "Mode II: the fastener turns. 0 in double shear, where it does not exist.",
+          "unit": "kN",
+          "symbol": "Z_II",
+          "symbol_latex": "Z_{II}"
+        },
+        {
+          "name": "mode_3m",
+          "description": "Mode III_m: one hinge, the main member is crushed. 0 in double shear, where it does not exist.",
+          "unit": "kN",
+          "symbol": "Z_IIIm",
+          "symbol_latex": "Z_{IIIm}"
+        },
+        {
+          "name": "mode_3s",
+          "description": "Mode III_s: one hinge per shear plane, the side member is crushed.",
+          "unit": "kN",
+          "symbol": "Z_IIIs",
+          "symbol_latex": "Z_{IIIs}"
+        },
+        {
+          "name": "mode_4",
+          "description": "Mode IV: two hinges per shear plane.",
+          "unit": "kN",
+          "symbol": "Z_IV",
+          "symbol_latex": "Z_{IV}"
+        },
+        {
+          "name": "bearing_main",
+          "description": "Dowel bearing strength used for the main member.",
+          "unit": "MPa",
+          "symbol": "F_em",
+          "symbol_latex": "F_{em}"
+        },
+        {
+          "name": "bearing_side",
+          "description": "Dowel bearing strength used for the side member.",
+          "unit": "MPa",
+          "symbol": "F_es",
+          "symbol_latex": "F_{es}"
+        },
+        {
+          "name": "reduction_term",
+          "description": "Reduction term of modes III and IV.",
+          "unit": "1",
+          "symbol": "R_d",
+          "symbol_latex": "R_d"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Z = min(D·l_m·F_em/R_d, D·l_s·F_es/R_d, k1·D·l_s·F_es/R_d, k2·D·l_m·F_em/((1+2·R_e)·R_d), k3·D·l_s·F_em/((2+R_e)·R_d), D²/R_d·√(2·F_em·F_yb/(3·(1+R_e))))",
+          "latex": "\\begin{aligned}Z = \\min\\Big(&\\tfrac{D l_m F_{em}}{R_d},\\ \\tfrac{D l_s F_{es}}{R_d},\\ \\tfrac{k_1 D l_s F_{es}}{R_d},\\ \\tfrac{k_2 D l_m F_{em}}{(1+2R_e)R_d},\\\\ &\\tfrac{k_3 D l_s F_{em}}{(2+R_e)R_d},\\ \\tfrac{D^2}{R_d}\\sqrt{\\tfrac{2F_{em}F_{yb}}{3(1+R_e)}}\\Big)\\end{aligned}"
+        },
+        {
+          "text": "k1 = (√(R_e + 2·R_e²·(1+R_t+R_t²) + R_t²·R_e³) - R_e·(1+R_t))/(1+R_e), R_e = F_em/F_es, R_t = l_m/l_s",
+          "latex": "\\begin{aligned}k_1 &= \\tfrac{\\sqrt{R_e + 2R_e^2(1+R_t+R_t^2) + R_t^2R_e^3} - R_e(1+R_t)}{1+R_e}\\\\ R_e &= F_{em}/F_{es},\\quad R_t = l_m/l_s\\end{aligned}"
+        },
+        {
+          "text": "k2 = -1 + √(2·(1+R_e) + 2·F_yb·(1+2·R_e)·D²/(3·F_em·l_m²))",
+          "latex": "k_2 = -1 + \\sqrt{2(1+R_e) + \\frac{2F_{yb}(1+2R_e)D^2}{3F_{em}l_m^2}}"
+        },
+        {
+          "text": "k3 = -1 + √(2·(1+R_e)/R_e + 2·F_yb·(2+R_e)·D²/(3·F_em·l_s²))",
+          "latex": "k_3 = -1 + \\sqrt{\\frac{2(1+R_e)}{R_e} + \\frac{2F_{yb}(2+R_e)D^2}{3F_{em}l_s^2}}"
+        },
+        {
+          "text": "F_e = 11200·G along and 6100·G^1.45/√D across the grain for D ≥ 1/4 in, 16600·G^1.84 below (psi, in)",
+          "latex": "\\begin{aligned}F_{e\\parallel} &= 11200G,\\quad F_{e\\perp} = 6100G^{1.45}/\\sqrt{D}\\\\ F_e &= 16600G^{1.84}\\ \\text{for } D < \\tfrac14\\text{ in (psi, in)}\\end{aligned}"
+        },
+        {
+          "text": "F_eθ = F_e∥·F_e⊥/(F_e∥·sin² θ + F_e⊥·cos² θ)",
+          "latex": "F_{e\\theta} = \\frac{F_{e\\parallel}F_{e\\perp}}{F_{e\\parallel}\\sin^2\\theta + F_{e\\perp}\\cos^2\\theta}"
+        },
+        {
+          "text": "R_d = 4·K_θ (I), 3.6·K_θ (II), 3.2·K_θ (III, IV), K_θ = 1 + 0.25·θ/90°; D < 1/4 in: R_d = K_D = 2.2 up to 0.17 in, then 10·D + 0.5",
+          "latex": "\\begin{aligned}R_d &= 4K_\\theta,\\ 3.6K_\\theta,\\ 3.2K_\\theta,\\quad K_\\theta = 1 + 0.25\\,\\theta/90^\\circ\\\\ R_d &= K_D = 2.2 \\text{ or } 10D + 0.5\\ \\text{for } D < \\tfrac14\\text{ in}\\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "The members touch and the load acts at right angles to the fastener.",
+        "Edge distance, end distance and spacing meet 12.5; otherwise use the geometry factor of J-7504."
+      ],
+      "limitations": [
+        "Follows NDS 2024 with its errata to September 2026. The specific gravity comes from Table 12.3.3A with the 2026 addenda, for example 0.55 southern pine, 0.50 Douglas fir-larch, 0.43 hem-fir, 0.42 spruce-pine-fir.",
+        "The value is for one fastener without adjustment factors. Fasteners in end grain also need the factor 0.67, toe-nails 0.83.",
+        "The penetration must be at least 4 D for lag screws, without the tip, and 6 D for wood screws and nails.",
+        "Fasteners up to 1 in. One diameter serves for bearing and bending, as in the tables of the standard.",
+        "The strength of the steel plate itself and of the wood around the fasteners is not checked; see J-7506."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "12.3, Tables 12.3.1A, 12.3.1B, 12.3.3, Appendix I",
+          "url": "https://awc.org/resources/2024-nds/",
+          "note": "Yield limit equations, reduction terms, dowel bearing strength and bending yield strength. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-7502",
+        "mechanical/J-7503",
+        "mechanical/J-7504",
+        "mechanical/J-7506"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 18,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "published": 8,
+          "reject": 4
+        },
+        "file": "validation/mechanical/J-7501.yaml"
+      },
+      "name_zh": "美标螺栓、螺钉、钉连接屈服极限（NDS）",
+      "keywords": [
+        "yield limit equations",
+        "European yield model",
+        "dowel bearing strength",
+        "lateral design value",
+        "bolt",
+        "lag screw",
+        "wood screw",
+        "nail",
+        "single shear",
+        "double shear",
+        "yield mode",
+        "销槽承压强度",
+        "屈服模式",
+        "单剪",
+        "双剪",
+        "螺栓",
+        "方头螺钉",
+        "木螺钉",
+        "钉",
+        "NDS",
+        "NDS 2024",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "NDS yield limit equations",
+        "bolt capacity wood",
+        "nail shear value lumber",
+        "lag screw lateral design value",
+        "Table 12A bolt",
+        "dowel bearing strength Fe",
+        "美标 木结构 螺栓 抗剪"
+      ],
+      "group": "timber-joints-nds",
+      "slug": "j-7501-nds-dowel-yield-limit",
+      "guidance": "The smallest mode governs. Modes I and II mean a stout fastener in thin wood: thicker members help. Modes III and IV mean the fastener bends, and a larger diameter or stronger steel helps. The tables of the standard round the result to 10 lb for bolts and to 1 lb for nails.",
+      "updated": "2026-12-26T03:49:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-7501-V1"
+    },
+    {
+      "id": "mechanical/J-7502",
+      "name": "Withdrawal of screws and nails from wood (NDS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Withdrawal design value of a lag screw, wood screw or nail from wood per length and in total, with head pull-through, end grain and toe-nail factors.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fastener",
+          "description": "nail: smooth steel nail or spike. stainless_nail: smooth stainless nail. ring_shank_nail: roof sheathing or post-frame ring shank nail; ring_shank_uncoated: the same of uncoated carbon steel.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "lag_screw",
+            "wood_screw",
+            "nail",
+            "stainless_nail",
+            "ring_shank_nail",
+            "ring_shank_uncoated"
+          ]
+        },
+        {
+          "name": "gravity",
+          "description": "Specific gravity of the wood that holds the point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.31,
+            "hard_min_exclusive": false,
+            "hard_max": 0.73,
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of the shank.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 31.7500001,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "penetration",
+          "description": "Length that holds: threads of a screw without the tip of a lag screw, all of a smooth nail, or the rings of a ring shank nail.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "count",
+          "description": "Number of fasteners that share the load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "one fastener",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "end_grain",
+          "description": "yes: the fastener stands in end grain or in the narrow edge of cross-laminated timber. Lag screws only.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "side grain"
+          }
+        },
+        {
+          "name": "toe_nail",
+          "description": "yes: nail driven at an angle of about 30°.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "straight"
+          }
+        },
+        {
+          "name": "head_diameter",
+          "description": "Diameter of a round head, to check that it does not pull through the side member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{H}"
+        },
+        {
+          "name": "side_thickness",
+          "description": "Net thickness of the side member under the head. Needed with head_diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_ns",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{ns}"
+        },
+        {
+          "name": "side_gravity",
+          "description": "Specific gravity of the side member. Without it the same as gravity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.31,
+            "hard_min_exclusive": false,
+            "hard_max": 0.73,
+            "unit": "1"
+          },
+          "symbol_latex": "G_{s}"
+        },
+        {
+          "name": "factor",
+          "description": "Product of the other factors. ASD: C_D·C_M·C_t with C_D of 1.6 at most. LRFD: 3.32·0.65·λ·C_M·C_t.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ASD, ten-year load, dry and not hot",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{a}"
+        },
+        {
+          "name": "force",
+          "description": "Pull on the fasteners.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "capacity only",
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1. 0 without a force.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "design_load",
+          "description": "Load the fasteners can carry in withdrawal and pull-through.",
+          "unit": "kN",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "withdrawal_per_length",
+          "description": "Reference withdrawal value per length, before any factor.",
+          "unit": "N/mm",
+          "symbol": "W_1",
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "withdrawal",
+          "description": "Adjusted withdrawal value of one fastener.",
+          "unit": "kN",
+          "symbol": "W'",
+          "symbol_latex": "W'"
+        },
+        {
+          "name": "pull_through",
+          "description": "Adjusted pull-through value of one head. 0 without head_diameter.",
+          "unit": "kN",
+          "symbol": "W_H",
+          "symbol_latex": "W_{H}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "lag screw: W = 1800·G^1.5·D^0.75 (lb/in, in)",
+          "latex": "\\text{lag screw: } W = 1800G^{3/2}D^{3/4}"
+        },
+        {
+          "text": "wood screw: W = 2850·G²·D",
+          "latex": "\\text{wood screw: } W = 2850G^2D"
+        },
+        {
+          "text": "smooth nail: W = 1380·G^2.5·D, stainless 465·G^1.5·D",
+          "latex": "\\text{smooth nail: } W = 1380G^{5/2}D,\\quad \\text{stainless: } 465G^{3/2}D"
+        },
+        {
+          "text": "ring shank nail: W = 1800·G²·D, times 1.25 if uncoated carbon steel",
+          "latex": "\\text{ring shank nail: } W = 1800G^2D\\ (\\times 1.25 \\text{ uncoated})"
+        },
+        {
+          "text": "W' = W·p·k_a·C_eg·C_tn, C_eg = 0.75, C_tn = 0.67",
+          "latex": "W' = W p\\, k_a C_{eg} C_{tn},\\quad C_{eg} = 0.75,\\ C_{tn} = 0.67"
+        },
+        {
+          "text": "W_H = 690·π·D_H·G²·t_ns ≤ 1725·π·D_H²·G² (lb, in)",
+          "latex": "W_H = 690\\pi D_H G^2 t_{ns} \\le 1725\\pi D_H^2 G^2"
+        }
+      ],
+      "assumptions": [
+        "The axis of the fastener is at right angles to the grain, or in end grain where the standard allows it."
+      ],
+      "limitations": [
+        "Follows NDS 2024 with its errata to September 2026. The specific gravity comes from Table 12.3.3A with the 2026 addenda, for example 0.55 southern pine, 0.50 Douglas fir-larch, 0.43 hem-fir, 0.42 spruce-pine-fir.",
+        "The steel itself is not checked: compare with the tensile strength at the root of the thread.",
+        "The wet service factor does not apply to toe-nails, but it cuts smooth nails to 0.25 where the wood dries after nailing or gets wet later.",
+        "Pull-through is for round heads. The diameters run over those of the tables; larger or smaller ones are refused."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "12.2, 12.5.2, 12.5.3, Table 11.3.1",
+          "url": "https://awc.org/resources/2024-nds/",
+          "note": "Withdrawal and pull-through design values, end grain and toe-nail factors. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-7501",
+        "mechanical/J-7503",
+        "mechanical/J-7504"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 16,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "published": 4,
+          "reject": 4
+        },
+        "file": "validation/mechanical/J-7502.yaml"
+      },
+      "name_zh": "美标木螺钉、方头螺钉、钉抗拔（NDS）",
+      "keywords": [
+        "withdrawal",
+        "pull-out",
+        "pull-through",
+        "lag screw",
+        "wood screw",
+        "nail",
+        "ring shank nail",
+        "toe-nail",
+        "head pull-through",
+        "抗拔",
+        "拔出",
+        "钉帽穿透",
+        "方头螺钉",
+        "木螺钉",
+        "钉",
+        "斜钉",
+        "NDS",
+        "NDS 2024",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "NDS withdrawal design value",
+        "nail pull out wood",
+        "lag screw withdrawal per inch thread",
+        "head pull-through sheathing",
+        "ring shank nail uplift",
+        "美标 钉 抗拔力"
+      ],
+      "group": "timber-joints-nds",
+      "slug": "j-7502-nds-screw-nail-withdrawal",
+      "guidance": "Smooth nails hold poorly in light wood, and still less after it has dried: use ring shank nails or screws where the wind pulls. With thin sheathing the head often pulls through before the shank comes out, so give the head as well.",
+      "updated": "2026-12-26T03:49:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-7502-V1"
+    },
+    {
+      "id": "mechanical/J-7503",
+      "name": "Screw or nail in shear and withdrawal together (NDS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design value of a lag screw, wood screw or nail under a load at an angle to the wood surface, from its lateral and withdrawal values.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fastener",
+          "description": "screw: lag or wood screw. nail: nail or spike.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "screw",
+            "nail"
+          ]
+        },
+        {
+          "name": "lateral_value",
+          "description": "Adjusted lateral design value Z' of one fastener.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z'",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "Z'"
+        },
+        {
+          "name": "withdrawal_value",
+          "description": "Adjusted withdrawal design value W'·p of one fastener.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W'",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W'"
+        },
+        {
+          "name": "lateral_force",
+          "description": "Part of the load along the wood surface, for one fastener.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "pull_force",
+          "description": "Part of the load away from the surface, for one fastener.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_w",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{w}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "load_angle",
+          "description": "Angle between the load and the wood surface.",
+          "unit": "deg",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "load",
+          "description": "Resultant load on the fastener.",
+          "unit": "kN",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "design_value",
+          "description": "Adjusted design value at this angle.",
+          "unit": "kN",
+          "symbol": "Z_α'",
+          "symbol_latex": "Z_\\alpha'"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "screws: Z_α' = W'·Z'/(W'·cos² α + Z'·sin² α)",
+          "latex": "\\text{screws: } Z_\\alpha' = \\frac{W'Z'}{W'\\cos^2\\alpha + Z'\\sin^2\\alpha}"
+        },
+        {
+          "text": "nails: Z_α' = W'·Z'/(W'·cos α + Z'·sin α)",
+          "latex": "\\text{nails: } Z_\\alpha' = \\frac{W'Z'}{W'\\cos\\alpha + Z'\\sin\\alpha}"
+        },
+        {
+          "text": "tan α = P_w/V, P = √(V² + P_w²)",
+          "latex": "\\tan\\alpha = \\frac{P_w}{V},\\quad P = \\sqrt{V^2 + P_w^2}"
+        }
+      ],
+      "assumptions": [
+        "The fastener stands at right angles to the grain."
+      ],
+      "limitations": [
+        "Follows NDS 2024 with its errata to September 2026. The specific gravity comes from Table 12.3.3A with the 2026 addenda, for example 0.55 southern pine, 0.50 Douglas fir-larch, 0.43 hem-fir, 0.42 spruce-pine-fir.",
+        "The rule for nails is a straight line between the two values, the one for screws the Hankinson formula.",
+        "Bolts are not covered: their pull goes into washers."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "12.4, Appendix J",
+          "url": "https://awc.org/resources/2024-nds/",
+          "note": "Combined lateral and withdrawal loads. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-7501",
+        "mechanical/J-7502",
+        "mechanical/J-7504"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-7503.yaml"
+      },
+      "name_zh": "美标钉、螺钉抗剪与抗拔共同作用（NDS）",
+      "keywords": [
+        "combined lateral and withdrawal",
+        "interaction",
+        "Hankinson",
+        "angle to the wood surface",
+        "lag screw",
+        "wood screw",
+        "nail",
+        "拔剪共同作用",
+        "剪拔复合",
+        "螺钉",
+        "钉",
+        "NDS",
+        "NDS 2024",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "NDS equation 12.4-1",
+        "screw shear and tension wood",
+        "sloped load on lag screw",
+        "nail uplift and shear",
+        "美标 螺钉 拔剪",
+        "美国规范 螺钉 同时受剪和受拔"
+      ],
+      "group": "timber-joints-nds",
+      "slug": "j-7503-nds-combined-lateral-withdrawal",
+      "guidance": "Work out both values with the same factors for load duration and moisture. For hangers and ledgers under gravity and wind check the case with the larger pull too: withdrawal is mostly the weaker direction.",
+      "updated": "2026-12-26T03:49:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-7503-V1"
+    },
+    {
+      "id": "mechanical/J-7504",
+      "name": "Group action and geometry factors of a wood joint (NDS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Capacity of a group of bolts, lag screws, wood screws or nails in wood: the group action factor for rows and the geometry factor for short end distances and spacing.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "reference_value",
+          "description": "Reference lateral design value of one fastener, from J-7501.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of the fastener.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 25.4000001,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "in_row",
+          "description": "Fasteners in a row along the load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "rows",
+          "description": "Number of rows.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "one row",
+            "unit": "1"
+          },
+          "symbol_latex": "n_r"
+        },
+        {
+          "name": "spacing",
+          "description": "Spacing of the fasteners in a row. Needed for two and more of 1/4 in and larger.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "end_distance",
+          "description": "Distance from the end of the member to the nearest fastener.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_p"
+        },
+        {
+          "name": "loading",
+          "description": "tension: the fasteners bear toward the end of the member. compression: away from it. perpendicular: across the grain.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "tension",
+            "compression",
+            "perpendicular"
+          ]
+        },
+        {
+          "name": "wood",
+          "description": "softwood or hardwood.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "softwood",
+            "hardwood"
+          ],
+          "default": {
+            "value": "softwood",
+            "reason": "softwood"
+          }
+        },
+        {
+          "name": "side_material",
+          "description": "Side members of wood or of metal.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "wood",
+            "metal"
+          ],
+          "default": {
+            "value": "wood",
+            "reason": "wood on wood"
+          }
+        },
+        {
+          "name": "main_modulus",
+          "description": "Modulus of elasticity of the main member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{m}"
+        },
+        {
+          "name": "side_modulus",
+          "description": "Modulus of elasticity of the side members.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_s"
+        },
+        {
+          "name": "main_area",
+          "description": "Gross area of the main member. Across the grain: its thickness times the width of the group.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_m",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_m"
+        },
+        {
+          "name": "side_area",
+          "description": "Gross area of all side members together.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "end_grain",
+          "description": "yes: the fasteners stand in the end grain of the main member.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "side grain"
+          }
+        },
+        {
+          "name": "toe_nail",
+          "description": "yes: toe-nails.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "straight"
+          }
+        },
+        {
+          "name": "factor",
+          "description": "Product of the other factors. ASD: C_D·C_M·C_t with C_D of 1.6 at most. LRFD: 3.32·0.65·λ·C_M·C_t.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ASD, ten-year load, dry and not hot",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{a}"
+        },
+        {
+          "name": "force",
+          "description": "Load on the joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "capacity only",
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1. 0 without a force.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "design_load",
+          "description": "Adjusted lateral design value of the whole group.",
+          "unit": "kN",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "adjusted_value",
+          "description": "Adjusted lateral design value of one fastener.",
+          "unit": "kN",
+          "symbol": "Z'",
+          "symbol_latex": "Z'"
+        },
+        {
+          "name": "group_factor",
+          "description": "Group action factor.",
+          "unit": "1",
+          "symbol": "C_g",
+          "symbol_latex": "C_g"
+        },
+        {
+          "name": "geometry_factor",
+          "description": "Geometry factor: the smaller of the two for end distance and spacing.",
+          "unit": "1",
+          "symbol": "C_Δ",
+          "symbol_latex": "C_{\\Delta}"
+        },
+        {
+          "name": "full_end_distance",
+          "description": "End distance for a geometry factor of 1.",
+          "unit": "mm",
+          "symbol": "e_1",
+          "symbol_latex": "e_1"
+        },
+        {
+          "name": "full_spacing",
+          "description": "Spacing for a geometry factor of 1.",
+          "unit": "mm",
+          "symbol": "s_1",
+          "symbol_latex": "s_{1}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Z' = Z·k_a·C_g·C_Δ·C_eg·C_tn, C_eg = 0.67, C_tn = 0.83",
+          "latex": "Z' = Z k_a C_g C_\\Delta C_{eg} C_{tn},\\quad C_{eg} = 0.67,\\ C_{tn} = 0.83"
+        },
+        {
+          "text": "C_g = m·(1 - m^(2n))/(n·((1 + R_EA·m^n)·(1 + m) - 1 + m^(2n)))·(1 + R_EA)/(1 - m)",
+          "latex": "C_g = \\frac{m(1 - m^{2n})}{n\\left[(1 + R_{EA}m^n)(1 + m) - 1 + m^{2n}\\right]} \\cdot \\frac{1 + R_{EA}}{1 - m}"
+        },
+        {
+          "text": "m = u - √(u² - 1), u = 1 + γ·s/2·(1/(E_m·A_m) + 1/(E_s·A_s))",
+          "latex": "m = u - \\sqrt{u^2 - 1},\\quad u = 1 + \\gamma\\frac{s}{2}\\left(\\frac{1}{E_mA_m} + \\frac{1}{E_sA_s}\\right)"
+        },
+        {
+          "text": "R_EA = min(E_s·A_s/(E_m·A_m), E_m·A_m/(E_s·A_s))",
+          "latex": "R_{EA} = \\min\\left(\\frac{E_sA_s}{E_mA_m}, \\frac{E_mA_m}{E_sA_s}\\right)"
+        },
+        {
+          "text": "γ = 180000·D^1.5 wood to wood, 270000·D^1.5 wood to metal (lb/in, in)",
+          "latex": "\\gamma = 180000D^{1.5} \\text{ or } 270000D^{1.5} \\text{ (wood to metal)}"
+        },
+        {
+          "text": "C_Δ = min(end distance/full end distance, spacing/full spacing) ≤ 1",
+          "latex": "C_\\Delta = \\min\\left(\\frac{e_p}{e_1}, \\frac{s}{s_1}\\right) \\le 1"
+        }
+      ],
+      "assumptions": [
+        "All fasteners are alike and the rows are not staggered, or lie at least a quarter of the spacing apart.",
+        "Across the grain the attached wood members are loaded along their own grain, which asks for a spacing of 4 D."
+      ],
+      "limitations": [
+        "Follows NDS 2024 with its errata to September 2026. The specific gravity comes from Table 12.3.3A with the 2026 addenda, for example 0.55 southern pine, 0.50 Douglas fir-larch, 0.43 hem-fir, 0.42 spruce-pine-fir.",
+        "The edge distance and the distance between rows of Tables 12.5.1C to 12.5.1F are not checked, nor the shear area for loads at an angle to the fastener.",
+        "Both factors are 1 for fasteners below 1/4 in, whose distances must only prevent splitting.",
+        "Net section and tear-out of the wood need their own check, J-7506."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "11.3, 12.5, Tables 11.3.1, 12.5.1A, 12.5.1B",
+          "url": "https://awc.org/resources/2024-nds/",
+          "note": "Adjustment factors, group action factor and geometry factor. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-7501",
+        "mechanical/J-7502",
+        "mechanical/J-7506"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 18,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "published": 5,
+          "reject": 5
+        },
+        "file": "validation/mechanical/J-7504.yaml"
+      },
+      "name_zh": "美标连接群作用系数与几何系数（NDS）",
+      "keywords": [
+        "group action factor",
+        "geometry factor",
+        "Cg",
+        "end distance",
+        "spacing",
+        "row of bolts",
+        "bolted connection",
+        "fasteners in a row",
+        "群作用系数",
+        "几何系数",
+        "端距",
+        "间距",
+        "螺栓群",
+        "NDS",
+        "NDS 2024",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "NDS group action factor equation 11.3-1",
+        "bolt end distance 7D",
+        "geometry factor C delta",
+        "row of bolts wood splice",
+        "Table 11.3.6A",
+        "美标 螺栓群 折减"
+      ],
+      "group": "timber-joints-nds",
+      "slug": "j-7504-nds-group-geometry-factor",
+      "guidance": "The first and last fasteners of a long row take the most load, so two short rows carry more than one long row. The smallest geometry factor of any fastener counts for all. Use 7 D to the end in tension and 4 D between bolts to avoid it.",
+      "updated": "2026-12-26T03:49:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-7504-V1"
+    },
+    {
+      "id": "mechanical/J-7506",
+      "name": "Net section, row and group tear-out of wood (NDS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Capacity of a wood member in tension at its bolts: net section, shear-out of each row and tear-out of the whole group.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "width",
+          "description": "Width of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of the bolt holes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{h}"
+        },
+        {
+          "name": "in_row",
+          "description": "Fasteners in each of the two outer rows.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "rows",
+          "description": "Number of rows along the load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "one row",
+            "unit": "1"
+          },
+          "symbol_latex": "n_r"
+        },
+        {
+          "name": "inner_in_row",
+          "description": "Fasteners in each inner row, if it differs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_{i}"
+        },
+        {
+          "name": "holes_across",
+          "description": "Holes in the net section, if fewer than the rows.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_h"
+        },
+        {
+          "name": "end_distance",
+          "description": "Distance from the end of the member to the first fastener.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_p"
+        },
+        {
+          "name": "spacing",
+          "description": "Spacing in a row. Needed for two and more.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "row_spacing",
+          "description": "Distance between rows. Needed for two and more.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_r"
+        },
+        {
+          "name": "tension_strength",
+          "description": "Adjusted tension design value along the grain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_t'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_t'"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Adjusted shear design value along the grain, for glulam with C_vr.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_v'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_v'"
+        },
+        {
+          "name": "fastener_value",
+          "description": "Adjusted lateral design value of the whole group from J-7504, to compare.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_z",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{z}"
+        },
+        {
+          "name": "force",
+          "description": "Tension in the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "capacity only",
+            "unit": "kN"
+          },
+          "symbol_latex": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1. 0 without a force.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "design_load",
+          "description": "Least of the capacities.",
+          "unit": "kN",
+          "symbol": "T_r",
+          "symbol_latex": "T_r"
+        },
+        {
+          "name": "net_section",
+          "description": "Capacity of the net section.",
+          "unit": "kN",
+          "symbol": "Z_NT",
+          "symbol_latex": "Z_{NT}"
+        },
+        {
+          "name": "row_tear_out",
+          "description": "Capacity of all rows in row tear-out.",
+          "unit": "kN",
+          "symbol": "Z_RT",
+          "symbol_latex": "Z_{RT}"
+        },
+        {
+          "name": "group_tear_out",
+          "description": "Capacity in group tear-out. With one row the same as row tear-out.",
+          "unit": "kN",
+          "symbol": "Z_GT",
+          "symbol_latex": "Z_{GT}"
+        },
+        {
+          "name": "critical_spacing",
+          "description": "Spacing or end distance that counts for shear.",
+          "unit": "mm",
+          "symbol": "s_c",
+          "symbol_latex": "s_c"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Z_NT = F_t'·t·(w - n_r·D_h)",
+          "latex": "Z_{NT} = F_t' t (w - n_r D_h)"
+        },
+        {
+          "text": "Z_RT = Σ n_i·F_v'·t·s_c, s_c = min(e_p, s)",
+          "latex": "Z_{RT} = \\sum n_i F_v' t s_c,\\quad s_c = \\min(e_p, s)"
+        },
+        {
+          "text": "Z_GT = Z_RT,1/2 + Z_RT,n/2 + F_t'·t·(n_r - 1)·(s_r - D_h)",
+          "latex": "Z_{GT} = \\frac{Z_{RT,1}}{2} + \\frac{Z_{RT,n}}{2} + F_t' t (n_r - 1)(s_r - D_h)"
+        }
+      ],
+      "assumptions": [
+        "The load acts along the grain and through the centre of the group.",
+        "Along each shear line the stress falls evenly from F_v' to zero, so half of F_v' counts on each of the two lines of a row."
+      ],
+      "limitations": [
+        "Follows NDS 2024 with its errata to September 2026. The specific gravity comes from Table 12.3.3A with the 2026 addenda, for example 0.55 southern pine, 0.50 Douglas fir-larch, 0.43 hem-fir, 0.42 spruce-pine-fir.",
+        "Appendix E is a method the standard offers, not a requirement. Timber rivets have their own rules.",
+        "Rows at unequal distances need a check of each possible block.",
+        "Staggered bolts: give holes_across only if the rows are far enough apart along the grain for 3.1.2."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AWC NDS-2024, National Design Specification for Wood Construction",
+          "license_status": "method_cited",
+          "publisher": "American Wood Council",
+          "year": 2024,
+          "section": "Appendix E, 3.1.2",
+          "url": "https://awc.org/resources/2024-nds/",
+          "note": "Net section, row tear-out and group tear-out with sample solutions. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-7501",
+        "mechanical/J-7504",
+        "mechanical/J-5203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 4
+        },
+        "file": "validation/mechanical/J-7506.yaml"
+      },
+      "name_zh": "美标连接净截面、行剪与群撕裂（NDS）",
+      "keywords": [
+        "net section",
+        "row tear-out",
+        "group tear-out",
+        "block shear",
+        "local stresses",
+        "bolted connection",
+        "tension member",
+        "净截面",
+        "行剪",
+        "群撕裂",
+        "块状撕裂",
+        "螺栓连接",
+        "NDS",
+        "NDS 2024",
+        "AWC",
+        "ASD",
+        "LRFD",
+        "wood",
+        "timber",
+        "美国木结构",
+        "NDS Appendix E local stresses",
+        "block shear wood bolts",
+        "row tear-out capacity",
+        "group tear-out glulam",
+        "美标 木结构 螺栓 撕裂"
+      ],
+      "group": "timber-joints-nds",
+      "slug": "j-7506-nds-wood-tear-out",
+      "guidance": "With large bolts close together the wood tears out before the bolts reach their value. More distance between the bolts in a row helps row tear-out, more distance between the rows helps group tear-out. Check the thinner of the joined members.",
+      "updated": "2026-12-26T03:49:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-7506-V1"
     },
     {
       "id": "mechanical/J-8002",

@@ -1,0 +1,577 @@
+calculation: mechanical/J-7501
+cases:
+- id: J-7501-V1
+  title: Bolt of 3/4 in, 3.5 in and 1.5 in Douglas fir
+  kind: hand_calculation
+  source: F_e = 5600 psi, mode III_s governs. Worked out in Python apart from the engine, from the printed equations
+    of NDS 2024, 12.3, checked by the equilibrium equations of AWC TR-12 (2026), Table 1-1 without a gap
+  inputs:
+    diameter: 0.75 in
+    main_length: 3.5 in
+    side_length: 1.5 in
+    main_gravity: 0.5
+    yield_strength: 45000 psi
+  expect:
+    no_warnings: true
+    results:
+      reference_value:
+        value: 5.3466545
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_1m:
+        value: 16.3472144
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_1s:
+        value: 7.00594904
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_2:
+        value: 6.09379842
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_3m:
+        value: 8.01482614
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_3s:
+        value: 5.3466545
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_4:
+        value: 7.16635978
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_main:
+        value: 5600.0
+        unit: psi
+        rel_tol: 1.0e-06
+      bearing_side:
+        value: 5600.0
+        unit: psi
+        rel_tol: 1.0e-06
+      reduction_term:
+        value: 3.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7501-table-parallel
+  title: 'Table 12A: along the grain, 1200 lb'
+  kind: published
+  source: NDS 2024, Table 12A, thickness 3-1/2 and 1-1/2 in, G = 0.50, D = 3/4 in. The table rounds to 10 lb and
+    F_e to 50 psi.
+  inputs:
+    diameter: 0.75 in
+    main_length: 3.5 in
+    side_length: 1.5 in
+    main_gravity: 0.5
+    yield_strength: 45000 psi
+  expect:
+    no_warnings: true
+    results:
+      reference_value:
+        value: 5.33786594
+        unit: kN
+        rel_tol: 0.005
+- id: J-7501-table-side
+  title: 'Table 12A: side member across the grain, 590 lb'
+  kind: published
+  source: NDS 2024, Table 12A, thickness 3-1/2 and 1-1/2 in, G = 0.50, D = 3/4 in. The table rounds to 10 lb and
+    F_e to 50 psi.
+  inputs:
+    diameter: 0.75 in
+    main_length: 3.5 in
+    side_length: 1.5 in
+    main_gravity: 0.5
+    side_angle: 90 deg
+    yield_strength: 45000 psi
+  expect:
+    no_warnings: true
+    results:
+      reference_value:
+        value: 2.62445075
+        unit: kN
+        rel_tol: 0.02
+- id: J-7501-table-main
+  title: 'Table 12A: main member across the grain, 610 lb'
+  kind: published
+  source: NDS 2024, Table 12A, thickness 3-1/2 and 1-1/2 in, G = 0.50, D = 3/4 in. The table rounds to 10 lb and
+    F_e to 50 psi.
+  inputs:
+    diameter: 0.75 in
+    main_length: 3.5 in
+    side_length: 1.5 in
+    main_gravity: 0.5
+    main_angle: 90 deg
+    yield_strength: 45000 psi
+  expect:
+    no_warnings: true
+    results:
+      reference_value:
+        value: 2.71341519
+        unit: kN
+        rel_tol: 0.01
+- id: J-7501-table-both
+  title: 'Table 12A: both across the grain, 510 lb'
+  kind: published
+  source: NDS 2024, Table 12A, thickness 3-1/2 and 1-1/2 in, G = 0.50, D = 3/4 in. The table rounds to 10 lb and
+    F_e to 50 psi.
+  inputs:
+    diameter: 0.75 in
+    main_length: 3.5 in
+    side_length: 1.5 in
+    main_gravity: 0.5
+    main_angle: 90 deg
+    side_angle: 90 deg
+    yield_strength: 45000 psi
+  expect:
+    no_warnings: true
+    results:
+      reference_value:
+        value: 2.26859302
+        unit: kN
+        rel_tol: 0.012
+- id: J-7501-table-nail
+  title: 'Table 12N: 16d common nail in Douglas fir, 141 lb'
+  kind: published
+  source: NDS 2024, Table 12N, side member 1-1/2 in, D = 0.162 in, G = 0.5, penetration 10 D, of which 9 D count.
+  inputs:
+    diameter: 0.162 in
+    main_length: 1.458 in
+    side_length: 1.5 in
+    main_gravity: 0.5
+    yield_strength: 90000 psi
+  expect:
+    no_warnings: true
+    results:
+      reference_value:
+        value: 0.627199248
+        unit: kN
+        rel_tol: 0.01
+- id: J-7501-steel-plates
+  title: 'Appendix E.7: steel plates on both sides, 4380 lb'
+  kind: published
+  source: 'NDS 2024, Appendix E.7 and Table 12I: bolt of 1 in, main member 3.125 in, two A36 plates of 1/4 in.'
+  inputs:
+    shear: double
+    diameter: 1 in
+    main_length: 3.125 in
+    side_length: 0.25 in
+    main_gravity: 0.5
+    side_bearing: 87000 psi
+    yield_strength: 45000 psi
+  expect:
+    no_warnings: true
+    results:
+      reference_value:
+        value: 19.4832107
+        unit: kN
+        rel_tol: 0.003
+- id: J-7501-lag
+  title: TR-12 lag screw, side member along the grain
+  kind: published
+  source: 'AWC TR-12 (2026), Example 3.2, Case 1: lag screw of 3/8 in with a root of 0.265 in, F_e = 5600 and 3650
+    psi.'
+  inputs:
+    diameter: 0.375 in
+    root_diameter: 0.265 in
+    main_length: 3 in
+    side_length: 1.5 in
+    main_gravity: 0.5
+    yield_strength: 45000 psi
+  expect:
+    no_warnings: true
+    results:
+      reference_value:
+        value: 0.894092545
+        unit: kN
+        rel_tol: 0.005
+      mode_1m:
+        value: 4.95087066
+        unit: kN
+        rel_tol: 0.005
+      mode_1s:
+        value: 2.47765944
+        unit: kN
+        rel_tol: 0.005
+      mode_2:
+        value: 1.86825308
+        unit: kN
+        rel_tol: 0.005
+      mode_3m:
+        value: 2.12624993
+        unit: kN
+        rel_tol: 0.005
+      mode_3s:
+        value: 1.15653762
+        unit: kN
+        rel_tol: 0.005
+      mode_4:
+        value: 0.894092545
+        unit: kN
+        rel_tol: 0.005
+- id: J-7501-lag-across
+  title: TR-12 lag screw, side member across the grain
+  kind: published
+  source: 'AWC TR-12 (2026), Example 3.2, Case 1: lag screw of 3/8 in with a root of 0.265 in, F_e = 5600 and 3650
+    psi.'
+  inputs:
+    diameter: 0.375 in
+    root_diameter: 0.265 in
+    main_length: 3 in
+    side_length: 1.5 in
+    main_gravity: 0.5
+    side_angle: 90 deg
+    yield_strength: 45000 psi
+  expect:
+    no_warnings: true
+    results:
+      reference_value:
+        value: 0.636095691
+        unit: kN
+        rel_tol: 0.005
+      mode_1m:
+        value: 3.95891724
+        unit: kN
+        rel_tol: 0.005
+      mode_1s:
+        value: 1.28998427
+        unit: kN
+        rel_tol: 0.005
+      mode_2:
+        value: 1.35225937
+        unit: kN
+        rel_tol: 0.005
+      mode_3m:
+        value: 1.57022223
+        unit: kN
+        rel_tol: 0.005
+      mode_3s:
+        value: 0.680577907
+        unit: kN
+        rel_tol: 0.005
+      mode_4:
+        value: 0.636095691
+        unit: kN
+        rel_tol: 0.005
+- id: J-7501-double
+  title: Three members of different wood at 30 degrees
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 12.3, checked by the
+    equilibrium equations of AWC TR-12 (2026), Table 1-1 without a gap
+  inputs:
+    shear: double
+    diameter: 0.625 in
+    main_length: 5.5 in
+    side_length: 1.5 in
+    main_gravity: 0.55
+    side_gravity: 0.42
+    side_angle: 30 deg
+    yield_strength: 45000 psi
+  expect:
+    no_warnings: true
+    results:
+      reference_value:
+        value: 6.07604438
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_1m:
+        value: 21.736406
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_1s:
+        value: 7.03935818
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_2:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      mode_3m:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      mode_3s:
+        value: 6.07604438
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_4:
+        value: 8.31767157
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_main:
+        value: 6160.0
+        unit: psi
+        rel_tol: 1.0e-06
+      bearing_side:
+        value: 3657.358
+        unit: psi
+        rel_tol: 1.0e-06
+      reduction_term:
+        value: 3.46666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7501-thin
+  title: Stout bolt in thin wood
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 12.3, checked by the
+    equilibrium equations of AWC TR-12 (2026), Table 1-1 without a gap
+  inputs:
+    diameter: 1 in
+    main_length: 1.5 in
+    side_length: 1.5 in
+    main_gravity: 0.43
+    yield_strength: 45000 psi
+  expect:
+    no_warnings: true
+    results:
+      reference_value:
+        value: 3.69731087
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_1m:
+        value: 8.03348824
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_1s:
+        value: 8.03348824
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_2:
+        value: 3.69731087
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_3m:
+        value: 8.39479666
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_3s:
+        value: 8.39479666
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_4:
+        value: 11.8147709
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_main:
+        value: 4816.0
+        unit: psi
+        rel_tol: 1.0e-06
+      bearing_side:
+        value: 4816.0
+        unit: psi
+        rel_tol: 1.0e-06
+      reduction_term:
+        value: 3.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7501-end-grain
+  title: Lag screw in end grain
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 12.3, checked by the
+    equilibrium equations of AWC TR-12 (2026), Table 1-1 without a gap
+  inputs:
+    diameter: 0.5 in
+    root_diameter: 0.371 in
+    main_length: 3 in
+    side_length: 1.5 in
+    main_gravity: 0.5
+    end_grain: 'yes'
+    yield_strength: 45000 psi
+  expect:
+    no_warnings: true
+    results:
+      reference_value:
+        value: 1.19127778
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_1m:
+        value: 3.12653227
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_1s:
+        value: 2.77248757
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_2:
+        value: 1.38398085
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_3m:
+        value: 1.56840464
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_3s:
+        value: 1.25968724
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_4:
+        value: 1.19127778
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_main:
+        value: 3157.55802
+        unit: psi
+        rel_tol: 1.0e-06
+      bearing_side:
+        value: 5600.0
+        unit: psi
+        rel_tol: 1.0e-06
+      reduction_term:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7501-screw-14
+  title: Screw 14 between 0.17 in and 1/4 in
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 12.3, checked by the
+    equilibrium equations of AWC TR-12 (2026), Table 1-1 without a gap
+  inputs:
+    diameter: 0.242 in
+    root_diameter: 0.196 in
+    main_length: 1.6 in
+    side_length: 0.75 in
+    main_gravity: 0.5
+    yield_strength: 70000 psi
+  expect:
+    no_warnings: true
+    results:
+      reference_value:
+        value: 0.600683645
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_1m:
+        value: 2.62930071
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_1s:
+        value: 1.23248471
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_2:
+        value: 0.887700388
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_3m:
+        value: 0.973047476
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_3s:
+        value: 0.600683645
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_4:
+        value: 0.722534007
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_main:
+        value: 4636.74162
+        unit: psi
+        rel_tol: 1.0e-06
+      bearing_side:
+        value: 4636.74162
+        unit: psi
+        rel_tol: 1.0e-06
+      reduction_term:
+        value: 2.46
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7501-lag-quarter
+  title: Lag screw of 1/4 in with a thinner root takes both terms
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 12.3, checked by the
+    equilibrium equations of AWC TR-12 (2026), Table 1-1 without a gap
+  inputs:
+    diameter: 0.25 in
+    root_diameter: 0.173 in
+    main_length: 1.9 in
+    side_length: 1.5 in
+    main_gravity: 0.5
+    side_angle: 90 deg
+    yield_strength: 70000 psi
+  expect:
+    no_warnings: true
+    results:
+      reference_value:
+        value: 0.51425376
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_1m:
+        value: 2.93737417
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_1s:
+        value: 1.84916319
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_2:
+        value: 1.00994209
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_3m:
+        value: 0.987654112
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_3s:
+        value: 0.704692237
+        unit: kN
+        rel_tol: 1.0e-06
+      mode_4:
+        value: 0.51425376
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_main:
+        value: 5600.0
+        unit: psi
+        rel_tol: 1.0e-06
+      bearing_side:
+        value: 4465.46137
+        unit: psi
+        rel_tol: 1.0e-06
+      reduction_term:
+        value: 2.7875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7501-large
+  title: Bolt above 1 in
+  kind: reject
+  source: The reduction terms stop at 1 in.
+  inputs:
+    diameter: 1.125 in
+    main_length: 3.5 in
+    side_length: 1.5 in
+    main_gravity: 0.5
+    yield_strength: 45000 psi
+  expect_error: out_of_scope
+- id: J-7501-no-wood
+  title: Main member without its wood
+  kind: reject
+  source: The bearing strength is needed.
+  inputs:
+    diameter: 0.75 in
+    main_length: 3.5 in
+    side_length: 1.5 in
+    yield_strength: 45000 psi
+  expect_error: missing_input
+- id: J-7501-root
+  title: Root larger than the shank
+  kind: reject
+  source: The two are mixed up.
+  inputs:
+    diameter: 0.75 in
+    main_length: 3.5 in
+    side_length: 1.5 in
+    main_gravity: 0.5
+    yield_strength: 45000 psi
+    root_diameter: 1 in
+  expect_error: out_of_scope
+- id: J-7501-no-side
+  title: Steel main member without the side wood
+  kind: reject
+  source: The side member needs its wood.
+  inputs:
+    diameter: 0.75 in
+    main_length: 3.5 in
+    side_length: 1.5 in
+    yield_strength: 45000 psi
+    main_bearing: 87000 psi
+  expect_error: missing_input

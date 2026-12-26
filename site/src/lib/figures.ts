@@ -49,6 +49,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'timber-step' | 'timber-two-steps' | 'timber-dowel' | 'timber-spacing' | 'timber-lag' | 'timber-tie-rod' | 'timber-splice-plate' | 'timber-web-plate'
   | 'timber-slot-plate' | 'timber-steel-side' | 'timber-nail-pull' | 'timber-staple' | 'timber-screw' | 'timber-hanger' | 'timber-block-shear'
   | 'timber-layers' | 'timber-bracing' | 'timber-diaphragm' | 'timber-wall-panels' | 'timber-wall-length' | 'timber-char' | 'timber-floor-point'
+  | 'timber-sloped-load' | 'timber-bolt-row' | 'timber-tear-out'
   | 'timber-grain-slope' | 'timber-grain-angle' | 'timber-beam-shapes' | 'timber-top-notch' | 'timber-box-column' | 'timber-spaced-column'
   | 'timber-rolling' | 'timber-clt-floor' | 'timber-floor-shear' | 'timber-floor-opening' | 'timber-wall-piers' | 'timber-wall-hold-down' | 'timber-wall-drift' | 'timber-wall-share' | 'timber-stud' | 'timber-truss-member' | 'timber-roof-batten' | 'timber-clt' | 'timber-deck' | 'timber-char-left' | 'timber-fire-member' | 'timber-storeys' | 'timber-joist-floor'
   | 'mason-flexure' | 'mason-ec-height' | 'mason-ec-wall' | 'mason-ec-point' | 'mason-ec-shear' | 'mason-panel' | 'mason-basement' | 'mason-ec-house'
@@ -7226,6 +7227,31 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'timber-angle', title: 'Bearing on timber',
     labels: { N: 'P', l: 'l_b', a: 'θ' },
     caption: 'Across the grain the angle is 90°.',
+  },
+  'mechanical/J-7501': {
+    figure: 'timber-dowel', title: 'Bolt in double shear',
+    labels: { F: 'Z', ts: 'l_s', tm: 'l_m', d: 'D' },
+    caption: 'In single shear one side member is missing.',
+  },
+  'mechanical/J-7502': {
+    figure: 'timber-nail-pull', title: 'Nail that is pulled out',
+    labels: { F: 'P', t: 't_ns', tpen: 'p', d: 'D', dh: 'D_H' },
+    caption: 'Either the shank comes out or the head pulls through.',
+  },
+  'mechanical/J-7503': {
+    figure: 'timber-sloped-load', title: 'Screw under a sloping load',
+    labels: { P: 'P', a: 'α', V: 'V', T: 'P_w' },
+    caption: 'The angle is measured from the wood surface.',
+  },
+  'mechanical/J-7504': {
+    figure: 'timber-bolt-row', title: 'Row of bolts with a pull toward the end',
+    labels: { P: 'P', e: 'e_p', s: 's' },
+    caption: 'The first and the last bolt of a row take the most load.',
+  },
+  'mechanical/J-7506': {
+    figure: 'timber-tear-out', title: 'Block that tears out between two rows',
+    labels: { T: 'T', e: 'e_p', s: 's', r: 's_r', w: 'w' },
+    caption: 'The wood shears along the rows and tears across the last bolts.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

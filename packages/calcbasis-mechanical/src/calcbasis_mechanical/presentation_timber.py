@@ -74,6 +74,14 @@ TIMBER_GROUPS = {
             "loads and bearing to NDS 2024."
         ),
     },
+    "timber-joints-nds": {
+        "name": "Timber joints to the American standard NDS",
+        "name_zh": "木结构连接（美国标准 NDS）",
+        "description": (
+            "Bolts, lag screws, wood screws and nails in shear and withdrawal, group action and geometry "
+            "factors, and wood failure around the fasteners to NDS 2024."
+        ),
+    },
 }
 
 TIMBER_SYMBOLS = {
@@ -573,6 +581,56 @@ TIMBER_SYMBOLS = {
     "F_a'": r"F_a'",
     "φ": r"\phi",
     "λ": r"\lambda",
+    "Z_Im": r"Z_{Im}",
+    "Z_Is": r"Z_{Is}",
+    "Z_II": r"Z_{II}",
+    "Z_IIIm": r"Z_{IIIm}",
+    "Z_IIIs": r"Z_{IIIs}",
+    "Z_IV": r"Z_{IV}",
+    "F_em": r"F_{em}",
+    "F_es": r"F_{es}",
+    "F_yb": r"F_{yb}",
+    "F_v": r"F_{v}",
+    "R_d": r"R_{d}",
+    "K_D": r"K_{D}",
+    "K_θ": r"K_{\theta}",
+    "D_r": r"D_{r}",
+    "D_H": r"D_{H}",
+    "D_h": r"D_{h}",
+    "G_m": r"G_{m}",
+    "G_s": r"G_{s}",
+    "θ_m": r"\theta_{m}",
+    "θ_s": r"\theta_{s}",
+    "W_1": r"W_{1}",
+    "W_H": r"W_{H}",
+    "t_ns": r"t_{ns}",
+    "E_m": r"E_{m}",
+    "E_s": r"E_{s}",
+    "A_m": r"A_{m}",
+    "A_s": r"A_{s}",
+    "C_g": r"C_{g}",
+    "C_Δ": r"C_{\Delta}",
+    "C_tn": r"C_{tn}",
+    "R_EA": r"R_{EA}",
+    "n_f": r"n_{f}",
+    "Z_NT": r"Z_{NT}",
+    "Z_RT": r"Z_{RT}",
+    "Z_GT": r"Z_{GT}",
+    "Z_t": r"Z_{t}",
+    "Z_α": r"Z_{\alpha}",
+    "P_z": r"P_{z}",
+    "P_w": r"P_{w}",
+    "s_r": r"s_{r}",
+    "s_c": r"s_{c}",
+    "e_p": r"e_{p}",
+    "A_net": r"A_{net}",
+    "W_a": r"W_{a}",
+    "V_a": r"V_{a}",
+    "Z'": r"Z'",
+    "W'": r"W'",
+    "Z_α'": r"Z_\alpha'",
+    "γ": r"\gamma",
+    "α": r"\alpha",
 }
 
 TIMBER = {
@@ -2108,6 +2166,92 @@ TIMBER = {
             r"C_b = \frac{l_b + 0.375 \text{ in}}{l_b} \text{ for } l_b < 6 \text{ in}",
             r"F_\theta' = \frac{F_c^* F_{c\perp}'}{F_c^*\sin^2\theta + F_{c\perp}'\cos^2\theta}",
             r"\text{dent of } 0.02 \text{ in: } 0.73F_{c\perp}",
+        ],
+    },
+    "mechanical/J-7501": {
+        "group": "timber-joints-nds",
+        "slug": "j-7501-nds-dowel-yield-limit",
+        "featured_case": "J-7501-V1",
+        "guidance": (
+            "The smallest mode governs. Modes I and II mean a stout fastener in thin wood: thicker "
+            "members help. Modes III and IV mean the fastener bends, and a larger diameter or stronger "
+            "steel helps. The tables of the standard round the result to 10 lb for bolts and to 1 lb for "
+            "nails."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned}Z = \min\Big(&\tfrac{D l_m F_{em}}{R_d},\ \tfrac{D l_s F_{es}}{R_d},\ \tfrac{k_1 D l_s F_{es}}{R_d},\ \tfrac{k_2 D l_m F_{em}}{(1+2R_e)R_d},\\ &\tfrac{k_3 D l_s F_{em}}{(2+R_e)R_d},\ \tfrac{D^2}{R_d}\sqrt{\tfrac{2F_{em}F_{yb}}{3(1+R_e)}}\Big)\end{aligned}",
+            r"\begin{aligned}k_1 &= \tfrac{\sqrt{R_e + 2R_e^2(1+R_t+R_t^2) + R_t^2R_e^3} - R_e(1+R_t)}{1+R_e}\\ R_e &= F_{em}/F_{es},\quad R_t = l_m/l_s\end{aligned}",
+            r"k_2 = -1 + \sqrt{2(1+R_e) + \frac{2F_{yb}(1+2R_e)D^2}{3F_{em}l_m^2}}",
+            r"k_3 = -1 + \sqrt{\frac{2(1+R_e)}{R_e} + \frac{2F_{yb}(2+R_e)D^2}{3F_{em}l_s^2}}",
+            r"\begin{aligned}F_{e\parallel} &= 11200G,\quad F_{e\perp} = 6100G^{1.45}/\sqrt{D}\\ F_e &= 16600G^{1.84}\ \text{for } D < \tfrac14\text{ in (psi, in)}\end{aligned}",
+            r"F_{e\theta} = \frac{F_{e\parallel}F_{e\perp}}{F_{e\parallel}\sin^2\theta + F_{e\perp}\cos^2\theta}",
+            r"\begin{aligned}R_d &= 4K_\theta,\ 3.6K_\theta,\ 3.2K_\theta,\quad K_\theta = 1 + 0.25\,\theta/90^\circ\\ R_d &= K_D = 2.2 \text{ or } 10D + 0.5\ \text{for } D < \tfrac14\text{ in}\end{aligned}",
+        ],
+    },
+    "mechanical/J-7502": {
+        "group": "timber-joints-nds",
+        "slug": "j-7502-nds-screw-nail-withdrawal",
+        "featured_case": "J-7502-V1",
+        "guidance": (
+            "Smooth nails hold poorly in light wood, and still less after it has dried: use ring shank "
+            "nails or screws where the wind pulls. With thin sheathing the head often pulls through "
+            "before the shank comes out, so give the head as well."
+        ),
+        "formulas_latex": [
+            r"\text{lag screw: } W = 1800G^{3/2}D^{3/4}",
+            r"\text{wood screw: } W = 2850G^2D",
+            r"\text{smooth nail: } W = 1380G^{5/2}D,\quad \text{stainless: } 465G^{3/2}D",
+            r"\text{ring shank nail: } W = 1800G^2D\ (\times 1.25 \text{ uncoated})",
+            r"W' = W p\, k_a C_{eg} C_{tn},\quad C_{eg} = 0.75,\ C_{tn} = 0.67",
+            r"W_H = 690\pi D_H G^2 t_{ns} \le 1725\pi D_H^2 G^2",
+        ],
+    },
+    "mechanical/J-7503": {
+        "group": "timber-joints-nds",
+        "slug": "j-7503-nds-combined-lateral-withdrawal",
+        "featured_case": "J-7503-V1",
+        "guidance": (
+            "Work out both values with the same factors for load duration and moisture. For hangers and "
+            "ledgers under gravity and wind check the case with the larger pull too: withdrawal is mostly "
+            "the weaker direction."
+        ),
+        "formulas_latex": [
+            r"\text{screws: } Z_\alpha' = \frac{W'Z'}{W'\cos^2\alpha + Z'\sin^2\alpha}",
+            r"\text{nails: } Z_\alpha' = \frac{W'Z'}{W'\cos\alpha + Z'\sin\alpha}",
+            r"\tan\alpha = \frac{P_w}{V},\quad P = \sqrt{V^2 + P_w^2}",
+        ],
+    },
+    "mechanical/J-7504": {
+        "group": "timber-joints-nds",
+        "slug": "j-7504-nds-group-geometry-factor",
+        "featured_case": "J-7504-V1",
+        "guidance": (
+            "The first and last fasteners of a long row take the most load, so two short rows carry more "
+            "than one long row. The smallest geometry factor of any fastener counts for all. Use 7 D to "
+            "the end in tension and 4 D between bolts to avoid it."
+        ),
+        "formulas_latex": [
+            r"Z' = Z k_a C_g C_\Delta C_{eg} C_{tn},\quad C_{eg} = 0.67,\ C_{tn} = 0.83",
+            r"C_g = \frac{m(1 - m^{2n})}{n\left[(1 + R_{EA}m^n)(1 + m) - 1 + m^{2n}\right]} \cdot \frac{1 + R_{EA}}{1 - m}",
+            r"m = u - \sqrt{u^2 - 1},\quad u = 1 + \gamma\frac{s}{2}\left(\frac{1}{E_mA_m} + \frac{1}{E_sA_s}\right)",
+            r"R_{EA} = \min\left(\frac{E_sA_s}{E_mA_m}, \frac{E_mA_m}{E_sA_s}\right)",
+            r"\gamma = 180000D^{1.5} \text{ or } 270000D^{1.5} \text{ (wood to metal)}",
+            r"C_\Delta = \min\left(\frac{e_p}{e_1}, \frac{s}{s_1}\right) \le 1",
+        ],
+    },
+    "mechanical/J-7506": {
+        "group": "timber-joints-nds",
+        "slug": "j-7506-nds-wood-tear-out",
+        "featured_case": "J-7506-V1",
+        "guidance": (
+            "With large bolts close together the wood tears out before the bolts reach their value. More "
+            "distance between the bolts in a row helps row tear-out, more distance between the rows helps "
+            "group tear-out. Check the thinner of the joined members."
+        ),
+        "formulas_latex": [
+            r"Z_{NT} = F_t' t (w - n_r D_h)",
+            r"Z_{RT} = \sum n_i F_v' t s_c,\quad s_c = \min(e_p, s)",
+            r"Z_{GT} = \frac{Z_{RT,1}}{2} + \frac{Z_{RT,n}}{2} + F_t' t (n_r - 1)(s_r - D_h)",
         ],
     },
 }

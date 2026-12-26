@@ -666,3 +666,38 @@ def nds_stability(ratio: float, c: float) -> float:
     half = (1.0 + ratio) / (2.0 * c)
     # The same root as printed, written so that it stays exact when the buckling stress is very small or very large.
     return ratio / c / (half + math.sqrt(half**2 - ratio / c))
+
+
+NDS_JOINT_SCOPE = "Follows NDS 2024 with its errata to September 2026. The specific gravity comes from Table 12.3.3A with the 2026 addenda, for example 0.55 southern pine, 0.50 Douglas fir-larch, 0.43 hem-fir, 0.42 spruce-pine-fir."
+NDS_FACTOR = positive(
+    "factor",
+    "Product of the other factors. ASD: C_D·C_M·C_t with C_D of 1.6 at most. LRFD: 3.32·0.65·λ·C_M·C_t.",
+    "1",
+    "k_a",
+    default=1.0,
+    default_reason="ASD, ten-year load, dry and not hot",
+)
+QUARTER_INCH = 6.35 * (1.0 - 1e-9)
+PSI = 0.006894757293168361
+
+
+def dowel_yield(d: float, main: tuple, side: tuple, bending: float, terms: tuple, double: bool) -> dict[str, float]:
+    """Yield limit equations of NDS Table 12.3.1A, in N. ``main`` and ``side`` hold the length and the bearing strength,
+    ``terms`` the reduction terms of modes I, II and III to IV. Mode II and III_m are 0 in double shear."""
+    (long, f_main), (short, f_side) = main, side
+    crush, turn, bend = terms
+    r = f_main / f_side
+    t = long / short
+    k1 = (math.sqrt(r + 2.0 * r**2 * (1.0 + t + t**2) + t**2 * r**3) - r * (1.0 + t)) / (1.0 + r)
+    hinge = 2.0 * bending * d**2 / (3.0 * f_main)
+    k2 = math.sqrt(2.0 * (1.0 + r) + hinge * (1.0 + 2.0 * r) / long**2) - 1.0
+    k3 = math.sqrt(2.0 * (1.0 + r) / r + hinge * (2.0 + r) / short**2) - 1.0
+    planes = 2.0 if double else 1.0
+    return {
+        "mode_1m": d * long * f_main / crush,
+        "mode_1s": planes * d * short * f_side / crush,
+        "mode_2": 0.0 if double else k1 * d * short * f_side / turn,
+        "mode_3m": 0.0 if double else k2 * d * long * f_main / (1.0 + 2.0 * r) / bend,
+        "mode_3s": planes * k3 * d * short * f_main / (2.0 + r) / bend,
+        "mode_4": planes * d**2 / bend * math.sqrt(2.0 * f_main * bending / (3.0 * (1.0 + r))),
+    }

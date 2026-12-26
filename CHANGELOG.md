@@ -129,6 +129,11 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/J-7211` 1.0.0 · added · First release. ([#641](https://github.com/CalcBasis/calcbasis/pull/641))
 - `mechanical/J-7212` 1.0.0 · added · First release. ([#641](https://github.com/CalcBasis/calcbasis/pull/641))
 - `mechanical/J-7213` 1.0.0 · added · First release. ([#641](https://github.com/CalcBasis/calcbasis/pull/641))
+- `mechanical/J-7501` 1.0.0 · added · First release.
+- `mechanical/J-7502` 1.0.0 · added · First release.
+- `mechanical/J-7503` 1.0.0 · added · First release.
+- `mechanical/J-7504` 1.0.0 · added · First release.
+- `mechanical/J-7506` 1.0.0 · added · First release.
 - `mechanical/J-8002` 1.0.0 · added · First release.
 - `mechanical/J-8003` 1.0.0 · added · First release.
 - `mechanical/J-8004` 1.0.0 · added · First release.

@@ -382,3 +382,26 @@ def test_nds_eccentric_load_without_eccentricity_is_the_plain_interaction():
     plain = _run("J-6704", **member)["interaction"]
     assert _run("J-6704", eccentricity_edge="0.001 mm", **member)["interaction"] == pytest.approx(plain, rel=1e-4)
     assert _run("J-6704", eccentricity_edge="10 mm", **member)["interaction"] > plain
+
+
+def test_nds_yield_limit_falls_with_the_angle_and_is_symmetric():
+    bolt = {"diameter": "0.75 in", "main_length": "3 in", "side_length": "3 in", "yield_strength": "45000 psi"}
+    values = [
+        _run("J-7501", main_gravity=0.5, side_angle=f"{a} deg", **bolt)["reference_value"] for a in range(0, 91, 10)
+    ]
+    assert values == sorted(values, reverse=True)
+    one = _run("J-7501", main_gravity=0.5, side_gravity=0.4, **bolt)
+    other = _run("J-7501", main_gravity=0.4, side_gravity=0.5, **bolt)
+    assert one["reference_value"] == pytest.approx(other["reference_value"], rel=1e-9)
+    assert one["mode_3m"] == pytest.approx(other["mode_3s"], rel=1e-9)
+
+
+def test_nds_group_action_tends_to_one_for_stiff_members():
+    row = {"reference_value": "5 kN", "diameter": "20 mm", "in_row": 8, "spacing": "80 mm", "end_distance": "140 mm"}
+    row |= {"loading": "tension", "main_modulus": "10 GPa", "side_modulus": "10 GPa"}
+    factors = [
+        _run("J-7504", main_area=f"{area} mm**2", side_area=f"{area} mm**2", **row)["group_factor"]
+        for area in (1e3, 1e4, 1e6, 1e12)
+    ]
+    assert factors == sorted(factors)
+    assert factors[-1] == pytest.approx(1.0, abs=1e-6)
