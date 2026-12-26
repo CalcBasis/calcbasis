@@ -1464,7 +1464,7 @@
     }
   },
   "counts": {
-    "available": 5194,
+    "available": 5207,
     "hosted": 675,
     "planned": 0
   },
@@ -1555968,6 +1555968,356 @@
       "featured_case": "Y-2207-V1"
     },
     {
+      "id": "mechanical/Y-2208",
+      "name": "Coolant flow and pressure for deep hole drilling",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Coolant flow that carries the chips out of a deep hole, the pump pressure for the duct of the drill, the pump power and the warming of the coolant.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flute_area",
+          "description": "Free section through which coolant and chips leave the hole.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_f",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_f"
+        },
+        {
+          "name": "chip_speed",
+          "description": "Speed of the coolant that carries the chips out, from trials or the maker of the drill.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_f",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_{f}"
+        },
+        {
+          "name": "duct_diameter",
+          "description": "Diameter of a coolant duct in the drill.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "duct_count",
+          "description": "Number of ducts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "one duct",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "duct_length",
+          "description": "Length of the duct.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "density",
+          "description": "Density of the coolant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 870.0,
+            "reason": "typical deep hole oil",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "viscosity",
+          "description": "Kinematic viscosity of the coolant at its working temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν",
+          "unit": "mm**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2/s"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "loss_factor",
+          "description": "Loss at entry, exit and turns, in velocity heads of the duct.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ζ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "0.5 at the entry and 1 at the exit",
+            "unit": "1"
+          },
+          "symbol_latex": "\\zeta"
+        },
+        {
+          "name": "cutting_power",
+          "description": "Power of the cut that heats the coolant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_c",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "heat_capacity",
+          "description": "Specific heat capacity of the coolant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "default": {
+            "value": 1900.0,
+            "reason": "mineral oil",
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "removal_rate",
+          "description": "Metal removal rate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_w",
+          "unit": "cm**3/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3/min"
+          },
+          "symbol_latex": "Q_w"
+        },
+        {
+          "name": "chip_bulk_factor",
+          "description": "Volume of loose chips over the volume of solid metal.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 10.0,
+            "reason": "short chips; long chips take more",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{c}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flow",
+          "description": "Coolant flow.",
+          "unit": "L/min",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "duct_speed",
+          "description": "Speed in the duct.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure drop of the duct.",
+          "unit": "bar",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "pump_power",
+          "description": "Hydraulic power.",
+          "unit": "kW",
+          "symbol": "P_h",
+          "symbol_latex": "P_{h}"
+        },
+        {
+          "name": "temperature_rise",
+          "description": "Mean warming of the coolant by the cut.",
+          "unit": "delta_degC",
+          "symbol": "ΔT",
+          "symbol_latex": "\\Delta T"
+        },
+        {
+          "name": "chip_share",
+          "description": "Bulk volume of the chips over the coolant volume.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "reynolds",
+          "description": "Reynolds number in the duct.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "Re"
+        },
+        {
+          "name": "friction_factor",
+          "description": "Friction factor of the duct.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Q = A_f·v_f",
+          "latex": "Q = A_f v_f"
+        },
+        {
+          "text": "v = 4·Q/(n·π·d²), Re = v·d/ν",
+          "latex": "v = \\frac{4 Q}{n \\pi d^2}, \\quad Re = \\frac{v d}{\\nu}"
+        },
+        {
+          "text": "λ = max(64/Re, 0.3164/Re^0.25)",
+          "latex": "\\lambda = \\max\\left(\\frac{64}{Re}, \\frac{0.3164}{Re^{0.25}}\\right)"
+        },
+        {
+          "text": "p = (λ·L/d + ζ)·ρ·v²/2",
+          "latex": "p = \\left(\\lambda \\frac{L}{d} + \\zeta\\right) \\frac{\\rho v^2}{2}"
+        },
+        {
+          "text": "ΔT = P_c/(ρ·c·Q)",
+          "latex": "\\Delta T = \\frac{P_c}{\\rho c Q}"
+        }
+      ],
+      "assumptions": [
+        "The ducts are smooth and round, and all of the coolant leaves through the flute.",
+        "All of the heat of the cut goes into the coolant, which is on the safe side."
+      ],
+      "limitations": [
+        "The pressure drop of the flute, the holder and the hoses comes on top.",
+        "No table of chip speeds is included: the need depends on the drill, the material and the shape of the chips."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Coolant for a deep hole drill",
+          "license_status": "own_derivation",
+          "note": "Speed in the flute times its section; friction and entry loss in the duct; heat of the cut carried off."
+        }
+      ],
+      "related": [
+        "mechanical/Y-2205",
+        "mechanical/Y-2206",
+        "mechanical/Y-2207",
+        "mechanical/Y-4302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Y-2208.yaml"
+      },
+      "name_zh": "深孔钻冷却液流量与压力",
+      "keywords": [
+        "gun drill",
+        "deep hole drilling",
+        "coolant pressure",
+        "coolant flow",
+        "through tool coolant",
+        "深孔钻",
+        "枪钻",
+        "冷却液压力",
+        "冷却液流量",
+        "内冷",
+        "deep hole drill coolant",
+        "枪钻冷却液"
+      ],
+      "group": "drilling-threading",
+      "slug": "y-2208-deep-hole-coolant",
+      "guidance": "Small drills need a high pressure for a small flow, large drills the other way round. Check the result against the maker's chart before you buy a pump.",
+      "updated": "2026-12-26T06:17:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-2208-V1"
+    },
+    {
       "id": "mechanical/Y-2210",
       "name": "Countersink, chamfer and spot drill: depth and diameter",
       "version": "1.0.0",
@@ -1558318,6 +1558668,285 @@
         }
       ],
       "featured_case": "Y-2308-V1"
+    },
+    {
+      "id": "mechanical/Y-2309",
+      "name": "Force of thread rolling with flat dies",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Force over the revolutions of the blank when a thread is rolled between two dies, from the rise of the dies, the resistance of the metal and the spring of the machine.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "blank_diameter",
+          "description": "Diameter of the blank.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_k",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{k}"
+        },
+        {
+          "name": "thread_height",
+          "description": "Height of the thread as the dies form it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "thread_length",
+          "description": "Length of the thread that is rolled.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "resistance",
+          "description": "Resistance of the metal to the thread ridges, close to its Vickers hardness after rolling, in MPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "entry_revolutions",
+          "description": "Turns of the blank over which the dies close.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu_{e}"
+        },
+        {
+          "name": "overtravel",
+          "description": "Total closing of both dies over the thread height, without spring.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "dies close by just the thread height",
+            "unit": "1"
+          },
+          "symbol_latex": "f_m"
+        },
+        {
+          "name": "total_revolutions",
+          "description": "Turns of the blank up to the relief of the dies.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu_t"
+        },
+        {
+          "name": "compliance",
+          "description": "Spring of machine and blank per unit of force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm/kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm/kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "stiff machine",
+            "unit": "mm/kN"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "die_speed",
+          "description": "Speed of the moving die.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "largest_force",
+          "description": "Largest force between the dies.",
+          "unit": "kN",
+          "symbol": "P_x",
+          "symbol_latex": "P_{x}"
+        },
+        {
+          "name": "peak_revolution",
+          "description": "Turn at which it acts.",
+          "unit": "1",
+          "symbol": "ν_x",
+          "symbol_latex": "\\nu_x"
+        },
+        {
+          "name": "final_force",
+          "description": "Force just before the relief.",
+          "unit": "kN",
+          "symbol": "P_e",
+          "symbol_latex": "P_e"
+        },
+        {
+          "name": "final_fill",
+          "description": "Depth of the thread reached over the full height.",
+          "unit": "1",
+          "symbol": "ξ_e",
+          "symbol_latex": "\\xi_e"
+        },
+        {
+          "name": "side_force",
+          "description": "Largest force along the die.",
+          "unit": "kN",
+          "symbol": "T_x",
+          "symbol_latex": "T_{x}"
+        },
+        {
+          "name": "power",
+          "description": "Largest power at the moving die.",
+          "unit": "kW",
+          "symbol": "N",
+          "symbol_latex": "N"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ξ(ν) = f(ν) − s·P/h",
+          "latex": "\\xi(\\nu) = f(\\nu) - \\frac{s P}{h}"
+        },
+        {
+          "text": "λ = 1 − √(1 − ξ)",
+          "latex": "\\lambda = 1 - \\sqrt{1 - \\xi}"
+        },
+        {
+          "text": "P(ν) = ½·H·L·√(d_k·h/2)·(λ(ν) + λ(ν − ½))·√(ξ(ν) − ξ(ν − ½))",
+          "latex": "P(\\nu) = \\tfrac{1}{2} H L \\sqrt{\\frac{d_k h}{2}} \\left(\\lambda(\\nu) + \\lambda(\\nu - \\tfrac{1}{2})\\right) \\sqrt{\\xi(\\nu) - \\xi(\\nu - \\tfrac{1}{2})}"
+        },
+        {
+          "text": "T = P·b/d_k, b = √(d_k·h/2·(ξ(ν) − ξ(ν − ½)))",
+          "latex": "T = \\frac{P b}{d_k}, \\quad b = \\sqrt{\\frac{d_k h}{2} \\left(\\xi(\\nu) - \\xi(\\nu - \\tfrac{1}{2})\\right)}"
+        }
+      ],
+      "assumptions": [
+        "The thread is a triangle, and the metal pressed out of the groove fills the ridge beside it.",
+        "Half a turn after one die the other die meets the same place.",
+        "The dies close evenly over the entry."
+      ],
+      "limitations": [
+        "This is a first approximation: at the peak the source lies about a third above its test.",
+        "Bearing friction and slip are not in the power; the hardness of the metal rises while it is rolled."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "The rolling pressure of the flat die type thread rolling machine, Bulletin of JSME 2 (7), 495-499",
+          "license_status": "method_cited",
+          "publisher": "Japan Society of Mechanical Engineers, I. Yoshimoto",
+          "year": 1959,
+          "section": "Equations 2 to 18, figures 8 and 9",
+          "url": "https://www.jstage.jst.go.jp/article/jsme1958/2/7/2_7_495/_article",
+          "note": "Read on the page itself. The example, a thread of 1 1/4 inch, is used as a verification case. The author calls the result a first approximation: near the peak it lies about a third above the test."
+        }
+      ],
+      "related": [
+        "mechanical/Y-2308",
+        "mechanical/Y-2302",
+        "mechanical/Y-2310"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Y-2309.yaml"
+      },
+      "name_zh": "搓丝力与搓丝功率",
+      "keywords": [
+        "thread rolling",
+        "flat die",
+        "rolling force",
+        "thread rolling power",
+        "搓丝",
+        "滚丝",
+        "滚压力",
+        "搓丝板",
+        "roll threads force",
+        "滚丝力"
+      ],
+      "group": "drilling-threading",
+      "slug": "y-2309-thread-rolling-force",
+      "guidance": "Take the resistance from a test on the same metal; the source uses 2940 MPa for a soft steel of 110 HV. For the diameter of the blank use mechanical/Y-2308.",
+      "updated": "2026-12-26T06:17:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-2309-V1"
     },
     {
       "id": "mechanical/Y-2310",
@@ -1561050,6 +1561679,281 @@
         }
       ],
       "featured_case": "Y-2501-V1"
+    },
+    {
+      "id": "mechanical/Y-2503",
+      "name": "Largest chip thickness in hobbing (Hoffmeister)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest chip thickness at the tip of a hob after the equation of Hoffmeister, and the axial feed that keeps it at a chosen limit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "module",
+          "description": "Normal module.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{n}"
+        },
+        {
+          "name": "teeth",
+          "description": "Number of teeth of the gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "z_{2}"
+        },
+        {
+          "name": "helix_angle",
+          "description": "Helix angle of the gear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "spur gear",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "profile_shift",
+          "description": "Profile shift coefficient.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no profile shift",
+            "unit": "1"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "hob_diameter",
+          "description": "Tip diameter of the hob.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_a0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{\\mathrm{a0}}"
+        },
+        {
+          "name": "gashes",
+          "description": "Number of gashes of the hob.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_{i}"
+        },
+        {
+          "name": "starts",
+          "description": "Number of starts of the hob.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "single start hob",
+            "unit": "1"
+          },
+          "symbol_latex": "z_0"
+        },
+        {
+          "name": "axial_feed",
+          "description": "Axial feed per turn of the gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_a",
+          "unit": "mm/rev",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm/rev"
+          },
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the cut.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "target_thickness",
+          "description": "Chip thickness that is allowed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "chip_thickness",
+          "description": "Largest chip thickness at the tip.",
+          "unit": "mm",
+          "symbol": "h_x",
+          "symbol_latex": "h_{x}"
+        },
+        {
+          "name": "effective_gashes",
+          "description": "Gashes per start.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        },
+        {
+          "name": "allowed_feed",
+          "description": "Axial feed at the allowed chip thickness.",
+          "unit": "mm/rev",
+          "symbol": "f_x",
+          "symbol_latex": "f_{x}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "i = n_i/z_0",
+          "latex": "i = \\frac{n_i}{z_0}"
+        },
+        {
+          "text": "h_x = 4.9·m_n·z_2^(0.00925·β − 0.542)·e^(−0.015·β)·e^(−0.015·x)·(d_a0/(2·m_n))^(−0.00825·β − 0.225)·i^−0.877·(f_a/m_n)^0.511·(T/m_n)^0.319",
+          "latex": "\\begin{aligned} h_x = {} & 4.9 \\, m_n \\, z_2^{0.00925 \\beta - 0.542} \\, e^{-0.015 \\beta} \\, e^{-0.015 x} \\\\ & \\cdot \\left(\\frac{d_{a0}}{2 m_n}\\right)^{-0.00825 \\beta - 0.225} i^{-0.877} \\left(\\frac{f_a}{m_n}\\right)^{0.511} \\left(\\frac{T}{m_n}\\right)^{0.319} \\end{aligned}"
+        },
+        {
+          "text": "f_x = f_a·(h_t/h_x)^(1/0.511)",
+          "latex": "f_x = f_a \\left(\\frac{h_t}{h_x}\\right)^{1/0.511}"
+        }
+      ],
+      "assumptions": [
+        "The hob cuts at full depth and is fed along the axis of the gear.",
+        "The helix angle goes into the equation in radians, as the source says."
+      ],
+      "limitations": [
+        "The equation is a fit to simulated cuts and does not hold for the entry of the hob or for radial infeed.",
+        "The source gives no range of validity."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Knowledge-based process design of gear hobbing with radial infeed, Gear Technology, September/October 2021",
+          "license_status": "method_cited",
+          "publisher": "American Gear Manufacturers Association, authors from WZL, RWTH Aachen University",
+          "year": 2021,
+          "section": "Equation 1 (B. Hoffmeister, dissertation, RWTH Aachen 1970) and figure 5",
+          "url": "https://ik.imagekit.io/agmamedia/gt/issues/0921x/radial-infeed.pdf",
+          "note": "Read on the page itself. The dissertation was not seen. The article names a gear and a hob for which a feed of 1.95 mm gives 0.2 mm; its cutting depth is not printed, and 7.5 to 8 mm reproduces the value."
+        }
+      ],
+      "related": [
+        "mechanical/Y-2501",
+        "mechanical/Y-2505",
+        "mechanical/Y-2101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Y-2503.yaml"
+      },
+      "name_zh": "滚齿最大切屑厚度（Hoffmeister 公式）",
+      "keywords": [
+        "hobbing",
+        "chip thickness",
+        "Hoffmeister",
+        "axial feed",
+        "gear cutting",
+        "滚齿",
+        "切屑厚度",
+        "轴向进给",
+        "滚刀",
+        "hob chip load",
+        "滚刀进给"
+      ],
+      "group": "gear-cutting-sawing",
+      "slug": "y-2503-hobbing-chip-thickness",
+      "guidance": "The thickness limits the feed: high speed steel hobs are often run near 0.2 mm, as in the source. Ask the maker of the hob for the limit of the tool.",
+      "updated": "2026-12-26T06:17:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-2503-V1"
     },
     {
       "id": "mechanical/Y-2505",
@@ -1570246,6 +1571150,277 @@
       "featured_case": "Y-3401-V1"
     },
     {
+      "id": "mechanical/Y-3402",
+      "name": "Spot size and power density of a laser or electron beam",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Diameter of the focus, depth of focus, power density and energy per length of a focused beam, also away from the focus.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "power",
+          "description": "Power of the beam at the work.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "wavelength",
+          "description": "Wavelength of the laser.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "beam_quality",
+          "description": "Beam quality M².",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M²",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal Gaussian beam",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{M²}"
+        },
+        {
+          "name": "focal_length",
+          "description": "Focal length of the lens.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "beam_diameter",
+          "description": "Diameter of the beam at the lens (1/e²).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "focus_diameter",
+          "description": "Diameter of the focus if it is known, for example of an electron beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{0}"
+        },
+        {
+          "name": "defocus",
+          "description": "Distance between focus and surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "focus on the surface",
+            "unit": "mm"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "travel_speed",
+          "description": "Speed of the beam over the work.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "mm/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm/s"
+          },
+          "symbol_latex": "v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "waist_diameter",
+          "description": "Diameter of the focus.",
+          "unit": "mm",
+          "symbol": "d_f",
+          "symbol_latex": "d_{f}"
+        },
+        {
+          "name": "rayleigh_length",
+          "description": "Distance at which the area of the beam has doubled.",
+          "unit": "mm",
+          "symbol": "z_R",
+          "symbol_latex": "z_{R}"
+        },
+        {
+          "name": "spot_diameter",
+          "description": "Diameter of the beam on the surface.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "mean_density",
+          "description": "Power over the area of the spot.",
+          "unit": "W/mm**2",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "peak_density",
+          "description": "Power density on the axis of a Gaussian beam.",
+          "unit": "W/mm**2",
+          "symbol": "I_0",
+          "symbol_latex": "I_0"
+        },
+        {
+          "name": "line_energy",
+          "description": "Energy per length of the path.",
+          "unit": "J/mm",
+          "symbol": "E_l",
+          "symbol_latex": "E_{l}"
+        },
+        {
+          "name": "dwell_time",
+          "description": "Time in which the spot passes a point.",
+          "unit": "ms",
+          "symbol": "t",
+          "symbol_latex": "t"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "d_f = 4·M²·λ·f/(π·D)",
+          "latex": "d_f = \\frac{4 M^2 \\lambda f}{\\pi D}"
+        },
+        {
+          "text": "z_R = π·d_f²/(4·M²·λ)",
+          "latex": "z_R = \\frac{\\pi d_f^2}{4 M^2 \\lambda}"
+        },
+        {
+          "text": "d = d_f·√(1 + (z/z_R)²)",
+          "latex": "d = d_f \\sqrt{1 + \\left(\\frac{z}{z_R}\\right)^2}"
+        },
+        {
+          "text": "I = 4·P/(π·d²), I_0 = 2·I",
+          "latex": "I = \\frac{4 P}{\\pi d^2}, \\quad I_0 = 2 I"
+        },
+        {
+          "text": "E_l = P/v, t = d/v",
+          "latex": "E_l = \\frac{P}{v}, \\quad t = \\frac{d}{v}"
+        }
+      ],
+      "assumptions": [
+        "The beam has the profile of a Gaussian beam widened by M², and the lens has no errors.",
+        "The work takes the beam at a right angle."
+      ],
+      "limitations": [
+        "Reflection and plasma above the work are not in here: use the power that arrives.",
+        "Fibre lasers with a flat profile have a lower peak than given here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Focus of a Gaussian beam",
+          "license_status": "own_derivation",
+          "note": "Paraxial beam with the beam quality M²; edge of the beam at 1/e² of the peak."
+        }
+      ],
+      "related": [
+        "mechanical/Y-3401",
+        "mechanical/Y-3403",
+        "mechanical/Y-8106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/Y-3402.yaml"
+      },
+      "name_zh": "激光、电子束光斑直径与功率密度",
+      "keywords": [
+        "laser spot size",
+        "power density",
+        "beam quality",
+        "depth of focus",
+        "Rayleigh length",
+        "electron beam",
+        "激光光斑",
+        "功率密度",
+        "焦深",
+        "光束质量",
+        "电子束",
+        "M2 focus diameter",
+        "焦点直径"
+      ],
+      "group": "nontraditional-machining",
+      "slug": "y-3402-beam-spot-power-density",
+      "guidance": "Use the power density to compare set-ups and the depth of focus to judge how well the height must be kept. For the cutting speed use mechanical/Y-3401.",
+      "updated": "2026-12-26T06:17:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-3402-V1"
+    },
+    {
       "id": "mechanical/Y-3403",
       "name": "Plasma cutting speed: rule of thumb",
       "version": "1.0.0",
@@ -1572616,6 +1573791,357 @@
         }
       ],
       "featured_case": "Y-4007-V1"
+    },
+    {
+      "id": "mechanical/Y-4008",
+      "name": "Seat of a hollow tool holder at high speed",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Loss of the interference between a hollow shank and the spindle by centrifugal growth, the speed at which the seat comes loose, the pressure and torque left, and the moment that lifts the face.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "seat_diameter",
+          "description": "Mean diameter of the seat.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "shank_bore",
+          "description": "Bore of the hollow shank; zero for a solid one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_i"
+        },
+        {
+          "name": "spindle_diameter",
+          "description": "Outer diameter of the spindle nose.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "interference",
+          "description": "Interference on the diameter at rest.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the spindle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "seat_length",
+          "description": "Length of the seat.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "friction",
+          "description": "Friction coefficient of the seat.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.1,
+            "reason": "clean steel, slightly oiled",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of both parts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "default": {
+            "value": 206.0,
+            "reason": "steel",
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson",
+          "description": "Poisson's ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu_p"
+        },
+        {
+          "name": "density",
+          "description": "Density of both parts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 7850.0,
+            "reason": "steel",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "drawbar_force",
+          "description": "Force that pulls the holder against the face of the spindle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_d",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{d}"
+        },
+        {
+          "name": "face_outer",
+          "description": "Outer diameter of the face contact.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "face_inner",
+          "description": "Inner diameter of the face contact.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{2}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "growth_difference",
+          "description": "Growth of the spindle bore less growth of the shank, on the diameter.",
+          "unit": "um",
+          "symbol": "Δd",
+          "symbol_latex": "\\Delta d"
+        },
+        {
+          "name": "remaining_interference",
+          "description": "Interference left at this speed.",
+          "unit": "um",
+          "symbol": "δ_n",
+          "symbol_latex": "\\delta_n"
+        },
+        {
+          "name": "loose_speed",
+          "description": "Speed at which the seat comes loose.",
+          "unit": "rpm",
+          "symbol": "n_0",
+          "symbol_latex": "n_0"
+        },
+        {
+          "name": "rest_pressure",
+          "description": "Pressure in the seat at rest.",
+          "unit": "MPa",
+          "symbol": "p_0",
+          "symbol_latex": "p_0"
+        },
+        {
+          "name": "speed_pressure",
+          "description": "Pressure in the seat at this speed.",
+          "unit": "MPa",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "seat_torque",
+          "description": "Torque that the seat can still carry by friction.",
+          "unit": "N*m",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "lifting_moment",
+          "description": "Bending moment at which one side of the face begins to lift.",
+          "unit": "N*m",
+          "symbol": "M_f",
+          "symbol_latex": "M_f"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Δd = ρ·ω²·d·(3 + ν_p)·(D² − d_i²)/(16·E)",
+          "latex": "\\Delta d = \\frac{\\rho \\omega^2 d (3 + \\nu_p) (D^2 - d_i^2)}{16 E}"
+        },
+        {
+          "text": "n_0 = n·√(δ/Δd)",
+          "latex": "n_0 = n \\sqrt{\\frac{\\delta}{\\Delta d}}"
+        },
+        {
+          "text": "p_0 = E·δ/d / ((D² + d²)/(D² − d²) + (d² + d_i²)/(d² − d_i²))",
+          "latex": "p_0 = \\frac{E \\delta / d}{\\frac{D^2 + d^2}{D^2 - d^2} + \\frac{d^2 + d_i^2}{d^2 - d_i^2}}"
+        },
+        {
+          "text": "p = p_0·(1 − (n/n_0)²), T = π/2·μ·p·d²·L",
+          "latex": "p = p_0 \\left(1 - \\left(\\frac{n}{n_0}\\right)^2\\right), \\quad T = \\frac{\\pi}{2} \\mu p d^2 L"
+        },
+        {
+          "text": "M_f = F_d·(d_1² + d_2²)/(8·d_1)",
+          "latex": "M_f = F_d \\frac{d_1^2 + d_2^2}{8 d_1}"
+        }
+      ],
+      "assumptions": [
+        "Shank and spindle are rings of the same elastic material and turn at the same speed.",
+        "The taper is so slim that its mean diameter stands for the whole seat."
+      ],
+      "limitations": [
+        "The clamping jaws inside a hollow shank press outwards with the speed and help the seat; this is not in here.",
+        "Heat from the spindle bearings changes the interference as well."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Growth of two rotating rings",
+          "license_status": "own_derivation",
+          "note": "Thin rings of the same material in plane stress; the difference of their growth eats up the interference."
+        }
+      ],
+      "related": [
+        "mechanical/Y-4001",
+        "mechanical/Y-4005",
+        "mechanical/Y-2010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/Y-4008.yaml"
+      },
+      "name_zh": "高速主轴空心刀柄配合的转速限制",
+      "keywords": [
+        "HSK",
+        "tool holder",
+        "high speed spindle",
+        "centrifugal growth",
+        "drawbar force",
+        "interference",
+        "高速主轴",
+        "刀柄",
+        "离心膨胀",
+        "拉刀力",
+        "空心短锥",
+        "HSK taper loose speed",
+        "刀柄锥面松动转速"
+      ],
+      "group": "machine-tools-fixtures",
+      "slug": "y-4008-tool-holder-speed-limit",
+      "guidance": "The result shows whether the seat still centres the tool at the chosen speed. The speed limit of the holder's maker and its balance grade come first.",
+      "updated": "2026-12-26T06:17:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-4008-V1"
     },
     {
       "id": "mechanical/Y-4009",
@@ -1580588,6 +1582114,514 @@
         }
       ],
       "featured_case": "Y-5012-V1"
+    },
+    {
+      "id": "mechanical/Y-5013",
+      "name": "Forces in fine blanking",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shearing force, force of the V-ring, force of the counter punch and the press load of a fine blanked part.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "perimeter",
+          "description": "Length of the cut, outside and inside.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Shear strength of the sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "ring_share",
+          "description": "Force of the V-ring over the shearing force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "standard condition of the source",
+            "unit": "1"
+          },
+          "symbol_latex": "k_r"
+        },
+        {
+          "name": "counter_share",
+          "description": "Force of the counter punch over the shearing force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "standard condition of the source",
+            "unit": "1"
+          },
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "part_area",
+          "description": "Area of the part, on which the counter punch presses.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "press_capacity",
+          "description": "Total force of the press.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_force",
+          "description": "Shearing force.",
+          "unit": "kN",
+          "symbol": "F_s",
+          "symbol_latex": "F_s"
+        },
+        {
+          "name": "ring_force",
+          "description": "Force of the V-ring.",
+          "unit": "kN",
+          "symbol": "F_r",
+          "symbol_latex": "F_r"
+        },
+        {
+          "name": "counter_force",
+          "description": "Force of the counter punch.",
+          "unit": "kN",
+          "symbol": "F_c",
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "total_force",
+          "description": "Load of the press.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "counter_pressure",
+          "description": "Pressure of the counter punch on the part.",
+          "unit": "MPa",
+          "symbol": "p_c",
+          "symbol_latex": "p_c"
+        },
+        {
+          "name": "press_use",
+          "description": "Load over the capacity of the press.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_s = L·t·τ",
+          "latex": "F_s = L t \\tau"
+        },
+        {
+          "text": "F_r = k_r·F_s, F_c = k_c·F_s",
+          "latex": "F_r = k_r F_s, \\quad F_c = k_c F_s"
+        },
+        {
+          "text": "F = F_s + F_r + F_c",
+          "latex": "F = F_s + F_r + F_c"
+        }
+      ],
+      "assumptions": [
+        "The three forces act at the same time and all of them load the ram.",
+        "The whole thickness is sheared at once."
+      ],
+      "limitations": [
+        "The shares of 30 % are the standard condition of one study; makers of tools use other values for thick or hard sheet.",
+        "The clearance, about 0.5 % of the thickness in fine blanking, is not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Shearing force",
+          "license_status": "own_derivation",
+          "note": "Shear strength times perimeter times thickness."
+        },
+        {
+          "title": "Optimization of mold for fineblanking forming of sector gear for recliner",
+          "license_status": "method_cited",
+          "publisher": "Journal of the Korean Society of Power Mechanical Engineering 15 (6), 53-58",
+          "year": 2011,
+          "section": "Table 2, test plan",
+          "url": "https://www.koreascience.or.kr/article/JAKO201111436233039.pdf",
+          "note": "Read as extracted text only for the standard share of 30 % for both the holder and the counter punch."
+        }
+      ],
+      "related": [
+        "mechanical/Y-5001",
+        "mechanical/Y-5002",
+        "mechanical/Y-5005",
+        "mechanical/Y-5014"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Y-5013.yaml"
+      },
+      "name_zh": "精密冲裁力（冲裁、压边、反压）",
+      "keywords": [
+        "fine blanking",
+        "V-ring force",
+        "counter punch",
+        "press load",
+        "精密冲裁",
+        "精冲",
+        "压边力",
+        "反压力",
+        "齿圈压板",
+        "fineblanking",
+        "精冲力"
+      ],
+      "group": "blanking-punching",
+      "slug": "y-5013-fine-blanking-forces",
+      "guidance": "Use this to choose the press and to set ring and counter pressure for the first trial. For common blanking use mechanical/Y-5001.",
+      "updated": "2026-12-26T06:17:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-5013-V1"
+    },
+    {
+      "id": "mechanical/Y-5014",
+      "name": "Zones of a sheared edge and clearance",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shares of rollover, burnish and fracture of a sheared edge, the angle of the fracture, and the clearance at which the cracks from punch and die meet.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "thickness",
+          "description": "Thickness of the sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "rollover",
+          "description": "Height of the rounded edge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_r"
+        },
+        {
+          "name": "burnish",
+          "description": "Height of the smooth zone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_b"
+        },
+        {
+          "name": "clearance",
+          "description": "Clearance between punch and die on one side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "burr",
+          "description": "Height of the burr.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no burr measured",
+            "unit": "mm"
+          },
+          "symbol_latex": "h_g"
+        },
+        {
+          "name": "crack_angle",
+          "description": "Angle of the crack to the punch direction in this metal.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "middle of the usual 4 to 6 degrees",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "burr_limit",
+          "description": "Largest burr that is allowed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fracture_height",
+          "description": "Height of the fractured zone.",
+          "unit": "mm",
+          "symbol": "h_f",
+          "symbol_latex": "h_f"
+        },
+        {
+          "name": "rollover_share",
+          "description": "Rollover over the thickness.",
+          "unit": "percent",
+          "symbol": "x_r",
+          "symbol_latex": "x_r"
+        },
+        {
+          "name": "burnish_share",
+          "description": "Smooth zone over the thickness.",
+          "unit": "percent",
+          "symbol": "x_b",
+          "symbol_latex": "x_{b}"
+        },
+        {
+          "name": "fracture_share",
+          "description": "Fractured zone over the thickness.",
+          "unit": "percent",
+          "symbol": "x_f",
+          "symbol_latex": "x_f"
+        },
+        {
+          "name": "fracture_angle",
+          "description": "Angle of the fractured zone to the punch direction.",
+          "unit": "deg",
+          "symbol": "θ_f",
+          "symbol_latex": "\\theta_f"
+        },
+        {
+          "name": "clearance_share",
+          "description": "Clearance on one side over the thickness.",
+          "unit": "percent",
+          "symbol": "x_c",
+          "symbol_latex": "x_{c}"
+        },
+        {
+          "name": "meeting_clearance",
+          "description": "Clearance at which the cracks from both edges meet.",
+          "unit": "mm",
+          "symbol": "c_0",
+          "symbol_latex": "c_0"
+        },
+        {
+          "name": "burr_share",
+          "description": "Burr over the thickness.",
+          "unit": "percent",
+          "symbol": "x_g",
+          "symbol_latex": "x_{g}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "h_f = t − h_r − h_b",
+          "latex": "h_f = t - h_r - h_b"
+        },
+        {
+          "text": "θ_f = atan(c/h_f)",
+          "latex": "\\theta_f = \\arctan\\frac{c}{h_f}"
+        },
+        {
+          "text": "c_0 = h_f·tan θ",
+          "latex": "c_0 = h_f \\tan\\theta"
+        }
+      ],
+      "assumptions": [
+        "The crack runs straight from the edge of the punch to the edge of the die.",
+        "The heights are measured on one cut edge and add up to the thickness."
+      ],
+      "limitations": [
+        "This evaluates a measured edge. It does not predict burr or burnish for a new sheet.",
+        "The angle of the crack depends on the metal; take it from a good cut of the same sheet."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Shape of a sheared edge",
+          "license_status": "own_derivation",
+          "note": "Triangle between the punch edge, the die edge and the crack."
+        }
+      ],
+      "related": [
+        "mechanical/Y-5005",
+        "mechanical/Y-5001",
+        "mechanical/Y-5013"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Y-5014.yaml"
+      },
+      "name_zh": "冲裁断面光亮带比例、断裂角与间隙",
+      "keywords": [
+        "sheared edge",
+        "burnish",
+        "rollover",
+        "burr",
+        "fracture angle",
+        "blanking clearance",
+        "冲裁断面",
+        "光亮带",
+        "塌角",
+        "毛刺",
+        "断裂带",
+        "冲裁间隙",
+        "burr height clearance",
+        "毛刺高度"
+      ],
+      "group": "blanking-punching",
+      "slug": "y-5014-sheared-edge-quality",
+      "guidance": "Measure a trial cut and compare the clearance with the one at which the cracks meet. Tool sizes for a chosen clearance are in mechanical/Y-5005.",
+      "updated": "2026-12-26T06:17:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-5014-V1"
     },
     {
       "id": "mechanical/Y-5015",
@@ -1593068,6 +1595102,215 @@
       "featured_case": "Y-6010-V1"
     },
     {
+      "id": "mechanical/Y-6011",
+      "name": "Hot flow stress from temperature and strain rate",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow stress of a metal in hot forming from the Zener-Hollomon parameter and the hyperbolic sine law, with its sensitivity to strain rate and temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "temperature",
+          "description": "Temperature of the metal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "strain_rate",
+          "description": "Strain rate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε̇",
+          "unit": "1/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/s"
+          },
+          "symbol_latex": "\\mathrm{ε̇}"
+        },
+        {
+          "name": "activation_energy",
+          "description": "Activation energy of hot deformation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kJ/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/mol"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "rate_constant",
+          "description": "Constant A of the law.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "1/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/s"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "stress_factor",
+          "description": "Constant α of the law.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "1/MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/MPa"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "stress_exponent",
+          "description": "Exponent n of the law.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flow_stress",
+          "description": "Flow stress.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "log_z",
+          "description": "Natural logarithm of the Zener-Hollomon parameter in 1/s.",
+          "unit": "1",
+          "symbol": "ln Z",
+          "symbol_latex": "\\mathrm{ln Z}"
+        },
+        {
+          "name": "rate_sensitivity",
+          "description": "Relative rise of the stress per relative rise of the strain rate.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "temperature_slope",
+          "description": "Change of the stress per kelvin.",
+          "unit": "MPa/K",
+          "symbol": "s_T",
+          "symbol_latex": "s_{T}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Z = ε̇·exp(Q/(R·T))",
+          "latex": "Z = \\dot\\varepsilon \\, e^{Q/(R T)}"
+        },
+        {
+          "text": "σ = (1/α)·arsinh((Z/A)^(1/n))",
+          "latex": "\\sigma = \\frac{1}{\\alpha} \\operatorname{arsinh}\\left(\\left(\\frac{Z}{A}\\right)^{1/n}\\right)"
+        },
+        {
+          "text": "m = tanh(α·σ)/(n·α·σ)",
+          "latex": "m = \\frac{\\tanh(\\alpha \\sigma)}{n \\alpha \\sigma}"
+        },
+        {
+          "text": "s_T = −m·σ·Q/(R·T²)",
+          "latex": "s_T = -\\frac{m \\sigma Q}{R T^2}"
+        }
+      ],
+      "assumptions": [
+        "The stress does not depend on the strain, as in the steady state after recrystallisation.",
+        "Heating by the deformation itself is included in the temperature that you give."
+      ],
+      "limitations": [
+        "The constants hold only for the steel, the strain and the range of temperature and strain rate of the tests behind them.",
+        "α must be in 1/MPa and A in 1/s; mixed units give absurd results."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Modelling of flow stress and prediction of workability by processing map for hot compression of 43CrNi steel, ISIJ International 57 (3)",
+          "license_status": "method_cited",
+          "publisher": "Iron and Steel Institute of Japan",
+          "year": 2017,
+          "section": "Equations 12 to 15 and 17",
+          "url": "https://www.jstage.jst.go.jp/article/isijinternational/57/3/57_ISIJINT-2016-306/_html",
+          "note": "Read for the law with the hyperbolic sine and for its constants of one steel, used in a verification case."
+        }
+      ],
+      "related": [
+        "mechanical/Y-6001",
+        "mechanical/Y-6005",
+        "mechanical/Y-6103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Y-6011.yaml"
+      },
+      "name_zh": "热变形流动应力（Zener-Hollomon 参数）",
+      "keywords": [
+        "flow stress",
+        "hot forming",
+        "Zener-Hollomon",
+        "hyperbolic sine",
+        "strain rate sensitivity",
+        "流动应力",
+        "热变形抗力",
+        "应变速率",
+        "激活能",
+        "hot deformation resistance",
+        "热锻变形抗力"
+      ],
+      "group": "forging",
+      "slug": "y-6011-hot-flow-stress",
+      "guidance": "The source gives for steel 43CrNi at a strain of 0.6: Q = 368.1 kJ/mol, A = 2.619e15 1/s, α = 0.006598 1/MPa, n = 5.4, for 800 to 1050 °C and 0.01 to 10 1/s. Take the constants of your own steel from a test.",
+      "updated": "2026-12-26T06:17:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-6011-V1"
+    },
+    {
       "id": "mechanical/Y-6101",
       "name": "Rolling: draft, bite and contact length",
       "version": "1.0.0",
@@ -1593674,6 +1595917,302 @@
         }
       ],
       "featured_case": "Y-6102-V1"
+    },
+    {
+      "id": "mechanical/Y-6103",
+      "name": "Hot rolling force and torque with sticking friction (Sims)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Roll force, neutral point, torque and power of a hot rolling pass in which the metal sticks to the rolls, with the flattening of the rolls.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "entry_thickness",
+          "description": "Thickness before the pass.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "exit_thickness",
+          "description": "Thickness after the pass.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_2"
+        },
+        {
+          "name": "width",
+          "description": "Width of the strip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "roll_radius",
+          "description": "Radius of the work rolls.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "flow_stress",
+          "description": "Mean flow stress in uniaxial compression.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_f"
+        },
+        {
+          "name": "roll_modulus",
+          "description": "Elastic modulus of the rolls.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "default": {
+            "value": 206.0,
+            "reason": "steel rolls",
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "roll_poisson",
+          "description": "Poisson's ratio of the rolls.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "roll_speed",
+          "description": "Speed of the roll surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "roll_force",
+          "description": "Force between the rolls.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "pressure_factor",
+          "description": "Mean pressure over the constrained flow stress.",
+          "unit": "1",
+          "symbol": "Q_p",
+          "symbol_latex": "Q_{p}"
+        },
+        {
+          "name": "mean_pressure",
+          "description": "Mean pressure on the arc of contact.",
+          "unit": "MPa",
+          "symbol": "p_m",
+          "symbol_latex": "p_{m}"
+        },
+        {
+          "name": "flattened_radius",
+          "description": "Radius of the flattened roll.",
+          "unit": "mm",
+          "symbol": "R'",
+          "symbol_latex": "R'"
+        },
+        {
+          "name": "contact_length",
+          "description": "Length of the arc of contact.",
+          "unit": "mm",
+          "symbol": "l",
+          "symbol_latex": "l"
+        },
+        {
+          "name": "neutral_thickness",
+          "description": "Thickness at the neutral point.",
+          "unit": "mm",
+          "symbol": "h_n",
+          "symbol_latex": "h_n"
+        },
+        {
+          "name": "torque",
+          "description": "Torque on both rolls together.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "lever_ratio",
+          "description": "Lever of the force over the length of contact.",
+          "unit": "1",
+          "symbol": "a_l",
+          "symbol_latex": "a_l"
+        },
+        {
+          "name": "power",
+          "description": "Power of the pass.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R' = R·(1 + 16·(1 − ν²)·F/(π·E·w·(h_1 − h_2)))",
+          "latex": "R' = R \\left(1 + \\frac{16 (1 - \\nu^2) F}{\\pi E w (h_1 - h_2)}\\right)"
+        },
+        {
+          "text": "2·k·atan(k·φ_n) = k·atan(k·α) − (π/4)·ln(h_1/h_2), k = √(R'/h_2)",
+          "latex": "2 k \\arctan(k \\varphi_n) = k \\arctan(k \\alpha) - \\frac{\\pi}{4} \\ln\\frac{h_1}{h_2}, \\quad k = \\sqrt{\\frac{R'}{h_2}}"
+        },
+        {
+          "text": "Q_p = (π/2)·√((1 − r)/r)·atan(√(r/(1 − r))) − π/4 − √((1 − r)/r)·k·ln(h_n/√(h_1·h_2))",
+          "latex": "Q_p = \\frac{\\pi}{2} \\sqrt{\\frac{1 - r}{r}} \\arctan\\sqrt{\\frac{r}{1 - r}} - \\frac{\\pi}{4} - k \\sqrt{\\frac{1 - r}{r}} \\ln\\frac{h_n}{\\sqrt{h_1 h_2}}"
+        },
+        {
+          "text": "F = (2/√3)·σ_f·w·√(R'·(h_1 − h_2))·Q_p",
+          "latex": "F = \\frac{2}{\\sqrt{3}} \\sigma_f w \\sqrt{R' (h_1 - h_2)} \\, Q_p"
+        },
+        {
+          "text": "M = (2/√3)·σ_f·w·R·R'·(α − 2·φ_n)",
+          "latex": "M = \\frac{2}{\\sqrt{3}} \\sigma_f w R R' (\\alpha - 2 \\varphi_n)"
+        }
+      ],
+      "assumptions": [
+        "The metal sticks to the rolls over the whole arc, so the shear stress there equals the shear strength.",
+        "The strip does not spread, and the flow stress is the mean over the pass.",
+        "No tension acts on the strip."
+      ],
+      "limitations": [
+        "For cold rolling with sliding friction use mechanical/Y-6102.",
+        "Thick slabs with a short arc need a further factor for uneven deformation."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Hot rolling with sticking friction (assumptions of R. B. Sims)",
+          "license_status": "own_derivation",
+          "note": "Balance of a slice with small angles; the pressure rises from both ends to the neutral point. Integrated here."
+        },
+        {
+          "title": "Rolling mill roll design, thesis",
+          "license_status": "method_cited",
+          "publisher": "Durham University, Limei Jing",
+          "year": 2001,
+          "section": "Chapter 3 and the worked example",
+          "url": "https://etheses.durham.ac.uk/id/eprint/3959/",
+          "note": "Read as extracted text for the form of the result: P = w·l·Q·S and M = 2·R·R'·w·Q_g·S. Its geometry factors are read from charts and were not used: for its example it reads 1.1, where the integral used here gives 0.93."
+        }
+      ],
+      "related": [
+        "mechanical/Y-6101",
+        "mechanical/Y-6102",
+        "mechanical/Y-6108",
+        "mechanical/Y-6011"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Y-6103.yaml"
+      },
+      "name_zh": "热轧力与轧制力矩（Sims 法）",
+      "keywords": [
+        "hot rolling",
+        "roll force",
+        "Sims",
+        "sticking friction",
+        "roll torque",
+        "neutral point",
+        "热轧",
+        "轧制力",
+        "轧制力矩",
+        "粘着摩擦",
+        "中性点",
+        "hot strip mill pass force",
+        "热轧力矩"
+      ],
+      "group": "rolling-extrusion-drawing",
+      "slug": "y-6103-hot-rolling-force-sims",
+      "guidance": "Take the flow stress at the temperature and strain rate of the pass, for example from mechanical/Y-6011. The torque is for both rolls and leaves out friction in the bearings.",
+      "updated": "2026-12-26T06:17:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-6103-V1"
     },
     {
       "id": "mechanical/Y-6108",
@@ -1594584,6 +1597123,304 @@
         }
       ],
       "featured_case": "Y-6202-V1"
+    },
+    {
+      "id": "mechanical/Y-6203",
+      "name": "Punch pressure in cold forward extrusion of rods",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Punch force and pressure when a solid rod is extruded forward through a conical die, split into ideal work, die friction, shear and container friction, with the best cone angle.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "billet_diameter",
+          "description": "Diameter of the billet in the container.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "rod_diameter",
+          "description": "Diameter of the extruded rod.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "half_angle",
+          "description": "Half angle of the die cone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "contact_length",
+          "description": "Length of the billet in the container at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "mean_flow_stress",
+          "description": "Mean flow stress in the die.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "k_{m}"
+        },
+        {
+          "name": "initial_flow_stress",
+          "description": "Flow stress of the billet before the die.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_0",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "k_{0}"
+        },
+        {
+          "name": "die_friction",
+          "description": "Friction coefficient in the die.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.05,
+            "reason": "phosphate and soap",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_d"
+        },
+        {
+          "name": "container_friction",
+          "description": "Friction coefficient in the container.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.05,
+            "reason": "phosphate and soap",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_c"
+        },
+        {
+          "name": "pressure_limit",
+          "description": "Pressure that the punch can carry.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "strain",
+          "description": "True strain of the reduction.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "reduction",
+          "description": "Reduction of the area.",
+          "unit": "percent",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "ideal_force",
+          "description": "Force for the ideal strain.",
+          "unit": "kN",
+          "symbol": "F_i",
+          "symbol_latex": "F_{i}"
+        },
+        {
+          "name": "die_friction_force",
+          "description": "Force for the friction in the die.",
+          "unit": "kN",
+          "symbol": "F_d",
+          "symbol_latex": "F_{d}"
+        },
+        {
+          "name": "shear_force",
+          "description": "Force for the shear at both ends of the cone.",
+          "unit": "kN",
+          "symbol": "F_s",
+          "symbol_latex": "F_s"
+        },
+        {
+          "name": "container_force",
+          "description": "Force for the friction in the container.",
+          "unit": "kN",
+          "symbol": "F_c",
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "punch_force",
+          "description": "Punch force at the start.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "punch_pressure",
+          "description": "Pressure on the punch.",
+          "unit": "MPa",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "best_half_angle",
+          "description": "Half angle with the lowest force.",
+          "unit": "deg",
+          "symbol": "α_b",
+          "symbol_latex": "\\alpha_b"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "φ = 2·ln(D/d)",
+          "latex": "\\varphi = 2 \\ln\\frac{D}{d}"
+        },
+        {
+          "text": "F_i = A·k_m·φ, F_d = F_i·2·μ_d/sin 2α",
+          "latex": "F_i = A k_m \\varphi, \\quad F_d = F_i \\frac{2 \\mu_d}{\\sin 2\\alpha}"
+        },
+        {
+          "text": "F_s = (2/3)·α·A·k_m",
+          "latex": "F_s = \\tfrac{2}{3} \\alpha A k_m"
+        },
+        {
+          "text": "F_c = π·D·L·μ_c·k_0",
+          "latex": "F_c = \\pi D L \\mu_c k_0"
+        },
+        {
+          "text": "sin²(2·α_b) = 6·μ_d·φ·cos(2·α_b)",
+          "latex": "\\sin^2(2 \\alpha_b) = 6 \\mu_d \\varphi \\cos(2 \\alpha_b)"
+        }
+      ],
+      "assumptions": [
+        "The metal fills a conical die and flows out as a full rod.",
+        "The pressure on the cone and on the container equals the flow stress there."
+      ],
+      "limitations": [
+        "Hollow parts and square dies are not covered. For hot extrusion of long billets use mechanical/Y-6202.",
+        "The flow stress of a cold metal rises much: take the mean over the strain."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Work balance of forward extrusion",
+          "license_status": "own_derivation",
+          "note": "Ideal strain, friction on the cone, shear at both ends of the cone (after E. Siebel) and friction in the container."
+        }
+      ],
+      "related": [
+        "mechanical/Y-6201",
+        "mechanical/Y-6204",
+        "mechanical/Y-6206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Y-6203.yaml"
+      },
+      "name_zh": "实心件正挤压力（冷锻，Siebel 法）",
+      "keywords": [
+        "forward extrusion",
+        "cold forging",
+        "punch pressure",
+        "cone angle",
+        "Siebel",
+        "正挤压",
+        "冷挤压",
+        "冷锻",
+        "凸模压力",
+        "锥角",
+        "forward rod extrusion",
+        "正挤压凸模压力"
+      ],
+      "group": "rolling-extrusion-drawing",
+      "slug": "y-6203-cold-forward-extrusion",
+      "guidance": "Most tool steels stand 2000 to 2500 MPa on a punch, so a pressure near this calls for a softer billet or a second step. The best angle is often smaller than what a shop uses.",
+      "updated": "2026-12-26T06:17:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-6203-V1"
     },
     {
       "id": "mechanical/Y-6204",
@@ -1611634,6 +1614471,256 @@
       "featured_case": "Y-8103-V1"
     },
     {
+      "id": "mechanical/Y-8104",
+      "name": "Carbon potential from oxygen probe, dew point or CO2",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Carbon potential and carbon activity of a furnace gas from the voltage of an oxygen probe, the carbon dioxide or the dew point, with the readings that the other two instruments should show.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "temperature",
+          "description": "Temperature of the furnace.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": 750.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "carbon_monoxide",
+          "description": "Carbon monoxide in the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "CO",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "percent"
+          },
+          "symbol_latex": "\\mathrm{CO}"
+        },
+        {
+          "name": "hydrogen",
+          "description": "Hydrogen in the gas, needed for the dew point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_2",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "percent"
+          },
+          "symbol_latex": "H_{2}"
+        },
+        {
+          "name": "probe_voltage",
+          "description": "Voltage of the oxygen probe against air, in millivolts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "mV",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1400.0,
+            "unit": "mV"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "carbon_dioxide",
+          "description": "Carbon dioxide in the gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "CO_2",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "percent"
+          },
+          "symbol_latex": "\\mathrm{CO}_{2}"
+        },
+        {
+          "name": "dew_point",
+          "description": "Dew point of the gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_d",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{d}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "carbon_potential",
+          "description": "Carbon in plain steel that is in balance with the gas.",
+          "unit": "percent",
+          "symbol": "C_p",
+          "symbol_latex": "C_p"
+        },
+        {
+          "name": "carbon_activity",
+          "description": "Carbon activity against graphite.",
+          "unit": "1",
+          "symbol": "a_C",
+          "symbol_latex": "a_{C}"
+        },
+        {
+          "name": "probe_reading",
+          "description": "Voltage of an oxygen probe in this gas.",
+          "unit": "mV",
+          "symbol": "E_p",
+          "symbol_latex": "E_{p}"
+        },
+        {
+          "name": "dioxide_reading",
+          "description": "Carbon dioxide in balance.",
+          "unit": "percent",
+          "symbol": "CO_2e",
+          "symbol_latex": "\\mathrm{CO}_{\\mathrm{2e}}"
+        },
+        {
+          "name": "dew_reading",
+          "description": "Dew point in balance.",
+          "unit": "degC",
+          "symbol": "t_e",
+          "symbol_latex": "t_{e}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "oxygen_exponent",
+          "description": "Decimal logarithm of the oxygen pressure in bar.",
+          "unit": "1",
+          "symbol": "lg p",
+          "symbol_latex": "\\mathrm{lg p}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p_O2 = 0.209·exp(−4·F·E/(R·T_K))",
+          "latex": "p_{O_2} = 0.209 \\, e^{-4 F E/(R T_K)}"
+        },
+        {
+          "text": "√p_O2 = (CO_2/CO)·exp((86.81 − 282400/T_K)/R) = (p_H2O/H_2)·exp((55.85 − 247500/T_K)/R)",
+          "latex": "\\sqrt{p_{O_2}} = \\frac{CO_2}{CO} \\, e^{(86.81 - 282400/T_K)/R} = \\frac{p_{H_2O}}{H_2} \\, e^{(55.85 - 247500/T_K)/R}"
+        },
+        {
+          "text": "a_C = CO²/CO_2·exp(20530.65/T_K − 20.98)",
+          "latex": "a_C = \\frac{CO^2}{CO_2} \\, e^{20530.65/T_K - 20.98}"
+        },
+        {
+          "text": "E = 876.5 + 0.1601·T_F − (55.75 − 0.1249·T_F)·lg C_p − (25.337 + 0.05512·T_F)·lg(CO/20)",
+          "latex": "\\begin{aligned} E = {} & 876.5 + 0.1601\\, T_F - (55.75 - 0.1249\\, T_F) \\lg C_p \\\\ & - (25.337 + 0.05512\\, T_F) \\lg\\frac{CO}{20} \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "The gas has a pressure of 1 bar and is in balance with the steel and in itself.",
+        "The steel is plain carbon steel."
+      ],
+      "limitations": [
+        "Alloyed steel takes up another carbon content: chromium raises it, nickel and silicon lower it.",
+        "A furnace gas is rarely in full balance. Correct the result with a foil test."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Systems and methods for controlling the activity of carbon in heat treating atmospheres, US patent 6591215",
+          "license_status": "method_cited",
+          "publisher": "United States Patent and Trademark Office",
+          "year": 2003,
+          "section": "Equations 1 and 23",
+          "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6591215",
+          "note": "Read as extracted text for the voltage of the probe over carbon, carbon monoxide and temperature. Compared with the free energies of the thesis above: both agree within about 10 % in the carbon activity."
+        },
+        {
+          "title": "Fundamentals of mass transfer in gas carburizing, doctoral thesis",
+          "license_status": "method_cited",
+          "publisher": "Worcester Polytechnic Institute, O. Karabelchtchikova",
+          "year": 2007,
+          "section": "Equations 7 and 9, free energies of H₂O and CO₂, table 2",
+          "url": "https://digital.wpi.edu/downloads/vq27zn50f",
+          "note": "Read as extracted text for the carbon activity of both reactions; the activity of 0.27 that it gives for an endothermic gas at 925 °C is used as a verification case."
+        },
+        {
+          "title": "How do I convert between units of dew point and relative humidity?",
+          "license_status": "method_cited",
+          "publisher": "National Physical Laboratory (UK)",
+          "section": "Equations 2 and 3 (Magnus formulas over water and over ice)",
+          "url": "https://npl.co.uk/resources/q-a/how-do-i-convert-between-units-of-dew-point-and-re",
+          "note": "Read for the coefficients 17.62 and 243.12 °C over water (within 0.6 % from -45 to 60 °C) and 22.46 and 272.62 °C over ice (within 1 % from -65 to 0 °C), and the pressure 611.2 Pa."
+        }
+      ],
+      "related": [
+        "mechanical/Y-8101",
+        "mechanical/Y-8102",
+        "mechanical/Y-8103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "published": 1,
+          "reject": 4
+        },
+        "file": "validation/mechanical/Y-8104.yaml"
+      },
+      "name_zh": "碳势换算（氧探头、露点、CO2）",
+      "keywords": [
+        "carbon potential",
+        "oxygen probe",
+        "dew point",
+        "carburizing atmosphere",
+        "carbon activity",
+        "endothermic gas",
+        "碳势",
+        "氧探头",
+        "露点",
+        "渗碳气氛",
+        "碳活度",
+        "carbon potential dew point",
+        "氧探头碳势"
+      ],
+      "group": "carburizing",
+      "slug": "y-8104-carbon-potential-probe",
+      "guidance": "Use this to compare the instruments of a furnace or to find a set point. A probe that reads 10 mV wrong shifts the carbon potential by more than a tenth of its value.",
+      "updated": "2026-12-26T06:17:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-8104-V1"
+    },
+    {
       "id": "mechanical/Y-8105",
       "name": "Nitriding depth and time from a trial",
       "version": "1.0.0",
@@ -1615495,6 +1618582,516 @@
         }
       ],
       "featured_case": "Y-9006-V1"
+    },
+    {
+      "id": "mechanical/Y-9007",
+      "name": "Time per part on a press brake",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Time to load, bend and remove a sheet part by hand on a press brake, with set-up shared over the lot.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "part_length",
+          "description": "Length of the part.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "part_width",
+          "description": "Width of the part.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "bends",
+          "description": "Number of bends.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "stroke_time",
+          "description": "Time of one stroke of the press with positioning.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "turn_time",
+          "description": "Time to turn the part between two bends.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "s"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "included in the stroke",
+            "unit": "s"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "setup_time",
+          "description": "Time to set the tools for the lot.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_r",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "min"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "tools stand ready",
+            "unit": "min"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "lot_size",
+          "description": "Parts in the lot.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "single part",
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "hourly_rate",
+          "description": "Cost of machine and worker per hour, in any currency.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1/hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/hour"
+          },
+          "symbol_latex": "k"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "handling_time",
+          "description": "Time to load and remove the part.",
+          "unit": "s",
+          "symbol": "t_h",
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "cycle_time",
+          "description": "Time per part without set-up.",
+          "unit": "s",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "part_time",
+          "description": "Time per part with its share of the set-up.",
+          "unit": "s",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "lot_time",
+          "description": "Time for the lot.",
+          "unit": "hour",
+          "symbol": "t_N",
+          "symbol_latex": "t_{N}"
+        },
+        {
+          "name": "parts_per_hour",
+          "description": "Parts per hour without set-up.",
+          "unit": "1/hour",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "part_cost",
+          "description": "Cost per part in that currency.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_h = 3.8 + 0.11·(L + W), L and W in cm",
+          "latex": "t_h = 3.8 + 0.11 (L + W), \\quad L, W \\text{ in cm}"
+        },
+        {
+          "text": "t_c = t_h + n·t_s + (n − 1)·t_w",
+          "latex": "t_c = t_h + n t_s + (n - 1) t_w"
+        },
+        {
+          "text": "t_p = t_c + t_r/N",
+          "latex": "t_p = t_c + \\frac{t_r}{N}"
+        }
+      ],
+      "assumptions": [
+        "One worker loads and removes each part by hand.",
+        "The part is handled once and stays at the machine for all of its bends."
+      ],
+      "limitations": [
+        "The handling time is a fit for small parts of sheet metal.",
+        "Breaks and faults are not in here; see mechanical/Y-9001 for a full time per piece."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "2.810 Manufacturing Processes and Systems, homework 4 solutions: sheet metal forming",
+          "license_status": "method_cited",
+          "publisher": "Massachusetts Institute of Technology",
+          "year": 2015,
+          "section": "Problem 2, part c, with equation 9.22 of Boothroyd",
+          "url": "https://web.mit.edu/2.810/www/files/homeworks/2015_homeworks/sol/hw4-sheet-forming-solutions-2015.pdf",
+          "note": "Read on the page itself. The equation is for centimetres, as the cost equations around it; the solution puts 4 and 1 INCHES into it, so its 4.35 s belong to a part of 4 by 1 cm."
+        },
+        {
+          "title": "Time of a bent part",
+          "license_status": "own_derivation",
+          "note": "Handling once, one stroke for each bend, turns between the bends, shared set-up."
+        }
+      ],
+      "related": [
+        "mechanical/Y-9001",
+        "mechanical/Y-9008",
+        "mechanical/Y-5101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Y-9007.yaml"
+      },
+      "name_zh": "折弯一个零件的时间（折弯工时）",
+      "keywords": [
+        "press brake time",
+        "bending time",
+        "how long to bend a part",
+        "bend a bracket",
+        "handling time",
+        "sheet metal cost",
+        "折弯工时",
+        "折弯时间",
+        "折弯多少秒",
+        "折弯零件",
+        "上下料时间",
+        "钣金工时",
+        "单件工时",
+        "bending operation time",
+        "折弯单件工时"
+      ],
+      "group": "production-time-capacity",
+      "slug": "y-9007-press-brake-time",
+      "guidance": "Use this for a first quotation. The handling often takes longer than the bending, so fewer pieces with more bends each are cheaper.",
+      "updated": "2026-12-26T06:17:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-9007-V1"
+    },
+    {
+      "id": "mechanical/Y-9008",
+      "name": "Time to load and clamp a part by hand",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Time to pick up a part and clamp it in a vise, chuck, collet or with clamps, by the weight of the part, after the tables of an MIT booklet.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fixture",
+          "description": "Machine and way of clamping. The mill rows are for a manual vertical mill, the cnc rows for a CNC mill or a horizontal mill.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "mill_vise",
+            "mill_quick_vise",
+            "mill_clamps",
+            "cnc_vise",
+            "cnc_quick_vise",
+            "cnc_clamps",
+            "lathe_chuck",
+            "lathe_collet",
+            "drill_vise",
+            "drill_quick_vise",
+            "saw_vise",
+            "saw_quick_vise",
+            "grinder_magnet"
+          ]
+        },
+        {
+          "name": "weight",
+          "description": "Weight of the part.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "clampings",
+          "description": "Number of times that the part is clamped.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "clamped once",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "setup_time",
+          "description": "Time to set up the machine for the lot.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_r",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "min"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "machine is ready",
+            "unit": "min"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "lot_size",
+          "description": "Parts in the lot.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "single part",
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "cutting_time",
+          "description": "Cutting time per part.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_m",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t_{m}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "loading_time",
+          "description": "Time for one clamping.",
+          "unit": "min",
+          "symbol": "t_l",
+          "symbol_latex": "t_l"
+        },
+        {
+          "name": "clamping_total",
+          "description": "Time for all clampings of a part.",
+          "unit": "min",
+          "symbol": "t_a",
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "part_time",
+          "description": "Time per part with set-up share and cutting.",
+          "unit": "min",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "lot_time",
+          "description": "Time for the lot.",
+          "unit": "hour",
+          "symbol": "t_N",
+          "symbol_latex": "t_{N}"
+        },
+        {
+          "name": "cutting_share",
+          "description": "Cutting time over the time per part.",
+          "unit": "percent",
+          "symbol": "x",
+          "symbol_latex": "x"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_l = t_i + (t_j − t_i)·(m − m_i)/(m_j − m_i)",
+          "latex": "t_l = t_i + (t_j - t_i) \\frac{m - m_i}{m_j - m_i}"
+        },
+        {
+          "text": "t_a = n·t_l",
+          "latex": "t_a = n t_l"
+        },
+        {
+          "text": "t_p = t_a + t_m + t_r/N",
+          "latex": "t_p = t_a + t_m + \\frac{t_r}{N}"
+        }
+      ],
+      "assumptions": [
+        "The part is lifted by hand and clamped without aligning it with a dial gauge.",
+        "Between two weights of the table the time grows evenly."
+      ],
+      "limitations": [
+        "The times come from a booklet for a model shop of 1996. A pallet, a robot or a hydraulic fixture changes them fully.",
+        "Unloading, cleaning and measuring are not named in the source and may come on top."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Simplified time estimation booklet for basic machining operations",
+          "license_status": "method_cited",
+          "publisher": "Massachusetts Institute of Technology, K. C. Polgar, T. G. Gutowski, G. W. Wentworth",
+          "year": 1996,
+          "section": "Tables of part fixturing time, pages 5 to 22",
+          "url": "https://web.mit.edu/course/2/2.810/www/files/readings/Polgar_TimeEstimation.pdf",
+          "note": "Read on the scanned pages. The tables are for small parts in a model shop; weights in pounds, times in minutes."
+        }
+      ],
+      "related": [
+        "mechanical/Y-9001",
+        "mechanical/Y-9007",
+        "mechanical/Y-9101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 16,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 12,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Y-9008.yaml"
+      },
+      "name_zh": "手工装夹、上下料时间估算",
+      "keywords": [
+        "loading time",
+        "clamping time",
+        "fixturing time",
+        "part handling",
+        "装夹时间",
+        "上下料时间",
+        "辅助时间",
+        "工时定额",
+        "fixturing time by weight",
+        "装夹辅助时间"
+      ],
+      "group": "production-time-capacity",
+      "slug": "y-9008-loading-clamping-time",
+      "guidance": "Use this for a first estimate when no times of your own shop exist. Measured times from your own shop are better.",
+      "updated": "2026-12-26T06:17:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Y-9008-V1"
     },
     {
       "id": "mechanical/Y-9101",

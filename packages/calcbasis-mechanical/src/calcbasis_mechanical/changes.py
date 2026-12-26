@@ -19194,6 +19194,9 @@ CATALOG_CHANGES = {
     "mechanical/Y-2207": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 644},
     ],
+    "mechanical/Y-2208": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Y-2210": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 636},
     ],
@@ -19221,6 +19224,9 @@ CATALOG_CHANGES = {
     "mechanical/Y-2308": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 644},
     ],
+    "mechanical/Y-2309": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Y-2310": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 636},
     ],
@@ -19247,6 +19253,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Y-2501": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 636},
+    ],
+    "mechanical/Y-2503": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Y-2505": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 644},
@@ -19347,6 +19356,9 @@ CATALOG_CHANGES = {
     "mechanical/Y-3401": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 636},
     ],
+    "mechanical/Y-3402": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Y-3403": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 650},
     ],
@@ -19373,6 +19385,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Y-4007": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 650},
+    ],
+    "mechanical/Y-4008": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Y-4009": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 636},
@@ -19460,6 +19475,12 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Y-5012": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 636},
+    ],
+    "mechanical/Y-5013": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Y-5014": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Y-5015": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 650},
@@ -19611,11 +19632,17 @@ CATALOG_CHANGES = {
     "mechanical/Y-6010": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 650},
     ],
+    "mechanical/Y-6011": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Y-6101": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 636},
     ],
     "mechanical/Y-6102": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 636},
+    ],
+    "mechanical/Y-6103": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Y-6108": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 650},
@@ -19625,6 +19652,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Y-6202": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 636},
+    ],
+    "mechanical/Y-6203": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Y-6204": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 650},
@@ -19812,6 +19842,9 @@ CATALOG_CHANGES = {
     "mechanical/Y-8103": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 644},
     ],
+    "mechanical/Y-8104": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Y-8105": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 650},
     ],
@@ -19856,6 +19889,12 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Y-9006": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 644},
+    ],
+    "mechanical/Y-9007": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Y-9008": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Y-9101": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 644},

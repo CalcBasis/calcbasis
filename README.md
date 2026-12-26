@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,869** in total: 5,194 open source, 675 closed source in the hosted service |
-| **Verification cases** | **35,581**: 2,455 from published literature, 13,470 hand calculations, 2,844 cross-checks, 7,519 boundary and 9,293 reject cases |
+| **Calculations** | **5,882** in total: 5,207 open source, 675 closed source in the hosted service |
+| **Verification cases** | **35,662**: 2,471 from published literature, 13,481 hand calculations, 2,857 cross-checks, 7,538 boundary and 9,315 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -933,7 +933,7 @@ cross-laminated timber, vibration, fire and earthquake.
 </details>
 
 <details>
-<summary><b>🛠️ Machining and manufacturing</b> · 295 open, more being added</summary>
+<summary><b>🛠️ Machining and manufacturing</b> · 308 open, more being added</summary>
 
 <br>
 
@@ -943,27 +943,27 @@ cross-laminated timber, vibration, fire and earthquake.
 | [Tool life and cutting economics](https://calcbasis.com/calculations/mechanical/tool-life/) | 12 |
 | [Turning and boring](https://calcbasis.com/calculations/mechanical/turning-boring/) | 9 |
 | [Milling](https://calcbasis.com/calculations/mechanical/milling/) | 9 |
-| [Drilling, tapping and threading](https://calcbasis.com/calculations/mechanical/drilling-threading/) | 17 |
-| [Gear cutting, broaching and sawing](https://calcbasis.com/calculations/mechanical/gear-cutting-sawing/) | 11 |
+| [Drilling, tapping and threading](https://calcbasis.com/calculations/mechanical/drilling-threading/) | 19 |
+| [Gear cutting, broaching and sawing](https://calcbasis.com/calculations/mechanical/gear-cutting-sawing/) | 12 |
 | [Grinding](https://calcbasis.com/calculations/mechanical/grinding/) | 16 |
-| [Spark, electrochemical, jet and laser cutting](https://calcbasis.com/calculations/mechanical/nontraditional-machining/) | 17 |
-| [Machine tools, locating and clamping](https://calcbasis.com/calculations/mechanical/machine-tools-fixtures/) | 26 |
-| [Blanking, punching and shearing](https://calcbasis.com/calculations/mechanical/blanking-punching/) | 10 |
+| [Spark, electrochemical, jet and laser cutting](https://calcbasis.com/calculations/mechanical/nontraditional-machining/) | 18 |
+| [Machine tools, locating and clamping](https://calcbasis.com/calculations/mechanical/machine-tools-fixtures/) | 27 |
+| [Blanking, punching and shearing](https://calcbasis.com/calculations/mechanical/blanking-punching/) | 12 |
 | [Sheet metal bending](https://calcbasis.com/calculations/mechanical/sheet-bending/) | 11 |
 | [Deep drawing and hole flanging](https://calcbasis.com/calculations/mechanical/deep-drawing/) | 14 |
 | [Sheet metal strain and forming limits](https://calcbasis.com/calculations/mechanical/sheet-strain-limits/) | 5 |
 | [Plate rolling and tube bending](https://calcbasis.com/calculations/mechanical/plate-rolling-tube-bending/) | 10 |
-| [Forging and upsetting](https://calcbasis.com/calculations/mechanical/forging/) | 8 |
-| [Rolling, extrusion and wire drawing](https://calcbasis.com/calculations/mechanical/rolling-extrusion-drawing/) | 10 |
+| [Forging and upsetting](https://calcbasis.com/calculations/mechanical/forging/) | 9 |
+| [Rolling, extrusion and wire drawing](https://calcbasis.com/calculations/mechanical/rolling-extrusion-drawing/) | 12 |
 | [Powder metallurgy](https://calcbasis.com/calculations/mechanical/powder-metallurgy/) | 6 |
 | [Sand and centrifugal casting](https://calcbasis.com/calculations/mechanical/sand-casting/) | 12 |
 | [Die casting and injection moulding](https://calcbasis.com/calculations/mechanical/die-casting-injection-molding/) | 14 |
 | [Plastics forming and composites](https://calcbasis.com/calculations/mechanical/polymer-composite-forming/) | 8 |
 | [Additive manufacturing](https://calcbasis.com/calculations/mechanical/additive-manufacturing/) | 5 |
 | [Hardenability, hardening and tempering](https://calcbasis.com/calculations/mechanical/heat-treatment-hardening/) | 9 |
-| [Carburising](https://calcbasis.com/calculations/mechanical/carburizing/) | 4 |
+| [Carburising](https://calcbasis.com/calculations/mechanical/carburizing/) | 5 |
 | [Surface hardening and coating](https://calcbasis.com/calculations/mechanical/surface-treatment-coating/) | 8 |
-| [Production time and capacity](https://calcbasis.com/calculations/mechanical/production-time-capacity/) | 6 |
+| [Production time and capacity](https://calcbasis.com/calculations/mechanical/production-time-capacity/) | 8 |
 | [Manufacturing cost and lot size](https://calcbasis.com/calculations/mechanical/manufacturing-cost/) | 5 |
 | [Production line flow](https://calcbasis.com/calculations/mechanical/production-line-flow/) | 3 |
 | [Process control and sampling](https://calcbasis.com/calculations/mechanical/process-control-sampling/) | 5 |
@@ -996,6 +996,8 @@ forming, section rolling, crank press check, roll crown, extrusion yield, tube d
 Oblique cutting, broach teeth, centreless rounding, flame cutting oxygen, rest pads, magnetic chucks, box blanks, flanging force, bulging,
 Hill 48, tube springback, roll forming, levelling, can extrusion, Heckel curve, carbon equivalent, thin wall filling, Ac1 and Ac3, tempered
 hardness, nitriding time, roughness shapes.
+Hobbing chips, thread rolling force, deep hole coolant, beam focus, holder seat at speed, fine blanking, sheared edges, hot flow stress, hot
+rolling, forward extrusion, carbon potential, press brake and clamping times.
 
 </details>
 
@@ -1176,7 +1178,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 5,194 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,207 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

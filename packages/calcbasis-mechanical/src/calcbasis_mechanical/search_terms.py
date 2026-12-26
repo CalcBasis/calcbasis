@@ -8864,6 +8864,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/Y-2206": ("G73 G83 time", "深孔钻时间"),
     "mechanical/Y-2207": ("long drill breaks", "钻头失稳"),
+    "mechanical/Y-2208": ("deep hole drill coolant", "枪钻冷却液"),
     "mechanical/Y-2210": (
         "chamfer tool depth",
         "how deep to plunge a countersink",
@@ -8898,6 +8899,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/Y-2306": ("multi start thread helix", "多头螺纹车削"),
     "mechanical/Y-2307": ("thread mill programming", "螺纹铣削时间"),
     "mechanical/Y-2308": ("roll threading blank", "搓丝坯径", "滚螺纹坯料直径", "滚M10螺纹"),
+    "mechanical/Y-2309": ("roll threads force", "滚丝力"),
     "mechanical/Y-2310": ("micrometer over wires on a thread", "reading over wires", "M值计算", "三针直径", "量针直径"),
     "mechanical/Y-2311": ("127 tooth gear metric thread inch lathe", "交换齿轮怎么配"),
     "mechanical/Y-2401": ("pull force of a keyway broach", "broach teeth in contact", "拉床拉力", "拉花键孔", "拉键槽"),
@@ -8932,6 +8934,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "how long to hob a gear",
         "time to hob a gear",
     ),
+    "mechanical/Y-2503": ("hob chip load", "滚刀进给"),
     "mechanical/Y-2505": ("hob scallops", "滚齿齿面波纹"),
     "mechanical/Y-2506": (
         "shaper cutter strokes per minute",
@@ -9049,6 +9052,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "plasma cutting speed",
         "激光功率选多大",
     ),
+    "mechanical/Y-3402": ("M2 focus diameter", "焦点直径"),
     "mechanical/Y-3403": ("plasma cut time", "等离子切割时间"),
     "mechanical/Y-3405": ("oxyacetylene cutting oxygen use", "一瓶氧气能割多少米"),
     "mechanical/Y-3406": (
@@ -9084,6 +9088,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "live centre load turning a shaft",
         "live centre",
     ),
+    "mechanical/Y-4008": ("HSK taper loose speed", "刀柄锥面松动转速"),
     "mechanical/Y-4009": (
         "servo motor sizing ball screw axis",
         "滑台电机选型",
@@ -9193,6 +9198,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "冲小孔冲针会断",
         "冲针断裂",
     ),
+    "mechanical/Y-5013": ("fineblanking", "精冲力"),
+    "mechanical/Y-5014": ("burr height clearance", "毛刺高度"),
     "mechanical/Y-5015": ("transfer press off centre load", "连续模 偏载"),
     "mechanical/Y-5016": ("squaring shear force", "shear blade rake", "剪板机吨位", "剪切不锈钢板厚度"),
     "mechanical/Y-5101": (
@@ -9344,6 +9351,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "锻锤打几下",
     ),
     "mechanical/Y-6010": ("press tonnage curve", "冲床许用吨位曲线"),
+    "mechanical/Y-6011": ("hot deformation resistance", "热锻变形抗力"),
     "mechanical/Y-6101": (
         "angle of bite rolling",
         "轧机咬入角",
@@ -9358,6 +9366,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "roll force for strip",
         "rolling force of wide strip",
     ),
+    "mechanical/Y-6103": ("hot strip mill pass force", "热轧力矩"),
     "mechanical/Y-6108": ("roll camber calender", "辊子中凸度"),
     "mechanical/Y-6201": ("direct and indirect extrusion", "billet extrusion force", "正挤压 反向挤压"),
     "mechanical/Y-6202": (
@@ -9367,6 +9376,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "press force to extrude an aluminium profile",
         "extrude aluminium",
     ),
+    "mechanical/Y-6203": ("forward rod extrusion", "正挤压凸模压力"),
     "mechanical/Y-6204": ("impact extrusion force", "冲击挤压力"),
     "mechanical/Y-6205": ("billet length for profile", "铝型材 挤压 出材率", "铝棒挤出多少米型材", "一根铝棒"),
     "mechanical/Y-6206": ("draw bench force", "拉拔功率", "冷拔力", "wire temperature rise drawing"),
@@ -9521,6 +9531,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "hours to carburize a case",
     ),
     "mechanical/Y-8103": ("carbon profile after diffusion stage", "碳势分段"),
+    "mechanical/Y-8104": ("carbon potential dew point", "氧探头碳势"),
     "mechanical/Y-8105": ("nitriding hours case depth", "氮化多久", "渗氮时间", "渗氮多少小时", "how long to nitride"),
     "mechanical/Y-8106": (
         "equivalent time at temperature diffusion",
@@ -9555,6 +9566,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/Y-9004": ("availability performance quality", "设备利用率"),
     "mechanical/Y-9005": ("machine requirement planning", "CNC capacity", "设备台数计算", "需要多少台机床", "机床台数"),
     "mechanical/Y-9006": ("80 percent learning curve", "Wright Crawford curve", "ramp up hours"),
+    "mechanical/Y-9007": ("bending operation time", "折弯单件工时"),
+    "mechanical/Y-9008": ("fixturing time by weight", "装夹辅助时间"),
     "mechanical/Y-9101": (
         "cost per part tooling amortization",
         "模具费分摊",

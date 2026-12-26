@@ -420,3 +420,34 @@ def test_every_lobe_that_grows_is_counted():
     margins = [run("Y-3012", lobes=n, **machine)["margin"] for n in range(2, 31)]
     assert whole["growing_count"] == sum(a < 0 for a in margins)
     assert whole["worst_margin"] == pytest.approx(min(margins))
+
+
+def test_carbon_potential_instruments_agree():
+    gas = {"temperature": "900 degC", "carbon_monoxide": "24 percent", "hydrogen": "30 percent"}
+    a = run("Y-8104", **gas, carbon_dioxide="0.2 percent")
+    b = run("Y-8104", **gas, dew_point=f"{a['dew_reading']!r} degC")
+    c = run("Y-8104", **gas, probe_voltage=f"{a['probe_reading']!r} mV")
+    for other in (b, c):
+        assert other["carbon_potential"] == pytest.approx(a["carbon_potential"], rel=1e-9)
+        assert other["dioxide_reading"] == pytest.approx(0.2, rel=1e-9)
+
+
+def test_hobbing_feed_for_a_chip_gives_that_chip():
+    hob = dict(
+        module="3 mm", teeth=31, helix_angle="15 deg", hob_diameter="90 mm", gashes=14, starts=2, depth="6.75 mm"
+    )
+    feed = run("Y-2503", **hob, axial_feed="1 mm/rev", target_thickness="0.25 mm")["allowed_feed"]
+    assert run("Y-2503", **hob, axial_feed=f"{feed!r} mm/rev")["chip_thickness"] == pytest.approx(0.25)
+
+
+def test_best_extrusion_angle_needs_the_least_force():
+    rod = dict(
+        billet_diameter="40 mm",
+        rod_diameter="25 mm",
+        contact_length="50 mm",
+        mean_flow_stress="700 MPa",
+        initial_flow_stress="350 MPa",
+    )
+    best = run("Y-6203", **rod, half_angle="30 deg")["best_half_angle"]
+    low, mid, high = (run("Y-6203", **rod, half_angle=f"{best + d} deg")["punch_force"] for d in (-1, 0, 1))
+    assert mid < low and mid < high

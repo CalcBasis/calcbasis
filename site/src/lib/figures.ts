@@ -35,6 +35,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'arc-tool-path' | 'move-speed-profile' | 'nose-in-cut' | 'eccentric-work' | 'ramp-moves' | 'plunge-steps' | 'thread-mill-orbit' | 'peck-cycle' | 'centre-hole' | 'rolled-profile' | 'saw-teeth' | 'long-drill' | 'wheel-life' | 'centreless-wheels' | 'dresser-lead' | 'honing-cross' | 'lap-plate' | 'wire-offset' | 'electrode-wear' | 'common-cut-grid' | 'runout-teeth' | 'stability-pockets' | 'bushing-tilt' | 'allowance-layers' | 'vise-jaws' | 'vacuum-plate' | 'pressed-sleeve' | 'lever-clamp' | 'coolant-jet'
   | 'facing-disc' | 'rake-planes' | 'flank-wear-curve' | 'parting-blade' | 'shaper-stroke' | 'grit-chip-room' | 'grinding-heat' | 'peen-dents' | 'almen-curve' | 'spark-circuit' | 'grain-dent' | 'ultrasonic-slurry' | 'water-intensifier' | 'plasma-bevel' | 'lathe-centres-forces' | 'die-stations-plan' | 'bottoming-die' | 'brake-bending' | 'ironing-pass' | 'stroke-work-area' | 'shear-spin-cone' | 'tube-in-square-die' | 'tube-seal-plunger' | 'stretch-over-block' | 'shell-flat-ends' | 'section-three-rolls' | 'press-force-curve' | 'roll-crown-sag' | 'tube-plug-die' | 'oil-in-pores'
   | 'oblique-edge' | 'broach-tooth' | 'centreless-contacts' | 'three-pads' | 'magnetic-chuck' | 'box-blank' | 'sheet-dome' | 'hill-locus' | 'tube-springback' | 'roll-forming-flower' | 'sheet-leveller' | 'can-extrusion' | 'heckel-line' | 'thin-wall-fill' | 'temper-softening' | 'layer-growth' | 'regular-marks'
+  | 'deep-hole-drill' | 'thread-roll-dies' | 'hob-chip-comma' | 'beam-focus' | 'hollow-shank-seat' | 'fine-blanking' | 'sheared-edge' | 'hot-stress-curves' | 'sticking-roll-hill' | 'rod-extrusion-die' | 'probe-carbon-curve'
   | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
@@ -16236,5 +16237,60 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'regular-marks', title: 'Regular marks of the same height',
     labels: { Rt: 'R_t' },
     caption: 'The same height gives a different Ra for each shape.',
+  },
+  'mechanical/Y-2208': {
+    figure: 'deep-hole-drill', title: 'Way of the coolant',
+    labels: { d: 'd', L: 'L', Q: 'Q', vf: 'v_f' },
+    caption: 'The narrow duct takes the pressure; the flute needs enough speed to carry the chips.',
+  },
+  'mechanical/Y-2309': {
+    figure: 'thread-roll-dies', title: 'Blank between two dies',
+    labels: { dk: 'd_k', P: 'P_x', T: 'T_x', v: 'v' },
+    caption: 'Every half turn the other die meets the ridge and presses it a little deeper.',
+  },
+  'mechanical/Y-2503': {
+    figure: 'hob-chip-comma', title: 'Chip between two passes of the tooth',
+    labels: { fa: 'f_a', T: 'T', hx: 'h_x' },
+    caption: 'Each turn of the gear moves the hob on by the feed; the chip lies between the two arcs.',
+  },
+  'mechanical/Y-3402': {
+    figure: 'beam-focus', title: 'Lens and focus',
+    labels: { D: 'D', f: 'f', d0: 'd_f', z: 'z', d: 'd' },
+    caption: 'A wide beam at the lens gives a small focus with little depth.',
+  },
+  'mechanical/Y-4008': {
+    figure: 'hollow-shank-seat', title: 'Shank in the spindle',
+    labels: { d: 'd', di: 'd_i', D: 'D', L: 'L', F: 'F_d' },
+    caption: 'At speed the wide spindle grows more than the thin shank, and the seat loses its interference.',
+  },
+  'mechanical/Y-5013': {
+    figure: 'fine-blanking', title: 'Three forces on the sheet',
+    labels: { Fs: 'F_s', Fr: 'F_r', Fc: 'F_c', t: 't' },
+    caption: 'The ring and the counter punch keep the sheet under pressure, so it shears without a crack.',
+  },
+  'mechanical/Y-5014': {
+    figure: 'sheared-edge', title: 'Zones of the cut edge',
+    labels: { t: 't', hr: 'h_r', hb: 'h_b', hf: 'h_f', hg: 'h_g', th: 'θ_f' },
+    caption: 'The smooth band is sheared; below it the sheet has cracked.',
+  },
+  'mechanical/Y-6011': {
+    figure: 'hot-stress-curves', title: 'Flow stress of steel 43CrNi',
+    labels: { s: 'σ', T: 'T' },
+    caption: 'Drawn with the constants of the source: a hotter and slower pass needs less force.',
+  },
+  'mechanical/Y-6103': {
+    figure: 'sticking-roll-hill', title: 'Pressure on the arc of contact',
+    labels: { h1: 'h_1', h2: 'h_2', hn: 'h_n', pm: 'p_m', l: 'l' },
+    caption: 'Drawn for strip from 10 to 7 mm. Friction points to the neutral point from both sides.',
+  },
+  'mechanical/Y-6203': {
+    figure: 'rod-extrusion-die', title: 'Punch, billet and die',
+    labels: { F: 'F', D: 'D', d: 'd', a: 'α', L: 'L' },
+    caption: 'A steep cone shears the metal, a slim one rubs on a long wall; the best angle lies between.',
+  },
+  'mechanical/Y-8104': {
+    figure: 'probe-carbon-curve', title: 'Voltage and carbon',
+    labels: { E: 'E', Cp: 'C_p' },
+    caption: 'A few millivolts more mean much more carbon.',
   },
 };

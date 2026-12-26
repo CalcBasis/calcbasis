@@ -1101,6 +1101,22 @@ MANUFACTURING = {
             r"\tau = \frac{16 M}{\pi d_e^3}, \quad \sigma_v = \sqrt{\sigma^2 + 3 \tau^2}",
         ],
     },
+    "mechanical/Y-2208": {
+        "group": "drilling-threading",
+        "slug": "y-2208-deep-hole-coolant",
+        "featured_case": "Y-2208-V1",
+        "guidance": (
+            "Small drills need a high pressure for a small flow, large drills the other way round. Check "
+            "the result against the maker's chart before you buy a pump."
+        ),
+        "formulas_latex": [
+            r"Q = A_f v_f",
+            r"v = \frac{4 Q}{n \pi d^2}, \quad Re = \frac{v d}{\nu}",
+            r"\lambda = \max\left(\frac{64}{Re}, \frac{0.3164}{Re^{0.25}}\right)",
+            r"p = \left(\lambda \frac{L}{d} + \zeta\right) \frac{\rho v^2}{2}",
+            r"\Delta T = \frac{P_c}{\rho c Q}",
+        ],
+    },
     "mechanical/Y-2210": {
         "group": "drilling-threading",
         "slug": "y-2210-countersink-depth-diameter",
@@ -1242,6 +1258,21 @@ MANUFACTURING = {
             r"g = \frac{P d_0}{c d}",
         ],
     },
+    "mechanical/Y-2309": {
+        "group": "drilling-threading",
+        "slug": "y-2309-thread-rolling-force",
+        "featured_case": "Y-2309-V1",
+        "guidance": (
+            "Take the resistance from a test on the same metal; the source uses 2940 MPa for a soft steel "
+            "of 110 HV. For the diameter of the blank use mechanical/Y-2308."
+        ),
+        "formulas_latex": [
+            r"\xi(\nu) = f(\nu) - \frac{s P}{h}",
+            r"\lambda = 1 - \sqrt{1 - \xi}",
+            r"P(\nu) = \tfrac{1}{2} H L \sqrt{\frac{d_k h}{2}} \left(\lambda(\nu) + \lambda(\nu - \tfrac{1}{2})\right) \sqrt{\xi(\nu) - \xi(\nu - \tfrac{1}{2})}",
+            r"T = \frac{P b}{d_k}, \quad b = \sqrt{\frac{d_k h}{2} \left(\xi(\nu) - \xi(\nu - \tfrac{1}{2})\right)}",
+        ],
+    },
     "mechanical/Y-2310": {
         "group": "drilling-threading",
         "slug": "y-2310-three-wire-measurement",
@@ -1380,6 +1411,20 @@ MANUFACTURING = {
             r"L = N b + b_s + A + U",
             r"n = \frac{1000 v_c}{\pi D}, \quad n_g = \frac{n k}{z}",
             r"t = \sum \frac{z L}{n k f_a}, \quad t_g = \frac{t}{N}",
+        ],
+    },
+    "mechanical/Y-2503": {
+        "group": "gear-cutting-sawing",
+        "slug": "y-2503-hobbing-chip-thickness",
+        "featured_case": "Y-2503-V1",
+        "guidance": (
+            "The thickness limits the feed: high speed steel hobs are often run near 0.2 mm, as in the "
+            "source. Ask the maker of the hob for the limit of the tool."
+        ),
+        "formulas_latex": [
+            r"i = \frac{n_i}{z_0}",
+            r"\begin{aligned} h_x = {} & 4.9 \, m_n \, z_2^{0.00925 \beta - 0.542} \, e^{-0.015 \beta} \, e^{-0.015 x} \\ & \cdot \left(\frac{d_{a0}}{2 m_n}\right)^{-0.00825 \beta - 0.225} i^{-0.877} \left(\frac{f_a}{m_n}\right)^{0.511} \left(\frac{T}{m_n}\right)^{0.319} \end{aligned}",
+            r"f_x = f_a \left(\frac{h_t}{h_x}\right)^{1/0.511}",
         ],
     },
     "mechanical/Y-2505": {
@@ -1889,6 +1934,22 @@ MANUFACTURING = {
             r"E_l = \frac{P}{v}",
         ],
     },
+    "mechanical/Y-3402": {
+        "group": "nontraditional-machining",
+        "slug": "y-3402-beam-spot-power-density",
+        "featured_case": "Y-3402-V1",
+        "guidance": (
+            "Use the power density to compare set-ups and the depth of focus to judge how well the height "
+            "must be kept. For the cutting speed use mechanical/Y-3401."
+        ),
+        "formulas_latex": [
+            r"d_f = \frac{4 M^2 \lambda f}{\pi D}",
+            r"z_R = \frac{\pi d_f^2}{4 M^2 \lambda}",
+            r"d = d_f \sqrt{1 + \left(\frac{z}{z_R}\right)^2}",
+            r"I = \frac{4 P}{\pi d^2}, \quad I_0 = 2 I",
+            r"E_l = \frac{P}{v}, \quad t = \frac{d}{v}",
+        ],
+    },
     "mechanical/Y-3403": {
         "group": "nontraditional-machining",
         "slug": "y-3403-plasma-cutting-speed-rule",
@@ -2024,6 +2085,22 @@ MANUFACTURING = {
             r"A_h = F_a + K,\; A_t = K",
             r"N_{f,r} = F_c \frac{B \pm D}{2 B} \pm F_p \frac{H}{B}",
             r"N_p = \frac{F_a H}{L_s},\; N_y = \frac{F_a D}{2 L_s}",
+        ],
+    },
+    "mechanical/Y-4008": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4008-tool-holder-speed-limit",
+        "featured_case": "Y-4008-V1",
+        "guidance": (
+            "The result shows whether the seat still centres the tool at the chosen speed. The speed "
+            "limit of the holder's maker and its balance grade come first."
+        ),
+        "formulas_latex": [
+            r"\Delta d = \frac{\rho \omega^2 d (3 + \nu_p) (D^2 - d_i^2)}{16 E}",
+            r"n_0 = n \sqrt{\frac{\delta}{\Delta d}}",
+            r"p_0 = \frac{E \delta / d}{\frac{D^2 + d^2}{D^2 - d^2} + \frac{d^2 + d_i^2}{d^2 - d_i^2}}",
+            r"p = p_0 \left(1 - \left(\frac{n}{n_0}\right)^2\right), \quad T = \frac{\pi}{2} \mu p d^2 L",
+            r"M_f = F_d \frac{d_1^2 + d_2^2}{8 d_1}",
         ],
     },
     "mechanical/Y-4009": {
@@ -2469,6 +2546,34 @@ MANUFACTURING = {
             r"d_1 = \frac{4 K t \tau}{\sigma_c}",
             r"F_k = \frac{\pi^3 E d^4}{64 (\mu l)^2}",
             r"l_1 = \frac{\pi}{\mu} \sqrt{\frac{\pi E d^4}{64 S_k F}}",
+        ],
+    },
+    "mechanical/Y-5013": {
+        "group": "blanking-punching",
+        "slug": "y-5013-fine-blanking-forces",
+        "featured_case": "Y-5013-V1",
+        "guidance": (
+            "Use this to choose the press and to set ring and counter pressure for the first trial. For "
+            "common blanking use mechanical/Y-5001."
+        ),
+        "formulas_latex": [
+            r"F_s = L t \tau",
+            r"F_r = k_r F_s, \quad F_c = k_c F_s",
+            r"F = F_s + F_r + F_c",
+        ],
+    },
+    "mechanical/Y-5014": {
+        "group": "blanking-punching",
+        "slug": "y-5014-sheared-edge-quality",
+        "featured_case": "Y-5014-V1",
+        "guidance": (
+            "Measure a trial cut and compare the clearance with the one at which the cracks meet. Tool "
+            "sizes for a chosen clearance are in mechanical/Y-5005."
+        ),
+        "formulas_latex": [
+            r"h_f = t - h_r - h_b",
+            r"\theta_f = \arctan\frac{c}{h_f}",
+            r"c_0 = h_f \tan\theta",
         ],
     },
     "mechanical/Y-5015": {
@@ -3223,6 +3328,22 @@ MANUFACTURING = {
             r"W_a = \frac{J \omega^2}{2} \left(1 - (1 - d)^2\right)",
         ],
     },
+    "mechanical/Y-6011": {
+        "group": "forging",
+        "slug": "y-6011-hot-flow-stress",
+        "featured_case": "Y-6011-V1",
+        "guidance": (
+            "The source gives for steel 43CrNi at a strain of 0.6: Q = 368.1 kJ/mol, A = 2.619e15 1/s, α "
+            "= 0.006598 1/MPa, n = 5.4, for 800 to 1050 °C and 0.01 to 10 1/s. Take the constants of your "
+            "own steel from a test."
+        ),
+        "formulas_latex": [
+            r"Z = \dot\varepsilon \, e^{Q/(R T)}",
+            r"\sigma = \frac{1}{\alpha} \operatorname{arsinh}\left(\left(\frac{Z}{A}\right)^{1/n}\right)",
+            r"m = \frac{\tanh(\alpha \sigma)}{n \alpha \sigma}",
+            r"s_T = -\frac{m \sigma Q}{R T^2}",
+        ],
+    },
     "mechanical/Y-6101": {
         "group": "rolling-extrusion-drawing",
         "slug": "y-6101-rolling-bite-contact-length",
@@ -3253,6 +3374,22 @@ MANUFACTURING = {
             r"\sigma_m = \frac{K \varepsilon^n}{1 + n}, \quad \varepsilon = \ln \frac{t_0}{t_1}",
             r"L = \sqrt{R (t_0 - t_1)}",
             r"T = \lambda F L, \quad P = 4 \pi N T",
+        ],
+    },
+    "mechanical/Y-6103": {
+        "group": "rolling-extrusion-drawing",
+        "slug": "y-6103-hot-rolling-force-sims",
+        "featured_case": "Y-6103-V1",
+        "guidance": (
+            "Take the flow stress at the temperature and strain rate of the pass, for example from "
+            "mechanical/Y-6011. The torque is for both rolls and leaves out friction in the bearings."
+        ),
+        "formulas_latex": [
+            r"R' = R \left(1 + \frac{16 (1 - \nu^2) F}{\pi E w (h_1 - h_2)}\right)",
+            r"2 k \arctan(k \varphi_n) = k \arctan(k \alpha) - \frac{\pi}{4} \ln\frac{h_1}{h_2}, \quad k = \sqrt{\frac{R'}{h_2}}",
+            r"Q_p = \frac{\pi}{2} \sqrt{\frac{1 - r}{r}} \arctan\sqrt{\frac{r}{1 - r}} - \frac{\pi}{4} - k \sqrt{\frac{1 - r}{r}} \ln\frac{h_n}{\sqrt{h_1 h_2}}",
+            r"F = \frac{2}{\sqrt{3}} \sigma_f w \sqrt{R' (h_1 - h_2)} \, Q_p",
+            r"M = \frac{2}{\sqrt{3}} \sigma_f w R R' (\alpha - 2 \varphi_n)",
         ],
     },
     "mechanical/Y-6108": {
@@ -3299,6 +3436,22 @@ MANUFACTURING = {
             r"\varepsilon_x = a + b \ln R_e, \quad \sigma_m = \frac{K (\ln R_e)^n}{1 + n}",
             r"k_x = 0.98 + 0.02 \left(\frac{C_x}{C_c}\right)^{2.25}, \quad C_c = 2 \sqrt{\pi A_1}",
             r"F = p \frac{\pi D_0^2}{4}, \quad P = F v",
+        ],
+    },
+    "mechanical/Y-6203": {
+        "group": "rolling-extrusion-drawing",
+        "slug": "y-6203-cold-forward-extrusion",
+        "featured_case": "Y-6203-V1",
+        "guidance": (
+            "Most tool steels stand 2000 to 2500 MPa on a punch, so a pressure near this calls for a "
+            "softer billet or a second step. The best angle is often smaller than what a shop uses."
+        ),
+        "formulas_latex": [
+            r"\varphi = 2 \ln\frac{D}{d}",
+            r"F_i = A k_m \varphi, \quad F_d = F_i \frac{2 \mu_d}{\sin 2\alpha}",
+            r"F_s = \tfrac{2}{3} \alpha A k_m",
+            r"F_c = \pi D L \mu_c k_0",
+            r"\sin^2(2 \alpha_b) = 6 \mu_d \varphi \cos(2 \alpha_b)",
         ],
     },
     "mechanical/Y-6204": {
@@ -4192,6 +4345,21 @@ MANUFACTURING = {
             r"w_i = D(T_i) t_i, \quad D = D_0 \exp\left(-\frac{Q}{R T}\right)",
         ],
     },
+    "mechanical/Y-8104": {
+        "group": "carburizing",
+        "slug": "y-8104-carbon-potential-probe",
+        "featured_case": "Y-8104-V1",
+        "guidance": (
+            "Use this to compare the instruments of a furnace or to find a set point. A probe that reads "
+            "10 mV wrong shifts the carbon potential by more than a tenth of its value."
+        ),
+        "formulas_latex": [
+            r"p_{O_2} = 0.209 \, e^{-4 F E/(R T_K)}",
+            r"\sqrt{p_{O_2}} = \frac{CO_2}{CO} \, e^{(86.81 - 282400/T_K)/R} = \frac{p_{H_2O}}{H_2} \, e^{(55.85 - 247500/T_K)/R}",
+            r"a_C = \frac{CO^2}{CO_2} \, e^{20530.65/T_K - 20.98}",
+            r"\begin{aligned} E = {} & 876.5 + 0.1601\, T_F - (55.75 - 0.1249\, T_F) \lg C_p \\ & - (25.337 + 0.05512\, T_F) \lg\frac{CO}{20} \end{aligned}",
+        ],
+    },
     "mechanical/Y-8105": {
         "group": "surface-treatment-coating",
         "slug": "y-8105-nitriding-depth-time",
@@ -4387,6 +4555,34 @@ MANUFACTURING = {
             r"Y = A X^b, \quad b = \frac{\ln S}{\ln 2}",
             r"b = \frac{\ln(Y_2 / Y_1)}{\ln(X_2 / X_1)}",
             r"Y_t = A \sum_{X = X_a}^{X_b} X^b",
+        ],
+    },
+    "mechanical/Y-9007": {
+        "group": "production-time-capacity",
+        "slug": "y-9007-press-brake-time",
+        "featured_case": "Y-9007-V1",
+        "guidance": (
+            "Use this for a first quotation. The handling often takes longer than the bending, so fewer "
+            "pieces with more bends each are cheaper."
+        ),
+        "formulas_latex": [
+            r"t_h = 3.8 + 0.11 (L + W), \quad L, W \text{ in cm}",
+            r"t_c = t_h + n t_s + (n - 1) t_w",
+            r"t_p = t_c + \frac{t_r}{N}",
+        ],
+    },
+    "mechanical/Y-9008": {
+        "group": "production-time-capacity",
+        "slug": "y-9008-loading-clamping-time",
+        "featured_case": "Y-9008-V1",
+        "guidance": (
+            "Use this for a first estimate when no times of your own shop exist. Measured times from your "
+            "own shop are better."
+        ),
+        "formulas_latex": [
+            r"t_l = t_i + (t_j - t_i) \frac{m - m_i}{m_j - m_i}",
+            r"t_a = n t_l",
+            r"t_p = t_a + t_m + \frac{t_r}{N}",
         ],
     },
     "mechanical/Y-9101": {

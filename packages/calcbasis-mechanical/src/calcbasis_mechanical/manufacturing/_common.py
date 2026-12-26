@@ -10,6 +10,7 @@ import math
 
 from calcbasis import CalcError, Param, Source
 
+from ..fluidpower._air import NPL_HUMIDITY, dew_point_water, vapour_pressure_water  # noqa: F401
 from ..unitops._common import bisect, one_of, positive, scope_error  # noqa: F401
 
 NPTEL_TITLE = "NPTEL course 112105127, Manufacturing Processes II"
@@ -1237,3 +1238,119 @@ TEMPER_JP = Source(
 )
 PARABOLA = _own("Growth of a layer by diffusion", "Square root of time, with a constant that follows Arrhenius' law.")
 PROFILES = _own("Means of regular profiles", "Integrals of the distance from the mean line over one mark.")
+
+
+# --- hobbing chips, thread rolling, gun drills, beams, tapers, fine blanking, hot rolling, carbon potential, handling ---
+
+HOBBING_EQ = Source(
+    title="Knowledge-based process design of gear hobbing with radial infeed, Gear Technology, September/October 2021",
+    publisher="American Gear Manufacturers Association, authors from WZL, RWTH Aachen University",
+    year=2021,
+    license_status="method_cited",
+    section="Equation 1 (B. Hoffmeister, dissertation, RWTH Aachen 1970) and figure 5",
+    url="https://ik.imagekit.io/agmamedia/gt/issues/0921x/radial-infeed.pdf",
+    note="Read on the page itself. The dissertation was not seen. The article names a gear and a hob for which a feed "
+    "of 1.95 mm gives 0.2 mm; its cutting depth is not printed, and 7.5 to 8 mm reproduces the value.",
+)
+THREAD_ROLLING = Source(
+    title="The rolling pressure of the flat die type thread rolling machine, Bulletin of JSME 2 (7), 495-499",
+    publisher="Japan Society of Mechanical Engineers, I. Yoshimoto",
+    year=1959,
+    license_status="method_cited",
+    section="Equations 2 to 18, figures 8 and 9",
+    url="https://www.jstage.jst.go.jp/article/jsme1958/2/7/2_7_495/_article",
+    note="Read on the page itself. The example, a thread of 1 1/4 inch, is used as a verification case. The author calls "
+    "the result a first approximation: near the peak it lies about a third above the test.",
+)
+COOLANT = _own(
+    "Coolant for a deep hole drill",
+    "Speed in the flute times its section; friction and entry loss in the duct; heat of the cut carried off.",
+)
+GAUSSIAN = _own(
+    "Focus of a Gaussian beam", "Paraxial beam with the beam quality M²; edge of the beam at 1/e² of the peak."
+)
+TAPER_SEAT = _own(
+    "Growth of two rotating rings",
+    "Thin rings of the same material in plane stress; the difference of their growth eats up the interference.",
+)
+FINE_RATIOS = Source(
+    title="Optimization of mold for fineblanking forming of sector gear for recliner",
+    publisher="Journal of the Korean Society of Power Mechanical Engineering 15 (6), 53-58",
+    year=2011,
+    license_status="method_cited",
+    section="Table 2, test plan",
+    url="https://www.koreascience.or.kr/article/JAKO201111436233039.pdf",
+    note="Read as extracted text only for the standard share of 30 % for both the holder and the counter punch.",
+)
+SHEAR_LOAD = _own("Shearing force", "Shear strength times perimeter times thickness.")
+CUT_EDGE = _own("Shape of a sheared edge", "Triangle between the punch edge, the die edge and the crack.")
+ZENER = Source(
+    title="Modelling of flow stress and prediction of workability by processing map for hot compression of 43CrNi steel, "
+    "ISIJ International 57 (3)",
+    publisher="Iron and Steel Institute of Japan",
+    year=2017,
+    license_status="method_cited",
+    section="Equations 12 to 15 and 17",
+    url="https://www.jstage.jst.go.jp/article/isijinternational/57/3/57_ISIJINT-2016-306/_html",
+    note="Read for the law with the hyperbolic sine and for its constants of one steel, used in a verification case.",
+)
+STICKING_ROLL = _own(
+    "Hot rolling with sticking friction (assumptions of R. B. Sims)",
+    "Balance of a slice with small angles; the pressure rises from both ends to the neutral point. Integrated here.",
+)
+DURHAM = Source(
+    title="Rolling mill roll design, thesis",
+    publisher="Durham University, Limei Jing",
+    year=2001,
+    license_status="method_cited",
+    section="Chapter 3 and the worked example",
+    url="https://etheses.durham.ac.uk/id/eprint/3959/",
+    note="Read as extracted text for the form of the result: P = w·l·Q·S and M = 2·R·R'·w·Q_g·S. Its geometry factors "
+    "are read from charts and were not used: for its example it reads 1.1, where the integral used here gives 0.93.",
+)
+FORWARD_WORK = _own(
+    "Work balance of forward extrusion",
+    "Ideal strain, friction on the cone, shear at both ends of the cone (after E. Siebel) and friction in the container.",
+)
+WPI_CARBON = Source(
+    title="Fundamentals of mass transfer in gas carburizing, doctoral thesis",
+    publisher="Worcester Polytechnic Institute, O. Karabelchtchikova",
+    year=2007,
+    license_status="method_cited",
+    section="Equations 7 and 9, free energies of H₂O and CO₂, table 2",
+    url="https://digital.wpi.edu/downloads/vq27zn50f",
+    note="Read as extracted text for the carbon activity of both reactions; the activity of 0.27 that it gives for an "
+    "endothermic gas at 925 °C is used as a verification case.",
+)
+PROBE_PATENT = Source(
+    title="Systems and methods for controlling the activity of carbon in heat treating atmospheres, US patent 6591215",
+    publisher="United States Patent and Trademark Office",
+    year=2003,
+    license_status="method_cited",
+    section="Equations 1 and 23",
+    url="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6591215",
+    note="Read as extracted text for the voltage of the probe over carbon, carbon monoxide and temperature. Compared "
+    "with the free energies of the thesis above: both agree within about 10 % in the carbon activity.",
+)
+MIT_HANDLING = Source(
+    title="2.810 Manufacturing Processes and Systems, homework 4 solutions: sheet metal forming",
+    publisher="Massachusetts Institute of Technology",
+    year=2015,
+    license_status="method_cited",
+    section="Problem 2, part c, with equation 9.22 of Boothroyd",
+    url="https://web.mit.edu/2.810/www/files/homeworks/2015_homeworks/sol/hw4-sheet-forming-solutions-2015.pdf",
+    note="Read on the page itself. The equation is for centimetres, as the cost equations around it; the solution puts "
+    "4 and 1 INCHES into it, so its 4.35 s belong to a part of 4 by 1 cm.",
+)
+POLGAR = Source(
+    title="Simplified time estimation booklet for basic machining operations",
+    publisher="Massachusetts Institute of Technology, K. C. Polgar, T. G. Gutowski, G. W. Wentworth",
+    year=1996,
+    license_status="method_cited",
+    section="Tables of part fixturing time, pages 5 to 22",
+    url="https://web.mit.edu/course/2/2.810/www/files/readings/Polgar_TimeEstimation.pdf",
+    note="Read on the scanned pages. The tables are for small parts in a model shop; weights in pounds, times in minutes.",
+)
+PRESS_CYCLE = _own(
+    "Time of a bent part", "Handling once, one stroke for each bend, turns between the bends, shared set-up."
+)

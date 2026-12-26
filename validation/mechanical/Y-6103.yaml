@@ -1,0 +1,215 @@
+calculation: mechanical/Y-6103
+cases:
+- id: Y-6103-V1
+  title: Strip from 10 to 7 mm
+  kind: cross_check
+  source: The balance of the slice integrated step by step from both ends of the arc; radius of the flattened roll
+    by a root search. Power is torque times 2 m/s over the radius.
+  inputs:
+    entry_thickness: 10 mm
+    exit_thickness: 7 mm
+    width: 1000 mm
+    roll_radius: 350 mm
+    flow_stress: 150 MPa
+    roll_speed: 2 m/s
+  expect:
+    no_warnings: true
+    results:
+      roll_force:
+        value: 10328.1763
+        unit: kN
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 1.77283735
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 307.064437
+        unit: MPa
+        rel_tol: 1.0e-06
+      flattened_radius:
+        value: 377.109076
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_length:
+        value: 33.6352082
+        unit: mm
+        rel_tol: 1.0e-06
+      neutral_thickness:
+        value: 7.53924402
+        unit: mm
+        rel_tol: 1.0e-06
+      torque:
+        value: 310.066602
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lever_ratio:
+        value: 0.446279804
+        unit: '1'
+        rel_tol: 1.0e-06
+      power:
+        value: 1771.80915
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-6103-V2
+  title: Slab from 100 to 86.8 mm, stiff rolls
+  kind: cross_check
+  source: The pass of the thesis (S = 11.1 tonf/in²), integrated step by step. The thesis reads a factor of 1.1
+    from charts; the integral gives 0.93.
+  inputs:
+    entry_thickness: 100 mm
+    exit_thickness: 86.8 mm
+    width: 350 mm
+    roll_radius: 300 mm
+    flow_stress: 148.463813 MPa
+    roll_modulus: 1e6 GPa
+  expect:
+    warnings:
+    - narrow
+    - thick_slab
+    results:
+      roll_force:
+        value: 3523.78962
+        unit: kN
+        rel_tol: 1.0e-05
+      pressure_factor:
+        value: 0.933263658
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_pressure:
+        value: 159.990551
+        unit: MPa
+        rel_tol: 1.0e-05
+      flattened_radius:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-05
+      contact_length:
+        value: 62.9285309
+        unit: mm
+        rel_tol: 1.0e-05
+      neutral_thickness:
+        value: 88.9474141
+        unit: mm
+        rel_tol: 1.0e-05
+      torque:
+        value: 218.980365
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lever_ratio:
+        value: 0.493761944
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: Y-6103-B1
+  title: Thin strip
+  kind: boundary
+  source: Rolls flatten noticeably.
+  inputs:
+    entry_thickness: 3 mm
+    exit_thickness: 2 mm
+    width: 1200 mm
+    roll_radius: 350 mm
+    flow_stress: 250 MPa
+  expect:
+    no_warnings: true
+    results:
+      roll_force:
+        value: 24499.0632
+        unit: kN
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 3.12932027
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 903.356949
+        unit: MPa
+        rel_tol: 1.0e-06
+      flattened_radius:
+        value: 510.760948
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_length:
+        value: 22.600021
+        unit: mm
+        rel_tol: 1.0e-06
+      neutral_thickness:
+        value: 2.18837682
+        unit: mm
+        rel_tol: 1.0e-06
+      torque:
+        value: 361.562651
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lever_ratio:
+        value: 0.326509067
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6103-B2
+  title: Steep bite
+  kind: boundary
+  source: Angle of contact above 0.5 rad.
+  inputs:
+    entry_thickness: 60 mm
+    exit_thickness: 15 mm
+    width: 1000 mm
+    roll_radius: 150 mm
+    flow_stress: 100 MPa
+  expect:
+    warnings:
+    - steep_bite
+    results:
+      roll_force:
+        value: 11433.8497
+        unit: kN
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 1.20180346
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 138.772311
+        unit: MPa
+        rel_tol: 1.0e-06
+      flattened_radius:
+        value: 150.857463
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_length:
+        value: 82.392875
+        unit: mm
+        rel_tol: 1.0e-06
+      neutral_thickness:
+        value: 17.022795
+        unit: mm
+        rel_tol: 1.0e-06
+      torque:
+        value: 821.954678
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lever_ratio:
+        value: 0.436250303
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6103-R1
+  title: Strip gets thicker
+  kind: reject
+  source: Not a rolling pass.
+  inputs:
+    entry_thickness: 10 mm
+    exit_thickness: 11 mm
+    width: 1000 mm
+    roll_radius: 350 mm
+    flow_stress: 150 MPa
+  expect_error: out_of_scope
+- id: Y-6103-R2
+  title: Soft rolls on a thin hard strip
+  kind: reject
+  source: The rolls flatten without end.
+  inputs:
+    entry_thickness: 0.5 mm
+    exit_thickness: 0.49 mm
+    width: 1000 mm
+    roll_radius: 350 mm
+    flow_stress: 900 MPa
+  expect_error: out_of_scope

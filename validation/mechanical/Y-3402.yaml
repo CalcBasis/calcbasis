@@ -1,0 +1,137 @@
+calculation: mechanical/Y-3402
+cases:
+- id: Y-3402-V1
+  title: Lens of 125 mm
+  kind: hand_calculation
+  source: The angle of the beam is D/f; the depth of focus is the radius over the half angle.
+  inputs:
+    power: 2000 W
+    wavelength: 1.064 um
+    beam_quality: 1.5
+    focal_length: 125 mm
+    beam_diameter: 20 mm
+    travel_speed: 50 mm/s
+  expect:
+    no_warnings: true
+    results:
+      waist_diameter:
+        value: 0.0127005645
+        unit: mm
+        rel_tol: 1.0e-06
+      rayleigh_length:
+        value: 0.0793785279
+        unit: mm
+        rel_tol: 1.0e-06
+      spot_diameter:
+        value: 0.0127005645
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_density:
+        value: 15786798.6
+        unit: W/mm**2
+        rel_tol: 1.0e-06
+      peak_density:
+        value: 31573597.2
+        unit: W/mm**2
+        rel_tol: 1.0e-06
+      line_energy:
+        value: 40.0
+        unit: J/mm
+        rel_tol: 1.0e-06
+      dwell_time:
+        value: 0.254011289
+        unit: ms
+        rel_tol: 1.0e-06
+- id: Y-3402-V2
+  title: Surface 2 mm out of focus
+  kind: cross_check
+  source: The peak follows from a Gauss profile that carries the whole power.
+  inputs:
+    power: 2000 W
+    wavelength: 1.064 um
+    beam_quality: 1.5
+    focal_length: 125 mm
+    beam_diameter: 20 mm
+    defocus: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      spot_diameter:
+        value: 0.320251939
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_density:
+        value: 49657.697
+        unit: W/mm**2
+        rel_tol: 1.0e-06
+- id: Y-3402-B1
+  title: Electron beam of 1 mm, no wavelength
+  kind: boundary
+  source: Only the power density.
+  inputs:
+    power: 1000 W
+    focus_diameter: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      waist_diameter:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spot_diameter:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_density:
+        value: 1273.23954
+        unit: W/mm**2
+        rel_tol: 1.0e-06
+- id: Y-3402-B2
+  title: One Rayleigh length away
+  kind: boundary
+  source: The area has doubled.
+  inputs:
+    power: 1000 W
+    focus_diameter: 0.2 mm
+    wavelength: 1 um
+    defocus: 31.4159265359 mm
+  expect:
+    no_warnings: true
+    results:
+      rayleigh_length:
+        value: 31.4159265
+        unit: mm
+        rel_tol: 1.0e-06
+      spot_diameter:
+        value: 0.282842712
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3402-R1
+  title: No lens and no focus
+  kind: reject
+  source: The spot is not known.
+  inputs:
+    power: 1000 W
+    wavelength: 1 um
+  expect_error: missing_input
+- id: Y-3402-R2
+  title: Lens given twice
+  kind: reject
+  source: A known focus does not need a lens.
+  inputs:
+    power: 2000 W
+    wavelength: 1.064 um
+    beam_quality: 1.5
+    focal_length: 125 mm
+    beam_diameter: 20 mm
+    focus_diameter: 0.1 mm
+  expect_error: invalid_value
+- id: Y-3402-R3
+  title: Out of focus without a wavelength
+  kind: reject
+  source: The spread is not known.
+  inputs:
+    power: 1000 W
+    focus_diameter: 1 mm
+    defocus: 3 mm
+  expect_error: missing_input

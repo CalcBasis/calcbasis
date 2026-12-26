@@ -1,0 +1,126 @@
+calculation: mechanical/Y-2309
+cases:
+- id: Y-2309-V1
+  title: Thread of 1 1/4 inch in the source
+  kind: published
+  source: 'Yoshimoto figures 8 and 9 (H = 300 kgf/mm², s = 0.026 mm/tonf); dies closed after a third of a turn.
+    The source''s equations marched on a fine grid: peak of 30.6 tonf; at rest in the dies P = (f − 1)·h/s = 15.4
+    tonf.'
+  inputs:
+    blank_diameter: 29.4 mm
+    thread_height: 2.46 mm
+    thread_length: 60 mm
+    resistance: 2941.99 MPa
+    entry_revolutions: 0.33
+    total_revolutions: 2.61
+    overtravel: 1.163
+    compliance: 0.00265126215 mm/kN
+  expect:
+    no_warnings: true
+    results:
+      largest_force:
+        value: 299.643814
+        unit: kN
+        rel_tol: 0.002
+      final_force:
+        value: 151.241174
+        unit: kN
+        rel_tol: 1.0e-06
+      final_fill:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_force:
+        value: 55.5387216
+        unit: kN
+        rel_tol: 0.002
+- id: Y-2309-V2
+  title: M10 on a stiff machine
+  kind: cross_check
+  source: The same equations marched independently; no force is left once the thread is full. Power at 1 m/s equals
+    the side force.
+  inputs:
+    blank_diameter: 9 mm
+    thread_height: 0.92 mm
+    thread_length: 25 mm
+    resistance: 2500 MPa
+    entry_revolutions: 4
+    total_revolutions: 6
+    die_speed: 1 m/s
+  expect:
+    no_warnings: true
+    results:
+      largest_force:
+        value: 37.0128776
+        unit: kN
+        rel_tol: 0.002
+      final_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      final_fill:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_force:
+        value: 2.95845875
+        unit: kN
+        rel_tol: 0.002
+      power:
+        value: 2.95845875
+        unit: kW
+        rel_tol: 0.002
+- id: Y-2309-B1
+  title: Dies open after half a turn
+  kind: boundary
+  source: 'Fresh blank: ξ = 1/8 and P = ½·H·L·√(d·h/2)·(1 − √(1 − ξ))·√ξ.'
+  inputs:
+    blank_diameter: 9 mm
+    thread_height: 0.92 mm
+    thread_length: 25 mm
+    resistance: 2500 MPa
+    entry_revolutions: 0.5
+    total_revolutions: 0.5
+    overtravel: 0.125
+  expect:
+    warnings:
+    - not_full
+    - short_dwell
+    results:
+      final_force:
+        value: 1.45191521
+        unit: kN
+        rel_tol: 1.0e-06
+      final_fill:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+      peak_revolution:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2309-R1
+  title: Relief before the dies have closed
+  kind: reject
+  source: The thread cannot be formed.
+  inputs:
+    blank_diameter: 9 mm
+    thread_height: 0.92 mm
+    thread_length: 25 mm
+    resistance: 2500 MPa
+    entry_revolutions: 4
+    total_revolutions: 3
+  expect_error: out_of_scope
+- id: Y-2309-R2
+  title: Dies closed too far without spring
+  kind: reject
+  source: The full thread cannot give way.
+  inputs:
+    blank_diameter: 9 mm
+    thread_height: 0.92 mm
+    thread_length: 25 mm
+    resistance: 2500 MPa
+    entry_revolutions: 4
+    total_revolutions: 6
+    overtravel: 1.1
+  expect_error: out_of_scope
