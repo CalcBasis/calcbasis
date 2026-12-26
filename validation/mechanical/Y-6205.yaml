@@ -1,0 +1,183 @@
+calculation: mechanical/Y-6205
+cases:
+- id: Y-6205-V1
+  title: Two profiles of 400 mm²
+  kind: cross_check
+  source: Pieces counted one by one along the usable length.
+  inputs:
+    billet_diameter: 178 mm
+    billet_length: 600 mm
+    container_diameter: 184 mm
+    section_area: 400 mm**2
+    holes: 2
+    butt_length: 25 mm
+    end_scrap: 1500 mm
+    piece_length: 6000 mm
+    saw_width: 5 mm
+    density: 2700 kg/m**3
+    pressure: 600 MPa
+    press_force: 18 MN
+  expect:
+    no_warnings: true
+    results:
+      extrusion_ratio:
+        value: 33.2380503
+        unit: '1'
+        rel_tol: 1.0e-06
+      upset_length:
+        value: 561.507561
+        unit: mm
+        rel_tol: 1.0e-06
+      extruded_length:
+        value: 17.8324653
+        unit: m
+        rel_tol: 1.0e-06
+      billet_mass:
+        value: 40.3129798
+        unit: kg
+        rel_tol: 1.0e-06
+      pieces:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      good_mass:
+        value: 25.92
+        unit: kg
+        rel_tol: 1.0e-06
+      yield_share:
+        value: 64.2969092
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_force:
+        value: 15.9542641
+        unit: MN
+        rel_tol: 1.0e-06
+      press_use:
+        value: 88.6348007
+        unit: percent
+        rel_tol: 1.0e-06
+      press_pressure:
+        value: 676.935013
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-6205-V2
+  title: Rod without pieces
+  kind: hand_calculation
+  source: 'Billet as large as the container, a tenth left as butt: 90 %.'
+  inputs:
+    billet_diameter: 100 mm
+    billet_length: 300 mm
+    container_diameter: 100 mm
+    section_area: 78.5398163397 mm**2
+    butt_length: 30 mm
+    density: 8900 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      extrusion_ratio:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      extruded_length:
+        value: 27.0
+        unit: m
+        rel_tol: 1.0e-06
+      yield_share:
+        value: 90.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6205-B1
+  title: Exactly two pieces, press too small
+  kind: boundary
+  source: 9 m less 1 m scrap for two of 4 m.
+  inputs:
+    billet_diameter: 100 mm
+    billet_length: 100 mm
+    container_diameter: 100 mm
+    section_area: 78.5398163397 mm**2
+    butt_length: 10 mm
+    end_scrap: 1000 mm
+    piece_length: 4000 mm
+    density: 2700 kg/m**3
+    pressure: 800 MPa
+    press_force: 5 MN
+  expect:
+    warnings:
+    - press_too_small
+    results:
+      pieces:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_share:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_force:
+        value: 6.28318531
+        unit: MN
+        rel_tol: 1.0e-06
+- id: Y-6205-B2
+  title: Not even one piece
+  kind: boundary
+  source: 5 m wanted of 4 m.
+  inputs:
+    billet_diameter: 100 mm
+    billet_length: 50 mm
+    container_diameter: 100 mm
+    section_area: 78.5398163397 mm**2
+    butt_length: 10 mm
+    piece_length: 5000 mm
+    density: 2700 kg/m**3
+  expect:
+    warnings:
+    - no_piece
+    results:
+      pieces:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      yield_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-06
+      extruded_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: Y-6205-R1
+  title: Billet does not fit
+  kind: reject
+  source: 190 in 184 mm.
+  inputs:
+    billet_diameter: 190 mm
+    billet_length: 600 mm
+    container_diameter: 184 mm
+    section_area: 400 mm**2
+    holes: 2
+    butt_length: 25 mm
+    end_scrap: 1500 mm
+    piece_length: 6000 mm
+    saw_width: 5 mm
+    density: 2700 kg/m**3
+    pressure: 600 MPa
+    press_force: 18 MN
+  expect_error: out_of_scope
+- id: Y-6205-R2
+  title: Butt as long as the billet
+  kind: reject
+  source: 600 mm.
+  inputs:
+    billet_diameter: 178 mm
+    billet_length: 600 mm
+    container_diameter: 184 mm
+    section_area: 400 mm**2
+    holes: 2
+    butt_length: 600 mm
+    end_scrap: 1500 mm
+    piece_length: 6000 mm
+    saw_width: 5 mm
+    density: 2700 kg/m**3
+    pressure: 600 MPa
+    press_force: 18 MN
+  expect_error: out_of_scope

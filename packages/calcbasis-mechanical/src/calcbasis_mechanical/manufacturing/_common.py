@@ -998,3 +998,152 @@ SLEEVE = _own(
 )
 CLAMP_LEVER = _own("Lever and piston", "Moments about the pivot and pressure times area, with a given efficiency.")
 NOZZLE = _own("Free jet from a nozzle", "Bernoulli's equation with a given discharge factor.")
+
+
+NPTEL_ANGLES = _nptel(
+    4,
+    "conversion of tool angles from one system to another",
+    "Equations 4.1 to 4.24, problems 1 and 2",
+    "Read for the conversion of rake and clearance angles; problem 1 is used as a verification case.",
+)
+NPTEL_HEAT = _nptel(
+    11,
+    "cutting temperature: causes, effects, assessment and control",
+    "Equations 2.7.1 to 2.7.4, problem 1",
+    "Read for the mean temperature of the shear zone and the usual shares of heat. The answer printed for problem 1, "
+    "643 °C, is met within 0.5 %.",
+)
+NPTEL_SHAPING = _nptel(
+    25,
+    "estimation of machining time",
+    "Equations 4.9.10 to 4.9.12 and the shaping example",
+    "Read for stroke rate and time of shaping; the example is used as a verification case.",
+)
+NPTEL_WHEEL = _nptel(
+    27,
+    "basic principle, purpose and application of grinding",
+    "Section 27.8, chip accommodation",
+    "Read for the three conditions on spacing and protrusion of the grits: volume, thickness and length of the chip.",
+)
+NPTEL_ABRASIVE = _nptel(
+    35,
+    "abrasive jet machining",
+    "Section vii, modelling of material removal, problem 1",
+    "Read for the model. The lesson rounds the factor 4/6^0.75 = 1.043 for brittle work to 1; it is kept here.",
+)
+NPTEL_ULTRASONIC = _nptel(
+    36,
+    "ultrasonic machining",
+    "Section 2, mechanism and model, problems 1 to 3",
+    "Read for the model, which was derived again here from the impulse of the grains.",
+)
+NPTEL_LATHE = _nptel(
+    24,
+    "forces developing and acting in machine tools",
+    "Equations 4.8.1, 4.8.4 and 4.8.8",
+    "Read for the forces on the centres and of the saddle on the bed; checked here by the balance of forces.",
+)
+BME_KIENZLE = Source(
+    title="Specific cutting force of micro milling, Periodica Polytechnica Mechanical Engineering",
+    publisher="Budapest University of Technology and Economics",
+    license_status="method_cited",
+    section="Equations 8 to 13",
+    url="https://pp.bme.hu/me/article/download/7516/6620",
+    note="Read as extracted text for the power law with chip thickness and cutting speed and its linear form in "
+    "logarithms. The least squares fit was derived here.",
+)
+BROACH_THESIS = Source(
+    title="Optimal design of broaching tools, thesis by U. Köktürk",
+    publisher="Sabancı University",
+    year=2004,
+    license_status="method_cited",
+    section="Chip to gullet ratio and number of teeth in the cut",
+    url="https://research.sabanciuniv.edu/id/eprint/8226/1/kokturkutku.pdf",
+    note="Read as extracted text for the limit of 0.35 on the volume of the chip over that of the gullet and for the "
+    "rule of at least two teeth in the cut. The counts of teeth follow from geometry.",
+)
+GRIND_HEAT = Source(
+    title="Grinding temperature with a moving heat source, Metals 10 (2020) 524",
+    publisher="MDPI",
+    year=2020,
+    license_status="method_cited",
+    section="Equation 11",
+    url="https://www.mdpi.com/2075-4701/10/4/524",
+    note="Read for the largest surface temperature with the factor 1.064. The factor was found again here as the "
+    "largest rise under a triangle of heat that passes over a thick body.",
+)
+KIRK = Source(
+    title="Peening coverage, The Shot Peener, by D. Kirk",
+    publisher="Electronics Inc.",
+    year=2008,
+    license_status="method_cited",
+    section="Equations 2 to 4 and table 1",
+    url="https://www.shotpeener.com/library/pdf/2008021.pdf",
+    note="Read as extracted text for the coverage over the number of passes; the worked example with 58 % is used as a "
+    "verification case.",
+)
+NASA_PEEN = Source(
+    title="PRC-5003, Process specification for shot peening",
+    publisher="NASA Johnson Space Center",
+    license_status="method_cited",
+    section="3.1.3, intensity",
+    url="https://www.nasa.gov/wp-content/uploads/2023/03/prc-5003-current.pdf",
+    note="Read on the page: at saturation twice the exposure raises the arc height by not more than 10 %; at least four "
+    "points, one of them at twice the saturation time or more.",
+)
+ALMEN_CURVE = _own("Exponential saturation curve", "Least squares fit; the 10 % rule gives the time ln(10)/b exactly.")
+PLASMA_REPORT = Source(
+    title="Plasma cutting in shipyards, report ADA445607",
+    publisher="Defense Technical Information Center",
+    year=1976,
+    license_status="method_cited",
+    section="Section 3, applications",
+    url="https://apps.dtic.mil/sti/pdfs/ADA445607.pdf",
+    note="Read as extracted text for the rule S = 40/T in inches per minute and inches, 25 % more for aluminium and "
+    "the width of the face for bevels. An old rule for a first estimate only.",
+)
+INTENSIFIER = _own(
+    "Balance of a double-acting intensifier", "Oil on the ring around the plunger rod, water on the plunger."
+)
+LATHE_STATICS = _own("Statics of work and saddle", "Moments about the centres and about the guides.")
+CORNER_LOADS = _own(
+    "Rigid slide on four points", "The loads of the corners vary in a straight line in both directions."
+)
+BEND_PRESSURE = _own("Pressure on the bend", "Force is unit pressure times the area seen along the stroke.")
+CROWNING = _own("Depth and angle of an air bend", "The angle follows from the depth of the punch and the die opening.")
+STROKE_WORK = _own("Work of a stroke", "Area under the force over the depth.")
+SINE_LAW = _own("Sine law of shear spinning", "Rings keep their radius and their thickness along the axis.")
+TUBE_PRESSURE = _own(
+    "Thin tube and corner under internal pressure",
+    "Hoop balance of a thin tube; a corner as part of a thick cylinder that flows in plane strain.",
+)
+HYDROFORM_FORCES = _own("Forces on tube and die", "Pressure times area, friction in the guide and push on the wall.")
+STRETCH_BEND = _own(
+    "Stretch bending of a strip", "Stress from the flow curve in each layer; elastic unloading of the moment."
+)
+FLAT_ENDS = _own("Geometry of a shell with flat ends", "The flat ends are tangents to the circle.")
+SECTION_BEND = _own("Plastic bending of a section on three rolls", "Fully plastic moment and elastic unloading.")
+CRANK_PRESS = _own(
+    "Slider and crank with a torque limit", "Torque is force times the travel of the slide per crank angle."
+)
+ROLL_CROWN = _own(
+    "Crown of a pair of rolls",
+    "Bending and shear of a round beam (shear factor 6·(1 + ν)/(7 + 6·ν)) and growth of the roll with heat.",
+)
+PORE_VOLUME = _own("Volumes of pores and oil", "Weighing dry, soaked and in water gives all volumes.")
+
+
+def part_load_sag(line: float, width: float, span: float, bending: float, shear: float) -> float:
+    """Deflection between the middle and the end of an even load of given width in the middle of a span.
+
+    bending is E·I and shear is G·A over the shape factor.
+    """
+    return line * width**3 * (12.0 * span - 7.0 * width) / (384.0 * bending) + line * width**2 / (8.0 * shear)
+
+
+def taper_pull(ratio: float, friction: float) -> float:
+    """Pull over flow stress in a converging gap: (1 + B)/B·(1 − ratioᴮ), also for small B."""
+    strain = -math.log(ratio)
+    if abs(friction) * strain < 1e-12:
+        return (1.0 + friction) * strain
+    return -(1.0 + friction) / friction * math.expm1(-friction * strain)

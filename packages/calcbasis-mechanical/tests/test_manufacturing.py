@@ -334,3 +334,55 @@ def test_change_gears_never_use_one_gear_twice():
     gears = [{"teeth": z} for z in (20, 40, 80)]
     out = run("Y-2311", wanted_pitch="1 mm", screw_pitch="4 mm", gears=gears)
     assert (out["driver_1"], out["driven_1"]) == (20, 80)
+
+
+def test_tool_angles_come_back_after_both_conversions():
+    there = run("Y-1105", edge_angle="75 deg", side_rake="12 deg", back_rake="-4 deg")
+    back = run(
+        "Y-1105",
+        edge_angle="75 deg",
+        orthogonal_rake=f"{there['orthogonal_rake_result']!r} deg",
+        inclination=f"{there['inclination_result']!r} deg",
+    )
+    assert back["side_rake_result"] == pytest.approx(12, rel=1e-9)
+    assert back["back_rake_result"] == pytest.approx(-4, rel=1e-9)
+
+
+def test_part_as_long_as_the_brake_is_the_full_beam_of_the_roll():
+    """The press brake and the rolling mill use the same beam under a part load."""
+    roll = run(
+        "Y-6108",
+        rolling_force="1000 kN",
+        strip_width="800 mm",
+        roll_diameter="400 mm",
+        body_length="900 mm",
+        bearing_distance="1500 mm",
+        elastic_modulus="206 GPa",
+    )
+    inertia = math.pi * 40**4 / 64
+    sag = {"span": "1500 mm", "inertia": f"{inertia!r} cm**4", "shear_area": "1e12 cm**2"}
+    brake = run(
+        "Y-5111",
+        force="1000 kN",
+        bend_length="800 mm",
+        **{f"{part}_{k}": x for part in ("ram", "bed") for k, x in sag.items()},
+    )
+    assert brake["ram_deflection"] == pytest.approx(roll["bending_part"], rel=1e-6)
+
+
+def test_fixed_plug_without_friction_on_it_equals_ironing_with_a_smooth_punch():
+    common = {"die_angle": "10 deg", "die_friction": 0.06, "flow_stress": "400 MPa", "end_strength": "500 MPa"}
+    tube = run(
+        "Y-6209",
+        process="fixed_plug",
+        start_diameter="52 mm",
+        start_thickness="1 mm",
+        end_diameter="51.6 mm",
+        end_thickness="0.8 mm",
+        plug_friction=0,
+        **common,
+    )
+    cup = run(
+        "Y-5208", start_thickness="1 mm", end_thickness="0.8 mm", punch_diameter="50 mm", punch_friction=0, **common
+    )
+    assert tube["largest_reduction"] == pytest.approx(cup["largest_reduction"], rel=1e-9)

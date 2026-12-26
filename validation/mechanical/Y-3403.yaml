@@ -1,0 +1,77 @@
+calculation: mechanical/Y-3403
+cases:
+- id: Y-3403-V1
+  title: Half an inch of steel
+  kind: published
+  source: 'S = 40/T: 80 in/min.'
+  inputs:
+    thickness: 12.7 mm
+  expect:
+    no_warnings: true
+    results:
+      speed:
+        value: 2032.0
+        unit: mm/min
+        rel_tol: 1.0e-06
+      face_width:
+        value: 12.7
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3403-V2
+  title: Bevel of 45° on half an inch, aluminium
+  kind: hand_calculation
+  source: 'Face 0.707 in, 25 % faster: 70.7 in/min; 10 m.'
+  inputs:
+    thickness: 12.7 mm
+    material: aluminium
+    bevel_angle: 45 deg
+    cut_length: 10 m
+  expect:
+    no_warnings: true
+    results:
+      face_width:
+        value: 17.9605122
+        unit: mm
+        rel_tol: 1.0e-06
+      speed:
+        value: 1796.05122
+        unit: mm/min
+        rel_tol: 1.0e-06
+      time:
+        value: 5.56776993
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-3403-B1
+  title: At the end of the range
+  kind: boundary
+  source: '1.5 in: 26.7 in/min and no warning.'
+  inputs:
+    thickness: 38.1 mm
+  expect:
+    no_warnings: true
+    results:
+      speed:
+        value: 677.333333
+        unit: mm/min
+        rel_tol: 1.0e-06
+- id: Y-3403-B2
+  title: Beyond the range
+  kind: boundary
+  source: 50 mm plate.
+  inputs:
+    thickness: 50 mm
+  expect:
+    warnings:
+    - thick_plate
+    results:
+      speed:
+        value: 516.128
+        unit: mm/min
+        rel_tol: 1.0e-06
+- id: Y-3403-R1
+  title: No thickness
+  kind: reject
+  source: Above zero only.
+  inputs:
+    thickness: 0 mm
+  expect_error: out_of_scope

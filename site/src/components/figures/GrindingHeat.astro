@@ -1,0 +1,15 @@
+---
+/** A wheel grinds with a triangle of heat in the contact. Slots: q (heat flux), lc (contact), ae (depth), vw (work speed), Tm (surface temperature), de (wheel). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 222" role="img" aria-label="Heat enters the work along the arc of contact, most of it where the chip is thickest.">
+  <Defs />
+  <path d="M60 10 A190 190 0 0 0 380 10 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M20 116 H150 Q190 102 262 96 L300 74 H440 V210 H20 Z" fill="none" stroke="none" /><path d="M20 98 H220 Q270 96 306 74 H440 V210 H20 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  <path d="M220 98 L304 74 L296 34 Z" fill="#b93a0a" opacity=".25" /><path d="M220 98 L304 74" fill="none" stroke="#b93a0a" stroke-width="3" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M232 104 C240 120 270 124 300 112 M222 110 C234 146 290 150 330 128" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="90" y1="180" x2="170" y2="180" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M306 74 V170 M220 98 V170" /><line x1="222" y1="164" x2="304" y2="164" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M160 98 H100 M306 74 H420" /><line x1="410" y1="76" x2="410" y2="97" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M390 98 H424" /></g>
+  <g class="sym"><Sym s={l.q} x={312} y={50} /><Sym s={l.lc} x={262} y={182} anchor="middle" /><Sym s={l.ae} x={420} y={92} /><Sym s={l.vw} x={130} y={198} anchor="middle" /><Sym s={l.Tm} x={196} y={132} anchor="end" /></g>
+  <g class="note"><text x="150" y="40" text-anchor="middle">wheel</text><text x="420" y="200" text-anchor="end">work</text></g>
+</svg>

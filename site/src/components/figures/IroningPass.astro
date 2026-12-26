@@ -1,0 +1,14 @@
+---
+/** A punch pushes a cup wall through a narrow die, one side. Slots: t0, t1 (wall), al (die angle), dp (punch), Fp (force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 268" role="img" aria-label="The gap between punch and die is narrower than the wall, so the wall gets thinner and longer.">
+  <Defs />
+  <rect x="60" y="20" width="120" height="236" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M180 20 H222 V96 L202 156 V240 H180 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><path d="M222 96 H400 V176 H202 V156 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M100 10 V262" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="130" y1="60" x2="130" y2="150" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M222 96 V196" stroke-dasharray="4 4" /><line x1="181" y1="44" x2="221" y2="44" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M150 224 H178" marker-end="url(#ah)" /><path d="M234 224 H204" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.t0} x={228} y={48} /><Sym s={l.t1} x={240} y={228} /><Sym s={l.al} x={230} y={150} /><Sym s={l.Fp} x={138} y={110} /></g>
+  <g class="note"><text x="300" y="132" text-anchor="middle">die</text><text x="140" y="200" text-anchor="middle">punch</text><text x="228" y="28">wall</text></g>
+</svg>

@@ -1,0 +1,149 @@
+calculation: mechanical/Y-1307
+cases:
+- id: Y-1307-V1
+  title: Limit between two readings
+  kind: hand_calculation
+  source: '0.24 at 15 and 0.34 mm at 20 min: 0.3 mm at 18 min; 7 parts of 2.5 min.'
+  inputs:
+    readings:
+    - time: 2 min
+      wear: 0.08 mm
+    - time: 5 min
+      wear: 0.12 mm
+    - time: 10 min
+      wear: 0.18 mm
+    - time: 15 min
+      wear: 0.24 mm
+    - time: 20 min
+      wear: 0.34 mm
+    - time: 23 min
+      wear: 0.45 mm
+    part_time: 2.5 min
+  expect:
+    no_warnings: true
+    results:
+      tool_life:
+        value: 18.0
+        unit: min
+        rel_tol: 1.0e-06
+      wear_rate:
+        value: 20.0
+        unit: um/min
+        rel_tol: 1.0e-06
+      remaining_life:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+      parts_per_edge:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1307-V2
+  title: Test stopped early
+  kind: hand_calculation
+  source: 0.12 at 5 and 0.18 at 10 min go on at 12 µm/min to 0.3 mm at 20 min.
+  inputs:
+    readings:
+    - time: 2 min
+      wear: 0.08 mm
+    - time: 5 min
+      wear: 0.12 mm
+    - time: 10 min
+      wear: 0.18 mm
+  expect:
+    warnings:
+    - extended
+    results:
+      tool_life:
+        value: 20.0
+        unit: min
+        rel_tol: 1.0e-06
+      remaining_life:
+        value: 10.0
+        unit: min
+        rel_tol: 1.0e-06
+      wear_rate:
+        value: 12.0
+        unit: um/min
+        rel_tol: 1.0e-06
+- id: Y-1307-V3
+  title: Other limit
+  kind: cross_check
+  source: 'Table lookup with linear interpolation: 0.2 mm.'
+  inputs:
+    readings:
+    - time: 2 min
+      wear: 0.08 mm
+    - time: 5 min
+      wear: 0.12 mm
+    - time: 10 min
+      wear: 0.18 mm
+    - time: 15 min
+      wear: 0.24 mm
+    - time: 20 min
+      wear: 0.34 mm
+    - time: 23 min
+      wear: 0.45 mm
+    limit_wear: 0.2 mm
+  expect:
+    no_warnings: true
+    results:
+      tool_life:
+        value: 11.6666667
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-1307-B1
+  title: Limit on a reading
+  kind: boundary
+  source: 0.18 mm is read at 10 min; exactly four parts of 2.5 min.
+  inputs:
+    readings:
+    - time: 2 min
+      wear: 0.08 mm
+    - time: 5 min
+      wear: 0.12 mm
+    - time: 10 min
+      wear: 0.18 mm
+    - time: 15 min
+      wear: 0.24 mm
+    - time: 20 min
+      wear: 0.34 mm
+    - time: 23 min
+      wear: 0.45 mm
+    limit_wear: 0.18 mm
+    part_time: 2.5 min
+  expect:
+    no_warnings: true
+    results:
+      tool_life:
+        value: 10.0
+        unit: min
+        rel_tol: 1.0e-06
+      parts_per_edge:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1307-R1
+  title: Wear falls
+  kind: reject
+  source: The land cannot get narrower.
+  inputs:
+    readings:
+    - time: 2 min
+      wear: 0.1 mm
+    - time: 5 min
+      wear: 0.08 mm
+    - time: 9 min
+      wear: 0.35 mm
+  expect_error: out_of_scope
+- id: Y-1307-R2
+  title: Worn at the first reading
+  kind: reject
+  source: 0.35 mm at once.
+  inputs:
+    readings:
+    - time: 2 min
+      wear: 0.35 mm
+    - time: 5 min
+      wear: 0.4 mm
+  expect_error: out_of_scope

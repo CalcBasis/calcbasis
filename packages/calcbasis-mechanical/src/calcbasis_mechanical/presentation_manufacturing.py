@@ -311,6 +311,20 @@ MANUFACTURING = {
             r"t = \frac{V}{Q}, \quad m_c = \rho Q",
         ],
     },
+    "mechanical/Y-1004": {
+        "group": "cutting-basics",
+        "slug": "y-1004-constant-surface-speed-limit",
+        "featured_case": "Y-1004-V1",
+        "guidance": (
+            "Use this to choose the speed limit that goes with constant surface speed and to see how much "
+            "of a facing cut runs too slowly. Near the centre the cutting speed always falls to zero."
+        ),
+        "formulas_latex": [
+            r"D_g = \frac{1000 v_c}{\pi n_{max}}",
+            r"n = \min\left(\frac{1000 v_c}{\pi D}, n_{max}\right)",
+            r"t = \frac{\pi (D_1^2 - D_g^2)}{4000 v_c f} + \frac{D_g - D_2}{2 f n_{max}}",
+        ],
+    },
     "mechanical/Y-1005": {
         "group": "cutting-basics",
         "slug": "y-1005-spindle-power-torque",
@@ -407,6 +421,25 @@ MANUFACTURING = {
             r"\tau_s = 0.186 \cdot 9.80665\, HB",
         ],
     },
+    "mechanical/Y-1105": {
+        "group": "cutting-basics",
+        "slug": "y-1105-tool-angle-conversion",
+        "featured_case": "Y-1105-V1",
+        "guidance": (
+            "Use this when a drawing gives side and back rake and the cutting data ask for the orthogonal "
+            "or the normal rake. The steepest rake and its direction are what the grinding vice has to be "
+            "set to."
+        ),
+        "formulas_latex": [
+            r"\tan \gamma_o = \tan \gamma_x \sin \kappa + \tan \gamma_y \cos \kappa",
+            r"\tan \lambda = -\tan \gamma_x \cos \kappa + \tan \gamma_y \sin \kappa",
+            r"\tan \gamma_n = \tan \gamma_o \cos \lambda",
+            r"\tan^2 \gamma_m = \tan^2 \gamma_x + \tan^2 \gamma_y",
+            r"\cot \alpha_n = \cot \alpha_o \cos \lambda",
+            r"\cot \alpha_x = \cot \alpha_o \sin \kappa - \tan \lambda \cos \kappa",
+            r"\cot \alpha_y = \cot \alpha_o \cos \kappa + \tan \lambda \sin \kappa",
+        ],
+    },
     "mechanical/Y-1107": {
         "group": "cutting-basics",
         "slug": "y-1107-entering-angle-chip-thickness",
@@ -451,6 +484,20 @@ MANUFACTURING = {
             r"P_c = \frac{F_c v_c}{60000}, \quad M_c = \frac{F_c D}{2000}",
         ],
     },
+    "mechanical/Y-1204": {
+        "group": "cutting-basics",
+        "slug": "y-1204-fit-specific-cutting-force",
+        "featured_case": "Y-1204-V1",
+        "guidance": (
+            "Use this when a material is not in the tables: measure the cutting force at three or more "
+            "feeds and fit the two constants for mechanical/Y-1201. With two tests the fit is exact and "
+            "says nothing about scatter."
+        ),
+        "formulas_latex": [
+            r"k_c = \frac{F_c}{b h}",
+            r"\ln k_c = \ln k_{c1} - m_c \ln h + z \ln \frac{v_c}{v_0}",
+        ],
+    },
     "mechanical/Y-1205": {
         "group": "cutting-basics",
         "slug": "y-1205-cutting-motor-power",
@@ -482,6 +529,20 @@ MANUFACTURING = {
             r"K = k_e N E_1",
         ],
     },
+    "mechanical/Y-1301": {
+        "group": "tool-life",
+        "slug": "y-1301-adiabatic-chip-temperature",
+        "featured_case": "Y-1301-V1",
+        "guidance": (
+            "Use this for a first idea of how hot the chips get and how much heat they take out of the "
+            "machine. Give a specific heat for the mean temperature, not for the cold metal."
+        ),
+        "formulas_latex": [
+            r"\Delta T = \frac{\beta u}{\rho c}",
+            r"T_c = T_0 + \Delta T",
+            r"P_c = \beta u Q",
+        ],
+    },
     "mechanical/Y-1302": {
         "group": "tool-life",
         "slug": "y-1302-cutting-temperature-cook",
@@ -496,6 +557,20 @@ MANUFACTURING = {
             r"a = \frac{\lambda}{\rho c}, \quad Pe = \frac{v_c h}{a}",
             r"\Delta t_i = 0.4\, \Delta t_a\, Pe^{0.333}",
             r"t_i = t_0 + \Delta t_i",
+        ],
+    },
+    "mechanical/Y-1303": {
+        "group": "tool-life",
+        "slug": "y-1303-shear-zone-temperature",
+        "featured_case": "Y-1303-V1",
+        "guidance": (
+            "Use this when forces were measured, for example with mechanical/Y-1102, and you want to know "
+            "how much of the work heats the shear zone and how much is friction."
+        ),
+        "formulas_latex": [
+            r"T_s = T_0 + \frac{A q (F_c - F_f / \zeta)}{\rho c f a_p}",
+            r"T_c = T_s + \frac{q_f F_f}{\zeta \rho c f a_p}",
+            r"u = \frac{F_c}{f a_p}",
         ],
     },
     "mechanical/Y-1304": {
@@ -525,6 +600,19 @@ MANUFACTURING = {
             r"r_T = \frac{T_2}{T_1} = \left( \frac{v_1}{v_2} \right)^x \left( \frac{f_1}{f_2} \right)^y \left( \frac{a_1}{a_2} \right)^z",
             r"r_Q = \frac{v_2 f_2 a_2}{v_1 f_1 a_1}, \quad r_V = r_Q r_T",
             r"v_s = v_1 \left[ \left( \frac{f_1}{f_2} \right)^y \left( \frac{a_1}{a_2} \right)^z \right]^{1/x}",
+        ],
+    },
+    "mechanical/Y-1307": {
+        "group": "tool-life",
+        "slug": "y-1307-tool-life-from-wear",
+        "featured_case": "Y-1307-V1",
+        "guidance": (
+            "Use this to turn wear measured under the microscope into a tool life. Lives at two or more "
+            "speeds then give Taylor's constants in mechanical/Y-1304."
+        ),
+        "formulas_latex": [
+            r"T = t_i + (V_x - V_i) \frac{t_j - t_i}{V_j - V_i}",
+            r"N = \left\lfloor \frac{T}{t_c} \right\rfloor",
         ],
     },
     "mechanical/Y-1308": {
@@ -729,6 +817,23 @@ MANUFACTURING = {
             r"S = L \sin \alpha",
             r"S_0 = \frac{L (D - d)}{2 l}",
             r"s = \frac{l}{\cos \alpha}",
+        ],
+    },
+    "mechanical/Y-2009": {
+        "group": "turning-boring",
+        "slug": "y-2009-parting-grooving-power",
+        "featured_case": "Y-2009-V1",
+        "guidance": (
+            "Use this to see whether the machine can part off a bar with a given blade. The torque is "
+            "highest at the start; with constant surface speed the power stays the same until the spindle "
+            "reaches its limit."
+        ),
+        "formulas_latex": [
+            r"k_c = k_{c1} f^{-m_c} \left(1 - \frac{\gamma}{100}\right) K",
+            r"F_c = k_c w f",
+            r"M = \frac{F_c D}{2000}",
+            r"P = \frac{F_c v_c}{60000}",
+            r"P_m = \frac{P}{\eta}",
         ],
     },
     "mechanical/Y-2010": {
@@ -1167,6 +1272,35 @@ MANUFACTURING = {
             r"\sigma = \frac{F}{A}",
         ],
     },
+    "mechanical/Y-2402": {
+        "group": "gear-cutting-sawing",
+        "slug": "y-2402-broach-pitch-chip-space",
+        "featured_case": "Y-2402-V1",
+        "guidance": (
+            "Use this to lay out a broach or to see whether an existing one can take longer parts: the "
+            "chip of each tooth has to stay in the gullet until the tooth leaves the work."
+        ),
+        "formulas_latex": [
+            r"z_c = \left\lceil \frac{A}{f_z} \right\rceil",
+            r"z_i = \left\lceil \frac{L}{p} \right\rceil",
+            r"c = \frac{L f_z}{A_g} \le c_x",
+            r"l_t = (z_c + z_f) p",
+        ],
+    },
+    "mechanical/Y-2404": {
+        "group": "gear-cutting-sawing",
+        "slug": "y-2404-shaping-planing-time",
+        "featured_case": "Y-2404-V1",
+        "guidance": (
+            "Use this for the time on a shaper, slotter or planer. With the stroke rate of the machine it "
+            "gives the cutting speed to compare with the tool data."
+        ),
+        "formulas_latex": [
+            r"L_s = L_w + l_e",
+            r"n_s = \frac{1000 v_c}{L_s (1 + q)}",
+            r"t = \frac{N (W + l_s)}{n_s f}",
+        ],
+    },
     "mechanical/Y-2405": {
         "group": "gear-cutting-sawing",
         "slug": "y-2405-saw-cutting-time",
@@ -1340,6 +1474,21 @@ MANUFACTURING = {
             r"l_x = \frac{d_s \beta}{2}, \quad \text{from the triangle of the two centres}",
         ],
     },
+    "mechanical/Y-3006": {
+        "group": "grinding",
+        "slug": "y-3006-grit-spacing-chip-space",
+        "featured_case": "Y-3006-V1",
+        "guidance": (
+            "Use this for electroplated or brazed wheels with one layer of grit, to see whether deep or "
+            "fast grinding will clog them. Creep-feed cuts with a long contact need widely spaced grits."
+        ),
+        "formulas_latex": [
+            r"l_c = \sqrt{a_e d_s}",
+            r"h_v = a_e \frac{v_w}{v_s}",
+            r"h_m = 2 a_e \frac{v_w}{v_s} \frac{s_g}{l_c}",
+            r"s_n = \lambda_c l_c,\; h_n = \max(h_v, h_m)",
+        ],
+    },
     "mechanical/Y-3007": {
         "group": "grinding",
         "slug": "y-3007-grinding-power-energy",
@@ -1353,6 +1502,21 @@ MANUFACTURING = {
             r"h_{eq} = \frac{Q_w}{v_s}",
             r"P = e_c Q_w b, \quad P_m = \frac{P}{\eta}",
             r"F_t = \frac{P}{v_s}, \quad F_n = \frac{F_t}{\mu}",
+        ],
+    },
+    "mechanical/Y-3008": {
+        "group": "grinding",
+        "slug": "y-3008-grinding-zone-temperature",
+        "featured_case": "Y-3008-V1",
+        "guidance": (
+            "Use this to compare grinding settings for the risk of burn. Take the specific energy from "
+            "the measured power with mechanical/Y-3007 and the equivalent diameter from "
+            "mechanical/Y-3005."
+        ),
+        "formulas_latex": [
+            r"l_c = \sqrt{a_e d_e},\; Q_w = a_e v_w",
+            r"q = \frac{e Q_w}{l_c}",
+            r"\Delta T = \frac{1.064 \varepsilon e Q_w}{\sqrt{k \rho c\, l_c v_w}}",
         ],
     },
     "mechanical/Y-3009": {
@@ -1450,6 +1614,35 @@ MANUFACTURING = {
             r"m = \rho A h",
         ],
     },
+    "mechanical/Y-3103": {
+        "group": "grinding",
+        "slug": "y-3103-shot-peening-coverage",
+        "featured_case": "Y-3103-V1",
+        "guidance": (
+            "Use this after a trial pass: measure the coverage and read off the passes for the "
+            "specification. Going from 98 to 99.9 per cent takes as much again as a good part of the "
+            "first passes, so do not ask for more than is needed."
+        ),
+        "formulas_latex": [
+            r"C = 100 \left(1 - e^{-p A_r}\right)",
+            r"A_r = -\frac{\ln(1 - C_1/100)}{p_1} \;\text{or}\; n \frac{\pi d^2}{4}",
+            r"p_w = -\frac{\ln(1 - C_w/100)}{A_r}",
+        ],
+    },
+    "mechanical/Y-3104": {
+        "group": "grinding",
+        "slug": "y-3104-almen-saturation-intensity",
+        "featured_case": "Y-3104-V1",
+        "guidance": (
+            "Use this to set up a peening process: expose at least four strips for different times and "
+            "give the arc heights. The longest exposure should be at least twice the saturation time."
+        ),
+        "formulas_latex": [
+            r"h = h_e \left(1 - e^{-b t}\right)",
+            r"h(2 t_s) = 1.1\, h(t_s) \Rightarrow t_s = \frac{\ln 10}{b}",
+            r"I_s = 0.9\, h_e",
+        ],
+    },
     "mechanical/Y-3201": {
         "group": "nontraditional-machining",
         "slug": "y-3201-edm-spark-energy",
@@ -1464,6 +1657,23 @@ MANUFACTURING = {
             r"f = \frac{1}{t_c}, \quad P = \lambda W f",
             r"V_c = g W, \quad h_c = \left( \frac{3 V_c}{2 \pi} \right)^{1/3}",
             r"Q = g P",
+        ],
+    },
+    "mechanical/Y-3202": {
+        "group": "nontraditional-machining",
+        "slug": "y-3202-rc-circuit-spark-timing",
+        "featured_case": "Y-3202-V1",
+        "guidance": (
+            "Use this for a simple generator with a resistor and a capacitor, as in fine drilling and "
+            "micro machining. Put the spark energy and frequency into mechanical/Y-3201 for the removal "
+            "rate."
+        ),
+        "formulas_latex": [
+            r"t_1 = R_c C \ln \frac{U_0}{U_0 - U_c}",
+            r"t_c = R_c C \ln \frac{U_0 - U_d}{U_0 - U_c}",
+            r"t_d = R_m C \ln \frac{U_c}{U_d}",
+            r"E_s = \frac{C (U_c^2 - U_d^2)}{2}",
+            r"P = \frac{E_s}{t_c + t_d},\; U_b = 0.7153\, U_0",
         ],
     },
     "mechanical/Y-3203": {
@@ -1512,6 +1722,22 @@ MANUFACTURING = {
             r"s = \frac{U - \Delta U}{\rho_e J}",
         ],
     },
+    "mechanical/Y-3206": {
+        "group": "nontraditional-machining",
+        "slug": "y-3206-ecm-gap-over-time",
+        "featured_case": "Y-3206-V1",
+        "guidance": (
+            "Use this to see how fast the gap settles when the feed starts, or how far a cavity widens "
+            "with a standing tool, as in deburring. The steady gap for a current is given by "
+            "mechanical/Y-3205."
+        ),
+        "formulas_latex": [
+            r"C = \frac{\eta (U - \Delta U) M_e}{F \rho r_e}",
+            r"h_1 = \sqrt{h_0^2 + 2 C t}",
+            r"h_s = \frac{C}{f}",
+            r"\frac{f t}{h_s} = \frac{h_0 - h_1}{h_s} + \ln \frac{h_0 - h_s}{h_1 - h_s}",
+        ],
+    },
     "mechanical/Y-3207": {
         "group": "nontraditional-machining",
         "slug": "y-3207-electrolyte-flow-temperature",
@@ -1524,6 +1750,34 @@ MANUFACTURING = {
             r"\rho c Q \Delta T = P",
             r"Q_b = \frac{P}{\rho c (T_b - T_1)}",
             r"w = \frac{Q}{s b}",
+        ],
+    },
+    "mechanical/Y-3301": {
+        "group": "nontraditional-machining",
+        "slug": "y-3301-abrasive-jet-removal-rate",
+        "featured_case": "Y-3301-V1",
+        "guidance": (
+            "Use this to compare settings of a fine abrasive jet on glass, ceramics or silicon. For "
+            "cutting plates with water and garnet use mechanical/Y-3306."
+        ),
+        "formulas_latex": [
+            r"\delta = d_g v \sqrt{\frac{\rho_g}{6 H}}",
+            r"V_g = \frac{2 \pi}{3} (d_g \delta)^{3/2} \;\text{or}\; \frac{\pi}{2} d_g \delta^2",
+            r"Q = N V_g,\; N = \frac{6 m_a}{\pi d_g^3 \rho_g}",
+        ],
+    },
+    "mechanical/Y-3302": {
+        "group": "nontraditional-machining",
+        "slug": "y-3302-ultrasonic-machining-rate",
+        "featured_case": "Y-3302-V1",
+        "guidance": (
+            "Use this to see how the rate changes with force, amplitude, frequency and grit when drilling "
+            "or sinking glass and ceramics. Fit the active share to one measured rate first."
+        ),
+        "formulas_latex": [
+            r"N = \frac{6 k_a A c_v}{\pi d_g^2}",
+            r"\delta_w = \sqrt{\frac{8 F a_0}{\pi N \sigma_w d_b (1 + \sigma_w/\sigma_t)}}",
+            r"Q = \frac{2 \pi}{3} (d_b \delta_w)^{3/2} N f_u",
         ],
     },
     "mechanical/Y-3303": {
@@ -1540,6 +1794,21 @@ MANUFACTURING = {
             r"q = N c_d \frac{\pi d_o^2}{4} \sqrt{\frac{2 p}{\rho}}",
             r"P = p q, \quad P_m = \frac{P}{\eta}",
             r"F = \rho q v_j",
+        ],
+    },
+    "mechanical/Y-3304": {
+        "group": "nontraditional-machining",
+        "slug": "y-3304-waterjet-intensifier",
+        "featured_case": "Y-3304-V1",
+        "guidance": (
+            "Use this to match an intensifier to a cutting head. Strokes per minute that rise with the "
+            "same orifice are a sign of leaking seals or a worn orifice."
+        ),
+        "formulas_latex": [
+            r"i = \frac{D^2 - d^2}{d^2}",
+            r"p_w = \eta\, i\, p_o",
+            r"n_s = \frac{Q_w}{(1 - \kappa) s \pi d^2 / 4}",
+            r"Q_o = \frac{i\, Q_w}{1 - \kappa},\; P_o = p_o Q_o",
         ],
     },
     "mechanical/Y-3306": {
@@ -1571,6 +1840,20 @@ MANUFACTURING = {
             r"P_u = (A P + P_r)(1 - q_l)",
             r"v = \frac{P_u}{e t w}",
             r"E_l = \frac{P}{v}",
+        ],
+    },
+    "mechanical/Y-3403": {
+        "group": "nontraditional-machining",
+        "slug": "y-3403-plasma-cutting-speed-rule",
+        "featured_case": "Y-3403-V1",
+        "guidance": (
+            "Use this only to estimate time and cost before a machine is chosen. A bevel cut goes as "
+            "slowly as a square cut through a plate as thick as the bevel face is wide."
+        ),
+        "formulas_latex": [
+            r"b = \frac{s}{\cos \beta}",
+            r"v = \frac{40 k}{b}",
+            r"k = 1 \;\text{or}\; 1.25",
         ],
     },
     "mechanical/Y-3406": {
@@ -1664,6 +1947,22 @@ MANUFACTURING = {
             r"k_b = \left\lceil \frac{60 f_n}{z n_x} \right\rceil",
             r"f_t = \frac{z n}{60}, \quad k = \frac{f_n}{f_t}",
             r"\varepsilon = 360^\circ (k - \lfloor k \rfloor)",
+        ],
+    },
+    "mechanical/Y-4007": {
+        "group": "machine-tools-fixtures",
+        "slug": "y-4007-lathe-centre-reactions",
+        "featured_case": "Y-4007-V1",
+        "guidance": (
+            "Use this to load a live centre, a tailstock or the guides of a lathe. Move the tool from one "
+            "end to the other: each centre sees the most when the tool is next to it."
+        ),
+        "formulas_latex": [
+            r"V_h = F_c \frac{x}{L} - \frac{m g}{2},\; V_t = F_c \frac{L - x}{L} - \frac{m g}{2}",
+            r"H_h = F_p \frac{x}{L} + F_a \frac{D}{2 L},\; H_t = F_p \frac{L - x}{L} - F_a \frac{D}{2 L}",
+            r"A_h = F_a + K,\; A_t = K",
+            r"N_{f,r} = F_c \frac{B \pm D}{2 B} \pm F_p \frac{H}{B}",
+            r"N_p = \frac{F_a H}{L_s},\; N_y = \frac{F_a D}{2 L_s}",
         ],
     },
     "mechanical/Y-4009": {
@@ -2083,6 +2382,21 @@ MANUFACTURING = {
             r"l_1 = \frac{\pi}{\mu} \sqrt{\frac{\pi E d^4}{64 S_k F}}",
         ],
     },
+    "mechanical/Y-5015": {
+        "group": "blanking-punching",
+        "slug": "y-5015-progressive-die-load-centre",
+        "featured_case": "Y-5015-V1",
+        "guidance": (
+            "Use this when the stations of a die differ in force. Shift the die by the load centre with "
+            "the sign turned round, or balance it with springs, so that the slide does not tilt and the "
+            "punches wear evenly."
+        ),
+        "formulas_latex": [
+            r"F = \sum F_i,\; x_c = \frac{\sum F_i x_i}{F},\; y_c = \frac{\sum F_i y_i}{F}",
+            r"M = F \sqrt{x_c^2 + y_c^2}",
+            r"F_{1,2} = F \left(\frac{1}{4} \pm \frac{|x_c|}{2 a} \pm \frac{|y_c|}{2 b}\right)",
+        ],
+    },
     "mechanical/Y-5016": {
         "group": "blanking-punching",
         "slug": "y-5016-guillotine-shearing-force",
@@ -2112,6 +2426,20 @@ MANUFACTURING = {
             r"F = \frac{\sigma_b b t^2}{V - R_d - R_p} \text{ (radii)}",
             r"F = \frac{4 M}{V}, \quad M = \frac{\sigma_b b t^2}{4} \text{ (beam)}",
             r"F_r = 1.2 F",
+        ],
+    },
+    "mechanical/Y-5103": {
+        "group": "sheet-bending",
+        "slug": "y-5103-bottoming-coining-force",
+        "featured_case": "Y-5103-V1",
+        "guidance": (
+            "Use this when a bend is set at the bottom of the stroke to kill the springback. For bending "
+            "in air with a gap below the sheet use mechanical/Y-5101."
+        ),
+        "formulas_latex": [
+            r"F_c = \frac{p\, w\, b}{1000}",
+            r"F_t = F_c + F_s",
+            r"p_x = \frac{1000 (F_p - F_s)}{w b}",
         ],
     },
     "mechanical/Y-5104": {
@@ -2188,6 +2516,19 @@ MANUFACTURING = {
             r"A_{min} = 0.7 V \text{ (standard)}, \quad A_{min} = 1.1 V \text{ (acute)}",
         ],
     },
+    "mechanical/Y-5111": {
+        "group": "sheet-bending",
+        "slug": "y-5111-press-brake-crowning",
+        "featured_case": "Y-5111-V1",
+        "guidance": (
+            "Use this when the middle of a long bend stays open. The crowning is the height to add in the "
+            "middle; it grows with the force, so set it anew for each thickness and die."
+        ),
+        "formulas_latex": [
+            r"\delta = \frac{q b^3 (12 L - 7 b)}{384 E I} + \frac{1.2\, q b^2}{8 G A}",
+            r"\tan \frac{180^\circ - \theta}{2} = \frac{2 y}{V}",
+        ],
+    },
     "mechanical/Y-5201": {
         "group": "deep-drawing",
         "slug": "y-5201-drawn-cup-blank-diameter",
@@ -2262,6 +2603,21 @@ MANUFACTURING = {
             r"R_p = 0.7 R_d \ldots R_d",
         ],
     },
+    "mechanical/Y-5208": {
+        "group": "deep-drawing",
+        "slug": "y-5208-ironing-wall-reduction",
+        "featured_case": "Y-5208-V1",
+        "guidance": (
+            "Use this for cans, shells and cylinders with a wall thinner than the bottom. A rough punch "
+            "and a smooth die lower the stress in the wall, which allows more reduction in one pass."
+        ),
+        "formulas_latex": [
+            r"B = \frac{\mu_d - \mu_p}{\tan \alpha}",
+            r"\sigma_w = \frac{2}{\sqrt{3}} \sigma_m \frac{1 + B}{B} \left(1 - \left(\frac{t_1}{t_0}\right)^B\right)",
+            r"F_w = \sigma_w \pi (d_p + t_1) t_1",
+            r"F_p = F_w + \mu_p \int p\, dA",
+        ],
+    },
     "mechanical/Y-5209": {
         "group": "deep-drawing",
         "slug": "y-5209-r-value-earing",
@@ -2276,6 +2632,22 @@ MANUFACTURING = {
             r"r = \frac{\varepsilon_w}{\varepsilon_t}",
         ],
     },
+    "mechanical/Y-5210": {
+        "group": "deep-drawing",
+        "slug": "y-5210-drawing-work-press-power",
+        "featured_case": "Y-5210-V1",
+        "guidance": (
+            "Use this to choose a press for deep parts: they need little force but much work. Take the "
+            "curve from a simulation, a load cell or from the largest force of mechanical/Y-5203 with an "
+            "assumed shape."
+        ),
+        "formulas_latex": [
+            r"W_f = \sum \frac{F_i + F_{i+1}}{2} (h_{i+1} - h_i)",
+            r"W = W_f + F_h h",
+            r"C = \frac{W_f}{F_{max} h}",
+            r"P = \frac{W n_s}{60000 \eta}",
+        ],
+    },
     "mechanical/Y-5301": {
         "group": "deep-drawing",
         "slug": "y-5301-hole-flanging-pilot-hole",
@@ -2288,6 +2660,66 @@ MANUFACTURING = {
             r"d_0 = D - 2 (H - r - t) - (\pi - 2) \left(r + \frac{t}{2}\right)",
             r"k = \frac{d_0}{D}, \quad e = \frac{1}{k} - 1, \quad \varepsilon = \ln \frac{1}{k}",
             r"t_1 = t \sqrt{k}",
+        ],
+    },
+    "mechanical/Y-5304": {
+        "group": "deep-drawing",
+        "slug": "y-5304-shear-spinning-sine-law",
+        "featured_case": "Y-5304-V1",
+        "guidance": (
+            "Use this for cones spun in one go against a mandrel. A thinner cone than one pass allows "
+            "needs a cone as preform; the first angle tells its shape."
+        ),
+        "formulas_latex": [
+            r"t_1 = t_0 \frac{\sin \alpha}{\sin \alpha_0}",
+            r"r = 1 - \frac{t_1}{t_0}",
+            r"N = \left\lceil \frac{\ln(t_1/t_0)}{\ln(1 - r_x)} \right\rceil",
+            r"\sin \alpha_1 = \sin \alpha_0 \left(\frac{t_1}{t_0}\right)^{1/N}",
+        ],
+    },
+    "mechanical/Y-5306": {
+        "group": "plate-rolling-tube-bending",
+        "slug": "y-5306-tube-hydroforming-pressure",
+        "featured_case": "Y-5306-V1",
+        "guidance": (
+            "Use this to size the pressure of a hydroforming press: the yield pressure starts the "
+            "process, the corner pressure ends it. The corner sets the top pressure, so ask the designer "
+            "for the largest radius that the part allows."
+        ),
+        "formulas_latex": [
+            r"p_y = \frac{2 t \sigma_y}{D - t},\; p_b = \frac{2 t \sigma_u}{D - t}",
+            r"p_c = \frac{2}{\sqrt{3}} \sigma_c \ln \frac{r_c}{r_c - t_c}",
+            r"\varepsilon_h = \frac{U}{\pi D} - 1",
+        ],
+    },
+    "mechanical/Y-5308": {
+        "group": "plate-rolling-tube-bending",
+        "slug": "y-5308-hydroforming-axial-closing-force",
+        "featured_case": "Y-5308-V1",
+        "guidance": (
+            "Use this with the highest pressure of mechanical/Y-5306 to choose press and axial cylinders. "
+            "The closing force is mostly far larger than any other force in the process."
+        ),
+        "formulas_latex": [
+            r"F_s = p \frac{\pi (D - 2 t)^2}{4}",
+            r"F_r = \mu p \pi (D - 2 t) l_g",
+            r"F_w = \sigma_a \pi (D - t) t",
+            r"F_a = F_s + F_r + F_w,\; F_c = S p L w",
+        ],
+    },
+    "mechanical/Y-5309": {
+        "group": "sheet-bending",
+        "slug": "y-5309-stretch-forming-springback",
+        "featured_case": "Y-5309-V1",
+        "guidance": (
+            "Use this for skins, frames and profiles pulled over a block. A few per cent of stretch make "
+            "the stress nearly even through the thickness, so that very little springback is left."
+        ),
+        "formulas_latex": [
+            r"\varepsilon(y) = \varepsilon_m + \frac{y}{R + t/2},\; \sigma = K \varepsilon^n",
+            r"F_0 = w \int \sigma\, dy,\; M = w \int \sigma y\, dy",
+            r"F_g = F_0 e^{\mu \varphi}",
+            r"\frac{1}{R_f'} = \frac{1}{R'} - \frac{12 M}{E w t^3}",
         ],
     },
     "mechanical/Y-5401": {
@@ -2381,6 +2813,22 @@ MANUFACTURING = {
             r"T = \frac{M}{R_1 + t/2} + \mu_b (F + 2 N), \quad P = \frac{T v}{\eta}",
         ],
     },
+    "mechanical/Y-5504": {
+        "group": "plate-rolling-tube-bending",
+        "slug": "y-5504-rolled-plate-flat-ends",
+        "featured_case": "Y-5504-V1",
+        "guidance": (
+            "Use this to order plate for shells and to decide between pre-bending and cutting off the "
+            "ends. The seam peak is what a template laid over the weld would show."
+        ),
+        "formulas_latex": [
+            r"L_0 = \pi (D_i + t) - g",
+            r"l_f = \frac{a}{2}",
+            r"L_c = L_0 + 2 l_f",
+            r"e_p = \sqrt{R^2 + l_f^2} - R,\; R = \frac{D_i}{2} + t",
+            r"\psi = 2 \arctan \frac{l_f}{R}",
+        ],
+    },
     "mechanical/Y-5505": {
         "group": "plate-rolling-tube-bending",
         "slug": "y-5505-tube-bend-wall-thinning",
@@ -2423,6 +2871,22 @@ MANUFACTURING = {
         "formulas_latex": [
             r"L = \sum s_i + (1 - s) \sum R_i \theta_i",
             r"s_i = A_i - T_{i-1} - T_i, \quad T_i = R_i \tan \frac{\theta_i}{2}",
+        ],
+    },
+    "mechanical/Y-5509": {
+        "group": "plate-rolling-tube-bending",
+        "slug": "y-5509-section-rolling-force",
+        "featured_case": "Y-5509-V1",
+        "guidance": (
+            "Use this to see whether a ring roller can bend a section. Take plastic modulus and inertia "
+            "about the axis of the bend: for a beam rolled the easy way that is the weak axis."
+        ),
+        "formulas_latex": [
+            r"M = k_h \sigma_y Z",
+            r"\frac{1}{R_l} = \frac{1}{R} + \frac{M}{E I}",
+            r"s = R_l - \sqrt{R_l^2 - \frac{L^2}{4}}",
+            r"F = \frac{4 M}{L} \sqrt{1 - \left(\frac{L}{2 R_l}\right)^2},\; F_o = \frac{2 M}{L}",
+            r"P = \frac{M v}{R_l \eta}",
         ],
     },
     "mechanical/Y-6001": {
@@ -2532,6 +2996,22 @@ MANUFACTURING = {
             r"n = \left\lceil \frac{W}{\eta E} \right\rceil",
         ],
     },
+    "mechanical/Y-6010": {
+        "group": "forging",
+        "slug": "y-6010-crank-press-load-check",
+        "featured_case": "Y-6010-V1",
+        "guidance": (
+            "Use this before putting a drawing, extrusion or thick blanking die into a crank press: a "
+            "1000 kN press may allow only a few hundred kilonewtons high above the bottom. Work comes "
+            "from mechanical/Y-5210 or mechanical/Y-6001."
+        ),
+        "formulas_latex": [
+            r"s = r (1 - \cos \varphi) + l - \sqrt{l^2 - r^2 \sin^2 \varphi},\; r = \frac{H}{2}",
+            r"a(\varphi) = r \sin \varphi \left(1 + \frac{r \cos \varphi}{\sqrt{l^2 - r^2 \sin^2 \varphi}}\right)",
+            r"M_n = F_n a(\varphi_n),\; F_a = \min\left(F_n, \frac{M_n}{a(\varphi)}\right)",
+            r"W_a = \frac{J \omega^2}{2} \left(1 - (1 - d)^2\right)",
+        ],
+    },
     "mechanical/Y-6101": {
         "group": "rolling-extrusion-drawing",
         "slug": "y-6101-rolling-bite-contact-length",
@@ -2562,6 +3042,21 @@ MANUFACTURING = {
             r"\sigma_m = \frac{K \varepsilon^n}{1 + n}, \quad \varepsilon = \ln \frac{t_0}{t_1}",
             r"L = \sqrt{R (t_0 - t_1)}",
             r"T = \lambda F L, \quad P = 4 \pi N T",
+        ],
+    },
+    "mechanical/Y-6108": {
+        "group": "rolling-extrusion-drawing",
+        "slug": "y-6108-roll-bending-crown",
+        "featured_case": "Y-6108-V1",
+        "guidance": (
+            "Use this to choose the crown of the rolls of a two-high mill or a calender. Grind the crown "
+            "needed on the diameter; with hot rolls take off the heat bulge."
+        ),
+        "formulas_latex": [
+            r"\delta_b = \frac{F b^2 (12 L - 7 b)}{384 E I}",
+            r"\delta_s = \frac{F b}{8 k G A},\; k = \frac{6 (1 + \nu)}{7 + 6 \nu}",
+            r"c_n = 2 \delta - \alpha_T \Delta T D",
+            r"c_s = c_n - c_g",
         ],
     },
     "mechanical/Y-6201": {
@@ -2595,6 +3090,23 @@ MANUFACTURING = {
             r"F = p \frac{\pi D_0^2}{4}, \quad P = F v",
         ],
     },
+    "mechanical/Y-6205": {
+        "group": "rolling-extrusion-drawing",
+        "slug": "y-6205-extrusion-press-yield",
+        "featured_case": "Y-6205-V1",
+        "guidance": (
+            "Use this to choose the billet length for a wanted number of pieces and to see how much metal "
+            "goes back to the furnace. A longer billet dilutes butt and end scrap but needs more "
+            "pressure."
+        ),
+        "formulas_latex": [
+            r"\lambda = \frac{\pi D_c^2}{4 n A}",
+            r"L_u = L_b \left(\frac{D_b}{D_c}\right)^2",
+            r"l_x = (L_u - l_b) \lambda",
+            r"N = n \left\lfloor \frac{l_x - l_e + l_s}{l_p + l_s} \right\rfloor",
+            r"F = p \frac{\pi D_c^2}{4}",
+        ],
+    },
     "mechanical/Y-6206": {
         "group": "rolling-extrusion-drawing",
         "slug": "y-6206-wire-drawing-force",
@@ -2624,6 +3136,21 @@ MANUFACTURING = {
             r"\varepsilon_t = 2 \ln \frac{D_0}{D_n}, \quad n_d = \left\lceil \frac{\varepsilon_t}{\varepsilon_p} \right\rceil",
             r"r_s = 1 - e^{-\varepsilon_t/n_d}, \quad D_i = D_0 \left(\frac{D_n}{D_0}\right)^{i/n_d}",
             r"q = e^{\varepsilon_t/n_d}",
+        ],
+    },
+    "mechanical/Y-6209": {
+        "group": "rolling-extrusion-drawing",
+        "slug": "y-6209-tube-drawing-stress",
+        "featured_case": "Y-6209-V1",
+        "guidance": (
+            "Use this to lay out drawing passes for tube. A moving mandrel lets the tube share the pull "
+            "and allows the largest reductions; a floating plug allows long coils."
+        ),
+        "formulas_latex": [
+            r"\sigma_d = \sigma' \frac{1 + B}{B} \left(1 - \left(\frac{A_1}{A_0}\right)^B\right)",
+            r"B = \frac{\mu_d}{\tan \alpha},\; \sigma' = \sigma_m",
+            r"B = \frac{\mu_d + \mu_p}{\tan \alpha - \tan \beta},\; \sigma' = \frac{2}{\sqrt{3}} \sigma_m",
+            r"B = \frac{\mu_d - \mu_p}{\tan \alpha - \tan \beta}",
         ],
     },
     "mechanical/Y-6301": {
@@ -2685,6 +3212,21 @@ MANUFACTURING = {
             r"D_r = \frac{\rho}{\rho_t}, \quad P = 1 - D_r",
             r"P_o = \frac{(m_w - m_d) \rho}{\rho_l m_d}, \quad P_c = P - P_o",
             r"\varphi_1 = \frac{w_1/\rho_1}{\sum w_i/\rho_i}",
+        ],
+    },
+    "mechanical/Y-6306": {
+        "group": "powder-metallurgy",
+        "slug": "y-6306-oil-content-porosity",
+        "featured_case": "Y-6306-V1",
+        "guidance": (
+            "Use this to check self-lubricating bearings. Weigh the part dry, soaked and, if the volume "
+            "is hard to measure, hanging in water with the oil in it."
+        ),
+        "formulas_latex": [
+            r"V = \frac{m_s - m_w}{\rho_w}",
+            r"P_o = 100 \frac{m_s - m_d}{\rho_o V}",
+            r"P_t = 100 \left(1 - \frac{m_d}{V \rho_s}\right)",
+            r"P_c = P_t - P_o,\; S_o = 100 \frac{P_o}{P_t}",
         ],
     },
     "mechanical/Y-7001": {

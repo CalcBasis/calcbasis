@@ -1,0 +1,80 @@
+calculation: mechanical/Y-1301
+cases:
+- id: Y-1301-V1
+  title: Steel, 2500 MPa
+  kind: hand_calculation
+  source: 2.5e9/(7850·490) = 650 K.
+  inputs:
+    specific_energy: 2500 MPa
+    density: 7850 kg/m**3
+    specific_heat: 490 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      temperature_rise:
+        value: 649.941505
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      chip_temperature:
+        value: 669.941505
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-1301-V2
+  title: Aluminium with heat flow
+  kind: hand_calculation
+  source: '700 MPa, 80 %: 5.6e8/(2700·950); 300 cm³/min need 3.5 kW.'
+  inputs:
+    specific_energy: 700 MPa
+    density: 2700 kg/m**3
+    specific_heat: 950 J/(kg*K)
+    heat_share: 0.8
+    start_temperature: 25 degC
+    melting_temperature: 625 degC
+    removal_rate: 300 cm**3/min
+  expect:
+    no_warnings: true
+    results:
+      temperature_rise:
+        value: 218.323587
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      melting_share:
+        value: 36.3872645
+        unit: percent
+        rel_tol: 1.0e-06
+      chip_heat:
+        value: 2.8
+        unit: kW
+        rel_tol: 1.0e-06
+      other_heat:
+        value: 0.7
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-1301-B1
+  title: Beyond the melting point
+  kind: boundary
+  source: The estimate passes 1500 °C and warns.
+  inputs:
+    specific_energy: 7000 MPa
+    density: 7850 kg/m**3
+    specific_heat: 490 J/(kg*K)
+    melting_temperature: 1500 degC
+  expect:
+    warnings:
+    - above_melting
+    results:
+      melting_share:
+        value: 122.961906
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-1301-R1
+  title: Work already molten
+  kind: reject
+  source: Start above the melting point.
+  inputs:
+    specific_energy: 700 MPa
+    density: 2700 kg/m**3
+    specific_heat: 950 J/(kg*K)
+    start_temperature: 700 degC
+    melting_temperature: 625 degC
+  expect_error: out_of_scope
