@@ -1,0 +1,135 @@
+calculation: mechanical/X-5108
+cases:
+- id: X-5108-V1
+  title: Water vapour in air from a heat transfer coefficient
+  kind: hand_calculation
+  source: k_c = h/(ρ·c_p·Le^(2/3)).
+  inputs:
+    density: 1.16 kg/m**3
+    heat_capacity: 1007 J/(kg*K)
+    prandtl: 0.71
+    schmidt: 0.6
+    heat_coefficient: 45 W/(m**2*K)
+    velocity: 6 m/s
+  expect:
+    no_warnings: true
+    results:
+      mass_transfer_coefficient:
+        value: 0.0430985957
+        unit: m/s
+        rel_tol: 1.0e-06
+      heat_transfer_coefficient:
+        value: 45.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      lewis:
+        value: 0.845070423
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient_ratio:
+        value: 0.893844422
+        unit: '1'
+        rel_tol: 1.0e-06
+      stanton_heat:
+        value: 0.00642057323
+        unit: '1'
+        rel_tol: 1.0e-06
+      stanton_mass:
+        value: 0.00718309928
+        unit: '1'
+        rel_tol: 1.0e-06
+      j_factor:
+        value: 0.00510990355
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5108-V2
+  title: Dissolving in water from friction
+  kind: hand_calculation
+  source: j = f_F/2 = 0.0025.
+  inputs:
+    density: 998 kg/m**3
+    heat_capacity: 4182 J/(kg*K)
+    prandtl: 7
+    schmidt: 600
+    friction_factor: 0.005
+    velocity: 1.5 m/s
+  expect:
+    no_warnings: true
+    results:
+      j_factor:
+        value: 0.0025
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_transfer_coefficient:
+        value: 5.27145416e-05
+        unit: m/s
+        rel_tol: 1.0e-06
+      heat_transfer_coefficient:
+        value: 4277.07774
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: X-5108-B1
+  title: Lewis number of 1
+  kind: boundary
+  source: 'The relation of Lewis: h = ρ·c_p·k_c.'
+  inputs:
+    density: 1.2 kg/m**3
+    heat_capacity: 1000 J/(kg*K)
+    prandtl: 0.7
+    schmidt: 0.7
+    mass_coefficient: 0.03 m/s
+  expect:
+    results:
+      heat_transfer_coefficient:
+        value: 36.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      lewis:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5108-B2
+  title: Hydrogen in a gas
+  kind: boundary
+  source: 'Schmidt number of 0.2: outside the proven range, warned.'
+  inputs:
+    density: 1.16 kg/m**3
+    heat_capacity: 1007 J/(kg*K)
+    prandtl: 0.71
+    schmidt: 0.2
+    heat_coefficient: 45 W/(m**2*K)
+  expect:
+    warnings:
+    - low_number
+    results:
+      mass_transfer_coefficient:
+        value: 0.0896486917
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: X-5108-R1
+  title: Friction without velocity
+  kind: reject
+  source: The coefficient grows with the velocity.
+  inputs:
+    density: 1.16 kg/m**3
+    heat_capacity: 1007 J/(kg*K)
+    prandtl: 0.71
+    schmidt: 0.6
+    friction_factor: 0.005
+  expect_error: missing_input
+- id: X-5108-R2
+  title: Two coefficients
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    density: 1.16 kg/m**3
+    heat_capacity: 1007 J/(kg*K)
+    prandtl: 0.71
+    schmidt: 0.6
+    heat_coefficient: 45 W/(m**2*K)
+    mass_coefficient: 0.03 m/s
+  expect_error: invalid_value

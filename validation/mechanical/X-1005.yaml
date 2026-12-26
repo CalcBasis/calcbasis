@@ -1,0 +1,112 @@
+calculation: mechanical/X-1005
+cases:
+- id: X-1005-V1
+  title: Water from 300 K to 320 K
+  kind: cross_check
+  source: Calculated with the open-source library chemicals. (example of its documentation).
+  inputs:
+    known_heat: 43.908 kJ/mol
+    known_temperature: 26.85 degC
+    critical_temperature: 647.14 K
+    temperature: 46.85 degC
+    molar_mass: 18.015 g/mol
+  expect:
+    no_warnings: true
+    results:
+      heat_of_vaporization:
+        value: 42.9289901
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      specific_heat_of_vaporization:
+        value: 2382.9581
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.977703154
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1005-V2
+  title: From two vapour pressures
+  kind: hand_calculation
+  source: H_0 = 0.96·8.3145·ln(99/18.5)/(1/333.15 − 1/383.15); carried on to 25 °C with the library chemicals.
+  inputs:
+    temperature_a: 60 degC
+    pressure_a: 18.5 kPa
+    temperature_b: 110 degC
+    pressure_b: 99 kPa
+    volume_factor: 0.96
+    critical_temperature: 591.8 K
+    temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      starting_heat:
+        value: 34.1796433
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      starting_temperature:
+        value: 83.2549211
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_of_vaporization:
+        value: 37.1757658
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: X-1005-B1
+  title: At the known temperature
+  kind: boundary
+  source: Nothing changes.
+  inputs:
+    known_heat: 33 kJ/mol
+    known_temperature: 110 degC
+    critical_temperature: 591.8 K
+    temperature: 110 degC
+  expect:
+    results:
+      heat_of_vaporization:
+        value: 33.0
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1005-B2
+  title: Close to the critical point
+  kind: boundary
+  source: The heat falls towards zero.
+  inputs:
+    known_heat: 33 kJ/mol
+    known_temperature: 110 degC
+    critical_temperature: 591.8 K
+    temperature: 318.6 degC
+  expect:
+    warnings:
+    - near_critical
+    results:
+      heat_of_vaporization:
+        value: 1.38913212
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: X-1005-R1
+  title: Above the critical temperature
+  kind: reject
+  source: No evaporation there.
+  inputs:
+    known_heat: 33 kJ/mol
+    known_temperature: 110 degC
+    critical_temperature: 591.8 K
+    temperature: 330 degC
+  expect_error: out_of_scope
+- id: X-1005-R2
+  title: Points exchanged
+  kind: reject
+  source: The hotter point must have the higher pressure.
+  inputs:
+    temperature_a: 110 degC
+    pressure_a: 99 kPa
+    temperature_b: 60 degC
+    pressure_b: 18.5 kPa
+    critical_temperature: 591.8 K
+    temperature: 25 degC
+  expect_error: invalid_value

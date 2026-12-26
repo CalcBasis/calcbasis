@@ -1,0 +1,260 @@
+calculation: mechanical/X-4003
+cases:
+- id: X-4003-V1
+  title: Ethanol absorber with ceramic rings of 25 mm
+  kind: cross_check
+  source: 'Equations of the source written a second time with d_P put in: 1/K_W = 1 + 4/(a·D), Re_V = 6·u·ρ·K_W/(a·μ).'
+  inputs:
+    gas_flow: 7940 kg/h
+    liquid_flow: 2772 kg/h
+    gas_density: 1.92 kg/m**3
+    gas_viscosity: 0.0145 mPa*s
+    liquid_density: 986 kg/m**3
+    liquid_viscosity: 0.631 mPa*s
+    column_diameter: 1100 mm
+    packing_area: 190 1/m
+    void_share: 0.68
+    holdup_constant: 0.577
+    pressure_constant: 1.329
+    bed_height: 5 m
+  expect:
+    no_warnings: true
+    results:
+      gas_velocity:
+        value: 1.20876401
+        unit: m/s
+        rel_tol: 1.0e-06
+      f_factor:
+        value: 1.67491255
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      particle_size:
+        value: 10.1052632
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 0.981220657
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 4959.51354
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 1.22820087
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_pressure_drop:
+        value: 1060.92298
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      holdup:
+        value: 0.0115301646
+        unit: '1'
+        rel_tol: 1.0e-06
+      wet_ratio:
+        value: 1.04500419
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 1108.66896
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      bed_pressure_drop:
+        value: 5.54334479
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: X-4003-V2
+  title: Air and water in a small column
+  kind: cross_check
+  source: 'Equations of the source written a second time with d_P put in: 1/K_W = 1 + 4/(a·D), Re_V = 6·u·ρ·K_W/(a·μ).'
+  inputs:
+    gas_flow: 150 kg/h
+    liquid_flow: 2000 kg/h
+    gas_density: 1.19 kg/m**3
+    gas_viscosity: 0.0181 mPa*s
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    column_diameter: 300 mm
+    packing_area: 190 1/m
+    void_share: 0.68
+    holdup_constant: 0.577
+    pressure_constant: 1.329
+  expect:
+    no_warnings: true
+    results:
+      gas_velocity:
+        value: 0.495346851
+        unit: m/s
+        rel_tol: 1.0e-06
+      f_factor:
+        value: 0.540359619
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      particle_size:
+        value: 10.1052632
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 0.93442623
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 960.993528
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 1.46946443
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_pressure_drop:
+        value: 138.732016
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      holdup:
+        value: 0.0519901988
+        unit: '1'
+        rel_tol: 1.0e-06
+      wet_ratio:
+        value: 1.34358559
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 186.398337
+        unit: Pa/m
+        rel_tol: 1.0e-06
+- id: X-4003-B1
+  title: Dry packing
+  kind: boundary
+  source: 'Equations of the source written a second time with d_P put in: 1/K_W = 1 + 4/(a·D), Re_V = 6·u·ρ·K_W/(a·μ).'
+  inputs:
+    gas_flow: 3000 kg/h
+    liquid_flow: 0 kg/h
+    gas_density: 1.19 kg/m**3
+    gas_viscosity: 0.0181 mPa*s
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    column_diameter: 1000 mm
+    packing_area: 190 1/m
+    void_share: 0.68
+    holdup_constant: 0.577
+    pressure_constant: 1.329
+  expect:
+    results:
+      gas_velocity:
+        value: 0.891624331
+        unit: m/s
+        rel_tol: 1.0e-06
+      f_factor:
+        value: 0.972647314
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      particle_size:
+        value: 10.1052632
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 0.979381443
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 1813.00841
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 1.35949344
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_pressure_drop:
+        value: 396.76458
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      holdup:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      wet_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 396.76458
+        unit: Pa/m
+        rel_tol: 1.0e-06
+- id: X-4003-B2
+  title: Coarse packing in a narrow column
+  kind: boundary
+  source: 'Equations of the source written a second time with d_P put in: 1/K_W = 1 + 4/(a·D), Re_V = 6·u·ρ·K_W/(a·μ).'
+  inputs:
+    gas_flow: 60 kg/h
+    liquid_flow: 300 kg/h
+    gas_density: 1.19 kg/m**3
+    gas_viscosity: 0.0181 mPa*s
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    column_diameter: 150 mm
+    packing_area: 92.3 1/m
+    void_share: 0.977
+    holdup_constant: 0.876
+    pressure_constant: 0.421
+  expect:
+    warnings:
+    - wall
+    results:
+      gas_velocity:
+        value: 0.792554961
+        unit: m/s
+        rel_tol: 1.0e-06
+      f_factor:
+        value: 0.86457539
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      particle_size:
+        value: 1.49512459
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 0.775847576
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 2627.99015
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 0.413883877
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_pressure_drop:
+        value: 19.7331244
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      holdup:
+        value: 0.0330083175
+        unit: '1'
+        rel_tol: 1.0e-06
+      wet_ratio:
+        value: 1.30862493
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 25.8232585
+        unit: Pa/m
+        rel_tol: 1.0e-06
+- id: X-4003-R1
+  title: Liquid load far beyond the method
+  kind: reject
+  source: The packing would be full of liquid.
+  inputs:
+    gas_flow: 100 kg/h
+    liquid_flow: 400000 kg/h
+    gas_density: 1.2 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    column_diameter: 500 mm
+    packing_area: 190 1/m
+    void_share: 0.68
+    holdup_constant: 0.577
+    pressure_constant: 1.329
+  expect_error: out_of_scope

@@ -1,0 +1,220 @@
+calculation: mechanical/X-3203
+cases:
+- id: X-3203-V1
+  title: Mixed tray
+  kind: hand_calculation
+  source: 1/N_OG = 1/2 + 0.8/5 = 0.66, N_OG = 1.5152, E = 1 − e^−1.5152 = 0.7802.
+  inputs:
+    gas_units: 2
+    liquid_units: 5
+    stripping_factor: 0.8
+    mixing: mixed
+  expect:
+    no_warnings: true
+    results:
+      overall_units:
+        value: 1.51515152
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_resistance:
+        value: 0.242424242
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_efficiency:
+        value: 0.780225117
+        unit: '1'
+        rel_tol: 1.0e-06
+      tray_efficiency:
+        value: 0.780225117
+        unit: '1'
+        rel_tol: 1.0e-07
+      mixing_gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-07
+      overall_efficiency:
+        value: 0.760300399
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-3203-V2
+  title: Plug flow
+  kind: cross_check
+  source: Liquid followed along the tray and the vapour averaged with Simpson's rule (numpy).
+  inputs:
+    gas_units: 1.5
+    liquid_units: 6
+    stripping_factor: 1.2
+    mixing: plug
+  expect:
+    no_warnings: true
+    results:
+      overall_units:
+        value: 1.15384615
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_resistance:
+        value: 0.230769231
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_efficiency:
+        value: 0.684578725
+        unit: '1'
+        rel_tol: 1.0e-06
+      tray_efficiency:
+        value: 1.06157964
+        unit: '1'
+        rel_tol: 1.0e-07
+      mixing_gain:
+        value: 1.55070498
+        unit: '1'
+        rel_tol: 1.0e-07
+      overall_efficiency:
+        value: 1.05600525
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-3203-V3
+  title: Partly mixed tray
+  kind: cross_check
+  source: Differential equation of the dispersion solved with scipy.solve_bvp, vapour averaged with Simpson's rule.
+  inputs:
+    gas_units: 1.5
+    liquid_units: 6
+    stripping_factor: 1.2
+    mixing: partly
+    peclet: 8
+  expect:
+    no_warnings: true
+    results:
+      overall_units:
+        value: 1.15384615
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_resistance:
+        value: 0.230769231
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_efficiency:
+        value: 0.684578725
+        unit: '1'
+        rel_tol: 1.0e-06
+      tray_efficiency:
+        value: 0.945691132
+        unit: '1'
+        rel_tol: 1.0e-06
+      mixing_gain:
+        value: 1.38142057
+        unit: '1'
+        rel_tol: 1.0e-06
+      overall_efficiency:
+        value: 0.95012827
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3203-B1
+  title: Operating line parallel to the equilibrium
+  kind: boundary
+  source: 'λ = 1: overall and tray efficiency are the same.'
+  inputs:
+    gas_units: 2
+    liquid_units: 4
+    stripping_factor: 1.0
+    mixing: mixed
+  expect:
+    results:
+      overall_units:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_resistance:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_efficiency:
+        value: 0.736402862
+        unit: '1'
+        rel_tol: 1.0e-06
+      tray_efficiency:
+        value: 0.736402862
+        unit: '1'
+        rel_tol: 1.0e-07
+      mixing_gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-07
+      overall_efficiency:
+        value: 0.736402862
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-3203-B2
+  title: 'Nearly mixed: a very small Peclet number'
+  kind: boundary
+  source: Pe = 0.001 gives the mixed tray.
+  inputs:
+    gas_units: 2
+    liquid_units: 5
+    stripping_factor: 0.8
+    mixing: partly
+    peclet: 0.001
+  expect:
+    results:
+      overall_units:
+        value: 1.51515152
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_resistance:
+        value: 0.242424242
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_efficiency:
+        value: 0.780225117
+        unit: '1'
+        rel_tol: 1.0e-06
+      tray_efficiency:
+        value: 0.780306266
+        unit: '1'
+        rel_tol: 1.0e-06
+      mixing_gain:
+        value: 1.00010401
+        unit: '1'
+        rel_tol: 1.0e-06
+      overall_efficiency:
+        value: 0.76038658
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3203-B3
+  title: Large tray with plug flow
+  kind: boundary
+  source: Above 1.2 there is a warning.
+  inputs:
+    gas_units: 3
+    liquid_units: 20
+    stripping_factor: 1.4
+    mixing: plug
+  expect:
+    warnings:
+    - high
+    results:
+      point_efficiency:
+        value: 0.916201389
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3203-R1
+  title: Peclet number missing
+  kind: reject
+  source: A partly mixed tray needs it.
+  inputs:
+    gas_units: 2
+    liquid_units: 5
+    stripping_factor: 0.8
+    mixing: partly
+  expect_error: missing_input
+- id: X-3203-R2
+  title: Peclet number for plug flow
+  kind: reject
+  source: It would be ignored.
+  inputs:
+    gas_units: 2
+    liquid_units: 5
+    stripping_factor: 0.8
+    mixing: plug
+    peclet: 5
+  expect_error: invalid_value

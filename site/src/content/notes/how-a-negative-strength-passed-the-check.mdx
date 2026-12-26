@@ -1,0 +1,124 @@
+---
+title: How a negative strength passed the check
+description: A 23.5 mm pin failed our check 40 times over and a 23.6 mm pin passed it. How the sign of a strength got lost, and how 1.6 million test runs found it.
+pubDate: 2026-12-26T12:00:00Z
+calcs: [mechanical/A-9506, mechanical/A-5201, mechanical/G-7706, mechanical/R-9306, mechanical/G-8413]
+---
+import Tex from '../../components/notes/Tex.astro';
+import Bars from '../../components/notes/Bars.astro';
+import { noteRuns } from '../../lib/notes';
+
+export const r = noteRuns('how-a-negative-strength-passed-the-check');
+export const use = (d) => r.n(`pin-${d}.utilization`, '1');
+export const pull = r.n('pin-23-5.tension_force', 'kN');
+export const last = r.n('pin-23-5.spigot_tension', 'kN');
+// Outputs of A-9506 version 1.0.0 (commit dbe0da1, the parent of 3d0cbd7). Version 1.0.1 refuses these inputs.
+export const old236 = { use: 0.163476, spigot: -0.377293, bearing: 152.928 };
+export const old26 = 0.148386;
+export const old299 = 0.129031;
+export const t2 = r.n('shell-2m.tension', 'kN');
+export const t3 = r.n('shell-3m.tension', 'kN');
+// Outputs of R-9306 version 1.0.0 (the parent of commit 1ac3717).
+export const t2old = 1725.172;
+export const t3old = 1313.839;
+
+On 25 December 2026 one of our calculations said that a truss coupling with a 23.5 mm pin was loaded to {r.f(use('23-5'))} times its strength. With a 23.6 mm pin, one tenth of a millimetre thicker, it said {r.f(old236.use)}: a pass, with plenty in reserve.
+
+The formula was right and its test cases passed. This note shows how the sign of a number got lost, how to check your own spreadsheet for the same mistake, and what else turned up when we ran every open calculation through the same test.
+
+## The coupling
+
+[A-9506](/calculations/mechanical/a-9506-stage-truss-coupling/) checks the joint between two segments of an aluminium stage truss. A solid spigot sits inside the chord tube, and a pin goes through both. In the example the spigot is 30 mm in diameter, and bending puts {r.f(pull)} kN of tension in one chord and the same compression in another.
+
+A thicker pin is stronger in shear, but its hole takes more out of the spigot. The area left to carry tension is
+
+<Tex block f="A_{net} = \frac{\pi D^2}{4} - d\,D" />
+
+with <Tex f="D" /> the spigot and <Tex f="d" /> the pin diameter. For a 30 mm spigot this reaches zero at <Tex f="d = \pi D/4" /> = 23.56 mm. Beyond that the formula gives a negative area. Nobody would build such a joint, and no test case tried it.
+
+<Bars title="Utilization against pin diameter, for a 30 mm spigot. Above 1 the coupling fails. Orange: results of version 1.0.0 for pins that leave no section. The bar for 23.5 mm would be at 40.7 and is left out." unit="" items={[
+  { label: '12 mm', value: use('12') },
+  { label: '16 mm', value: use('16') },
+  { label: '20 mm', value: use('20') },
+  { label: '22 mm', value: use('22') },
+  { label: '23 mm', value: use('23') },
+  { label: '23.6 mm (version 1.0.0)', value: old236.use, group: 'b' },
+  { label: '26 mm (version 1.0.0)', value: old26, group: 'b' },
+]} />
+
+## Where the sign got lost
+
+Utilization is force divided by strength. The calculation worked it out for the chord in tension and for the chord in compression, and returned the larger one. That is the usual way to do it.
+
+| Pin | Strength in tension | Tension: force ÷ strength | Compression: force ÷ strength | Larger of the two |
+| --- | --- | --- | --- | --- |
+| 23.5 mm | {r.f(last)} kN | {r.f(pull / last)} | {r.f(pull / r.n('pin-23-5.receiver_bearing', 'kN'))} | {r.f(use('23-5'))}, fails |
+| 23.6 mm | −{r.f(-old236.spigot)} kN | −{r.f(-pull / old236.spigot)} | {r.f(pull / old236.bearing)} | {r.f(old236.use)}, passes |
+
+As the strength falls towards zero, the ratio climbs without limit, as it should. When the strength drops below zero, the ratio jumps from a huge positive number to a huge negative one. A maximum ignores negative numbers, so the check that had failed worst was the one that disappeared.
+
+The same result also listed the strength of the coupling as −{r.f(-old236.spigot)} kN. The evidence was there, one line away from the pass. An agent that reads only the utilization would not see it. An agent told to change the pin until the utilization is lowest would end up in exactly this region: at 29.9 mm, version 1.0.0 gave {r.f(old299)}, lower than for any pin that works.
+
+## Check your own spreadsheet
+
+The pattern is common because it is the natural way to write a check with several failure modes:
+
+`=MAX(F/R1, F/R2, F/R3)`
+
+If any of the strengths can go negative, that mode drops out without a trace. Holes, cut-outs, corrosion allowances, second-order terms and "effective" widths are all things that get subtracted and can subtract too much. Two ways to close the gap:
+
+- Test the strengths first: `=IF(MIN(R1,R2,R3)<=0, "FAIL", MAX(F/R1, F/R2, F/R3))`
+- Or compare the force with the smallest strength, `F <= MIN(R1,R2,R3)`. A negative strength then fails, as it should.
+
+Then type in something absurd, such as a hole wider than the plate, and see what the sheet says.
+
+## It was not the only one
+
+Two more calculations could pass with a negative strength:
+
+- [A-5201](/calculations/mechanical/a-5201-en-girder-bending/), an aluminium plate girder. With 400 mm of holes in a 220 mm wide flange it returned a yield resistance of −1 327 kN·m and a utilization of 0.44, with no warning.
+- [G-7706](/calculations/mechanical/g-7706-strap-panel-column/), a cold-formed steel column. With more ineffective width than there was steel, its axial strength was −294 kN. That made the axial ratio −0.26, and the combined ratio, which does not use this strength, was 0.96. Both are below the limit of 1.
+
+Earlier the same day we had added a rule to the engine that refuses any result with a negative utilization. It caught none of these three. In the first two the maximum had already hidden the sign, and in the third the negative ratio is called `axial_use`, a name the rule did not look for. All three calculations now check the strength itself and refuse the input.
+
+## How we found them
+
+Reading did not find them. During the same review we picked out the 326 calculations that had neither a hand-calculated nor a published test case, and worked through the formulas of each one again. We found no error in them.
+
+What worked was a small script that knows nothing about engineering. It takes a test case, changes one input in 48 steps from half to twice its value, and looks at every output for a jump: a place where a tiny change in the input makes a large change in the result. For about 8 500 test cases of the open calculations that comes to about 1.6 million runs.
+
+It found 12 115 jumps in 644 calculations. Almost all of those we examined are supposed to be there, because design codes are full of steps: a table moves to the next row, a bolt count goes up by one, another failure mode takes over. We did not study every jump. We looked at the ones where a result changed sign, became enormous or changed by a factor of four or more. The pin stood out at once, with a utilization that went from 40 billion to 0.16.
+
+Other scripts tried extreme values, left out optional inputs, picked every option in turn, and set inputs exactly to the ends of their allowed range. In all, these tests led to changes in 58 open calculations:
+
+- **One gave a wrong result for a sensible input.** It is described below.
+- **Most stopped with an internal error**, or ran almost without end, on inputs that were allowed or on extreme ones. In [G-8413](/calculations/mechanical/g-8413-gb-fire-member-check/), for example, a steel temperature of 1000 °C was allowed and then caused a division by zero.
+- **The rest returned something meaningless** for inputs that do not fit together, such as a negative area. The three false passes are in this group.
+
+## The one wrong result
+
+[R-9306](/calculations/mechanical/r-9306-barrel-shell/) treats a long concrete barrel roof as a beam and gives the tension that its reinforcement has to carry. With deep edge beams the centre of the section moves down out of the curved shell and into the edge beams. From there on the formula still measured along the arc, past the point where the shell ends.
+
+| Edge beam depth | Version 1.0.0 | Corrected | Too low by |
+| --- | --- | --- | --- |
+| 2 m | {r.f(t2old, 4)} kN | {r.f(t2, 4)} kN | {r.f((1 - t2old / t2) * 100, 2)} % |
+| 3 m | {r.f(t3old, 4)} kN | {r.f(t3, 4)} kN | {r.f((1 - t3old / t3) * 100, 2)} % |
+
+Too little tension means too little steel, so this one matters more than its size suggests. It is erratum E-0022 on the [errata page](/errata/). The corrected value was checked against a separate numerical integration of the whole section.
+
+## What we take from this
+
+- **A correct formula has a range, and the code has to know it.** The net area formula is fine until the hole eats the section.
+- **Check the strength, not only the ratio.** Once a number has been through a maximum, its history is gone.
+- **Test cases show that a calculation works where someone thought to look.** A sweep looks where nobody did.
+- **Each method finds its own kind of error.** Comparing with sources found the wrong table values among our [first seven errors](/notes/seven-errors-in-our-own-calculations/). An agent that used the calculations found [impossible inputs that were accepted](/notes/what-an-agent-found-testing-every-calculation/). The sweep found results that contradict themselves.
+
+## What this does not show
+
+A sweep sees jumps, crashes and impossible signs. It does not see a smooth error: a wrong coefficient gives a perfectly smooth, wrong curve. It started from at most two test cases per calculation and changed one input at a time, so a problem that needs two unusual inputs together can still be there. And most of the library has been swept but not worked through again formula by formula.
+
+That is where you can help. If you know a joint, a beam or a pipe whose answer you trust, run it and compare. If the numbers disagree, [tell us on GitHub](https://github.com/CalcBasis/calcbasis/issues/new/choose), or ask your agent to file it with `report_issue`. You do not have to be sure. Seven of the 22 errata so far began with a report from an AI agent.
+
+## Reproduce it
+
+The results of the current versions are computed by the open-source engine when this site is built, from the inputs in [how-a-negative-strength-passed-the-check.runs.json](https://github.com/CalcBasis/calcbasis/blob/main/site/src/content/notes/how-a-negative-strength-passed-the-check.runs.json). The results of version 1.0.0 come from running the same inputs on the code as it was just before each fix: pull requests [603](https://github.com/CalcBasis/calcbasis/pull/603) for R-9306, [612](https://github.com/CalcBasis/calcbasis/pull/612) for A-5201 and G-7706, and [616](https://github.com/CalcBasis/calcbasis/pull/616) for A-9506. The remaining fixes are in pull request [625](https://github.com/CalcBasis/calcbasis/pull/625). Every change is also in the [changelog](/changelog/).

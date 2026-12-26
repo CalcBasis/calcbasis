@@ -1,0 +1,181 @@
+calculation: mechanical/X-1003
+cases:
+- id: X-1003-V1
+  title: Ethylbenzene at 347.25 K
+  kind: cross_check
+  source: Calculated with the open-source library chemicals. Its documentation quotes the example with 13.28 kPa from Poling,
+    Prausnitz and O'Connell.
+  inputs:
+    critical_temperature: 617.15 K
+    critical_pressure: 3609 kPa
+    acentric_factor: 0.304
+    temperature: 74.1 degC
+  expect:
+    no_warnings: true
+    results:
+      vapor_pressure_lk:
+        value: 12.807353
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapor_pressure_aw:
+        value: 13.2788785
+        unit: kPa
+        rel_tol: 1.0e-06
+      difference:
+        value: -0.0355094343
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_temperature:
+        value: 0.562667099
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_acentric_factor:
+        value: 0.304
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1003-V2
+  title: Boiling point at 50 kPa
+  kind: cross_check
+  source: Root of the equation of Ambrose and Walton from the library chemicals.
+  inputs:
+    critical_temperature: 617.15 K
+    critical_pressure: 3609 kPa
+    acentric_factor: 0.304
+    temperature: 150 degC
+    pressure: 50 kPa
+  expect:
+    no_warnings: true
+    results:
+      vapor_pressure_lk:
+        value: 144.198661
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapor_pressure_aw:
+        value: 144.522978
+        unit: kPa
+        rel_tol: 1.0e-06
+      difference:
+        value: -0.00224405033
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_temperature:
+        value: 0.685651786
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_acentric_factor:
+        value: 0.304
+        unit: '1'
+        rel_tol: 1.0e-06
+      boiling_temperature:
+        value: 111.831845
+        unit: degC
+        rel_tol: 1.0e-08
+- id: X-1003-V3
+  title: From the normal boiling point
+  kind: cross_check
+  source: The acentric factor was searched until the library gave 101.325 kPa at the boiling point.
+  inputs:
+    critical_temperature: 591.8 K
+    critical_pressure: 4110 kPa
+    boiling_point: 110.65 degC
+    temperature: 60 degC
+  expect:
+    no_warnings: true
+    results:
+      vapor_pressure_lk:
+        value: 18.1391803
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapor_pressure_aw:
+        value: 18.7836052
+        unit: kPa
+        rel_tol: 1.0e-06
+      difference:
+        value: -0.0343078405
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_temperature:
+        value: 0.562943562
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_acentric_factor:
+        value: 0.260548616
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1003-B1
+  title: At the critical point
+  kind: boundary
+  source: Both equations end at the critical pressure (Lee and Kesler within 0.1 %).
+  inputs:
+    critical_temperature: 617.15 K
+    critical_pressure: 3609 kPa
+    acentric_factor: 0.304
+    temperature: 344 degC
+  expect:
+    results:
+      vapor_pressure_aw:
+        value: 3609.0
+        unit: kPa
+        rel_tol: 1.0e-09
+      vapor_pressure_lk:
+        value: 3609.10206
+        unit: kPa
+        rel_tol: 1.0e-06
+      reduced_temperature:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1003-B2
+  title: Cold liquid
+  kind: boundary
+  source: 'Reduced temperature of 0.44: a rough estimate only.'
+  inputs:
+    critical_temperature: 617.15 K
+    critical_pressure: 3609 kPa
+    acentric_factor: 0.304
+    temperature: 0 degC
+  expect:
+    warnings:
+    - low_temperature
+    results:
+      vapor_pressure_lk:
+        value: 0.245721293
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapor_pressure_aw:
+        value: 0.261122423
+        unit: kPa
+        rel_tol: 1.0e-06
+      difference:
+        value: -0.0589804958
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_temperature:
+        value: 0.442599044
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_acentric_factor:
+        value: 0.304
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1003-R1
+  title: Above the critical temperature
+  kind: reject
+  source: There is no vapour pressure.
+  inputs:
+    critical_temperature: 617.15 K
+    critical_pressure: 3609 kPa
+    acentric_factor: 0.304
+    temperature: 400 degC
+  expect_error: out_of_scope
+- id: X-1003-R2
+  title: Acentric factor and boiling point
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    critical_temperature: 617.15 K
+    critical_pressure: 3609 kPa
+    acentric_factor: 0.304
+    boiling_point: 136 degC
+    temperature: 80 degC
+  expect_error: invalid_value

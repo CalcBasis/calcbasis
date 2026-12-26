@@ -1,5 +1,7 @@
 """Laws that the distillation and absorption calculations must keep, beyond the single verification cases."""
 
+import math
+
 import calcbasis_mechanical  # noqa: F401
 import pytest
 from calcbasis import api
@@ -148,3 +150,159 @@ def test_duties_agree_with_the_balance():
         feed_quality=0.6,
     )
     assert heat["boilup"] == pytest.approx(flows["bottom_vapor"])
+
+
+def test_equilibrium_curve_agrees_with_the_bubble_point():
+    curve = _run("X-1201", **PAIR, pressure="101.325 kPa", liquid_fraction=0.3)
+    parts = [
+        {"fraction": x, "antoine_a": a, "antoine_b": b, "antoine_c": c}
+        for x, a, b, c in ((0.3, 8.20417, 1642.89, 230.3), (0.7, 8.07131, 1730.63, 233.426))
+    ]
+    bubble = _run("X-1401", components=parts, **MMHG, pressure="101.325 kPa")
+    assert curve["temperature"] == pytest.approx(bubble["bubble_temperature"], abs=1e-6)
+    assert curve["vapor_fraction"] == pytest.approx(bubble["vapor_1"], rel=1e-7)
+
+
+def test_henry_constants_come_back_through_another_definition():
+    state = {"temperature": "25 degC", "solvent_density": "997 kg/m**3", "solvent_molar_mass": "18.015 g/mol"}
+    first = _run("X-1501", **state, pressure="101.325 kPa", dimensionless_constant=0.8)
+    again = _run("X-1501", **state, pressure="101.325 kPa", slope=first["converted_slope"])
+    for name in ("converted_dimensionless", "converted_solubility", "converted_mole_fraction"):
+        assert again[name] == pytest.approx(first[name], rel=1e-9)
+
+
+def test_overall_coefficients_meet_the_same_flux():
+    out = _run(
+        "X-5101",
+        slope=1.7,
+        gas_film="2 mol/(m**2*s)",
+        liquid_film="5 mol/(m**2*s)",
+        gas_fraction=0.08,
+        liquid_fraction=0.01,
+    )
+    assert out["flux"] == pytest.approx(2 * (0.08 - out["interface_gas"]), rel=1e-9)
+    assert out["flux"] == pytest.approx(5 * (out["interface_liquid"] - 0.01), rel=1e-9)
+    assert out["interface_gas"] == pytest.approx(1.7 * out["interface_liquid"], rel=1e-9)
+    assert out["overall_gas"] * 1.7 == pytest.approx(out["overall_liquid"], rel=1e-9)
+
+
+def test_drift_only_adds_to_the_flux_and_vanishes_for_a_dilute_vapor():
+    base = {"temperature": "25 degC", "pressure": "101.325 kPa", "diffusivity": "2.5e-5 m**2/s", "thickness": "50 mm"}
+    for p1 in (0.01, 3, 30, 80):
+        ends = {"partial_pressure_1": f"{p1} kPa", "partial_pressure_2": "0 kPa"}
+        still = _run("X-5106", mode="stagnant", **base, **ends)["flux"]
+        counter = _run("X-5106", mode="counterflow", **base, **ends)["flux"]
+        assert still > counter
+    ends = {"partial_pressure_1": "0.01 kPa", "partial_pressure_2": "0 kPa"}
+    still = _run("X-5106", mode="stagnant", **base, **ends)["flux"]
+    assert still == pytest.approx(_run("X-5106", mode="counterflow", **base, **ends)["flux"], rel=1e-4)
+
+
+def test_one_substance_in_a_mixture_keeps_its_density():
+    parts = [
+        {"fraction": f, "density": "870 kg/m**3", "viscosity": "0.6 mPa*s", "molar_mass": f"{m} g/mol"}
+        for f, m in ((0.4, 92.14), (0.6, 78.11))
+    ]
+    assert _run("X-1101", basis="mass", components=parts)["density"] == pytest.approx(870)
+
+
+def test_two_equal_feeds_count_like_one():
+    base = {"relative_volatility": 2.5, "top_fraction": 0.95, "bottom_fraction": 0.05, "reflux_ratio": 1.8}
+    whole = _run("X-2004", **base, streams=[{"flow": "100 kmol/h", "fraction": 0.5}])
+    feed = {"fraction": 0.5, "flow": "50 kmol/h"}
+    cold = _run("X-2004", **base, streams=[{**feed, "quality": 1.001}, feed])
+    assert whole["minimum_reflux"] == pytest.approx((0.95 / 0.5 - 2.5 * 0.05 / 0.5) / 1.5)
+    assert cold["stages"] == pytest.approx(whole["stages"], rel=1e-3)
+
+
+def test_reflux_far_above_the_least_gives_the_stages_of_total_reflux():
+    column = _run(
+        "X-2004",
+        relative_volatility=2.5,
+        streams=[{"flow": "100 kmol/h", "fraction": 0.5}],
+        top_fraction=0.95,
+        bottom_fraction=0.05,
+        reflux_ratio=5000,
+    )
+    fewest = math.log((0.95 / 0.05) ** 2) / math.log(2.5)
+    assert fewest <= column["stages"] < fewest + 0.2
+
+
+def test_batch_still_from_a_table_agrees_with_a_constant_volatility():
+    table = [{"liquid": i / 25, "vapor": 2.4 * i / 25 / (1 + 1.4 * i / 25)} for i in range(26)]
+    data = _run("X-2202", equilibrium=table, initial_fraction=0.5, final_fraction=0.3)
+    formula = _run("X-2201", relative_volatility=2.4, initial_fraction=0.5, final_fraction=0.3)
+    for name in ("distilled", "average_distillate"):
+        assert data[name] == pytest.approx(formula[name], rel=2e-3)
+
+
+def test_warm_absorber_never_needs_less_solvent():
+    base = {"gas_in": 0.05, "removal": 0.95, "slope": 0.8, "excess": 1.4, "liquid_temperature": "20 degC"}
+    last = 0.0
+    for heat in (1, 10, 20, 35, 50):
+        out = _run("X-5301", **base, heat_of_absorption=f"{heat} kJ/mol", heat_capacity="75.4 J/(mol*K)")
+        assert out["minimum_ratio"] >= out["isothermal_minimum"]
+        assert out["minimum_ratio"] > last
+        last = out["minimum_ratio"]
+
+
+def test_direct_sequence_wins_when_the_lightest_dominates():
+    names = ("flow", "volatility")
+    many_light = [dict(zip(names, (f"{f} kmol/h", a), strict=True)) for f, a in ((80, 4), (10, 2), (10, 1))]
+    many_heavy = [dict(zip(names, (f"{f} kmol/h", a), strict=True)) for f, a in ((5, 4), (5, 2), (90, 1))]
+    assert _run("X-2110", components=many_light)["best_first_cut"] == 1
+    assert _run("X-2110", components=many_heavy)["best_first_cut"] == 2
+
+
+def test_real_trays_approach_the_ideal_ones():
+    base = {"relative_volatility": 2.5, "feed_fraction": 0.5, "top_fraction": 0.95, "bottom_fraction": 0.05}
+    last = math.inf
+    for share in (0.4, 0.6, 0.8, 1.0):
+        out = _run("X-2008", **base, reflux_ratio=1.8, efficiency=share)
+        assert out["trays"] < last
+        last = out["trays"]
+    assert last == pytest.approx(out["ideal_trays"])
+    # the reboiler is one more ideal stage in X-2004
+    column = _run(
+        "X-2004",
+        relative_volatility=2.5,
+        streams=[{"flow": "100 kmol/h", "fraction": 0.5}],
+        top_fraction=0.95,
+        bottom_fraction=0.05,
+        reflux_ratio=1.8,
+    )
+    assert math.ceil(column["stages"]) == math.ceil(last) + 1
+
+
+def test_mixing_lies_between_the_mixed_tray_and_plug_flow():
+    base = {"gas_units": 2, "liquid_units": 6, "stripping_factor": 1.2}
+    low = _run("X-3203", **base, mixing="mixed")["tray_efficiency"]
+    high = _run("X-3203", **base, mixing="plug")["tray_efficiency"]
+    last = low
+    for peclet in (0.1, 1, 10, 100, 1000):
+        value = _run("X-3203", **base, mixing="partly", peclet=peclet)["tray_efficiency"]
+        assert last < value < high
+        last = value
+    assert last == pytest.approx(high, rel=2e-3)
+
+
+def test_packing_methods_share_their_hold_up():
+    liquid = {
+        "liquid_flow": "15000 kg/h",
+        "liquid_density": "998 kg/m**3",
+        "liquid_viscosity": "1 mPa*s",
+        "column_diameter": "1000 mm",
+        "packing_area": "190 1/m",
+        "void_share": 0.68,
+        "holdup_constant": 0.577,
+    }
+    gas = {"gas_flow": "2000 kg/h", "gas_density": "1.2 kg/m**3", "gas_viscosity": "0.018 mPa*s"}
+    held = _run("X-4001", **liquid)["holdup"]
+    assert _run("X-4003", **liquid, **gas, pressure_constant=1.329)["holdup"] == pytest.approx(held)
+
+
+def test_sulfur_balance_of_the_limestone_scrubber():
+    out = _run("X-6103", sulfur_dioxide="1000 kg/h", removal=0.9, evaporation="20000 kg/h")
+    gas = out["removed"] + out["limestone"] + out["oxidation_air"] * 0.2314 + out["makeup_water"] - 20000
+    solid = out["byproduct"] + out["carbon_dioxide"]
+    assert gas == pytest.approx(solid, rel=1e-4)
