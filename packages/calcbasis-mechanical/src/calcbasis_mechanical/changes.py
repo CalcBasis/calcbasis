@@ -3234,6 +3234,9 @@ CATALOG_CHANGES = {
     "mechanical/H-9103": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/H-8006": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/H-7001": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
     ],

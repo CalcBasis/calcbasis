@@ -2150,6 +2150,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/H-8003",
         "mechanical/H-8004",
         "mechanical/H-8005",
+        "mechanical/H-8006",
         "mechanical/H-8007",
         "mechanical/H-8101",
         "mechanical/H-8102",

@@ -3683,6 +3683,7 @@ def test_published_slugs_never_change():
         "mechanical/H-6004": "h-6004-buried-steam-pipe-insulation",
         "mechanical/H-7304": "h-7304-yearly-condensation-drying",
         "mechanical/H-9103": "h-9103-pin-fin-sink-fan",
+        "mechanical/H-8006": "h-8006-refractory-conductivity",
         "mechanical/H-7001": "h-7001-wall-transmittance-gb",
         "mechanical/H-7002": "h-7002-mixed-wall-gb",
         "mechanical/H-7003": "h-7003-mean-transmittance-gb",

@@ -188,6 +188,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     h8003_lining_thickness,
     h8004_lining_anchor,
     h8005_shell_dew_point,
+    h8006_refractory_conductivity,
     h8007_lining_heat_storage,
     h8101_opening_radiation,
     h8102_furnace_air_leak,

@@ -104,6 +104,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'refractory-curve'
   | 'filled-matrix' | 'spinning-cylinder' | 'fluid-properties' | 'sooty-flame' | 'two-buried-pipes' | 'ground-point' | 'buried-layered-pipe' | 'yearly-moisture' | 'pin-array'
   | 'two-layer-pipe' | 'cold-sphere' | 'line-with-branches' | 'stopped-pipe' | 'layers-and-joints' | 'dew-surface' | 'jacketed-layer' | 'thickness-cost'
   | 'reactive-column' | 'wiped-film' | 'gamma-scan'
@@ -11243,6 +11244,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'pin-array', title: 'Staggered round pins',
     labels: { D: 'D', ST: 'S_T', SL: 'S_L', H: 'H', V: 'V', ta: 't_a', ts: 't_s', P: 'P' },
     caption: 'Pins that stand too close leave the air no way through.',
+  },
+  'mechanical/H-8006': {
+    figure: 'refractory-curve', title: 'Conductivity across a lining',
+    labels: { k1: 'k_1', k2: 'k_2', km: 'k_m', t1: 't_1', t2: 't_2', q: 'q', s: 's' },
+    caption: 'The points are measured. Between them the curve is a straight line.',
   },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',

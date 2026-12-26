@@ -4165,6 +4165,22 @@ HEAT = {
             r"R = \frac{1}{W [1 - \exp (-G / W)]}, \quad t_s = t_a + P R",
         ],
     },
+    "mechanical/H-8006": {
+        "group": "furnaces",
+        "slug": "h-8006-refractory-conductivity",
+        "featured_case": "H-8006-V1",
+        "guidance": (
+            "Use this for the conductivity that mechanical/H-8001 and mechanical/H-8003 ask for. Guess "
+            "the two face temperatures of the layer, take the mean conductivity, and repeat once with the "
+            "temperatures that come out. For a product of today enter two points of its data sheet."
+        ),
+        "formulas_latex": [
+            r"k(t) = k_i + (k_j - k_i) \frac{t - t_i}{t_j - t_i}",
+            r"k_m = \frac{1}{t_1 - t_2} \int_{t_2}^{t_1} k(t)\, dt",
+            r"k_c = k\left( \frac{t_1 + t_2}{2} \right)",
+            r"q = \frac{k_m (t_1 - t_2)}{s}",
+        ],
+    },
     "mechanical/H-7001": {
         "group": "building-thermal-gb",
         "slug": "h-7001-wall-transmittance-gb",
